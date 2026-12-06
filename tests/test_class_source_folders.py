@@ -1,19 +1,16 @@
 """Class folders expose authoring sources and carry local subclass mechanics."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
+
 from pathlib import Path
 import tempfile
 import unittest
-
 from odnd.character.character_rules import compile_character_rules
-from odnd.catalog.compiler import compile_data
 
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-class ClassSourceFolderTests(unittest.TestCase):
+class ClassSourceFolderTests(FixtureTestCase):
     def test_existing_rules_and_supplements_share_their_owners_source(self):
-        catalog = compile_data(ROOT / "data")
+        catalog = compile_data()
         classes = next(section["entries"] for section in catalog if section["key"] == "classes")
         by_name = {entry["name"]: entry["source"] for entry in classes}
 

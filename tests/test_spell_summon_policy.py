@@ -1,14 +1,14 @@
 """Spell source links resolve canonical creatures without owning their statblocks."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 import yaml
 
-from odnd.catalog.compiler import compile_data
 
-
-class SpellSummonPolicyTests(unittest.TestCase):
+class SpellSummonPolicyTests(FixtureTestCase):
     def compile(self, links=None, section='spells', **fields):
         spell = {'name': 'Call sentinel', 'group': 'arcane', 'lvl': 1, 'types': ['Conjuration'],
                  'effect': 'The sentinel obeys you; grant it +2 AC for this casting.', **fields}
@@ -69,18 +69,18 @@ class SpellSummonPolicyTests(unittest.TestCase):
             self.compile(['Sentinel', {'monster': 'sentinel', 'notes': 'A second name for the same creature.'}])
 
 
-class PublishedSpellSummonTests(unittest.TestCase):
+class PublishedSpellSummonTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.root = Path(__file__).resolve().parents[1]
-        cls.catalog = {row['key']: row for row in compile_data(cls.root/'data')}
+        cls.root = FIXTURE_ROOT
+        cls.catalog = {row['key']: row for row in compile_data(cls.root / 'data')}
         cls.monsters = {row['entryId']: row for row in cls.catalog['monsters']['entries']}
         cls.spells = {row['name']: row for row in cls.catalog['spells']['entries']}
 
     def test_all_current_spell_links_resolve_canonical_families_without_inline_source(self):
         linked = 0
         for folder in ('spells', 'draft-spells', 'geomancy-review'):
-            for path in (self.root/'data'/folder).glob('*.yaml'):
+            for path in (self.root / 'data'/folder).glob('*.yaml'):
                 document = yaml.safe_load(path.read_text(encoding='utf-8'))
                 for source in document['entries']:
                     with self.subTest(path=path.name, spell=source['name']):

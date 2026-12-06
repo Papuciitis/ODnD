@@ -1,14 +1,13 @@
 """Contents headings become researched current profiles without invented book evidence."""
 import json
-from pathlib import Path
 import re
 import unittest
-from odnd.catalog.compiler import compile_data
-ROOT = Path(__file__).resolve().parents[1]
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT, compile_fixture_data as compile_data
+ROOT = FIXTURE_ROOT
 ORIGINALS = {'Astereater', 'Beholder Mage', 'Beholder Mage Veteran', 'Minor Beholder Spawn', 'Elite Beholder Spawn', 'Director', 'Elder Orb', 'Examiner', 'Eye of Flame', 'Eye of Frost', 'Eye of Shadow', 'Eye of the Deep', 'Eyeball', 'Ghost Beholder', 'Doomsphere', 'Gorbel', 'Gouger', 'Hive Mother', 'Kasharin', 'Lensman', 'Observer', 'Orbus', 'Overseer', 'Watcher'}
 BATCH = {'id': '2026-12-06-contents-creatures', 'label': 'Ocular creatures from forgotten editions', 'order': 19}
 
-class ContentsCreatureTests(unittest.TestCase):
+class ContentsCreatureTests(FixtureTestCase):
 
     @classmethod
     def setUpClass(cls):

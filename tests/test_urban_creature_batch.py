@@ -1,12 +1,12 @@
 """Urban-source additions retain evidence and compile as distinct generic profiles."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import re
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
 
-ROOT = Path(__file__).resolve().parents[1]
+
 # Independent transcription of the eight printed source blocks. The ninth is derived.
 EXPECTED = {
     'Rooftop Blooddrinker': ('undead', 15, 102, '6', [15,18,20,9,13,14]),
@@ -20,17 +20,17 @@ EXPECTED = {
     'Broodforming Ooze Bud': ('oozes', 8, 48, '2', [16,8,18,1,6,1]),
 }
 
-class UrbanCreatureBatchTests(unittest.TestCase):
+class UrbanCreatureBatchTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
         cls.catalog = {}
-        for path in (ROOT/'data/monsters').glob('*.yaml'):
+        for path in (FIXTURE_ROOT / 'data/monsters').glob('*.yaml'):
             document = yaml.safe_load(path.read_text(encoding='utf-8-sig'))
             for collection in document if isinstance(document,list) else [document]:
                 if collection.get('section') == 'monsters':
                     for entry in collection.get('entries',[]):
                         cls.catalog.setdefault(entry['name'],[]).append((path.stem,entry))
-        archive = json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))
+        archive = json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))
         cls.evidence = {record['reference']:record for record in archive['entries']}
 
     def profile(self,name):
@@ -56,7 +56,7 @@ class UrbanCreatureBatchTests(unittest.TestCase):
     def test_compiled_profiles_join_evidence_and_resolve_current_creature_links(self):
         for name in EXPECTED:
             self.profile(name)
-        sections=compile_data(ROOT/'data')
+        sections=compile_data()
         creatures={e['name']:e for s in sections if s['key']=='monsters' for e in s['entries']}
         ids=[]
         for name in EXPECTED:
@@ -95,7 +95,7 @@ class UrbanCreatureBatchTests(unittest.TestCase):
             'Cinderhide Lion': (['+4','+2','+3','-1','+0','+1'], 450),
             'Firebreathing Siege Mammoth': (['+6','+0','+5','-3','+1','-1'], 2900),
         }
-        sections=compile_data(ROOT/'data')
+        sections=compile_data()
         creatures={e['name']:e for s in sections if s['key']=='monsters' for e in s['entries']}
         for name,(modifiers,xp) in expected.items():
             with self.subTest(creature=name):

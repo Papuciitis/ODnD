@@ -1,16 +1,15 @@
 """The Homebrewery material catalog keeps its three source applications distinct."""
-from pathlib import Path
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 import unittest
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
 
-
-class TartaMaterialsTests(unittest.TestCase):
+class TartaMaterialsTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.document = yaml.safe_load((ROOT / 'data/draft-reference/tarta-materials.yaml').read_text(encoding='utf-8'))
+        cls.document = yaml.safe_load((FIXTURE_ROOT / 'data/draft-reference/tarta-materials.yaml').read_text(encoding='utf-8'))
         cls.entries = cls.document['entries']
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 

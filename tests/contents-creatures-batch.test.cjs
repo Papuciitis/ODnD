@@ -1,4 +1,5 @@
 'use strict';
+// These named rendering examples use the fixed source corpus, not the live rules.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const sections=require('./helpers/catalog.cjs')();
 class Node{

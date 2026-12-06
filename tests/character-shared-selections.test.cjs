@@ -315,9 +315,7 @@ const publishedBorrowing=[
  ['archetypes','Outrider','Outrider experience','Skirmish+','archetypes','Outrider','Skirmish'],
 ];
 for(const [kind,ownerName,featureName,optionName,targetKind,targetOwnerName,targetName] of publishedBorrowing)test(`borrowing ${optionName} exposes its declared ${targetName} allowance`,()=>{
- const output=path.resolve(process.env.VARA_MONSTER_TEST_OUTPUT || path.join(root,'site'));
- const manifest=JSON.parse(fs.readFileSync(path.join(output,'data/catalog-manifest.json'),'utf8'));
- const published=JSON.parse(fs.readFileSync(path.join(output,manifest.builder),'utf8'));
+ const published=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const owner=published[kind].find(entry=>entry.name===ownerName),feature=owner.features.find(row=>row.name===featureName);
  const source=feature.choices.find(group=>group.options.some(row=>row.name===optionName));
  const option=source.options.find(row=>row.name===optionName);

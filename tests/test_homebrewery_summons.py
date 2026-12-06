@@ -1,19 +1,18 @@
 """Regression coverage for independent creature options and archived summon sources."""
-from pathlib import Path
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 import unittest
 
 import yaml
 
-from catalog_expectations import authored_monster_profiles, authored_relocated_monsters
-
-ROOT = Path(__file__).resolve().parents[1]
+from tests.catalog_expectations import authored_monster_profiles, authored_relocated_monsters
 
 
-class HomebrewerySummonsTests(unittest.TestCase):
+class HomebrewerySummonsTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = authored_relocated_monsters(ROOT / 'data', {'monsters/tarta-summons.yaml'})
-        cls.entries.extend(entry for _, entry in authored_monster_profiles(ROOT / 'data')
+        cls.entries = authored_relocated_monsters(FIXTURE_ROOT / 'data', {'monsters/tarta-summons.yaml'})
+        cls.entries.extend(entry for _, entry in authored_monster_profiles(FIXTURE_ROOT / 'data')
                            if entry['name'] in {'Resilient Plant', 'Geochemical Golem'})
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 

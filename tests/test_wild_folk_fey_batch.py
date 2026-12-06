@@ -1,10 +1,10 @@
 """Twelve printed wild-folk/fey cores, source anomalies and family activation."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
-ROOT=Path(__file__).resolve().parents[1]
+
 BATCH={'id':'2026-12-06-wild-folk-fey','label':'Wild folk, fey and forest guardians','order':'17'}
 EXPECTED={
  'Bog Giant':(13,85,'5',[21,8,19,5,9,6],1800,3,None,'40 ft.','giants','Huge','giant','0 / -1 check'),
@@ -20,16 +20,16 @@ EXPECTED={
  'Voice-Mimicking Catfolk':(15,82,'5',[16,18,16,10,14,12],1800,2,2,'40 ft., climb 30 ft.','humanoid-horrors','Medium','humanoid','4 / +4 check'),
  'Chitinous Mind Stalker':(15,45,'3',[8,14,18,18,10,6],700,2,2,'10 ft., fly 40 ft. (hover)','aberrations','Small','aberration','2 / +2 check'),
 }
-class WildFolkFeyBatchTests(unittest.TestCase):
+class WildFolkFeyBatchTests(FixtureTestCase):
  @classmethod
  def setUpClass(cls):
   cls.creatures={}
   for family in {v[8] for v in EXPECTED.values()}:
-   p=ROOT/f'data/monsters/{family}.yaml'
+   p=FIXTURE_ROOT / f'data/monsters/{family}.yaml'
    if p.exists():
     for e in yaml.safe_load(p.read_text(encoding='utf-8-sig'))['entries']:
      if e['name'] in EXPECTED:cls.creatures[e['name']]=e
-  cls.archive={e['reference']:e for e in json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf8'))['entries']}
+  cls.archive={e['reference']:e for e in json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf8'))['entries']}
  def profile(self,name):
   self.assertIn(name,self.creatures);return self.creatures[name]
  def test_all_twelve_printed_cores_proficiency_movement_and_block(self):
@@ -42,7 +42,7 @@ class WildFolkFeyBatchTests(unittest.TestCase):
     self.assertEqual((e['size'],e['type'],e['speed'],int(e['proficiency_bonus']),e['block']),(size,ctype,speed,pb,block))
  def test_unique_compiled_ownership_batch_and_new_families(self):
   for name in EXPECTED:self.profile(name)
-  compiled=next(s['entries'] for s in compile_data(ROOT/'data') if s['key']=='monsters');ids=[]
+  compiled=next(s['entries'] for s in compile_data() if s['key']=='monsters');ids=[]
   for name in EXPECTED:
    matches=[e for e in compiled if e['name']==name];self.assertEqual(len(matches),1);e=matches[0]
    self.assertEqual(e['source'],f'monsters/{EXPECTED[name][8]}.yaml');self.assertEqual(e['details']['source_addition_batch'],BATCH)
@@ -50,8 +50,8 @@ class WildFolkFeyBatchTests(unittest.TestCase):
   self.assertEqual(len(set(ids)),12)
   for family in ('bogfolk','crocodilefolk','grovefolk'):self.assertEqual(sum(e['source']==f'monsters/{family}.yaml' for e in compiled),1)
  def test_inventory_and_names_join_added_source_records(self):
-  inv=json.loads((ROOT/'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-  names=json.loads((ROOT/'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+  inv=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+  names=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
   for name in EXPECTED:
    e=self.profile(name);r=next(e for e in inv['records'] if e['proposed_name']==name);n=next(e for e in names['entries'] if e['name']==name)
    self.assertEqual((r['import_status'],r['addition_batch'],r['family_file']),('added',BATCH['id'],f'data/monsters/{EXPECTED[name][8]}.yaml'))
@@ -71,7 +71,7 @@ class WildFolkFeyBatchTests(unittest.TestCase):
   refs=[r for name in ('Faerie Wisp','Dragonfly Sprite') for r in self.profile(name)['spell_references']]
   self.assertEqual(sorted(r['source_spell'].lower() for r in refs),['charm person','charm person','faerie fire'])
   self.assertEqual(sorted(r['name'] for r in refs),['Charm','Charm','Faefire'])
-  compiled=next(s['entries'] for s in compile_data(ROOT/'data') if s['key']=='spells')
+  compiled=next(s['entries'] for s in compile_data() if s['key']=='spells')
   for r in refs:self.assertTrue(any(e['name']==r['name'] and e['group']==r['group'] for e in compiled))
   for name,dc in (('Faerie Wisp',14),('Dragonfly Sprite',13)):
    glamour=next(a['description'] for a in self.profile(name)['actions'] if a['name'].startswith(('Glamour','Charm')))

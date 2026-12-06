@@ -1,43 +1,95 @@
 """Encounter themes are optional editorial fields on their owning statblocks."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, REPO_ROOT
 from pathlib import Path
 import tempfile
 import unittest
 
 import yaml
-
-from odnd.catalog.compiler import compile_data
 from odnd.monsters.monster_themes import normalize_theme
-from catalog_expectations import (authored_monster_inventory, authored_monster_records,
-                                  compiled_monster_inventory)
-
-ROOT = Path(__file__).resolve().parents[1]
+from tests.catalog_expectations import (authored_monster_inventory, authored_monster_records,
+                                  compiled_monster_inventory, monster_fields)
 
 
-class MonsterThemeTests(unittest.TestCase):
+class MonsterThemeTests(FixtureTestCase):
+    def labels(self, value):
+        self.assertIsInstance(value, (str, list))
+        values = [value] if isinstance(value, str) else value
+        self.assertTrue(values)
+        self.assertTrue(all(isinstance(name, str) and name.strip() for name in values))
+        return values
+
     def test_all_current_profiles_keep_their_owning_source_themes(self):
-        authored = list(authored_monster_records(ROOT / 'data'))
-        def labels(value):
-            self.assertIsInstance(value, (str, list))
-            values = [value] if isinstance(value, str) else value
-            self.assertTrue(values)
-            self.assertTrue(all(isinstance(name, str) and name.strip() for name in values))
-            return values
+        from odnd.catalog.compiler import compile_data as compile_live_data
+        data_root = REPO_ROOT / 'data'
+        sections = compile_live_data(data_root)
+        self.assert_source_themes(data_root, sections)
+
+    def assert_source_themes(self, data_root, sections):
+        authored = list(authored_monster_records(data_root))
         for source, entry in authored:
             with self.subTest(source=source, name=entry['name']):
                 if 'encounter_theme' in entry:
-                    labels(entry['encounter_theme'])
-        monsters = next(s for s in compile_data(ROOT / 'data') if s['key'] == 'monsters')['entries']
-        self.assertEqual(compiled_monster_inventory(monsters), authored_monster_inventory(ROOT / 'data'))
-        by_source = {(source, entry['group'], entry['name']): entry for source, entry in authored}
+                    self.labels(entry['encounter_theme'])
+        monsters = next(s for s in sections if s['key'] == 'monsters')['entries']
+        self.assertEqual(compiled_monster_inventory(monsters), authored_monster_inventory(data_root))
+        by_source = {(source, entry['group'].strip(), entry['name'].strip()): entry for source, entry in authored}
+        # A supported override owns a complete replacement, including an omitted theme.
+        for path in sorted(data_root.rglob('*')):
+            if not path.is_file() or path.suffix.lower() not in {'.yaml', '.yml'}:
+                continue
+            document = yaml.safe_load(path.read_text(encoding='utf-8-sig'))
+            for collection in document if isinstance(document, list) else [document]:
+                if not isinstance(collection, dict) or collection.get('section') != 'monsters':
+                    continue
+                for override in collection.get('monster_overrides', []):
+                    target = override['target']
+                    identity = (target['source'].strip(), target['group'].strip(), target['name'].strip())
+                    self.assertIn(identity, by_source)
+                    by_source[identity] = monster_fields(override['entry'])
         for monster in monsters:
-            original = by_source[(monster['source'], monster['group'], monster['name'])]
+            owner = monster.get('monster_target', monster)
+            identity = (owner['source'], owner['group'], owner['name'])
+            self.assertIn(identity, by_source, 'The live theme check must accept supported source identities')
+            original = by_source[identity]
             if 'encounter_theme' in original:
                 expected = normalize_theme(original['encounter_theme'],
                                            f"{monster['source']}: {monster['name']}: encounter_theme")
                 self.assertEqual(monster['details'].get('encounter_theme'), expected)
             else:
                 self.assertNotIn('encounter_theme', monster['details'])
+
+    def test_live_theme_check_accepts_override_renames_replacements_and_inline_summons(self):
+        cases = [
+            ('Original courier', 'Couriers', {'name': 'Winter courier', 'group': 'Winter couriers',
+                                            'encounter_theme': ' Snow markets '}),
+            ('Original courier', 'Couriers', {'name': 'Original courier', 'group': 'Couriers',
+                                            'details': {'encounter_theme': [' Snow markets ', 'Winter roads']}}),
+            ('Original courier', 'Couriers', {'name': 'Unclassified courier'}),
+            ('Borrowed courier', 'Summoned creatures', {'name': 'Bound courier',
+                                                       'encounter_theme': 'Workshop errands'}),
+        ]
+        for name, group, replacement in cases:
+            with self.subTest(replacement=replacement), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / 'couriers.yaml').write_text(yaml.safe_dump([
+                    {'section': 'monsters', 'entries': [
+                        {'name': 'Original courier', 'group': 'Couriers', 'encounter_theme': 'Glass markets'},
+                        {'name': 'Courier peer', 'encounter_theme': ['Old roads']}]},
+                    {'section': 'rules', 'entries': [
+                        {'name': 'Borrow a courier', 'details': {'summons': [{'monster': {
+                            'name': 'Borrowed courier', 'encounter_theme': 'River paths'}}]}}]},
+                ]), encoding='utf-8')
+                (root / 'overrides.yaml').write_text(yaml.safe_dump({
+                    'section': 'monsters', 'entries': [], 'monster_overrides': [{
+                        'target': {'source': 'couriers.yaml', 'group': group, 'name': name},
+                        'entry': replacement}]}), encoding='utf-8')
+                self.assert_source_themes(root, compile_data(root))
+
+    def test_fixture_profiles_preserve_scalar_and_multiple_named_themes(self):
+        monsters = next(s for s in compile_data() if s['key'] == 'monsters')['entries']
         by_name = {e['name']: e for e in monsters}
+        labels = self.labels
         for name in ('Skeleton', 'animated skeleton', 'Death Titan'):
             self.assertIn('Horror & hauntings', labels(by_name[name]['details']['encounter_theme']))
         for name in ('Adult Red Dragon', 'Adult Steel Dragon', 'Adult Thulmara Dust dragon'):

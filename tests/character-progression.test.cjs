@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
-const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
 function setup(className='Fighter',raceName='Human',level=1){const context=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation', 'character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);const rules=context.CharacterRules.create(metadata,catalog),c=rules.enable(context.CharacterState.normalizeCharacter({level}));c.build.classId=metadata.classes.find(cls=>cls.name===className).id;c.build.raceId=metadata.races.find(race=>race.name===raceName).id;return {context,rules,c};}
 function learn(h,name,classId=''){const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>entry.name===name),entryId=h.context.RuleIdentity.entryId('spells',entry);h.c.spells.push({id:name,entryId,name,prepared:true,classId});return entryId;}
 function choose(h,name){const group=h.rules.derive(h.c).choices.find(group=>group.options.some(item=>item.name===name));assert.ok(group,name+' must be selectable');const item=group.options.find(item=>item.name===name),selected=[];function add(option){for(const id of option.requires || [])add(group.options.find(item=>item.id===id));if(!selected.includes(option.id))selected.push(option.id);}add(item);h.c.build.choices[group.id]=selected;return group;}
@@ -12,6 +12,29 @@ function spellUpgradeControls(d,name){return d.featPlan.sources.filter(source=>s
 function takeFeat(h,name){const group=h.rules.derive(h.c).choices.find(group=>group.kind==='feat'),item=group.options.find(item=>item.name===name);assert.ok(item,name+' must be offered');h.c.build.choices[group.id]=[item.id];return h.rules.derive(h.c).features.find(feature=>feature.parent==='Feat' && feature.entryId===item.id);}
 function builder(h){vm.runInContext(fs.readFileSync(path.join(root,'web/character-builder.js'),'utf8'),h.context);return h.context.CharacterBuilder.create({rules:h.rules,show:(_title,html)=>{h.html=html;},onFinish:saved=>{h.saved=saved;}});}
 function archetype(h,name,slot=0){while(h.c.build.archetypes.length<=slot)h.c.build.archetypes.push('');h.c.build.archetypes[slot]=metadata.archetypes.find(owner=>owner.name===name).id;}
+
+// Duplicate labels and prerequisite branches are engine scenarios. Their
+// declarations are test-owned and do not depend on a published class tree.
+function upgradeBranchFixture(){
+ const h=setup('Fighter','Human',6),name='Fixture refinement';
+ const fixture={classes:[],races:[],archetypes:[],automation:{sources:{}},
+  spellProgressions:JSON.parse(JSON.stringify(metadata.spellProgressions.filter(profile=>['Disruption','Hex of Wotan'].includes(profile.name))))};
+ const spells=catalog.find(section=>section.key==='spells').entries.filter(entry=>['Disruption','Hex of Wotan'].includes(entry.name));
+ const first={id:'fixture-refinement-first',automationId:'fixture-refinement-first',name,details:'Choose one known hex to upgrade.',requires:[]};
+ const second={...first,id:'fixture-refinement-second',automationId:'fixture-refinement-second',requires:[first.id]};
+ const cls={id:'fixture-refiner',name:'Fixture refiner',hitDie:'d8',saves:[],proficiencies:{},castingAbilities:[],archetypeLevels:[],features:[
+  {id:'fixture-refinements',name:'Fixture refinements',level:1,details:'',choices:[{id:'fixture-refinement-list',label:'Refinements',count:2,options:[first,second]}]}
+ ]};
+ fixture.classes.push(cls);
+ for(const option of [first,second])fixture.automation.sources[option.id]={
+  choices:[{key:'spell-upgrade-target',label:'Hex to upgrade',type:'owned-target',scope:'spells',filter:'upgradeable-hex',count:1}],
+  grants:[{from:'spell-upgrade-target',count:1}]
+ };
+ h.c.build.classId=cls.id;
+ h.c.build.raceId='';
+ h.rules=h.context.CharacterRules.create(fixture,[{key:'spells',entries:spells}]);
+ return {...h,branchName:name};
+}
 
 test('a renamed declared Jack of all trades adds its bonus to currently untrained skills',()=>{
  const h=setup('Bard','Human',4),renamed=JSON.parse(JSON.stringify(metadata));
@@ -492,13 +515,13 @@ test('separate level grants can target the same hex again and retain its repeate
 });
 
 test('a saved spell-upgrade target stays bound when its granting class choice moves to another slot',()=>{
- const h=setup('Sorcerer','Human',2),entryId=learn(h,'Minor telekinesis'),native=choose(h,'Arcane ascension');
- const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),'Arcane ascension');
+ const h=upgradeBranchFixture(),entryId=learn(h,'Disruption'),native=choose(h,h.branchName);
+ const [{source,field}]=spellUpgradeControls(h.rules.derive(h.c),h.branchName);
  decisions(h,source,{[field.key]:entryId});
  h.c.build.choices[native.id]=['',...h.c.build.choices[native.id]];
  const d=h.rules.derive(h.c);
- assert.equal(spellUpgradeControls(d,'Arcane ascension')[0].source.id,source.id);
- assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,3);
+ assert.equal(spellUpgradeControls(d,h.branchName)[0].source.id,source.id);
+ assert.equal(d.choices.find(group=>group.spellEntryId===entryId).count,1);
 });
 
 test('Bounty hunter repeats keep independent decisions when an earlier copy is removed and restored',()=>{
@@ -636,20 +659,13 @@ test('class feature upgrades add real spell-list picks and disappear when their 
  assert.equal(h.rules.derive(h.c).choices.find(group=>group.spellEntryId===entryId).count,1);
 });
 
-test('same-named test-only options independently grant one hex upgrade',()=>{
- const h=setup('Monk','Human',6),firstHex=learn(h,'Disruption'),secondHex=learn(h,'Hex of Wotan');
- const fixture=JSON.parse(JSON.stringify(metadata)),monk=fixture.classes.find(owner=>owner.name==='Monk');
- const options=monk.features.find(feature=>feature.name==='Pursuant of the ways').choices[0].options;
- const first=options.find(option=>option.name==='Hex discipline');
- first.name='Fixture hex grant';
- const second={...first,id:first.id+':second',requires:[first.id]};
- options.push(second);
- h.rules=h.context.CharacterRules.create(fixture,catalog);
- const native=choose(h,'Fixture hex grant');
+test('duplicate-named prerequisite branches independently grant one hex upgrade',()=>{
+ const h=upgradeBranchFixture(),firstHex=learn(h,'Disruption'),secondHex=learn(h,'Hex of Wotan');
+ const native=choose(h,h.branchName),[first,second]=native.options.filter(option=>option.name===h.branchName);
  assert.ok(second.requires.includes(first.id));
  h.c.build.choices[native.id].push(second.id);
  let d=h.rules.derive(h.c);
- const controls=spellUpgradeControls(d,'Fixture hex grant');
+ const controls=spellUpgradeControls(d,h.branchName);
  assert.deepEqual(Array.from(controls,item=>item.source.optionId),[first.id,second.id]);
  decisions(h,controls[0].source,{[controls[0].field.key]:firstHex});
  decisions(h,controls[1].source,{[controls[1].field.key]:secondHex});

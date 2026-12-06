@@ -59,8 +59,7 @@ test('level and parent class gate archetype features without deleting stored sel
 
 test('real later archetypes expose effective feature unlocks without replacing source levels or stable IDs',()=>{
   const {State,context}=setup();
-  const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+    const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
   const before=JSON.stringify(metadata);
   const rules=context.CharacterRules.create(metadata,require('./helpers/catalog.cjs')());
   for(const [className,archetypeName,featureName] of [['Sorcerer','Evoker','Evoker dice'],['Barbarian','Fury','Strife']]){

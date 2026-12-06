@@ -1,4 +1,6 @@
 """Complete default creatures and safe cross-creature naming."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 from copy import deepcopy
 from collections import Counter
 from pathlib import Path
@@ -6,14 +8,12 @@ import re
 import tempfile
 import unittest
 
-from odnd.catalog.compiler import compile_data
-from catalog_expectations import authored_monster_inventory, compiled_monster_inventory
+
+from tests.catalog_expectations import authored_monster_inventory, compiled_monster_inventory
 from odnd.monsters.monster_names import apply_monster_reference_names
 
-ROOT = Path(__file__).resolve().parents[1]
 
-
-class CatalogInventoryTests(unittest.TestCase):
+class CatalogInventoryTests(FixtureTestCase):
     def test_nonspell_owned_statblocks_count_as_authored_creatures(self):
         with tempfile.TemporaryDirectory() as directory:
             data = Path(directory)
@@ -37,15 +37,15 @@ class CatalogInventoryTests(unittest.TestCase):
             self.assertEqual(compiled_monster_inventory([renamed]), authored_monster_inventory(data))
 
 
-class CreatureContentTests(unittest.TestCase):
+class CreatureContentTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = {s['key']: s for s in compile_data(ROOT / 'data')}
+        cls.catalog = {s['key']: s for s in compile_data()}
         cls.monsters = {e['name']: e['details'] for e in cls.catalog['monsters']['entries']}
 
     def test_declared_challenges_are_numeric_and_templates_have_usable_defaults(self):
         self.assertEqual(compiled_monster_inventory(self.catalog['monsters']['entries']),
-                         authored_monster_inventory(ROOT / 'data'))
+                         authored_monster_inventory(FIXTURE_ROOT / 'data'))
         spells = {entry['name']: entry for entry in self.catalog['spells']['entries']}
         for monster in self.catalog['monsters']['entries']:
             name, details = monster['name'], monster['details']
@@ -99,7 +99,7 @@ class CreatureContentTests(unittest.TestCase):
             self.assertTrue(details['source_system'].lower().startswith(allowed), details['source_system'])
 
 
-class CreatureReferenceNameTests(unittest.TestCase):
+class CreatureReferenceNameTests(FixtureTestCase):
     def test_plain_rule_values_and_shared_spell_names_are_preserved(self):
         sections = {
             'monsters': {'entries': [

@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
-function setup(){
+function setup(kind='fixture'){
   class Node{
     constructor(tag,className='',text=''){this.tag=tag;this.className=className||'';this.text=String(text??'');this.children=[];this.attributes={};this.events={};this.open=false;}
     append(...nodes){this.children.push(...nodes);}
@@ -12,7 +12,7 @@ function setup(){
     all(tag){return this.children.flatMap(node=>[...(node.tag===tag?[node]:[]),...node.all(tag)]);}
     byClass(name){return this.children.flatMap(node=>[...(node.className.split(' ').includes(name)?[node]:[]),...node.byClass(name)]);}
   }
-  const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-views.js'),'utf8'),context);
+  const context=vm.createContextFor(kind,{});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-views.js'),'utf8'),context);
   const helpers={el:(tag,className,text)=>new Node(tag,className,text),link(text,params,className){const link=new Node('a',className,text);link.href='#'+new URLSearchParams(params);return link;},entryRoute:(section,entry)=>({section:section.key,entry:entry.name,group:entry.group})};
   return{views:context.MonsterViews,helpers};
 }
@@ -135,7 +135,7 @@ test('monster names and literal mechanics remain text, including markup-looking 
 
 test('archived recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
   const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
-  const references=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'..','reference/monsters/provenance.json'),'utf8')).entries.filter(entry=>entry.source_recovery).map(entry=>entry.reference));
+  const references=new Set(JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/provenance.json'),'utf8')).entries.filter(entry=>entry.source_recovery).map(entry=>entry.reference));
   const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>references.has(entry.monsterSource?.reference));
   assert.ok(references.size>0);assert.equal(entries.length,references.size);
   assert.deepEqual(entries.map(entry=>entry.monsterSource.reference).sort(),[...references].sort());
@@ -243,8 +243,8 @@ test('multi-theme monsters match either label and count once on each theme',()=>
  assert.equal(JSON.stringify(shared),before);
 });
 
-test('every built monster appears once on each authored encounter theme or the unthemed fallback',()=>{
- const {views}=setup(),entries=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
+test('every live monster appears once on each authored encounter theme or the unthemed fallback',()=>{
+ const {views}=setup('live'),entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
  const authoredThemes=item=>Object.hasOwn(item.details,'encounter_theme')?[].concat(item.details.encounter_theme):['Other encounters'];
  const themeKey=label=>label.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
  assert.equal(new Set(groups.flatMap(group=>group.entries)).size,entries.length);
@@ -254,7 +254,7 @@ test('every built monster appears once on each authored encounter theme or the u
 
 test('all mixed-system profiles render six scores and keep system facts in closed source notes',()=>{
  const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
- const names=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../reference/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
+ const names=new Set(JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
  const entries=catalog.find(s=>s.key==='monsters').entries.filter(e=>names.has(e.name));assert.equal(entries.length,87);
  for(const entry of entries){
    const block=views.statblock(entry,helpers),notes=block.byClass('monster-source-notes');

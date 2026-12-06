@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.resolve(__dirname,'..');
 const catalog=require('./helpers/catalog.cjs')();
 const section=catalog.find(section=>section.key==='monsters');
-const records=JSON.parse(fs.readFileSync(path.join(root,'reference/monsters/source/generic-name-index.json'),'utf8')).records;
+const records=JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/source/generic-name-index.json'),'utf8')).records;
 const copy=value=>JSON.parse(JSON.stringify(value));
 const targetKey=target=>JSON.stringify([target.source,target.group,target.name]);
 const identities=entries=>Array.from(entries,targetKey).sort();

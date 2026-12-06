@@ -411,10 +411,8 @@ test('spending validates active pools and available capacity without partial mut
   assert.equal(JSON.stringify(c), before);
 });
 
-const manifestPath = path.join(root, 'site/data/catalog-manifest.json');
-const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : null;
-const built = manifest ? JSON.parse(fs.readFileSync(path.join(root, 'site', manifest.builder), 'utf8')) : null;
-test('built source metadata derives all six class systems and its stable casting modifiers', {skip: !built?.classes?.find(cls => cls.name === 'Wizard')?.casting}, () => {
+const built = require('./helpers/compiled-assets.cjs').fixture().metadata;
+test('compiled fixture metadata derives all six class systems and its stable casting modifiers', () => {
   const find = name => built.classes.find(cls => cls.name === name);
   const c = character(3);
   assert.equal(slot(derive(c, find('Wizard')), 2).max, 1);

@@ -88,7 +88,7 @@ test('multiclass training gained at level three cannot qualify expertise chosen 
 
 function actualSetup(name){
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});for(const file of ['character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',file+'.js'),'utf8'),context);
-  const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);
+  const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);
   assert.ok(entry.automation,'the actual '+name+' source must declare its complete controls');
   const State=context.CharacterState,engine=context.CharacterRules.create(metadata,catalog),c=engine.enable(State.normalizeCharacter({level:1,abilities:{int:18},training:{skills:{Arcana:1,Nature:1}}}));c.build.raceId=metadata.races.find(race=>race.name==='Human').id;c.build.classId=metadata.classes.find(cls=>cls.name==='Fighter').id;
   const group=engine.derive(c).choices.find(group=>group.kind==='feat');assert.ok(group.options.some(option=>option.id===entry.entryId));c.build.choices[group.id]=[entry.entryId];const sourceId=group.id+':'+entry.entryId;

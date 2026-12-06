@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));
-const output=path.resolve(process.env.VARA_MONSTER_TEST_OUTPUT || path.join(root,'site')),manifest=JSON.parse(fs.readFileSync(path.join(output,'data/catalog-manifest.json'),'utf8')),compiled=JSON.parse(fs.readFileSync(path.join(output,manifest.builder),'utf8'));
+const compiled=require('./helpers/compiled-assets.cjs').fixture().metadata;
 const names=['Expanded metamagic','Grudgebearer','Extra fighting skills','Extra Ranger training','Hand to hand combat','Shield-brother','Great determination','Heavy wielding','High metabolism','Pilgrims cantrip','Bowmanship','Eviscerate','Improved sneak attack'];
 function published(name){const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);assert.ok(entry?.automation,name+' must declare its supported mechanics');const rule=compiled.automation.sources[entry.entryId];assert.ok(rule,name+' must publish its resolved mechanics');return plain(rule);}
 function setup(rule,{count=1,dex=10,withList=false}={}){

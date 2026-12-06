@@ -1,14 +1,11 @@
 """Declarations fail at build time rather than silently guessing new rules."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from copy import deepcopy
 import json
-from pathlib import Path
 import unittest
-
 from odnd.character.character_automation import apply, attach, mechanics
 from odnd.character.character_rules import compile_character_rules
-from odnd.catalog.compiler import compile_data
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def choice(**changes):
@@ -16,7 +13,7 @@ def choice(**changes):
             "options": [{"id": "first", "name": "First"}, {"id": "second", "name": "Second", "requires": ["first"]}], **changes}
 
 
-class AutomationSchemaTests(unittest.TestCase):
+class AutomationSchemaTests(FixtureTestCase):
     def validate(self, data):
         return mechanics(data, "test rule")
 
@@ -160,10 +157,10 @@ class AutomationSchemaTests(unittest.TestCase):
             apply({"classes": [], "archetypes": [], "races": []}, [{"key": "feats", "entries": [entry]}])
 
 
-class MigratedAutomationTests(unittest.TestCase):
+class MigratedAutomationTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sections = compile_data(ROOT / "data")
+        cls.sections = compile_data()
         cls.metadata = compile_character_rules(cls.sections)
 
     def test_migrated_feat_keys_stay_compatible_with_saved_characters(self):

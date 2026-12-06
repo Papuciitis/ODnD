@@ -1,11 +1,12 @@
 """Class declarations must work for new names and follow their source tables."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
 
 import yaml
-from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
 
 
@@ -27,7 +28,7 @@ def document(mechanics=None):
             {'heading': 'Local improvement', 'body': 'At 2nd level, improve your training.'}]}]}
 
 
-class ClassMechanicsTests(unittest.TestCase):
+class ClassMechanicsTests(FixtureTestCase):
     def compile(self, data):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)

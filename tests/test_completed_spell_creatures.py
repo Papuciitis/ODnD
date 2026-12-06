@@ -1,13 +1,12 @@
 """Complete encounter profiles keep their original spell-facing statistics."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from fractions import Fraction
-from pathlib import Path
 import json
 import re
 import unittest
 
-from odnd.catalog.compiler import compile_data
 
-ROOT = Path(__file__).resolve().parents[1]
 CREATORS = {
     'Animated item': 'Animate item',
     'Siege golem': 'Siege golem',
@@ -23,10 +22,10 @@ CREATORS = {
 }
 
 
-class CompletedSpellCreatureTests(unittest.TestCase):
+class CompletedSpellCreatureTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
+        cls.catalog = {section['key']: section for section in compile_data()}
         cls.monsters = {entry['name']: entry for entry in cls.catalog['monsters']['entries']}
         cls.spells = {entry['name']: entry for entry in cls.catalog['spells']['entries']}
 

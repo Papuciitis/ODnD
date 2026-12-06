@@ -1,14 +1,11 @@
 """Explicit source menus compile without inventing their numerical capacity."""
-from pathlib import Path
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 import unittest
-
 from odnd.character.character_rules import _choices, compile_character_rules
-from odnd.catalog.compiler import compile_data
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
-class CoreChoiceListTests(unittest.TestCase):
+class CoreChoiceListTests(FixtureTestCase):
     def test_explicit_learning_count_recognizes_unregistered_special_discoveries(self):
         groups = _choices('unregistered-feature', 'At 6th level, you may learn one special alchemical discovery:\n\n* First discovery - First rules.\n* Second discovery - Second rules.')
         self.assertEqual(len(groups), 1)
@@ -36,7 +33,7 @@ class CoreChoiceListTests(unittest.TestCase):
         self.assertEqual(groups[0]['count'], 1)
 
     def test_published_alchemist_menus_retain_all_clear_printed_options(self):
-        metadata = compile_character_rules(compile_data(ROOT / 'data'))
+        metadata = compile_character_rules(compile_data())
         owners = {owner['name']: owner for owner in metadata['archetypes']}
         def feature(owner, name):
             return next(item for item in owners[owner]['features'] if item['name'] == name)

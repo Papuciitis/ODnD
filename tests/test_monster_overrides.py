@@ -1,15 +1,15 @@
 """Editor exports replace monsters without erasing source collections or links."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
+
 from pathlib import Path
 import tempfile
 import unittest
 
 import yaml
 
-from odnd.catalog.compiler import compile_data
 
-
-class MonsterOverrideTests(unittest.TestCase):
+class MonsterOverrideTests(FixtureTestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)

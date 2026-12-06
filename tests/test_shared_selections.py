@@ -1,7 +1,8 @@
 """Core lists stay authoritative and partial projections cannot smuggle grants."""
+
+from tests.fixture_data import FixtureTestCase
 from copy import deepcopy
 import unittest
-
 from odnd.character.character_automation import mechanics, apply
 
 
@@ -10,7 +11,7 @@ def core(**changes):
             "query": [{"entry": ["races", "", "Example"], "feature": "Lineage", "group": "Origins"}], **changes}
 
 
-class SharedSelectionSchemaTests(unittest.TestCase):
+class SharedSelectionSchemaTests(FixtureTestCase):
     def test_core_selection_and_exact_grant_are_validated(self):
         rule = mechanics({"choices": [core(availability="catalog", excludeOwned="true", allowFeatGrants="true")],
                           "grants": [{"from": "picked", "select": "true"}]}, "source")

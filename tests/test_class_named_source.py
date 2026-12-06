@@ -1,8 +1,10 @@
 """Name-first authoring restores the same published rules, choices and effects."""
+
+from tests.fixture_data import FixtureTestCase
 from copy import deepcopy
 import unittest
 
-from test_source_local_annotations import compile_entries
+from tests.test_source_local_annotations import compile_entries
 
 
 def compile_class(**details):
@@ -10,7 +12,7 @@ def compile_class(**details):
     return entries[0], metadata
 
 
-class ClassNamedSourceTests(unittest.TestCase):
+class ClassNamedSourceTests(FixtureTestCase):
     def test_named_flat_options_and_sections_preserve_rules_ids_and_bonus_edits(self):
         legacy = {'heading': 'Traits', 'intro': 'At 1st level, choose one:\n\n', 'options': [
             {'rules': '* Tough - Gain 9 HP.\n', 'bonuses': {'hpFlat': 9}}, {'rules': '* Swift - Walk faster.'}]}

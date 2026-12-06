@@ -1,27 +1,40 @@
 """Regression coverage for the campaign import, including source omissions."""
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 from copy import deepcopy
 import importlib.util
 import json
 from pathlib import Path
 import re
 import unittest
+from unittest.mock import patch
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+REFERENCE = FIXTURE_ROOT / 'reference/monsters'
+SOURCE = REFERENCE / 'source/chronica-monsters.json'
+FILLS = REFERENCE / 'source/chronica-fills.json'
+ARCHIVED = REFERENCE / 'collections/monsters/chronica.yaml'
 SPEC = importlib.util.spec_from_file_location("chronica_import", ROOT / "scripts/import_chronica_monsters.py")
 IMPORTER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(IMPORTER)
 
 
-class ChronicaMonstersTests(unittest.TestCase):
+class ChronicaMonstersTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.document = IMPORTER.build()
+        # The importer projects spell rules; use stable authored examples for that projection.
+        spells = IMPORTER.spell_catalog(FIXTURE_ROOT / 'data')
+        with patch.object(IMPORTER, 'spell_catalog', return_value=spells), patch.multiple(
+                IMPORTER, REFERENCE=REFERENCE, ARCHIVED=ARCHIVED,
+                PROFILES=REFERENCE / 'source/chronica-profiles.json',
+                RESEARCH=REFERENCE / 'source/chronica-score-research.json'):
+            cls.document = IMPORTER.build(source=SOURCE, fills=FILLS)
         cls.entries = cls.document["entries"]
         cls.by_name = {entry["name"]: entry for entry in cls.entries}
-        cls.source = json.loads(IMPORTER.SOURCE.read_text(encoding="utf-8"))
-        cls.fills = json.loads(IMPORTER.FILLS.read_text(encoding="utf-8"))
+        cls.source = json.loads(SOURCE.read_text(encoding="utf-8"))
+        cls.fills = json.loads(FILLS.read_text(encoding="utf-8"))
 
     def test_every_entity_in_every_campaign_creature_folder_is_retained(self):
         self.assertEqual({entry["id"] for entry in self.entries},
@@ -95,7 +108,7 @@ class ChronicaMonstersTests(unittest.TestCase):
         self.assertNotIn("Block DC", action["description"])
 
     def test_spell_replacements_are_playable_current_entries(self):
-        catalog = IMPORTER.spell_catalog(ROOT / "data")
+        catalog = IMPORTER.spell_catalog(FIXTURE_ROOT / "data")
         for entry in self.entries:
             for reference in entry.get("spell_references", []):
                 self.assertIn(reference["name"].casefold(), catalog)
@@ -105,7 +118,7 @@ class ChronicaMonstersTests(unittest.TestCase):
         self.assertIn("Cone of fire", flame["description"])
         self.assertIn("Creatures that fail this save are set on fire", flame["description"])
         self.assertIn("3d6", papaya["original_5e"]["stats"]["98588"])
-        archived = yaml.safe_load(IMPORTER.ARCHIVED.read_text(encoding="utf-8"))
+        archived = yaml.safe_load(ARCHIVED.read_text(encoding="utf-8"))
         archived_by_id = {entry['id']: entry for entry in archived['entries']}
         lifetime_rule = "Eating a corpse extends the shambling undead's lifetime by 1 day."
         projected = 0
@@ -156,7 +169,7 @@ class ChronicaMonstersTests(unittest.TestCase):
             self.assertNotIn("campaign_id", entity)
 
     def test_generated_yaml_matches_repeatable_import(self):
-        archived_bytes = IMPORTER.ARCHIVED.read_bytes()
+        archived_bytes = ARCHIVED.read_bytes()
         archived = yaml.safe_load(archived_bytes.decode('utf-8'))
         expected = deepcopy(archived)
         # Preserve the frozen source evidence while allowing the direct labels
@@ -183,7 +196,7 @@ class ChronicaMonstersTests(unittest.TestCase):
                     changed.append(entry['id'])
         self.assertEqual(sorted(changed), ['chronica-25839', 'chronica-25843'])
         self.assertEqual(expected, self.document)
-        self.assertEqual(IMPORTER.ARCHIVED.read_bytes(), archived_bytes)
+        self.assertEqual(ARCHIVED.read_bytes(), archived_bytes)
 
 
 if __name__ == "__main__":

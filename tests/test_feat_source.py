@@ -1,14 +1,14 @@
 """Current feat data compiles directly into shared character mechanics."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from pathlib import Path
 import tempfile
 import unittest
 
 import yaml
 
-from odnd.catalog.compiler import compile_data
 
-
-class FeatSourceTests(unittest.TestCase):
+class FeatSourceTests(FixtureTestCase):
     def compile(self, *entries):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)

@@ -1,12 +1,12 @@
 """Readable hex quantities compile to the existing selection operations."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
 import yaml
-
 from odnd.character.character_automation import mechanics
-from odnd.catalog.compiler import compile_data
 
 
 def readable_grants():
@@ -30,7 +30,7 @@ def readable_grants():
     }
 
 
-class ReadableHexGrantTests(unittest.TestCase):
+class ReadableHexGrantTests(FixtureTestCase):
     def compile_rule(self, grants=None, **extra):
         try:
             return mechanics({"hex_grants": grants if grants is not None else readable_grants(), **extra}, "local gifts")

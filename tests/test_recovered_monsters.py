@@ -1,22 +1,21 @@
 """Recovered profiles remain complete, traceable and usable under current combat rules."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import re
 import unittest
 
-from catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
+from tests.catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
                                   authored_monster_inventory, compiled_monster_inventory)
 
-from odnd.catalog.compiler import compile_data
 
-ROOT = Path(__file__).resolve().parents[1]
 ABILITIES = ('str', 'dex', 'con', 'int', 'wis', 'cha')
 
 
-class RecoveredMonsterTests(unittest.TestCase):
+class RecoveredMonsterTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
+        cls.catalog = {section['key']: section for section in compile_data()}
         cls.monsters = {e['name']: e for e in cls.catalog['monsters']['entries']}
         cls.recovered = {name: e['details'] for name, e in cls.monsters.items()
                          if 'source_recovery' in e['details']}
@@ -27,7 +26,7 @@ class RecoveredMonsterTests(unittest.TestCase):
 
     def test_inventory_has_no_missing_duplicate_or_rejected_profiles(self):
         self.assertEqual(compiled_monster_inventory(self.catalog['monsters']['entries']),
-                         authored_monster_inventory(ROOT / 'data'))
+                         authored_monster_inventory(FIXTURE_ROOT / 'data'))
         self.assertEqual({e['name'] for e in self.index['entries']}, set(self.recovered))
         self.assertEqual(len({e['id'] for e in self.index['entries']}), len(self.index['entries']))
         by_id = {entry['entryId']: entry for entry in self.monsters.values()}

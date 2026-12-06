@@ -1,4 +1,6 @@
 """Authors can edit a skill and its effects together without breaking tree choices."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,8 +9,6 @@ import re
 import unittest
 
 import yaml
-
-from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
 
 
@@ -24,7 +24,7 @@ def compile_skills(skills, **changes):
         return entry, compile_character_rules(catalog)
 
 
-class ClassSkillSourceTests(unittest.TestCase):
+class ClassSkillSourceTests(FixtureTestCase):
     def test_explicit_names_preserve_the_same_tree_rules_ids_and_local_controls(self):
         legacy = [{'rules': 'Armor - Gain +1 AC.', 'bonuses': [{'when': 'armor', 'ac': 1}], 'children': [
             {'rules': 'Heavy armor - Gain 1 Block.', 'bonuses': [{'when': 'medium-or-heavy-armor', 'armorBlock': 1}]}]},
@@ -52,17 +52,16 @@ class ClassSkillSourceTests(unittest.TestCase):
                 compile_skills([value])
 
     def test_old_fighter_source_is_an_intact_non_published_file(self):
-        root = Path(__file__).resolve().parents[1]
-        backup = root / 'reference/classes/fighter-before-local-skills-2026-12-05.yaml'
+        backup = FIXTURE_ROOT / 'reference/classes/fighter-before-local-skills-2026-12-05.yaml'
         record = backup.with_suffix('.txt').read_text(encoding='utf-8')
         expected = re.search(r'SHA-256: ([0-9a-f]{64})', record)[1]
         self.assertEqual(hashlib.sha256(backup.read_bytes()).hexdigest(), expected)
-        self.assertNotIn(root / 'data', backup.parents)
+        self.assertNotIn(FIXTURE_ROOT / 'data', backup.parents)
         original = yaml.safe_load(backup.read_text(encoding='utf-8'))
         feature = next(s for s in original['entries'][0]['sections'] if s['heading'] == 'Fighting skills')
         self.assertIn('option_automation', feature)
         self.assertIsInstance(feature['body'], str)
-        catalog = compile_data(root / 'data')
+        catalog = compile_data()
         self.assertFalse(any(backup.name in entry['source'] for section in catalog for entry in section['entries']))
         self.assertEqual(sum(entry['name'] == 'Fighter' for section in catalog if section['key'] == 'classes'
                              for entry in section['entries']), 1)

@@ -1,22 +1,21 @@
 """The dwarf builder's editable definition must publish with valid catalog links."""
 
-from pathlib import Path
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 import unittest
 
 import yaml
+from odnd.catalog.compiler import RulesLoader
 
-from odnd.catalog.compiler import RulesLoader, compile_data
 
-
-ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'creature-builders/dwarves.yaml'
 ABILITY_CODES = {'str', 'dex', 'con', 'int', 'wis', 'cha'}
 
 
-class ManyDudesDefinitionTests(unittest.TestCase):
+class ManyDudesDefinitionTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sections = {section['key']: section for section in compile_data(ROOT / 'data')}
+        cls.sections = {section['key']: section for section in compile_data()}
 
     def definition(self):
         entries = [entry for entry in self.sections['rules']['entries'] if entry['source'] == SOURCE]
@@ -70,7 +69,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
 
     def test_editable_builder_publishes_as_one_rules_entry(self):
         definition = self.definition()
-        source = yaml.load((ROOT / 'data' / SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
+        source = yaml.load((FIXTURE_ROOT / 'data' / SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
         self.assertEqual(source['section'], 'rules')
         self.assertEqual(len(source['entries']), 1)
         owner = source['entries'][0]
@@ -350,7 +349,7 @@ class ManyDudesDefinitionTests(unittest.TestCase):
                         if entry['name'] == 'Dwarf Axe Siegebreaker']
         self.assertEqual(len(siegebreakers), 1)
         self.assertTrue(siegebreakers[0]['source'].startswith('monsters/'))
-        owner = yaml.load((ROOT / 'data' / siegebreakers[0]['source']).read_text(encoding='utf-8'), Loader=RulesLoader)
+        owner = yaml.load((FIXTURE_ROOT / 'data' / siegebreakers[0]['source']).read_text(encoding='utf-8'), Loader=RulesLoader)
         authored = next(entry for entry in owner['entries'] if entry['name'] == 'Dwarf Axe Siegebreaker')
         for field in ('ac', 'hp', 'speed', 'block', 'abilities', 'traits', 'actions', 'equipment'):
             with self.subTest(field=field):

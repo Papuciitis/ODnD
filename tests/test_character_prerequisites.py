@@ -1,11 +1,13 @@
 """Source requirements retain readable text and reject ambiguous annotations."""
+
+from tests.fixture_data import FixtureTestCase
 from copy import deepcopy
 import importlib
 import importlib.util
 import unittest
 
 
-class PrerequisiteSchemaTests(unittest.TestCase):
+class PrerequisiteSchemaTests(FixtureTestCase):
     def validate(self, value):
         self.assertIsNotNone(importlib.util.find_spec("odnd.character.character_prerequisites"), "source prerequisite validator is required")
         return importlib.import_module("odnd.character.character_prerequisites").validate_requirements(value, ["arcane", "mystic", "oath", "occult"], "Renamed fixture.requirements")

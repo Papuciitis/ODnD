@@ -1,15 +1,16 @@
 """Readable item sources retain complete runtime identity and source evidence."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
 import yaml
+from odnd.catalog.compiler import source_records
 
-from odnd.catalog.compiler import compile_data, source_records
 
-
-class MagicItemSourceTests(unittest.TestCase):
+class MagicItemSourceTests(FixtureTestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

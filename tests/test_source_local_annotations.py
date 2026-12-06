@@ -1,4 +1,6 @@
 """Local rule annotations keep authored choices and their mechanics together."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,9 +8,7 @@ import json
 import unittest
 
 import yaml
-
 from odnd.character.character_rules import compile_character_rules
-from odnd.catalog.compiler import compile_data
 
 
 def compile_entries(section, entries):
@@ -19,7 +19,7 @@ def compile_entries(section, entries):
         return next(row for row in catalog if row['key'] == section)['entries'], compile_character_rules(catalog)
 
 
-class SourceLocalAnnotationTests(unittest.TestCase):
+class SourceLocalAnnotationTests(FixtureTestCase):
     def test_feature_layout_and_literal_option_mechanics_use_the_local_context(self):
         original = 'At 2nd level, choose an extra voice.'
         entry = {'name': 'Unregistered cantor', 'group': 'Base class', 'sections': [

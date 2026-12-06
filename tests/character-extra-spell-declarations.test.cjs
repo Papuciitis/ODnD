@@ -82,8 +82,8 @@ test('extra spell declarations retain casting choices and their manual resource 
 });
 
 test('extra spell choices survive backup, source removal and restoration with spent dice intact',()=>{
-  const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')()),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+  const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')());
+  const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
   const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='More occult spells known');
   entry.automation={repeatLimit:1,abilityIncrease:false,...declaration('occult')};entry.details.requirements=[];entry.name='Unregistered extra spell gift';
   metadata.automation.sources[entry.entryId]=entry.automation;
@@ -127,8 +127,8 @@ test('all three published extra spell feats use their declarations, historical k
 });
 
 test('published extra spell grants retain saved source and spell identities after backup and source restoration',()=>{
-  const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')()),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+  const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')());
+  const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
   const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='More occult spells known');
   assert.ok(entry.automation,'the real extra spell source must be declared');
   const rules=h.context.CharacterRules.create(metadata,catalog);

@@ -1,10 +1,10 @@
 """Ratfolk source statistics and live catalog/provenance integration."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
-ROOT=Path(__file__).resolve().parents[1]
+
 # Independent visual transcription; fixed values are not recomputed from modifiers.
 EXPECTED={
  'Ratfolk Assassin':(18,110,'11',[12,24,14,13,15,11],7200,4),
@@ -20,12 +20,12 @@ EXPECTED={
  'Ratfolk Rotary Gun Crew':(14,45,'4',[11,16,12,9,11,6],1100,2),
  'Ratfolk Poison Mortar Crew':(15,65,'4',[11,15,16,11,13,8],1100,2),
 }
-class RatfolkBatchTests(unittest.TestCase):
+class RatfolkBatchTests(FixtureTestCase):
  @classmethod
  def setUpClass(cls):
-  path=ROOT/'data/monsters/ratfolk.yaml'
+  path=FIXTURE_ROOT / 'data/monsters/ratfolk.yaml'
   cls.creatures={e['name']:e for e in yaml.safe_load(path.read_text(encoding='utf-8-sig'))['entries']} if path.exists() else {}
-  cls.provenance={e['reference']:e for e in json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
+  cls.provenance={e['reference']:e for e in json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
  def profile(self,name):
   self.assertIn(name,self.creatures)
   return self.creatures[name]
@@ -45,7 +45,7 @@ class RatfolkBatchTests(unittest.TestCase):
     self.assertEqual(len(original['printed_ability_modifiers']),6)
  def test_catalog_joins_source_and_batch_without_duplicate_ids(self):
   for name in EXPECTED:self.profile(name)
-  compiled=next(s['entries'] for s in compile_data(ROOT/'data') if s['key']=='monsters')
+  compiled=next(s['entries'] for s in compile_data() if s['key']=='monsters')
   ids=[]
   for name in EXPECTED:
    matches=[e for e in compiled if e['name']==name]
@@ -58,8 +58,8 @@ class RatfolkBatchTests(unittest.TestCase):
    ids.append(e['entryId'])
   self.assertEqual(len(set(ids)),12)
  def test_inventory_and_names_join_the_added_profiles(self):
-  inv=json.loads((ROOT/'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-  names=json.loads((ROOT/'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+  inv=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+  names=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
   for name in EXPECTED:
    self.profile(name)
    r=next(e for e in inv['records'] if e['proposed_name']==name)

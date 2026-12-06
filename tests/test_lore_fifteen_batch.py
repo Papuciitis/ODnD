@@ -1,17 +1,17 @@
 """The fifteen lore candidates become sourced, honest current adaptations."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json, re, unittest
-from pathlib import Path
 import yaml
-from odnd.catalog.compiler import compile_data
-ROOT = Path(__file__).resolve().parents[1]
+
 EXPECTED = {'Purple Skullback Spider': 'spiders', 'Great Pox Rat': 'monstrosities', 'Primeval Storm Ogre': 'ogres', 'Elder Furnace Bull': 'monstrosities', 'Pale Polar Sea Wyrm': 'monstrosities', 'Black Trench Sea Wyrm': 'monstrosities', 'Foul-Gas Barking Toad': 'beasts', 'War-Bound Toad Behemoth': 'monstrosities', 'Undead-Quelling Crystal Breather': 'aberrations', 'Sentient Toll Bridge': 'constructs', 'Lure-Stump Ambusher': 'plants', 'Bedsheet Phantom': 'undead', 'Armor-Eating Tree Bear': 'monstrosities', 'Bedsheet Ghoul': 'undead', 'Famine Spirit': 'fiends'}
 BATCH = {'id': '2026-12-06-lore-fifteen', 'label': 'Creatures from legend and forgotten lore', 'order': 18}
 
-class LoreFifteenTests(unittest.TestCase):
+class LoreFifteenTests(FixtureTestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.sections = {s['key']: s['entries'] for s in compile_data(ROOT / 'data')}
+        cls.sections = {s['key']: s['entries'] for s in compile_data()}
         cls.monsters = {e['name']: e for e in cls.sections['monsters']}
 
     def test_all_fifteen_have_one_canonical_family_and_batch(self):
@@ -56,8 +56,8 @@ class LoreFifteenTests(unittest.TestCase):
         self.assertNotIn('At the start of each turn a captive', text)
 
     def test_historical_lore_status_survives_integration(self):
-        inv = json.loads((ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-        names = json.loads((ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+        inv = json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+        names = json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
         for name in EXPECTED:
             r = next((r for r in inv['records'] if r['proposed_name'] == name))
             n = next((r for r in names['entries'] if r['name'] == name))

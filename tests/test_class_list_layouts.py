@@ -1,12 +1,12 @@
 """Source-owned class menus and their ordinary selection/automation consumers."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 import yaml
-
 from odnd.character.character_rules import compile_character_rules
-from odnd.catalog.compiler import compile_data
 
 
 def section(heading, body, **settings):
@@ -31,7 +31,7 @@ def compile_sources(*entries):
         return next(s for s in catalog if s["key"] == "classes")["entries"], metadata
 
 
-class AuthoredClassListTests(unittest.TestCase):
+class AuthoredClassListTests(FixtureTestCase):
     def test_explicit_level_and_plain_lists_keep_annotations_out_of_printed_details(self):
         text = "At fourth rehearsal, pick a sound.\n* Ring.\n* Hiss."
         entries, result = compile_sources(owner("Carillon", [section("Voices", text, level=4)], [

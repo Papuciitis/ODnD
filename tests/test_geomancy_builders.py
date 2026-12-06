@@ -1,15 +1,14 @@
 """Review tools reuse canonical live profiles without granting or rewriting rules."""
 
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
+
 from copy import deepcopy
-from pathlib import Path
 import unittest
 from unittest.mock import patch
-
 from odnd.catalog import compiler
 from odnd.reviews.geomancy_review import apply_geomancy_review, resolve_review_builders, validate_review_builder
 
 
-ROOT = Path(__file__).resolve().parents[1]
 TARGET = {'source': 'monsters.yaml', 'group': 'Constructs', 'name': 'Original construct'}
 
 
@@ -32,7 +31,7 @@ def decisions(**changes):
     return {'geomancy_decisions': [record]}
 
 
-class ReviewBuilderTests(unittest.TestCase):
+class ReviewBuilderTests(FixtureTestCase):
     def test_existing_profile_is_embedded_after_updates_and_never_grants_a_spell(self):
         sections = fixture()
         normal_spells = deepcopy(sections['spells'])
@@ -121,7 +120,7 @@ class ReviewBuilderTests(unittest.TestCase):
             profile['details']['ac'] = '123'
 
         with patch.object(compiler, 'apply_monster_reference_names', finish_profile):
-            sections = {section['key']: section for section in compiler.compile_data(ROOT / 'data')}
+            sections = {section['key']: section for section in compiler.compile_data(FIXTURE_ROOT / 'data')}
         pending = next(entry for entry in sections['geomancy-review']['entries'] if entry['name'] == 'Geochemical Golem')
         profile = next(entry for entry in sections['monsters']['entries'] if entry['name'] == 'Renamed interactive construct')
         self.assertEqual(pending['details']['review_builder']['entry'], profile)

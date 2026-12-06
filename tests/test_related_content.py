@@ -1,14 +1,14 @@
 """Validate source-owned related entries at the ordinary catalog boundary."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 import yaml
 
-from odnd.catalog.compiler import compile_data
 
-
-class RelatedContentTests(unittest.TestCase):
+class RelatedContentTests(FixtureTestCase):
     def compile(self, *documents):
         with TemporaryDirectory() as directory:
             path = Path(directory)

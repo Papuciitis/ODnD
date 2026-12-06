@@ -202,15 +202,16 @@ For a new source change, create a branch from the version you want to change, ed
 ```powershell
 git switch -c codex/my-rule-change
 .\scripts\open-local.ps1 -NoBrowser
+.\.venv\Scripts\python.exe -m tests.build_browser_fixture
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 node --test tests/*.test.cjs
 git diff --check
 git diff
 ```
 
-The JavaScript checks use Node 24 and read the built catalog, so build before running them. Catalog inventory tests should derive expected membership and totals from the current YAML sources; centralize any unavoidable shared inventory values rather than repeating fixed whole-catalog spell or monster counts in individual tests. Documentation counts describe the current snapshot and are not a test contract.
+The JavaScript checks use Node 24. Build the actual site and prepare the separate engine test inputs before running them. Mechanics and named rendering examples use frozen test-owned YAML compiled by the current engine; live integration checks read the actual built catalog and independently compare it with the current YAML. See [test input policy](tests/fixtures/README.md). Valid changes to names, rules, options, bonuses and collection membership do not require editing these examples. Broken YAML, unsupported declarations and dangling references still fail.
 
-Use controlled catalogs for picker ordering, filtering and pagination tests. Live-catalog checks must allow valid additions without assuming a named entry is on the first page, limiting the number of eligible choices, or requiring optional import history and encounter themes. Exact inventories belong to fixed fixtures or archived source batches selected by their original references; keep rule values, identity uniqueness and reference validation strict.
+Use controlled catalogs for picker ordering, filtering, pagination and calculation tests. Keep fixed expected results against those fixtures; do not make a test silently skip when live content is absent. Live-catalog checks must derive membership from current source declarations and allow additions, removals and renames. Do not copy deleted abilities back into `data/` or refresh the fixed corpus merely to make author edits pass. Documentation counts describe the current snapshot and are not a test contract.
 
 Add the specific source files you changed with `git add`, commit them with `git commit -m "Describe the change"`, and publish your branch with `git push -u origin HEAD`. Open a pull request for review. Generated `site/` and character backups do not belong in commits.
 

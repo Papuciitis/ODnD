@@ -1,8 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();
-const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-const built=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const built=require('./helpers/compiled-assets.cjs').fixture().metadata;
 const plain=value=>JSON.parse(JSON.stringify(value));
 function setup(raceName='Human',className='Fighter',level=1){
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});

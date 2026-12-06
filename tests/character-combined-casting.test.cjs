@@ -124,8 +124,7 @@ test('selected manual methods retain manual cantrip costs while selected rest me
 });
 
 const catalog=require('./helpers/catalog.cjs')();
-const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
 function declared(name){
  const h=setup(),entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);
  assert.ok(entry?.automation,name+' must use a declaration');

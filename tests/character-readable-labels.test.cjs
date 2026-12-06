@@ -3,8 +3,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();
-const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-const published=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const published=require('./helpers/compiled-assets.cjs').fixture().metadata;
 const clone=value=>JSON.parse(JSON.stringify(value));
 const visible=html=>html.replace(/<[^>]*>/g,' ').replace(/&(amp|quot|#39|lt|gt);/g,(_,key)=>({amp:'&',quot:'"','#39':"'",lt:'<',gt:'>'}[key])).replace(/\s+/g,' ');
 
