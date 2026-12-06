@@ -67,6 +67,43 @@ entries:
       * (a) Ring shirt and buckler, (b) Chain coat and round shield, (c) metal breastplate, or (d) leather armor, longbow and 20 arrows.
       * two weapons of choice.
       * (a) a dungeoneer's back or (b) an explorer's pack
+
+  - name: Fighting skills redesign
+    desc: At 1st level, gain access to the fighting skill tree. Whenever you level up, learn an extra skill. Any DC is equal to 8 + your proficiency bonus + your strength or dexterity bonus, whichever is higher.
+    Skills: |-
+      * Weapon training - Choose a specialized weapon group. Your proficiency bonus is treated as 1 higher for the specialized group.
+        * 
+      
+      * Armor training - Gain a +1 bonus to AC while wearing armor.
+      
+      * Survival training - Gain a +1 bonus to stealth, survival, medicine, and nature checks.
+        * Forage 
+      
+      * Tactics training - Once per long rest, you can grant an ally within 30 feet advantage on a d20 roll as a reaction to them making the roll. They must be able to at least see or hear you, or you must be able to interact with them or the subject of the roll.
+        * Rallying call - Once per rest you can do a rallying call for you allies during combat as a free action. All allies within hearing restore 1 fatigue, and gain a +1 to their next save, attack, ability check, or death save.
+          * Grant orders - Once per turn, you may spend a bonus action to issue an order to an ally within 10ft, granting them an extra bonus or move action for their next turn. Can only target allies whose turn comes after yours. 
+            * Vigilant orders - When you use <b>Grant orders<b> you may instead grant a reaction.
+            * Defensive orders - When you use a <b>Grant orders</b> you may instead grant a +1d3 bonus to a strength, dexterity, or wisdom saves until the start of your next turn.
+          * Sentinel - When an ally within 5ft of you would be pushed, moved, or pulled, you may spend a reaction to either contest the pull entirely(may require a contested athletics or weapon attack check) or to simply reduce it by 10ft. This may also be used in reaction to an ally becoming prone, allowing them to immediately stand up, and treating the fall as 5ft of reduced push distance.
+        * Reposition - The first attack of opportunity against you each round has disadvantage.
+          * Safeshot - You may disengage up to 10ft as a bonus action. If you wield a ranged weapon, you make an attack against the target of your disengage. The attack has disadvantage.
+            * Improved safeshot - The disengage distance is increased to 15ft, and the attack no longer incurs disadvantage.
+          * Heightened awareness - You have advantage on saves vs spells and effects that would cause you to become dazed, disoriented, or confused. Gain a +1 bonus to cartography checks.
+            * When making attacks against invisible targets that are adjacent to you, incur no disadvantage. 
+        * Flank tactics - When an ally attacks an enemy within melee weapon reach of you, you may spend your reaction to assist, rolling your own weapons attack in addition to your allies. If your ally misses, your attack rolls result is used instead.
+          * Expose enemy flank - When critially striking an enemy, you may spend a bonus reaction or move action to make them <b>exposed</b>, granting the next attack against them advantage. This applies to all weapons you wield.
+          * Team takedown - When you and an ally are both adjacen to a creature which the ally wishes to use a rest dice costing and damage dealing ability on, you may spend a reaction and 1 rest dice to pay for 1 rest dice worth of the allies ability cost.          
+          * Quick swap - You may swap tiles with a willing ally as a free action when not attacked or targeted, once per round.
+          * Strike first - When an enemy enters your reach, you may spend a reaction to make a melee weapon attack against them. 
+        * Strategic reserve - Increase your rest dice maximum by 1.
+          * Attunement training - When attuning to a magical weapon, you may grant it a +1 bonus to damage. The bonus damage can be force, fire, or psychic. No more than 1 weapon may benefit from this effect.
+            * Twin attunement - Your elemental <b>attunement training</b> damage bonus may be applied to up to 2 weapons at once, and is increased by 1 size category (1 > 1d3 > 1d4 > 1d6 > 1d8)
+            * Greater attunement - You elemental <b>attunement training</b> bonus is increased by 1 dice size category (1 > 1d3 > 1d4 > 1d6 > 1d8)
+              * Weapon attunement expertise - You may spend 1 rest dice and a component(a minor soul gem, a mana potion, or silver dust worth 10 gold) during a rest to enhance an <b>attunement training</b> enhanced weapon, increasing its damage bonus by 2 size categories until rest (1 > 1d3 > 1d4 > 1d6 > 1d8)
+          * Warding sign - As a reaction, you may spend 3 rest dice, or 2 rest dice and 1 damage to fatigue, to gain a +1d4 bonus to a strength, dexterity, or wisdom save vs a spell that is targeting you.
+            * Improved warding sign - Increase the <b>warding sign</b> save bonus to 1d6.
+              * Improved warding sign II - Increase the <b>warding sign</b> save bonus to 1d8. If you succeed and roll a natural 20 on your save, restore 1 rest dice. if you roll an 8 on the bonus dice, restore 1 rest dice.
+        
   - name: Fighting skills
     view: skill-tree
     # Edit each rule and its actual bonus numbers together. Children set prerequisites.
