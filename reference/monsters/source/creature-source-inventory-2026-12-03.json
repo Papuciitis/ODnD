@@ -1,7 +1,7 @@
 {
   "title": "Creature inventory and compendium placement",
   "review_date": "2026-12-03",
-  "scope": "Reviewed source inventory with reusable names; 83 profiles are added across seven incremental batches, and 244 candidates remain queued or awaiting mechanics.",
+  "scope": "Reviewed source inventory with reusable names; 90 profiles are added across eight incremental batches, and 237 candidates remain queued or awaiting mechanics.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
     {
@@ -486,7 +486,9 @@
       "family_file": "data/monsters/constructs.yaml",
       "new_family": false,
       "naming_reason": "Descriptive name for the crystal-bodied Stone Golem variant with added force resistance.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 13 / Crystal Golem",
+      "addition_batch": "2026-12-06-construct-sentinels"
     },
     {
       "name": "Cygor",
@@ -627,7 +629,7 @@
       "family": "constructs",
       "group": "Swamp constructs",
       "themes": [
-        "Waters & shores",
+        "Swamps & marshes",
         "Magic & artifice",
         "Horror & hauntings"
       ],
@@ -643,7 +645,9 @@
       "new_family": false,
       "naming_reason": "Swamp debris and earth animated by a drowned spirit.",
       "rename_reason": "Swamp debris and earth animated by a drowned spirit.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 20 / Fenbeast",
+      "addition_batch": "2026-12-06-construct-sentinels"
     },
     {
       "name": "Fimir Warrior",
@@ -832,9 +836,9 @@
       "family": "constructs",
       "group": "Ancient tomb statues",
       "themes": [
+        "Deserts",
         "Dungeons & lairs",
-        "Magic & artifice",
-        "Horror & hauntings"
+        "Magic & artifice"
       ],
       "notes": "Animated funerary statue and spirit guide. Source explicitly construct, despite death-god/tomb lore.",
       "source_id": "ionus-2021",
@@ -848,7 +852,9 @@
       "new_family": false,
       "naming_reason": "Colossal animated tomb statue that guides the dead and wields funerary magic.",
       "rename_reason": "Colossal animated tomb statue that guides the dead and wields funerary magic.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 27 / Hierotitan",
+      "addition_batch": "2026-12-06-construct-sentinels"
     },
     {
       "name": "Jabberslythe",
@@ -1059,9 +1065,9 @@
       "family": "constructs",
       "group": "Ancient tomb statues",
       "themes": [
+        "Deserts",
         "Dungeons & lairs",
-        "Magic & artifice",
-        "Horror & hauntings"
+        "Magic & artifice"
       ],
       "notes": "Animated sculpted war-statue; source explicitly construct despite necromantic/demonic origin speculation. P37 is full-page art only.",
       "source_id": "ionus-2021",
@@ -1075,7 +1081,9 @@
       "new_family": false,
       "naming_reason": "Winged sphinx construct with scythe-like blades and a scorpion tail.",
       "rename_reason": "Winged sphinx construct with scythe-like blades and a scorpion tail.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 36 / Necrosphinx",
+      "addition_batch": "2026-12-06-construct-sentinels"
     },
     {
       "name": "Purple Skullback Spider",
@@ -1382,8 +1390,9 @@
       "family": "constructs",
       "group": "Tomb guardians",
       "themes": [
+        "Deserts",
         "Dungeons & lairs",
-        "Horror & hauntings"
+        "Magic & artifice"
       ],
       "notes": "Source type construct.",
       "source_id": "ionus-2021",
@@ -1398,7 +1407,9 @@
       "source_type": "Large construct, lawful neutral",
       "naming_reason": "Snake-bodied stone sentinel that ambushes intruders from beneath desert sand.",
       "rename_reason": "Snake-bodied stone sentinel that ambushes intruders from beneath desert sand.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 44 / Sepulchral Stalker",
+      "addition_batch": "2026-12-06-construct-sentinels"
     },
     {
       "name": "Shard Dragon",
@@ -2245,8 +2256,9 @@
       "family": "constructs",
       "group": "Tomb guardians",
       "themes": [
+        "Deserts",
         "Dungeons & lairs",
-        "Horror & hauntings"
+        "Magic & artifice"
       ],
       "notes": "Source type construct; cross-reference Scorpions without duplicating definition.",
       "source_id": "ionus-2021",
@@ -2261,7 +2273,9 @@
       "source_type": "Huge construct, lawful neutral",
       "naming_reason": "Animated scorpion guardian that burrows beneath the tombs it protects.",
       "rename_reason": "Animated scorpion guardian that burrows beneath the tombs it protects.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 70 / Tomb Scorpion",
+      "addition_batch": "2026-12-06-construct-sentinels"
     },
     {
       "name": "Troglodon",
@@ -2354,8 +2368,9 @@
       "family": "constructs",
       "group": "Tomb guardians",
       "themes": [
+        "Deserts",
         "Dungeons & lairs",
-        "Horror & hauntings"
+        "Magic & artifice"
       ],
       "notes": "",
       "source_id": "ionus-2021",
@@ -2370,7 +2385,9 @@
       "source_type": "Large construct, lawful neutral",
       "naming_reason": "Sculpted warrior construct animated by a champion's soul and armed with ritual weapons.",
       "rename_reason": "Sculpted warrior construct animated by a champion's soul and armed with ritual weapons.",
-      "import_status": "queued"
+      "import_status": "added",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 73 / Ushabti",
+      "addition_batch": "2026-12-06-construct-sentinels"
     },
     {
       "name": "Vargheist",
@@ -9593,7 +9610,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 480,
+  "current_creature_count": 487,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9638,9 +9655,15 @@
       "label": "Fungal mawbeasts and strange vermin",
       "order": 9,
       "count": 8
+    },
+    {
+      "id": "2026-12-06-construct-sentinels",
+      "label": "Tomb sentinels and living constructs",
+      "order": 10,
+      "count": 7
     }
   ],
-  "added_count": 83,
-  "queued_candidate_count": 244,
+  "added_count": 90,
+  "queued_candidate_count": 237,
   "pre_batch_creature_count": 397
 }

@@ -1,8 +1,8 @@
 # Creature source additions
 
-Seven incremental source batches add **83 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, and eight mawbeasts/vermin. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Eight incremental source batches add **90 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, and seven constructs. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **480 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 244 ideas and their readiness.
+The current manual has **487 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 237 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -36,7 +36,7 @@ Spybeetle Drone has an explicit retrieval and playback procedure for its one-hou
 
 The complete naming pass retitles **283 of the 329 source records**; ordinary generic titles stay. This includes the two noncreature cross-references. The [tracked naming map](../reference/monsters/source/creature-source-names-2026-12-03.json) preserves original identities and reasons. Names and aliases were checked against the prior creature catalog and all proposals. Ambiguous source labels such as X stay in historical evidence instead of becoming broad text-replacement aliases.
 
-The remaining 205 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
+The remaining 198 mechanically supported profiles are queued by source and family. The 24 Book of Many Eyes contents candidates still need their full creature pages, and 15 lore-only ideas need source mechanics or an authored completion. None is presented as an added playable creature yet. Future batches keep the same generic naming policy and receive their own addition heading.
 
 ## Evidence and verification
 
@@ -250,3 +250,39 @@ Mutant War Rat’s poison belongs only to Bite/Claw. Its death burst affects gro
 The queue now contains 244 ideas: 205 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas. Colossal Siege Spider remains queued until its summon dependencies receive a complete conversion.
 
 Verification for the seventh batch passed 50 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 480 creatures. Exact comparisons preserve all 472 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries. Independent review visually checked all six source pages and found no Critical, Important or Minor issues. Printed CRs remain source encounter estimates.
+
+## Tomb sentinels and living constructs
+
+The eighth source step adds seven complete profiles under batch order 10 in [Constructs](../data/monsters/constructs.yaml). The [source snapshot](../reference/monsters/source/construct-sentinel-source-2026-12-06.json) retains six full printed blocks and Crystal Golem’s inherited donor/variant facts; the [batch manifest](../reference/monsters/source/construct-sentinel-batch-2026-12-06.json) records the current conversions.
+
+| Creature | Original source identity | CR | Source page |
+| --- | --- | ---: | ---: |
+| Crystal Golem | Crystal Golem | 10 | 13 |
+| Drowned-Soul Mud Construct | Fenbeast | 8 | 20 |
+| Funerary Titan | Hierotitan | 25 | 27 |
+| Scythewing Sphinx | Necrosphinx | 26 | 36 |
+| Serpentine Tomb Sentinel | Sepulchral Stalker | 7 | 44 |
+| Burrowing Tomb Scorpion | Tomb Scorpion | 15 | 70 |
+| Soulbound War Statue | Ushabti | 8 | 73 |
+
+Source: the supplied Ionus compendium PDF, pages 13, 20, 27, 36, 44, 70 and 73, rendered and visually checked. Every printed core, six-score array, movement value, save, attack and CR remains. Crystal Golem’s complete chassis is the [official SRD 5.1 Stone Golem](https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=317), printed p.317/PDF index316, verified directly. Its source force resistance and Crystal Wave replace Slow while retaining the donor’s adamantine exception, Magic Resistance and Magic Weapons. This SRD material is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode); attribution is in [the monster guide](monsters.md#attribution) and donor metadata. No extra Stone Golem entry is added.
+
+Current Block uses Dexterity only for these natural-armored constructs; a negative check stays negative with a zero rested pool. Source Frightened becomes the current fear stages, Exhaustion becomes Fatigue/Exhausted, and petrification immunity has an explicit form/material defense. Immunities are not copied between creatures: the mud construct receives no Paralyzed immunity; the war statue receives no invented condition-immunity list; the sentinel receives its narrow Petrification Ward without unprinted Immutable Form, Magic Resistance, Magic Weapons or tremorsense.
+
+The mud construct heals 3d6 once per resolved spell casting that explicitly targets it. Force damage is independently replaced with healing before force immunity, capped at maximum HP; other effects still resolve. Targeting/area distinctions, multi-bolt limits and timing are declared completions. Its source Multiattack is two Slams plus Absorb. Absorb expends a uniformly selected individual unused slot, without casting a spell; daily uses/charges are not substituted. The printed temporary-HP amount is retained, with an explicit one-hour, higher-pool-only completion.
+
+Titan and sphinx legendary options have explicit 3-point budgets, one option at another turn’s end, start-turn recovery and completed 1-point costs. Their Pound effects retain all grounded creatures, including the owner and allies. Crystal Wave likewise retains its printed all-creature scope, including the golem; its attack-only physical immunity does not prevent this save-only damage. Wave, Absorb, Soul Drain and Sandstone Gaze are completed as magical abilities for current magical-effect defenses, without becoming cast spells. Weapon attacks gain magical status only where the source prints Magic Weapons.
+
+The titan has no invented Multiattack. Its ranged Solar Ray keeps the printed 20-foot distance and +12 attack; the next-attack rider becomes current Exposed after damage with an end-next-titan-turn cap. Its missing Stomp save ability uses Strength from the same block’s Pound. The sphinx retains Frightful Presence plus two Scytheclaws and one Stomp in Multiattack; Stinger remains separate. Only a Scytheclaw critical on 19/20 that reduces a creature to 0 HP causes its printed immediate death.
+
+Scythewing gliding retains the source’s 10:1 ratio and 30-foot standing leap. The external Feather Fall reference was verified in the official SRD, p.142, for 60-foot descent and safe feet-first landing. Explicit fall segments, legal paths, ordinary opportunity attacks and landing reset make the timing usable. Its wings grant no powered flight/hover or player spell. Stomp’s missing save ability uses Strength; no unprinted Magic Weapons is added.
+
+The sentinel’s active bonus-action gaze has mutual-sight/eye exposure and a start-turn full-Blinded aversion option. The printed Dexterity save leads to one delayed Constitution save; the temporary Snared stage ends after either outcome, while a failed save retains damage, random limb loss and death on damage reducing to 0 HP. One non-postponable pending stage, eligible limbs, Maimed/Hobbled/function loss and physical restoration are declared completions. Necrotic immunity changes damage only; petrification/form immunity prevents the transformation. Existing Bloomheal supplies regrowth under its own requirements.
+
+The scorpion has two one-target claws and an action choosing one Claw or Sting, with no added Multiattack or spell absorption. Holds, escape, carrying and loose-ground burrowing are explicit. The war statue’s Multiattack remains melee-only; its bow makes one attack per action. Unerring Aim removes ranged disadvantage and partial cover, while hard targeting limits/full cover remain. Two-handed loadouts use a declared move-action exchange.
+
+The queue now contains 237 ideas: 198 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas.
+
+Verification for the eighth batch passed 50 targeted Python tests and 81 JavaScript catalog/editor/view checks. The build contains 487 creatures. Exact comparisons preserve all 480 prior native profiles, compiled profiles/IDs/links, build source records and provenance entries. Printed CRs remain source encounter estimates.
+
+Independent review visually checked all source/donor pages, confirmed inheritance, completion consistency and prior-record preservation, and found no Critical, Important or Minor issues.

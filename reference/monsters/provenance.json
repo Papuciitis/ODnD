@@ -41449,6 +41449,1473 @@
         "Keep Razorhide’s melee-weapon-miss trigger within5ft.; blocked hits do not trigger it. It is an automatic effect, not a reaction and not limited to once per turn by the source. Printed4(1d6),32(9d6) and passive10 despite Perception+2 remain rather than being recalculated.",
         "Barb Hail targets one creature at40ft. with its source save and half success. Do not infer area damage, Bleeding, a recharge/ammunition economy or swimming from prose. Replace broad Wilderness with the stated wetland/tidal habitats."
       ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 13 / Crystal Golem",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 13 / Crystal Golem",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 13,
+          "creature": "Crystal Golem"
+        }
+      ],
+      "original_name": "Crystal Golem",
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "unaligned",
+        "ac": 17,
+        "armor": "natural armor",
+        "hp": 178,
+        "hp_dice": "17d10 + 85",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          22,
+          9,
+          20,
+          3,
+          11,
+          1
+        ],
+        "printed_ability_modifiers": [
+          6,
+          -1,
+          5,
+          -4,
+          0,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 10,
+        "xp": 5900,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 10
+        },
+        "languages": "understands the languages of its creator but can't speak",
+        "damage_resistances": [
+          "force"
+        ],
+        "damage_immunities": [
+          "poison",
+          "psychic",
+          "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Crystal Golem",
+        "ability_and_action_facts": [
+          {
+            "origin": "SRD donor p317",
+            "status": "inherited",
+            "kind": "trait",
+            "name": "Immutable Form",
+            "facts": "Immune to any spell or effect that would alter its form."
+          },
+          {
+            "origin": "SRD donor p317",
+            "status": "inherited",
+            "kind": "trait",
+            "name": "Magic Resistance",
+            "facts": "Advantage on saving throws against spells and other magical effects."
+          },
+          {
+            "origin": "SRD donor p317",
+            "status": "inherited",
+            "kind": "trait",
+            "name": "Magic Weapons",
+            "facts": "Its weapon attacks are magical."
+          },
+          {
+            "origin": "SRD donor p317",
+            "status": "inherited",
+            "kind": "action",
+            "name": "Multiattack",
+            "slam_attacks": 2
+          },
+          {
+            "origin": "SRD donor p317",
+            "status": "inherited",
+            "kind": "action",
+            "name": "Slam",
+            "attack_type": "Melee Weapon Attack",
+            "attack_bonus": 10,
+            "reach_feet": 5,
+            "targets": 1,
+            "damage_average": 19,
+            "damage_dice": "3d8 + 6",
+            "damage_type": "bludgeoning",
+            "magical": true,
+            "magical_basis": "Inherited Magic Weapons trait."
+          },
+          {
+            "origin": "SRD donor p317 and variant p13 replacement instruction",
+            "status": "removed",
+            "kind": "action",
+            "name": "Slow",
+            "recharge": [
+              5,
+              6
+            ],
+            "targeting": "one or more creatures it can see within 10 feet of it",
+            "range_feet": 10,
+            "save_dc": 17,
+            "save_ability": "wisdom",
+            "explicitly_magical": true,
+            "failed_save_effects": [
+              "cannot use reactions",
+              "speed is halved",
+              "cannot make more than one attack on its turn",
+              "can take either an action or a bonus action on its turn, not both"
+            ],
+            "duration_minutes": 1,
+            "repeat_save": "at the end of each of the target's turns; success ends the effect on that target",
+            "status_in_variant": "removed and replaced by Crystal Wave"
+          },
+          {
+            "origin": "Ionus p13",
+            "status": "variant addition",
+            "kind": "action",
+            "name": "Crystal Wave",
+            "recharge": [
+              5,
+              6
+            ],
+            "targeting_exact": "All creatures within 15 feet of the crystal golem",
+            "area": {
+              "origin": "the crystal golem",
+              "radius_feet": 15
+            },
+            "save_dc": 17,
+            "save_ability": "dexterity",
+            "damage_average": 28,
+            "damage_dice": "8d6",
+            "damage_type": "piercing",
+            "successful_save": "half damage",
+            "owner_exemption_printed": false,
+            "self_exemption_printed": false,
+            "magical_classification_printed": false,
+            "attack_roll_printed": false,
+            "additional_effect_printed": false,
+            "duration_printed": false
+          },
+          {
+            "origin": "Ionus p13",
+            "status": "variant addition",
+            "kind": "resistance",
+            "damage_type": "force"
+          },
+          {
+            "origin": "both sources",
+            "status": "explicit numeric value",
+            "kind": "challenge",
+            "cr": 10,
+            "xp": 5900
+          }
+        ]
+      },
+      "source_ability_scores": {
+        "method": "Visually verified SRD Stone Golem donor scores, inherited by the printed Ionus variant.",
+        "scores": {
+          "str": "22",
+          "dex": "9",
+          "con": "20",
+          "int": "3",
+          "wis": "11",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-construct-sentinels",
+        "status": "completed defined variant",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-construct-sentinels",
+        "label": "Tomb sentinels and living constructs",
+        "order": 10
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=317"
+      ],
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Effective core and inherited traits/actions use the official SRD5.1 Stone Golem donor, printed page317. Ionus adds force resistance, sets CR10/XP5900 and replaces Slow with Crystal Wave; no Slow action/spell remains. The inherited nonmagical-attack immunity retains its adamantine exception.",
+        "Wave says all creatures within15ft and prints no self exemption; retain owner/ally inclusion. Its magical-effect classification is an explicit completion for current Magic Resistance interactions; it is neither an attack nor a spell. The donor’s attack-only immunity does not prevent its own wave damage. Source radius/DC/dice/half-success/recharge remain."
+      ],
+      "original_variant": {
+        "heading": "Stone Golem Variant: Crystal Golem",
+        "exact_mechanics_transcription": [
+          "A crystal golem has a challenge rating of 10 (5900XP) and has the following traits:",
+          "Damage Resistances. force",
+          "A crystal golem replaces the Slow attack option with the following.",
+          "Crystal Wave (Recharge 5–6). All creatures within 15 feet of the crystal golem must make a DC 17 Dexterity saving throw, taking 28 (8d6) piercing damage on a failed save, or half as much damage on a success."
+        ],
+        "cr": 10,
+        "xp": 5900,
+        "add_damage_resistances": [
+          "force"
+        ],
+        "replace_action": {
+          "remove": "Slow",
+          "add": {
+            "name": "Crystal Wave",
+            "recharge": [
+              5,
+              6
+            ],
+            "targeting_exact": "All creatures within 15 feet of the crystal golem",
+            "area": {
+              "origin": "the crystal golem",
+              "radius_feet": 15
+            },
+            "save_dc": 17,
+            "save_ability": "dexterity",
+            "damage_average": 28,
+            "damage_dice": "8d6",
+            "damage_type": "piercing",
+            "successful_save": "half damage",
+            "owner_exemption_printed": false,
+            "self_exemption_printed": false,
+            "magical_classification_printed": false,
+            "attack_roll_printed": false,
+            "additional_effect_printed": false,
+            "duration_printed": false
+          }
+        },
+        "other_overrides_printed": false,
+        "transcription_note": "Transcribed from the rendered mechanics box; visual line wrapping omitted. No lore or artwork is included in this JSON."
+      },
+      "original_donor": {
+        "name": "Stone Golem",
+        "profile": {
+          "size": "Large",
+          "type": "construct",
+          "alignment": "unaligned",
+          "ac": 17,
+          "armor": "natural armor",
+          "hp": 178,
+          "hp_dice": "17d10 + 85",
+          "speed": {
+            "walk": 30
+          },
+          "scores": [
+            22,
+            9,
+            20,
+            3,
+            11,
+            1
+          ],
+          "printed_ability_modifiers": [
+            6,
+            -1,
+            5,
+            -4,
+            0,
+            -5
+          ],
+          "proficiency_bonus": null,
+          "cr": 10,
+          "xp": 5900,
+          "saves": {},
+          "skills": {},
+          "senses": {
+            "darkvision": 120,
+            "passive_perception": 10
+          },
+          "languages": "understands the languages of its creator but can't speak",
+          "damage_resistances": [],
+          "damage_immunities": [
+            "poison",
+            "psychic",
+            "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+          ],
+          "condition_immunities": [
+            "charmed",
+            "exhaustion",
+            "frightened",
+            "paralyzed",
+            "petrified",
+            "poisoned"
+          ]
+        },
+        "traits": [
+          {
+            "name": "Immutable Form",
+            "facts": "Immune to any spell or effect that would alter its form."
+          },
+          {
+            "name": "Magic Resistance",
+            "facts": "Advantage on saving throws against spells and other magical effects."
+          },
+          {
+            "name": "Magic Weapons",
+            "facts": "Its weapon attacks are magical."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "slam_attacks": 2
+          },
+          {
+            "name": "Slam",
+            "attack_type": "Melee Weapon Attack",
+            "attack_bonus": 10,
+            "reach_feet": 5,
+            "targets": 1,
+            "damage_average": 19,
+            "damage_dice": "3d8 + 6",
+            "damage_type": "bludgeoning",
+            "magical": true,
+            "magical_basis": "Inherited Magic Weapons trait."
+          },
+          {
+            "name": "Slow",
+            "recharge": [
+              5,
+              6
+            ],
+            "targeting": "one or more creatures it can see within 10 feet of it",
+            "range_feet": 10,
+            "save_dc": 17,
+            "save_ability": "wisdom",
+            "explicitly_magical": true,
+            "failed_save_effects": [
+              "cannot use reactions",
+              "speed is halved",
+              "cannot make more than one attack on its turn",
+              "can take either an action or a bonus action on its turn, not both"
+            ],
+            "duration_minutes": 1,
+            "repeat_save": "at the end of each of the target's turns; success ends the effect on that target",
+            "status_in_variant": "removed and replaced by Crystal Wave"
+          }
+        ],
+        "bonus_actions_printed": false,
+        "reactions_printed": false,
+        "legendary_actions_printed": false,
+        "source_page": 317
+      },
+      "source_donor": {
+        "name": "Stone Golem",
+        "document": "System Reference Document 5.1",
+        "publisher": "Wizards of the Coast LLC",
+        "url": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "printed_page": 317,
+        "pdf_index": 316,
+        "sha256": "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0",
+        "verification": "Opened the official WotC URL with the web tool, located Stone Golem on PDF index316, downloaded the same URL, extracted p317 with pypdf, rendered the complete page with pypdfium2, and visually inspected it. The entire Stone Golem block is on printed p317, beginning at the bottom of the left column and continuing at the top of the right column."
+      }
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 20 / Fenbeast",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 20 / Fenbeast",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 20,
+          "creature": "Fenbeast"
+        }
+      ],
+      "original_name": "Fenbeast",
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "unaligned",
+        "ac": 14,
+        "armor": "natural armour",
+        "hp": 137,
+        "hp_dice": "11d12 + 66",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          20,
+          5,
+          22,
+          4,
+          12,
+          1
+        ],
+        "printed_ability_modifiers": [
+          5,
+          -3,
+          6,
+          -3,
+          1,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 8,
+        "xp": 3900,
+        "saves": {
+          "con": 9
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 11
+        },
+        "languages": {
+          "understands": [
+            "languages of its creator"
+          ],
+          "can_speak": false
+        },
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "force",
+          "poison",
+          "psychic"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Fenbeast",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "source_name": "Immutable Form",
+              "effect": "Immune to spells and effects that alter its form."
+            },
+            {
+              "source_name": "Magic Absorption",
+              "spell_targeting": {
+                "trigger": "Whenever a spell targets it",
+                "healing_dice": "3d6"
+              },
+              "force_damage": {
+                "trigger": "Whenever subjected to force damage",
+                "damage_taken": 0,
+                "healing": "Equal to the force damage dealt"
+              }
+            },
+            {
+              "source_name": "Magic Resistance",
+              "effect": "Advantage on saving throws against spells and other magical effects."
+            },
+            {
+              "source_name": "Magic Weapons",
+              "effect": "Weapon attacks count as magical."
+            },
+            {
+              "source_name": "Swampstrider",
+              "effect": "Unaffected by swamp, marsh, bog, shallows and similar difficult terrain."
+            }
+          ],
+          "actions": [
+            {
+              "source_name": "Multiattack",
+              "slam_attacks": 2,
+              "absorb_uses": 1,
+              "sequence": "Two Slam attacks and the Absorb action; no explicit execution order."
+            },
+            {
+              "source_name": "Slam",
+              "attack_type": "melee weapon",
+              "attack_bonus": 8,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 16,
+                  "dice": "2d10 + 5",
+                  "type": "bludgeoning"
+                },
+                {
+                  "printed_average": 4,
+                  "dice": "1d6",
+                  "type": "necrotic"
+                }
+              ]
+            },
+            {
+              "source_name": "Absorb",
+              "target": "One creature it can see",
+              "range_ft": 60,
+              "prerequisite": "Target has at least one unused spell slot",
+              "save": {
+                "ability": "dex",
+                "dc": 15
+              },
+              "failure": {
+                "consumes": "One randomly chosen unused spell slot becomes used",
+                "temporary_hp": "Five times the level of the consumed slot"
+              },
+              "success": "No additional outcome printed."
+            }
+          ],
+          "bonus_actions": [],
+          "reactions": []
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "20",
+          "dex": "5",
+          "con": "22",
+          "int": "4",
+          "wis": "12",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-construct-sentinels",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-construct-sentinels",
+        "label": "Tomb sentinels and living constructs",
+        "order": 10
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Spell-target healing triggers once per resolved casting that designates the construct, not once per bolt and not for point-targeted area exposure. It does not cancel non-force spell effects. Force replacement occurs before force immunity and can stack with the independent3d6 spell-target heal; both cap at maximum HP and cannot resurrect the dead. These ordering/targeting limits complete source omissions.",
+        "Absorb consumes one uniformly chosen individual unused spell slot, including equal-level slots separately; it does not cast a spell or convert non-slot resources. Five-times-level temporary HP retains its printed amount; one-hour duration and choosing the higher pool are explicit completions. Multiattack includes exactly two Slams plus one Absorb.",
+        "Preserve source force/poison/psychic immunity and nonmagical-weapon physical resistance. The source does not print Paralyzed immunity, so none is added. No lifespan, creator-death collapse, regeneration or hidden spellcasting is inferred from lore."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 27 / Hierotitan",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 27 / Hierotitan",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 27,
+          "creature": "Hierotitan"
+        }
+      ],
+      "original_name": "Hierotitan",
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 23,
+        "armor": "natural armour",
+        "hp": 507,
+        "hp_dice": "26d20 + 234",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          26,
+          14,
+          28,
+          6,
+          20,
+          1
+        ],
+        "printed_ability_modifiers": [
+          8,
+          2,
+          9,
+          -2,
+          5,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 25,
+        "xp": 75000,
+        "saves": {
+          "str": 16,
+          "con": 17,
+          "int": 6,
+          "wis": 13
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 15
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_immunities": [
+          "lightning",
+          "poison"
+        ],
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Hierotitan",
+        "ability_and_action_facts": {
+          "traits": [
+            "Immutable Form",
+            "Magic Resistance"
+          ],
+          "multiattack_printed": false,
+          "actions": [
+            {
+              "name": "Grandstaff",
+              "kind": "melee weapon attack",
+              "attack_bonus": 16,
+              "reach_ft": 15,
+              "damage": [
+                {
+                  "average": 34,
+                  "dice": "4d12 + 8",
+                  "type": "thunder"
+                }
+              ]
+            },
+            {
+              "name": "Shem's Burning Gaze",
+              "kind": "ranged spell attack",
+              "attack_bonus": 12,
+              "printed_range_word": "reach",
+              "reach_ft": 20,
+              "damage": [
+                {
+                  "average": 27,
+                  "dice": "4d8 + 9",
+                  "type": "radiant"
+                }
+              ],
+              "rider": "next attack roll against a hit target has advantage",
+              "rider_expiry_printed": false
+            },
+            {
+              "name": "Stomp",
+              "kind": "melee weapon attack",
+              "attack_bonus": 16,
+              "reach_ft": 5,
+              "damage": [
+                {
+                  "average": 21,
+                  "dice": "2d12 + 8",
+                  "type": "bludgeoning"
+                }
+              ],
+              "save_dc": 24,
+              "save_ability_printed": null,
+              "failure": "prone"
+            },
+            {
+              "name": "Frightful Presence",
+              "range_ft": 120,
+              "targets": "chosen creatures aware of titan",
+              "save_ability": "wis",
+              "save_dc": 21,
+              "failure_duration": "frightened for1 minute",
+              "retry": "end of each target turn",
+              "immunity": "24hours on save success or effect ending"
+            }
+          ],
+          "legendary": {
+            "budget": 3,
+            "one_at_end_of_another_turn": true,
+            "recovery": "start of its turn",
+            "costs_printed": false,
+            "options": [
+              {
+                "name": "Icon of Ptra",
+                "effect": "makes Shem's Burning Gaze attack"
+              },
+              {
+                "name": "Pound",
+                "targets": "all creatures on ground within15ft",
+                "save_ability": "str",
+                "save_dc": 21,
+                "failure": "prone"
+              },
+              {
+                "name": "Scales of Usirian",
+                "range_ft": 120,
+                "target": "one creature it can see",
+                "save_ability": "con",
+                "save_dc": 21,
+                "damage": {
+                  "average": 14,
+                  "dice": "4d6",
+                  "type": "necrotic"
+                },
+                "success": "half damage",
+                "healing": "regainHP equal to damage dealt"
+              }
+            ]
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "26",
+          "dex": "14",
+          "con": "28",
+          "int": "6",
+          "wis": "20",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-construct-sentinels",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-construct-sentinels",
+        "label": "Tomb sentinels and living constructs",
+        "order": 10
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "No Multiattack or Magic Weapons trait is printed for the titan; none is added. Solar Ray retains printed +12, 4d8+9 and the source’s20-ft. ranged reach as a range, without an invented long range or spellcasting ability. Its next-attack rider becomes current Exposed after damage, with an explicit end-next-titan-turn cap.",
+        "Missing Stomp save ability uses Strength from the same block’s Pound effect. Frightful Presence remains its own action; current Afraid/escalation and all source retry/immunity endpoints apply.",
+        "Unannotated legendary costs are completed as1 each. Pound explicitly retains all grounded creatures, including the owner, rather than inventing self immunity. Soul Drain is completed as a magical ability, not a spell; it heals resolved damage with maximum-HP/no-resurrection limits. Source permits any visible creature, including allies/self; no new target exclusions or extra repeat cap is added."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 36 / Necrosphinx",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 36 / Necrosphinx",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 36,
+          "creature": "Necrosphinx"
+        }
+      ],
+      "original_name": "Necrosphinx",
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 23,
+        "armor": "natural armour",
+        "hp": 425,
+        "hp_dice": "23d20 + 184",
+        "speed": {
+          "walk": 60
+        },
+        "scores": [
+          28,
+          14,
+          26,
+          6,
+          14,
+          1
+        ],
+        "printed_ability_modifiers": [
+          9,
+          2,
+          8,
+          -2,
+          2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 26,
+        "xp": 90000,
+        "saves": {
+          "str": 17,
+          "con": 16,
+          "int": 6,
+          "wis": 10
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 12
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_immunities": [
+          "lightning",
+          "poison"
+        ],
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Necrosphinx",
+        "ability_and_action_facts": {
+          "traits": [
+            "Immutable Form",
+            "Magic Resistance"
+          ],
+          "magic_weapons_printed": false,
+          "gliding_wings": {
+            "reference": "feather fall",
+            "horizontal_ft_per_vertical_ft": 10,
+            "cannot_gain_height_with_wings_alone": true
+          },
+          "actions": [
+            {
+              "name": "Multiattack",
+              "routine": "Frightful Presence, then two Decapitating Scytheclaw and one Stomp"
+            },
+            {
+              "name": "Decapitating Scytheclaw",
+              "attack_bonus": 17,
+              "reach_ft": 10,
+              "damage": {
+                "average": 48,
+                "dice": "6d12 + 9",
+                "type": "slashing"
+              },
+              "critical_rolls": [
+                19,
+                20
+              ],
+              "death": "creature reduced to0HP by a critical hit of this attack dies"
+            },
+            {
+              "name": "Stinger",
+              "attack_bonus": 17,
+              "reach_ft": 20,
+              "damage": {
+                "average": 20,
+                "dice": "2d10 + 9",
+                "type": "piercing"
+              },
+              "save_ability": "con",
+              "save_dc": 24,
+              "poison": {
+                "average": 22,
+                "dice": "4d10"
+              },
+              "success": "half poison damage"
+            },
+            {
+              "name": "Stomp",
+              "attack_bonus": 17,
+              "reach_ft": 5,
+              "damage": {
+                "average": 22,
+                "dice": "2d12 + 9",
+                "type": "bludgeoning"
+              },
+              "save_dc": 24,
+              "save_ability_printed": null,
+              "failure": "prone"
+            },
+            {
+              "name": "Frightful Presence",
+              "range_ft": 120,
+              "targets": "chosen creatures aware of sphinx",
+              "save_ability": "wis",
+              "save_dc": 24,
+              "failure_duration": "frightened for1 minute",
+              "retry": "end of each target turn",
+              "immunity": "24hours on save success or effect ending"
+            }
+          ],
+          "legendary": {
+            "budget": 3,
+            "one_at_end_of_another_turn": true,
+            "recovery": "start of its turn",
+            "costs_printed": false,
+            "options": [
+              {
+                "name": "Leap",
+                "standing_high_jump_ft": 30,
+                "then": "glide while falling"
+              },
+              {
+                "name": "Pound",
+                "targets": "all creatures on ground within15ft",
+                "save_ability": "str",
+                "save_dc": 24,
+                "failure": "prone"
+              },
+              {
+                "name": "Stinger",
+                "effect": "one Stinger attack"
+              }
+            ]
+          }
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "28",
+          "dex": "14",
+          "con": "26",
+          "int": "6",
+          "wis": "14",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-construct-sentinels",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-construct-sentinels",
+        "label": "Tomb sentinels and living constructs",
+        "order": 10
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=142"
+      ],
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Multiattack retains Frightful Presence plus two Scytheclaws and one Stomp; Stinger remains a separate action/legendary option. Stomp’s missing save ability uses Strength from the same block’s Pound. No Magic Weapons trait is printed, so its physical weapon attacks gain no invented magical status.",
+        "The source explicitly permits a30-ft. standing leap and10:1 gliding. The external Feather Fall reference is verified in official SRD5.1 p142:60-ft./round slow descent and safe feet-first landing. A segmented falling/landing procedure, free physical wings, no powered flight/hover, legal paths and ordinary opportunity attacks complete the missing timing. A landing ends that fall; separate leaps are separately bounded by legendary points. No actual player spell is granted.",
+        "All legendary options cost1 by explicit completion. Pound retains owner/allies if grounded. Scytheclaw alone retains natural19/20 criticals and death when its critical damage reduces a creature to0; no head-count exception or extra automatic death on other attacks is invented."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 44 / Sepulchral Stalker",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 44 / Sepulchral Stalker",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 44,
+          "creature": "Sepulchral Stalker"
+        }
+      ],
+      "original_name": "Sepulchral Stalker",
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 17,
+        "armor": "natural armour",
+        "hp": 157,
+        "hp_dice": "15d10 + 75",
+        "speed": {
+          "walk": 45,
+          "burrow": 45
+        },
+        "scores": [
+          21,
+          19,
+          21,
+          14,
+          16,
+          9
+        ],
+        "printed_ability_modifiers": [
+          5,
+          4,
+          5,
+          2,
+          3,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": 7,
+        "xp": 2900,
+        "saves": {
+          "dex": 7
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 13
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_resistances": [
+          "lightning",
+          "psychic"
+        ],
+        "damage_immunities": [
+          "poison"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Sepulchral Stalker",
+        "ability_and_action_facts": {
+          "traits": [],
+          "actions": [
+            {
+              "source_name": "Multiattack",
+              "melee_weapon_attacks": 2
+            },
+            {
+              "source_name": "Glaive",
+              "attack_type": "melee weapon",
+              "attack_bonus": 7,
+              "reach_ft": 10,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 16,
+                  "dice": "2d10 + 5",
+                  "type": "slashing"
+                }
+              ]
+            }
+          ],
+          "bonus_actions": [
+            {
+              "source_name": "Transmorifying Gaze",
+              "printed_section": "Actions",
+              "action_cost": "bonus action",
+              "target": "One creature within range",
+              "range_ft": 30,
+              "initial_save": {
+                "ability": "dex",
+                "dc": 15
+              },
+              "initial_failure": "Target begins turning to sandstone and is restrained.",
+              "follow_up_save": {
+                "ability": "con",
+                "dc": 15,
+                "timing": "End of the affected target's next turn"
+              },
+              "follow_up_success": "Effect ends on the target.",
+              "follow_up_failure": {
+                "damage": {
+                  "printed_average": 36,
+                  "dice": "8d8",
+                  "type": "necrotic"
+                },
+                "additional_effect": "Loses one randomly determined limb as it crumbles into sand."
+              },
+              "zero_hp_effect": "If this gaze reduces a creature to 0 hit points, the creature dies."
+            }
+          ],
+          "reactions": []
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "21",
+          "dex": "19",
+          "con": "21",
+          "int": "14",
+          "wis": "16",
+          "cha": "9"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-construct-sentinels",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-construct-sentinels",
+        "label": "Tomb sentinels and living constructs",
+        "order": 10
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml",
+        "data/spells/geomancy-approved.yaml / Bloomheal"
+      ],
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Source Glaive+7 remains despite STR+5 and standard CR7 PB+3. Sentinel has no printed Immutable Form, Magic Resistance, Magic Weapons or tremorsense; none is inferred from other tomb constructs or lore. Its source Petrified immunity becomes the narrower explicit Petrification Ward.",
+        "The source gaze lacks exposure/aversion and repeated-application rules. Complete it as an active magical bonus-action gaze requiring mutual sight/uncovered eyes, with a start-turn full-Blinded aversion choice and one pending non-postponable stage per victim. Once begun, sight/range/owner status do not cancel the next-turn resolution.",
+        "Preserve DEX15 then end-next-turn CON15,36(8d8) necrotic, random limb loss and death on damage reducing to0. Both CON outcomes end the temporary Snared stage; failure is not permanent Snared. An impossible delayed save fails. Eligible limbs, Maimed/Hobbled/function loss and physical restoration endpoints complete omitted injury mechanics without inventing head/torso loss or a new spell. Current Bloomheal explicitly supplies regrowth where legal."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 70 / Tomb Scorpion",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 70 / Tomb Scorpion",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 70,
+          "creature": "Tomb Scorpion"
+        }
+      ],
+      "original_name": "Tomb Scorpion",
+      "original_5e": {
+        "size": "Huge",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 20,
+        "armor": "natural armour",
+        "hp": 212,
+        "hp_dice": "17d12 + 102",
+        "speed": {
+          "walk": 50,
+          "burrow": 50
+        },
+        "scores": [
+          25,
+          19,
+          22,
+          6,
+          14,
+          1
+        ],
+        "printed_ability_modifiers": [
+          7,
+          4,
+          6,
+          -2,
+          2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 15,
+        "xp": 13000,
+        "saves": {
+          "str": 12,
+          "con": 11,
+          "int": 3,
+          "wis": 7
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "tremorsense": 120,
+          "passive_perception": 12
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "lightning",
+          "poison",
+          "psychic"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ],
+        "name": "Tomb Scorpion",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "source_name": "Immutable Form",
+              "effect": "Immune to spells and effects that alter its form."
+            },
+            {
+              "source_name": "Magic Resistance",
+              "effect": "Advantage on saving throws against spells and other magical effects."
+            }
+          ],
+          "actions": [
+            {
+              "source_name": "Claw",
+              "attack_type": "melee weapon",
+              "attack_bonus": 12,
+              "reach_ft": 5,
+              "targets": 1,
+              "damage": [
+                {
+                  "printed_average": 23,
+                  "dice": "3d10 + 7",
+                  "type": "bludgeoning"
+                }
+              ],
+              "on_hit": {
+                "condition": "grappled",
+                "escape_dc": 20
+              },
+              "grapple_capacity": {
+                "claws": 2,
+                "targets_per_claw": 1
+              }
+            },
+            {
+              "source_name": "Sting",
+              "attack_type": "melee weapon",
+              "attack_bonus": 12,
+              "reach_ft": 5,
+              "target": "One creature",
+              "damage": [
+                {
+                  "printed_average": 20,
+                  "dice": "3d8 + 7",
+                  "type": "piercing"
+                }
+              ],
+              "on_hit_save": {
+                "ability": "con",
+                "dc": 18,
+                "failure_damage": {
+                  "printed_average": 22,
+                  "dice": "4d10",
+                  "type": "poison"
+                },
+                "success_damage": "Half of poison damage"
+              }
+            }
+          ],
+          "bonus_actions": [],
+          "reactions": [],
+          "multiattack_printed": false
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "25",
+          "dex": "19",
+          "con": "22",
+          "int": "6",
+          "wis": "14",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-construct-sentinels",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-construct-sentinels",
+        "label": "Tomb sentinels and living constructs",
+        "order": 10
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "There is no printed Multiattack: its action chooses one Claw or one Sting, despite having two claws. Preserve two one-target holds and escapeDC20. STR/DEX escape action, release/transport/separation procedures complete the source hold without adding legacy Restrained or current Snared.",
+        "Burrow and printed120-ft. tremorsense do not grant solid-rock travel, sight through cover, automatic surprise or a permanent tunnel. The source’s magical-defense lore is represented only by its actual Magic Resistance; no spell-absorption healing or unprinted Magic Weapons is imported."
+      ]
+    },
+    {
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 73 / Ushabti",
+      "source_system": "Six-score creature reference",
+      "source_original_system": "5e-compatible homebrew",
+      "source_ref": "Ionus' Compendium of Strange Creatures 2021.pdf / page 73 / Ushabti",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+      "source_references": [
+        {
+          "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+          "page": 73,
+          "creature": "Ushabti"
+        }
+      ],
+      "original_name": "Ushabti",
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 17,
+        "armor": "natural armour",
+        "hp": 147,
+        "hp_dice": "14d10 + 70",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          23,
+          15,
+          21,
+          6,
+          14,
+          1
+        ],
+        "printed_ability_modifiers": [
+          6,
+          2,
+          5,
+          -2,
+          2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 8,
+        "xp": 3900,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 12
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_immunities": [
+          "lightning",
+          "poison",
+          "psychic"
+        ],
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "condition_immunities": [],
+        "name": "Ushabti",
+        "ability_and_action_facts": {
+          "traits": [
+            {
+              "name": "Arrows of the Asaph",
+              "effect": "ranged attacks never suffer disadvantage and ignore half/three-quarters cover"
+            },
+            "Immutable Form",
+            "Magic Resistance",
+            "Magic Weapons"
+          ],
+          "condition_immunities_line_printed": false,
+          "actions": [
+            {
+              "name": "Multiattack",
+              "restriction": "two melee weapon attacks"
+            },
+            {
+              "name": "Greatbow",
+              "kind": "ranged weapon attack",
+              "attack_bonus": 8,
+              "range_ft": [
+                250,
+                500
+              ],
+              "damage": {
+                "average": 17,
+                "dice": "2d10 + 6",
+                "type": "piercing"
+              }
+            },
+            {
+              "name": "Greatsword",
+              "kind": "melee weapon attack",
+              "attack_bonus": 8,
+              "reach_ft": 5,
+              "damage": {
+                "average": 19,
+                "dice": "2d12 + 6",
+                "type": "slashing"
+              }
+            }
+          ]
+        }
+      },
+      "source_ability_scores": {
+        "method": "Visually verified printed six-score array; no reconstruction.",
+        "scores": {
+          "str": "23",
+          "dex": "15",
+          "con": "21",
+          "int": "6",
+          "wis": "14",
+          "cha": "1"
+        }
+      },
+      "source_completion": {
+        "batch": "2026-12-06-construct-sentinels",
+        "status": "converted full statblock",
+        "authored_challenge": false
+      },
+      "source_addition_batch": {
+        "id": "2026-12-06-construct-sentinels",
+        "label": "Tomb sentinels and living constructs",
+        "order": 10
+      },
+      "replacement_sources": [
+        "data/conditions.yaml",
+        "data/draft-reference/combat.yaml"
+      ],
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Preserve printed+8 attacks and STR-based+6 damage, without recalculating from CR8 PB+3. Source Multiattack is melee-only; there is no two-shot bow routine. Declared two-handed loadouts and move-action exchange complete equipment handling.",
+        "Source Unerring Aim removes ranged attack disadvantage and half/three-quarters cover, but not hard targeting restrictions or full cover. Its source Magic Weapons applies to both weapons. No condition immunity line is printed; no generic construct Poisoned/Fatigue/fear/Paralyzed immunity is added. Immutable Form remains its actual transformation defense."
+      ]
     }
   ]
 }

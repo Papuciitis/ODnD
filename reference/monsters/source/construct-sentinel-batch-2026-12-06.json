@@ -1,0 +1,140 @@
+{
+  "batch": {
+    "id": "2026-12-06-construct-sentinels",
+    "label": "Tomb sentinels and living constructs",
+    "order": 10
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Crystal Golem",
+      "source_name": "Crystal Golem",
+      "source_kind": "completed defined variant",
+      "source_pages": [
+        13
+      ],
+      "family": "constructs",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 13 / Crystal Golem",
+      "cr": "10",
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Effective core and inherited traits/actions use the official SRD5.1 Stone Golem donor, printed page317. Ionus adds force resistance, sets CR10/XP5900 and replaces Slow with Crystal Wave; no Slow action/spell remains. The inherited nonmagical-attack immunity retains its adamantine exception.",
+        "Wave says all creatures within15ft and prints no self exemption; retain owner/ally inclusion. Its magical-effect classification is an explicit completion for current Magic Resistance interactions; it is neither an attack nor a spell. The donor’s attack-only immunity does not prevent its own wave damage. Source radius/DC/dice/half-success/recharge remain."
+      ]
+    },
+    {
+      "name": "Drowned-Soul Mud Construct",
+      "source_name": "Fenbeast",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        20
+      ],
+      "family": "constructs",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 20 / Fenbeast",
+      "cr": "8",
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Spell-target healing triggers once per resolved casting that designates the construct, not once per bolt and not for point-targeted area exposure. It does not cancel non-force spell effects. Force replacement occurs before force immunity and can stack with the independent3d6 spell-target heal; both cap at maximum HP and cannot resurrect the dead. These ordering/targeting limits complete source omissions.",
+        "Absorb consumes one uniformly chosen individual unused spell slot, including equal-level slots separately; it does not cast a spell or convert non-slot resources. Five-times-level temporary HP retains its printed amount; one-hour duration and choosing the higher pool are explicit completions. Multiattack includes exactly two Slams plus one Absorb.",
+        "Preserve source force/poison/psychic immunity and nonmagical-weapon physical resistance. The source does not print Paralyzed immunity, so none is added. No lifespan, creator-death collapse, regeneration or hidden spellcasting is inferred from lore."
+      ]
+    },
+    {
+      "name": "Funerary Titan",
+      "source_name": "Hierotitan",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        27
+      ],
+      "family": "constructs",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 27 / Hierotitan",
+      "cr": "25",
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "No Multiattack or Magic Weapons trait is printed for the titan; none is added. Solar Ray retains printed +12, 4d8+9 and the source’s20-ft. ranged reach as a range, without an invented long range or spellcasting ability. Its next-attack rider becomes current Exposed after damage, with an explicit end-next-titan-turn cap.",
+        "Missing Stomp save ability uses Strength from the same block’s Pound effect. Frightful Presence remains its own action; current Afraid/escalation and all source retry/immunity endpoints apply.",
+        "Unannotated legendary costs are completed as1 each. Pound explicitly retains all grounded creatures, including the owner, rather than inventing self immunity. Soul Drain is completed as a magical ability, not a spell; it heals resolved damage with maximum-HP/no-resurrection limits. Source permits any visible creature, including allies/self; no new target exclusions or extra repeat cap is added."
+      ]
+    },
+    {
+      "name": "Scythewing Sphinx",
+      "source_name": "Necrosphinx",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        36
+      ],
+      "family": "constructs",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 36 / Necrosphinx",
+      "cr": "26",
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Multiattack retains Frightful Presence plus two Scytheclaws and one Stomp; Stinger remains a separate action/legendary option. Stomp’s missing save ability uses Strength from the same block’s Pound. No Magic Weapons trait is printed, so its physical weapon attacks gain no invented magical status.",
+        "The source explicitly permits a30-ft. standing leap and10:1 gliding. The external Feather Fall reference is verified in official SRD5.1 p142:60-ft./round slow descent and safe feet-first landing. A segmented falling/landing procedure, free physical wings, no powered flight/hover, legal paths and ordinary opportunity attacks complete the missing timing. A landing ends that fall; separate leaps are separately bounded by legendary points. No actual player spell is granted.",
+        "All legendary options cost1 by explicit completion. Pound retains owner/allies if grounded. Scytheclaw alone retains natural19/20 criticals and death when its critical damage reduces a creature to0; no head-count exception or extra automatic death on other attacks is invented."
+      ]
+    },
+    {
+      "name": "Serpentine Tomb Sentinel",
+      "source_name": "Sepulchral Stalker",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        44
+      ],
+      "family": "constructs",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 44 / Sepulchral Stalker",
+      "cr": "7",
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Source Glaive+7 remains despite STR+5 and standard CR7 PB+3. Sentinel has no printed Immutable Form, Magic Resistance, Magic Weapons or tremorsense; none is inferred from other tomb constructs or lore. Its source Petrified immunity becomes the narrower explicit Petrification Ward.",
+        "The source gaze lacks exposure/aversion and repeated-application rules. Complete it as an active magical bonus-action gaze requiring mutual sight/uncovered eyes, with a start-turn full-Blinded aversion choice and one pending non-postponable stage per victim. Once begun, sight/range/owner status do not cancel the next-turn resolution.",
+        "Preserve DEX15 then end-next-turn CON15,36(8d8) necrotic, random limb loss and death on damage reducing to0. Both CON outcomes end the temporary Snared stage; failure is not permanent Snared. An impossible delayed save fails. Eligible limbs, Maimed/Hobbled/function loss and physical restoration endpoints complete omitted injury mechanics without inventing head/torso loss or a new spell. Current Bloomheal explicitly supplies regrowth where legal."
+      ]
+    },
+    {
+      "name": "Burrowing Tomb Scorpion",
+      "source_name": "Tomb Scorpion",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        70
+      ],
+      "family": "constructs",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 70 / Tomb Scorpion",
+      "cr": "15",
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "There is no printed Multiattack: its action chooses one Claw or one Sting, despite having two claws. Preserve two one-target holds and escapeDC20. STR/DEX escape action, release/transport/separation procedures complete the source hold without adding legacy Restrained or current Snared.",
+        "Burrow and printed120-ft. tremorsense do not grant solid-rock travel, sight through cover, automatic surprise or a permanent tunnel. The source’s magical-defense lore is represented only by its actual Magic Resistance; no spell-absorption healing or unprinted Magic Weapons is imported."
+      ]
+    },
+    {
+      "name": "Soulbound War Statue",
+      "source_name": "Ushabti",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        73
+      ],
+      "family": "constructs",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 73 / Ushabti",
+      "cr": "8",
+      "conversion_notes": [
+        "Printed fixed AC, HP/dice, six scores, movement, attacks, saves and source challenge remain. No PB line is printed; current PB is derived from CR without recalculating source attack/save totals. Natural armor does not grant equipment Block or training.",
+        "Source Frightened maps to all three current fear stages, Exhaustion to Fatigue/Exhausted, and petrification immunity to explicit material/form immunity rather than a new undefined condition. Preserve each source’s actual immunity list; no generic construct immunities or Multiattack are added.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and attached strike riders need an unblocked strike; automatic or save-only effects have no Block. Only printed Magic Weapons traits make weapon attacks magical. Completed supernatural abilities may be magical effects without being cast spells.",
+        "Preserve printed+8 attacks and STR-based+6 damage, without recalculating from CR8 PB+3. Source Multiattack is melee-only; there is no two-shot bow routine. Declared two-handed loadouts and move-action exchange complete equipment handling.",
+        "Source Unerring Aim removes ranged attack disadvantage and half/three-quarters cover, but not hard targeting restrictions or full cover. Its source Magic Weapons applies to both weapons. No condition immunity line is printed; no generic construct Poisoned/Fatigue/fear/Paralyzed immunity is added. Immutable Form remains its actual transformation defense."
+      ]
+    }
+  ]
+}

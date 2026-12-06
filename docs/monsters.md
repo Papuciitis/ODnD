@@ -97,3 +97,7 @@ The sixth reviewed source step activates the Ratfolk family with twelve complete
 ## Fungal mawbeasts and strange vermin
 
 The seventh reviewed source step adds eight creatures, including three profiles in the new Fungal Mawbeasts family. The [addition guide](creature-source-additions.md#fungal-mawbeasts-and-strange-vermin) records verified source cores, exact random movement, bounded jaw/stomach procedures, permanent equipment corrosion, cloud timing and current Block/condition conversions.
+
+## Tomb sentinels and living constructs
+
+The eighth reviewed source step adds seven construct profiles. The [addition guide](creature-source-additions.md#tomb-sentinels-and-living-constructs) records the verified Stone Golem donor, retained source cores and creature-specific immunities, healing/slot drain, gaze injury, gliding, legendary budgets and current Block/condition conversions.

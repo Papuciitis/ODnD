@@ -1,6 +1,6 @@
 # Creature inventory and compendium placement
 
-Updated 6 December 2026 after the mawbeast/vermin additions. **83 profiles are added** across seven incremental batches, most recently **Fungal mawbeasts and strange vermin**. The other **244 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
+Updated 6 December 2026 after the construct additions. **90 profiles are added** across eight incremental batches, most recently **Tomb sentinels and living constructs**. The other **237 creature and variant ideas** remain queued or need further source mechanics. See the [addition and conversion notes](creature-source-additions.md).
 
 The source inventory still accounts for **327 creature and variant ideas**: **276 full statblocks**, **12 defined variants or companion profiles**, **24 contents-only candidates**, and **15 lore-only ideas**. Two further records are cross-references. These source counts do not claim that every candidate is ready to play.
 
@@ -12,13 +12,13 @@ Examples include Jack → **Woodbound Axe Revenant**, Abyssa → **Tidal Merfolk
 
 A family is the proposed compendium section; subgroup identifies the kind or role within it. Historical inventory themes retain the original broad labels; new profiles use the current encounter/habitat guidance in [source organization](monster-organization.md) and can overlap. Proposals are independent of formal source type. Mistfolk replaces the Fimir family proposal, Fungal Mawbeasts replaces Squigs, Bogfolk replaces Bogglyns, and Grovefolk replaces Inuti. Fungal Mawbeasts is now active; Mistfolk, Bogfolk and Grovefolk remain proposed families.
 
-**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 83 currently integrated profiles.
+**Full statblock** means the source supplies a self-contained encounter block. **Defined variant** supplies modifications or a companion profile. **Contents only** and **Lore only** still need full mechanics review or an authored completion. **Added** marks the 90 currently integrated profiles.
 
 ## Source coverage
 
 | Source | Full statblocks | Defined variants | Contents only | Lore only | Added now |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 31 |
+| [S1](#s1-ionus-compendium) Ionus compendium | 71 | 9 | 0 | 8 | 38 |
 | [S2](#s2-five-weird-monsters-article) Five weird monsters article | 0 | 0 | 0 | 6 | 0 |
 | [S3](#s3-forgotten-bestiary) Forgotten Bestiary | 51 | 0 | 0 | 0 | 20 |
 | [S4](#s4-forgotten-bestiary-volume-v) Forgotten Bestiary Volume V | 39 | 0 | 0 | 0 | 14 |
@@ -40,7 +40,7 @@ All nine supplied links and the local PDF were reviewed. The Book of Many Eyes r
 | [Beasts](#beasts) | 17 | 13 | [data/monsters/beasts.yaml](../data/monsters/beasts.yaml) |
 | [Bogfolk](#bogfolk) (proposed) | 1 | 0 | `data/monsters/bogfolk.yaml` |
 | [Celestials](#celestials) (proposed) | 1 | 0 | `data/monsters/celestials.yaml` |
-| [Constructs](#constructs) | 14 | 2 | [data/monsters/constructs.yaml](../data/monsters/constructs.yaml) |
+| [Constructs](#constructs) | 14 | 9 | [data/monsters/constructs.yaml](../data/monsters/constructs.yaml) |
 | [Crocodilefolk](#crocodilefolk) (proposed) | 1 | 0 | `data/monsters/crocodilefolk.yaml` |
 | [Dragons](#dragons) | 6 | 0 | [data/monsters/dragons.yaml](../data/monsters/dragons.yaml) |
 | [Earth Elementals](#earth-elementals) | 2 | 0 | [data/monsters/earth-elementals.yaml](../data/monsters/earth-elementals.yaml) |
@@ -176,20 +176,20 @@ The existing River Troll remains in Giants. Bilefen Troll is now a distinct addi
 
 | Proposed creature | Original source identity | Subgroup | Encounter themes | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| Funerary Titan | Hierotitan | Ancient tomb statues | Dungeons & lairs; Magic & artifice; Horror & hauntings | [S1](#s1-ionus-compendium) p. 27 | Full statblock |
-| Scythewing Sphinx | Necrosphinx | Ancient tomb statues | Dungeons & lairs; Magic & artifice; Horror & hauntings | [S1](#s1-ionus-compendium) p. 36 | Full statblock |
+| Funerary Titan | Hierotitan | Ancient tomb statues | Deserts; Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 27 | **Added** — Full statblock |
+| Scythewing Sphinx | Necrosphinx | Ancient tomb statues | Deserts; Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 36 | **Added** — Full statblock |
 | Bone Sentry | Bone Sentry | Bone constructs | Magic & artifice; Dungeons & lairs; Horror & hauntings | [S4](#s4-forgotten-bestiary-volume-v) p. 7 | Full statblock |
-| Crystal Golem | Crystal Golem | Crystal golems | Magic & artifice; Settlements & roads | [S1](#s1-ionus-compendium) p. 13 | Defined variant |
+| Crystal Golem | Crystal Golem | Crystal golems | Magic & artifice; Settlements & roads | [S1](#s1-ionus-compendium) p. 13 | **Added** — Defined variant |
 | Mosaic Guardian | Mosaic Guardian | Glass guardians | Magic & artifice; Settlements & roads | [S4](#s4-forgotten-bestiary-volume-v) p. 30 | Full statblock |
 | Arcane Golem | Golem, Arcane | Golems | Magic & artifice; Dungeons & lairs | [S5](#s5-forgotten-bestiary-volume-iv) p. 31 | Full statblock |
 | Salt Golem | Golem, Salt | Golems | Magic & artifice; Elemental forces; Waters & shores | [S4](#s4-forgotten-bestiary-volume-v) p. 22 | Full statblock |
 | Sentient Toll Bridge | Spanner | Living bridges | Settlements & roads; Magic & artifice | [S2](#s2-five-weird-monsters-article) article heading: Spanner | Lore only |
 | Civic Patrol Drone | Azorius Patrol Drone | Observation drones | Magic & artifice; Settlements & roads | [S7](#s7-more-monsters-of-ravnica) PDF 5 | **Added** — Full statblock |
 | Spybeetle Drone | Dimir Spybug | Observation drones | Magic & artifice; Settlements & roads | [S7](#s7-more-monsters-of-ravnica) PDF 5 | **Added** — Full statblock |
-| Drowned-Soul Mud Construct | Fenbeast | Swamp constructs | Waters & shores; Magic & artifice; Horror & hauntings | [S1](#s1-ionus-compendium) p. 20 | Full statblock |
-| Burrowing Tomb Scorpion | Tomb Scorpion | Tomb guardians | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 70 | Full statblock |
-| Serpentine Tomb Sentinel | Sepulchral Stalker | Tomb guardians | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 44 | Full statblock |
-| Soulbound War Statue | Ushabti | Tomb guardians | Dungeons & lairs; Horror & hauntings | [S1](#s1-ionus-compendium) p. 73 | Full statblock |
+| Drowned-Soul Mud Construct | Fenbeast | Swamp constructs | Swamps & marshes; Magic & artifice; Horror & hauntings | [S1](#s1-ionus-compendium) p. 20 | **Added** — Full statblock |
+| Burrowing Tomb Scorpion | Tomb Scorpion | Tomb guardians | Deserts; Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 70 | **Added** — Full statblock |
+| Serpentine Tomb Sentinel | Sepulchral Stalker | Tomb guardians | Deserts; Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 44 | **Added** — Full statblock |
+| Soulbound War Statue | Ushabti | Tomb guardians | Deserts; Dungeons & lairs; Magic & artifice | [S1](#s1-ionus-compendium) p. 73 | **Added** — Full statblock |
 
 ### Crocodilefolk
 

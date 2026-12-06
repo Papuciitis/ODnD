@@ -622,3 +622,7 @@ Added twelve visually checked Ionus full statblocks in the ordinary ratfolk.yaml
 ## 2026-12-06 Fungal mawbeasts and strange vermin
 
 Added eight visually checked Ionus full profiles: Mutant War Rat, Acid Spore Beetle, Poison Spore Beetle and Barb-Spitting Lizard in Monstrosities; Fire-Spitting Crab Spider in Spiders; Cave Mawbeast, Greater Cave Mawbeast and Colossal Cave Mawbeast in new fungal-mawbeasts.yaml. Retained printed cores, hit dice, bonuses and source averages, with explicit current Block, poison/corrosion, exact 3d6 movement, triple-action, jaw/stomach/escape, knockdown and death-effect completions. Archived original numeric/action evidence, attached order 9 and updated inventory/naming counts. No player equipment, spell or class grants are added.
+
+## 2026-12-06 Tomb sentinels and living constructs
+
+Added seven complete Ionus profiles in constructs.yaml: Crystal Golem, Drowned-Soul Mud Construct, Funerary Titan, Scythewing Sphinx, Serpentine Tomb Sentinel, Burrowing Tomb Scorpion and Soulbound War Statue. Crystal inherits the verified official SRD Stone Golem base; the other six retain their full source cores and exact action/immunity differences. Completed current Block/conditions, magical-effect classifications, spell/force healing and slot drain, gaze/limb injury, gliding, legendary budgets and equipment/hold procedures. Archived donor/source evidence, attached order 10 and updated inventory/naming counts. No player equipment, spell or class grants are added.

@@ -1441,3 +1441,453 @@ entries:
   damage_resistances: Psychic, necrotic
   damage_immunities: Poison
   condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+- name: Crystal Golem
+  group: Crystal golems
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 13 / Crystal Golem
+  encounter_theme:
+  - Magic & artifice
+  - Settlements & roads
+  meta: Large construct, unaligned
+  size: Large
+  type: construct
+  alignment: unaligned
+  cr: '10'
+  ac: '17'
+  hp: '178'
+  speed: 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '22'
+    dex: '9'
+    con: '20'
+    int: '3'
+    wis: '11'
+    cha: '1'
+  proficiency_bonus: '+4'
+  senses: darkvision 120 ft., passive Perception 10
+  languages: Understands its creator’s languages but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Crystal Golem
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A carved crystal guardian that scatters razor-edged shards instead of slowing intruders.
+  traits:
+  - name: Immutable Form
+    description: |-
+      Immune to spells and effects that change its shape or material, including petrification or turning its body/limbs into stone or sand. Damage, destruction and restoration of its original body are not transformations for this trait.
+  - name: Magic Resistance
+    description: |-
+      Advantage on saving throws against spells and other magical effects. This grants no attack-roll disadvantage or extra damage resistance.
+  - name: Magic Weapons
+    description: |-
+      Its weapon attacks are magical. This changes their magical status, not their printed attack bonuses, damage or Block DCs.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Slam attacks, resolving each attack and Block separately.
+  - name: Slam
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 19 (3d8 + 6) bludgeoning damage.
+  - name: Crystal Wave (Recharge 5–6)
+    description: |-
+      Every creature within 15 ft., including the golem and its allies, makes a DC 17 Dexterity save, taking 28 (8d6) piercing damage on failure or half on success. This is a magical save-only burst, not an attack or a cast spell. Magic Resistance applies to its save; immunity to damage from nonmagical attacks does not protect against it. No Block. After use, roll 1d6 at the start of each of the golem’s turns; a 5 or 6 restores this action.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  damage_immunities: poison; psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine
+  damage_resistances: force
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+- name: Drowned-Soul Mud Construct
+  group: Swamp constructs
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 20 / Fenbeast
+  encounter_theme:
+  - Swamps & marshes
+  - Magic & artifice
+  - Horror & hauntings
+  meta: Large construct, unaligned
+  size: Large
+  type: construct
+  alignment: unaligned
+  cr: '8'
+  ac: '14'
+  hp: '137'
+  speed: 30 ft.
+  block: 0 / -3 check
+  abilities:
+    str: '20'
+    dex: '5'
+    con: '22'
+    int: '4'
+    wis: '12'
+    cha: '1'
+  proficiency_bonus: '+3'
+  senses: darkvision 120 ft., passive Perception 11
+  languages: Understands its creator’s languages but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Fenbeast
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A shambling body of drowned remains and swamp mud that feeds on nearby magic.
+  traits:
+  - name: Immutable Form
+    description: |-
+      Immune to spells and effects that change its shape or material, including petrification or turning its body/limbs into stone or sand. Damage, destruction and restoration of its original body are not transformations for this trait.
+  - name: Magic Resistance
+    description: |-
+      Advantage on saving throws against spells and other magical effects. This grants no attack-roll disadvantage or extra damage resistance.
+  - name: Magic Weapons
+    description: |-
+      Its weapon attacks are magical. This changes their magical status, not their printed attack bonuses, damage or Block DCs.
+  - name: Magic Absorption
+    description: |-
+      Once per resolved spell casting that explicitly designates this construct as a creature target, it regains 3d6 HP before that spell’s other effects. This applies even if an attack misses or it succeeds on a save, but not to a countered/failed spell or merely being inside an area whose target is a point. Multiple attacks/bolts or repeated target selections in one casting give one such heal. A magical ability that is not a cast spell gives no spell-target heal. Whenever force damage would be applied, determine that damage normally after saves/Block but before its force immunity; it instead takes no force damage and regains that amount of HP. This can add to the same spell’s 3d6 heal. Other damage and riders still resolve. All healing is capped at maximum HP and cannot revive a destroyed/dead construct.
+  - name: Swampstrider
+    description: |-
+      Swamp, marsh, bog, shallows and similar difficult terrain cost it no extra movement. This grants no swim speed or passage through solid obstacles.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Slam attacks and then uses Absorb as part of the same action. It may choose different legal targets. This grants no second action or extra Absorb.
+  - name: Slam
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 16 (2d10 + 5) bludgeoning damage plus 4 (1d6) necrotic damage.
+  - name: Absorb
+    description: |-
+      Choose one creature it can see within 60 ft. If it has an unused spell slot of level 1 or higher, it makes a DC 15 Dexterity save. On failure, select uniformly at random one of its individual unused slots and expend it without casting a spell; the construct gains temporary HP equal to 5 times that slot’s level. Success has no effect. If no unused slot exists, this has no effect. Innate daily uses, charges and other resources are not slots. Temporary HP lasts 1 hour; it never adds to another temporary-HP pool—keep the higher current pool, with the duration of the chosen grant. This is a magical ability, not a spell, with no attack roll or Block.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check -3. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: CON +9
+  damage_immunities: force; poison; psychic
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Poisoned
+- name: Funerary Titan
+  group: Ancient tomb statues
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 27 / Hierotitan
+  encounter_theme:
+  - Deserts
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Gargantuan construct, lawful neutral
+  size: Gargantuan
+  type: construct
+  alignment: lawful neutral
+  cr: '25'
+  ac: '23'
+  hp: '507'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '26'
+    dex: '14'
+    con: '28'
+    int: '6'
+    wis: '20'
+    cha: '1'
+  proficiency_bonus: '+8'
+  senses: darkvision 120 ft., passive Perception 15
+  languages: Understands Ancient funerary cant but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Hierotitan
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A towering funerary statue that strikes with a resonant staff and directs radiant and soul-draining power at intruders.
+  traits:
+  - name: Immutable Form
+    description: |-
+      Immune to spells and effects that change its shape or material, including petrification or turning its body/limbs into stone or sand. Damage, destruction and restoration of its original body are not transformations for this trait.
+  - name: Magic Resistance
+    description: |-
+      Advantage on saving throws against spells and other magical effects. This grants no attack-roll disadvantage or extra damage resistance.
+  - name: Legendary Budget
+    description: |-
+      Has 3 legendary points. At the end of another creature’s turn, while not Incapacitated, may spend 1 point on one listed option. Regains all spent points at the start of its turn; unused points do not accumulate. Options can repeat if points and legal targets remain. This gives no extra turn, ordinary action, bonus action or reaction.
+  actions:
+  - name: Thunderstaff
+    description: |-
+      Melee attack: +16 to hit, reach 15 ft., one target; Block DC 24. Unblocked strike: 34 (4d12 + 8) thunder damage.
+  - name: Solar Ray
+    description: |-
+      Ranged attack: +12 to hit, range 20 ft., one target; Block DC 20. Unblocked strike: 27 (4d8 + 9) radiant damage. This is a magical ranged spell attack ability, not a cast spell. After damage, an unblocked hit makes the target Exposed until the next attack roll made against that target or the end of the titan’s next turn, whichever comes first; apply the current Exposed movement/damage endpoints too. The next attack roll against that target has advantage and consumes this mark even if it misses or is Blocked.
+  - name: Stomp
+    description: |-
+      Melee attack: +16 to hit, reach 5 ft., one creature; Block DC 24. Unblocked strike: 21 (2d12 + 8) bludgeoning damage. A creature struck makes a DC 24 Strength save or falls Prone. The save requires an unblocked strike.
+  - name: Frightful Presence
+    description: |-
+      Each creature of its choice within 120 ft. that is aware of it makes a DC 21 Wisdom save or is Afraid for 1 minute. Reapplication uses current fear escalation. An affected creature repeats the save at the end of each of its turns; success ends this presence’s fear effects. A successful initial/repeat save or this effect ending by any means grants immunity to this individual construct’s Frightful Presence for 24 hours. This is a separate action unless Multiattack explicitly includes it. No Block.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: STR +16, CON +17, INT +6, WIS +13
+  damage_immunities: lightning; poison
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+  legendary_actions:
+  - name: Solar Ray (1 point)
+    description: |-
+      Make one Solar Ray attack using its normal attack roll, Block, damage and Exposed rider.
+  - name: Pound (1 point)
+    description: |-
+      All creatures touching the ground within 15 ft., including this construct and its allies, make a DC 21 Strength save or fall Prone. Success has no effect; airborne creatures are unaffected. This is a physical ground shock with no attack roll or Block.
+  - name: Soul Drain (1 point)
+    description: |-
+      One creature it can see within 120 ft. makes a DC 21 Constitution save, taking 14 (4d6) necrotic damage on failure or half on success. The titan then regains HP equal to the resolved damage the target takes after saves, resistance and immunity, including damage absorbed by temporary HP, capped at its maximum. It cannot revive a dead titan. This is a magical ability, not a cast spell, with no attack roll or Block.
+- name: Scythewing Sphinx
+  group: Ancient tomb statues
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 36 / Necrosphinx
+  encounter_theme:
+  - Deserts
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Gargantuan construct, lawful neutral
+  size: Gargantuan
+  type: construct
+  alignment: lawful neutral
+  cr: '26'
+  ac: '23'
+  hp: '425'
+  speed: 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '28'
+    dex: '14'
+    con: '26'
+    int: '6'
+    wis: '14'
+    cha: '1'
+  proficiency_bonus: '+8'
+  senses: darkvision 120 ft., passive Perception 12
+  languages: Understands Ancient funerary cant but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Necrosphinx
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A vast winged war statue that launches into gliding bounds and sweeps intruders with scything claws.
+  traits:
+  - name: Immutable Form
+    description: |-
+      Immune to spells and effects that change its shape or material, including petrification or turning its body/limbs into stone or sand. Damage, destruction and restoration of its original body are not transformations for this trait.
+  - name: Magic Resistance
+    description: |-
+      Advantage on saving throws against spells and other magical effects. This grants no attack-roll disadvantage or extra damage resistance.
+  - name: Legendary Budget
+    description: |-
+      Has 3 legendary points. At the end of another creature’s turn, while not Incapacitated, may spend 1 point on one listed option. Regains all spent points at the start of its turn; unused points do not accumulate. Options can repeat if points and legal targets remain. This gives no extra turn, ordinary action, bonus action or reaction.
+  - name: Gliding Wings
+    description: |-
+      With functional, unbound wings it may glide whenever it falls, without an action or reaction. During each falling segment it descends 60 ft. or the distance to a legal landing, whichever is less, moving up to 10 ft. horizontally for every foot actually descended. Resolve the first segment when the fall begins and remaining segments at the start of its later turns until it lands. It lands on its feet without falling damage while gliding. Each new fall after a landing can start a new glide. It cannot hover, ascend with wings alone or pass through obstacles. This grants no powered fly speed; without functioning wings, normal falling applies.
+  actions:
+  - name: Multiattack
+    description: |-
+      Uses Frightful Presence, then makes two Scytheclaw attacks and one Stomp attack as one action. It cannot replace these with Stinger or add another action. Resolve each attack and Block separately.
+  - name: Scytheclaw
+    description: |-
+      Melee attack: +17 to hit, reach 10 ft., one target; Block DC 25. Unblocked strike: 48 (6d12 + 9) slashing damage. Scores a critical hit on a natural 19 or 20, using current critical-hit damage and Block rules. A creature reduced to 0 HP by an unblocked critical hit of this attack dies instead of entering ordinary dying. This death rider does not apply to ordinary hits, Stomp or Stinger.
+  - name: Stinger
+    description: |-
+      Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 20 (2d10 + 9) piercing damage. The creature struck makes a DC 24 Constitution save, taking 22 (4d10) poison damage on failure or half on success. The poison save/damage require an unblocked strike; this does not add a Poisoned condition.
+  - name: Stomp
+    description: |-
+      Melee attack: +17 to hit, reach 5 ft., one creature; Block DC 25. Unblocked strike: 22 (2d12 + 9) bludgeoning damage. A creature struck makes a DC 24 Strength save or falls Prone. The save requires an unblocked strike.
+  - name: Frightful Presence
+    description: |-
+      Each creature of its choice within 120 ft. that is aware of it makes a DC 24 Wisdom save or is Afraid for 1 minute. Reapplication uses current fear escalation. An affected creature repeats the save at the end of each of its turns; success ends this presence’s fear effects. A successful initial/repeat save or this effect ending by any means grants immunity to this individual construct’s Frightful Presence for 24 hours. This is a separate action unless Multiattack explicitly includes it. No Block.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: STR +17, CON +16, INT +6, WIS +10
+  damage_immunities: lightning; poison
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+  legendary_actions:
+  - name: Leap (1 point)
+    description: |-
+      While standing on a surface, make a standing high jump up to 30 ft., limited by actual headroom, then use Gliding Wings during the descent. A return to the launch height can glide up to 300 ft. horizontally; landing on higher terrain allows less, and a longer fall follows the segment procedure. The entire jump and its first descent segment belong to this option, without spending its ordinary movement budget. It cannot leap again while airborne. Use a legal unobstructed path and normal opportunity attacks; this grants no free attack or landing damage.
+  - name: Pound (1 point)
+    description: |-
+      All creatures touching the ground within 15 ft., including this construct and its allies, make a DC 24 Strength save or fall Prone. Success has no effect; airborne creatures are unaffected. This is a physical ground shock with no attack roll or Block.
+  - name: Stinger (1 point)
+    description: |-
+      Make one Stinger attack using its normal attack roll, Block, damage and poison save.
+- name: Serpentine Tomb Sentinel
+  group: Tomb guardians
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 44 / Sepulchral Stalker
+  encounter_theme:
+  - Deserts
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large construct, lawful neutral
+  size: Large
+  type: construct
+  alignment: lawful neutral
+  cr: '7'
+  ac: '17'
+  hp: '157'
+  speed: 45 ft., burrow 45 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '21'
+    dex: '19'
+    con: '21'
+    int: '14'
+    wis: '16'
+    cha: '9'
+  proficiency_bonus: '+3'
+  senses: darkvision 120 ft., passive Perception 13
+  languages: Understands Ancient funerary cant but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Sepulchral Stalker
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A buried serpentine statue whose gaze can turn a victim’s limb into crumbling sandstone.
+  traits:
+  - name: Petrification Ward
+    description: |-
+      Cannot be petrified or have its body or limbs transformed into stone or sand. This is a material-transformation immunity, not general immunity to all necrotic damage or other forms of transformation.
+  - name: Sand Burrow
+    description: |-
+      Can burrow through loose earth and sand at its listed speed. It gains no passage through solid rock or permanent tunnel network, and no unprinted tremorsense. Normal cover still blocks its attacks.
+  - name: Gaze Exposure
+    description: |-
+      Sandstone Gaze requires the sentinel to see the target and the target to see its uncovered eyes. An aware creature may choose at the start of its turn to close or cover its eyes until the start of its next turn; it is Blinded for that entire interval and cannot be initially targeted by this gaze. Closing eyes, breaking sight, leaving range or disabling the sentinel after a gaze has taken hold does not cancel its pending stage.
+  - name: Sandstone Injury
+    description: |-
+      On a failed delayed gaze save, randomly choose uniformly among the target’s remaining functional limbs: arms/grasping appendages, legs/other locomotor limbs, wings or prehensile tails. The chosen part crumbles and is lost; exclude head/torso/vital organs. With no eligible limb, only the necrotic damage applies. A lost limb causes Maimed; a lost locomotor limb also causes Hobbled, and no remaining limbs for a movement mode makes that speed 0. Loss of a required wing prevents wing-based flight. Missing grasping limbs cannot wield items or make attacks that specifically require them. These are physical injuries until the part is regrown or functionally replaced; ordinary HP healing does not regrow it. Current Bloomheal can regrow a living willing target’s lost part under its own requirements.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Glaive attacks, resolving each attack and Block separately. Sandstone Gaze uses its one bonus action, not an extra action from this routine.
+  - name: Glaive
+    description: |-
+      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 16 (2d10 + 5) slashing damage. The glaive requires both hands.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 4; check +4. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: DEX +7
+  damage_immunities: poison
+  damage_resistances: lightning; psychic
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+  bonus_actions:
+  - name: Sandstone Gaze
+    description: |-
+      Choose one creature within 30 ft. that meets Gaze Exposure. It makes a DC 15 Dexterity save. Failure begins a magical petrification effect and causes Snared until the end of its next turn, when it makes one DC 15 Constitution save. Success ends the effect. Failure, or inability to make that save, deals 36 (8d8) necrotic damage and causes one Sandstone Injury. A creature reduced to 0 HP by this gaze’s damage dies. Snared from this stage ends after either Constitution outcome; limb loss remains. Only one pending Sandstone Gaze stage can affect a creature at a time; further applications neither stack damage nor postpone its original resolution. Necrotic resistance/immunity changes damage only; Snared immunity prevents that condition only. Immunity to material transformation/petrification prevents the whole gaze. This is a magical ability, not a cast spell, with no attack roll or Block.
+- name: Burrowing Tomb Scorpion
+  group: Tomb guardians
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 70 / Tomb Scorpion
+  encounter_theme:
+  - Deserts
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Huge construct, lawful neutral
+  size: Huge
+  type: construct
+  alignment: lawful neutral
+  cr: '15'
+  ac: '20'
+  hp: '212'
+  speed: 50 ft., burrow 50 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '25'
+    dex: '19'
+    con: '22'
+    int: '6'
+    wis: '14'
+    cha: '1'
+  proficiency_bonus: '+5'
+  senses: darkvision 120 ft., tremorsense 120 ft., passive Perception 12
+  languages: Understands Ancient funerary cant but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Tomb Scorpion
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A massive scorpion-shaped tomb guardian that senses footsteps through the earth and seizes intruders in stone claws.
+  traits:
+  - name: Immutable Form
+    description: |-
+      Immune to spells and effects that change its shape or material, including petrification or turning its body/limbs into stone or sand. Damage, destruction and restoration of its original body are not transformations for this trait.
+  - name: Magic Resistance
+    description: |-
+      Advantage on saving throws against spells and other magical effects. This grants no attack-roll disadvantage or extra damage resistance.
+  - name: Burrowing Senses
+    description: |-
+      Burrows through loose earth and sand, not solid rock; no permanent tunnel is granted. Tremorsense locates vibrations within 120 ft. through the connected ground while it is in contact with that ground, but does not detect unsupported airborne creatures or grant sight through cover. It still needs a legal attack path.
+  - name: Two Claws
+    description: |-
+      Each claw can hold one creature, for at most two total. A held creature is Grappled and can spend an action for a DC 20 Strength or Dexterity check to escape that claw. Release without an action, the scorpion becoming Incapacitated or separation beyond 5 ft. also ends that hold. A Claw attack needs a free claw or a claw already holding that target; occupied claws cannot seize a third creature. Movement must keep captives in legal adjacent spaces. A creature larger than the scorpion anchors its movement until released. This trait gives no extra attack or Multiattack.
+  actions:
+  - name: Claw
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 23 (3d10 + 7) bludgeoning damage. A creature struck is also held by that claw, without an initial save, if the claw is free or already holds that target. The hold requires an unblocked strike.
+  - name: Sting
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one creature; Block DC 20. Unblocked strike: 20 (3d8 + 7) piercing damage. The creature struck makes a DC 18 Constitution save, taking 22 (4d10) poison damage on failure or half on success. The save and poison require an unblocked strike. This adds no Poisoned condition.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 4; check +4. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  saving_throws: STR +12, CON +11, INT +3, WIS +7
+  damage_immunities: lightning; poison; psychic
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+  condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
+- name: Soulbound War Statue
+  group: Tomb guardians
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 73 / Ushabti
+  encounter_theme:
+  - Deserts
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Large construct, lawful neutral
+  size: Large
+  type: construct
+  alignment: lawful neutral
+  cr: '8'
+  ac: '17'
+  hp: '147'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '23'
+    dex: '15'
+    con: '21'
+    int: '6'
+    wis: '14'
+    cha: '1'
+  proficiency_bonus: '+3'
+  senses: darkvision 120 ft., passive Perception 12
+  languages: Understands Ancient funerary cant but cannot speak
+  ability_score_status: sourced
+  source_naming:
+    original_name: Ushabti
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A silent war statue armed with a towering blade and an uncannily accurate greatbow.
+  traits:
+  - name: Immutable Form
+    description: |-
+      Immune to spells and effects that change its shape or material, including petrification or turning its body/limbs into stone or sand. Damage, destruction and restoration of its original body are not transformations for this trait.
+  - name: Magic Resistance
+    description: |-
+      Advantage on saving throws against spells and other magical effects. This grants no attack-roll disadvantage or extra damage resistance.
+  - name: Magic Weapons
+    description: |-
+      Its weapon attacks are magical. This changes their magical status, not their printed attack bonuses, damage or Block DCs.
+  - name: Unerring Aim
+    description: |-
+      Its ranged attack rolls never suffer disadvantage and ignore half cover and three-quarters cover. This removes disadvantage only; it does not create advantage or let it attack an illegal target, ignore full cover or exceed long range. Non-cover armor/shield AC still applies. Blinded and other inability-to-target rules still matter.
+  - name: Weapon Loadout
+    description: |-
+      Both listed weapons require two hands. Choose Greatsword or Greatbow ready before the encounter; exchanging the two during combat spends its move action. This supplies no shield, extra attack, reload action or extra weapon maneuver.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Greatsword attacks as its two melee weapon attacks. It cannot replace either with Greatbow or add a bow shot.
+  - name: Greatbow
+    description: |-
+      Ranged attack: +8 to hit, range 250/500 ft., one target; Block DC 16. Unblocked strike: 17 (2d10 + 6) piercing damage. This is one attack per ordinary action. Unerring Aim removes long-range and other attack-roll disadvantage, but does not extend the 500-ft. maximum range.
+  - name: Greatsword
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 19 (2d12 + 6) slashing damage.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+  damage_immunities: lightning; poison; psychic
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
