@@ -1746,3 +1746,61 @@ entries:
   - name: Bites
     description: |-
       Melee attack: +4 to hit, reach 0 ft., one creature in the swarm’s space; Block DC 12. Unblocked strike: 10 (4d4) piercing damage, or 5 (2d4) piercing damage while the swarm has 18 HP or fewer.
+- name: Foul-Gas Barking Toad
+  group: Jungle amphibians
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 43 / Blot Toad
+  encounter_theme:
+  - Jungles
+  - Swamps & marshes
+  meta: Small beast, unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: 1/4
+  xp: '50'
+  ac: '11'
+  hp: '13'
+  speed: 20 ft., swim 20 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '6'
+    dex: '12'
+    con: '14'
+    int: '2'
+    wis: '10'
+    cha: '3'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  senses: darkvision 30 ft., passive Perception 10
+  languages: —
+  source_naming:
+    original_name: Blot Toad
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  description: An oversized jungle toad creeps into cliff nests to gorge on reptile eggs. Its barking calls accompany bursts
+    of foul marsh gas; a gathering of these amphibians can repel much larger animals.
+  traits:
+  - name: Amphibious
+    description: Can breathe both air and water.
+  - name: Standing Leap
+    description: Its long jump can reach 10 ft. and its high jump 5 ft. without a running start. Each foot jumped consumes
+      movement and it must finish in a legal space that supports it; this grants no extra movement or flight.
+  - name: Power Nature
+    description: Barking Gas is a nonmagical creature effect. Its Bite is a nonmagical physical attack unless another effect
+      changes it.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 3 (1d4 + 1) piercing damage.'
+  - name: Barking Gas (Recharge 5–6)
+    description: 'Release a burst in a 10-ft. radius centered on itself. Each breathing creature in the area other than a
+      Foul-Gas Barking Toad, and not behind total cover, makes a DC 11 Constitution save. Failure: Poisoned until the end
+      of its next turn; success: no effect. If at least two other conscious Foul-Gas Barking Toads are within 10 ft. of the
+      acting toad when it releases the burst, a failed save also makes the target Afraid of the acting toad for the same duration.
+      At the end of each of its turns, an affected creature repeats the Constitution save, ending both conditions from this
+      burst on success; they otherwise expire at the stated endpoint. Overlapping bursts do not stack or escalate fear; keep
+      the latest expiry. A creature immune to the Poisoned condition is immune to this burst. This saving-throw-only effect
+      cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.'
+  block_rules: Rested Block is max(0, Dexterity modifier), here 1; check +1. It has no armor training or equipment Block.
+    After a hit and before damage, spend 1 Block and make the listed check; success negates blockable damage and attached
+    unblocked-strike riders. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot
+    be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest;
+    a short rest normally takes 1 day and a long rest 1 week.

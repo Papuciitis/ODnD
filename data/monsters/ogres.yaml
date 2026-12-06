@@ -645,3 +645,121 @@ entries:
   - name: Flame Projector
     description: |-
       Creatures in a 30-ft. cone make a DC 16 Dexterity save, taking 14 (4d6) fire damage plus 9 (2d8) necrotic damage on failure or half of each on success. No attack roll or Block.
+- name: Primeval Storm Ogre
+  group: Storm ogres
+  encounter_theme:
+  - Mountains & highlands
+  - Elemental forces
+  - Fiends & cults
+  meta: Gargantuan monstrosity, neutral evil
+  size: Gargantuan
+  type: monstrosity
+  alignment: neutral evil
+  cr: '24'
+  xp: '62000'
+  ac: '21'
+  hp: 507 (26d20 + 234)
+  speed: 60 ft., climb 40 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '30'
+    dex: '12'
+    con: '28'
+    int: '16'
+    wis: '22'
+    cha: '20'
+  proficiency_bonus: '+7'
+  ability_score_status: authored
+  saving_throws: STR +17, CON +16, WIS +13, CHA +12
+  skills: Athletics +17, Perception +13, Intimidation +12
+  senses: darkvision 120 ft., passive Perception 23
+  languages: Common, Storm Ogre, Giant
+  damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: lightning
+  condition_immunities: Charmed, Shaken, Afraid, Terrified, Stunned
+  description: An ancient storm ogre whose ridged back can be mistaken for a rocky summit. Great thunderstorms stir it from
+    centuries of sleep, and each ponderous blow tears open the ground around its prey.
+  source_naming:
+    original_name: Krakanrok the Black
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  traits:
+  - name: Ageless
+    description: Does not suffer infirmity or death from old age. It can be injured and killed normally.
+  - name: Storm Renewal
+    description: When an event would deal it lightning damage, determine that component after saves, Block and other defenses
+      but before its lightning immunity. It takes none and instead regains that many HP, up to 30 HP in total between the
+      start of one of its turns and the start of its next turn, and never above its HP maximum. Before its first turn, it
+      has the same 30-HP limit. Further lightning in that interval is prevented without healing. Lightning from this ogre's
+      own powers, including its lair, cannot heal it. This can heal a living creature at 0 HP but cannot return a dead creature
+      to life.
+  - name: Earthbreaker
+    description: After each World Maul attack resolves, whether it hits, misses or is Blocked, every Huge or smaller creature
+      within 10 ft. of the chosen attack target makes a DC 25 Strength save or falls Prone. The target and allies are included
+      if eligible; total cover from the impact point protects. This is separate from the strike, deals no damage and cannot
+      be Blocked.
+  - name: Legendary Resistance (3/24 hours)
+    description: When it fails a saving throw, it may choose to succeed instead without an action or reaction. Each expended
+      use returns after 24 hours.
+  - name: Power Nature
+    description: World Maul and Tail are magical weapon attacks. Storm Renewal, Tempest Burst, Dread Awakening, Sky Bolt and
+      its lair/weather effects are magical creature powers, not cast spells.
+  actions:
+  - name: Multiattack
+    description: Makes two World Maul attacks. Resolve each attack, Block and Earthbreaker pulse separately. Tempest Burst
+      is a separate action.
+  - name: World Maul
+    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 49 (6d12 + 10) bludgeoning
+      damage. Resolve Earthbreaker after the attack even on a miss or successful Block.'
+  - name: Tail
+    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 32 (4d10 + 10) bludgeoning
+      damage.'
+  - name: Tempest Burst (Recharge 5–6)
+    description: 'Each other creature in a 60-ft. cone makes a DC 24 Dexterity save. Failure: 63 (18d6) lightning plus 21
+      (6d6) sonic damage, then pushed up to 20 ft. directly away from the ogre into the nearest legal space along that direction,
+      stopping at an obstruction. Success: half of each damage component, with no push. Total cover protects. This save-only
+      effect cannot be Blocked. While expended, roll 1d6 at the start of each of its turns; recharge on 5 or 6.'
+  bonus_actions:
+  - name: Dread Awakening (1/24 hours)
+    description: 'Each chosen creature within 120 ft. that can see the ogre makes a DC 20 Wisdom save. Failure: Afraid of
+      this ogre for 1 minute. Repeat the save at the end of each affected turn, ending this effect on success; it also ends
+      when the ogre dies. Success, or this effect ending by any means, grants immunity to this ogre''s Dread Awakening for
+      24 hours. Current Afraid rules apply. This saving-throw-only effect cannot be Blocked. The expended use returns after
+      24 hours.'
+  legendary_actions:
+  - name: Legendary Action Pool
+    description: Has 3 legendary action points, refreshed at the start of its turn. At the end of another creature's turn
+      it may use one option, paying its listed cost. It cannot use these while Incapacitated. These do not replace its ordinary
+      actions, and only one option can be used at a given turn end.
+  - name: Sky Bolt (1 point)
+    description: One other creature the ogre can see within 120 ft. makes a DC 24 Dexterity save, taking 14 (4d6) lightning
+      damage on failure or half on success. Total cover protects. This save-only effect cannot be Blocked; it cannot target
+      the ogre itself.
+  - name: Mountain Stride (1 point)
+    description: Moves up to 30 ft. using its listed movement modes. This movement provokes opportunity attacks normally and
+      cannot cross a space it could not ordinarily enter.
+  - name: Tail Sweep (2 points)
+    description: Makes one Tail attack, with its normal target, reach, damage and Block DC.
+  lair_actions:
+  - name: Lair Timing
+    description: Only in its mountain lair, on initiative count 20 losing ties, choose one of the following options. It must
+      not be Incapacitated and cannot choose the same option on consecutive rounds. These are separate from its ordinary and
+      legendary actions.
+  - name: Roaring Wind
+    description: Until the next initiative count 20, all ranged attacks made within 120 ft. of the ogre have disadvantage.
+      On use, disperse nonmagical gases and extinguish unprotected nonmagical flames in that area. This adds no creature damage.
+  - name: Fault Line
+    description: 'Choose a ground point the ogre can see within 120 ft. A 60-ft.-long, 10-ft.-wide line extends along the
+      ground from that point in a direction of its choice. Each creature touching the ground in the line makes a DC 25 Strength
+      save. Failure: 14 (4d6) bludgeoning damage and Prone. Success: half damage and no Prone. Total cover from the line''s
+      ground surface protects. This save-only effect cannot be Blocked.'
+  regional_effects:
+  - name: Gathering Tempest
+    description: While it lives, ordinary storm clouds gather within 5 miles of its mountain lair, with frequent rain and
+      thunder. This supplies atmospheric weather, not additional damage, lightning strikes, altered creature statistics or
+      free combat actions. The unnatural storm fades over 24 hours after the ogre dies.
+  block_rules: Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor grants no equipment Block or armor
+    training. After a hit and before damage, spend 1 Block and make the check against the attack's Block DC; success negates
+    its blockable damage and attached unblocked-strike effects. Critical hits impose disadvantage on this check. Saving-throw-only
+    and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent
+    Block returns after a rest.
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 16 / Krakanrok the Black

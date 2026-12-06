@@ -3354,3 +3354,178 @@ entries:
   condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
   block_rules: |-
     Rested Block 2, check +7. Trained medium hide armor contributes 1 armor Block and PB 3 once, using STR 4 for check +7; at initiative raise remaining Block to 1 if lower and spend that minimum last. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+- name: Bedsheet Phantom
+  group: Haunted linens
+  encounter_theme:
+  - Settlements & roads
+  - Horror & hauntings
+  meta: Medium undead, chaotic evil
+  size: Medium
+  type: undead
+  alignment: chaotic evil
+  cr: '2'
+  xp: '450'
+  ac: '13'
+  hp: 45 (6d8 + 18)
+  speed: 20 ft., climb 20 ft., fly 20 ft. (hover)
+  abilities:
+    str: '15'
+    dex: '16'
+    con: '16'
+    int: '10'
+    wis: '10'
+    cha: '15'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 3 / +3 check
+  senses: darkvision 60 ft., passive Perception 12
+  skills: Perception +2, Stealth +5
+  languages: understands the languages it knew in life but cannot speak
+  damage_resistances: bludgeoning from nonmagical attacks
+  damage_immunities: poison
+  damage_vulnerabilities: fire
+  condition_immunities: Poisoned, Fatigue, Exhausted, Charmed, Fascinated, Hypnotized
+  description: An evil spirit embodied in the linen that covered its deathbed. Its pale folds hang like ordinary fabric until
+    two green lights appear and the sheet lifts itself around a victim.
+  source_naming:
+    original_name: Sheet Phantom
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  traits:
+  - name: Haunted Linen
+    description: 'Needs no air, food, drink or sleep and is immune to magical sleep. Its thin body may unfold to a roughly
+      12-ft.-by-8-ft. sheet but folds into its normal 5-ft. fighting space. It may climb walls and ceilings without a check.
+      It is physical linen, not Ethereal: it cannot pass through a wall, closed door or creature, and its name grants no incorporeal
+      damage immunity.'
+  - name: Linen Camouflage
+    description: While motionless among sheets, curtains or shrouds, a DC 13 Wisdom (Perception) check detects its unnatural
+      movement or eyes. Touching it or seeing it move freely reveals the creature automatically. Camouflage grants no automatic
+      surprise or free Wrap attack.
+  - name: Sunlight Recoil
+    description: At the start of its turn in direct natural sunlight, takes 5 radiant damage automatically, without Block,
+      and releases a wrapped victim. It has disadvantage on attacks in direct natural sunlight. Ordinary bright light is not
+      sunlight.
+  - name: Wrapped Victim
+    description: Can wrap only one Small or Medium creature. The captive is Grappled, Snared and Blinded, cannot speak or
+      breathe, and shares the phantom's space. It can still take actions and bonus actions, including attacking the adjacent
+      phantom with the disadvantage from Blinded. At the start of the captive's turn, before recurring damage, it may make
+      a DC 13 Strength or Dexterity check without an action; success ends the wrap. If still wrapped, it takes 5 (1d6 + 2)
+      necrotic damage automatically, without Block. It may also use an action to repeat the escape check. A creature within
+      5 ft. can use an action for the same check to peel it free. The phantom cannot move a captive or attack anyone else
+      while wrapping it. A wrap ends when the phantom takes at least 10 damage in one turn, becomes Incapacitated, releases
+      without an action, or the captive leaves its space; escape puts the phantom in the nearest legal unoccupied space within
+      5 ft. Damage to the phantom is not copied to the victim. The wrap grants neither total cover nor resistance to either
+      creature.
+  - name: Airless Folds
+    description: A wrapped creature that needs to breathe retains grace equal to twice its Constitution score in rounds without
+      breathable air, counting any earlier uninterrupted deprivation. After that, at each turn's end it makes a DC 10 Constitution
+      save, increasing the DC by 1 for every previous such check. Failure, including inability to make the save, reduces it
+      to 0 HP and begins dying; it cannot regain HP until it can breathe. Breathing resets this timer. Creatures needing no
+      breath ignore this procedure. The wrap never empties lungs, causes instant death, or replaces the usual dying procedure.
+  - name: Interrupted Merger
+    description: During Merge with the Slain, the phantom remains a separate attackable creature with its current HP and defenses,
+      lying over the corpse. It cannot move, wrap, attack, use reactions or take other actions except abandoning the merger.
+      Any damage to the phantom, moving the corpse or phantom more than 5 ft. from the starting place, separation by an adjacent
+      creature's action and DC 13 Strength or Dexterity check, or successful revival of the victim cancels the merger and
+      resets all progress. The corpse takes no transferred damage. Destroying the phantom ends it permanently and leaves the
+      victim's remains intact. A canceled merger can be restarted only while the original corpse still qualifies for the action's
+      1-minute limit. Reviving a victim uses the existing Resurrect spell's own time, remains, costs and checks; time since
+      the original death is never reset.
+  actions:
+  - name: Buffet
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) bludgeoning
+      damage. Cannot be used while wrapping a victim or merging.'
+  - name: Wrap
+    description: 'Melee attack: +4 to hit, reach 5 ft., one Small or Medium creature; Block DC 12. An unblocked strike deals
+      no immediate damage; the target makes a DC 13 Dexterity save, becoming the Wrapped Victim on failure. Success leaves
+      it unaffected. Requires the phantom''s wrap to be empty and a clear path to the target; on failure the phantom moves
+      up to 5 ft. into the target''s space without moving the target, and the wrap begins. This special overlap permits only
+      this captive, does not pass through solid matter, and does not create an additional movement speed. A successful Block
+      prevents the attached save and wrap.'
+  - name: Merge with the Slain
+    description: Begin merging with one Small or Medium humanoid corpse in its space that it killed while wrapped no longer
+      than 1 minute ago. The target must actually be dead, not merely at 0 HP; it cannot have been undead or a construct,
+      and most of its remains must be intact. Requires 12 uninterrupted hours and is subject to Interrupted Merger. The phantom
+      can merge with only one corpse at a time. At completion the phantom is consumed, the corpse rises in that space as one
+      autonomous Bedsheet Ghoul using that complete entry at full HP, and this phantom no longer exists. This creates one
+      replacement creature, never an additional phantom and ghoul. The ghoul is chaotic evil and under no automatic control
+      of the phantom's enemies, allies, killer or summoner. Its creation gives no player species, class levels, retained victim
+      powers, equipment, spellcasting or ability to create further undead. The victim remains dead; reducing the new ghoul
+      to 0 HP frees its original remains as described in the Bedsheet Ghoul entry.
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 3; check +3 using Dexterity only. Its linen body grants no
+    equipment Block or training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached
+    unblocked-strike effects. Critical hits impose disadvantage on the check. Automatic and saving-throw-only effects cannot
+    be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.'
+  reference: https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Sheet Phantom
+- name: Bedsheet Ghoul
+  group: Haunted linens
+  encounter_theme:
+  - Settlements & roads
+  - Horror & hauntings
+  meta: Medium undead, chaotic evil
+  size: Medium
+  type: undead
+  alignment: chaotic evil
+  cr: '1'
+  xp: '200'
+  ac: '14'
+  hp: 39 (6d8 + 12)
+  speed: 30 ft.
+  abilities:
+    str: '14'
+    dex: '14'
+    con: '14'
+    int: '8'
+    wis: '10'
+    cha: '6'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 2 / +2 check
+  senses: darkvision 60 ft., passive Perception 10
+  languages: Common; also understands one language its victim knew, chosen by the GM
+  damage_immunities: poison
+  condition_immunities: Poisoned, Fatigue, Exhausted, Charmed, Fascinated, Hypnotized
+  description: A corpse animated by a death-sheet that has fused into its skin. White threads trail from its mouth and face.
+    Unlike an ordinary ghoul, its claws do not paralyze; it spits a short jet of biting acid.
+  source_naming:
+    original_name: Sheet Ghoul
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  traits:
+  - name: Undead Nature
+    description: Needs no air, food, drink or sleep, although it craves carrion. It is immune to magical sleep. It is a physical
+      corpse, has no Ethereal state or phantom movement, and uses the ordinary current rules for turning undead rather than
+      a legacy spectre category.
+  - name: One Fused Creature
+    description: Created only by completion of a Bedsheet Phantom's Merge with the Slain, which consumes that phantom. Uses
+      this complete profile, not the victim's former statistics, ancestry features, class levels, spells or equipment grants.
+      Ordinary equipment already on the corpse remains a separate physical possession and does not change this profile unless
+      the GM deliberately equips it and records the resulting changes. It is an autonomous chaotic evil creature; the transformation
+      itself grants no one control or allegiance. A Small victim produces a Small Bedsheet Ghoul using this same profile and
+      a 5-ft. fighting space; otherwise the default is Medium. This is a creature-size variation, not a player ancestry or
+      class option.
+  - name: Broken Shroud
+    description: At 0 HP the ghoul is destroyed, the fused phantom dissipates permanently, and the original humanoid's remains
+      are left intact except for injuries or destruction actually inflicted on the body. No new phantom or ghoul emerges.
+      The original victim remains dead; time since death is measured from the humanoid's original death and is not reset by
+      the transformation or the ghoul's destruction. Existing revival effects still require their own valid time window, remains,
+      costs, checks and other conditions. Ordinary healing does not revive or untransform the victim. The ghoul cannot create
+      more undead, transfer its shroud to another body or infect a survivor.
+  actions:
+  - name: Multiattack
+    description: Makes one Claws attack and one Bite attack. Acid Jet is a separate action and cannot replace either attack
+      in this routine.
+  - name: Claws
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2) slashing damage.
+      This attack causes no paralysis or ghoul infection.'
+  - name: Bite
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) piercing damage.
+      This attack creates no undead.'
+  - name: Acid Jet (Recharge 5–6)
+    description: 'One creature it can see within 10 ft. makes a DC 12 Dexterity save, taking 9 (2d6 + 2) acid damage on failure
+      or half on success. This is immediate damage only: no Melting, ongoing coating, equipment penalty, item destruction
+      or damage to a second target. This save-only effect cannot be Blocked. Roll recharge at the start of its turn.'
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 2; check +2 using Dexterity only. Shroud scraps, claws and
+    natural armor grant no equipment Block or training. After a hit and before damage, spend 1 Block; success negates blockable
+    damage and attached unblocked-strike effects. Critical hits impose disadvantage on the check. Automatic and saving-throw-only
+    effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
+    after a rest.'
+  reference: https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Sheet Ghoul

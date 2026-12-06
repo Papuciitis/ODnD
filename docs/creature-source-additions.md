@@ -1,8 +1,8 @@
 # Creature source additions
 
-Fifteen incremental source batches add **134 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, three Mistfolk, three arcane predators/mutation horrors, and twelve wild folk/fey/forest guardians. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
+Sixteen incremental source batches add **149 profiles**: nine urban creatures, 13 wild beasts, 14 wild hybrids, 16 plants/oozes/spiders, eleven ogres/trolls, twelve ratfolk, eight mawbeasts/vermin, seven constructs, eight undead, six marsh/sea/grotto predators, six behemoths/winged hunters, six mutant/dungeon horrors, three Mistfolk, three arcane predators/mutation horrors, twelve wild folk/fey/forest guardians, and fifteen creatures from legend and forgotten lore. All use reusable species or role names. Each batch has its own heading in Newest additions, while profiles remain in their normal creature families.
 
-The current manual has **531 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 193 ideas and their readiness.
+The current manual has **546 creatures**, up from 397 before these source additions. Existing creature definitions and provenance records were preserved. The complete [source inventory](creature-source-inventory.md) records the remaining 178 ideas and their readiness.
 
 ## Urban hunters and strange menageries
 
@@ -539,3 +539,9 @@ Per the user’s correction, Mistfolk Cursecaster now uses **17 existing compend
 Ten ODnD proposals are in **Pending review**, under their requested invented names. Each has a proposed magic class/tradition, level, spell type, complete casting/components/range/duration/effects, source references and review questions. They are outside the active spell catalog and character grants; no review, wording or approval is attributed to V. The [draft guide](cursecaster-spells-and-review.md) links the owning YAML.
 
 The manual now contains **531 creatures** and **134 source-added profiles**. The queue contains **193 ideas**: 154 mechanically backed candidates, 24 contents-only names and 15 lore-only ideas. All 518 prior creatures other than the explicitly updated Cursecaster remain unchanged; all 519 prior source originals are preserved.
+
+## Creatures from legend and forgotten lore
+
+All fifteen historical lore-only candidates have been adapted after online origin/rule research. The user expressly authorized authoring missing rules. These are new current profiles rather than claims of recovered six-score source blocks. See the [complete online-origin guide](lore-creatures.md) for all fifteen names, original settings, publications, accessible rules and source limits. They appear in Newest additions as order 18.
+
+The manual now contains **546 creatures** and **149 source-inspired additions**. The remaining **178 ideas** comprise 154 mechanically backed candidates and 24 contents-only candidates; no lore-only idea remains awaiting mechanics. The original fifteen Lore only labels remain historical evidence. All 531 prior creatures, all 531 prior archive records, all 486 active spells and all 250 pending reviews are preserved. No new player spell, equipment or class grant accompanies these creature powers.

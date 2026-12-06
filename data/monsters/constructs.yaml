@@ -1891,3 +1891,101 @@ entries:
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   damage_immunities: lightning; poison; psychic
   damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
+- name: Sentient Toll Bridge
+  group: Living bridges
+  encounter_theme:
+  - Settlements & roads
+  - Magic & artifice
+  meta: Gargantuan construct, neutral
+  size: Gargantuan
+  type: construct
+  alignment: neutral
+  cr: '5'
+  xp: '1800'
+  ac: '17'
+  hp: 135 (10d20 + 30)
+  speed: 0 ft.
+  abilities:
+    str: '22'
+    dex: '6'
+    con: '16'
+    int: '10'
+    wis: '12'
+    cha: '14'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  block: 0 / -2 check
+  senses: darkvision 60 ft., tremorsense 60 ft. through its own body and connected ground, passive Perception 14
+  skills: Perception +4, Deception +5
+  languages: Common and one local language
+  damage_resistances: piercing and slashing from nonmagical attacks
+  damage_immunities: poison
+  condition_immunities: Poisoned, Fatigue, Exhausted, Prone
+  description: A stone bridge that remembers every traveler, trades safe passage for news, and takes offense when treated
+    as public masonry. Its conversation is ordinary speech; travelers remain free to refuse its bargains.
+  source_naming:
+    original_name: Spanner
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  traits:
+  - name: Stone Body and Load
+    description: One creature with one turn and HP pool, normally 100 ft. long and 15 ft. wide, with a hollow stone deck 5
+      ft. thick and 3-ft. rails. Its weight is 120,000 lb. Its stationary core occupies a 20-ft.-long, 15-ft.-wide, 15-ft.-high
+      block resting on firm ground on one bank. Its remaining 80 ft. of body can extend from that core; the outermost 10 ft.
+      must rest on firm ground on the far bank, allowing an unsupported gap of at most 70 ft. Its deck safely carries up to
+      40,000 lb. of creatures and cargo in total. Overload prevents it from moving its deck or retracting until the load is
+      removed; it does not automatically crush, launch or kill occupants. Attacks against any exposed part of its body use
+      its AC and shared HP. Extending, retracting, opening a hole or speaking never changes its core's position. It cannot
+      move itself, carry its core through the air, span empty space beyond these limits, or teleport its load. An outside
+      effect can transport it only if that effect can actually move its whole size and weight along a legal path.
+  - name: Construct Nature
+    description: Needs no air, food, drink or sleep. At 0 HP it dies and becomes an inert stone bridge in its current configuration;
+      closed load-bearing stone does not vanish. An open gap remains open. Its death grants no immunity to subsequent structural
+      damage.
+  - name: Bridge Camouflage
+    description: While it is still and silent, a DC 15 Intelligence (Investigation or Mechanism) check made by examining it
+      reveals joints and features inconsistent with ordinary masonry. Touching a moving joint or hearing it speak reveals
+      its nature automatically. It can speak, gossip, lie and negotiate, but has no automatic charm, obedience, toll collection
+      or ability to read a traveler's intentions.
+  - name: Deck Hazards
+    description: 'The GM places the bridge, the distance to the ground or water below, bank exits and climbable supports before
+      an encounter. Only a creature actually standing on the bridge''s deck can be targeted by its deck actions; it must locate
+      that creature through sight or pressure/vibration. A creature that would fall may immediately make a DC 12 Strength
+      or Dexterity check without an action if it has a free hand and a reachable rail, intact edge or secured rope within
+      5 ft.; success leaves it hanging at that point. While hanging it is Snared, may use an action for a DC 12 Strength check
+      to climb to a legal adjacent deck space, and can be helped up by an adjacent creature''s action without another check.
+      Releasing the handhold causes a fall. Falls deal 1d6 bludgeoning damage per 10 ft., maximum 20d6, and leave the creature
+      Prone on a supporting surface; automatic fall damage cannot be Blocked. Existing protection against falls applies. Falling
+      into water does not instantly drown a creature: it retains grace equal to twice its Constitution score in rounds without
+      breathable air, counting prior uninterrupted deprivation; afterward it makes a DC 10 Constitution save at each turn''s
+      end, increasing the DC by 1 per previous check. Failure or inability to save reduces it to 0 HP and begins dying; HP
+      cannot be regained until it can breathe. Breathing resets that timer; creatures needing no breath ignore it.'
+  actions:
+  - name: Tip the Rail
+    description: 'One Large or smaller creature on its deck within 5 ft. of an outside rail makes a DC 14 Dexterity save.
+      Failure: it is moved up to 5 ft. sideways toward that edge, stopping at an obstacle or another creature. Success: it
+      is not moved. If this carries it beyond the edge it may catch a handhold as described in Deck Hazards before falling.
+      This action neither flings the target upward nor carries it farther than 5 ft. This save-only action cannot be Blocked.'
+  - name: Open a Gap
+    description: Open one 5-ft.-square hole beneath one Medium or smaller creature on the deck. That creature makes a DC 14
+      Dexterity save; success moves it to an unoccupied supported space of its choice adjacent to the hole, or leaves it clinging
+      to the edge if no such space exists. Failure leaves it over the hole; it may catch a handhold as in Deck Hazards before
+      falling. The target is never forced through solid matter or through another creature. The bridge can maintain only one
+      such opening and cannot open another while it remains. The opening lasts until the start of the bridge's next turn,
+      when it closes harmlessly; anything still passing through it is first placed in the nearest legal space above or below
+      the deck, whichever is closer, without added damage. The hole closes only after that placement. This save-only action
+      cannot be Blocked.
+  - name: Fold the Empty Span
+    description: Begin retracting or extending its body over 1 uninterrupted minute. Retraction requires its deck to contain
+      no other creatures or unattended cargo and a clear folding path back into the existing stationary core. The extended
+      body folds continuously along its existing span and compacts into that core's 20-ft.-long, 15-ft.-wide, 15-ft.-high
+      volume; it does not teleport or change banks. Extension reverses this movement along a clear path to the far bank's
+      firm support required by Stone Body and Load. The core stays in its original physical position throughout. A creature
+      or solid obstruction entering the folding path stops the change in its current configuration without displacement or
+      damage. It cannot use its deck attacks during the process. It cannot retract under occupants to bypass their saves or
+      fold itself into a transported object of lower weight.
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 0; check -2 using Dexterity only if a separate effect grants
+    Block. Stone is natural armor and grants no equipment Block or training. After a hit and before damage, spend 1 Block;
+    success negates blockable damage and attached unblocked-strike effects. Critical hits impose disadvantage on the check.
+    Automatic and saving-throw-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend
+    it first. Spent Block returns after a rest.'
+  reference: https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Spanner

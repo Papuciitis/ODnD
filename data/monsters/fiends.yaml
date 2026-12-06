@@ -862,3 +862,82 @@ entries:
       Spend an action to swallow one Medium or smaller creature already Grappled by one of its tentaclaws, if its gullet is empty. No new attack roll, save or Block is made. Every tentaclaw hold this demon has on that victim ends, freeing all those limbs; its holds on any different creature remain. Apply Gullet to the swallowed victim instead. This creates no second stomach and adds no immediate acid damage.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check +0. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Famine Spirit
+  group: Famine-spirit folklore
+  encounter_theme:
+  - Horror & hauntings
+  - Fiends & cults
+  meta: Medium fiend, neutral evil
+  size: Medium
+  type: fiend
+  alignment: neutral evil
+  cr: '7'
+  xp: '2900'
+  ac: '15'
+  hp: 110 (13d8 + 52)
+  speed: 30 ft., fly 30 ft. (hover)
+  block: 3 / +3 check
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '18'
+    int: '14'
+    wis: '17'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  saving_throws: CON +7, WIS +6, CHA +7
+  skills: Perception +6, Stealth +6
+  senses: darkvision 120 ft., passive Perception 16
+  languages: Common, Abyssal
+  damage_resistances: cold, necrotic; bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: poison
+  condition_immunities: Diseased, Poisoned
+  description: A gaunt, ash-colored figure with chaff falling from its sleeves and tiny teeth stirring in its shadow. It haunts
+    hoarded grain, calling unnatural rats and leaving the scent of spoiled flour behind it.
+  source_naming:
+    original_name: Hollow Maw / Grain-Thief
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  traits:
+  - name: Gnawing Presence
+    description: Each other creature that ends its turn within 5 ft. of the spirit takes 7 (2d6) necrotic damage. Rats and
+      rat swarms are unaffected. This automatic damage cannot be Blocked.
+  - name: Ruin a Granary (1/24 hours)
+    description: The spirit can spend 10 uninterrupted minutes within 5 ft. of one unattended pile of harvested, nonmagical
+      food weighing no more than 1000 lb. At the end the food becomes spoiled and inedible; no creature takes damage or contracts
+      a disease merely by being nearby. Worn or carried supplies, living plants and creatures are ineligible. During this
+      work it must spend its action each turn, cannot move away, and may take no other action or bonus action. Becoming Incapacitated,
+      taking damage or losing contact ends the attempt without spoiling the food. The daily use is expended when the attempt
+      begins and returns after 24 hours. Replacing the food or an existing effect that explicitly restores spoiled food can
+      restore the supply; this power grants no new restoration spell.
+  - name: Power Nature
+    description: Gnawing Presence, Withering Claw, Devouring Draught, Ruin a Granary and Call Famine Rats are magical creature
+      effects, not cast spells. The spirit has a tangible body and does not gain the Ethereal condition or an ability to pass
+      through solid objects.
+  actions:
+  - name: Multiattack
+    description: Makes two Withering Claw attacks. Resolve each attack and Block separately. Its other actions cannot replace
+      or join this routine.
+  - name: Withering Claw
+    description: 'Melee attack: +7 to hit, reach 5 ft., one creature; Block DC 15. Unblocked strike: 15 (2d10 + 4) necrotic
+      damage.'
+  - name: Devouring Draught (Recharge 5–6)
+    description: 'Each other creature in a 30-ft. cone makes a DC 15 Constitution save. Failure: 28 (8d6) necrotic damage
+      and Hobbled until the end of its next turn. Success: half damage and no Hobbled. Total cover protects. Reapplication
+      only refreshes this short duration. This save-only effect cannot be Blocked. While expended, roll 1d6 at the start of
+      each of the spirit''s turns; recharge on 5 or 6.'
+  - name: Call Famine Rats (1/24 hours)
+    description: Conjures one existing Swarm of Famine Rats in an unoccupied space the spirit can see within 30 ft. The swarm
+      is allied to the spirit and uses its complete current canonical profile, including its own HP, Block and ordinary actions.
+      Its first turn occurs immediately after the spirit's next turn, and its later turns occur immediately after the spirit's
+      turn each round. The spirit may spend a bonus action to issue a simple command to this swarm within 120 ft.; on its
+      next turn the swarm follows that command if able. With no new command it takes Dodge and uses movement only to avoid
+      immediate danger. The swarm remains for 1 minute, until reduced to 0 HP, or until the spirit dies or becomes Incapacitated,
+      whichever comes first, and then vanishes. Only one swarm conjured by this spirit can exist at once; no actual nearby
+      swarm is duplicated or absorbed. The use returns after 24 hours.
+  block_rules: Rested Block is max(0, Dexterity modifier), here 3; check +3. Natural armor grants no equipment Block or armor
+    training. After a hit and before damage, spend 1 Block and make the check against the attack's Block DC; success negates
+    its blockable damage and attached unblocked-strike effects. Critical hits impose disadvantage on this check. Saving-throw-only
+    and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent
+    Block returns after a rest.
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Hollow Maw / Grain-Thief

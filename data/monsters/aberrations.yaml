@@ -1053,3 +1053,83 @@ entries:
   condition_immunities: Charmed, Shaken, Afraid, Terrified
   block_rules: |-
     Rested Block 2, check +2. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+- name: Undead-Quelling Crystal Breather
+  group: Crystalline dungeon dwellers
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Large aberration, neutral
+  size: Large
+  type: aberration
+  alignment: neutral
+  cr: '4'
+  xp: '1100'
+  ac: '16'
+  hp: 85 (10d10 + 30)
+  speed: 40 ft., climb 20 ft.
+  abilities:
+    str: '20'
+    dex: '12'
+    con: '16'
+    int: '7'
+    wis: '11'
+    cha: '16'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  block: 1 / +1 check
+  senses: blindsight 60 ft. (requires hearing), passive Perception 12
+  skills: Perception +2
+  languages: its own hollow, droning language; understands but cannot speak Common
+  description: Air passes through the honeycombed body of this headless crystal creature, producing a low, soothing drone.
+    It hunts undead and normally ignores living travelers who keep smoke and flame away from it.
+  source_naming:
+    original_name: Susuruss
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  traits:
+  - name: Breathing Crystal
+    description: Needs breathable air. Smoke or flame does not automatically remove air from a room or deal extra damage;
+      use the actual hazard. If deprived of air, it can hold its breath for 32 rounds. Thereafter, at each turn's end it makes
+      a DC 10 Constitution save, increasing the DC by 1 for every previous such check. Failure, including inability to make
+      the save, reduces it to 0 HP and begins dying. It cannot regain HP until it can breathe; breathing resets the timer.
+      Its droning powers are unavailable while it cannot breathe or is Incapacitated.
+  - name: Dead-Air Sense
+    description: Detects the presence and location of undead within 60 ft. that are not behind total cover. This detects neither
+      identity nor thoughts, does not see through solid barriers, and grants no ability to affect another plane or an Ethereal
+      creature.
+  - name: Crystal Claw Hold
+    description: 'Can hold one Medium or smaller creature with one claw. That occupied claw can attack only its captive. The
+      captive is Grappled: it cannot take move actions except the condition''s contested Strength option to move both creatures
+      5 ft., and has disadvantage on Block checks. At the start of its turn it may make a DC 15 Strength or Dexterity check
+      without an action, escaping on success; it may also spend an action to repeat that check. The hold ends on release without
+      an action, the breather becoming Incapacitated, or separation beyond 10 ft. Carrying a captive halves its movement and
+      requires room for both bodies.'
+  - name: Magical Claws
+    description: Its claws are magical for damage resistance and immunity. This does not bypass the Ethereal condition, make
+      attacks across planes, or grant an ability to strike through a solid barrier.
+  actions:
+  - name: Multiattack
+    description: Makes two Crystal Claw attacks, respecting its occupied claw.
+  - name: Crystal Claw
+    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 9 (1d8 + 5) slashing damage.
+      If its hold is free, a Medium or smaller creature struck makes a DC 15 Strength save or is Grappled in the Crystal Claw
+      Hold.'
+  - name: Quelling Drone (Recharge 5–6)
+    description: 'Each undead of its choice within 30 ft. that can hear it and is not behind total cover makes a DC 13 Wisdom
+      save. Failure: Incapacitated and Snared for up to 1 minute; success: no effect. An affected undead repeats the save
+      at the start of each of its turns without an action, ending both conditions on success. Damage, leaving 30 ft., no longer
+      hearing the breather, or the breather becoming Incapacitated or unable to breathe also ends both. A successful save,
+      or this effect ending for any reason, grants immunity to Quelling Drone from every Undead-Quelling Crystal Breather
+      for 24 hours. This magical sound is not Charmed; ordinary immunity to Charmed alone does not prevent it. Deafened creatures
+      are unaffected. It has no effect on other creature types, creates no allegiance or control, and cannot be Blocked. Roll
+      recharge at the start of its turn.'
+  reactions:
+  - name: Shifting Barbs
+    description: After a creature within 5 ft. deals damage to it with a melee attack, it may use its reaction to deal 2 (1d4)
+      piercing damage to that attacker. This automatic damage cannot be Blocked. Reach attacks made from farther away do not
+      trigger it.
+  block_rules: 'Rested Block is max(0, Dexterity modifier), here 1; check +1 using Dexterity only. Natural armor and claws
+    grant no equipment Block or training. After a hit and before damage, spend 1 Block; success negates blockable damage and
+    attached unblocked-strike effects. Critical hits impose disadvantage on the check. Automatic and saving-throw-only effects
+    cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after
+    a rest.'
+  reference: https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Susuruss
