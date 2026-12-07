@@ -1804,3 +1804,60 @@ entries:
     unblocked-strike riders. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot
     be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest;
     a short rest normally takes 1 day and a long rest 1 week.
+
+- name: Crestwing Pterosaur
+  group: Flying dinosaurs
+  meta: Huge beast, neutral
+  size: Huge
+  type: beast
+  alignment: neutral
+  cr: '6'
+  ac: 17 (natural armor)
+  hp: 76 (9d8 + 36)
+  speed: 40 ft., fly 100 ft.
+  abilities:
+    str: '26'
+    dex: '11'
+    con: '18'
+    int: '2'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  description: A huge crested pterosaur that hunts the warm coasts and tropical islands, roosting above its prey.
+  traits:
+  - name: Poor Flight
+    description: It cannot hover. During a fly move it must travel at least 20 ft. straight before each turn of
+      up to 90 degrees; a shorter move may remain straight. It cannot turn more sharply in place. If it becomes
+      Incapacitated or loses its flying speed while aloft, it falls.
+  - name: Low-Light Vision
+    description: Advantage on sight-based Perception checks in dim light. This does not allow seeing through darkness.
+  - name: Trained Mount
+    description: A willing creature can carry a rider with a fitted exotic saddle. Rider and mount pay their own
+      movement and actions on their own turns. Riding grants no control, free attack or additional mount turn.
+      A magical effect controlling a mount supplies its own control terms.
+  - name: Scent
+    description: Within 30 ft., scent detects that a creature with an odor is present, but not its exact space.
+      It does not permit sight-only targeting or negate unseen-target disadvantage.
+  actions:
+  - name: Multiattack
+    description: As one action, make one Bite and two Claw attacks.
+  - name: Bite
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 +8 piercing
+      damage.'
+  - name: Claw
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 +6 slashing
+      damage.'
+  block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
+    DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
+    Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot
+    be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment
+    Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
+    after a rest. A short rest takes one day; a long rest takes one week.'
+  block: 0 / +0 check
+  encounter_theme: Waters & shores
+  saving_throws: STR +8, DEX +3, CON +7, INT -4, WIS +4, CHA -1
+  skills: Perception +4
+  senses: low-light vision, scent 30 ft.(imprecise), passive Perception 14
+  languages: —
+  reference: https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dinosaur, Dragonnel

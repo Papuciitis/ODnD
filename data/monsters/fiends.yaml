@@ -941,3 +941,158 @@ entries:
     and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent
     Block returns after a rest.
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Hollow Maw / Grain-Thief
+
+- name: Ice Mantis Devil
+  group: Devils
+  meta: Large fiend (devil), lawful evil
+  size: Large
+  type: fiend (devil)
+  alignment: lawful evil
+  cr: '8'
+  ac: 26 (natural armor)
+  hp: 54 (12d8)
+  speed: 40 ft.
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '18'
+    int: '16'
+    wis: '14'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: reconstructed
+  description: An insectile infernal officer whose pale body resembles a mantis carved from ice. Its enchanted
+    spear numbs prey while ice walls divide the battlefield.
+  traits:
+  - name: Infernal Wards
+    description: Advantage on saving throws against spells and other magical effects. An attack that is magical
+      or made with a silvered weapon bypasses the printed physical attack immunity.
+  - name: Regeneration
+    description: At the start of its turn while it has at least 1 HP, regain 1 HP, up to maximum 54. At 0 HP it
+      cannot regenerate. This recovery uses no action and does not restore Block or other resources.
+  - name: Fear Aura
+    description: 'When a living enemy that can perceive the devil first enters within 30 ft. or begins its turn
+      there, it makes a DC 15 WIS save, at most once per turn. Failure: Afraid of this devil for 1 minute; repeat
+      at the end of each turn, ending on success. Initial or later success grants 24-hour immunity to this devil''s
+      aura. While already Afraid from it, no new aura save or fear escalation occurs. The aura ends on the devil''s
+      death or Incapacitated; it has no effect through total cover.'
+  - name: Infernal Magic
+    description: Fly, Wall of Ice, Darkness and Borrowed Shape share three uses per day; spend one use for one
+      action below. Each spent use returns after 24 hours. Detect Magic is at will. Only one of these magical
+      effects may be started on this devil's turn, replacing its action rather than adding an extra action. Concentrate
+      on only one effect at a time; beginning another ends the first. Concentration ends on death, Incapacitated,
+      or a condition that forbids it. After taking damage, make a CON save against DC 10 or half the damage rounded
+      down, whichever is higher, ending concentration on failure. Concentration saves use CON +7. Darkness is
+      the linked current cantrip; the other effects are intrinsic creature powers. No new compendium spell is
+      added.
+  - name: Darkness Cantrip Passive
+    description: The linked Darkness cantrip grants darkvision 60 ft. While in darkness, it adds +1 to the DC
+      and spell attack rolls of other spells and cantrips it casts. This profile has no other cast spells; its
+      weapon attacks and intrinsic creature powers receive no such bonus. Its source Hit Dice do not select a
+      character-level cantrip upgrade.
+  actions:
+  - name: Multiattack
+    description: As one action, make two Claw attacks, one Enchanted Spear attack and one Bite attack. Resolve
+      each attack separately.
+  - name: Claw
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 slashing
+      damage.'
+  - name: Bite
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d4 piercing
+      damage.'
+  - name: Enchanted Spear
+    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 3d4 cold damage,
+      and a creature makes a DC 15 STR save. Failure: Hobbled and Dazed for 1 minute; success: no conditions.
+      Repeat at the end of each turn, ending both on success. Multiple spear strikes do not stack or reset an
+      existing duration.'
+  - name: Fly (Infernal Magic)
+    description: Spend one shared use as an action to gain fly 60 ft.(hover) for up to 10 minutes while concentrating.
+      Only the devil gains flight. If the effect ends aloft, it immediately descends up to 60 ft. without damage;
+      if still airborne it falls normally. Its 40 ft. walking speed remains unchanged.
+  - name: Wall of Ice (Infernal Magic)
+    description: Spend one shared use as an action and concentrate for up to 1 minute. At visible points within
+      60 ft., form up to four contiguous 10 ft.-wide, 10 ft.-high, 1 ft.-thick ice panels, resting on a solid
+      surface. Panels cannot overlap a creature or object; this use cannot entrap a body within ice. Each panel
+      has AC 12, 20 HP, immunity to cold/poison/psychic and vulnerability to fire. It blocks movement and sight;
+      destroying one opens that panel. The ice does not deal automatic damage and vanishes when concentration
+      ends. Only one wall may exist from this devil.
+  - name: Darkness (Infernal Magic)
+    description: Spend one shared Infernal Magic use and cast the current Darkness occult cantrip as an action,
+      making its somatic gesture with a free forelimb. Use its base 30-ft.-diameter sphere (15-ft. radius), centered
+      within 60 ft. Bright light becomes dim, dim light becomes dark, and small or dim lights such as candles,
+      small torches and matches are extinguished. Darkvision works normally in the dimmed area; no special sight-blocking
+      darkness is created. Maintain this effect for up to 1 minute while concentrating, using the printed CON
+      +7 damage checks; this is a creature-specific duration cap. It deals no damage and grants no free cantrip
+      upgrade. The three shared daily uses remain the limit even though the linked spell is a cantrip.
+  - name: Borrowed Shape (Infernal Magic)
+    description: Spend one shared use as an action to appear as one Medium or Large humanoid or beast it has seen,
+      for up to 1 hour. The devil's size remains Large for space, reach and squeezing; this is an appearance change,
+      not a copied body. It retains all current statistics and cannot gain attacks, movement, senses, equipment,
+      spellcasting or resources. It may end the disguise as a bonus action; it also ends on death. A creature
+      that touches it or spends an action studying it can make a DC 15 INT (Deduction) check, recognizing the
+      disguise on success. No concentration is required.
+  - name: Detect Magic
+    description: As an action, sense whether magic is present within 30 ft. until the end of its next turn. For
+      that duration it can see a faint aura around a visible magical creature, object or effect in range; it learns
+      no identity, command word or full rules. Total cover blocks this sense. This action neither starts another
+      effect nor breaks concentration.
+  - name: Ice Storm (1/day)
+    description: As an action, choose a visible point within 90 ft. Each creature in a 20 ft.-radius, 40 ft.-high
+      cylinder there makes a DC 15 DEX save, taking 2d8 bludgeoning plus 4d6 cold damage on failure or half of
+      both on success. The ground in the cylinder is difficult terrain until the end of the devil's next turn.
+      This saving-throw damage cannot be Blocked. This single use returns after 24 hours; no concentration is
+      required.
+  - name: Call Lesser Devil (1/day)
+    description: As an action, choose an unoccupied space on a supporting surface within 30 ft. and roll d100
+      . On 01-30, one existing Imp appears there for up to 1 minute while this devil concentrates; on 31-100 nothing
+      arrives. The attempt is spent either way and returns after 24 hours. Use the existing Imp profile with its
+      current HP/resources; its own summon/create/control powers are unavailable. It takes its first normal turn
+      after the devil's next turn, then follows that initiative; no arrival attack or extra turn. The devil must
+      spend its bonus action each turn to direct its next action; otherwise the Imp only moves away from danger
+      and Dodges, imposing disadvantage on attacks against it until its next turn. It obeys no command to summon,
+      create or control another creature. It vanishes on death, at the end of the minute, beyond 120 ft., or when
+      concentration ends. Only one called creature can be present from this devil.
+  block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
+    DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
+    Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot
+    be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment
+    Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
+    after a rest. A short rest takes one day; a long rest takes one week.'
+  block: 2 / +2 check
+  encounter_theme:
+  - Tundra & taiga
+  - Fiends & cults
+  saving_throws: STR +7, DEX +5, CON +7, INT +6, WIS +5, CHA +7
+  damage_immunities: fire, poison; bludgeoning, piercing and slashing from attacks that are neither magical nor
+    silvered
+  damage_resistances: cold, acid
+  condition_immunities: Poisoned
+  senses: darkvision 60 ft.; sees Invisible creatures within 60 ft.; passive Perception 12
+  languages: Infernal; telepathy 60 ft.
+  casting_ability: CHA +4
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  reference: https://www.scribd.com/document/426828642/45203003-Missing-Monsters-1-0-pdf / Gelugon (Ice Devil)
+  spell_references:
+  - name: Darkness
+    group: Occult cantrips
+    source_spell: Darkness
+    level: '0'
+    current_rule:
+      id: occult_darkness
+      lvl: '0'
+      types:
+      - evocation
+      - abjuration
+      - passive
+      - concentration
+      - occult
+      - cantrip
+      casting: Action
+      components: Somatic
+      range: 30 foot sphere within 60 feet
+      effect: |-
+        As an action, cause a 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
+
+        Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+      upgrades: At 7th level, the area becomes a 60 foot sphere, and the inner 30 feet always become dark.

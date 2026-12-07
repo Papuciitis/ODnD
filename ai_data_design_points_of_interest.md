@@ -492,3 +492,53 @@ All 568 current ordinary spells and cantrips were read, including upgrades, pass
 Removed only two clearly editorial fragments from playable text: Minor Geomancy’s source comparison about bonus-action versus action casting, and Mud Servant’s “Current spell-scaling profile with complete standalone defaults.” The real action/effect rules and the Mud Servant casting/attack/Block instructions remain. Minor Geomancy’s source discrepancy is recorded above rather than presented as a spell effect.
 
 The existing browser `spellInfo.simpleAttack` heuristic reads prose rather than an explicit attack declaration. Correct possessives and joined hard wraps change its suggestion flag from false to true for Soul Lantern, Power Word: Perish, Burn Magic, Lesser Banish, Black Page Curse and Necrotic Curse. This may add default quick-action shortcuts or expose save-DC helpers; none has “spell attack”, so no automatic spell-attack roll is introduced. Soul Lantern and Lesser Banish illustrate false-positive suggestions. All casting options, resource costs and structured character mechanics remain equal. This existing inference weakness is recorded for a separately requested engine change; no spell-specific overrides or parser refactor were added.
+
+## 7 December 2026 — Sparse-theme source and conversion questions
+
+- **Frost-Breath Werewolf:** Source CON 16 implies +27 over 9 HD, but HP remains printed 58 (9d8 +18).
+- **Frost-Breath Werewolf:** Printed breath 25 differs from 6d6 mean 21; both retained. Default use of fixed damage versus rolled damage remains a table choice.
+- **Frost-Breath Werewolf:** Spear ammunition two and curse recovery/duration are authored completions, not source claims.
+- **Arctic Dread Hound:** Scent 30 ft, finite howl reserve, fear recovery and throat-rip replacement are authored completions.
+- **Arctic Dread Hound:** The source calls the creature magical beast (cold, evil); current monstrosity preserves that distinction from Fiends.
+- **Arctic Dread Hound:** Source CR 3 retained only as provisional after changing accuracy/death handling.
+- **Ice Mantis Devil:** AC 26 is extremely high relative to 54 HP and provisional CR 8; retained intentionally, with source evidence rather than silent rebalance.
+- **Ice Mantis Devil:** INT 16 is the only printed ability score; other scores and all current DC/accuracy mathematics are authored.
+- **Ice Mantis Devil:** One-point regeneration stops at 0 HP; this bounds the omitted death/revival interaction.
+- **Ice Mantis Devil:** The source lists psionic modes but gives no usable subsystem; this conversion deliberately uses no hidden extra psionic actions.
+- **Ice Mantis Devil:** The ice-themed Tundra & taiga encounter label is a current authored context; infernal identity is the explicit source context.
+- **Spellshroud Lammasu:** Spellshroud's original broad magical-item negation needs table-managed mundane item values; suppression is not permanent disenchantment.
+- **Spellshroud Lammasu:** Miasma Cloud current effect ends an unfinished movement phrase; use the stationary option only, noting this limitation. Do not repair the global spell here.
+- **Spellshroud Lammasu:** Speak Tongues puts 1 minute in its range field and provides only rough comprehension at DC 18; neither is silently replaced with 5e Comprehend Languages.
+- **Spellshroud Lammasu:** Pyromancy timing gaps are completed locally: maintained rays cost actions and undefined concentration checks use DC 10 CON.
+- **Spellshroud Lammasu:** The benevolent D&D/Pathfinder Lammasu is not a numerical or ecological donor; Grasslands & savannas would be unsupported.
+- **Werefalcon:** Source statistics unchanged inboth forms grants naturalarmor 15, flight 60 and Talons inhumanoidform too; retained explicitly.
+- **Werefalcon:** Mountains & highlands and Grasslands & savannas are encounter contexts inferred from source high vantage/aerialsentinel behavior; no source biome claim.
+- **Cragwing Sky Hunter:** Printed 76(8d10 +32) is arithmetically consistent and preserved.
+- **Cragwing Sky Hunter:** Printed +14 accuracy differs fromthe natural interpretation +12; original totals remain archived despitecurrent +11 forboth.
+- **Cragwing Sky Hunter:** No tailattack, breath, blindfightingfeat engine, Power Attack option or smallercompanion statistics have been invented.
+- **Crestwing Pterosaur:** Printed 76(9d8 +36) has arithmetic mean 76.5, conventionally rounded 76; preserved.
+- **Crestwing Pterosaur:** Natural profile printedclaw +6 differs from STRmodifier +8; retain +6 damage deliberately.
+- **Crestwing Pterosaur:** No tailattack, breath, blindfightingfeat engine, Power Attack option or smallercompanion statistics have been invented.
+- **Jungle Swooping Reptile:** Printed speed omits flight despite flight-dependent rules; current fly 50 ft. is explicitly authored.
+- **Jungle Swooping Reptile:** Printed passive Perception 9 disagrees with Perception +1 (normally passive 11). Printed Dive Attack fixed damage 11 disagrees with the usual floor-average of 3d6 (10). Both source numbers remain unchanged.
+- **Anaconda Dragon:** Source HP 65 does not equal the usual floor-average of 7d10 + 21 (59). Source +6 attacks do not equal STR +4 plus printed proficiency +3. These values remain fixed.
+- **Anaconda Dragon:** Swallow lacks a DC and living escape in the source; current values and counterplay are explicit authored completions.
+- **Komodofolk Venom-Spear Hunter:** Printed Bite fixed damage 8 differs from floor-average 1d8 + 3 (7); retained rather than silently corrected.
+- **Komodofolk Venom-Spear Hunter:** No habitat is printed. Jungle assignment is an authored encounter suggestion. Lick omits a specific mechanical payload; the current coating deliberately reuses Bite's finite saliva effect.
+- **Apefolk Spear Hunter:** The printed two-handed thrown spear is unusual but unambiguous: 8 (1d10 + 3). Retained.
+- **Apefolk Spear Hunter:** Printed leather AC 14 differs from the current leather plus DEX calculation (15). Source monster AC remains fixed.
+- **Apefolk Spear Hunter:** Do not substitute the current enraged condition for Nasty Temper's source-defined fury.
+- **Venomclaw Jungle Stalker:** Lore calls the venom paralytic, but the actual action defines hallucinations and disadvantage only. No Paralyzed condition is invented.
+- **Venomclaw Jungle Stalker:** The +2 damage modifier on Venomous Digit is printed despite DEX +3 and STR −1; preserved rather than normalized.
+- **Leaf-Skinned Apefolk:** Source encounter and racial appendix disagree: 30 vs 40 ground speed, +3 vs +2 natural armor, and racial-HD claims. Preserve the encounter donor and archive the conflicting appendix.
+- **Leaf-Skinned Apefolk:** Source Stealth +13/+21 and unexplained parenthetical (7) values are retained in evidence, not copied into a modern proficiency stack.
+- **Leaf-Skinned Apefolk:** Current CR 2 is provisional. No imported Pathfinder XP, BAB, CMB/CMD, touch AC or legacy feat is treated as an active current rule.
+- **Ram-Horned Lion:** Printed Bite 11 (2d6 + 3) and Ram 13 (2d8 + 3) disagree with their floor-averages 10 and 12. Retained as source data.
+- **Ram-Horned Lion:** Keen Smell source text includes hearing; current Keen Hearing and Smell preserves that exact coverage.
+- **Rattlesnake Wyrm:** Printed attacks +9 differ from STR +5 plus PB +3 (normally +8); Bite damage uses +6 rather than STR +5. Both are retained.
+- **Rattlesnake Wyrm:** Printed Stealth +7 differs from DEX +3 plus PB +3 (normally +6); passive Perception 15 has no corresponding printed skill (untrained WIS +2 would give 12). Retained.
+- **Rattlesnake Wyrm:** Source omits rapid-rattle/spittle action costs, Tail Slap attack bonus and blindness duration. Current completions are explicit; no grassland ecology is invented.
+
+- **Spellshroud Lammasu, local rulings:** Current Enchant does not state the initial save outcome explicitly; this creature uses success=no belief, failure=compatible belief, with successful inconsistency saves ending it and the printed expiry save unchanged. Current Miasma Cloud leaves movement distance and base sphere dimension unclear; this creature’s third-level casting is stationary with diameter20ft/radius10ft. No global spell rule is corrected. Interruption adds costs only when an actual spell or interrupting effect specifies them.
+- **Ice Mantis Devil, current Darkness:** Uses the actual Occult cantrip’s dimming, somatic component and passive, not legacy absolute darkness. The limited shared reserve remains; base diameter30ft/radius15ft and a one-minute concentration cap are explicit creature rulings. Other intrinsic powers are not spells for its passive DC/attack bonus.
+- **Anaconda Dragon, swallowed body:** Interior AC13/sharedHP/no internal Block and nearest-legal escape placement are explicit completions. No additional swallow suffocation clock is inferred; pre-existing environmental breath deprivation continues under its own rule.

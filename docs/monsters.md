@@ -143,3 +143,5 @@ The [twelve-creature wild-folk/fey batch](creature-source-additions.md#wild-folk
 The [fifteen lore adaptations](lore-creatures.md) document online origins, recovered rules and explicitly authored completions in their canonical families.
 
 The [24 ocular adaptations](contents-creatures.md) document independently researched legacy rules, refined current names/placements and explicit authored completions for the former contents-only queue.
+
+The [15 sparse-theme additions](sparse-theme-creatures.md) start with the least-populated encounter themes, with exact coverage counts, mixed-source conversions and the new Apefolk/Lizardfolk families.

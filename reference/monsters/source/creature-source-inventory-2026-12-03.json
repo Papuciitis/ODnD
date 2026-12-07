@@ -1,6 +1,6 @@
 {
   "title": "Creature inventory and compendium placement",
-  "review_date": "2026-12-03",
+  "review_date": "2026-12-07",
   "scope": "Reviewed source inventory with reusable names; 173 profiles are added across seventeen incremental batches, including 24 researched contents-only adaptations; 154 mechanically backed candidates remain queued.",
   "classification_note": "Family, subgroup, encounter themes and proposed names are editorial choices. Source names, types and locations retain their source meaning.",
   "sources": [
@@ -947,7 +947,12 @@
       "new_family": false,
       "naming_reason": "Uses the mythological creature name and identifies this winged beast's distinctive anti-magic shroud.",
       "rename_reason": "Uses the mythological creature name and identifies this winged beast's distinctive anti-magic shroud.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Dungeons & lairs",
+        "Magic & artifice"
+      ]
     },
     {
       "name": "Man-Eater Shell",
@@ -1413,7 +1418,11 @@
       "source_type": "Medium monstrosity, unaligned",
       "naming_reason": "Aggressive winged jungle reptile that swoops down on prey with claws and teeth.",
       "rename_reason": "Aggressive winged jungle reptile that swoops down on prey with claws and teeth.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Jungles"
+      ]
     },
     {
       "name": "Sepulchral Stalker",
@@ -3181,7 +3190,7 @@
       "page": null,
       "kind": "statblock",
       "family": "dragons",
-      "group": "Hybrid dragons",
+      "group": "Serpentine dragons",
       "themes": [
         "Wilderness"
       ],
@@ -3206,7 +3215,13 @@
       "new_family": false,
       "naming_reason": "Names the serpentine dragon by its anaconda anatomy.",
       "rename_reason": "Names the serpentine dragon by its anaconda anatomy.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Jungles",
+        "Swamps & marshes",
+        "Dungeons & lairs"
+      ]
     },
     {
       "name": "Dragonbat",
@@ -3887,7 +3902,7 @@
       "page": null,
       "kind": "statblock",
       "family": "dragons",
-      "group": "Serpentine dragons",
+      "group": "Rattling forest dragons",
       "themes": [
         "Wilderness"
       ],
@@ -3912,7 +3927,11 @@
       "new_family": false,
       "naming_reason": "Names the venom-spitting dragon by its serpent form and rattle.",
       "rename_reason": "Names the venom-spitting dragon by its serpent form and rattle.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Forests"
+      ]
     },
     {
       "name": "Ravager",
@@ -4419,7 +4438,12 @@
       "new_family": false,
       "naming_reason": "Names the cold-adapted lycanthrope by its frost breath.",
       "rename_reason": "Names the cold-adapted lycanthrope by its frost breath.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Tundra & taiga",
+        "Horror & hauntings"
+      ]
     },
     {
       "name": "Astral Hare",
@@ -5301,7 +5325,7 @@
       "page": 31,
       "kind": "statblock",
       "family": "lizardfolk",
-      "group": "Marsh lizardfolk",
+      "group": "Komodofolk hunters",
       "themes": [
         "Wilderness"
       ],
@@ -5323,10 +5347,14 @@
       "existing_name_matches": [],
       "source_page": "31",
       "family_file": "data/monsters/lizardfolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "Names the Komodo-like humanoid by its hunting role and venom-coated spear.",
       "rename_reason": "Names the Komodo-like humanoid by its hunting role and venom-coated spear.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Jungles"
+      ]
     },
     {
       "name": "Phobrix",
@@ -5620,7 +5648,12 @@
       "family_file": "data/monsters/humanoid-horrors.yaml",
       "new_family": false,
       "naming_reason": "The generic lycanthrope title identifies the falcon form.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Mountains & highlands",
+        "Grasslands & savannas"
+      ]
     },
     {
       "name": "Whipsnare",
@@ -5865,7 +5898,7 @@
       "page": 10,
       "kind": "statblock",
       "family": "apefolk",
-      "group": "Apefolk",
+      "group": "Apefolk hunters",
       "themes": [
         "Wilderness"
       ],
@@ -5887,10 +5920,15 @@
       "existing_name_matches": [],
       "source_page": "10",
       "family_file": "data/monsters/apefolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "naming_reason": "Names the simian humanoid by its spear and hunting role.",
       "rename_reason": "Names the simian humanoid by its spear and hunting role.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Jungles",
+        "Mountains & highlands"
+      ]
     },
     {
       "name": "Coastal Sentinel",
@@ -6689,7 +6727,7 @@
       "page": 35,
       "kind": "statblock",
       "family": "monstrosities",
-      "group": "Hybrid predators",
+      "group": "Horned hybrid predators",
       "themes": [
         "Wilderness"
       ],
@@ -6714,7 +6752,12 @@
       "new_family": false,
       "naming_reason": "Names the hybrid by its lion body and ramming horns.",
       "rename_reason": "Names the hybrid by its lion body and ramming horns.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Grasslands & savannas",
+        "Mountains & highlands"
+      ]
     },
     {
       "name": "Mofo",
@@ -6788,7 +6831,7 @@
       "page": 38,
       "kind": "statblock",
       "family": "monstrosities",
-      "group": "Jungle horrors",
+      "group": "Jungle stalkers",
       "themes": [
         "Wilderness",
         "Horror & hauntings"
@@ -6814,7 +6857,12 @@
       "new_family": false,
       "naming_reason": "Names the nocturnal jungle predator by its hallucination-inducing claw venom.",
       "rename_reason": "Names the nocturnal jungle predator by its hallucination-inducing claw venom.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Jungles",
+        "Horror & hauntings"
+      ]
     },
     {
       "name": "Necromantis",
@@ -7467,7 +7515,12 @@
       "new_family": false,
       "naming_reason": "The devil resembles an ice-carved mantis and uses cold magic and an enchanted spear.",
       "rename_reason": "The devil resembles an ice-carved mantis and uses cold magic and an enchanted spear.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Tundra & taiga",
+        "Fiends & cults"
+      ]
     },
     {
       "name": "Hamatula (Barbed Devil)",
@@ -9615,7 +9668,9 @@
       "source_type": "CE Medium magical beast (cold, evil)",
       "naming_reason": "The canine pack hunter stalks prey in arctic terrain.",
       "rename_reason": "The canine pack hunter stalks prey in arctic terrain.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": "Tundra & taiga"
     },
     {
       "name": "Dragonnel",
@@ -9640,7 +9695,9 @@
       "source_type": "NE Huge magical beast",
       "naming_reason": "The flying magical beast hunts over temperate hills and can serve as a mount or guardian.",
       "rename_reason": "The flying magical beast hunts over temperate hills and can serve as a mount or guardian.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": "Mountains & highlands"
     },
     {
       "name": "Dinosaur, Dragonnel",
@@ -9665,7 +9722,9 @@
       "source_type": "N Huge animal",
       "naming_reason": "The natural animal profile describes a pteranodon offshoot that lives near warm coasts.",
       "rename_reason": "The natural animal profile describes a pteranodon offshoot that lives near warm coasts.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": "Waters & shores"
     },
     {
       "name": "Dragonnel Companion",
@@ -9696,7 +9755,7 @@
       "page": "5–6 (statblock and lore begin on 5; racial-trait continuation on 6)",
       "kind": "verified complete encounter statblock; complete racial-trait appendix",
       "family": "apefolk",
-      "group": "Kech forest hunters",
+      "group": "Leaf-skinned apefolk",
       "themes": [
         "Wilderness",
         "Horror & hauntings"
@@ -9710,11 +9769,17 @@
       "existing_name_matches": [],
       "source_page": "5–6 (statblock and lore begin on 5; racial-trait continuation on 6)",
       "family_file": "data/monsters/apefolk.yaml",
-      "new_family": true,
+      "new_family": false,
       "source_type": "NE Medium monstrous humanoid",
       "naming_reason": "The tree-dwelling apefolk have leaf-like skin and ambush prey in forests.",
       "rename_reason": "The tree-dwelling apefolk have leaf-like skin and ambush prey in forests.",
-      "import_status": "queued"
+      "import_status": "added",
+      "addition_batch": "2026-12-07-sparse-theme-creatures",
+      "current_encounter_theme": [
+        "Forests",
+        "Jungles",
+        "Tundra & taiga"
+      ]
     },
     {
       "name": "Barrow Wight Spawn",
@@ -9747,7 +9812,7 @@
     "Cross-reference": 2,
     "Contents only": 24
   },
-  "current_creature_count": 570,
+  "current_creature_count": 585,
   "naming_policy": "Reusable creature species, anatomy and roles replace personal/NPC, setting, guild and distinctive source identities. Original titles remain in evidence; ordinary generic taxonomy can remain.",
   "naming_review_date": "2026-12-03",
   "added_batches": [
@@ -9852,9 +9917,15 @@
       "label": "Ocular creatures from forgotten editions",
       "order": 19,
       "count": 24
+    },
+    {
+      "id": "2026-12-07-sparse-theme-creatures",
+      "label": "Creatures of tundra, jungle and grassland",
+      "order": 20,
+      "count": 15
     }
   ],
-  "added_count": 173,
-  "queued_candidate_count": 154,
+  "added_count": 188,
+  "queued_candidate_count": 139,
   "pre_batch_creature_count": 397
 }

@@ -1613,3 +1613,147 @@ entries:
       Make one Tail attack with its normal attack roll, reach and Block.
   saving_throws: DEX +10, CON +13, INT +4, WIS +9
   skills: Perception +9
+
+- name: Anaconda Dragon
+  group: Serpentine dragons
+  encounter_theme:
+  - Jungles
+  - Swamps & marshes
+  - Dungeons & lairs
+  meta: Large dragon, chaotic evil
+  size: Large
+  type: dragon
+  alignment: chaotic evil
+  cr: '5'
+  xp: '1800'
+  ac: '13'
+  hp: '65'
+  speed: 35 ft., fly 80 ft., swim 35 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '19'
+    dex: '14'
+    con: '16'
+    int: '8'
+    wis: '12'
+    cha: '7'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  description: A winged, amphibious dragon with an anaconda body, color-changing scales and coils strong enough
+    to hold prey while it feeds.
+  traits:
+  - name: Amphibious
+    description: It breathes air and water.
+  - name: Changing Scales
+    description: It has advantage on Dexterity (Stealth) checks. Perception checks made to locate it have disadvantage.
+      This does not make it Invisible or allow hiding while plainly visible without cover or concealment.
+  - name: Coil Hold
+    description: |-
+      It can hold one creature with Constrict. The captive is Grappled and Snared: it cannot move and has disadvantage on Block checks. The dragon has advantage on Bite attacks against that captive. At the start of each of the captive's turns it makes one DC 16 Strength check without an action; success ends the hold, and failure deals 2d8 + 4 bludgeoning damage once. This recurring damage cannot be Blocked. The captive can also spend its action to make a DC 16 Strength or Dexterity check, ending the hold on success without another damage event on failure.
+
+      The dragon cannot Constrict another target while holding one. It can Constrict its current captive again for the attack's ordinary damage, without creating an additional hold or recurring-damage trigger. It can release the hold without an action. The hold ends if the dragon is Incapacitated or the captive leaves its 10-ft. reach. Carrying the captive halves the dragon's movement and is limited by its carrying capacity and space for both creatures.
+  - name: Inside the Dragon
+    description: |-
+      One swallowed creature can be inside it at a time, independently of its one Coil Hold. A swallowed creature is Blinded and Snared and has total cover against attacks and effects originating outside the dragon. At the start of each of the dragon’s turns, that captive takes 4d6 acid damage, which cannot be Blocked. Interior attacks use the dragon’s body AC 13 and reduce the same HP pool as external damage; the dragon cannot Block attacks from inside. The captive can attack from adjacent range subject to Blinded, or spend its action for a DC 16 Strength or Dexterity check to escape.
+
+      A successful escape places it Prone in a legal unoccupied space within 5 ft. of the dragon, or the nearest legal unoccupied space beyond that if no adjacent space can hold it; it cannot be placed inside a creature or solid object, and ordinary falling applies if unsupported. Leaving ends the swallowed conditions. The dragon can regurgitate the captive without an action using this same placement. If it dies, digestion stops and the captive is no longer Snared by it; spending 5 ft. of movement lets the captive crawl out using the same placement, ending Blinded from swallowing. An adjacent ally may spend an action to pull out a willing or Incapacitated captive, using the same placement.
+
+      The swallowed state is not a second Coil Hold. Swallowing alone imposes no extra suffocation timer. Breath deprivation already caused by the surroundings continues under its existing rule until the captive can breathe.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 10 ft., one creature; Block DC 14. Unblocked strike: 11 (2d6
+      + 4) piercing damage. The target then makes a DC 15 Constitution save, taking 24 (7d6) poison damage on
+      failure or half on success. A successful Block prevents both damage and this venom save.'
+  - name: Constrict
+    description: 'Melee attack: +6 to hit, reach 10 ft., one creature; Block DC 14. Unblocked strike: 2d8 + 4
+      bludgeoning damage and the target enters its Coil Hold if that hold is empty. No size cap is added to the
+      printed hold; moving a captive still requires sufficient carrying capacity. A Block prevents the hold.'
+  block_rules: 'Rested Block 2 = DEX modifier 2, minimum 0; check +2. Natural armor and natural weapons add no
+    equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that
+    attack''s Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage.
+    Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and
+    spend it first. Spent Block recovers after a rest.'
+  skills: Perception +4
+  senses: darkvision 60 ft., passive Perception 14
+  languages: —
+  bonus_actions:
+  - name: Swallow
+    description: Immediately after its unblocked Bite strike on its own turn against a Medium or smaller creature
+      still within 10 ft., spend its bonus action to attempt to swallow that creature. If its stomach is empty,
+      the target makes a DC 16 Dexterity save. Failure swallows it; success leaves it outside with no additional
+      damage. If it was in Coil Hold, swallowing ends that hold. This ability makes no extra Bite attack and uses
+      the Inside the Dragon procedure.
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Draconda
+- name: Rattlesnake Wyrm
+  group: Rattling forest dragons
+  encounter_theme:
+  - Forests
+  meta: Large dragon, unaligned
+  size: Large
+  type: dragon
+  alignment: unaligned
+  cr: '7'
+  xp: '2900'
+  ac: '17'
+  hp: '142'
+  speed: 40 ft., fly 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '20'
+    dex: '16'
+    con: '18'
+    int: '12'
+    wis: '14'
+    cha: '10'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  description: A rattlesnake-bodied forest dragon whose warning tail becomes a fear-inducing rattle when intruders
+    approach its hunting ground.
+  traits:
+  - name: Warning Rattle
+    description: It can sound a slow warning rattle audible up to 100 ft. as ordinary communication on its turn.
+      This warning alone inflicts no fear or other condition. The rapid, fear-inducing rattle requires the separate
+      action.
+  actions:
+  - name: Multiattack
+    description: Action; make one Bite attack and two Claws attacks. Resolve each attack and Block separately.
+  - name: Bite
+    description: 'Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 15 (2d8 +
+      6) piercing damage plus 7 (2d6) poison damage.'
+  - name: Claws
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 12 (2d6 + 5)
+      slashing damage.'
+  - name: Rapid Rattle
+    description: Action; every other creature within 60 ft. that can hear the rattle makes a DC 16 Wisdom save.
+      Failure makes it afraid of the dragon for 1 minute; success has no effect. Afraid imposes a −1d8 penalty
+      to d20 rolls, and while it can detect the dragon it must spend its move actions moving away at the start
+      of its turn or forfeit them. At the end of each affected creature's turns it repeats the Wisdom save, with
+      disadvantage if the dragon is within its line of sight, ending this fear on success. The rattle does not
+      reapply or extend fear to a creature already afraid from this dragon, so repeated uses cannot escalate or
+      indefinitely refresh that same fear. This save-only effect cannot be Blocked.
+  - name: Venom Spittle (Recharge 5–6)
+    description: Action; spit venom in a 90-ft.-long, 10-ft.-wide line originating at the dragon. Every other
+      creature in the line makes a DC 16 Constitution save. Failure deals 42 (12d6) poison damage and makes it
+      Blinded for 1 minute; success deals half damage and avoids Blinded. A Blinded creature or an adjacent helper
+      can spend an action and enough clean water or another harmless washing liquid to rinse its eyes, ending
+      this blindness early. A creature that cannot be Blinded ignores only that condition, not the damage. This
+      save-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; recharge
+      on 5–6.
+  block_rules: 'Rested Block 3 = DEX modifier 3, minimum 0; check +3. Natural armor and natural weapons add no
+    equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that
+    attack''s Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage.
+    Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and
+    spend it first. Spent Block recovers after a rest.'
+  skills: Stealth +7
+  senses: blindsight 120 ft., darkvision 120 ft., passive Perception 15
+  languages: —
+  reactions:
+  - name: Tail Slap
+    description: 'When a creature within 10 ft. hits the dragon with an attack, the dragon can spend its reaction
+      after that triggering attack is resolved to make this melee attack against that creature: +9 to hit, reach
+      10 ft., one target; Block DC 17. Unblocked strike: 14 (2d8 + 5) bludgeoning damage. The target then makes
+      a DC 16 Dexterity save; failure pushes it 30 ft. directly away from the dragon, while success prevents the
+      push. Stop at solid obstacles; no extra collision damage is added. A Block prevents both damage and the
+      push save. A triggering hit can qualify even if the dragon Blocks it, but the dragon must still be able
+      to react after that attack.'
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Rattlewyrm
