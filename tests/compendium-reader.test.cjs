@@ -205,7 +205,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
   }
   document = new Node('document');
-  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
+  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a'], ['dev-feedback','div']]) { const node = new Node(tag); node.id = id; document.append(node); }
   document.getElementById = id => document.querySelector('#' + id);
   document.createElement = tag => new Node(tag);
   document.createElementNS = (_namespace, tag) => new Node(tag);
@@ -245,6 +245,39 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
+
+test('individual entries save review requests with dialog notes and export them beside review decisions from any page',async()=>{
+  const storage=new Map();
+  const shield={...entry('Paper Shield','Gear',{id:'paper_shield',description:'Original shield rules.'}),source:'items/shields.yaml',entryId:'["items","id","paper_shield"]'};
+  const draft={...entry('Paper Mist','Drafts',{review_status:'draft',effect:'Draft effect.'}),source:'reviews/drafts.yaml',entryId:'["geomancy-review","Drafts","Paper Mist"]'};
+  const data={items:[shield],feats:[{...entry('Paper Shield','Feats'),source:'feats/paper.yaml',entryId:'["feats","Feats","Paper Shield"]'}],'geomancy-review':[draft]};
+  const h=boot(data,'',{storage});
+  await h.route('#section=items&entry=Paper+Shield&group=Gear');
+  let control=h.reader.querySelector('.review-request');assert.ok(control,'Ordinary entries need the request checkbox');
+  control.querySelector('input').click();
+  const dialog=control.querySelector('dialog');assert.equal(dialog.open,true);
+  dialog.querySelector('textarea').value='Is the bonus for every shield?';
+  dialog.querySelectorAll('button').find(node=>node.textContent==='Save request').click();
+  await h.route('#section=geomancy-review&entry=Paper+Mist&group=Drafts');
+  assert.ok(h.reader.querySelector('.review-request'),'Review entries have the same request control');
+  const editor=h.reader.querySelector('.review-feedback');editor.querySelector('textarea').value='Keep this pending.';editor.querySelector('textarea').dispatch('input');
+  editor.querySelectorAll('input')[2].click();
+  await h.route('#section=feats&entry=Paper+Shield&group=Feats');
+  assert.equal(Boolean(h.reader.querySelector('.review-request').querySelector('input').checked),false,'The same title in another collection is independent');
+  await h.route('#section=items&entry=Paper+Shield&group=Gear');
+  assert.equal(h.reader.querySelector('.review-request').querySelector('input').checked,true);
+  await h.route('#');
+  const dev=h.document.getElementById('dev-feedback').querySelector('button');assert.ok(dev,'Export remains available on the home page');
+  dev.click();assert.equal(h.downloads.length,1);
+  const file=JSON.parse(await h.downloads[0].blob.text());
+  assert.equal(file.requests.length,1);assert.equal(file.requests[0].section,'items');
+  assert.equal(file.requests[0].source,'items/shields.yaml');assert.equal(file.requests[0].entryId,'["items","id","paper_shield"]');
+  assert.equal(file.requests[0].notes,'Is the bonus for every shield?');
+  assert.equal(file.records[0].decision,'more-review');assert.equal(file.records[0].notes,'Keep this pending.');
+  const reopened=boot(data,'',{storage});await reopened.route('#section=items&entry=Paper+Shield&group=Gear');
+  assert.equal(reopened.reader.querySelector('.review-request').querySelector('input').checked,true);
+  assert.equal(shield.details.description,'Original shield rules.');
+});
 
 const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
 const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
@@ -687,7 +720,7 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   const h = boot({monsters:[original]}, '', {storage});
   await h.route('#section=monsters');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Create monster').click();
-  let dialog = h.document.querySelector('dialog');
+  let dialog = h.document.querySelector('dialog.monster-editor-dialog');
   const input = (title, root=dialog) => root.querySelectorAll('label').find(label => label._text === title).querySelector('input');
   const destination = dialog.querySelectorAll('label').find(label => label._text === 'Source file').querySelector('select');
   assert.equal(destination.value, 'monsters/new-creatures.yaml');
@@ -715,9 +748,9 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert(names(reloaded).includes('Lantern wisp'));
   await h.route('#section=monsters&entry=Lantern+wisp&group=Custom+monsters');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Edit statblock').click();
-  dialog = h.document.querySelector('dialog'); input('Name').value = 'Discard this';
+  dialog = h.document.querySelector('dialog.monster-editor-dialog'); input('Name').value = 'Discard this';
   dialog.querySelectorAll('button').find(button => button.textContent === 'Cancel').click();
-  assert.equal(h.document.querySelector('dialog'), null);
+  assert.equal(h.document.querySelector('dialog.monster-editor-dialog'), null);
   assert.match(h.reader.textContent, /Lantern wisp/);
   assert.doesNotMatch(h.reader.textContent, /Discard this/);
 });
@@ -729,7 +762,7 @@ test('editing one browser statblock field leaves untouched numeric and authored 
   const h=boot({monsters:[creature]},'',{storage:new Map()});
   await h.route('#section=monsters&entry=Watch+captain&group=Guard');
   h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
-  const dialog=h.document.querySelector('dialog');
+  const dialog=h.document.querySelector('dialog.monster-editor-dialog');
   dialog.querySelectorAll('label').find(label=>label._text==='Name').querySelector('input').value='Gate captain';
   dialog.querySelector('form').dispatch('submit');await settle();
   const menu=h.reader.querySelector('.monster-entry-menu');
@@ -743,7 +776,7 @@ test('multi-theme editing shows one label per line and preserves unedited scalar
   const make=(name,id,theme)=>({...entry(name,'Guard',{id,hp:20,encounter_theme:theme}),source:'monsters/guards.yaml'});
   const storage=new Map(),originals=[make('Sea captain','sea',['Seas & coasts','Night encounters']),make('Night guard','night','Night encounters'),make('Lone scout','scout',['Forests & wilds'])];
   const h=boot({monsters:originals},'',{storage});
-  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog');};
+  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog.monster-editor-dialog');};
   let dialog=await open('Sea captain');
   const theme=()=>dialog.querySelectorAll('label').find(label=>label._text==='Theme / setting').querySelector('textarea');
   assert.equal(theme().value,'Seas & coasts\nNight encounters');
@@ -767,7 +800,7 @@ test('browser monster renames keep summon cards linked to their original identit
   const h = boot({monsters:[monster], spells:[spell]}, '', {storage:new Map()});
   await h.route('#section=monsters&entry=Skeleton&group=Undead');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Edit statblock').click();
-  const dialog = h.document.querySelector('dialog');
+  const dialog = h.document.querySelector('dialog.monster-editor-dialog');
   dialog.querySelectorAll('label').find(label => label._text === 'Name').querySelector('input').value = 'Rattler';
   dialog.querySelector('form').dispatch('submit'); await settle();
   await h.route('#section=spells&entry=Raise+skeleton&group=Occult+spells');

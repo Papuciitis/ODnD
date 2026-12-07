@@ -66,6 +66,9 @@
     if (content !== undefined) node.textContent = String(content);
     return node;
   }
+  if (globalThis.ReviewFeedback && byId("dev-feedback")) {
+    byId("dev-feedback").append(globalThis.ReviewFeedback.devToolbar({el}));
+  }
   const cap = text => String(text).charAt(0).toUpperCase() + String(text).slice(1);
   const countText = n => n.toLocaleString("en") + (n === 1 ? " entry" : " entries");
   const plain = value => value === null || typeof value !== "object";
@@ -1212,6 +1215,7 @@
     if (section.key === "monsters" && monsterViews) header.querySelector("h1")?.classList.add("sr-only");
     const links = relatedLinks(section, entry);
     if (links.childElementCount) header.append(links);
+    if (globalThis.ReviewFeedback) header.append(globalThis.ReviewFeedback.renderRequest(section.key, entry, {el}));
     reader.append(header);
     if (section.key === "geomancy-review") reader.append(geomancyNotice(section));
     let itemEditor;

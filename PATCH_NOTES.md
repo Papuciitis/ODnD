@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-07 - Request entry reviews and export Dev JSON
+
+- Added a Bring into review checkbox to every individual compendium entry, including Pending reviews. Checking opens a dialog for an optional note; requests and notes persist in this browser and can be edited or cleared.
+- Added a small Dev JSON download at the top right. It includes all saved entry requests plus existing Pending reviews decisions and notes, from every page. The review section's backup download exports the same notebook, and imports still accept older feedback files.
+- Included exact section, entry ID, source, group and name with each request so future review applications can locate the intended rule directly. Published rules, trees and calculations are unchanged.
+
 ## 2026-12-07 - Apply author decisions from Pending reviews
 
 - Published ten approved hex conversions as ordinary spells/cantrips and applied seven approved spreadsheet versions, including Shocking Grasp's higher-level text only and Savat's Desperate Rune at Occult 4.

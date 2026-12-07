@@ -1,6 +1,14 @@
 # Applying Pending reviews feedback
 
-Export decisions and notes from Pending reviews and supply that JSON with the changes you want applied. The browser notebook itself never edits game rules.
+Use **Bring into review** on any individual compendium entry to request a review. Checking it opens a dialog with an optional note. **Save request** saves the checkbox and note; Cancel or Escape discards the dialog changes. **Edit note** revisits a saved request, and unchecking clears it. Requests and feedback stay in this browser across navigation and reopening; they do not immediately add shared review cards or edit game rules.
+
+**Dev JSON**, at the top right of the compendium, downloads every saved request together with all Pending reviews decisions and notes, including entries outside the current page. Pending reviews' **Export backup** downloads the same complete file. **Import backup** accepts the new file or an existing version-1 backup. If browser storage is unavailable, the page warns you and keeps new feedback exportable until you close it.
+
+The new download is `odnd-dev-feedback.json`, with kind `vara.pending-review-feedback`, version `2`, the original `records` array and a separate `requests` array. Each request contains `section`, `entryId`, `source`, `group`, `name`, boolean `requested`, and plain-text `notes`. A false request explicitly records an unchecked entry and retains its previous note.
+
+When supplying the JSON, say which changes you want applied. For each active request, use its section and current entry ID to locate the exact entry; the source path, group and name are also included for human inspection. Add a review-only question referencing that entry, keeping the dialog note with the review. An existing review card should be reopened for more review or annotated, without creating a duplicate; an explicit bring-back request takes precedence over an older approval or rejection still in the notebook. Missing entries should be reported without restoring removed rules. A cleared request is not permission to delete the underlying rule.
+
+The compiler's applied-decision file below remains version 1. When applying a Dev JSON file, merge its `records` into that file using the existing format; handle `requests` as review cards separately. Archive the complete original version-2 export as evidence. Do not copy the whole version-2 download over the applied-decision file.
 
 The currently applied author export is `reference/reviews/pending-review-feedback.json`. The untouched 7 December export and its application record are kept in `reference/reviews/2026-12-07/`, outside the site. Decisions use the review's source, group and name. Unambiguous capitalization differences are accepted; unrelated or missing identities are not guessed.
 

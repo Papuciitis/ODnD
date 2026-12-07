@@ -8,13 +8,13 @@ const vm = require('node:vm');
 const plain = value => JSON.parse(JSON.stringify(value));
 const entry = (name = 'Mist bridge', group = 'Source spells', source = 'reviews/spells.yaml') =>
   ({name, group, source, details: {review_status: 'draft', effect: 'Authored rules'}});
-const format = records => ({kind: 'vara.pending-review-feedback', version: 1, records});
+const format = (records, requests = []) => ({kind: 'vara.pending-review-feedback', version: 2, records, requests});
 const record = (item, decision, notes) => ({source: item.source, group: item.group, name: item.name, decision, notes});
 
 // Small browser boundary: native checkbox events, text values and downloads are
 // represented; the production module owns all decisions, persistence and validation.
 function boot(storage = new Map(), options = {}) {
-  const downloads = [], urls = new Map();
+  const downloads = [], urls = new Map(), events = new Map();
   class Node {
     constructor(tag) { this.localName = tag; this.children = []; this.attributes = {}; this.listeners = {}; this.value = ''; this.checked = false; this.className = ''; this._text = ''; }
     append(...nodes) { this.children.push(...nodes); }
@@ -25,6 +25,8 @@ function boot(storage = new Map(), options = {}) {
     getAttribute(name) { return this.attributes[name] ?? null; }
     addEventListener(type, handler) { (this.listeners[type] ||= []).push(handler); }
     async dispatch(type) { for (const handler of this.listeners[type] || []) await handler({target: this}); }
+    showModal() { this.open = true; }
+    close() { this.open = false; this.dispatch('close'); }
     async click() {
       if (this.localName === 'input' && this.type === 'checkbox') { this.checked = !this.checked; await this.dispatch('change'); }
       if (this.localName === 'a') downloads.push({name: this.download, blob: urls.get(this.href)});
@@ -35,12 +37,14 @@ function boot(storage = new Map(), options = {}) {
   const el = (tag, className = '', content) => { const node = new Node(tag); node.className = className; if (content !== undefined) node.textContent = content; return node; };
   const localStorage = {getItem: key => { if (options.readFailure) throw new Error('Unavailable'); return storage.get(key) ?? null; }, setItem: (key, value) => { if (options.writeFailure) throw new Error('Quota'); storage.set(key, value); }};
   const context = vm.createContext({localStorage: options.noStorage ? undefined : localStorage, Blob, setTimeout: fn => fn(),
+    addEventListener: (type, handler) => events.set(type, handler),
     URL: {createObjectURL(blob) { const url = 'blob:feedback-' + urls.size; urls.set(url, blob); return url; }, revokeObjectURL(url) { urls.delete(url); }}, document: {createElement: tag => el(tag)}});
   const file = path.join(__dirname, '../web/review-feedback.js');
   if (fs.existsSync(file)) vm.runInContext(fs.readFileSync(file, 'utf8'), context, {filename: 'review-feedback.js'});
   assert.ok(context.ReviewFeedback, 'Pending review feedback must expose its browser API');
   const api = context.ReviewFeedback;
-  return {api, storage, downloads, el, render: item => api.render(item, {el}), toolbar: entries => api.toolbar(entries, {el})};
+  return {api, storage, downloads, el, events, render: item => api.render(item, {el}), toolbar: entries => api.toolbar(entries, {el}),
+    request: (section, item) => api.renderRequest(section, item, {el}), dev: () => api.devToolbar({el})};
 }
 const checks = node => node.all('input').filter(input => input.type === 'checkbox');
 const notes = node => node.all('textarea')[0];
@@ -108,7 +112,7 @@ test('invalid backups fail before changing any in-memory or persisted record', a
   const good = record(item, 'approved', 'Must not apply');
   const invalid = [
     {kind: 'unrelated', version: 1, records: [good]},
-    {...format([good]), version: 2},
+    {...format([good]), version: 99},
     format([good, record(entry('Other'), 'invalid', 'Bad decision')]),
     format([good, {...record(entry('Other'), '', ''), notes: {html: '<b>bad</b>'}}]),
     format([good, {...record(entry('Other'), '', ''), source: []}]),
@@ -186,4 +190,140 @@ test('navigation drops untouched detached editors before refreshing feedback', a
   assert.deepEqual(checks(oldEditor).map(box => box.checked), [false, false, false]);
   assert.equal(notes(liveEditor).value, 'Only the current editor should receive this note.');
   assert.equal(h.api.get(item).decision, 'approved');
+});
+
+const requestItem = (name = 'Paper Shield') => ({name, group: 'Test gear', source: 'items/test.yaml',
+  entryId: '["items","id","paper_shield"]', details: {description: 'Gain 1 AC.'}});
+const button = (root, text) => root.all('button').find(node => node.textContent === text);
+
+test('checking an entry requests a review through a dialog and preserves its literal note on reload', async () => {
+  const storage = new Map(), h = boot(storage), item = requestItem(), before = plain(item);
+  assert.equal(typeof h.api.renderRequest, 'function', 'Entries need the review-request control');
+  const root = h.request('items', item), box = checks(root)[0], dialog = root.all('dialog')[0];
+  await box.click();
+  assert.equal(dialog.open, true);
+  assert.equal(box.checked, true, 'Keep the initiating checkbox checked while the dialog is open');
+  assert.equal(h.api.backup().requests.length, 0, 'Opening the dialog is not a saved request');
+  const literal = 'Which shield?\n<script>literal</script> — Mārtiņš';
+  await write(root, literal); await button(root, 'Save request').click();
+  assert.equal(dialog.open, false); assert.equal(box.checked, true);
+  const expected = {section: 'items', entryId: '["items","id","paper_shield"]', source: 'items/test.yaml',
+    group: 'Test gear', name: 'Paper Shield', requested: true, notes: literal};
+  assert.deepEqual(plain(h.api.backup().requests), [expected]);
+  const fresh = boot(storage), restored = fresh.request('items', item);
+  assert.equal(checks(restored)[0].checked, true);
+  await button(restored, 'Edit note').click();
+  assert.equal(notes(restored).value, literal);
+  await write(restored, 'Changed note'); await button(restored, 'Save request').click();
+  assert.equal(fresh.api.backup().requests[0].notes, 'Changed note');
+  await checks(restored)[0].click();
+  assert.equal(fresh.api.backup().requests[0].requested, false);
+  assert.equal(fresh.api.backup().requests[0].notes, 'Changed note');
+  assert.deepEqual(item, before, 'Requests never rewrite rules');
+});
+
+test('cancel and Escape discard request notes while a blank saved note still requests review', async () => {
+  const h = boot(), root = h.request('items', requestItem()), box = checks(root)[0], dialog = root.all('dialog')[0];
+  await box.click(); await write(root, 'Discard this'); await button(root, 'Cancel').click();
+  assert.equal(box.checked, false); assert.equal(dialog.open, false);
+  assert.deepEqual(plain(h.api.backup().requests), []);
+  await box.click(); await button(root, 'Save request').click();
+  assert.equal(h.api.backup().requests[0].notes, '');
+  assert.equal(h.api.backup().requests[0].requested, true);
+  await button(root, 'Edit note').click(); await write(root, 'Discard Escape edit');
+  await dialog.dispatch('cancel'); dialog.close();
+  assert.equal(h.api.backup().requests[0].notes, ''); assert.equal(box.checked, true);
+});
+
+test('Dev JSON combines off-page requests, decisions and notes and restores both notebooks', async () => {
+  const h = boot(), bar = h.dev(), item = entry(), root = h.request('items', requestItem());
+  await write(h.render(item), 'Review note'); await checks(h.render(item))[2].click();
+  await checks(root)[0].click(); await write(root, 'Request note'); await button(root, 'Save request').click();
+  const same = {...requestItem(), entryId: '["feats","id","paper_shield"]'};
+  const feat = h.request('feats', same); await checks(feat)[0].click(); await button(feat, 'Save request').click();
+  await button(bar, 'Dev JSON').click();
+  const file = JSON.parse(await h.downloads[0].blob.text());
+  assert.equal(file.version, 2); assert.equal(file.requests.length, 2); assert.equal(file.records.length, 1);
+  assert.deepEqual(file.records, [record(item, 'more-review', 'Review note')]);
+  assert.deepEqual(file.requests.map(row => row.section), ['items', 'feats']);
+  assert.match(h.downloads[0].name, /dev.*\.json$/);
+  const fresh = boot(); fresh.api.importBackup(file);
+  assert.equal(fresh.api.get(item).notes, 'Review note');
+  const restored = fresh.request('items', requestItem());
+  assert.equal(checks(restored)[0].checked, true);
+  await button(restored, 'Edit note').click(); assert.equal(notes(restored).value, 'Request note');
+});
+
+test('existing version-1 notebooks and imports retain decisions alongside new requests', async () => {
+  const storage = new Map(), seed = boot(storage), item = entry();
+  const old = {kind: 'vara.pending-review-feedback', version: 1, records: [record(item, 'approved', 'Keep old note')]};
+  storage.set('vara.pending-review-feedback.v1', JSON.stringify(old));
+  const h = boot(storage), root = h.request('items', requestItem());
+  assert.equal(h.api.get(item).notes, 'Keep old note');
+  await checks(root)[0].click(); await button(root, 'Save request').click();
+  h.api.importBackup({...old, records: [record(item, 'rejected', 'Imported old file')]});
+  assert.equal(h.api.backup().records[0].notes, 'Imported old file');
+  assert.equal(h.api.backup().requests.length, 1);
+});
+
+test('invalid request imports are atomic and storage failures keep request notes exportable', async () => {
+  const h = boot(), root = h.request('items', requestItem());
+  await checks(root)[0].click(); await button(root, 'Save request').click();
+  const saved = h.api.exportJson(), request = plain(h.api.backup().requests[0]);
+  for (const requests of [[{...request, requested: 'yes'}], [{...request, notes: {html: 'bad'}}],
+      [{...request, section: ''}], [{...request, entryId: ''}], [request, request]]) {
+    assert.throws(() => h.api.importBackup(format([record(entry(), 'approved', 'Do not apply')], requests)), /request|identity|notes|field/i);
+    assert.equal(h.api.exportJson(), saved);
+  }
+  const failed = boot(new Map(), {writeFailure: true}), control = failed.request('items', requestItem()), dev = failed.dev();
+  await checks(control)[0].click(); await write(control, 'Recover this request'); await button(control, 'Save request').click();
+  assert.match(control.textContent, /could not.*sav/i); assert.match(dev.textContent, /could not.*sav/i);
+  assert.equal(JSON.parse(failed.api.exportJson()).requests[0].notes, 'Recover this request');
+});
+
+test('export from an already open tab includes the other tab’s latest saved feedback and requests', async () => {
+  const storage = new Map(), old = boot(storage), writer = boot(storage), item = entry();
+  await write(writer.render(item), 'Newest note');
+  const root = writer.request('items', requestItem());
+  await checks(root)[0].click(); await button(root, 'Save request').click();
+  const result = JSON.parse(old.api.exportJson());
+  assert.equal(result.records[0].notes, 'Newest note');
+  assert.equal(result.requests[0].requested, true);
+});
+
+test('opening a request from a stale tab preserves the other tab’s saved note', async () => {
+  const storage = new Map(), a = boot(storage), b = boot(storage), item = requestItem();
+  const first = a.request('items', item), stale = b.request('items', item);
+  await checks(first)[0].click(); await write(first, 'Keep the note from the other tab'); await button(first, 'Save request').click();
+  await checks(stale)[0].click();
+  assert.equal(notes(stale).value, 'Keep the note from the other tab');
+  await button(stale, 'Save request').click();
+  assert.equal(JSON.parse(a.api.exportJson()).requests[0].notes, 'Keep the note from the other tab');
+});
+
+test('a failed note save merges another tab’s approval into exports and recovered saves', async () => {
+  const storage = new Map(), options = {writeFailure: true}, a = boot(storage, options), b = boot(storage), item = entry();
+  const editor = a.render(item); await write(editor, 'Unsaved local note');
+  await checks(b.render(item))[0].click();
+  const merged = JSON.parse(a.api.exportJson()).records[0];
+  assert.equal(merged.decision, 'approved'); assert.equal(merged.notes, 'Unsaved local note');
+  options.writeFailure = false; await write(editor, 'Recovered local note');
+  const fresh = boot(storage).api.get(item);
+  assert.equal(fresh.decision, 'approved'); assert.equal(fresh.notes, 'Recovered local note');
+});
+
+test('storage events refresh mounted request and review controls without overwriting an open dialog draft', async () => {
+  const storage = new Map(), a = boot(storage), b = boot(storage), item = requestItem(), review = entry();
+  const stale = a.request('items', item), editor = a.render(review), writer = b.request('items', item);
+  await checks(writer)[0].click(); await write(writer, 'Saved elsewhere'); await button(writer, 'Save request').click();
+  await checks(b.render(review))[1].click();
+  assert.equal(typeof a.events.get('storage'), 'function');
+  a.events.get('storage')({key: 'vara.pending-review-feedback.v1'});
+  assert.equal(checks(stale)[0].checked, true); assert.equal(checks(editor)[1].checked, true);
+  await button(stale, 'Edit note').click(); await write(stale, 'Draft still being typed');
+  await button(writer, 'Edit note').click(); await write(writer, 'Changed remotely'); await button(writer, 'Save request').click();
+  a.events.get('storage')({key: 'vara.pending-review-feedback.v1'});
+  assert.equal(notes(stale).value, 'Draft still being typed');
+  await button(stale, 'Cancel').click(); await button(stale, 'Edit note').click();
+  assert.equal(notes(stale).value, 'Changed remotely');
 });

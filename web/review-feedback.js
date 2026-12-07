@@ -6,15 +6,25 @@
   const backupKind = "vara.pending-review-feedback";
   const decisions = [["approved", "Approved"], ["rejected", "Rejected"], ["more-review", "More review"]];
   const views = new Set();
-  let records = new Map(), snapshot = null, unreadableSnapshot = false, storageError = "", sequence = 0;
+  let records = new Map(), requests = new Map(), snapshot = null, unreadableSnapshot = false, storageError = "", sequence = 0;
+  const unsavedRecords = new Map(), unsavedRequests = new Map();
   const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const identity = entry => ({source: entry.source || "", group: entry.group || "", name: entry.name});
   const key = entry => JSON.stringify([entry.source || "", entry.group || "", entry.name]);
   const fields = (value, allowed) => Object.keys(value).every(field => allowed.includes(field));
+  const requestKey = row => JSON.stringify([row.section, row.entryId]);
+  const requestIdentity = (section, entry) => ({section,
+    entryId: entry.entryId || globalThis.RuleIdentity?.entryId(section, entry)
+      || JSON.stringify([section, entry.group || "", entry.name]), ...identity(entry)});
+  const getRequest = (section, entry) => ({...(requests.get(requestKey(requestIdentity(section, entry)))
+    || {...requestIdentity(section, entry), requested: false, notes: ""})});
 
   function validateBackup(value) {
-    if (!object(value) || !fields(value, ["kind", "version", "records"]) || value.kind !== backupKind
-      || value.version !== 1 || !Array.isArray(value.records)) throw new Error("Choose a Pending reviews backup JSON file (version 1).");
+    if (!object(value) || value.kind !== backupKind || ![1, 2].includes(value.version)
+      || !fields(value, value.version === 1 ? ["kind", "version", "records"] : ["kind", "version", "records", "requests"])
+      || !Array.isArray(value.records) || value.version === 2 && !Array.isArray(value.requests)) {
+      throw new Error("Choose a Dev JSON or Pending reviews backup JSON file (version 1 or 2).");
+    }
     const next = new Map();
     for (const row of value.records) {
       if (!object(row) || !fields(row, ["source", "group", "name", "decision", "notes"])) throw new Error("The backup contains unsupported record fields.");
@@ -26,10 +36,23 @@
       // Copy only validated scalar fields; never merge arbitrary imported objects.
       next.set(id, {...identity(row), decision: row.decision, notes: row.notes});
     }
-    return next;
+    const nextRequests = new Map();
+    for (const row of value.version === 2 ? value.requests : []) {
+      if (!object(row) || !fields(row, ["section", "entryId", "source", "group", "name", "requested", "notes"])
+        || ["section", "entryId", "source", "group", "name", "notes"].some(field => typeof row[field] !== "string")
+        || ["section", "entryId", "name"].some(field => !row[field].trim()) || typeof row.requested !== "boolean") {
+        throw new Error("Every review request needs a text section, entry identity and notes, and a checked or cleared request.");
+      }
+      const id = requestKey(row);
+      if (nextRequests.has(id)) throw new Error("The backup repeats a review request identity.");
+      nextRequests.set(id, {section: row.section, entryId: row.entryId, ...identity(row), requested: row.requested, notes: row.notes});
+    }
+    return {records: next, requests: nextRequests};
   }
   function backup() {
-    return {kind: backupKind, version: 1, records: [...records.values()].map(row => ({...row}))};
+    try { synchronize(); } catch (_) { storageError = saveWarning; }
+    return {kind: backupKind, version: 2, records: [...records.values()].map(row => ({...row})),
+      requests: [...requests.values()].map(row => ({...row}))};
   }
   const exportJson = () => JSON.stringify(backup(), null, 2) + "\n";
   const get = entry => ({...(records.get(key(entry)) || {...identity(entry), decision: "", notes: ""})});
@@ -38,7 +61,7 @@
   try {
     if (!globalThis.localStorage) throw new Error("Browser storage unavailable");
     snapshot = globalThis.localStorage.getItem(storageKey);
-    if (snapshot) records = validateBackup(JSON.parse(snapshot));
+    if (snapshot) ({records, requests} = validateBackup(JSON.parse(snapshot)));
   } catch (_) {
     unreadableSnapshot = Boolean(snapshot);
     storageError = "Saved review feedback could not be loaded in this browser. Export any new notes before closing this page.";
@@ -54,22 +77,31 @@
     views.add({node, refresh});
     refresh();
   }
+  function synchronize() {
+    const storage = globalThis.localStorage;
+    if (!storage) throw new Error("Browser storage unavailable");
+    const current = storage.getItem(storageKey);
+    if (current !== snapshot) {
+      const external = current ? validateBackup(JSON.parse(current)) : {records: new Map(), requests: new Map()};
+      // Include other tabs without discarding changes this tab could not save.
+      for (const [local, incoming, unsaved] of [[records, external.records, unsavedRecords], [requests, external.requests, unsavedRequests]]) {
+        for (const [id, row] of incoming) {
+          const merged = {...row};
+          for (const field of unsaved.get(id) || []) merged[field] = local.get(id)[field];
+          local.set(id, merged);
+        }
+      }
+      snapshot = current;
+      unreadableSnapshot = false;
+    } else if (unreadableSnapshot) throw new Error("Saved review feedback is unreadable");
+    return storage;
+  }
+  function markUnsaved(pending, id, patch) {
+    pending.set(id, new Set([...(pending.get(id) || []), ...Object.keys(patch)]));
+  }
   function commit(change) {
     let storage;
-    try {
-      storage = globalThis.localStorage;
-      if (!storage) throw new Error("Browser storage unavailable");
-      const current = storage.getItem(storageKey);
-      if (current !== snapshot) {
-        const external = current ? validateBackup(JSON.parse(current)) : new Map();
-        records = new Map([...records, ...external]);
-        snapshot = current;
-        unreadableSnapshot = false;
-      } else if (unreadableSnapshot) {
-        // A malformed saved file must not be overwritten by a fresh notebook.
-        throw new Error("Saved review feedback is unreadable");
-      }
-    } catch (_) { storage = null; }
+    try { storage = synchronize(); } catch (_) { storage = null; }
     change();
     try {
       if (!storage) throw new Error("Browser storage unavailable");
@@ -77,16 +109,26 @@
       storage.setItem(storageKey, serialized);
       snapshot = serialized;
       storageError = "";
+      unsavedRecords.clear(); unsavedRequests.clear();
     } catch (_) { storageError = saveWarning; }
     publish();
   }
   function update(entry, patch) {
-    commit(() => records.set(key(entry), {...get(entry), ...patch}));
+    commit(() => { records.set(key(entry), {...get(entry), ...patch}); markUnsaved(unsavedRecords, key(entry), patch); });
+  }
+  function updateRequest(section, entry, patch) {
+    commit(() => {
+      const row = {...getRequest(section, entry), ...requestIdentity(section, entry), ...patch};
+      requests.set(requestKey(row), row); markUnsaved(unsavedRequests, requestKey(row), patch);
+    });
   }
   function importBackup(value) {
     const incoming = validateBackup(value); // Validate every row before any change.
-    commit(() => { for (const [id, row] of incoming) records.set(id, row); });
-    return {imported: incoming.size, saved: !storageError};
+    commit(() => {
+      for (const [id, row] of incoming.records) { records.set(id, row); markUnsaved(unsavedRecords, id, row); }
+      for (const [id, row] of incoming.requests) { requests.set(id, row); markUnsaved(unsavedRequests, id, row); }
+    });
+    return {imported: incoming.records.size + incoming.requests.size, saved: !storageError};
   }
   function statusNode(el, className) {
     const node = el("p", className);
@@ -129,7 +171,7 @@
       const row = get(entry);
       for (const input of inputs) input.checked = row.decision === input.value;
       if (textarea.value !== row.notes) textarea.value = row.notes;
-      saved.textContent = storageError || "Saved in this browser. Use Export backup to share or keep a copy.";
+      saved.textContent = storageError || "Saved in this browser. Use Dev JSON to share or keep a copy.";
       saved.className = "review-feedback-save-status" + (storageError ? " review-feedback-error" : "");
     });
     return root;
@@ -138,15 +180,86 @@
     const url = URL.createObjectURL(new Blob([text], {type: "application/json"}));
     const anchor = el("a");
     anchor.href = url;
-    anchor.download = "pending-review-feedback.json";
+    anchor.download = "odnd-dev-feedback.json";
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function devToolbar({el}) {
+    const root = el("div", "dev-feedback-tools");
+    const button = el("button", "dev-feedback-export", "Dev JSON");
+    button.type = "button";
+    button.title = "Download all review requests, decisions and notes saved in this browser";
+    const status = statusNode(el, "dev-feedback-status sr-only");
+    button.addEventListener("click", () => {
+      try {
+        download(exportJson(), el);
+        status.textContent = storageError || "Dev JSON downloaded with all saved requests, decisions and notes.";
+      } catch (_) { status.textContent = "This browser could not download Dev JSON. Try a browser that allows downloads."; }
+      publish();
+    });
+    root.append(button, status);
+    observe(root, () => {
+      if (storageError) status.textContent = storageError;
+      status.className = "dev-feedback-status" + (storageError ? " review-feedback-error" : " sr-only");
+    });
+    return root;
+  }
+  function renderRequest(section, entry, {el}) {
+    const root = el("div", "review-request");
+    const prefix = "review-request-" + (++sequence);
+    const label = el("label", "review-feedback-choice");
+    const input = el("input"); input.type = "checkbox"; input.id = prefix;
+    label.setAttribute("for", prefix); label.append(input, el("span", "", "Bring into review"));
+    const edit = el("button", "button-link review-request-edit", "Edit note"); edit.type = "button";
+    const dialog = el("dialog", "review-request-dialog");
+    const heading = el("h2", "", "Request review of " + entry.name); heading.id = prefix + "-title";
+    dialog.setAttribute("aria-labelledby", heading.id);
+    const hint = el("p", "review-feedback-hint", "Add an optional note for Pending reviews. Save the request, then share it using Dev JSON.");
+    const noteLabel = el("label", "review-feedback-notes-label", "Note for Pending reviews (optional)");
+    const textarea = el("textarea", "review-feedback-notes"); textarea.id = prefix + "-note";
+    textarea.rows = 4; textarea.autofocus = true; noteLabel.setAttribute("for", textarea.id);
+    const actions = el("div", "review-feedback-actions");
+    const save = el("button", "review-request-save", "Save request"); save.type = "button";
+    const cancel = el("button", "button-link", "Cancel"); cancel.type = "button";
+    const saved = statusNode(el, "review-request-status review-feedback-save-status");
+    const close = () => {
+      if (dialog.close) dialog.close(); else dialog.open = false;
+      input.checked = getRequest(section, entry).requested;
+    };
+    const open = () => {
+      try { synchronize(); } catch (_) { storageError = saveWarning; }
+      textarea.value = getRequest(section, entry).notes;
+      if (dialog.showModal) dialog.showModal(); else dialog.open = true;
+      publish();
+    };
+    input.addEventListener("change", () => {
+      if (input.checked) open(); else updateRequest(section, entry, {requested: false});
+    });
+    edit.addEventListener("click", open);
+    cancel.addEventListener("click", close);
+    dialog.addEventListener("cancel", () => { input.checked = getRequest(section, entry).requested; });
+    dialog.addEventListener("close", () => { input.checked = getRequest(section, entry).requested; });
+    save.addEventListener("click", () => {
+      const notes = textarea.value;
+      close(); updateRequest(section, entry, {requested: true, notes});
+    });
+    actions.append(save, cancel); dialog.append(heading, hint, noteLabel, textarea, actions);
+    root.append(label, edit, saved, dialog);
+    observe(root, () => {
+      const row = getRequest(section, entry);
+      if (!dialog.open) input.checked = row.requested;
+      edit.hidden = !row.requested;
+      saved.hidden = !row.requested && !storageError;
+      saved.textContent = storageError || "Request saved in this browser. Include it with Dev JSON.";
+      saved.className = "review-request-status review-feedback-save-status" + (storageError ? " review-feedback-error" : "");
+    });
+    return root;
   }
   function toolbar(entries, {el}) {
     const root = el("aside", "review-feedback-toolbar");
     root.setAttribute("aria-label", "Review feedback backups");
     root.append(el("h2", "", "Your decisions & notes"), el("p", "review-feedback-hint",
-      "Decisions and notes autosave in this browser. Export a backup to keep or share them, then Import backup on another browser. Your feedback does not change the published rules or their review status."));
+      "Requests, decisions and notes autosave in this browser. Dev JSON at the top right and Export backup download the same complete notebook to keep or share. Import backup restores it on another browser. Your feedback does not change the published rules or their review status."));
     const actions = el("div", "review-feedback-actions");
     const exportButton = el("button", "button-link", "Export backup");
     exportButton.type = "button";
@@ -156,7 +269,7 @@
     file.accept = ".json,application/json";
     file.id = "review-feedback-import-" + (++sequence);
     importLabel.setAttribute("for", file.id);
-    const policy = el("p", "review-feedback-hint", "Import merges records. For the same source, group and name, the imported decision and notes replace this browser’s version. Other records are kept.");
+    const policy = el("p", "review-feedback-hint", "Import merges feedback. Matching review decisions use source, group and name; matching requests use section and entry ID. Imported values replace this browser’s version. Other records are kept.");
     const status = statusNode(el, "review-feedback-backup-status");
     let message = "";
     exportButton.addEventListener("click", () => {
@@ -169,7 +282,7 @@
       if (!selected) return;
       try {
         const result = importBackup(JSON.parse(await selected.text()));
-        message = "Imported " + result.imported + " review record" + (result.imported === 1 ? "." : "s.");
+        message = "Imported " + result.imported + " feedback record" + (result.imported === 1 ? "." : "s.");
       } catch (error) { message = "Could not import backup: " + error.message; }
       file.value = "";
       publish();
@@ -186,6 +299,11 @@
     return root;
   }
 
-  globalThis.ReviewFeedback = Object.freeze({render, toolbar, get, backup, exportJson, importBackup,
+  globalThis.addEventListener?.("storage", event => {
+    if (event.key !== storageKey) return;
+    try { synchronize(); } catch (_) { storageError = saveWarning; }
+    publish();
+  });
+  globalThis.ReviewFeedback = Object.freeze({render, renderRequest, devToolbar, toolbar, get, backup, exportJson, importBackup,
     get storageError() { return storageError; }});
 })();
