@@ -217,7 +217,7 @@ entries:
 
       Components: verbal, somatic, 1 HP.
 
-      As an action, target an item. The item must make a constitution save, or the wielder must make a wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature
+      As an action, target an item. The item must make a constitution save, or the wielder must make a wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty.
 
       Can be cast on a construct, in which case you choose the save type and double the damage.
 
@@ -359,15 +359,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 15 ft.
-
-      Components: verbal, somatic, 1 HP.
-
-      As an action, target an item. The item must make a constitution save, or the wielder must make a wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature
-      Can be cast on a construct, in which case you choose the save type and double the damage.
+    current_rule: "Casting: Action.\n\nRange: 15 ft.\n\nComponents: Verbal, somatic, 1 HP.\n\nAs an action, target an item. The item must make a Constitution save, or the wielder must make a Wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty.\nCan be cast on a construct, in which case you choose the save type and double the damage."
   - source_spell: hold person
     name: "Lock and Chain"
     group: Arcane spells

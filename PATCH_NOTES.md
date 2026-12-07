@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-07 - Apply author decisions from Pending reviews
+
+- Published ten approved hex conversions as ordinary spells/cantrips and applied seven approved spreadsheet versions, including Shocking Grasp's higher-level text only and Savat's Desperate Rune at Occult 4.
+- Removed 255 rejected and 17 completed cards from Pending reviews. Kept 37 More review decisions and their notes, preserved cleared decisions and worksheet coverage, and prevented resolved generated cards from returning on rebuild.
+- Applied nine direct site corrections from rejected-comparison notes. Added the requested spell-overlap findings, restored Bloomguard's canonical plant display, and formatted the Summoned Blade upgrade comparison.
+- Updated linked creature spell text, resolved the old Slow/Override Undead questions, retained Corrode's remaining incomplete upgrade, and recorded the approved Darkness range conflict for review. Original exports and affected sources remain outside the site.
+
 ## 2026-12-07 - Rule questions and compendium proofreading
 
 - Added all 68 spell questions to Pending reviews with explanatory notes, full current-rule context, source links and the existing decision/notes controls. Added another 83 cards covering 97 distinct questions from the other compendiums, including previously documented issues that had no review card.

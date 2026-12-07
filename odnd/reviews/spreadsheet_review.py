@@ -17,6 +17,21 @@ DIRECTORY = Path('reference/spells/workbook')
 FORMAT = 'odnd-spreadsheet-spells-v1'
 
 
+def preview_cells(cells):
+    """Lay out explicit workbook delimiters without changing the saved evidence."""
+    result = {}
+    for column in ('I', 'J', 'K', 'L'):
+        value = cells.get(column, '')
+        formatted = value.replace('||', '\n\n')
+        if column == 'L' and (menu := re.search(r'\[([^\[\]]+)\]\s*$', formatted)):
+            options = [part.strip() for part in menu[1].split(';') if part.strip()]
+            if len(options) > 1 and all(re.match(r'^.{1,85}\s+[-–—]\s+\S', option) for option in options):
+                formatted = formatted[:menu.start()].rstrip() + '\n\n' + '\n'.join('* ' + option for option in options)
+        if formatted != value:
+            result[column] = formatted
+    return result
+
+
 def title_key(value):
     value = normalize('NFKD', value).casefold().replace('&', ' and ')
     return ''.join(character for character in value if character.isalnum())
@@ -81,6 +96,10 @@ def row_url(source, row):
     url = source['url']
     separator = '&' if '#' in url else '#'
     return url + separator + f'range=A{row}:M{row}'
+
+
+def review_source(row):
+    return f'../{DIRECTORY.as_posix()}/spells.json#spells!C{row}'
 
 
 def apply_spreadsheet_review(sections, document, aliases):
@@ -162,6 +181,9 @@ def apply_spreadsheet_review(sections, document, aliases):
                                    'cells': deepcopy(cells)},
             'review_current_spells': matches or deepcopy(coverage.get('imported', [])),
         }
+        formatted = preview_cells(cells)
+        if formatted:
+            details['review_spreadsheet']['formatted_cells'] = formatted
         if imported:
             details['review_imported_spells'] = deepcopy(coverage['imported'])
         if possible:
@@ -179,6 +201,5 @@ def apply_spreadsheet_review(sections, document, aliases):
             details['review_match_note'] = alias['reason']
         if related:
             details['review_related_reviews'] = related
-        queue.append({'name': name, 'group': group,
-                      'source': f'../{DIRECTORY.as_posix()}/spells.json#spells!C{row}', 'details': details})
+        queue.append({'name': name, 'group': group, 'source': review_source(row), 'details': details})
     sections['geomancy-review']['spreadsheet_review'] = report

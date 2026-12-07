@@ -26,6 +26,49 @@ function card() { return {name: 'Paper light', group: 'Spreadsheet · Arcane', d
 const link = (text, route) => { const node = el('a', '', text); node.route = route; return node; };
 const collect = root => [root, ...root.children.flatMap(collect)];
 
+test('author feedback uses a visible literal note in every pending review layout', () => {
+  const api = boot();
+  const note = 'Confirm <target> first.\n\nLeave <script>literal</script> as written.';
+  const entries = [
+    card(),
+    {name: 'Simple spell', details: {review_status: 'draft'}},
+    {name: 'New ability', details: {kind: 'ability-proposal', review_status: 'needs-design'}},
+    {name: 'Rule question', details: {review_kind: 'rule-question', review_status: 'needs-design', review_target_missing: true}},
+  ];
+  for (const entry of entries) {
+    const host = el('div');
+    entry.details.author_feedback = {decision: 'more-review', notes: note};
+    api.renderEntry(entry, host, {el, link, renderOriginal() {}});
+    const review = collect(host).find(node => node.attributes['aria-label'] === 'Author review');
+    assert.ok(review, entry.name);
+    assert.ok(collect(review).some(node => node.text === 'More review'), entry.name);
+    assert.deepEqual(collect(review).filter(node => node.tag === 'p').map(node => node.text),
+      ['More review', 'Confirm <target> first.', 'Leave <script>literal</script> as written.']);
+  }
+});
+
+test('cleared feedback does not show a decision or an empty author review', () => {
+  const api = boot(), host = el('div'), entry = card();
+  entry.details.author_feedback = {decision: '', notes: ''};
+  api.renderEntry(entry, host, {el, link, renderOriginal() {}});
+  assert.ok(!collect(host).some(node => node.attributes['aria-label'] === 'Author review'));
+});
+
+test('released comparisons show their decisions and link the current spells from coverage', () => {
+  const api = boot();
+  const node = api.coverage({named: 2, matched: 2, unmatched: 0, incomplete_rows: [], rows: [
+    {row: 2, name: 'Paper light', magic_class: 'arcane', level: '1', author_decision: 'approved',
+      matches: [{name: 'Paper light', group: 'Arcane spells'}]},
+    {row: 3, name: 'Paper flower', magic_class: 'arcane', level: '1', author_decision: 'rejected',
+      matches: [{name: 'Paper flower', group: 'Arcane spells'}]},
+  ]}, {el, link});
+  assert.match(node.textContent, /Approved/);
+  assert.match(node.textContent, /Rejected/);
+  assert.ok(!collect(node).some(item => item.route?.section === 'geomancy-review'));
+  const links = collect(node).filter(item => item.route?.section === 'spells');
+  assert.deepEqual(links.map(item => item.route.entry), ['Paper light', 'Paper flower']);
+});
+
 test('comparison renders complete spreadsheet and current spell versions with linked existing review', () => {
   const api = boot(), host = el('div'), seen = [];
   const current = {name: 'Paper light', group: 'Arcane cantrips', details: {effect: 'Current full wording.', upgrades: 'Current upgrade.'}};

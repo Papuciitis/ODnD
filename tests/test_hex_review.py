@@ -215,7 +215,8 @@ class HexReviewLiveSourceTests(unittest.TestCase):
                           if section == 'spells' and isinstance(entry['details'], dict)
                           and entry['details'].get('hex_tier')
                           and 'spell_review' in entry['details']}
-        drafts = [entry for entry in self.reviews if entry['details']['review_kind'] == 'hex-conversion']
+        drafts = [entry for entry in self.after_review['geomancy-review']['entries']
+                  if entry['details'].get('review_kind') == 'hex-conversion']
         self.assertCountEqual([(entry['source'], entry['name']) for entry in drafts], declared_hexes)
         for draft in drafts:
             with self.subTest(draft=draft['name']):
@@ -257,7 +258,7 @@ class HexReviewLiveSourceTests(unittest.TestCase):
 
     def test_current_cards_have_resolving_origins_source_flags_and_review_only_metadata(self):
         originals = {(section, entry['source'], entry['group'], entry['name']): entry
-                     for section, collection in self.after_review.items()
+                     for section, collection in self.catalog.items()
                      if section not in {'geomancy-review', 'design-notes'}
                      for entry in collection['entries']}
         cards = {(entry['group'], entry['name']): entry for entry in self.reviews}

@@ -10,6 +10,8 @@ Start with [Authoring tabletop content](docs/content-authoring.md). Keep readabl
 
 Excel spells missing from the site have been added to the normal spell list in `data/spells/workbook-*.yaml`. Edit their readable rules, passives and upgrades there; the workbook backup is reference evidence. Existing alternative versions stay in Pending reviews. Incomplete source entries display a draft note.
 
+The applied author feedback now publishes approved spell versions and removes completed or rejected reviews from the queue. Remaining cards show shared author notes alongside personal browser feedback. See [applying review feedback](docs/review-feedback.md) for the current decision file, original export and authoring workflow.
+
 Optional client choices and effects use `automation:` beside their rule or option; class-list layouts can sit beside their feature too. Base-class casting and progression use `class_mechanics:` beside that class's sections. Open-ended exceptions can use player records and table adjustments. Start with the short [bonuses and choices examples](docs/character-automation.md); the [technical field reference](docs/character-automation-reference.md) and [class fields](docs/character-class-profiles.md) cover less common declarations.
 
 Shared skills, ability math, magic traditions and ordinary calculation parameters come from `data/rules-config.yaml`. Item-specific numbers belong on the item. See [Shared rule definitions](docs/shared-rule-definitions.md).

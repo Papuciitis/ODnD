@@ -22,13 +22,13 @@ entries:
   id: arcane_animate_item
   group: arcane
   lvl: '4'
-  types: [Enchantment, Conjuration, Arcane 4]
+  types: [Enchantment, Conjuration]
   casting: 1 action
   components: verbal, somatic
   duration: 1 hour
-  range: Object within 10 ft
+  range: 10 feet
   effect: |-
-    As an action, animate a wand, tool or tool-set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct or intercept, or to halt, and it can do so within a range of 500 ft of its creation, or to fulfill its function if it is a tool (subject to the GM). If the enchanted object exits this range, it is dispelled.
+    As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.
   higher_levels: |-
     At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.
   summon_links:

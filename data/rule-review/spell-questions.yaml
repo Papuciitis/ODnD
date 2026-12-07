@@ -1,4 +1,3 @@
-# Review annotations only. Current spell rules remain in their owning source files.
 section: geomancy-review
 entries:
 - name: Minor Telekinesis
@@ -10,8 +9,8 @@ entries:
   - id
   - arcane_minor_telekinesis
   review_questions:
-  - Force Choke says “within 30 range” without a unit. Retained the number and wording rather than supplying
-    a range unit.
+  - Force Choke says “within 30 range” without a unit. Retained the number and wording rather than supplying a range
+    unit.
 - name: Minor Telepathy
   id: question-arcane_minor_telepathy
   group: Spell rule questions
@@ -21,8 +20,8 @@ entries:
   - id
   - arcane_minor_telepathy
   review_questions:
-  - Upgrades refer to Mind Spike, while the base option is Mental Attack; confirm whether these upgrades
-    modify Mental Attack or the separate spell Mind Spike. Mental Attack also has no explicit action cost.
+  - Upgrades refer to Mind Spike, while the base option is Mental Attack; confirm whether these upgrades modify
+    Mental Attack or the separate spell Mind Spike. Mental Attack also has no explicit action cost.
 - name: Minor Invisibility
   id: question-arcane_minor_invisibility
   group: Spell rule questions
@@ -42,20 +41,8 @@ entries:
   - id
   - arcane_geomancy
   review_questions:
-  - Earthshatter calls first for a Dexterity save and then permits either a save or Block vs spell DC;
-    damage type is unspecified. Preserved these mechanics. Corrected clear sublist indentation only.
-- name: Slow
-  id: question-arcane_slow
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_slow
-  review_questions:
-  - The effect ends its first paragraph with “If it” and then repeats Point Lightning concentration and
-    interruption damage text. Actual slow timing, saves and resolution are incomplete; all existing text
-    preserved.
+  - Earthshatter calls first for a Dexterity save and then permits either a save or Block vs spell DC; damage type
+    is unspecified. Preserved these mechanics. Corrected clear sublist indentation only.
 - name: Wither
   id: question-arcane_wither
   group: Spell rule questions
@@ -65,8 +52,8 @@ entries:
   - id
   - arcane_wither
   review_questions:
-  - Higher-level “all damage by 1d6” may include fatigue damage. Preserved all damage wording without
-    choosing its scope.
+  - Higher-level “all damage by 1d6” may include fatigue damage. Preserved all damage wording without choosing its
+    scope.
 - name: Animate Arcane Golem
   id: question-arcane_animate_arcane_golem
   group: Spell rule questions
@@ -96,19 +83,8 @@ entries:
   - id
   - arcane_miasma_cloud
   review_questions:
-  - “can move over .” is incomplete, and higher levels refer to cubes despite a sphere in the base effect.
-    Preserved both.
-- name: Override Undead
-  id: question-arcane_override_undead
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_override_undead
-  review_questions:
-  - Effect is only “As an action, force an undead”; higher-level text is copied Miasma Cloud scaling.
-    Preserved incomplete source rules.
+  - “can move over .” is incomplete, and higher levels refer to cubes despite a sphere in the base effect. Preserved
+    both.
 - name: Summon Elemental
   id: question-arcane_summon_elemental
   group: Spell rule questions
@@ -118,8 +94,7 @@ entries:
   - id
   - arcane_summon_elemental
   review_questions:
-  - Blight Elemental includes “Immune to necrotic damage4d8”; the trailing dice have no defined role and
-    were preserved.
+  - Blight Elemental includes “Immune to necrotic damage4d8”; the trailing dice have no defined role and were preserved.
 - name: Arcane Gauntlet
   id: question-arcane_gauntlet
   group: Spell rule questions
@@ -129,8 +104,8 @@ entries:
   - id
   - arcane_gauntlet
   review_questions:
-  - Construct-command option ends “save DC.5”; the final 5 has no clear role. Preserved rather than deleting
-    or assigning it.
+  - Construct-command option ends “save DC.5”; the final 5 has no clear role. Preserved rather than deleting or
+    assigning it.
 - name: Arcfire
   id: question-arcane_arcfire
   group: Spell rule questions
@@ -140,8 +115,8 @@ entries:
   - id
   - arcane_arcfire
   review_questions:
-  - Higher-level rule increases both base damage and all range increments “by 10 ft.” Damage scaling unit
-    is inconsistent; preserved.
+  - Higher-level rule increases both base damage and all range increments “by 10 ft.” Damage scaling unit is inconsistent;
+    preserved.
 - name: Decentralize Karma
   id: question-arcane_decentralize_karma
   group: Spell rule questions
@@ -161,8 +136,8 @@ entries:
   - id
   - arcane_greater_windbinding
   review_questions:
-  - Level-5 spell has an “At 5th level” higher-level clause; unclear whether this is baseline, character-level
-    scaling or a mistaken slot level. Preserved.
+  - Level-5 spell has an “At 5th level” higher-level clause; unclear whether this is baseline, character-level scaling
+    or a mistaken slot level. Preserved.
 - name: Necromantic Plague
   id: question-arcane_necromantic_plague
   group: Spell rule questions
@@ -172,8 +147,8 @@ entries:
   - id
   - arcane_necromantic_plague
   review_questions:
-  - 'Damage timing is incomplete: “at the start of their, or half on a successful constitution save.”
-    Did not supply “turn” or another timing.'
+  - 'Damage timing is incomplete: “at the start of their, or half on a successful constitution save.” Did not supply
+    “turn” or another timing.'
 - name: Polarize
   id: question-arcane_polarize
   group: Spell rule questions
@@ -193,8 +168,8 @@ entries:
   - id
   - arcane_jar
   review_questions:
-  - Header says 1 action and 10-minute duration, effect describes a 1-hour ritual during a rest and a
-    death-triggered vessel. Preserved all timings.
+  - Header says 1 action and 10-minute duration, effect describes a 1-hour ritual during a rest and a death-triggered
+    vessel. Preserved all timings.
 - name: Master Weapon Enchantment
   id: question-arcane_master_weapon_enchantment
   group: Spell rule questions
@@ -204,8 +179,8 @@ entries:
   - id
   - arcane_master_weapon_enchantment
   review_questions:
-  - Range field says “duration”; effect describes rest-time weapon enchantment and locked rest dice. Preserved
-    rather than choosing a range.
+  - Range field says “duration”; effect describes rest-time weapon enchantment and locked rest dice. Preserved rather
+    than choosing a range.
 - name: Tap the All-Mind
   id: question-arcane_tap_the_all_mind
   group: Spell rule questions
@@ -215,8 +190,8 @@ entries:
   - id
   - arcane_tap_the_all_mind
   review_questions:
-  - All-Mind Exposure says choose one of three benefits but lists four (A-wherness, B-ond, C-now, N-runes).
-    Preserved count and all choices; coined labels retained.
+  - All-Mind Exposure says choose one of three benefits but lists four (A-wherness, B-ond, C-now, N-runes). Preserved
+    count and all choices; coined labels retained.
 - name: Minor Geomancy
   id: question-arcane_minor_geomancy
   group: Spell rule questions
@@ -226,8 +201,8 @@ entries:
   - id
   - arcane_minor_geomancy
   review_questions:
-  - Removed editorial sentence reports a bonus-action overview versus action casting field and action
-    effects; confirm the intended casting cost. Range field is 10 ft while Move Earth refers to 30 feet.
+  - Removed editorial sentence reports a bonus-action overview versus action casting field and action effects; confirm
+    the intended casting cost. Range field is 10 ft while Move Earth refers to 30 feet.
 - name: Minor Pyromancy
   id: question-arcane_minor_pyromancy
   group: Spell rule questions
@@ -248,8 +223,7 @@ entries:
   - id
   - oath_stoneshell
   review_questions:
-  - Temporary health is “3d6 + casting bonus (min 3d8 + 1.)”; minimum contains a different dice expression.
-    Preserved.
+  - Temporary health is “3d6 + casting bonus (min 3d8 + 1.)”; minimum contains a different dice expression. Preserved.
 - name: Seismic Echo
   id: question-mystic_seismic_echo
   group: Spell rule questions
@@ -259,8 +233,8 @@ entries:
   - id
   - mystic_seismic_echo
   review_questions:
-  - Higher-level text says “When cast at 9th level” although normal spell-slot levels stop at 6. Preserved
-    rather than assuming character level or changing the number.
+  - Higher-level text says “When cast at 9th level” although normal spell-slot levels stop at 6. Preserved rather
+    than assuming character level or changing the number.
 - name: Mind Override
   id: question-arcane_mind_override
   group: Spell rule questions
@@ -270,8 +244,8 @@ entries:
   - id
   - arcane_mind_override
   review_questions:
-  - Caster must make a Wisdom save on each turn, but consequences of caster success/failure are not stated.
-    Preserved rather than supplying a resolution.
+  - Caster must make a Wisdom save on each turn, but consequences of caster success/failure are not stated. Preserved
+    rather than supplying a resolution.
 - name: Animal Companion
   id: question-mystic_animal_companion
   group: Spell rule questions
@@ -291,8 +265,7 @@ entries:
   - id
   - occult_corrode
   review_questions:
-  - The effect ends with "Can be used to reduce a creature"; its Fire Damage to Wielder upgrade says "1d6
-    + fire damage" without a second operand. What is missing from each clause?
+  - Fire Damage to Wielder says '1d6 + fire damage' without a second operand. What is missing from this upgrade?
 - name: Illumination
   id: question-mystic_illumination
   group: Spell rule questions
@@ -302,8 +275,8 @@ entries:
   - id
   - mystic_illumination
   review_questions:
-  - '"Perception, Insight, and Investigation checks made are at targets within the illuminated area" does
-    not state any bonus, advantage or other effect. What benefit was intended?'
+  - '"Perception, Insight, and Investigation checks made are at targets within the illuminated area" does not state
+    any bonus, advantage or other effect. What benefit was intended?'
 - name: Adder's Kiss
   id: question-occult_adder_s_kiss
   group: Spell rule questions
@@ -313,8 +286,8 @@ entries:
   - id
   - occult_adder_s_kiss
   review_questions:
-  - The save list repeats Constitution / shaken twice. Are both shaken entries intentional separate saves,
-    or is one condition missing?
+  - The save list repeats Constitution / shaken twice. Are both shaken entries intentional separate saves, or is
+    one condition missing?
 - name: Call Order
   id: question-occult_call_order
   group: Spell rule questions
@@ -324,8 +297,8 @@ entries:
   - id
   - occult_call_order
   review_questions:
-  - The 5th- and 6th-slot instructions say "extra damage dice set for all benefits" without defining the
-    dice or amount. What increases at those levels?
+  - The 5th- and 6th-slot instructions say "extra damage dice set for all benefits" without defining the dice or
+    amount. What increases at those levels?
 - name: Primordial Roar
   id: question-mystic_primordial_roar
   group: Spell rule questions
@@ -335,8 +308,8 @@ entries:
   - id
   - mystic_primordial_roar
   review_questions:
-  - '"On a failure, or on a critical Constitution save" does not say whether critical success or critical
-    failure triggers the additional psychic damage. Which is intended?'
+  - '"On a failure, or on a critical Constitution save" does not say whether critical success or critical failure
+    triggers the additional psychic damage. Which is intended?'
 - name: Soul Lantern
   id: question-mystic_soul_lantern
   group: Spell rule questions
@@ -356,9 +329,9 @@ entries:
   - id
   - occult_pseudolycanthropy
   review_questions:
-  - The casting field says action or reaction while the effect says full round action. The 6th-level text
-    replaces +2 Strength and Dexterity, but the base benefit grants +2 Strength and Constitution. Which
-    timing and replaced attributes apply?
+  - The casting field says action or reaction while the effect says full round action. The 6th-level text replaces
+    +2 Strength and Dexterity, but the base benefit grants +2 Strength and Constitution. Which timing and replaced
+    attributes apply?
 - name: Chaos Mutation
   id: question-occult_chaos_mutation
   group: Spell rule questions
@@ -368,8 +341,8 @@ entries:
   - id
   - occult_chaos_mutation
   review_questions:
-  - The 8d6 attribute procedure names six attributes without stating how die results allocate the +1 bonuses.
-    Are individual dice assigned by face value, and do repeated faces stack?
+  - The 8d6 attribute procedure names six attributes without stating how die results allocate the +1 bonuses. Are
+    individual dice assigned by face value, and do repeated faces stack?
 - name: Consume
   id: question-occult_consume
   group: Spell rule questions
@@ -379,8 +352,8 @@ entries:
   - id
   - occult_consume
   review_questions:
-  - The third option temporarily dispels a spell effect "on a failure" while asking the caster to make
-    an Arcana check vs the spell. Whose failure triggers the dispelling?
+  - The third option temporarily dispels a spell effect "on a failure" while asking the caster to make an Arcana
+    check vs the spell. Whose failure triggers the dispelling?
 - name: Blood Spell Invocatio
   id: question-occult_blood_spell_invocatio
   group: Spell rule questions
@@ -390,8 +363,8 @@ entries:
   - id
   - occult_blood_spell_invocatio
   review_questions:
-  - The DC 20 Arcana check is followed by "refunding the spell slots or points spent" without an explicit
-    success/failure condition. What result triggers a refund, and which of the two spells is refunded?
+  - The DC 20 Arcana check is followed by "refunding the spell slots or points spent" without an explicit success/failure
+    condition. What result triggers a refund, and which of the two spells is refunded?
 - name: Moon Presence
   id: question-occult_moon_presence
   group: Spell rule questions
@@ -401,8 +374,8 @@ entries:
   - id
   - occult_moon_presence
   review_questions:
-  - The terms "aurasign" and "true sign" are not explained here and may be intended names or typos for
-    sight abilities. What exact senses do they grant?
+  - The terms "aurasign" and "true sign" are not explained here and may be intended names or typos for sight abilities.
+    What exact senses do they grant?
 - name: Phantasmal Force
   id: question-occult_phantasmal_force
   group: Spell rule questions
@@ -412,8 +385,8 @@ entries:
   - id
   - occult_phantasmal_force
   review_questions:
-  - Charging Force deals damage and knocks creatures prone "on a failure" without specifying its save/check;
-    it also allows "1 tile per 5ft of spell". What roll and distance basis apply?
+  - Charging Force deals damage and knocks creatures prone "on a failure" without specifying its save/check; it
+    also allows "1 tile per 5ft of spell". What roll and distance basis apply?
 - name: Shield of Pain
   id: question-occult_shield_of_pain
   group: Spell rule questions
@@ -463,8 +436,7 @@ entries:
   - id
   - mystic_force_invocation
   review_questions:
-  - The range field says creatures within 20 feet while the effect emanates in a 50 ft cone. Which area
-    applies?
+  - The range field says creatures within 20 feet while the effect emanates in a 50 ft cone. Which area applies?
 - name: Ritual Blade
   id: question-occult_ritual_blade
   group: Spell rule questions
@@ -474,8 +446,8 @@ entries:
   - id
   - occult_ritual_blade
   review_questions:
-  - The duration field is 2d4 + casting bonus rounds while the summoned weapon crumbles after 2d4 rounds.
-    Which duration applies?
+  - The duration field is 2d4 + casting bonus rounds while the summoned weapon crumbles after 2d4 rounds. Which
+    duration applies?
 - name: Strike True
   id: question-oath_strike_true
   group: Spell rule questions
@@ -495,8 +467,7 @@ entries:
   - id
   - oath_abyssal_curse
   review_questions:
-  - The effect assigns full damage on a failure and half damage on a failure. Which save result halves
-    damage?
+  - The effect assigns full damage on a failure and half damage on a failure. Which save result halves damage?
 - name: Bestow Greatness
   id: question-oath_bestow_greatness
   group: Spell rule questions
@@ -506,8 +477,8 @@ entries:
   - id
   - oath_bestow_greatness
   review_questions:
-  - The spell blesses a touched creature, but its benefits repeatedly say your/you. Do the benefits apply
-    to the touched creature or the caster?
+  - The spell blesses a touched creature, but its benefits repeatedly say your/you. Do the benefits apply to the
+    touched creature or the caster?
 - name: Preach Death
   id: question-oath_preach_death
   group: Spell rule questions
@@ -517,8 +488,8 @@ entries:
   - id
   - oath_preach_death
   review_questions:
-  - The range field says touch, while the effect initially targets a creature within 30 feet. Which range
-    applies to initial and repeated targets?
+  - The range field says touch, while the effect initially targets a creature within 30 feet. Which range applies
+    to initial and repeated targets?
 - name: Restore Fatigue
   id: question-oath_restore_fatigue
   group: Spell rule questions
@@ -528,8 +499,8 @@ entries:
   - id
   - oath_restore_fatigue
   review_questions:
-  - The rest-die restoration applies if the target is at zero, without identifying whether zero means
-    fatigue or rest dice.
+  - The rest-die restoration applies if the target is at zero, without identifying whether zero means fatigue or
+    rest dice.
 - name: Shield of Dawn
   id: question-oath_shield_of_dawn
   group: Spell rule questions
@@ -539,8 +510,7 @@ entries:
   - id
   - oath_shield_of_dawn
   review_questions:
-  - The duration field says combat, but its temporary shield bonus lasts 1 day. Which duration applies
-    to each benefit?
+  - The duration field says combat, but its temporary shield bonus lasts 1 day. Which duration applies to each benefit?
 - name: Thunder God's Wrath
   id: question-oath_thunder_god_s_wrath
   group: Spell rule questions
@@ -580,8 +550,8 @@ entries:
   - id
   - oath_lesser_curse
   review_questions:
-  - Multiple lesser curses reduce an ability further than -2 is retained literally; does the author intend
-    stacking without a stated limit?
+  - Multiple lesser curses reduce an ability further than -2 is retained literally; does the author intend stacking
+    without a stated limit?
 - name: Binding
   id: question-oath_binding
   group: Spell rule questions
@@ -591,8 +561,8 @@ entries:
   - id
   - oath_binding
   review_questions:
-  - The target may resist with a will save, yet the slot-lock consequence is assigned on a success. The
-    result of a failed will save and the intended save category need clarification.
+  - The target may resist with a will save, yet the slot-lock consequence is assigned on a success. The result of
+    a failed will save and the intended save category need clarification.
 - name: Colossal Weapon
   id: question-oath_colossal_weapon
   group: Spell rule questions
@@ -602,8 +572,8 @@ entries:
   - id
   - oath_colossal_weapon
   review_questions:
-  - Enlarge by size category does not give the number of categories; the following weapon-die increase
-    explicitly says 1.
+  - Enlarge by size category does not give the number of categories; the following weapon-die increase explicitly
+    says 1.
 - name: Major Curse
   id: question-oath_major_curse
   group: Spell rule questions
@@ -623,8 +593,7 @@ entries:
   - id
   - oath_frostsworn_oath
   review_questions:
-  - Favor of ice and direfrost favor may be the same resource or different resources; the text does not
-    say.
+  - Favor of ice and direfrost favor may be the same resource or different resources; the text does not say.
 - name: Prayer of Life
   id: question-oath_prayer_of_life
   group: Spell rule questions
@@ -654,8 +623,8 @@ entries:
   - id
   - oath_consecrate
   review_questions:
-  - The entry condition and expulsion text do not clearly assign the one-time Wisdom save outcomes. The
-    rule is retained rather than deciding whether a success permits entry.
+  - The entry condition and expulsion text do not clearly assign the one-time Wisdom save outcomes. The rule is
+    retained rather than deciding whether a success permits entry.
 - name: 'Power Word: Audience'
   id: question-oath_power_word_audience
   group: Spell rule questions
@@ -665,8 +634,8 @@ entries:
   - id
   - oath_power_word_audience
   review_questions:
-  - The final area is called the entire 150 radius area without a unit or clear relationship to the initial
-    area and range.
+  - The final area is called the entire 150 radius area without a unit or clear relationship to the initial area
+    and range.
 - name: Resurrect
   id: question-oath_resurrect
   group: Spell rule questions
@@ -676,8 +645,8 @@ entries:
   - id
   - oath_resurrect
   review_questions:
-  - The introduction says fully heal, while the resolution restores 1/2 HP. Both caster and target roll
-    a check, but if the result exceeds 30 does not specify how the two results are used.
+  - The introduction says fully heal, while the resolution restores 1/2 HP. Both caster and target roll a check,
+    but if the result exceeds 30 does not specify how the two results are used.
 - name: Shielding Force
   id: question-oath_shielding_force
   group: Spell rule questions
@@ -697,8 +666,7 @@ entries:
   - id
   - oath_hold
   review_questions:
-  - The effect persists until a successful save, but it does not specify when subsequent saves can be
-    made.
+  - The effect persists until a successful save, but it does not specify when subsequent saves can be made.
 - name: Open Eyes
   id: question-oath_open_eyes
   group: Spell rule questions
@@ -728,5 +696,15 @@ entries:
   - id
   - oath_spirit_sight
   review_questions:
-  - The vision targets a location or character location without specifying a distance limit or required
-    knowledge.
+  - The vision targets a location or character location without specifying a distance limit or required knowledge.
+- name: Darkness
+  id: question-occult_darkness-range
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - occult_darkness
+  review_questions:
+  - The approved worksheet range header gives 100 feet, but its effect centers the sphere on a point within 60 feet.
+    Which targeting distance is intended? Both supplied distances remain in the current rule.

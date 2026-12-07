@@ -282,7 +282,7 @@ entries:
       Melee attack: +7 to hit; reach 5 ft.; one target; Block DC 15. On an unblocked strike, deal 10 (1d8 + 6) slashing damage plus 7 (2d6) fire damage. The fire rider belongs to the blockable strike.
   - name: "Darkness (1/Day)"
     description: |-
-      Cast the current Darkness Occult cantrip without a spell slot, using its action, somatic component, concentration and 30-foot sphere within 60 feet. It dims existing light and grants its printed passive effects; it does not create the old 5e magical-darkness effect. No optional upgrade is assumed.
+      Cast the current Darkness Occult cantrip without a spell slot, using its action, verbal component and base 40-foot-radius sphere centered within 60 feet. It cannot overcome direct sun. It dims existing light and grants its printed passive effects; it does not create the old 5e magical-darkness effect. No optional upgrade is assumed.
   damage_resistances: fire; bludgeoning, piercing and slashing from nonmagical attacks
   equipment:
   - name: "Plated Armor Suit"
@@ -970,10 +970,8 @@ entries:
       the linked current cantrip; the other effects are intrinsic creature powers. No new compendium spell is
       added.
   - name: Darkness Cantrip Passive
-    description: The linked Darkness cantrip grants darkvision 60 ft. While in darkness, it adds +1 to the DC
-      and spell attack rolls of other spells and cantrips it casts. This profile has no other cast spells; its
-      weapon attacks and intrinsic creature powers receive no such bonus. Its source Hit Dice do not select a
-      character-level cantrip upgrade.
+    description: |-
+      The linked Darkness cantrip grants darkvision 100 ft. While in darkness, it adds +1 to the DC and spell attack rolls of other spells and cantrips it casts. This profile has no other cast spells; its weapon attacks and intrinsic creature powers receive no such bonus. Its source Hit Dice do not select a character-level cantrip upgrade.
   actions:
   - name: Multiattack
     description: As one action, make two Claw attacks, one Enchanted Spear attack and one Bite attack. Resolve
@@ -1000,13 +998,8 @@ entries:
       destroying one opens that panel. The ice does not deal automatic damage and vanishes when concentration
       ends. Only one wall may exist from this devil.
   - name: Darkness (Infernal Magic)
-    description: Spend one shared Infernal Magic use and cast the current Darkness occult cantrip as an action,
-      making its somatic gesture with a free forelimb. Use its base 30-ft.-diameter sphere (15-ft. radius), centered
-      within 60 ft. Bright light becomes dim, dim light becomes dark, and small or dim lights such as candles,
-      small torches and matches are extinguished. Darkvision works normally in the dimmed area; no special sight-blocking
-      darkness is created. Maintain this effect for up to 1 minute while concentrating, using the printed CON
-      +7 damage checks; this is a creature-specific duration cap. It deals no damage and grants no free cantrip
-      upgrade. The three shared daily uses remain the limit even though the linked spell is a cantrip.
+    description: |-
+      Spend one shared Infernal Magic use and cast the current Darkness occult cantrip as an action, speaking its verbal component. Use its base 40-ft.-radius sphere, centered within 60 ft. Bright light becomes dim, dim light becomes dark, and small or dim lights such as candles, small torches and matches are extinguished. Darkvision works normally in the dimmed area; no special sight-blocking darkness is created. The spell cannot overcome direct sun. Maintain this effect for up to 1 minute while concentrating, using the printed CON +7 damage checks; this is a creature-specific duration cap. It deals no damage and grants no free cantrip upgrade. The three shared daily uses remain the limit even though the linked spell is a cantrip.
   - name: Borrowed Shape (Infernal Magic)
     description: Spend one shared use as an action to appear as one Medium or Large humanoid or beast it has seen,
       for up to 1 hour. The devil's size remains Large for space, reach and squeezing; this is an appearance change,
@@ -1043,7 +1036,7 @@ entries:
     silvered
   damage_resistances: cold, acid
   condition_immunities: Poisoned
-  senses: darkvision 60 ft.; sees Invisible creatures within 60 ft.; passive Perception 12
+  senses: "darkvision 100 ft.; sees Invisible creatures within 60 ft.; passive Perception 12"
   languages: Infernal; telepathy 60 ft.
   casting_ability: CHA +4
   spell_attack: '+7'
@@ -1057,18 +1050,16 @@ entries:
     current_rule:
       id: occult_darkness
       lvl: '0'
-      types:
-      - evocation
-      - abjuration
-      - passive
-      - concentration
-      - occult
-      - cantrip
+      types: [Abjuration]
       casting: Action
-      components: Somatic
-      range: 30 foot sphere within 60 feet
+      components: Verbal
+      range: 100 feet
       effect: |-
-        As an action, cause a 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
+        As an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.
 
-        Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
-      upgrades: At 7th level, the area becomes a 60 foot sphere, and the inner 30 feet always become dark.
+        Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
+
+        The spell cannot overcome direct sun.
+      passive: |-
+        Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+      upgrades: At 7th level, the range increases by 50 feet and the radius by 30 feet, and the inner half of the sphere's radius is always dark.

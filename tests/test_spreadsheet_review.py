@@ -231,10 +231,19 @@ class LiveSpreadsheetReviewTests(unittest.TestCase):
         self.assertEqual({row['row'] for row in report['rows']}, set(named))
         self.assertEqual(report['named'], len(named))
         self.assertEqual(report['matched'] + report['unmatched'], len(named))
-        self.assertEqual({card['details']['review_spreadsheet']['row'] for card in cards},
-                         {row['row'] for row in report['rows'] if row['matches'] or row.get('source_issues')})
+        self.assertEqual({card['details']['review_spreadsheet']['row'] for card in cards}, {
+            row['row'] for row in report['rows']
+            if (row['matches'] or row.get('source_issues')) and not row.get('author_decision')
+        })
         spells = {(entry['name'], entry['group']) for entry in self.sections['spells']['entries']}
         reviews = {(entry['name'], entry['group']) for entry in section['entries']}
+        for row in report['rows']:
+            if 'author_decision' in row:
+                self.assertIn(row['author_decision'], {'approved', 'rejected'})
+                self.assertNotIn('review', row)
+            if 'review' in row:
+                self.assertIn((row['review']['name'], row['review']['group']), reviews)
+            self.assertTrue(all((ref['name'], ref['group']) in spells for ref in row['matches']))
         for card in cards:
             details = card['details']
             source = details['review_spreadsheet']

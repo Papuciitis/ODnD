@@ -118,8 +118,8 @@ entries:
     * If a known entity or group considers the target important.
 
     Answers are subject to the GM.
-
-    Passive: You gain a +1 bonus on checks made to evaluate decisions.
+  passive: |-
+    You gain a +1 bonus on checks made to evaluate decisions.
 - name: "Strike True"
   id: oath_strike_true
   group: oath
@@ -158,7 +158,7 @@ entries:
       desc: |-
         At 4th and 10th level, increase the duration and damage dice by 1 die category.
 
-        At 7th level, targets damaged by this must also make a Constitution save to not catch fire.
+        At 7th level, targets damaged by this spell must also make a Constitution save. On a failure, the target gains the On-Fire/Burning condition if it does not already have it.
     items: []
 - name: "Saving Grace"
   id: oath_saving_grace
@@ -170,5 +170,5 @@ entries:
   range: "Touch"
   effect: |-
     As an action, cause a dying creature to become stable, lose up to 1 failed death save, and gain one temporary hit point.
-
-    Passive: Once per long rest, when reduced to 0 health, remain at 1 health instead.
+  passive: |-
+    Once per long rest, when reduced to 0 health, remain at 1 health instead.

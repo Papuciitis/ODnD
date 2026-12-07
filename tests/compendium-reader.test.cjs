@@ -1596,6 +1596,39 @@ test('Geomancy stale status routes show the pending queue and older rejected rou
   assert.deepEqual(names(legacy),['Magma pebble']);
 });
 
+test('worksheet comparison shows formatted upgrades beside the current version without changing raw cells',async()=>{
+  const cells={A:'occult',B:'2',C:'Paper Blade',I:'First.||Second.',L:'Choose one:[Edge - Gain 1 damage.;Return - Recall <weapon>.]'};
+  const comparison=entry('Paper Blade','Spreadsheet · Occult',{
+    review_kind:'spreadsheet-comparison',review_status:'needs-design',
+    review_spreadsheet:{file:'test.xlsx',sheet:'spells',row:2,url:'https://example.com',headers:{},cells,
+      formatted_cells:{I:'First.\n\nSecond.',L:'Choose one:\n\n* Edge - Gain 1 damage.\n* Return - Recall <weapon>.'}},
+    review_current_spells:[{name:'Paper Blade',group:'Occult spells'}]});
+  const before=JSON.stringify(cells),h=boot({'geomancy-review':[comparison],spells:[entry('Paper Blade','Occult spells',{effect:'Current effect.',upgrades:'Current upgrades.'})]});
+  await h.route('#section=geomancy-review&entry=Paper+Blade&group=Spreadsheet+%C2%B7+Occult');
+  const sheet=h.reader.querySelector('.spreadsheet-version');
+  assert.equal(sheet.querySelectorAll('li').length,2);
+  assert.match(sheet.textContent,/Return - Recall <weapon>/);
+  assert.doesNotMatch(sheet.textContent,/\|\||\[Edge|damage\.;Return/);
+  assert.match(h.reader.textContent,/Current upgrades/);
+  assert.equal(JSON.stringify(cells),before);
+});
+
+test('pending spell creatures show their canonical statblocks once in list and page views',async()=>{
+  const bloom=geomancyFixture().find(record=>record.name==='Bloomguard');
+  bloom.details.summons=[{monster:'Fixture Plant',entryId:'fixture-plant'}];
+  const plant={...entry('Fixture Plant','Test plants',{meta:'Huge plant',ac:17,hp:88,speed:'0 ft.',traits:[{name:'Rooted',description:'Cannot move.'}]}),entryId:'fixture-plant'};
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
+    const h=boot({'geomancy-review':[bloom],monsters:[plant]});
+    await h.route(route);
+    assert.ok(h.calls.includes('monsters'),'Load the creature before rendering its review');
+    assert.equal(h.reader.querySelectorAll('.summon-picker').length,1,'One canonical creature picker in either view');
+    const picker=h.reader.querySelector('.summon-picker');
+    assert.match(picker.textContent,/Fixture Plant/);
+    assert.match(picker.textContent,/88/);
+    assert.match(picker.textContent,/Rooted/);
+  }
+});
+
 test('Geomancy latest incomplete author follow-up is separate from the original review and keeps markup literal', async () => {
   const records=geomancyFixture(),bloom=records.find(record=>record.name==='Bloomguard');
   bloom.details.review_author_response+=' Keep <img src=x onerror=alert(1)> and <strong>literal</strong>.\n\nDo not complete <placeholder>.';
@@ -1776,7 +1809,9 @@ function golemBuilderFixture() {
   // Keep the legacy summon link and a monster-section manifest available. The
   // embedded builder must not depend on fetching that section or add a second UI.
   golem.details.summons=[{monster:profile.name}];
-  return {golem,profile,data:{'geomancy-review':reviews,monsters:[profile]}};
+  // Isolate the embedded builder: other review cards can independently need
+  // their linked creature catalog, as covered by the summon-picker tests.
+  return {golem,profile,data:{'geomancy-review':[golem],monsters:[profile]}};
 }
 
 function golemInfusionControl(builder,name) {

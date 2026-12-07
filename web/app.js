@@ -909,6 +909,7 @@
         resolveRule: reference => sectionByKey.get(reference.section)?.entries.find(rule => rule.entryId === reference.entryId),
         resolveSpell: reference => sectionByKey.get("spells")?.entries.find(spell => spell.name === reference.name && spell.group === reference.group),
         renderOriginal: (source, body) => details(source, body, true),
+        renderSummons: source => summonPicker(source),
         renderBuilder: builder => monsterViews?.statblock ? monsterBlock(builder.entry, 3) : null});
       return;
     }
@@ -1246,7 +1247,7 @@
     else if (section.key === "monsters") reader.append(monsterBlock(entry));
     else details(entry);
     if (itemEditor) reader.append(itemEditor);
-    const summons = hasReviewBuilder(entry) ? null : summonPicker(entry);
+    const summons = hasReviewBuilder(entry) || reader.querySelector(".summon-picker") ? null : summonPicker(entry);
     if (summons) reader.append(summons);
     const footer = el("footer", "entry-footer");
     if (entry.source) {
@@ -1317,8 +1318,9 @@
           (!group || browseGroup(section, card.group) === group) &&
           (!effective.level || entryLevel(card) === effective.level) && geomancyReview?.matches(card, effective));
         const cards = entry ? [entry] : effective.view === "pages" ? [] : matching(rows, effective.filter || "").map(row => row.entry);
-        const contexts = [...new Set(cards.filter(card => card.details?.review_kind === "rule-question")
-          .map(card => card.details.review_origin.section))]
+        const contexts = [...new Set([
+          ...cards.filter(card => card.details?.review_kind === "rule-question").map(card => card.details.review_origin.section),
+          ...(cards.some(card => card.details?.summons?.length && !hasReviewBuilder(card)) ? ["monsters"] : [])])]
           .filter(key => sectionByKey.has(key) && !loadedSections.has(key));
         if (contexts.length) {
           loading("Loading current rules for review");

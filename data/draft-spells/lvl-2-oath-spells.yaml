@@ -46,8 +46,8 @@ entries:
     As an action, touch a creature and surround it in a cloak of mist. For the duration of the spell, the creature reduces all incoming damage by 1, and all incoming fire damage by 1d4.
 
     If the target takes more than 10 points of fire or radiant damage while under the spell's effect, the spell is ended.
-
-    Upcast: Per spell slot level used above 2nd level, increase all damage DR by 1, and fire DR by 1 die size category.
+  higher_levels: |-
+    Per spell slot level above 2nd, increase all damage reduction by 1 and fire damage reduction by 1 die size category.
 - name: "Holy Smite"
   id: oath_holy_smite
   group: oath

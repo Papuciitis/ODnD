@@ -93,7 +93,7 @@ entries:
   components: "Verbal, somatic, 1 HP"
   range: 15 ft
   effect: |-
-    As an action, target an item. The item must make a Constitution save, or the wielder must make a Wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature
+    As an action, target an item. The item must make a Constitution save, or the wielder must make a Wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty.
 
     Can be cast on a construct, in which case you choose the save type and double the damage.
   upgrades:
@@ -142,19 +142,23 @@ entries:
   id: occult_darkness
   group: occult
   lvl: '0'
-  types: [evocation, abjuration, passive, concentration, occult, cantrip]
+  types: [Abjuration]
   casting: "Action"
-  components: "Somatic"
-  range: 30 foot sphere within 60 feet
+  components: "Verbal"
+  range: 100 feet
   effect: |-
-    As an action, cause a 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
+    As an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.
 
-    Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+    Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
+
+    The spell cannot overcome direct sun.
+  passive: |-
+    Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: At 7th level, the area becomes a 60 foot sphere, and the inner 30 feet always become dark.
+      desc: At 7th level, the range increases by 50 feet and the radius by 30 feet, and the inner half of the sphere's radius is always dark.
     items: []
 - name: Devitalize
   id: occult_devitalize

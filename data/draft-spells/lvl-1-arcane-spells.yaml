@@ -110,6 +110,8 @@ entries:
   range: melee
   effect: |-
     As an action, make a melee spell attack against a creature. On a successful hit, the target takes 3d6 lightning damage and must make a constitution save, becoming stunned for 1 round on a failure.
+  higher_levels: |-
+    Per spell slot above 1st, increase damage dealt by 1d6 and potential stun duration by 1 round.
 - name: Telekinesis
   id: arcane_telekinesis
   group: arcane
@@ -151,12 +153,11 @@ entries:
     As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.
 
     A skull servant lasts until destroyed, dispelled, or dismissed. It understands the caster's commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus.
-
-    For the skull's statistics, MOD represents the casting modifier (min 1).
   higher_levels: |-
     Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.
   summon_links:
   - monster: "Animated Skull"
+    notes: Choose one skill for the skull. The skull uses your Arcana check bonus for that skill.
   summon_source: dnd spreadsheet.xlsx / spells!M24
 - name: "Arc Lightning"
   id: arcane_arc_lightning
@@ -324,12 +325,11 @@ entries:
   id: arcane_sleep
   group: arcane
   lvl: '1'
-  types: [Enchantment, Arcane 1]
-  casting: reaction
+  types: [Enchantment]
+  casting: action
   components: verbal, somatic
   range: special
   effect: |-
-    As a reaction, target a 15 ft radius sphere area within 80 feet. All creatures within the target area, starting with the highest health creature, must make a constitution save. On a failure, the creature falls asleep. Once a number of creatures equal to your casting bonus (min 1) have fallen asleep, the spell no longer targets additional creatures, and you must make a wisdom save against the spell DC yourself. On a failure, you can either fall asleep yourself, or take 1 point of damage to fatigue.
+    As an action, target a 15-foot-radius sphere within 80 feet. All creatures within the target area, starting with the creature with the highest health, must make a Constitution save. On a failure, the creature falls asleep. Once a number of creatures equal to your casting bonus (minimum 1) have fallen asleep, the spell no longer targets additional creatures, and you must make a Wisdom save against the spell DC yourself. On a failure, you can either fall asleep yourself or take 1 point of damage to fatigue.
   higher_levels: |-
     Per spell slot level above 1st, you can either increase the creature limit by 1, or increase the radius by 10 feet.
-  draft_note: The draft specifies a reaction without naming the event that triggers it.

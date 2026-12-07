@@ -312,17 +312,17 @@ entries:
   id: arcane_slow
   group: arcane
   lvl: '2'
-  types: [Abjuration, Arcane 2]
+  types: [Abjuration]
   casting: action
-  components: somatic, material (key)
+  components: somatic
   duration: special
-  range: special
+  range: 15 feet
   effect: |-
-    As an action, slow target creature. Reducing its movement speed by 10 feet. If it
+    As an action, slow a target creature, reducing its movement and jump speed by 10 feet and imposing a -1 penalty on its weapon and spell attacks.
 
-    If you do not make the attack, you must make a concentration check. On a failure, you take 2d6 lightning damage.
+    At the start of each of its turns, the target must make a Constitution or Wisdom save to end the slow effect.
 
-    If the casting of the spell is interrupted, you must make a charisma save against your own spell. On a failure, you take 2d6 lightning damage.
+    A creature slowed in this way reduces fall damage by half.
 - name: "Weigh Down"
   id: arcane_weigh_down
   group: arcane

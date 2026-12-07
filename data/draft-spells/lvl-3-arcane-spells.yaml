@@ -257,15 +257,19 @@ entries:
   id: arcane_override_undead
   group: arcane
   lvl: '3'
-  types: [Necromancy, Enchantment, Arcane 3]
+  types: [Necromancy, Enchantment]
   casting: action
   components: verbal, somatic
   duration: special
   range: 50 feet
   effect: |-
-    As an action, force an undead.
+    As an action, force an undead within range to make an Intelligence save. On a failure, you may compel it as a free action to act to your liking for as long as you can maintain concentration. Casting the spell itself does not break concentration.
+
+    If the undead is bound or directly controlled, it has advantage on its save, and the effect only lasts 1d10 minutes.
+
+    Fully sentient undead are immune to this effect.
   higher_levels: |-
-    For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc) the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round.
+    Per spell slot level above 3rd, you may target an additional undead within range.
 - name: "Summon Elemental"
   id: arcane_summon_elemental
   group: arcane

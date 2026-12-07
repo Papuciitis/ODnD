@@ -1,7 +1,8 @@
 """Current authored content is validated by its declarations, not old examples."""
-from collections import Counter
+from collections import Counter, defaultdict
 from copy import deepcopy
 from pathlib import Path
+import json
 import tempfile
 import unittest
 
@@ -10,10 +11,15 @@ import yaml
 from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
 from tests.fixture_data import DATA_ROOT, REPO_ROOT
+from odnd.reviews.review_feedback import load_feedback
 
 
 def declared_inventory(data_root):
     result = Counter()
+    feedback = load_feedback(data_root.parent) or {}
+    folded = defaultdict(list)
+    for (source, group, name), response in feedback.items():
+        folded[source, group, name.lower()].append(response)
 
     def embedded(value):
         if isinstance(value, dict):
@@ -34,6 +40,13 @@ def declared_inventory(data_root):
             if not isinstance(document, dict) or not isinstance(document.get('entries'), list):
                 continue
             for entry in document['entries']:
+                if document['section'] == 'geomancy-review':
+                    source = path.relative_to(data_root).as_posix()
+                    identity = (source, entry.get('group', document.get('group', '')).strip(), entry['name'].strip())
+                    candidates = folded[identity[0], identity[1], identity[2].lower()]
+                    response = feedback.get(identity) or (candidates[0] if len(candidates) == 1 else {})
+                    if response.get('decision') in {'approved', 'rejected'}:
+                        continue  # Explicitly resolved reviews remain source evidence.
                 result[document['section'], path.relative_to(data_root).as_posix(), entry['name'].strip()] += 1
                 for name in embedded(entry):
                     result['monsters', path.relative_to(data_root).as_posix(), name] += 1
@@ -46,6 +59,22 @@ def compiled_inventory(sections):
         for section in sections for entry in section['entries']
         if not (isinstance(entry['details'], dict)
                 and entry['details'].get('review_kind') in {'hex-conversion', 'hex-dependency', 'spreadsheet-comparison'}))
+
+
+class DeclaredInventoryTests(unittest.TestCase):
+    def test_author_decisions_exclude_only_their_review_card_from_expected_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory)
+            data = project / 'data'
+            data.mkdir()
+            records = [{'section': section, 'entries': [{'name': ' Fixture ', 'group': ' Example '}]}
+                       for section in ['spells', 'geomancy-review']]
+            (data / 'example.yaml').write_text(yaml.safe_dump(records), encoding='utf-8')
+            path = project / 'reference/reviews/pending-review-feedback.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'kind': 'vara.pending-review-feedback', 'version': 1, 'records': [
+                {'source': 'example.yaml', 'group': 'Example', 'name': 'Fixture', 'decision': 'rejected', 'notes': ''}]}), encoding='utf-8')
+            self.assertEqual(declared_inventory(data), Counter({('spells', 'example.yaml', 'Fixture'): 1}))
 
 
 class LiveCatalogTests(unittest.TestCase):

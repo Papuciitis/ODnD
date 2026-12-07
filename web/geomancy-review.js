@@ -11,6 +11,7 @@
     ["source-missing", "Missing source text", "Missing source text"]
   ]);
   const classes = globalThis.RulesConfig.magicClasses;
+  const authorDecisions = Object.freeze({"approved": "Approved", "rejected": "Rejected", "more-review": "More review"});
   const status = entry => statuses.some(([key]) => key === entry.details?.review_status)
     ? entry.details.review_status : "unreviewed";
   const title = entry => statuses.find(([key]) => key === status(entry))[2];
@@ -78,6 +79,17 @@
     note.setAttribute("aria-label", title);
     note.append(el("h3", "geomancy-rule-heading", title));
     appendCopy(note, value, el);
+    target.append(note);
+  }
+  function feedbackNote(target, feedback, el) {
+    if (!feedback) return;
+    const decision = authorDecisions[feedback.decision];
+    if (!decision && !feedback.notes?.trim()) return;
+    const note = el("aside", "geomancy-author-response");
+    note.setAttribute("aria-label", "Author review");
+    note.append(el("h3", "geomancy-rule-heading", "Author review"));
+    if (decision) note.append(el("p", "geomancy-copy", decision));
+    appendCopy(note, feedback.notes, el);
     target.append(note);
   }
   function referenceSection(reference, el) {
@@ -154,6 +166,7 @@
     decision.append(badge(entry, el));
     if (data.category) decision.append(el("p", "geomancy-tradition", data.category));
     wrap.append(decision);
+    feedbackNote(wrap, data.author_feedback, el);
     if (data.source_ability) wrap.append(el("p", "geomancy-copy geomancy-source-ability", "Source ability: " + data.source_ability));
     copySection(wrap, "Full ability description", data.description, "geomancy-ability-description", el);
     copySection(wrap, "Proposed destination", data.proposed_destination, "geomancy-destination", el);
@@ -208,10 +221,8 @@
       + report.missing + " named worksheet spells missing from the spell list. Open an added spell below to read or use its current rules."));
     if (report.source_issues) body.append(el("p", "geomancy-copy", report.source_issues
       + (report.source_issues === 1 ? " named worksheet spell needs" : " named worksheet spells need") + " source review."));
-    if (report.possible) body.append(el("p", "geomancy-copy", report.possible + " comparisons are possible overlaps requiring an author to confirm whether they are the same spell. They are marked below and on their review cards."));
-    body.append(el("p", "geomancy-copy", report.imported
-      ? "Every named row is listed below. Added worksheet spells link to the spell list; independent existing versions and unresolved source issues open a pending review. Possible counterparts remain unresolved."
-      : "Every named row is listed below. Overlapping spells open a comparison; unmatched rows remain source evidence and have not been added to the spell lists. Spelling and inspected title changes are included. No version has been chosen automatically."));
+    if (report.possible) body.append(el("p", "geomancy-copy", report.possible + " worksheet rows have possible counterparts in the spell list."));
+    body.append(el("p", "geomancy-copy", "The table lists every named worksheet row, with links to current spells and comparisons still in Pending reviews."));
     const scroll = el("div", "geomancy-reference-scroll");
     const table = el("table", "geomancy-reference-table spreadsheet-coverage-table");
     const head = el("thead"), headings = el("tr");
@@ -226,12 +237,18 @@
       if (record.review) name.append(link(record.name, {section: "geomancy-review", entry: record.review.name, group: record.review.group}, "text-link"));
       else name.append(el("span", "", record.name));
       classification.append(el("span", "", record.magic_class + " / " + record.level));
-      for (const match of record.matches) matches.append(el("p", "", match.name + " · " + match.group));
+      for (const match of record.matches) {
+        const current = el("p");
+        current.append(link(match.name + " · " + match.group, {section: "spells", entry: match.name, group: match.group}, "text-link"));
+        matches.append(current);
+      }
       for (const added of record.imported || []) matches.append(link("Added to spell list · " + added.name,
         {section: "spells", entry: added.name, group: added.group}, "text-link"));
       if (!record.matches.length && !record.imported?.length) matches.append(el("span", "", "No confirmed site match"));
-      if (record.source_issues?.length) matches.append(el("strong", "", "Source needs review"));
-      if (record.possible) matches.append(el("strong", "", "Possible overlap — confirm spell identity"));
+      const decision = authorDecisions[record.author_decision];
+      if (decision) matches.append(el("p", "spreadsheet-match-note", decision + " comparison"));
+      if (record.source_issues?.length) matches.append(el("strong", "", record.review ? "Source needs review" : "Source issues recorded"));
+      if (record.possible) matches.append(el("strong", "", record.review ? "Possible overlap — confirm spell identity" : "Possible overlap"));
       if (record.match_note) matches.append(el("p", "spreadsheet-match-note", record.match_note));
       row.append(source, name, classification, matches); rows.append(row);
     }
@@ -244,6 +261,7 @@
     const data = entry.details, source = data.review_spreadsheet;
     const wrap = el("div", "geomancy-review-entry spreadsheet-comparison");
     wrap.append(badge(entry, el));
+    feedbackNote(wrap, data.author_feedback, el);
     if (data.review_match_certainty === "possible") wrap.append(el("p", "geomancy-copy", "Possible overlap — confirm spell identity before choosing a version."));
     appendCopy(wrap, data.review_decision, el);
     authorNote(wrap, data.review_source_issues?.join("\n\n"), "Source issues to resolve", "geomancy-questions", el);
@@ -255,7 +273,7 @@
       sourceLink("Open worksheet row " + source.row, source.url, el));
     const fields = {A: "magic_class", B: "level", D: "type", E: "casting", F: "components", G: "range", H: "duration",
       I: "effect", J: "higher_levels", K: "passive", L: "upgrades", M: "creatures_displayed"};
-    const details = Object.fromEntries(Object.entries(source.cells).filter(([column]) => column !== "C")
+    const details = Object.fromEntries(Object.entries({...source.cells, ...source.formatted_cells}).filter(([column]) => column !== "C")
       .map(([column, value]) => [fields[column] || source.headers[column] || column, value]));
     original.append(el("h3", "", source.cells.C));
     for (const added of data.review_imported_spells || []) original.append(link("Open added spell · " + added.name,
@@ -303,6 +321,7 @@
     decision.append(badge(entry, el));
     appendCopy(decision, data.review_decision, el);
     wrap.append(decision);
+    feedbackNote(wrap, data.author_feedback, el);
     appendQuestions(wrap, data.review_questions, el);
     if (data.review_target_missing) {
       wrap.append(el("p", "geomancy-copy", "This rule is no longer in the current compendium. The question is retained for review; no rule has been restored."));
@@ -320,7 +339,7 @@
     wrap.append(context);
     target.append(wrap);
   }
-  function renderEntry(entry, target, {el, link, renderOriginal, renderBuilder, resolveSpell, resolveRule}) {
+  function renderEntry(entry, target, {el, link, renderOriginal, renderBuilder, renderSummons, resolveSpell, resolveRule}) {
     if (entry.details?.review_kind === "rule-question") return renderRuleQuestion(entry, target, {el, link, renderOriginal, resolveRule});
     if (entry.details?.review_kind === "spreadsheet-comparison") return renderSpreadsheet(entry, target, {el, link, renderOriginal, resolveSpell});
     if (isAbility(entry)) return renderAbility(entry, target, {el, link});
@@ -329,9 +348,12 @@
     const decision = el("div", "geomancy-decision");
     decision.append(badge(entry, el));
     if (data.review_decision) appendCopy(decision, data.review_decision, el);
-    else if (status(entry) === "unreviewed") decision.append(el("p", "geomancy-copy", "No author review has been recorded for this spell yet."));
+    else if (status(entry) === "unreviewed" && !data.author_feedback?.decision && !data.author_feedback?.notes?.trim()) {
+      decision.append(el("p", "geomancy-copy", "No author review has been recorded for this spell yet."));
+    }
     if (status(entry) === "source-missing" && data.draft_note) appendCopy(decision, data.draft_note, el);
     wrap.append(decision);
+    feedbackNote(wrap, data.author_feedback, el);
     if (data.review_origin) {
       const source = data.review_origin;
       const note = el("aside", "hex-review-origin");
@@ -386,6 +408,10 @@
         wrap.append(original);
       } else wrap.append(reference);
     }
+    if (data.summons?.length && !data.review_builder) {
+      const summons = renderSummons?.(entry);
+      if (summons) wrap.append(summons);
+    }
     appendQuestions(wrap, data.review_questions, el);
     if (data.review_related_spells?.length) {
       const related = el("div", "geomancy-related-spells");
@@ -404,7 +430,8 @@
       : "Original source spell · " + levelText(data.level ?? data.lvl ?? "?");
     const [original, body] = disclosure(sourceLabel, "geomancy-source", el);
     original.open = dependency;
-    const originalDetails = Object.fromEntries(Object.entries(data).filter(([key]) => key !== "review" && !key.startsWith("review_")));
+    const originalDetails = Object.fromEntries(Object.entries(data).filter(([key]) =>
+      key !== "review" && key !== "author_feedback" && !key.startsWith("review_")));
     renderOriginal({...entry, details: originalDetails}, body);
     wrap.append(original);
     if (data.review) {

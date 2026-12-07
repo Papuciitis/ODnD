@@ -655,8 +655,11 @@ entries:
     questions:
     - Approve, revise, merge or reject Brief vanishing as Arcane 1?
     - Approve the brief random duration and concentration, or merge into the existing invisibility family?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade
+      system; decide which original upgrades should survive.
+    - 'Existing-rule comparison: Minor Invisibility (Arcane 1) and Illusory Decoy (Arcane 3) supply short self-invisibility.
+      Concealment Rune (Arcane 4) and Go Unseen (Mystic 6) also cover magical nondetection. Compare their targeting,
+      timing and detection limits before choosing Vanish''s role.'
 - name: "Hex of Doom"
   id: hex_of_doom
   group: hex
@@ -1123,10 +1126,13 @@ entries:
         for comparison.
     questions:
     - Approve, revise, merge or reject Snaring rune as Arcane 1?
-    - Is the rune consumed after activation, can it snare more than one creature, and what is the alert/activation
-      distance?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Is the rune consumed after activation, can it snare more than one creature, and what is the alert/activation distance?
+    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade
+      system; decide which original upgrades should survive.
+    - 'Existing-rule comparison: Earthen Bonds (Oath 1) and Grasping Green (Mystic 2) are concentration area effects.
+      Binding Smite (Oath 2), Command Nature''s Entangle (Mystic 1), and Druidic Staff''s Snare (Mystic 2) provide nearby
+      non-concentration options. This pending proposal marks one 5-foot tile. Its concentration and one-rune restrictions
+      remain under review with the author''s note.'
 - name: Rune of Yjs
   id: hex_rune_of_yjs
   group: hex
@@ -1497,10 +1503,14 @@ entries:
         original effect, costs, cooldown and upgrade list remain below for comparison.
     questions:
     - Approve, revise, merge or reject Death omen as Occult 3?
-    - Should the forced death save work on otherwise healthy creatures and NPCs without death-save slots, or
-      should it become a different critical-failure effect?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Should the forced death save work on otherwise healthy creatures and NPCs without death-save slots, or should
+      it become a different critical-failure effect?
+    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade
+      system; decide which original upgrades should survive.
+    - 'Existing-rule comparison: Mystic 4 Primordial Roar already forces a death save on a critical failure. Occult
+      5 Power Word: Contract has a conditional forced death save; Occult 2 Necrotic Curse overlaps on one-target necrotic
+      damage and a critical-failure payoff. Death Omen also combines poison and Fatigue damage. Review those differences
+      before adding another spell.'
 - name: "Greater Rune of Yjs"
   id: hex_greater_rune_of_yjs
   group: hex

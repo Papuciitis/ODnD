@@ -281,6 +281,8 @@ def current_spell_rule(reference, catalog):
     for key in ("effect", "description", "desc"):
         if record.get(key):
             parts.append(current_text(record[key]))
+    if record.get("passive"):
+        parts.append("Passive: " + current_text(record["passive"]))
     if not parts:
         raise ValueError("Replacement spell has no playable rule: " + reference["name"])
     return "\n\n".join(parts)

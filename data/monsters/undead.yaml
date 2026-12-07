@@ -172,7 +172,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: "Casting: action.\n\nRange: 30 foot sphere within 60 feet.\n\nComponents: somatic.\n\nAs an action, cause a 30-foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.\n\nPassive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
+    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -490,7 +490,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: "Casting: action.\n\nRange: 30 foot sphere within 60 feet.\n\nComponents: somatic.\n\nAs an action, cause a 30-foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.\n\nPassive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
+    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   size: Medium
   type: undead
   alignment: lawful evil
@@ -597,7 +597,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: "Casting: action.\n\nRange: 60 ft.\n\nDuration: instant.\n\nComponents: verbal, somatic.\n\nAs an action, ask the target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.\n\nThe target must be an undead, eldritch, occult, infernal, fiendish or demonic entity."
+    current_rule: "Casting: Action.\n\nRange: 60 ft.\n\nDuration: Instant.\n\nComponents: Verbal, somatic.\n\nAs an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer."
   - source_spell: elemental bane
     name: "Arcane Enervation"
     group: Arcane spells
@@ -2430,7 +2430,7 @@ entries:
   reactions:
   - name: "Sleep (3/Day; Current Sleep)"
     description: |-
-      Trigger: another creature ends its turn within 80 ft. Cast the current Sleep with verbal and somatic components, DC 18 and casting bonus +5, centered on a point within 80 ft.; no spell slot is spent. In the 15-ft.-radius sphere, resolve Constitution saves starting with the highest-current-HP creature, stopping after five creatures have fallen asleep or all targets have saved. Each failed save causes sleep for 1 minute, ending early on damage or when another creature uses an action to wake the sleeper. If five creatures fall asleep, the vestige makes the current spell's DC 18 Wisdom backlash save and on failure chooses to sleep itself for 1 minute or take 1 Fatigue, subject to its normal immunities. This reaction trigger and waking procedure apply only to this creature. This saving-throw-only effect cannot be Blocked.
+      Trigger: another creature ends its turn within 80 ft. Cast Sleep as a reaction with verbal and somatic components, DC 18 and casting bonus +5, centered on a point within 80 ft.; no spell slot is spent. In the 15-ft.-radius sphere, resolve Constitution saves starting with the highest-current-HP creature, stopping after five creatures have fallen asleep or all targets have saved. Each failed save causes sleep for 1 minute, ending early on damage or when another creature uses an action to wake the sleeper. If five creatures fall asleep, the vestige makes the current spell's DC 18 Wisdom backlash save and on failure chooses to sleep itself for 1 minute or take 1 Fatigue, subject to its normal immunities. This reaction trigger and waking procedure apply only to this creature. This saving-throw-only effect cannot be Blocked.
   spell_references:
   - name: "Dream Warp"
     group: Occult spells

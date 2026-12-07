@@ -70,17 +70,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: |-
-      Casting: action.
-
-      Range: 60 ft.
-
-      Duration: instant.
-
-      Components: verbal, somatic.
-
-      As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
-      The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
+    current_rule: "Casting: Action.\n\nRange: 60 ft.\n\nDuration: Instant.\n\nComponents: Verbal, somatic.\n\nAs an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer."
   - source_spell: detect magic
     name: "Arcane Eye"
     group: Arcane cantrips
@@ -124,15 +114,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 foot sphere within 60 feet.
-
-      Components: somatic.
-
-      As an action, cause an 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
-      Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -233,17 +215,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: |-
-      Casting: action.
-
-      Range: 60 ft.
-
-      Duration: instant.
-
-      Components: verbal, somatic.
-
-      As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
-      The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
+    current_rule: "Casting: Action.\n\nRange: 60 ft.\n\nDuration: Instant.\n\nComponents: Verbal, somatic.\n\nAs an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer."
   - source_spell: circle of death
     name: "Necrotic Pulse"
     group: Arcane spells
@@ -332,15 +304,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 foot sphere within 60 feet.
-
-      Components: somatic.
-
-      As an action, cause an 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
-      Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   - source_spell: blight
     name: Wither
     group: Arcane spells

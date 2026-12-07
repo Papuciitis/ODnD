@@ -21,6 +21,17 @@ IMPORTER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(IMPORTER)
 
 
+class CurrentSpellRuleProjectionTests(unittest.TestCase):
+    def test_native_passive_stays_with_the_projected_creature_spell(self):
+        spell = {'casting': 'Action', 'effect': 'Dim the light.', 'passive': 'Gain darkvision 100 ft.'}
+        original = deepcopy(spell)
+        text = IMPORTER.current_spell_rule({'name': 'Fixture Darkness'}, {'fixture darkness': (spell, 'test.yaml')})
+        self.assertIn('Dim the light.', text)
+        self.assertIn('Passive: Gain darkvision 100 ft.', text)
+        self.assertEqual(text.count('Gain darkvision'), 1)
+        self.assertEqual(spell, original)
+
+
 class ChronicaMonstersTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):

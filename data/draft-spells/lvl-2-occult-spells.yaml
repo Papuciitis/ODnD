@@ -83,7 +83,7 @@ entries:
 
         At 6th spell level, extra damage dice set for all benefits.
     items: []
-- name: "Cursed Bolt"
+- name: "Assassin's Arrow"
   id: occult_cursed_bolt
   group: occult
   lvl: '2'
@@ -178,8 +178,8 @@ entries:
     As an action, make a melee spell attack from stealth, or against a target that has not acted in combat yet. If successful, the block DC is equal to 13 + your proficiency bonus + your casting bonus. Deal 4d8 + casting bonus radiant damage.
 
     If this kills the creature, gain 1d3 black pages.
-
-    For every level above 2nd, increase damage by 1d8, and gain a +1 bonus on the spell attack.
+  higher_levels: |-
+    Per spell slot level above 2nd, increase damage by 1d8 and gain a +1 bonus on the spell attack.
 - name: "Shadow Dance"
   id: occult_shadow_dance
   group: occult
