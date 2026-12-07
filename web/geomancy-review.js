@@ -16,8 +16,9 @@
   const title = entry => statuses.find(([key]) => key === status(entry))[2];
   const conversion = entry => entry.details?.review_conversion;
   const isAbility = entry => entry.details?.kind === "ability-proposal";
-  const kind = entry => isAbility(entry) || entry.details?.review_kind === "hex-dependency" ? "abilities" : "spells";
-  const selectedKind = params => ["spells", "abilities"].includes(params.kind) ? params.kind : "all";
+  const kind = entry => entry.details?.review_kind === "rule-question" ? "questions"
+    : isAbility(entry) || entry.details?.review_kind === "hex-dependency" ? "abilities" : "spells";
+  const selectedKind = params => ["spells", "abilities", "questions"].includes(params.kind) ? params.kind : "all";
   const abilityLabel = entry => [entry.details?.category, entry.details?.proposed_destination].filter(Boolean).join(" · ");
   const isReview = entry => Object.hasOwn(entry.details || {}, "review_status");
   const levelText = value => String(value) === "0" ? "Cantrip" : "Level " + value;
@@ -295,7 +296,32 @@
     }
     target.append(wrap);
   }
-  function renderEntry(entry, target, {el, link, renderOriginal, renderBuilder, resolveSpell}) {
+  function renderRuleQuestion(entry, target, {el, link, renderOriginal, resolveRule}) {
+    const data = entry.details, origin = data.review_origin;
+    const wrap = el("div", "geomancy-review-entry geomancy-rule-question");
+    const decision = el("div", "geomancy-decision");
+    decision.append(badge(entry, el));
+    appendCopy(decision, data.review_decision, el);
+    wrap.append(decision);
+    appendQuestions(wrap, data.review_questions, el);
+    if (data.review_target_missing) {
+      wrap.append(el("p", "geomancy-copy", "This rule is no longer in the current compendium. The question is retained for review; no rule has been restored."));
+      target.append(wrap);
+      return;
+    }
+    const context = el("section", "geomancy-rule-context");
+    context.append(el("h2", "geomancy-rule-heading", "Current rules (unchanged)"),
+      link("Open current rule · " + origin.entry,
+        {section: origin.section, entry: origin.entry, group: origin.group, entryId: origin.entryId}, "text-link"));
+    if (origin.collection) context.append(el("p", "result-meta", origin.collection + " · " + origin.source));
+    const current = resolveRule?.(origin);
+    if (current) renderOriginal(current, context);
+    else context.append(el("p", "geomancy-copy", "The current rule is unavailable. Follow its source link to check its latest wording."));
+    wrap.append(context);
+    target.append(wrap);
+  }
+  function renderEntry(entry, target, {el, link, renderOriginal, renderBuilder, resolveSpell, resolveRule}) {
+    if (entry.details?.review_kind === "rule-question") return renderRuleQuestion(entry, target, {el, link, renderOriginal, resolveRule});
     if (entry.details?.review_kind === "spreadsheet-comparison") return renderSpreadsheet(entry, target, {el, link, renderOriginal, resolveSpell});
     if (isAbility(entry)) return renderAbility(entry, target, {el, link});
     const data = entry.details || {};
@@ -399,13 +425,14 @@
       if (draft && draft.name !== entry.name) names.append(el("span", "geomancy-draft-name", "Draft: " + draft.name));
       const meta = el("span", "geomancy-entry-meta");
       if (isReview(entry)) meta.append(badge(entry, el));
-      meta.append(el("span", "result-meta", entry.details?.review_kind === "spreadsheet-comparison" ? "Spreadsheet vs current rules · row " + entry.details.review_spreadsheet.row
+      meta.append(el("span", "result-meta", entry.details?.review_kind === "rule-question" ? "Rule questions · " + entry.details.review_origin.collection
+        : entry.details?.review_kind === "spreadsheet-comparison" ? "Spreadsheet vs current rules · row " + entry.details.review_spreadsheet.row
         : isAbility(entry) ? abilityLabel(entry)
         : draftLabel(entry) || (entry.details?.review_kind === "hex-dependency"
         ? "★ " + entry.details.review_origin.entry : "Source " + levelText(entry.details?.level ?? entry.details?.lvl ?? "?"))));
       summary.append(names, meta);
       const body = el("div", "comparison-body");
-      body.append(link(isAbility(entry) ? "Open proposal page" : entry.details?.review_kind === "hex-dependency"
+      body.append(link(entry.details?.review_kind === "rule-question" ? "Open rule questions" : isAbility(entry) ? "Open proposal page" : entry.details?.review_kind === "hex-dependency"
         ? "Open ability review" : "Open spell page", entryRoute(section, entry), "comparison-open text-link"));
       renderDetails(entry, body);
       block.append(summary, body);

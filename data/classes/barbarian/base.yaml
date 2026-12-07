@@ -6,13 +6,13 @@ entries:
   description: The barbarian is a survivor and a threat, the one who relies on nothing other than their own raw strength
     and might to carry on, and one who harbors a deep and powerful rage.
   sections:
-  - name: Class progression
+  - name: "Class Progression"
     rules:
       columns:
       - Level
-      - Proficiency bonus
+      - "Proficiency Bonus"
       - Features
-      - Battle dice
+      - "Battle Dice"
       rows:
       - - '1'
         - '+2'
@@ -62,7 +62,7 @@ entries:
         - '+5'
         - '-'
         - 1d12
-  - name: Health and proficiencies
+  - name: "Health and Proficiencies"
     rules: |-
       Hit dice: 1d12
 
@@ -101,17 +101,17 @@ entries:
       You can exit rage at any moment as a free action.
 
       You can only enter rage once per combat.
-  - name: Barbarian traits
+  - name: "Barbarian Traits"
     intro: |+
       At 2nd level, choose three upgrades:
 
     options:
-    - name: Adrenaline rush
+    - name: "Adrenaline Rush"
       rules: |
         Slaying a creature with a critical strike during rage refunds the rest dice cost of rage.
-    - name: Barbarian king
-      rules: |
-        So long as your are wearing light or no armor, you gain a +1 bonus to your AC. This increases to +2 at 5th, and +3 at 9th barbarian level.
+    - name: "Barbarian King"
+      rules: |-
+        So long as you are wearing light or no armor, you gain a +1 bonus to your AC. This increases to +2 at 5th, and +3 at 9th barbarian level.
       bonuses:
       - when: light-or-no-armor
         ac: 1
@@ -125,40 +125,40 @@ entries:
     - name: Bloodshot
       rules: |
         Slaying a small or larger creature (Subject to GM) while using rage grants you 1 more turn of rage.
-    - name: Crippling punch
+    - name: "Crippling Punch"
       rules: |
         You can spend a rest die as a bonus action to make a melee unarmed or fist weapon attack. The target takes 1 damage to fatigue if the damage is not blocked. All damage dice of the attack are increased by 1 size category.
-    - name: Eagle eyes
+    - name: "Eagle Eyes"
       rules: |
         Gain 60 feet of darkvision. +1 to perception and investigation checks. +1 to thrown weapon attacks.
-    - name: Extended rage
+    - name: "Extended Rage"
       rules: |
         Increase the initial duration of rage by 1 turn.
-    - name: Extra rage
+    - name: "Extra Rage"
       rules: |
         You can rage an extra time per combat.
-    - name: Feel no pain
+    - name: "Feel No Pain"
       rules: |
         You can spend 1d4 turns of rage to attempt to block an attack when at 0 block.
-    - name: Lethal edge
+    - name: "Lethal Edge"
       rules: |
         Your critical strike damage multiplier is increased by 1.
-    - name: Oh yeah??
+    - name: "Oh Yeah??"
       rules: |
         When you get critically hit, you regain 1 rest die.
     - name: Physique
       rules: |
         Gain proficiency with athletics. If already proficient, gain expertise. If already expert, gain a +1 bonus to strength.
-    - name: Power throw
+    - name: "Power Throw"
       rules: |
         Double the range of your thrown weapons. Reroll any critical failure on a thrown weapon attack.
-    - name: Rage against death
+    - name: "Rage Against Death"
       rules: |
         When reduced to 0 health while using rage, you can instead choose to lose 1d4 turns of rage and make a constitution save VS 5 + the damage taken. On a success, you are instead reduced to a number of hit points equal to your constitution bonus.
-    - name: Reckless combat
+    - name: "Reckless Combat"
       rules: |
         You can choose to forego a reaction instead of spending a bonus action to use a weapon maneuver.
-    - name: Rip and tear
+    - name: "Rip and Tear"
       rules: |
         Your cleave and all properties that derive (are like) cleave can target an additional creature/tile.
     - name: Stamina
@@ -166,26 +166,26 @@ entries:
         Increase your rest dice maximum by 1. Ignore the first instance of fatigue damage every rest.
       bonuses:
         restDice: 1
-    - name: Stare down
+    - name: "Stare Down"
       rules: |
         You can spend a rest die as a reaction in response to an ally failing a save against a spell or any magical ability that takes away their will, calm, or agency (Subject to GM.) allowing you to make an intimidation check vs the effect DC of the effect the ally failed. On a success, the ally ignores the effect.
-    - name: Sustained rage
+    - name: "Sustained Rage"
       rules: |
         You can choose to spend a rest die or take 1d3 damage to fatigue as a bonus action to extend rage, as though you killed a creature.
-    - name: Tough hide
+    - name: "Tough Hide"
       rules: |
         Increase max HP by 9.
       bonuses:
         hpFlat: 9
-    - name: Unhinged defense
+    - name: "Unhinged Defense"
       rules: |-
         At the start of rage, gain 1 temporary block.
-  - name: Used to trouble
+  - name: "Used to Trouble"
     rules: |-
       At 2nd level, you can act in the surprise round by spending one rest die at the start of combat.
 
       You also gain a +2 bonus to initiative.
-  - name: Ability score improvement
+  - name: "Ability Score Improvement"
     rules: |-
       At 3rd, 6th, 8th, and 11th level, add +2 to ability scores in any combination, or choose a feat.
 
@@ -193,25 +193,25 @@ entries:
     choice_layout:
       allLevels: true
       groups:
-      - label: Physical ability bonus
+      - label: "Physical ability bonus"
         count: 1
         options:
-        - name: +1 strength
+        - name: "+1 Strength"
           cappedAbility:
             ability: str
             amount: 1
             maximum: 24
-        - name: +1 dexterity
+        - name: "+1 Dexterity"
           cappedAbility:
             ability: dex
             amount: 1
             maximum: 24
-        - name: +1 constitution
+        - name: "+1 Constitution"
           cappedAbility:
             ability: con
             amount: 1
             maximum: 24
-  - name: Battle dice
+  - name: "Battle Dice"
     rules: |-
       At 4th level, you have a maximum number of battle dice equal to your highest physical attribute bonus.
 
@@ -222,7 +222,7 @@ entries:
       You can also spend a battle die in any case where a direct damage dealing ability would require you to spend rest dice.
 
       You regain all battle dice after a rest.
-  - name: 1st archetype
+  - name: "1st Archetype"
     rules: |-
       At 5th level, choose your 1st archetype:
 
@@ -230,7 +230,7 @@ entries:
       * Raider
       * Savage
       * Shaman
-  - name: 2nd archetype
+  - name: "2nd Archetype"
     rules: |-
       At 9th level, choose your 2nd archetype:
 

@@ -4,19 +4,19 @@ entries:
 - name: Swashbuckler
   group: Rogue archetypes
   sections:
-  - name: Merry blade wielder
+  - name: "Merry Blade Wielder"
     rules: |-
       At 7th rogue level, light blades, dagger & knives, medium blades, and other piercing damage weapons you wield have the following benefits:
 
       * The range of slash, lunge, and sidestep maneuvers is increased by 5 ft.
       * duel-strike can be made so long as you have not moved more than half your movement speed during this round.
       * All weapons have the trip property.
-  - name: Go to sleep
+  - name: "Go to Sleep"
     rules: |-
       At 7th rogue level, when dealing sneak attack damage in melee, you can instead choose to do the following:
 
-      * Go to sleep - Roll sneak attack damage and multiply it by 3/2. If it would exceed the targets remaining health, the target must make a DC 18 constitution save, becoming unconscious for at least a 5 minutes (subject to GM.) on a failure, or stunned for 1 round and dazed for 3 rounds on a success. On a critical failure, target is unconscious for 5 hours instead and must make a death save.
-  - name: Swashbuckler traits
+      * Go to Sleep - Roll sneak attack damage and multiply it by 3/2. If it would exceed the target’s remaining health, the target must make a DC 18 constitution save, becoming unconscious for at least 5 minutes (subject to GM.) on a failure, or stunned for 1 round and dazed for 3 rounds on a success. On a critical failure, target is unconscious for 5 hours instead and must make a death save.
+  - name: "Swashbuckler Traits"
     intro: |+
       At 7th rogue level, choose 2 upgrades:
 
@@ -47,22 +47,22 @@ entries:
     - name: Slyness
       rules: |-
         Your sneak attack damage is increased by 1 dice. Gain a +1 bonus to stealth checks.
-  - name: Extra trait
+  - name: "Extra Trait"
     rules: At 8th rogue level, either choose an extra swashbuckler traits upgrade, or gain 2 extra upgrades from the cunning
       (rogue 3) list.
     choice_layout:
       groups:
-      - label: Upgrade list
+      - label: "Upgrade list"
         count: 1
         options:
-        - name: '1 extra: Swashbuckler traits'
+        - name: "1 Extra: Swashbuckler Traits"
           automation:
             baseGrants:
             - target:
-                feature: Swashbuckler traits
+                feature: "Swashbuckler Traits"
                 group: Choose features
               count: 1
-        - name: '2 extra: Cunning'
+        - name: "2 Extra: Cunning"
           automation:
             baseGrants:
             - target:
@@ -73,10 +73,10 @@ entries:
                 - Base class
                 - Rogue
               count: 2
-  - name: Go to sleep +
+  - name: "Go to Sleep +"
     rules: At 8th rogue level, multiply the go to sleep damage x2 instead of 3/2 and add your dexterity or strength bonus
       (whichever is highest).
-  - name: Swashbucklers skill
+  - name: "Swashbuckler’s Skill"
     rules: |-
       At 8th rogue level, choose 4 specific weapons that are any of the following: light blades, daggers & knives, medium blades, or a piercing damage weapon you are proficient with. You can perform one maneuver per round at no bonus action cost with said weapons.
 

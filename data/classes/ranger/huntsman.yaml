@@ -9,46 +9,46 @@ entries:
       At 4th ranger level, when you enter focus, you can designate one creature within sight range as a target. For the duration of focus, the target has disadvantage on block attempts against your attacks.
 
       If the target is slain or knocked unconscious, you can reenter and reset focus as a free action, choosing a new valid target.
-  - name: Prepare for the hunt
+  - name: "Prepare for the Hunt"
     rules: |-
       At 4th ranger level, when you prep (ranger 2) you can also do one of the following:
 
-      * Gather supplies - Create 2 alchemical points (AP.) You can have a maximum equal to your wisdom or intelligence bonus, whichever is higher.
-      * Poison preparation - Do any of the following:
-        * Ochre venom - create 1d3 vials of ochre venom by spending 1 AP. A single dose can be applied to a weapon or piece of ammunition, or consumed, and deals 2d6 necrotic damage. For an hour after injury, if the target reaches 0 health, they become stabilized and paralyzed for 1 hour instead of dying.
-        * Poison enhancement - Alter a poison, poison damage dealing consumable, or acid damage dealing consumable you possess by spending 1 AP. Increase its damage dice by 1 size category, durations by 1 unit (turn, round, minute, hour), DCs by 1, and area size by 5 ft, if applicable, and allow it to bypass poison resistance. This can be done to an item only once.
-        * Huntsman's elixir - Create 1 tincture of huntsman's elixir for 2AP. It grants the benefit of your focus (at the time of crafting) feature when consumed. It deals 1d4 poison damage and 1 damage to fatigue afterwards.
-      * Dust preparation - Do any of the following:
-        * Silver blade dust - create 1 vial of silver blade dust for ap. When applied to a weapon, for the next 2d4 attacks, any damage it deals cannot be healed until after the wounded creature takes a short rest. When applied to a bolt or arrow, grant it the cursed damage effect and cause it to deal 3d8 extra necrotic damage.
-        * Crystal powder - create 2d3 pouches of crystal powder for 1 AP. They can be thrown either as a flare into the air, or struck at the ground within 30 feet, creating a 15 ft sphere of dust at the point of impact, revealing invisible creatures. Once thrown they sparkle for 2d3 rounds. If fired from a launcher weapon, blinds targets on a critical hit for 2d3 rounds.
-      * Tool preparation - do any of the following:
-        * Potion of the cat - create 1 potion of the cat for 1 AP. When consumed it grants the following effects for 3 hours: 60 feet of darkvision and gain 4 dice of the cat. A die of the cat is a 1d4 that can be used to grant a bonus to an attack, a dexterity save, or a charisma save.
-        * Barbed ammunition - Modify 2d3 +wisdom bonus pieces of ammunition to deal an extra 1d6 damage, apply bleed on a critical, and have a 1d10<3 chance to apply bleed on other unblocked hits. A bolt cannot be modified by this more than once.
-        * Exotic ammunition - modify 1d3 + wisdom bonus pieces of special ammunition, either arrows, bullets, or bolts for 1 AP. The ammunition ignores resistance, and deals 1d8 extra damage of your choice: fire, lightning, acid, or sonic. A piece of ammunition cannot be modified in this way more than once.
-        * Specialized bolt - modify 1 piece of ammunition for 1 AP to expand its critical range by 3.
+      * Gather Supplies - Create 2 alchemical points (AP.) You can have a maximum equal to your wisdom or intelligence bonus, whichever is higher.
+      * Poison Preparation - Do any of the following:
+        * Ochre Venom - create 1d3 vials of ochre venom by spending 1 AP. A single dose can be applied to a weapon or piece of ammunition, or consumed, and deals 2d6 necrotic damage. For an hour after injury, if the target reaches 0 health, they become stabilized and paralyzed for 1 hour instead of dying.
+        * Poison Enhancement - Alter a poison, poison damage dealing consumable, or acid damage dealing consumable you possess by spending 1 AP. Increase its damage dice by 1 size category, durations by 1 unit (turn, round, minute, hour), DCs by 1, and area size by 5 ft, if applicable, and allow it to bypass poison resistance. This can be done to an item only once.
+        * Huntsman's Elixir - Create 1 tincture of huntsman's elixir for 2AP. It grants the benefit of your focus (at the time of crafting) feature when consumed. It deals 1d4 poison damage and 1 damage to fatigue afterwards.
+      * Dust Preparation - Do any of the following:
+        * Silver Blade Dust - create 1 vial of silver blade dust for AP. When applied to a weapon, for the next 2d4 attacks, any damage it deals cannot be healed until after the wounded creature takes a short rest. When applied to a bolt or arrow, grant it the cursed damage effect and cause it to deal 3d8 extra necrotic damage.
+        * Crystal Powder - create 2d3 pouches of crystal powder for 1 AP. They can be thrown either as a flare into the air, or struck at the ground within 30 feet, creating a 15 ft sphere of dust at the point of impact, revealing invisible creatures. Once thrown they sparkle for 2d3 rounds. If fired from a launcher weapon, blinds targets on a critical hit for 2d3 rounds.
+      * Tool Preparation - do any of the following:
+        * Potion of the Cat - create 1 potion of the cat for 1 AP. When consumed it grants the following effects for 3 hours: 60 feet of darkvision and gain 4 dice of the cat. A die of the cat is a 1d4 that can be used to grant a bonus to an attack, a dexterity save, or a charisma save.
+        * Barbed Ammunition - Modify 2d3 +wisdom bonus pieces of ammunition to deal an extra 1d6 damage, apply bleed on a critical, and have a 1d10<3 chance to apply bleed on other unblocked hits. A bolt cannot be modified by this more than once.
+        * Exotic Ammunition - modify 1d3 + wisdom bonus pieces of special ammunition, either arrows, bullets, or bolts for 1 AP. The ammunition ignores resistance, and deals 1d8 extra damage of your choice: fire, lightning, acid, or sonic. A piece of ammunition cannot be modified in this way more than once.
+        * Specialized Bolt - modify 1 piece of ammunition for 1 AP to expand its critical range by 3.
 
       The DC of your ranger creations is (8 + your proficiency, plus either your wisdom bonus or your intelligence bonus, whichever is highest.) unless otherwise stated.
-  - name: Picking things up
+  - name: "Picking Things Up"
     intro: |-
       At 5th ranger level, choose 4 upgrades from the tree below:
     skills:
     - name: Hunting
       rules: |-
-        your focus lasts 1 turn longer.
+        Your focus lasts 1 turn longer.
       children:
-      - name: Aim for the heart
+      - name: "Aim for the Heart"
         rules: |-
           You can treat the aim weapon property as though it granted twice the bonus to damage instead of to hit.
-      - name: Eye the target
+      - name: "Eye the Target"
         rules: |-
           You can spend a reaction during your turn to grant your next attack a +1 bonus to hit and damage.
-      - name: Focused reload
+      - name: "Focused Reload"
         rules: |-
           You can reduce focus by 1 turn while it is active to reduce the reload property of 1 weapon that you are wielding by 1 for 1 turn.
-      - name: Hobbling strike
+      - name: "Hobbling Strike"
         rules: |-
           While focused, you can spend 1 turn of focus when making an attack to cause the target to become hobbled for 1d3 turns if it is not blocked. A hobbled target loses half their movement speed.
-      - name: Rushed-shot
+      - name: "Rushed-Shot"
         rules: |-
           You can spend a move action to make an attack with a crossbow immediately, but the effective range of the attack is reduced by half.
       - name: Spotting
@@ -58,67 +58,64 @@ entries:
       rules: |-
         The tool weapon property bonus is increased by 1. You gain a +1 bonus to checks made to repair, fix, or create tools or weapons.
       children:
-      - name: Ammunition crafting
+      - name: "Ammunition Crafting"
         rules: |-
           When creating or modifying ammunition or thrown weapons of any kind, create or modify up to 1 extra.
-      - name: Exotic crossbow tinkering
+      - name: "Exotic Crossbow Tinkering"
         rules: |-
           You can modify one crossbow during a long rest that has the Capacity property to increase its capacity by 2. This cannot be applied to more than 2 weapons at a time, and is lost on a jam in the hands of another creature.
-      - name: Extract glands
+      - name: "Extract Glands"
         rules: |-
-          You can butcher a monstrous or bestial cadaver (Subject to GM.) during prep to extract one kind of bodily fluid that it possesses and turning it into one of the following without requiring any base check (Subject to GM.):
-           - 1 adrenaline tincture ( grants 1d2 turns of focus.)
-           - 1 venom toxin ( can be used during poison enhancement, allowing poison enhancement to be used on the same poison an extra time.)
-           - 1d3 exotic chitin ( can be used in place of 1 AP.)
-           - 1 eldritch bile phial ( can be burned as part of casting an occult or mystic spell or scroll, increasing its level by 1)
-      - name: Gleamed bowstring oil
+          You can butcher a monstrous or bestial cadaver (Subject to GM.) during prep to extract one kind of bodily fluid that it possesses and turn it into one of the following without requiring any base check (Subject to GM.):
+           * 1 adrenaline tincture ( grants 1d2 turns of focus.)
+           * 1 venom toxin ( can be used during poison enhancement, allowing poison enhancement to be used on the same poison an extra time.)
+           * 1d3 exotic chitin ( can be used in place of 1 AP.)
+           * 1 eldritch bile phial ( can be burned as part of casting an occult or mystic spell or scroll, increasing its level by 1)
+      - name: "Gleamed Bowstring Oil"
         rules: |-
           You learn a new tool preparation option, allowing you to create gleamed bowstring oil, which can be applied to a bow or crossbow, allowing its next 2d8 attacks to benefit from your strength bonus.
-      - name: Just to be safe
+      - name: "Just to Be Safe"
         rules: |-
           A number of times per long rest equal to your intelligence bonus -1 (min 1) when you create consumable items by spending rest dice or AP (Subject to GM.) you can create 1 additional item.
-      - name: Minor weapon modifications
+      - name: "Minor Weapon Modifications"
         rules: |-
-          When you use prep, you can grant a weapon a 1d3 minor mod points. A minor mod point can be used to reroll an attack with the weapon up to once per turn, or to reroll a block check while wielding the weapon up to once per turn. A weapon cannot have more minor mod points than your int bonus +1.
-      - name: Poison distillation
+          When you use prep, you can grant a weapon 1d3 minor mod points. A minor mod point can be used to reroll an attack with the weapon up to once per turn, or to reroll a block check while wielding the weapon up to once per turn. A weapon cannot have more minor mod points than your int bonus +1.
+      - name: "Poison Distillation"
         rules: |-
           When you use poison preparation -> poison enhancement, poisons can now be modified up to twice by it.
-      - name: Magic item use
+      - name: "Magic Item Use"
         rules: |-
           You gain a +1 bonus to checks made to interact with magical objects. Gain a +2 bonus to saves vs magical traps.
-      - name: Standard claw-trap
+      - name: "Standard Claw-Trap"
         rules: |-
           You can create 1d3 clawtraps for 1 AP whenever you use prep. A clawtrap is a placeable trap that can be thrown on the ground, dealing 1d8 piercing damage, applying bleed, and hobbling (halved movement speed) creatures that enter the tile it is thrown into, unless they succeed on a dexterity save.
     - name: Survival
       rules: |-
         Gain proficiency with survival. If already proficient, gain expertise. If already expert, you can predict the weather 1 day in advance.
       children:
-      - name: Diligent preparation
+      - name: "Diligent Preparation"
         rules: |-
           When you use prepare for the hunt, you can trigger two of the top level effects at once.
-      - name: Evasive dash
+      - name: "Evasive Dash"
         rules: |-
           You can spend 2 turns of focus to disengage up to 10 feet, and restore 1 block.
-      - name: Healing salves
+      - name: "Healing Salves"
         rules: |-
           When using triage, also grant the target you are healing 1d4 arcane health.
       - name: Rationing
         rules: |-
           Once per long rest you can spend a rest die to double a food item or consumable, and either eat one or give it away to an ally.
-      - name: Trap spotting
+      - name: "Trap Spotting"
         rules: |-
           Gain a +1 bonus to all checks made to spot or disarm traps. Gain a +1 bonus to all saves vs traps.
-      - name: Warning bells
+      - name: "Warning Bells"
         rules: |-
           When you use any rest dice during a short rest, you can set up warning traps. If the party is ambushed during the rest, they gain advantage on their initiative rolls. Gain a +1 bonus to checks and saves made to guard or fulfill the duties of a lookout.
       - name: Guidance
         rules: |-
           When you lead the party, everyone can ignore the effects of minor difficult terrain when traveling.
     root_format: heading
-    outro: |-
-      Also, At 6th level choose three more upgrades.
-
-      Whenever you would gain an ability score increase, you can choose to instead gain one upgrade from this list and a feat instead.
+    outro: "Also, at 6th level choose three more upgrades.\n\nWhenever you would gain an ability score increase, you can choose to instead gain one upgrade from this list and a feat instead."
   - name: Vigilance
     rules: At 6th ranger level, gain proficiency with insight, investigation, or perception. If you are already proficient
       with any of these, you can choose to gain expertise in one that you are proficient with instead. If you are already

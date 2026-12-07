@@ -17,10 +17,10 @@ entries:
   traits:
   - name: Sewer Plague
     description: |-
-      Each time a target takes damage from an arrow they must make a DC 11 Constitution saving throw or suffer the effects of Sewer Plague. It takes 1d4 days for sewer plague's symptoms to manifest in an infected creature. Symptoms include fatigue and cramps. The infected creature suffers one level of Fatigue and it regains only half the normal number of hit points from spending rest dice and no hit points from finishing a long rest. At the end of each long rest an infected creature must make a DC 11 Constitution saving throw. On a failed save the character gains one level of Fatigue. On a successful save the character's Fatigue level decreases by one level. If a successful saving throw reduces the infected creature's level of Fatigue below 1 the creature recovers from the disease.
+      Each time a target takes damage from an arrow, they must make a DC 11 Constitution saving throw or suffer the effects of Sewer Plague. It takes 1d4 days for Sewer Plague's symptoms to manifest in an infected creature. Symptoms include fatigue and cramps. The infected creature suffers one level of Fatigue and it regains only half the normal number of hit points from spending rest dice and no hit points from finishing a long rest. At the end of each long rest an infected creature must make a DC 11 Constitution saving throw. On a failed save the character gains one level of Fatigue. On a successful save the character's Fatigue level decreases by one level. If a successful saving throw reduces the infected creature's level of Fatigue below 1, the creature recovers from the disease.
   - name: Plague Arrow
     description: |-
-      The target must succeed on a DC 14 Constitution saving throw or become poisoned. Each day the target must succeed on another DC 14 Constitution saving throw or it reduces its hit point maximum by five points if the hit point maximum is reduced to zero the target dies and a Plaguebow Fiend is born from the remains. This disease requires magical restoration to cure it.
+      The target must succeed on a DC 14 Constitution saving throw or become Poisoned. Each day the target must succeed on another DC 14 Constitution saving throw or its hit point maximum is reduced by five points. If the hit point maximum is reduced to zero, the target dies and a Plaguebow Fiend is born from the remains. This disease requires magical restoration to cure it.
   actions:
   - name: Longbow
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 600 ft. Unblocked strike: 2d8+2 Piercing.'
@@ -68,10 +68,10 @@ entries:
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 2d4 + 2 Bludgeoning.'
   - name: Web (Recharge 5-6)
     description: |-
-      Ranged attack +4; range 30/60 ft.; Block DC 12. On an unblocked strike, the target is Pinned by webbing. As an action it can make the source DC 11 Strength check to escape. The web can also be destroyed: AC 10, HP 5, vulnerability to fire, immunity to bludgeoning, poison and psychic damage (existing SRD Giant Spider web alternative).
+      Ranged attack +4; range 30/60 ft.; Block DC 12. On an unblocked strike, the target is Pinned by webbing. As an action it can make the DC 11 Strength check to escape. The web can also be destroyed: AC 10, HP 5, vulnerability to fire, immunity to bludgeoning, poison and psychic damage.
   - name: Acid Breath (Recharge 5-6)
     description: |-
-      Action; 15-foot line, 5 feet wide. Each creature in the line makes a DC 11 Dexterity save, taking 5d8 acid damage on a failure, half on a success. This is a saving-throw area, so it cannot be Blocked. The repeated +4 attack field is not a second attack roll.
+      Action; 15-foot line, 5 feet wide. Each creature in the line makes a DC 11 Dexterity save, taking 5d8 acid damage on a failure, half on a success. This is a saving-throw area, so it cannot be Blocked.
   height: 6 - 8 feet
   weight: 5000 pounds
   cr: '3'
@@ -135,9 +135,9 @@ entries:
     wis: '12'
     cha: '7'
   traits:
-  - name: Knocking prone
+  - name: "Knocking Prone"
     description: |-
-      on an unblocked claw strike if the target is a creature it must succeed on a DC 13 Strength saving throw or be knocked prone.
+      On an unblocked claw strike, if the target is a creature, it must succeed on a DC 13 Strength saving throw or be knocked prone.
   - name: Scare
     description: |-
       A flayface prowler can pull the skin back from its head revealing the musculature and bony structures of its skull. Combining this with a loud screech produces an unsettling effect on a single creature within 100 feet. The target must succeed on a DC 12 Charisma saving throw or suffer the Afraid condition. The target can make a new saving throw at the end of each of its turns. A creature that successfully saves cannot be affected again by the same flayface prowler’s scare ability for 24 hours. The shriek does not affect other flayface prowlers.
@@ -180,12 +180,13 @@ entries:
     cha: '9'
   traits:
   - name: Ageless
-    description: Grootslang cannot suffer from frailty of old age die from old age or be aged magically.
-  - name: Magic resistance
+    description: |-
+      Grootslang cannot suffer from frailty of old age, die from old age, or be aged magically.
+  - name: "Magic Resistance"
     description: Grootslang has advantage on saving throws made against spells and other magical effects.
   - name: Serpentine Charge
     description: |-
-      If Grootslang moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a bite or gore attack on the same turn that target must succeed on a DC 18 Strength saving throw or be knocked prone. If the target is prone Grootslang can make one constrict attack against it as a bonus action.
+      If Grootslang moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a bite or gore attack on the same turn, that target must succeed on a DC 18 Strength saving throw or be knocked prone. If the target is prone, Grootslang can make one constrict attack against it as a bonus action.
   actions:
   - name: Bite
     description: 'Attack +10 to hit; Block DC 18. Reach/range: 15 ft. Unblocked strike: 2d8 + 7 Piercing.'
@@ -194,13 +195,13 @@ entries:
       Piercing.'
   - name: Constrict
     description: |-
-      Melee attack +10, reach 5 ft., Block DC 18. Unblocked strike: 2d10+7 bludgeoning damage, and the target is Grappled and Pinned until the grapple ends. Escape DC 18: spend an action and make a Strength (Athletics) or Dexterity (Acrobatics) check. Grootslang cannot constrict another target while this grapple continues. These omitted restraint, escape and occupancy details use the existing SRD Giant Constrictor Snake; source attack, damage and DC remain.
+      Melee attack +10, reach 5 ft., Block DC 18. Unblocked strike: 2d10+7 bludgeoning damage, and the target is Grappled and Pinned until the grapple ends. Escape DC 18: spend an action and make a Strength (Athletics) or Dexterity (Acrobatics) check. Grootslang cannot constrict another target while this grapple continues.
   - name: Swallow
     description: 'Saving throw/effect: DC 18. Effect: 2d8 Bludgeoning. This saving-throw effect cannot be Blocked.'
   description: |-
-    Senses blindsight 30 ft., darkvision 60 ft., passive Perception 15
-    Languages Common
-    Challenge 8 (3,900 XP)
+    Senses: blindsight 30 ft., darkvision 60 ft., passive Perception 15
+    Languages: Common
+    Challenge: 8 (3,900 XP)
   additional_rules: |-
     Swallow. Grootslang makes one bite attack against a Medium or smaller creature it is grappling. If the attack hits, that creature takes the bite's damage and is swallowed, and the grapple ends. While swallowed, the creature is blinded and Pinned, it has total cover against attacks and other effects outside Grootslang, and it takes 9 (2d8) bludgeoning damage at the start of each of Grootslang's turns.
     If Grootslang takes 30 damage or more on a single turn from a creature inside it, Grootslang must succeed on a DC 18 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of Grootslang. If Grootslang dies, a swallowed creature is no longer Pinned by it and can escape from the corpse using 5 feet of movement per round it was swallowed, exiting prone.
@@ -247,16 +248,14 @@ entries:
     description: |-
       Makes two Slam attacks and two Stomp attacks, or one Tongue attack and one Slam attack. Swallow is a separate action.
   - name: Slam
-    description: "Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d8 + 6 bludgeoning\
-      \ damage. "
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d8 + 6 bludgeoning damage.
   - name: Stomp
-    description: "Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d10 + 8 bludgeoning\
-      \ damage. "
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d10 + 8 bludgeoning damage.
   - name: Tongue
-    description: "Melee attack: +12 to hit, reach 30 ft., one target; Block DC 20. Unblocked strike: 1d8 + 4 bludgeoning\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 20). Only one creature\
-      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.\
-      \ The tongue can hold only one target; a held target is pulled up to 20 ft. closer. "
+    description: |-
+      Melee attack: +12 to hit, reach 30 ft., one target; Block DC 20. Unblocked strike: 1d8 + 4 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 20). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. The tongue can hold only one target; a held target is pulled up to 20 ft. closer.
   - name: Swallow
     description: |-
       One Medium or smaller creature Grappled by the tongue within 5 ft. makes a DC 20 STR save. Failure: it is swallowed, ending the tongue's hold. Success: it remains Grappled outside. One creature can be swallowed. Inside it is Blinded, has no line of effect outside, and takes 4d6 acid damage at the start of the adhesive bog colossus's turn. It can attack the stomach (AC 15); 25 damage in one turn opens an escape and deposits it Prone within 5 ft. Teleporting out or incapacitating the adhesive bog colossus also releases it. There is no automatic death timer.
@@ -297,12 +296,11 @@ entries:
   - name: Multiattack
     description: Makes one Bite attack and two Claw attacks.
   - name: Bite
-    description: "Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 3d10 + 10 piercing\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 22). Only one creature\
-      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. "
+    description: |-
+      Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 3d10 + 10 piercing damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 22). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.
   - name: Claw
-    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d8 + 10 slashing
-      damage. '
+    description: |-
+      Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d8 + 10 slashing damage.
   - name: Swallow
     description: |-
       One Medium or smaller target already Grappled by Bite within 5 ft. makes a DC 22 STR save; failure: swallowed, capacity one; success: stays outside. Inside it is Blinded, has no line of effect outside, and takes 3d6 acid at the start of the spineback devourer's turn. An action STR or DEX check DC 22 escapes into a space within 5 ft.; dealing 25 damage in one turn to its stomach (AC 15), teleportation, or incapacitating it also releases the target.
@@ -311,9 +309,9 @@ entries:
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +10, DEX +0, CON +0, INT -1, WIS -5, CHA -5
   reactions:
-  - name: Dire Mutation (1/day)
+  - name: "Dire Mutation (1/Day)"
     description: |-
-      After taking necrotic damage, becomes Gargantuan for 1 minute. Gains 20 temporary HP (nonstacking), +5-ft. melee reach and +2 natural-weapon damage. It retains the same current/max HP and ability scores; there is no second health bar. It then reverts. This completes the source's unspecified dire form.
+      After taking necrotic damage, becomes Gargantuan for 1 minute. Gains 20 temporary HP (nonstacking), +5-ft. melee reach and +2 natural-weapon damage. It retains the same current/max HP and ability scores; there is no second health bar. It then reverts.
   encounter_theme: [Grasslands & savannas, Mountains & highlands]
   source_naming:
     original_name: Borogon
@@ -353,13 +351,13 @@ entries:
   actions:
   - name: Multiattack
     description: |-
-      Makes four Claw attacks and one Bite attack. These are natural weapons; the bite retains the source's -2 secondary-attack difference after recalculation.
+      Makes four Claw attacks and one Bite attack. These are natural weapons; the bite’s listed attack bonus includes its -2 secondary-attack difference.
   - name: Claw
-    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 slashing\
-      \ damage. Critical range 19–20. "
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 slashing damage. Critical range 19–20.
   - name: Bite
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 3 piercing
-      damage. '
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 3 piercing damage.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -399,17 +397,17 @@ entries:
   - name: Multiattack
     description: Makes one Bite and two Claw attacks.
   - name: Bite
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6 piercing
-      damage. '
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6 piercing damage.
   - name: Claw
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 3 slashing
-      damage. '
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 3 slashing damage.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +6, DEX +4, CON +2, INT -4, WIS +1, CHA -1
   bonus_actions:
-  - name: Burst of Haste (1/day)
+  - name: "Burst of Haste (1/Day)"
     description: |-
       For 3 rounds, speed increases by 15 ft. and gains +2 AC. It gains no additional actions, bonus actions or attacks. Repeated grants do not stack.
   reactions:
@@ -449,7 +447,7 @@ entries:
   - name: Trampling Charge
     description: |-
       After moving 20 ft. straight toward a target and making an unblocked Trunk Slam, the target makes a DC 17 Strength save or falls Prone. It may then spend its bonus action to Stomp that prone target.
-  - name: Molten Core (1/day)
+  - name: "Molten Core (1/Day)"
     description: |-
       After taking more than 40 total damage during one creature's turn, it may enter Molten Core as a free action for 1 minute. At each of its turn starts Fire Breath fully recharges, and its melee strikes add 1d6 fire.
   - name: Heat Vision
@@ -457,7 +455,7 @@ entries:
       Detects heat-emitting creatures through smoke, fog and nonmagical darkness within 60 ft.; solid barriers and non-heat-emitting creatures defeat this sense.
   - name: Charged Core
     description: While Fire Breath is charged, it is immune to fire damage; otherwise its fire resistance applies.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: |-
       2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
@@ -472,7 +470,7 @@ entries:
   - name: Stomp
     description: |-
       Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 4d10 + 4 bludgeoning damage. Can target only a Prone creature; decide eligibility before making the attack.
-  - name: Fire Breath (recharge 5-6)
+  - name: "Fire Breath (Recharge 5-6)"
     description: |-
       A 60-ft. line 10 ft. wide; DC 17 Dexterity save. Failure: 10d8 fire damage. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked. The line becomes difficult terrain for 1 minute; it causes no additional damage unless another ability says so.
   ability_score_status: sourced
@@ -483,9 +481,9 @@ entries:
   damage_resistances: fire; bludgeoning from nonmagical attacks
   condition_immunities: Afraid, Terrified
   legendary_actions:
-  - name: Stomp (1 action)
+  - name: "Stomp (1 Action)"
     description: Make one Stomp against a Prone creature.
-  - name: Trumpet Roar (2 actions)
+  - name: "Trumpet Roar (2 Actions)"
     description: |-
       Creatures within 30 ft. that hear it make a DC 15 Wisdom save or become Afraid until the end of their next turn.
 - name: Deep Tentacle Reaper
@@ -571,7 +569,7 @@ entries:
   - name: Crystal Attractor
     description: |-
       When an existing teleport effect would arrive on its shell, it arrives in the nearest unoccupied crystal-adjacent space on the shell instead. This never extends the teleport's normal range or grants anyone a spell. If no such unoccupied destination is available, the original destination is unchanged.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: |-
       3 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
@@ -583,7 +581,7 @@ entries:
   - name: Tail Sweep
     description: |-
       Melee attack: +19 to hit, reach 60 ft., one target; Block DC 27. Unblocked strike: 6d10 + 10 bludgeoning damage. A Huge or smaller target makes a DC 24 Strength save or is pushed 30 ft. and falls Prone.
-  - name: Worldstep (recharge 5-6)
+  - name: "Worldstep (Recharge 5-6)"
     description: |-
       Other creatures on ground within 60 ft.; DC 24 Dexterity save. Failure: 8d10 bludgeoning damage; Prone. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
@@ -595,12 +593,12 @@ entries:
   condition_immunities: Poisoned, Prone, Grappled, Snared
   damage_reduction: physical reduction 10
   legendary_actions:
-  - name: Shell Tremor (1 action)
+  - name: "Shell Tremor (1 Action)"
     description: Creatures on its shell make a DC 20 Dexterity save or fall Prone; no damage.
-  - name: Slow Advance (2 actions)
+  - name: "Slow Advance (2 Actions)"
     description: Move 10 ft.; creatures cannot be carried through solid barriers and use normal occupied-space rules.
   description: |-
-    A vast living turtle bearing an inhabited forest. These are provisional encounter statistics for the creature, not measurements of its whole habitat.
+    A vast living turtle bearing an inhabited forest. The statistics describe the creature rather than its whole habitat.
 - name: Vulture Sphinx
   group: Setting creature conversions
   reference: https://www.scribd.com/document/590183663#page=27
@@ -639,15 +637,14 @@ entries:
   - name: Multiattack
     description: Makes one Bite and one Claw attack.
   - name: Bite
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 + 10 piercing
-      damage. '
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 + 10 piercing damage.
   - name: Claw
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 + 10 slashing
-      damage. '
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 + 10 slashing damage.
   - name: Mystic Gaze
-    description: "Ranged attack: +10 to hit, range 50 ft., one target; Block DC 18. Unblocked strike: 2d6 + 2 psychic\
-      \ damage. The target makes a DC 13 WIS save; failure: Dazed until the end of its next turn; success: no Dazed.\
-      \ A target that cannot see it is unaffected. "
+    description: |-
+      Ranged attack: +10 to hit, range 50 ft., one target; Block DC 18. Unblocked strike: 2d6 + 2 psychic damage. The target makes a DC 13 WIS save; failure: Dazed until the end of its next turn; success: no Dazed. A target that cannot see it is unaffected.
   - name: Raking Assault (Recharge 5–6)
     description: |-
       Uses its action and normal flying movement to fly up to its speed and make one Claw attack against each of up to two different creatures encountered along the path. Targets must be within its normal reach. Grants no extra full movement or Multiattack.
@@ -690,18 +687,18 @@ entries:
   senses: sight to 1 mile in clear conditions, passive Perception 15
   languages: —
   traits:
-  - name: Resource timing
+  - name: "Resource Timing"
     description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
       this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
       one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
       actions do not create extra reactions.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: 3 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
       end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: When it fails a saving throw, it may choose to succeed instead; each choice consumes one daily
       use.
-  - name: Titanic anatomy
+  - name: "Titanic Anatomy"
     description: Occupies a 40-ft. square. Claws and beak use Dexterity; wings use Strength, as reflected in their
       printed totals. Its natural attacks are magical. It has advantage on saves against spells and magical abilities.
   - name: Eagle Eye
@@ -726,7 +723,7 @@ entries:
     description: 'Each other creature in a 50-ft. cone makes a DC 20 Strength save. Failure: 2d12 bludgeoning damage
       and Prone. Success: half damage and no Prone. Cannot be Blocked. A Prone creature can spend a bonus action
       to stand and end Prone.'
-  - name: Sky-Rending Cry (1/day)
+  - name: "Sky-Rending Cry (1/Day)"
     description: 'Each other creature within 100 ft. makes a DC 20 Dexterity save. Failure: 10d12 sonic damage and
       Prone. Success: half damage and no Prone. Cannot be Blocked. A Prone creature can spend a bonus action to
       stand and end Prone.'
@@ -741,9 +738,9 @@ entries:
   damage_resistances: bludgeoning, piercing
   condition_immunities: Charmed, Afraid, Terrified, Exhausted
   legendary_actions:
-  - name: Wing (1 action)
+  - name: "Wing (1 Action)"
     description: Make one Wing attack.
-  - name: Typhoon (2 actions)
+  - name: "Typhoon (2 Actions)"
     description: Each other creature within 60 ft. makes a DC 20 Dexterity save, taking 6d12 lightning damage on
       failure or half on success. Cannot be Blocked.
 - name: Thornback Land Titan
@@ -772,7 +769,7 @@ entries:
   senses: darkvision 120 ft., truesight 30 ft., passive Perception 18
   languages: understands Giant; communicates simple ideas with plants
   traits:
-  - name: Living hill
+  - name: "Living Hill"
     description: Occupies a 30-ft. square. Ignores nonmagical difficult terrain and can pass through nonmagical
       plants without slowing or damage from their thorns. It can communicate simple ideas and emotions with plants,
       without commanding them.
@@ -842,7 +839,7 @@ entries:
   senses: darkvision 120 ft., passive Perception 13
   languages: —
   traits:
-  - name: Resource timing
+  - name: "Resource Timing"
     description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
       this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
       one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
@@ -864,7 +861,7 @@ entries:
   - name: Claw
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 slashing
       damage.'
-  - name: Shrill Screech (recharge 5–6)
+  - name: "Shrill Screech (Recharge 5–6)"
     description: 'Each other creature in a 30-ft. cone makes a DC 13 Constitution save. Failure: 5d4 sonic damage,
       Disoriented and Deafened for up to 1 minute. Success: half damage and no conditions. An affected creature
       repeats the Constitution save at the end of each turn, ending both conditions on success; it can also spend
@@ -1155,7 +1152,7 @@ entries:
   description: |-
     A hulking, clawed hunter whose howl scatters prey and whose wounds drive it into a brief frenzy.
   traits:
-  - name: Frenzied Rage (1/24 hours)
+  - name: "Frenzied Rage (1/24 Hours)"
     description: |-
       When damage reduces it to 20 HP or fewer, it automatically gains advantage on all attack rolls and resistance to all damage until the end of its next turn. This spends no action or reaction and restores no HP. Its resistances do not stack with each other. It regains this trigger 24 hours after use.
   actions:
@@ -2071,7 +2068,7 @@ entries:
       Can breathe both air and water.
   - name: Shell Clamp
     description: |-
-      Can clamp one Medium or smaller creature at a time. The victim is Snared immediately. On turns after the turn that established the clamp, both victim and clam are Snared and cannot use actions or bonus actions; their reactions and Block checks remain available. This restriction is not Paralyzed or Incapacitated and does not prevent the clamp’s Dexterity saves. A clamp established during Multiattack does not cancel the clam’s remaining attack on that same turn. At the end of the clam’s next turn, the victim makes a DC 13 Dexterity save: success releases both; failure deals 17 (2d12 + 4) bludgeoning damage and the clamp persists. This automatic crushing damage cannot be Blocked and happens only once per clamp. At the end of each later clam turn, repeat the same save to escape, without further crushing damage on failure. These later retries complete the source’s missing recovery procedure. The clam can release without an action. Its death or Incapacitation, or forced separation beyond 5 ft., ends the clamp. Another creature adjacent to the clam can spend an action for a DC 13 Strength check to pry it open, releasing both on success. Reapplying Bite to the same captive never resets the pending crush or grants another crush. Ending the clamp removes its restrictions immediately without granting a new action.
+      Can clamp one Medium or smaller creature at a time. The victim is Snared immediately. On turns after the turn that established the clamp, both victim and clam are Snared and cannot use actions or bonus actions; their reactions and Block checks remain available. This restriction is not Paralyzed or Incapacitated and does not prevent the clamp’s Dexterity saves. A clamp established during Multiattack does not cancel the clam’s remaining attack on that same turn. At the end of the clam’s next turn, the victim makes a DC 13 Dexterity save: success releases both; failure deals 17 (2d12 + 4) bludgeoning damage and the clamp persists. This automatic crushing damage cannot be Blocked and happens only once per clamp. At the end of each later clam turn, repeat the same save to escape, without further crushing damage on failure. The clam can release without an action. Its death or Incapacitation, or forced separation beyond 5 ft., ends the clamp. Another creature adjacent to the clam can spend an action for a DC 13 Strength check to pry it open, releasing both on success. Reapplying Bite to the same captive never resets the pending crush or grants another crush. Ending the clamp removes its restrictions immediately without granting a new action.
   actions:
   - name: Multiattack
     description: |-
@@ -2177,7 +2174,7 @@ entries:
   description: |-
     A vast, low-slung swamp predator with a corrosive breath and an astonishingly long, battering tongue.
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, it can choose to succeed instead, without an action. Three uses, regained after 24 hours.
   - name: Tremorsense
@@ -2214,13 +2211,13 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   legendary_actions:
-  - name: Detect (1 point)
+  - name: "Detect (1 Point)"
     description: |-
       Make a Wisdom (Perception) check, +1, using its current senses. This adds no special detection range or sight through cover.
-  - name: Tail Attack (1 point)
+  - name: "Tail Attack (1 Point)"
     description: |-
       Make one Tail attack, resolving its attack roll and Block normally.
-  - name: Tongue Lash (1 point)
+  - name: "Tongue Lash (1 Point)"
     description: |-
       Make one Tongue attack, resolving its attack roll, Block and hit-triggered Weakened normally.
   saving_throws: DEX +5, CON +16, INT +4, WIS +7, CHA +4
@@ -2314,7 +2311,7 @@ entries:
   description: |-
     An immense temple-kept reptile carrying ancient relics that kindle flames, slow nearby creatures and harden its armored hide.
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, it can choose to succeed instead, without an action. Three uses, regained after 24 hours.
   - name: Shadow Veil
@@ -2339,22 +2336,22 @@ entries:
   - name: Frightful Presence
     description: |-
       Each creature of its choice within 120 ft. that is aware of it makes a DC 17 Wisdom save. Failure: Afraid of this titan for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or the effect ending for any reason, grants immunity to this individual’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
-  - name: Crystalline Passage (1/day; innate spell)
+  - name: "Crystalline Passage (1/Day; Innate Spell)"
     description: |-
       As an action with verbal and somatic components, cast a self-only innate spell without a slot or material component. Gain the current Ethereal condition for up to 8 hours, without concentration; it may end the spell early with an action. One use, regained after 24 hours. While Ethereal it is visible as a ghostly image, immune to physical damage, unable to attack or meaningfully affect the Material world, and has perfect darkvision. It may walk on solid surfaces and pass through solids at its fastest climb, swim or fly speed, here swim 30 ft. This grants no independent flying speed. Ending the state inside solid matter shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and slowing powers cannot affect material creatures while it is Ethereal. Other damage/effects follow their normal rules; this state changes its condition rather than transporting it to another plane. This spell uses the referenced seventh-level Etherealness timing/components with the current Ethereal rules, and adds no player spell.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   legendary_actions:
-  - name: Flame Mantle (1 point)
+  - name: "Flame Mantle (1 Point)"
     description: |-
       Until the end of the titan’s next turn, the next attack it makes that hits a creature adds 28 (8d6) fire damage to that strike. Consume this grant on that hit even if the strike is Blocked or the creature is immune to fire. The fire is part of the strike’s blockable damage. A miss or an attack hitting only an object does not consume it. Reapplying before consumption refreshes the expiry and never adds another fire grant.
-  - name: Golden Shroud (1 point)
+  - name: "Golden Shroud (1 Point)"
     description: |-
       Every creature within 30 ft., including the titan and its allies, makes a DC 17 Wisdom save. Failure for 1 minute: Maimed and Shocked, all movement speeds halved, and at most one attack may be made on each of its own turns. Apply current Shocked’s low-Constitution special rule normally. Affected creatures repeat the save at the end of each of their turns, ending this titan’s shroud on success. Failure against a fresh activation refreshes this titan’s shroud to 1 minute. Success against a fresh activation prevents that new application without ending an earlier one. A failed end-turn recovery save leaves the existing duration running and never refreshes it. Repeated applications from this titan do not stack its halving or action limits. Its halving can combine with Stoneheart Ward’s distinct halving. The attack limit does not give an attack to a creature that otherwise cannot attack. This saving-throw-only effect cannot be Blocked.
-  - name: Stoneheart Ward (1 point)
+  - name: "Stoneheart Ward (1 Point)"
     description: |-
       Until the end of the titan’s next turn, replace its listed natural AC 23 with AC 25 and halve its movement speeds. Other independent AC modifiers apply normally. Reapplication refreshes the duration without stacking AC or another halving from this ward. This grants no extra Block or armor training.
-  - name: Tail Sweep (2 points)
+  - name: "Tail Sweep (2 Points)"
     description: |-
       Make one Trample attack using its printed +17 attack, 5-ft. reach, Block DC 25 and 20 (3d6 + 10) bludgeoning damage. This is the complete profile for the relic’s sweep, not an additional attack on top of Trample.
   saving_throws: DEX +9, CON +16
@@ -2609,7 +2606,7 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   bonus_actions:
-  - name: Gore after Dash
+  - name: "Gore After Dash"
     description: |-
       After spending an action to Dash on this turn, make one Gore attack. The charge must be finished first. This spends the normal bonus action.
   - name: Stomp Prone Target
@@ -2674,7 +2671,7 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   bonus_actions:
-  - name: Gore after Dash
+  - name: "Gore After Dash"
     description: |-
       After spending an action to Dash on this turn, make one Gore attack. This spends the normal bonus action; it cannot also use the charge’s bonus Stomp on this turn.
   damage_immunities: cold
@@ -2713,26 +2710,14 @@ entries:
   traits:
   - name: Aura of Madness
     description: |-
-      Each other creature that starts its turn within 40 ft. and can see the chimera makes a DC 13 Wisdom
-      save. Failure: Shocked until the start of its next turn, using the full current condition including its
-      low-Constitution special rule; then roll 1d10 for this turn.
+      Each other creature that starts its turn within 40 ft. and can see the chimera makes a DC 13 Wisdom save. Failure: Shocked until the start of its next turn, using the full current condition including its low-Constitution special rule; then roll 1d10 for this turn.
 
       * 1–4: do nothing.
-      * 5–7: take no action or bonus action and spend available movement in a uniformly rolled compass
-        direction (roll 1d8), stopping at an obstacle or an obviously deadly drop; normal movement and
-        opportunity-attack rules apply.
-      * 8–9: make one legal melee attack against a uniformly selected other creature in that attack’s reach,
-        or do nothing if none is legal.
-      * 10: make one melee attack against itself that hits automatically, without an attack roll or automatic
-        critical; normal damage and Block apply.
+      * 5–7: take no action or bonus action and spend available movement in a uniformly rolled compass direction (roll 1d8), stopping at an obstacle or an obviously deadly drop; normal movement and opportunity-attack rules apply.
+      * 8–9: make one legal melee attack against a uniformly selected other creature in that attack’s reach, or do nothing if none is legal.
+      * 10: make one melee attack against itself that hits automatically, without an attack roll or automatic critical; normal damage and Block apply.
 
-      Use any legal available single melee attack, including an unarmed strike. For 8–9, choose an attack with
-      at least one legal other-creature target if any such attack is available, then choose uniformly among
-      that attack’s legal targets. These results replace voluntary actions, bonus actions and movement for
-      that turn except the specifically required movement/attack; no Multiattack is granted. Automatic
-      conditions/saves and defensive Block remain possible. If it cannot legally make the required attack, it
-      does nothing. Success has no effect; there is no granted immunity. The chimera is excluded from its own
-      aura. At the next turn start, the old Shocked expires before fresh exposure.
+      Use any legal available single melee attack, including an unarmed strike. For 8–9, choose an attack with at least one legal other-creature target if any such attack is available, then choose uniformly among that attack’s legal targets. These results replace voluntary actions, bonus actions and movement for that turn except the specifically required movement/attack; no Multiattack is granted. Automatic conditions/saves and defensive Block remain possible. If it cannot legally make the required attack, it does nothing. Success has no effect; there is no granted immunity. The chimera is excluded from its own aura. At the next turn start, the old Shocked expires before fresh exposure.
   - name: Spurting Bile Blood
     description: |-
       Whenever a creature within 5 ft. actually deals piercing or slashing damage to the chimera, that dealer takes 5 (1d10) acid damage automatically, without a save, reaction or Block. Trigger once for each damage event, not per die or physical component. A miss, a Block preventing all such damage, or dealing 0 qualifying damage triggers none. Separate qualifying attacks each trigger. This does not require a weapon attack.
@@ -2806,14 +2791,13 @@ entries:
   - name: Pike
     description: |-
       Melee or ranged attack: +5 to hit, reach 10 ft. or range 20/40 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) piercing damage. A ranged attack throws its ready pike, leaving it without that pike until it is retrieved or replaced by Regenerating Weapon. Normal long-range disadvantage applies.
-  block_rules: |-
-    Rested Block is max(0, DEX−3) +1 from its trained heavy Kite shield =1. Check uses STR+3 and PB+2 once =+5 while wielding that shield. Without it, rested Block0/check−3 and listed AC falls to14. Natural armor grants no further Block or training. Shieldwall modifies AC and Dexterity saves only. Spend1 Block after an attack hits and before damage; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage. Automatic/save-only effects cannot be Blocked. Temporary Block is spent first and never stacks; keep the higher grant. Spent Block returns after a rest.
+  block_rules: "Rested Block is max(0, DEX−3) +1 from its trained heavy Kite shield =1. Check uses STR+3 and PB+2 once =+5 while wielding that shield. Without it, rested Block 0/check−3 and listed AC falls to 14. Natural armor grants no further Block or training. Shieldwall modifies AC and Dexterity saves only. Spend 1 Block after an attack hits and before damage; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage. Automatic/save-only effects cannot be Blocked. Temporary Block is spent first and never stacks; keep the higher grant. Spent Block returns after a rest."
   reactions:
   - name: Bulwark
     description: |-
       When it succeeds on a Dexterity save against an effect that would deal half damage on that success, and at least two other allied Pike Slimes are within 5 ft., spend its reaction to take no damage from that effect instead. It must wield its shield. This does not reduce a failed-save result or cancel nondamage effects, and uses no Block.
   equipment:
-  - name: Kite shield
+  - name: "Kite Shield"
     description: |-
       Trained current heavy shield: its declared +2 AC and 1 rested Block are included in this profile. Shield-dependent features require it wielded.
   condition_immunities: Blinded, Charmed, Deafened, Fatigue, Exhausted, Shaken, Afraid, Terrified, Prone
@@ -2954,7 +2938,7 @@ entries:
     description: Each other creature in a 45-ft. cone makes a DC 19 Dexterity save, taking 45 (10d8) fire damage on failure
       or half on success. Total cover protects. This save-only effect cannot be Blocked. While expended, roll 1d6 at the start
       of each of its turns; recharge on 5 or 6.
-  - name: Furnace Bellow (1/24 hours)
+  - name: "Furnace Bellow (1/24 Hours)"
     description: 'Each chosen creature within 60 ft. that can hear the bull makes a DC 16 Wisdom save. Failure: Afraid of
       the bull for 1 minute. Repeat the save at the end of each affected turn, ending this effect on success; it also ends
       when the bull dies. Success, or this effect ending by any means, grants immunity to this bull''s Furnace Bellow for
@@ -3160,7 +3144,7 @@ entries:
   description: A vast marsh behemoth has been bound to carry a warlord. Its foul breath scourges the battlefield, and its
     long tongue hooks nearby prey while the rider fights from its heaving back.
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: When it fails a saving throw, it can choose to succeed instead, without an action. Three uses, regained after
       24 hours.
   - name: Tremorsense
@@ -3231,12 +3215,12 @@ entries:
       ending the effect on success. A successful save, or the effect ending for any reason, grants immunity to this individual''s
       Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.'
   legendary_actions:
-  - name: Detect (1 point)
+  - name: "Detect (1 Point)"
     description: Make a Wisdom (Perception) check, +1, using its current senses. This adds no special detection range or sight
       through cover.
-  - name: Tail Attack (1 point)
+  - name: "Tail Attack (1 Point)"
     description: Make one Tail attack, resolving its attack roll and Block normally.
-  - name: Tongue Lash (1 point)
+  - name: "Tongue Lash (1 Point)"
     description: Make one Tongue attack, resolving its attack roll, Block, hit-triggered Weakened and unblocked-strike hold/pull
       normally. This uses the same one-creature tongue capacity and does not create another hold.
   block_rules: Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor alone grants no equipment Block
@@ -3296,25 +3280,15 @@ entries:
       hit or automatic surprise.
   - name: Armor Feeding
     description: |-
-      After Destructive Claws deals positive damage to an unblocked target wearing armor or wielding a shield,
-      the target chooses one such item and makes a DC 12 Dexterity save.
+      After Destructive Claws deals positive damage to an unblocked target wearing armor or wielding a shield, the target chooses one such item and makes a DC 12 Dexterity save.
 
       * Success prevents all item damage.
-      * Failure gives that item one feeding mark and grants the bear +1 AC until the start of its next turn.
-        This bonus never exceeds +1 regardless of marks, items or attacks and does not grant Block.
-      * Magical and nonmagical armor/shields are eligible, but artifacts, natural armor, body parts, packed
-        gear and other magic items are not. An item whose own rules explicitly prevent this damage remains
-        protected.
-      * Each feeding mark reduces the AC that item contributes by 1, to a minimum contribution of 0; marks do
-        not alter its Block, training, attacks or other properties.
-      * At five feeding marks the item is destroyed and loses all its benefits. Marks remain with the physical
-        item across different bears.
-      * Until destruction, 1 hour of work with suitable smith's or leatherworking tools and a DC 12
-        Intelligence check repairs one mark, including physical damage to a magical item without changing its
-        magic. A failed repair consumes the hour but causes no further damage. Ordinary cleaning and rest do
-        not remove marks.
-      * Destroyed equipment must be replaced or restored by an existing effect explicitly capable of restoring
-        that item; this power supplies no automatic magic-item restoration.
+      * Failure gives that item one feeding mark and grants the bear +1 AC until the start of its next turn. This bonus never exceeds +1 regardless of marks, items or attacks and does not grant Block.
+      * Magical and nonmagical armor/shields are eligible, but artifacts, natural armor, body parts, packed gear and other magic items are not. An item whose own rules explicitly prevent this damage remains protected.
+      * Each feeding mark reduces the AC that item contributes by 1, to a minimum contribution of 0; marks do not alter its Block, training, attacks or other properties.
+      * At five feeding marks the item is destroyed and loses all its benefits. Marks remain with the physical item across different bears.
+      * Until destruction, 1 hour of work with suitable smith's or leatherworking tools and a DC 12 Intelligence check repairs one mark, including physical damage to a magical item without changing its magic. A failed repair consumes the hour but causes no further damage. Ordinary cleaning and rest do not remove marks.
+      * Destroyed equipment must be replaced or restored by an existing effect explicitly capable of restoring that item; this power supplies no automatic magic-item restoration.
   actions:
   - name: Destructive Claws
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d8 + 2) slashing damage.
@@ -3360,9 +3334,8 @@ entries:
       an existing fear condition.
   actions:
   - name: Bite
-    description: 'As an action, make a melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked
-      strike: 1d6 +3 piercing plus 1d6 cold damage. A Large or smaller creature then makes a DC 12 STR save, falling
-      Prone on failure; success leaves it upright.'
+    description: |-
+      As an action, make a melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 3 piercing plus 1d6 cold damage. A Large or smaller creature then makes a DC 12 STR save, falling Prone on failure; success leaves it upright.
   - name: Dread Howl (3/day)
     description: As an action, each living creature other than this hound within 30 ft. that can hear it makes
       a DC 12 WIS save. On failure it is Afraid of the hound for 2d6 rounds. Repeat the save at the end of each
@@ -3438,8 +3411,8 @@ entries:
   - name: Multiattack
     description: As one action, make two Claw attacks.
   - name: Claw
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (2d6 +3)
-      slashing damage.'
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (2d6 + 3) slashing damage.
   - name: Sorcerous Breath (Recharge 6)
     description: As an action, exhale a 30 ft. cone. Each creature in the cone makes a DC 16 CON save, taking
       22 (5d8) force damage on failure or half on success. This saving-throw-only damage cannot be Blocked.
@@ -3896,11 +3869,11 @@ entries:
   - name: Multiattack
     description: As one action, make one Bite and two Claw attacks.
   - name: Bite
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 +8 piercing
-      damage.'
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 piercing damage.
   - name: Claw
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 +8 slashing
-      damage.'
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 + 8 slashing damage.
   block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
     DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
     Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot

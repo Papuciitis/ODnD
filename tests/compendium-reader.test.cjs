@@ -15,6 +15,15 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('named rule links find current titles regardless of capitalization', async () => {
+  const h=boot({rules:[entry('Using Converted Monsters','Monsters',{description:'Current conversion instructions.'})]});
+  await h.route('#section=rules&group=Monsters&entry=Using+converted+monsters');
+  assert.match(h.reader.textContent,/Current conversion instructions/);
+  assert.match(h.reader.textContent,/Using Converted Monsters/);
+  await h.route('#section=rules&entry=Using+converted+monsters&entryId=missing');
+  assert.match(h.reader.textContent,/Entry unavailable/);
+});
+
 test('spreadsheet reviews load current rules, show coverage and save decisions in list and page views', async () => {
   const comparison = entry('Paper light', 'Spreadsheet · Arcane', {
     review_kind: 'spreadsheet-comparison', review_status: 'needs-design',
@@ -43,6 +52,68 @@ test('spreadsheet reviews load current rules, show coverage and save decisions i
   assert.equal(editor.querySelectorAll('input')[2].checked, true);
   assert.ok(h.reader.querySelector('.review-feedback-toolbar'));
   assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
+});
+
+test('rule questions load nonspell context and keep decisions across list and page views',async()=>{
+  const identity=JSON.stringify(['items','Test equipment','Paper Shield']);
+  const current={...entry('Paper Shield','Test equipment',{description:'Full shield rule: gain 1 AC.'}),entryId:identity};
+  const question=entry('Shield question','Equipment rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',review_decision:'Current rules remain unchanged.',
+    review_origin:{section:'items',entry:'Paper Shield',group:'Test equipment',entryId:identity,source:'items.yaml',collection:'Items'},
+    review_questions:['Which <shield type> is intended?']});
+  const h=boot({'geomancy-review':[question],items:[current],classes:classData},'',{storage:new Map()});
+  await h.route('#section=geomancy-review&kind=questions');
+  assert.ok(h.calls.includes('items'),'Load question context before rendering');
+  assert.ok(!h.calls.includes('classes'),'Unrelated compendiums remain lazy');
+  assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
+  assert.match(h.reader.textContent,/Which <shield type> is intended/);
+  assert.equal(h.document.getElementById('review-kind').value,'questions');
+  assert.equal(h.document.getElementById('spell-level'),null);
+  assert.equal(h.document.getElementById('review-magic-class'),null);
+  let editor=h.reader.querySelector('.review-feedback');editor.querySelector('textarea').value='Keep the rule; explain the shield.';editor.querySelector('textarea').dispatch('input');editor.querySelectorAll('input')[2].click();
+  await h.route('#section=geomancy-review&entry=Shield+question&group=Equipment+rule+questions');
+  editor=h.reader.querySelector('.review-feedback');
+  assert.equal(editor.querySelector('textarea').value,'Keep the rule; explain the shield.');
+  assert.equal(editor.querySelectorAll('input')[2].checked,true);
+  assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
+});
+
+test('rule questions normalize stale draft filters before loading their current context',async()=>{
+  const identity=JSON.stringify(['items','Test equipment','Paper Shield']);
+  const current={...entry('Paper Shield','Test equipment',{description:'Full shield rule remains current.'}),entryId:identity};
+  const question=entry('Shield question','Equipment rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',review_origin:{section:'items',entry:'Paper Shield',group:'Test equipment',entryId:identity,source:'items.yaml',collection:'Items'},
+    review_questions:['Which shield is intended?']});
+  const draft=entry('Draft Spark','Spell drafts',{lvl:'0',review_status:'draft',description:'A test draft.'});
+  const data={'geomancy-review':[question,draft],items:[current]};
+  const h=boot(data);
+  await h.route('#section=geomancy-review&kind=spells&review=draft');
+  assert.ok(!h.calls.includes('items'));
+  await h.change('review-kind','questions');
+  assert.equal(h.document.getElementById('review-status').value,'all');
+  assert.ok(h.calls.includes('items'));
+  assert.match(h.reader.textContent,/Full shield rule remains current/);
+  const direct=boot(data);
+  await direct.route('#section=geomancy-review&kind=questions&review=draft&proposed=Arcane');
+  assert.ok(direct.calls.includes('items'),'Normalize invalid status and stale magic filter on direct links too');
+  assert.match(direct.reader.textContent,/Full shield rule remains current/);
+});
+
+test('rule questions load context only for text and source-level matching cards',async()=>{
+  const shieldId=JSON.stringify(['items','Test equipment','Paper Shield']),wizardId=JSON.stringify(['classes','Base class','Wizard']);
+  const question=(name,section,current,group,entryId,lvl)=>entry(name,'Rule questions',{
+    lvl,review_kind:'rule-question',review_status:'needs-design',review_questions:['Clarify '+name],
+    review_origin:{section,entry:current,group,entryId,source:'test.yaml',collection:section}});
+  const data={'geomancy-review':[question('Shield','items','Paper Shield','Test equipment',shieldId,'1'),question('Wizard','classes','Wizard','Base class',wizardId,'2')],
+    items:[{...entry('Paper Shield','Test equipment',{description:'The matching shield rules.'}),entryId:shieldId}],
+    classes:[{...entry('Wizard','Base class',{description:'Unrelated wizard rules.'}),entryId:wizardId}]};
+  for(const hash of ['#section=geomancy-review&kind=questions&filter=Shield','#section=geomancy-review&level=1']){
+    const h=boot(data,'',{load:key=>{if(key==='classes')throw Error('Unrelated data unavailable');}});
+    await h.route(hash);
+    assert.ok(h.calls.includes('items'));
+    assert.ok(!h.calls.includes('classes'),'Do not let unrelated context block a filtered review');
+    assert.match(h.reader.textContent,/The matching shield rules/);
+  }
 });
 
 test('compendium navigation keeps ODnD in the page title',async()=>{
@@ -1420,7 +1491,7 @@ test('review kind filters separate ability proposals and clear spell-only filter
   await h.route('#section=geomancy-review&proposed=Mystic&level=0');
   assert(h.document.getElementById('review-kind'),'Mixed reviews need a kind filter');
   assert.deepEqual(h.document.getElementById('review-kind').children.map(option=>[option.value,option.textContent]),
-    [['all','All reviews'],['spells','Spell drafts'],['abilities','Ability reviews']]);
+    [['all','All reviews'],['spells','Spell drafts'],['abilities','Ability reviews'],['questions','Rule questions']]);
   await h.change('review-kind','abilities');
   assert.deepEqual(names(h),['Claw swipe','Fey step']);
   let route=new URLSearchParams(h.hash.slice(1));

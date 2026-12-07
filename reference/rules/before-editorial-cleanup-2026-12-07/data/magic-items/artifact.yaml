@@ -1,0 +1,63 @@
+section: magic-items
+rarity: Artifact
+attunement: 'No'
+entries:
+- name: The Griffon's Saddlebag
+  reference: Magic item generator.xlsx — Artifact!A2:D2
+  category: misc
+  price: 170000 GP
+  type: Wondrous item
+  desc: |-
+    An intelligent griffon-faced courier bag, with Intelligence 13, Wisdom 15 and Charisma 16. It sees and hears within 60 feet, speaks Common and griffon speech, and communicates telepathically with its wearer. It weighs 3 lb and holds up to 500 lb in 64 cubic feet. Retrieving a particular stored object takes an action. A breathing creature inside has 10 minutes of air, divided by the number of breathing occupants. Only an artifact can puncture the bag; a puncture returns it to its astral maker for repairs rather than permanently destroying it.
+
+    Superior holding. Placing another extradimensional container inside this bag, or vice versa, destroys the other container and moves its contents into this bag. Excess contents are scattered on the Astral Plane. Nesting two Griffon's Saddlebags returns both and all their contents to the astral forge.
+
+    Magic courier. The bag can offer delivery contracts naming a destination, deadline, payment and courier reward. Reaching the destination makes the named item appear for its recipient. If payment is not placed in the bag within 1 hour, the delivered item vanishes. Completed payment produces the agreed courier reward. The bag knows only what the contract states. It can refuse new contracts or magical services after deliberate betrayal, but must release the party's previously stored possessions. You may sell a genuine magic item to its astral forge for half its listed source price; an item without a price requires an agreed offer before transfer.
+
+    Astral services. The bag has 8 charges and regains 1d6 + 2 charges at dawn, up to 8. Spend 1 charge and an action to detect magical creatures, items and effects within 30 feet for 10 minutes, with concentration; their locations and broad magical purpose become apparent, but not a hidden curse. Spend 1 charge and 10 minutes handling an item to learn its powers, activation, charges and attunement requirements. Spend 5 charges and 10 minutes naming a person, place or object to receive a truthful account of one significant legend associated with it; this gives information, not a guaranteed answer to an unknown puzzle. These services are item powers and spend no class spell resource.
+
+    Courier unlocks. Completing one delivery unlocks flight (3 charges, action, touch, flying speed 60 feet for 10 minutes with concentration) and blink (3 charges, bonus action, teleport yourself 30 feet to a visible empty space). Completing three deliveries also unlocks dimension door (4 charges, action, teleport yourself and one willing adjacent creature up to 500 feet to a place you can describe; an occupied destination wastes the charges and leaves both at the origin), divination (4 charges, 10 minutes, receive a truthful brief omen about a proposed course within seven days) and secret chest (4 charges, action, store or retrieve one touched chest of up to 12 cubic feet in the forge; its contents count against the bag's capacity). Completing five deliveries also unlocks ethereal travel (7 charges, action, you and up to three willing creatures within 10 feet gain the Ethereal condition for 1 hour), astral mansion (7 charges, action, create a visible door within 30 feet to a safe 24-hour shelter for twelve creatures, with food, water and beds; occupants return to the door when it ends), and plane shift (7 charges, action, you and up to seven willing adjacent creatures travel to a known named location on another plane, arriving at its nearest safe empty space). A service cannot create another permanent magic item or duplicate a courier reward.
+
+- name: Holy Moonlight Greatsword
+  reference: Magic item generator.xlsx — Artifact!A3:D3
+  category: weapons
+  price: 100000 GP
+  base_item: Greatsword
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 Greatsword. Use the current Greatsword's damage, weapon group, properties and maneuvers. Its +3 enhancement adds to attack rolls, weapon damage and block DC. In its chipped form, each unblocked strike also deals 1d8 radiant damage.
+
+    Moonlight form. While attuned, use a bonus action to transform the blade or return it to its chipped form. The transformed blade sheds dim green light for 30 feet, and its additional radiant damage becomes 3d8. The form lasts until dismissed, dropped for 1 minute, or attunement ends.
+
+    Radiant techniques. While transformed, replace one attack of your Attack action with one of the following techniques. Each technique costs your bonus action or move action, like a weapon maneuver. Swing: make a ranged weapon attack using your Greatsword attack modifier against a creature within 60 feet; on an unblocked strike it takes the sword's normal slashing damage and 3d8 radiant damage. Pillar: creatures in a 30-foot-long, 5-foot-wide line make a Dexterity save against 8 + your proficiency bonus + your Strength modifier + 3, taking 3d8 radiant and 2d6 bludgeoning damage on a failure, or half on a success. Thrust: the same save and damage in a 60-foot-long, 5-foot-wide line, using piercing instead of bludgeoning. Slam: creatures of your choice within 10 feet of you make that save, taking 3d8 radiant and 2d6 bludgeoning damage on a failure or half on a success. The save-based techniques are magical areas and cannot be blocked. They do not also make an ordinary weapon attack.
+
+    Empower. Once per turn when a moonlight attack or technique deals damage, you may expend a spell slot of level 1–6, or spend that many spell levels from a Cleric full slot, adding 2d8 radiant damage per level spent to that one attack or technique. A class resource that is not a spell slot cannot pay this cost. For a multi-target technique roll the extra dice once for all affected targets; a successful save halves this damage too.
+
+- name: Gloom (Shortsword)
+  reference: Magic item generator.xlsx — Artifact!A4:D4
+  category: weapons
+  price: 80000 GP
+  base_item: Short sword
+  magic_bonus: '1'
+  attunement: 'Yes'
+  desc: |-
+    Gloom is a shadow-bladed Short sword from the hidden Thane of Shadows. Use the current Short sword's damage, group, properties and maneuvers. While attuned, manifest or dismiss its blade without spending an action, once on each of your turns. Dormant Gloom grants +1 to attacks, weapon damage and block DC. Each unblocked strike deals an additional 1d4 cold damage. On an unblocked critical strike the target makes a DC 10 Constitution save or is Stunned until the end of its next turn. A successful save grants immunity to Gloom's stun for 24 hours.
+
+    Umbral embrace. After you have remained attuned for seven consecutive nights and reached character level 5, Gloom awakens at the next midnight. Its enhancement becomes +2 and cold rider becomes 1d6; edit its inventory Magic bonus to +2. The critical-strike save becomes DC 15. It gains Throw 20/60 while awakened. Before a thrown attack, you may merge with the blade. On an unblocked strike you teleport to an empty space adjacent to the target and grasp Gloom; on a miss or successful Block you remain in place and the weapon falls at the target's feet.
+
+    Numbing frost. While awakened, use an action to make a ranged spell attack against a creature within 60 feet, using your proficiency bonus and Intelligence modifier. On a hit it takes 1d8 cold damage, increasing to 2d8 at level 5 and 3d8 at level 9, and its speed falls by 10 feet until the start of your next turn. This ray cannot be blocked. You can use it a number of times equal to your proficiency bonus, regaining all uses at midnight after feeding Gloom.
+
+    Hunger. Awakening also binds its hunger to you. It is fed when you reduce a hostile, living creature with at least 1 maximum HP to 0 HP with an unblocked Gloom strike; conjured creatures and creatures deliberately bred or helplessly sacrificed for this purpose do not feed it. After feeding, it can go a number of days equal to your Intelligence modifier, minimum one, without feeding again. At each subsequent midnight it consumes one available rest die. If none remain, it rejects you, breaks attunement and deals 1d10 unblockable psychic damage per character level. You can never attune to it again. Rest dice already consumed remain spent until recovered by a rule that normally restores them. Ending attunement voluntarily before rejection ends the hunger but loses the awakened bond; a later bond must satisfy the seven-night requirement anew.
+
+- name: Mirror of Restoration
+  reference: Magic item generator.xlsx — Artifact!A5:D5
+  category: misc
+  price: 60000 GP
+  type: Wondrous item
+  desc: |-
+    A four-cornered mirror that records a creature's physical condition. Spend 1 minute looking into it to store a snapshot in one intact corner. Each corner holds one snapshot; overwrite or erase an existing snapshot by spending the same minute. A snapshot records identity, current and maximum HP, temporary HP, Arcane Health, Block and temporary Block, Fatigue, successful and failed death saves, conditions, severed body parts, expended rest dice, spell resources and other limited-use character resources. It does not record possessions, level, experience, money, prepared choices or learned information.
+
+    Restore. While within 5 feet of the living or dead recorded creature, use an action to name its snapshot and smash the corresponding corner. The corner and snapshot are destroyed. The target must be willing, or must have been willing when the snapshot was made and be unable to choose now. It returns to the recorded physical condition at its current location, including restoring life if its soul is willing and free. Maximum HP cannot exceed its current character-sheet maximum, and each restored resource is capped by its current capacity. Disease, curses and conditions recorded in the snapshot return as well. Effects gained afterward end unless their source is an ongoing external area or a curse attached to an item the creature still carries. The restoration cannot change another creature or return a missing soul against its will.
+
+    A corner can be used only once. Breaking the fourth corner destroys the mirror. Broken corners cannot be repaired or restored by the mirror itself. Recording, erasing or restoring a snapshot creates no objects, duplicates no wealth, reverses no experience and never raises character level. An artifact-level crafting quest is required to make a new mirror; no ordinary class spell or copied blueprint produces one automatically.

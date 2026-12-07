@@ -156,7 +156,7 @@ entries:
   higher_levels: |-
     Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.
   summon_links:
-  - monster: animated skull
+  - monster: "Animated Skull"
   summon_source: dnd spreadsheet.xlsx / spells!M24
 - name: "Arc Lightning"
   id: arcane_arc_lightning
@@ -225,7 +225,7 @@ entries:
   higher_levels: |-
     When cast from a 2nd level spell slot, when told to bother a creature, the wisp will also deal 1d4 lightning damage, and when told to protect, the protected creature can choose to grant advantage to one of their saving throws instead.
   summon_links:
-  - Minor wisp
+  - "Minor Wisp"
 - name: "Create Skeleton"
   id: arcane_create_skeleton
   group: arcane
@@ -253,7 +253,7 @@ entries:
 
     6. Skeletons gain a +4 bonus to one attribute of choice.
   summon_links:
-  - monster: animated skeleton
+  - monster: "Animated Skeleton"
   summon_source: dnd spreadsheet.xlsx / spells!M29
 - name: Foretell
   id: arcane_foretell

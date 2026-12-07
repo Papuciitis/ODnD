@@ -1,0 +1,513 @@
+section: magic-items
+rarity: Legendary
+attunement: 'No'
+entries:
+- name: Death's shadow
+  reference: Magic item generator.xlsx — Legendary!A2:D2
+  category: wearables
+  price: 36000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While wearing this black garnet phoenix-feather amulet, you are immune to necrotic damage. Once every seven days, when damage reduces your HP to 0, you may immediately manifest a shadow form for 1 minute. Your unconscious body becomes an immovable, untargetable shadow-veiled object: it takes no damage, receives no healing or other effects and makes no death saves. An action and a DC 30 Strength check can move it 10 feet.
+
+    You control the shadow using your current statistics, features and resources. It has a separate 100-point shadow-health pool, resistance to damage other than force, psychic and radiant, and cannot move more than 60 feet from your body. Its copied equipment disappears with it and cannot create permanent objects or extra resource uses. Damage to it affects only shadow health; it receives no additional Temp HP or Arcane Health. When the minute ends with shadow health remaining, it returns to your body and restores HP equal to that remaining pool, capped at your HP maximum. If shadow health reaches 0 first, the amulet is destroyed, your body becomes vulnerable again, and you immediately record two failed death saves. The form cannot be activated again from the same reduction to 0 HP.
+
+- name: Crypt Keeper Glaive
+  reference: Magic item generator.xlsx — Legendary!A3:D3
+  category: weapons
+  price: 28000 GP
+  base_item: glaive
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 glaive; its enhancement adds to attacks, weapon damage and block DC. When an unblocked strike reduces a hostile Small or larger creature to 0 HP, gain 1d10 temporary HP for 1 minute. These follow the normal nonstacking Temp HP rule. The blade glows green and stores the rolled amount. Your next unblocked melee strike with it before the minute ends adds that much necrotic damage, then the glow ends; a new kill replaces the stored amount rather than stacking it. Undead reduced to 0 HP by the glaive cannot be reanimated. Once per turn, your first unblocked melee strike against a Prone target maximizes only the glaive's base weapon damage dice, before critical dice and other riders.
+
+- name: Realmswarden Greataxe
+  reference: Magic item generator.xlsx — Legendary!A4:D4
+  category: weapons
+  price: 34000 GP
+  base_item: Greataxe
+  magic_bonus: '3'
+  attunement: 'Yes'
+  damage: 1d12 force
+  desc: |-
+    A +3 Greataxe that deals force instead of slashing damage. Its enhancement adds to attack, weapon damage and block DC. A bonus action manifests or dismisses its prismatic blade. It sheds bright light for 15 feet and dim light for 15 more; a bonus action changes each radius by 5 feet, to a minimum of 10 and maximum of 30. An unblocked strike against an aberration or undead adds 1d12 radiant damage.
+
+    Destructive glyph. Spend 1 minute carving one glyph into the suspended diamond. Choose death, terror, pain or sleep. The next unblocked strike against a creature consumes the glyph and forces a DC 17 Wisdom save; aberrations and undead have disadvantage. On a failure: death deals 10d10 necrotic damage; terror prevents the target willingly approaching you and imposes disadvantage on its attacks while it sees you; pain makes it Incapacitated; sleep makes it Unconscious until damaged or another creature uses an action to wake it. Terror, pain and sleep last 1 minute, with a new Wisdom save at the end of each target turn to end the effect. On a successful initial save, death deals half damage and the other glyphs have no effect. The glyph's damage cannot be separately blocked. You can prepare a glyph once every 12 hours and hold only one at a time.
+
+- name: Storm Thrower Harpoon (trident)
+  reference: Magic item generator.xlsx — Legendary!A5:D5
+  category: weapons
+  price: 28000 GP
+  base_item: trident
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 trident with a retrieval chain. Add its enhancement to attacks, weapon damage and block DC. It has Throw 20/60 if its base version has no throwing range. A bonus action retrieves it into a free hand from within 60 feet along an unobstructed chain. An unblocked thrown strike adds 1d8 lightning damage.
+
+    Stormcall. Immediately after an unblocked strike, once per dawn, call lightning on the struck creature and all other creatures within 5 feet of it. Each makes a DC 16 Dexterity save, taking 6d10 lightning damage on a failure or half on a success. This magical area cannot be blocked, you are immune to its damage, and it fails if the target is sheltered from the sky. Creatures submerged in water or wearing metal armor have disadvantage; Soaked applies normally and does not create a second disadvantage.
+
+    Impale and haul. As a maneuver, replace one Attack-action attack and spend a bonus action or move action to make a thrown attack against a creature no more than one size larger than you. On an unblocked strike, resolve normal damage and make a Strength (Athletics) check contested by its Strength (Athletics). Winning pulls it up to 20 feet toward you without passing through obstacles.
+
+- name: Spirit Cleaver (dagger)
+  reference: Magic item generator.xlsx — Legendary!A6:D6
+  category: weapons
+  price: 34000 GP
+  base_item: Dagger
+  magic_bonus: '3'
+  attunement: 'Yes'
+  damage: 1d4s
+  desc: |-
+    A +3 Dagger that deals slashing instead of piercing damage. Add its enhancement to attacks, weapon damage and block DC. Once per dawn, use an action while holding it to gain the Ethereal condition for up to 1 minute. You can end this state without an action on your turn. While ethereal in this way, you may make one Spirit Cleaver melee attack against a creature you can see on your original plane, with advantage. This is an explicit exception to Ethereal's inability to attack and ends the ethereal state immediately after that attack. The target may Block normally. If the attack was an unblocked strike that legally applies one of your existing Sneak Attack features, and leaves a living nonconstruct, nonundead target at 75 HP or fewer, it must make a DC 17 Constitution save or die. The dagger grants no Sneak Attack feature of its own. Expiry or emergence inside solid material uses the current Ethereal rule.
+
+- name: Glaive of the Revenant King
+  reference: Magic item generator.xlsx — Legendary!A7:D7
+  category: weapons
+  price: 34000 GP
+  base_item: glaive
+  magic_bonus: '3'
+  attunement: 'Yes'
+  properties:
+  - versatile 2d4
+  - reach I
+  - balanced
+  desc: |-
+    A +3 glaive with Balanced added to its normal properties. Add its enhancement to attacks, weapon damage and block DC. An elf or half-elf is proficient with this particular weapon; other wielders use their normal weapon training. While attuned, gain advantage on Charisma checks to interact with fey. An unblocked strike strips its target of fire and cold resistance and immunity until the end of your next turn; other defenses remain.
+
+    Kelren, the elven king of Imfe Mythse, speaks from within the glaive. It has Intelligence 14, Wisdom 15, Charisma 16, hearing and darkvision to 120 feet, understands Elvish and Sylvan, and speaks telepathically with its wielder. He is stern, honest and dedicated to protecting natural ecosystems from fiends and unnatural devastation. He can refuse initial attunement to a creature actively destroying those ecosystems or knowingly serving fiends, but does not control the wielder's actions or remove an already-earned class feature.
+
+- name: Love's Embrace (Greatsword)
+  reference: Magic item generator.xlsx — Legendary!A8:D8
+  category: weapons
+  price: 16000 GP
+  base_item: Greatsword
+  magic_bonus: '1'
+  attunement: 'Yes'
+  desc: |-
+    A +1 Greatsword. Two willing friendly creatures can jointly attune during one long rest; it then grants +2 instead, while counting against each creature's attunement limit. Set its inventory Magic bonus to +2 while jointly attuned. The enhancement adds to attacks, weapon damage and block DC.
+
+    A bonus-action command splits it into two Scimitars or joins the blades in your hands. Each separated blade has Throw 20/60 and deals piercing damage when thrown. One adds 1d6 fire and the other 1d6 cold damage to each unblocked strike; the combined Greatsword adds both. Each attuned creature can use the command from anywhere on the same plane to summon one separated blade into a free hand, or both as the Greatsword if neither is held by the other attuned creature. A creature holding a blade can allow its recall without an action. Record split blades as Scimitars with the same enhancement; one physical blade cannot occupy two inventories.
+
+    Once per dawn per attuned creature, use an action while holding a blade to sheath yourself in fire or frost for 10 minutes. Fire grants cold resistance and frost grants fire resistance. When a creature within 5 feet makes an unblocked melee strike against you, it takes 2d8 fire or cold damage respectively. This shield needs no concentration and ends when you dismiss it or lose attunement.
+
+- name: Tome of Lost Knowledge
+  reference: Magic item generator.xlsx — Legendary!A9:D9
+  category: misc
+  price: 24000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    An attuned arcane caster may use Ogden Fellweaver's tome as an arcane focus and, if they have a spellbook feature, as that spellbook. When attunement ends, its written contents vanish.
+
+    Absorb knowledge. Once while its absorption is ready, when a visible creature within 60 feet finishes casting a level 1–6 spell, use a reaction while holding the book to make an Intelligence (Arcana) check against DC 10 + that spell's actual casting level. On success its current rule is recorded. You can learn or prepare it only if your class permits its tradition, level and preparation method; the tome neither grants a new tradition nor bypasses a class's known-spell limit. Incompatible notation remains readable historical information but cannot cast the spell. Absorption becomes ready again after a number of dawns equal to that level, whether the check succeeded or failed.
+
+    Shift knowledge. Once per dawn at the end of a short rest, a character who prepares spells from a spellbook may replace up to three prepared spells with other eligible spells in this tome. This does not create prepared casting for a class that knows spells instead. Unknown knowledge: once per dawn, use an action holding it to gain proficiency in one skill or tool until the next dawn; if already proficient, double your proficiency contribution instead, never more than twice.
+
+    Curse. You are unwilling to part with it and, if you use a spellbook, compelled to use this one. Preparing a spell from another book deals unblockable psychic damage equal to its level for each spell prepared. An effect that explicitly ends curses permits you to end attunement; merely hiding or dropping the tome does not.
+
+- name: Quiver of Elemental Chaos
+  reference: Magic item generator.xlsx — Legendary!A10:D10
+  category: weapons
+  price: 16000 GP
+  type: Ammunition
+  attunement: 'Yes'
+  desc: |-
+    This elemental quiver displays at most five arrows or bolts. As a bonus action create one elemental piece; it can create five each of air, earth, fire and water between dawns. Only you receive its magic, which fades at the end of the turn a piece leaves the quiver. The ordinary weapon attack and Block still apply. Air ignores long-range disadvantage, adds 1d6 thunder on an unblocked strike, and ends a magical cloud or atmospheric effect of level 3 or lower that its path crosses. Earth adds 2d6 bludgeoning on an unblocked strike and forces a DC 15 Strength save or pushes the target 10 feet away. Fire adds 1d6 fire on an unblocked strike; hit, miss or Block, it explodes at the target's position, requiring creatures within 5 feet to make a DC 15 Dexterity save or take another 1d6 fire. Water ignores underwater attack penalties, adds 2d6 piercing on an unblocked strike (3d6 against a creature made of fire), and extinguishes mundane flames within 10 feet of impact.
+
+    As a bonus action press a compatible pair to create a hybrid; each of the following four hybrids can be created once between dawns, separately from elemental quotas. Ice (air/water): an unblocked strike adds 3d6 cold and forces a DC 15 Constitution save; failure Paralyzes for 1 minute, with a new save at each turn's end (it can make these recovery saves despite being Paralyzed), while success halves speed until the end of its next turn. Cold resistance or immunity automatically succeeds; taking fire damage ends paralysis. Magma (earth/fire): an unblocked strike adds 3d6 fire; hit, miss or Block, creatures in a 20-foot-radius sphere at impact make a DC 15 Constitution save or gain 1 Fatigue. Fire resistance or immunity automatically succeeds. Ooze (earth/water): impact coats a 10-foot square for 1 minute; it is difficult terrain, and creatures there on impact or entering or ending a turn there make one DC 15 Dexterity save per turn or fall Prone. Smoke (air/fire): impact creates a heavily obscured 20-foot-radius smoke sphere for 1 minute; strong wind disperses it. Hybrid area effects cannot be blocked. Pressing incompatible pairs spends no quota and creates nothing.
+
+- name: Void Blade (Greatsword)
+  reference: Magic item generator.xlsx — Legendary!A11:D11
+  category: weapons
+  price: 34000 GP
+  base_item: Greatsword
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 Greatsword. Manifest or dismiss its blue force blade once on your turn without spending an action. It deals force instead of slashing damage, and the enhancement adds to attacks, weapon damage and block DC. It holds 3 charges and restores all charges at dawn. Immediately after an unblocked strike deals damage to a creature, spend 1 charge to force a Constitution save against DC 8 + your proficiency bonus + your Strength modifier. On failure choose one effect: it cannot regain HP for 1 minute; it is Blinded for 1 minute; it cannot cast spells until the end of its next turn; or you regain HP equal to the force damage this strike actually dealt. The target repeats the save at the end of each turn to end a lasting effect. A creature can have only one lasting Void Blade effect at a time, with a new effect replacing the old; the instant healing does not occupy this limit. Healing respects your HP maximum and any rule reducing healing.
+
+- name: Dawn's Strife (Longsword)
+  reference: Magic item generator.xlsx — Legendary!A12:D12
+  category: weapons
+  price: 4000 GP
+  base_item: Longsword
+  magic_bonus: '1'
+  attunement: 'Yes'
+  desc: |-
+    A +1 Longsword; add the enhancement to attack, damage and block DC. Each unblocked strike adds 1d6 necrotic damage. Once per short rest, before one attack, let the blade phase through intervening objects and creatures: that attack ignores half, three-quarter and total cover within its normal reach, but you must know the target's location, attack unseen targets with disadvantage, and cannot pass a magical barrier that forbids planar travel. The target may Block normally. Separately, use an action to flash light in a 5-foot radius; other creatures there make a DC 13 Constitution save or become Blinded until the start of their next turn. After the flash, roll 1d4; it recharges after that many dawns. Phasing and flash have separate recharge trackers.
+
+- name: Talon of the First Brute (Greatsword)
+  reference: Magic item generator.xlsx — Legendary!A13:D13
+  category: weapons
+  price: 4000 GP
+  base_item: Greatsword
+  attunement: 'Yes'
+  desc: |-
+    A Greatsword carved from obsidian. You need Strength 20 to attack with it; below that score you can carry it but cannot wield it as a weapon. Before your first attack with it on each of your turns, choose a whole number from 0 up to half your current AC, rounded down. Reduce your AC by that number until the start of your next turn, and add that number to that one attack's attack roll, damage and block DC. You cannot use this exchange again that turn even if the attack misses or is blocked, and it cannot reduce AC below 0. Other attacks do not gain the bonus. A creature reduced to 0 HP by its unblocked strike turns into obsidian; it remains a corpse if killed and an unconscious stone body if merely knocked out. Ending the transformation takes an effect that reverses petrification; the transformation alone does not heal, kill or duplicate the creature.
+
+- name: Duskbringer (Greatsword)
+  reference: Magic item generator.xlsx — Legendary!A14:D14
+  category: weapons
+  price: 10000 GP
+  base_item: Greatsword
+  magic_bonus: '2'
+  attunement: 'Yes'
+  desc: |-
+    A +2 Greatsword; its enhancement adds to attack, weapon damage and block DC. Twice per long rest, use a bonus action to teleport to a visible empty space within 30 feet. Until the start of your next turn you gain the Ethereal condition, including its inability to attack or physically interact; you may end that condition early without an action. While held, a bonus-action command makes its blade shed bright light for 20 feet and dim light for 20 more, or extinguishes it.
+
+    The sword has 3 charges, all restored when you finish a long rest. Use an action and spend charges for one power: sickening ray (1 charge), make a ranged spell attack using Charisma and proficiency against a creature within 60 feet; on a hit deal 2d8 poison damage and it makes a DC 15 Constitution save or suffers disadvantage on attacks and ability checks until the end of its next turn. Darkness (2 charges), create a 15-foot-radius sphere within 60 feet for 10 minutes; ordinary sight and darkvision cannot see through it, and a level 3 or higher magical light ends it. Curse (3 charges), touch one creature; it makes a DC 15 Wisdom save or subtracts 1d4 from attacks and saves for 1 minute, repeating the save at each turn's end. The ray cannot be blocked. Darkness and curse require your concentration and end if the sword is sheathed, dropped or disarmed; you can maintain only one concentration effect in total. These are item powers, not extra class slots.
+
+- name: Perfectly Square Stone
+  reference: Magic item generator.xlsx — Legendary!A15:D15
+  category: misc
+  price: 1000 GP
+  type: Wondrous item
+  desc: |-
+    A perfectly smooth stone cube exactly one inch along every edge. Its dimensions and right angles do not change with ordinary heat, cold or pressure, making it a reliable reference square: gain advantage on a tool check whose sole purpose is checking a one-inch dimension or right angle against the cube. It has no bonus to attacks, AC, Block or spellcasting, cannot move itself, and is not indestructible. Deliberately chipping or reshaping it ends the magical precision; it remains an ordinary damaged stone.
+
+- name: Ari'thalas, Bow of the Silverwing (longbow)
+  reference: Magic item generator.xlsx — Legendary!A16:D16
+  category: weapons
+  price: 30000 GP
+  base_item: Longbow
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 Longbow; its enhancement adds to attack, weapon damage and block DC. An attuned archer of elven or half-elven ancestry can ready it to create one silver magical arrow as part of each attack, so it needs no carried ammunition for those attacks. An arrow vanishes after impact or at the end of the turn, and cannot be sold or stockpiled. While aiming or wielding it, your darkvision becomes at least 120 feet. You see visible magical illusions within 120 feet as translucent images and recognize their true visible subjects, but this does not reveal ordinary disguises, invisible creatures or hidden objects. You also sense the location and faint/moderate/overwhelming strength of fiends, undead and active cursed objects within 120 feet, blocked by total cover. Gain advantage on attack rolls against demons. These senses and the ammunition require the elven ancestry bond; other attuned wielders receive only the +3 bow.
+
+- name: Angel's Tear (Potion)
+  reference: Magic item generator.xlsx — Legendary!A17:D17
+  category: consumables
+  price: 1000 GP
+  type: Potion
+  desc: |-
+    Drink this luminous tear as an action, consuming it. If initiative is not in progress and no hostile creature has attacked, damaged or pursued you in the last minute, immediately gain the benefits that your current rules explicitly grant on completing a long rest, including Fatigue recovery and class features that explicitly recover then. It does not advance time, complete crafting, recover resources whose rules do not state long-rest recovery, or resolve an interrupted quest.
+
+    Otherwise, for 1 minute your speed doubles, you gain +2 AC and advantage on Dexterity saves, and on each of your turns you gain one additional restricted action usable only for one weapon attack, Dash, Disengage or interacting with one object. You are immune to fear and gain temporary HP equal to your highest ability modifier, minimum 1, at the start of each turn; these replace rather than stack with existing Temp HP. No concentration is needed. When the minute ends, you are Winded until the end of your next turn. Repeated tears cannot stack the buff, add more restricted actions or refresh it beyond 1 minute from the most recent dose.
+
+- name: Sir Eggbert (Greatsword)
+  reference: Magic item generator.xlsx — Legendary!A18:D18
+  category: weapons
+  price: 26000 GP
+  base_item: Greatsword
+  magic_bonus: '4'
+  attunement: 'Yes'
+  desc: |-
+    Sir Eggbert is a sentient +4 Greatsword. Add its enhancement to attack rolls, weapon damage and block DC, using the current Greatsword's properties and maneuvers. Attacks with it have advantage against constructs, including warforged. Sir Eggbert has Intelligence 16, Wisdom 10 and Charisma 12, sees and hears to 60 feet, and speaks Common aloud or telepathically to its attuned wielder. Once per round while you hold it, it may make an Intelligence-based skill check for information it can itself perceive, using +3 Intelligence and +6 proficiency, for a total of +9. It cannot replace your physical actions, cast spells, make extra attacks, or give you its proficiency bonus on your own rolls.
+
+- name: Wallet of the Slayer
+  reference: Magic item generator.xlsx — Legendary!A19:D19
+  category: misc
+  price: 10000 GP
+  type: Wondrous item
+  desc: |-
+    Carry this concealed wallet to collect a supernatural bounty. When damage you deal kills a hostile creature, roll 2d6 and multiply the result by its recorded Challenge rating; that many gold pieces appear in the wallet, rounding down to a whole coin. A creature without a Challenge rating pays no bounty. You must deal the actual killing damage; assisting, ordering a kill or finishing a creature already dead grants nothing. A given creature can pay only once even if revived, and summoned, fabricated or deliberately farmed helpless creatures pay nothing. Carrying several Slayer wallets does not multiply the same bounty. Coins are real and remain after leaving the wallet.
+
+- name: Googly Eyes of Sentience
+  reference: Magic item generator.xlsx — Legendary!A20:D20
+  category: misc
+  price: 3000 GP
+  type: Wondrous item
+  desc: |-
+    Use an action to stick both magical googly eyes to one nonmagical, unattended inanimate object no larger than Large. The object becomes sentient, grows a mouth and speaks one language you know. It has Intelligence 10, Wisdom 10 and Charisma 10 and perceives with normal sight and hearing to 60 feet from the eyes. Its personality reflects its material, function and experiences; it is an independent creature, not a servant compelled to obey you. Its existing body gains no extra movement, attacks, limbs, spellcasting or magic-item powers. It retains its ordinary object AC, HP, damage thresholds and resistances; if the body has no recorded HP, use 5 for Tiny, 10 for Small, 20 for Medium or 40 for Large. Removing either eye as an action or destroying the object ends the animation. Reattaching the same pair to the same intact object restores its memories. One pair animates only one object at a time.
+
+- name: Pipe of Smoke Shaping
+  reference: Magic item generator.xlsx — Legendary!A21:D21
+  category: misc
+  price: 10000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and holding this gnomish pipe, your Wisdom increases by 1, to a maximum of 20. As an action, name a nonmagical weapon in the current catalog and blow smoke into its shape. It lasts for five rounds, and you can maintain only one smoke weapon; making another dismisses the first. On each of your turns, use a bonus action to move it up to 30 feet while keeping it within 30 feet of you, then make one melee spell attack against a creature within 5 feet of it, using your proficiency bonus and Wisdom modifier. An unblocked strike deals the chosen weapon's one-handed base damage dice plus Wisdom; a two-handed-only weapon uses its normal base dice. Use block DC 8 + proficiency bonus + Wisdom modifier. It gains no weapon maneuvers, magic enhancement, ammunition, riders or extra attacks. Smoke passes through porous barriers but not airtight walls, and cannot move objects or occupy hands. The pipe consumes a pinch of ordinary smoking herb per creation.
+
+- name: Bloodthirster (Longsword)
+  reference: Magic item generator.xlsx — Legendary!A22:D22
+  category: weapons
+  price: 23000 GP
+  base_item: Longsword
+  magic_bonus: '2'
+  attunement: 'Yes'
+  desc: |-
+    Bloodthirster is an ordinary Longsword until attuned. While attuned it grants +2 to attack, weapon damage and block DC. After an unblocked strike damages a hostile creature, gain temporary HP equal to half the damage actually dealt, rounded down; these replace rather than add to other Temp HP and last until your next long rest.
+
+    Curse. You cannot willingly end attunement or be forced to drop it by ordinary persuasion. An effect that explicitly removes an item's curse permits attunement to end. Feed it by personally killing a hostile Small or larger living creature with its blade; summoned creatures and helpless creatures deliberately sacrificed for feeding do not count. If seven consecutive days pass without feeding, at the next dawn roll d100. On 01–14 you take 1d8 + 2 unblockable necrotic damage. Increase this chance by 14 percentage points at each following dawn, to 98% on the seventh hungry dawn and 100% afterward. Feeding resets both the seven-day grace period and hunger chance. Hunger damages HP through the normal health-pool order and can reduce you to 0 HP.
+
+- name: Azuredge (Hand axe)
+  reference: Magic item generator.xlsx — Legendary!A23:D23
+  category: weapons
+  price: 34000 GP
+  base_item: hand-axe
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 hand-axe blessed by Gulen Rockfire against the undead. Add its enhancement to attack, weapon damage and block DC. It gains Throw 20/60 if its base profile lacks a throwing range. After each thrown attack it returns to your hand immediately after resolving damage; if the hand is occupied it lands safely at your feet. An unblocked strike against undead adds one additional copy of the axe's base damage dice, before critical dice. An undead with Challenge rating lower than 2 that takes damage from an unblocked strike must make a DC 15 Constitution save or be destroyed. Undead without a Challenge rating do not qualify for instant destruction. Other creatures take the ordinary enchanted axe damage.
+
+- name: 'Brillian Lance '
+  reference: Magic item generator.xlsx — Legendary!A24:D24
+  category: weapons
+  price: 24000 GP
+  base_item: Longsword
+  magic_bonus: '2'
+  attunement: 'Yes'
+  damage: 1d8 lightning
+  desc: |-
+    A +2 Longsword in its default form. Its enhancement adds to attacks, weapon damage and block DC. As a bonus action, speak its Celestial command to manifest a crackling blade and choose one current profile: Greatsword, Longsword, Longspear (the lance form) or Rapier. Use that profile's damage dice, group, properties, maneuvers and required hands, changing all of its weapon damage to lightning. The form lasts until changed or dismissed with another bonus action. A dismissed blade is only a metal hilt and cannot make weapon attacks. Training is checked for the chosen form, so knowing one form does not grant proficiency in the others. Change the inventory base item to the chosen form when using automatic attack calculations; the +2 enhancement remains the same.
+
+- name: Eleanor's Sagacity (potion)
+  reference: Magic item generator.xlsx — Legendary!A25:D25
+  category: consumables
+  price: 50000 GP
+  type: Potion
+  desc: |-
+    Drink the potion as an action, consuming it. Eleanor's preserved insight permanently increases your Intelligence score and its maximum by 3. You also permanently have disadvantage on Charisma saves. This is one combined magical alteration: an effect capable of removing a permanent curse may end both the Intelligence increase and the Charisma drawback together, never only the drawback. Further doses of Eleanor's Sagacity have no effect on a creature already altered by it. Record the score and maximum changes on the sheet; the potion does not grant spells known, class levels or proficiency.
+
+- name: Ricochet (sling)
+  reference: Magic item generator.xlsx — Legendary!A26:D26
+  category: weapons
+  price: 23000 GP
+  base_item: Sling
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 Sling. Add its enhancement to attack, weapon damage and block DC and use its current ammunition, range and maneuvers. Once per short rest, use a bonus action to grow poisonous quills on your arms until the end of your turn. While quilled, replace one attack of your Attack action with a quill strike against an adjacent creature or a creature within 20 feet. Make a weapon attack using Dexterity and proficiency if trained with this sling; a quill's block DC is 8 + the same bonuses. On an unblocked strike it deals 1d8 piercing damage plus Dexterity, and the target makes a DC 16 Constitution save or suffers disadvantage on attacks and ability checks for 1 minute. It repeats that save at the end of each turn to end the poison. This quill is not a sling attack, gains no +3 enchantment and does not consume ammunition.
+
+- name: Worldforger (War-hammer)
+  reference: Magic item generator.xlsx — Legendary!A27:D27
+  category: weapons
+  price: 40000 GP
+  base_item: war hammer
+  attunement: 'Yes'
+  properties:
+  - versatile 1d6
+  desc: |-
+    Worldforger is a precision smithing hammer using the war hammer's group and maneuvers, but it deals 1d4 bludgeoning damage one-handed or 1d6 two-handed. Attacks have a +2 magic bonus, but this bonus does not increase damage. If trained, use twice your proficiency bonus instead of once for its attacks and block DC; do not double any ability modifier. Its block DC also receives the +2 attack enhancement. Record these attack-only and doubled-proficiency adjustments manually rather than using a general damage enchantment.
+
+    It has 2 charges, regaining both on a long rest. Immediately after an unblocked strike, spend 1 charge to add 4d6 fire damage to that strike. Alternatively, use an action and both charges to make a wall of fire within 120 feet: a line up to 60 feet long, 20 feet high and 1 foot thick, or a ring up to 20 feet across and 20 feet high. It lasts 1 minute with concentration. Creatures in its space when formed make a DC 16 Dexterity save, taking 5d8 fire damage on failure or half on success. Choose one side: a creature entering the wall or ending its turn within 10 feet on that side takes 5d8 fire, once per turn, with no save. The area cannot be blocked. You have advantage on Constitution saves to maintain concentration on this wall. The hammer also serves as smith's tools, but grants no training you lack.
+
+- name: Voli's Eye
+  reference: Magic item generator.xlsx — Legendary!A28:D28
+  category: wearables
+  price: 12000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    Attuning to Voli's Eye replaces one of your eyes; the lost natural eye does not regrow merely by ending attunement. While using the implant you have disadvantage on ranged attack rolls, but retain ordinary vision through your remaining eye. Once per long rest, use an action to discharge lightning in a 100-foot-long, 5-foot-wide line from you. Creatures in it make a Dexterity save against DC 8 + your proficiency bonus + your Wisdom modifier, taking 10d6 lightning damage on a failure or half on a success. The lightning ignites unattended flammable objects and cannot be blocked. This is an item power: it costs no class slot and does not teach a spell. Removing the implant ends its power; magically restoring the sacrificed eye requires an effect that regrows a lost body part.
+
+- name: Icebreaker (horn)
+  reference: Magic item generator.xlsx — Legendary!A29:D29
+  category: misc
+  price: 20000 GP
+  type: Wondrous item
+  desc: |-
+    Once per long rest, blow Icebreaker as an action. Every creature within 120 feet, including you, loses all damage resistances and immunities for 1 minute and immediately loses its current temporary HP. Arcane Health, HP, Block and temporary Block remain. A creature that loses cold immunity this way takes 4d6 fire damage after the immunity is suppressed. Every creature made primarily of glass, ice or crystal within 200 feet takes 4d12 force damage; a creature meeting both conditions takes both effects. These magical pulses cannot be blocked. Nonmagical ice within 200 feet cracks and begins melting; a wall thins by up to 1 foot and becomes difficult terrain, rather than creating an unspecified avalanche. After blowing it, make a DC 17 Constitution save; on failure you cannot speak or supply verbal spell components for one day. This temporary silence prevents neither breathing nor nonverbal actions. Resistances gained during the minute are also suppressed until the minute ends.
+
+- name: Robe of The Clensing Sands
+  reference: Magic item generator.xlsx — Legendary!A30:D30
+  category: wearables
+  price: 20000 GP
+  type: Wondrous item
+  desc: |-
+    While wearing the sand-wreathed robe, gain +1 AC and +1 to all saving throws. It is clothing and can be worn over one suit of armor; it adds no armor proficiency, Block instances or reduction. When an adjacent creature makes an unblocked melee strike against you, use your reaction to lash it with blighted roots for 1d6 magical bludgeoning damage. The lash occurs after the incoming damage, is not an attack and cannot be blocked. Multiple Cleansing Sands robes do not stack.
+
+- name: Armor of The Plot (Light, Medium or Heavy)
+  reference: Magic item generator.xlsx — Legendary!A31:D31
+  category: armor-shields
+  price: 50000 GP
+  base_item: Plated armor suit
+  magic_bonus: '4'
+  attunement: 'Yes'
+  desc: |-
+    By default this is a +4 Plated armor suit; the source armor profile can be edited to another existing suit before awarding it. The enchantment adds +4 AC, and while attuned you also gain +4 to all saves. Keep that suit's Bulk, Slow, Block, Protection and reductions. Against an effect that normally deals half damage on a successful save, you instead take no damage on success and half damage on failure.
+
+    Last-second escape. When an unblocked critical strike would deal damage to you, the armor automatically negates all of that strike's damage and damage-dependent riders. You still suffer any effect that does not require damage. Immediately afterward the plot enchantment burns out permanently: remove its +4 AC, +4 saves and special saving-throw protection; it becomes the ordinary chosen armor. While you remain attuned to the burnt-out armor, your Wisdom score is reduced by 3, to a minimum of 1, reflecting dread at your story's apparent end. You can end attunement normally during a short rest. The single critical escape does not recharge, and repairing the ordinary armor does not restore its magic.
+
+- name: Proficiency Gloves
+  reference: Magic item generator.xlsx — Legendary!A32:D32
+  category: wearables
+  price: 5000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    At the end of attunement choose one skill or tool proficiency. While you wear the gloves, you gain that proficiency. If already proficient through another permanent source, double the proficiency contribution to its checks instead; it cannot exceed twice your normal proficiency bonus. You may change the choice when you finish a short rest. The gloves cannot choose an ability score, saving throw, weapon group, armor type, language, class feature or spell tradition, and removing them immediately removes their benefit.
+
+- name: Crossbow That Shoots Rotating Swords
+  reference: Magic item generator.xlsx — Legendary!A33:D33
+  category: weapons
+  price: 10000 GP
+  base_item: Heavy crossbow
+  damage: 1d6s
+  properties:
+  - range 100/400
+  - two-handed
+  - reload III
+  desc: |-
+    Use the current Heavy crossbow's training, required hands, loading actions and Block rules, with range 100/400 feet. It fires one physical Short sword instead of a bolt. Make one ranged weapon attack using Dexterity. Every creature intersected by the straight line from you to the declared target, including the target, compares that same attack roll to its own AC and may Block independently. On an unblocked strike a creature takes the ammunition sword's base weapon dice as slashing damage plus your Dexterity modifier if trained. The sword's numeric magic enhancement applies only once to that attack, damage and block DC; add any sword rider only if its wording permits thrown/projectile use, and attunement powers require your own attunement. The fired sword lands at the line's endpoint; recover it normally. No extra ammo, duplicated sword, ordinary melee maneuver or second attack is created.
+
+- name: Breastplate of Swoleness
+  reference: Magic item generator.xlsx — Legendary!A34:D34
+  category: armor-shields
+  price: 50000 GP
+  base_item: Metal breastplate
+  attunement: 'Yes'
+  desc: |-
+    Use the current Metal breastplate's AC, Bulk, Slow, Block and Protection. While attuned and wearing it, double your final Strength, Dexterity and Constitution modifiers for checks, saves, attack modifiers, ability damage, HP calculations, movement and armor calculations that explicitly use those modifiers. Your underlying scores and their maxima do not change, so score prerequisites still use the actual score. Negative modifiers also double. Apply this doubling once after determining each modifier and before adding proficiency or other flat bonuses; it does not double proficiency, class level, armor AC, magic enhancement or a separately added modifier a second time. Changes to maximum HP preserve existing wounds rather than healing you. It also gives you an impressive but mechanically irrelevant six-pack. Record the doubled modifier adjustments in manual sheet bonuses and remove them when the armor is removed.
+
+- name: What (scroll)
+  reference: Magic item generator.xlsx — Legendary!A35:D35
+  category: scrolls
+  price: I dunno GP
+  type: Scroll
+  desc: |-
+    This chaotic single-use scroll needs no attunement. Use an action to read it while touching one creature within 5 feet or aiming at a visible creature within 60 feet. With Intelligence 25 or higher you understand it automatically; otherwise make a DC 26 Intelligence check. Failure consumes the scroll and deals 3d7 unblockable psychic damage to you. Success consumes the scroll and lets you choose one result: the target makes a DC 17 Dexterity save, taking 3d7 radiant or necrotic damage on failure and half on success; a willing target regains 3d7 HP; or a willing target gains 3d7 temporary HP for 1 hour. Roll each d7 by rolling d8 and rerolling 8. The damaging pulse cannot be blocked; healing follows current rules and Temp HP does not stack. After a successful use, you also add +42 to one initiative roll you make within the next minute, then that benefit ends. There is no hidden statistic awaiting a future ruling. Its price remains the source's joke quote, so the seller must state an actual asking price before a trade.
+
+- name: Legendary Bat
+  reference: Magic item generator.xlsx — Legendary!A36:D36
+  category: weapons
+  price: 30000 GP
+  base_item: Great-club
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 Great-club; add its enhancement to attack, weapon damage and block DC and use its current training, properties and maneuvers. After an unblocked strike, roll Strength (Athletics). The struck creature makes a Strength save against that rolled total or is pushed up to 30 feet directly away from you. If a solid barrier stops it before that distance, it takes an additional 3d8 bludgeoning damage once, regardless of how many obstacles it meets. This collision damage cannot be separately blocked. Three times between dawns, use an action to propel one unattended object weighing 1–5 lb from within 60 feet along a straight line up to 90 feet. The first creature in its path makes a Dexterity save against DC 8 + proficiency bonus + Dexterity modifier. On failure it and the object take 3d8 bludgeoning damage; on success the object continues to the next creature. An object that meets a wall stops and takes the damage. This catapult effect cannot be blocked.
+
+- name: Boomstick (pistol)
+  reference: Magic item generator.xlsx — Legendary!A37:D37
+  category: weapons
+  price: 20000 GP
+  type: Weapon
+  attunement: 'Yes'
+  desc: |-
+    A one-handed magical pistol requiring a free hand to reload. Load one ordinary metal shot and a powder charge as an action. While loaded, use an action to fire in a 15-foot cone, consuming the shot and powder. Each creature in the cone makes a DC 6 Dexterity save, taking 6d6 + 6 piercing and 6d6 radiant damage on a failure, or no damage on a success. Roll the two damage pools once for all targets. This is a save-based magical blast, not an attack roll or a weapon maneuver; it gains no ability, proficiency, magic-weapon attack bonus, critical hit or Sneak Attack damage, and cannot be blocked. Its DC is always exactly 6 and cannot be increased. It cannot fire underwater or while its powder is wet. Record its loaded state and resolve its blast manually rather than using an ordinary attack-row calculation.
+
+- name: Exalted Band of the Fell Beast
+  reference: Magic item generator.xlsx — Legendary!A38:D38
+  category: wearables
+  price: 25000 GP
+  type: Ring
+  attunement: 'Yes'
+  desc: |-
+    While wearing this attuned ring, you can understand beasts and speak to them in a manner they understand. Add twice your proficiency bonus to Animal Handling and Nature checks instead of once; if you lacked proficiency, the ring grants it for these two skills while worn. Choose one beast-domain effect when attuning: Root snare, Swarming flock or Hunter's trail. Twice per long rest, on initiative count 20 after resolving other effects at that count, use the chosen effect if you are conscious. Root snare: a visible creature within 60 feet makes a DC 16 Strength save or becomes Snared by roots until count 20 next round. Swarming flock: creatures of your choice in a 10-foot-radius sphere within 60 feet make a DC 16 Dexterity save, taking 3d6 piercing damage on failure or half on success; this area cannot be blocked. Hunter's trail: you and up to three willing creatures within 30 feet immediately move up to 15 feet without provoking opportunity attacks. The ring uses no action or reaction at count 20, but grants only one such effect per round. Reattunement during a short rest can change the chosen domain.
+
+- name: The Misery Heart
+  reference: Magic item generator.xlsx — Legendary!A39:D39
+  category: misc
+  price: 30000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    Once per dawn, use an action while holding the heart to target one creature you can see within 60 feet. It makes a DC 15 Wisdom save. On failure it is cursed with supernatural misery: it cannot gain temporary HP and subtracts 1d4 from Charisma checks. At each following dawn it repeats the Wisdom save, with the DC increasing by 1 per dawn to a maximum of 20. Track successes and failures across these dawn saves; the initial failed application does not count. Each failed dawn save deals 3d6 unblockable psychic damage and adds 1 Fatigue. On the third accumulated failure the curse ends in a collapse: it takes a further 6d6 psychic damage and is Incapacitated for 1 minute. On the fifth accumulated success it ends harmlessly. An effect that explicitly removes curses ends it immediately. A creature can bear only one Misery Heart curse at a time, and a failed initial application does not increase an existing curse's counters.
+
+- name: Helm of Shadowsteps
+  reference: Magic item generator.xlsx — Legendary!A40:D40
+  category: wearables
+  price: 15000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing the helm, if you stand in dim light or darkness you can use a bonus action to teleport up to 60 feet to a visible unoccupied space also in dim light or darkness. You must see the destination with a sense that perceives its actual location; imagining a shadow behind a wall is insufficient. This does not grant darkvision, additional attacks or an Ethereal state. Curse: a faint darkness clings to you. In bright light you have disadvantage on Charisma checks, and creatures using sight to find or track you have advantage on Perception checks. Ordinary darkness from the curse does not hide you or satisfy shadowstep's lighting requirement. An effect that removes curses permits ending attunement; otherwise you are unwilling to remove the helm. The shadowstep itself has no daily use limit.
+
+- name: Aether
+  reference: Magic item generator.xlsx — Legendary!A41:D41
+  category: misc
+  price: 20000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While holding this attuned reality-stone, gain +2 to your spell attack rolls and spell save DCs; this does not increase weapon block DC or grant a new spell tradition. Once per dawn, use an action to create a programmed audiovisual illusion within 120 feet, fitting inside a 30-foot cube. Describe its repeated sequence and one visible or audible trigger. It remains dormant until triggered, plays for up to 5 minutes, then resets after 10 minutes; it lasts until the next dawn. A creature touching it recognizes the illusion. A creature can use an action to inspect it with Intelligence (Investigation) against DC 17; success sees through it. Its sound is no louder than a shouting crowd and it cannot deal damage or force behavior. Immediately after creation, make a DC 20 Intelligence check. On success you may make one nonmagical object in the illusion physically real for 1 minute. It fits within the cube, cannot appear inside a creature, animate, create a creature or soul, provide spell components, reproduce a magic item or create currency. It can support weight and provide cover but cannot directly deal damage. At the minute's end it disappears and supported creatures fall normally. Only one programmed illusion from this stone can exist at a time.
+
+- name: Paradiso (Shield)
+  reference: Magic item generator.xlsx — Legendary!A42:D42
+  category: armor-shields
+  price: 30000 GP
+  base_item: Heater shield
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 Heater shield. Its +3 enhancement increases AC; keep the shield's normal Block, Bolster and Bash rules. When a spell you personally cast restores a creature's HP using rolled healing dice, that creature also gains temporary HP equal to the HP it actually regained after caps, disease and other reductions. These temporary HP last until its next long rest and do not stack. Item powers, passive regeneration and rest-die healing do not trigger the shield. Three times between dawns, use a bonus action to ward a willing creature within 30 feet for 1 minute. Before a creature targets the warded creature with an attack or harmful single-target effect, it must make a DC 15 Wisdom save; on failure it must choose a different legal target or waste that attack/effect. Area effects are unaffected. The ward ends if its beneficiary attacks, damages another creature or uses a harmful effect. Curse: whenever you intentionally kill a creature or order a killing that is carried out while attuned, take unblockable psychic damage equal to one d6 per character level. The curse applies once for each creature killed; an effect that removes curses allows you to end attunement.
+
+- name: Angel Plate (Plate armor)
+  reference: Magic item generator.xlsx — Legendary!A43:D43
+  category: armor-shields
+  price: 20000 GP
+  base_item: Plated armor suit
+  attunement: 'Yes'
+  desc: |-
+    This oversized suit uses the Plated armor suit profile, including its Bulk, Slow, Block, Protection and damage reductions. It weighs 120 lb while unattuned and 15 lb while worn by its attuned owner. The reduced carried weight does not remove the suit's Bulk, Slow, training or other armor requirements; magic supports its mass without making its plates flexible. It grants no AC enhancement beyond the base suit. Unattuned creatures can still wear it if able to bear its weight. Ending attunement restores the full weight immediately; it does not cause automatic damage or pin the wearer in place, but ordinary encumbrance consequences apply.
+
+- name: Shadow Maul
+  reference: Magic item generator.xlsx — Legendary!A44:D44
+  category: weapons
+  price: 15000 GP
+  base_item: War Maul
+  attunement: 'Yes'
+  magic_bonus: '1'
+  desc: |-
+    A +1 War Maul. Use the current maul's weapon group, properties and maneuvers; its enhancement adds to attacks, weapon damage and block DC. Each unblocked strike adds 1d6 cold damage. While attuned, gain darkvision to 60 feet; if you already have at least 60 feet, increase it to 120 feet; if you already have at least 120 feet, retain that range and see through magical darkness within it instead. These are alternatives based on your vision without this maul, not a repeated upgrade loop.
+
+    Shadow burst. Once per long rest, immediately after an unblocked melee strike with it, spend a bonus action to choose up to your proficiency bonus in visible creatures within 30 feet. Each makes a DC 17 Wisdom save or becomes Blinded and Deafened until the end of your next turn. The shadow burst deals no damage and does not require a second attack. A successful Block against the triggering strike prevents this activation and spends no use or bonus action.
+
+- name: Arcane Propulsion Armor (Medium armor)
+  reference: Magic item generator.xlsx — Legendary!A45:D45
+  category: armor-shields
+  price: 20000 GP
+  base_item: Metal breastplate
+  attunement: 'Yes'
+  Base AC: '16'
+  desc: |-
+    Use a Metal breastplate with Base AC 16 instead of 15, retaining its Bulk, Slow, Block and Protection. While attuned and wearing it, your walking speed increases by 10 feet. You gain a flying speed equal to that adjusted walking speed, but cannot hover: if you end your turn in midair without another support, you fall normally. The armor replaces missing arms, hands, legs and feet with functional arcane prostheses while worn; it does not permanently regrow them. It cannot be removed against your will while you are conscious, although this does not prevent destroying it or ending its magic.
+
+    Propulsion charge. If you fly at least 20 feet in a straight line toward a creature on your turn and immediately make a melee weapon attack against it, that attack's unblocked strike adds 1d8 force damage and pushes it up to 10 feet directly away from you. The movement cannot pass through obstacles; a successful Block negates both the extra damage and push. This applies once per turn and does not grant another attack. Ordinary weapons, their training and Block DC remain in use; the armor grants no separate gauntlet weapon.
+
+- name: Faerie Wings
+  reference: Magic item generator.xlsx — Legendary!A46:D46
+  category: wearables
+  price: 15000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    Press these wings against your bare back for 1 minute to attach them; while attuned they fuse gently to your skin and can be removed by carefully pulling at their base for 1 minute. When a creature you can see has moved at least 5 feet this turn and declares an attack against you, use your reaction before its attack roll to fly up to 20 feet to an empty space. This movement does not provoke opportunity attacks. If it leaves you outside that attack's reach or range, the attacker can choose another legal target or lose that attack; otherwise it resolves normally against your new position. The wings do not grant a standing flying speed or hovering. If the reaction ends in midair without support, you fall after the triggering attack is resolved.
+
+- name: Delphyne's Armor (Plate)
+  reference: Magic item generator.xlsx — Legendary!A47:D47
+  category: armor-shields
+  price: 20000 GP
+  base_item: Plated armor suit
+  magic_bonus: '3'
+  attunement: 'Yes'
+  desc: |-
+    A +3 Plated armor suit; its enhancement increases AC while the armor retains its normal Bulk, Slow, Block, Protection and reductions. While attuned and wearing it, you have resistance to damage dealt by a dragon's breath weapon, regardless of that breath's damage type, and you are immune to fear caused by a dragon's Frightful Presence. This grants neither general fear immunity nor resistance to the dragon's ordinary attacks or separately cast spells. You can speak, read and understand Draconic. You understand the basic literal meaning of spoken or written language you perceive, but not secret codes, unspoken intent, names used as passwords, or hidden messages; you do not gain the ability to speak those other languages.
+
+- name: Tornado Maker (longsword)
+  reference: Magic item generator.xlsx — Legendary!A48:D48
+  category: weapons
+  price: 20000 GP
+  base_item: Longsword
+  magic_bonus: '2'
+  damage: 2d6s
+  properties:
+  - two-handed
+  - balanced
+  attunement: 'Yes'
+  desc: |-
+    A +2 Longsword altered to deal 2d6 slashing damage and require two hands. Replace its normal Versatile property with Balanced; keep its weapon group and maneuvers. Its enhancement adds to attack, weapon damage and block DC. It can qualify for an existing Sneak Attack feature's weapon requirement because of Balanced, but grants no Sneak Attack feature itself. It has 5 charges, restoring 2 on a short rest and all on a long rest, never exceeding 5. Spend 1 charge as a bonus action for wind stride: for 1 minute, your movement provokes no opportunity attacks, and once during the minute you can give one weapon attack advantage and add 1d8 force damage on its unblocked strike; your speed also rises by 30 feet for that turn. Spend 1 charge as an action for a 10-foot-radius wind sphere centered on you for 10 minutes with concentration: it extinguishes mundane flames, disperses gases, makes the area difficult terrain for other creatures and imposes disadvantage on ranged attacks passing through it. Spend 3 charges as an action to choose up to five visible creatures within 30 feet. Make one melee spell attack against each using proficiency and Strength or Dexterity; each unblocked strike deals 6d10 force damage instead of normal weapon damage, at block DC 8 + that attack bonus. The +2 weapon enhancement does not apply to these spell attacks. Then teleport to a visible empty space within 5 feet of one target, or remain in place if none is safe. This power grants no additional normal attack, weapon rider or Sneak Attack damage.
+
+- name: Death's Siphon (Bracelet)
+  reference: Magic item generator.xlsx — Legendary!A49:D49
+  category: wearables
+  price: 15000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While wearing this attuned bracelet, after one spell you personally cast kills one or more hostile creatures, total those creatures' recorded Challenge ratings. If the total is at least 15, restore one already-expended spell slot of a level you can normally cast, up to level 5. The restored slot must belong to an existing slot-based casting pool; an Occultist slot returns at that pool's actual level only if that level is 5 or lower, and a Cleric can instead restore up to five spent spell levels within one existing full slot, without exceeding its maximum. The same casting restores at most one slot or one Cleric portion, regardless of the number killed. Creatures without a Challenge rating, summoned creatures and creatures killed on an earlier casting do not contribute. Damage over time from one spell is one casting: its kills are totaled when that spell ends, not repeatedly each round. This restores spent capacity only; it grants no new slots, known spells, Metamagic, rest dice or other resources. Creature deaths from item powers do not trigger it.
+
+- name: Belt of Storm Giant Strength
+  reference: DnD_Notes_Organized.xlsx / Items & Magic!F4:J4
+  category: wearables
+  price: 50000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While wearing this belt and attuned to it, your Strength score is 29 if your Strength would otherwise be lower. It does not reduce a higher Strength score. You also have resistance to lightning damage.
+
+    Apply the Strength score before calculating its modifier, checks, saves, carrying capacity and Strength-based weapon statistics. The belt grants no weapon or armor training. It has no activated power or charges. Removing it or ending attunement immediately ends both benefits; it does not permanently change your ability score.

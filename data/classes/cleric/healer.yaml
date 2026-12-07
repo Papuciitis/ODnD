@@ -4,69 +4,69 @@ entries:
 - name: Healer
   group: Cleric archetypes
   sections:
-  - name: Critical heal
+  - name: "Critical Heal"
     rules: |-
-      At 1st cleric, healing provided by your abilities, spells, or created consumables has a chance to critically heal.
+      At 1st cleric level, healing provided by your abilities, spells, or created consumables has a chance to critically heal.
 
       When such healing is applied, roll a 1d10 chance die for each creature. On a 1, the healing for that creature is doubled.
-  - name: Healing touch
+  - name: "Healing Touch"
     rules: At 1st cleric level, you may spend a rest die to touch an ally as an action and heal them for 1d10+wisdom bonus
       (min 1) health.
-  - name: Gifts of life
+  - name: "Gifts of Life"
     intro: |+
       At 2nd, 4th, and 6th cleric level, choose an upgrade from the list below:
 
     options:
-    - name: Aura of life
-      rules: |
-        Any healing done within 10 feet of you is increased by 1 HP per dice healed. +6 max HP.
-    - name: Bless health
+    - name: "Aura of Life"
+      rules: |-
+        Any healing done within 10 feet of you is increased by 1 HP per die healed. +6 max HP.
+    - name: "Bless Health"
       rules: |
         When you use healing touch, you also grant that ally resistance to 1 of choice: poison, necrotic, acid, or fire damage. The resistance lasts for 1 hour.
-    - name: Critical help
-      rules: |
-        Your critical heal dice size is reduce by 1 size category (1d10 -> 1d8 -> 1d6 -> 1d4.) Can be taken multiple times.
-    - name: Dire healing touch
-      rules: |
-        You may spend all additional rest dice when using healing touch, healing for an extra 1d6 per rest dice spent beyond the first.
-    - name: Life-saver
+    - name: "Critical Help"
+      rules: |-
+        Your critical heal dice size is reduced by 1 size category (1d10 -> 1d8 -> 1d6 -> 1d4.) Can be taken multiple times.
+    - name: "Dire Healing Touch"
+      rules: |-
+        You may spend all additional rest dice when using healing touch, healing for an extra 1d6 per rest die spent beyond the first.
+    - name: "Life-Saver"
       rules: |
         If healing touch revives a dying ally, the rest dice cost is refunded.
-    - name: Lucky heal
+    - name: "Lucky Heal"
       rules: |
         If you critically heal with healing touch, you restore 1 rest die to either yourself or the ally.
-    - name: Life-force
+    - name: "Life-Force"
       rules: |
         Your healing spells can be used to deal damage to undead directly, converting all healing into radiant damage. +4 max HP. If rest dice are spent to perform the spell or ability and it kills the undead, then the rest dice are refunded.
-    - name: Lay on hands
+    - name: "Lay on Hands"
       rules: |
         If you have both hands free, you can apply healing touch to two creatures at once, or you can enhance healing touch against one target to increase it by 1d10.
-    - name: Powerful heal
+    - name: "Powerful Heal"
       rules: |
         The heal provided by healing touch is increased by 1d10. Can be chosen multiple times.
-    - name: Pure heart
+    - name: "Pure Heart"
       rules: |-
         You gain a +2 bonus to saves against spells that deal acid, poison, or necrotic damage, as well as ones that inflict disease or disabilities.
-  - name: Power of light
+  - name: "Power of Light"
     intro: |+
       At 3rd cleric level, choose an ability:
 
     options:
-    - name: You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group
+    - name: "You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group"
       rules: |
         You gain a +3 bonus on checks made to appease, calm, or pacify a creature, entity, or group.
       format: text
-    - name: You gain a +4 bonus on death saves
+    - name: "You gain a +4 bonus on death saves"
       rules: |
         You gain a +4 bonus on death saves. +4 max HP.
       format: text
-    - name: You gain advantage on checks made to identify and study diseases and curses
+    - name: "You gain advantage on checks made to identify and study diseases and curses"
       rules: |-
         You gain advantage on checks made to identify and study diseases and curses.
       format: text
     choice_layout:
       groups:
-      - label: Choose features
+      - label: "Choose features"
         count: 1
         bullets: true
   - name: Hope
@@ -75,11 +75,11 @@ entries:
       restDice: 1
   - name: Diligence
     rules: |-
-      At 5th cleric level, you can spend a rest die to treat a diseased or cursed creature during a rest, allowing it another save against the effect and granting in advantage.
+      At 5th cleric level, you can spend a rest die to treat a diseased or cursed creature during a rest, allowing it another save against the effect and granting it advantage.
 
       If this results in the creature being treated, the rest dice cost is refunded.
-  - name: Breath of life
+  - name: "Breath of Life"
     rules: |-
       At 6th cleric level, you can attempt to make a medicine check on a creature that has died within the last 3 rounds as an action.
 
-      The DC is equal to the level of the creature + 8 + number of rounds it has been dead. On a success, the creature is restored to life with one remaining death save, unconsciousness, and 0 hp.
+      The DC is equal to the level of the creature + 8 + number of rounds it has been dead. On a success, the creature is restored to life with one remaining death save, unconscious, and at 0 hp.

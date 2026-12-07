@@ -65,14 +65,13 @@ entries:
   - name: Ambush Damage
     description: |-
       Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
-  - name: Tenacious Survivor (1/day)
+  - name: "Tenacious Survivor (1/Day)"
     description: |-
       The first time it would be reduced to 0 HP without being killed outright, it instead remains at 1 HP and is Dazed for 1 minute. Another hit resolves normally and can reduce it to 0 HP; this does not grant death immunity.
   actions:
   - name: Filthy Claw
-    description: "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing\
-      \ damage. The target makes a DC 14 CON save; failure: Weakened for 1 minute; success: unaffected. Repeat at\
-      \ the end of each turn, ending it on success. "
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing damage. The target makes a DC 14 CON save; failure: Weakened for 1 minute; success: unaffected. Repeat at the end of each turn, ending it on success.
   - name: Dagger
     description: |-
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. Agile, Light, Swift, Throw 20/40.

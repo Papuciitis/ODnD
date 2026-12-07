@@ -16,7 +16,7 @@ entries:
     wis: '12'
     cha: '16'
   traits:
-  - name: Food storage
+  - name: "Food Storage"
     description: Can survive 14 days without food and 7 days without water before deprivation applies.
   - name: Control Flames
     description: |-
@@ -35,14 +35,16 @@ entries:
       * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
       * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Heart of Fire
     description: |-
       A creature touching the pyromancer, or landing an unblocked melee strike against it while within 5 ft., takes 5 (1d10) fire damage. This contact damage has no separate attack roll.
   - name: Fire in the Veins
-    description: you gain resistance to fire damage. In addition spells you cast ignore resistance to fire damage.
+    description: |-
+      You gain resistance to fire damage. In addition, spells you cast ignore resistance to fire damage.
   - name: Twinned Spell
     description: |-
       When casting a spell that targets one creature, spend 3 MP to target one additional creature within the spell's range. Reduce the cost by 1 for an Enchantment spell.
@@ -69,9 +71,10 @@ entries:
       * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
       * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Burning Hands (4x)
     description: |-
       Spell: Cone of fire (Arcane spells).
@@ -82,10 +85,9 @@ entries:
 
       Components: verbal, somatic.
 
-      As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.
-      If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
+      As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire. If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Flaming Sphere (4x)
     description: |-
       Spell: Fire flask (Occult spells).
@@ -98,10 +100,9 @@ entries:
 
       Components: Somatic, material(1 flask of oil).
 
-      Throw an enchanted flask of oil at a 10-foot square within 40 feet. Each creature in the square or within 5 feet of it makes a Dexterity save. On a failure, it takes 2d8 + casting bonus fire damage. On a success, it takes half.
-      Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
+      Throw an enchanted flask of oil at a 10-foot square within 40 feet. Each creature in the square or within 5 feet of it makes a Dexterity save. On a failure, it takes 2d8 + casting bonus fire damage. On a success, it takes half. Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   immunities: Extreme Heat; Fire
   saving_throws: STR +1; DEX -1; CON +5; INT +1; WIS +1; CHA +6
   height: 8 feet 10 inches
@@ -196,8 +197,7 @@ entries:
       * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
-  limited_spell_uses: |-
-    Burning Hands (4x); Flaming Sphere (4x). Each activation uses the current replacement spell's casting time and spends one printed use. These are separate source use pools, not spell slots.
+  limited_spell_uses: "Burning Hands (4x); Flaming Sphere (4x). Each activation uses the current spell's casting time and spends one printed use. These are separate use pools, not spell slots."
   type: humanoid/beast
   source_naming:
     original_name: Camelfolk female sorcerer - Papaya
@@ -221,7 +221,7 @@ entries:
     wis: '12'
     cha: '5'
   traits:
-  - name: Pack tactics
+  - name: "Pack Tactics"
     description: |-
       The hyena has advantage on an attack roll against a creature if at least one of the hyena's allies is within 5 feet of the creature and the ally isn't incapacitated.
   actions:
@@ -261,7 +261,7 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+4 piercing damage; DC 12 Constitution save or 3d6 poison damage, half on success. Existing SRD Giant Poisonous Snake supplies the missing save outcome.
+      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+4 piercing damage; DC 12 Constitution save or 3d6 poison damage, half on success.
   additional_rules: |-
     Senses passive Perception 14
     Languages —
@@ -294,14 +294,14 @@ entries:
   traits:
   - name: Charge
     description: |-
-      If the bull moves at least 20 feet straight toward a target and then lands an unblocked strike against it with a ram attack on the same turn the target takes an extra 16(4d8) damage. If the target is a creature it must succeed on a DC 15 Strength saving throw or be thrown in the air 10 ft and then fall knocked prone dealing extra 1d6 bludgeoning fall damage.
+      If the bull moves at least 20 feet straight toward a target and then lands an unblocked strike against it with a ram attack on the same turn, the target takes an extra 16(4d8) damage. If the target is a creature, it must succeed on a DC 15 Strength saving throw or be thrown 10 ft. into the air and then fall Prone, taking an extra 1d6 bludgeoning fall damage.
   actions:
   - name: Gore
     description: 'Attack +10 to hit; Block DC 18. Reach/range: 5 ft. Unblocked strike: 2d8+7 Piercing.'
   - name: Hooves
     description: 'Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d6+2 Bludgeoning.'
   description: |-
-    The Bull Shapeshifter is a very dangerous and fast enemy that primarily attacks by charging into the target and ramming it with their horns.
+    The Bull Shapeshifter is a very dangerous and fast enemy that primarily attacks by charging into the target and ramming it with its horns.
   additional_rules: |-
     Senses: passive perception 12
     Languages: ---
@@ -340,11 +340,12 @@ entries:
     wis: '10'
     cha: '6'
   traits:
-  - name: Hold breath
-    description: The Armored Marsh Behemoth can hold its breath for 30 minutes
+  - name: "Hold Breath"
+    description: |-
+      The Armored Marsh Behemoth can hold its breath for 30 minutes.
   - name: Charge
     description: |-
-      moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a gore attack on the same turn that target must succeed on a DC 12 Strength saving throw or be knocked prone. If the target is prone the elephant can make one bite attack against it as a bonus action.
+      If the behemoth moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a gore attack on the same turn, that target must succeed on a DC 12 Strength saving throw or be knocked Prone. If the target is Prone, the behemoth can make one bite attack against it as a bonus action.
   actions:
   - name: Gore (1x)
     description: 'Attack +9 to hit; Block DC 17. Reach/range: 5 ft. Unblocked strike: 3d8+6 Piercing.'
@@ -388,29 +389,32 @@ entries:
     wis: '4'
     cha: '8'
   traits:
-  - name: Water walk
-    description: Bark lizard can move across water without sinking. The creature can't be drowned or sunk.
+  - name: "Water Walk"
+    description: |-
+      The Bark Lizard can move across water without sinking. The creature can't be drowned or sunk.
   - name: Tremorsense
     description: |-
-      When stationary for atleast 3 turns creature can root itself into the ground and sense creatures up to 60 ft away.
+      When stationary for at least 3 turns, the creature can root itself into the ground and sense creatures up to 60 ft. away.
   - name: Osmosis
     description: |-
-      When creature is damaged by cold damage it's immune to that and heals itself for half of the damage and grows by 3 inches. The healing cap is 900 hit points.
+      When the creature is damaged by cold damage, it is immune to that damage, heals itself for half of the damage, and grows by 3 inches. The healing cap is 900 hit points.
   - name: Camouflage
     description: |-
-      When stationary for atleast 3 turns the creature becomes dead tree like and camouflaged from others. WIth DC 20 perception check person can understand that it's not just a dead tree.
+      When stationary for at least 3 turns, the creature becomes like a dead tree and camouflaged from others. With a DC 20 Perception check, a person can recognize that it is not just a dead tree.
   actions:
   - name: Bite (1x)
     description: |-
-      Melee attack +7, reach 10 ft., Block DC 15. Unblocked strike: 2d6+4 piercing damage; DC 13 Constitution save or 1d4 poison damage, half on success. Poison save outcome uses existing SRD Giant Poisonous Snake.
+      Melee attack +7, reach 10 ft., Block DC 15. Unblocked strike: 2d6+4 piercing damage; DC 13 Constitution save or 1d4 poison damage, half on success.
   - name: Claw (2x)
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d6 +4 Slashing.'
-  - name: Vine throw (Recharge 5-6)
+  - name: "Vine Throw (Recharge 5-6)"
     description: |-
-      Action; existing alternative: SRD Giant Spider Web with the source's 60-ft. range and DC 15. Use its +5 ranged attack, Block DC 13; an unblocked strike Pins the target in vines. The target can spend an action and make DC 15 Strength check to escape. The vines can be destroyed: AC 10, HP 5, vulnerable to fire; immune to bludgeoning, poison and psychic damage. These are explicit replacements for the source's unspecified attack/save mode.
+      Action; range 60 ft. and DC 15. Make a +5 ranged attack, Block DC 13; an unblocked strike Pins the target in vines. The target can spend an action and make DC 15 Strength check to escape. The vines can be destroyed: AC 10, HP 5, vulnerable to fire; immune to bludgeoning, poison and psychic damage.
   description: |-
     Osmosis
-    When gained 380 hitpoints, the size is now huge and and attacks now deal extra dice damage. When gained 760 hitpoints, the size is now gargantuan and all attacks deal extra 3d10 poison damage on failed DC 17 CON save.
+
+    When it has gained 380 hit points, its size is now Huge and its attacks now deal extra dice damage. When it has gained 760 hit points, its size is now Gargantuan and all attacks deal an extra 3d10 poison damage on a failed DC 17 CON save.
+
     CR 5 ; 12 ; 18
   immunities: Cold
   vulnerabilities: Fire
@@ -424,8 +428,7 @@ entries:
   block: 0 pool / +0 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  multiattack: |-
-    The source permits repeated physical attacks: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   size: Large
   type: beast
 - name: Kongamato
@@ -460,7 +463,7 @@ entries:
   - name: Talons
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d8 +4 Piercing.'
   description: |-
-    First described and named by Frank Welland In Witchbound Africa (1932) as a large beaked, reddish creature with leathery wings, much of the writing about the kongamato points to locals identifying illustrations of a pterodactyl as the same creature. He also notes that “[locals] do not consider it to be an unnatural thing like a mulombe (demon) only a very awful thing, like a man-eating lion or a rogue elephant, but infinitely worse”. However the kongamato is a proper cryptid if there ever was one, there are many stories about it, and in truth it resembles a variety of airborne mythical creatures
+    First described and named by Frank Welland in Witchbound Africa (1932) as a large beaked, reddish creature with leathery wings, much of the writing about the kongamato points to locals identifying illustrations of a pterodactyl as the same creature. He also notes that “[locals] do not consider it to be an unnatural thing like a mulombe (demon) only a very awful thing, like a man-eating lion or a rogue elephant, but infinitely worse”. However, the kongamato is a proper cryptid if there ever was one: there are many stories about it, and in truth it resembles a variety of airborne mythical creatures.
   additional_rules: |-
     Senses passive Perception 13
     Languages —
@@ -549,7 +552,8 @@ entries:
       After an unblocked Bite, the target makes a DC 13 CON save. Failure: Diseased after 24 hours. Once each day while diseased, its first spell/power use requires a DC 13 CON save after resolution; failure adds 1 Fatigue (maximum 3 from this infection). A daily successful save ends the disease. Normal Diseased recovery also applies; removing it does not itself remove Fatigue.
   actions:
   - name: Bite
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1 piercing damage. '
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1 piercing damage.
   - name: Mind Thrust (Recharge 5–6)
     description: |-
       One creature with a mind within 30 ft. makes a DC 12 WIS save. Failure: 1d6 psychic damage and Distracted until the end of its next turn; success: no effect.
@@ -564,7 +568,7 @@ entries:
   spell_attack: '+4'
   spell_save_dc: '12'
   bonus_actions:
-  - name: Psionic Burst (1/day)
+  - name: "Psionic Burst (1/Day)"
     description: Moves up to 10 ft. using its normal movement rules. Grants no additional attack.
   encounter_theme:
   - Dungeons & lairs
@@ -602,14 +606,14 @@ entries:
   - name: Multiattack
     description: Makes one Slam and two Stomp attacks, or one Gore attack. Trample replaces this entire action.
   - name: Slam
-    description: "Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 2d6 + 12 bludgeoning\
-      \ damage. "
+    description: |-
+      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 2d6 + 12 bludgeoning damage.
   - name: Stomp
-    description: 'Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d6 + 6 bludgeoning
-      damage. '
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d6 + 6 bludgeoning damage.
   - name: Gore
-    description: 'Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 4d8 + 12 piercing
-      damage. '
+    description: |-
+      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 4d8 + 12 piercing damage.
   - name: Trample
     description: |-
       Spends its action and normal movement to cross spaces of Large or smaller creatures. Each crossed creature once this turn makes a DC 25 DEX save: 4d8 + 18 bludgeoning on failure, half on success. Does not grant extra movement or free Stomp attacks; normal reactions still apply.
@@ -655,7 +659,7 @@ entries:
   - name: Powerful Build
     description: |-
       Counts as Huge when checking size limits for carrying, pushing, shoving, grappling and resisting those maneuvers. This grants no automatic success, extra reach, smaller squeezing space or AC bonus.
-  - name: Ferocity (1/day)
+  - name: "Ferocity (1/Day)"
     description: |-
       When reduced to 0 HP without being killed outright, remains at 1 HP instead and is Dazed until the end of its next turn. Further damage resolves normally. This does not grant actions while Incapacitated or extra death saves.
   actions:
@@ -668,7 +672,7 @@ entries:
     description: |-
       Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 4 slashing damage. The fixed +4 claw damage is a secondary-natural-weapon exception.
   bonus_actions:
-  - name: Wormkiller Frenzy (1/day)
+  - name: "Wormkiller Frenzy (1/Day)"
     description: |-
       After it deals or takes HP damage in combat with an underground worm, insect, spider or other invertebrate, enters a frenzy for 6 rounds. Gains 18 temporary HP (nonstacking, removed when the frenzy ends), +2 on STR/CON checks and saves, +2 natural-weapon attack rolls, damage and Block DC, and +2 to its trained STR Block check; AC decreases by 2. It cannot end the frenzy voluntarily while that triggering enemy is alive and visible. Ends if Incapacitated or when its duration expires. These are explicit creature bonuses, not a character class grant.
   ability_score_status: sourced
@@ -818,7 +822,7 @@ entries:
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Perception +3, Stealth +4
   bonus_actions:
-  - name: Mocking Squawk (1/day)
+  - name: "Mocking Squawk (1/Day)"
     description: |-
       When threatened, choose one creature within 15 ft. that can hear it. DC 10 Wisdom save; failure imposes disadvantage on the target's next attack before the end of its next turn.
 - name: Bone Crab
@@ -850,10 +854,8 @@ entries:
       Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
   actions:
   - name: Claws
-    description: "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing\
-      \ damage. The target makes a DC 12 CON save. Failure: Diseased. After 24 hours, one failed CON save against\
-      \ this DC adds 1 Fatigue; a success ends the infection. It cannot cause more than 3 Fatigue. Normal Diseased\
-      \ recovery also applies. "
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing damage. The target makes a DC 12 CON save. Failure: Diseased. After 24 hours, one failed CON save against this DC adds 1 Fatigue; a success ends the infection. It cannot cause more than 3 Fatigue. Normal Diseased recovery also applies.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -893,17 +895,14 @@ entries:
       Reduce bludgeoning, piercing and slashing damage from each source by 6 (minimum 0). This is natural body protection; it grants no equipment Block.
   - name: Armor Etching
     description: |-
-      After an unblocked Acid Spit damages a wearer of nonmagical armor, it makes a DC 14 CON save; on failure the armor provides -1 AC, nonstacking, until washed with 1 gallon of water as an action. This bounded penalty replaces permanent eight-attribute Armor Rating erosion.
+      After an unblocked Acid Spit damages a wearer of nonmagical armor, it makes a DC 14 CON save; on failure the armor provides -1 AC, nonstacking, until washed with 1 gallon of water as an action.
   actions:
   - name: Mandible Crush
-    description: "Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 15). Holds only one target\
-      \ with this limb and releases it if Incapacitated or separated beyond 5 ft.. "
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 15). Holds only one target with this limb and releases it if Incapacitated or separated beyond 5 ft.
   - name: Acid Spit
-    description: "Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 3d6 acid\
-      \ damage. A creature damaged makes a DC 14 CON save or takes 1d6 acid at the start of each turn for 1 minute.\
-      \ Repeat the save at the end of each turn, ending it on success. An action and 1 gallon of water also end\
-      \ it. Reapplication refreshes without stacking. "
+    description: |-
+      Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 3d6 acid damage. A creature damaged makes a DC 14 CON save or takes 1d6 acid at the start of each turn for 1 minute. Repeat the save at the end of each turn, ending it on success. An action and 1 gallon of water also end it. Reapplication refreshes without stacking.
   - name: Acid Spray (Recharge 5–6)
     description: 'Creatures in a 15-ft. cone make a DC 14 DEX save: 3d6 + 4 acid on failure or half on success.
       No Block.'
@@ -936,17 +935,17 @@ entries:
   traits: []
   actions:
   - name: Bite
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
-      damage. '
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage.
   - name: Claw
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 slashing
-      damage. '
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 slashing damage.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
   saving_throws: STR +3, DEX +4, CON +3, INT -1, WIS +2, CHA -2
   bonus_actions:
-  - name: Blood Frenzy (1/day)
+  - name: "Blood Frenzy (1/Day)"
     description: |-
       After it deals or takes HP damage, gains +1 melee damage and -2 AC for 3 rounds. Ends early if no hostile creature remains visible. This is a creature-specific frenzy, not the player Rage feature.
   encounter_theme: Dungeons & lairs
@@ -985,10 +984,8 @@ entries:
   - name: Multiattack
     description: Makes one Swarming Bite against each creature sharing its space, at most once per target.
   - name: Swarming Bite
-    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 piercing\
-      \ damage. 1d3 wharflings attach to the target (maximum 3 per target, use higher count). At the start of its\
-      \ turn, it takes 1 piercing per attached wharfling. A bonus action STR check DC 14 removes one; an action\
-      \ removes all. They are riders, not separate attacking creatures. "
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 piercing damage. 1d3 wharflings attach to the target (maximum 3 per target, use higher count). At the start of its turn, it takes 1 piercing per attached wharfling. A bonus action STR check DC 14 removes one; an action removes all. They are riders, not separate attacking creatures.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -1003,7 +1000,7 @@ entries:
     previous_names:
     - Wharfling Swarm
     note: Reusable encounter title; stable identity and combat statistics retained.
-- name: baseline eidolon
+- name: "Baseline Eidolon"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A19:P19
   encounter_theme: Horror & hauntings
@@ -1026,13 +1023,12 @@ entries:
   properties: |-
     eternally summoned: a lesser eidolon is a small shard of the true creature, and thus it simply dematerializes when reduced to 0 HP, and is not considered dead.
   actions:
-  - name: Native spell caster
+  - name: "Native Spell Caster"
     description: An eidolon knows 2 cantrips of choice, though these can vary based on the instance of the eidolon.
   - name: Attack + 6
     description: 2d6 + 3, considered magical.
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
 - name: Stirge
   group: Flying vermin
   reference: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-s#Stirge
@@ -1411,7 +1407,7 @@ entries:
     description: |-
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) bludgeoning damage.
   bonus_actions:
-  - name: Full Gallop (1/24 hours)
+  - name: "Full Gallop (1/24 Hours)"
     description: |-
       Its walking speed becomes 120 ft. for 1 hour. It may end this effect at any time without an action. Movement still spends its normal movement budget; this ability grants no extra action or attack. Regains the use 24 hours after activation.
 - name: Giant Anaconda
@@ -1843,11 +1839,11 @@ entries:
   - name: Multiattack
     description: As one action, make one Bite and two Claw attacks.
   - name: Bite
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 +8 piercing
-      damage.'
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 piercing damage.
   - name: Claw
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 +6 slashing
-      damage.'
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 + 6 slashing damage.
   block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
     DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
     Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot
@@ -1858,6 +1854,6 @@ entries:
   encounter_theme: Waters & shores
   saving_throws: STR +8, DEX +3, CON +7, INT -4, WIS +4, CHA -1
   skills: Perception +4
-  senses: low-light vision, scent 30 ft.(imprecise), passive Perception 14
+  senses: "low-light vision, scent 30 ft. (imprecise), passive Perception 14"
   languages: —
   reference: https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dinosaur, Dragonnel

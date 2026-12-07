@@ -1,0 +1,463 @@
+section: classes
+entries:
+  - name: Occultist
+    group: Base class
+    Description: >-
+      The occultist is a seeker of secrets, inclined to spot loopholes, shortcuts, subversion, or weakness. They are the hedge-mages, witches, warlocks,
+      outlaw-mages, and necromancer grave robbers of the world, pursuing aspects of magic that either the oaths forsake or the arcane schools find too dangerous or uncontrollable
+      to acknowledge.
+    Proficiencies: |-
+      Hit die: 1d4
+      Armor: Light armor
+      Weapons: 1 simple weapon group
+      Tools: None
+      Saving throws: Charisma, Intelligence
+      Skills: Choose 3 from Arcana, History, Religion, Deception, Insight, Intimidation
+    Equipment: >-
+      You start with the following equipment, in addition to the equipment granted by your background:
+        * (a) A dagger or (b) a quarterstaff
+        * (a) 4 throwing daggers or (b) 3 vials of acid
+        * A dungeoneer's pack
+    lvl 1:
+      - name: "Spellcasting"
+        rules: >-
+          You gain access to occult spells.
+
+          You start with two known occultist spells at lvl 1, and learn a new spell every occultist level. The max level of a spell you can learn is equal to 1/2 your occultist level (rounded up.)
+          You can use either Intelligence or Charisma as your casting modifier.
+
+          You have 2 occult slots which are restored every long rest. You can use occult slots to cast spells. The level of an occult slot is equal to 1/2 your character level, rounded up.
+          Your maximum number of occult slots increases by 1 every other occultist level (lvl 3, 5, 7, 9, 11).
+
+      - name: "Cantrips"
+        rules: >-
+          You start with 1 occult cantrip and learn another at 5th and 9th level (every 4 levels after 1st.)
+
+      - name: "Mark & reward"
+        rules:
+          desc: At 1st level, choose one mark and one reward from the lists below.
+          Mark:
+            - name: Heal 1 HP less (min. 1)
+              rules: |-
+                Heal 1 HP less (min. 1)
+              format: text
+            - name: -5 ft movement speed
+              rules: |-
+                -5 ft movement speed
+              format: text
+              bonuses:
+                speed: -5
+            - name: -1 to weapon attack rolls
+              rules: |-
+                -1 to weapon attack rolls
+              format: text
+              bonuses:
+                weaponAttack: -1
+            - name: -1 to spell attack rolls
+              rules: |-
+                -1 to spell attack rolls
+              format: text
+              bonuses:
+                spellAttack: -1
+            - name: -1 to AC
+              rules: |-
+                -1 to AC
+              format: text
+              bonuses:
+                ac: -1
+            - name: -1 to physical saves
+              rules: |-
+                -1 to physical saves
+              format: text
+              bonuses:
+                saveBonuses:
+                  str: -1
+                  dex: -1
+                  con: -1
+            - name: -1 to mental saves
+              rules: |-
+                -1 to mental saves
+              format: text
+              bonuses:
+                saveBonuses:
+                  int: -1
+                  wis: -1
+                  cha: -1
+            - name: -1 to social skill checks (Subject to GM.)
+              rules: |-
+                -1 to social skill checks (Subject to GM.)
+              format: text
+              automation:
+                choices:
+                - key: mark-skills
+                  label: Social skills subject to the GM’s −1 mark
+                  type: text
+                  optional: true
+            - name: -1 to physical skill checks (Subject to GM.)
+              rules: |-
+                -1 to physical skill checks (Subject to GM.)
+              format: text
+              automation:
+                choices:
+                - key: mark-skills
+                  label: Physical skills subject to the GM’s −1 mark
+                  type: text
+                  optional: true
+            - name: -1 to mental skill checks (Subject to GM.)
+              rules: |-
+                -1 to mental skill checks (Subject to GM.)
+              format: text
+              automation:
+                choices:
+                - key: mark-skills
+                  label: Mental skills subject to the GM’s −1 mark
+                  type: text
+                  optional: true
+          Reward:
+            - name: Resistance to two types of damage of choice.
+              rules: |-
+                Resistance to two types of damage of choice.
+              format: text
+              automation:
+                choices:
+                - key: resistances
+                  label: Damage resistances
+                  type: select
+                  count: 2
+                  options:
+                  - id: bludgeoning
+                    name: Bludgeoning
+                    effects:
+                      resistances:
+                      - bludgeoning
+                  - id: piercing
+                    name: Piercing
+                    effects:
+                      resistances:
+                      - piercing
+                  - id: slashing
+                    name: Slashing
+                    effects:
+                      resistances:
+                      - slashing
+                  - id: fire
+                    name: Fire
+                    effects:
+                      resistances:
+                      - fire
+                  - id: cold
+                    name: Cold
+                    effects:
+                      resistances:
+                      - cold
+                  - id: acid
+                    name: Acid
+                    effects:
+                      resistances:
+                      - acid
+                  - id: lightning
+                    name: Lightning
+                    effects:
+                      resistances:
+                      - lightning
+                  - id: sonic
+                    name: Sonic
+                    effects:
+                      resistances:
+                      - sonic
+                  - id: poison
+                    name: Poison
+                    effects:
+                      resistances:
+                      - poison
+                  - id: necrotic
+                    name: Necrotic
+                    effects:
+                      resistances:
+                      - necrotic
+                  - id: radiant
+                    name: Radiant
+                    effects:
+                      resistances:
+                      - radiant
+                  - id: psychic
+                    name: Psychic
+                    effects:
+                      resistances:
+                      - psychic
+                  - id: force
+                    name: Force
+                    effects:
+                      resistances:
+                      - force
+            - name: +2 max occult slots.
+              rules: |-
+                +2 max occult slots.
+              format: text
+            - name: All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.
+              rules: |-
+                All your damage-dealing effects and attacks deal an extra 1d4 of a damage type of your choice. The type chosen cannot be changed.
+              format: text
+              automation:
+                choices:
+                - key: damage-type
+                  label: Permanent damage type for the extra 1d4
+                  type: text
+                notes:
+                - Apply the extra 1d4 with the recorded damage type when resolving damage. Follow the printed permanent choice.
+            - name: Your rest dice maximum is increased by 2.
+              rules: |-
+                Your rest dice maximum is increased by 2.
+              format: text
+              bonuses:
+                restDice: 2
+            - name: Expertise with a skill that you are proficient with.
+              rules: |-
+                Expertise with a skill that you are proficient with.
+              format: text
+              automation:
+                choices:
+                - key: expertise
+                  label: Skill already proficient at this grant
+                  type: skill
+                  rankAtLeast: 1
+                effects:
+                - choice: expertise
+                  target: skills
+                  amount: 2
+            - name: Gain a feat that does not grant an increase to ability scores.
+              rules: |-
+                Gain a feat that does not grant an increase to ability scores.
+              format: text
+              automation:
+                grantsFeat: 1
+                featRestriction: no-ability-increase
+          choice_layout:
+            groups:
+            - label: Mark
+              paired: true
+            - label: Reward
+              paired: true
+    lvl 2:
+      - name: "Dark ritual"
+        rules: >-
+          At 2nd level, you can perform a ritual during a rest at the cost of 2 rest dice. When doing so, you must make a DC 17 arcana check. A natural 1 is always a failure.
+
+          If successful, choose two effects from below:
+            * Regain 1d4 occult slots. This cannot bring you above your maximum.
+            * Replace a spell from your list of spells known with another occult spell that you do not know.
+            * Roll a 1d4 chance die. On a 3 or higher, succeed, healing yourself for 1d12 + intelligence bonus health and regaining 1 rest die. On a 2 or lower, lose 1d4 health.
+
+      - name: "Dark art"
+        rules:
+          desc: >-
+            At 2nd level, choose one dark art upgrade from below:
+          Dark arts:
+            - name: Occult blade
+              rules: |-
+                Occult blade - your melee and thrown weapon attacks are treated as magical and deal 1 bonus necrotic damage.
+              format: text
+            - name: Nullify
+              rules: |-
+                Nullify - You can spend 2 rest dice as a reaction to cast counterspell against a spell targeting you or a point within a 20 ft area around you.
+              format: text
+            - name: Life theft
+              rules: |-
+                Life theft - Whenever you damage a small or larger creature, regain 1 HP.
+              format: text
+            - name: Faceless
+              rules: |-
+                Faceless - You can shift appearance as a bonus action by spending 1 rest die or 1 occult slot, altering your face, clothes, or voice. This effect can be dispelled. The process becomes free of RD or Occult Slot at lvl 4.
+              format: text
+            - name: Power aura
+              rules: |-
+                Power aura - You can spend 1 occult slot as a free action to gain 1d3 temporary block, which lasts for 3 rounds.
+              format: text
+            - name: Spiritual vampirism
+              rules: |-
+                Spiritual vampirism - Whenever a small or larger humanoid, beast, or fae creature dies within 20 ft of you, or takes more than 20 psychic damage, you may spend a reaction or bonus action to roll a 1d6 chance die, regaining 1 occult slot on a 6.
+              format: text
+            - name: Chaos magic
+              rules: |-
+                Chaos magic - Upgrade two cantrips or a cantrip and a spell you know, causing its damaging effect to also deal an extra 1d4 damage, the type of which is determined by 1d4 (fire, cold, lightning, necrotic).
+              format: text
+            - name: Hex casting
+              rules: |-
+                Hex casting - You may downcast an occult spell, causing its effect to trigger at a lower level than the maximum available (if possible.) When doing so, make a DC 17 arcana check. The DC is reduced by 1 per difference in level past 1.
+              format: text
+
+    lvl 3:
+      - name: "Ability Score Improvement"
+        rules: >-
+          At 3rd, 7th, and 11th level, you gain an ability score improvement, allowing you to permanently increase one ability score by 2, or two ability scores by 1.
+          Alternatively, gain a feat.
+
+          Additionally, whenever you have the option of taking an ability score improvement, you can choose to also take an extra mark (1st level ability) to gain an extra reward.
+          You can choose the same mark multiple times and the same reward multiple times.
+
+        choice_layout:
+          allLevels: true
+          optionalPair:
+            label: Extra mark and reward (optional)
+            option: Take an extra mark and reward
+            details: Choose both a mark and a reward. The mark applies along with its reward.
+          groups:
+          - label: Extra Mark
+            count: 1
+            copyFrom:
+              feature: Mark & reward
+              group: Mark
+            paired: true
+          - label: Extra Reward
+            count: 1
+            copyFrom:
+              feature: Mark & reward
+              group: Reward
+            paired: true
+    lvl 4:
+      - name: "Improved Dark Ritual"
+        rules:
+          desc: At 4th level, choose three dark ritual upgrades from below.
+          dark ritual upgrades:
+            entries:
+              - name: "seek knowledge"
+                rules: As one of the ritual success options, you may pick a skill you are proficient with, granting it a +1d3 bonus until the next rest.
+              - name: "sky scry"
+                rules: As one of the ritual success options, gain a bird's-eye view from above with aura-sight, allowing you to see at a range of roughly a mile.
+              - name: "ritual art"
+                rules: Reduce the ritual DC by 1. If you roll a nat 20 on the arcana check, you may pick 3 results instead.
+              - name: "blood scry"
+                rules: As one of the ritual success options, you may sacrifice a vial of blood, obtaining knowledge of what land and what state the blood's owner is in.
+              - name: "hone power"
+                rules: As one of the ritual success options, you may bestow a weapon with a +1 bonus which lasts for 5 days.
+              - name: "ritual casting"
+                rules: As one of the ritual success options, you may cast an occult spell you know, without expending an occult slot, at its level.
+              - name: "blood ritual"
+                rules: When performing the ritual, you may pay 1d6 HP, granting yourself a +1 bonus to all ability scores for 1 day.
+              - name: "invoke power"
+                rules: As one of the ritual success options, you may restore 1d4 points of charge to a wand or similar charged item.
+              - name: "black page"
+                rules: As one of the ritual success options, you may produce a black page, which is a magical consumable, which can be used to either boost the level of a spell being cast
+                  by 1, or can be consumed to temporarily upgrade a cantrip for 1d20 minutes.
+              - name: "cryptic cyphers"
+                rules: As one of the ritual success options, you may gain a cypher insight from a magical tome or spellbook. Once you have obtained 3 cypher insights, you may learn a
+                  new occult cantrip. This cantrip does not upgrade with your levels, but instead is upgraded every 3 additional cypher insights you gain, up to a max of 5.
+                automation:
+                  choices:
+                  - key: insights
+                    label: Cypher insights obtained
+                    type: text
+                    optional: true
+                  - key: learn-cantrip
+                    label: Occult cantrip learned with three insights
+                    type: spell
+                    level: 0
+                    traditions:
+                    - occult
+                    optional: true
+                  - key: cypher-upgrades
+                    label: Cypher upgrade earned for three additional insights
+                    type: text
+                    count: 5
+                    repeat: true
+                    optional: true
+                  notes:
+                  - Record cypher learning and upgrades here. The cantrip gains up to five upgrades from insights instead of normal level
+                    progression.
+              - name: "burrow power"
+                rules: As one of the ritual success options, you may temporarily boost a cantrip you know, granting it 1 temporary upgrade until the next rest. Only one such upgrade may be active
+                  at a time.
+
+    lvl 5:
+      - name: "1st archetype"
+        rules: >-
+          At 5th level, pick your first occultist archetype.
+
+    lvl 9:
+      - name: "2nd archetype"
+        rules: >-
+          At 9th level, pick your second occultist archetype.
+    related_entries: [[classes, Additional class features, Occultist ritual options]]
+    class_mechanics:
+      multiclassTraining:
+        armor: light armor
+        weapons: simple weapons
+      casting:
+        mode: occult
+        tradition: occult
+        sourceHeadings:
+        - lvl 1 / Spellcasting
+        - lvl 1 / Cantrips
+        - Spellcasting
+        - Dark ritual
+        warnings:
+        - Other archetype casting reserves and pending slot costs require manual tracking unless listed as
+          modifiers.
+        abilities:
+        - int
+        - cha
+        recovery:
+        - Spellcasting
+        - Dark ritual
+        slotLevelRule:
+          basis: characterLevel
+          divisor: 2
+          rounding: up
+        maxLearnLevelRule:
+          basis: classLevel
+          divisor: 2
+          rounding: up
+        slotCount:
+          base: 2
+          increases:
+          - level: 3
+            amount: 1
+          - level: 5
+            amount: 1
+          - level: 7
+            amount: 1
+          - level: 9
+            amount: 1
+          - level: 11
+            amount: 1
+        cantrips:
+          base: 1
+          increases:
+          - level: 5
+            amount: 1
+          - level: 9
+            amount: 1
+        knownSpells:
+          base: 2
+          perLevel: 1
+        restoreOn: long
+        modifiers:
+        - source:
+            feature: Mark & reward
+            level: 1
+            group: Reward
+            option: +2 max occult slots.
+          resource: occultSlots
+          amount: 2
+
+# https://sites.google.com/view/dnd5plus/home/classes/occultist-x
+  - name: Occultist ritual options
+    group: Additional class features
+    description: 'These are additional outcomes for Improved Dark Ritual. Use the Occultist class rules to perform the ritual:
+      spend 2 rest dice and pass a DC 17 Arcana check.'
+    sections:
+    - heading: Improved ritual (level 4)
+      body: |-
+        At 4th level, choose 3 ritual option upgrades from the list below:
+
+        * Gain a +1 bonus to AC until next rest. Can stack up to 3 times.
+        * Gain 1 reroll that can be used on your own d20, damage, duration, and chance dice until the next rest.
+        * Prepare 1 dose of dark ichor: When consumed, the creature gains a +1d4 bonus to an attribute of their choice for 1 hour. After that, the creature must make a DC 15 constitution save. On a failure, they take 1d12 necrotic damage. Consuming more than 1 dark ichor deals 1d20 psychic damage.
+        * Prepare 1d6 + 1 cursed daggers. Each is Light, has Throw 30/60, and deals 1d6 piercing + 1d8 necrotic damage. A dagger disappears when it wounds a creature. All remaining daggers expire at the end of your next long rest. The draft’s Finesse, Flurry and “critical 2” adjustments have no current rule for these daggers and are pending.
+        * Learn a minor hex, or swap out a known hex for another. Taking this upgrade grants you 1 minor hex of choice.
+        * Gain a ferryman coin.
+
+        When using dark ritual, you can choose any of the newly chosen upgrades as alternative outcomes from its list of choices.
+    - heading: Essence drain (level 2, pending)
+      body: Essence drain triggers when a spell or your fire or lightning damage reduces at least one creature to 0 HP, up
+        to once per turn. Its slot recovery is undefined, so this dark art is pending.

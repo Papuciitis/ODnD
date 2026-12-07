@@ -4,18 +4,18 @@ entries:
 - name: Paladin
   group: Cleric archetypes
   sections:
-  - name: Paladin oath
+  - name: "Paladin Oath"
     rules: |-
       At 7th level, you must take on a paladin oath, which requires you to sacrifice power of your own. You take the following penalties:
 
       * you do not get an extra full spell slot at 7th.
       * You do not learn an extra spell at 7th, 9th, and 11th level.
-  - name: Divine protection
+  - name: "Divine Protection"
     rules: |-
       At 7th level, you gain a +2 bonus to saves vs spells, magical abilities, and diseases.
 
       The bonus to saves increases by +1 at 8th and 11th level.
-  - name: Divine power
+  - name: "Divine Power"
     rules: At 7th level, you gain a +1 bonus to your maximum rest dice. This increases to 2 at 9th, and 3 at 11th cleric
       level.
     bonuses:
@@ -30,7 +30,7 @@ entries:
           restDice: 1
         when:
           level: 11
-  - name: Paladin power
+  - name: "Paladin Power"
     intro: |+
       At 7th cleric level, choose one ability from the list below:
 
@@ -50,7 +50,7 @@ entries:
     - name: Ward
       rules: |-
         You can spend 2 rest dice as an action to grant allies within 30 ft 2d8 + wisdom bonus temporary health which lasts 1 minute.
-  - name: Paladin traits
+  - name: "Paladin Traits"
     intro: |+
       At 8th cleric level, choose 2 upgrades from the list below
 
@@ -58,69 +58,69 @@ entries:
     - name: Aura
       rules: |
         So long as allies are within 30 ft of you, you can grant them your divine protection bonus as a reaction to them having to make a save vs a valid effect.
-    - name: Devotee of fire
+    - name: "Devotee of Fire"
       rules: |
         You gain resistance to fire damage. Your cleric damage dealing abilities and damage dealing spells deal an extra 1d6 points of fire damage (per ability.) Other fire damage you deal is increased by 1 dice size category. Excludes taking other devotee of X traits.
-    - name: Devotee of justice
-      rules: |
-        Your attacks against undead and opponents of your oath (subject to GM) gain a +1 bonus, and the durations of your abilities, spells, and effects against them is increased by 1 unit category size (round -> minute -> hour -> day.) Excludes taking other devotee of X traits.
-    - name: Devotee of light
+    - name: "Devotee of Justice"
+      rules: |-
+        Your attacks against undead and opponents of your oath (subject to GM) gain a +1 bonus, and the durations of your abilities, spells, and effects against them are increased by 1 unit category size (round -> minute -> hour -> day.) Excludes taking other devotee of X traits.
+    - name: "Devotee of Light"
       rules: |
         You gain resistance to radiant damage. Healing you receive and apply is increased by 1d4, and temporary and arcane health you apply is increased by 1d6. Excludes taking other devotee of X traits.
-    - name: Devotee of order
+    - name: "Devotee of Order"
       rules: |
         Your rest dice maximum is increased by 2. You are immune to madness effects. Excludes taking other devotee of X traits.
       bonuses:
         restDice: 2
-    - name: Devotee of strength
+    - name: "Devotee of Strength"
       rules: |
         You gain a +1 bonus to all physical attributes. Whenever you resist a fear, terror, or compulsion effect, regain 1 rest die.
-    - name: Devotee of war
-      rules: |
-        Damage dealing paladin powers you have deal an extra dice of damage. Gain proficiency with medium armor. If already proficient, gain proficiency with heavy armor. Excludes taking other devotee of X traits.
-        * Greater banish- Requires the banish paladin ability. Extend its range by 5dft, add +1 bonus to its religion check roll, and deal an extra 1d10 damage to its valid creatures. Can be taken multiple times.
-    - name: Greater bless
+    - name: "Devotee of War"
+      rules: |-
+        Damage dealing paladin powers you have deal an extra die of damage. Gain proficiency with medium armor. If already proficient, gain proficiency with heavy armor. Excludes taking other devotee of X traits.
+        * Greater banish- Requires the banish paladin ability. Extend its range by 5 ft, add +1 bonus to its religion check roll, and deal an extra 1d10 damage to its valid creatures. Can be taken multiple times.
+    - name: "Greater Bless"
       rules: |
         Requires the bless paladin ability. Increase bonus by +1 and reduce rest dice cost by 1.
-    - name: Greater cleanse
+    - name: "Greater Cleanse"
       rules: |
         Requires the cleanse paladin ability. Gain a +1 bonus to its religion check roll, and deal an extra 1d10 damage to valid targets and increase compulsion effect on undead by 1d4 rounds. Can be taken multiple times.
-    - name: Greater smite
+    - name: "Greater Smite"
       rules: |
         Requires the smite paladin ability. Increase its damage by 1d8 radiant damage. Can be taken multiple times.
-    - name: Greater ward
+    - name: "Greater Ward"
       rules: |
         Requires the ward paladin ability. Increase its range by 5 ft and the temporary health granted by 1d8. Can be taken multiple times.
-    - name: Lasting power
+    - name: "Lasting Power"
       rules: |
         Choose a paladin power you know that has a duration. Increase the duration by 1 unit category (rounds -> minutes -> hours -> days)
     - name: Purity
       rules: |
         You are immune to disease and poison damage.
-    - name: Shield of faith
+    - name: "Shield of Faith"
       rules: |-
         Increase your divine protection bonus by 1. Gain 1 temporary block at the start of combat.
-  - name: Paladin power II
+  - name: "Paladin Power II"
     rules: At 9th cleric level, choose an extra paladin power ability.
-  - name: Paladin traits II
+  - name: "Paladin Traits II"
     rules: At 10th cleric level, choose an extra paladin traits upgrade.
     automation:
       baseGrants:
       - target:
-          feature: Paladin traits
+          feature: "Paladin Traits"
           level: 8
           group: Choose features
         count: 1
-  - name: Paladin power III
+  - name: "Paladin Power III"
     rules: At 11th cleric level, choose an extra paladin power ability.
-  - name: Paladin traits III
+  - name: "Paladin Traits III"
     rules: At 11th cleric level, choose an extra paladin traits upgrade.
     automation:
       baseGrants:
       - target:
-          feature: Paladin traits
+          feature: "Paladin Traits"
           level: 8
           group: Choose features
         count: 1
-  - name: Slay evil
+  - name: "Slay Evil"
     rules: At 12th paladin level, you have advantage on attacks against opponents of your oath (Subject to GM.)

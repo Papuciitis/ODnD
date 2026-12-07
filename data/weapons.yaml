@@ -15,7 +15,7 @@
           - "pierce": "attack > If Exploit > force-crit."
           - "stab": "attack > If unshielded > crit range+."
 
-    - name: "Hunters knife"
+    - name: "Hunter's Knife"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -29,7 +29,7 @@
         maneuvers:
           - "slash": "Attack with block+. If strike or exploit > apply bleed."
 
-    - name: "Curved dagger"
+    - name: "Curved Dagger"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -42,7 +42,7 @@
           - "slice": "attack > If crit or lucky > apply bleed"
           - "slice & dice": "Attack- > Attack-. To all > crit range++."
 
-    - name: "Butchers cleaver"
+    - name: "Butcher's Cleaver"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -56,7 +56,7 @@
           - "butchers chop": "Attack- with block-. If strike > DEX vs DMG > dmg 1d6s."
           - "sharp edge": "On crit > crit multi+."
 
-    - name: "Skean dagger"
+    - name: "Skean Dagger"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -71,7 +71,7 @@
           - "stab": "attack > If unshielded > crit range+."
           - "takedown": "dash up, attack with dice+."
 
-    - name: "Arming knife"
+    - name: "Arming Knife"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -99,7 +99,7 @@
           - "Slash": "Attack- > If strike or clutch > May dash back. May move back."
           - "stab": "Attack > If unshielded > If crit or lucky or exploit > dice+."
 
-    - name: "Dwarven wide-dagger"
+    - name: "Dwarven Wide-Dagger"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -114,7 +114,7 @@
           - "Drive the blade": "On crit > if two-handed and STR/DEX vs DMG > dmg +2d4s."
           - "Weighted stab": "Attack- with block- and breach."
 
-    - name: "Pin-needle dagger"
+    - name: "Pin-Needle Dagger"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -128,7 +128,7 @@
           - "poke": "attack > If miss > attack."
           - "pincushion pokes": "Attack- > Attack- > Attack-."
 
-    - name: "Serrated dagger"
+    - name: "Serrated Dagger"
       group: "daggers & knives"
       details:
         type: "simple"
@@ -185,7 +185,7 @@
           - "slash": "Attack. If crit or exploit > apply bleed."
           - "rending critical": "On crit > apply bleed."
 
-    - name: "hand-axe"
+    - name: "Hand-Axe"
       group: "light arms"
       details:
         type: "simple"
@@ -200,7 +200,7 @@
           - "axe throw": "Throw > If self STR save > dmg +1d3. If self DEX save > range 35/70."
           - "combo-throw": "On strike or block > Throw other with range 10/20."
 
-    - name: "torch"
+    - name: "Torch"
       group: "light arms"
       details:
         type: "simple"
@@ -214,7 +214,7 @@
         maneuvers:
           - "singe": "If heft and ignited > Attack > If strike > dmg 1d3 fire."
 
-    - name: "club"
+    - name: "Club"
       group: "medium arms"
       details:
         type: "simple"
@@ -228,7 +228,7 @@
           - "skullcracker": "Attack with block+. On crit > apply stun."
           - "wild swings": "Attack- > If miss > Attack- > If two-handed > Attack-"
       
-    - name: "smiths hammer"
+    - name: "Smith's Hammer"
       group: "medium arms"
       details:
         type: "simple"
@@ -240,7 +240,7 @@
           - "stunning critical": "On crit > If CON save > apply stun."
           - "jawbreaker": "Attack with block- > If unshielded or exploit > push and apply dazed."
 
-    - name: "spiked club"
+    - name: "Spiked Club"
       group: "medium arms"
       details:
         type: "simple"
@@ -253,7 +253,7 @@
           - "gore critical": "On crit > If CON save > dmg+, apply bleed, apply dazed."
           - "spike": "On exploit or lucky > dmg 1d4p."
 
-    - name: "pick"
+    - name: "Pick"
       group: "medium arms"
       details:
         type: "simple"
@@ -270,7 +270,7 @@
           - "overhead swing": "On miss > If two-handed > STR save > Attack."
           - "strike the earth": "If two-handed > Self apply exploit > Attack > If heft > dmg +1d8."
 
-    - name: "woodsmans axe"
+    - name: "Woodsman's Axe"
       group: "medium arms"
       details:
         type: "simple"
@@ -286,7 +286,7 @@
           - "overhead chop": "Self apply exposed > Attack with dmg +1d8."
 
 
-    - name: "cudgel"
+    - name: "Cudgel"
       group: "heavy arms"
       details:
         type: "simple"
@@ -300,7 +300,7 @@
           - "heavy swing": "Attack with ram or effort > If two-handed and crit > apply dazed."
           - "jawbreaker": "Attack with block+. On crit > apply dazed. On exploit > apply dazed."
 
-    - name: "two-handed pickaxe"
+    - name: "Two-Handed Pickaxe"
       group: "heavy arms"
       details:
         type: "simple"
@@ -316,7 +316,7 @@
           - "flat-sided ram": "Attack with no inaccurate, bludgeoning, and ram."
           - "strike the earth": "Self apply exploit > Attack > If heft > dmg +1d6. If DEX save > dmg + 1d6"
 
-    - name: "mallet"
+    - name: "Mallet"
       group: "heavy arms"
       details:
         type: "simple"
@@ -330,7 +330,7 @@
           - "slam": "Attack with nonlethal and dice+."
           - "overhead slam": "Attack with block-. If self STR save > dmg+1d4. Else > self apply exposed. "
     
-    - name: "Great-club"
+    - name: "Great-Club"
       group: "heavy arms"
       details:
         type: "simple"
@@ -390,7 +390,7 @@
           - "back-to-back": "Attack > if hit > Attack other."
           - "counterweight": "On exploit > DEX/STR save > apply prone OR push."
 
-    - name: "Lantern staff"
+    - name: "Lantern Staff"
       group: "simple polearms"
       details:
         type: "simple"
@@ -432,7 +432,7 @@
           - "reap": "If far > Attack with reach I and cleave."
           - "scythes edge": "On crit or lucky > DEX save > apply bleed or prone."
 
-    - name: "Bladed staff"
+    - name: "Bladed Staff"
       group: "simple polearms"
       details:
         type: "simple"
@@ -446,7 +446,7 @@
           - "skewer": "May move > Attack with ram and DC+."
           - "slash": "Attack with block+. If strike or exploit > apply bleed or exposed."
 
-    - name: "Iron rod"
+    - name: "Iron Rod"
       group: "simple polearms"
       details:
         type: "simple"
@@ -475,7 +475,7 @@
           - "stunning critical": "On crit > If CON vs DMG > apply stun."
           - "windup shot": "If self DEX save > Attack with block-. If heft > dice+."
 
-    - name: "Sling staff"
+    - name: "Sling Staff"
       group: "thrown & other"
       details:
         type: "simple"
@@ -491,7 +491,7 @@
           - "stunning critical": "On crit > If CON vs DMG > apply stun."
           - "windup shot": "If self DEX save > Attack with block- and dice+."
 
-    - name: "slingshot"
+    - name: "Slingshot"
       group: "thrown & other"
       details:
         type: "simple"
@@ -508,7 +508,7 @@
           - "eye-shot": "Attack with crit multi+ > If crit > dice+"
           - "heel-shot": "Attack with crit multi+ > If crit > apply hobbled."
 
-    - name: "blowgun"
+    - name: "Blowgun"
       group: "thrown & other"
       details:
         type: "simple"
@@ -524,7 +524,7 @@
         maneuvers:
           - "rushed-shot": "Attack with block+ > If self DEX save > force-reload."
 
-    - name: "spring-sling"
+    - name: "Spring-Sling"
       group: "thrown & other"
       details:
         type: "simple"
@@ -545,7 +545,7 @@
           - "far-draw shot": "Self STR save > attack with range 40/80 and dice+. Else > Attack with block+."
           - "very-far-draw shot": "Self STR save > Attack with range 50/100 and overdraw and dice+. Else > self apply exposed."
     
-    - name: "net"
+    - name: "Net"
       group: "thrown & other"
       details:
         type: "simple"
@@ -557,7 +557,7 @@
         maneuvers:
           - "net throw": "On hit > If DEX save > apply entangled 1d3."
 
-    - name: "javelin"
+    - name: "Javelin"
       group: "thrown & other"
       details:
         type: "simple"
@@ -570,7 +570,7 @@
           - "guided throw": "Move > Attack with dice+."
           - "charged throw": "Move > Attack with ram."
 
-    - name: "Battle axe"
+    - name: "Battle Axe"
       group: "axes"
       details:
         type: "martial"
@@ -582,7 +582,7 @@
           - "skullsplitter": "Attack with block+ and crit range+."
           - "cleave": "Attack with cleave."
 
-    - name: "Two-handed battle axe"
+    - name: "Two-Handed Battle Axe"
       group: "axes"
       details:
         type: "martial"
@@ -596,7 +596,7 @@
           - "chop": "Attack with crit range+ and reach and inaccurate > if heft > dice+"
           - "Hefty ram": "Attack with bludgeoning and ram."
 
-    - name: "War cleaver"
+    - name: "War Cleaver"
       group: "axes"
       details:
         type: "martial"
@@ -610,7 +610,7 @@
           - "chop strike": "Self STR save > heft > Attack with very inaccurate and reach and crit range+ and dice+++."
           - "cleaver bash": "Attack with dice-. If strike and heft and STR save > apply dazed."
 
-    - name: "Long axe"
+    - name: "Long Axe"
       group: "axes"
       details:
         type: "martial"
@@ -624,7 +624,7 @@
           - "cleave": "Attack with cleave and reach."
           - "pummel swing": "attack with bludgeoning and DC+."
 
-    - name: "Bearded axe"
+    - name: "Bearded Axe"
       group: "axes"
       details:
         type: "martial"
@@ -637,7 +637,7 @@
           - "slice": "attack > If crit or lucky > apply bleed"
           - "hook": "On crit > pull OR disarm"
 
-    - name: "Boarding axe"
+    - name: "Boarding Axe"
       group: "axes"
       details:
         type: "martial"
@@ -653,7 +653,7 @@
           - "wild swings": 'Attack-. Attack-.'
           - "Grab and chop": 'DEX save > attack+.'
 
-    - name: "Raiders axe"
+    - name: "Raider's Axe"
       group: "axes"
       details:
         type: "martial"
@@ -667,7 +667,7 @@
           - "chop": 'Attack with block-.'
           - "overhead throw": 'If two-handed > throw 20/40 ft with unwieldy and inaccurate.'
 
-    - name: "Serrated axe"
+    - name: "Serrated Axe"
       group: "axes"
       details:
         type: "martial"
@@ -715,7 +715,7 @@
           - "double-slice": 'Attack- > If miss > attack-. To all > crit range+.'
           - "Spun throw": 'If two-handed > Throw- 15/30 with very inaccurate and block-.'
 
-    - name: "Dwarven battle-axe"
+    - name: "Dwarven Battle-Axe"
       group: "axes"
       details:
         type: "martial"
@@ -728,7 +728,7 @@
           - "power strike": "Attack with effort. If exploit > force-crit."
           - "chop": "Attack with crit range/multi+."
 
-    - name: "morningstar"
+    - name: "Morningstar"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -740,7 +740,7 @@
           - "piercing bludgeon": "Attack- > if two-handed > dmg +1d6p. Else > dmg +1d4p."
           - "morningstar critical": "On crit > STR save > apply bleed. CON save > apply stun."
 
-    - name: "mace"
+    - name: "Mace"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -754,7 +754,7 @@
           - "Heavy critical": "On crit > If one-handed > apply dazed. Else > apply stun."
           - "slam": "Attack with dice+ > If heft > effort."
 
-    - name: "war hammer"
+    - name: "War Hammer"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -769,7 +769,7 @@
           - "stunning critical": "On crit > CON save > apply stun."
           - "hammer throw": "self STR save > throw 20/40. If crit or exploit > apply stun."
 
-    - name: "two-handed war hammer"
+    - name: "Two-Handed War Hammer"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -784,7 +784,7 @@
           - "inertia": "On strike > STR save > push."
           - "firm strike": "Attack with no unwieldy and dice+."
 
-    - name: "war pick"
+    - name: "War Pick"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -798,7 +798,7 @@
           - "spike": "Attack with pierce and block-. If two-handed, exploit, and heft > force-crit."
           - "backswing": "On miss > attack with dice-."
 
-    - name: "battle mace"
+    - name: "Battle Mace"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -811,7 +811,7 @@
           - "weighted slam": "Attack with ram or block- or effort."
           - "skullcracker": 'Attack > If strike and STR save > apply stun.'
 
-    - name: "flail"
+    - name: "Flail"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -826,7 +826,7 @@
           - "redirect": 'On miss > if two-handed > attack OR attack other.'
           - "dragged slam": 'Attack with block- and dice+ > If self STR save > no inaccurate. Else > self apply off-balance.'
 
-    - name: "two-handed flail"
+    - name: "Two-Handed Flail"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -841,7 +841,7 @@
           - "crush": "Self STR save > Attack with block-X and dice+. If crit or clutch > If heft > apply prone."
           - "inertia": "On crit > STR save > push."
 
-    - name: "Dwarven war hammer"
+    - name: "Dwarven War Hammer"
       group: "Hammers & cudgels"
       details:
         type: "martial"
@@ -873,7 +873,7 @@
           - "cleave": "Attack- with cleave."
 
 
-    - name: "glaive"
+    - name: "Glaive"
       group: "martial polearms"
       details:
         type: "martial"
@@ -887,7 +887,7 @@
           - "cleave": "Attack- with block+ and cleave."
           - "lunging thrust": "Dash > Attack with ram > If near > dice+"
 
-    - name: "pike"
+    - name: "Pike"
       group: "martial polearms"
       details:
         type: "martial"
@@ -902,7 +902,7 @@
           - "far stab": "Attack with reach II"
           - "impale": "self STR save > Attack with impale. Else > Attack with block-."
 
-    - name: "halberd"
+    - name: "Halberd"
       group: "martial polearms"
       details:
         type: "martial"
@@ -916,7 +916,7 @@
           - "shove and slice": "If near > maneuver > If hit > push > Attack with reach."
           - "dismount": "On crit > apply prone."
 
-    - name: "trident"
+    - name: "Trident"
       group: "martial polearms"
       details:
         type: "martial"
@@ -930,7 +930,7 @@
           - "prod": "Attack with reach I. If crit > may push."
           - "trident skewer": "Attack. If two-handed > dmg +1d4. If crit > apply prone."
 
-    - name: "twin-blade"
+    - name: "Twin-Blade"
       group: "martial polearms"
       details:
         type: "martial"
@@ -947,7 +947,7 @@
           - "whirlwind strikes": "Attack- > Attack- > Attack-. To all > If hit > dice+ to all."
           #odd edge  case of all. Interpretation is to allow three hits, all disadvantage, and per hit that doesnt miss, the dice dmg increases by 1 size category.
 
-    - name: "sworded-staff"
+    - name: "Sworded-Staff"
       group: "martial polearms"
       details:
         type: "martial"
@@ -962,7 +962,7 @@
           - "drive blade": "On blocked > if self DEX/STR save > attack."
           - "crashing strike": "Attack with DC++ > If far > crit range+."
 
-    - name: "cross-bladed staff"
+    - name: "Cross-Bladed Staff"
       group: "martial polearms"
       details:
         type: "martial"
@@ -975,7 +975,7 @@
           - "drive blade": "On blocked > if self DEX/STR save > attack."
           - "slash": "Attack with block- and cleave. If two-handed > reach I."
 
-    - name: "harpoon"
+    - name: "Harpoon"
       group: "martial polearms"
       details:
         type: "martial"
@@ -988,7 +988,7 @@
           - "lunge": "Dash > Attack with dice+ and breach."
           - "harpoon throw": "If self STR save > throw 50/100 ft. Else throw with block+."
 
-    - name: "hook-spear staff"
+    - name: "Hook-Spear Staff"
       group: "martial polearms"
       details:
         type: "martial"
@@ -1001,7 +1001,7 @@
           - "hooked strike": "Attack with slashing. If two-handed > reach I. If lucky or exploit > hook."
           - "sweep": "If two-handed > attack- with cleave and reach I."
 
-    - name: "hammer-pike"
+    - name: "Hammer-Pike"
       group: "martial polearms"
       details:
         type: "martial"
@@ -1016,7 +1016,7 @@
           - "slam": "Attack. If far > dice+. If crit > apply off-balance."
           - "cut down": "Attack with slashing. very inaccurate and block+ > If crit > dice++."
 
-    - name: "Short sword"
+    - name: "Short Sword"
       group: "light blades"
       details:
         type: "martial"
@@ -1031,7 +1031,7 @@
           - "stab": "attack > If unshielded > crit range+."
           - "fast stabs": "Attack with block+. Attack with block+."
 
-    - name: "Elven short sword"
+    - name: "Elven Short Sword"
       group: "light blades"
       details:
         type: "martial"
@@ -1047,7 +1047,7 @@
           - "swift critical": 'On crit > If unshielded > Attack > Attack-'
           - "cull": "If twinned and prone OR exposed > Attack+ with block-X and crit range+++."
 
-    - name: "Hooked short sword"
+    - name: "Hooked Short Sword"
       group: "light blades"
       details:
         type: "martial"
@@ -1065,7 +1065,7 @@
           # perhaps a system could be used where "STR- save++" means "strength save with disadvantage vs block DC +2" as a shorthand. unclear.
 
 
-    - name: "Curved light sword"
+    - name: "Curved Light Sword"
       group: "light blades"
       details:
         type: "martial"
@@ -1080,7 +1080,7 @@
           - "double slash": "Attack > Attack."
           - "triple slash": "If twinned > Attack > Attack > attack > To all > block+."
 
-    - name: "Needle sword"
+    - name: "Needle Sword"
       group: "light blades"
       details:
         type: "martial"
@@ -1094,7 +1094,7 @@
           - "go for the wrist": 'Attack > If free-handed > if hit > STR/DEX save > disarm.'
           - "entrypoint": 'On other block > Attack- with block-X.'
 
-    - name: "Dwarven wide dagger"
+    - name: "Dwarven Wide Dagger"
       group: "light blades"
       details:
         type: "martial"
@@ -1107,7 +1107,7 @@
           - "wide stab": "Attack with DC++. If exploit or crit > dmg 1d6p."
           - "heavy slice": "Attack with effort. If exploit or crit > apply dazed."
 
-    - name: "Hooked dagger"
+    - name: "Hooked Dagger"
       group: "light blades"
       details:
         type: "martial"
@@ -1139,7 +1139,7 @@
           - "excellent critical": "On crit > If DEX/INT vs DMG > apply disarm OR exposed"
           - "sidestep": "If free-handed > dash."
 
-    - name: "Dueling blade"
+    - name: "Dueling Blade"
       group: "light blades"
       details:
         type: "martial"
@@ -1154,7 +1154,7 @@
           - "double-down": "On blocked > attack > Self apply exposed."
           - "sidestep": "If free-handed > dash."
 
-    - name: "Hook-sword"
+    - name: "Hook-Sword"
       group: "medium blades"
       details:
         type: "martial"
@@ -1199,7 +1199,7 @@
           - "sidestep": "If free-handed > dash."
           - "lethal critical": "On crit > dmg 2d4s"
 
-    - name: "Long katana"
+    - name: "Long Katana"
       group: "medium blades"
       details:
         type: "martial"
@@ -1215,7 +1215,7 @@
           - "wide swing": "If two-handed > Attack with cleave and dice+."
           - "lethal critical": "On crit > dmg +1d8."
 
-    - name: "Straight-sword"
+    - name: "Straight-Sword"
       group: "medium blades"
       details:
         type: "martial"
@@ -1259,7 +1259,7 @@
           - "whirling critical": "On crit > cleave."
           - "backhand hook": "On crit > DEX save > disarm OR apply prone."
 
-    - name: "Fanged-sword"
+    - name: "Fanged-Sword"
       group: "medium blades"
       details:
         type: "martial"
@@ -1329,7 +1329,7 @@
           - "hook": "On crit or exploit > pull OR apply prone."
           - "combo": "Attack > If hit > Attack-."
 
-    - name: "Curved longsword"
+    - name: "Curved Longsword"
       group: "heavy blades"
       details:
         type: "martial"
@@ -1360,7 +1360,7 @@
           - "double-down": "Attack > If blocked > Attack-."
           - "lethal critical": "On crit > dmg +2d4."
 
-    - name: "Two-handed sabre"
+    - name: "Two-Handed Sabre"
       group: "heavy blades"
       details:
         type: "martial"
@@ -1378,7 +1378,7 @@
           #AND clutch triggers on a nat 1, whereas the two-handed sabre has unwieldy, which ALSO critically fails on a 2, so you can still critically fail.
 
 
-    - name: "Hunting bow"
+    - name: "Hunting Bow"
       group: "simple bows"
       details:
         type: "simple"
@@ -1393,7 +1393,7 @@
           - "heart-shot": "Attack with inaccurate. If unshielded or exposed > DEX save > dmg +1d6."
           - "far shot": "Attack with inaccurate, arc, and range 100/200."
 
-    - name: "Short bow"
+    - name: "Short Bow"
       group: "simple bows"
       details:
         type: "simple"
@@ -1408,7 +1408,7 @@
           - "angled shot": "Attack with arc, range 60/120."
           - "volley": "Attack > Attack-. To all > very inaccurate."
 
-    - name: "Skirmisher bow"
+    - name: "Skirmisher Bow"
       group: "simple bows"
       details:
         type: "simple"
@@ -1423,7 +1423,7 @@
           - "skirmish shot": "Attack with block-. If crit or exposed or near > dash."
           - "focused shot": "attack > If exposed > dice++."
 
-    - name: "Reed bow"
+    - name: "Reed Bow"
       group: "simple bows"
       details:
         type: "simple"
@@ -1437,7 +1437,7 @@
           - "far shot": "Attack with very inaccurate, arc, and range 120/180."
           - "steady draw": "STR/DEX save > Attack with dice+."
 
-    - name: "Ambushers bow"
+    - name: "Ambusher's Bow"
       group: "simple bows"
       details:
         type: "simple"
@@ -1452,7 +1452,7 @@
           - "Double shot": "STR save > Attack with no-reload > attack."
           - "focused shot": "Attack > If exposed or exploit > dice+."
 
-    - name: "Light crossbow"
+    - name: "Light Crossbow"
       group: "simple crossbows"
       details:
         type: "simple"
@@ -1467,7 +1467,7 @@
           - "snipe": "Attack with inaccurate. If heft > crit range+."
           - "point-blank": "Attack with inaccurate. If near > block-X."
 
-    - name: "Heavy crossbow"
+    - name: "Heavy Crossbow"
       group: "simple crossbows"
       details:
         type: "simple"
@@ -1482,7 +1482,7 @@
           - "snipe": "Attack with very inaccurate. If heft > crit range++."
           - "fire and load": "Attack with inaccurate > self STR save- > force-reload."
 
-    - name: "Crank crossbow"
+    - name: "Crank Crossbow"
       group: "simple crossbows"
       details:
         type: "simple"
@@ -1513,7 +1513,7 @@
           - "angled shot": "Attack with arc and range 60/120"
           - "skullcracker": 'Attack with very inaccurate > If strike and STR save > apply stun.'
 
-    - name: "Hunting crossbow"
+    - name: "Hunting Crossbow"
       group: "simple crossbows"
       details:
         type: "simple"
@@ -1528,7 +1528,7 @@
           - "angled shot": "Attack with unwieldy and inaccurate and arc and block-."
           - "point-blank": "attack > If near > block- and crit range+."
 
-    - name: "Hand crossbow"
+    - name: "Hand Crossbow"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1543,7 +1543,7 @@
           - "quickfire": "If free-handed > Attack with bolt DC 7 > force-reload > Attack."
           - "point-blank assist": "On other crit > If near > Attack"
 
-    - name: "Arch-bow"
+    - name: "Arch-Bow"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1560,7 +1560,7 @@
           - "quickfire": "If ammo 2 > Attack. Attack-"
           - "double-tag-critical": "On crit > if ammo 1 > attack - > if hit > force-crit."
 
-    - name: "Heavy crank crossbow"
+    - name: "Heavy Crank Crossbow"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1576,7 +1576,7 @@
           - "pierce": "Attack with breach. If exploit or exposed > force-crit."
           - "hurried shot": "Attack- with unwieldy and reload IV."
 
-    - name: "Shoulder ballista"
+    - name: "Shoulder Ballista"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1596,7 +1596,7 @@
           - "calculated shot": "If heft or unshielded > Attack with block+++++ and dice++."
           - "Shoulder aim": "Attack with effort."
 
-    - name: "Repeating crossbow"
+    - name: "Repeating Crossbow"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1613,7 +1613,7 @@
           #Theoretically it has no "if ammo" part because you should just be unable to complete the sequence without ammo anyway. idk
           - "leading shots": "Attack with inaccurate > If hit and heft > Attack > Attack."
 
-    - name: "Spring bow"
+    - name: "Spring Bow"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1630,7 +1630,7 @@
           - "hurried shot": "Attack with unwieldy and reload II."
           - "aimed shot": "Attack with arc > If crit > apply dazed > if CON save > apply stun."
 
-    - name: "Dwarven heavy crossbow"
+    - name: "Dwarven Heavy Crossbow"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1648,7 +1648,7 @@
           - "pierce": "Attack with block-."
           - "fire and load": "Attack with inaccurate > self STR save > force-reload."
 
-    - name: "Dwarven light crossbow"
+    - name: "Dwarven Light Crossbow"
       group: "martial crossbows"
       details:
         type: "martial"
@@ -1663,7 +1663,7 @@
           - "angled shot": "Attack with arc and range 40/80."
           - "unload": "If ammo 3 > Attack > Attack > Attack. To all > unwieldy."
 
-    - name: "Compound bow"
+    - name: "Compound Bow"
       group: "light bows"
       details:
         type: "martial"
@@ -1693,7 +1693,7 @@
           - "windup shot": "Self STR save > Attack with dice++ and crit range+."
           - "efficient reload": "On crit or lucky > force-reload."
 
-    - name: "Recurve bow"
+    - name: "Recurve Bow"
       group: "light bows"
       details:
         type: "martial"
@@ -1708,7 +1708,7 @@
           - "arc shot": "Attack with range 60/120 and arc."
           - "power draw": "If self STR save > Attack with dice+. Else > Attack-."
 
-    - name: "War bow"
+    - name: "War Bow"
       group: "light bows"
       details:
         type: "martial"
@@ -1725,7 +1725,7 @@
           - "culling shot": "Attack with range 60. If crit or exploit or exposed > dice+."
           - "snipe": "Attack with inaccurate. If heft > crit range+."
 
-    - name: "Raiders bow"
+    - name: "Raider's Bow"
       group: "light bows"
       details:
         type: "martial"
@@ -1754,7 +1754,7 @@
           - "arc shot": "Attack with arc."
           - "snipe": "Attack with inaccurate > If heft > crit range++."
 
-    - name: "Ironwood bow"
+    - name: "Ironwood Bow"
       group: "heavy bows"
       details:
         type: "martial"
@@ -1770,7 +1770,7 @@
           - "heavy overdraw": "Self STR- save > Attack with block- and effort. Else > Attack-."
           - "crushing bolt": "Attack > If hit > If STR save > push."
 
-    - name: "Arched bow"
+    - name: "Arched Bow"
       group: "heavy bows"
       details:
         type: "martial"
@@ -1785,7 +1785,7 @@
           - "spike": "Attack with breach and overdraw."
           - "sure shot": "If self DEX save > If unshielded or exposed > Attack+. Else > Attack- with range 50/100."
 
-    - name: "Great-bow"
+    - name: "Great-Bow"
       group: "heavy bows"
       details:
         type: "martial"
@@ -1801,7 +1801,7 @@
           - "takedown": "On crit > apply prone."
           - "devastating draw": "If STR- save > Attack with breach and dice++ > If heft > block-."
 
-    - name: "whip"
+    - name: "Whip"
       group: "whips"
       details:
         type: "martial"
@@ -1818,7 +1818,7 @@
           - "lash": "Attack with block+ and dice+ and dmg +1d4."
           - "redirect": "On clutch > if near > Attack other."
 
-    - name: "Barbed whip"
+    - name: "Barbed Whip"
       group: "whips"
       details:
         type: "martial"
@@ -1834,7 +1834,7 @@
           - "barbed sweep": "If far > Attack- with block+ and cleave. If exploit, lucky, or exposed > apply bleed. "
           - "barbed critical": "On crit > apply bleed > if DEX+/STR+ save > disarm OR apply prone."
 
-    - name: "Studded whip"
+    - name: "Studded Whip"
       group: "whips"
       details:
         type: "martial"
@@ -1850,7 +1850,7 @@
           - "whiplash": "On crit > if CON save > apply dazed."
           - "quicklash": "Attack- > Attack-. To ALL > block+ > if crit or lucky > Attack-."
 
-    - name: "Braided whip"
+    - name: "Braided Whip"
       group: "whips"
       details:
         type: "martial"
@@ -1867,7 +1867,7 @@
           - "redirect": "On clutch > attack other with block-."
           - "sweep": "If far > attack with block+ and cleave."
 
-    - name: "Hook and chain"
+    - name: "Hook and Chain"
       group: "whips"
       details:
         type: "martial"
@@ -1883,7 +1883,7 @@
           - "far strike": "If two-handed > Attack with reach III. Else > Attack with reach II."
           - "hook critical": "On crit or exploit > pull or dash up 10 ft."
 
-    - name: "meteor hammer"
+    - name: "Meteor Hammer"
       group: "whips"
       details:
         type: "martial"
@@ -1900,7 +1900,7 @@
           - "redirect": "On clutch > If Self DEX save > Attack- other."
           - "quicklash": "Attack- with block- > Attack- with block-."
 
-    - name: "push blade"
+    - name: "Push Blade"
       group: "fist weapons"
       details:
         type: "martial"
@@ -1914,7 +1914,7 @@
           - "double-pierce": "If twinned and self DEX save > Attack+. Else > Attack > self apply exposed."
           - "side-stab": "On other strike > attack with block-."
 
-    - name: "iron talons"
+    - name: "Iron Talons"
       group: "fist weapons"
       details:
         type: "martial"
@@ -1931,7 +1931,7 @@
           - "dashing slash": "Dash > Attack with cleave > Move."
           - "clawed critical": "On crit > apply bleed OR > If twinned > may swap."
 
-    - name: "spiked bracer"
+    - name: "Spiked Bracer"
       group: "fist weapons"
       details:
         type: "martial"
@@ -1946,7 +1946,7 @@
           - "dueling interrupt": "On other blocked or self blocked > Attack with block-."
           - "tenderize": "If twinned > attack- > attack- > attack- > attack-. To all > no critical."
 
-    - name: "mantis bracer"
+    - name: "Mantis Bracer"
       group: "fist weapons"
       details:
         type: "martial"
@@ -1961,7 +1961,7 @@
           - "mantis stab": "On self exploit > attack."
           - "mantis slash": "Attack with block- and slashing. If twinned and strike > Attack+ with slashing."
 
-    - name: "clawed gauntlet"
+    - name: "Clawed Gauntlet"
       group: "fist weapons"
       details:
         type: "martial"
@@ -1974,7 +1974,7 @@
           - "gauntlet slam": "Attack with effort and bludgeoning."
           - "gauntlet slash": "Attack with unwieldy > If crit > If STR save > apply prone or disarm."
 
-    - name: "metal knuckles"
+    - name: "Metal Knuckles"
       group: "fist weapons"
       details:
         type: "martial"
@@ -1994,7 +1994,7 @@
     - name: "Properties"
       group: "Properties"
       details:
-        name: "General properties"
+        name: "General Properties"
         description: "General properties apply to weapons at all times."
     - name: "Agile"
       group: "Properties"
@@ -2033,9 +2033,8 @@
       details: "The weapon's melee range is increased by 5/10/15 ft, respectively."
     - name: "Swift"
       group: "Properties"
-      details: >-
-        You can perform a single attack with this weapon as a bonus action. For versatile weapons, requires
-        wielding the weapon in both hands.
+      details: |-
+        You can perform a single attack with this weapon as a bonus action. For versatile weapons, this requires wielding the weapon in both hands.
     - name: "Throw"
       group: "Properties"
       details: >-
@@ -2043,10 +2042,9 @@
         attacks, a thrown weapon attack does not incur disadvantage in melee range.
     - name: "Tool"
       group: "Properties"
-      details: >-
-        The weapon provides a +1 bonus to non-combat checks made that include using the weapon appropriately
-        for its purpose (Subject to GM.)
-    - name: "Two-handed"
+      details: |-
+        The weapon provides a +1 bonus to non-combat checks made that include using the weapon appropriately for its purpose (subject to GM approval).
+    - name: "Two-Handed"
       group: "Properties"
       details: >-
         The weapon requires 2 hands to wield. Most 2-handed weapons can be set aside while still holding
@@ -2061,9 +2059,8 @@
       details: "This weapon has a two-handed version."
     - name: "Breach"
       group: "Properties"
-      details: >-
-        Requires an extra instance of block to negate this weapon's attacks (or more, if + or ++ are present
-        afterwards.)
+      details: |-
+        Requires an extra instance of block to negate this weapon's attacks (or more, if + or ++ are present afterwards).
     - name: "Cleave"
       group: "Properties"
       details: >-
@@ -2072,9 +2069,8 @@
         attack.
     - name: "Impale"
       group: "Properties"
-      details: >-
-        This weapon's attacks, like cleave, can be made to two adjacent targets, up to the weapon's reach.
-        The targets must be in a straight outgoing line.
+      details: |-
+        This weapon's attacks, like cleave, can be made against two adjacent targets, up to the weapon's reach. The targets must be in a straight outgoing line.
     - name: "DC"
       group: "Properties"
       details: >-
@@ -2086,17 +2082,12 @@
       details: "This weapon's attacks can ignore half-cover."
     - name: "Reload"
       group: "Ranged properties"
-      details: >-
-        Once this weapon is fired, it must be reloaded. The amount it takes depends on the severity of the
-        reload: I   - any action (bonus, move, or action.) II  - action, OR bonus + move action. III - action.
-        IV  - 2 of any action (action, bonus action, or move action.) V   - full round action.
+      details: |-
+        Once this weapon is fired, it must be reloaded. The actions required depend on the severity of the reload: I   - any action (bonus, move, or action.) II  - action, OR bonus + move action. III - action. IV  - 2 of any action (action, bonus action, or move action.) V   - full round action.
     - name: "Capacity"
       group: "Ranged properties"
-      details: >-
-        Indicates that the weapon uses a capacity ammo system. The weapon has a maximum ammo, as indicated
-        after the keyword (ex: 'capacity 3') and each piece of ammunition is loaded individually. May be preceded by
-        cartridge (ex: 'cartridge capacity') meaning that the weapon's ammo is reloaded all at once instead,
-        but thus requires a prepared cartridge (or similar) item for it.
+      details: |-
+        Indicates that the weapon uses a capacity ammo system. The weapon has a maximum ammunition capacity, as indicated after the keyword (ex: 'capacity 3') and each piece of ammunition is loaded individually. May be preceded by cartridge (ex: 'cartridge capacity') meaning that the weapon's ammo is reloaded all at once instead, but thus requires a prepared cartridge (or similar) item for it.
     - name: "Bolt DC"
       group: "Ranged properties"
       details: >-
@@ -2113,7 +2104,7 @@
       details: "The weapon's attacks apply STR to the damage dealt."
 
       # CORE WORDS
-    - name: "Core words"
+    - name: "Core Words"
       group: "Core words"
       details:
         description: >-
@@ -2130,240 +2121,230 @@
         then that means that the attack must target another creature.
     - name: "Throw"
       group: "Core words"
-      details: >-
-        Make a thrown attack with the weapon. Otherwise, treat this as any other attack. If followed
-        by range indicator then it overrides previous throw property. (ex: "throw 15 ft" for single range,
-        or "throw 20/40 ft" for a range indicator with a disadvantage range.) Also overrides not having
-        a throw property, meaning that if a weapon does not have a default throw range, then it can only
-        feasibly be thrown with the given maneuver.
+      details: |-
+        Make a thrown attack with the weapon. Otherwise, treat this as any other attack. If followed by a range indicator then it overrides the previous throw property. (ex: "throw 15 ft" for single range, or "throw 20/40 ft" for a range indicator with a disadvantage range.) Also overrides not having a throw property, meaning that if a weapon does not have a default throw range, then it can only feasibly be thrown with the given maneuver.
     - name: "Maneuver"
       group: "Core words"
-      details: >-
-        Make an attack which requires only an attack roll and does not deal damage or require a block check (Ignores
-        "if block", "exploit", "if land", etc.) May be followed by modifiers and properties. Follows "+"/"-"
-        notation, indicating advantage/disadvantage on the attack roll.
-
+      details: |-
+        Make an attack which requires only an attack roll and does not deal damage or require a block check (ignores "if block", "exploit", "if land", etc.) May be followed by modifiers and properties. Follows "+"/"-" notation, indicating advantage/disadvantage on the attack roll.
       # CONDITIONALS
     - name: "Conditionals"
       group: "Conditionals"
       details:
-        Description: >-
-          A conditional is a single ruleset that, when and if it completes, is followed by ">" and either another
-          conditional, an action verb, or modifier. Conditionals can be either combined with "and"(ex: "if strike
-          and unshielded > ...") meaning that they must ALL complete in order to complete the segment. Conditionals
-          can also be chained with "or"(ex: "if crit or clutch > ...") meaning that if at least one conditional
-          completes, segment completes. If a conditional appears with an "on" prefix at the start of a maneuver,
-          it means that it can be applied mid-action when another attack with the weapon completes the conditional.
-          If a conditional appears with an "if" prefix at the start of a maneuver, it means that it must be
-          immediately completable("if unshielded") to a valid target within the range, or within reach of the
-          next core word in the sentence.
+        Description: |-
+          A conditional is a single ruleset that, when and if it completes, is followed by ">" and either another conditional, an action verb, or modifier. Conditionals can be combined with "and" (ex: "if strike and unshielded > ...") meaning that they must ALL complete in order to complete the segment. Conditionals can also be chained with "or" (ex: "if crit or clutch > ...") meaning that if at least one conditional completes, the segment completes. If a conditional appears with an "on" prefix at the start of a maneuver, it means that it can be applied mid-action when another attack with the weapon completes the conditional. If a conditional appears with an "if" prefix at the start of a maneuver, it means that it must be immediately completable ("if unshielded") to a valid target within the range, or within reach of the next core word in the sentence.
 
-          A special case exists for a string of conditionals in a sentence or segment that starts with "Per". These
-          indicate that the following is executed per conditional that completes. These trigger whenever the conditional does.
-    - name: "miss"
+          A special case exists for a string of conditionals in a sentence or segment that starts with "Per". These indicate that the following is executed per conditional that completes. These trigger whenever the conditional does.
+    - name: "Miss"
       group: "Conditionals"
       details: 'Completes when the bound attack misses.'
-    - name: "hit"
+    - name: "Hit"
       group: "Conditionals"
       details: 'Completes when the bound attack succeeds (attack roll exceeds AC, regardless of block.)'
-    - name: "blocked"
+    - name: "Blocked"
       group: "Conditionals"
       details: 'Completes when the bound attack is blocked.'
-    - name: "strike"
+    - name: "Strike"
       group: "Conditionals"
-      details: >-
-        Completes when the bound attack deals damage to a target (even if somehow 0 damage is dealt. This
-        means when the block check either fails or is foregone).
-    - name: "crit"
+      details: |-
+        Completes when the bound attack deals damage to a target (even if somehow 0 damage is dealt). This means when the block check either fails or is forgone.
+    - name: "Crit"
       group: "Conditionals"
       details: 'Completes when the bound attack critically strikes.'
-    - name: "clutch"
+    - name: "Clutch"
       group: "Conditionals"
       details: 'Completes when the bound attack roll results in a nat 1.'
-    - name: "lucky"
+    - name: "Lucky"
       group: "Conditionals"
       details: >-
         Completes when the bound attack has either advantage or disadvantage, and at least one die results
         in a natural 20.
-    - name: "unlucky"
+    - name: "Unlucky"
       group: "Conditionals"
       details: >-
         Completes when the bound attack has either advantage or disadvantage, and at least one die results
         in a natural 1.
-    - name: "exploit"
+    - name: "Exploit"
       group: "Conditionals"
       details: 'Completes if the target of the bound attack rolls a natural 1 on their block check.'
-    - name: "near"
+    - name: "Near"
       group: "Conditionals"
       details: >-
         Completes if the target is within 5 ft. Obeys mono "+" notation, increasing distance by 5 ft per
         stack.
-    - name: "far"
+    - name: "Far"
       group: "Conditionals"
       details: >-
         Completes if the target is beyond 5 ft but still within range/reach. Obeys mono "+" notation, increasing
         distance by 5 ft per stack.
-    - name: "space"
+    - name: "Space"
       group: "Conditionals"
       details: 'Completes if there is at least 5 ft of clear empty space between wielder and target.'
-    - name: "heft"
+    - name: "Heft"
       group: "Conditionals"
       details: >-
         Completes if the target of the maneuver does not choose to spend a reaction to move 5 ft in a direction
         of their choice.
-    - name: "unshielded"
+    - name: "Unshielded"
       group: "Conditionals"
-      details: 'Completes if the target does not possess a shield'
-    - name: "two-handed"
+      details: |-
+        Completes if the target does not possess a shield.
+    - name: "Two-Handed"
       group: "Conditionals"
       details: 'Completes if the weapon is wielded two-handed.'
-    - name: "one-handed"
+    - name: "One-Handed"
       group: "Conditionals"
       details: 'Completes if the weapon is wielded one-handed.'
-    - name: "save"
+    - name: "Save"
       group: "Conditionals"
       details: >-
         Completes if the target fails on an associated save (given after the keyword, example: "save DEX")
         vs the weapon's block DC. The associated save precedes the save
-    - name: "vs DMG"
+    - name: "Vs DMG"
       group: "Conditionals"
       details: >-
         Completes if the target fails on an associated save vs the weapon's damage dealt. Only triggers
         if "strike" would trigger.
-    - name: "prone"
+    - name: "Prone"
       group: "Conditionals"
       details: 'Completes if the target is prone.'
-    - name: "advantaged"
+    - name: "Advantaged"
       group: "Conditionals"
       details: 'Completes if the attack has advantage.'
-    - name: "disadvantaged"
+    - name: "Disadvantaged"
       group: "Conditionals"
       details: 'Completes if the attack has disadvantage.'
-    - name: "twinned"
+    - name: "Twinned"
       group: "Conditionals"
       details: 'Two weapons of the same kind are wielded.'
-    - name: "free-handed"
+    - name: "Free-Handed"
       group: "Conditionals"
       details: 'The wielder is holding the weapon in one hand and has the other hand free.'
-    - name: "exposed"
+    - name: "Exposed"
       group: "Conditionals"
       details: 'The target has the "exposed" condition.'
-    - name: "ammo"
+    - name: "Ammo"
       group: "Conditionals"
       details: >-
         Only for "capacity" property weapons. Completes if the capacity is at least equal to the amount
         given after the conditional (ex: "If ammo 2 > Attack > Attack.")
-    - name: "ignited"
+    - name: "Ignited"
       group: "Conditionals"
       details: 'Completes if the weapon is on fire/is ignited, as per the "ignite" property.'
 
       # ACTION VERBS
-    - name: "Action verbs"
+    - name: "Action Verbs"
       group: "Action verbs"
       details:
-        description: >-
-          Action verbs apply to the last core word provided. If none are, or if one appears later in a sequence,
-          then it must share the same target as the action verb.
-    - name: "move"
+        description: |-
+          Action verbs apply to the last core word provided. If none are provided, or if one appears later in a sequence, then it must share the same target as the action verb.
+    - name: "Move"
       group: "Action verbs"
-      details: >-
-        move self in direction. Directions are [Back, Up, Any] meaning, away from target, towards target,
-        in direction of choice. follows mono "+" notation, gaining 5 ft of distance per stack.
-    - name: "dash"
+      details: |-
+        Move yourself in a direction. Directions are [Back, Up, Any] meaning, away from target, towards target, in a direction of choice. Follows mono "+" notation, gaining 5 ft of distance per stack.
+    - name: "Dash"
       group: "Action verbs"
-      details: 'same as move, but no attacks of opportunity.'
-    - name: "push"
+      details: |-
+        Same as move, but no attacks of opportunity.
+    - name: "Push"
       group: "Action verbs"
-      details: >-
-        same, but move target in outward direction. Requires target size to be equal or smaller to wielder
-        in size.
-    - name: "swap"
+      details: |-
+        Same, but move the target in an outward direction. Requires the target to be equal to or smaller than the wielder in size.
+    - name: "Swap"
       group: "Action verbs"
-      details: 'swap tiles with the target. Requires target size to be equal or smaller to wielder size.'
-    - name: "pull"
+      details: |-
+        Swap tiles with the target. Requires the target to be equal to or smaller than the wielder in size.
+    - name: "Pull"
       group: "Action verbs"
-      details: 'move target forward. If followed by distance indicator, the distance is overridden by it.'
-    - name: "disarm"
+      details: |-
+        Move the target forward. If followed by a distance indicator, the distance is overridden by it.
+    - name: "Disarm"
       group: "Action verbs"
-      details: 'disarm target of a wielded or held item. The item is dropped.'
-    - name: "apply"
+      details: |-
+        Disarm the target of a wielded or held item. The item is dropped.
+    - name: "Apply"
       group: "Action verbs"
-      details: 'apply a given condition to the target.'
+      details: |-
+        Apply a given condition to the target.
       # conditions that can be applied are: bleed, dazed, stun, prone, disarm, exposed, on-fire, off-balance, hobbled.
       # (<i><b>Bleed</b>: Stacks up to 6 times, the creature takes 1d3 bleed damage. Amount is increased by 1 dice size category per stack of bleed, up to a max of 1d12</i>)",
-    - name: "dmg"
+    - name: "DMG"
       group: "Action verbs"
-      details: >-
-        apply x amount (2s, 1d4b, etc) damage if written with no "+". If written as "dmg +1d6" then it
-        increases the damage of the bound attack by the amount, but its delivery still relies on the bound
-        attack's sequence (attack roll > block check > dmg.) Damage added or applied by this is not multiplied
-        on a critical hit.
-    - name: "miss"
+      details: |-
+        Apply x amount (2s, 1d4b, etc.) of damage if written with no "+". If written as "dmg +1d6" then it increases the damage of the bound attack by the amount, but its delivery still relies on the bound attack's sequence (attack roll > block check > dmg.) Damage added or applied by this is not multiplied on a critical hit.
+    - name: "Miss"
       group: "Action verbs"
-      details: 'automatically fail the attack and end the maneuver.'
-    - name: "force-hit"
+      details: |-
+        Automatically fail the attack and end the maneuver.
+    - name: "Force-Hit"
       group: "Action verbs"
-      details: 'set the outcome of the bound attack to be a hit, but not yet blocked (if applicable.)'
-    - name: "force-strike"
+      details: |-
+        Set the outcome of the bound attack to be a hit, but not yet blocked (if applicable.)
+    - name: "Force-Strike"
       group: "Action verbs"
-      details: 'set the outcome of the last attack to hit and not be blocked.'
-    - name: "force-crit"
+      details: |-
+        Set the outcome of the last attack to hit and not be blocked.
+    - name: "Force-Crit"
       group: "Action verbs"
-      details: 'set the outcome of the last attack to hit, not be blocked, and be a crit.'
-    - name: "force-reload"
+      details: |-
+        Set the outcome of the last attack to hit, not be blocked, and be a crit.
+    - name: "Force-Reload"
       group: "Action verbs"
-      details: 'automatically reload the weapon.'
+      details: |-
+        Automatically reload the weapon.
 
       # MODIFIERS
     - name: "Modifiers"
       group: "Modifiers"
       details:
         description: "Modifiers change how the bound attack resolves, including its damage, critical range, and block check."
-    - name: "crit range/multi"
+    - name: "Crit Range/Multi"
       group: "Modifiers"
       details: >-
         The crit range/multiplier of the bound attack is increased by 1 (or more, as it follows mono "+"
         notation.)
-    - name: "dice"
+    - name: "Dice"
       group: "Modifiers"
-      details: >-
-        The bound attacks damage dice are increased/decreased by 1 die size category or more. Obeys "+"/"-"
-        notation.
-    - name: "ram"
+      details: |-
+        The bound attack's damage dice are increased/decreased by 1 die size category or more. Obeys "+"/"-" notation.
+    - name: "Ram"
       group: "Modifiers"
-      details: >-
-        The bound attack gains a +1 bonus to damage and block DC per 5 ft traveled since the start of turn
-        or last attack (shortest.)
-    - name: "no X"
+      details: |-
+        The bound attack gains a +1 bonus to damage and block DC per 5 ft traveled since the start of the turn or last attack (shortest.)
+    - name: "No X"
       group: "Modifiers"
-      details: 'negates a property'
-    - name: "block+"
+      details: |-
+        Negates a property.
+    - name: "Block+"
       group: "Modifiers"
-      details: 'The bound attacks target has advantage on the block check.'
-    - name: "block-"
+      details: |-
+        The bound attack's target has advantage on the block check.
+    - name: "Block-"
       group: "Modifiers"
-      details: 'The bound attacks target has disadvantage on the block check.'
-    - name: "block-X"
+      details: |-
+        The bound attack's target has disadvantage on the block check.
+    - name: "Block-X"
       group: "Modifiers"
       details: 'The bound attack cannot be blocked.'
-    - name: "nonlethal"
+    - name: "Nonlethal"
       group: "Modifiers"
-      details: 'The bound attacks damage is nonlethal.'
-    - name: "no-reload"
+      details: |-
+        The bound attack's damage is nonlethal.
+    - name: "No-Reload"
       group: "Modifiers"
       details: 'For ranged attacks. Means the attack has no reload.'
-    - name: "bludgeoning"
+    - name: "Bludgeoning"
       group: "Modifiers"
       details: 'Damage is changed to bludgeoning.'
-    - name: "slashing"
+    - name: "Slashing"
       group: "Modifiers"
       details: 'Damage is changed to slashing.'
-    - name: "piercing"
+    - name: "Piercing"
       group: "Modifiers"
       details: 'Damage is changed to piercing.'
 
       #SPECIAL MANEUVERS
-    - name: "To all"
+    - name: "To All"
       group: "Special maneuver operators"
       details: >-
         Like a conditional, appears only if multiple attacks are present. Indicates that the following modifiers,
@@ -2379,24 +2360,17 @@
       details: 'Indicates that the following segment is optional.'
     - name: "Else"
       group: "Special maneuver operators"
-      details: >-
-        If it starts a statement (Is the first word) it indicates that it completes the following sentence
-        IF the first conditional in the last sentence did not complete. Ex: "attack > If heft > block-. Else
-        > block+"
+      details: |-
+        If it starts a statement (is the first word) it indicates that it completes the following sentence IF the first conditional in the last sentence did not complete. Ex: "attack > If heft > block-. Else > block+"
     - name: "OR"
       group: "Special maneuver operators"
-      details: >-
-        if OR appears at the beginning of a sentence, it indicates that the previous modifier, action, or
-        weapon property chain can be used as an alternative to the following chain. Ex: "attack > If strike > hook OR disarm"
+      details: |-
+        If OR appears at the beginning of a sentence, it indicates that the previous modifier, action, or weapon property chain can be used as an alternative to the following chain. Ex: "attack > If strike > hook OR disarm"
     - name: "Other"
       group: "Special maneuver operators"
-      details: >-
-        Only used for starting conditional, meaning that it only triggers when the -other- hand weapon's attack
-        would complete the conditional. ex: 'If other crIt > attack' means that when the other hand's weapon
-        crits, this can trigger.
+      details: |-
+        Only used for starting conditional, meaning that it only triggers when the -other- hand weapon's attack would complete the conditional. Ex: 'If other crit > attack' means that when the other hand's weapon crits, this can trigger.
     - name: "Per"
       group: "Special maneuver operators"
-      details: >-
-        Indicates that the following segment is completed PER conditional. 
-        For example "Per crit, exposed, or exploit > dmg +1d4." Would mean that the attack gains a +1d4 bonus to damage 
-        when it crits, the defender rolls a nat 1 on a block check, or if the target has the exposed condition. 
+      details: |-
+        Indicates that the following segment is completed PER conditional. For example, "Per crit, exposed, or exploit > dmg +1d4." would mean that the attack gains a +1d4 bonus to damage when it crits, the defender rolls a nat 1 on a block check, or if the target has the exposed condition.

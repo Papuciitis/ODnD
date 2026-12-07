@@ -1,36 +1,36 @@
 section: design-notes
 entries:
-  - name: Maneuver design notes
+  - name: "Maneuver Design Notes"
     group: Prototype
     status: Prototype
     source: data/verbs_concept
     current_rules: weapons.yaml
     sections:
-      - heading: Maneuver syntax
+      - heading: "Maneuver Syntax"
         body: |-
           Attacks are constructed by forming a core word with modifiers and actions.
 
-          modifiers can be <weapon properties> which are not maneuvers. All this syntax describes weapon maneuvers. In this example: "Attack with reach" or "Attack with cleave."
-          modifiers can be chained with commas or "and": "Attack with block⇈, cleave, reach." or "Attack⇊ with cleave and crit range+".
+          Modifiers can be <weapon properties> which are not maneuvers. All this syntax describes weapon maneuvers. In this example: "Attack with reach" or "Attack with cleave."
+          Modifiers can be chained with commas or "and": "Attack with block⇈, cleave, reach." or "Attack⇊ with cleave and crit range+".
           Modifiers can be chained with either "and" or "or": "Attack. If crit or clutch > apply stun."
           All actions and modifiers must only apply to the last core word (attack) in the sentence. Example:
           "Attack⇈ with Block⇈. If exploit > attack with crit range+." - in this example, the first attack has advantage and the block check the enemy makes has advantage, but if either of the enemy block rolls result in a nat 1, you can make another attack with a crit range increased by 1, but the crit range increase does not apply to the initial attack.
-          "Attack. if clutch > attack⇊ with block⇊ and nonlethal. If unlucky or exploit > crit" - Make an attack. if it fails, make another with disadvantage, nonlethality, and disadvantage on the target's block check, but if either you or the target roll a nat 1 on any d20 (effectively) it crits. The crit is still nonlethal.
-      - heading: Attack resolution
+          "Attack. if clutch > attack⇊ with block⇊ and nonlethal. If unlucky or exploit > crit" - Make an attack. If it fails, make another with disadvantage, nonlethality, and disadvantage on the target's block check, but if either you or the target roll a nat 1 on any d20 (effectively) it crits. The crit is still nonlethal.
+      - heading: "Attack Resolution"
         body: |-
-          the process of an attack is as follows
+          The process of an attack is as follows:
           # Attack roll vs AC.
           # if fail: miss. end. "clutch" can occur. "unlucky" can occur.
           # else if success: hit. "crit" can occur. "lucky" can occur.
           # target makes block check vs attack block DC. "exploit" can occur here.
           # if success: blocked. end. "exploit" can occur here.
           # else if fail: lands. Roll damage dice.
-      - heading: Target selection
+      - heading: "Target Selection"
         body: |-
-          if an action precedes a core word, but requires a target("move up", "STR save"), then the target of the action and the core word must be shared.
+          If an action precedes a core word, but requires a target ("move up", "STR save"), then the target of the action and the core word must be shared.
           # If action.pos < coreword.first.pos: action.target == coreword.first.target
           # The range at which a target is considered within reach is only made when the attack itself is made.
-      - heading: Core words
+      - heading: "Core Words"
         body: |-
           # Core words
           Attack      - Make an attack.
@@ -83,22 +83,22 @@ entries:
           dmg⇈                            - The attack damage dice of the linked core attack are increased by 1 die size category (1d4 > 1d6. 2d6 > 2d8)
           no X                            - X Property is ignored. Examples: "no crit", "no block", "no damage"
           ram                             - Apply a +1 bonus to associated damage and block DC of the linked core attack per 5 ft traveled since start of turn or last attack.
-      - heading: Optional effects
+      - heading: "Optional Effects"
         body: |-
           # special words
           may      - Indicates that the following action, or core word is optional. Wielder's choice.
           can be   - Indicates that the following property or modifier is optional. Wielder's choice.
-      - heading: Worked examples
+      - heading: "Worked Examples"
         body: |-
           # examples
           "Attack⇊ with block⇊" - disadvantage on attack but the block check has disadvantage too.
           "Attack with Block⊗. If clutch > lands. If lands > STR save > crit." - Make an attack that cannot be blocked. If you nat 1, it lands. If the target fails a STR save vs the block DC on a hit (no block so it's a land this time) then it also crits. This is an intentionally overpowered example.
-          "Attack. If exploit > dmg 1d8." - Make an attack. if the enemy rolls a nat 1 on the block check, it crits.
+          "Attack. If exploit > dmg 1d8." - Make an attack. If the enemy rolls a nat 1 on the block check, it crits.
           "Attack with crit range+" - make an attack which has its crit range expanded by 1.
           "Attack. If exploit > crit multi+. If lucky: crit range/multi+" - Make an attack. If the target rolls a nat 1 on their block check the crit multiplier is increased by 1. If there are two dice (disadv/adv) involved in an attack roll and either rolls a nat 1, the  crit range and multiplier are increased by 1. This means, if I roll an 18/20 with disadvantage, and the enemy rolls a nat 1, the attack is now a critical hit for x4.
           "Attack. If miss > attack." - Make an attack, if it... this one is pretty self-explanatory.
           "Attack. If crit > CON vs DMG > apply stun and bleed" - make an attack. on a critical strike, the target must make a con save vs the damage, becoming stunned and gaining a stack of bleed on a failure.
-      - heading: Proposed maneuvers
+      - heading: "Proposed Maneuvers"
         body: |-
           #further attempts at moves:
           wild strikes            - "Attack⇊. Attack⇊. Same target."

@@ -4,12 +4,12 @@ entries:
 - name: Templar
   group: Cleric archetypes
   sections:
-  - name: Martial training
+  - name: "Martial Training"
     rules: At 1st cleric level, gain proficiency with medium armor, light shields, and 2 martial weapon groups of choice.
   - name: Might
     rules: At 2nd cleric level, you can spend 1 rest die to cause a melee bludgeoning weapon or melee spell attack to deal
       2d6 extra damage. You can only do so once per turn.
-  - name: Favored spells
+  - name: "Favored Spells"
     rules: |-
       At 3rd cleric level, you take on the tradition of favoring spells.
 
@@ -17,8 +17,8 @@ entries:
 
       Once chosen, the favored spell cannot be switched out.
 
-      Per long rest, you gain a number of favor points equal to your total level. It can be used to cast favored spells. You must spend a number of points equal to the spells would-be level.
-  - name: Templar blessing
+      Per long rest, you gain a number of favor points equal to your total level. It can be used to cast favored spells. You must spend a number of points equal to the spell’s would-be level.
+  - name: "Templar Blessing"
     intro: |+
       At 4th cleric level, choose one ability from the list below:
 
@@ -26,60 +26,60 @@ entries:
     - name: Aura
       rules: |
         Gain a +1 bonus to all saves. This increases to +2 at 7th character level. You may grant an ally within 30 feet a +2 bonus to a saving throw as a reaction.
-    - name: Blessed health
-      rules: |
-        max HP is increased by 5, gain a +1 bonus to strength, Might deals an extra 1d6 damage.
-    - name: Counter magics
+    - name: "Blessed Health"
+      rules: |-
+        Max HP is increased by 5, gain a +1 bonus to strength, Might deals an extra 1d6 damage.
+    - name: "Counter Magics"
       rules: |
         You can spend 2 rest dice to cast dispel magic. The target must be a spell targeting you or a creature or object within 15 feet. Gain a +1 to arcana checks. This bonus is doubled if your intent is to destroy, dispel, or vanquish the object or subject of study.
-    - name: Evil slayer
+    - name: "Evil Slayer"
       rules: |
         If you slay an undead, fiendish, or evil otherworldly creature with Might, the rest dice cost of it is restored, and you restore 1 favor point.
-    - name: Innate power
+    - name: "Innate Power"
       rules: |
         Learn a minor and major hex.
-    - name: Inspiring call
+    - name: "Inspiring Call"
       rules: |
         You may spend an action, a bonus action, and a move action to inspire all allies within hearing, restoring 1 rest die to them. You can do so only once per long rest, and an ally cannot benefit from it more than once per rest.
-    - name: Will to power
+    - name: "Will to Power"
       rules: |-
         Your rest dice maximum is increased by 1. You may spend a rest die to restore 1d4 favor points.
       bonuses:
         restDice: 1
-  - name: Templar traits
+  - name: "Templar Traits"
     intro: |+
       At 5th cleric level, choose an upgrade:
 
     options:
-    - name: Final stand
+    - name: "Final Stand"
       rules: |
         You may spend 1 block in place of a rest die to use Might. You can also choose to dispel an AC providing or temporary block providing spell in place of spending a rest die for Might.
-    - name: Rune power
+    - name: "Rune Power"
       rules: |
         Learn a greater rune hex. Upgrade it once.
-    - name: Great power
+    - name: "Great Power"
       rules: |
         You may use Might once per rest without spending a rest die. Might deals an extra 1d6 damage.
     - name: Oathkeeper
       rules: |
         When might is used to slay opponents of your cleric Oath, or malignant or malevolent entities, you regain 1 rest die.
-    - name: Scroll wisdom
+    - name: "Scroll Wisdom"
       rules: |
         Increase by 1 the maximum spell level you can cast with favor points. You can also spend favor points on other spells you know, at the usual cost of 1 point per spell level. Restore 1 favor point whenever you finish a rest.
-    - name: Shield of faith
+    - name: "Shield of Faith"
       rules: |
         You gain a +1 bonus to AC against attacks from enemies that are opponents of your cleric oath, and gain 1 temporary block at the start of combat when engaging with such creatures or entities. You gain advantage to saves vs disease and curses.
-    - name: Truly blessed
+    - name: "Truly Blessed"
       rules: |-
         Gain another templar blessing. Reduce all magical damage you take by 1.
-  - name: Oath-bearer
+  - name: "Oath-Bearer"
     intro: |+
       At 6th cleric level, choose one ability from the list below:
 
     options:
-    - name: Burning might
-      rules: |
-        The melee weapon used for Might retains power after its attack. For the following 2d4 turns, the weapon deals an amount of extra fire damage equal to the number of turns remaining. Gain proficiency with smiths tools.
+    - name: "Burning Might"
+      rules: |-
+        The melee weapon used for Might retains power after its attack. For the following 2d4 turns, the weapon deals an amount of extra fire damage equal to the number of turns remaining. Gain proficiency with smith’s tools.
     - name: Exemplar
       rules: |
         Gain an extra templar blessing and trait. Gain +1 to an ability score of your choice.

@@ -354,6 +354,8 @@ def _compile_data(data_dir: Path) -> list[dict]:
         apply_spreadsheet_review(sections, *workbook)
     apply_monster_reference_names(sections)
     resolve_summon_references(sections)
+    from odnd.reviews.rule_questions import resolve_rule_questions
+    resolve_rule_questions(sections)
     from odnd.catalog.rule_identities import current_references
     current_references().attach(sections)
     from odnd.catalog.related_content import attach as attach_related_entries

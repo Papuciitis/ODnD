@@ -1,7 +1,7 @@
 # Draft source: https://sites.google.com/view/dnd5plus/home/combat-changes/weapons-properties
 section: weapon-rules
 entries:
-  - name: All-in
+  - name: "All-In"
     group: Weapon properties
     description: Once on your turn, you can make one attack with this weapon as a free action against a target
       you are grappling.
@@ -47,7 +47,7 @@ entries:
     description: On a hit, forgo damage and the block check. The target makes a Strength or Dexterity save
       against the weapon’s block DC. On a failure, apply Prone.
     availability: Use only when the weapon or a feature explicitly grants this property or maneuver.
-  - name: Double-strike
+  - name: "Double-Strike"
     group: Tactical maneuvers
     description: If the attack strikes, attack the same target once more with the same weapon. The additional
       attack cannot trigger another maneuver.

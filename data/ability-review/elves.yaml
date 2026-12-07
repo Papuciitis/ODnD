@@ -180,7 +180,7 @@ entries:
       differ.
   - section: classes
     name: Occultist
-    feature: Occult blade
+    feature: "Occult Blade"
     notes: Exact magical-attack and +1 necrotic mechanism; the class feature applies more broadly to melee
       and thrown weapons.
   review:
@@ -254,13 +254,13 @@ entries:
   findings: The source grants advantage against Afraid, not immunity or automatic recovery.
   current_rules:
   - section: races
-    name: Half-orc
+    name: "Half-Orc"
     feature: Fearless
     notes: Existing fear/terror saving-throw advantage, with a separate stacking clause; no Fighter grant
       follows from it.
   - section: backgrounds
     name: Doomsayer
-    feature: We're ALL gonna die!
+    feature: "We're All Gonna Die!"
     notes: Existing advantage on fear saves; Religion expertise and climbing are separate source benefits.
   review:
     status: needs-design
@@ -483,7 +483,7 @@ entries:
   findings: The source specifically requires flight directly toward the target and a legal ending space.
   current_rules:
   - section: magic-items
-    name: Arcane Propulsion Armor (Medium armor)
+    name: "Arcane Propulsion Armor (Medium Armor)"
     feature: Propulsion charge
     notes: Existing once-per-turn flying approach followed by an unblocked melee rider; damage type, amount
       and push differ.
@@ -575,7 +575,7 @@ entries:
     all recovery.
   current_rules:
   - section: feats
-    name: High metabolism
+    name: "High Metabolism"
     notes: Existing extra healing per rest, with a different amount and additional potion benefit.
   review:
     status: needs-design
@@ -626,13 +626,13 @@ entries:
     feature: Ranger training / Sure step
     notes: Existing difficult-terrain option; repetition and magical-plant coverage differ.
   - section: backgrounds
-    name: Marsh dweller
-    feature: Swamp legs
+    name: "Marsh Dweller"
+    feature: "Swamp Legs"
     notes: Same first-five-feet terrain concept; the background does not explicitly state its refresh
       timing.
   - section: backgrounds
     name: Delver
-    feature: Careful step
+    feature: "Careful Step"
     notes: First movement segment each turn ignores difficult terrain and traps; the NPC refreshes each
       move action.
   review:
@@ -810,11 +810,11 @@ entries:
   current_rules:
   - section: backgrounds
     name: Doomsayer
-    feature: We're ALL gonna die!
+    feature: "We're All Gonna Die!"
     notes: Existing advantage on fear saves; Religion expertise and climbing are separate source benefits.
   - section: backgrounds
-    name: Outlander sage
-    feature: Old-world remedies
+    name: "Outlander Sage"
+    feature: "Old-World Remedies"
     notes: Existing disease-save advantage, plus its own paid self-treatment; not a new resistance or
       immunity.
   review:
@@ -908,8 +908,8 @@ entries:
   findings: The source grants disease-save advantage only, without poison resistance or immunity.
   current_rules:
   - section: backgrounds
-    name: Outlander sage
-    feature: Old-world remedies
+    name: "Outlander Sage"
+    feature: "Old-World Remedies"
     notes: Existing disease-save advantage, plus its own paid self-treatment; not a new resistance or
       immunity.
   review:
@@ -1071,7 +1071,7 @@ entries:
     grappling and occupied space.
   current_rules:
   - section: races
-    name: Half-orc
+    name: "Half-Orc"
     notes: Current trait menu does not include increased carrying-size limits.
   review:
     status: needs-design
@@ -1168,7 +1168,7 @@ entries:
   current_rules:
   - section: classes
     name: Fighter
-    feature: Health and proficiencies
+    feature: "Health and Proficiencies"
     notes: Existing weapon training is the starting point; review a proficiency choice before adding another
       ability.
   review:
@@ -1235,13 +1235,13 @@ entries:
   findings: The source combines Religion expertise with advantage against Afraid.
   current_rules:
   - section: races
-    name: Half-orc
+    name: "Half-Orc"
     feature: Fearless
     notes: Existing fear/terror saving-throw advantage, with a separate stacking clause; no Fighter grant
       follows from it.
   - section: backgrounds
     name: Doomsayer
-    feature: We're ALL gonna die!
+    feature: "We're All Gonna Die!"
     notes: Existing advantage on fear saves; Religion expertise and climbing are separate source benefits.
   review:
     status: needs-design
@@ -1896,7 +1896,7 @@ entries:
   current_rules:
   - section: monsters
     name: Thug
-    feature: Pack tactics
+    feature: "Pack Tactics"
     notes: Same ally-adjacent attack advantage already exists on ordinary monsters; it is not a player
       class unlock.
   review:
@@ -2230,17 +2230,17 @@ entries:
     name: Deathlessness
     notes: Existing reaction to reaching 0 HP, with rest-die and death-save-slot costs.
   - section: races
-    name: Half-orc
-    feature: Fighting spirit
+    name: "Half-Orc"
+    feature: "Fighting Spirit"
     notes: Existing once-per-long-rest rest-die survival at 1 HP, without the NPC's saving throw.
   - section: classes
-    name: Black priest
+    name: "Black Priest"
     group: Cleric archetypes
     feature: Knowledge of the spheres / The mad myth
     notes: Existing rest-die Constitution-save survival option; threshold and remaining HP differ.
   - section: classes
     name: Barbarian
-    feature: Rage against death
+    feature: "Rage Against Death"
     notes: Same Constitution-save DC of 5 plus damage; requires rage, costs rage duration and leaves different
       HP.
   review:
@@ -2282,7 +2282,7 @@ entries:
   current_rules:
   - section: monsters
     name: Thug
-    feature: Pack tactics
+    feature: "Pack Tactics"
     notes: Same ally-adjacent attack advantage already exists on ordinary monsters; it is not a player
       class unlock.
   review:
@@ -2414,7 +2414,7 @@ entries:
     can also repair another construct over a minute.
   current_rules:
   - section: feats
-    name: Self-modification
+    name: "Self-Modification"
     feature: self-repair
     notes: Existing self-repair during a rest; requirements are remnant and 17 Intelligence, not an automatic
       Relic grant.
@@ -2443,7 +2443,7 @@ entries:
   findings: This was left undecided; no magic-item classification or ordinary Net rule change is approved.
   current_rules:
   - section: items
-    name: net
+    name: "Net"
     group: thrown & other
     feature: net throw
     notes: The ordinary item already has Throw 15/30 and a DEX-save entangled maneuver. Compare that printed

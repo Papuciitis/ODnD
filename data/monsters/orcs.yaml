@@ -71,7 +71,7 @@ entries:
 
       As an action, manifest claws. Wielding most weapons or shields with claws either incurs disadvantage or is impossible while the claws remain, but your unarmed attacks deal an extra 1d6 slashing damage.
 
-      Monster spell attack +5; ordinary Block DC 13. Monster spell save DC 13. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +5; ordinary Block DC 13. Monster spell save DC 13. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   immunities: Charm spells
   resistances: Poison
   height: 6 feet 2 inches
@@ -131,7 +131,7 @@ entries:
     wis: '10'
     cha: '14'
   traits:
-  - name: Control flames
+  - name: "Control Flames"
     description: |-
       Spell: minor pyromancy (Arcane cantrips).
 
@@ -148,9 +148,10 @@ entries:
       * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
       * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
       * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
 
-      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Sudden Awakening
     description: |-
       Spell: Innervate (Mystic cantrips).
@@ -163,7 +164,7 @@ entries:
 
       As an action, cause a gemstone or similar item worth 50 gold or more (subject to the GM) in your possession to dissolve, and regain 1 rest die and 1d4 health. A creature cannot benefit from this cantrip more than 2 times per rest.
 
-      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Hold Person
     description: |-
       Spell: Lock and chain (Arcane spells).
@@ -180,12 +181,11 @@ entries:
       * seal a door, window, portal, or similar opening.
       * restrain a subdued or unconscious creature.
       * lock and secure a container.
-      * restrict a creature to a location or object with a 30 to 60 ft chain
-      The dc to escape or break these restraints or barriers is equal to 10 + your arcana bonus
-      Creatures that fail strength based checks made to break the conjured restraints take a level of fatigue.
-      A metal key is required to cast this spell. Once cast, the key can be used to unlock any restraints or barriers created by the spell. A single turn of the key will completely undo them all. The restraints cannot be dismissed, but they can be dispelled.
+      * restrict a creature to a location or object with a 30 to 60 ft. chain.
 
-      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      The DC to escape or break these restraints or barriers is equal to 10 + your Arcana bonus. Creatures that fail Strength-based checks made to break the conjured restraints take a level of Fatigue. A metal key is required to cast this spell. Once cast, the key can be used to unlock any restraints or barriers created by the spell. A single turn of the key will completely undo them all. The restraints cannot be dismissed, but they can be dispelled.
+
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Enlarge/Reduce
     description: |-
       Spell: Power word: Grow (Mystic spells).
@@ -198,9 +198,9 @@ entries:
 
       Components: Somatic, verbal.
 
-      As an action, cause a tree, growth, or bush of choice to grow to your liking, building structures from its roots, enveloping nearby structures, carving tunnels or walls, bear fruit, or create platforms or thorny traps to your liking within a 60 ft radius of the casting point.
+      As an action, cause a tree, growth, or bush of choice to grow to your liking, building structures from its roots, enveloping nearby structures, carving tunnels or walls, bearing fruit, or creating platforms or thorny traps to your liking within a 60 ft radius of the casting point.
 
-      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Twinned Spell
     description: |-
       When you cast a spell that targets only one creature and doesn't have a range of self you can spend a number of sorcery points equal to the spell's level to target a second creature in range with the same spell.
@@ -218,9 +218,10 @@ entries:
       Components: verbal, somatic, 1 HP.
 
       As an action, target an item. The item must make a constitution save, or the wielder must make a wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature
+
       Can be cast on a construct, in which case you choose the save type and double the damage.
 
-      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Ray of Sickness
     description: |-
       Spell: Acid bolt (Arcane spells).
@@ -233,7 +234,7 @@ entries:
 
       As an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.
 
-      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Cloud of Daggers
     description: |-
       Spell: Dagger swarm (Arcane spells).
@@ -244,13 +245,11 @@ entries:
 
       Duration: Instant.
 
-      Components: verbal, somatic, material (8 daggers.
+      Components: verbal, somatic, material (8 daggers).
 
-      As an action, cause 8 daggers to levitate around you, granting them a +1 bonus and making them scale with your casting bonus. You can order the daggers to either attack or surround a target within range. When attacking, make a ranged spell attack for each dagger. A dagger that hits the target is dispelled.
-      When ordered to surround, the target can make a dexterity save to try and avoid being encircled.
-      The daggers have advantage to hit against an encircled target, and an encircled target cannot move.
+      As an action, cause 8 daggers to levitate around you, granting them a +1 bonus and making them scale with your casting bonus. You can order the daggers to either attack or surround a target within range. When attacking, make a ranged spell attack for each dagger. A dagger that hits the target is dispelled. When ordered to surround, the target can make a dexterity save to try and avoid being encircled. The daggers have advantage to hit against an encircled target, and an encircled target cannot move.
 
-      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the current ordinary Dagger (data/weapons.yaml): 1d4 piercing. With this spell's +1 weapon bonus and recorded casting modifier +2, each dagger attacks at +5, deals 1d4+3 piercing, and has Block DC 13. The surround save is DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the current ordinary Dagger: 1d4 piercing. With this spell's +1 weapon bonus and recorded casting modifier +2, each dagger attacks at +5, deals 1d4+3 piercing, and has Block DC 13. The surround save is DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   saving_throws: CON +4; CHA +5
   height: 6 ft
   weight: 200 pounds
@@ -459,13 +458,15 @@ entries:
   actions:
   - name: Greataxe
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d12+4 Slashing.'
-  - name: Battleaxe (one handed)
+  - name: "Battleaxe (One Handed)"
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d8+4 Slashing.'
-  - name: Battleaxe (two handed)
+  - name: "Battleaxe (Two Handed)"
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d10+4 Slashing.'
   description: |-
-    The black orcs are among the strongest, biggest and most disciplined breeds of orcs, and get their name from their dark green skin and their tendency of wearing black or dark grey heavy armour. They are taller and stronger than the common orcs and pride themselves at being better fighters than the average orc or goblinoid creature.
-    Super Soldier Orcs. The origins of the black orcs are shrouded in mystery, but there are rumors they were created by the duergar, the grey dwarves of the Underdark, perhaps to serve as better slaves or warriors. Certainly, the black orcs' sturdy constitution would allow them to prosper in the harsh enviroment of the Underdark where other orcish workers would perish. They first appeared on the surface as a whole tribe escaped from the Underdark and conquered other orcs living on the surface world.
+    The black orcs are among the strongest, biggest and most disciplined breeds of orcs, and get their name from their dark green skin and their tendency to wear black or dark grey heavy armour. They are taller and stronger than the common orcs and pride themselves on being better fighters than the average orc or goblinoid creature.
+
+    Super Soldier Orcs. The origins of the black orcs are shrouded in mystery, but there are rumors they were created by the duergar, the grey dwarves of the Underdark, perhaps to serve as better slaves or warriors. Certainly, the black orcs' sturdy constitution would allow them to prosper in the harsh environment of the Underdark where other orcish workers would perish. They first appeared on the surface as a whole tribe escaped from the Underdark and conquered other orcs living on the surface world.
+
     Orcish disciplinarians. Black orcs regard other orcs and goblinoids with contempt, especially the small goblins, who are always running away instead of standing and fighting. In battle, black orcs keep a constant eye out for bickering in the ranks, and it takes little more than a dark scowl or a throaty growl from a single black orc to bring the other orcs into line. Should that fail, black orcs are perfectly willing, and exceptionally able, to wade in and smash some heads together, thus restoring order at the insignificant cost of the lives of the wrongdoers.
   resistances: Charmed; Afraid
   saving_throws: CON +6; WIS +3
@@ -516,7 +517,7 @@ entries:
   - name: Heavy Cleave
     description: |-
       Spend its bonus action or move action while taking its Attack action (including its listed Multiattack), replacing one weapon attack. Make one Greataxe attack with disadvantage against two adjacent creatures within its reach, using one attack roll against both ACs. Each target may Block separately against DC 15; each unblocked strike deals that weapon's damage.
-  - name: javelin
+  - name: "Javelin"
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 4 piercing
       damage.'
   - name: Overpower
@@ -536,7 +537,7 @@ entries:
   - name: Greataxe
     description: |-
       two-handed; very inaccurate; DC+. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
-  - name: javelin
+  - name: "Javelin"
     description: |-
       balanced; throw 30/60. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
 - name: High Forest Orc
@@ -590,9 +591,9 @@ entries:
     description: |-
       Move up to its speed toward a visible hostile creature. If it closes the distance, gain 1 temporary Block until the start of its next turn; temporary Block does not stack.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained light armor; no extra Block or Protection. Included in the fixed AC.
-  - name: Raiders axe
+  - name: "Raider's Axe"
     description: |-
       light; versatile 2d4. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   - name: Longbow
@@ -628,7 +629,7 @@ entries:
   traits:
   - name: Savage Nomad
     description: Ignores movement penalties from nonmagical difficult terrain.
-  - name: Iron Will (1/long rest)
+  - name: "Iron Will (1/Long Rest)"
     description: Reroll one failed Wisdom save, using the new result.
   actions:
   - name: Greataxe
@@ -650,7 +651,7 @@ entries:
     description: |-
       Move up to its speed toward a visible hostile creature. If it closes the distance, gain 1 temporary Block until the start of its next turn; temporary Block does not stack.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained light armor, no added Block; included in fixed AC.
   - name: Greataxe
     description: |-
@@ -742,7 +743,7 @@ entries:
   senses: darkvision 60 ft., passive Perception 13
   languages: Common, Orc
   traits:
-  - name: Two-handed Loadout
+  - name: "Two-Handed Loadout"
     description: |-
       While wielding Greatsword two-handed, sling its shield: AC 15, Block 3, check +7; combat equipment floor 1. With the shield raised, use War Axe and printed AC 16/Block 4/check +7. Switching loadout costs its move action.
   actions:
@@ -767,15 +768,15 @@ entries:
   - name: Brace
     description: Gain +1 to Block checks until the start of its next turn; costs its bonus action.
   equipment:
-  - name: Plated leather breastplate
+  - name: "Plated Leather Breastplate"
     description: Block 1, Bulk 3, Slow 1, Protection 1. Already in fixed AC/speed.
-  - name: Arm-pauldron
+  - name: "Arm-Pauldron"
     description: |-
       Block 1, Versatile, Spar, Brace 1, Bash 1d4; +1 AC is included in shield-up AC. Versatile does not permit a two-handed Greatsword beside this shield.
   - name: Greatsword
     description: |-
       two-handed; unwieldy; DC+++. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
-  - name: Raiders axe
+  - name: "Raider's Axe"
     description: |-
       light; versatile 2d4. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   reactions:
@@ -812,7 +813,7 @@ entries:
   senses: darkvision 60 ft., passive Perception 14
   languages: Common, Orc
   traits:
-  - name: Two-handed Loadout
+  - name: "Two-Handed Loadout"
     description: |-
       While using the Greataxe, lower AC by 3 and current/rested Block by 1 (minimum 0); armor combat floor becomes 1. With the shield raised, use the one-handed War Axe and printed defenses. Switching loadout costs its move action.
   actions:
@@ -825,7 +826,7 @@ entries:
   - name: War Axe
     description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d10 + 5 slashing
       damage.'
-  - name: Battle Cry (1/day)
+  - name: "Battle Cry (1/Day)"
     description: |-
       Allies within 30 ft. that hear it gain 1 temporary Block and advantage on their next attack before the start of the chief's next turn.
   - name: Bolster
@@ -839,18 +840,18 @@ entries:
   - name: Aggressive
     description: |-
       Move up to its speed toward a visible hostile creature. If it closes the distance, gain 2 temporary Block until the start of its next turn; temporary Block does not stack.
-  - name: Warlord's Command (recharge 5-6)
+  - name: "Warlord's Command (Recharge 5-6)"
     description: One ally within 30 ft. that hears it may spend its reaction to make one melee attack.
   equipment:
-  - name: Metal breastplate
+  - name: "Metal Breastplate"
     description: Block 1, Bulk 4, Slow 2, Protection 2. Included in fixed AC/speed.
-  - name: Tower shield
+  - name: "Tower Shield"
     description: |-
       Block 1, Bolster 2, Bash 1d4; +3 AC already in fixed AC while raised. Cannot be used while wielding Greataxe two-handed.
   - name: Greataxe
     description: |-
       two-handed; very inaccurate; DC+. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
-  - name: Raiders axe
+  - name: "Raider's Axe"
     description: |-
       light; versatile 2d4. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   reactions:
@@ -920,18 +921,18 @@ entries:
   senses: darkvision 60 ft., passive Perception 15
   languages: Common, Orc
   traits:
-  - name: Resource timing
+  - name: "Resource Timing"
     description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
       this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
       one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
       actions do not create extra reactions.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: 3 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
       end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
   - name: Unarmored Defense
     description: While wearing no armor, AC is 10 + Dexterity + Constitution = 15. This grants no armor training
       or equipment Block.
-  - name: Butcher's weapon
+  - name: "Butcher's Weapon"
     description: Its extraordinary War cleaver uses 2d8 slashing damage. Requires two hands; after moving since
       the start of its turn its attacks with it have disadvantage (Inaccurate). Natural 2 also critically fails
       (Unwieldy). It must set it aside before grappling, and cannot use it while one hand holds a creature.
@@ -974,14 +975,14 @@ entries:
     description: Make one Dagger attack. This uses the same bonus action as Aggressive; it cannot use both that
       turn.
   legendary_actions:
-  - name: Taste Test (1 action)
+  - name: "Taste Test (1 Action)"
     description: Make one Bite against an eligible living hostile target. Gain temporary HP equal to actual HP that
       target lost to the Bite (not temporary HP), maximum 20. These temporary HP do not stack and expire after 1
       hour; keep the higher grant. Self/ally damage cannot supply this benefit.
-  - name: Tenderise (1 action)
+  - name: "Tenderise (1 Action)"
     description: Make one Fist against a target it currently grapples. On an unblocked damaging strike, that target
       makes a DC 16 Strength save or falls Prone. A Prone creature can spend a bonus action to stand and end Prone.
-  - name: Slice and Dice (2 actions)
+  - name: "Slice and Dice (2 Actions)"
     description: Must wield the cleaver in two hands. Each other creature within 5 ft. makes a DC 16 Dexterity save
       or takes 2d8 + 5 slashing damage; success takes no damage. Cannot be Blocked. Does not trigger Hunger for
       the Small.

@@ -1,107 +1,107 @@
 # Draft source: https://sites.google.com/view/dnd5plus/home/combat-changes/armor-and-shields
 section: items
 entries:
-  - name: Woven armor
+  - name: "Woven Armor"
     group: Light armor
     Base AC: '11'
-  - name: Silk armor
+  - name: "Silk Armor"
     group: Light armor
     Base AC: '10'
     block: 1
-  - name: Padded armor
+  - name: "Padded Armor"
     group: Light armor
     Base AC: '12'
-  - name: Leather armor
+  - name: "Leather Armor"
     group: Light armor
     Base AC: '13'
-  - name: Padded coat
+  - name: "Padded Coat"
     group: Light armor
     Base AC: '12'
     slow: 1
     protection: 1
     properties: bludgeoning reduction 1.
-  - name: Layered coat
+  - name: "Layered Coat"
     group: Light armor
     Base AC: '13'
     bulk: 1
     properties: piercing reduction 1, slashing reduction 1.
-  - name: Studded leather armor
+  - name: "Studded Leather Armor"
     group: Light armor
     Base AC: '13'
     bulk: 1
     protection: 2
-  - name: Threaded leather armor
+  - name: "Threaded Leather Armor"
     group: Light armor
     Base AC: '13'
     protection: 1
-  - name: Chain shirt
+  - name: "Chain Shirt"
     group: Medium armor
     Base AC: '13'
     bulk: 1
     block: 1
     slow: 1
-  - name: Padded leather coat
+  - name: "Padded Leather Coat"
     group: Medium armor
     Base AC: '13'
     bulk: 3
     block: 1
     slow: 1
     properties: cold resistance, physical reduction 1.
-  - name: Ring shirt
+  - name: "Ring Shirt"
     group: Medium armor
     Base AC: '14'
     block: 1
     bulk: 2
     slow: 1
-  - name: Plated leather breastplate
+  - name: "Plated Leather Breastplate"
     group: Medium armor
     Base AC: '14'
     bulk: 3
     block: 1
     slow: 1
     protection: 1
-  - name: Scale shirt
+  - name: "Scale Shirt"
     group: Medium armor
     Base AC: '15'
     bulk: 4
     block: 1
     slow: 1
-  - name: Metal breastplate
+  - name: "Metal Breastplate"
     group: Medium armor
     Base AC: '15'
     bulk: 4
     block: 1
     slow: 2
     protection: 2
-  - name: Plated leather armor
+  - name: "Plated Leather Armor"
     group: Medium armor
     Base AC: '15'
     bulk: 5
     block: 1
     slow: 1
     protection: 1
-  - name: Chain coat
+  - name: "Chain Coat"
     group: Heavy armor
     Base AC: '16'
     bulk: 6
     block: 1
     slow: 1
     protection: 1
-  - name: Scale coat
+  - name: "Scale Coat"
     group: Heavy armor
     Base AC: '16'
     bulk: 7
     block: 2
     slow: 2
     protection: 3
-  - name: Ring coat
+  - name: "Ring Coat"
     group: Heavy armor
     Base AC: '17'
     bulk: 7
     block: 2
     slow: 3
     protection: 5
-  - name: Lamellar armor suit
+  - name: "Lamellar Armor Suit"
     group: Heavy armor
     Base AC: '17'
     bulk: 7
@@ -109,7 +109,7 @@ entries:
     slow: 4
     protection: 2
     properties: physical reduction 2.
-  - name: Splint armor suit
+  - name: "Splint Armor Suit"
     group: Heavy armor
     Base AC: '18'
     bulk: 8
@@ -117,7 +117,7 @@ entries:
     slow: 3
     protection: 3
     properties: physical reduction 1.
-  - name: Plated armor suit
+  - name: "Plated Armor Suit"
     group: Heavy armor
     Base AC: '18'
     bulk: 9
@@ -125,7 +125,7 @@ entries:
     slow: 4
     protection: 3
     properties: physical reduction 2.
-  - name: Mountain-pattern armor suit
+  - name: "Mountain-Pattern Armor Suit"
     group: Heavy armor
     Base AC: '18'
     bulk: 10
@@ -133,7 +133,7 @@ entries:
     slow: 5
     protection: 3
     properties: slashing resistance, bludgeoning resistance.
-  - name: Barrel shield
+  - name: "Barrel Shield"
     group: Light shields
     AC bonus: '+1'
     properties: Spar, brace 3, bash 1d4.
@@ -141,34 +141,34 @@ entries:
     group: Light shields
     AC bonus: '+1'
     properties: Spar, versatile, bash 1d4.
-  - name: Heater shield
+  - name: "Heater Shield"
     group: Light shields
     AC bonus: '+2'
     bolster: 1
     properties: bash 1d6 + repel 1.
-  - name: Round shield
+  - name: "Round Shield"
     group: Light shields
     AC bonus: '+2'
     bolster: 1
     properties: brace 2, bash 1d6.
-  - name: Arm-pauldron
+  - name: "Arm-Pauldron"
     group: Heavy shields
     AC bonus: '+1'
     block: 1
     properties: versatile, spar, brace 1, bash 1d4.
-  - name: Kite shield
+  - name: "Kite Shield"
     group: Heavy shields
     AC bonus: '+2'
     block: 1
     bolster: 1
     properties: brace 2, bash 1d8.
-  - name: Mirror shield
+  - name: "Mirror Shield"
     group: Heavy shields
     AC bonus: '+2'
     block: 1
     bolster: 1
     properties: brace 4, bash 1d6.
-  - name: Tower shield
+  - name: "Tower Shield"
     group: Heavy shields
     AC bonus: '+3'
     block: 1

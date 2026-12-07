@@ -49,7 +49,7 @@ entries:
   block_rules: |-
     Rested Block 4 = DEX 2 + 2 armor. Check +6 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
   equipment:
-  - name: Ring coat
+  - name: "Ring Coat"
     description: |-
       Trained heavy armor supplies 2 armor Block and an initiative floor of 2. Printed AC and speed remain fixed; add no extra damage reduction, shield, protection or movement penalty.
   - name: Macestaff
@@ -137,7 +137,7 @@ entries:
       '6':
       - "Mind Override"
     description: |-
-      Only the linked existing compendium spells are prepared. Spend one shared slot at least as high as its current level; the three listed cantrips are at will. Preserve the printed reserve 4/4/4/3/2/1, recovered on a completed long rest (1 week). Caster level 12 is source context, not automatic current cantrip upgrades. Casting bonus is Intelligence +4, spell attack +6 and save DC 14 when the current spell calls for those values. An explicitly named ability or skill check uses that check instead: Arcana +6, Charisma +2 or the appropriate printed ability modifier. Pay every current HP, rest-die, material and other cost, including at-will modes. A higher slot grants only the current entry’s stated higher-slot benefits. A full-round spell spends this creature’s action, bonus action and move action. Concentrate on one spell at a time; starting another concentration ends the first. Concentration also ends on death, Incapacitated or an effect that forbids it; after damage make CON save +4 against DC 10 or half damage rounded down, whichever is higher, or lose it. Ordinary spell attacks use Block DC 8 + their attack bonus unless the spell says damage is unblockable; saves and automatic damage have no Block. Current spell rules apply without the retired custom spell-power exceptions.
+      Only the linked existing compendium spells are prepared. Spend one shared slot at least as high as its current level; the three listed cantrips are at will. Preserve the printed reserve 4/4/4/3/2/1, recovered on a completed long rest (1 week). Caster level 12 grants no automatic current cantrip upgrades. Casting bonus is Intelligence +4, spell attack +6 and save DC 14 when the current spell calls for those values. An explicitly named ability or skill check uses that check instead: Arcana +6, Charisma +2 or the appropriate printed ability modifier. Pay every current HP, rest-die, material and other cost, including at-will modes. A higher slot grants only the current entry’s stated higher-slot benefits. A full-round spell spends this creature’s action, bonus action and move action. Concentrate on one spell at a time; starting another concentration ends the first. Concentration also ends on death, Incapacitated or an effect that forbids it; after damage make CON save +4 against DC 10 or half damage rounded down, whichever is higher, or lose it. Ordinary spell attacks use Block DC 8 + their attack bonus unless the spell says damage is unblockable; saves and automatic damage have no Block. Current spell rules apply without the retired custom spell-power exceptions.
   spell_references:
   - source_spell: chill touch
     name: "Minor Necromancy"
@@ -607,7 +607,7 @@ entries:
   block_rules: |-
     Rested Block 5 = DEX 3 + 2 armor. Check +7 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
   equipment:
-  - name: Plated armor suit
+  - name: "Plated Armor Suit"
     description: |-
       Trained heavy armor supplies 2 armor Block and an initiative floor of 2. Printed AC and speed remain fixed; add no extra damage reduction, shield, protection or movement penalty.
   - name: Macestaff

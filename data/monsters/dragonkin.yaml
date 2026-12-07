@@ -26,14 +26,14 @@ entries:
   traits: []
   actions:
   - name: Arcane Lance
-    description: 'Ranged attack: +7 to hit, range 60/120 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5
-      force damage. '
+    description: |-
+      Ranged attack: +7 to hit, range 60/120 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 force damage.
   - name: Iron Runestaff
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 2 bludgeoning damage. If ignited, an additional 1d6 fire damage. Current Quarterstaff: Two-handed, Balanced. Source fixed +2 damage retained for the runestaff.
-  - name: Innate Spellcasting (3/day total)
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 2 bludgeoning damage. If ignited, an additional 1d6 fire damage. Current Quarterstaff: Two-handed, Balanced. Fixed +2 damage for the runestaff.
+  - name: "Innate Spellcasting (3/Day Total)"
     description: |-
-      Casts one linked spell, using CHA and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+      Casts one linked spell, using CHA and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.

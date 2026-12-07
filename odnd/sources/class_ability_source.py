@@ -56,7 +56,12 @@ def prepare(feature, where):
                 raise ValueError(f'{location}.name: expected a single option name')
             style = value.get('format', 'bullet')
             if style == 'bullet':
-                rules = '* ' + name + ' - ' + rules
+                # The explicit entry owns its whole rule block. Its bullets
+                # describe this option rather than introducing sibling picks.
+                lines = rules.split('\n')
+                rules = '* ' + name + ' - ' + '\n'.join(
+                    '  ' + line if index and line.strip() else line
+                    for index, line in enumerate(lines))
             elif style == 'heading':
                 rules = name + ' - ' + rules
             elif style == 'group':

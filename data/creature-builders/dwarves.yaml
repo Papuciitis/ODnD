@@ -2,12 +2,10 @@
 # Current ancestry, armor, shields, weapons and spells remain in their normal files.
 section: rules
 entries:
-- name: Many Dudes — Dwarf builder
+- name: "Many Dudes — Dwarf Builder"
   group: Creature builders
   description: |-
-    Build a dwarf by occupation, training, current equipment, distinct magic choices and two ancestry traits.
-    Each job and tier starts from a cited published statblock. Equipment, ancestry traits and spell selections adapt it to the current rules.
-    Save a finished creature to your browser's Monster manual; export its creature YAML to move it to another browser or the tabletop prototype.
+    Build a dwarf by occupation, training, current equipment, distinct magic choices and two ancestry traits. Each job and tier starts from a cited published statblock. Equipment, ancestry traits and spell selections adapt it to the current rules. Save a finished creature to your browser's Monster manual; export its creature YAML to move it to another browser or the tabletop prototype.
   builder:
     kind: many-dudes
     id: dwarves
@@ -31,29 +29,33 @@ entries:
     tiers:
     - id: recruit
       name: Recruit
-      description: A lightly equipped worker or novice with one optional signature.
+      description: |-
+        A lightly equipped worker or novice with one optional signature.
       abilityPoints: 2
       featureLimit: 1
     - id: trained
       name: Trained
-      description: A practiced guard, crossbow worker or rune apprentice.
+      description: |-
+        A practiced guard, crossbow worker or rune apprentice.
       abilityPoints: 4
       featureLimit: 1
     - id: veteran
       name: Veteran
-      description: An experienced specialist with two optional signatures. Its job's published baseline determines attacks and durability.
+      description: |-
+        An experienced specialist with two optional signatures. Its job's published baseline determines attacks and durability.
       abilityPoints: 8
       featureLimit: 2
     # Each baseline keeps printed source scores. Skill values multiply proficiency:
     # 1 = trained, 2 = expertise. Listed saves also add the source proficiency.
     roles:
     - id: melee
-      name: Tunnel guard
+      name: "Tunnel Guard"
       kind: martial
-      description: A melee worker or soldier using one trained weapon loadout.
+      description: |-
+        A melee worker or soldier using one trained weapon loadout.
       primary: str
       ancestryBonus: str
-      defaults: {weapon: club, armor: Leather armor, shield: Buckler}
+      defaults: {weapon: "Club", armor: "Leather Armor", shield: Buckler}
       baselines:
         recruit:
           name: Guard
@@ -93,12 +95,13 @@ entries:
           attacks: 2
           skills: {Athletics: 1, Perception: 1}
     - id: ranged
-      name: Bolt keeper
+      name: "Bolt Keeper"
       kind: martial
-      description: A ranged sentry whose routine includes the weapon's actual reload cost.
+      description: |-
+        A ranged sentry whose routine includes the weapon's actual reload cost.
       primary: dex
       ancestryBonus: str
-      defaults: {weapon: Sling, armor: Leather armor, shield: None}
+      defaults: {weapon: Sling, armor: "Leather Armor", shield: None}
       baselines:
         recruit:
           name: Bandit
@@ -137,12 +140,13 @@ entries:
           skills: {Athletics: 1, Deception: 1}
           saves: [str, dex, wis]
     - id: caster
-      name: Ring mage
+      name: "Ring Mage"
       kind: caster
-      description: A ringmagic apprentice or wizard choosing cold, force, fire and binding effects with a shared spell-slot supply.
+      description: |-
+        A ringmagic apprentice or wizard choosing cold, force, fire and binding effects with a shared spell-slot supply.
       primary: int
       ancestryBonus: int
-      defaults: {weapon: Quarterstaff, armor: Woven armor, shield: None}
+      defaults: {weapon: Quarterstaff, armor: "Woven Armor", shield: None}
       magicLimit: {recruit: 3, trained: 5, veteran: 7}
       defaultMagic:
         recruit: [ice-spike, force-strike, shield]
@@ -195,12 +199,13 @@ entries:
           skills: {Arcana: 1, History: 1, Intimidation: 1, Survival: 1}
           saves: [int, wis]
     - id: priest
-      name: Brew priest
+      name: "Brew Priest"
       kind: caster
-      description: A divine healer and protector, progressing from generic priest adaptations to the published Cleric of the Brew.
+      description: |-
+        A divine healer and protector, progressing from generic priest adaptations to the published Cleric of the Brew.
       primary: wis
       ancestryBonus: wis
-      defaults: {weapon: mace, armor: Woven armor, shield: None}
+      defaults: {weapon: "Mace", armor: "Woven Armor", shield: None}
       magicLimit: {recruit: 3, trained: 5, veteran: 7}
       defaultMagic:
         recruit: [bless, cleanse, heal]
@@ -254,11 +259,12 @@ entries:
     - id: firecracker
       name: Firecracker
       kind: innate
-      description: A published dwarven demolition specialist with fire blasts and an explosive maul. Its source leaves the balance of sorcery and alchemy mysterious.
+      description: |-
+        A published dwarven demolition specialist with fire blasts and an explosive maul. Its source leaves the balance of sorcery and alchemy mysterious.
       primary: int
       ancestryBonus: int
       tiers: [trained, veteran]
-      defaults: {weapon: two-handed war hammer, armor: Chain shirt, shield: None}
+      defaults: {weapon: "Two-Handed War Hammer", armor: "Chain Shirt", shield: None}
       magicLimit: {trained: 3, veteran: 3}
       defaultMagic:
         trained: [fire-blast, combustion-wave]
@@ -279,46 +285,46 @@ entries:
         saves: [dex, con]
     equipment:
       weapons:
-      - {name: club, tiers: [recruit, trained, veteran], roles: [melee]}
+      - {name: "Club", tiers: [recruit, trained, veteran], roles: [melee]}
       - {name: Spear, tiers: [recruit, trained, veteran], roles: [melee]}
-      - {name: woodsmans axe, hands: 2, tiers: [recruit, trained, veteran], roles: [melee]}
-      - {name: Battle axe, tiers: [trained, veteran], roles: [melee]}
-      - {name: Short sword, tiers: [trained, veteran], roles: [melee]}
-      - {name: pike, hands: 2, tiers: [trained, veteran], roles: [melee]}
+      - {name: "Woodsman's Axe", hands: 2, tiers: [recruit, trained, veteran], roles: [melee]}
+      - {name: "Battle Axe", tiers: [trained, veteran], roles: [melee]}
+      - {name: "Short Sword", tiers: [trained, veteran], roles: [melee]}
+      - {name: "Pike", hands: 2, tiers: [trained, veteran], roles: [melee]}
       - {name: Greataxe, hands: 2, tiers: [veteran], roles: [melee]}
       - {name: Sling, tiers: [recruit, trained, veteran], roles: [ranged]}
-      - {name: Short bow, hands: 2, tiers: [recruit, trained, veteran], roles: [ranged]}
-      - {name: Light crossbow, tiers: [trained, veteran], roles: [ranged]}
-      - {name: Heavy crossbow, hands: 2, tiers: [veteran], roles: [ranged]}
+      - {name: "Short Bow", hands: 2, tiers: [recruit, trained, veteran], roles: [ranged]}
+      - {name: "Light Crossbow", tiers: [trained, veteran], roles: [ranged]}
+      - {name: "Heavy Crossbow", hands: 2, tiers: [veteran], roles: [ranged]}
       - {name: Quarterstaff, tiers: [recruit, trained, veteran], roles: [caster]}
-      - {name: mace, tiers: [recruit, trained, veteran], roles: [priest]}
-      - {name: war hammer, tiers: [trained, veteran], roles: [priest]}
-      - {name: two-handed war hammer, hands: 2, tiers: [trained, veteran], roles: [firecracker]}
+      - {name: "Mace", tiers: [recruit, trained, veteran], roles: [priest]}
+      - {name: "War Hammer", tiers: [trained, veteran], roles: [priest]}
+      - {name: "Two-Handed War Hammer", hands: 2, tiers: [trained, veteran], roles: [firecracker]}
       - {name: None, tiers: [recruit, trained, veteran], roles: [caster, priest]}
       armors:
       - {name: Unarmored, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
-      - {name: Woven armor, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
-      - {name: Leather armor, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
-      - {name: Chain shirt, tiers: [trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
-      - {name: Metal breastplate, tiers: [trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
-      - {name: Plated armor suit, tiers: [veteran], roles: [melee, priest]}
+      - {name: "Woven Armor", tiers: [recruit, trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
+      - {name: "Leather Armor", tiers: [recruit, trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
+      - {name: "Chain Shirt", tiers: [trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
+      - {name: "Metal Breastplate", tiers: [trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
+      - {name: "Plated Armor Suit", tiers: [veteran], roles: [melee, priest]}
       shields:
       - {name: None, tiers: [recruit, trained, veteran], roles: [melee, ranged, caster, priest, firecracker]}
       - {name: Buckler, tiers: [recruit, trained, veteran], roles: [melee, priest]}
-      - {name: Round shield, tiers: [trained, veteran], roles: [melee, priest]}
-      - {name: Kite shield, tiers: [veteran], roles: [melee]}
+      - {name: "Round Shield", tiers: [trained, veteran], roles: [melee, priest]}
+      - {name: "Kite Shield", tiers: [veteran], roles: [melee]}
     ancestry:
-    - {id: fortitude, name: Dwarven fortitude, effect: fortitude}
-    - {id: sturdiness, name: Dwarven sturdiness, effect: sturdiness}
-    - {id: heavy-hauling, name: Heavy hauling, effect: heavy-hauling}
+    - {id: fortitude, name: "Dwarven Fortitude", effect: fortitude}
+    - {id: sturdiness, name: "Dwarven Sturdiness", effect: sturdiness}
+    - {id: heavy-hauling, name: "Heavy Hauling", effect: heavy-hauling}
     - {id: ironbeard, name: Ironbeard, effect: ironbeard}
-    - {id: table-manners, name: Dwarven table-manners, effect: table-manners}
-    - {id: tunnel-sighted, name: Tunnel-sighted, effect: tunnel-sighted}
+    - {id: table-manners, name: "Dwarven Table-Manners", effect: table-manners}
+    - {id: tunnel-sighted, name: "Tunnel-Sighted", effect: tunnel-sighted}
     # A card grants only its printed effect. Cards of the same level spend the
     # same baseline spell-slot pool; level 0 never spends a spell slot.
     magic:
     - id: ice-spike
-      name: Ice spike
+      name: "Ice Spike"
       roles: [caster]
       tiers: [recruit, trained, veteran]
       level: 0
@@ -331,10 +337,9 @@ entries:
       rangeFeet: 20
       flags: []
       description: |-
-        As an action, make a ranged spell attack within 20 feet. An unblocked hit deals 1d4 + casting bonus cold damage, with critical multiplier x3.
-        This grants only the basic Ice spike effect, without other lesser cryomancy effects or cantrip upgrades.
+        As an action, make a ranged spell attack within 20 feet. An unblocked hit deals 1d4 + casting bonus cold damage, with critical multiplier x3. This grants only the basic Ice spike effect, without other lesser cryomancy effects or cantrip upgrades.
     - id: force-strike
-      name: Force strike
+      name: "Force Strike"
       roles: [caster]
       tiers: [recruit, trained, veteran]
       level: 0
@@ -347,8 +352,7 @@ entries:
       rangeFeet: 30
       flags: []
       description: |-
-        As an action, make a spell attack against a creature within 30 feet, dealing 2d4 + casting bonus force damage.
-        This grants only the basic Force strike effect, without Levitate, Force shield or cantrip upgrades.
+        As an action, make a spell attack against a creature within 30 feet, dealing 2d4 + casting bonus force damage. This grants only the basic Force strike effect, without Levitate, Force shield or cantrip upgrades.
     - id: shield
       name: Shield
       roles: [caster]
@@ -361,9 +365,10 @@ entries:
       abilityDamage: false
       rangeFeet: 0
       flags: []
-      description: As a reaction to an incoming attack, gain 1 temporary Block for 1 turn. This selection grants only the reaction form, without the action form or higher-level bonuses.
+      description: |-
+        As a reaction to an incoming attack, gain 1 temporary Block for 1 turn. This selection grants only the reaction form, without the action form or higher-level bonuses.
     - id: flash-freeze
-      name: Flash freeze
+      name: "Flash Freeze"
       roles: [caster]
       tiers: [recruit, trained, veteran]
       level: 1
@@ -379,10 +384,9 @@ entries:
       rangeFeet: 60
       flags: [control, fatigue]
       description: |-
-        As an action, choose a point within 60 feet. Creatures within 10 feet of it make a Constitution save; failure deals 2d6 cold damage and 1 Fatigue damage, while success halves the health damage.
-        Submerged creatures have disadvantage on this save and the effect bypasses their resistance. A creature reduced to 0 HP is frozen solid instead. This selection grants no higher-level scaling.
+        As an action, choose a point within 60 feet. Creatures within 10 feet of it make a Constitution save; failure deals 2d6 cold damage and 1 Fatigue damage, while success halves the health damage. Submerged creatures have disadvantage on this save and the effect bypasses their resistance. A creature reduced to 0 HP is frozen solid instead. This selection grants no higher-level scaling.
     - id: cone-of-fire
-      name: Cone of fire
+      name: "Cone of Fire"
       roles: [caster]
       tiers: [recruit, trained, veteran]
       level: 1
@@ -398,10 +402,9 @@ entries:
       rangeFeet: 15
       flags: [burning]
       description: |-
-        As an action with one free hand, project a 15-foot cone. Creatures in the cone make a Dexterity save, taking 2d6 fire damage on failure or half on success. A creature that fails is also set on fire.
-        This selection grants only the one-hand form, without the larger two-hand form or higher-level scaling.
+        As an action with one free hand, project a 15-foot cone. Creatures in the cone make a Dexterity save, taking 2d6 fire damage on failure or half on success. A creature that fails is also set on fire. This selection grants only the one-hand form, without the larger two-hand form or higher-level scaling.
     - id: frost-spike
-      name: Frost spike
+      name: "Frost Spike"
       roles: [caster]
       tiers: [trained, veteran]
       level: 2
@@ -414,8 +417,7 @@ entries:
       rangeFeet: 25
       flags: [control]
       description: |-
-        As an action, make a ranged spell attack within 25 feet, dealing 5d6 + casting bonus cold damage. A hit target makes a Strength save; failure leaves it Snared until it uses an action to succeed on a Strength check and break free.
-        Frost spike is the one learned Cryomancy effect. This selection grants no other modes or higher-level scaling.
+        As an action, make a ranged spell attack within 25 feet, dealing 5d6 + casting bonus cold damage. A hit target makes a Strength save; failure leaves it Snared until it uses an action to succeed on a Strength check and break free. Frost spike is the one learned Cryomancy effect. This selection grants no other modes or higher-level scaling.
     - id: crushing-field
       name: Crushing Field
       roles: [caster]
@@ -433,8 +435,7 @@ entries:
       rangeFeet: 30
       flags: [control]
       description: |-
-        As an action, choose a 10-foot-radius sphere within 30 feet. Creatures inside make a Strength save; failure deals 2d6 force damage, moves them to the center and leaves them Restrained for 1 round. Success halves the damage.
-        Crushing Field is the one learned Ethermancy effect. This selection grants no other modes or higher-level scaling.
+        As an action, choose a 10-foot-radius sphere within 30 feet. Creatures inside make a Strength save; failure deals 2d6 force damage, moves them to the center and leaves them Restrained for 1 round. Success halves the damage. Crushing Field is the one learned Ethermancy effect. This selection grants no other modes or higher-level scaling.
     - id: fireball
       name: Fireball
       roles: [caster]
@@ -452,8 +453,7 @@ entries:
       rangeFeet: 80
       flags: []
       description: |-
-        As an action, choose a 20-foot-radius sphere within 80 feet. Creatures make a Dexterity save and objects make a Constitution save, taking 6d8 fire damage on failure or half on success.
-        Affected areas must have line of sight to the center, allowing slight corners as the spell states. This selection grants no higher-level scaling.
+        As an action, choose a 20-foot-radius sphere within 80 feet. Creatures make a Dexterity save and objects make a Constitution save, taking 6d8 fire damage on failure or half on success. Affected areas must have line of sight to the center, allowing slight corners as the spell states. This selection grants no higher-level scaling.
     - id: rings-binding
       name: Rings of Binding
       roles: [caster]
@@ -468,7 +468,8 @@ entries:
       flags: [control]
       source: Tome of Beasts 1 (2023), Dwarven Ringmage, Ring Magic
       url: https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-ringmage-3pp/
-      description: As an action, send binding rings toward one visible creature within 30 feet. It makes a Strength save or is Restrained until the end of its next turn. This source archetype power deals no damage and grants no other Ring Magic effects.
+      description: |-
+        As an action, send binding rings toward one visible creature within 30 feet. It makes a Strength save or is Restrained until the end of its next turn. This source archetype power deals no damage and grants no other Ring Magic effects.
     - id: bless
       name: Bless
       roles: [priest]
@@ -480,7 +481,8 @@ entries:
       abilityDamage: false
       rangeFeet: 15
       flags: []
-      description: As an action, bless one creature within 15 feet for 1 minute. It gains a 1d3 bonus to one ability check roll of its choice. This grants no attack or saving-throw bonus.
+      description: |-
+        As an action, bless one creature within 15 feet for 1 minute. It gains a 1d3 bonus to one ability check roll of its choice. This grants no attack or saving-throw bonus.
     - id: cleanse
       name: Cleanse
       roles: [priest]
@@ -493,8 +495,7 @@ entries:
       rangeFeet: 5
       flags: [condition-removal, unblockable]
       description: |-
-        As a bonus action, touch a creature. It takes 1d4 fire damage that cannot be blocked and loses Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated and Stunned conditions affecting it.
-        This is condition removal with a damage cost; it restores no health. The spell lists a Constitution save in its header but gives no save resolution in its effect.
+        As a bonus action, touch a creature. It takes 1d4 fire damage that cannot be blocked and loses Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated and Stunned conditions affecting it. This is condition removal with a damage cost; it restores no health.
     - id: heal
       name: Heal
       roles: [priest]
@@ -508,7 +509,8 @@ entries:
       abilityDamage: true
       rangeFeet: 5
       flags: []
-      description: As an action, touch a creature and restore 1d8 + Wisdom casting bonus health. This selection grants no higher-level scaling.
+      description: |-
+        As an action, touch a creature and restore 1d8 + Wisdom casting bonus health. This selection grants no higher-level scaling.
     - id: harm
       name: Harm
       roles: [priest]
@@ -523,7 +525,8 @@ entries:
       damageType: necrotic
       rangeFeet: 5
       flags: [unblockable]
-      description: As an action, make a melee spell attack against a creature within touch range. A hit deals 3d6 + Wisdom casting bonus necrotic damage that cannot be blocked. This selection grants no higher-level scaling.
+      description: |-
+        As an action, make a melee spell attack against a creature within touch range. A hit deals 3d6 + Wisdom casting bonus necrotic damage that cannot be blocked. This selection grants no higher-level scaling.
     - id: forgefathers-blessing
       name: Forgefathers Blessing
       roles: [priest]
@@ -535,9 +538,10 @@ entries:
       abilityDamage: false
       rangeFeet: 10
       flags: []
-      description: As an action, speak the blessing in Dwarven over one creature within 10 feet. Restore 1 Block and grant +1 to AC and Block checks for 1 minute. This selection grants no extra targets or higher-level duration.
+      description: |-
+        As an action, speak the blessing in Dwarven over one creature within 10 feet. Restore 1 Block and grant +1 to AC and Block checks for 1 minute. This selection grants no extra targets or higher-level duration.
     - id: battle-prayer
-      name: Battle prayer — Foretell victory
+      name: "Battle Prayer — Foretell Victory"
       roles: [priest]
       tiers: [trained, veteran]
       level: 2
@@ -547,9 +551,10 @@ entries:
       abilityDamage: false
       rangeFeet: 30
       flags: []
-      description: As an action, name one spell, condition or effect. Allies within 30 feet who can hear the priest gain +1d4 to saves against that named thing for 1 minute. Foretell victory is the only selected mode; this grants no initiative bonus, extra turn or Promise death effect.
+      description: |-
+        As an action, name one spell, condition or effect. Allies within 30 feet who can hear the priest gain +1d4 to saves against that named thing for 1 minute. Foretell victory is the only selected mode; this grants no initiative bonus, extra turn or Promise death effect.
     - id: ritual-of-healing
-      name: Ritual of healing
+      name: "Ritual of Healing"
       roles: [priest]
       tiers: [trained, veteran]
       level: 3
@@ -560,9 +565,10 @@ entries:
       abilityDamage: false
       rangeFeet: 5
       flags: [condition-removal, fatigue]
-      description: As a full-round action, touch a creature and restore 4d10 health and 1d3 Fatigue, then allow it to repeat a save against an ongoing disease, curse or condition. Also choose one printed restoration — vision if Blinded, hearing if Deafened, or missing digits and teeth. This grants no automatic success on the repeated save.
+      description: |-
+        As a full-round action, touch a creature and restore 4d10 health and 1d3 Fatigue, then allow it to repeat a save against an ongoing disease, curse or condition. Also choose one printed restoration — vision if Blinded, hearing if Deafened, or missing digits and teeth. This grants no automatic success on the repeated save.
     - id: greater-heal
-      name: Greater heal
+      name: "Greater Heal"
       roles: [priest]
       tiers: [veteran]
       level: 4
@@ -574,7 +580,8 @@ entries:
       abilityDamage: true
       rangeFeet: 5
       flags: [revival]
-      description: As an action, touch a living creature and restore 6d8 + Wisdom casting bonus health. A character who died in the previous turn may instead be revived with 1 remaining death save, only half health restored and fatal wounds mended, following the spell's printed revival restrictions.
+      description: |-
+        As an action, touch a living creature and restore 6d8 + Wisdom casting bonus health. A character who died in the previous turn may instead be revived with 1 remaining death save, only half health restored and fatal wounds mended, following the spell's printed revival restrictions.
     - id: divine-brew
       name: Divine Brew
       roles: [priest]
@@ -591,8 +598,7 @@ entries:
       source: Creature Codex, Dwarf Cleric of the Brew
       url: https://www.5esrd.com/gamemastering/monsters-foes/npc/spellcasters/dwarf-cleric-of-the-brew/
       description: |-
-        As an action, drink a holy ale or administer it to an ally. For 1 minute the recipient gains 7 (2d6) temporary HP, immunity to being Frightened and advantage on Charisma ability checks.
-        Each recipient can benefit only once between its short or long rests. The comparison models one recipient; its single modeled use is not a global once-per-rest limit on the priest. This is a source archetype power, not a catalog spell.
+        As an action, drink a holy ale or administer it to an ally. For 1 minute the recipient gains 7 (2d6) temporary HP, immunity to being Frightened and advantage on Charisma ability checks. Each recipient can benefit only once between its short or long rests. This power has no global once-per-rest limit on the priest. This is a source archetype power, not a catalog spell.
     - id: boot-and-rally
       name: Boot and Rally
       roles: [priest]
@@ -607,7 +613,8 @@ entries:
       flags: [condition-removal]
       source: Creature Codex, Dwarf Cleric of the Brew
       url: https://www.5esrd.com/gamemastering/monsters-foes/npc/spellcasters/dwarf-cleric-of-the-brew/
-      description: As an action once per short or long rest, aid allies within 30 feet who are Frightened, Paralyzed, Poisoned or Stunned by effects that already permit repeated saves. They have advantage on their next such save and regain 7 (2d6) HP if it succeeds. This grants no new save against an effect that lacks repeated saves and removes no condition automatically.
+      description: |-
+        As an action once per short or long rest, aid allies within 30 feet who are Frightened, Paralyzed, Poisoned or Stunned by effects that already permit repeated saves. They have advantage on their next such save and regain 7 (2d6) HP if it succeeds. This grants no new save against an effect that lacks repeated saves and removes no condition automatically.
     - id: intoxicating-burp
       name: Intoxicating Burp
       roles: [priest]
@@ -622,7 +629,8 @@ entries:
       flags: [control]
       source: Creature Codex, Dwarf Cleric of the Brew
       url: https://www.5esrd.com/gamemastering/monsters-foes/npc/spellcasters/dwarf-cleric-of-the-brew/
-      description: As an action, one creature within 5 feet makes a Constitution save or is Poisoned for 1 minute. A successful save, or the end of the effect, grants that creature immunity to this priest's burp for 24 hours. The printed power grants no repeated save; selecting it does not automatically grant the source's combined burp-and-two-strikes Multiattack.
+      description: |-
+        As an action, one creature within 5 feet makes a Constitution save or is Poisoned for 1 minute. A successful save, or the end of the effect, grants that creature immunity to this priest's burp for 24 hours. The printed power grants no repeated save; selecting it does not automatically grant the source's combined burp-and-two-strikes Multiattack.
     - id: fire-blast
       name: Fire Blast
       roles: [firecracker]
@@ -639,7 +647,8 @@ entries:
       flags: []
       source: Tome of Beasts 3, Dwarven Firecracker
       url: https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-firecracker/
-      description: As an action, make the source Multiattack's two ranged spell attacks, each against one creature within 60 feet and each dealing 3d6 + Intelligence modifier fire damage on a hit. This innate archetype power spends no spell slots and grants no wizard spellcasting.
+      description: |-
+        As an action, make the source Multiattack's two ranged spell attacks, each against one creature within 60 feet and each dealing 3d6 + Intelligence modifier fire damage on a hit. This innate archetype power spends no spell slots and grants no wizard spellcasting.
     - id: combustion-wave
       name: Combustion Wave
       roles: [firecracker]
@@ -660,7 +669,8 @@ entries:
       flags: [self-damage]
       source: Tome of Beasts 3, Dwarven Firecracker
       url: https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-firecracker/
-      description: As an action, slam the maul into the ground. Every creature within 20 feet, including the firecracker, makes a Constitution save, taking 3d6 fire plus 3d6 thunder damage on failure or half on success. Creatures behind cover have advantage on the save. Recharge 5–6; the comparison counts one wave and applies the firecracker's own damage separately. This power grants no spell slots.
+      description: |-
+        As an action, slam the maul into the ground. Every creature within 20 feet, including the firecracker, makes a Constitution save, taking 3d6 fire plus 3d6 thunder damage on failure or half on success. Creatures behind cover have advantage on the save. Recharge 5–6. This power grants no spell slots.
     features:
     - id: iron-stance
       name: Iron Stance
@@ -670,7 +680,8 @@ entries:
       tiers: [trained, veteran]
       roles: [melee, ranged]
       flags: [stability]
-      description: While conscious on solid ground, resist pushes, pulls and being knocked Prone. Uses the existing Siegebreaker's current Iron Stance rules.
+      description: |-
+        While conscious on solid ground, resist pushes, pulls and being knocked Prone. Uses the existing Siegebreaker's current Iron Stance rules.
     - id: brace-pike
       name: Brace Pike
       kind: reaction
@@ -680,7 +691,8 @@ entries:
       flags: []
       source: Tome of Beasts 3, Dwarf Pike Guard
       url: https://www.5esrd.com/database/creature/dwarf-pike-guard
-      description: As a reaction when a creature enters the guard's pike reach, brace the pike to gain advantage on the next attack roll against that creature. This power grants no immediate attack.
+      description: |-
+        As a reaction when a creature enters the guard's pike reach, brace the pike to gain advantage on the next attack roll against that creature. This power grants no immediate attack.
     - id: formation-cover
       name: Forest of Pikes
       kind: trait
@@ -690,7 +702,8 @@ entries:
       flags: [cover]
       source: Tome of Beasts 3, Dwarf Pike Guard
       url: https://www.5esrd.com/database/creature/dwarf-pike-guard
-      description: While wielding a pike within 5 feet of another allied pike guard or pike guard captain, gain half cover against ranged attacks. This requires an actual nearby ally; the individual comparison assumes no formation benefit.
+      description: |-
+        While wielding a pike within 5 feet of another allied pike guard or pike guard captain, gain half cover against ranged attacks. This requires an actual nearby ally.
     - id: keen-hearing-sight
       name: Keen Hearing and Sight
       kind: trait
@@ -699,7 +712,8 @@ entries:
       flags: []
       source: SRD 5.1, Scout
       url: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=402
-      description: Gain advantage on Wisdom (Perception) checks that rely on hearing or sight. This source Scout trait grants no attack or damage bonus.
+      description: |-
+        Gain advantage on Wisdom (Perception) checks that rely on hearing or sight. This source Scout trait grants no attack or damage bonus.
     - id: bonded-focus
       name: Bonded Staff
       kind: spell-damage
@@ -710,7 +724,8 @@ entries:
       flags: []
       source: Kobold Press, Hjalmar Dakassen, Bonded Staff
       url: https://koboldpress.com/rogues-gallery-hjalmar-dakassen/
-      description: While holding the bonded Quarterstaff, add the source proficiency bonus to one damaged target of each spell cast — +2 for the trained baseline or +3 for the veteran baseline. A spell affecting several creatures receives this bonus on only one chosen target, and a spell that deals no damage receives none.
+      description: |-
+        While holding the bonded Quarterstaff, add the source proficiency bonus to one damaged target of each spell cast — +2 for the trained baseline or +3 for the veteran baseline. A spell affecting several creatures receives this bonus on only one chosen target, and a spell that deals no damage receives none.
     - id: explosive-maul
       name: Explosive Maul
       kind: weapon-rider
@@ -724,7 +739,8 @@ entries:
       save: Strength
       ability: str
       url: https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-firecracker/
-      description: A hit with the two-handed war hammer deals an extra 1d6 fire damage. The target makes a Strength save against the firecracker's Strength-based DC or is pushed up to 15 feet away and knocked Prone. The current weapon supplies its normal physical damage; this selection grants no additional attack or spellcasting.
+      description: |-
+        A hit with the two-handed war hammer deals an extra 1d6 fire damage. The target makes a Strength save against the firecracker's Strength-based DC or is pushed up to 15 feet away and knocked Prone. The current weapon supplies its normal physical damage; this selection grants no additional attack or spellcasting.
     - id: fire-hardened
       name: Fire Hardened
       kind: resistance
@@ -734,7 +750,8 @@ entries:
       flags: []
       source: Tome of Beasts 3, Dwarven Firecracker, Damage Resistances
       url: https://5esrd.old.opengamingnetwork.com/database/creature/dwarven-firecracker/
-      description: Gain the published firecracker's fire resistance. It also applies to the fire portion of the creature's own Combustion Wave; this grants no thunder resistance or immunity.
+      description: |-
+        Gain the published firecracker's fire resistance. It also applies to the fire portion of the creature's own Combustion Wave; this grants no thunder resistance or immunity.
     - id: divine-strike
       name: Divine Strike
       kind: weapon-rider
@@ -746,106 +763,110 @@ entries:
       flags: []
       source: Creature Codex, Dwarf Cleric of the Brew, Divine Strike
       url: https://www.5esrd.com/gamemastering/monsters-foes/npc/spellcasters/dwarf-cleric-of-the-brew/
-      description: A hit with the selected mace or war hammer deals an extra 2d8 radiant damage. The current weapon supplies the physical damage. This source power grants no additional attack or spell slots.
+      description: |-
+        A hit with the selected mace or war hammer deals an extra 2d8 radiant damage. The current weapon supplies the physical damage. This source power grants no additional attack or spell slots.
     examples:
-    - name: Dwarf Siegebreaker build
-      description: A builder-made Siegebreaker variant. Every choice below is available through the normal controls; the original creature remains a reference rather than a fixed template.
+    - name: "Dwarf Siegebreaker Build"
+      description: |-
+        A builder-made Siegebreaker variant. Every choice below is available through the normal controls; the original creature remains a reference rather than a fixed template.
       selection:
         tier: veteran
         role: melee
-        weapon: Battle axe
-        armor: Metal breastplate
-        shield: Round shield
+        weapon: "Battle Axe"
+        armor: "Metal Breastplate"
+        shield: "Round Shield"
         abilityAdjustments: {str: 2, con: 4, dex: 2}
         ancestry: [sturdiness, tunnel-sighted]
         features: [iron-stance]
         magic: []
         rested: true
-    - name: Dwarf tunnel recruit
+    - name: "Dwarf Tunnel Recruit"
       selection:
         tier: recruit
         role: melee
         weapon: Spear
-        armor: Leather armor
+        armor: "Leather Armor"
         shield: Buckler
         ancestry: [fortitude, sturdiness]
         features: []
         magic: []
         rested: true
-    - name: Dwarf crossbow sentry
+    - name: "Dwarf Crossbow Sentry"
       selection:
         tier: trained
         role: ranged
-        weapon: Light crossbow
-        armor: Chain shirt
+        weapon: "Light Crossbow"
+        armor: "Chain Shirt"
         shield: None
         ancestry: [heavy-hauling, tunnel-sighted]
         features: [keen-hearing-sight]
         magic: []
         rested: true
-    - name: Dwarf pike guard
+    - name: "Dwarf Pike Guard"
       selection:
         tier: veteran
         role: melee
-        weapon: pike
-        armor: Metal breastplate
+        weapon: "Pike"
+        armor: "Metal Breastplate"
         shield: None
         ancestry: [sturdiness, tunnel-sighted]
         features: [brace-pike, formation-cover]
         magic: []
         rested: true
-    - name: Dwarf ring apprentice
+    - name: "Dwarf Ring Apprentice"
       selection:
         tier: recruit
         role: caster
         weapon: Quarterstaff
-        armor: Woven armor
+        armor: "Woven Armor"
         shield: None
         ancestry: [fortitude, tunnel-sighted]
         features: []
         magic: [ice-spike, force-strike, shield]
         rested: true
-    - name: Dwarf ring mage
+    - name: "Dwarf Ring Mage"
       selection:
         tier: veteran
         role: caster
         weapon: Quarterstaff
-        armor: Metal breastplate
+        armor: "Metal Breastplate"
         shield: None
         ancestry: [heavy-hauling, ironbeard]
         features: [bonded-focus]
         magic: [ice-spike, shield, flash-freeze, frost-spike, crushing-field, fireball, rings-binding]
         rested: true
-    - name: Dwarf Brew novice
-      description: A generic Acolyte baseline adapted to the dwarf Brew priest job, with current divine magic choices.
+    - name: "Dwarf Brew Novice"
+      description: |-
+        A generic Acolyte baseline adapted to the dwarf Brew priest job, with current divine magic choices.
       selection:
         tier: recruit
         role: priest
-        weapon: mace
-        armor: Woven armor
+        weapon: "Mace"
+        armor: "Woven Armor"
         shield: Buckler
         ancestry: [fortitude, table-manners]
         features: []
         magic: [bless, cleanse, heal]
         rested: true
-    - name: Dwarf Brew priest
+    - name: "Dwarf Brew Priest"
       selection:
         tier: veteran
         role: priest
-        weapon: mace
-        armor: Plated armor suit
-        shield: Round shield
+        weapon: "Mace"
+        armor: "Plated Armor Suit"
+        shield: "Round Shield"
         ancestry: [fortitude, table-manners]
         features: [divine-strike]
         magic: [bless, heal, forgefathers-blessing, greater-heal, divine-brew, boot-and-rally, intoxicating-burp]
         rested: true
     - name: Dwarf Firecracker
-      description: Both available training tiers share the published Firecracker baseline; this veteran selection uses two optional source signatures.
+      description: |-
+        Both available training tiers share the published Firecracker baseline; this veteran selection uses two optional source signatures.
       selection:
         tier: veteran
         role: firecracker
-        weapon: two-handed war hammer
-        armor: Chain shirt
+        weapon: "Two-Handed War Hammer"
+        armor: "Chain Shirt"
         shield: None
         ancestry: [fortitude, sturdiness]
         features: [explosive-maul, fire-hardened]
@@ -853,4 +874,5 @@ entries:
         rested: true
     premades:
     - name: Dwarf Axe Siegebreaker
-      description: Original authored reference. Use Dwarf Siegebreaker build above to make an editable variant with STR 20 and Iron Stance.
+      description: |-
+        Original authored reference. Use Dwarf Siegebreaker build above to make an editable variant with STR 20 and Iron Stance.

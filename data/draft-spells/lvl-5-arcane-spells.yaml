@@ -360,7 +360,7 @@ entries:
 
     After the spell's duration, it becomes inert and inoperable except by arcane means.
   summon_links:
-  - Siege golem
+  - "Siege Golem"
 - name: "Shadow Apparition"
   id: arcane_shadow_apparition
   group: arcane
@@ -383,7 +383,7 @@ entries:
 
     Possess pauses the duration of the spell for its 1d4-round possession.
   summon_links:
-  - Shadow apparition
+  - "Shadow Apparition"
 - name: "Skeletal Servant"
   id: arcane_skeletal_servant
   group: arcane
@@ -409,7 +409,7 @@ entries:
     * Skeletal Swordsman - Gains an arcane martial medium or heavy blade that it is proficient with. Gains 1 block at the start of combat and has a +1 to block checks. +3d12 max HP
     * Skeletal Priest - Conjures a horn that the skeletal servant can use as an action to either deal 1d12 psychic damage to a creature within 40 ft, or grant an ally within 40 ft 1d12 temporary health, or heal an undead within range for 1d12 health. Grant it a cantrip that you can cast. It has a +3 as the casting modifier.
   summon_links:
-  - monster: skeleton servant
+  - monster: "Skeleton Servant"
   summon_source: dnd spreadsheet.xlsx / spells!M117
 - name: Yterpolate
   id: arcane_yterpolate

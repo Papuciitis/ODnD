@@ -21,25 +21,27 @@ entries:
   - name: Great Weapon Fighting
     description: |-
       When you roll a 1 or 2 on a damage die for an attack you make with a melee weapon that you are wielding with two hands you can reroll the die and must use the new roll even if the new roll is a 1 or a 2.
-  - name: Second Wind (Champion alternative)
+  - name: "Second Wind"
     description: |-
-      Bonus action; regain 20 HP. Regain this use after a short or long rest. This is the published Champion NPC's fixed Second Wind, replacing the unknown fighter-level formula.
+      Bonus action; regain 20 HP. Regain this use after a short or long rest.
   - name: Action Surge
     description: |-
       Once per short or long rest, take one additional action on your turn. This grants no extra bonus action or reaction. Uses the existing basic Action Surge rule; higher-level extra uses are not granted.
-  - name: Rallying Cry (Knight Leadership alternative)
+  - name: "Rallying Cry"
     description: |-
-      Action; once per short or long rest, activate Leadership for 1 minute. When a nonhostile creature the captain can see within 30 ft. makes an attack roll or saving throw, it may add 1d4 if it can hear and understand it. Only one Leadership die can apply to a roll. The effect ends if the captain is Incapacitated. Uses the existing Knight action instead of a healing formula based on an unrecorded fighter level.
+      Action; once per short or long rest, activate Leadership for 1 minute. When a nonhostile creature the captain can see within 30 ft. makes an attack roll or saving throw, it may add 1d4 if it can hear and understand it. Only one Leadership die can apply to a roll. The effect ends if the captain is Incapacitated.
   - name: Great Weapon Master
     description: |-
       On your turn, after an unblocked melee critical strike or reducing a creature to 0 HP with a melee weapon, you may make one melee weapon attack as a bonus action. Before attacking with a proficient heavy melee weapon, you may take -5 to the attack roll to add +10 damage on an unblocked strike. Preserve this explicit creature feature; it does not add an extra bonus action.
   actions:
   - name: Greataxe
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d12+3 Slashing.'
-  - name: Short-sword
-    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5ft. Unblocked strike: 1d6+3 Slashing.'
-  - name: Short-sword (Offhand)
-    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5ft. Unblocked strike: 1d6 Slashing.'
+  - name: "Short-Sword"
+    description: |-
+      Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+3 Slashing.
+  - name: "Short-Sword (Offhand)"
+    description: |-
+      Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6 Slashing.
   - name: Claws
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d4+3 Slashing.'
   additional_rules: Has adamantine plate armor
@@ -48,8 +50,7 @@ entries:
   saving_throws: STR +6; DEX +1; CON +6; INT 0; WIS 0; CHA 0
   height: 6 ft 5 in
   weight: 220 pounds
-  armor_rules: |-
-    Existing equipment alternative: Plated armor suit for the source's adamantine plate. Block 2, Protection 3, Physical reduction 2, Bulk 9, Slow 4. Fixed creature AC 18 and speed 35 ft. are retained as printed monster statistics, rather than recalculated as a player build.
+  armor_rules: "Plated armor suit. Block 2, Protection 3, Physical reduction 2, Bulk 9, Slow 4. Fixed creature AC 18 and speed 35 ft. are retained as printed monster statistics, rather than recalculated as a player build."
   cr: '3'
   ability_score_status: reconstructed
   senses: passive Perception 10 (untrained default; special senses not recorded)

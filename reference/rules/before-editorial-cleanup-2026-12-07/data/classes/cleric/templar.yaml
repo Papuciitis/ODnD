@@ -1,0 +1,91 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/cleric-x/1-templar
+- name: Templar
+  group: Cleric archetypes
+  sections:
+  - name: Martial training
+    rules: At 1st cleric level, gain proficiency with medium armor, light shields, and 2 martial weapon groups of choice.
+  - name: Might
+    rules: At 2nd cleric level, you can spend 1 rest die to cause a melee bludgeoning weapon or melee spell attack to deal
+      2d6 extra damage. You can only do so once per turn.
+  - name: Favored spells
+    rules: |-
+      At 3rd cleric level, you take on the tradition of favoring spells.
+
+      At every oath spell level known, designate one spell you know as a favored spell. This also applies when you gain higher levels of spells known.
+
+      Once chosen, the favored spell cannot be switched out.
+
+      Per long rest, you gain a number of favor points equal to your total level. It can be used to cast favored spells. You must spend a number of points equal to the spells would-be level.
+  - name: Templar blessing
+    intro: |+
+      At 4th cleric level, choose one ability from the list below:
+
+    options:
+    - name: Aura
+      rules: |
+        Gain a +1 bonus to all saves. This increases to +2 at 7th character level. You may grant an ally within 30 feet a +2 bonus to a saving throw as a reaction.
+    - name: Blessed health
+      rules: |
+        max HP is increased by 5, gain a +1 bonus to strength, Might deals an extra 1d6 damage.
+    - name: Counter magics
+      rules: |
+        You can spend 2 rest dice to cast dispel magic. The target must be a spell targeting you or a creature or object within 15 feet. Gain a +1 to arcana checks. This bonus is doubled if your intent is to destroy, dispel, or vanquish the object or subject of study.
+    - name: Evil slayer
+      rules: |
+        If you slay an undead, fiendish, or evil otherworldly creature with Might, the rest dice cost of it is restored, and you restore 1 favor point.
+    - name: Innate power
+      rules: |
+        Learn a minor and major hex.
+    - name: Inspiring call
+      rules: |
+        You may spend an action, a bonus action, and a move action to inspire all allies within hearing, restoring 1 rest die to them. You can do so only once per long rest, and an ally cannot benefit from it more than once per rest.
+    - name: Will to power
+      rules: |-
+        Your rest dice maximum is increased by 1. You may spend a rest die to restore 1d4 favor points.
+      bonuses:
+        restDice: 1
+  - name: Templar traits
+    intro: |+
+      At 5th cleric level, choose an upgrade:
+
+    options:
+    - name: Final stand
+      rules: |
+        You may spend 1 block in place of a rest die to use Might. You can also choose to dispel an AC providing or temporary block providing spell in place of spending a rest die for Might.
+    - name: Rune power
+      rules: |
+        Learn a greater rune hex. Upgrade it once.
+    - name: Great power
+      rules: |
+        You may use Might once per rest without spending a rest die. Might deals an extra 1d6 damage.
+    - name: Oathkeeper
+      rules: |
+        When might is used to slay opponents of your cleric Oath, or malignant or malevolent entities, you regain 1 rest die.
+    - name: Scroll wisdom
+      rules: |
+        Increase by 1 the maximum spell level you can cast with favor points. You can also spend favor points on other spells you know, at the usual cost of 1 point per spell level. Restore 1 favor point whenever you finish a rest.
+    - name: Shield of faith
+      rules: |
+        You gain a +1 bonus to AC against attacks from enemies that are opponents of your cleric oath, and gain 1 temporary block at the start of combat when engaging with such creatures or entities. You gain advantage to saves vs disease and curses.
+    - name: Truly blessed
+      rules: |-
+        Gain another templar blessing. Reduce all magical damage you take by 1.
+  - name: Oath-bearer
+    intro: |+
+      At 6th cleric level, choose one ability from the list below:
+
+    options:
+    - name: Burning might
+      rules: |
+        The melee weapon used for Might retains power after its attack. For the following 2d4 turns, the weapon deals an amount of extra fire damage equal to the number of turns remaining. Gain proficiency with smiths tools.
+    - name: Exemplar
+      rules: |
+        Gain an extra templar blessing and trait. Gain +1 to an ability score of your choice.
+        * Un-flinching- Your insight, perception, investigation, and religion checks gain a +2 bonus. You gain 5 save rerolls per long rest.
+    - name: Vessel
+      rules: |-
+        Regain 2 favor points whenever you finish a rest. Your rest dice maximum increases by 1.
+      bonuses:
+        restDice: 1

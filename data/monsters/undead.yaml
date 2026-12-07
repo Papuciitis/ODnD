@@ -17,49 +17,40 @@ entries:
   traits:
   - name: Innate Spellcasting
     description: The graveworm colossus's innate spellcasting ability is Charisma (save DC 17).
-  - name: Magic resistance
+  - name: "Magic Resistance"
     description: The graveworm colossus has advantage on saving throws against spells and other magical effects.
   - name: Magic Weapons
     description: The graveworm colossus's weapon attacks are magical.
   - name: Shadow Camouflage
     description: |-
-      While in dim light or darkness, the creature can take Hide as a bonus action and has advantage on Dexterity (Stealth) checks. Existing alternative: the complete Shadow Camouflage trait of the Nightshade Zombie in the same campaign export.
-  - name: Turn Resistance aura
+      While in dim light or darkness, the creature can take Hide as a bonus action and has advantage on Dexterity (Stealth) checks.
+  - name: "Turn Resistance Aura"
     description: |-
       The graveworm colossus and any other undead creature within 30 feet of it have advantage on saving throws against any effect that turns undead.
   - name: Sunlight Weakness
     description: |-
-      While in sunlight, the creature has disadvantage on attack rolls, ability checks and saving throws. Existing alternative: the complete Nightshade Zombie sunlight trait replaces the copied Turn Resistance text.
+      While in sunlight, the creature has disadvantage on attack rolls, ability checks and saving throws.
   actions:
   - name: Bite
     description: |-
-      Melee attack +14, reach 10 ft., Block DC 22. Unblocked strike: 3d8+9 piercing damage. A Large or smaller target must make the source DC 20 Dexterity save or be swallowed. Swallowed creatures are Blinded and Pinned with total cover from outside. At the start of the graveworm colossus's turn, each takes 6d6 necrotic damage and makes DC 17 Constitution save; on failure its HP maximum falls by the necrotic damage taken until a long rest. At HP maximum 0 it dies, rises as a Nightshade Zombie on its own initiative, and is regurgitated within 10 ft. Taking at least 30 damage in one turn from inside forces the graveworm colossus to make DC 21 Constitution save at that turn's end or regurgitate all swallowed creatures Prone within 10 ft. On its death, escape takes 20 feet of movement, exiting Prone. Size/trigger uses the existing SRD Purple Worm swallow alternative; campaign necrotic effects remain.
+      Melee attack +14, reach 10 ft., Block DC 22. Unblocked strike: 3d8+9 piercing damage. A Large or smaller target must make the DC 20 Dexterity save or be swallowed. Swallowed creatures are Blinded and Pinned with total cover from outside. At the start of the graveworm colossus's turn, each takes 6d6 necrotic damage and makes DC 17 Constitution save; on failure its HP maximum falls by the necrotic damage taken until a long rest. At HP maximum 0 it dies, rises as a Nightshade Zombie on its own initiative, and is regurgitated within 10 ft. Taking at least 30 damage in one turn from inside forces the graveworm colossus to make DC 21 Constitution save at that turn's end or regurgitate all swallowed creatures Prone within 10 ft. On its death, escape takes 20 feet of movement, exiting Prone.
   - name: Stinger
     description: |-
-      Melee attack +14, reach 10 ft., Block DC 22. Unblocked strike: 3d6+9 piercing damage. Then DC 20 Constitution save: 12d6 poison damage on failure, half on success. Existing SRD Purple Worm stinger supplies the omitted save outcome.
-  - name: Swallowed (ongoing effect)
+      Melee attack +14, reach 10 ft., Block DC 22. Unblocked strike: 3d6+9 piercing damage. Then DC 20 Constitution save: 12d6 poison damage on failure, half on success.
+  - name: "Swallowed (Ongoing Effect)"
     description: |-
       This is the Bite's ongoing stomach effect, not an additional action. Resolve it at the start of the graveworm colossus's turn as described in Bite; do not deal the damage twice.
-  - name: Summon Undead (1/day)
+  - name: "Summon Undead (1/Day)"
     description: |-
-      Action; once per day choose one source group: 1d8+8 Shadows, 1d4+2 Nightshade Zombies, 1d4+2 Wraiths, or 1d4 Dread Specters. They appear in unoccupied spaces within 60 ft., act as allies, and cannot summon or create other creatures. They remain for 1 minute, until they or the summoner die, or until dismissed by the summoner as an action. These missing procedure/range/control/duration details use the existing 5e Graveworm Colossus Summon Undead alternative by rferries; campaign summon choices and quantities are retained.
-  - name: Multiattack (existing alternative)
-    description: Makes one Bite attack and one Stinger attack, using the existing SRD Purple Worm action sequence.
+      Action; once per day choose one group: 1d8+8 Shadows, 1d4+2 Nightshade Zombies, 1d4+2 Wraiths, or 1d4 Dread Specters. They appear in unoccupied spaces within 60 ft., act as allies, and cannot summon or create other creatures. They remain for 1 minute, until they or the summoner die, or until dismissed by the summoner as an action.
+  - name: "Multiattack"
+    description: |-
+      Makes one Bite attack and one Stinger attack.
   description: |-
     A graveworm colossus is a gargantuan behemoth which is a Shadowfell-native relative of the purple worm, and is utterly black in color.
+
     Nightcrawlers resembled purple worms, but were covered in solid black, chitinous armor. Even the teeth and the inside of the mouth were black. They were approximately 100 feet (30 meters) long and weighed 55,000 pounds (25,000 kilograms).
-  additional_rules: |-
-    The graveworm colossus can cast the following spells, requiring no material components:
-    At will: Wither, Bestow affliction, Darkness, arcane eye, Dispel magic (as a 5th-level spell), Accelerate*, Minor invisibility, Third eye*
-    3/day: Direfrost (at the replacement's printed level), Enchant: Madness, Arcane chains (as a 5th-level spell)
-    1/day: Power word: Perish, Arcane chains (at the replacement's printed level), Ethereal gate
-    *The graveworm colossus casts these spells on itself before combat.
-    Senses: blindsight 30 ft., darkvision 120 ft., tremorsense 60 ft., passive Perception 26
-    Languages: Undercommon, telepathy 100 ft.
-    A swallowed creature is blinded and Pinned and has total cover against attacks and other effects outside the graveworm colossus.
-    At the start of each of the graveworm colossus's turns, each creature swallowed by the graveworm colossus takes 21 (6d6) necrotic damage and must succeed on a DC 17 Constitution saving throw or have its hit point maximum reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target completes a long rest. The target dies if this effect reduces its hit point maximum to 0.
-    Creatures which die inside the graveworm colossus's stomach immediately rise as nightshade zombies under the graveworm colossus's control, retaining their place in the initiative order, and are immediately regurgitated by the graveworm colossus, landing in a space within 10 feet of the graveworm colossus.
-    If the graveworm colossus takes 30 damage or more on a single turn from a creature inside it, the graveworm colossus must succeed on a DC 21 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the graveworm colossus. If the graveworm colossus dies, a swallowed creature is no longer Pinned by it and can escape from the corpse by using 20 feet of movement, exiting prone.
+  additional_rules: "The graveworm colossus can cast the following spells, requiring no material components:\nAt will: Wither, Bestow affliction, Darkness, arcane eye, Dispel magic (as a 5th-level spell), Accelerate*, Minor invisibility, Third eye*\n3/day: Direfrost (at its printed level), Enchant: Madness, Arcane chains (as a 5th-level spell)\n1/day: Power word: Perish, Arcane chains (at its printed level), Ethereal gate\n*The graveworm colossus casts these spells on itself before combat.\nSenses: blindsight 30 ft., darkvision 120 ft., tremorsense 60 ft., passive Perception 26\nLanguages: Undercommon, telepathy 100 ft.\nA swallowed creature is blinded and Pinned and has total cover against attacks and other effects outside the graveworm colossus.\nAt the start of each of the graveworm colossus's turns, each creature swallowed by the graveworm colossus takes 21 (6d6) necrotic damage and must succeed on a DC 17 Constitution saving throw or have its hit point maximum reduced by an amount equal to the necrotic damage taken. This reduction lasts until the target completes a long rest. The target dies if this effect reduces its hit point maximum to 0.\nCreatures which die inside the graveworm colossus's stomach immediately rise as nightshade zombies under the graveworm colossus's control, retaining their place in the initiative order, and are immediately regurgitated by the graveworm colossus, landing in a space within 10 feet of the graveworm colossus.\nIf the graveworm colossus takes 30 damage or more on a single turn from a creature inside it, the graveworm colossus must succeed on a DC 21 Constitution saving throw at the end of that turn or regurgitate all swallowed creatures, which fall prone in a space within 10 feet of the graveworm colossus. If the graveworm colossus dies, a swallowed creature is no longer Pinned by it and can escape from the corpse by using 20 feet of movement, exiting prone."
   senses: blindsight 30 ft., darkvision 120 ft., tremorsense 60 ft., passive Perception 26
   languages: Undercommon, telepathy 100 ft.
   immunities: cold; poison; bludgeoning NM; piercing NM; slashing NM; Fatigue; poisoned
@@ -83,15 +74,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: free action.
-
-      Range: self.
-
-      Components: none.
-
-      Passive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.
-      Active: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light.
+    current_rule: "Casting: free action.\n\nRange: self.\n\nComponents: none.\n\nPassive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.\n\nActive: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light."
   - source_spell: finger of death
     name: "Power Word: Perish"
     group: Oath spells
@@ -99,17 +82,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '6'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 feet.
-
-      Duration: 1 hour or combat, special.
-
-      Components: verbal, somatic, 1 rest die..
-
-      As an action, spend 1 rest die and speak a word of power to attack a creatures soul directly, dealing 7d10 necrotic damage, and half as much on a successful wisdom save.
-      If this kills the target, the spell slot is refunded, and your lifespan is extended by 1 year if the target is a small or larger sentient humanoid that is not undead.
+    current_rule: "Casting: action.\n\nRange: 30 feet.\n\nDuration: 1 hour or combat, special.\n\nComponents: verbal, somatic, 1 rest die.\n\nAs an action, spend 1 rest die and speak a word of power to attack a creature's soul directly, dealing 7d10 necrotic damage, or half as much on a successful Wisdom save.\n\nIf this kills the target, the spell slot is refunded, and your lifespan is extended by 1 year if the target is a small or larger sentient humanoid that is not undead."
   - source_spell: hold monster
     name: "Arcane Chains"
     group: Arcane spells
@@ -117,17 +90,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '5'
-    current_rule: |-
-      Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).
-
-      Range: 60 ft.
-
-      Duration: 40 minutes.
-
-      Components: verbal, somatic.
-
-      As an action, force a creature within range to make a charisma save. On a failure, you manifest runed chains that bind the creature in place, and tether to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.
-      Other creatures can also attempt to break or dispel the chains.
+    current_rule: "Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).\n\nRange: 60 ft.\n\nDuration: 40 minutes.\n\nComponents: verbal, somatic.\n\nAs an action, force a creature within range to make a Charisma save. On a failure, you manifest runed chains that bind the creature in place, and are tethered to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to a teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.\n\nOther creatures can also attempt to break or dispel the chains."
   - source_spell: detect magic
     name: "Arcane Eye"
     group: Arcane cantrips
@@ -152,18 +115,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
-    current_rule: |-
-      Casting: action.
-
-      Range: 20 feet.
-
-      Duration: special.
-
-      Components: somatic, verbal.
-
-      As an action, cause a creature or object to be dispelled. Make an arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the targets level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.
-      On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
-      Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
+    current_rule: "Casting: action.\n\nRange: 20 feet.\n\nDuration: special.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature or object to be dispelled. Make an Arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the target's level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.\n\nOn a failure, continue onwards down the list of effects, ordered by DC from greatest to least.\n\nPermanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns."
   - source_spell: invisibility
     name: "Minor Invisibility"
     group: Arcane spells
@@ -188,18 +140,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 30 ft.
-
-      Duration: permanent, special.
-
-      Components: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).
-
-      As an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)
-      Direfrost is difficult terrain, creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increases by 1 per turn spent in direfrost (maximum 10.)
-      Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
+    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\nDirefrost is difficult terrain. Creatures must make a Strength save to not become snared, requiring a Strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
   - source_spell: plane shift
     name: "Ethereal Gate"
     group: Arcane spells
@@ -207,18 +148,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '5'
-    current_rule: |-
-      Casting: 1 hour.
-
-      Range: 15 ft.
-
-      Duration: permanent.
-
-      Components: verbal, somatic, material(3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).
-
-      As an hour long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd level spell slot or equivalent scroll to open a gate to this locations equivalent location in the ethereal realm ( subject to the GM). The portal remains open for 6d10 turns.
-      An equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).
-      Portals that are placed too close to one another may disrupt one another ( subject to the GM. )
+    current_rule: "Casting: 1 hour.\n\nRange: 15 ft.\n\nDuration: permanent.\n\nComponents: verbal, somatic, material (3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).\n\nAs an hour-long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd-level spell slot or equivalent scroll to open a gate to this location's equivalent location in the ethereal realm (subject to the GM). The portal remains open for 6d10 turns.\n\nAn equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 Arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).\n\nPortals that are placed too close to one another may disrupt one another (subject to the GM)."
   - source_spell: contagion
     name: "Bestow Affliction"
     group: Occult spells
@@ -226,21 +156,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 80/240 feet.
-
-      Duration: concentration.
-
-      Components: Verbal, Somatic.
-
-      As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a constitution save. On a failure, the target suffers the following effects:
-      * 2d6 acid damage
-      * 2d6 poison damage
-      * The target becomes afflicted, and must make a constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.
-      * Any creature the target comes into physical contact with must make a constitution save to not become afflicted.
-      * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.
+    current_rule: "Casting: 1 action.\n\nRange: 80/240 feet.\n\nDuration: concentration.\n\nComponents: Verbal, Somatic.\n\nAs an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:\n* 2d6 acid damage\n* 2d6 poison damage\n* The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.\n* Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.\n* If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently."
   - source_spell: confusion
     name: 'Enchant: Madness'
     group: Arcane spells
@@ -248,18 +164,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '5'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 30 ft.
-
-      Duration: 10 minutes..
-
-      Components: verbal, somatic.
-
-      As an action, force a creature to make an intelligence and constitution save.
-      On a failure, the target is distracted and under a madness effect, requiring them to spend a bonus action or move action to giggle for the duration of the spell. If they fail both saves, they must do so twice.
-      On a critical failure in either, the creature takes 2d8 psychic damage and you can issue it a command or question that it must answer truthfully.
+    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: 10 minutes.\n\nComponents: verbal, somatic.\n\nAs an action, force a creature to make an Intelligence and Constitution save.\n\nOn a failure, the target is distracted and under a madness effect, requiring them to spend a bonus action or move action to giggle for the duration of the spell. If they fail both saves, they must do so twice.\n\nOn a critical failure in either, the creature takes 2d8 psychic damage and you can issue it a command or question that it must answer truthfully."
   - source_spell: darkness
     name: Darkness
     group: Occult cantrips
@@ -267,15 +172,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 foot sphere within 60 feet.
-
-      Components: somatic.
-
-      As an action, cause an 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
-      Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+    current_rule: "Casting: action.\n\nRange: 30 foot sphere within 60 feet.\n\nComponents: somatic.\n\nAs an action, cause a 30-foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.\n\nPassive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -283,16 +180,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '2'
-    current_rule: |-
-      Casting: action.
-
-      Range: 60 feet.
-
-      Duration: instant.
-
-      Components: somatic, verbal.
-
-      As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.
+    current_rule: "Casting: action.\n\nRange: 60 feet.\n\nDuration: instant.\n\nComponents: somatic, verbal.\n\nAs an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a Constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage."
   - source_spell: haste
     name: Accelerate
     group: Arcane spells
@@ -300,18 +188,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: Object 10 ft.
-
-      Duration: 1 minute.
-
-      Components: verbal, somatic.
-
-      As an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).
-      If the target is a creature, it has their movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.
-      If the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration.
+    current_rule: "Casting: 1 action.\n\nRange: Object 10 ft.\n\nDuration: 1 minute.\n\nComponents: verbal, somatic.\n\nAs an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).\n\nIf the target is a creature, it has its movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.\n\nIf the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration."
   size: Gargantuan
   type: undead
   alignment: chaotic evil
@@ -337,21 +214,24 @@ entries:
     wis: '10'
     cha: '8'
   traits:
-  - name: Amorphus
+  - name: "Amorphous"
     description: The shadow can move through a space as narrow as 1 inch wide without squeezing.
   - name: Shadow Stealth
-    description: While in dim light or darkness, the shadow can Hide as a bonus action (existing SRD Shadow trait).
-  - name: Sunlgiht Weakness
-    description: While in sunlight the shadow has disadvantage on attack rolls ability checks and saving throws.
+    description: |-
+      While in dim light or darkness, the shadow can Hide as a bonus action.
+  - name: "Sunlight Weakness"
+    description: |-
+      While in sunlight the shadow has disadvantage on attack rolls, ability checks and saving throws.
   - name: Undead Nature
-    description: A shadow doesn't require air food drink or sleep.
+    description: |-
+      A shadow doesn't require air, food, drink or sleep.
   - name: Dark Disposition
     description: |-
       From the darkness the shadow reaches out to feed on living creatures' vitality. They can consume any living creature but they are especially drawn to creatures untainted by evil. A creature that lives a life of goodness and piety consigns its basest impulses and strongest temptations to the darkness where the shadows hunger.
   actions:
   - name: Strength Drain
     description: |-
-      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 2d6+2 necrotic damage and Strength reduced by 1d4. The target dies if its Strength becomes 0; otherwise the reduction ends after a short or long rest. A non-evil humanoid killed by this attack rises as a shadow 1d4 hours later. The unsupported campaign 'DC 8' annotation is replaced by the complete existing SRD Shadow ability, which has no saving throw.
+      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 2d6+2 necrotic damage and Strength reduced by 1d4. The target dies if its Strength becomes 0; otherwise the reduction ends after a short or long rest. A non-evil humanoid killed by this attack rises as a shadow 1d4 hours later. This ability has no saving throw.
   additional_rules: |-
     Senses: darkvision 60 ft., passive Perception 10
     Languages: ---
@@ -394,16 +274,16 @@ entries:
   actions:
   - name: Life Drain
     description: |-
-      Melee attack +6, reach 5 ft., Block DC 14. Unblocked strike: 4d8+3 necrotic damage; DC 14 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0. Existing SRD Wraith supplies the missing duration and death clause.
+      Melee attack +6, reach 5 ft., Block DC 14. Unblocked strike: 4d8+3 necrotic damage; DC 14 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0.
   - name: Create Specter
     description: |-
-      Action; target a humanoid corpse within 10 ft. that died violently no longer than 1 minute ago. Its spirit rises as a Specter in its space or the nearest empty space under the wraith's control. It can control no more than seven specters this way. Existing complete SRD Wraith ability.
+      Action; target a humanoid corpse within 10 ft. that died violently no longer than 1 minute ago. Its spirit rises as a Specter in its space or the nearest empty space under the wraith's control. It can control no more than seven specters this way.
   additional_rules: |-
     Senses: darkvision 60 ft., passive Perception 12
     Languages: any
   senses: darkvision 60 ft., passive Perception 12
   languages: any
-  immunities: necrotic; poison; charmed; Fatigue; grappled; paralyzed; petrified; poisioned; prone; Pinned
+  immunities: "necrotic; poison; charmed; Fatigue; grappled; paralyzed; petrified; poisoned; prone; Pinned"
   resistances: acid; cold; fire; lightning; thunder; bludgeoning NM; piercing NM; slashing NM
   saving_throws: STR -2; DEX +3; CON +3; INT +1; WIS +2; CHA +2
   cr: '5'
@@ -433,21 +313,22 @@ entries:
   - name: Incorporeal Movement
     description: |-
       The specter can move through other creatures and objects as if they were difficult terrain. It takes 5 (1d10) force damage if it ends its turn inside an object.
-  - name: Sunlight sensitivity
+  - name: "Sunlight Sensitivity"
     description: |-
       While in sunlight the specter has disadvantage on attack rolls as well as on Wisdom (Perception) checks that rely on sight.
   - name: Undead Nature
-    description: A specter doesn't require air food drink or sleep.
+    description: |-
+      A specter doesn't require air, food, drink or sleep.
   actions:
   - name: Life Drain
     description: |-
-      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 3d6 necrotic damage; DC 10 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0. Missing duration/death wording uses the existing SRD Specter ability.
+      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 3d6 necrotic damage; DC 10 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0.
   additional_rules: |-
     Senses: darkvision 60 ft., passive Perception 10
     Languages: any, but can't speak
   senses: darkvision 60 ft., passive Perception 10
   languages: any, but can't speak
-  immunities: necrotic; posion; charmed; Fatigue; grappled; paralyzed; petrified; poisoned; prone; Pinned; unconscious
+  immunities: "necrotic; poison; charmed; Fatigue; grappled; paralyzed; petrified; poisoned; prone; Pinned; unconscious"
   resistances: acid; cold; fire; lightning; thunder; bludgeoning NM; piercing NM; slashing NM
   saving_throws: STR -5; DEX +2; CON +0; INT +0; WIS +0; CHA +0
   cr: '1'
@@ -483,7 +364,7 @@ entries:
   actions:
   - name: Life Drain
     description: |-
-      Melee attack +9, reach 5 ft., Block DC 17. Unblocked strike: 14d8 necrotic damage; DC 16 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0. Campaign damage and DC are retained; missing duration/death wording uses existing SRD Specter Life Drain.
+      Melee attack +9, reach 5 ft., Block DC 17. Unblocked strike: 14d8 necrotic damage; DC 16 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0.
   additional_rules: |-
     Senses: darkvision 60 ft., passive Perception 12
     Languages: any, but can't speak
@@ -516,9 +397,9 @@ entries:
     wis: '13'
     cha: '12'
   traits:
-  - name: Aggresive
+  - name: "Aggressive"
     description: |-
-      As a bonus action, move up to its speed toward a hostile creature it can see. Existing SRD Orc Aggressive supplies the empty trait.
+      As a bonus action, move up to its speed toward a hostile creature it can see.
   - name: Innate Spellcasting
     description: The zombie's innate spellcasting ability is Constitution (save DC 14).
   - name: Shadow Camouflage
@@ -527,16 +408,18 @@ entries:
   - name: Shadow Sight
     description: Magical darkness doesn't impede the zombie's darkvision.
   - name: Sunlight Weakness
-    description: While in sunlight the zombie has disadvantage on attack rolls ability checks and saving throws.
+    description: |-
+      While in sunlight the zombie has disadvantage on attack rolls, ability checks and saving throws.
   - name: Undead Fortitude
     description: |-
       If damage reduces the zombie to 0 hit points it must make a Constitution saving throw with a DC of 5 + the damage taken unless the damage is radiant or from a critical hit. On a success the zombie drops to 1 hit point instead.
   actions:
   - name: Life Drain
     description: |-
-      Melee attack +9, reach 5 ft., Block DC 17. Unblocked strike: 6d8 necrotic damage; DC 17 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0. Campaign damage/DC retained; missing duration/death wording uses existing SRD Wraith Life Drain.
+      Melee attack +9, reach 5 ft., Block DC 17. Unblocked strike: 6d8 necrotic damage; DC 17 Constitution save or HP maximum reduced by damage taken until a long rest. The target dies if its HP maximum becomes 0.
   description: |-
     A much stronger relative of the wight, native to the Shadowfell. Nightshade zombies look much like ordinary, Material Plane-native zombies, but are easily distinguishable from their lesser cousins by the fell aura emanating from them, visible to the naked eye as purple-black smoke curling around the corpse.
+
     One would be remiss to treat nightshades as flippantly as ordinary zombies. Nightshades lack the shambling gait of ordinary zombies; they are capable of incredible bursts of speed which close large distances quickly. Their touch can drain your very life force, and when you're nothing more than a withered husk, your corpse is infused with energy from the Shadowfell, and you join their ranks. As if that weren't enough, these creatures' shadow magic protects them from injury, and they spread deadly diseases which can debilitate their victims for days on end if they even survive an encounter with a nightshade. Worst of all: they're as intelligent as humans, and can plan and strategize. One has to wonder how the world has not yet been overrun by these monstrosities.
   additional_rules: |-
     The zombie can cast the following spells, requiring no material components:
@@ -566,15 +449,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: free action.
-
-      Range: self.
-
-      Components: none.
-
-      Passive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.
-      Active: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light.
+    current_rule: "Casting: free action.\n\nRange: self.\n\nComponents: none.\n\nPassive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.\n\nActive: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light."
   - source_spell: hold monster
     name: "Arcane Chains"
     group: Arcane spells
@@ -582,17 +457,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '5'
-    current_rule: |-
-      Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).
-
-      Range: 60 ft.
-
-      Duration: 40 minutes.
-
-      Components: verbal, somatic.
-
-      As an action, force a creature within range to make a charisma save. On a failure, you manifest runed chains that bind the creature in place, and tether to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.
-      Other creatures can also attempt to break or dispel the chains.
+    current_rule: "Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).\n\nRange: 60 ft.\n\nDuration: 40 minutes.\n\nComponents: verbal, somatic.\n\nAs an action, force a creature within range to make a Charisma save. On a failure, you manifest runed chains that bind the creature in place, and are tethered to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to a teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.\n\nOther creatures can also attempt to break or dispel the chains."
   - source_spell: detect magic
     name: "Arcane Eye"
     group: Arcane cantrips
@@ -617,21 +482,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 80/240 feet.
-
-      Duration: concentration.
-
-      Components: Verbal, Somatic.
-
-      As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a constitution save. On a failure, the target suffers the following effects:
-      * 2d6 acid damage
-      * 2d6 poison damage
-      * The target becomes afflicted, and must make a constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.
-      * Any creature the target comes into physical contact with must make a constitution save to not become afflicted.
-      * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.
+    current_rule: "Casting: 1 action.\n\nRange: 80/240 feet.\n\nDuration: concentration.\n\nComponents: Verbal, Somatic.\n\nAs an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:\n* 2d6 acid damage\n* 2d6 poison damage\n* The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.\n* Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.\n* If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently."
   - source_spell: darkness
     name: Darkness
     group: Occult cantrips
@@ -639,15 +490,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 foot sphere within 60 feet.
-
-      Components: somatic.
-
-      As an action, cause an 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
-      Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+    current_rule: "Casting: action.\n\nRange: 30 foot sphere within 60 feet.\n\nComponents: somatic.\n\nAs an action, cause a 30-foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.\n\nPassive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   size: Medium
   type: undead
   alignment: lawful evil
@@ -673,9 +516,9 @@ entries:
     description: |-
       The unborn death colossus is immune to any spell or effect that would alter its form. The unborn death colossus is immune to effects that turn undead.
   - name: Innate Spellcasting
-    description: The unborn death colossus's innate spellcasting ability is Wisdom (save DC 22 +15 to hit with spell
-      attacks).
-  - name: Legendary Resistance (3/day)
+    description: |-
+      The unborn death colossus's innate spellcasting ability is Wisdom (save DC 22, +15 to hit with spell attacks).
+  - name: "Legendary Resistance (3/Day)"
     description: If the unborn death colossus fails a saving throw it can choose to succeed instead.
   - name: Magic Resistance
     description: The unborn death colossus has advantage on saving throws against spells and other magical effects.
@@ -685,27 +528,25 @@ entries:
   actions:
   - name: Withering Touch
     description: |-
-      Melee attack +16, reach 10 ft., Block DC 24. Unblocked strike: 8d6+7 necrotic damage; DC 22 Constitution save or HP maximum reduced by that necrotic damage until a long rest. A target reduced to HP maximum 0 dies and becomes a Nightshade Zombie as described by Negative Energy Aura. Missing HP-reduction duration uses existing SRD Wraith Life Drain.
+      Melee attack +16, reach 10 ft., Block DC 24. Unblocked strike: 8d6+7 necrotic damage; DC 22 Constitution save or HP maximum reduced by that necrotic damage until a long rest. A target reduced to HP maximum 0 dies and becomes a Nightshade Zombie as described by Negative Energy Aura.
   - name: Death Ray
     description: |-
-      Action; range 120 ft.; DC 22 Constitution save. Failure: 13d8+30 necrotic damage; success: half damage. If the save fails, reduce HP maximum by necrotic damage taken until a long rest. At HP maximum 0 the target dies and becomes a Nightshade Zombie as described by Negative Energy Aura. Saving-throw effect; cannot be Blocked. Missing duration uses existing SRD Wraith Life Drain.
-  - name: HP reduction (rider)
+      Action; range 120 ft.; DC 22 Constitution save. Failure: 13d8+30 necrotic damage; success: half damage. If the save fails, reduce HP maximum by necrotic damage taken until a long rest. At HP maximum 0 the target dies and becomes a Nightshade Zombie as described by Negative Energy Aura. Saving-throw effect; cannot be Blocked.
+  - name: "HP Reduction (Rider)"
     description: |-
-      The source rider is incorporated into Withering Touch and Death Ray. It is not a separate action and does not apply a second HP reduction.
+      The rider is incorporated into Withering Touch and Death Ray. It is not a separate action and does not apply a second HP reduction.
   - name: Summon Graveworm Colossus (Recharge 6)
     description: |-
-      Action; summon one Graveworm Colossus into an unoccupied space within the campaign's 60-ft. range. It fights at the unborn death colossus's command for up to 1 hour. Existing alternative: the published SpiralWorlds Unborn Death Colossus Summon Graveworm Colossus supplies the missing count, control and duration; the campaign's Recharge 6 is retained.
+      Action; summon one Graveworm Colossus into an unoccupied space within the 60-ft. range. It fights at the unborn death colossus's command for up to 1 hour.
   description: |-
     Atropals are stillborn godlings who spontaneously rise as undead. A soul-numbing cold comes before and follows after an unborn death colossus — the life energy of heroic creatures is suppressed in its foul aura, and the life force of lesser creatures is extinguished. An unborn death colossus is black with afterbirth, malformed and unfinished, and obviously undead. Not even divine intervention can breathe life into this miserable abomination.
+
     Its wet, wrinkled, and bloated humanoid body is surmounted by a hairless, overlarge head, with glassy, vacant eyes. It constantly drools stinking ichor as it mouths obscenities. Its arms are too slender and its tiny hands end in cruelly sharpened nails, while its legs are atrophied, dead things that hang uselessly below it. An unborn death colossus never walks, but always floats.
+
     When an unborn death colossus rises, the gods cringe, and seek to banish the horrid remnant by sealing it away in a separate cemetery plane or beneath the crypts of dead civilizations. Woe to the adventuring party or wizard-archeologist who untombs an unborn death colossus — once released, the unborn death colossus kills everything in a wider and wider swath until it is somehow neutralized.
+
     In combat, an unborn death colossus sends undead minions and nightcrawlers before it. An unborn death colossus is quick to cast dispel magic on foes, especially those using spells like death ward to protect themselves from negative energy.
-  additional_rules: |-
-    The unborn death colossus can cast the following spells, requiring no material components:
-    At will: Telekinesis (at the replacement's printed level), Direfrost (at the replacement's printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Arcane enervation (necrotic; at the replacement's printed level), Concealment rune (self only), Ethereal gate, Question evil, Waypoint
-    5/day: Accelerate, Illusory decoy, Power word: Nightmare
-    Senses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25
-    Languages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft
+  additional_rules: "The unborn death colossus can cast the following spells, requiring no material components:\nAt will: Telekinesis (at its printed level), Direfrost (at its printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Arcane enervation (necrotic; at its printed level), Concealment rune (self only), Ethereal gate, Question evil, Waypoint\n5/day: Accelerate, Illusory decoy, Power word: Nightmare\nSenses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\nLanguages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft"
   senses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25
   languages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft
   immunities: poison; bludgeoning NM; piercing NM; slashing NM; charmed; Fatigue; paralyzed; petrified; poisoned;
@@ -713,14 +554,14 @@ entries:
   resistances: cold; fire
   saving_throws: STR +7; DEX +2; CON +10; INT +7; WIS +15; CHA +9
   legendary_actions:
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: |-
       3 per round. Use one option at the end of another creature's turn; regain the budget at the start of its own turn.
-  - name: Touch (1 action)
+  - name: "Touch (1 Action)"
     description: Use Withering Touch.
-  - name: Death Ray (2 actions)
+  - name: "Death Ray (2 Actions)"
     description: Use Death Ray.
-  - name: Wail (3 actions)
+  - name: "Wail (3 Actions)"
     description: |-
       Each creature within 120 ft. that hears the wail makes a DC 22 Constitution save or gains 1 Fatigue. Saving-throw effect; cannot be Blocked.
   cr: '30'
@@ -756,17 +597,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: |-
-      Casting: action.
-
-      Range: 60 ft.
-
-      Duration: instant.
-
-      Components: verbal, somatic.
-
-      As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
-      The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
+    current_rule: "Casting: action.\n\nRange: 60 ft.\n\nDuration: instant.\n\nComponents: verbal, somatic.\n\nAs an action, ask the target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.\n\nThe target must be an undead, eldritch, occult, infernal, fiendish or demonic entity."
   - source_spell: elemental bane
     name: "Arcane Enervation"
     group: Arcane spells
@@ -774,17 +605,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: |-
-      Casting: 1 full round action..
-
-      Range: special..
-
-      Duration: 10 minutes..
-
-      Components: verbal, somatic, material (1 mana potion or gemstone, which is consumed).
-
-      As a full-round action, enhance your own abilities. For the duration, gain a +4 bonus to intelligence and initiative checks, gain 300 ft darkvision, gain echolocation, and a +1 bonus to saves.
-      At higher levels: Per level above 4th, increase the intelligence and initiative bonus by 1.
+    current_rule: "Casting: 1 full round action.\n\nRange: special.\n\nDuration: 10 minutes.\n\nComponents: verbal, somatic, material (1 mana potion or gemstone, which is consumed).\n\nAs a full-round action, enhance your own abilities. For the duration, gain a +4 bonus to Intelligence and initiative checks, gain 300 ft darkvision, gain echolocation, and gain a +1 bonus to saves.\n\nAt higher levels: Per level above 4th, increase the Intelligence and initiative bonus by 1."
   - source_spell: dispel magic
     name: "Dispel Magic"
     group: Arcane spells
@@ -792,18 +613,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
-    current_rule: |-
-      Casting: action.
-
-      Range: 20 feet.
-
-      Duration: special.
-
-      Components: somatic, verbal.
-
-      As an action, cause a creature or object to be dispelled. Make an arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the targets level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.
-      On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
-      Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
+    current_rule: "Casting: action.\n\nRange: 20 feet.\n\nDuration: special.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature or object to be dispelled. Make an Arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the target's level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.\n\nOn a failure, continue onwards down the list of effects, ordered by DC from greatest to least.\n\nPermanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns."
   - source_spell: cone of cold
     name: Direfrost
     group: Arcane spells
@@ -811,18 +621,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 30 ft.
-
-      Duration: permanent, special.
-
-      Components: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).
-
-      As an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)
-      Direfrost is difficult terrain, creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increases by 1 per turn spent in direfrost (maximum 10.)
-      Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
+    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\nDirefrost is difficult terrain. Creatures must make a Strength save to not become snared, requiring a Strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
   - source_spell: nondetection
     name: "Concealment Rune"
     group: Arcane spells
@@ -830,16 +629,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 30 ft.
-
-      Duration: 10 minutes, concentration..
-
-      Components: verbal, somatic.
-
-      As an action weave illusory runes around the target creature, object, or location, projecting an illusory bubble of obfuscation up to a range of 30 ft. Creatures and objects of the caster's choice within the area of effect are made invisible. Such Invisible creatures have aurasight to detect one another. Detection or scry abilities will not show the chosen targets for the duration of the spell.
+    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: 10 minutes, concentration.\n\nComponents: verbal, somatic.\n\nAs an action weave illusory runes around the target creature, object, or location, projecting an illusory bubble of obfuscation up to a range of 30 ft. Creatures and objects of the caster's choice within the area of effect are made invisible. Such Invisible creatures have aurasight to detect one another. Detection or scry abilities will not show the chosen targets for the duration of the spell."
   - source_spell: plane shift
     name: "Ethereal Gate"
     group: Arcane spells
@@ -847,18 +637,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '5'
-    current_rule: |-
-      Casting: 1 hour.
-
-      Range: 15 ft.
-
-      Duration: permanent.
-
-      Components: verbal, somatic, material(3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).
-
-      As an hour long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd level spell slot or equivalent scroll to open a gate to this locations equivalent location in the ethereal realm ( subject to the GM). The portal remains open for 6d10 turns.
-      An equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).
-      Portals that are placed too close to one another may disrupt one another ( subject to the GM. )
+    current_rule: "Casting: 1 hour.\n\nRange: 15 ft.\n\nDuration: permanent.\n\nComponents: verbal, somatic, material (3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).\n\nAs an hour-long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd-level spell slot or equivalent scroll to open a gate to this location's equivalent location in the ethereal realm (subject to the GM). The portal remains open for 6d10 turns.\n\nAn equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 Arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).\n\nPortals that are placed too close to one another may disrupt one another (subject to the GM)."
   - source_spell: arcane hand
     name: Telekinesis
     group: Arcane spells
@@ -866,21 +645,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 60 feet.
-
-      Duration: special.
-
-      Components: somatic, concentration.
-
-      As an action, cause one of the following effects:
-      * Stop a falling characters descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
-      * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
-      * Propel a small or smaller object, such as a stone or tool at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).
-      * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
-      * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
+    current_rule: "Casting: 1 action.\n\nRange: 60 feet.\n\nDuration: special.\n\nComponents: somatic, concentration.\n\nAs an action, cause one of the following effects:\n* Stop a falling character's descent, taking 1d4 psychic damage per every 10 feet fallen past 40.\n* Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.\n* Propel a small or smaller object, such as a stone or tool, at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).\n* Leap to a target destination within range. If you need to make Acrobatics checks for this, add your Intelligence modifier as a bonus to the roll.\n* Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell."
   - source_spell: teleport
     name: Waypoint
     group: Arcane spells
@@ -922,18 +687,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: Object 10 ft.
-
-      Duration: 1 minute.
-
-      Components: verbal, somatic.
-
-      As an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).
-      If the target is a creature, it has their movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.
-      If the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration.
+    current_rule: "Casting: 1 action.\n\nRange: Object 10 ft.\n\nDuration: 1 minute.\n\nComponents: verbal, somatic.\n\nAs an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).\n\nIf the target is a creature, it has its movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.\n\nIf the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration."
   - source_spell: weird
     name: "Power Word: Nightmare"
     group: Occult spells
@@ -941,17 +695,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '6'
-    current_rule: |-
-      Casting: action or reaction.
-
-      Range: special, 30 ft.
-
-      Duration: instant..
-
-      Components: Verbal, Somatic.
-
-      As an action, force creatures within a 50 ft area within range to make a wisdom or charisma save. On a failed save they take 6d6 + casting bonus psychic damage.
-      Creatures must then take another wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a wisdom save to not contract it for another 3d6 minutes.
+    current_rule: "Casting: action or reaction.\n\nRange: special, 30 ft.\n\nDuration: instant.\n\nComponents: Verbal, Somatic.\n\nAs an action, force creatures within a 50 ft area within range to make a Wisdom or Charisma save. On a failed save they take 6d6 + casting bonus psychic damage.\n\nCreatures must then take another Wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a Wisdom save to not contract it for another 3d6 minutes."
   size: Huge
   type: undead
   alignment: lawful evil
@@ -977,13 +721,14 @@ entries:
     cha: '4'
   traits:
   - name: Leap
-    description: If enemy is in 20 ft range and all movement is spent it can use bonus action to leap onto target
+    description: |-
+      If an enemy is within 20 ft. and all movement is spent, it can use a bonus action to leap onto the target.
   actions:
   - name: Claws (2x)
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d12+2 Slashing.'
-  - name: Chain-ball
+  - name: "Chain-Ball"
     description: |-
-      Ranged attack +8, range 120 ft., Block DC 16. Unblocked strike: 2d4+5 bludgeoning damage. The target makes the printed DC 16 Strength save; failure leaves it Pinned by the chain-ball. A trapped creature or a creature within reach can spend an action to free it with the existing SRD Net DC 10 Strength check. Alternatively the existing Chain item can be broken: 10 HP, or a DC 20 Strength check to burst it. This uses complete existing Net/Chain release alternatives; source attack, range, damage and initial save are retained.
+      Ranged attack +8, range 120 ft., Block DC 16. Unblocked strike: 2d4+5 bludgeoning damage. The target makes the printed DC 16 Strength save; failure leaves it Pinned by the chain-ball. A trapped creature or a creature within reach can spend an action to free it with a DC 10 Strength check. Alternatively the existing Chain item can be broken: 10 HP, or a DC 20 Strength check to burst it.
   description: |-
     Having been stripped of their skin and muscles, Mental brought the Kleers back to life by reconstructing their skeletons, which were the only parts of the creatures that remained. After being raised from the dead, they now serve in Mental's army and are thought to number in the tens of thousands.
   additional_rules: |-
@@ -999,8 +744,7 @@ entries:
   block: 5 pool / +5 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  multiattack: |-
-    The source permits repeated physical attacks: Claws (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Claws (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   size: Medium
   type: undead
   alignment: neutral evil
@@ -1030,7 +774,7 @@ entries:
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 2d6 +2 Piercing.'
   - name: Claws
     description: |-
-      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 2d4+2 slashing damage. A target other than an elf or undead makes a DC 10 Constitution save or becomes Paralyzed for 1 minute; it repeats the save at the end of each turn, ending the effect on success. The repeat-save procedure is specific to this ability and applies despite the general Paralyzed condition. Missing duration/escape uses the existing SRD Ghoul ability.
+      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 2d4+2 slashing damage. A target other than an elf or undead makes a DC 10 Constitution save or becomes Paralyzed for 1 minute; it repeats the save at the end of each turn, ending the effect on success. The repeat-save procedure is specific to this ability and applies despite the general Paralyzed condition.
   additional_rules: |-
     Senses: darkvision 60 ft., passive Perception 10
     Languages: common
@@ -1099,7 +843,7 @@ entries:
     wis: '12'
     cha: '4'
   traits:
-  - name: Magic resistance
+  - name: "Magic Resistance"
     description: Has advantage on all saving throws against magical effects
   - name: Turn Immunity
     description: Is immune to any effect that would normally turn undead
@@ -1108,10 +852,10 @@ entries:
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 2d8+4 Bludgeoning.'
   - name: Bite
     description: |-
-      Melee attack +7, reach 5 ft., Block DC 15. Unblocked strike: 1d4+4 piercing damage. DC 13 Constitution save or Paralyzed for 1 minute, repeating the save at the end of each turn to end it. The source's 3d6-necrotic-per-turn rider applies at the start of the affected creature's turns while this effect lasts. Existing SRD Ghoul supplies the missing duration/repeated-save procedure; that procedure is a specific exception to general Paralyzed saves.
+      Melee attack +7, reach 5 ft., Block DC 15. Unblocked strike: 1d4+4 piercing damage. DC 13 Constitution save or Paralyzed for 1 minute, repeating the save at the end of each turn to end it. The 3d6-necrotic-per-turn rider applies at the start of the affected creature's turns while this effect lasts. The repeated-save procedure is a specific exception to general Paralyzed saves.
   - name: Gorge
     description: |-
-      Action; range 5 ft. Target makes DC 15 Strength save or is Grappled; it then makes DC 16 Constitution save or is Paralyzed for 1 minute with end-of-turn repeated saves to end the paralysis. On a failed Strength save it takes 3d6 necrotic damage and the ogre ghoul regains equal HP. Missing paralysis timing uses the existing SRD Ghoul alternative. Grapple escape uses the source DC 15, as an action Strength/Athletics or Dexterity/Acrobatics check. This saving-throw ability cannot be Blocked.
+      Action; range 5 ft. Target makes DC 15 Strength save or is Grappled; it then makes DC 16 Constitution save or is Paralyzed for 1 minute with end-of-turn repeated saves to end the paralysis. On a failed Strength save it takes 3d6 necrotic damage and the ogre ghoul regains equal HP. Grapple escape uses DC 15, as an action Strength/Athletics or Dexterity/Acrobatics check. This saving-throw ability cannot be Blocked.
   description: |-
     Nearly ten feet tall, this muscular humanoid has seen better days. Once an ogre, time and becoming an undead monstrosity, have, if possible, worsened its appearance. The creature's pale brown skin is stretched tightly across its form. Sharp claws and teeth are the most prominent features as the creature moves to attack.
   additional_rules: |-
@@ -1182,10 +926,10 @@ entries:
   traits:
   - name: Two Heads
     description: |-
-      The zombie has advantage on WIsdom (Perception) checks and on saving throws against being blinded; charmed; deafened; Afraid; stunned and knocked unconscious
+      The zombie has advantage on Wisdom (Perception) checks and on saving throws against being blinded; charmed; deafened; Afraid; stunned and knocked unconscious
   - name: Undead Fortitude
     description: |-
-      If damage reduces the zombie to 0 hit points it must make a Constitution saving throw with DC of 5 + the damage taken unless the damage is radiant or from a critical hit. On a success the zombie drops to 1 hit point instead
+      If damage reduces the zombie to 0 hit points it must make a Constitution saving throw with a DC of 5 + the damage taken unless the damage is radiant or from a critical hit. On a success the zombie drops to 1 hit point instead
   actions:
   - name: Battleaxe (1x)
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 2d8+5 Slashing.'
@@ -1222,7 +966,7 @@ entries:
     wis: '6'
     cha: '4'
   actions:
-  - name: Unarmed attack (2x)
+  - name: "Unarmed Attack (2x)"
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 feet. Unblocked strike: 1d4+4 Bludgeoning.'
   description: CR 1
   immunities: Poison; Poisoned
@@ -1234,8 +978,7 @@ entries:
   block: 1 pool / +1 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  multiattack: |-
-    The source permits repeated physical attacks: Unarmed attack (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Unarmed attack (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   type: humanoid/undead
 - name: Necropolar Bear
   group: Recovered aberrations and horrors
@@ -1269,7 +1012,7 @@ entries:
       Other creatures starting their turn within 10 ft. take 1d10 cold damage. Automatic aura damage cannot be Blocked.
   - name: Relentless Predator
     description: Has advantage attacking a creature it hit with Bite on its previous turn.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: |-
       2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
@@ -1281,7 +1024,7 @@ entries:
   - name: Claw
     description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 3d10 + 6 slashing
       damage.'
-  - name: Horrid Roar (recharge 5-6)
+  - name: "Horrid Roar (Recharge 5-6)"
     description: |-
       Chosen creatures within 30 ft. that can see or hear it; DC 16 Wisdom save. Failure: no damage; Afraid for 1 minute; repeat the save at the end of each affected turn, ending on success. Success: no effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: sourced
@@ -1293,11 +1036,11 @@ entries:
   damage_immunities: poison
   condition_immunities: Poisoned, Exhausted
   legendary_actions:
-  - name: Move (1 action)
+  - name: "Move (1 Action)"
     description: Move up to half its speed; normal opportunity attacks apply.
-  - name: Swipe (1 action)
+  - name: "Swipe (1 Action)"
     description: Make one Claw attack.
-  - name: Chilling Gaze (2 actions)
+  - name: "Chilling Gaze (2 Actions)"
     description: |-
       One visible creature within 30 ft. makes a DC 16 Constitution save. Failure: 4d8 cold damage and Paralyzed until the end of its next turn. Success: no damage or condition. This save-only effect cannot be Blocked.
 - name: Smiling Mourner
@@ -1334,7 +1077,7 @@ entries:
   - name: Spiderlike Grace
     description: Climbs difficult surfaces and ceilings without an ability check; climb speed equals its walking
       speed.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: |-
       2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
@@ -1343,7 +1086,7 @@ entries:
   - name: Claw
     description: |-
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 3 slashing plus 2d6 necrotic damage.
-  - name: Grin of Madness (recharge 5-6)
+  - name: "Grin of Madness (Recharge 5-6)"
     description: |-
       One visible creature within 30 ft.; DC 15 Wisdom save. Failure: no damage; Madness for 1 minute; repeat the save at the end of each affected turn, ending on success. Success: no effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: sourced
@@ -1355,12 +1098,12 @@ entries:
   damage_immunities: poison
   condition_immunities: Charmed, Afraid, Terrified, Poisoned
   legendary_actions:
-  - name: Move (1 action)
+  - name: "Move (1 Action)"
     description: Move half its speed, provoking opportunity attacks normally.
-  - name: Smile (1 action)
+  - name: "Smile (1 Action)"
     description: |-
       One creature within 10 ft. that sees it makes a DC 13 Wisdom save; failure: Afraid until the end of its next turn.
-  - name: Shadow Grasp (2 actions)
+  - name: "Shadow Grasp (2 Actions)"
     description: 'One creature within 15 ft. makes a DC 15 Strength save; failure: Snared until the end of its next
       turn.'
 - name: Frostblade Sovereign
@@ -1393,7 +1136,7 @@ entries:
   - name: Frostblade Slash
     description: |-
       Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d10 slashing plus 1d10 cold damage.
-  - name: Howling Storm (recharge 5-6)
+  - name: "Howling Storm (Recharge 5-6)"
     description: |-
       A 15-ft.-radius sphere within 60 ft.; DC 15 Dexterity save. Failure: 3d8 cold damage; Chilled until the end of its next turn. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
@@ -1403,7 +1146,7 @@ entries:
   damage_immunities: cold
   damage_vulnerabilities: fire
   bonus_actions:
-  - name: Summon Frost Wolves (1/day)
+  - name: "Summon Frost Wolves (1/Day)"
     description: |-
       Create two Spectral Wolves in visible unoccupied spaces within 30 ft.; maximum 2 living wolves created by this creature. They act immediately after it, obey its commands, and vanish after 1 minute or its death. At the cap, cannot create another pair.
   summons:
@@ -1470,7 +1213,7 @@ entries:
   cr: '6'
   ac: '15'
   hp: '90'
-  speed: 0 ft., fly 40 ft.(hover)
+  speed: "0 ft., fly 40 ft. (hover)"
   block: 4 / +4 check
   abilities:
     str: '8'
@@ -1492,7 +1235,7 @@ entries:
   - name: Toxic Touch
     description: |-
       Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 necrotic plus 1d6 poison damage. DC 15 Constitution save or Poisoned until the end of its next turn.
-  - name: Sewer Exhalation (recharge 5-6)
+  - name: "Sewer Exhalation (Recharge 5-6)"
     description: |-
       Other creatures in a 15-ft.-radius sphere centered on it; DC 15 Constitution save. Failure: 4d6 poison damage; Poisoned for 1 minute; repeat the save at each affected turn's end, ending on success. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
@@ -1502,7 +1245,7 @@ entries:
   damage_immunities: poison
   condition_immunities: Poisoned, Grappled, Prone
   bonus_actions:
-  - name: Wraith Shift (recharge 6)
+  - name: "Wraith Shift (Recharge 6)"
     description: |-
       Become Ethereal until the start of its next turn. While Ethereal it cannot attack or meaningfully interact with the material world. Use current Ethereal ejection/fall-damage rules if it rematerializes inside a solid.
 - name: Bone Swarm Exarch
@@ -1538,11 +1281,11 @@ entries:
     description: |-
       In exarch form makes two Exarch Smash attacks. In swarm form makes one Red Fangs attack against each creature sharing its space, at most once per target.
   - name: Red Fangs
-    description: 'Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 1d6 + 6 necrotic
-      damage. '
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 1d6 + 6 necrotic damage.
   - name: Exarch Smash
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 3d6 + 6 bludgeoning
-      damage. '
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 3d6 + 6 bludgeoning damage.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -1596,8 +1339,8 @@ entries:
       Can pass through a 1-inch gap, using movement normally; cannot end movement inside solid matter. It is not Ethereal and can still attack and be attacked.
   actions:
   - name: Ripping Claws
-    description: 'Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d6 + 6 necrotic
-      damage. '
+    description: |-
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d6 + 6 necrotic damage.
   - name: Life Drain (Recharge 5–6)
     description: |-
       One living creature within 15 ft. makes a DC 17 CON save. Failure: 2d6 + 6 necrotic damage, and the ghoul heals HP equal to half the actual HP damage dealt; success: half damage and no healing.
@@ -1616,7 +1359,7 @@ entries:
   bonus_actions:
   - name: Hunger Bite (Recharge 5–6)
     description: |-
-      After damaging a target with Ripping Claws, makes one melee attack: +11 to hit, reach 5 ft., Block DC 19. Unblocked strike: 1d6 + 6 necrotic damage, then The target makes a DC 11 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun for 24 hours. Does not trigger a second bonus action.
+      After damaging a target with Ripping Claws, makes one melee attack: +11 to hit, reach 5 ft., Block DC 19. Unblocked strike: 1d6 + 6 necrotic damage, then the target makes a DC 11 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun for 24 hours. Does not trigger a second bonus action.
   encounter_theme: Horror & hauntings
   source_naming:
     original_name: Bonepowder Ghoul
@@ -1661,7 +1404,7 @@ entries:
       Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 1d8 + 5 piercing damage. Two-handed, Reach I. Must set aside a shield; subtract its AC and equipment Block until re-equipped.
   - name: Light Crossbow
     description: |-
-      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
+      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Automatic/rapid reload does not bypass this cost.
   ability_score_status: reconstructed
   block_rules: |-
     Trained Lamellar and Kite shield. Rested Block = max(0, DEX modifier) + 1 armor Block + 1 shield Block. Check +9 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
@@ -1670,7 +1413,7 @@ entries:
   condition_immunities: Poisoned, Diseased, Afraid
   equipment: Lamellar; Kite shield; Longsword; Longspear; Light crossbow
   bonus_actions:
-  - name: Battle Wraith Form (1/day)
+  - name: "Battle Wraith Form (1/Day)"
     description: |-
       For 4 rounds, ignores nonmagical difficult terrain and has resistance to nonmagical bludgeoning, piercing and slashing damage. Can pass through creatures, treating their spaces as difficult terrain; cannot end there or pass through solid walls. Its weapons still interact normally. A separately present willing mount gains only the movement/resistance effects while ridden, not extra turns.
   - name: Rearing Assault (Recharge 5–6)
@@ -1714,13 +1457,11 @@ entries:
   - name: Multiattack
     description: Makes two Claws attacks or one Longspear and one Grave Bite attack.
   - name: Claws
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 slashing
-      damage. '
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 slashing damage.
   - name: Grave Bite
-    description: "Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 6 piercing\
-      \ damage. The target makes a DC 12 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the\
-      \ save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun\
-      \ for 24 hours. "
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 6 piercing damage. The target makes a DC 12 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun for 24 hours.
   - name: Longspear
     description: |-
       Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 1d8 + 5 piercing damage. Two-handed, Reach I. Must set aside a shield; subtract its AC and equipment Block until re-equipped.
@@ -1771,18 +1512,16 @@ entries:
       Makes two Longsword attacks and one Grave Bite, or two Greatsword attacks. Cannot use a two-handed weapon while benefiting from its shield.
   - name: Longsword
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d8 + 6 slashing damage. Versatile 1d10 (requires setting aside shield). Masterwork source gear grants no invented +2 magic bonus.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d8 + 6 slashing damage. Versatile 1d10 (requires setting aside shield). The masterwork gear grants no +2 magic bonus.
   - name: Greatsword
     description: |-
       Melee attack: +9 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d6 + 6 slashing damage. Two-handed, Unwieldy (natural 2 critical failure), DC+++ included. Shield must be set aside: AC -2, rested Block -1, check remains trained through armor.
   - name: Grave Bite
-    description: "Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d6 + 6 piercing\
-      \ damage. The target makes a DC 15 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the\
-      \ save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun\
-      \ for 24 hours. "
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d6 + 6 piercing damage. The target makes a DC 15 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun for 24 hours.
   - name: Light Crossbow
     description: |-
-      Ranged attack: +6 to hit, range 100/200 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
+      Ranged attack: +6 to hit, range 100/200 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Automatic/rapid reload does not bypass this cost.
   - name: Savage Assault (Recharge 5–6)
     description: |-
       Spends its action and up to its normal movement to make one Longsword attack against each of two different creatures along its path. Does not include Multiattack, a Bite or additional movement.
@@ -1829,8 +1568,8 @@ entries:
     description: Does not need air, food, drink or sleep.
   actions:
   - name: Bite
-    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing\
-      \ damage. A Medium or smaller target makes a DC 14 STR save or falls Prone. "
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing damage. A Medium or smaller target makes a DC 14 STR save or falls Prone.
   - name: Night Howl (Recharge 5–6)
     description: |-
       Creatures within 30 ft. that can hear it make a DC 12 WIS save. Failure: Afraid for 1 minute; repeat the save at the end of each turn. Success, or recovering from this howl, grants immunity for 24 hours.
@@ -1879,12 +1618,12 @@ entries:
     description: Does not need air, food, drink or sleep.
   actions:
   - name: Bite
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 2 piercing
-      damage. '
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 2 piercing damage.
   - name: Claws
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing
-      damage. '
-  - name: Alluring Song (1/day)
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing damage.
+  - name: "Alluring Song (1/Day)"
     description: |-
       Creatures of its choice within 60 ft. that can hear it make a DC 14 WIS save. Failure: Fascinated for up to 1 minute, requiring concentration and a bonus action to sustain. Affected creatures use their normal movement to approach, but stop before obvious hazards and may otherwise act only within the Fascinated condition's restrictions. They repeat the save at the start of each turn and whenever damaged. Success or recovery grants immunity to this song for 24 hours.
   - name: Drowning Word (Recharge 5–6)
@@ -1932,37 +1671,35 @@ entries:
   traits:
   - name: Undead Nature
     description: Does not need air, food, drink or sleep.
-  - name: Necromantic Ward (2 charges)
+  - name: "Necromantic Ward (2 Charges)"
     description: |-
-      AC 16 includes its standing ward. As a reaction after taking damage, can spend one charge to reduce that damage by 6. Charges recover after a long rest. No worn armor or Block training is implied by the source's magical Armor Rating 6.
+      AC 16 includes its standing ward. As a reaction after taking damage, can spend one charge to reduce that damage by 6. Charges recover after a long rest. The magical Armor Rating 6 grants no worn armor or Block training.
   actions:
   - name: Multiattack
     description: Makes one Claws and one Grave Bite attack. Arcane Lance and spellcasting each use a separate whole
       action.
   - name: Arcane Lance
-    description: "Ranged attack: +9 to hit, range 60/120 ft., one target; Block DC 17. Unblocked strike: 2d6 + 6\
-      \ necrotic damage. "
+    description: |-
+      Ranged attack: +9 to hit, range 60/120 ft., one target; Block DC 17. Unblocked strike: 2d6 + 6 necrotic damage.
   - name: Claws
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 slashing
-      damage. '
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 slashing damage.
   - name: Grave Bite
-    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing\
-      \ damage. The target makes a DC 14 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the\
-      \ save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun\
-      \ for 24 hours. "
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing damage. The target makes a DC 14 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun for 24 hours.
   - name: Quarterstaff
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 4 bludgeoning damage. Two-handed, Balanced; fixed +4 source damage.
-  - name: Innate Spellcasting (3/day total)
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 4 bludgeoning damage. Two-handed, Balanced; fixed +4 damage.
+  - name: "Innate Spellcasting (3/Day Total)"
     description: |-
-      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
   - name: Blood Boon
     description: |-
       Feeds on a recently dead corpse within reach (once per corpse, within 1 minute of death) and regains 2d6 + 3 HP. Cannot automatically kill a dying creature. If the corpse was a spellcaster, may instead gain +2 spell attacks/DC for 1 minute; this does not stack and uses the same corpse's one boon.
   - name: Pull the Strings (Recharge 5–6)
     description: |-
       One creature currently Stunned by its Grave Bite within 30 ft. makes a DC 17 CON save. Failure: until the end of its next turn the ghoul may choose one move up to half its speed and one basic weapon attack against another creature; the target gains no additional actions and cannot cast, spend limited resources or harm itself. It can make these only on its normal turn, replacing its usual incapacitation restriction for those acts. Success, damage, recovery from the bite's stun or leaving range ends control.
-  - name: Reanimate the Fallen (1/day)
+  - name: "Reanimate the Fallen (1/Day)"
     description: |-
       Touches one dead Small/Medium non-unique humanoid body, raising it as the existing Zombie profile for 1 minute with concentration. It acts immediately after the ghoul, using one move and Dodge unless the ghoul commands it with a bonus action; then it can use the Zombie's normal attack. One active raised creature, no spawning or borrowed character features; the corpse falls when the effect ends. This is a monster power, not a new summon spell.
   ability_score_status: reconstructed
@@ -2031,8 +1768,8 @@ entries:
       If it reaches 0 HP while its leeches are active, they can continue healing it up to a maximum 1 HP; it reanimates 1 minute later. Destroying all its leeches before that minute, burning the corpse or dealing radiant damage to it prevents reanimation. It cannot act while down. One revival per encounter; no repeated healing loop.
   actions:
   - name: Fist
-    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 bludgeoning
-      damage. '
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 bludgeoning damage.
   - name: Vomit Leeches (Recharge 5–6)
     description: |-
       One creature within 5 ft. makes a DC 13 DEX save. Failure: 1d6 leeches attach; success: none. At the start of that target's turn, it takes 1 necrotic damage per remaining leech, and the haunt heals that much actual HP damage (not damage absorbed by temporary HP). A bonus action removes 1d3 leeches; an action removes all. Leeches are not separate attacking creatures. Maximum 6 per target; reapplication uses the higher count.
@@ -2042,7 +1779,7 @@ entries:
   saving_throws: STR +6, DEX +0, CON +3, INT -2, WIS +4, CHA -2
   damage_immunities: poison
   condition_immunities: Poisoned, Diseased
-- name: animated skull
+- name: "Animated Skull"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A2:P2
   encounter_theme: Horror & hauntings
@@ -2051,7 +1788,7 @@ entries:
   ac: '12'
   block: '-'
   hp: 1d4+1
-  speed: 30ft, float
+  speed: "30 ft., float"
   abilities:
     str: '7'
     dex: '12'
@@ -2066,10 +1803,9 @@ entries:
   - name: Bite +3
     description: 1d4+3 p, DC 12
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
-  - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
-- name: animated skeleton
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
+  - "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial."
+- name: "Animated Skeleton"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A3:P3
   encounter_theme: Horror & hauntings
@@ -2078,7 +1814,7 @@ entries:
   ac: '12'
   block: 2 / +4
   hp: 1d8+1
-  speed: 30ft
+  speed: "30 ft."
   abilities:
     str: '16'
     dex: '14'
@@ -2088,16 +1824,16 @@ entries:
     cha: '5'
   traits:
   - name: Traits
-    description: darkvision 120ft, cold resistance, piercing resistance
+    description: |-
+      darkvision 120 ft, cold resistance, piercing resistance
   properties: 'Peon: is proficient with simple weapons and light armor and shields'
   actions:
   - name: Claw +5
     description: 1d4 +3s, DC 13
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
   - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
-- name: raised undead
+- name: "Raised Undead"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A4:P4
   encounter_theme: Horror & hauntings
@@ -2115,8 +1851,9 @@ entries:
     cha: 6 + 1d4
   traits:
   - name: Traits
-    description: darkvision 60ft, undead fortitude
-  - name: Create undead differences
+    description: |-
+      darkvision 60 ft, undead fortitude
+  - name: "Create Undead Differences"
     description: |-
       When created by Create undead: HP 1d8 + con bonus; unarmored AC 12 + dex; CON 12 + 1d4; SAVES: none; proficiency bonus 3. Use the creating spell's proficiency rules instead of Proficient minion. Undead fortitude: when reduced to 0 health, make a Constitution save against the damage taken +10; on success remain at 1 HP.
   properties: |-
@@ -2126,11 +1863,10 @@ entries:
     description: '1d4 +2s, DC 14; Bite +5: 1d6 +3p, lethal, deadly, DC 13'
   status: Incomplete draft
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
   - The source does not provide speed.
   speed: 30 ft.
-- name: undead warrior
+- name: "Undead Warrior"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A6:P6
   encounter_theme: Horror & hauntings
@@ -2149,12 +1885,11 @@ entries:
   traits:
   - name: Traits
     description: |-
-      undead immunities, darkvision 100ft, cold resistance, fire resistance, +3 to perception survival and athletics.
-  - name: Create undead warrior differences
+      undead immunities, darkvision 100 ft, cold resistance, fire resistance, +3 to Perception, Survival and Athletics.
+  - name: "Create Undead Warrior Differences"
     description: |-
       When created by Create undead warrior: HP 2d8 + 1d6 * casting bonus; Block +3 / casting bonus; INT uses the creating spell's roll instead of the standalone score; CHA modifier +2; Con and Wis saves +2; Athletics +6, Survival +2, Perception +4, all other skills +1; immunities poison, charm, sleep, sickened and poisoned. Attacks with wielded weapons or claws use +5 to hit.
-  properties: |-
-    Warrior proficiencies: Is proficient with light and medium armor, all shields, and all weapons | Extra attack: the undead warrior can make two attack actions when attacking.|Extra reaction: the undead warrior can make an extra reaction per round.
+  properties: "Warrior Proficiencies: Is proficient with light and medium armor, all shields, and all weapons. | Extra Attack: The undead warrior can make two attack actions when attacking. | Extra Reaction: The undead warrior can make an extra reaction per round."
   actions:
   - name: Claw +6
     description: 1d4 + 3 s, DC 16
@@ -2162,11 +1897,10 @@ entries:
     description: 1d8 +3s
   status: Incomplete draft
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
   - The source does not provide AC.
   ac: 13 (unarmored; 10 + DEX modifier)
-- name: shambling undead
+- name: "Shambling Undead"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A8:P8
   encounter_theme: Horror & hauntings
@@ -2175,7 +1909,7 @@ entries:
   ac: '10'
   block: '-'
   hp: 2d6
-  speed: 20ft
+  speed: "20 ft."
   abilities:
     str: '10'
     dex: '10'
@@ -2186,18 +1920,16 @@ entries:
   traits:
   - name: Traits
     description: undead immunities, keen scent, piercing damage resistance
-  - name: Raise zombies differences
+  - name: "Raise Zombies Differences"
     description: |-
       When created by Raise zombies: printed type Medium, Elemental, Undead 4; HP 1d12 + casting bonus; all saves and all skills +0; no skills; undead resistances. Claw uses +4 to hit, 1d6 + 3 piercing damage, Block DC 15, and grapples if not blocked. Bite against a grappled target uses +6 to hit, 1d6 + 3 piercing damage and Block DC 16, and inflicts bleed if not blocked.
-  properties: |-
-    Cannibalism: Can consume a corpse to extend lifetime by 1 day and restore 1d8 health.| Unnatural life: When reaching 0HP while receiving less than 12 damage, the undead has a 1 in 4 chance to remain at 3HP.
+  properties: "Cannibalism: Can consume a corpse to extend lifetime by 1 day and restore 1d8 health. | Unnatural Life: When reaching 0 HP while receiving less than 12 damage, the undead has a 1 in 4 chance to remain at 3 HP."
   actions:
   - name: Claw +1
     description: 1d6 slashing, deadly, lethal.
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
-- name: skeleton servant
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
+- name: "Skeleton Servant"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A9:P9
   encounter_theme: Horror & hauntings
@@ -2216,8 +1948,9 @@ entries:
     cha: '9'
   traits:
   - name: Traits
-    description: skeletal immunities, darkvision 300ft
-  - name: Skeletal servant differences
+    description: |-
+      skeletal immunities, darkvision 300 ft
+  - name: "Skeletal Servant Differences"
     description: |-
       When created by Skeletal servant: printed type Medium, Undead; HP 5d12 +20; all saves +4; physical damage resistance; undead resistances and immunities; Arcana, Religion and Perception +4. Weapon attacks and damage use a +4 baseline, and it has 2 attacks.
   properties: 'Skeletal reconstitution: when destroyed, roll 1d4. On a 1, reassemble at 1/2 HP and restore 1 block.'
@@ -2228,12 +1961,11 @@ entries:
     description: 1d8+3 s, bleeding critical.
   - name: Spear +5
     description: 1d6+3 p, reach / stab
-  - name: Short bow +5
+  - name: "Short Bow +5"
     description: 1d4 + 3 p, swift.
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
-- name: Servant wisp
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
+- name: "Servant Wisp"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-3-occult-spells.yaml / Meld to the void
   size: Tiny
@@ -2255,10 +1987,10 @@ entries:
   notes: |-
     Provisional CR 0. Reference inputs (standalone only): Tiny size, reconstructed abilities and zero Block. Printed AC, HP and floating speed remain unchanged. Meld to the void retains creation, control, use as an HP component, consumption to restore rest dice and the critical-failure variant; the encounter defaults add no attack or controller.
   actions:
-  - name: Carry or tend
+  - name: "Carry or Tend"
     description: |-
       Carry around one light object or tend to one simple task. Standalone only: this uses one action; continuing to carry the object uses the printed floating speed.
-- name: Lesser skeleton
+- name: "Lesser Skeleton"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-2-arcane-spells.yaml / Lesser skeleton
   size: Medium
@@ -2283,16 +2015,16 @@ entries:
     Provisional CR 1/4. Reference inputs (standalone only): casting bonus +3; 7 HP from the rounded-down mean of 1d8 +3; Medium size and reconstructed abilities. Printed saves, skills and tool proficiency remain independent of those abilities. Lesser skeleton retains creation, commands, proficiencies, duration and Lesser necromancy; spell-created HP uses the caster's bonus and explicit modifications.
   skills: +1 to all
   traits:
-  - name: Tool proficiency
+  - name: "Tool Proficiency"
     description: Proficiency of +3 to one tool of choice.
   - name: Reconstitute
     description: |-
       When reduced to 0 health, roll 1d4. On a 1, the creature reassembles at 1/2 HP and restores 1 block.
   actions:
-  - name: Claw or wielded weapon
+  - name: "Claw or Wielded Weapon"
     description: |-
       Has 1 attack at +4 bonus with 1d4 +2 slashing claws or weapons it wields. Standalone only: the claw uses one action, has 5-ft. reach and Block DC 12; a wielded weapon uses its own reach and properties.
-- name: Necrofungus undead
+- name: "Necrofungus Undead"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-4-mystic-spells.yaml / Necrofungus
   size: Small
@@ -2320,10 +2052,10 @@ entries:
     Source question: Limited-lifespan requires 1d6 each hour without assigning an outcome; this remains unresolved in the creating spell.
   skills: casting bonus to perception and investigation
   traits:
-  - name: Corpse-eater
+  - name: "Corpse-Eater"
     description: |-
-      Restores 1d20 HP and 1 block upon consuming a tiny or larger corpse.
-  - name: Anti-magic
+      Restores 1d20 HP and 1 block upon consuming a Tiny or larger corpse.
+  - name: "Anti-Magic"
     description: Has a +2 bonus to saves vs spells and magical effects.
   actions:
   - name: Claw
@@ -2331,8 +2063,8 @@ entries:
       Claw attack +5; DC 17 block; 2d4 + casting bonus slashing damage. Grab on success. Standalone only: uses one action and 5-ft. reach.
   - name: Bite
     description: |-
-      A grabbed target makes a DC 17 dexterity save. On a failure they take 3d4 + casting bonus piercing damage and an instance of bleed, and the target is infected with necrofungus for 1d12 hours. Standalone only: uses one action and 5-ft. reach; infection otherwise follows Necrofungus.
-- name: Shadow apparition
+      A grabbed target makes a DC 17 Dexterity save. On a failure they take 3d4 + casting bonus piercing damage and an instance of bleed, and the target is infected with necrofungus for 1d12 hours. Standalone only: uses one action and 5-ft. reach; infection otherwise follows Necrofungus.
+- name: "Shadow Apparition"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-5-arcane-spells.yaml / Shadow apparition
   meta: Medium, Elemental, Undead
@@ -2363,21 +2095,21 @@ entries:
 
     Source questions: Haunt does not specify who chooses Constitution or Wisdom; Feed says 'expends' the spell's duration. Consume light and Possess omit ranges, Curse omits duration, and several attacks omit DCs or activation costs. Defaults beside the named abilities apply only to standalone encounters and do not resolve those spell-source omissions.
   traits:
-  - name: Light sensitivity
+  - name: "Light Sensitivity"
     description: Takes 1d6 damage when exposed to sunlight or intense light.
   - name: Shadowwalk
     description: Can move between two points within 400 ft that are in darkness as a move action.
   actions:
-  - name: Two claws
+  - name: "Two Claws"
     description: |-
       Make 2 claw attacks at +6, each dealing 2d8 + 5 slashing + 2d8 psychic damage. Standalone only: uses one action, 5-ft. reach and Block DC 14 for each claw.
   - name: Haunt
     description: |-
-      A target within 10 ft must make a constitution or wisdom save. On a failure, they are blinded and afraid for 1d4 rounds. Standalone only: uses one action and DC 15, with the target choosing which save to make.
+      A target within 10 ft must make a Constitution or Wisdom save. On a failure, they are blinded and afraid for 1d4 rounds. Standalone only: uses one action and DC 15, with the target choosing which save to make.
   - name: Curse
     description: |-
-      A target within 30 ft must make an intelligence save. On a failure, any time they cast a spell or cantrip, they take 1d10 psychic damage, and the shadow apparition can blink to a tile adjacent to the creature as a reaction. Standalone only: applying the curse uses one action and DC 15, and the curse ends when the encounter ends.
-  - name: Consume light
+      A target within 30 ft must make an Intelligence save. On a failure, any time they cast a spell or cantrip, they take 1d10 psychic damage, and the shadow apparition can blink to a tile adjacent to the creature as a reaction. Standalone only: applying the curse uses one action and DC 15, and the curse ends when the encounter ends.
+  - name: "Consume Light"
     description: |-
       A target fire, light, engine, or energy crystal is extinguished, and the shadow apparition heals 2d10 HP. The creating spell retains its duration increase. Standalone only: uses one action and 30-ft. range.
   - name: Possess
@@ -2385,16 +2117,16 @@ entries:
       A target item or object is possessed for 1d4 rounds, becoming hidden and untargetable for the duration. The creating spell retains its duration pause. Standalone only: uses one action and 30-ft. range; the apparition becomes hidden and untargetable while possessing the object.
   - name: Shriek
     description: |-
-      Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a constitution save. On a success, the damage is halved. On a failure, creatures are deafened, distracted, and shaken for 1d3 rounds. Standalone only: uses one action and DC 15.
+      Deal 4d8 +3 sonic damage to creatures within 30 ft and force them to make a Constitution save. On a success, the damage is halved. On a failure, creatures are deafened, distracted, and shaken for 1d3 rounds. Standalone only: uses one action and DC 15.
   bonus_actions:
-  - name: Consume power
+  - name: "Consume Power"
     description: |-
       As a bonus action, mute a magical item within 15 ft for 1d4 rounds. The creating spell retains its duration increase.
   reactions:
-  - name: Cursed blink
+  - name: "Cursed Blink"
     description: |-
       When a creature affected by Curse casts a spell or cantrip, blink to a tile adjacent to that creature. This is the reaction already granted by Curse; its 1d10 psychic damage applies once for the triggering cast.
-- name: Dark spirit
+- name: "Dark Spirit"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-6-mystic-spells.yaml / Rile dark spirits
   meta: Small, undead, ethereal
@@ -2422,27 +2154,27 @@ entries:
 
     Source questions: Ethereal walk has no printed procedure, Haunt omits range, and the sunlight Constitution save omits a DC. Defaults beside those named abilities apply only to standalone encounters and do not supply rules to the creating spell.
   traits:
-  - name: Ethereal walk
+  - name: "Ethereal Walk"
     description: |-
       Standalone only: move through creatures and solid obstacles as difficult terrain, ending movement in an unoccupied space outside solid objects. This movement default grants no damage immunity and does not grant the general Ethereal condition; the creating spell names Ethereal walk without a procedure.
   - name: Regards
     description: |-
       If slain by a spell or weapon, the creature that slays a dark spirit takes 1d10 + casting bonus cold damage.
-  - name: Hated by the light
+  - name: "Hated by the Light"
     description: |-
-      When exposed to direct open sunlight, make a constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage. It cannot willingly enter the light unless commanded. Standalone only: the Constitution save is DC 15.
+      When exposed to direct open sunlight, make a Constitution save. On a failure, the dark spirit burns and takes 2d10 radiant damage. It cannot willingly enter the light unless commanded. Standalone only: the Constitution save is DC 15.
   actions:
-  - name: Cold touch
+  - name: "Cold Touch"
     description: |-
       Attack +5; DC 16 block; 2d4 + casting bonus cold damage. Paralyze for 1 round on crit. Standalone only: uses one action and 5-ft. reach.
   - name: Beguile
     description: |-
-      Cause an unaware medium or smaller creature within 30 ft to make a DC 18 wisdom save. On a failure, the creature is convinced of a fact of the dark spirit's or caster's choice. Standalone only: uses one action.
+      Cause an unaware Medium or smaller creature within 30 ft to make a DC 18 Wisdom save. On a failure, the creature is convinced of a fact of the dark spirit's or caster's choice. Standalone only: uses one action.
   reactions:
   - name: Haunt
     description: |-
       As a reaction to a spell, wand, or scroll being cast or a rest die being used, lose 1d6 HP to force the target to make a DC 18 concentration check. On a failure, it loses the action. Standalone only: the target must be within 30 ft.
-- name: Bound wraith
+- name: "Bound Wraith"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-6-occult-spells.yaml / Bind wraith
   meta: Medium, undead, ethereal
@@ -2474,17 +2206,17 @@ entries:
       Regeneration 10. Standalone only: restore 10 HP at the start of its turn while it has at least 1 HP.
   - name: Reconstitute
     description: |-
-      When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 hp and regains 1 block.
-  - name: Hated by the light
+      When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 HP and regains 1 block.
+  - name: "Hated by the Light"
     description: |-
-      When exposed to direct open sunlight, make a constitution save. On a failure, the wraith burns. It cannot willingly enter the light unless commanded. Standalone only: use DC 15 and the current On-fire/Burning condition; its Medium-size damage is 1d6 at the start of each turn, with the condition's normal ending rules.
+      When exposed to direct open sunlight, make a Constitution save. On a failure, the wraith burns. It cannot willingly enter the light unless commanded. Standalone only: use DC 15 and the current On-fire/Burning condition; its Medium-size damage is 1d6 at the start of each turn, with the condition's normal ending rules.
   actions:
-  - name: Wraith touch
+  - name: "Wraith Touch"
     description: |-
       Attack +8; unblockable; 3d8 cold damage. Paralyze for 1d3 rounds on crit. Standalone only: uses one action and 5-ft. reach.
   - name: Suppress
     description: |-
-      A target in range makes a wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds. Standalone only: uses one action, 30-ft. range and DC 15.
+      A target in range makes a Wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds. Standalone only: uses one action, 30-ft. range and DC 15.
   - name: Seek
     description: |-
       Immediately know the path to your target. Standalone only: uses one action and the target already designated for the encounter; the source supplies no range.
@@ -2538,7 +2270,7 @@ entries:
     description: |-
       Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing plus 1d4 necrotic damage. The target makes a DC 10 Constitution save; failure contracts Necroplague Infection; success has no disease effect. A creature immune to disease cannot contract it; poison resistance or immunity alone does not prevent infection.
   bonus_actions:
-  - name: Frightening Screech (1/day)
+  - name: "Frightening Screech (1/Day)"
     description: |-
       Other creatures within 10 ft. that can hear it make a DC 8 Wisdom save. Failure: Afraid of the rat until the end of the rat's next turn; success: no effect. Multiple Necroplague Rat screeches share one fear instance: a further failure refreshes its duration without escalating it. This saving-throw-only effect cannot be Blocked.
   description: An undead sewer scavenger that attacks isolated or wounded prey and becomes dangerous beside its
@@ -2598,7 +2330,7 @@ entries:
   - name: Necrotic Bite
     description: |-
       Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing plus 1d6 necrotic damage. The target makes a DC 12 Constitution save; failure contracts Wasting Necroplague; success has no infection effect. A creature immune to disease cannot contract it.
-  - name: Command the Swarm (1/day)
+  - name: "Command the Swarm (1/Day)"
     description: |-
       Spend an action to call 2d4 ordinary Necroplague Rats already inhabiting the area within 300 ft.; if fewer are present, only those respond. This calls existing creatures and creates none. After 1d4 rounds, responders enter accessible unoccupied spaces within 30 ft. of the leader at the end of its turn; no responder attacks on arrival. At most eight rats can answer or remain under this call's command, and no new call is possible while any responder from its previous call remains under command. They first act immediately after the leader's following turn, sharing an initiative count but each using its own movement, action, bonus action and reaction. The initial call may include a simple command. For 1 hour, later commands require the leader's bonus action and reach responders within 300 ft.; without a command they defend themselves and move toward the leader, taking Dodge rather than attacking. Control ends on the leader's death or Incapacitation, after 1 hour, or for a responder that ends its turn more than 300 ft. away. Released rats return to ordinary independent scavenging and cannot be called again by this leader for 24 hours. Normal Necroplague Rats cannot call reinforcements.
   bonus_actions:
@@ -2656,14 +2388,14 @@ entries:
       Does not require air, food, drink or sleep. It can voluntarily enter the dream trance required by Dream Invasion despite not needing sleep.
   - name: Desecrating Aura
     description: |-
-      The area within 20 ft. is desecrated ground. All other undead within it, including hostile undead, have advantage on attack rolls; overlapping vestige auras do not stack. A casting of the current Dispel magic can target this trait: a successful DC 18 Arcana check suppresses this vestige's aura for 24 hours. This is a specific counterplay DC for the trait, replacing unspecified source dispel handling; other targets of Dispel magic keep their own rules.
+      The area within 20 ft. is desecrated ground. All other undead within it, including hostile undead, have advantage on attack rolls; overlapping vestige auras do not stack. A casting of the current Dispel magic can target this trait: a successful DC 18 Arcana check suppresses this vestige's aura for 24 hours. This DC applies only to the trait; other targets of Dispel magic keep their own rules.
   - name: Incorporeal Movement
     description: |-
       Can move through creatures and objects as difficult terrain. It takes 1d10 force damage if it ends its turn inside an object, and is moved to the nearest unoccupied space outside that object; this automatic damage cannot be Blocked. This does not grant the Ethereal condition or physical immunity beyond its printed damage immunities.
   - name: Subsumed Souls
     description: |-
       A creature killed by Tendril reducing its Intelligence to 0 has its body destroyed, and its soul, if any, trapped within the vestige until that carrier is destroyed. It can speak the captive's languages and recall the captive's knowledge; these grant no copied combat powers, spells, equipment or extra actions. A split divides existing captive souls between the two resulting bodies without duplicating souls or items.
-  - name: Self Spawn — bounded growth
+  - name: "Self Spawn — Bounded Growth"
     description: |-
       A founding vestige starts with a growth reserve of 0, separate from HP and temporary HP. Each eligible Tendril that actually reduces another creature's Intelligence adds 5 growth, to a maximum 209 and at most 20 growth during one vestige turn. It cannot feed growth from itself, another Dream Vestige, or a creature it or its offspring magically created. Growth does not absorb damage, heal, raise any HP maximum or grant combat bonuses, and cannot be transferred. It falls to 0 after 24 hours without eligible feeding. A founding lineage can Split only once, ever; the two resulting bodies cannot store growth or Split. The founding vestige does not gain a new lifetime split by resting, travel, healing or being resurrected as the same creature.
   actions:
@@ -2679,26 +2411,26 @@ entries:
   - name: Dream Travel
     description: |-
       As an action, shift alone from the Material Plane into the Plane of Dreams, or return from there to the Material Plane. While in Dreams, it cannot attack or affect creatures on the Material Plane and those creatures cannot target it without an effect that crosses planes. Each full minute spent travelling in Dreams permits an exit up to 5 miles farther from the entry point; no elapsed minute means no overland displacement. Before returning, it knows its intended exit and must choose an unoccupied space large enough for it. If that space becomes unavailable, it remains in Dreams until it chooses a valid exit and spends another return action. It cannot use this to enter solid matter, take other independent creatures along or add attacks to its turn. Its captive souls remain part of the vestige.
-  - name: Split (once per founding lineage)
+  - name: "Split (Once per Founding Lineage)"
     description: |-
       A founding vestige with growth 209 spends its action and consumes its growth and original body to create exactly two Dream Vestiges, each with 209 current and maximum HP, 0 temporary HP, 0 growth and the normal rested Block 5. Place them in the original space and an accessible unoccupied space within 15 ft. If both bodies cannot fit, no split occurs and neither action nor reserve is spent. Each resulting body is permanently sterile for Self Spawn and cannot store growth or use Split. Divide the original's remaining 24-hour innate uses between them in any allocation; splitting does not refresh expended uses. They are independent hostile undead with no newly granted controller, copied equipment or extra arrival actions. Both use the original initiative count; neither acts again on the split turn, and their first turns occur on that count in the following round. The original no longer exists as a third creature. Existing target fear immunities remain effective against both.
-  - name: Fog Cloud (at will; source-specific power)
+  - name: "Fog Cloud (At Will)"
     description: |-
       As an action with verbal and somatic components, create an opaque 20-ft.-radius sphere of fog centered on a point within 120 ft. The fog spreads around corners and lasts up to 1 hour with concentration. Vision through, into or out of the fog is blocked; a creature relying only on sight is Blinded for purposes of seeing targets obscured by it, while blindsight and other nonvisual senses work normally. A strong wind disperses it. Only one cloud from this vestige can exist at once; creating another ends the first. This is a complete creature power, not a new player spell.
-  - name: Dream Invasion (3/day; current Dream warp)
+  - name: "Dream Invasion (3/Day; Current Dream Warp)"
     description: |-
-      Cast the current Dream warp using Charisma, DC 18, verbal and somatic components, its printed action, 25-ft. range and concentration for up to 8 hours; no material component or spell slot is spent. The target must already be asleep and chooses a Charisma or Wisdom save. No sleeping potion is assumed. The vestige enters the spell's sleep/trance and follows its dreamscape, rest-die, outsider-recognition and limbo rules; it cannot simultaneously act in the waking world. The current spell replaces the source's otherwise unspecified dream spell.
-  - name: 'Nightmare Phantasm (1/day; current Enchant: Fear)'
+      Cast the current Dream warp using Charisma, DC 18, verbal and somatic components, its printed action, 25-ft. range and concentration for up to 8 hours; no material component or spell slot is spent. The target must already be asleep and chooses a Charisma or Wisdom save. No sleeping potion is assumed. The vestige enters the spell's sleep/trance and follows its dreamscape, rest-die, outsider-recognition and limbo rules; it cannot simultaneously act in the waking world.
+  - name: "Nightmare Phantasm (1/Day; Current Enchant: Fear)"
     description: |-
-      Cast the current Enchant: Fear with verbal and somatic components using Charisma, DC 18, as one action against one creature within 30 ft.; no spell slot or material component is spent. The target makes an Intelligence save. Failure: Afraid for 1 minute; a critical failure instead causes Terrified for 10 minutes. Success has no effect; the current spell's permitted additional saves apply. No sixth-level area upgrade or invented damage is added. This substitutes for the source's otherwise unspecified phantasmal killer spell. This saving-throw-only effect cannot be Blocked.
+      Cast the current Enchant: Fear with verbal and somatic components using Charisma, DC 18, as one action against one creature within 30 ft.; no spell slot or material component is spent. The target makes an Intelligence save. Failure: Afraid for 1 minute; a critical failure instead causes Terrified for 10 minutes. Success has no effect; the current spell's permitted additional saves apply. No sixth-level area upgrade or additional damage is added. This saving-throw-only effect cannot be Blocked.
   bonus_actions:
-  - name: Misty Step (3/day)
+  - name: "Misty Step (3/Day)"
     description: |-
-      With a verbal component, teleport up to 30 ft. to an unoccupied space it can see. It spends no spell slot. This is a complete creature power using the existing Infernal Commando's source-specific Misty Step procedure, not a new player spell.
+      With a verbal component, teleport up to 30 ft. to an unoccupied space it can see. It spends no spell slot. This is a creature power, not a player spell.
   reactions:
-  - name: Sleep (3/day; current Sleep)
+  - name: "Sleep (3/Day; Current Sleep)"
     description: |-
-      Trigger: another creature ends its turn within 80 ft. Cast the current Sleep with verbal and somatic components, DC 18 and casting bonus +5, centered on a point within 80 ft.; no spell slot is spent. In the 15-ft.-radius sphere, resolve Constitution saves starting with the highest-current-HP creature, stopping after five creatures have fallen asleep or all targets have saved. Each failed save causes sleep for 1 minute, ending early on damage or when another creature uses an action to wake the sleeper. If five creatures fall asleep, the vestige makes the current spell's DC 18 Wisdom backlash save and on failure chooses to sleep itself for 1 minute or take 1 Fatigue, subject to its normal immunities. The reaction trigger and finite waking procedure complete the current spell's missing timing/duration only for this creature. This saving-throw-only effect cannot be Blocked.
+      Trigger: another creature ends its turn within 80 ft. Cast the current Sleep with verbal and somatic components, DC 18 and casting bonus +5, centered on a point within 80 ft.; no spell slot is spent. In the 15-ft.-radius sphere, resolve Constitution saves starting with the highest-current-HP creature, stopping after five creatures have fallen asleep or all targets have saved. Each failed save causes sleep for 1 minute, ending early on damage or when another creature uses an action to wake the sleeper. If five creatures fall asleep, the vestige makes the current spell's DC 18 Wisdom backlash save and on failure chooses to sleep itself for 1 minute or take 1 Fatigue, subject to its normal immunities. This reaction trigger and waking procedure apply only to this creature. This saving-throw-only effect cannot be Blocked.
   spell_references:
   - name: "Dream Warp"
     group: Occult spells
@@ -2756,10 +2488,10 @@ entries:
   - name: Claws
     description: |-
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d8 + 2) slashing damage. A creature struck makes a DC 14 Constitution save; on failure it is Stunned for up to 1 minute. It repeats the Constitution save at the end of each of its turns, ending the effect on success.
-  - name: Hunting Dread (3/day)
+  - name: "Hunting Dread (3/Day)"
     description: |-
       As an action, choose one creature within 30 ft. that can see it. The target makes a DC 13 Intelligence save. On failure it is Afraid of the blooddrinker for up to 1 minute, following the current fear movement rules. It repeats this save at the end of each of its turns, ending the effect on success. This save-only effect cannot be Blocked.
-  - name: Essence Drain (3/day)
+  - name: "Essence Drain (3/Day)"
     description: |-
       As an action, choose one creature within 30 ft. It makes a DC 13 Charisma save. On failure it takes 4d6 necrotic damage and the blooddrinker regains 1d10 HP, up to its maximum. On success the target takes 1d6 necrotic damage and gains 1 Fatigue. This save-only effect cannot be Blocked.
   ability_score_status: sourced
@@ -2774,7 +2506,7 @@ entries:
   damage_immunities: Poison
   condition_immunities: Charmed, Fatigue, Shaken, Afraid, Terrified, Poisoned
   bonus_actions:
-  - name: Shadow Skip (3/day)
+  - name: "Shadow Skip (3/Day)"
     description: |-
       Teleport up to 30 ft. between two areas of dim light or darkness. It must see the unoccupied destination.
 - name: Wheelbound Skeleton
@@ -2816,23 +2548,15 @@ entries:
   actions:
   - name: Rolling Pinwheel
     description: |-
-      Spend an action after moving at least 15 ft. straight toward a creature and ending adjacent to it. That
-      creature chooses one saving throw for the entire contact: DC 15 Dexterity or DC 18 Strength.
+      Spend an action after moving at least 15 ft. straight toward a creature and ending adjacent to it. That creature chooses one saving throw for the entire contact: DC 15 Dexterity or DC 18 Strength.
 
-      * Failure deals 5 (2d4) bludgeoning damage, then the creature immediately repeats the same chosen save;
-        each further failure deals 5 (2d4) slashing damage. Repeat until it succeeds or reaches 0 HP.
+      * Failure deals 5 (2d4) bludgeoning damage, then the creature immediately repeats the same chosen save; each further failure deals 5 (2d4) slashing damage. Repeat until it succeeds or reaches 0 HP.
       * A Strength success stops the wheel.
-      * A Dexterity success or the target reaching 0 HP sends the wheel onward in the same straight direction,
-        using only movement remaining from its current move action; no new movement is granted. Stop at an
-        impassable obstacle or when that movement runs out.
-      * If that path reaches another creature, resolve this procedure against it without another 15-ft.
-        run-up. The wheel cannot voluntarily turn during this action or pass through an occupied space before
-        resolving contact.
-      * If a repeat cannot possibly damage the target and its chosen save cannot possibly succeed, stop
-        against that target instead of repeating an irresolvable loop.
+      * A Dexterity success or the target reaching 0 HP sends the wheel onward in the same straight direction, using only movement remaining from its current move action; no new movement is granted. Stop at an impassable obstacle or when that movement runs out.
+      * If that path reaches another creature, resolve this procedure against it without another 15-ft. run-up. The wheel cannot voluntarily turn during this action or pass through an occupied space before resolving contact.
+      * If a repeat cannot possibly damage the target and its chosen save cannot possibly succeed, stop against that target instead of repeating an irresolvable loop.
 
-      This is one action and uses the same movement budget throughout; the repeated saves grant no extra turns
-      or actions. It uses no attack roll and cannot be Blocked.
+      This is one action and uses the same movement budget throughout; the repeated saves grant no extra turns or actions. It uses no attack roll and cannot be Blocked.
   - name: Unarmed Strike
     description: |-
       Melee attack: +0 to hit, reach 5 ft., one creature; Block DC 8. Unblocked strike: 1 (1d4 - 1) bludgeoning damage, minimum 0.
@@ -2897,7 +2621,7 @@ entries:
       Spend an action to gain or end the current Ethereal condition; this changes its state, not its plane or position. While Ethereal it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and fear actions cannot be used against material creatures while Ethereal. Other damage and effects follow their own rules; this state does not grant blanket immunity to magic.
   - name: Horrifying Visage
     description: |-
-      Each non-undead creature within 60 ft. that can see it makes a DC 13 Wisdom save. Failure: Afraid of this spirit for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to Horrifying Visage from any Barrow Wraith for 24 hours. Reapplication does not escalate fear.  This saving-throw-only effect cannot be Blocked.
+      Each non-undead creature within 60 ft. that can see it makes a DC 13 Wisdom save. Failure: Afraid of this spirit for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to Horrifying Visage from any Barrow Wraith for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   damage_resistances: acid; fire; lightning; thunder; bludgeoning, piercing and slashing damage from nonmagical weapons
@@ -2965,7 +2689,7 @@ entries:
       Spend an action to gain or end the current Ethereal condition; this changes its state, not its plane or position. While Ethereal it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and fear actions cannot be used against material creatures while Ethereal. Other damage and effects follow their own rules; this state does not grant blanket immunity to magic.
   - name: Horrifying Visage
     description: |-
-      Each non-undead creature within 60 ft. that can see it makes a DC 15 Wisdom save. Failure: Afraid of this spirit for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to Horrifying Visage from any Spectral Reaper Rider for 24 hours. Reapplication does not escalate fear.  This saving-throw-only effect cannot be Blocked.
+      Each non-undead creature within 60 ft. that can see it makes a DC 15 Wisdom save. Failure: Afraid of this spirit for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to Horrifying Visage from any Spectral Reaper Rider for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Perception +4
@@ -3036,7 +2760,7 @@ entries:
   - name: Whip
     description: |-
       Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 4 (1d6 + 1) slashing damage.
-  - name: Banshee Swarm Wail (1/day)
+  - name: "Banshee Swarm Wail (1/Day)"
     description: |-
       Can be used only outside actual sunlight. Every creature within 30 ft. that can hear it, except constructs and undead, makes a DC 16 Constitution save. Failure: loses current HP equal to half its HP maximum, rounded down, to a minimum 0 current HP. This is HP loss, not typed damage or a reduction of maximum HP. Success: takes 10 (3d6) psychic damage instead. Reaching 0 HP follows the target’s ordinary dying rules; this adds no instant death. Neither outcome can be Blocked.
   - name: Frightful Presence
@@ -3098,7 +2822,7 @@ entries:
   - name: Killing Cold
     description: |-
       An enemy that starts its turn within 5 ft. makes a DC 15 Constitution save. Failure: cannot use bonus actions or reactions for the rest of that turn (Dazed and Shocked; apply Shocked’s low-Constitution special rule normally); success: no effect. An enemy that ends its turn within 5 ft. takes 7 (2d6) cold damage, with no save. These are separate start/end triggers, not entry damage. Its immunity to cold-based effects prevents cold damage, Frostbite and explicitly freezing or cold-caused conditions/control. For a mixed effect, resolve unrelated non-cold damage and riders normally; a caster’s winter theme or an unrelated effect from a cold creature grants no immunity. Automatic and saving-throw-only effects cannot be Blocked.
-  - name: Legendary Resistance (2/day)
+  - name: "Legendary Resistance (2/Day)"
     description: |-
       When it fails a saving throw, it can choose to succeed instead, without an action. Two uses, regained after 24 hours.
   - name: Magical Powers
@@ -3330,7 +3054,7 @@ entries:
       At the start of its turn, if it has at least 1 HP and is not in sunlight, it regains 10 HP up to its maximum 97. Positive radiant or holy-water damage suppresses this at the start of its next turn only. It cannot regenerate from 0 HP or return from death through this trait.
   - name: Power Nature
     description: |-
-      Its axe, roots, glare and supernatural tracking are magical creature effects, not cast spells. The ghostly axe attack is magical. The source’s narrative return from death supplies no additional combat rejuvenation.
+      Its axe, roots, glare and supernatural tracking are magical creature effects, not cast spells. The ghostly axe attack is magical. It has no additional combat rejuvenation from its narrative return from death.
   actions:
   - name: Multiattack
     description: Makes two Ghostly Axe attacks.
@@ -3350,11 +3074,11 @@ entries:
   legendary_action_rules: |-
     It has one legendary use initially and regains it at the start of its turn. It can spend that use only at the end of another creature’s turn, choosing one of the following options; it cannot do so while Incapacitated. Each option costs one use and spends no reaction.
   legendary_actions:
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Makes a Wisdom (Perception) check +4 using its normal senses.
-  - name: Ghostly Axe Attack (1 action)
+  - name: "Ghostly Axe Attack (1 Action)"
     description: Makes one Ghostly Axe attack with its listed attack bonus, reach, Block DC and damage.
-  - name: Move (1 action)
+  - name: "Move (1 Action)"
     description: Moves up to its current speed without provoking opportunity attacks, following normal terrain and movement
       restrictions.
   equipment:
@@ -3618,45 +3342,23 @@ entries:
     description: |-
       Action; spend one ray use and choose one visible creature within 60 ft.
 
-      * Chill of the Grave: DC 15 Constitution save; failure takes 9 (2d8) cold plus 9 (2d8) necrotic damage
-        and has all speeds halved until the end of its next turn; success takes half of each damage component
-        without the speed change.
-      * Killing Thought: DC 15 Wisdom save; failure takes 13 (3d8) psychic damage and, if its reaction is
-        available, must spend it to make one ordinary melee weapon attack against another creature the eye
-        chooses within its reach. The target chooses which currently held melee weapon to use, or an unarmed
-        strike if it holds none; it draws no weapon, gains no movement and spends no spell, charge or limited
-        resource. The ordinary attack roll and target's Block apply. Success takes half psychic damage without
-        the compelled attack.
+      * Chill of the Grave: DC 15 Constitution save; failure takes 9 (2d8) cold plus 9 (2d8) necrotic damage and has all speeds halved until the end of its next turn; success takes half of each damage component without the speed change.
+      * Killing Thought: DC 15 Wisdom save; failure takes 13 (3d8) psychic damage and, if its reaction is available, must spend it to make one ordinary melee weapon attack against another creature the eye chooses within its reach. The target chooses which currently held melee weapon to use, or an unarmed strike if it holds none; it draws no weapon, gains no movement and spends no spell, charge or limited resource. The ordinary attack roll and target's Block apply. Success takes half psychic damage without the compelled attack.
 
       The ray itself is save-only and cannot be Blocked.
-  - name: Ghostly Possession (1/24 hours)
+  - name: "Ghostly Possession (1/24 Hours)"
     description: |-
-      Action; one visible Medium or smaller humanoid within 30 ft. makes a DC 15 Wisdom save. Success: no
-      effect. Failure: the eye enters that host and disappears from separate targeting for up to 1 minute;
-      this is possession, not the Ethereal condition. The host remains present, conscious and aware.
+      Action; one visible Medium or smaller humanoid within 30 ft. makes a DC 15 Wisdom save. Success: no effect. Failure: the eye enters that host and disappears from separate targeting for up to 1 minute; this is possession, not the Ethereal condition. The host remains present, conscious and aware.
 
-      * At the start of every host turn, before any commanded activity, the host may make a free DC 15
-        Charisma check to end the possession, even if a condition prevents actions or saves. The host may also
-        make that check whenever it takes damage.
-      * During the host's turn the eye chooses how its normal move action is spent and may use its normal
-        action for one ordinary melee weapon attack with a currently held weapon or unarmed strike. It cannot
-        force additional actions, a Multiattack, spellcasting, charges, voluntary falling or other directly
-        destructive movement; the host controls any remaining bonus action or reaction. The host uses its own
-        statistics and obeys its own conditions, costs and movement limits.
-      * While inside, the eye cannot take independent actions, bonus actions, movement or reactions, including
-        Withering Bite, rays, central-eye powers and Etherealness. On its own turn it may only use the printed
-        no-action release and resolve automatic possession administration, durations or required recovery.
-        Directing the host uses only the host’s printed turn and resources.
+      * At the start of every host turn, before any commanded activity, the host may make a free DC 15 Charisma check to end the possession, even if a condition prevents actions or saves. The host may also make that check whenever it takes damage.
+      * During the host's turn the eye chooses how its normal move action is spent and may use its normal action for one ordinary melee weapon attack with a currently held weapon or unarmed strike. It cannot force additional actions, a Multiattack, spellcasting, charges, voluntary falling or other directly destructive movement; the host controls any remaining bonus action or reaction. The host uses its own statistics and obeys its own conditions, costs and movement limits.
+      * While inside, the eye cannot take independent actions, bonus actions, movement or reactions, including Withering Bite, rays, central-eye powers and Etherealness. On its own turn it may only use the printed no-action release and resolve automatic possession administration, durations or required recovery. Directing the host uses only the host’s printed turn and resources.
       * The eye retains its own HP and gains no host defenses.
-      * An effect that turns undead can target this possessing eye through the host, using its own statistics;
-        successful turning ends possession. Antimagic affecting the host ends possession.
-      * It also ends at 1 minute, if the host reaches 0 HP, the eye is Incapacitated, or the eye releases it
-        at the start of its own turn without an action.
-      * On ending, the eye appears in the nearest free space within 5 ft. of the host, or the nearest free
-        space beyond that if necessary.
+      * An effect that turns undead can target this possessing eye through the host, using its own statistics; successful turning ends possession. Antimagic affecting the host ends possession.
+      * It also ends at 1 minute, if the host reaches 0 HP, the eye is Incapacitated, or the eye releases it at the start of its own turn without an action.
+      * On ending, the eye appears in the nearest free space within 5 ft. of the host, or the nearest free space beyond that if necessary.
 
-      No damage automatically transfers between host and eye. A failed free check never prevents a later
-      check.
+      No damage automatically transfers between host and eye. A failed free check never prevents a later check.
   - name: Etherealness
     description: Action; gain or end the current Ethereal condition, changing state rather than plane or position. While Ethereal
       it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material
@@ -3749,32 +3451,16 @@ entries:
       the end of its next turn on failure. A successful Block prevents damage and the attached save.'
   - name: Eye Rays
     description: |-
-      Action; choose up to three different rays below, each once, and assign each to one visible creature
-      within 120 ft. A creature may be targeted by at most two rays from this action. Resolve rays separately
-      in the chosen order, checking sight, range and antimagic for each. All ray effects are saving-throw-only
-      and cannot be Blocked.
+      Action; choose up to three different rays below, each once, and assign each to one visible creature within 120 ft. A creature may be targeted by at most two rays from this action. Resolve rays separately in the chosen order, checking sight, range and antimagic for each. All ray effects are saving-throw-only and cannot be Blocked.
 
-      * Vitality Chill: a living creature makes a DC 17 Constitution save, taking 18 (4d8) necrotic damage on
-        failure or half on success; undead and constructs are ineligible.
-      * Withering: DC 17 Constitution save; failure takes 13 (3d8) necrotic damage and is Weakened until the
-        end of its next turn; success takes half without Weakened.
-      * Boneshatter: a creature with bones or an external rigid shell makes a DC 17 Constitution save; failure
-        takes 18 (4d8) force damage and has all speeds halved until the end of its next turn; success takes
-        half without slowing. Gaseous or Ethereal creatures and creatures without bones or a rigid shell are
-        ineligible.
+      * Vitality Chill: a living creature makes a DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success; undead and constructs are ineligible.
+      * Withering: DC 17 Constitution save; failure takes 13 (3d8) necrotic damage and is Weakened until the end of its next turn; success takes half without Weakened.
+      * Boneshatter: a creature with bones or an external rigid shell makes a DC 17 Constitution save; failure takes 18 (4d8) force damage and has all speeds halved until the end of its next turn; success takes half without slowing. Gaseous or Ethereal creatures and creatures without bones or a rigid shell are ineligible.
       * Flesh Sear: DC 17 Dexterity save, taking 18 (4d8) acid damage on failure or half on success.
-      * Undeath Assault: DC 17 Strength save; failure takes 13 (3d8) force damage, is pushed up to 10 ft.
-        directly away along a legal path and falls Prone; success takes half without movement or Prone.
-      * Fear: DC 17 Wisdom save or Afraid of the sphere for up to 1 minute; repeat the save at the end of each
-        affected turn to end it. Any successful fear save or that fear ending grants immunity to this sphere's
-        Fear ray for 24 hours; reapplication never escalates fear.
-      * Hold Being: DC 17 Wisdom save or Paralyzed until the end of that target's next turn; success has no
-        effect. This duration ends automatically with no repeat-save requirement.
-      * Enervation: DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success; on
-        failure also reduce HP maximum by the necrotic damage actually taken after resistance/immunity,
-        including damage absorbed by temporary HP. Clamp current HP to the new maximum. This reduction lasts
-        until the target finishes a short or long rest and does not itself heal when removed; reductions from
-        this sphere do not stack, retaining only the largest. A creature dies if its HP maximum reaches 0.
+      * Undeath Assault: DC 17 Strength save; failure takes 13 (3d8) force damage, is pushed up to 10 ft. directly away along a legal path and falls Prone; success takes half without movement or Prone.
+      * Fear: DC 17 Wisdom save or Afraid of the sphere for up to 1 minute; repeat the save at the end of each affected turn to end it. Any successful fear save or that fear ending grants immunity to this sphere's Fear ray for 24 hours; reapplication never escalates fear.
+      * Hold Being: DC 17 Wisdom save or Paralyzed until the end of that target's next turn; success has no effect. This duration ends automatically with no repeat-save requirement.
+      * Enervation: DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success; on failure also reduce HP maximum by the necrotic damage actually taken after resistance/immunity, including damage absorbed by temporary HP. Clamp current HP to the new maximum. This reduction lasts until the target finishes a short or long rest and does not itself heal when removed; reductions from this sphere do not stack, retaining only the largest. A creature dies if its HP maximum reaches 0.
 
       No ray creates undead or casts a player spell.
   - name: Etherealness
@@ -3835,12 +3521,8 @@ entries:
     description: Its central eye supplies ordinary sight and Deathcharm Gaze. The dead eyestalks supply no rays. It is an
       undead creature for rules that affect or repel undead; it does not need to breathe, eat or drink. Its hover is nonmagical.
   - name: Blinding Rot
-    description: A living creature infected by its Bite is Diseased for 7 days, until cured, or until it recovers by the current
-      disease rules. Healing received is halved, rounded down, and sight-based Perception checks have disadvantage. The disease
-      causes no automatic blindness, death, ability-score loss or transformation. During a short rest of one day in which
-      the patient spends no rest dice, it can make a DC 15 Constitution save to end this disease. A long rest of one week
-      in good conditions also ends it. A current effect that removes a mundane disease ends it immediately. New infections
-      do not stack or restart the 7-day duration, and this authored disease does not spread onward from its victims.
+    description: |-
+      A living creature infected by its Bite is Diseased for 7 days, until cured, or until it recovers by the current disease rules. Healing received is halved, rounded down, and sight-based Perception checks have disadvantage. The disease causes no automatic blindness, death, ability-score loss or transformation. During a short rest of one day in which the patient spends no rest dice, it can make a DC 15 Constitution save to end this disease. A long rest of one week in good conditions also ends it. A current effect that removes a mundane disease ends it immediately. New infections do not stack or restart the 7-day duration, and this disease does not spread onward from its victims.
   actions:
   - name: Bite
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (2d6 + 3) piercing plus

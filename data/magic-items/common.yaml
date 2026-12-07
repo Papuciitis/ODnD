@@ -62,7 +62,7 @@ entries:
   reference: Magic item generator.xlsx — Common!A9:D9
   category: weapons
   price: 100 GP
-  base_item: Great-club
+  base_item: "Great-Club"
   desc: |-
     Use the Great-club entry for this durable magical squash, including its damage and properties. A Druid is trained with it and may use Wisdom instead of Strength for its attack roll, damage modifier, and attack Block DC. Other users use the normal Great-club rules. It grants no enhancement bonus.
 
@@ -74,11 +74,11 @@ entries:
   desc: |-
     The dress has six magical pockets. As a bonus action while wearing it, make any number appear or disappear anywhere on the dress. Each holds one parcel no larger than 4 inches in any dimension and no heavier than 2 pounds. Hidden contents remain distributed inside the dress and retain their weight. Retrieve or stow an item using the normal object interaction. If the dress is destroyed, its contents fall into its space.
 
-- name: Freerunner's Armor (light armor)
+- name: "Freerunner's Armor (Light Armor)"
   reference: Magic item generator.xlsx — Common!A11:D11
   category: armor-shields
   price: 500 GP
-  base_item: Leather armor
+  base_item: "Leather Armor"
   desc: |-
     Use Leather armor, including its Base AC and normal armor rules. Once on each of your turns, when you long jump onto or beside a non-slippery wall, you may travel along the wall for the remaining distance of that jump and jump again from it. Every foot traveled costs movement, and the second jump must follow the normal jump limits. If you end this movement unsupported, you fall.
 
@@ -114,11 +114,11 @@ entries:
   desc: |-
     As an action, place this dehydrated 2-inch cube in at least 1 gallon of water. It becomes a soapy 1-foot cube weighing 6 pounds for 8 hours. It moves 1 foot per round and can climb any surface, including ceilings, cleaning ordinary dirt without harming the surface. It obeys simple spoken cleaning commands, hears and has blindsight to 60 feet, and cannot speak or read. It is a magical object with AC 10, 10 HP, and resistance to all damage. At 0 HP it dehydrates instead of being destroyed; rehydrating restores its HP. Squeezing it as an action dehydrates it early. It cannot attack or block. It harmlessly holds stray coins and gems until removed as an action or it dehydrates.
 
-- name: Rope Caster (hand crossbow)
+- name: "Rope Caster (Hand Crossbow)"
   reference: Magic item generator.xlsx — Common!A16:D16
   category: weapons
   price: 10 GP
-  base_item: Hand crossbow
+  base_item: "Hand Crossbow"
   damage: '-'
   properties:
   - range 30/60
@@ -127,7 +127,7 @@ entries:
   desc: |-
     Use the Hand crossbow's attack training and range, but this device fires only rope and deals no damage. Load a length of rope as a bonus action. Make a ranged attack against a willing creature or an unattended object. On a hit, if sufficient rope reaches and encircles the target, the rope ties around it and leaves the excess hanging. A willing creature gains a secure harness and no condition. Against an unwilling creature the rope falls harmlessly away. A creature within reach can use an action and a DC 10 Strength or Dexterity check to release a tied object.
 
-- name: Invisible wand
+- name: "Invisible Wand"
   reference: Magic item generator.xlsx — Common!A17:D17
   category: spellcasting
   price: 5 GP
@@ -135,7 +135,7 @@ entries:
   desc: |-
     This wand can serve as an arcane focus if your class permits such a focus. The wand itself is Invisible. While held by an Invisible creature it becomes visible, without ending that creature's invisibility. It provides no spell, spell-slot, attack, or save-DC bonus.
 
-- name: Ring of The Rodent
+- name: "Ring of the Rodent"
   reference: Magic item generator.xlsx — Common!A18:D18
   category: wearables
   price: 100 GP
@@ -149,7 +149,7 @@ entries:
   category: weapons
   price: 1000 GP
   attunement: 'Yes'
-  base_item: Battle axe
+  base_item: "Battle Axe"
   desc: |-
     Use the Battle axe entry. When you roll a natural 20 with this magic axe, each Medium enemy within 10 feet of the target makes a DC 15 Dexterity save. On a failure it takes 1d8 cold damage and is Paralyzed until the start of its next turn; on a success it takes 1d4 cold damage. This burst is a separate magical effect and cannot be blocked. It does not require the initial weapon strike to be unblocked.
 
@@ -157,7 +157,7 @@ entries:
   reference: Magic item generator.xlsx — Common!A20:D20
   category: weapons
   price: 300 GP
-  base_item: Short bow
+  base_item: "Short Bow"
   properties:
   - range 50/150
   - two-handed
@@ -195,7 +195,7 @@ entries:
   reference: Magic item generator.xlsx — Common!A24:D24
   category: weapons
   price: 300 GP
-  base_item: morningstar
+  base_item: "Morningstar"
   damage: 2d4p
   properties:
   - reach I
@@ -263,7 +263,7 @@ entries:
   desc: |-
     Drink this single dose as an action. Within the next minute, add 1d4 to one ability or skill check you make, declaring its use before the d20 roll. The potion then ends. Multiple doses do not stack.
 
-- name: Thoughts & Prayers (brass knuckles)
+- name: "Thoughts & Prayers (Brass Knuckles)"
   reference: Magic item generator.xlsx — Common!A32:D32
   category: weapons
   price: 50 GP
@@ -271,7 +271,7 @@ entries:
   desc: |-
     These two magical brass knuckles are Light weapons. Each deals 1d4 damage and uses Strength for attacks and damage. Use your proficiency bonus if trained with unarmed attacks or clubs. The knuckle in your main hand deals psychic damage and the off-hand knuckle deals radiant damage. Each attack can be blocked at DC 8 + applicable proficiency + applicable Strength modifier. An off-hand attack follows normal two-weapon timing and does not add the ability modifier to damage unless a feature permits it. They grant no enhancement bonus.
 
-- name: Multitool (tools)
+- name: "Multitool (Tools)"
   reference: Magic item generator.xlsx — Common!A33:D33
   category: misc
   price: 40 GP
@@ -352,7 +352,7 @@ entries:
   desc: |-
     As an action, apply one dose of this herbal powder to yourself or a creature within reach. The target recovers 1d4 HP, up to its maximum. This is alchemical healing: the Diseased healing reduction applies, and a healing die may be forgone to remove Bleeding if the current Bleeding rule permits it. The dose is consumed.
 
-- name: Bat's balls
+- name: "Bat's Balls"
   reference: Magic item generator.xlsx — Common!A43:D43
   category: misc
   price: 350 GP
@@ -421,7 +421,7 @@ entries:
   category: weapons
   price: 50 gp
   damage: 1d6s + 1
-  base_item: Battle axe
+  base_item: "Battle Axe"
   desc: |-
     Use the current Battle axe profile, including its training, properties and maneuvers. Superior balance and edge geometry add 1 to this weapon’s physical damage, in either a one-handed or two-handed grip. This is already included in the printed damage expression; add it only once. It adds nothing to attack rolls or Block DC.
 
@@ -431,7 +431,7 @@ entries:
   reference: DnD_Notes_Organized.xlsx / Items & Magic!L3:P3
   category: weapons
   price: 60 gp
-  base_item: Short sword
+  base_item: "Short Sword"
   desc: |-
     Use the current Short sword profile. While the blade is hot, each unblocked strike deals 1 additional fire damage as part of the same blockable weapon attack. This is heat, not a magical weapon enhancement.
 
@@ -443,7 +443,7 @@ entries:
   reference: DnD_Notes_Organized.xlsx / Items & Magic!L4:P4
   category: weapons
   price: 80 gp
-  base_item: mace
+  base_item: "Mace"
   desc: |-
     Use the current mace profile. When you score a critical hit with this mace and the strike is not successfully Blocked, the target must succeed on a DC 12 Strength saving throw or become Prone. Resolve the weapon’s ordinary damage and any trained maneuver normally.
 
@@ -453,7 +453,7 @@ entries:
   reference: DnD_Notes_Organized.xlsx / Items & Magic!L5:P5
   category: armor-shields
   price: 250 gp
-  base_item: Metal breastplate
+  base_item: "Metal Breastplate"
   desc: |-
     Use the current Metal breastplate profile, including Base AC, Bulk, Block, Slow and Protection. While wearing it, reduce the final damage you would take from a critical attack by 3, to a minimum of 0, after that attack’s Block, resistance and vulnerability have been resolved. Apply this reduction once to the whole attack, not once per damage type or die.
 
@@ -475,19 +475,18 @@ entries:
   reference: DnD_Notes_Organized.xlsx / Items & Magic!L7:P7
   category: armor-shields
   price: 180 gp
-  base_item: Tower shield
+  base_item: "Tower Shield"
   desc: |-
     Use the current Tower shield profile, including its +3 AC, Block, Bolster and Bash. While holding and equipping it, when you take the Dodge action, ranged attacks against you have disadvantage until the start of your next turn. This ends if you become Incapacitated or stop holding the shield, and does not create multiple instances of disadvantage.
 
     As an action, you may hunker behind the shield and choose one horizontal direction. While you remain in place and keep holding it, it provides three-quarter cover against attacks and effects coming from that direction: +5 AC and +5 to Dexterity saving throws against those attacks or effects. This cover can supply concealment for an ordinary Dexterity (Stealth) attempt to hide, judged against observers normally; the shield does not make you Invisible or hide you from another direction.
 
-    The cover ends when you move, attack, use the shield to Bash, put it away, become Incapacitated, or turn it toward a new direction. Changing the protected direction requires taking the action again. These situational cover bonuses are manual and do not increase the shield’s base +3 AC.
-
+    The cover ends when you move, attack, use the shield to Bash, put it away, become Incapacitated, or turn it toward a new direction. Changing the protected direction requires taking the action again. These situational cover bonuses do not increase the shield’s base +3 AC.
 - name: Steeltooth Pike
   reference: DnD_Notes_Organized.xlsx / Items & Magic!L8:P8
   category: weapons
   price: 150 gp
-  base_item: pike
+  base_item: "Pike"
   desc: |-
     Use the current pike profile. When a Large or larger creature voluntarily moves at least 20 feet in a straight line toward you and then first enters your melee reach with this pike, you may use your reaction to make one opportunity attack against it with advantage. Resolve that attack before it makes an attack against you. The reaction grants one pike attack, not an Attack action or an additional turn.
 

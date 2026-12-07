@@ -4,7 +4,7 @@ entries:
 - name: Duelist
   group: Fighter archetypes
   sections:
-  - name: Duelist training
+  - name: "Duelist Training"
     rules: |-
       At 4th level, gain the following benefits:
 
@@ -12,48 +12,48 @@ entries:
       * choose 2 extra weapon groups to become proficient with.
       * You can switch between weapons as a free action.
       * You can use weapon maneuvers by spending a move action, instead of a bonus action.
-  - name: Counter attack
+  - name: "Counter Attack"
     rules: At 4th level, every melee attack against you provokes an attack of opportunity. Additionally, your attacks of
       opportunity have advantage.
-  - name: Dueling tactics
+  - name: "Dueling Tactics"
     intro: |+
       At 5th level, choose 3 upgrades from the list below:
 
     options:
-    - name: Expert cleave
+    - name: "Expert Cleave"
       rules: |
         Cleave can target 1 additional creature.
     - name: Footwork
       rules: |
         The distance of movement maneuvers such as lunge, sidestep, or slash have their movement or distance increased by 5 ft.
-    - name: Perfect form
+    - name: "Perfect Form"
       rules: |
         The block DC of your weapons is increased by 1. You gain a +1 bonus to block checks.
     - name: Belligerence
       rules: |
         Your slam and pummel attacks now deal full damage. Your shove and hook maneuvers have their DC increased by 1.
-    - name: Power strikes
+    - name: "Power Strikes"
       rules: |
         The critical range of your chop attacks is increased by 1, and your crush maneuvers critically strike if the target rolls a natural 1.
-    - name: Wind strikes
-      rules: |
-        The swift and double-strike now have a third attack that triggers if both previous hit. All-in provides an extra free attack.
+    - name: "Wind Strikes"
+      rules: |-
+        The swift and double-strike now have a third attack that triggers if both previous attacks hit. All-in provides an extra free attack.
     - name: Momentum
       rules: |
         All weapons you wield have the ram property.
-    - name: Pursue mastery
+    - name: "Pursue Mastery"
       rules: |
         Learn 3 extra fighting skills.
     - name: Overpowering
       rules: |
         Your overpower damage dice count and size category are increased by 1.
-    - name: Stamina reserves
+    - name: "Stamina Reserves"
       rules: |-
         You have a number of stamina points per rest equal to your highest physical ability score. You can spend a stamina point in place of a bonus or move action for a weapon maneuver.
-  - name: Extra reaction
+  - name: "Extra Reaction"
     rules: At 6th level, you gain an extra reaction.
-  - name: Overcome adversity
+  - name: "Overcome Adversity"
     rules: |-
       At 6th level, you can spend a rest die to remove disadvantage from an attack or maneuver you are executing. If the attack lands or the maneuver completes successfully, the rest dice are refunded.
 
-      Alternatively, you can spend a rest die to gain advantage on a saves to prevent or end a condition or disabling effect. On a success, the rest dice is refunded and the effect or condition ends.
+      Alternatively, you can spend a rest die to gain advantage on a save to prevent or end a condition or disabling effect. On a success, the rest dice is refunded and the effect or condition ends.

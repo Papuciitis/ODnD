@@ -27,7 +27,7 @@ entries:
 
       Heal a creature for 1d8 + your casting modifier damage.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Create Food and Water (3x)
     description: |-
       Spell: Feast (Mystic spells).
@@ -40,19 +40,19 @@ entries:
 
       As an action, consume or administer a small meal or piece of food to yourself or a creature within 5 feet (such as a biscuit, apple, or a bowl of berries) and either restore 1 fatigue or heal 1d4 health. The consumed food provides sustenance for 1 day.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   - name: Keen Smell
     description: |-
-      Thanks to your sensitive trunk you have advantage on Wisdom (Perception) Wisdom (Survival) and Intelligence (Investigation) checks that involve smell.
+      Thanks to your sensitive trunk, you have advantage on Wisdom (Perception), Wisdom (Survival) and Intelligence (Investigation) checks that involve smell.
   - name: 'Channel Divinity: Battle Blessing (1x)'
     description: |-
-      One shared Channel Divinity use, restored after a short or long rest (existing base SRD Channel Divinity recharge). After seeing your Strength attack roll, ability check or save but before its outcome is declared, spend the use for +10 to that roll. Alternatively, as a reaction after a creature within 30 ft. makes such a Strength roll, grant it +10 before the outcome is declared. These are the source's fixed effects; both options share the same use with Destroy Undead.
+      One shared Channel Divinity use, restored after a short or long rest. After seeing your Strength attack roll, ability check or save but before its outcome is declared, spend the use for +10 to that roll. Alternatively, as a reaction after a creature within 30 ft. makes such a Strength roll, grant it +10 before the outcome is declared. These are fixed effects; both options share the same use with Destroy Undead.
   - name: Destroy Undead (1x)
     description: |-
-      Action; spend the same Channel Divinity use as Rhonas' Blessing and present your holy symbol. Undead that can see or hear you within 30 ft. make a DC 14 Wisdom save, using the creature's printed spell save DC. On failure, an undead of CR 1/2 or lower is destroyed, as explicitly printed in the source. Other failed targets are turned for 1 minute or until they take damage: move as far away as possible, do not willingly approach within 30 ft., take no reactions, and use actions only to Dash or escape an effect preventing movement (Dodge if no escape route exists). This saving-throw effect cannot be Blocked. The shared use returns after a short or long rest.
+      Action; spend the same Channel Divinity use as Battle Blessing and present your holy symbol. Undead that can see or hear you within 30 ft. make a DC 14 Wisdom save, using the creature's printed spell save DC. On failure, an undead of CR 1/2 or lower is destroyed. Other failed targets are turned for 1 minute or until they take damage: move as far away as possible, do not willingly approach within 30 ft., take no reactions, and use actions only to Dash or escape an effect preventing movement (Dodge if no escape route exists). This saving-throw effect cannot be Blocked. The shared use returns after a short or long rest.
   - name: Angry Tank
     description: |-
-      When a creature hit you with an attack using a non-magical melee weapon the attacker must roll a d20. On a roll of 10 or lower the weapon breaks. Non-magical projectiles and improvised weapons break automatically (no roll required).
+      When a creature hits you with an attack using a non-magical melee weapon, the attacker must roll a d20. On a roll of 10 or lower, the weapon breaks. Non-magical projectiles and improvised weapons break automatically (no roll required).
   actions:
   - name: War-Hammer
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d8+2(1d10+2) Bludgeoning.'
@@ -70,8 +70,8 @@ entries:
 
       As an action, Ignite a melee weapon for 1d6 rounds, causing it to deal an additional 1d6 fire damage that cannot be blocked. This damage is doubled on a critical hit.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
-  - name: Inflict wounds (4x)
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
+  - name: "Inflict Wounds (4x)"
     description: |-
       Spell: Harm (Oath spells).
 
@@ -84,7 +84,7 @@ entries:
       Make a spell attack against a creature within melee range. On a success, deal 3d6 + your casting modifier necrotic damage. This damage cannot be blocked.
       Upcast: Per spell slot level above 1st, increase damage by 1d6.
 
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   resistances: Charmed; Afraid
   vulnerabilities: Stealth
   saving_throws: STR +2; DEX -2; CON +3; INT 0; WIS +6; CHA +4
@@ -162,8 +162,7 @@ entries:
       Components: verbal, somatic.
 
       Heal a creature for 1d8 + your casting modifier damage.
-  limited_spell_uses: |-
-    Inflict wounds (4x). Each activation uses the current replacement spell's casting time and spends one printed use. These are separate source use pools, not spell slots.
+  limited_spell_uses: "Inflict wounds (4x). Each activation uses the current spell's casting time and spends one printed use. These are separate use pools, not spell slots."
   type: humanoid
   source_naming:
     original_name: Loxodon male cleric - Chandruuv

@@ -1,0 +1,52 @@
+section: monsters
+entries:
+- name: Fey-Blooded Grove Healer
+  group: Grovefolk
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Inuti
+  encounter_theme:
+  - Forests
+  meta: Medium humanoid, neutral good
+  size: Medium
+  type: humanoid
+  alignment: neutral good
+  cr: '1'
+  xp: '200'
+  ac: '12'
+  hp: '18'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '10'
+    int: '12'
+    wis: '15'
+    cha: '11'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 14
+  languages: Common, Sylvan, Grovefolk
+  source_naming:
+    original_name: Inuti
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A grove-dwelling healer who protects companions with instinctive fey magic.
+  traits:
+  - name: Fey Ancestry
+    description: Advantage on saves against becoming Charmed. Magic cannot put it to sleep; it is not immune to all charms
+      or nonmagical sleep.
+  actions:
+  - name: Healing Touch (2/24 hours)
+    description: |-
+      Action; touch one creature to restore 5 (1d8 + 1) HP, up to its maximum. It has two uses from its printed Wisdom modifier; each use returns 24 hours after expenditure. This is magical healing, not a spell, and spends no rest die. It does not restore a dead creature or bypass an effect preventing healing.
+  - name: Shortbow
+    description: |-
+      Ranged attack: +4 to hit, range 80/320 ft., one target; Block DC 12. Disadvantage beyond 80 ft. Unblocked strike: 5 (1d6 + 2) piercing damage.
+  - name: Dagger
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2) piercing damage.'
+  reactions:
+  - name: Protective Instinct
+    description: |-
+      When an ally within 30 ft. is hit by an attack, it may use its reaction to impose disadvantage on that attack. Resolve this after the hit is determined but before Block or damage. Add disadvantage to that attack using normal cancellation: if it was a normal roll, roll one additional d20 and keep the lower; if it had advantage, cancel that advantage and use the first original die (randomly choose one original die if their order was not recorded); if it already had disadvantage, keep its existing result. Recheck the attack against AC; on a miss none of that attack’s damage or on-hit riders apply. The reaction is spent either way. This earlier trigger completes the source’s after-damage wording so the defensive roll can affect the hit.
+  skills: Nature +3, Medicine +4, Perception +4
+  block_rules: |-
+    Rested Block 2, check +2. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

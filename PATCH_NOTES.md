@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-07 - Rule questions and compendium proofreading
+
+- Added all 68 spell questions to Pending reviews with explanatory notes, full current-rule context, source links and the existing decision/notes controls. Added another 83 cards covering 97 distinct questions from the other compendiums, including previously documented issues that had no review card.
+- Reviewed 1,802 other current entries, including the 15 creatures added during this work. Corrected titles, spelling, paragraph/list breaks and non-rule editorial text. Preserved rule values, restrictions, unfinished source evidence, tree structure and calculated effects; unresolved rules remain author decisions.
+- Kept original sources outside the site. Corrected current references alongside renamed titles, preserved internal choice values, and fixed named class options so nested rule bullets cannot become sibling choices.
+
 ## 2026-12-06 - Polish confirmed spell names and rules
 
 - Reviewed all 568 active spells and cantrips, including upgrades. Corrected spelling and title capitalization, cleaned paragraphs and lists, and removed two editorial notes from ability text.

@@ -40,15 +40,15 @@ entries:
   reference: Magic item generator.xlsx — Uncommon!A6:D6
   category: weapons
   price: 500 GP
-  base_item: mace
+  base_item: "Mace"
   desc: |-
     Use the mace entry. On the first unblocked strike you make with it on each of your turns, the target takes an extra 1d4 piercing damage from regrowing cactus needles. The weapon is magical but grants no enhancement bonus.
 
-- name: Weaving Wasp Needles (up to 20 darts)
+- name: "Weaving Wasp Needles (Up to 20 Darts)"
   reference: Magic item generator.xlsx — Uncommon!A7:D7
   category: weapons
   price: 350 GP per Pair
-  base_item: javelin
+  base_item: "Javelin"
   properties:
   - agile
   - light
@@ -87,7 +87,7 @@ entries:
   reference: Magic item generator.xlsx — Uncommon!A11:D11
   category: weapons
   price: 1000 GP
-  base_item: whip
+  base_item: "Whip"
   desc: |-
     Use the whip entry. As an action, one visible creature within 10 feet makes its choice of a DC 13 Strength or Dexterity save. On failure it takes 1d4 + 2 bludgeoning damage and is Grappled by the tentacle. At the end of each of its turns it takes another 1d4 + 2 bludgeoning damage. It or an adjacent helper may use an action to repeat the save, ending the grapple on success. You cannot attack with this whip while it holds a creature. Release it at any time without an action; dropping the whip also releases it. Moving a held creature costs twice the usual movement, and it must remain within 10 feet. The initial save-based power cannot be blocked.
 
@@ -99,12 +99,12 @@ entries:
   desc: |-
     As a bonus action while holding this glass sphere, speak its command word and a word or phrase. For the next hour, that exact word or phrase is highlighted green wherever you can already see it in writing. Change the search phrase with another bonus action during that hour. After the hour ends, the eye cannot activate again until dawn. It does not translate, reveal hidden writing, or let you read unseen pages.
 
-- name: Dagger of the Ogre Mage (shortsword)
+- name: "Dagger of the Ogre Mage (Shortsword)"
   reference: Magic item generator.xlsx — Uncommon!A13:D13
   category: weapons
   price: 2000 GP
   attunement: 'Yes'
-  base_item: Short sword
+  base_item: "Short Sword"
   magic_bonus: '1'
   desc: |-
     Use the Short sword entry with a +1 bonus to attack rolls, damage, and Block DC. Its hollow hilt holds up to three scrolls recording current cantrips. A scroll installed for 1 minute activates a gem; while attuned, you may cast that cantrip at will, following its printed action, components, concentration, and effect. Use your existing spellcasting ability or Intelligence if you have none; attacks add proficiency and saves use DC 8 + proficiency + that modifier. The weapon serves as its focus and can provide somatic gestures, but does not waive costly components. The scroll survives and removal deactivates the gem. After you cast a damaging cantrip this way, choose one of its damage types to replace the sword's piercing damage for 1 minute; you may end the change freely.
@@ -133,7 +133,7 @@ entries:
   desc: |-
     This belt holds two potion bottles in resizing stoppers. Attach a bottle as an action. While wearing it, you may drink one attached potion as a bonus action instead of the potion's normal action; all its other rules still apply. This does not allow administering it to another creature. Whenever you roll a natural 1 on a Dexterity save or are struck by a critical hit, roll d20: on a 1, one attached bottle chosen randomly shatters and its contents are lost.
 
-- name: Frostbitten Buckler (shield)
+- name: "Frostbitten Buckler (Shield)"
   reference: Magic item generator.xlsx — Uncommon!A17:D17
   category: armor-shields
   price: 1000 GP
@@ -155,7 +155,7 @@ entries:
   category: armor-shields
   price: 1000 GP
   attunement: 'Yes'
-  base_item: Leather armor
+  base_item: "Leather Armor"
   desc: |-
     Use Leather armor. While attuned and wearing it, webs cannot apply Grappled, Snared, or Pinned to you, and you may move through webbing as difficult terrain. Whenever you take poison damage, you may use your reaction to reduce that instance by 1d8 + your Constitution modifier, minimum reduction 0. This does not remove Poisoned or grant general poison immunity.
 
@@ -184,7 +184,7 @@ entries:
   desc: |-
     While attuned and wearing this ring, when you spend an action to restore HP to another creature, gain temporary HP equal to your spellcasting ability modifier, minimum 0. If you have no spellcasting ability, choose Intelligence, Wisdom, or Charisma when attuning. Until the end of your next turn you cannot gain Shaken, Afraid, or Terrified from fear effects. Existing fear conditions are suppressed for that time and then resume for their remaining duration. Temporary HP do not stack.
 
-- name: Chromacloth (sling)
+- name: "Chromacloth (Sling)"
   reference: Magic item generator.xlsx — Uncommon!A23:D23
   category: weapons
   price: 500 GP
@@ -248,7 +248,7 @@ entries:
   desc: |-
     As a bonus action, insert this single-use key into a reachable lock and turn it. Acid destroys the key and damages the lock so its original key no longer opens it. Roll 4d4 once: increase the DC to pick that lock by the result and reduce the DC to force it open by the same result, minimum DC 0. Magical wards and separate bars remain unaffected.
 
-- name: Goodberry sapling
+- name: "Goodberry Sapling"
   reference: Magic item generator.xlsx — Uncommon!A31:D31
   category: misc
   price: 50 GP
@@ -261,7 +261,7 @@ entries:
   category: armor-shields
   price: 1000 GP
   attunement: 'Yes'
-  base_item: Heater shield
+  base_item: "Heater Shield"
   desc: |-
     Use the Heater shield entry. While attuned, use a bonus-action command to transform the shield into butterfly wings or back. In wing form it grants no AC or other shield properties. You descend at 30 feet per round, can glide horizontally up to 30 feet each round using movement, and have disadvantage on Dexterity saves. Landing while the wings are active prevents falling damage. They grant no upward flight. When a wind spell you cast would push a creature, you may instead apply that push to yourself in the opposite direction, to a maximum of 30 feet per casting or 60 feet per round for an ongoing levelled wind spell. This uses the spell's printed action and does not create an additional casting.
 
@@ -319,7 +319,7 @@ entries:
   reference: Magic item generator.xlsx — Uncommon!A39:D39
   category: weapons
   price: 800 GP
-  base_item: javelin
+  base_item: "Javelin"
   damage: 1d6p
   properties:
   - balanced
@@ -331,7 +331,7 @@ entries:
   reference: Magic item generator.xlsx — Uncommon!A40:D40
   category: weapons
   price: 1750 GP
-  base_item: mace
+  base_item: "Mace"
   magic_bonus: '1'
   desc: |-
     Use the mace entry with a +1 bonus to attack rolls, weapon damage, and Block DC. Before each attack choose whether its base 1d6 damage is bludgeoning or piercing. On a critical unblocked strike, replace that base damage with 1d6 bludgeoning plus 1d6 piercing; apply other critical modifiers only once and add the usual flat modifiers once.
@@ -344,7 +344,7 @@ entries:
   desc: |-
     While falling, use your reaction to drop this single-use feather. It is consumed. For up to 1 minute you descend at 60 feet per round and take no falling damage if you land before the effect ends. The feather grants no flight or horizontal movement and affects only you.
 
-- name: Grenade of sacrifice
+- name: "Grenade of Sacrifice"
   reference: Magic item generator.xlsx — Uncommon!A42:D42
   category: consumables
   price: 1250 GP
@@ -376,7 +376,7 @@ entries:
   desc: |-
     Once per long rest, play this flute as an action. Songbirds and other bird-like creatures that can hear it within 120 feet make a DC 14 Charisma save. On failure they are drawn toward you when safe and have disadvantage on attacks against you for 1 minute. They repeat the save at the end of each of their turns, ending the effect on success. The song does not compel self-harm or prevent attacking others. The long-rest recovery retains the current week-long rest duration.
 
-- name: Boots of Wellfitting
+- name: "Boots of Well-Fitting"
   reference: Magic item generator.xlsx — Uncommon!A46:D46
   category: wearables
   price: 750 GP
@@ -409,25 +409,25 @@ entries:
   desc: |-
     While wearing these spectacles, you understand the literal meaning of any visible written language. They do not reveal invisible or obscured text, decipher a cipher, translate symbolic magical diagrams into spell knowledge, or allow you to speak or write the language. Reading takes its normal time.
 
-- name: Circuit Breaker (club)
+- name: "Circuit Breaker (Club)"
   reference: Magic item generator.xlsx — Uncommon!A50:D50
   category: weapons
   price: 1200 GP
-  base_item: club
+  base_item: "Club"
   magic_bonus: '1'
   desc: |-
     Use the club entry with a +1 bonus to attack rolls, damage, and Block DC. Against a construct, double the weapon attack's bludgeoning damage after rolling and adding its normal flat modifiers, before the target applies resistance or reduction. Do not double damage from separate spells, poisons, or other added damage types. A successful Block still prevents its blockable damage.
 
-- name: Arondight (Short-sword)
+- name: "Arondight (Short-Sword)"
   reference: Magic item generator.xlsx — Uncommon!A51:D51
   category: weapons
   price: 1200 GP
-  base_item: Short sword
+  base_item: "Short Sword"
   magic_bonus: '1'
   desc: |-
     Use the Short sword entry. This silver-coated magical weapon grants +1 to attack rolls, damage, and Block DC. Its grim reputation has no mechanical curse unless a separate campaign effect explicitly gives it one.
 
-- name: Ring of Shadows (ring)
+- name: "Ring of Shadows (Ring)"
   reference: Magic item generator.xlsx — Uncommon!A52:D52
   category: wearables
   price: 3000 GP
@@ -444,7 +444,7 @@ entries:
   desc: |-
     Load this launcher with a grappling hook and rope as an action. Fire it as an action to anchor on a visible suitable surface at range 50/150 feet, using Dexterity and adding proficiency if trained with crossbows. The anchoring target has AC 12 if broad and stable, AC 15 if narrow, or AC 18 if small or awkward; long range imposes disadvantage. Success secures the hook if the rope reaches; it does no creature damage and cannot grapple a creature. It supports normal rope climbing but does not reel you in. Reloading requires an action.
 
-- name: Mellow-leaf Wine
+- name: "Mellow-Leaf Wine"
   reference: Magic item generator.xlsx — Uncommon!A54:D54
   category: consumables
   price: 80 GP per glass
@@ -460,7 +460,7 @@ entries:
   desc: |-
     While worn, this heavy bladed cloak grants +1 AC. Its concealed blade is a magical Light melee weapon dealing 1d6 slashing damage, using Strength for attacks and damage and Club training. It scores critical hits on natural 19-20; Block DC is 8 + applicable proficiency + applicable Strength modifier. As an action plus a bonus action and half your movement for the turn, make one separate blade attack against every other creature within 5 feet. Each attack resolves its own Block check and damage. This sweep cannot be combined with an extra Attack action's attacks.
 
-- name: Angel's Tear amulet
+- name: "Angel's Tear Amulet"
   reference: Magic item generator.xlsx — Uncommon!A56:D56
   category: wearables
   price: 5000 GP
@@ -486,7 +486,7 @@ entries:
   desc: |-
     Strap this sheath to a forearm and load it with one dagger or similarly sized handheld object. Once on your turn, if your hand is empty, draw that object with a wrist flick without an action. Loading the sheath requires an action. A creature searching your person finds it with a DC 14 Investigation check. It grants no extra attack or concealment after drawing.
 
-- name: Susuk needle
+- name: "Susuk Needle"
   reference: Magic item generator.xlsx — Uncommon!A59:D59
   category: wearables
   price: 2000 GP
@@ -511,7 +511,7 @@ entries:
   desc: |-
     As an action throw and shatter one pellet at a point within 60 feet. It creates a stationary 20-foot-radius sphere of dense silvery mist for 1 minute. The area is heavily obscured: sight cannot pass through it, sight-based Perception fails, and creatures relying on sight use the current Blinded targeting restrictions while looking through it. Wind strong enough to disperse fog clears it in one round. It deals no damage and does not stop physical movement. A purchased bag contains 2d4 pellets.
 
-- name: Can Trip (consumable)
+- name: "Can Trip (Consumable)"
   reference: Magic item generator.xlsx — Uncommon!A62:D62
   category: consumables
   price: 750 GP
@@ -527,7 +527,7 @@ entries:
   desc: |-
     As an action, throw this spiked hovering shell using Dexterity with range 20/60 feet, adding proficiency if trained with thrown weapons. On an unblocked strike it deals 1d6 piercing damage and hovers in front of the target for 1 minute. While hovering, that target's ranged attacks have disadvantage. It can remove the shell with an action and a DC 12 Strength check, or an adjacent creature can grasp it as an action if the target allows it. The shell then falls inert and can be thrown again; only one creature can be affected by this shell at once.
 
-- name: Kab-Ar (dagger)
+- name: "Kab-Ar (Dagger)"
   reference: Magic item generator.xlsx — Uncommon!A64:D64
   category: weapons
   price: 1000 GP
@@ -607,7 +607,7 @@ entries:
   reference: DnD_Notes_Organized.xlsx / Items & Magic!L10:P10
   category: weapons
   price: 1500 gp
-  base_item: war hammer
+  base_item: "War Hammer"
   magic_bonus: 0
   desc: |-
     Use the current war hammer profile, including its training, properties and maneuvers. This is a magical weapon with no numerical enhancement bonus.

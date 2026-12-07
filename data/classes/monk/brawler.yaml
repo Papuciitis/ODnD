@@ -5,7 +5,7 @@ entries:
   group: Monk archetypes
   minimum_level: 4
   sections:
-  - name: Power attack
+  - name: "Power Attack"
     rules: |-
       At 5th monk level, you can alter your entire attack pattern when using flurry before making any attacks, changing it into one great power attack.
 
@@ -14,26 +14,26 @@ entries:
       A power attack is still treated as a flurry attack for the purposes of other abilities and effects.
 
       The power attack has a +2 bonus to hit and block DC, and has all damage dice increased by 1 size category (or 1d4 extra on reaching 12) per extra attack combined into the attack.
-  - name: Critical flurry
+  - name: "Critical Flurry"
     rules: At 5th monk level, your flurry and power attacks have their critical strike range extended by 1.
-  - name: Brawler traits
+  - name: "Brawler Traits"
     intro: |+
       At 5th monk level, choose an upgrade:
 
     options:
-    - name: Catch projectile
+    - name: "Catch Projectile"
       rules: |
         You can spend a reaction to catch a thrown weapon or projectile. You can throw it back as a reaction.
-    - name: Critical power attack
+    - name: "Critical Power Attack"
       rules: |
         Power attack has its critical range increased by 1.
-    - name: Armored brawler
+    - name: "Armored Brawler"
       rules: |
         You gain proficiency with medium armor. You can choose to alter flow, applying a bonus to block checks instead of extra instances of block. You gain 1 extra block at the start of combat.
-    - name: Fists of steel
+    - name: "Fists of Steel"
       rules: |
         Increase your unarmed attack damage by 1 size category. The critical range of your unarmed attacks is increased by 1.
-    - name: Leaping power attack
+    - name: "Leaping Power Attack"
       rules: |
         You can leap up to half your movement speed and make a power attack. If making a power attack from at least a 1/2 movement speed jump distance, grant it an extra attack to add to it.
     - name: Musclebound
@@ -42,22 +42,22 @@ entries:
     - name: Hardened
       rules: |
         Gain a +2 bonus to strength saves and con saves, reduce damage taken by 1, +4 max HP.
-    - name: Raw power
+    - name: "Raw Power"
       rules: |-
         All bludgeoning and force damage you deal is increased by 1d4.
-  - name: Extra brawler trait
+  - name: "Extra Brawler Trait"
     rules: At 6th monk level, choose another brawler trait upgrade.
     automation:
       baseGrants:
       - target:
-          feature: Brawler traits
+          feature: "Brawler Traits"
           level: 5
           group: Choose features
         count: 1
-  - name: Brawlers strength
+  - name: "Brawler’s Strength"
     rules: At 6th monk level, your rest dice maximum is increased by 2.
     bonuses:
       restDice: 2
-  - name: Raw flurry
+  - name: "Raw Flurry"
     rules: At 6th monk level, you can spend 1 extra rest die when using flurry to increase the number of extra attacks it
       grants by 1.
