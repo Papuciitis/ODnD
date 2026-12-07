@@ -16,6 +16,7 @@
     ? entry.details.review_status : "unreviewed";
   const title = entry => statuses.find(([key]) => key === status(entry))[2];
   const conversion = entry => entry.details?.review_conversion;
+  const proposedClasses = entry => [].concat(conversion(entry)?.magic_class ?? []);
   const isAbility = entry => entry.details?.kind === "ability-proposal";
   const kind = entry => entry.details?.review_kind === "rule-question" ? "questions"
     : isAbility(entry) || entry.details?.review_kind === "hex-dependency" ? "abilities" : "spells";
@@ -29,7 +30,7 @@
   function matches(entry, params) {
     return (params.review === "all" || !params.review || status(entry) === params.review)
       && (selectedKind(params) === "all" || kind(entry) === params.kind)
-      && (!params.proposed || conversion(entry)?.magic_class === params.proposed);
+      && (!params.proposed || proposedClasses(entry).includes(params.proposed));
   }
   function counts(entries) {
     return statuses.map(([key, label]) => ({key, label, count: entries.filter(entry => status(entry) === key).length}));
@@ -39,7 +40,7 @@
   }
   function draftLabel(entry) {
     const draft = conversion(entry);
-    return draft ? draft.magic_class + " · " + levelText(draft.level) : "";
+    return draft ? proposedClasses(entry).join(" / ") + " · " + levelText(draft.level) : "";
   }
   function appendCopy(host, value, el) {
     // Author comments can contain <placeholders>, code and raw markup. Keep it literal.

@@ -2186,14 +2186,89 @@ entries:
     up to 10 ft. directly away, stopping before obstacles or occupied spaces. This area effect cannot
     be Blocked.
   proposed_destination: Occult spell proposal
-  findings: The source is a high-powered NPC effect; its fixed save DC and damage are not approved spell
-    values.
+  findings: |-
+    Aether Collapse combines a 20-foot-radius sphere centered up to 90 feet away, a Constitution save for half of 8d8 force damage, and a 10-foot outward push on failure that stops at obstacles. The area effect cannot be Blocked. The source creature uses it twice per day at DC 23. Its damage and DC are still creature values.
+
+    Fireball, Seismic Echo, and Spirit Bombard share its 20-foot area radius. Spirit Bombard combines fire and force, and Shattering Force uses a Constitution save against force damage in a 5-foot-radius sphere. Wrathful Thunder requires cloudy or stormy skies and several rounds to cast, dealing 8d8 nonlethal force damage around the point it strikes.
+
+    Force Invocation, Earthshatter, and Power Word: Force combine force damage and a push in cones. Rune of Power has a smaller, caster-centered force burst that uses a Constitution save and can push creatures into collisions. The Occult comparisons use a short cone or caster-centered burst, with riders such as prone or a Block option. Aether Collapse's combination of a remote sphere, outward push that stops at obstacles, and no Block is distinct among the spells listed below.
+  current_rules:
+  - section: spells
+    name: Phantasmal Force
+    group: Occult spells
+    notes: Occult 2. The 15-foot caster-centered option deals 4d8 + casting modifier force and knocks targets prone on a failed Dexterity or Strength save. Success halves damage. Ray and cone options also exist.
+  - section: spells
+    name: Burst Shards
+    group: Occult spells
+    notes: Occult 2. A 20-foot narrow cone deals 3d10 + casting bonus force. The save ability is unspecified and the text currently halves damage on a failed save.
+  - section: spells
+    name: Dark Barrage
+    group: Occult spells
+    notes: Occult 1. The outer half of a 50-foot cone deals 2d6 + casting modifier each of force and fire, halved by a successful Dexterity save or Block check.
+  - section: spells
+    name: Force Invocation
+    group: Mystic spells
+    notes: Mystic 3. The effect gives a 50-foot cone, while the range field says 20 feet. It deals 3d6 force. A successful Strength save halves damage and prevents a push of 10 tiles. Collisions add 1d6 damage.
+  - section: spells
+    name: Rune of Power
+    group: Mystic spells
+    feature: Rune of light
+    notes: Mystic 3. Spend a rest die for a 10-foot burst around the caster. A failed Constitution save deals 2d8 force and pushes creatures 1d4 × 5 feet. Collisions add 1d8 damage.
+  - section: spells
+    name: Earthshatter
+    group: Oath spells
+    notes: Oath 5. A 50-foot cone deals 5d8 + casting bonus force, halved on a successful Dexterity save. Failure pushes creatures 5 feet and knocks them prone. Collisions and structures take additional damage.
+  - section: spells
+    name: 'Power Word: Force'
+    group: Oath spells
+    notes: Oath 6. A 30-foot cone costs a rest die. A failed Strength or Constitution save deals 4d8 force and pushes up to 50 feet. A successful save still allows a 10-foot push. Collisions add force damage.
+  - section: spells
+    name: Ethermancy
+    group: Arcane spells
+    feature: Whirlburst
+    notes: Arcane 2. A sustained gust within 30 feet fills a cylinder 10 feet across and 10 feet high. A failed Strength save on contact pushes 10 feet. Impact or collision deals 1d6 bludgeoning.
+  - section: spells
+    name: Earth-Claw
+    group: Mystic spells
+    notes: Mystic 2. Shifts a 10-foot-radius patch of unworked stone within 50 feet by 20 feet. Dexterity halves the shift. Forced movement or collisions can trigger a Constitution save against 3d10 bludgeoning.
+  - section: spells
+    name: Quake Hammer
+    group: Oath spells
+    notes: Oath 2. A 10-foot burst along continuous ground deals 3d6 + casting bonus bludgeoning. Dexterity halves damage and avoids prone.
+  - section: spells
+    name: Fireball
+    group: Arcane spells
+    notes: Arcane 3. A 20-foot-radius sphere within 80 feet deals 6d8 fire. Dexterity halves damage for creatures, and Constitution halves it for objects.
+  - section: spells
+    name: Seismic Echo
+    group: Mystic spells
+    notes: Mystic 4. A 20-foot radius within 150 feet deals 4d8 bludgeoning. Dexterity halves damage and avoids prone. The ground becomes difficult terrain and the caster can repeat the tremor while concentrating.
+  - section: spells
+    name: Spirit Bombard
+    group: Oath spells
+    notes: Oath 3. A blast within 120 feet deals 3d10 force and 3d10 fire to creatures within 20 feet of the point. Dexterity halves the damage. Preparing and aiming the cannon takes extra effort.
+  - section: spells
+    name: Shattering Force
+    group: Oath spells
+    notes: Oath 4. A 5-foot-radius sphere deals 4d12 + casting bonus force, halved on a successful Constitution save and doubled on a critical failure. The range header says 40 feet and the effect says 80 feet.
+  - section: spells
+    name: Crush
+    group: Arcane spells
+    notes: Arcane 4. A 10-foot sphere within 70 feet deals 8d6 force on a failed Dexterity save.
+  - section: spells
+    name: Wrathful Thunder
+    group: Oath spells
+    notes: Oath 3. A bolt within 500 feet deals 10d10 lightning at the point and 8d8 nonlethal force within 30 feet. It takes 2 or 3 full-round actions under an open sky with clouds or a storm.
+  - section: spells
+    name: Arcane Bombardment
+    group: Arcane spells
+    notes: Arcane 5. A 40-foot radius within 300 feet deals 6d10 of a chosen damage type. Dexterity halves damage on success and a critical failure doubles it.
   review:
     status: needs-design
     author_response: occult spell
     decision: Consider an area force burst with an outward displacement rider.
     questions:
-    - Which current force-area spell supplies a suitable level and scale?
+    - Which of these blasts should set the spell's level and damage, and should the Occult version keep the outward push?
 - name: Bloodfeeder Transformation
   group: Elf ability reuse
   kind: ability-proposal

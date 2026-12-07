@@ -463,17 +463,17 @@ entries:
     group: oath
     lvl: 3
     types: [conjuration, evocation]
-    casting: 3 full round actions
+    casting: 3 full-round actions
     components: "Verbal, somatic, environment"
-    range: 500ft
+    range: 500 feet
     effect: |-
-      Requires having an exposed sky above, which is either clouded, or storming. Over the course of 3 full round actions, summon a lightning bolt from the sky to strike a target point you can see within range, dealing 10d10 lightning damage to any target at the exact target location, and 8d8 nonlethal force damage to structures and creatures within 30ft of the target point.
+      You must be under an open sky with clouds or a storm. Spend 3 full-round actions to call down a bolt of lightning at a point you can see within range. The bolt deals 10d10 lightning damage to any target at that exact point. Structures and creatures within 30 feet of the point take 8d8 nonlethal force damage.
 
-      This can ignite the targeted point's surface, splinter wood, and shatter glass.
+      The strike can ignite the surface at the point, splinter wood, and shatter glass.
 
-      If cast during only cloudy conditions, has a 1d3 chance to start a storm.
+      If the sky is cloudy and there is no storm, the spell has a 1d3 chance to start one.
 
-      If cast during a severe storm, the casting time is reduced to 2 full round actions.
+      In a severe storm, the casting time is reduced to 2 full-round actions.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells

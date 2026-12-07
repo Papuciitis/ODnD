@@ -118,17 +118,6 @@ entries:
   range: "Self"
   effect: |-
     As an action, heal yourself for 3d8 + casting bonus health, restore 1 block, and restore 1 fatigue to yourself.
-- name: "Thunder God's Wrath"
-  id: oath_thunder_god_s_wrath
-  group: oath
-  lvl: '2'
-  types: [abjuration, concentration]
-  casting: Full-round action
-  components: "Verbal, somatic"
-  duration: "Combat"
-  range: 120 feet
-  effect: |-
-    As a full round action, call a lightning bolt to strike a creature when exposed to the elements and in the right circumstances (subject to the GM, typically just exposed to somewhat cloudy weather.) The target must make a Dexterity save, taking 4d8 + casting modifier damage on a failure, and half on a success.
 - name: "Toll the Bell"
   id: oath_toll_the_bell
   group: oath

@@ -375,9 +375,9 @@ entries:
   - name: "Controller-Linked Vitality (Optional)"
     description: |-
       If an existing effect or the GM uses the source controller-linked variant, add its assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use the printed 200 HP.
-  - name: "Bloomguard Differences (Pending Draft)"
+  - name: Bloomguard Profile
     description: |-
-      For Bloomguard's pending draft, replace differing converted reference values with: AC 0; automatically fails all saves; cannot block; resistance to all nonmagical damage; Regeneration 20. If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
+      An organism grown by Bloomguard uses the following defenses in place of conflicting reference values. It has AC 0, automatically fails all saves, cannot block, has resistance to all nonmagical damage, and has Regeneration 20. If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
   actions:
   - name: None
     description: Cannot take actions. This is a stationary created plant, not a combat attacker.

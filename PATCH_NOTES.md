@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-07 — Apply follow-up review decisions
+
+- Applied 16 author approvals and removed 8 rejected cards while retaining 20 More review decisions with their notes. Earlier decisions remain recorded.
+- Published the approved spells, added Animal Cant as a Firbolg option with two uses per rest, clarified the reviewed spell/equipment rules, and replaced Thunder God’s Wrath with Wrathful Thunder.
+- Applied the requested Cleanse, Shadowwarp and Alchemist corrections. Rewrote pending hex/creature drafts, added the Aether Collapse spell comparison, and enabled dual-tradition Lifesight review filters.
+- Kept unresolved mechanics in Pending reviews and saved original sources and exports outside the site.
+
 ## 2026-12-07 - Request entry reviews and export Dev JSON
 
 - Added a Bring into review checkbox to every individual compendium entry, including Pending reviews. Checking opens a dialog for an optional note; requests and notes persist in this browser and can be edited or cleared.

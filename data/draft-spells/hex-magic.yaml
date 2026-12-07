@@ -32,8 +32,7 @@ entries:
           Increase dissipation duration by 1 round.
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
       name: Disruption
       magic_class: Arcane
@@ -41,22 +40,22 @@ entries:
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: 15 feet
-      duration: 1 round
-      effect: Choose a creature within range maintaining concentration and force it to make a concentration check.
-        Alternatively, make an Arcana check against the DC of an ongoing spell affecting a creature, object or
-        area within range. On a success, suppress that spell for 1 round; it then returns to full effect if its
-        duration has not ended.
-      higher_levels: For each spell-slot level above 1, increase the range by 15 feet. With a slot of level 3
-        or higher, suppression lasts 2 rounds.
-      design_notes: Arcane 1 buys a brief interruption rather than permanent dispelling. The slot replaces the
-        rest-die/fatigue payment. All classification, costs and scaling here are proposals awaiting author review.
-        The original effect, costs, cooldown and upgrade list remain below for comparison.
+      duration: Concentration, up to the suppression duration
+      effect: |-
+        Choose one target within range.
+
+        A concentrating creature makes a concentration check. On a failure, end a level-1 spell it is concentrating on or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.
+
+        To disrupt an ongoing spell effect on a tile or object, make a concentration check against the spell's DC. On a success, end a level-1 spell or suppress a level-2 or level-3 spell for 1d3 rounds.
+
+        To disrupt a curse affecting a creature, make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse or suppress a higher-level curse for 1d10 minutes.
+
+        You must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes.
+      design_notes: Arcane 1 dispelling draft based on the earlier author review. The target determines who rolls, which effects can end, and how long suppression can last.
     questions:
-    - Approve, revise, merge or reject Disruption as Arcane 1?
-    - Does suppression cover the entire spell or only the chosen affected creature, object or area? How does
-      concentration function while it is suppressed?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - What DC does the concentrating creature check against?
+    - Does suppression cover the entire spell or only its effect on the chosen creature, object or tile?
+    - Does the original caster have to maintain concentration during suppression, and does that spell's duration continue to elapse?
 - name: Frenzy
   id: hex_frenzy
   group: hex
@@ -318,33 +317,34 @@ entries:
           Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other fire or ignite spells or abilities you cast.
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Syndr's spark
+      name: Syndr's Spark
       magic_class: Mystic
       level: '0'
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: Self (10-foot cone) or touch
       duration: Instantaneous
-      effect: Release a small flame in a 10-foot cone. Creatures in the cone make a Dexterity save, taking 1d4
-        fire damage on a failure and no damage on a success. Alternatively, create a controlled flame in your
-        palm to ignite a flammable object you touch that is not worn or carried.
-      upgrades: 'At character levels 3, 7 and 11, choose one upgrade: increase the damage die one size (maximum
-        1d8; may be chosen twice); extend the cone by 5 feet (repeatable); or learn a reversed invocation that
-        extinguishes mundane fire in one touched 5-foot tile or changes the cone to cold damage. The cold version
-        deals double damage to fire elementals.'
-      design_notes: A small elemental cantrip, with a proposed save and object-target restriction. Uses the 10-foot
-        cone in the original effect rather than the conflicting 15-foot range header. Combining it freely with
-        other fire spells is left out pending review. All classification, costs and scaling here are proposals
-        awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.
+      effect: Release a small flame in a 10-foot cone. Each creature in the cone takes 1d3 fire damage.
+        Alternatively, create a controlled flame in your palm to ignite a flammable object you touch that is not worn or carried.
+      upgrades: |-
+        At character levels 3, 7 and 11, choose one upgrade.
+
+        Larger Damage Die increases the damage die by one size. You can choose this upgrade twice.
+
+        Longer Range extends the cone by 5 feet. You can choose this upgrade more than once.
+
+        With Reverse Invocation, you can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.
+
+        Narrow Cone lets you narrow the cone and extend it by 10 feet.
+
+        With Controlled Flame, when you cast the cone, choose one creature in it. That creature takes no damage from this casting.
+      design_notes: Mystic Evocation cantrip. Controlled Flame is a provisional upgrade for playtesting.
     questions:
-    - Approve, revise, merge or reject Syndr's spark as Mystic cantrip?
-    - Approve the added save and the 10-foot cone, or retain automatic damage and the original 15-foot header?
-      Should combining with other fire effects become a separate feature?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - What width or grid shape counts as a narrow cone, and can it combine with Longer Range?
+    - Should the 3, 7 and 11 selection schedule and the two-pick limit for Larger Damage Die stay?
+    - Keep the extinguishing use of Reverse Invocation and the Controlled Flame test upgrade?
 - name: Hex of Wotan
   id: hex_of_wotan
   group: hex
@@ -371,30 +371,30 @@ entries:
           You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1 size category. Repeatable, up to a maximum cooldown dice of 1d12.
         type: multi-5
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Wotan's charge
+      name: Wotan's Charge
       magic_class: Oath
       level: '1'
-      casting: Bonus action
+      casting: Bonus action or reaction to taking lightning damage
       components: Verbal, Somatic; one free casting hand
       range: Self
-      duration: Until the end of this turn
-      effect: Empower your next melee or thrown weapon attack this turn. On a hit, it deals an extra 1d10 lightning
-        damage. If you do not make an eligible attack before the end of your turn, the power discharges into
-        you for 1d4 lightning damage and the spell ends. Making the attack expends the charge whether it hits
-        or misses.
-      higher_levels: For each spell-slot level above 1, increase the extra lightning damage by 1d10.
-      design_notes: Preserves the immediate attack and backlash identity; higher slots replace the damage-versus-recovery-die
-        tradeoff. All classification, costs and scaling here are proposals awaiting author review. The original
-        effect, costs, cooldown and upgrade list remain below for comparison.
+      duration: One round per damage die in the weapon's charge
+      effect: |-
+        You must be holding a metal weapon. Charge it with 3d6 lightning damage.
+
+        If you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.
+
+        The charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage.
+
+        The next attack that hits with the weapon deals the charge as extra lightning damage. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage.
+      design_notes: Oath 1 Evocation draft. The author note states the 3d6 weapon charge twice and leaves the value of reaction charges open.
     questions:
-    - Approve, revise, merge or reject Wotan's charge as Oath 1?
-    - Does missing expend the effect, and is the original backlash intended only when no attack is attempted?
-      Confirm the proposed interpretation.
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Does the repeated 3d6 describe the same base charge or a second load? What damage dice does an added charge contribute?
+    - At what step of damage resolution does the reaction trigger? How do odd numbers of incoming dice count, and how long does the lightning resistance last?
+    - Does a creature take electrified-area damage on every entry, and can the area damage its caster?
+    - Does the first successful attack discharge the weapon and end the electrified area?
+    - If every attack misses before the charge expires, do you take the backlash? How should a ranged or thrown attack resolve losing hold of the weapon?
 - name: Light
   id: hex_light
   group: hex
@@ -477,31 +477,23 @@ entries:
           Increase bonus damage by 1d4 and effect DC by 1.
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Sanguine blade
+      name: Sanguine Blade
       magic_class: Occult
       level: '1'
-      casting: Bonus action
+      casting: Action
       components: Verbal, Somatic; one free casting hand
-      range: Self
-      duration: Until the start of your next turn
-      effect: The next melee attack you make with a slashing weapon before the spell ends gains the following
-        effect. If the attack hits and is not Blocked, it deals an extra 1d4 force damage and the target must
-        make a Constitution save or gain Bleed. On a critical failure of that save, the triggering attack becomes
-        a critical strike. The spell ends after the attack.
-      higher_levels: With a slot of level 2 or higher, the extra damage is 2d4 and the effect DC increases by
-        1.
-      design_notes: Keeps the force damage and save-triggered critical strike as authored rather than changing
-        them to necrotic damage or ordinary bonus damage. All classification, costs and scaling here are proposals
-        awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.
+      range: The weapon's range
+      duration: Instantaneous
+      effect: |-
+        Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.
+
+        If the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, use a ×3 critical multiplier.
+      design_notes: Occult 1 Transmutation draft. The weapon attack happens as part of the spell's action.
     questions:
-    - Approve, revise, merge or reject Sanguine blade as Occult 1?
-    - How does the retroactive critical strike interact with already resolved damage and Block? Retain this mechanic,
-      or replace it with a clearly timed extra damage effect?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Does the ×3 multiplier replace a weapon's own critical multiplier, including one already at ×3 or higher?
+    - Can a ranged or thrown piercing weapon use this spell?
 - name: "Shielding Rune"
   id: hex_shielding_rune
   group: hex
@@ -814,30 +806,30 @@ entries:
           Gain permanent darkvision at 60 ft, repeatable.
         type: multi
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
       name: Lifesight
-      magic_class: Occult
-      level: '2'
+      magic_class: [Mystic, Occult]
+      level: '0'
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: Self
       duration: Until the end of your next turn
-      effect: Your eyes perceive darkness and the pulse of living creatures. You gain darkvision to 60 feet and
-        can tell which creatures you can see have heartbeats. Increase the critical range of your melee attacks
-        against creatures with heartbeats by 1 for the duration.
-      higher_levels: For each spell-slot level above 2, increase the duration by 1 round.
-      design_notes: Keeps the temporary senses and critical-range identity. Permanent max-HP farming and permanent
-        darkvision purchases are left as feature candidates rather than repeatable spell benefits. All classification,
-        costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and
-        upgrade list remain below for comparison.
+      effect: |-
+        You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.
+
+        When you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.
+      upgrades: |-
+        Longer Duration increases the duration by 1 round. You can choose this upgrade more than once.
+
+        Greater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.
+
+        Permanent Darkvision grants permanent darkvision to 60 feet. You can choose this upgrade more than once.
+      design_notes: Divination cantrip proposed for both Mystic and Occult. The original three upgrades are restored for review.
     questions:
-    - Approve, revise, merge or reject Lifesight as Occult 2?
-    - Should the original kill-triggered permanent HP and permanent-darkvision upgrades be deleted or become
-      a feat/class feature? Confirm the proposed sensing range.
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - When should characters choose the restored upgrades?
+    - What does a second pick of Permanent Darkvision grant?
+    - What happens if a character learns Lifesight from both traditions?
 - name: "Momentum Force"
   id: hex_momentum_force
   group: hex
@@ -1169,29 +1161,20 @@ entries:
           Increase duration by 1d10 rounds
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed draft combining Rune of Yjs with Temperance for further review.
     conversion:
-      name: Yjs's lesser ward
+      name: Rune of Yjs
       magic_class: Oath
       level: '1'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: Self
-      duration: 1d10 rounds
-      effect: Gain 1d8 temporary HP for the duration. While the spell lasts, gain +1 on saves against necromancy
-        spells and spells cast by undead or eldritch creatures.
-      higher_levels: For each spell-slot level above 1, increase the temporary HP by 1d8. With a slot of level
-        3 or higher, the saving-throw bonus becomes +2. With a slot of level 5 or higher, it becomes +3.
-      design_notes: The source does not identify which rolls receive its +1 bonus. This draft proposes saves,
-        retaining the defensive identity. All classification, costs and scaling here are proposals awaiting author
-        review. The original effect, costs, cooldown and upgrade list remain below for comparison.
+      casting: Action
+      components: Verbal, somatic
+      range: Reach
+      duration: 3d4 rounds
+      effect: Bless a creature within reach for 3d4 rounds. If it has less than 1 temporary HP during that time,
+        it gains 2 temporary HP. While the spell lasts, it gains +1 on saves against necromancy spells and spells cast by undead or eldritch creatures.
+      design_notes: Oath 1 Abjuration. This proposed replacement for Temperance uses its temporary HP rule together with the Rune of Yjs saving-throw bonus.
     questions:
-    - Approve, revise, merge or reject Yjs's lesser ward as Oath 1?
-    - Does the bonus apply to saves only or also Block checks and other defences, and does it persist after temporary
-      HP are lost?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - At what point is the temporary HP threshold checked, and does any remaining temporary HP expire with the spell?
 - name: "Warping Circle"
   id: hex_warping_circle
   group: hex
@@ -1822,28 +1805,17 @@ entries:
   draft_note: The casting line specifies bonus action and action, but the effect specifies bonus action.
     The action cost needs an author ruling.
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Foretelling ward
-      magic_class: Oath
+      name: Foretelling Ward
+      magic_class: Mystic
       level: '2'
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: Self
-      duration: 2d4 rounds
-      effect: The next time you would take damage before the spell ends, automatically Block that instance of
-        damage without spending Block, then end this spell.
-      higher_levels: For each spell-slot level above 2, increase the duration by 1d4 rounds. With a slot of level
-        4 or higher, while waiting for the ward to trigger you also gain +1 on saves against spells and may use
-        a reaction to Block a projectile without spending Block.
-      design_notes: Proposes bonus action and self targeting instead of the conflicting casting lines and unexplained
-        range header. The slot replaces the rest-die payment and recovery roll. All classification, costs and
-        scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list
-        remain below for comparison.
+      duration: 1d6+1 rounds
+      effect: Automatically Block the first attack that hits you before the spell ends without expending Block.
+        The spell ends after you Block that attack.
+      design_notes: Mystic 2 Abjuration draft with the previous bonus-action casting and self target.
     questions:
-    - Approve, revise, merge or reject Foretelling ward as Oath 2?
-    - Can this Block damage that normally cannot be Blocked, does it consume a reaction, and how does the extra
-      projectile reaction interact with the one-use ward?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Can the ward Block an attack that normally cannot be Blocked, and does it use a reaction?

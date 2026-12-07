@@ -103,6 +103,16 @@ class LiveCatalogTests(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertTrue(any(source == entry or source.startswith(entry + '/') for entry in entries))
 
+    def test_current_workbook_alias_targets_resolve_after_spell_renames(self):
+        spells = {(entry['group'], entry['name']) for section in self.sections
+                  if section['key'] == 'spells' for entry in section['entries']}
+        path = REPO_ROOT / 'reference/spells/workbook/matches.yaml'
+        for comparison in yaml.safe_load(path.read_text(encoding='utf-8'))['matches']:
+            for target in comparison['targets']:
+                with self.subTest(row=comparison['row'], target=target):
+                    self.assertIn((target['group'], target['name']), spells,
+                                  'Update the comparison target when its spell is renamed or removed')
+
 
 class AuthoringEditTests(unittest.TestCase):
     def setUp(self):

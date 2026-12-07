@@ -1617,6 +1617,21 @@ test('Geomancy proposed class, source level, text and display filters combine an
   assert.deepEqual(names(h),['Geomorpher compass']);
 });
 
+test('A pending cantrip with two proposed traditions matches either tradition filter', async () => {
+  const draft = entry('Bell hex', 'Hex spell drafts', {lvl:'0', effect:'Ring a bell.',
+    review_kind:'hex-conversion', review_status:'draft',
+    review_conversion:{name:'Evening chime', magic_class:['Mystic','Occult'], level:'0', casting:'Action',
+      components:'Verbal', range:'Self', duration:'Instantaneous', effect:'Sound a distant chime.'}});
+  const h = boot({'geomancy-review':[draft]});
+  for (const tradition of ['Mystic', 'Occult']) {
+    await h.route('#section=geomancy-review&proposed=' + tradition + '&view=pages');
+    assert.deepEqual(names(h), ['Bell hex']);
+    assert.match(h.reader.textContent, /Mystic \/ Occult · Cantrip/);
+  }
+  await h.route('#section=geomancy-review&proposed=Arcane');
+  assert.deepEqual(names(h), []);
+});
+
 test('Geomancy stale status routes show the pending queue and older rejected routes remain supported when present', async () => {
   const h=boot({'geomancy-review':geomancyFixture()});
   await h.route('#section=geomancy-review&review=rejected');

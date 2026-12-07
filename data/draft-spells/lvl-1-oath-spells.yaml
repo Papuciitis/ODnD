@@ -253,7 +253,7 @@ entries:
   duration: "Instant"
   range: 30ft
   effect: |-
-    As an action, utter an abyssal curse and invoke dark magic on a target creature, forcing them to make a Wisdom saving throw. On a failure, the target takes 1d10 + Religion bonus necrotic damage, and half as much on a failure. If the target critically fails the save, they become shaken for 1 hour.
+    As an action, utter an abyssal curse and invoke dark magic on a target creature, forcing it to make a Wisdom save. The target takes 1d10 + your Religion bonus in necrotic damage on a failure, or half as much on a success. On a critical failure, the target also becomes Shaken for 1 hour.
   higher_levels: |-
     Per spell slot level above 1st, increase range by 10ft and damage by 1d10.
 

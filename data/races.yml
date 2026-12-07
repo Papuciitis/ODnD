@@ -539,6 +539,18 @@ entries:
           abilities:
             str: 1
           speed: -5
+      - name: Animal Cant
+        rules: Twice per rest, for 10 minutes you can convey and understand simple ideas through sounds and
+          gestures with beasts within 30 feet that you can both see and hear. The communication grants
+          no friendship, obedience, special knowledge or ability for other creatures to speak with those beasts.
+        automation:
+          resources:
+          - key: animal-cant
+            label: Animal Cant
+            maximum: 2
+            restoreOn:
+            - short
+            - long
     proficiencies:
     - 1 skill from survival, medicine, nature, handle-animal, or history.
     - 1 tool of choice.

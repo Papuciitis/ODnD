@@ -85,21 +85,23 @@ entries:
 - name: Shadowwarp
   id: occult_shadowwarp
   group: occult
-  lvl: '5'
-  types: [Conjuration, Occult 5]
-  casting: "Full round action"
+  lvl: '3'
+  types:
+  - conjuration
+  casting: Full round action
   components: Somatic
-  duration: "Instant"
-  range: "Self, 1000 ft"
+  duration: Instant
+  range: Self, 500 ft
   effect: |-
-    As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.
+    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.
 
     When not observed by other creatures, can be done as a reaction.
 
     You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.
 
-    When cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.
+    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.
   higher_levels: At 6th, range is extended to 5 miles.
+
 - name: Hemomancy
   id: occult_hemomancy
   group: occult

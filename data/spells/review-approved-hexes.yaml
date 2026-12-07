@@ -148,3 +148,42 @@ entries:
     It acts as you direct on your turn, using your action and movement allowances instead of gaining an independent turn, and does not share its senses with you. It vanishes at 0 HP or when this spell ends.
   higher_levels: |-
     For each spell-slot level above 4, grant the decoy 20 additional maximum and current HP and increase the duration by 2d6 rounds. With a slot of level 6, it also shares its senses with you.
+- name: Death Omen
+  id: occult_death_omen
+  group: occult
+  lvl: '1'
+  types: [necromancy]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 30 feet
+  duration: Instantaneous
+  effect: |-
+    One creature within range makes a Constitution save. On a failure, it takes 1d10 poison damage and 1d10 necrotic damage. On a critical failure, it must also make a death save and takes 1 damage to Fatigue. On a successful save, the spell has no effect.
+  higher_levels: |-
+    For each spell-slot level above 1, add an extra 1d10 to one of the damage types.
+- name: Brief Vanishing
+  id: occult_brief_vanishing
+  group: occult
+  lvl: '1'
+  types: [illusion, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic
+  range: Self
+  duration: Concentration, up to 1d3 rounds
+  effect: |-
+    Become invisible for 1d3 rounds. Attacking, casting another spell, or using an object from your person or inventory ends the spell. Disturbing objects, leaving tracks, smells and noise can still reveal your presence as the GM decides. Casting this spell again briefly makes you visible before the new invisibility begins.
+  higher_levels: |-
+    For each spell-slot level above 1, increase the duration by 1 round.
+- name: Warping Circle
+  id: occult_warping_circle
+  group: occult
+  lvl: '2'
+  types: [abjuration, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Touch
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Mark a 10-foot-diameter circle on a surface adjacent to or beneath you. Ethereal creatures in the circle lose immunity and resistance to physical damage, and lose resistance to cold, acid and lightning damage, while they remain inside it.
+  higher_levels: |-
+    For each spell-slot level above 3, increase the diameter by 5 feet. With a slot of level 4 or higher, undead in the circle also lose poison and acid resistance and immunity. With a slot of level 5 or higher, eldritch creatures in it lose psychic resistance, while psychic immunity becomes resistance instead.

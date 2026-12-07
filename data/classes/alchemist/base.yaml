@@ -6,8 +6,7 @@ entries:
   description: Alchemists are the inquisitive eccentrics of the world who have managed to comprehend the arcane systematizations
     of the material world that the various orders, cults, and universities have described, and as such have obtained a new
     way of viewing the world; one in which they begin to ask how the world can be remade by their science.
-  draft_note: The progression table places the third archetype at level 10, while the feature text names level 9. The timing
-    of this choice needs confirmation.
+  draft_note: The third archetype is gained at level 10; its available archetype choices have not yet been supplied.
   sections:
   - name: "Class Progression"
     rules:
@@ -161,7 +160,7 @@ entries:
           * If the item would heal, it instead grants arcane health.
     - name: "Auto-Still Modification"
       rules: |
-        You may modify a set of alchemist’s tools by spending 2 AP during a test. This increases its bulk by 1 while carried, and may be used to create a free vital essence or volatile essence, and requires clear water and suitable plant material to function. It can be altered during a rest to instead permit using 1 AP to purify a barrel of water. If adequate exotic plant or fungal material is instead used, 4 necrotic essences can be produced during a long rest.
+        You may modify a set of alchemist’s tools by spending 2 AP during a rest. This increases its bulk by 1 while carried, and may be used to create a free vital essence or volatile essence, and requires clear water and suitable plant material to function. It can be altered during a rest to instead permit using 1 AP to purify a barrel of water. If adequate exotic plant or fungal material is instead used, 4 necrotic essences can be produced during a long rest.
     - name: Bombmaker
       rules: |
         Requires knowing how to craft alchemical bomb items. Once per rest, you may produce an alchemical bomb item without paying the 1 AP cost, so long as you have the required materials. Can be taken twice to increase the number of bombs created when doing so to 3.
@@ -244,7 +243,7 @@ entries:
         You can modify a crossbow to give it the launcher property by spending 1 AP during a rest. Liquid alchemical weapons splash in a cone that is 5 ft smaller than their baseline, and bombs (items with "bomb" in their name) deal an extra die of their base damage.
     - name: Fire
       rules: |-
-        All fire damage you deal is increased by 1. You can modify a polearm or melee piercing or bludgeoning weapon to grant it ignite 1d8, or increase a non-modified ignite weapon’s ignite dice by 1 size category by spending 1 AP during a rest. You can spend a bonus action to link a bomb with your modified weapon, allowing your next attack with it that lands to deal the bomb’s damage in addition to the attack. This adds your 2 to the DC of the attack’s block check.
+        All fire damage you deal is increased by 1. You can modify a polearm or melee piercing or bludgeoning weapon to grant it ignite 1d8, or increase a non-modified ignite weapon’s ignite dice by 1 size category by spending 1 AP during a rest. You can spend a bonus action to link a bomb with your modified weapon, allowing your next attack with it that lands to deal the bomb’s damage in addition to the attack. This adds 2 to the DC of the attack’s Block check.
     - name: "Special Ammunition"
       rules: |-
         When creating a bomb, you can instead choose to create 1d3+1 pieces of ammunition, granting the bomb’s impact effect to the ammunition, but reducing all dice used in the bomb by 2 dice size categories (min 1d3.) Alternatively, you can choose to place the bomb or flask at the end of a bolt or arrow when creating it, thus creating a special piece of ammunition that triggers the bomb on impact in addition to the ammunition’s baseline effect, but has a -2 penalty to hit. A bolt or arrow modified in this way cannot be modified again.
@@ -276,8 +275,7 @@ entries:
     bonuses:
       restDice: 2
   - name: "3rd Archetype"
-    rules: The progression table lists this choice at level 10. The draft feature text gives level 9 and supplies no choices.
-      Confirm the level and available archetypes before making this selection.
+    rules: At 10th Alchemist level, choose your third archetype.
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields

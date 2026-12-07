@@ -1,6 +1,31 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells/mystic-magic/mystic-cantrips
 section: spells
 entries:
+- name: Cleanse
+  id: mystic_cleanse
+  group: mystic
+  lvl: '0'
+  types: [Evocation]
+  casting: Bonus action
+  components: Somatic, verbal
+  save: Constitution
+  range: Touch
+  effect: |-
+    As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.
+
+    When learned as a Mystic spell, Cleanse deals 3d4 damage to aberrations instead.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At 7th level, choose one upgrade.
+    items:
+      - name: Fiery Cleanse
+        id: fiery_cleanse
+        desc: When you target an undead creature or aberration, deal 1d6 fire damage per condition removed.
+      - name: Merciful Cleanse
+        id: merciful_cleanse
+        desc: When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them.
 - name: Adapt
   id: mystic_adapt
   group: mystic

@@ -74,23 +74,21 @@ entries:
   id: arcane_arcfire
   group: arcane
   lvl: '4'
-  types: [Evocation, Abjuration, Arcane 4]
-  casting: 1 action
-  components: verbal, somatic
-  duration: 10 minutes.
-  range: special
+  types: [Evocation, Abjuration]
+  casting: Action
+  components: Verbal, somatic
+  duration: 10 minutes
+  range: Self
   effect: |-
-    As an action, conjure an arcfire flame in your palm, a burning blue fire that originates from the aspect of abjuration that consumes other magic. It can be levitated in your palm for up to 10 minutes, at which point it expires. It starts with 1d4 charges, having a maximum of 4.
+    As an action, conjure a blue flame from the aspect of abjuration that consumes other magic. The flame hovers above your palm for up to 10 minutes before going out. It starts with 1d4 charges and has a maximum of 4 charges.
 
-    For the duration of the spell, as an action, you can throw the flame either as a 30/60 single target ranged spell attack, a 10 ft cone attack, or a 20 ft ray. Doing so deals 2d6 fire damage, consumes a charge after use, and in case of cones and rays it has a dexterity save to halve the damage.
+    As an action, throw the flame as a ranged spell attack against one target at a range of 30/60 feet, a 20-foot cone, or a 40-foot ray. The flame deals 2d6 fire damage plus 1d6 lightning damage per charge. Creatures in the cone or ray make a Dexterity save, taking half damage on a success. The flame loses one charge after the attack.
 
-    It deals an extra 1d6 lightning damage per charge.
+    As a bonus action, you can invoke the flame to restore one charge.
 
-    You can invoke the flame as a bonus action, restoring one charge.
-
-    Creatures hit are dispelled of magical effects whose remaining duration is less than 4 rounds.
+    The flame dispels magical effects with fewer than 4 rounds remaining on creatures it hits.
   higher_levels: |-
-    Per level above 4th, the base damage and all range increments are increased by 10 ft.
+    When cast with a 5th-level slot, the flame starts with two additional charges. You can also throw the entire flame, dealing 1d10 force, 1d8 lightning, and 1d6 fire damage per charge lost. You can make this a ranged spell attack against one target at a range of 30/60 feet, which can critically hit, or target a 5-foot-radius area within 20 feet. Creatures in the area make a Dexterity save, taking half damage on a success.
 - name: Artifate
   id: arcane_artifate
   group: arcane

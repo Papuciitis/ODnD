@@ -83,8 +83,9 @@ entries:
   - id
   - arcane_miasma_cloud
   review_questions:
-  - “can move over .” is incomplete, and higher levels refer to cubes despite a sphere in the base effect. Preserved
-    both.
+  - Does the 20-foot sphere describe a radius or diameter?
+  - How far can the cloud move when its caster spends a bonus action?
+
 - name: Summon Elemental
   id: question-arcane_summon_elemental
   group: Spell rule questions
@@ -115,8 +116,10 @@ entries:
   - id
   - arcane_arcfire
   review_questions:
-  - Higher-level rule increases both base damage and all range increments “by 10 ft.” Damage scaling unit is inconsistent;
-    preserved.
+  - With a level-5 slot, do the two extra initial charges override the base maximum of four charges or is the initial
+    total capped at four?
+  - Does a level-6 slot receive the level-5 benefits or have another effect?
+
 - name: Decentralize Karma
   id: question-arcane_decentralize_karma
   group: Spell rule questions
@@ -437,17 +440,6 @@ entries:
   - mystic_force_invocation
   review_questions:
   - The range field says creatures within 20 feet while the effect emanates in a 50 ft cone. Which area applies?
-- name: Ritual Blade
-  id: question-occult_ritual_blade
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - occult_ritual_blade
-  review_questions:
-  - The duration field is 2d4 + casting bonus rounds while the summoned weapon crumbles after 2d4 rounds. Which
-    duration applies?
 - name: Strike True
   id: question-oath_strike_true
   group: Spell rule questions
@@ -511,16 +503,6 @@ entries:
   - oath_shield_of_dawn
   review_questions:
   - The duration field says combat, but its temporary shield bonus lasts 1 day. Which duration applies to each benefit?
-- name: Thunder God's Wrath
-  id: question-oath_thunder_god_s_wrath
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - oath_thunder_god_s_wrath
-  review_questions:
-  - The lightning-bolt effect gives a damage amount without an explicit damage type.
 - name: Stillness
   id: question-oath_stillness
   group: Spell rule questions

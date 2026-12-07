@@ -575,3 +575,28 @@ entries:
     * You must still breathe, and as such cannot stay burrowed or underwater for longer than your constitution total in rounds.
     * You gain tremorsense and aurasight at a range of 60ft.
     * If the spell ends while you are in a solid space, you are thrown towards the nearest empty space as your form decays, treating it as though you had taken fall damage and fallen for twice the distance of forced movement.
+- name: Bloomguard
+  id: mystic_bloomguard
+  group: mystic
+  lvl: '5'
+  types: [mystic]
+  casting: 1 action
+  components: A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing a fungal
+    or floral strain or microbe
+  range: Touch to initiate
+  duration: Up to 3d4 rounds of growth; 8 hours before deterioration begins
+  effect: |-
+    As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud. A fungal or floral strain or microbe in that substrate mutates into a rapidly growing large organism. Its growth, size and direction can be directed by you so long as you maintain the same focus tool used to cast the spell.
+
+    The organism grows for up to 3d4 rounds. Each round it grows, you can use an action to direct the new growth, allowing up to a 5-foot cube of mass to grow in an area of your choice. You may also attempt to direct growth as a bonus action by succeeding on a DC 17 Arcana or Nature check.
+
+    You may sacrifice one rest die to force a 5-foot area of the organism into a shape or function. If you are preoccupied and do not direct its growth, the GM decides how it grows.
+
+    Use the linked Resilient Plant's hit points and Bloomguard Profile trait for the organism.
+
+    The organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating.
+
+    Its magically altered nature is closer to algae or lichen, while its macroscopic appearance adapts into a strange tree, mushroom, or sponge-like structure.
+  summon_label: Organism statistics
+  summon_links:
+  - Resilient Plant

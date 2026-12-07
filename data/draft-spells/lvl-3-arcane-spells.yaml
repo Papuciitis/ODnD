@@ -194,19 +194,26 @@ entries:
     As an action, cause all creatures and objects in a 20 foot radius sphere within 80 feet to make a dexterity or constitution save, respectively. On a failure, they take 6d8 fire damage. On a success they take half. Any potentially affected area must have line of sight (with allowance for slight corners) to the center of the sphere in order to be affected.
   higher_levels: |-
     For every level above 3rd, increase damage dealt by 1d8.
-- name: "Force Field"
+- name: Forcefield
   id: arcane_force_field
   group: arcane
   lvl: '3'
-  types: [Abjuration, Conjuration, Arcane 3]
-  casting: action or reaction
-  components: somatic
-  duration: concentration, up to 1 minute
-  range: 30 ft, self
+  types: [Abjuration, Conjuration]
+  casting: Action or reaction
+  components: Somatic, concentration
+  duration: Concentration, up to 1 minute
+  range: 30 feet
   effect: |-
-    As an action or reaction, begin concentrating. For the duration, you can project a barrier to block off an area within range of you, cause any number of falling or collapsing objects within range to be maintained and levitated, cause all ranged attacks entering the area to fail, and cause all force, fire, cold, radiant, necrotic, sonic, or physical damage dealt within range to be reduced by 1d4.
+    As an action or reaction, begin concentrating. For the duration, you can:
 
-    Every time the created barrier is damaged, or a great force is exerted on it, make a concentration check. The DC is equal to 1/3 the damage dealt.
+    * Project a barrier to block off an area within range.
+    * Hold any number of falling or collapsing objects within range suspended in the air.
+    * Cause all ranged attacks entering the area to fail.
+    * Reduce all force, fire, cold, radiant, necrotic, sonic, or physical damage dealt within range by 1d4.
+
+    Whenever the barrier takes damage or a great force is exerted on it, make a concentration check with a DC equal to one-third of the damage dealt.
+  higher_levels: |-
+    The duration increases to 10 minutes with a 4th-level slot, 1 hour with a 5th-level slot, or 8 hours with a 6th-level slot.
 - name: "Geomancer's Totem"
   id: arcane_geomancer_s_totem
   group: arcane
@@ -244,15 +251,19 @@ entries:
   id: arcane_miasma_cloud
   group: arcane
   lvl: '3'
-  types: [Transmutation, Arcane 3]
-  casting: action
-  components: verbal, somatic, material(1 flask of acid, poison, or similar foul substance)
-  duration: 1d4 + casting bonus hours
+  types: [Transmutation, Necromancy]
+  casting: Action
+  components: Verbal, somatic, material (1 flask of acid, poison, or a similar foul substance)
+  duration: 1d4 + casting bonus rounds
   range: 50 feet
   effect: |-
-    As an action, conjure a cloud of miasma from a flask of acid centered within 50 feet. The cloud occupies a 20 foot sphere and can move over . You can spend a bonus action to move the cloud. Any creature that begins their turn in the cloud takes 1d8 poison damage, and must make a constitution save. On a failure, they take 1d6 necrotic damage and are sickened for 1 round.
+    As an action, conjure a cloud of miasma from a flask of acid or poison, or a similar foul substance you have contained. Center the cloud at a point within 50 feet.
+
+    The cloud occupies a 20-foot sphere and can move over curves and through small cracks. You can spend a bonus action to move the cloud.
+
+    A creature that starts its turn in the cloud takes 1d8 poison damage and makes a Constitution save. On a failure, it also takes 1d6 necrotic damage and becomes Sickened for 1 round.
   higher_levels: |-
-    For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc) the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round.
+    For each slot level above 3rd, increase the size of the sphere by 5 feet, the spell's range by 10 feet, the necrotic damage by 1d6, and the Sickened duration by 1 round.
 - name: "Override Undead"
   id: arcane_override_undead
   group: arcane

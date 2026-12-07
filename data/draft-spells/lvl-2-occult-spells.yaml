@@ -11,13 +11,15 @@ entries:
   duration: "Concentration"
   range: "Melee spell attack"
   effect: |-
-    As an action, make a melee spell attack against a creature. On a successful hit, they take 1d8 poison damage and 1d8 acid damage and must make the following saves:
+    As an action, make a melee spell attack against a creature. On a hit, the target takes 1d8 poison damage and 1d8 acid damage and makes three separate Constitution saves:
 
-    * Constitution. Target becomes poisoned on failure
-    * Constitution. Target becomes shaken on failure
-    * Constitution. Target becomes shaken on failure
+    * On a failed first save, the target becomes Poisoned.
+    * On a failed second save, the target becomes Shaken.
+    * On a failed third save, the target becomes Shaken.
 
-    All detrimental effects last 1d4 + casting bonus rounds
+    If the spell would make an already Shaken target Shaken again, it must make a DC 14 Wisdom save. On a failure, it becomes Afraid for the duration instead.
+
+    All conditions imposed by this spell last 1d4 + casting bonus rounds.
 - name: "Aspect of the Jackal"
   id: occult_aspect_of_the_jackal
   group: occult
@@ -255,19 +257,51 @@ entries:
     * Flask of poison - You can force a creature within 15 feet to make a Dexterity save as a bonus action. On a failure, they are blinded until the start of their turn.
 
     At higher levels, increase the range by 10 feet and damage dice by 1 for every level above 2nd.
-- name: Ritual Blade
+- name: Summoned Blade
   id: occult_ritual_blade
   group: occult
   lvl: '2'
-  types: [conjuration, evocation]
-  casting: 1 action
-  components: Verbal, Somatic, Material(1 vial of liquid, specified in spell)
-  duration: 2d4 + casting bonus rounds
-  range: "Special"
+  types: [Conjuration, Abjuration, Divination]
+  casting: Action and bonus action
+  components: Somatic
+  duration: 10 minutes
+  range: Touch
   effect: |-
-    As an action, summon a magical longsword, spear, or scimitar. The weapon crumbles to dust after 2d4 rounds. The weapon is +1, has the returning property, uses Charisma as the attack and damage attribute, and deals an extra 1d6 force damage. If the weapon is used to slay a creature, extend its duration by 1 round.
-  higher_levels: At 3rd and 5th level, increase extra damage dealt by 1d6. At 4th level, treat the weapon
-    as being a +2 weapon. At 6th, treat the weapon as being a +3 weapon and give it critical 1.
+    Spend an action and a bonus action to conjure a spectral melee slashing weapon you are proficient with. The weapon is magical and deals an extra 1d4 force damage. It disappears when the spell ends or you are disarmed.
+
+    While the weapon persists, you can spend 1 rest die to refresh the duration and increase it to the next unit: 10 minutes, 1 hour, 8 hours, 1 day, then 1 week.
+
+    If you make a scroll of this spell, choose the weapon when making the scroll.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At 4th level, choose one upgrade for this spell.
+    items:
+      - name: Sage Weapon
+        id: sage_weapon
+        desc: You can use the weapon as a spellcasting focus and can summon any polearm with this spell.
+      - name: Infernal Blade
+        id: infernal_blade
+        desc: The weapon deals an extra 1d4 fire damage. Multiply this extra damage on a critical hit.
+      - name: Spirit Weapon
+        id: spirit_weapon
+        desc: You can summon any weapon with reach. A reach weapon summoned by this spell has 5 feet of additional reach.
+      - name: Hungering Blade
+        id: hungering_blade
+        desc: When a Medium or smaller creature is slain with this weapon, its caster regains 1 HP.
+      - name: Bound Blade
+        id: bound_blade
+        desc: The weapon stays summoned when you are disarmed. You can recall it to your hand as a bonus action or reaction. Its thrown attacks gain the Returning property.
+      - name: Vorpal Edge
+        id: vorpal_edge
+        desc: The weapon's critical range increases by 1.
+      - name: Void Blade
+        id: void_blade
+        desc: The weapon deals an extra 1d4 void damage. Summoning it costs 1 HP.
+      - name: Mageslayer's Blade
+        id: mageslayers_blade
+        desc: Once while the blade is summoned, its wielder can spend 2 rest dice as an action to slash the threads of a spell if both its effect and its source are visible. Make a spell attack against the spell's DC, dispelling it on a success.
 - name: "Dream Warp"
   id: occult_dream_warp
   group: occult

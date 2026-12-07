@@ -1,0 +1,209 @@
+{
+  "files_changed": [
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "baseline_sha256": "973905efe642dede03b45a4a7defc40d5496654ecaddf63d77a2123bd0445284",
+      "updated_sha256": "e94b27e5a67b175e56555503f7d2a02117e4ff7e64274930dff6ee83953f66f7"
+    },
+    {
+      "path": "data/races.yml",
+      "baseline_sha256": "fdcf6cad27d4fd811f80c568787ac340cf0775c2c846ea92a172b15989300931",
+      "updated_sha256": "529096d6aa02bf1ad3ce50617468e0047ffc7998bd0a0846abb3a2052dbf7400"
+    }
+  ],
+  "spell_approvals": [
+    {
+      "source_feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Death",
+        "decision": "approved",
+        "notes": "make it level one and then it is approved. Fix higher levels to instead say \"Add an extra 1d10 to one of the damage types.\""
+      },
+      "legacy_hex_id": "hex_of_death",
+      "original_conversion": {
+        "name": "Death omen",
+        "magic_class": "Occult",
+        "level": "3",
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "30 feet",
+        "duration": "Instantaneous",
+        "effect": "One creature within range makes a Constitution save. On a failure, it takes 1d10 poison damage and 1d10 necrotic damage. On a critical failure, it must also make a death save and takes 1 damage to Fatigue. On a successful save, the spell has no effect.",
+        "higher_levels": "For each spell-slot level above 3, add 1d6 to both the poison and necrotic damage. With a slot of level 5 or higher, Fatigue damage becomes 1d3.",
+        "design_notes": "The critical-failure death save, rather than raw damage, drives the proposed level. The rest-die cost and recovery roll are replaced with a spell slot; refresh-on-kill and a permanent all-damage bonus are not imported. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison."
+      },
+      "published_fields": {
+        "name": "Death Omen",
+        "id": "occult_death_omen",
+        "group": "occult",
+        "lvl": "1",
+        "types": [
+          "necromancy"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "30 feet",
+        "duration": "Instantaneous",
+        "effect": "One creature within range makes a Constitution save. On a failure, it takes 1d10 poison damage and 1d10 necrotic damage. On a critical failure, it must also make a death save and takes 1 damage to Fatigue. On a successful save, the spell has no effect.",
+        "higher_levels": "For each spell-slot level above 1, add an extra 1d10 to one of the damage types."
+      },
+      "compiled_entry_id": "[\"spells\",\"id\",\"occult_death_omen\"]"
+    },
+    {
+      "source_feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Vanish",
+        "decision": "approved",
+        "notes": "Change to occult, but otherwise approved as an occult 1 spell. Fix components. free hand statement is not necessary."
+      },
+      "legacy_hex_id": "hex_vanish",
+      "original_conversion": {
+        "name": "Brief vanishing",
+        "magic_class": "Arcane",
+        "level": "1",
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self",
+        "duration": "Concentration, up to 1d3 rounds",
+        "effect": "Become invisible for 1d3 rounds. Attacking, casting another spell, or using an object from your person or inventory ends the spell. Disturbing objects, leaving tracks, smells and noise can still reveal your presence as the GM decides. Casting this spell again briefly makes you visible before the new invisibility begins.",
+        "higher_levels": "For each spell-slot level above 1, increase the duration by 1 round.",
+        "design_notes": "A short invisibility spell; keeps the original object-use restriction and visible recasting gap. Concentration is proposed. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison."
+      },
+      "published_fields": {
+        "name": "Brief Vanishing",
+        "id": "occult_brief_vanishing",
+        "group": "occult",
+        "lvl": "1",
+        "types": [
+          "illusion",
+          "concentration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic",
+        "range": "Self",
+        "duration": "Concentration, up to 1d3 rounds",
+        "effect": "Become invisible for 1d3 rounds. Attacking, casting another spell, or using an object from your person or inventory ends the spell. Disturbing objects, leaving tracks, smells and noise can still reveal your presence as the GM decides. Casting this spell again briefly makes you visible before the new invisibility begins.",
+        "higher_levels": "For each spell-slot level above 1, increase the duration by 1 round."
+      },
+      "compiled_entry_id": "[\"spells\",\"id\",\"occult_brief_vanishing\"]"
+    },
+    {
+      "source_feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Warping Circle",
+        "decision": "approved",
+        "notes": "Reduce level to 2. Otherwise approved."
+      },
+      "legacy_hex_id": "hex_warping_circle",
+      "original_conversion": {
+        "name": "Warping circle",
+        "magic_class": "Occult",
+        "level": "3",
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Touch",
+        "duration": "Concentration, up to 1 minute",
+        "effect": "Mark a 10-foot-diameter circle on a surface adjacent to or beneath you. Ethereal creatures in the circle lose immunity and resistance to physical damage, and lose resistance to cold, acid and lightning damage, while they remain inside it.",
+        "higher_levels": "For each spell-slot level above 3, increase the diameter by 5 feet. With a slot of level 4 or higher, undead in the circle also lose poison and acid resistance and immunity. With a slot of level 5 or higher, eldritch creatures in it lose psychic resistance, while psychic immunity becomes resistance instead.",
+        "design_notes": "Removes the universal extra-hex-upgrade aura rather than translating it into an unrestricted boost to every spell. The remaining defence-stripping circle receives a proposed finite duration. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison."
+      },
+      "published_fields": {
+        "name": "Warping Circle",
+        "id": "occult_warping_circle",
+        "group": "occult",
+        "lvl": "2",
+        "types": [
+          "abjuration",
+          "concentration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Touch",
+        "duration": "Concentration, up to 1 minute",
+        "effect": "Mark a 10-foot-diameter circle on a surface adjacent to or beneath you. Ethereal creatures in the circle lose immunity and resistance to physical damage, and lose resistance to cold, acid and lightning damage, while they remain inside it.",
+        "higher_levels": "For each spell-slot level above 3, increase the diameter by 5 feet. With a slot of level 4 or higher, undead in the circle also lose poison and acid resistance and immunity. With a slot of level 5 or higher, eldritch creatures in it lose psychic resistance, while psychic immunity becomes resistance instead."
+      },
+      "compiled_entry_id": "[\"spells\",\"id\",\"occult_warping_circle\"]"
+    }
+  ],
+  "animal_cant": {
+    "source_feedback": {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Animal Cant",
+      "decision": "approved",
+      "notes": "Approve as firbolg racial option. Change to twice per rest."
+    },
+    "original_description": "Once per long rest, for 10 minutes the hunter can convey and understand simple ideas through sounds and gestures with beasts within 30 ft. that it can both see and hear. The communication grants no friendship, obedience, special knowledge or ability for other creatures to speak with those beasts.",
+    "race": "Firbolg",
+    "trait": "Firbolg Traits",
+    "pick_count": 1,
+    "options_after": [
+      "Very Hearty",
+      "Know Other",
+      "Homebuilder",
+      "Lumbering Giant",
+      "Animal Cant"
+    ],
+    "compiled_option_id": "[\"races\",\"\",\"Firbolg\"]/trait/Firbolg Traits/0/choice/minitrait_list/Animal Cant/0",
+    "published_option": {
+      "name": "Animal Cant",
+      "rules": "Twice per rest, for 10 minutes you can convey and understand simple ideas through sounds and gestures with beasts within 30 feet that you can both see and hear. The communication grants no friendship, obedience, special knowledge or ability for other creatures to speak with those beasts.",
+      "automation": {
+        "resources": [
+          {
+            "key": "animal-cant",
+            "label": "Animal Cant",
+            "maximum": "2",
+            "restoreOn": [
+              "short",
+              "long"
+            ]
+          }
+        ]
+      }
+    },
+    "compiled_automation": {
+      "resources": [
+        {
+          "key": "animal-cant",
+          "label": "Animal Cant",
+          "maximum": 2,
+          "restoreOn": [
+            "short",
+            "long"
+          ]
+        }
+      ],
+      "choices": [],
+      "effects": [],
+      "contextRules": [],
+      "actions": [],
+      "spellModifiers": [],
+      "featGrants": [],
+      "grants": [],
+      "baseGrants": []
+    }
+  },
+  "editorial_decisions": [
+    "Use the Vanish proposal title Brief Vanishing and preserve its verbal and somatic components after removing the free-hand statement.",
+    "Preserve the Warping Circle proposal diameter increase above slot level 3 and the level 4 and 5 riders; the author changed only the base level.",
+    "Use existing per-rest resource semantics for Animal Cant: manually spend charges and restore them on either a short or long rest."
+  ],
+  "checks": [
+    "Verified all 10 prior entries are an unchanged byte prefix and exact parsed match.",
+    "Verified three new unique IDs and rule names against the baseline catalog and source collections.",
+    "Verified three compiled regular Occult spell entries at approved levels.",
+    "Verified all race source entries are equal to baseline with the one Firbolg option removed.",
+    "Verified compiled Firbolg metadata and automation equal to baseline with the new option and use counter removed.",
+    "Verified Animal Cant retains the original reviewed communication rules and its review evidence unchanged."
+  ],
+  "integration_owned_by_parent": [
+    "Cumulative feedback filtering of four approved review cards",
+    "Full catalog and browser validation",
+    "Deployment"
+  ]
+}

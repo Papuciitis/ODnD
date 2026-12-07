@@ -182,16 +182,6 @@ matches:
   reason: Both are the level-2 member of the Oath curse/major curse/greater curse progression and use a Wisdom
     save to impose a selected ability penalty. Site adds Lesser to the title, changes the penalty, and expands
     the menu; no other workbook Lesser curse exists.
-- row: 206
-  name: wrathful thunder
-  certainty: possible
-  targets:
-  - name: "Thunder God's Wrath"
-    group: Oath spells
-  reason: 'Possible counterparts; confirm identity before choosing a version. Thunder god''s wrath: Both call
-    sky lightning only under clouds/storm conditions. Source is a three-full-round area strike for 10d10 lightning
-    plus 8d8 force, while site is a one-full-round level-2 single-target 4d8 attack; not enough distinctive
-    text to assert identity.'
 - row: 215
   name: sojurn
   targets:
@@ -236,10 +226,10 @@ matches:
   name: shield of faith
   certainty: possible
   targets:
-  - name: "Force Field"
+  - name: "Forcefield"
     group: Arcane spells
-  reason: 'Possible counterparts; confirm identity before choosing a version. Force field: Both project a concentration
-    barrier, but tradition/level differ and site Force field already has workbook row68 as a direct counterpart;
+  reason: 'Possible counterparts; confirm identity before choosing a version. Forcefield: Both project a concentration
+    barrier, but tradition/level differ and site Forcefield already has workbook row68 as a direct counterpart;
     source is a separately authored health-bearing sphere/wall.'
 - row: 249
   name: oath and blessing of the frostsworn
@@ -303,14 +293,6 @@ matches:
   reason: Both trigger around an ally death, target self plus casting-modifier-minus-3 allies, make death saves
     per target, revive deaths within three turns or heal 3d20 and restore two rest dice, remove binding magic,
     and level lower-level recipients once per rest.
-- row: 297
-  name: onto glory
-  targets:
-  - name: "Last Stand"
-    group: Oath spells
-  reason: Both level-6 Oath death-defiance spells leave the caster at 1 HP and require recording all prevented
-    damage and applying it together when the spell ends. Site changes reaction/two rounds to bonus action/three
-    rounds with extension.
 - row: 300
   name: divine wrath
   targets:
@@ -319,14 +301,6 @@ matches:
   reason: Both level-6 full-round spells invoke vengeful powers during a troubled/dark storm sky to strike
     a visible target at up to 1000 ft for 10d10 lightning using Wisdom/Charisma saves. Current extra effects
     and save handling differ.
-- row: 305
-  name: oath and blessing of the shieldbearer
-  targets:
-  - name: "Shield of Dawn"
-    group: Oath spells
-  reason: Both bless/enchant a shield and explicitly let the wielder spend one block to negate a ray or cone
-    while wielding it. Site turns the larger oath/passive package into a shorter shield blessing, so this is
-    a substantial rewrite rather than equal rules.
 - row: 308
   name: chain arc
   targets:
@@ -379,14 +353,6 @@ matches:
     group: Occult spells
   reason: 'The full effect agrees: offer a low-intelligence critter/pest +1 Intelligence, request a task it
     may reject, exclude Intelligence 4+, and communicate telepathically.'
-- row: 349
-  name: summoned blade
-  targets:
-  - name: Ritual Blade
-    group: Occult spells
-  reason: Both level-2 Occult spells conjure a magical melee slashing weapon with extra force damage and have
-    duration-extension and returning/bound-weapon behavior. Source permits more weapon choices and has a larger
-    upgrade menu, while site supplies fixed enchantment and upcasts.
 - row: 350
   name: jackal spirits. todo
   certainty: possible

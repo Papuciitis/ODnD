@@ -94,23 +94,21 @@ entries:
   duration: "Until rest"
   effect: |-
     As an action, grant a creature 1d100 temporary health that lasts until rest.
-- name: "Last Stand"
+- name: Onto Glory
   id: oath_last_stand
   group: oath
   lvl: '6'
-  types: [Abjuration, Oath 6]
-  casting: "Bonus action"
-  components: "Verbal, somatic, special (potentially death)"
+  types: [Enchantment, Evocation, Divination, Abjuration]
+  casting: Reaction
+  components: Verbal, somatic
   range: "Self"
-  duration: 3 rounds
+  duration: 2 rounds
   effect: |-
-    As a bonus action, take on a final stand. For the next 3 rounds, you cannot be reduced below 1 HP as a death defiance effect.
+    As a reaction when you are reduced to 0 HP, remain at 1 HP and become immune to damage for 2 rounds. Keep a tally of all damage you would have taken while immune.
 
-    All damage you would otherwise take must be recorded.
+    While the spell lasts, you can spend 2 rest dice to scream defiantly as a bonus action and extend its duration by 1 round.
 
-    For the duration of the spell, you can spend 2 rest dice to scream defiantly as a bonus action and extend the duration by 1 round.
-
-    It is dealt all at once at the end of the spell's duration.
+    Take all the tallied damage at the end of your turn when the spell expires.
 - name: Negate
   id: oath_negate
   group: oath

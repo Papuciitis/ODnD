@@ -721,6 +721,25 @@ entries:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
       row: '304'
+  - name: Oath and Blessing of the Shieldbearer
+    id: oath_oath_and_blessing_of_the_shieldbearer
+    group: oath
+    lvl: 4
+    types: [Evocation, Abjuration, Conjuration]
+    casting: Full-round action
+    components: Verbal, somatic, rest die, material (shield)
+    effect: |-
+      Spend a full-round action and 1 rest die to take on the blessing of the shieldbearer, enchanting a shield and gaining the passive benefits below. The blessing lasts until you cast another 4th-level Oath and Blessing spell. While blessed, you consider thieves, assassins, and the fae races enemies of your oath.
+    passive: |-
+      Your enchanted shield has a +2 bonus and grants 2 Block at the start of combat.
+
+      While wielding the shield, you can spend 1 Block to make a Block check in place of a save against a cone or ray attack. If you block the attack this way, you negate its effects in a narrow cone facing away from the effect.
+
+      As a bonus action, you can recall the shield to your hand.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '305'
   - name: "Ring of Candles"
     id: oath_ring_of_candles
     group: oath

@@ -73,6 +73,28 @@ def hex_review_labels(value):
 class HexReviewMechanismTests(unittest.TestCase):
     """These small, fixed examples specify behavior, not catalogue membership."""
 
+    def test_hex_draft_carries_both_proposed_traditions_without_publishing_a_spell(self):
+        conversion = {'name': 'Evening chime', 'magic_class': ['Mystic', 'Occult'], 'level': '0',
+                      'casting': 'Action', 'components': 'Verbal', 'range': 'Self',
+                      'duration': 'Instantaneous', 'effect': 'Sound a distant chime.'}
+
+        def fixture(traditions):
+            details = {'hex_tier': 'minor', 'effect': 'Ring a bell.', 'spell_review': {
+                'conversion': {**conversion, 'magic_class': traditions}, 'decision': 'Review this draft.',
+                'questions': ['Approve the proposed traditions?'],
+            }}
+            return hex_review_fixture(('spells', 'Bell hex', details, 'Minor hexes'))
+
+        sections = fixture(['Mystic', 'Occult'])
+        apply_hex_review(sections)
+        card, = sections['geomancy-review']['entries']
+        self.assertEqual(card['details']['review_conversion'], conversion)
+        self.assertEqual(card['details']['review_status'], 'draft')
+        self.assertEqual([entry['name'] for entry in sections['spells']['entries']], ['Bell hex'])
+        for invalid in ([], ['Mystic', 'Mystic'], ['Mystic', 'Unknown'], ['Mystic', {}]):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'magic.class'):
+                apply_hex_review(fixture(invalid))
+
     def test_direct_and_indirect_dependencies_across_rule_collections(self):
         sections = hex_review_fixture(
             ('classes', 'Lantern adept', {'sections': [
