@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-08 - Reset Dev JSON
+
+- Added Reset beside the global Dev JSON download and Reset Dev JSON in Pending reviews. Both confirm before clearing this browser's saved decisions, review requests and notes.
+- Refresh open controls after reset, retain downloaded backups for import, and preserve character saves and published rules. A failed reset keeps feedback available and reports the storage problem.
+
 ## 2026-12-07 — Apply follow-up review decisions
 
 - Applied 16 author approvals and removed 8 rejected cards while retaining 20 More review decisions with their notes. Earlier decisions remain recorded.

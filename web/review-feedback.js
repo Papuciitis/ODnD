@@ -6,7 +6,7 @@
   const backupKind = "vara.pending-review-feedback";
   const decisions = [["approved", "Approved"], ["rejected", "Rejected"], ["more-review", "More review"]];
   const views = new Set();
-  let records = new Map(), requests = new Map(), snapshot = null, unreadableSnapshot = false, storageError = "", sequence = 0;
+  let records = new Map(), requests = new Map(), snapshot = null, unreadableSnapshot = false, storageError = "", sequence = 0, resetGeneration = 0, resetId = "";
   const unsavedRecords = new Map(), unsavedRequests = new Map();
   const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
   const identity = entry => ({source: entry.source || "", group: entry.group || "", name: entry.name});
@@ -49,6 +49,12 @@
     }
     return {records: next, requests: nextRequests};
   }
+  function readStored(serialized) {
+    // The marker is browser-only metadata. Downloads keep the public v2 format.
+    const {resetId: savedResetId = "", ...notebook} = JSON.parse(serialized);
+    if (typeof savedResetId !== "string") throw new Error("Invalid saved reset marker");
+    return {...validateBackup(notebook), resetId: savedResetId};
+  }
   function backup() {
     try { synchronize(); } catch (_) { storageError = saveWarning; }
     return {kind: backupKind, version: 2, records: [...records.values()].map(row => ({...row})),
@@ -61,7 +67,7 @@
   try {
     if (!globalThis.localStorage) throw new Error("Browser storage unavailable");
     snapshot = globalThis.localStorage.getItem(storageKey);
-    if (snapshot) ({records, requests} = validateBackup(JSON.parse(snapshot)));
+    if (snapshot) ({records, requests, resetId} = readStored(snapshot));
   } catch (_) {
     unreadableSnapshot = Boolean(snapshot);
     storageError = "Saved review feedback could not be loaded in this browser. Export any new notes before closing this page.";
@@ -77,12 +83,30 @@
     views.add({node, refresh});
     refresh();
   }
+  function clearNotebook() {
+    records.clear(); requests.clear();
+    unsavedRecords.clear(); unsavedRequests.clear();
+    unreadableSnapshot = false;
+    resetGeneration++;
+  }
   function synchronize() {
     const storage = globalThis.localStorage;
     if (!storage) throw new Error("Browser storage unavailable");
     const current = storage.getItem(storageKey);
     if (current !== snapshot) {
-      const external = current ? validateBackup(JSON.parse(current)) : {records: new Map(), requests: new Map()};
+      if (current === null) {
+        clearNotebook();
+        resetId = "";
+        storageError = "";
+        snapshot = null;
+        return storage;
+      }
+      const external = readStored(current);
+      if (external.resetId !== resetId) {
+        clearNotebook();
+        resetId = external.resetId;
+        storageError = "";
+      }
       // Include other tabs without discarding changes this tab could not save.
       for (const [local, incoming, unsaved] of [[records, external.records, unsavedRecords], [requests, external.requests, unsavedRequests]]) {
         for (const [id, row] of incoming) {
@@ -99,13 +123,16 @@
   function markUnsaved(pending, id, patch) {
     pending.set(id, new Set([...(pending.get(id) || []), ...Object.keys(patch)]));
   }
-  function commit(change) {
+  function commit(change, allowAfterReset = false) {
     let storage;
+    const generation = resetGeneration;
     try { storage = synchronize(); } catch (_) { storage = null; }
+    // Ignore a pending DOM edit made against the notebook that was just reset.
+    if (!allowAfterReset && generation !== resetGeneration) { publish(); return; }
     change();
     try {
       if (!storage) throw new Error("Browser storage unavailable");
-      const serialized = exportJson();
+      const serialized = JSON.stringify({...backup(), ...(resetId ? {resetId} : {})}, null, 2) + "\n";
       storage.setItem(storageKey, serialized);
       snapshot = serialized;
       storageError = "";
@@ -127,8 +154,26 @@
     commit(() => {
       for (const [id, row] of incoming.records) { records.set(id, row); markUnsaved(unsavedRecords, id, row); }
       for (const [id, row] of incoming.requests) { requests.set(id, row); markUnsaved(unsavedRequests, id, row); }
-    });
+    }, true);
     return {imported: incoming.records.size + incoming.requests.size, saved: !storageError};
+  }
+  function resetNotebook() {
+    if (!globalThis.confirm("Reset Dev JSON? This clears all saved review decisions, requests and notes in this browser. Download Dev JSON first if you want a backup.")) return null;
+    try {
+      if (!globalThis.localStorage) throw new Error("Browser storage unavailable");
+      const nextResetId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+      const serialized = JSON.stringify({kind: backupKind, version: 2, records: [], requests: [], resetId: nextResetId}, null, 2) + "\n";
+      // One atomic write also notifies tabs when the old notebook was empty.
+      globalThis.localStorage.setItem(storageKey, serialized);
+      clearNotebook();
+      resetId = nextResetId;
+      snapshot = serialized;
+      storageError = "";
+      return "Feedback reset complete. All saved decisions, requests and notes were cleared.";
+    } catch (_) {
+      storageError = "This browser could not reset Dev JSON. Your feedback has been kept. Try again when browser storage is available.";
+      return "";
+    }
   }
   function statusNode(el, className) {
     const node = el("p", className);
@@ -189,18 +234,31 @@
     const button = el("button", "dev-feedback-export", "Dev JSON");
     button.type = "button";
     button.title = "Download all review requests, decisions and notes saved in this browser";
+    const reset = el("button", "dev-feedback-export dev-feedback-reset", "Reset");
+    reset.type = "button";
+    reset.title = "Reset Dev JSON: clear saved review decisions, requests and notes";
+    reset.setAttribute("aria-label", "Reset Dev JSON");
     const status = statusNode(el, "dev-feedback-status sr-only");
-    button.addEventListener("click", () => {
-      try {
-        download(exportJson(), el);
-        status.textContent = storageError || "Dev JSON downloaded with all saved requests, decisions and notes.";
-      } catch (_) { status.textContent = "This browser could not download Dev JSON. Try a browser that allows downloads."; }
+    let message = "", showStatus = false;
+    reset.addEventListener("click", () => {
+      const result = resetNotebook();
+      if (result === null) return;
+      message = result;
+      showStatus = Boolean(result);
       publish();
     });
-    root.append(button, status);
+    button.addEventListener("click", () => {
+      showStatus = false;
+      try {
+        download(exportJson(), el);
+        message = "Dev JSON downloaded with all saved requests, decisions and notes.";
+      } catch (_) { message = "This browser could not download Dev JSON. Try a browser that allows downloads."; showStatus = true; }
+      publish();
+    });
+    root.append(button, reset, status);
     observe(root, () => {
-      if (storageError) status.textContent = storageError;
-      status.className = "dev-feedback-status" + (storageError ? " review-feedback-error" : " sr-only");
+      status.textContent = storageError || message;
+      status.className = "dev-feedback-status" + (storageError ? " review-feedback-error" : showStatus ? "" : " sr-only");
     });
     return root;
   }
@@ -228,6 +286,7 @@
     };
     const open = () => {
       try { synchronize(); } catch (_) { storageError = saveWarning; }
+      requestGeneration = resetGeneration;
       textarea.value = getRequest(section, entry).notes;
       if (dialog.showModal) dialog.showModal(); else dialog.open = true;
       publish();
@@ -245,7 +304,13 @@
     });
     actions.append(save, cancel); dialog.append(heading, hint, noteLabel, textarea, actions);
     root.append(label, edit, saved, dialog);
+    let requestGeneration = resetGeneration;
     observe(root, () => {
+      if (requestGeneration !== resetGeneration) {
+        requestGeneration = resetGeneration;
+        textarea.value = "";
+        if (dialog.open) close();
+      }
       const row = getRequest(section, entry);
       if (!dialog.open) input.checked = row.requested;
       edit.hidden = !row.requested;
@@ -263,6 +328,8 @@
     const actions = el("div", "review-feedback-actions");
     const exportButton = el("button", "button-link", "Export backup");
     exportButton.type = "button";
+    const reset = el("button", "button-link", "Reset Dev JSON");
+    reset.type = "button";
     const importLabel = el("label", "review-feedback-import-label", "Import backup");
     const file = el("input", "review-feedback-import");
     file.type = "file";
@@ -272,6 +339,12 @@
     const policy = el("p", "review-feedback-hint", "Import merges feedback. Matching review decisions use source, group and name; matching requests use section and entry ID. Imported values replace this browser’s version. Other records are kept.");
     const status = statusNode(el, "review-feedback-backup-status");
     let message = "";
+    reset.addEventListener("click", () => {
+      const result = resetNotebook();
+      if (result === null) return;
+      message = result;
+      publish();
+    });
     exportButton.addEventListener("click", () => {
       try { download(exportJson(), el); message = "Backup exported. Share the JSON file to pass on your feedback."; }
       catch (_) { message = "This browser could not download the backup. Try a browser that allows file downloads."; }
@@ -287,7 +360,7 @@
       file.value = "";
       publish();
     });
-    actions.append(exportButton, importLabel, file);
+    actions.append(exportButton, reset, importLabel, file);
     root.append(actions, policy, status);
     const known = new Set(entries.map(key));
     observe(root, () => {

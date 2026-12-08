@@ -14,7 +14,7 @@ const record = (item, decision, notes) => ({source: item.source, group: item.gro
 // Small browser boundary: native checkbox events, text values and downloads are
 // represented; the production module owns all decisions, persistence and validation.
 function boot(storage = new Map(), options = {}) {
-  const downloads = [], urls = new Map(), events = new Map();
+  const downloads = [], urls = new Map(), events = new Map(), confirmations = [];
   class Node {
     constructor(tag) { this.localName = tag; this.children = []; this.attributes = {}; this.listeners = {}; this.value = ''; this.checked = false; this.className = ''; this._text = ''; }
     append(...nodes) { this.children.push(...nodes); }
@@ -35,15 +35,17 @@ function boot(storage = new Map(), options = {}) {
     all(tag) { return this.children.flatMap(node => [...(node.localName === tag ? [node] : []), ...node.all(tag)]); }
   }
   const el = (tag, className = '', content) => { const node = new Node(tag); node.className = className; if (content !== undefined) node.textContent = content; return node; };
-  const localStorage = {getItem: key => { if (options.readFailure) throw new Error('Unavailable'); return storage.get(key) ?? null; }, setItem: (key, value) => { if (options.writeFailure) throw new Error('Quota'); storage.set(key, value); }};
+  const localStorage = {getItem: key => { if (options.readFailure) throw new Error('Unavailable'); return storage.get(key) ?? null; },
+    setItem: (key, value) => { if (options.writeFailure) throw new Error('Quota'); storage.set(key, value); }};
   const context = vm.createContext({localStorage: options.noStorage ? undefined : localStorage, Blob, setTimeout: fn => fn(),
+    confirm: message => { confirmations.push(message); return options.confirm !== false; },
     addEventListener: (type, handler) => events.set(type, handler),
     URL: {createObjectURL(blob) { const url = 'blob:feedback-' + urls.size; urls.set(url, blob); return url; }, revokeObjectURL(url) { urls.delete(url); }}, document: {createElement: tag => el(tag)}});
   const file = path.join(__dirname, '../web/review-feedback.js');
   if (fs.existsSync(file)) vm.runInContext(fs.readFileSync(file, 'utf8'), context, {filename: 'review-feedback.js'});
   assert.ok(context.ReviewFeedback, 'Pending review feedback must expose its browser API');
   const api = context.ReviewFeedback;
-  return {api, storage, downloads, el, events, render: item => api.render(item, {el}), toolbar: entries => api.toolbar(entries, {el}),
+  return {api, storage, downloads, confirmations, el, events, render: item => api.render(item, {el}), toolbar: entries => api.toolbar(entries, {el}),
     request: (section, item) => api.renderRequest(section, item, {el}), dev: () => api.devToolbar({el})};
 }
 const checks = node => node.all('input').filter(input => input.type === 'checkbox');
@@ -326,4 +328,138 @@ test('storage events refresh mounted request and review controls without overwri
   assert.equal(notes(stale).value, 'Draft still being typed');
   await button(stale, 'Cancel').click(); await button(stale, 'Edit note').click();
   assert.equal(notes(stale).value, 'Changed remotely');
+});
+
+test('cancelling either reset control preserves the entire notebook and stored feedback', async () => {
+  const h = boot(new Map(), {confirm: false}), item = entry();
+  await write(h.render(item), 'Keep this decision'); await checks(h.render(item))[0].click();
+  const root = h.request('items', requestItem());
+  await checks(root)[0].click(); await write(root, 'Keep this request'); await button(root, 'Save request').click();
+  const before = h.api.exportJson(), saved = [...h.storage];
+  for (const [bar, label] of [[h.dev(), 'Reset'], [h.toolbar([item]), 'Reset Dev JSON']]) {
+    const reset = button(bar, label); assert.ok(reset, 'Both feedback toolbars need a reset control');
+    await reset.click();
+    assert.equal(h.api.exportJson(), before); assert.deepEqual([...h.storage], saved);
+  }
+  assert.equal(h.confirmations.length, 2);
+  assert.match(h.confirmations[0], /decisions.*requests.*notes/i);
+  assert.match(h.confirmations[0], /backup|download/i);
+});
+
+test('confirmed Dev JSON reset empties exports and mounted controls across reloads while preserving other saves', async () => {
+  const storage = new Map([['character-save', 'Keep my character']]), h = boot(storage), item = entry();
+  const editor = h.render(item), root = h.request('items', requestItem());
+  await write(editor, 'Review note'); await checks(editor)[2].click();
+  await checks(root)[0].click(); await write(root, 'Request note'); await button(root, 'Save request').click();
+  const original = JSON.parse(h.api.exportJson()), bar = h.dev();
+  const reset = button(bar, 'Reset'); assert.ok(reset); await reset.click();
+  assert.deepEqual(JSON.parse(h.api.exportJson()), format([]));
+  assert.deepEqual(checks(editor).map(box => box.checked), [false, false, false]);
+  assert.equal(notes(editor).value, ''); assert.equal(checks(root)[0].checked, false);
+  assert.equal(button(root, 'Edit note').hidden, true);
+  assert.equal(storage.get('character-save'), 'Keep my character');
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([]));
+  assert.match(bar.textContent, /reset.*(complete|cleared)|feedback.*cleared/i);
+  await button(bar, 'Dev JSON').click();
+  assert.deepEqual(JSON.parse(await h.downloads[0].blob.text()), format([]));
+  h.api.importBackup(original);
+  assert.equal(notes(editor).value, 'Review note'); assert.equal(checks(root)[0].checked, true);
+});
+
+test('Pending reviews reset clears the same notebook as the global control', async () => {
+  const h = boot(), item = entry(), bar = h.toolbar([item]);
+  await write(h.render(item), 'Remove this');
+  const reset = button(bar, 'Reset Dev JSON'); assert.ok(reset); await reset.click();
+  assert.deepEqual(JSON.parse(h.api.exportJson()), format([]));
+  assert.match(bar.textContent, /reset.*(complete|cleared)|feedback.*cleared/i);
+});
+
+test('a stale tab exports an empty reset notebook and cannot resurrect old rows on its next edit', async () => {
+  const storage = new Map(), seed = boot(storage), old = entry(), next = entry('New round');
+  await write(seed.render(old), 'Previous round');
+  const stale = boot(storage), resetter = boot(storage), reset = button(resetter.dev(), 'Reset');
+  assert.ok(reset); await reset.click();
+  assert.deepEqual(JSON.parse(stale.api.exportJson()), format([]));
+  await write(stale.render(next), 'Next review round');
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([record(next, '', 'Next review round')]));
+});
+
+test('a remote reset clears mounted controls and closes an open request draft', async () => {
+  const storage = new Map(), a = boot(storage), item = entry(), root = a.request('items', requestItem()), editor = a.render(item);
+  await write(editor, 'Previous review'); await checks(editor)[0].click();
+  await checks(root)[0].click(); await write(root, 'Saved request'); await button(root, 'Save request').click();
+  await button(root, 'Edit note').click(); await write(root, 'Old open draft');
+  const b = boot(storage), reset = button(b.dev(), 'Reset'); assert.ok(reset); await reset.click();
+  a.events.get('storage')({key: 'vara.pending-review-feedback.v1', newValue: storage.get('vara.pending-review-feedback.v1')});
+  assert.equal(root.all('dialog')[0].open, false); assert.equal(notes(root).value, '');
+  assert.equal(checks(root)[0].checked, false); assert.equal(notes(editor).value, '');
+  assert.deepEqual(checks(editor).map(box => box.checked), [false, false, false]);
+  assert.deepEqual(JSON.parse(a.api.exportJson()), format([]));
+});
+
+test('failed resets preserve recoverable feedback and a retry can clear an unreadable saved notebook', async () => {
+  const storage = new Map(), seed = boot(storage), item = entry(); await write(seed.render(item), 'Recover this note');
+  const options = {writeFailure: true}, h = boot(storage, options), bar = h.dev();
+  const before = h.api.exportJson(), saved = [...storage], reset = button(bar, 'Reset'); assert.ok(reset); await reset.click();
+  assert.equal(h.api.exportJson(), before); assert.deepEqual([...storage], saved);
+  assert.match(bar.textContent, /could not.*reset/i);
+  storage.set('vara.pending-review-feedback.v1', '{damaged notebook');
+  options.writeFailure = false; await reset.click();
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([]));
+  assert.equal(h.api.storageError, '');
+});
+
+test('reset still invalidates an unsaved first-request draft when no notebook existed yet', async () => {
+  const storage = new Map(), a = boot(storage), root = a.request('items', requestItem());
+  await checks(root)[0].click(); await write(root, 'Draft from before reset');
+  const b = boot(storage); await button(b.dev(), 'Reset').click();
+  await button(root, 'Save request').click();
+  assert.deepEqual(JSON.parse(a.api.exportJson()), format([]));
+  assert.equal(root.all('dialog')[0].open, false); assert.equal(notes(root).value, '');
+});
+
+test('reset followed by a new saved review discards stale unsaved feedback and request drafts in another tab', async () => {
+  const storage = new Map(), options = {}, a = boot(storage, options), old = entry(), next = entry('Next round');
+  const editor = a.render(old), root = a.request('items', requestItem());
+  await write(editor, 'Old saved note'); options.writeFailure = true;
+  await write(editor, 'Old unsaved note'); await checks(root)[0].click(); await write(root, 'Old request draft');
+  const b = boot(storage); await button(b.dev(), 'Reset').click();
+  const resetValue = storage.get('vara.pending-review-feedback.v1') ?? null;
+  await write(b.render(next), 'Only the new round');
+  a.events.get('storage')({key: 'vara.pending-review-feedback.v1', newValue: resetValue});
+  assert.equal(root.all('dialog')[0].open, false); assert.equal(notes(root).value, '');
+  assert.equal(notes(editor).value, '');
+  assert.deepEqual(JSON.parse(a.api.exportJson()), format([record(next, '', 'Only the new round')]));
+  options.writeFailure = false; await write(a.render(next), 'Continued new round');
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([record(next, '', 'Continued new round')]));
+});
+
+test('saving an old request before its reset event arrives cannot restore its previous note', async () => {
+  const storage = new Map(), a = boot(storage), root = a.request('items', requestItem());
+  await checks(root)[0].click(); await write(root, 'Old request'); await button(root, 'Save request').click();
+  await button(root, 'Edit note').click(); await write(root, 'Old edited draft');
+  const b = boot(storage); await button(b.dev(), 'Reset').click();
+  await button(root, 'Save request').click();
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([]));
+  assert.equal(root.all('dialog')[0].open, false);
+});
+
+test('typing in an old review before its reset event arrives refreshes instead of restoring old text', async () => {
+  const storage = new Map(), a = boot(storage), item = entry(), editor = a.render(item);
+  await write(editor, 'Old note');
+  const b = boot(storage); await button(b.dev(), 'Reset').click();
+  await write(editor, 'Old note!');
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([]));
+  assert.equal(notes(editor).value, '');
+  await write(editor, 'New note');
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([record(item, '', 'New note')]));
+});
+
+test('a later download or successful save replaces old reset status', async () => {
+  const options = {}, h = boot(new Map(), options), bar = h.dev();
+  await button(bar, 'Reset').click(); await button(bar, 'Dev JSON').click();
+  assert.match(bar.textContent, /downloaded/i); assert.doesNotMatch(bar.textContent, /reset complete/i);
+  options.writeFailure = true; await button(bar, 'Reset').click(); assert.match(bar.textContent, /could not.*reset/i);
+  options.writeFailure = false; await write(h.render(entry()), 'New saved feedback');
+  assert.doesNotMatch(bar.textContent, /could not.*reset/i);
 });
