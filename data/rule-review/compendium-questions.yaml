@@ -10,10 +10,10 @@ entries:
   - Base class
   - Alchemist
   review_questions:
-  - '3rd Archetype: Which archetypes are available for the choice at Alchemist level 10?'
-  review_decision: The author confirmed rest timing, a flat +2 to the Block-check DC, and third-archetype timing
-    at level 10. Those clarifications are applied. The available third-archetype choices still need an author decision.
-
+  - Review the current archetype menus at levels 4, 7 and 10; the obsolete static lists and outdated draft note
+    have been removed.
+  review_decision: Kept archetype choices at Alchemist levels 4, 7 and 10 and linked each to the existing Alchemist
+    archetype group with its native eligibility rules.
 - name: Brewer
   id: question-compendium-classes-brewer
   group: Class rule questions
@@ -206,8 +206,10 @@ entries:
   - Ranger archetypes
   - Wanderer
   review_questions:
-  - 'Bearing Runes: Bearing runes increases a Rune-bearer item’s maximum power points by 2, but the current
-    Rune-bearer feature has no power-point pool. What pool is intended?'
+  - Review the Wanderer after removal of Bearing Runes and the separately requested Hex Training option.
+  review_decision: Removed the obsolete Bearing Runes feature as requested; the remaining Wanderer features are
+    preserved.
+
 - name: Evoker
   id: question-compendium-classes-evoker
   group: Class rule questions
@@ -239,10 +241,11 @@ entries:
   - Sorcerer archetypes
   - Wildmage
   review_questions:
-  - 'Wild Magic List: Wild magic STASIS gives “1d3(1d4-1 rounds, 1d10 minutes, 1d12 hours.)”. Does 1d3
-    choose among these durations, and what is the exact intended duration procedure?'
-  - 'Wild Magic List: Wild magic GATHERING chooses 1d4 targets but then says “The 4 creatures” can speak
-    Sylvan. Does this apply to every selected target?'
+  - Review the STASIS 1d3 duration-type roll and GATHERING wording, which now applies Sylvan speech to all selected
+    creatures.
+  review_decision: Applied the author’s duration-selection and affected-creature clarifications; the updated Wildmage
+    rules remain available for final review.
+
 - name: Artificer
   id: question-compendium-classes-artificer
   group: Class rule questions
@@ -513,8 +516,10 @@ entries:
   - id
   - occult_bestow_affliction
   review_questions:
-  - 'Range: The range header gives 80/240 feet, but the effect begins by touching a creature. Which range
-    governs the initial target?'
+  - Review the touch-range header together with the existing affliction rules.
+  review_decision: Changed Bestow Affliction’s range to touch, matching the author’s instruction and existing
+    opening effect.
+
 - name: 'Power Word: Perish'
   id: question-compendium-spells-power-word-perish
   group: Spell rule questions
@@ -535,9 +540,10 @@ entries:
   - id
   - mon-2036e35270510f64d179
   review_questions:
-  - 'Arcane Enervation: Additional Rules labels Arcane Enervation “necrotic”, but the linked copied current
-    rule is an Intelligence/initiative/darkvision/echolocation/save buff with no necrotic effect. What
-    does the qualifier modify?'
+  - Review the current Unborn Death Colossus without Arcane Enervation; its other abilities remain.
+  review_decision: Removed Arcane Enervation from the creature’s current casting rules and copied references as
+    requested.
+
 - name: Waypoint
   id: question-compendium-spells-waypoint
   group: Spell rule questions
@@ -547,8 +553,9 @@ entries:
   - id
   - arcane_waypoint
   review_questions:
-  - 'Duration: The duration header says instant, while the marked waypoint lasts 1 hour and can later
-    be used as a reaction. Which duration is intended?'
+  - Review the corrected one-hour duration and the existing reaction procedure.
+  review_decision: Changed the Waypoint duration header to 1 hour, matching its existing marked-waypoint description.
+
 - name: 'Power Word: Nightmare'
   id: question-compendium-spells-power-word-nightmare
   group: Spell rule questions
@@ -660,7 +667,9 @@ entries:
   - id
   - mon-0a191f0ff80ebff5137b
   review_questions:
-  - 'Flying Speed: The speed line is “30 ft, fly” and gives no flying speed. What flying speed is intended?'
+  - Review the explicit 30-foot flying speed.
+  review_decision: Set flying speed to 30 feet, matching the Arcane Imp’s basic movement.
+
 - name: Animate Item
   id: question-compendium-spells-animate-item
   group: Spell rule questions
@@ -670,8 +679,13 @@ entries:
   - id
   - arcane_animate_item
   review_questions:
-  - 'Animated Item Procedures: The spell does not specify movement, attack ability, damage or wand-charge
-    handling. What procedures apply to an actual spell-created item, beyond the standalone encounter assumptions?'
+  - What Constitution saving throw should the animated item use, since that save is excluded from the caster’s
+    save bonuses?
+  - What movement, weapon damage and wand-charge procedures apply to an actual spell-created item, beyond the
+    standalone encounter assumptions?
+  review_decision: Applied caster ability/proficiency and save rules, natural item HP/AC, and no Block. The remaining
+    object-specific procedures are still open.
+
 - name: Siege Golem
   id: question-compendium-spells-siege-golem
   group: Spell rule questions
@@ -727,8 +741,12 @@ entries:
   - id
   - mon-52f1036fe3d22c7a47d3
   review_questions:
-  - 'Engulf damage timing: The phrase at each contained turn''s start does not clearly name the creature
-    whose turn triggers the 2d6 acid damage. Is it the captive''s turn or the ooze''s turn?'
+  - 'Confirm the clarified Contain rule: a captive takes 2d6 acid damage at the start of the captive''s turn.
+    The original source pointed to the contained creature''s turn, while the latest note did not explicitly name
+    its owner.'
+  review_decision: Applied the requested acid timing and restored the normal current-creature statblock display.
+    This card remains open for review.
+
 - name: Dread Willow
   id: question-compendium-monsters-dread-willow
   group: Monster rule questions

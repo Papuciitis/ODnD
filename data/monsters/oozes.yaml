@@ -231,7 +231,7 @@ entries:
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 bludgeoning plus 2d6 acid damage. A Large or smaller target is Grappled (escape DC 13: spend an action to make a Strength (Athletics) or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves its reach.
   - name: Contain
     description: |-
-      Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. At each contained turn's start take 2d6 acid. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature.
+      Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. The contained creature takes 2d6 acid damage at the start of each of its turns. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.

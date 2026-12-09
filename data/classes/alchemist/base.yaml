@@ -6,7 +6,6 @@ entries:
   description: Alchemists are the inquisitive eccentrics of the world who have managed to comprehend the arcane systematizations
     of the material world that the various orders, cults, and universities have described, and as such have obtained a new
     way of viewing the world; one in which they begin to ask how the world can be remade by their science.
-  draft_note: The third archetype is gained at level 10; its available archetype choices have not yet been supplied.
   sections:
   - name: "Class Progression"
     rules:
@@ -257,25 +256,15 @@ entries:
       rules: |-
         The base damage of shovels you wield is increased to 1d8. The base tool bonus from shovels is +3 while you wield them. You gain a +2 bonus to nature and investigation checks made in regards to matters of earth, dirt, and stone. Your AP maximum is increased by 1, and you gain 1 more AP every rest.
   - name: "1st Archetype"
-    rules: |-
-      At 4th alchemist level, choose your 1st archetype:
-
-      * Brewer
-      * powder-keeper
-      * Experimenter
-      * Mycologist
+    rules: At 4th alchemist level, choose your first Alchemist archetype from those available at your Alchemist level.
   - name: "2nd Archetype"
-    rules: |-
-      At 7th level, choose your 2nd archetype:
-
-      * Engineer
-      * Smuggler
+    rules: At 7th alchemist level, choose a second Alchemist archetype available at your level that you have not already chosen.
   - name: "Extra Rest Dice"
     rules: At 6th level, your rest dice maximum is increased by 2.
     bonuses:
       restDice: 2
   - name: "3rd Archetype"
-    rules: At 10th Alchemist level, choose your third archetype.
+    rules: At 10th alchemist level, choose a third Alchemist archetype available at your level that you have not already chosen.
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields

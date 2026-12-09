@@ -146,8 +146,8 @@ entries:
   review_kind: source-spell
   review:
     status: draft
-    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not
-      been added to the normal spell list.
+    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has
+      not been added to the normal spell list.
     conversion:
       name: Searing Retort
       magic_class: Occult
@@ -158,20 +158,21 @@ entries:
       duration: Instantaneous
       effect: When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2
         spell you know whose normal casting time is an action or bonus action. Your responding spell is delivered
-        at the same time as the incoming effect is received.
+        at the same time as the incoming effect is received. The responding spell must target either yourself
+        or the source of the incoming spell or magical effect, and must otherwise have a legal target within its
+        normal range.
       design_notes: 'Proposed school: unresolved for the revised spell-response mechanism; the former fire-retaliation
         draft used Evocation. The author replaced the fire-damage retaliation with a simultaneous spell response.
         Its payment and targeting details remain below for review.'
     related_spells:
     - name: Hellfire
       group: Occult spells
-      notes: A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would still
-        need separate slot costs and triggers.
+      notes: A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would
+        still need separate slot costs and triggers.
     questions:
     - Does Searing Retort’s level-3 slot also pay for the responding level-2 spell, or is a second slot required?
-    - Must the responding spell target the incoming caster or may it use any normally legal target, including yourself?
-    - Which components of the responding spell must be supplied, and how are simultaneous effects resolved if one
-      would incapacitate its caster?
+    - Which components of the responding spell must be supplied, and how are simultaneous effects resolved if
+      one would incapacitate its caster?
     - Which spell type or school should the revised spell-response mechanism use?
   source_name: Hellish Rebuke
 
@@ -193,10 +194,10 @@ entries:
   review_kind: source-spell
   review:
     status: draft
-    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not
-      been added to the normal spell list.
+    decision: Rewritten as The Great Infernal Rune from the author’s new specification. The upgrade options and
+      remaining procedures are proposals for further review; no active spell is added.
     conversion:
-      name: Heat Clamp
+      name: The Great Infernal Rune
       magic_class: Occult
       level: '3'
       casting: Action
@@ -204,24 +205,43 @@ entries:
       components: Verbal, somatic, material (an iron filing and a live flame)
       duration: Concentration, up to 1 hour
       effect: |-
-        Choose one manufactured metal object you can see within range. Each creature touching its metal surface takes 1d6 fire damage. The pulse damage increases by 1d6 each round, to a maximum of 3d6. On each later turn, you may spend a bonus action to repeat the current pulse damage if the object is within range and you can see it. Contact between pulses causes no damage. The magic cools the object when concentration ends and never damages the object itself.
+        Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.
 
-        A creature damaged while holding or wearing the object makes a Constitution save against your spell DC. On failure it immediately drops the object if it can simply let go of it. If it cannot drop the object, it has disadvantage on attacks and skill checks until the start of your next turn. A successful save still leaves the fire damage. The spell makes no attack and cannot be Blocked. If multiple versions heat the same object, only the one most recently cast can deal damage or impose the associated penalty. Spend a 3rd-level or higher spell slot.
-      design_notes: 'Proposed type: Transmutation, concentration. The author requested Occult 3, damage that ramps
-        from 1d6 to 3d6 by 1d6 per round, and longer concentration with higher slots. The other object-contact,
-        pulse, save and range restrictions are retained.'
-      higher_levels: The maximum concentration duration is 2 hours with a level-4 slot, 4 hours with a level-5 slot,
-        or 8 hours with a level-6 slot.
+        The affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.
+
+        You can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.
+      higher_levels: With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell
+        slot, it is 1 day. A level-6 casting may apply one additional upgrade to that casting beyond the upgrades
+        you have learned through the resting procedure.
+      upgrades: |-
+        Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels. The extra upgrade on a level-6 casting can bring that casting to four upgrades after all three learning procedures.
+
+        Chosen Hands. When you create the rune, choose one creature that is not harmed by its heat. You may learn this upgrade more than once; each pick lets you choose one additional creature.
+
+        Distant Brand. Increase the rune's casting range by 30 feet. You may learn this upgrade more than once.
+
+        Gentle Forge. When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose a different cap for each casting. Choose this upgrade only once.
+      design_notes: 'Proposed type: Transmutation, concentration. The author requested continuous heating, an
+        owner’s initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations and sacrifice-based upgrade
+        learning. Constitution is retained from the former draft as the proposed save ability. Chosen Hands, Distant
+        Brand and Gentle Forge are newly proposed options for the requested three-option menu. Once-per-round
+        contact timing, rounding the level-6 duration to the level-5 duration, and applying its extra upgrade
+        only to that casting are drafting choices that require confirmation; they are not established rules. The
+        former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed.'
     related_spells:
     - name: 'Power Word: Rust'
       group: Mystic spells
-      notes: High-level equipment-damage area spell. Heat Clamp instead affects creatures contacting one intact
-        object.
+      notes: High-level equipment-damage area spell. The Great Infernal Rune instead heats one intact object continuously.
     questions:
-    - Does the damage ramp follow elapsed rounds even when the caster skips a bonus-action pulse, or only rounds
-      in which a pulse is used?
-    - Confirm retaining the existing range, sight, dropping-the-object save and attack/skill disadvantage rules
-      with the new duration.
+    - 'Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting
+      creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?'
+    - Which saving throw should the owner make? The draft retains Constitution from the previous version; what
+      establishes ownership, and how is an object with multiple owners handled?
+    - Does the level-6 extra upgrade apply only to that casting, or permanently add a fourth learned upgrade?
+      Should level 6 retain the level-5 one-day duration?
+    - Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice
+      must meet any power threshold.
+    - How is the spell level of a sacrificed wizard’s spellbook determined?
   source_name: Heat Metal
 
 - name: Private Phantasm

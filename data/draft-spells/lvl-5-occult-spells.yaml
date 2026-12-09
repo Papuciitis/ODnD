@@ -100,7 +100,10 @@ entries:
     You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.
 
     When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.
-  higher_levels: At 6th, range is extended to 5 miles.
+  higher_levels: |-
+    At 4th level, increase the range to 1,000 feet.
+    At 5th level, increase the range to 1 mile.
+    At 6th level, increase the range to 5 miles.
 
 - name: Hemomancy
   id: occult_hemomancy

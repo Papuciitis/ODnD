@@ -1338,20 +1338,59 @@ entries:
   description: Three times per day, use an action with verbal and somatic components to sweep a 15-ft.
     cone. Each creature in the cone makes a DC 17 Dexterity save, taking 8d6 fire damage on failure or
     half on success. This area effect cannot be Blocked; recover uses after 24 hours.
-  proposed_destination: Mystic spell proposal; existing Arcane spell comparison
-  findings: Cone of fire already occupies this effect area in Arcane; the source NPC's fixed damage and
-    daily uses are not a spell specification.
+  proposed_destination: 'Mystic 3 spell proposal: Wind-slice Slash'
+  findings: The proposed spell changes the source fire cone into a weapon-based flat slice. The normal NPC Arcane
+    Sweep and its daily uses remain unchanged. The new rules and additional upgrades need author review.
   current_rules:
   - section: spells
     name: "Cone of Fire"
     notes: Existing Arcane cone; damage, burning and free-hand effects differ from the NPC sweep.
   review:
-    status: needs-design
+    status: draft
     author_response: mystic spell (sweep mechanic)
-    decision: Review the sweep delivery idea against the existing fire-cone spell before making a Mystic
-      version.
+    decision: Rewritten as the requested Mystic 3 Wind-slice Slash proposal. Its native spell card and seven upgrade
+      options remain in Pending reviews for further decisions; the original creature ability stays unchanged.
     questions:
-    - Does the proposal need a new tradition or a different delivery mechanic?
+    - 'How is the first half of the flat cone chosen: by distance, by a half of its area, or by selecting half
+      of the affected creatures?'
+    - What damage does a successful Dexterity save or Block avoid, and what Block DC does the spell use?
+    - Does weapon damage mean only the weapon’s base damage dice or its full normal attack damage, including attribute
+      bonuses?
+    - Confirm Long Arc’s proposed formula of adding reach beyond 5 feet to the base 15-foot arc.
+    - Confirm the three additional proposed upgrades and whether upgrade picks change immediately when weapon-group
+      proficiency changes.
+    conversion:
+      name: Wind-slice Slash
+      magic_class: Mystic
+      level: '3'
+      casting: Action
+      components: Verbal, somatic, material (a slashing weapon you wield)
+      range: Self, 15-foot flat cone
+      duration: Instantaneous
+      effect: |-
+        Sweep a slashing weapon you wield to send a slice through a flat 15-foot cone. The arc is flat rather than a three-dimensional volume. Creatures in the first half of the cone, chosen by you, can only make a Dexterity save against your spell DC. Creatures in the second half may make that save or Block.
+
+        The slice deals 3d10 + the weapon's damage + your casting bonus, using the weapon's damage type. The attack counts as magical.
+      upgrades: |-
+        Gain one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon. The following options are proposals; this schedule uses weapon-group proficiency, not character level.
+
+        Ruinous Edge. A critical failure on a save or Block check against this spell is treated as a critical hit against that creature.
+
+        Long Arc. Increase the cone's length by the amount that the weapon's reach exceeds 5 feet. Choose this upgrade only once.
+
+        Wounding Sweep. Apply all of the weapon's on-hit effects to each target that fails its save or Block check.
+
+        Greater Cleave. Increase the spell's damage by 1d10. You may choose this upgrade more than once.
+
+        Guarded Sweep. Choose one creature in the cone to be unaffected by the slice. Choose this upgrade only once.
+
+        Driving Cut. Each target that fails its save or Block check is pushed 5 feet directly away from you. Choose this upgrade only once.
+
+        Staggering Cut. Each target that fails its save or Block check has its movement speed reduced by 5 feet until the start of your next turn. Choose this upgrade only once.
+      design_notes: 'Proposed type: Evocation. The author supplied the Mystic 3 flat-cone, slashing-weapon delivery,
+        damage and four upgrade concepts. Guarded Sweep, Driving Cut and Staggering Cut are the three additional
+        requested proposals. Long Arc’s reach formula is a proposed interpretation and remains a question. The
+        base successful-save/Block outcomes and the geometry of the chosen first half have not been settled.'
 - name: Biting Charm
   group: Elf ability reuse
   kind: ability-proposal
@@ -1863,8 +1902,10 @@ entries:
     allowing hands-free travel along walls and ceilings. The envoy cannot stand in empty air or pass through
     barriers. When the effect ends it falls if unsupported; the use returns after a long rest.
   proposed_destination: Occult spell proposal
-  findings: The source requires concentration and support at expiry; existing transformations bundle additional
-    benefits.
+  findings: 'Similar current spells exist: Aspect of the Weaver supplies wall/ceiling movement through its Wall-crawler
+    option, and Lesser Gift of the Spider Queen also grants wall-walking within a broader buff. Neither is identical
+    to the standalone hands-free 35-foot climb for 10 minutes. The author rejected this separate proposal; the
+    existing spells and source creature ability remain unchanged.'
   current_rules:
   - section: spells
     name: "Aspect of the Weaver"

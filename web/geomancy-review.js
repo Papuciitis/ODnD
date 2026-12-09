@@ -160,6 +160,35 @@
     section.append(list);
     target.append(section);
   }
+  function appendConversion(target, entry, el) {
+    const draft = conversion(entry);
+    if (!draft) return;
+    const proposal = el("section", "geomancy-conversion");
+    proposal.setAttribute("aria-label", "Proposed spell conversion");
+    proposal.append(el("p", "geomancy-eyebrow", "Proposed conversion · awaiting V."),
+      el("h2", "geomancy-conversion-name", draft.name), el("p", "geomancy-tradition", draftLabel(entry)));
+    const stats = el("dl", "stats geomancy-conversion-stats");
+    for (const [key, label] of [["casting", "Casting time"], ["range", "Range"], ["duration", "Duration"], ["components", "Components"]]) {
+      if (!draft[key]) continue;
+      const field = el("div");
+      field.append(el("dt", "", label), el("dd", "", draft[key]));
+      stats.append(field);
+    }
+    proposal.append(stats);
+    appendCopy(proposal, draft.effect, el);
+    for (const [key, label] of [["higher_levels", "At higher spell levels"], ["upgrades", "Upgrades"]]) {
+      if (draft[key]) {
+        proposal.append(el("h3", "geomancy-rule-heading", label));
+        appendCopy(proposal, draft[key], el);
+      }
+    }
+    if (draft.design_notes) {
+      const [notes, body] = disclosure("Drafting notes", "geomancy-drafting-notes", el);
+      appendCopy(body, draft.design_notes, el);
+      proposal.append(notes);
+    }
+    target.append(proposal);
+  }
   function renderAbility(entry, target, {el, link}) {
     const data = entry.details;
     const wrap = el("div", "geomancy-review-entry geomancy-ability-proposal");
@@ -173,6 +202,7 @@
     copySection(wrap, "Proposed destination", data.proposed_destination, "geomancy-destination", el);
     authorNote(wrap, data.review_author_response, "V.'s note", "geomancy-author-response", el);
     copySection(wrap, "Proposal", data.review_decision, "geomancy-proposal", el);
+    appendConversion(wrap, entry, el);
     copySection(wrap, "Findings", data.findings, "geomancy-findings", el);
     if (data.source_creatures?.length) {
       const sources = el("section", "geomancy-source-creatures");
@@ -330,12 +360,12 @@
       return;
     }
     const context = el("section", "geomancy-rule-context");
-    context.append(el("h2", "geomancy-rule-heading", "Current rules (unchanged)"),
+    context.append(el("h2", "geomancy-rule-heading", "Current rules"),
       link("Open current rule · " + origin.entry,
         {section: origin.section, entry: origin.entry, group: origin.group, entryId: origin.entryId}, "text-link"));
     if (origin.collection) context.append(el("p", "result-meta", origin.collection + " · " + origin.source));
     const current = resolveRule?.(origin);
-    if (current) renderOriginal(current, context);
+    if (current) renderOriginal(current, context, origin.section);
     else context.append(el("p", "geomancy-copy", "The current rule is unavailable. Follow its source link to check its latest wording."));
     wrap.append(context);
     target.append(wrap);
@@ -373,34 +403,7 @@
       data.review_author_verdict || data.review_conversion_verdict ? "V.'s supplied wording" : "V.'s latest follow-up",
       "geomancy-author-response", el);
 
-    const draft = conversion(entry);
-    if (draft) {
-      const proposal = el("section", "geomancy-conversion");
-      proposal.setAttribute("aria-label", "Proposed spell conversion");
-      proposal.append(el("p", "geomancy-eyebrow", "Proposed conversion · awaiting V."),
-        el("h2", "geomancy-conversion-name", draft.name), el("p", "geomancy-tradition", draftLabel(entry)));
-      const stats = el("dl", "stats geomancy-conversion-stats");
-      for (const [key, label] of [["casting", "Casting time"], ["range", "Range"], ["duration", "Duration"], ["components", "Components"]]) {
-        if (!draft[key]) continue;
-        const field = el("div");
-        field.append(el("dt", "", label), el("dd", "", draft[key]));
-        stats.append(field);
-      }
-      proposal.append(stats);
-      appendCopy(proposal, draft.effect, el);
-      for (const [key, label] of [["higher_levels", "At higher spell levels"], ["upgrades", "Cantrip upgrades"]]) {
-        if (draft[key]) {
-          proposal.append(el("h3", "geomancy-rule-heading", label));
-          appendCopy(proposal, draft[key], el);
-        }
-      }
-      if (draft.design_notes) {
-        const [notes, body] = disclosure("Drafting notes", "geomancy-drafting-notes", el);
-        appendCopy(body, draft.design_notes, el);
-        proposal.append(notes);
-      }
-      wrap.append(proposal);
-    }
+    appendConversion(wrap, entry, el);
     if (data.review_reference) {
       const reference = referenceSection(data.review_reference, el);
       if (builder) {

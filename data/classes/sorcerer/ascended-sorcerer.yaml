@@ -16,11 +16,11 @@ entries:
         Your number of dream slots is increased by 1.
     - name: "Arcane Intuition"
       rules: |
-        Upgrade every cantrip or hex you know an additional time.
+        Upgrade every cantrip you know an additional time.
       automation:
         choices:
         - key: chosen-upgrades
-          label: Cantrips, hexes and chosen upgrades
+          label: Cantrips and chosen upgrades
           type: text
           optional: true
     - name: "Blood-Infused"

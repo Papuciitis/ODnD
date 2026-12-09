@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-09 - Apply Dev JSON rule feedback
+
+- Applied six approvals and seven rejections, published Sanguine Blade, and incorporated the explicit spell, class and creature corrections supplied with undecided reviews.
+- Removed the selected class hex abilities and references while keeping other choices and their stat effects. Adversary’s extra Pursuant choice now excludes the removed hex path without changing ordinary Monk choices.
+- Rewrote the pending rune and sweep proposals as The Great Infernal Rune and Wind-slice Slash, with proposed upgrade menus and visible questions. Updated the other reviewed drafts and kept them pending.
+- Monster rule questions now display the normal creature statblock. Ability reviews can show a proposed spell card alongside their original source ability. Original sources and the feedback export are archived outside the site.
+
 ## 2026-12-08 - Reset Dev JSON
 
 - Added Reset beside the global Dev JSON download and Reset Dev JSON in Pending reviews. Both confirm before clearing this browser's saved decisions, review requests and notes.

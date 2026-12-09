@@ -19,12 +19,12 @@ entries:
   group: arcane
   lvl: '3'
   types: [Transmutation, Enchantment, Arcane 3]
-  casting: action
+  casting: 1-hour ritual
   components: verbal, somatic, material (A preexisting artificial form to animate)
   duration: special
   range: touch
   effect: |-
-    As 4 full round actions, inscribe arcane runes on a small, medium, or large golem-like creature, puppet, or scarecrow of choice, granting it additional bonuses based on its properties before enchanting. It can understand you and will do its best to obey.
+    Over a 1-hour ritual, inscribe arcane runes on a small, medium, or large golem-like creature, puppet, or scarecrow of choice, granting it additional bonuses based on its properties before enchanting. It can understand you and will do its best to obey.
 
     Depending on the golem’s properties at creation, grant it the following:
 
@@ -347,7 +347,7 @@ entries:
   types: [Conjuration, Arcane 3]
   casting: action
   components: somatic, verbal
-  duration: instant
+  duration: 1 hour
   range: 20 feet
   effect: |-
     As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.

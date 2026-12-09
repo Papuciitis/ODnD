@@ -76,8 +76,8 @@
       "source": "../reference/spells/workbook/spells.json#spells!C303",
       "group": "Spreadsheet · Oath",
       "name": "cleanse",
-      "decision": "more-review",
-      "notes": "To AI: include the upgrades(separated by the ;) to the current site version. And make it both oath and mystic. Alter the bonus damage to undead part as so: \"If the spell is taken as an oath spell, it will instead deal 3d4 fire damage to undead. \nIf the spell is taken as a mystic spell, it will instead deal 3d4 damage to aberrations.\""
+      "decision": "approved",
+      "notes": "just put it in I guess ill fix it later"
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C154",
@@ -126,7 +126,7 @@
       "group": "Hex spell drafts",
       "name": "Disruption",
       "decision": "more-review",
-      "notes": "Recreate the spell as instructed in the last review."
+      "notes": "rewrite the disruption effect text to better match currently existing multi effect spells."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C315",
@@ -252,14 +252,14 @@
       "group": "Hex spell drafts",
       "name": "Hex of Syndr",
       "decision": "more-review",
-      "notes": "fix upgrade text, remove maximum damage dice size from upgrade text. Remove save requirement from damage and reduce initial damage to 1d3. Remove cold damage upgrade. Add narrow cone upgrade which makes the cone narrow but adds like 10ft of range. Surprise me with another upgrade for testing out."
+      "notes": ""
     },
     {
       "source": "draft-spells/hex-magic.yaml",
       "group": "Hex spell drafts",
       "name": "Hex of Wotan",
       "decision": "more-review",
-      "notes": "should be reworked into the following:\n\nrequires metal weapon.\n\nas a bonus action or as a reaction to taking lightning damage, cast this spell.  Charge the weapon with a 3d6 lightning damage. If cast as a reaction, roll 1d6 for every 2 damage dice(min 1) of lightning damage taken, reduce it by that amount, and then grant yourself resistance to lightning damage, and add as many charges as d6 rolled to the weapon charge. Charge the weapon with 3d6 lightning damage. The charge last for as many rounds as there are damage dice in it. \n\nWhile the charge persists, the area 10ft around the caster is electirifed. creatures that start or enter it take 1d6 lightning damage.\n\nThe next attack that lands with the weapon deals the charge as extra lightning damage. If no attack is made and the spell ends, or if the caser loses hold of the charged weapon, they take the damage themselves. The damage is multiplied on a crit. The lightning damage hits regardless of being blocked.\n\n"
+      "notes": "change it to mean that 1 charge IS 1d6 worth of lightning damage. and yes a hit ends the spell. electrification doesnt stack more than once per round."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C6",
@@ -280,7 +280,7 @@
       "group": "Hex spell drafts",
       "name": "Lifesight",
       "decision": "more-review",
-      "notes": "Change to cantrip. make it dual, so it is both mystic and occult. alter the crit range bonus to be so that \"If taken as a mystic spell, crit range is increased vs creatures without hearbeats. If taken as occult, increased vs creatures with heartbeats.\"\n\nPut back the max hp increase, up to a max of +2 from this cantrip. Reapply upgrades."
+      "notes": "upgrades at 4th and 8th lvl"
     },
     {
       "source": "draft-spells/hex-magic.yaml",
@@ -391,15 +391,15 @@
       "source": "draft-spells/hex-magic.yaml",
       "group": "Hex spell drafts",
       "name": "Rune of Yjs",
-      "decision": "more-review",
-      "notes": "Needs to be combined with temperance. Keep this spells +1 to saves vs specifics and rename temperance to this. keep the 3d4 rounds of temperance though, and the temp hp effect. \n\nPlease recreate the spell description here with this in mind."
+      "decision": "",
+      "notes": "start of turn and it ends with the spell"
     },
     {
       "source": "draft-spells/hex-magic.yaml",
       "group": "Hex spell drafts",
       "name": "Sanguine Blade",
-      "decision": "more-review",
-      "notes": "It needs to be rewritten. The idea would be as follows:\n\nAs an action, enchant a piercing or slashing weapon and make an attack with it against a target within range. The attack gains a +1 bonus to hit, it deals an extra 1d10 damage of its kind(slashing or piercing.) \n\nThe enemy has disadvantage on their block check. If the attack lands and is not blocked, the enemy must also make a constitution save, gaining the bleed condition on a failure. If the enemy critically fails the save, the attack instead becomes a crit. The extra damage is multiplied on a crit. \n\nIf you crit and they critically fail afterwards, thats like a x3 multiplier."
+      "decision": "approved",
+      "notes": "crit multipliers generally stack. Approved."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C158",
@@ -469,7 +469,7 @@
       "group": "Hex spell drafts",
       "name": "Ward Hex",
       "decision": "more-review",
-      "notes": "Change to mystic. Change effect to block the first attack without expending block for the next 1d6+1 rounds.\n\nremove higher level effect."
+      "notes": "no I misspoke. I meant, \"The first attack against you that hits, each round\" please fix"
     },
     {
       "source": "draft-spells/hex-magic.yaml",
@@ -756,14 +756,14 @@
       "group": "Creature-source spells",
       "name": "Searing Retort",
       "decision": "more-review",
-      "notes": "Change it so that it is a lvl 3, and so it is as follows:\n\nAs a reaction to a spell or magical ability being cast on your or targeting you, cast a lvl 2 spell you know which has a casting time of action or bonus action in response,. The spell returned is delivered at the same time as the incoming effect is received."
+      "notes": "Ah yes, and the response spell must target either yourself or the other spell or effects source. pls fix."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C332",
       "group": "Spreadsheet · Occult",
       "name": "shadow warp",
       "decision": "more-review",
-      "notes": "the combined spell should be accepted(the shawwarp one) but it should be changed to level 3, with the initial range being 500, eventually reaching 5 miles at lvl 6. The 1d4 chance dice should say \"On a 4\" instea of 1 so it fits the normal crit stuff(biggest number = best) the rest should stay."
+      "notes": "changer higher level to:\nAt 4th level, increase range to 1000ft\nAt 5th level, increase range to 1 mile\nAt 6th level, increase range to 5 miles"
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C21",
@@ -966,7 +966,7 @@
       "group": "Creature-source spells",
       "name": "Heat Clamp",
       "decision": "more-review",
-      "notes": "Change to occult lvl 3. Make damage initially climb up from 1d6 to 3d6., with 1d6 per round. Increase duration to 1 hour. make it last 2 hours at lvl 4, 4 hours at lvl 5, and 8 hours at lvl 6."
+      "notes": "No, lets change the spell. It should make the metal object be hot for a time. there should be no pulses or bonus actions, but concentraion can stay. the 1d6 up to 3d6 is good to prevent total warcrimes and give creatures a bit of a shot.\n\nThere should be a clause, that if the object is worn or held and owned by a creature, their will allows them to make a save vs the spell to negate it. On a failure, the metal object is affected as normal.\n\nYou should alslo be limited to one rune at a time.\n\nIt should last 8 hours at 4th level, and 1 day at 5th. At 6th level, the rune may grant an extra upgrade.\n\nOh yes and the rune should have 3 upgrades. I will discuss these with N but for now create some please, and the upgrades should not be given per level. They should become available for when you sacrifice an elementals core, heart, or essence(Or a lvl 2,3, or 4(spell lvl, not class) wizards spell book) by spending 1 rest dice during a rest, up to 3 times. So like realistically at lvl 6 you have 4 upgrades total if you did all the rest work.\n\nand change name to \"The great infernal rune\".\n\npls and thank you."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C360",
@@ -2138,20 +2138,6 @@
       "notes": "Approved but change it to occult lvl 3"
     },
     {
-      "source": "classes/monk/adversary.yaml",
-      "group": "Hex-dependent abilities",
-      "name": "Adversary — Darkened path / Hex discipline -> Hex Mastery",
-      "decision": "more-review",
-      "notes": ""
-    },
-    {
-      "source": "classes/monk/adversary.yaml",
-      "group": "Hex-dependent abilities",
-      "name": "Adversary — Delve further",
-      "decision": "more-review",
-      "notes": ""
-    },
-    {
       "source": "ability-review/elves.yaml",
       "group": "Elf ability reuse",
       "name": "Aether Collapse",
@@ -2162,14 +2148,14 @@
       "source": "ability-review/elves.yaml",
       "group": "Elf ability reuse",
       "name": "Ancestral Counsel",
-      "decision": "more-review",
+      "decision": "rejected",
       "notes": ""
     },
     {
       "source": "ability-review/elves.yaml",
       "group": "Elf ability reuse",
       "name": "Ancestral Echoes",
-      "decision": "more-review",
+      "decision": "rejected",
       "notes": ""
     },
     {
@@ -2211,8 +2197,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Class rule questions",
       "name": "Alchemist",
-      "decision": "more-review",
-      "notes": "it means during a rest.\nit adds 2 to the DC. it increases DC of something by 2.\n3rd archetype is at 10th. "
+      "decision": "",
+      "notes": "those are old and dont exist anymore. leave reference only to content that exists. the intent is to have the 1st archetype at lvl 4, then 2nd at lvl 7th, and  3rd at 10th."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2225,8 +2211,281 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Animal Companion",
+      "decision": "",
+      "notes": "its a mistake. it shouldnt be there."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Wrathful Thunder",
+      "decision": "approved",
+      "notes": "1d3 is 1 in 3. its fine."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Worldshell Ooze Guardian",
+      "decision": "more-review",
+      "notes": "fix monster blocks for monster entries(the card that displays) \n\nalso the engulf needs to deal 2d6 acid damage at start of turn."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Workshop Repair",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Woodland Grove Druid",
+      "decision": "approved",
+      "notes": "Fix ac and remove references to old content. Otherwise, approved."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Wolf Bite and Pack Tactics",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Wither",
+      "decision": "approved",
+      "notes": "damage increase should only apply to necrotic damage. pls fix."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Wildshaper",
+      "decision": "approved",
+      "notes": "poison bite is meant to just add an extra 1d8 poison damage in that sentence. the \"if\" is a typo. Slime coating is meant to have the points for the transformation. please fix."
+    },
+    {
+      "source": "classes/sorcerer/wildmage.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Wildmage — Wild Magic List / Slight Miscast",
+      "decision": "",
+      "notes": "remove all hex reference from this please."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Wildmage",
+      "decision": "",
+      "notes": "stasis is meant to have the 1d3 decide the type of duration, yes. you may fix the wording a bit.\nGathering is meant to just apply to the creatures affected. alter text pls."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Weave Severance",
       "decision": "more-review",
       "notes": ""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Waypoint",
+      "decision": "",
+      "notes": "yeah change it to 1 hour, you are correct."
+    },
+    {
+      "source": "classes/ranger/wanderer.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Wanderer — Experience / Hex Training",
+      "decision": "",
+      "notes": "remove hex alltogether."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Wanderer",
+      "decision": "",
+      "notes": "thats a mistake. Remove \"bearing runes\""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Vigilant Tracker",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Vigilance",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Unborn Death Colossus",
+      "decision": "",
+      "notes": "just remove arcane enervation from it."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Travel by Sea",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Threshold Climb",
+      "decision": "rejected",
+      "notes": "do similar spell to this exist? "
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Threshold Circle",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Threshold Chime",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Thought Bulwark",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "The Great Mist",
+      "decision": "",
+      "notes": "well then its 3 full round actions"
+    },
+    {
+      "source": "classes/monk/adversary.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Adversary — Darkened Path / Hex discipline -> Hex Mastery",
+      "decision": "",
+      "notes": "remove hex related sub-abilities, preserve the rest."
+    },
+    {
+      "source": "classes/monk/adversary.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Adversary — Delve Further",
+      "decision": "",
+      "notes": "remove hex sub abilitites please."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Animate Arcane Golem",
+      "decision": "",
+      "notes": "actually, change the wording and casting to be a 1 hour ritual. "
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Animate Item",
+      "decision": "more-review",
+      "notes": "it uses the casters proficiency bonus and stats when considering rolls. It has the items natural HP and AC, no block, and uses the casters saves, except for constitution saves."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Arcane Gauntlet",
+      "decision": "",
+      "notes": "the 5 is a mistake."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Arcane Imp",
+      "decision": "",
+      "notes": "its the same as basic movement"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Arcane Jar",
+      "decision": "",
+      "notes": "youre right. alter it to fit description."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Arcane Sweep",
+      "decision": "more-review",
+      "notes": "Ok so change it to Mystic 3 Wind-slice slash, a mystic spell which requires a slashing weapon and makes a slice in a FLAT 15ft arc(flat cone. no 3d.) Creatures in the first half of the cone(players choice) can only make a dexterity save, but the second part permits blocking. It deals 3d10 + weapon damage + casting bonus, the damage is the weapons type. The attack counts as magical.\n\nGive it upgrades, but they are given based on how many weapon groups you are proficient with which have slashing weapons in them.\nSome upgrades: \n* crit fail saves or block are treated as criting on the creature.\n* reach is impacted by weapon reach.\n* damage also applies all the weapons on hit effects if the targets fails their save or block check.\n* increase damage by 1d10. can be taken multiple times.\n* needs 3 more upgrade options"
+    },
+    {
+      "source": "classes/sorcerer/arcanist.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Arcanist — Arcanist Traits / Cantrip Manipulation",
+      "decision": "",
+      "notes": "remove hex reference."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Arcfire",
+      "decision": "",
+      "notes": "the lvl 5 increases the maximum too. it doesnt have a lvl 6 upgrade on purpose otherwise."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Armored Lancer",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "classes/sorcerer/ascended-sorcerer.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Ascended Sorcerer — Maturated Sorcerer Traits / Arcane Intuition",
+      "decision": "",
+      "notes": "just remove hex reference."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Avatar",
+      "decision": "",
+      "notes": "my bad. fix it to fit desc."
+    },
+    {
+      "source": "classes/bard/base.yaml",
+      "group": "Hex-dependent abilities",
+      "name": "Bard — Bardic Traits",
+      "decision": "",
+      "notes": "just remove hex casting and references to hexes."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Battle Prayer",
+      "decision": "",
+      "notes": "30ft cone, same as spell range. And on a failure, obviously."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Bestow Affliction",
+      "decision": "",
+      "notes": "yeaah it should be touch."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Bestow Greatness",
+      "decision": "",
+      "notes": "its meant for the affected creature"
     }
   ]
 }

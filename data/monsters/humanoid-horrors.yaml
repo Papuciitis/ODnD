@@ -23,19 +23,18 @@ entries:
 
       Range: 20 feet.
 
-      Duration: instant.
+      Duration: 1 hour.
 
       Components: somatic, verbal.
 
       As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.
 
       Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
-  - name: "Pick Up"
-    description: |-
-      Has advantage on grapple attempts.
-  - name: "Frightful Stare"
-    description: |-
-      A creature that looks at this creature must make a DC 14 Wisdom saving throw or be Afraid for 1 minute.
+  - name: Pick Up
+    description: Has advantage on grapple attempts.
+  - name: Frightful Stare
+    description: A creature that looks at this creature must make a DC 14 Wisdom saving throw or be Afraid for
+      1 minute.
   actions:
   - name: "Unarmed Attack (2x)"
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 10 feet. Unblocked strike: 1d6+4 Bludgeoning.'
@@ -53,15 +52,15 @@ entries:
     name: Waypoint
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '3'
     current_rule: |-
       Casting: action.
 
       Range: 20 feet.
 
-      Duration: instant.
+      Duration: 1 hour.
 
       Components: somatic, verbal.
 

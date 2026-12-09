@@ -68,35 +68,66 @@ entries:
   spell_save_dc: '17'
   spell_references:
   - source_spell: see invisibility
-    name: "Third Eye"
+    name: Third Eye
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '0'
-    current_rule: "Casting: free action.\n\nRange: self.\n\nComponents: none.\n\nPassive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.\n\nActive: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light."
+    current_rule: |-
+      Casting: free action.
+
+      Range: self.
+
+      Components: none.
+
+      Passive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.
+
+      Active: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light.
   - source_spell: finger of death
-    name: "Power Word: Perish"
+    name: 'Power Word: Perish'
     group: Oath spells
     source: draft-spells/lvl-6-oath-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '6'
-    current_rule: "Casting: action.\n\nRange: 30 feet.\n\nDuration: 1 hour or combat, special.\n\nComponents: verbal, somatic, 1 rest die.\n\nAs an action, spend 1 rest die and speak a word of power to attack a creature's soul directly, dealing 7d10 necrotic damage, or half as much on a successful Wisdom save.\n\nIf this kills the target, the spell slot is refunded, and your lifespan is extended by 1 year if the target is a small or larger sentient humanoid that is not undead."
+    current_rule: |-
+      Casting: action.
+
+      Range: 30 feet.
+
+      Duration: 1 hour or combat, special.
+
+      Components: verbal, somatic, 1 rest die.
+
+      As an action, spend 1 rest die and speak a word of power to attack a creature's soul directly, dealing 7d10 necrotic damage, or half as much on a successful Wisdom save.
+
+      If this kills the target, the spell slot is refunded, and your lifespan is extended by 1 year if the target is a small or larger sentient humanoid that is not undead.
   - source_spell: hold monster
-    name: "Arcane Chains"
+    name: Arcane Chains
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '5'
-    current_rule: "Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).\n\nRange: 60 ft.\n\nDuration: 40 minutes.\n\nComponents: verbal, somatic.\n\nAs an action, force a creature within range to make a Charisma save. On a failure, you manifest runed chains that bind the creature in place, and are tethered to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to a teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.\n\nOther creatures can also attempt to break or dispel the chains."
+    current_rule: |-
+      Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).
+
+      Range: 60 ft.
+
+      Duration: 40 minutes.
+
+      Components: verbal, somatic.
+
+      As an action, force a creature within range to make a Charisma save. On a failure, you manifest runed chains that bind the creature in place, and are tethered to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to a teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.
+
+      Other creatures can also attempt to break or dispel the chains.
   - source_spell: detect magic
-    name: "Arcane Eye"
+    name: Arcane Eye
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -109,19 +140,32 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: dispel magic
-    name: "Dispel Magic"
+    name: Dispel Magic
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '3'
-    current_rule: "Casting: action.\n\nRange: 20 feet.\n\nDuration: special.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature or object to be dispelled. Make an Arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the target's level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.\n\nOn a failure, continue onwards down the list of effects, ordered by DC from greatest to least.\n\nPermanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns."
+    current_rule: |-
+      Casting: action.
+
+      Range: 20 feet.
+
+      Duration: special.
+
+      Components: somatic, verbal.
+
+      As an action, cause a creature or object to be dispelled. Make an Arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the target's level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.
+
+      On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
+
+      Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
   - source_spell: invisibility
-    name: "Minor Invisibility"
+    name: Minor Invisibility
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action.
@@ -137,58 +181,142 @@ entries:
     name: Direfrost
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '4'
-    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\nDirefrost is difficult terrain. Creatures must make a Strength save to not become snared, requiring a Strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 30 ft.
+
+      Duration: permanent, special.
+
+      Components: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).
+
+      As an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)
+      Direfrost is difficult terrain. Creatures must make a Strength save to not become snared, requiring a Strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)
+      Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
   - source_spell: plane shift
-    name: "Ethereal Gate"
+    name: Ethereal Gate
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '5'
-    current_rule: "Casting: 1 hour.\n\nRange: 15 ft.\n\nDuration: permanent.\n\nComponents: verbal, somatic, material (3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).\n\nAs an hour-long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd-level spell slot or equivalent scroll to open a gate to this location's equivalent location in the ethereal realm (subject to the GM). The portal remains open for 6d10 turns.\n\nAn equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 Arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).\n\nPortals that are placed too close to one another may disrupt one another (subject to the GM)."
+    current_rule: |-
+      Casting: 1 hour.
+
+      Range: 15 ft.
+
+      Duration: permanent.
+
+      Components: verbal, somatic, material (3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).
+
+      As an hour-long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd-level spell slot or equivalent scroll to open a gate to this location's equivalent location in the ethereal realm (subject to the GM). The portal remains open for 6d10 turns.
+
+      An equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 Arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).
+
+      Portals that are placed too close to one another may disrupt one another (subject to the GM).
   - source_spell: contagion
-    name: "Bestow Affliction"
+    name: Bestow Affliction
     group: Occult spells
     source: draft-spells/lvl-3-occult-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '3'
-    current_rule: "Casting: 1 action.\n\nRange: 80/240 feet.\n\nDuration: concentration.\n\nComponents: Verbal, Somatic.\n\nAs an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:\n* 2d6 acid damage\n* 2d6 poison damage\n* The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.\n* Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.\n* If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently."
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: Touch.
+
+      Duration: concentration.
+
+      Components: Verbal, Somatic.
+
+      As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:
+      * 2d6 acid damage
+      * 2d6 poison damage
+      * The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.
+      * Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.
+      * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.
   - source_spell: confusion
     name: 'Enchant: Madness'
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '5'
-    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: 10 minutes.\n\nComponents: verbal, somatic.\n\nAs an action, force a creature to make an Intelligence and Constitution save.\n\nOn a failure, the target is distracted and under a madness effect, requiring them to spend a bonus action or move action to giggle for the duration of the spell. If they fail both saves, they must do so twice.\n\nOn a critical failure in either, the creature takes 2d8 psychic damage and you can issue it a command or question that it must answer truthfully."
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 30 ft.
+
+      Duration: 10 minutes.
+
+      Components: verbal, somatic.
+
+      As an action, force a creature to make an Intelligence and Constitution save.
+
+      On a failure, the target is distracted and under a madness effect, requiring them to spend a bonus action or move action to giggle for the duration of the spell. If they fail both saves, they must do so twice.
+
+      On a critical failure in either, the creature takes 2d8 psychic damage and you can issue it a command or question that it must answer truthfully.
   - source_spell: darkness
     name: Darkness
     group: Occult cantrips
     source: draft-spells/occult-cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '0'
-    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
+    current_rule: |-
+      Casting: Action.
+
+      Range: 100 feet.
+
+      Components: Verbal.
+
+      As an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.
+      Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
+      The spell cannot overcome direct sun.
+
+      Passive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
   - source_spell: blight
     name: Wither
     group: Arcane spells
     source: draft-spells/lvl-2-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '2'
-    current_rule: "Casting: action.\n\nRange: 60 feet.\n\nDuration: instant.\n\nComponents: somatic, verbal.\n\nAs an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a Constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage."
+    current_rule: |-
+      Casting: action.
+
+      Range: 60 feet.
+
+      Duration: instant.
+
+      Components: somatic, verbal.
+
+      As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a Constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.
   - source_spell: haste
     name: Accelerate
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '4'
-    current_rule: "Casting: 1 action.\n\nRange: Object 10 ft.\n\nDuration: 1 minute.\n\nComponents: verbal, somatic.\n\nAs an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).\n\nIf the target is a creature, it has its movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.\n\nIf the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration."
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: Object 10 ft.
+
+      Duration: 1 minute.
+
+      Components: verbal, somatic.
+
+      As an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).
+
+      If the target is a creature, it has its movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.
+
+      If the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration.
   size: Gargantuan
   type: undead
   alignment: chaotic evil
@@ -443,27 +571,47 @@ entries:
   spell_save_dc: 14
   spell_references:
   - source_spell: see invisibility
-    name: "Third Eye"
+    name: Third Eye
     group: Mystic cantrips
     source: draft-spells/mystic-cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '0'
-    current_rule: "Casting: free action.\n\nRange: self.\n\nComponents: none.\n\nPassive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.\n\nActive: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light."
+    current_rule: |-
+      Casting: free action.
+
+      Range: self.
+
+      Components: none.
+
+      Passive: Gain darkvision at a range of 60 feet, or increase your darkvision range by 60 otherwise.
+
+      Active: As an action, gain the ability to see invisible creatures and illusions for a number of turns equal to your casting bonus - 3. Min 1. Invisible creatures appear translucent and you can make out their outline. Illusions appear blurred and give off a slight strange light.
   - source_spell: hold monster
-    name: "Arcane Chains"
+    name: Arcane Chains
     group: Arcane spells
     source: draft-spells/lvl-5-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '5'
-    current_rule: "Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).\n\nRange: 60 ft.\n\nDuration: 40 minutes.\n\nComponents: verbal, somatic.\n\nAs an action, force a creature within range to make a Charisma save. On a failure, you manifest runed chains that bind the creature in place, and are tethered to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to a teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.\n\nOther creatures can also attempt to break or dispel the chains."
+    current_rule: |-
+      Casting: 1 action, material (mana potion, or 1d4 HP worth of blood).
+
+      Range: 60 ft.
+
+      Duration: 40 minutes.
+
+      Components: verbal, somatic.
+
+      As an action, force a creature within range to make a Charisma save. On a failure, you manifest runed chains that bind the creature in place, and are tethered to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to a teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.
+
+      Other creatures can also attempt to break or dispel the chains.
   - source_spell: detect magic
-    name: "Arcane Eye"
+    name: Arcane Eye
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '0'
     current_rule: |-
       Casting: action.
@@ -476,21 +624,46 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: contagion
-    name: "Bestow Affliction"
+    name: Bestow Affliction
     group: Occult spells
     source: draft-spells/lvl-3-occult-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '3'
-    current_rule: "Casting: 1 action.\n\nRange: 80/240 feet.\n\nDuration: concentration.\n\nComponents: Verbal, Somatic.\n\nAs an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:\n* 2d6 acid damage\n* 2d6 poison damage\n* The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.\n* Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.\n* If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently."
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: Touch.
+
+      Duration: concentration.
+
+      Components: Verbal, Somatic.
+
+      As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:
+      * 2d6 acid damage
+      * 2d6 poison damage
+      * The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.
+      * Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.
+      * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.
   - source_spell: darkness
     name: Darkness
     group: Occult cantrips
     source: draft-spells/occult-cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '0'
-    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
+    current_rule: |-
+      Casting: Action.
+
+      Range: 100 feet.
+
+      Components: Verbal.
+
+      As an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.
+      Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
+      The spell cannot overcome direct sun.
+
+      Passive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
   size: Medium
   type: undead
   alignment: lawful evil
@@ -546,7 +719,7 @@ entries:
     When an unborn death colossus rises, the gods cringe, and seek to banish the horrid remnant by sealing it away in a separate cemetery plane or beneath the crypts of dead civilizations. Woe to the adventuring party or wizard-archeologist who untombs an unborn death colossus — once released, the unborn death colossus kills everything in a wider and wider swath until it is somehow neutralized.
 
     In combat, an unborn death colossus sends undead minions and nightcrawlers before it. An unborn death colossus is quick to cast dispel magic on foes, especially those using spells like death ward to protect themselves from negative energy.
-  additional_rules: "The unborn death colossus can cast the following spells, requiring no material components:\nAt will: Telekinesis (at its printed level), Direfrost (at its printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Arcane enervation (necrotic; at its printed level), Concealment rune (self only), Ethereal gate, Question evil, Waypoint\n5/day: Accelerate, Illusory decoy, Power word: Nightmare\nSenses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\nLanguages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft"
+  additional_rules: "The unborn death colossus can cast the following spells, requiring no material components:\nAt will: Telekinesis (at its printed level), Direfrost (at its printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Concealment rune (self only), Ethereal gate, Question evil, Waypoint\n5/day: Accelerate, Illusory decoy, Power word: Nightmare\nSenses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\nLanguages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft"
   senses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25
   languages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft
   immunities: poison; bludgeoning NM; piercing NM; slashing NM; charmed; Fatigue; paralyzed; petrified; poisoned;
@@ -574,11 +747,11 @@ entries:
   spell_save_dc: '22'
   spell_references:
   - source_spell: greater invisibility
-    name: "Minor Invisibility"
+    name: Minor Invisibility
     group: Arcane spells
     source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '1'
     current_rule: |-
       Casting: action.
@@ -591,84 +764,145 @@ entries:
 
       As an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
   - source_spell: speak with dead
-    name: "Question Evil"
+    name: Question Evil
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '1'
-    current_rule: "Casting: Action.\n\nRange: 60 ft.\n\nDuration: Instant.\n\nComponents: Verbal, somatic.\n\nAs an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer."
-  - source_spell: elemental bane
-    name: "Arcane Enervation"
-    group: Arcane spells
-    source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '4'
-    current_rule: "Casting: 1 full round action.\n\nRange: special.\n\nDuration: 10 minutes.\n\nComponents: verbal, somatic, material (1 mana potion or gemstone, which is consumed).\n\nAs a full-round action, enhance your own abilities. For the duration, gain a +4 bonus to Intelligence and initiative checks, gain 300 ft darkvision, gain echolocation, and gain a +1 bonus to saves.\n\nAt higher levels: Per level above 4th, increase the Intelligence and initiative bonus by 1."
+    current_rule: |-
+      Casting: Action.
+
+      Range: 60 ft.
+
+      Duration: Instant.
+
+      Components: Verbal, somatic.
+
+      As an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
   - source_spell: dispel magic
-    name: "Dispel Magic"
+    name: Dispel Magic
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '3'
-    current_rule: "Casting: action.\n\nRange: 20 feet.\n\nDuration: special.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature or object to be dispelled. Make an Arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the target's level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.\n\nOn a failure, continue onwards down the list of effects, ordered by DC from greatest to least.\n\nPermanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns."
-  - source_spell: cone of cold
-    name: Direfrost
-    group: Arcane spells
-    source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '4'
-    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\nDirefrost is difficult terrain. Creatures must make a Strength save to not become snared, requiring a Strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
-  - source_spell: nondetection
-    name: "Concealment Rune"
-    group: Arcane spells
-    source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '4'
-    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: 10 minutes, concentration.\n\nComponents: verbal, somatic.\n\nAs an action weave illusory runes around the target creature, object, or location, projecting an illusory bubble of obfuscation up to a range of 30 ft. Creatures and objects of the caster's choice within the area of effect are made invisible. Such Invisible creatures have aurasight to detect one another. Detection or scry abilities will not show the chosen targets for the duration of the spell."
-  - source_spell: plane shift
-    name: "Ethereal Gate"
-    group: Arcane spells
-    source: draft-spells/lvl-5-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '5'
-    current_rule: "Casting: 1 hour.\n\nRange: 15 ft.\n\nDuration: permanent.\n\nComponents: verbal, somatic, material (3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).\n\nAs an hour-long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd-level spell slot or equivalent scroll to open a gate to this location's equivalent location in the ethereal realm (subject to the GM). The portal remains open for 6d10 turns.\n\nAn equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 Arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).\n\nPortals that are placed too close to one another may disrupt one another (subject to the GM)."
-  - source_spell: arcane hand
-    name: Telekinesis
-    group: Arcane spells
-    source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '1'
-    current_rule: "Casting: 1 action.\n\nRange: 60 feet.\n\nDuration: special.\n\nComponents: somatic, concentration.\n\nAs an action, cause one of the following effects:\n* Stop a falling character's descent, taking 1d4 psychic damage per every 10 feet fallen past 40.\n* Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.\n* Propel a small or smaller object, such as a stone or tool, at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).\n* Leap to a target destination within range. If you need to make Acrobatics checks for this, add your Intelligence modifier as a bonus to the roll.\n* Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell."
-  - source_spell: teleport
-    name: Waypoint
-    group: Arcane spells
-    source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '3'
     current_rule: |-
       Casting: action.
 
       Range: 20 feet.
 
-      Duration: instant.
+      Duration: special.
+
+      Components: somatic, verbal.
+
+      As an action, cause a creature or object to be dispelled. Make an Arcana check against its most prominent magical effect. It is calculated as follows: The level of the effect + 10. The DC is further increased by 1 per half the target's level if it is unwilling to be dispelled, and by 2 per level if the target is an item or object. On a success, the magical effect is ended.
+
+      On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
+
+      Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
+  - source_spell: cone of cold
+    name: Direfrost
+    group: Arcane spells
+    source: draft-spells/lvl-4-arcane-spells.yaml
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '4'
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 30 ft.
+
+      Duration: permanent, special.
+
+      Components: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).
+
+      As an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)
+      Direfrost is difficult terrain. Creatures must make a Strength save to not become snared, requiring a Strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)
+      Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
+  - source_spell: nondetection
+    name: Concealment Rune
+    group: Arcane spells
+    source: draft-spells/lvl-4-arcane-spells.yaml
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '4'
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 30 ft.
+
+      Duration: 10 minutes, concentration.
+
+      Components: verbal, somatic.
+
+      As an action weave illusory runes around the target creature, object, or location, projecting an illusory bubble of obfuscation up to a range of 30 ft. Creatures and objects of the caster's choice within the area of effect are made invisible. Such Invisible creatures have aurasight to detect one another. Detection or scry abilities will not show the chosen targets for the duration of the spell.
+  - source_spell: plane shift
+    name: Ethereal Gate
+    group: Arcane spells
+    source: draft-spells/lvl-5-arcane-spells.yaml
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '5'
+    current_rule: |-
+      Casting: 1 hour.
+
+      Range: 15 ft.
+
+      Duration: permanent.
+
+      Components: verbal, somatic, material (3 arcane components, gemstones worth 100 gold, mana potion, all consumed.).
+
+      As an hour-long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd-level spell slot or equivalent scroll to open a gate to this location's equivalent location in the ethereal realm (subject to the GM). The portal remains open for 6d10 turns.
+
+      An equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 Arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).
+
+      Portals that are placed too close to one another may disrupt one another (subject to the GM).
+  - source_spell: arcane hand
+    name: Telekinesis
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '1'
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 60 feet.
+
+      Duration: special.
+
+      Components: somatic, concentration.
+
+      As an action, cause one of the following effects:
+      * Stop a falling character's descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
+      * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
+      * Propel a small or smaller object, such as a stone or tool, at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).
+      * Leap to a target destination within range. If you need to make Acrobatics checks for this, add your Intelligence modifier as a bonus to the roll.
+      * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
+  - source_spell: teleport
+    name: Waypoint
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
+    level: '3'
+    current_rule: |-
+      Casting: action.
+
+      Range: 20 feet.
+
+      Duration: 1 hour.
 
       Components: somatic, verbal.
 
       As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.
   - source_spell: mislead
-    name: "Illusory Decoy"
+    name: Illusory Decoy
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '3'
     current_rule: |-
       Casting: action.
@@ -684,18 +918,42 @@ entries:
     name: Accelerate
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '4'
-    current_rule: "Casting: 1 action.\n\nRange: Object 10 ft.\n\nDuration: 1 minute.\n\nComponents: verbal, somatic.\n\nAs an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).\n\nIf the target is a creature, it has its movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.\n\nIf the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration."
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: Object 10 ft.
+
+      Duration: 1 minute.
+
+      Components: verbal, somatic.
+
+      As an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).
+
+      If the target is a creature, it has its movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.
+
+      If the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration.
   - source_spell: weird
-    name: "Power Word: Nightmare"
+    name: 'Power Word: Nightmare'
     group: Occult spells
     source: draft-spells/lvl-6-occult-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '6'
-    current_rule: "Casting: action or reaction.\n\nRange: special, 30 ft.\n\nDuration: instant.\n\nComponents: Verbal, Somatic.\n\nAs an action, force creatures within a 50 ft area within range to make a Wisdom or Charisma save. On a failed save they take 6d6 + casting bonus psychic damage.\n\nCreatures must then take another Wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a Wisdom save to not contract it for another 3d6 minutes."
+    current_rule: |-
+      Casting: action or reaction.
+
+      Range: special, 30 ft.
+
+      Duration: instant.
+
+      Components: Verbal, Somatic.
+
+      As an action, force creatures within a 50 ft area within range to make a Wisdom or Charisma save. On a failed save they take 6d6 + casting bonus psychic damage.
+
+      Creatures must then take another Wisdom save. On a failure, they are cursed for 3d6 minutes. For the duration, they are blinded and distracted, and take 1d6 + casting bonus psychic damage at the start of their turn. Creatures that attempt and fail to remove the curse must make a Wisdom save to not contract it for another 3d6 minutes.
   size: Huge
   type: undead
   alignment: lawful evil

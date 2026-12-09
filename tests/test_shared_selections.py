@@ -29,6 +29,13 @@ class SharedSelectionSchemaTests(FixtureTestCase):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "source"):
                 mechanics({"choices": [core(**change)]}, "source")
 
+    def test_core_exclusions_require_distinct_nonempty_option_names(self):
+        for exclusions in ("Original label", None, [{}], [1], [""], ["  "], ["Original label", "Original label"]):
+            with self.subTest(exclusions=exclusions), self.assertRaisesRegex(ValueError, "excludeOptions"):
+                mechanics({"choices": [core(excludeOptions=exclusions)]}, "source")
+        choice = mechanics({"choices": [core(excludeOptions=["Original label"])]}, "source")["choices"][0]
+        self.assertEqual(choice["excludeOptions"], ["Original label"])
+
     def test_exact_grants_cannot_expand_counts_or_grant_ordinary_fields(self):
         for grant in ({"from": "picked", "select": False}, {"from": "picked", "select": True, "count": 2},
                       {"from": "picked", "select": True, "perChoice": {"choice": "picked", "includes": "x"}}):
@@ -70,15 +77,35 @@ class SharedSelectionSchemaTests(FixtureTestCase):
              "mechanics": mechanics({"facets": {"blessing": {"effects": [{"add": {"abilities": {"str": 2}}}]}}}, "source")},
             {"select": {"feature": "Lineage", "group": "Origins", "option": "Feat option"},
              "mechanics": mechanics({"grantsFeat": 1}, "source")}
-        ]}]}, {"key": "feats", "entries": [{"name": "Borrower", "group": "", "automation": mechanics({"choices": [core(project="blessing")]}, "source")}]}]
+        ]}]}, {"key": "feats", "entries": [{"name": "Borrower", "group": "", "automation": mechanics({"choices": [core(project="blessing", excludeOptions=["Feat option"])]}, "source")}]}]
         apply(metadata, sections)
         definition = metadata["automation"]["sources"]['["feats","","Borrower"]']
-        resolved = definition["choices"][0]["groups"][0]
+        choice = definition["choices"][0]
+        self.assertEqual(choice["excludedOptionIds"], ["feat-option"])
+        resolved = choice["groups"][0]
         self.assertEqual(resolved["groupId"], "permanent-group")
         self.assertEqual(resolved["options"][0]["id"], "permanent-option")
         self.assertEqual(resolved["options"][0]["details"], "Full rule")
         self.assertEqual(resolved["options"][1].get("grantsFeat"), 1)
         self.assertIn("blessing", metadata["automation"]["sources"]["permanent-option"]["facets"])
+
+    def test_core_exclusions_reject_missing_and_ambiguous_names(self):
+        identity = '["races","","Example"]'
+        first_group = {"id": "origins", "label": "Origins", "count": 1,
+                       "options": [{"id": "first-option", "name": "Repeated option"}]}
+        second_group = {"id": "paths", "label": "Paths", "count": 1,
+                        "options": [{"id": "second-option", "name": "Repeated option"}]}
+        feature = {"id": "lineage", "name": "Lineage", "level": 1, "choices": [first_group, second_group]}
+        metadata = {"races": [{"id": identity, "entryId": identity, "name": "Example", "traits": [feature]}],
+                    "classes": [], "archetypes": []}
+        query = [core()["query"][0], {**core()["query"][0], "group": "Paths"}]
+        for name, count in (("Unknown option", 0), ("first-option", 0), ("Repeated option", 2)):
+            with self.subTest(name=name):
+                rule = mechanics({"choices": [core(query=query, excludeOptions=[name])]}, "source")
+                sections = [{"key": "races", "entries": [{"entryId": identity, "name": "Example", "group": ""}]},
+                            {"key": "feats", "entries": [{"name": "Borrower", "group": "", "automation": rule}]}]
+                with self.assertRaisesRegex(ValueError, f"excludeOptions.*{name}.*found {count}"):
+                    apply(deepcopy(metadata), sections)
 
 
 if __name__ == "__main__":

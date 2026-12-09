@@ -11,12 +11,12 @@ entries:
   duration: 1 hour
   range: "Touch"
   effect: |-
-    As an action, bless a creature, granting it the following benefits:
+    As an action, bless a creature you touch, granting it the following benefits:
 
-    * Your attacks deal an additional 1d6 radiant damage.
-    * Your block checks gain a +1d6 bonus.
-    * Gain a +5 bonus to movement speed.
-    * You can spend up to 1 rest die as a free action to gain an extra attack.
+    * Its attacks deal an additional 1d6 radiant damage.
+    * Its Block checks gain a +1d6 bonus.
+    * It gains a +5 bonus to movement speed.
+    * It can spend up to 1 of its rest dice as a free action to gain an extra attack.
 - name: "Cloak of Light"
   id: oath_cloak_of_light
   group: oath
@@ -179,7 +179,7 @@ entries:
     As an action, produce one of the following effects:
     * Dire Calling - In combat, grant a creature a +1d10 bonus to initiative. If this causes the target's turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.
     * Foretell Victory - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.
-    * Promise Death - Force enemies in a cone to make a Charisma save, becoming exposed (an exposed enemy grants the next attack against it advantage. This also ends the condition.)
+    * Promise Death - Force enemies in a 30-foot cone to make a Charisma save. On a failure, an enemy becomes Exposed. The next attack against it has advantage and ends the condition.
 - name: "Lesser Curse"
   id: oath_lesser_curse
   group: oath

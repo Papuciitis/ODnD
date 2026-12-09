@@ -38,9 +38,6 @@ entries:
     - name: "Apply Leeches"
       rules: |
         When using triage, also grant the target creature poison resistance until the next rest, and allow it to ignore the effects of one ongoing disease or similar affliction (Subject to GM.)
-    - name: "Hex Training"
-      rules: |
-        Learn a minor and major hex. Can be taken again to learn a greater hex. Can be taken a third time to learn a minor hex and gain 3 hex upgrades in any combination of your choice.
     - name: "Archery Training"
       rules: |-
         Ignore the disadvantage of attacking within a ranged weapon’s 2nd range increment. Reduce the reload property of your weapons by 1.
@@ -80,9 +77,6 @@ entries:
 
       Choose three upgrades:
     options:
-    - name: "Bearing Runes"
-      rules: |
-        Your rune-bearer item has 2 more max points of power. Gain a +1 bonus to checks made to enchant, create, dispel, or identify items.
     - name: "Collecting Tales and Baubles"
       rules: |
         The dice amount of your 2nd level alchemical and single use items created during prep is doubled. Gain an extra ring slot.

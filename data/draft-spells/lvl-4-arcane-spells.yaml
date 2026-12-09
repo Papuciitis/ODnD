@@ -29,6 +29,8 @@ entries:
   range: 10 feet
   effect: |-
     As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.
+
+    The animated item uses your ability scores and proficiency bonus for its rolls. It retains its normal HP and AC and has no Block. It uses your saving throw bonuses for all saves except Constitution saves.
   higher_levels: |-
     At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.
   summon_links:
@@ -60,7 +62,7 @@ entries:
 
     * You gain a +2 bonus to saves vs spells and magical effects.
     * You have a +2 bonus to block checks and a +1 bonus to AC.
-    * You can spend 1 rest die as a bonus action or reaction to force a golem or construct to make an intelligence save. On a failure, you can issue a command to them. You can expend a spell slot instead, granting its level as a bonus to the save DC.5
+    * You can spend 1 rest die as a bonus action or reaction to force a golem or construct to make an intelligence save. On a failure, you can issue a command to them. You can expend a spell slot instead, granting its level as a bonus to the save DC.
     * You can use any spell-granted ability that would require you to use an action, move action, or bonus action as a free action instead once per round.
     * You can cast 1 extra cantrip as a free action once per round. Has a 1d3=1 cooldown chance.
     * You gain a +4 bonus to checks made to interact with magical artifacts or energies.
@@ -88,7 +90,7 @@ entries:
 
     The flame dispels magical effects with fewer than 4 rounds remaining on creatures it hits.
   higher_levels: |-
-    When cast with a 5th-level slot, the flame starts with two additional charges. You can also throw the entire flame, dealing 1d10 force, 1d8 lightning, and 1d6 fire damage per charge lost. You can make this a ranged spell attack against one target at a range of 30/60 feet, which can critically hit, or target a 5-foot-radius area within 20 feet. Creatures in the area make a Dexterity save, taking half damage on a success.
+    When cast with a 5th-level slot, the flame starts with two additional charges and can hold up to six charges. You can also throw the entire flame, dealing 1d10 force, 1d8 lightning, and 1d6 fire damage per charge lost. You can make this a ranged spell attack against one target at a range of 30/60 feet, which can critically hit, or target a 5-foot-radius area within 20 feet. Creatures in the area make a Dexterity save, taking half damage on a success.
 - name: Artifate
   id: arcane_artifate
   group: arcane

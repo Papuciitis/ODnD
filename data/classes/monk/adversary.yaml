@@ -14,7 +14,6 @@ entries:
       * Devotion -> Apotheosis - Gain a +20 bonus to max HP. Increase number of rerolls granted by devotion to 2 per rest.
       * Eternal pupil -> Final conclusion - Gain a +2 bonus to all skill checks. You gain a +2 bonus to saves vs fear, charm, and illusion effects, as well as mind override effects.
       * Healer’s gift -> Truth of necromancy - All healing and all necromancy damage you deal is increased by 1d4. You may use healer’s gift’s active effect or any other healing ability or spell to instead deal necrotic damage to a target directly, dealing double damage. This effect has no save or block. Learn a necromancy cantrip and use wisdom as the casting modifier.
-      * Hex discipline -> Hex Mastery - Learn 1 minor hex, 1 major hex, and 1 greater hex. Upgrade a single hex you know, do so 5 times.
       * Moon worship -> Lunar truth - The disadvantage from moon worship can be imposed 1 time more per rest, and the range is increased by 30 ft. Under a moon at night, you may spend a rest die or take 1 damage to fatigue to not have it count towards the limit.
       * Mystic warrior -> Shadow warrior - Learn an arcane or occult cantrip. Upgrade a cantrip you know twice. You may cast a melee spell-attack cantrip, spell, or scroll on a creature after a successful attack by using flurry and replacing the attack granted by the spell casting. Requires an action or bonus action casting time, which is done in place by the flurry attack. Does not refund rest dice if used in this way.
       * Sun worship -> Solar superior - Whenever you have advantage, roll an extra d20, and take the best result.
@@ -85,8 +84,8 @@ entries:
 
       Learn a level 4 and level 5 spell of choice, which must be arcane, occult, or mystic. You can cast it using wisdom as your casting attribute by spending 3 or 4 rest dice respectively. They are always cast at maximum level possible (1/2 your total character level, rounded up)
   - name: "Delve Further"
-    rules: At 11th monk level, either choose an extra Pursuant of the ways (monk 1) ability which is immediately upgraded
-      through darkened path or an extra monk training (monk 3) ability.
+    rules: At 11th monk level, choose either an extra Pursuant of the Ways (monk 1) ability with a corresponding
+      Darkened Path upgrade, which you gain immediately, or an extra Monk Training (monk 3) ability.
     choice_layout:
       groups:
       - label: "Upgrade list"
@@ -94,15 +93,26 @@ entries:
         options:
         - name: "1 Extra: Pursuant of the Ways"
           automation:
-            baseGrants:
-            - target:
-                feature: "Pursuant of the Ways"
-                group: Choose features
-                entry:
+            choices:
+            - key: pursuant-technique
+              label: Additional Pursuant of the Ways ability
+              type: core-option
+              count: 1
+              query:
+              - entry:
                 - classes
                 - Base class
                 - Monk
-              count: 1
+                feature: Pursuant of the Ways
+                group: Choose features
+              availability: owned
+              excludeOwned: true
+              allowFeatGrants: true
+              excludeOptions:
+              - Hex Discipline
+            grants:
+            - from: pursuant-technique
+              select: true
         - name: "1 Extra: Monk Training"
           automation:
             baseGrants:

@@ -63,7 +63,9 @@ entries:
   - id
   - arcane_animate_arcane_golem
   review_questions:
-  - Casting field says action, effect requires 4 full-round actions. Preserved both.
+  - Review Animate Arcane Golem with its consistent one-hour ritual casting.
+  review_decision: Changed the casting field and effect to a one-hour ritual, as requested.
+
 - name: Illusory Decoy
   id: question-arcane_illusory_decoy
   group: Spell rule questions
@@ -105,8 +107,9 @@ entries:
   - id
   - arcane_gauntlet
   review_questions:
-  - Construct-command option ends “save DC.5”; the final 5 has no clear role. Preserved rather than deleting or
-    assigning it.
+  - Review the repaired command option; no extra modifier was added.
+  review_decision: Removed the accidental final 5 from the construct-command save DC.
+
 - name: Arcfire
   id: question-arcane_arcfire
   group: Spell rule questions
@@ -116,9 +119,9 @@ entries:
   - id
   - arcane_arcfire
   review_questions:
-  - With a level-5 slot, do the two extra initial charges override the base maximum of four charges or is the initial
-    total capped at four?
-  - Does a level-6 slot receive the level-5 benefits or have another effect?
+  - Review the clarified six-charge level-5 maximum and the retained higher-level wording.
+  review_decision: A level-5 casting now raises the maximum to six charges as well as granting two initial charges.
+    No separate level-6 upgrade was added.
 
 - name: Decentralize Karma
   id: question-arcane_decentralize_karma
@@ -171,8 +174,10 @@ entries:
   - id
   - arcane_jar
   review_questions:
-  - Header says 1 action and 10-minute duration, effect describes a 1-hour ritual during a rest and a death-triggered
-    vessel. Preserved all timings.
+  - Review the one-hour ritual and the “Until triggered by your death” duration taken from the effect.
+  review_decision: Aligned the headers with the described one-hour ritual during a rest and the vessel’s death-triggered
+    effect.
+
 - name: Master Weapon Enchantment
   id: question-arcane_master_weapon_enchantment
   group: Spell rule questions
@@ -258,7 +263,9 @@ entries:
   - id
   - mystic_animal_companion
   review_questions:
-  - The higher-level effect ends with "or become <>". What alternative form or benefit is intended?
+  - Review the remaining higher-level improvements without the orphan “or become <>” text.
+  review_decision: Removed the accidental unfinished alternative from Animal Companion’s higher-level rule.
+
 - name: Corrode
   id: question-occult_corrode
   group: Spell rule questions
@@ -409,7 +416,9 @@ entries:
   - id
   - mystic_the_great_mist
   review_questions:
-  - Casting is listed as action, while the effect requires 3 full round actions. Which casting time applies?
+  - Review the aligned casting field and effect requiring three full-round actions.
+  review_decision: Set the casting field to 3 full-round actions, matching the author-confirmed effect.
+
 - name: Rile Dark Spirits
   id: question-mystic_rile_dark_spirits
   group: Spell rule questions
@@ -469,8 +478,9 @@ entries:
   - id
   - oath_bestow_greatness
   review_questions:
-  - The spell blesses a touched creature, but its benefits repeatedly say your/you. Do the benefits apply to the
-    touched creature or the caster?
+  - Review Bestow Greatness with the affected creature as the recipient of its bonuses.
+  review_decision: Reworded the benefits to apply to the creature touched by the spell.
+
 - name: Preach Death
   id: question-oath_preach_death
   group: Spell rule questions
@@ -522,7 +532,9 @@ entries:
   - id
   - oath_war_prayer
   review_questions:
-  - Promise Death gives a cone without dimensions and does not specify which save outcome applies Exposed.
+  - Review the clarified Promise Death dimensions and failure outcome.
+  review_decision: Promise Death now specifies a 30-foot cone and applies Exposed on a failed save.
+
 - name: Lesser Curse
   id: question-oath_lesser_curse
   group: Spell rule questions
@@ -595,7 +607,9 @@ entries:
   - id
   - oath_avatar
   review_questions:
-  - The duration field says instant, but the effect grants benefits for 3d4 rounds.
+  - Review the corrected 3d4-round duration.
+  review_decision: Changed the Avatar duration field to 3d4 rounds, matching the described benefits.
+
 - name: Consecrate
   id: question-oath_consecrate
   group: Spell rule questions

@@ -78,6 +78,24 @@ test('rule questions load nonspell context and keep decisions across list and pa
   assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
 });
 
+test('monster rule questions show the current statblock card in list and page views',async()=>{
+  const identity=JSON.stringify(['monsters','id','wax_guardian']);
+  const current={...entry('Wax Guardian','Constructs',{id:'wax_guardian',meta:'Medium construct',ac:'14',hp:'22',speed:'30 ft.',
+    abilities:{str:14,dex:8,con:12,int:3,wis:10,cha:1},actions:[{name:'Contain',description:'A captive takes 2d6 acid damage at the start of its turn.'}]}),entryId:identity};
+  const question=entry('Guardian question','Monster rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',
+    review_origin:{section:'monsters',entry:current.name,group:current.group,entryId:identity,source:'monsters/constructs.yaml',collection:'Monster manual'},
+    review_questions:['Confirm the captive-turn timing.']});
+  const h=boot({'geomancy-review':[question],monsters:[current]});
+  for(const route of ['#section=geomancy-review&kind=questions','#section=geomancy-review&entry=Guardian+question&group=Monster+rule+questions']){
+    await h.route(route);
+    const card=h.reader.querySelector('.geomancy-rule-context')?.querySelector('.monster-parchment');
+    assert.ok(card,'Reviewed creatures should use the readable monster statblock card');
+    assert.match(card.textContent,/Wax Guardian/);assert.match(card.textContent,/14/);assert.match(card.textContent,/22/);
+    assert.match(card.textContent,/Contain/);assert.match(card.textContent,/start of its turn/);
+  }
+});
+
 test('rule questions normalize stale draft filters before loading their current context',async()=>{
   const identity=JSON.stringify(['items','Test equipment','Paper Shield']);
   const current={...entry('Paper Shield','Test equipment',{description:'Full shield rule remains current.'}),entryId:identity};
@@ -2101,4 +2119,43 @@ test('elf proposals coexist with hex reviews and offer groups from the selected 
   await h.change('review-kind','all');
   assert.equal(names(h).length,3);
   assert.equal(new Set(names(h)).size,3);
+});
+
+test('ability proposal with a spell conversion shows both in list and page views', async () => {
+  const proposal=abilityProposalFixture();
+  proposal.details.source_ability='Fey step (1/day)';
+  proposal.details.review_status='draft';
+  proposal.details.review_conversion={
+    name:'Reed ward',magic_class:'Mystic',level:'3',casting:'1 action',range:'40 ft',
+    duration:'1 minute',components:'V, S',effect:'A ring of reeds shields one ally.',
+    higher_levels:'At level 4, choose a second ally.',
+    upgrades:'Reed shelter grants cover.',design_notes:'The duration still needs review.'
+  };
+  const h=boot({'geomancy-review':[proposal,geomancyFixture()[0]]});
+  await h.route('#section=geomancy-review&kind=abilities');
+  assert.deepEqual(names(h),['Fey step']);
+  const openProposal=h.reader.querySelector('.comparison-open');
+
+  for(const route of [h.hash,openProposal.href]){
+    await h.route(route);
+    const wrap=h.reader.querySelector('.geomancy-ability-proposal');
+    const draft=wrap.querySelector('.geomancy-conversion');
+    assert.ok(draft,'The converted spell must appear on its ability review card');
+    assert.equal(draft.querySelector('.geomancy-conversion-name').textContent,'Reed ward');
+    assert.match(draft.textContent,/Mystic · Level 3/);
+    assert.deepEqual(draft.querySelector('.geomancy-conversion-stats').querySelectorAll('dd').map(node=>node.textContent),
+      ['1 action','40 ft','1 minute','V, S']);
+    assert.match(draft.textContent,/A ring of reeds shields one ally/);
+    assert.match(draft.textContent,/At higher spell levels.*At level 4, choose a second ally/);
+    assert.match(draft.textContent,/Upgrades.*Reed shelter grants cover/);
+    assert.match(draft.querySelector('.geomancy-drafting-notes').textContent,/The duration still needs review/);
+    assert.match(wrap.querySelector('.geomancy-source-ability').textContent,/Fey step \(1\/day\)/);
+    assert.match(wrap.querySelector('.geomancy-ability-description').textContent,/Teleport to a space you can see/);
+    assert.match(wrap.querySelector('.geomancy-questions').textContent,/Which limit should/);
+    const source=wrap.querySelector('.geomancy-source-creatures').querySelector('a');
+    const sourceRoute=new URLSearchParams(source.href.slice(1));
+    assert.equal(sourceRoute.get('section'),'monsters');
+    assert.equal(sourceRoute.get('entry'),'Moon elf');
+  }
+  assert.equal(h.reader.querySelector('h1').textContent,'Fey step');
 });

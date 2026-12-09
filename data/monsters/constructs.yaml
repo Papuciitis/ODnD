@@ -997,8 +997,11 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Item Function
-    description: |-
-      Can perform the animated item's own function, subject to the GM and Animate item. The spell governs its orders, duration, operating boundary and higher-level bonuses. The source does not specify movement, attack ability, damage or how a wand uses charges; use the actual item's rules and resolve source omissions with the GM rather than treating Item Strike as a universal spell attack.
+    description: Can perform the animated item's own function, subject to the GM and Animate Item. The spell governs
+      its orders, duration, operating boundary and higher-level bonuses. A spell-created item uses the caster's
+      ability scores and proficiency bonus for rolls, its own natural HP and AC, no Block, and the caster's saving
+      throw bonuses except Constitution. Movement, damage, Constitution saves and wand-charge handling still need
+      an object-specific ruling; Item Strike is not a universal spell attack.
   actions:
   - name: "Item Strike (Standalone Tool Only)"
     description: |-
@@ -1006,7 +1009,7 @@ entries:
   notes: |-
     Provisional CR 1/4; its reconstructed abilities and Small striking-tool form are encounter assumptions. For this standalone encounter only, use 20 ft. ground movement; this movement and Item Strike are not extra capabilities granted by Animate item. Printed AC, HP, Block and save bonuses remain fixed rather than recalculated from reconstructed scores.
 
-    The spell animates the chosen wand, tool, tool-set or weapon but does not specify movement, attack ability, damage or wand-charge handling. The actual item's rules and the GM remain authoritative; unprinted spell rulings remain open.
+    For a spell-created item, use the chosen object's natural HP and AC, no Block, and the caster's ability scores, proficiency bonus and saving throw bonuses except Constitution. The movement, damage, Constitution-save and wand-charge procedures remain open; the standalone encounter assumptions above do not fill in those spell rules.
 - name: "Siege Golem"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-5-arcane-spells.yaml / Siege golem

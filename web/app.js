@@ -911,7 +911,8 @@
       geomancyReview.renderEntry(entry, target, {el, link,
         resolveRule: reference => sectionByKey.get(reference.section)?.entries.find(rule => rule.entryId === reference.entryId),
         resolveSpell: reference => sectionByKey.get("spells")?.entries.find(spell => spell.name === reference.name && spell.group === reference.group),
-        renderOriginal: (source, body) => details(source, body, true),
+        renderOriginal: (source, body, section) => section === "monsters" && monsterViews?.statblock
+          ? body.append(monsterBlock(source, 3)) : details(source, body, true),
         renderSummons: source => summonPicker(source),
         renderBuilder: builder => monsterViews?.statblock ? monsterBlock(builder.entry, 3) : null});
       return;

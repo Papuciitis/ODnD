@@ -1,0 +1,488 @@
+section: geomancy-review
+entries:
+- name: Ghostly Grasp
+  group: Creature-source spells
+  level: '0'
+  school: Necromancy
+  casting: Action
+  range: 120 feet
+  components: Verbal, somatic
+  duration: 1 round
+  source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=124
+  source_notes: |-
+    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. SRD 5.1 supplies the named spell. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    A ranged spell attack deals necrotic damage and prevents healing briefly. Undead struck also have disadvantage on attacks against the caster through its next turn. Damage grows with character level.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Ghostly Grasp
+      magic_class: Occult
+      level: '0'
+      casting: Action
+      range: 60 feet
+      components: Verbal, somatic
+      duration: Until the start of your next turn
+      effect: |-
+        Make one ranged spell attack against a creature within range. Its Block DC equals 8 + your spell attack bonus. On an unblocked hit it takes 1d6 + your casting bonus necrotic damage and cannot regain HP until the start of your next turn. A successful Block prevents both damage and healing suppression. Multiple applications suppress healing only until the latest expiration. No spell slot or rest die is spent.
+      design_notes: |-
+        Proposed type: Necromancy, cantrip. Occult already has cantrip curses and death magic. This draft shortens reach and drops the extra undead penalty.
+      upgrades: At character levels 5 and 9, increase base damage by 1d6. Add the casting bonus once. The rider keeps
+        the same duration.
+    related_spells:
+    - name: "Lesser Curse"
+      group: Occult cantrips
+      notes: A longer general curse leaves healing available.
+    - name: "Eldritch Blast"
+      group: Occult cantrips
+      notes: Ghostly Grasp trades direct damage options for healing suppression.
+    questions:
+    - Should healing suppression apply on any hit, including a Blocked hit?
+    - Should healing suppression cost an upgrade pick?
+  source_name: Chill Touch
+- name: Thunder Pulse
+  group: Creature-source spells
+  level: '0'
+  school: Evocation
+  casting: Action
+  range: Self, 5-foot radius
+  components: Somatic
+  duration: Instantaneous
+  source_ref: https://www.dndbeyond.com/spells/2401-thunderclap
+  source_notes: |-
+    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. The active Cursecaster instead uses the existing Devitalize spell. This reference supplies the legacy spell behind the separate draft. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    A burst of sound is audible 100 feet away. Adjacent creatures make Constitution saves to avoid sonic damage. Damage grows with character level.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Thunder Pulse
+      magic_class: Mystic
+      level: '0'
+      casting: Action
+      range: Self, 5-foot radius
+      components: Somatic
+      duration: Instantaneous
+      effect: |-
+        Release a crack audible up to 100 feet away through normal sound transmission. Each other creature within 5 feet of you, including allies, makes a Constitution save against your spell DC. On a failure it takes 1d6 sonic damage. A success avoids the damage. The outer audible radius has no damaging effect. This spell makes no attack roll and cannot be Blocked. No spell slot or rest die is spent.
+      design_notes: |-
+        Proposed type: Evocation, cantrip. Mystic has elemental magic and a higher-level sonic area spell. The small indiscriminate area keeps this cantrip situational.
+      upgrades: At character levels 5 and 9, increase damage by 1d6. Range and targets stay the same.
+    related_spells:
+    - name: "Primordial Roar"
+      group: Mystic spells
+      notes: A much larger sonic Constitution-save effect with a fatigue cost.
+    - name: "Banshee Visage"
+      group: Arcane spells
+      notes: A ranged hostile speech effect that repeats over multiple turns.
+    questions:
+    - Should Arcane have the sonic cantrip alongside Banshee visage?
+    - Should the area remain indiscriminate at every character level?
+  source_name: Thunderclap
+- name: Crippling Hex
+  group: Creature-source spells
+  level: '1'
+  school: Enchantment
+  casting: Action
+  range: 30 feet, up to three creatures
+  components: Verbal, somatic, material (a drop of blood)
+  duration: Concentration, up to 1 minute
+  source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=120
+  source_notes: |-
+    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. SRD 5.1 supplies the named spell. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    Targets that fail Charisma saves subtract a d4 from later attacks and saves during concentration. Higher slots allow additional targets.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Crippling Hex
+      magic_class: Occult
+      level: '1'
+      casting: Action
+      range: 30 feet
+      components: Verbal, somatic, material (knotted thread, reusable)
+      duration: Concentration, up to 1 minute
+      effect: |-
+        Choose up to two creatures you can see within range. Each makes a Charisma save against your spell DC. For the duration, an affected creature subtracts a fresh 1d4 from each attack roll and saving throw after failing this initial save. A successful initial save avoids the spell. The penalty leaves ability checks and Block checks unchanged. A creature applies this spell’s penalty once per roll even if multiple casters curse it. An affected creature gets no repeat save. This spell cannot be Blocked. Spend a 1st-level or higher spell slot.
+      design_notes: |-
+        Proposed type: Enchantment, concentration. Two targets is a conservative baseline for an effect that can make subsequent save spells more reliable. The penalty invokes no fear condition.
+      higher_levels: Each slot level above 1st lets you choose one additional creature.
+    related_spells:
+    - name: "Evil Hex"
+      group: Occult spells
+      notes: |-
+        An Occult 1 curse has a single target and a separate hex effect. Consider an alternate mode if a standalone group debuff is unnecessary.
+    - name: "Curse of Failure"
+      group: Occult spells
+      notes: A higher-level curse changes specific rolls to a natural 1.
+    questions:
+    - Are two targets enough, or should the proposal return to three?
+    - Should the penalty affect both saves and attacks given how it can help allied control?
+  source_name: Bane
+- name: Searing Retort
+  group: Creature-source spells
+  level: '1'
+  school: Evocation
+  casting: Reaction after taking damage from a visible creature within 60 feet
+  range: 60 feet
+  components: Verbal, somatic
+  duration: Instantaneous
+  source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=154
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. SRD 5.1 supplies the reaction-spell donor. The active Cursecaster instead uses
+    the existing Palm of force spell. The original counterpart title is retained as source_name; the pending draft
+    uses the requested original ODnD name.
+  description: A creature that has just damaged the caster is engulfed in fire, taking full damage on a failed Dexterity
+    save and half on a success. Higher slots increase damage.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not
+      been added to the normal spell list.
+    conversion:
+      name: Searing Retort
+      magic_class: Occult
+      level: '3'
+      casting: Reaction to a spell or magical ability being cast on you or targeting you
+      range: Self; the responding spell retains its own range
+      components: Verbal, somatic
+      duration: Instantaneous
+      effect: When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2
+        spell you know whose normal casting time is an action or bonus action. Your responding spell is delivered
+        at the same time as the incoming effect is received.
+      design_notes: 'Proposed school: unresolved for the revised spell-response mechanism; the former fire-retaliation
+        draft used Evocation. The author replaced the fire-damage retaliation with a simultaneous spell response.
+        Its payment and targeting details remain below for review.'
+    related_spells:
+    - name: Hellfire
+      group: Occult spells
+      notes: A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would still
+        need separate slot costs and triggers.
+    questions:
+    - Does Searing Retort’s level-3 slot also pay for the responding level-2 spell, or is a second slot required?
+    - Must the responding spell target the incoming caster or may it use any normally legal target, including yourself?
+    - Which components of the responding spell must be supplied, and how are simultaneous effects resolved if one
+      would incapacitate its caster?
+    - Which spell type or school should the revised spell-response mechanism use?
+  source_name: Hellish Rebuke
+
+- name: Heat Clamp
+  group: Creature-source spells
+  level: '2'
+  school: Transmutation
+  casting: Action
+  range: 60 feet
+  components: Verbal, somatic, material (a piece of iron and a flame)
+  duration: Concentration, up to 1 minute
+  source_ref: https://5thsrd.com/Spellcasting/spells/heat_metal/
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. This draft uses the full SRD 5.1 object-heating spell. The active Cursecaster
+    instead uses the existing Hellfire spell. The original counterpart title is retained as source_name; the pending
+    draft uses the requested original ODnD name.
+  description: A manufactured metal object burns creatures touching it. The caster can repeat damage as a bonus
+    action. A holder can be forced to drop it or suffer a roll penalty if they keep it. Higher slots add damage.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not
+      been added to the normal spell list.
+    conversion:
+      name: Heat Clamp
+      magic_class: Occult
+      level: '3'
+      casting: Action
+      range: 60 feet
+      components: Verbal, somatic, material (an iron filing and a live flame)
+      duration: Concentration, up to 1 hour
+      effect: |-
+        Choose one manufactured metal object you can see within range. Each creature touching its metal surface takes 1d6 fire damage. The pulse damage increases by 1d6 each round, to a maximum of 3d6. On each later turn, you may spend a bonus action to repeat the current pulse damage if the object is within range and you can see it. Contact between pulses causes no damage. The magic cools the object when concentration ends and never damages the object itself.
+
+        A creature damaged while holding or wearing the object makes a Constitution save against your spell DC. On failure it immediately drops the object if it can simply let go of it. If it cannot drop the object, it has disadvantage on attacks and skill checks until the start of your next turn. A successful save still leaves the fire damage. The spell makes no attack and cannot be Blocked. If multiple versions heat the same object, only the one most recently cast can deal damage or impose the associated penalty. Spend a 3rd-level or higher spell slot.
+      design_notes: 'Proposed type: Transmutation, concentration. The author requested Occult 3, damage that ramps
+        from 1d6 to 3d6 by 1d6 per round, and longer concentration with higher slots. The other object-contact,
+        pulse, save and range restrictions are retained.'
+      higher_levels: The maximum concentration duration is 2 hours with a level-4 slot, 4 hours with a level-5 slot,
+        or 8 hours with a level-6 slot.
+    related_spells:
+    - name: 'Power Word: Rust'
+      group: Mystic spells
+      notes: High-level equipment-damage area spell. Heat Clamp instead affects creatures contacting one intact
+        object.
+    questions:
+    - Does the damage ramp follow elapsed rounds even when the caster skips a bonus-action pulse, or only rounds
+      in which a pulse is used?
+    - Confirm retaining the existing range, sight, dropping-the-object save and attack/skill disadvantage rules
+      with the new duration.
+  source_name: Heat Metal
+
+- name: Private Phantasm
+  group: Creature-source spells
+  level: '2'
+  school: Illusion
+  casting: Action
+  range: 60 feet
+  components: Verbal, somatic, material (fleece)
+  duration: Concentration, up to 1 minute
+  source_ref: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. SRD 5.2.1 is the available rules donor. The 2d8 reference damage belongs to this
+    later text. The original counterpart title is retained as source_name; the pending draft uses the requested
+    original ODnD name.
+  description: One creature that fails an Intelligence save perceives a personally convincing multisensory illusion.
+    It can investigate to dismiss it. A dangerous phantasm can cause psychic damage while the target remains close.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not
+      been added to the normal spell list.
+    conversion:
+      name: Private Phantasm
+      magic_class: Mystic
+      level: '2'
+      casting: Action
+      range: 60 feet, one visible creature and one apparent space within range
+      components: Verbal, somatic, material (fleece, reusable)
+      duration: Concentration, up to 1 minute
+      effect: |-
+        Choose one creature you can see and one point within range for a phantasm. The target makes an Intelligence save against your spell DC. If it fails, the phantasm exists for that creature. If it succeeds, the phantasm does not exist for it.
+
+        The phantasm uses a creature statblock with the Phantasm property: “Any creature that sees the phantasm may attempt to disbelieve it as an action, making an Intelligence save.” On a success, the phantasm disappears and no longer exists for that creature. Different phantasm statblocks can have different abilities.
+      design_notes: 'Proposed type: Illusion, concentration. The supplied Phantasm property is staged in reference/monsters/proposals/private-phantasm.yaml.
+        No AC, HP, movement, action economy or creature ability values have been invented. The previous free psychic-damage
+        pulse and Investigation check are not carried into the new creature model.'
+    related_spells:
+    - name: Minor Illusion
+      group: Arcane cantrips
+      notes: Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a whole
+        multisensory scene with a dedicated save and escape check.
+    - name: False Image
+      group: Occult cantrips
+      notes: Changes the appearance of an actual creature or object for observers.
+    - name: Phantasmal Force
+      group: Occult spells
+      notes: Existing-rule comparison requested in the author feedback.
+    questions:
+    - Which phantasm statblocks can this spell create, with what AC, HP, Block, movement, ability scores, attacks
+      and other abilities?
+    - Who controls the phantasm, when does it act, and which actions or resources pay for its abilities?
+    - Does this casting initially exist only for the target that failed its save, or can other observers also perceive
+      and disbelieve it?
+    - Can a phantasm affect a creature for which it no longer exists, and what happens if its apparent HP reaches
+      zero?
+  source_name: Phantasmal Force
+
+- name: Lightning Line
+  group: Creature-source spells
+  level: '3'
+  school: Evocation
+  casting: Action
+  range: Self, 100-foot line 5 feet wide
+  components: Verbal, somatic, material (fur and a rod of amber, crystal, or glass)
+  duration: Instantaneous
+  source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=159
+  source_notes: |-
+    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. An ODnD item also supplies a line comparison. SRD 5.1 supplies the named spell’s base dice and scaling. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    A 100-foot line of lightning extends from the caster. Creatures in the line make Dexterity saves for half damage. The line can ignite unattended flammable objects. Higher slots add lightning damage.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Lightning Line
+      magic_class: Arcane
+      level: '3'
+      casting: Action
+      range: Self, 100-foot line 5 feet wide
+      components: Verbal, somatic, material (glass rod and fur, reusable)
+      duration: Instantaneous
+      effect: |-
+        Choose a direction and send lightning along a 100-foot line 5 feet wide from your space. The line excludes you and stops at total cover. Every other creature in it, including allies, makes a Dexterity save against your spell DC. A failure deals 7d6 lightning damage. On success it takes half damage. The bolt ignites flammable objects in the line that nobody wears or carries. This spell makes no attack roll and cannot be Blocked. Spend a 3rd-level or higher spell slot.
+      design_notes: |-
+        Proposed type: Evocation. Arcane already uses targeted and area elemental damage. The long thin line trades coverage for reach. The proposal uses one die fewer than the donor.
+      higher_levels: Each slot level above 3rd adds 1d6 lightning damage.
+    related_spells:
+    - name: Fireball
+      group: Arcane spells
+      notes: Current Arcane 3 deals 6d8 in a wide sphere. Lightning Line covers a narrower shape, with more reach and
+        lightning instead of fire.
+    - name: Wield the Lightning
+      group: Mystic spells
+      notes: Charges a later single-target attack and can capture natural lightning.
+    - name: Warp Lightning
+      group: Occult spells
+      notes: Starts from a designated target and arcs under conditions.
+    - name: Energy Beam
+      group: Arcane spells
+      notes: Existing-rule comparison requested in the author feedback.
+    questions:
+    - Are 100 feet and 7d6 appropriate in corridor-heavy play?
+    - Should Mystic carry the weather-shaped line to avoid giving Arcane both the line and Fireball?
+    - 'Existing-rule comparison: Energy Beam (Arcane 3) is a direct same-level alternative: a 60-foot ray, Dexterity
+      save, 3d6 fire and 3d6 lightning, with only lightning damage on a success. This proposal instead uses a 100-foot
+      line and lightning only. Compare the damage, geometry and successful-save results before adding it.'
+  source_name: Lightning Bolt
+- name: Withering Gaze
+  group: Creature-source spells
+  level: '6'
+  school: Necromancy
+  casting: Action
+  range: Self, choose creatures within 60 feet
+  components: Verbal, somatic
+  duration: Concentration, up to 1 minute
+  source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=141
+  source_notes: |-
+    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. SRD 5.1 supplies the three modes and repeat targeting. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    A failed Wisdom save incurs one of a sleep, panic or sickness effect. On future turns the caster can select another creature. A creature that succeeded against the current casting cannot be selected again.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Withering Gaze
+      magic_class: Occult
+      level: '6'
+      casting: Action
+      range: Self, select one visible creature within 60 feet per activation
+      components: Verbal, somatic
+      duration: Concentration, up to 1 minute
+      effect: |-
+        Choose one visible creature within 60 feet. It makes a Wisdom save against your spell DC. On a failure choose one effect below. On later turns, you may spend your action to choose a different eligible creature within range and repeat the procedure without spending another slot. A creature can be selected only once per casting, regardless of its save result. Each effect ends when your concentration ends or the duration expires. This spell makes no attack and cannot be Blocked. Spend a 6th-level spell slot.
+
+        Sleep. The creature falls Prone and becomes Incapacitated until it wakes. It drops held items, loses concentration and cannot move, perceive its surroundings, speak, act, react or Block. It fails Strength and Dexterity saves automatically. Attacks against it have advantage. It wakes when it takes damage, when an adjacent creature spends an action to wake it, or at the end of its next turn, whichever happens first. Waking ends the effect and leaves it Prone. A creature immune to magical sleep cannot be put to sleep.
+
+        Panic. The creature becomes Afraid of you, with a 1d8 penalty to d20 rolls and the condition’s usual fear escalation rules. At the start of a turn on which it can detect you, it spends its move action moving away by the safest available route and forfeits that movement if no safe route exists. It keeps its other actions. The effect ends early when the creature is at least 60 feet from you and cannot see you.
+
+        Retching. The creature has disadvantage on attack rolls and skill checks. At the end of each of its turns it repeats the Wisdom save against your spell DC, ending this effect on success.
+      design_notes: |-
+        Proposed type: Necromancy, concentration. It retains one-target-per-action control across rounds. Sleep is bounded and adds no adjacent critical hit rule. Panic uses Afraid without forced Dash. The current Sickened condition has a different rule, so Retching states the penalty directly.
+    related_spells:
+    - name: Sleep
+      group: Arcane spells
+      notes: |-
+        An area reaction that risks the caster and uses separate target ordering. Withering Gaze applies a single, short, choice-driven Sleep result.
+    - name: "Power Word: Fear"
+      group: Oath spells
+      notes: Controls a burst of targets immediately. Withering Gaze selects individual creatures over multiple turns.
+    - name: 'Enchant: Fear'
+      group: Arcane spells
+      notes: Dedicated longer-duration fear with a different save and scope.
+    questions:
+    - Is short Sleep strong enough alongside the potentially longer Panic and Retching modes?
+    - Should there be a simultaneous-target cap in addition to the concentration and action limits?
+  source_name: Eyebite
+- name: Revealing Glow
+  group: Creature-source spells
+  level: '1'
+  school: Evocation
+  casting: Action
+  range: 60 feet, 20-foot cube
+  components: Verbal
+  duration: Concentration, up to 1 minute
+  source_ref: https://5thsrd.org/spellcasting/spells/faerie_fire/
+  source_notes: |-
+    Forgotten Bestiary, Faerie Wisp (preserved public transcript lines 1133–1181). The creature profile supplies its own parameters. SRD 5.1 supplies the full named spell. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    Objects and creatures in a cube can be outlined with coloured light. Creatures avoid the outline on a successful Dexterity save. Outlines illuminate nearby spaces, reveal invisible targets and assist attacks.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Revealing Glow
+      magic_class: Mystic
+      level: '1'
+      casting: Action
+      range: 60 feet, 15-foot cube
+      components: Verbal
+      duration: Concentration, up to 1 minute
+      effect: |-
+        Choose a 15-foot cube whose point of origin is within range. Each creature in the cube when you cast, including allies and yourself if present, makes a Dexterity save against your spell DC. On failure the creature gains a visible outline for the duration. Objects that nobody holds or wears in the cube are outlined automatically. A creature’s held or worn objects are outlined only as part of its own outline. The spell attaches to those initial creatures and objects, so movement carries the outlines and later arrivals are unaffected.
+
+        Each outline sheds dim light within 10 feet. An outlined target gains no benefit from Invisible. Its outline can be seen with normal sight when nothing else obscures it. An attack roll against an outlined creature or object has advantage if the attacker can see the outline. The light does not remove other concealment or cover. The effect ends with concentration. There is no attack, damage or Block when you cast. Spend a 1st-level or higher spell slot. Higher slots add no benefit.
+      design_notes: |-
+        Proposed type: Evocation, concentration. Mystic already has Faefire. The distinct decision is tactical revelation and advantage without damage. The smaller cube limits mass advantage, and concentration competes with other group enhancements.
+    related_spells:
+    - name: Faefire
+      group: Mystic spells
+      notes: Already marks a blast area for psychic damage and improved critical range. Strong consolidation candidate
+        if V. wants one spell with alternative modes.
+    - name: Illumination
+      group: Mystic spells
+      notes: Broader exploratory light without area revelation or attack advantage.
+    - name: Third Eye
+      group: Mystic cantrips
+      notes: Reveals invisible creatures to the caster only. Revealing Glow can reveal a group to allies.
+    - name: Prismatic Shards
+      group: Arcane spells
+      notes: Existing-rule comparison requested in the author feedback.
+    - name: Soulfire
+      group: Mystic cantrips
+      notes: Existing-rule comparison requested in the author feedback.
+    questions:
+    - Could this become the revelation mode of Faefire?
+    - Should the cube remain 20 feet with advantage limited to the first qualifying attack each round?
+    - 'Existing-rule comparison: Prismatic Shards (Arcane 2) illuminates concealed or invisible creatures. Third Eye
+      is caster-only anti-invisibility; Faefire applies an area light mark and improves critical range; Soulfire supplies
+      illumination and damage. Revealing Glow proposes revelation plus attack advantage for any attacker who sees the
+      outline. Its distinction still needs a decision.'
+  source_name: Faerie Fire
+- name: Fey Glamour
+  group: Creature-source spells
+  level: '1'
+  school: Enchantment
+  casting: Action
+  range: 30 feet
+  components: Verbal, somatic
+  duration: 1 hour
+  source_ref: https://5thsrd.org/spellcasting/spells/charm_person/
+  source_notes: |-
+    Forgotten Bestiary, Faerie Wisp (Glamour, 2nd level; preserved transcript lines 1133–1181) and Flitter (Charm, 3rd level; lines 1182–1230). Their listed cast levels and uses are creature-specific. SRD 5.1 supplies the full named spell. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    A humanoid that fails a Wisdom save treats the caster as a friendly acquaintance while Charmed. Being in a fight makes resistance easier. Harm from the caster’s side ends the effect. Each slot level above 1st can add another humanoid.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Fey Glamour
+      magic_class: Arcane
+      level: '1'
+      casting: Action
+      range: 30 feet
+      components: Verbal, somatic
+      duration: Up to 10 minutes
+      effect: |-
+        Choose one humanoid you can see within range. It makes a Wisdom save against your spell DC, with advantage if it is fighting you or one of your allies. On a failure, it is Charmed by you. It treats you as a friendly acquaintance and cannot attack you or target you with harmful effects. You have advantage on social ability checks with it. It keeps its own judgment and can refuse requests, and your allies receive no protection.
+
+        When you or one of your allies harms it, the spell ends for that target. A target that was Charmed knows you affected it when the effect ends. It does not repeat the save during the effect. Recasting on the same target does not stack the effect. No concentration, attack roll or Block is involved. Spend a 1st-level or higher spell slot.
+      design_notes: |-
+        Proposed type: Enchantment. Arcane has stronger charm magic. The humanoid target, short duration, combat save advantage and awareness after the effect keep this at an introductory level.
+      higher_levels: |-
+        Each slot level above 1st lets you choose one additional humanoid. Every target must be within range and within 30 feet of every other target. Each saves separately.
+    related_spells:
+    - name: Charm
+      group: Arcane spells
+      notes: |-
+        Affects more kinds of creature and can grant a stronger social modifier. A merge could add a modest humanoid variant, with care around the critical failure.
+    - name: Fascination
+      group: Arcane spells
+      notes: Can add compulsory defense and has an object mode. Fey Glamour covers social access and limited self-protection.
+    questions:
+    - Is a separate Arcane 1 spell useful given Charm and Fascination?
+    - Should the spell last 10 minutes without concentration, or could concentration support a longer scene?
+  source_name: Charm Person
