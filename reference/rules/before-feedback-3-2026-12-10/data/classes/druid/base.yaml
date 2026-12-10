@@ -1,0 +1,332 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/druid-x
+- name: Druid
+  group: Base class
+  description: Of the old ways that are forgotten by history, the druids are the mystics, fortunetellers, oracles, and grove
+    wardens that are the inheritors of dying and less known traditions. Druids are either given or have earned the magical
+    gift of mysticism from the descendants of the old circles, which are rumored to be orders whose founding oaths are long
+    since lost.
+  sections:
+  - name: "Class Progression"
+    rules:
+      columns:
+      - Level
+      - "Proficiency Bonus"
+      - Features
+      rows:
+      - - '1'
+        - '+2'
+        - Spellcasting, cantrips, bestow insight
+      - - '2'
+        - '+2'
+        - Ability score improvement
+      - - '3'
+        - '+2'
+        - Mysticism
+      - - '4'
+        - '+3'
+        - Druid circle
+      - - '5'
+        - '+3'
+        - 1st archetype
+      - - '6'
+        - '+3'
+        - Ability score improvement
+      - - '7'
+        - '+4'
+        - '-'
+      - - '8'
+        - '+4'
+        - '-'
+      - - '9'
+        - '+4'
+        - 2nd archetype
+      - - '10'
+        - '+5'
+        - Ability score improvement
+      - - '11'
+        - '+5'
+        - '-'
+      - - '12'
+        - '+5'
+        - '-'
+  - name: "Health and Proficiencies"
+    rules: |-
+      Hit dice: 1d6
+
+      Armor: none
+      Weapons: Quarterstaff, Dagger, 4 simple weapons, 1 martial weapon
+      Tools: one set of tools
+      Saving throws: Wisdom, Constitution
+      Skills: choose two from Animal handling, Athletics, History, Insight, Medicine, Nature, Perception, Survival
+  - name: Equipment
+    rules: |-
+      You start with the following equipment, in addition to the equipment granted by your background:
+
+      * (a) quarterstaff, (b) a dagger
+      * (a) a burglar’s pack, (b) a dungeoneer’s pack, or (c) an explorer’s pack
+      * Padded Armor
+  - name: "Spellcasting and Cantrips"
+    rules: |-
+      At 1st level, you gain access to mystical spellcasting, allowing you to cast and learn spells from the mystic magic list.
+
+      Casting attribute - The casting attribute used is wisdom.
+
+      Spells known - You have a limited number of spells known that increases as you level up. When you learn new non-cantrip spells as a druid, you can learn any spell from the mystic magic spell list, picking spells that are up to a level equal to 1/2 your druid level (rounded up.)
+
+      Slot mechanics - You also have a limited number of mystic spell slots, split by spell level, as indicated in the chart below. You may spend a mystic spell slot to cast a mystic spell at the level of the slot used. A spell requires a slot that is at least equal to the level of that spell.
+
+      Cantrips - You also learn a number of mystic cantrips as indicated in the chart below.
+
+      Swapping spells - At every level-up you can swap out an old known spell for a new one.
+
+      Per-rest slot regain - Every rest, you regain spell slots of a combined spell level equal to 1/2 your druid level (rounded up.) The distribution of the slots is up to you, but the regained slots cannot exceed the maximum spell level that you can cast.
+  - name: "Spell Slots and Spells Known"
+    rules:
+      columns:
+      - Level
+      - Cantrips
+      - "Level 1 Slots"
+      - "Level 2 Slots"
+      - "Level 3 Slots"
+      - "Level 4 Slots"
+      - "Level 5 Slots"
+      - "Level 6 Slots"
+      - "Spells Known"
+      rows:
+      - - '1'
+        - '2'
+        - '1'
+        - —
+        - —
+        - —
+        - —
+        - —
+        - '2'
+      - - '2'
+        - '2'
+        - '2'
+        - —
+        - —
+        - —
+        - —
+        - —
+        - '5'
+      - - '3'
+        - '2'
+        - '2'
+        - '1'
+        - —
+        - —
+        - —
+        - —
+        - '7'
+      - - '4'
+        - '2'
+        - '3'
+        - '2'
+        - —
+        - —
+        - —
+        - —
+        - '10'
+      - - '5'
+        - '3'
+        - '3'
+        - '2'
+        - '1'
+        - —
+        - —
+        - —
+        - '12'
+      - - '6'
+        - '3'
+        - '3'
+        - '3'
+        - '2'
+        - —
+        - —
+        - —
+        - '15'
+      - - '7'
+        - '3'
+        - '3'
+        - '3'
+        - '2'
+        - '1'
+        - —
+        - —
+        - '17'
+      - - '8'
+        - '3'
+        - '4'
+        - '3'
+        - '2'
+        - '2'
+        - —
+        - —
+        - '20'
+      - - '9'
+        - '4'
+        - '4'
+        - '4'
+        - '3'
+        - '2'
+        - '1'
+        - —
+        - '22'
+      - - '10'
+        - '4'
+        - '4'
+        - '4'
+        - '3'
+        - '2'
+        - '2'
+        - —
+        - '25'
+      - - '11'
+        - '4'
+        - '5'
+        - '4'
+        - '3'
+        - '3'
+        - '2'
+        - '1'
+        - '27'
+      - - '12'
+        - '4'
+        - '5'
+        - '4'
+        - '3'
+        - '3'
+        - '3'
+        - '2'
+        - '30'
+  - name: "Bestow Insight"
+    rules: At 1st level, you can bestow insight to a creature within 30 feet as a bonus action, restoring 1 rest die to them.
+      You can do this a number of times per long rest equal to your wisdom bonus - 2 (min 1.)
+  - name: "Ability Score Improvement"
+    rules: |-
+      At 2nd, 6th, and 10th level, you can increase one ability score by 2, or increase two ability scores by 1. Alternatively, gain a feat.
+
+      Also, whenever you gain an ability score improvement, choose one of the following:
+
+      * Gain proficiency with Arcana. If already proficient, gain expertise. If already expert, gain an arcane cantrip. Use either wisdom or int as the casting attribute.
+      * Gain proficiency with Religion. If already proficient, gain expertise. If already expert, gain an oath cantrip.
+      * Gain proficiency with a weapon of choice. Can be taken again to gain a 1d4 bonus to damage dealt by the chosen weapon type.
+      * Increase the number of uses of Bestow insight by 1. Can be taken multiple times.
+      * Gain darkvision at a range of 120 feet or extend it by 120 feet.
+      * Gain enhanced scent, your checks involving smell gain advantage.
+      * Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action.
+      * Gain proficiency with light armor. If already proficient with light armor, gain proficiency with medium armor. If already proficient with either, gain 1 temporary block at the start of every encounter.
+  - name: Mysticism
+    rules: |-
+      At 3rd level, you can spend a rest die as a reaction to force a creature within sight to remake a d20 roll. If this results in a natural 20 or a natural 1, the rest dice cost is refunded.
+
+      Alternatively, you can spend 1 rest die to reroll a chance die rolled by you or a creature within 20 ft as a reaction. If this results in a success, the rest dice cost is refunded.
+  - name: "Druid Circle"
+    intro: |-
+      At 4th level, choose one druid circle from the list below, gaining its abilities and changes to your character. A druid circle reflects a character’s path to the mystical arts and their alignment with the magical world.
+    options:
+    - name: The Fox
+      rules: |-
+        * Cunning - You gain a +2 bonus to sleight of hand checks and persuasion checks.
+        * Stolen Wisdom - You can read any scroll or book you steal (take without permission, which you do not originally own) regardless of language, and you gain an extra non-druid cantrip that you can cast by using wisdom as the main modifier.
+        * Dancing Gest - When you roll a natural 19 or 20 on a saving throw against an illusion or enchantment spell that creates illusory creatures or objects, you can seize part of the illusion. Choose one object, creature, or distinct segment of the effect. That portion of the illusion comes under your control for the spell’s remaining duration. Its statistics, appearance, and save DCs remain the same as the original effect.
+        * The God's Ire - You cannot learn new conjuration or abjuration spells, unless you have a scroll, wand, or mentor of the spell first.
+      format: group
+    - name: The Lotus
+      rules: |-
+        * Spirit Reach - Your spell ranges are increased by 15 ft or half, whichever is higher.
+        * Ki Cultivation - You have 2 Ki points that are restored every long rest. A Ki point can be used to increase the effective level of a spell you cast by 1, or to cast a spell as if using a 1st-level spell slot. This cannot cast it higher than the highest level you could cast.
+        * Deny False Reality - You can no longer learn illusion spells.
+      format: group
+    - name: The Moth
+      rules: |-
+        * To the Flame - You gain one extra life if you die by fire or enemy means. Once this is done, you gain the following benefits:
+          * Your max HP is reduced by 3.
+          * You can swap 1 druid spell known with an occult spell of the same or lower level during a rest. These are still cast the same as druid spells but no longer count as druid spells for the purposes of this ability.
+          * You gain resistance to fire, poison, and cold damage.
+        * Dark Enlightenment - You can alter a healing or temporary health spell, causing it to instead deal fire damage to creatures it would otherwise heal or protect, equal to the amount it would heal or the amount of temporary health it would grant.
+        * The Third Path - You are instantly incinerated and atomized if by any means you are turned into a true undead.
+      format: group
+    - name: The Owl
+      rules: |-
+        * The Pursuit of Wisdom - You gain a +2 bonus to wisdom.
+        * Insight Divine - Divination spells you cast have their range doubled, their DC increased by 1, and their duration increased by 1 unit size ( rounds > minutes > hours > days > years )
+        * Forbid the Dying Force - You cannot learn new necromancy spells. If you are given a necromancy spell by an archetype or class, you may replace it with a different spell of that level (subject to GM.) This does not prevent you from casting necromancy scrolls or wands.
+      format: group
+    - name: The Raven
+      rules: |-
+        * Lore Keeper - You gain a +1 bonus to all intelligence-based skill checks.
+        * Collector of Magic - When swapping out druid spells known, you may replace a number of them with arcane or oath spells. The number of such swapped non-druid spells cannot exceed 1/4th of your druid spells known (rounded down.)
+        * Crowfather’s Fate - When using mysticism, the reroll has a -1 penalty.
+      format: group
+    - name: The Serpent
+      rules: |-
+        * The Indirect Path - You gain a +2 bonus to deception, stealth, and disguise checks.
+        * Greater Influence - You can choose to spend an extra rest die when using mysticism, thereby rolling another die and choosing which to use as the outcome.
+        * Isolate Soul - You cannot learn divination spells anymore. If you are given a divination spell by an archetype or class, you may replace it with a different spell of that level (subject to GM.) This does not prevent you from casting divination scrolls or wands.
+      format: group
+    - name: The Mushroom
+      rules: |-
+        * Mystery Sight Elixir - During a long rest you can spend 1 rest die to create 1d4 - 1 (min 1.) doses of the mystery sight elixir. It lasts for up to 2 long rests, and grants a creature aurasight at an unlimited range, allowing them to perceive the presence of magic, strong emotions, and supernatural influences in all directions. This reveals auras around creatures, places, and objects at any distance they can see, though not fine detail.
+        * Hyperawareness - You gain advantage on transmutation spells, but you cannot learn transmutation spells without an associated scroll, wand, or mentor.
+        * Transient Soul - You and items you wield can touch ethereal creatures as normal.
+      format: group
+    - name: The Toad
+      rules: |-
+        * Meditative - Your rest dice maximum is increased by 1.
+        * Dousing - When setting up for a long rest, or when selecting a location to build a structure or encampment, you may attempt to douse by making a DC 15 nature check. On a success, the location is enchanted until the site is destroyed, granting all creatures who rest there for a long rest a +1 bonus to max rest dice, which lasts until their next long rest. This is impossible in places with no water even deep below ground (Subject to GM.) You can spend a rest die to attempt a dousing check to find the nearest source of flowing water or the nearest deepspring of water.
+        * Ribbiting Conversation - You do not gain an extra level 1 spell at this level, but instead gain the ability to talk (in primitive terms) to frogs, toads, newts, salamanders, lizards, caecilians, and grass snakes, so long as they are friendly or cordial towards you (Subject to GM.) At level 10, you learn to speak to false dragons (Subject to GM.)
+      format: group
+      bonuses:
+        restDice: 1
+    - name: The Wolf
+      rules: |-
+        * The Moon-Pact - You gain 100 ft of darkvision and your spell attacks and DCs gain a +1 bonus during the night, as well as a +1 bonus to duration. This is doubled during a lunar event such as a full moon. During this time, you also gain a +2 bonus to saves vs necromancy spells.
+        * Smell Evil - You gain advantage on Insight checks to detect aberrations, fey, or eldritch creatures that are disguised as, or exerting magical influence over, others.
+        * Primal Magics - Any transmutation spells you cast grant their targets a +1d4 bonus to claw, bite, or unarmed attacks.
+      format: group
+    - name: The Worm
+      rules: |-
+        * The Low Path - You gain resistance to poison and acid damage.
+        * Rot Arcana - Any acid or fire damage you deal is changed to poison damage. Poison damage you deal treats creatures that are immune as merely resistant to poison damage. This does not apply to construct, elemental, and ethereal creatures (Subject to GM.)
+        * Spirit Consumption - All spells, abilities, and effects that can increase max HP have the amount of max HP granted increased by 1, and the maximum limit/ability (if applicable) by 3. An effect that would increase your max HP by 1 up to a maximum of 10 for that effect would now instead increase it by 2 up to a maximum of 13. A simple one-off +3 to max HP becomes a +4 to max HP.
+      format: group
+  - name: "1st Druid Archetype"
+    rules: |-
+      At 5th level, choose a druid archetype from the list below:
+
+      * Seer
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+    casting:
+      mode: leveled
+      tradition: mystic
+      sourceHeadings:
+      - "Class Progression"
+      - "Spell Slots and Spells Known"
+      - "Spellcasting and Cantrips"
+      warnings:
+      - Additional circle and archetype casting pools are not included in the base slot table.
+      - The base source describes specific slot-recovery methods without stating a general full-slot reset
+        on long rest.
+      abilities:
+      - wis
+      recovery:
+      - "Spellcasting and Cantrips"
+      maxLearnLevelRule:
+        basis: classLevel
+        divisor: 2
+        rounding: up
+      slotsTable: "Spell Slots and Spells Known"
+      progressionTable: "Class Progression"
+      knownSpells:
+        table: "Spell Slots and Spells Known"
+        column: "Spells Known"
+      cantrips:
+        table: "Spell Slots and Spells Known"
+        column: Cantrips

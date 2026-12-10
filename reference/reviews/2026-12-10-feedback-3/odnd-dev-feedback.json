@@ -1,0 +1,105 @@
+{
+  "kind": "vara.pending-review-feedback",
+  "version": 2,
+  "records": [
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C249",
+      "group": "Spreadsheet · Oath",
+      "name": "oath and blessing of the frostsworn",
+      "decision": "rejected",
+      "notes": "Remove the sheet version, keep the current version. is bizzare but whatever."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Aether Collapse",
+      "decision": "",
+      "notes": "I think it should be an occult blast spell. We can keep the 8d8 + casting bonus damage and set it as a lvl 4. Keep the push effect, require a focus as a component. Change range to \"90ft (88ft)\", and change radius to \"25ft (8m)\" (this is a joke. 8ther blast. just leave it in its fine.) and keep the 10ft push. and make it an action. types are pure evocation. It would be an occult 4 spell. "
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Arcane Sweep",
+      "decision": "approved",
+      "notes": "approved, maybe change the name to \"Wind-slice art\" otherwise approved as the oath 3 spell."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Brace the Pass",
+      "decision": "rejected",
+      "notes": "already in use. remove this."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Bramble Fists / Living Wraps",
+      "decision": "more-review",
+      "notes": "rebuild it as a magic item which is a fist weapon modeled after metal knuckles but uses piercing damage and has some unique bleed interaction."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Branchgold Quarterstaff",
+      "decision": "",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Brave",
+      "decision": "approved",
+      "notes": "Add as a fighting skill upgrade to survival training called \"Overcome fear\" where you have advantage on saves vs being shaken, and you add your terrified effect penalty to damage rolls as a bonus when terrified(-1d12 to d20 rolls, but +1d12 to melee and thrown weapon damage.)"
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Brute Short Sword",
+      "decision": "rejected",
+      "notes": "nah. i dont want blade song. remove"
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Canine Speech",
+      "decision": "rejected",
+      "notes": "remove. rejected. skamoosh."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Canopy and Ruin Training",
+      "decision": "rejected",
+      "notes": "no. remove."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Canopy’s Shroud",
+      "decision": "rejected",
+      "notes": "reject for now. just remove this."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Charmwright’s Chime",
+      "decision": "rejected",
+      "notes": "no. remove."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Claws and Wild Leap",
+      "decision": "rejected",
+      "notes": "remove."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Cloudvision",
+      "decision": "approved",
+      "notes": "add it to druid ability score extra upgrade, where its a one-off upgrade that grants 50ft of mist-sight."
+    }
+  ],
+  "requests": []
+}

@@ -1,0 +1,179 @@
+{
+  "baseline": "9eb942433a844c64e1195fd059fceaa401bbd8e5",
+  "incoming": 14,
+  "incomingDecisions": {
+    "rejected": 8,
+    "": 2,
+    "approved": 3,
+    "more-review": 1
+  },
+  "before": 372,
+  "after": 382,
+  "untouchedDecisionsPreserved": 368,
+  "changes": [
+    {
+      "incoming": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "rejected",
+        "notes": "Remove the sheet version, keep the current version. is bizzare but whatever."
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "",
+        "notes": "I think it should be an occult blast spell. We can keep the 8d8 + casting bonus damage and set it as a lvl 4. Keep the push effect, require a focus as a component. Change range to \"90ft (88ft)\", and change radius to \"25ft (8m)\" (this is a joke. 8ther blast. just leave it in its fine.) and keep the 10ft push. and make it an action. types are pure evocation. It would be an occult 4 spell. "
+      },
+      "previous": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "more-review",
+        "notes": "give me a list of blast boom spells. lets make sure this is unique"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Arcane Sweep",
+        "decision": "approved",
+        "notes": "approved, maybe change the name to \"Wind-slice art\" otherwise approved as the oath 3 spell."
+      },
+      "previous": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Arcane Sweep",
+        "decision": "more-review",
+        "notes": "upgrades that cannot be taken more than once dont need to say that. it is assumed that things are one-offs by default, unless stated otherwise. this should be a general syntax rules you should write down somewhere. The only exception is if the ability itself starts out by saying something like \"Unless otherwise stated, you may pick the same upgrade multiple times\" though im unsure if we still use that in the rules. \n\nremove this part \"The following options are proposals; this schedule uses weapon-group proficiency, not character level.\"\n\nand the last upgrade should be replaced with a +5ftt range increase on the cone.\n\nAdd an upgrade to allows a wind lance cut instead of a stab, doubling the range but making it a ray."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brace the Pass",
+        "decision": "rejected",
+        "notes": "already in use. remove this."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Bramble Fists / Living Wraps",
+        "decision": "more-review",
+        "notes": "rebuild it as a magic item which is a fist weapon modeled after metal knuckles but uses piercing damage and has some unique bleed interaction."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Branchgold Quarterstaff",
+        "decision": "",
+        "notes": ""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brave",
+        "decision": "approved",
+        "notes": "Add as a fighting skill upgrade to survival training called \"Overcome fear\" where you have advantage on saves vs being shaken, and you add your terrified effect penalty to damage rolls as a bonus when terrified(-1d12 to d20 rolls, but +1d12 to melee and thrown weapon damage.)"
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brute Short Sword",
+        "decision": "rejected",
+        "notes": "nah. i dont want blade song. remove"
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canine Speech",
+        "decision": "rejected",
+        "notes": "remove. rejected. skamoosh."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy and Ruin Training",
+        "decision": "rejected",
+        "notes": "no. remove."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy’s Shroud",
+        "decision": "rejected",
+        "notes": "reject for now. just remove this."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Charmwright’s Chime",
+        "decision": "rejected",
+        "notes": "no. remove."
+      },
+      "previous": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Charmwright’s Chime",
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Claws and Wild Leap",
+        "decision": "rejected",
+        "notes": "remove."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cloudvision",
+        "decision": "approved",
+        "notes": "add it to druid ability score extra upgrade, where its a one-off upgrade that grants 50ft of mist-sight."
+      },
+      "previous": null
+    }
+  ]
+}

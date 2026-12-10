@@ -416,6 +416,20 @@ entries:
       - name: Sprint
         rules: |-
           Your movement speed is treated as 5ft higher so long as you commit to spending all possible actions for movement.
+      - name: Overcome Fear
+        rules: |-
+          You have advantage on saving throws against becoming Shaken.
+
+          While Terrified, add your Terrified penalty dice as a bonus to melee and thrown weapon damage rolls. Your d20 rolls still take the Terrified penalty (normally −1d12), while those damage rolls gain the corresponding bonus (+1d12).
+        automation:
+          contextRules:
+          - label: Overcome Fear — Shaken saves
+            match:
+              all:
+              - {field: roll.kind, equals: save}
+              - {field: roll.tags, equals: against shaken}
+            effects:
+              advantage: true
     - name: Tactics training
       rules: |-
         Once per long rest, you can grant an ally within 30 feet advantage on a d20 roll as a reaction to them making the roll. They must be able to at least see or hear you, or you must be able to interact with them or the subject of the roll.

@@ -207,19 +207,47 @@ entries:
     rules: At 1st level, you can bestow insight to a creature within 30 feet as a bonus action, restoring 1 rest die to them.
       You can do this a number of times per long rest equal to your wisdom bonus - 2 (min 1.)
   - name: "Ability Score Improvement"
-    rules: |-
+    intro: |+
       At 2nd, 6th, and 10th level, you can increase one ability score by 2, or increase two ability scores by 1. Alternatively, gain a feat.
 
       Also, whenever you gain an ability score improvement, choose one of the following:
 
-      * Gain proficiency with Arcana. If already proficient, gain expertise. If already expert, gain an arcane cantrip. Use either wisdom or int as the casting attribute.
-      * Gain proficiency with Religion. If already proficient, gain expertise. If already expert, gain an oath cantrip.
-      * Gain proficiency with a weapon of choice. Can be taken again to gain a 1d4 bonus to damage dealt by the chosen weapon type.
-      * Increase the number of uses of Bestow insight by 1. Can be taken multiple times.
-      * Gain darkvision at a range of 120 feet or extend it by 120 feet.
-      * Gain enhanced scent, your checks involving smell gain advantage.
-      * Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action.
-      * Gain proficiency with light armor. If already proficient with light armor, gain proficiency with medium armor. If already proficient with either, gain 1 temporary block at the start of every encounter.
+    options:
+    - name: Gain proficiency with Arcana
+      rules: |-
+        Gain proficiency with Arcana. If already proficient, gain expertise. If already expert, gain an arcane cantrip. Use either wisdom or int as the casting attribute.
+      format: text
+    - name: Gain proficiency with Religion
+      rules: |-
+        Gain proficiency with Religion. If already proficient, gain expertise. If already expert, gain an oath cantrip.
+      format: text
+    - name: Gain proficiency with a weapon of choice
+      rules: |-
+        Gain proficiency with a weapon of choice. Can be taken again to gain a 1d4 bonus to damage dealt by the chosen weapon type.
+      format: text
+    - name: Increase the number of uses of Bestow insight by 1
+      rules: |-
+        Increase the number of uses of Bestow insight by 1. Can be taken multiple times.
+      format: text
+    - name: Gain darkvision at a range of 120 feet or extend it by 120 feet
+      rules: |-
+        Gain darkvision at a range of 120 feet or extend it by 120 feet.
+      format: text
+    - name: Gain enhanced scent, your checks involving smell gain advantage
+      rules: |-
+        Gain enhanced scent, your checks involving smell gain advantage.
+      format: text
+    - name: Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action
+      rules: |-
+        Specialize a cantrip you know, reducing its casting time from 1 action to 1 bonus action.
+      format: text
+    - name: Gain proficiency with light armor
+      rules: |-
+        Gain proficiency with light armor. If already proficient with light armor, gain proficiency with medium armor. If already proficient with either, gain 1 temporary block at the start of every encounter.
+      format: text
+    - name: Cloudvision
+      rules: |-
+        Gain mist-sight out to 50 feet. Within that range, you can see through fog, mist, falling snow, and similar airborne water, including magical fog. You can choose Cloudvision only once.
   - name: Mysticism
     rules: |-
       At 3rd level, you can spend a rest die as a reaction to force a creature within sight to remake a d20 roll. If this results in a natural 20 or a natural 1, the rest dice cost is refunded.

@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-10 - Review feedback 3
+
+- Added Wind-slice Art as an Oath 3 Evocation spell with its approved weapon-based upgrades.
+- Added Overcome Fear under Fighter's Survival training and the once-only, 50-foot Cloudvision option to Druid's ability-score extra upgrades.
+- Removed the rejected imported Frostsworn blessing while retaining the current Frostsworn Oath. Eight rejected cards and three approved cards leave Pending reviews.
+- Revised Aether Collapse's pending Occult 4 blast and Living Wraps' pending piercing fist-weapon proposal, including its proposed Bleeding interaction.
+
 ## 2026-12-10 - Shadow follow-up and faster publishing
 
 - Cleaned Shadow's reading layout and spell selections. It occupies the level-4 Rogue archetype slot, with its existing level-5 and level-6 progression; archetypes fill their specific class slots.

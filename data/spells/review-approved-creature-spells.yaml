@@ -31,3 +31,38 @@ entries:
     you know whose normal casting time is an action or bonus action. Your responding spell is delivered at the same
     time as the incoming effect is received. The responding spell must target either yourself or the source of the
     incoming spell or magical effect, and must otherwise have a legal target within its normal range.
+- name: Wind-slice Art
+  id: oath_wind_slice_art
+  group: oath
+  lvl: '3'
+  types: [Evocation]
+  casting: Action
+  components: Verbal, somatic, material (a slashing weapon you wield)
+  range: Self, 15-foot flat cone
+  duration: Instantaneous
+  effect: |-
+    Sweep a slashing weapon you wield to send a slice through a flat 15-foot cone. The arc is flat rather than a three-dimensional volume. Creatures in the first half of the cone, chosen by you, can only make a Dexterity save against your spell DC. Creatures in the second half may make that save or Block.
+
+    The slice deals 3d10 + the weapon's damage + your casting bonus, using the weapon's damage type. The attack counts as magical.
+  upgrades:
+    meta:
+      name: Upgrades
+      desc: Choose one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon.
+    items:
+    - name: Ruinous Edge
+      desc: A critical failure on a save or Block check against this spell is treated as a critical hit against that creature.
+    - name: Long Arc
+      desc: Increase the cone's length by the amount that the weapon's reach exceeds 5 feet.
+    - name: Wounding Sweep
+      desc: Apply all of the weapon's on-hit effects to each target that fails its save or Block check.
+    - name: Greater Cleave
+      type: multi
+      desc: Increase the spell's damage by 1d10. You may choose this upgrade more than once.
+    - name: Guarded Sweep
+      desc: Choose one creature in the cone to be unaffected by the slice.
+    - name: Driving Cut
+      desc: Each target that fails its save or Block check is pushed 5 feet directly away from you.
+    - name: Wider Sweep
+      desc: Increase the cone's range by 5 feet.
+    - name: Wind Lance Cut
+      desc: Double the range and make the slice a ray instead of a cone.

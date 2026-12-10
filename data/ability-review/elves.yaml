@@ -16,14 +16,30 @@ entries:
     DC 13 Strength save or Prone; the target may spend a bonus action to stand. Creature-specific living
     wraps grant this attack, without armor or equipment Block.'
   proposed_destination: Magic items — weapon
-  findings: The printed attack bonus and Dexterity use include the nurturer's personal training; the wraps
-    grant no armor Block.
+  findings: Metal Knuckles provide the glove and light properties and the fist-weapon training model. The Woodland
+    Elf Nurturer’s attack bonus and use of Dexterity come from its personal training.
+  current_rules:
+  - section: items
+    name: Metal Knuckles
+    group: fist weapons
+    notes: The mundane model is a martial fist weapon with 1d3 bludgeoning damage, glove and light properties,
+      and the Quick Punches, Rapid Punch and Uppercut Punch maneuvers.
+  - section: conditions
+    name: Bleeding
+    group: other conditions
+    notes: Each stack deals one size-based damage die at the end of the creature’s turn. The condition lists the
+      Constitution save, Medicine check and healing-die trade that can remove a stack.
   review:
     status: needs-design
-    author_response: weapons
-    decision: Develop living hand-wraps as a magic weapon with a thorn rider and a prone trigger.
+    author_response: Rebuild it as a piercing magic fist weapon modeled after Metal Knuckles, with a unique Bleeding interaction.
+    decision: |-
+      Living Wraps. A martial magic fist weapon with the glove and light properties and the Metal Knuckles maneuvers. Its strikes deal piercing damage.
+
+      Proposed thorn effect. Once per round when you deal piercing damage with an unblocked Living Wraps strike against a creature that was already Bleeding before the strike, roll one Bleeding damage die for its size and deal the result as extra piercing damage. The creature keeps its existing Bleeding stacks and uses the ordinary timing and removal rules.
     questions:
-    - Which benefits belong to the item, and which require training?
+    - Should the base damage use the same 1d3 die as Metal Knuckles?
+    - Is one extra Bleeding die per round the right benefit against a target that is already Bleeding?
+    - What rarity and price should the weapon have, and should it require attunement or have an enchantment bonus?
 - name: Branchgold Quarterstaff
   group: Elf ability reuse
   kind: ability-proposal
@@ -1338,61 +1354,26 @@ entries:
   description: Three times per day, use an action with verbal and somatic components to sweep a 15-ft.
     cone. Each creature in the cone makes a DC 17 Dexterity save, taking 8d6 fire damage on failure or
     half on success. This area effect cannot be Blocked; recover uses after 24 hours.
-  proposed_destination: 'Mystic 3 spell proposal: Wind-slice Slash'
-  findings: The proposed spell changes the source fire cone into a weapon-based flat slice. The normal NPC Arcane
-    Sweep and its daily uses remain unchanged. The new rules and additional upgrades need author review.
+  proposed_destination: 'Oath 3 spell: Wind-slice Art'
+  findings: Wind-slice Art adapts the source fire cone to a flat slice through a slashing weapon.
   current_rules:
   - section: spells
     name: "Cone of Fire"
     notes: Existing Arcane cone; damage, burning and free-hand effects differ from the NPC sweep.
+  - section: spells
+    name: Wind-slice Art
+    group: Oath spells
+    notes: The approved conversion is a 3rd-level Evocation spell with eight upgrades.
   review:
-    status: draft
-    author_response: mystic spell (sweep mechanic)
-    decision: Rewritten as the requested Mystic 3 Wind-slice Slash proposal. Its native spell card and eight upgrade
-      options remain in Pending reviews for further decisions; the original creature ability stays unchanged.
+    status: needs-design
+    author_response: Approved as the Oath 3 spell Wind-slice Art.
+    decision: Published the approved spell and its upgrades as Wind-slice Art.
     questions:
-    - 'How is the first half of the flat cone chosen: by distance, by a half of its area, or by selecting half
-      of the affected creatures?'
+    - How do you choose the first half of the flat cone, and how does that choice work with Wind Lance Cut?
     - What damage does a successful Dexterity save or Block avoid, and what Block DC does the spell use?
-    - Does weapon damage mean only the weapon’s base damage dice or its full normal attack damage, including attribute
-      bonuses?
-    - Confirm Long Arc’s proposed formula of adding reach beyond 5 feet to the base 15-foot arc.
-    - Confirm the additional proposed upgrades and whether upgrade picks change immediately when weapon-group proficiency
-      changes.
-    conversion:
-      name: Wind-slice Slash
-      magic_class: Mystic
-      level: '3'
-      casting: Action
-      components: Verbal, somatic, material (a slashing weapon you wield)
-      range: Self, 15-foot flat cone
-      duration: Instantaneous
-      effect: |-
-        Sweep a slashing weapon you wield to send a slice through a flat 15-foot cone. The arc is flat rather than a three-dimensional volume. Creatures in the first half of the cone, chosen by you, can only make a Dexterity save against your spell DC. Creatures in the second half may make that save or Block.
-
-        The slice deals 3d10 + the weapon's damage + your casting bonus, using the weapon's damage type. The attack counts as magical.
-      upgrades: |-
-        Gain one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon.
-
-        Ruinous Edge. A critical failure on a save or Block check against this spell is treated as a critical hit against that creature.
-
-        Long Arc. Increase the cone's length by the amount that the weapon's reach exceeds 5 feet.
-
-        Wounding Sweep. Apply all of the weapon's on-hit effects to each target that fails its save or Block check.
-
-        Greater Cleave. Increase the spell's damage by 1d10. You may choose this upgrade more than once.
-
-        Guarded Sweep. Choose one creature in the cone to be unaffected by the slice.
-
-        Driving Cut. Each target that fails its save or Block check is pushed 5 feet directly away from you.
-
-        Wider Sweep. Increase the cone's range by 5 feet.
-
-        Wind Lance Cut. Double the range and make the slice a ray instead of a cone.
-      design_notes: 'Proposed type: Evocation. The author supplied the Mystic 3 flat-cone, slashing-weapon delivery,
-        damage and four upgrade concepts. Guarded Sweep and Driving Cut are additional proposals. Wider Sweep
-        and Wind Lance Cut follow the latest author feedback. Long Arc’s reach formula is a proposed interpretation and remains a question. The
-        base successful-save/Block outcomes and the geometry of the chosen first half have not been settled.'
+    - Does weapon damage mean the weapon’s base damage dice or its full attack damage with bonuses?
+    - When do upgrade picks change after gaining or losing a qualifying weapon-group proficiency?
+    - How do Wind Lance Cut, Long Arc, Wider Sweep and Guarded Sweep combine?
 - name: Biting Charm
   group: Elf ability reuse
   kind: ability-proposal
@@ -2232,7 +2213,7 @@ entries:
     make DC 23 Constitution saves against 8d8 force damage, halved on success. Failure also pushes them
     up to 10 ft. directly away, stopping before obstacles or occupied spaces. This area effect cannot
     be Blocked.
-  proposed_destination: Occult spell proposal
+  proposed_destination: Occult 4 spell proposal
   findings: |-
     Aether Collapse combines a 20-foot-radius sphere centered up to 90 feet away, a Constitution save for half of 8d8 force damage, and a 10-foot outward push on failure that stops at obstacles. The area effect cannot be Blocked. The source creature uses it twice per day at DC 23. Its damage and DC are still creature values.
 
@@ -2311,11 +2292,24 @@ entries:
     group: Arcane spells
     notes: Arcane 5. A 40-foot radius within 300 feet deals 6d10 of a chosen damage type. Dexterity halves damage on success and a critical failure doubles it.
   review:
-    status: needs-design
-    author_response: occult spell
-    decision: Consider an area force burst with an outward displacement rider.
+    status: draft
+    author_response: Draft an Occult 4 Evocation blast cast as an action with a focus, using 8d8 plus casting bonus
+      damage and keeping the 10-foot push.
+    decision: Review the Occult 4 spell conversion below.
+    conversion:
+      name: Aether Collapse
+      magic_class: Occult
+      level: '4'
+      casting: Action
+      components: Focus (required)
+      range: "90ft (88ft)"
+      duration: Instantaneous
+      effect: |-
+        Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied space. On a success, it takes half damage and stays in place. This area effect cannot be Blocked.
+      design_notes: |-
+        Type: Evocation only. The draft keeps the source’s Constitution save, force damage, push and Block restriction. The spell uses the caster’s spell DC and ordinary slot rules.
     questions:
-    - Which of these blasts should set the spell's level and damage, and should the Occult version keep the outward push?
+    - Does the spell also require verbal or somatic components?
 - name: Bloodfeeder Transformation
   group: Elf ability reuse
   kind: ability-proposal

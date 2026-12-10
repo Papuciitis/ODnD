@@ -1,6 +1,8 @@
 # Editing Fighter skills
 
-Edit `data/classes/fighter/base.yaml`, under **Fighting Skills → skills**. Each skill's printed rule, actual sheet bonuses and child skills live in the same entry. The 10 December remake has 85 skills under Weapon training, Armor training, Survival training and Tactics training. Other classes and subclasses use the same local bonuses with their existing list structures; see [editing class abilities](class-ability-authoring.md).
+Edit `data/classes/fighter/base.yaml`, under **Fighting Skills → skills**. Each skill's printed rule, actual sheet bonuses and child skills live in the same entry. The 10 December tree, including Overcome Fear, has 86 skills under Weapon training, Armor training, Survival training and Tactics training. Other classes and subclasses use the same local bonuses with their existing list structures; see [editing class abilities](class-ability-authoring.md).
+
+Overcome Fear is a direct child of Survival training. Its save advantage uses the `against shaken` roll circumstance. While Terrified, add its penalty dice as a bonus to melee and thrown damage at the table; the existing damage roller cannot add conditional dice, and the original d20 penalty still applies.
 
 ```yaml
 - name: Armor training

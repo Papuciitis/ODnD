@@ -689,3 +689,11 @@ Weapon expertise's DC choice asks the player to choose an existing specialized g
 V explicitly confirmed fixed archetype stages and requested separate review of Engineer and Smuggler. Their first features say Alchemist 5, while class slots are 4, 7 and 10; the existing first legal slot, 7, remains until resolved. Two Pending reviews cards show that source conflict. Soulsealer and Artificer retain their existing parent fallback with warnings because their sources do not supply a starting stage. No earlier stage was invented.
 
 The Shadowwarp correction is settled by source history and the historical review renderer: the selected third version was canonical occult_shadowwarp, not a combination of all three previews. Its exact source and the superseded three-mode entry are archived with the application evidence.
+
+## 2026-12-10 — Feedback export 3 follow-up
+
+Wind-slice Art is approved as Oath 3. Its printed flat-cone halves, successful save/Block result, Block DC, weapon-damage interpretation and interactions with the ray upgrade remain unspecified by the accepted proposal. These questions remain archived with the source approval; no missing outcome was invented. The upgrade allowance follows qualifying weapon-group proficiencies and is adjudicated at the table because current spell automation schedules by character level or skill bonus instead.
+
+Overcome Fear's Shaken save advantage has a native roll context. Its Terrified damage dice require a manual addition because the damage path currently supports flat bonuses and multipliers, not contextual dice. Druid Cloudvision grants the requested 50-foot mist-sight and may be chosen only once by its printed rule. The three existing ASI choice groups and their saved IDs are retained, so cross-group uniqueness and the special vision remain table rules.
+
+Aether Collapse's pending draft keeps the requested 90ft (88ft) range and 25ft (8m) radius labels intentionally. Its focus is required; any verbal/somatic components remain an open question. The proposed Living Wraps interaction is one extra size-based Bleeding die on an unblocked piercing strike against an already Bleeding creature, at most once per round; its base die, rarity, price, attunement and enchantment still await review. Neither proposal has been published as an approved rule.

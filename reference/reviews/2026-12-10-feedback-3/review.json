@@ -1,0 +1,67 @@
+{
+  "status": "cleared",
+  "baseline": "9eb942433a844c64e1195fd059fceaa401bbd8e5",
+  "catalog": "catalog-1dbb7e18ab11",
+  "findings": [],
+  "decisions": {
+    "before": 372,
+    "incoming": 14,
+    "unrelatedPreserved": 368,
+    "after": 382,
+    "exactNotes": true,
+    "preMergeBackupByteExact": true
+  },
+  "queue": {
+    "resolved": [
+      "oath and blessing of the frostsworn",
+      "Arcane Sweep",
+      "Brace the Pass",
+      "Brave",
+      "Brute Short Sword",
+      "Canine Speech",
+      "Canopy and Ruin Training",
+      "Canopy’s Shroud",
+      "Charmwright’s Chime",
+      "Claws and Wild Leap",
+      "Cloudvision"
+    ],
+    "pending": [
+      "Aether Collapse",
+      "Bramble Fists / Living Wraps",
+      "Branchgold Quarterstaff"
+    ]
+  },
+  "approvals": {
+    "Wind-slice Art": "Active Oath 3 Evocation with the approved cast, effect, eight upgrade names, effects and repeat allowances.",
+    "Overcome Fear": "Checked source, class worker evidence and final Fighter option identity for the Survival training child. Shaken save advantage and retained Terrified d20 penalty with melee/thrown damage bonus appear in its rule.",
+    "Cloudvision": "Checked source, class worker evidence and final Druid options at levels 2, 6 and 10. Its printed rule grants one 50-foot mist-sight upgrade."
+  },
+  "pendingDrafts": {
+    "Aether Collapse": "Draft-only Occult 4 Evocation, action, required focus, exact range/radius, 8d8 plus casting bonus and ten-foot push.",
+    "Bramble Fists / Living Wraps": "Draft-only piercing magic fist weapon with a proposed Bleeding rider.",
+    "comparisonRoutes": [
+      [
+        "items",
+        "fist weapons",
+        "Metal Knuckles"
+      ],
+      [
+        "conditions",
+        "other conditions",
+        "Bleeding"
+      ]
+    ],
+    "Branchgold Quarterstaff": "Undecided with blank notes."
+  },
+  "frostsworn": {
+    "currentSourceMatchesBaselineBytes": true,
+    "sha256": "693af7aac5cb50e7711cddb4d08890db2094d94335999f1357d1cd9c25db2b86",
+    "activeEntryId": "[\"spells\",\"id\",\"oath_frostsworn_oath\"]",
+    "sheetVersionRemoved": true
+  },
+  "manualRules": [
+    "Apply Terrified penalty dice to melee and thrown damage at the table.",
+    "Observe Cloudvision’s one-per-character limit and sight effect at the table.",
+    "Count Wind-slice Art upgrade picks by qualifying weapon-group proficiency at the table."
+  ]
+}
