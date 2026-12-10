@@ -389,15 +389,19 @@ entries:
   description: 'Twice per long rest, after an unblocked Eldritch blast strike, add 2d6 psychic damage
     to that same target. This learned personal pact technique relies on the blast actually landing unblocked:
     a blocked strike cannot receive the extra damage. Both uses return after a long rest.'
-  proposed_destination: Eldritch blast upgrade
-  findings: The current upgrade list has attack, repel, critical, range and ricochet options; it has no
-    Contract Brand rider.
+  proposed_destination: Eldritch Blast / Seeking Bolts
+  findings: Seeking Bolts requires Additional Spell Attack and rewards aiming all remaining blasts at
+    the first target you hit.
+  current_rules:
+  - section: spells
+    name: Eldritch Blast
+    group: Occult cantrips
+    feature: Seeking Bolts
+    notes: Replaces Cumulative Attack Bonus as a once-only upgrade.
   review:
     status: needs-design
-    author_response: could be eldritch blast upgrade
-    decision: Review an optional psychic rider within the existing Eldritch blast upgrade system.
-    questions:
-    - Would this replace another upgrade or be a distinct limited-use option?
+    author_response: Approved as Seeking Bolts to replace Cumulative Attack Bonus.
+    decision: Added Seeking Bolts to Eldritch Blast with a two-attack prerequisite.
 - name: Court Access
   group: Elf ability reuse
   kind: ability-proposal
@@ -433,20 +437,17 @@ entries:
   description: With woodcarver’s tools and eight hours of work, train a living sapling or flexible branch
     into a simple handhold or shelter frame. This slow shaping cannot create mature trees, instant cover,
     weapons, healing, or animated plants; it works with existing living growth.
-  proposed_destination: Mystic spell proposal
-  findings: The source is eight hours of tool work on living growth, not instant cover or tree creation.
+  proposed_destination: Firbolg / Cultivated Trees trait
+  findings: The source shapes living growth with woodcarver’s tools over eight hours.
   current_rules:
-  - section: spells
-    name: "Command Nature"
-    feature: Grow
-    notes: Existing vegetation shaping is an action-based magical growth effect; the source is slow tool-based
-      training.
+  - section: races
+    name: Firbolg
+    feature: Firbolg Traits / Cultivated Trees
+    notes: The trait expands eight-hour wood shaping to simple objects, weapons, tools, and part of a shelter.
   review:
     status: needs-design
-    author_response: a mystic spell
-    decision: Consider a slow wood-shaping utility spell or an option within existing nature magic.
-    questions:
-    - Does existing vegetation shaping cover this, or is a distinct ritual needed?
+    author_response: Approved as a Firbolg trait with expanded wood shaping.
+    decision: Added Cultivated Trees as a Firbolg trait option.
 - name: Cunning Artisan
   group: Elf ability reuse
   kind: ability-proposal
@@ -495,20 +496,17 @@ entries:
   description: Once on each of the skirmisher’s turns, an unblocked melee Spear strike gains +1d6 piercing
     damage if the skirmisher flew at least 20 ft. directly toward the target immediately before attacking
     and ended that movement in a legal space. It supplies neither an additional attack nor free movement.
-  proposed_destination: Fighter maneuver
-  findings: The source specifically requires flight directly toward the target and a legal ending space.
+  proposed_destination: Fighter / Combat Momentum
+  findings: The source pairs a flying approach of at least 20 feet with extra damage on a spear strike.
   current_rules:
-  - section: magic-items
-    name: "Arcane Propulsion Armor (Medium Armor)"
-    feature: Propulsion charge
-    notes: Existing once-per-turn flying approach followed by an unblocked melee rider; damage type, amount
-      and push differ.
+  - section: classes
+    name: Fighter
+    feature: Fighting Skills / Combat Momentum
+    notes: The fighting skill grants an extra 1d6 weapon damage after moving at least 20 feet.
   review:
     status: needs-design
-    author_response: fighter move
-    decision: Consider a charge or descending-thrust technique with a paid approach requirement.
-    questions:
-    - Should the eventual option work with grounded charges as well as flight?
+    author_response: Approved as a Fighter fighting skill beside Power attack.
+    decision: Added the fighting skill as Combat Momentum.
 - name: Dryland Navigation
   group: Elf ability reuse
   kind: ability-proposal
@@ -2019,10 +2017,18 @@ entries:
     healing.
   review:
     status: needs-design
-    author_response: mystic spell
-    decision: Consider a prone-triggered life-drain and plant-support effect.
+    author_response: Mystic spell with a required focus, conditional bonus damage, and plant effects on a kill.
+    decision: |-
+      Enrich the Soil is a Mystic spell that requires a focus as an additional component.
+
+      Deal 5d10 + your casting bonus necrotic damage to the target. Deal an extra 3d10 necrotic damage if the target is Prone and adjacent to vegetation or difficult terrain that you enchanted or enhanced within the past hour.
+
+      If this spell kills the target, the earth consumes its remains and vegetation within 20 feet of the place of death is enhanced. All summoned plant creatures regain 3d10 HP. For the next 8 hours, you can direct the flow and growth of life in the 40-foot area around the place of death, using an action to guide and accelerate plant growth.
     questions:
-    - Should damage and allied-plant support be separate effects?
+    - What spell level, range, casting time, and other components does the spell use?
+    - Does the target make a save, and what happens on success or failure?
+    - Which summoned plants does the healing reach, and is it limited by distance or who summoned them?
+    - What does enhanced vegetation do, and how is the 40-foot growth area measured?
 - name: Intercessor’s Word
   group: Elf ability reuse
   kind: ability-proposal

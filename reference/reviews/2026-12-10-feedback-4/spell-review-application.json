@@ -1,0 +1,57 @@
+{
+  "records": [
+    {
+      "name": "Contract Brand",
+      "decision": "approved",
+      "destination": "Eldritch Blast / Seeking Bolts",
+      "spell_id": "occult_eldritch_blast",
+      "upgrade_id": "[\"spells\",\"id\",\"occult_eldritch_blast\"]/upgrades/upgrade_5",
+      "prerequisite": "Additional Spell Attack",
+      "repeat_limit": 1,
+      "rules": "Requires at least two Eldritch Blast attacks. If your first blast hits, you may make all remaining attacks against that target. Each of those attacks gains a +1 bonus to hit and deals an extra 1d4 + 1 psychic damage on a hit. You can take this upgrade only once.",
+      "manual": "Apply the on-hit trigger, targeting, attack bonus and damage at the table.",
+      "changed_files": [
+        "data/draft-spells/occult-cantrips.yaml",
+        "data/ability-review/elves.yaml",
+        "data/monsters/monstrosities.yaml"
+      ]
+    },
+    {
+      "name": "Cultivated Trees",
+      "decision": "approved",
+      "destination": "Firbolg / Firbolg Traits / Cultivated Trees",
+      "changed_files": [
+        "data/ability-review/elves.yaml"
+      ]
+    },
+    {
+      "name": "Diving Thrust",
+      "decision": "approved",
+      "destination": "Fighter / Fighting Skills / Combat Momentum",
+      "changed_files": [
+        "data/ability-review/elves.yaml"
+      ]
+    },
+    {
+      "name": "Enrich the Soil",
+      "decision": "more-review",
+      "status": "needs-design",
+      "destination": "Pending reviews / Mystic spell proposal",
+      "rules": "Enrich the Soil is a Mystic spell that requires a focus as an additional component.\n\nDeal 5d10 + your casting bonus necrotic damage to the target. Deal an extra 3d10 necrotic damage if the target is Prone and adjacent to vegetation or difficult terrain that you enchanted or enhanced within the past hour.\n\nIf this spell kills the target, the earth consumes its remains and vegetation within 20 feet of the place of death is enhanced. All summoned plant creatures regain 3d10 HP. For the next 8 hours, you can direct the flow and growth of life in the 40-foot area around the place of death, using an action to guide and accelerate plant growth.",
+      "open_questions": [
+        "What spell level, range, casting time, and other components does the spell use?",
+        "Does the target make a save, and what happens on success or failure?",
+        "Which summoned plants does the healing reach, and is it limited by distance or who summoned them?",
+        "What does enhanced vegetation do, and how is the 40-foot growth area measured?"
+      ],
+      "changed_files": [
+        "data/ability-review/elves.yaml"
+      ]
+    }
+  ],
+  "creature_spell_snapshots": {
+    "updated": "Spellshroud Lammasu copies the changed compiled Eldritch Blast upgrade text. The parsed monster source has no other change.",
+    "retained": "Fiend Follower copies only the unchanged base spell. Horned Elf Pact Envoy uses a personal Contract Brand trait and a separately authored attack."
+  },
+  "source_validation": "One spell option changed. Its stable ID, prerequisite, once-only limit and existing upgrade levels compile through the normal spell progression. Only the four intended review entries changed, their source descriptions are identical, and the Enrich the Soil proposal compiles as needs-design without a conversion."
+}

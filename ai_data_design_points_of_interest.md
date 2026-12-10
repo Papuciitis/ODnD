@@ -697,3 +697,11 @@ Wind-slice Art is approved as Oath 3. Its printed flat-cone halves, successful s
 Overcome Fear's Shaken save advantage has a native roll context. Its Terrified damage dice require a manual addition because the damage path currently supports flat bonuses and multipliers, not contextual dice. Druid Cloudvision grants the requested 50-foot mist-sight and may be chosen only once by its printed rule. The three existing ASI choice groups and their saved IDs are retained, so cross-group uniqueness and the special vision remain table rules.
 
 Aether Collapse's pending draft keeps the requested 90ft (88ft) range and 25ft (8m) radius labels intentionally. Its focus is required; any verbal/somatic components remain an open question. The proposed Living Wraps interaction is one extra size-based Bleeding die on an unblocked piercing strike against an already Bleeding creature, at most once per round; its base die, rarity, price, attunement and enchantment still await review. Neither proposal has been published as an approved rule.
+
+## 2026-12-10 — Feedback export 4 follow-up
+
+Seeking Bolts uses the existing Additional Spell Attack prerequisite, so it requires at least two blasts and keeps its old upgrade ID. The first-hit trigger, remaining-target selection, +1 attack bonus and +1d4+1 psychic rider are table rules; no unconditional attack or damage bonus was added. Existing characters with the former cumulative upgrade must satisfy the new prerequisite. Combat Momentum's same-turn movement and damage die also remain table rules.
+
+Cultivated Trees joins the existing selectable Firbolg trait menu. The author specified a 30-foot surface, without height, thickness or a square-foot interpretation; those dimensions remain table decisions. The new ability retains the source's tools, eight-hour work and existing living growth while allowing the requested weapons and useful structures.
+
+Enrich the Soil's new spell remains in More review. Its level, range, casting time, other components, saving throw and success result are unspecified. The summoned-plant healing scope, mechanical benefit of enhanced vegetation and measurement of the 40-foot growth area also need decisions. Its complete supplied effects remain visible in the proposal rather than becoming an active spell with invented limits.

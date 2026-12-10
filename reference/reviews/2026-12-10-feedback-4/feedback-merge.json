@@ -1,0 +1,403 @@
+{
+  "baseline": "1e0312e87783653aa266b4b880e8858edee98a0f",
+  "incomingRecords": 30,
+  "alreadyAppliedSkipped": 14,
+  "newOrChanged": 16,
+  "newDecisions": {
+    "approved": 3,
+    "rejected": 9,
+    "": 3,
+    "more-review": 1
+  },
+  "before": 382,
+  "after": 398,
+  "existingRecordsPreserved": 382,
+  "skipped": [
+    {
+      "incoming": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "rejected",
+        "notes": "Remove the sheet version, keep the current version. is bizzare but whatever."
+      },
+      "preserved": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "rejected",
+        "notes": "Remove the sheet version, keep the current version. is bizzare but whatever."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "",
+        "notes": "I think it should be an occult blast spell. We can keep the 8d8 + casting bonus damage and set it as a lvl 4. Keep the push effect, require a focus as a component. Change range to \"90ft (88ft)\", and change radius to \"25ft (8m)\" (this is a joke. 8ther blast. just leave it in its fine.) and keep the 10ft push. and make it an action. types are pure evocation. It would be an occult 4 spell. "
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "",
+        "notes": "I think it should be an occult blast spell. We can keep the 8d8 + casting bonus damage and set it as a lvl 4. Keep the push effect, require a focus as a component. Change range to \"90ft (88ft)\", and change radius to \"25ft (8m)\" (this is a joke. 8ther blast. just leave it in its fine.) and keep the 10ft push. and make it an action. types are pure evocation. It would be an occult 4 spell. "
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Arcane Sweep",
+        "decision": "approved",
+        "notes": "approved, maybe change the name to \"Wind-slice art\" otherwise approved as the oath 3 spell."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Arcane Sweep",
+        "decision": "approved",
+        "notes": "approved, maybe change the name to \"Wind-slice art\" otherwise approved as the oath 3 spell."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brace the Pass",
+        "decision": "rejected",
+        "notes": "already in use. remove this."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brace the Pass",
+        "decision": "rejected",
+        "notes": "already in use. remove this."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Bramble Fists / Living Wraps",
+        "decision": "more-review",
+        "notes": "rebuild it as a magic item which is a fist weapon modeled after metal knuckles but uses piercing damage and has some unique bleed interaction."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Bramble Fists / Living Wraps",
+        "decision": "more-review",
+        "notes": "rebuild it as a magic item which is a fist weapon modeled after metal knuckles but uses piercing damage and has some unique bleed interaction."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Branchgold Quarterstaff",
+        "decision": "",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Branchgold Quarterstaff",
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brave",
+        "decision": "approved",
+        "notes": "Add as a fighting skill upgrade to survival training called \"Overcome fear\" where you have advantage on saves vs being shaken, and you add your terrified effect penalty to damage rolls as a bonus when terrified(-1d12 to d20 rolls, but +1d12 to melee and thrown weapon damage.)"
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brave",
+        "decision": "approved",
+        "notes": "Add as a fighting skill upgrade to survival training called \"Overcome fear\" where you have advantage on saves vs being shaken, and you add your terrified effect penalty to damage rolls as a bonus when terrified(-1d12 to d20 rolls, but +1d12 to melee and thrown weapon damage.)"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brute Short Sword",
+        "decision": "rejected",
+        "notes": "nah. i dont want blade song. remove"
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brute Short Sword",
+        "decision": "rejected",
+        "notes": "nah. i dont want blade song. remove"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canine Speech",
+        "decision": "rejected",
+        "notes": "remove. rejected. skamoosh."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canine Speech",
+        "decision": "rejected",
+        "notes": "remove. rejected. skamoosh."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy and Ruin Training",
+        "decision": "rejected",
+        "notes": "no. remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy and Ruin Training",
+        "decision": "rejected",
+        "notes": "no. remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy’s Shroud",
+        "decision": "rejected",
+        "notes": "reject for now. just remove this."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy’s Shroud",
+        "decision": "rejected",
+        "notes": "reject for now. just remove this."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Charmwright’s Chime",
+        "decision": "rejected",
+        "notes": "no. remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Charmwright’s Chime",
+        "decision": "rejected",
+        "notes": "no. remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Claws and Wild Leap",
+        "decision": "rejected",
+        "notes": "remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Claws and Wild Leap",
+        "decision": "rejected",
+        "notes": "remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cloudvision",
+        "decision": "approved",
+        "notes": "add it to druid ability score extra upgrade, where its a one-off upgrade that grants 50ft of mist-sight."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cloudvision",
+        "decision": "approved",
+        "notes": "add it to druid ability score extra upgrade, where its a one-off upgrade that grants 50ft of mist-sight."
+      }
+    }
+  ],
+  "changes": [
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Contract Brand",
+        "decision": "approved",
+        "notes": "This could be an upgrade for eldrich blast to replace cummulative attack bonus upgrade. It requires having at least 2 eldrich blast attacks. If you hit a target with the first blast, you may launch all remaining attacks at the target with a +1 bonus to hit and +1d4+1 psychic damage. Call it \"seeking bolts\".\n"
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Court Access",
+        "decision": "rejected",
+        "notes": "no this is too convoluted."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cultivated Trees",
+        "decision": "approved",
+        "notes": "Make it a firbolg racial ability, reword it to permit making simple wooden objects, weapons, tools, or allowing the growing of a frame or wall of a shelter, creating up to a 30ft surface of a simple wooden structure. Remove unnecessary lines like instant cover. ofcc its not instant its 8 hours."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cunning Artisan",
+        "decision": "",
+        "notes": ""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Dawn Flare",
+        "decision": "",
+        "notes": ""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Deathless Fortitude",
+        "decision": "rejected",
+        "notes": "remove"
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Destined Warrior",
+        "decision": "rejected",
+        "notes": "too specific, remove."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Distant Audience",
+        "decision": "rejected",
+        "notes": "nah remove."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Diving Thrust",
+        "decision": "approved",
+        "notes": "Add as fighting skill ugprade parallel to power attack, where the weapon gains a +1d6 bonus to damage if you move 20ft or more. call it \"combat momentum\""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Dryland Navigation",
+        "decision": "rejected",
+        "notes": "nah"
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ember Adaptation / Heated Blade",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Enrich the Soil",
+        "decision": "more-review",
+        "notes": "a mstic spell that requires a focus as an extra component. Deal 5d10 + casting bonus necrotic damage. If it is adjacent to vegetation or difficult terrain that you have enchanted or enhanced in the past hour and is prone, the damage is increased by 3d10.\n\nIf this kills the target, its remains are consumed by the earth, vegetation in a 20ft radius is enhanced, all summoned plant creatures are healed for 3d10 HP, and you may dictate the flow and growth of life in the 40ft area around the place of death for the next 8 hours, being able to guide plant growth at an accelerated pace as an action. "
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Entreat Nature",
+        "decision": "",
+        "notes": ""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Feathered Flight and Bird Speech",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Fey Leisure",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Flurry",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "previous": null
+    }
+  ]
+}

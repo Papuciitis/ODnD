@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-10 - Review feedback 4
+
+- Skipped all fourteen unchanged records from the previous export and applied sixteen new decisions.
+- Replaced Eldritch Blast's Cumulative Attack Bonus upgrade with Seeking Bolts, requiring Additional Spell Attack.
+- Added Combat Momentum beside Power attack in Fighter's tree and Cultivated Trees to Firbolg's trait choices.
+- Removed nine newly rejected review cards and expanded Enrich the Soil's pending Mystic spell proposal without inventing its missing level or casting rules.
+
 ## 2026-12-10 - Review feedback 3
 
 - Added Wind-slice Art as an Oath 3 Evocation spell with its approved weapon-based upgrades.
