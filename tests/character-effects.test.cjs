@@ -136,8 +136,10 @@ for (const [name, feature5, feature6] of [
     const builder = h.context.CharacterBuilder.create({rules: h.rules, show: (_title, body) => { html = body; }});
     builder.start(h.c);
     builder.handleAction('builder-step', {dataset: {builderStep: 'Class'}});
-    assert.ok(html.includes(name + ' · level 4'));
     const owner = h.metadata.archetypes.find(row => row.name === name);
+    assert.equal(owner.archetypeLevel, 4);
+    const archetypeMenu = html.match(/<select data-builder-path="build\.archetypes\.0">([\s\S]*?)<\/select>/)?.[1];
+    assert.ok(archetypeMenu?.includes('>' + name + '</option>'), name + ' appears in the level-4 archetype menu');
     builder.handleChange({dataset: {builderPath: 'build.archetypes.0'}, value: owner.id});
     assert.ok(html.includes(' selected>') && html.includes(name + ': source details'));
     archetype(h, name);

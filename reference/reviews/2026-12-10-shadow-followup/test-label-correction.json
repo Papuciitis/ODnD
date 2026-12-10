@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "746a4bf067156c817c0901a934cdad7e5de45e39",
+  "fullRegressionRun": 48630599604,
+  "originalBrowserResult": {"total": 1127, "passed": 1124, "failed": 3},
+  "cause": "Three fixture-based Monk tests expected the intentionally removed 'name · level 4' option suffix. The builder retains the level on the field label and uses the archetype name on each option.",
+  "change": "Check archetypeLevel 4 and the named option inside the first archetype select. Retain all selection, derived eligibility, levels 5/6 feature progression and reversible stat-effect assertions.",
+  "targetedCommand": "node --test --test-concurrency=1 --test-name-pattern \"selectable at Monk 4\" tests/character-effects.test.cjs",
+  "red": {"passed": 0, "failed": 3, "seconds": 20.543},
+  "green": {"passed": 3, "failed": 0, "seconds": 76.303},
+  "independentReview": "Cleared; correct current builder contract, mechanical assertions preserved.",
+  "runtimeOrRuleChanges": false,
+  "liveContentExpectationsAdded": false
+}
