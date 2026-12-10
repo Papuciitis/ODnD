@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-10 - Rebuild Fighter's Fighting Skills
+
+- Replaced the old tree and separate concept preview with V's connected 85-skill remake. All four branches use editable name-first entries with rules, effects and prerequisites together.
+- Kept the existing starting and later skill allowances. Applied the confirmed Bulk reductions, specialized weapon choices, ranged Block DC, zero-Bulk defenses and the new physical/survival benefits. High ground and Heightened awareness use the existing roll dialog for their circumstances.
+- Updated affected pending ability comparisons and added four remaining Fighter rule questions to Pending reviews. Item modifications and event-driven rules keep their full printed instructions. Previous sources, V's concept and conversion evidence are saved outside the site.
+
 ## 2026-12-09 - Apply Dev JSON rule feedback
 
 - Applied six approvals and seven rejections, published Sanguine Blade, and incorporated the explicit spell, class and creature corrections supplied with undecided reviews.

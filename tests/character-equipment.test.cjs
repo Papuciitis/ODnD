@@ -118,6 +118,101 @@ test('Agile dagger derives trained attack, damage, block DC and a separate throw
   assert.match(thrown.notes, /no.*disadvantage.*melee/i);
 });
 
+test('weapon group proficiency changes attack and Block DC for trained group members only', () => {
+  const result = derive([
+    carried(dagger),
+    carried(dirk, {weaponTraining: 'untrained'}),
+    carried(bow)
+  ], {effects: {weaponGroupProficiency: {'DAGGERS & Knives': 1}}});
+  assert.deepEqual(result.attacks.map(({bonus, damage, blockDC}) => [bonus, damage, blockDC]), [
+    [6, '1d4p + 2', 14],
+    [6, '1d4p + 2', 14],
+    [0, '1d4p', 8],
+    [5, '1d6p + 2', 13]
+  ]);
+});
+
+test('weapon group Block DC works for untrained group members without changing attack', () => {
+  const result = derive([carried(polearm), carried(bow)], {
+    effects: {weaponGroupBlockDC: {Polearms: 1}}
+  });
+  assert.deepEqual(result.attacks.map(({bonus, blockDC}) => [bonus, blockDC]), [[0, 11], [5, 13]]);
+});
+
+test('weapon group bonuses follow the resolved magic weapon group and its attunement', () => {
+  const magicBrowser = vm.createContext({});
+  for (const name of ['magic-items.js', 'character-equipment.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root, 'web', name), 'utf8'), magicBrowser);
+  }
+  const magic = item('Test charm blade', 'Magic weapons', {
+    base_item: dagger.name, weapon_group: 'Ceremonial Blades', attunement: 'yes'
+  });
+  const data = [...catalog, {key: 'magic-items', entries: [magic]}];
+  const row = {...carried(magic), entryId: JSON.stringify(['magic-items', magic.group, magic.name])};
+  const ctx = context({
+    effects: {
+      weaponGroupProficiency: {'CEREMONIAL BLADES': 1},
+      weaponGroupBlockDC: {'ceremonial blades': 1, 'daggers & knives': 3}
+    }
+  });
+  function attack(attuned) {
+    const [result] = magicBrowser.CharacterEquipment.derive({inventory: [{...row, attuned}]}, data, ctx).attacks;
+    return [result.bonus, result.blockDC, result.damage];
+  }
+  assert.deepEqual(attack(true), [6, 15, '1d4p + 2']);
+  assert.deepEqual(attack(false), [5, 16, '1d4p + 2']);
+});
+
+test('ranged Block DC applies once to bow and thrown attacks', () => {
+  const result = derive([carried(bow), carried(dagger), carried(tower)], {
+    effects: {rangedBlockDC: 2}
+  });
+  assert.deepEqual(result.attacks.map(({bonus, blockDC}) => [bonus, blockDC]), [
+    [5, 15], // Bow
+    [5, 13], // Dagger in melee
+    [5, 15], // Thrown dagger
+    [6, 14]  // Shield bash
+  ]);
+});
+
+test('zero-Bulk equipment bonuses follow reduced Bulk and the required equipped item', () => {
+  const equipmentRules = [
+    {when: 'armor-at-zero-bulk', effects: {blockCheck: 2}},
+    {when: 'shield-at-zero-bulk', effects: {blockCheck: 2}}
+  ];
+  const gear = [carried(plated), carried(tower)];
+  const check = (inventory, armorBulkReduction = 0) => {
+    const {bulk, blockCheckBonus} = derive(inventory, {effects: {equipmentRules, armorBulkReduction}});
+    return [bulk, blockCheckBonus];
+  };
+  assert.deepEqual(check(gear, 8), [1, 0]);
+  assert.deepEqual(check(gear, 9), [0, 4]);
+  assert.deepEqual(check([gear[0]], 9), [0, 2]);
+  assert.deepEqual(check([{...gear[0], equipped: false}, gear[1]]), [0, 2]);
+  assert.deepEqual(check([carried(leather), {...gear[1], equipped: false}]), [0, 2]);
+  assert.deepEqual(check([]), [0, 0]);
+});
+
+test('effective armor Bulk Strength uses the score before the modifier and only changes armor AC', () => {
+  const gear = [carried(plated), carried(dirk, {attackAbility: 'str', damageAbility: 'str'})];
+  const abilities = {str: 15, dex: 14};
+  const result = derive(gear, {abilities, effects: {armorBulkStrength: 2}});
+  assert.equal(result.armorClass, 12);
+  assert.equal(result.armorCalculation.strengthPenalty, 6);
+  assert.equal(result.bulk, 9);
+  assert.equal(result.speedPenalty, 10);
+  assert.equal(result.blockCheckAbility, 'dex');
+  assert.deepEqual(result.saveBonuses, {str: 0, dex: 0});
+  assert.equal(result.attacks[0].bonus, 5);
+  assert.equal(result.attacks[0].damage, '1d4p + 2');
+  assert.deepEqual(abilities, {str: 15, dex: 14});
+  const penalty = str => derive(gear, {
+    abilities: {str, dex: 14}, effects: {armorBulkStrength: 1}
+  }).armorCalculation.strengthPenalty;
+  assert.equal(penalty(8), 10); // 8 -> 9 keeps the negative modifier.
+  assert.equal(penalty(9), 9); // 9 -> 10 crosses the modifier boundary.
+});
+
 test('Balanced auto chooses the better ability and two-handed Versatile preserves damage type', () => {
   const result = derive([carried(dirk, {twoHanded: true})]);
   assert.equal(result.attacks[0].ability, 'str');

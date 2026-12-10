@@ -1,0 +1,56 @@
+{
+  "skills": 85,
+  "checks": {
+    "tree": {
+      "readerAndBuilderNodes": 85,
+      "matchingParentEdges": 81,
+      "matchingRuleText": true
+    },
+    "allowance": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17
+    ],
+    "weaponModes": {
+      "secondGroupGrantsDistinctRootPick": true,
+      "switchingRemovesSecondGroup": true,
+      "blockOnlyStacksWithoutAttackBonus": true,
+      "thrownIsRanged": true
+    },
+    "armorConditions": {
+      "zeroBulkBonuses": 4,
+      "bulkReductionEnablesZeroBulkBonuses": true,
+      "nonzeroBulkBonuses": 0,
+      "heavyArmorTrainingAddsCombatBlock": true
+    },
+    "survival": {
+      "medicine": 1,
+      "perception": 0,
+      "conSaveBonus": 3,
+      "wisSaveBonus": 2,
+      "chosenStrengthBonus": 1,
+      "scopedBulkStrength": 4,
+      "conditionalSelfDefense": true
+    },
+    "tactics": {
+      "restDice": 13
+    },
+    "context": {
+      "rules": 3,
+      "highGroundOnlyRangedOrThrownAtLowerEnemy": true,
+      "unknownElevationPrompts": true,
+      "onlySpecifiedSaves": true,
+      "cartographyOnlyChecks": true,
+      "deselectionRemovesRules": true
+    }
+  }
+}

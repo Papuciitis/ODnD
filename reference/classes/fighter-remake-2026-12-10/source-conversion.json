@@ -1,0 +1,1719 @@
+{
+  "concept": {
+    "commit": "6137b0c",
+    "file": "reference/classes/fighter-remake-2026-12-10/v-concept.yaml"
+  },
+  "activeFile": "data/classes/fighter/base.yaml",
+  "nodeCount": 85,
+  "rootCountsIncludingRoot": {
+    "Weapon training": 23,
+    "Armor training": 18,
+    "Survival training": 20,
+    "Tactics training": 24
+  },
+  "sourceIntro": "At 1st level, gain access to the fighting skill tree. Whenever you level up, learn an extra skill. Any DC is equal to 8 + your proficiency bonus + your strength or dexterity bonus, whichever is higher.",
+  "activeIntro": "At 1st level, gain access to the fighting skill tree and choose two abilities. Whenever you level up, learn an extra skill. Any DC is equal to 8 + your proficiency bonus + your strength or dexterity bonus, whichever is higher.",
+  "nameChanges": [
+    {
+      "before": "great-weapon master",
+      "after": "Great-weapon master"
+    },
+    {
+      "before": "Improved Snipe",
+      "after": "Improved snipe"
+    },
+    {
+      "before": "Armor specialiation",
+      "after": "Armor specialization"
+    },
+    {
+      "before": "Concusive throw",
+      "after": "Concussive throw"
+    },
+    {
+      "before": null,
+      "after": "Invisible-target fighting"
+    }
+  ],
+  "unnamedNode": {
+    "parent": "Heightened awareness",
+    "name": "Invisible-target fighting",
+    "reason": "The label names the adjacent-invisible-target attack benefit without implying that the Fighter can see invisible creatures."
+  },
+  "unresolved": [
+    {
+      "skill": "Pack tactics",
+      "issue": "The source contains only a TODO. Its note remains a comment outside the skill tree."
+    },
+    {
+      "skill": "Weapon expertise",
+      "issue": "The +1 block DC alternative refers to 'that group' without explicitly distinguishing the original specialized group from the proposed second group."
+    },
+    {
+      "skill": "Weapon mastery / Weapon customization",
+      "issue": "If Weapon expertise grants a second group, the printed lines do not explicitly state whether either group is eligible or whether both customized weapons must belong to the same group. Weapon mastery’s unpunctuated 'groups weapons' could be singular or plural."
+    },
+    {
+      "skill": "Rapid reload / Rapid reload 2 / Rapid reload 3",
+      "issue": "The repeated lines do not specify a minimum tier or formally explain the cumulative reduction."
+    },
+    {
+      "skill": "Armor brace",
+      "issue": "The armor takes a -1 penalty, but the affected armor statistic is unspecified. The line supplies no action cost."
+    },
+    {
+      "skill": "Concussive throw",
+      "issue": "The opening describes opting in while making the attack. The stun is stated as a replacement for critically striking, without explicitly saying when the option must be declared."
+    },
+    {
+      "skill": "Field repairs",
+      "issue": "The free-use rule refers to an ability from a tool and gives rest dice or class resources as examples. The source does not identify a list of eligible gear abilities."
+    },
+    {
+      "skill": "Brawl tactics",
+      "issue": "The source does not say whether a first attack with no previous attack qualifies or how far back to check."
+    },
+    {
+      "skill": "Sprint",
+      "issue": "The printed condition requires all possible actions for movement. What counts as possible is left to the table."
+    },
+    {
+      "skill": "Expose enemy flank",
+      "issue": "The phrase 'a bonus reaction or move action' is preserved. It is unclear whether 'bonus reaction' is a distinct action or whether punctuation and another action label were omitted."
+    },
+    {
+      "skill": "Twin attunement / Greater attunement / Weapon attunement expertise",
+      "issue": "Both parallel upgrades increase the damage die size and the final nested upgrade increases it further. The source does not explicitly address stacking the parallel increases or exceeding the printed ladder."
+    },
+    {
+      "skill": "Improved warding sign II",
+      "issue": "A natural 20 on a successful save and an 8 on the bonus die each restore 1 rest dice. The source does not specify whether those outcomes stack when both occur."
+    },
+    {
+      "skill": "Defensive orders",
+      "issue": "The wording 'a strength, dexterity, or wisdom saves' leaves open whether the bonus applies to one save, to all saves of one chosen type, or to all three save types through the next turn. The singular and plural are preserved."
+    }
+  ],
+  "verification": {
+    "numericTokenParityPerNode": true,
+    "branchOrderAndParentParity": true,
+    "otherSourceBytesBeforeAndAfterTreePreserved": true,
+    "readerAndBuilderNodeParity": true,
+    "importedBonusesOrAutomation": false
+  },
+  "nodes": [
+    {
+      "sourceLine": 74,
+      "depth": 0,
+      "parentIndex": null,
+      "parentPath": [],
+      "beforeName": "Weapon training",
+      "afterName": "Weapon training",
+      "beforeRules": "Choose a specialized weapon group. Your proficiency bonus is treated as 1 higher for the specialized group.",
+      "afterRules": "Choose a specialized weapon group. Your proficiency bonus is treated as 1 higher for the specialized group.",
+      "edits": [],
+      "index": 0
+    },
+    {
+      "sourceLine": 75,
+      "depth": 1,
+      "parentIndex": 0,
+      "parentPath": [
+        "Weapon training"
+      ],
+      "beforeName": "Counter",
+      "afterName": "Counter",
+      "beforeRules": "When a maneuver or attack requires a block check, you may opt to instead roll an attack roll with a weapon you are proficient with as a reaction. ",
+      "afterRules": "When a maneuver or attack requires a block check, you may opt to instead make an attack roll with a weapon you are proficient with as a reaction.",
+      "edits": [
+        {
+          "before": "roll an attack roll",
+          "after": "make an attack roll"
+        }
+      ],
+      "index": 1
+    },
+    {
+      "sourceLine": 76,
+      "depth": 2,
+      "parentIndex": 1,
+      "parentPath": [
+        "Weapon training",
+        "Counter"
+      ],
+      "beforeName": "Deadly counter",
+      "afterName": "Deadly counter",
+      "beforeRules": "If your counter roll succeeds and would also hit the attacking enemies AC, you may also treat it as a real attack. This attack cannot be turned into a maneuver, but the enemy may still attempt to block it themself.",
+      "afterRules": "If your counter roll succeeds and would also hit the attacking enemy's AC, you may also treat it as a real attack. This attack cannot be turned into a maneuver, but the enemy may still attempt to block it themself.",
+      "edits": [
+        {
+          "before": "attacking enemies AC",
+          "after": "attacking enemy's AC"
+        }
+      ],
+      "index": 2
+    },
+    {
+      "sourceLine": 77,
+      "depth": 2,
+      "parentIndex": 1,
+      "parentPath": [
+        "Weapon training",
+        "Counter"
+      ],
+      "beforeName": "Parry",
+      "afterName": "Parry",
+      "beforeRules": "When you successfully block a melee attack from a target within range, you may spend a reaction to make an attack against the target. ",
+      "afterRules": "When you successfully block a melee attack from a target within range, you may spend a reaction to make an attack against the target.",
+      "edits": [],
+      "index": 3
+    },
+    {
+      "sourceLine": 78,
+      "depth": 2,
+      "parentIndex": 1,
+      "parentPath": [
+        "Weapon training",
+        "Counter"
+      ],
+      "beforeName": "Duelist training",
+      "afterName": "Duelist training",
+      "beforeRules": "While retaining one hand free during combat(or unarmed) you have an extra reaction per round.",
+      "afterRules": "While retaining one hand free during combat (or unarmed), you have an extra reaction per round.",
+      "edits": [
+        {
+          "before": "combat(or unarmed) you",
+          "after": "combat (or unarmed), you"
+        }
+      ],
+      "index": 4
+    },
+    {
+      "sourceLine": 79,
+      "depth": 1,
+      "parentIndex": 0,
+      "parentPath": [
+        "Weapon training"
+      ],
+      "beforeName": "Two-weapon fighting",
+      "afterName": "Two-weapon fighting",
+      "beforeRules": "Your offhand weapon attacks may become maneuvers. ",
+      "afterRules": "Your offhand weapon attacks may become maneuvers.",
+      "edits": [],
+      "index": 5
+    },
+    {
+      "sourceLine": 80,
+      "depth": 2,
+      "parentIndex": 5,
+      "parentPath": [
+        "Weapon training",
+        "Two-weapon fighting"
+      ],
+      "beforeName": "Cross-block",
+      "afterName": "Cross-block",
+      "beforeRules": "You may attempt to perform a cross-block with two light one-handed weapons as a reaction in place of a regular blok check. Make an attack roll with each weapon. If both equal or exceed the block DC, it is treated as a success.",
+      "afterRules": "You may attempt to perform a cross-block with two light one-handed weapons as a reaction in place of a regular block check. Make an attack roll with each weapon. If both equal or exceed the block DC, it is treated as a success.",
+      "edits": [
+        {
+          "before": "blok check",
+          "after": "block check"
+        }
+      ],
+      "index": 6
+    },
+    {
+      "sourceLine": 81,
+      "depth": 2,
+      "parentIndex": 5,
+      "parentPath": [
+        "Weapon training",
+        "Two-weapon fighting"
+      ],
+      "beforeName": "Two-weapon maneuvering",
+      "afterName": "Two-weapon maneuvering",
+      "beforeRules": "Once per round, you may perform one weapon maneuver free of cost, so long as you are wielding two light one-handed weapons that you are proficient with.",
+      "afterRules": "Once per round, you may perform one weapon maneuver free of cost, so long as you are wielding two light one-handed weapons that you are proficient with.",
+      "edits": [],
+      "index": 7
+    },
+    {
+      "sourceLine": 82,
+      "depth": 2,
+      "parentIndex": 5,
+      "parentPath": [
+        "Weapon training",
+        "Two-weapon fighting"
+      ],
+      "beforeName": "All-in",
+      "afterName": "All-in",
+      "beforeRules": "You may perform one extra attack when making an attack action, so long as you are wielding two light one-handed weapons which have the \"swift\" property.",
+      "afterRules": "You may perform one extra attack when making an attack action, so long as you are wielding two light one-handed weapons which have the \"swift\" property.",
+      "edits": [],
+      "index": 8
+    },
+    {
+      "sourceLine": 83,
+      "depth": 1,
+      "parentIndex": 0,
+      "parentPath": [
+        "Weapon training"
+      ],
+      "beforeName": "Weapon expertise",
+      "afterName": "Weapon expertise",
+      "beforeRules": "You may either choose a second weapon group to benefit from <b>Weapon training</b>, or you may choose to grant weapons of that group a +1 bonus to block DC. ",
+      "afterRules": "You may either choose a second weapon group to benefit from <strong>Weapon training</strong>, or you may choose to grant weapons of that group a +1 bonus to block DC.",
+      "edits": [
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 9
+    },
+    {
+      "sourceLine": 84,
+      "depth": 2,
+      "parentIndex": 9,
+      "parentPath": [
+        "Weapon training",
+        "Weapon expertise"
+      ],
+      "beforeName": "Weapon mastery",
+      "afterName": "Weapon mastery",
+      "beforeRules": "Up to as many times per rest as your highest STR/DEX bonus, you may grant advantage to one attack with your <b>weapon training</b> groups weapons.",
+      "afterRules": "Up to as many times per rest as your highest STR/DEX bonus, you may grant advantage to one attack with your <strong>Weapon training</strong> groups weapons.",
+      "edits": [
+        {
+          "before": "<b>weapon training</b> groups weapons",
+          "after": "<b>Weapon training</b> groups weapons"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 10
+    },
+    {
+      "sourceLine": 85,
+      "depth": 2,
+      "parentIndex": 9,
+      "parentPath": [
+        "Weapon training",
+        "Weapon expertise"
+      ],
+      "beforeName": "Weapon customization",
+      "afterName": "Weapon customization",
+      "beforeRules": "You may sacrifice a weapon during a rest by expending 1 rest dice and making a successful DC 15 smiths tools check to modify another weapon, granting it one maneuver from the sacrificed weapon. A weapon cannot be modified in this manner more than once. Both weapons must be in your <b>weapon training</b> group.",
+      "afterRules": "You may sacrifice a weapon during a rest by expending 1 rest dice and making a successful DC 15 smith's tools check to modify another weapon, granting it one maneuver from the sacrificed weapon. A weapon cannot be modified in this manner more than once. Both weapons must be in your <strong>Weapon training</strong> group.",
+      "edits": [
+        {
+          "before": "smiths tools",
+          "after": "smith's tools"
+        },
+        {
+          "before": "<b>weapon training</b>",
+          "after": "<b>Weapon training</b>"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 11
+    },
+    {
+      "sourceLine": 86,
+      "depth": 1,
+      "parentIndex": 0,
+      "parentPath": [
+        "Weapon training"
+      ],
+      "beforeName": "Power attack",
+      "afterName": "Power attack",
+      "beforeRules": "While wielding a two-handed weapon, you may make a power-attack in place of a regular attack. This, unlike other maneuvers, has no extra action cost, but instead incurs a -1d3 penalty to hit. A power attack deals an extra 1d8 bonus to damage. A power attack cannot be turned into a maneuver.",
+      "afterRules": "While wielding a two-handed weapon, you may make a power-attack in place of a regular attack. This, unlike other maneuvers, has no extra action cost, but instead incurs a -1d3 penalty to hit. A power attack deals an extra 1d8 bonus to damage. A power attack cannot be turned into a maneuver.",
+      "edits": [],
+      "index": 12
+    },
+    {
+      "sourceLine": 87,
+      "depth": 2,
+      "parentIndex": 12,
+      "parentPath": [
+        "Weapon training",
+        "Power attack"
+      ],
+      "beforeName": "great-weapon master",
+      "afterName": "Great-weapon master",
+      "beforeRules": "When you critically strike with a two-handed weapon, or while wielding a versatile weapon two-handed, you may spend a maneuver cost to make another attack.",
+      "afterRules": "When you critically strike with a two-handed weapon, or while wielding a versatile weapon two-handed, you may spend a maneuver cost to make another attack.",
+      "edits": [],
+      "index": 13
+    },
+    {
+      "sourceLine": 88,
+      "depth": 1,
+      "parentIndex": 0,
+      "parentPath": [
+        "Weapon training"
+      ],
+      "beforeName": "Sharpshooting",
+      "afterName": "Sharpshooting",
+      "beforeRules": "Your ranged attacks gain a +2 bonus to block DC.",
+      "afterRules": "Your ranged attacks gain a +2 bonus to block DC.",
+      "edits": [],
+      "index": 14
+    },
+    {
+      "sourceLine": 89,
+      "depth": 2,
+      "parentIndex": 14,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting"
+      ],
+      "beforeName": "High ground",
+      "afterName": "High ground",
+      "beforeRules": "You gain a +1d3 bonus to hit when making a ranged attack against an enemy at a lower position than yourself. ",
+      "afterRules": "You gain a +1d3 bonus to hit when making a ranged attack against an enemy at a lower position than yourself.",
+      "edits": [],
+      "index": 15
+    },
+    {
+      "sourceLine": 90,
+      "depth": 2,
+      "parentIndex": 14,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting"
+      ],
+      "beforeName": "Rapid reload",
+      "afterName": "Rapid reload",
+      "beforeRules": "Treat the reload property of weapons you are proficient with as 1 tier lower.",
+      "afterRules": "Treat the reload property of weapons you are proficient with as 1 tier lower.",
+      "edits": [],
+      "index": 16
+    },
+    {
+      "sourceLine": 91,
+      "depth": 3,
+      "parentIndex": 16,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting",
+        "Rapid reload"
+      ],
+      "beforeName": "Rapid reload 2",
+      "afterName": "Rapid reload 2",
+      "beforeRules": "Treat the reload property of weapons you are proficient with as 1 tier lower.",
+      "afterRules": "Treat the reload property of weapons you are proficient with as 1 tier lower.",
+      "edits": [],
+      "index": 17
+    },
+    {
+      "sourceLine": 92,
+      "depth": 4,
+      "parentIndex": 17,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting",
+        "Rapid reload",
+        "Rapid reload 2"
+      ],
+      "beforeName": "Rapid reload 3",
+      "afterName": "Rapid reload 3",
+      "beforeRules": "Treat the reload property of weapons you are proficient with as 1 tier lower.",
+      "afterRules": "Treat the reload property of weapons you are proficient with as 1 tier lower.",
+      "edits": [],
+      "index": 18
+    },
+    {
+      "sourceLine": 93,
+      "depth": 2,
+      "parentIndex": 14,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting"
+      ],
+      "beforeName": "Point blank shot",
+      "afterName": "Point blank shot",
+      "beforeRules": "Your ranged attacks against targets within 5 feet no longer have disadvantage.",
+      "afterRules": "Your ranged attacks against targets within 5 feet no longer have disadvantage.",
+      "edits": [],
+      "index": 19
+    },
+    {
+      "sourceLine": 94,
+      "depth": 3,
+      "parentIndex": 19,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting",
+        "Point blank shot"
+      ],
+      "beforeName": "Execution",
+      "afterName": "Execution",
+      "beforeRules": "Your crossbow attacks against targets within 5 feet gain a 1d6 bonus to damage. This damage is multiplied on a critical hit.",
+      "afterRules": "Your crossbow attacks against targets within 5 feet gain a 1d6 bonus to damage. This damage is multiplied on a critical hit.",
+      "edits": [],
+      "index": 20
+    },
+    {
+      "sourceLine": 95,
+      "depth": 2,
+      "parentIndex": 14,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting"
+      ],
+      "beforeName": "Snipe",
+      "afterName": "Snipe",
+      "beforeRules": "You can forego your entire turn to make a single ranged attack at advantage. The attack deals an extra 1d6 damage, which is multiplied on a critical hit.",
+      "afterRules": "You can forego your entire turn to make a single ranged attack at advantage. The attack deals an extra 1d6 damage, which is multiplied on a critical hit.",
+      "edits": [],
+      "index": 21
+    },
+    {
+      "sourceLine": 96,
+      "depth": 3,
+      "parentIndex": 21,
+      "parentPath": [
+        "Weapon training",
+        "Sharpshooting",
+        "Snipe"
+      ],
+      "beforeName": "Improved Snipe",
+      "afterName": "Improved snipe",
+      "beforeRules": "Improve the bonus damage of <b>snipe</b> to 2d6.",
+      "afterRules": "Improve the bonus damage of <strong>Snipe</strong> to 2d6.",
+      "edits": [
+        {
+          "before": "<b>snipe</b>",
+          "after": "<b>Snipe</b>"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 22
+    },
+    {
+      "sourceLine": 98,
+      "depth": 0,
+      "parentIndex": null,
+      "parentPath": [],
+      "beforeName": "Armor training",
+      "afterName": "Armor training",
+      "beforeRules": "Gain a +1 bonus to AC while wearing armor.",
+      "afterRules": "Gain a +1 bonus to AC while wearing armor.",
+      "edits": [],
+      "index": 23
+    },
+    {
+      "sourceLine": 99,
+      "depth": 1,
+      "parentIndex": 23,
+      "parentPath": [
+        "Armor training"
+      ],
+      "beforeName": "Armor expertise",
+      "afterName": "Armor expertise",
+      "beforeRules": "Gain a +2 bonus to block checks while armored, so long as your bulk(after calculations) is 0.",
+      "afterRules": "Gain a +2 bonus to block checks while armored, so long as your bulk (after calculations) is 0.",
+      "edits": [
+        {
+          "before": "bulk(after calculations)",
+          "after": "bulk (after calculations)"
+        }
+      ],
+      "index": 24
+    },
+    {
+      "sourceLine": 100,
+      "depth": 2,
+      "parentIndex": 24,
+      "parentPath": [
+        "Armor training",
+        "Armor expertise"
+      ],
+      "beforeName": "Armor specialiation",
+      "afterName": "Armor specialization",
+      "beforeRules": "You may modify a set of armor to perfectly fit you, granting it 1 extra block.",
+      "afterRules": "You may modify a set of armor to perfectly fit you, granting it 1 extra block.",
+      "edits": [],
+      "index": 25
+    },
+    {
+      "sourceLine": 101,
+      "depth": 3,
+      "parentIndex": 25,
+      "parentPath": [
+        "Armor training",
+        "Armor expertise",
+        "Armor specialization"
+      ],
+      "beforeName": "Armor specialization II",
+      "afterName": "Armor specialization II",
+      "beforeRules": "The extra block is increased to 2.",
+      "afterRules": "The extra block is increased to 2.",
+      "edits": [],
+      "index": 26
+    },
+    {
+      "sourceLine": 102,
+      "depth": 1,
+      "parentIndex": 23,
+      "parentPath": [
+        "Armor training"
+      ],
+      "beforeName": "Shield training",
+      "afterName": "Shield training",
+      "beforeRules": "Gain a +2 bonus to block checks while wearing a shield, so long as your bulk(after calculations) is 0.",
+      "afterRules": "Gain a +2 bonus to block checks while wearing a shield, so long as your bulk (after calculations) is 0.",
+      "edits": [
+        {
+          "before": "bulk(after calculations)",
+          "after": "bulk (after calculations)"
+        }
+      ],
+      "index": 27
+    },
+    {
+      "sourceLine": 103,
+      "depth": 2,
+      "parentIndex": 27,
+      "parentPath": [
+        "Armor training",
+        "Shield training"
+      ],
+      "beforeName": "Strong shield bash",
+      "afterName": "Strong shield bash",
+      "beforeRules": "The damage dice of shield bashes is increased by 1 size category.",
+      "afterRules": "The damage dice of shield bashes is increased by 1 size category.",
+      "edits": [],
+      "index": 28
+    },
+    {
+      "sourceLine": 104,
+      "depth": 3,
+      "parentIndex": 28,
+      "parentPath": [
+        "Armor training",
+        "Shield training",
+        "Strong shield bash"
+      ],
+      "beforeName": "Shield bash critical",
+      "afterName": "Shield bash critical",
+      "beforeRules": "If a shield bash attack rolls a critical hit, the reaction cost is refunded. If the shieldbash had no action cost to begin with, you instead restore 1 rest dice.",
+      "afterRules": "If a shield bash attack rolls a critical hit, the reaction cost is refunded. If the shield bash had no action cost to begin with, you instead restore 1 rest dice.",
+      "edits": [
+        {
+          "before": "shieldbash",
+          "after": "shield bash"
+        }
+      ],
+      "index": 29
+    },
+    {
+      "sourceLine": 105,
+      "depth": 1,
+      "parentIndex": 23,
+      "parentPath": [
+        "Armor training"
+      ],
+      "beforeName": "Heavy armor training",
+      "afterName": "Heavy armor training",
+      "beforeRules": "Gain 1 extra block at the start of combat while wearing medium or heavy armor.",
+      "afterRules": "Gain 1 extra block at the start of combat while wearing medium or heavy armor.",
+      "edits": [],
+      "index": 30
+    },
+    {
+      "sourceLine": 106,
+      "depth": 2,
+      "parentIndex": 30,
+      "parentPath": [
+        "Armor training",
+        "Heavy armor training"
+      ],
+      "beforeName": "Weight shifting",
+      "afterName": "Weight shifting",
+      "beforeRules": "Reduce the block granted by armor by 1.",
+      "afterRules": "Reduce the Bulk granted by armor by 1.",
+      "edits": [],
+      "index": 31,
+      "authorClarification": "The author confirmed that the reduction is Bulk, not Block."
+    },
+    {
+      "sourceLine": 107,
+      "depth": 3,
+      "parentIndex": 31,
+      "parentPath": [
+        "Armor training",
+        "Heavy armor training",
+        "Weight shifting"
+      ],
+      "beforeName": "Custom fitting",
+      "afterName": "Custom fitting",
+      "beforeRules": "You may spend 1 rest dice during a rest(requires access to smiths and leatherworkers tools) further reducing the block an armor set grants you by 1. ",
+      "afterRules": "You may spend 1 rest dice during a rest (requires access to smiths' and leatherworkers' tools), further reducing the Bulk an armor set grants you by 1.",
+      "edits": [],
+      "index": 32,
+      "authorClarification": "The author confirmed that the reduction is Bulk, not Block."
+    },
+    {
+      "sourceLine": 108,
+      "depth": 2,
+      "parentIndex": 30,
+      "parentPath": [
+        "Armor training",
+        "Heavy armor training"
+      ],
+      "beforeName": "Armor brace",
+      "afterName": "Armor brace",
+      "beforeRules": "You may choose to reduce an incoming critical attaks damage by half while wearing medium or heavy armor, but this incurs a -1 penalty to it. This can be repaired with smiths tools.",
+      "afterRules": "You may choose to reduce an incoming critical attack's damage by half while wearing medium or heavy armor, but this incurs a -1 penalty to it. This can be repaired with smith's tools.",
+      "edits": [
+        {
+          "before": "critical attaks damage",
+          "after": "critical attack's damage"
+        },
+        {
+          "before": "smiths tools",
+          "after": "smith's tools"
+        }
+      ],
+      "index": 33
+    },
+    {
+      "sourceLine": 109,
+      "depth": 1,
+      "parentIndex": 23,
+      "parentPath": [
+        "Armor training"
+      ],
+      "beforeName": "Agile armor training",
+      "afterName": "Agile armor training",
+      "beforeRules": "While wearing light armor, attacks of opportunity against incur disadvantage.",
+      "afterRules": "While wearing light armor, attacks of opportunity against you incur disadvantage.",
+      "edits": [
+        {
+          "before": "of opportunity against incur",
+          "after": "of opportunity against you incur"
+        }
+      ],
+      "index": 34
+    },
+    {
+      "sourceLine": 110,
+      "depth": 2,
+      "parentIndex": 34,
+      "parentPath": [
+        "Armor training",
+        "Agile armor training"
+      ],
+      "beforeName": "Agile combat training",
+      "afterName": "Agile combat training",
+      "beforeRules": "While wearing none, light, or medium armor, you may reduce your initiative in place of a spending a reaction. You may only do so once per round, and the reduction is 1d3 for no armor, 1d4 for light, and 2d4 for medium. You cannot use this ability when below an initiative of 1. This cannot gran additional turns.",
+      "afterRules": "While wearing none, light, or medium armor, you may reduce your initiative in place of spending a reaction. You may only do so once per round, and the reduction is 1d3 for no armor, 1d4 for light, and 2d4 for medium. You cannot use this ability when below an initiative of 1. This cannot grant additional turns.",
+      "edits": [
+        {
+          "before": "in place of a spending",
+          "after": "in place of spending"
+        },
+        {
+          "before": "cannot gran additional",
+          "after": "cannot grant additional"
+        }
+      ],
+      "index": 35
+    },
+    {
+      "sourceLine": 111,
+      "depth": 1,
+      "parentIndex": 23,
+      "parentPath": [
+        "Armor training"
+      ],
+      "beforeName": "Juggernaut",
+      "afterName": "Juggernaut",
+      "beforeRules": "Add your bulk(before calculations) to the damage of your shield bash and ram attacks.",
+      "afterRules": "Add your bulk (before calculations) to the damage of your shield bash and ram attacks.",
+      "edits": [
+        {
+          "before": "bulk(before calculations)",
+          "after": "bulk (before calculations)"
+        }
+      ],
+      "index": 36
+    },
+    {
+      "sourceLine": 112,
+      "depth": 2,
+      "parentIndex": 36,
+      "parentPath": [
+        "Armor training",
+        "Juggernaut"
+      ],
+      "beforeName": "Armored sprint",
+      "afterName": "Armored sprint",
+      "beforeRules": "Reduce the slow property of armor you wear by 1.",
+      "afterRules": "Reduce the slow property of armor you wear by 1.",
+      "edits": [],
+      "index": 37
+    },
+    {
+      "sourceLine": 113,
+      "depth": 1,
+      "parentIndex": 23,
+      "parentPath": [
+        "Armor training"
+      ],
+      "beforeName": "Bodyguard",
+      "afterName": "Bodyguard",
+      "beforeRules": "You may spend a reaction to attempt to block an incoming attack which is targeting an ally within 5ft. Spend 1 block, make a block check vs the incoming attacks DC or attack roll(whichever is lowest.) On a success, the attack is negated.",
+      "afterRules": "You may spend a reaction to attempt to block an incoming attack which is targeting an ally within 5ft. Spend 1 block, make a block check vs the incoming attack's DC or attack roll (whichever is lowest). On a success, the attack is negated.",
+      "edits": [
+        {
+          "before": "incoming attacks DC",
+          "after": "incoming attack's DC"
+        },
+        {
+          "before": "attack roll(whichever is lowest.)",
+          "after": "attack roll (whichever is lowest)."
+        }
+      ],
+      "index": 38
+    },
+    {
+      "sourceLine": 114,
+      "depth": 2,
+      "parentIndex": 38,
+      "parentPath": [
+        "Armor training",
+        "Bodyguard"
+      ],
+      "beforeName": "Hold the line",
+      "afterName": "Hold the line",
+      "beforeRules": "You may spend a reaction to prevent an allys movement, whether being pushed or pulled, reducing it by 10ft.",
+      "afterRules": "You may spend a reaction to prevent an ally's movement, whether being pushed or pulled, reducing it by 10ft.",
+      "edits": [
+        {
+          "before": "an allys movement",
+          "after": "an ally's movement"
+        }
+      ],
+      "index": 39
+    },
+    {
+      "sourceLine": 115,
+      "depth": 2,
+      "parentIndex": 38,
+      "parentPath": [
+        "Armor training",
+        "Bodyguard"
+      ],
+      "beforeName": "Bodyblock",
+      "afterName": "Bodyblock",
+      "beforeRules": "You may spend a reaction to attempt to block a nearby enemies movement, so long as its path intersects a 5ft area around you. Make a contested athletics checks vs the enemies. The enemy may choose accrobatics. If you succeed, the enemies movement ends.",
+      "afterRules": "You may spend a reaction to attempt to block a nearby enemy's movement, so long as its path intersects a 5ft area around you. Make a contested Athletics check vs the enemy's. The enemy may choose Acrobatics. If you succeed, the enemy's movement ends.",
+      "edits": [
+        {
+          "before": "a nearby enemies movement",
+          "after": "a nearby enemy's movement"
+        },
+        {
+          "before": "a contested athletics checks vs the enemies",
+          "after": "a contested Athletics check vs the enemy's"
+        },
+        {
+          "before": "choose accrobatics",
+          "after": "choose Acrobatics"
+        },
+        {
+          "before": "the enemies movement ends",
+          "after": "the enemy's movement ends"
+        }
+      ],
+      "index": 40
+    },
+    {
+      "sourceLine": 117,
+      "depth": 0,
+      "parentIndex": null,
+      "parentPath": [],
+      "beforeName": "Survival training",
+      "afterName": "Survival training",
+      "beforeRules": "Gain a +1 bonus to stealth, survival, medicine, and nature checks. The <b>tool</b> weapon property grants a further +1 bonus to you.",
+      "afterRules": "Gain a +1 bonus to Stealth, Survival, Medicine, and Nature checks. The <strong>tool</strong> weapon property grants a further +1 bonus to you.",
+      "edits": [
+        {
+          "before": "stealth, survival, medicine, and nature",
+          "after": "Stealth, Survival, Medicine, and Nature"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 41
+    },
+    {
+      "sourceLine": 118,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Thrown weapon training",
+      "afterName": "Thrown weapon training",
+      "beforeRules": "Double the range of your thrown weapon attacks.",
+      "afterRules": "Double the range of your thrown weapon attacks.",
+      "edits": [],
+      "index": 42
+    },
+    {
+      "sourceLine": 119,
+      "depth": 2,
+      "parentIndex": 42,
+      "parentPath": [
+        "Survival training",
+        "Thrown weapon training"
+      ],
+      "beforeName": "Pinning throw",
+      "afterName": "Pinning throw",
+      "beforeRules": "Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.",
+      "afterRules": "Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.",
+      "edits": [],
+      "index": 43
+    },
+    {
+      "sourceLine": 120,
+      "depth": 2,
+      "parentIndex": 42,
+      "parentPath": [
+        "Survival training",
+        "Thrown weapon training"
+      ],
+      "beforeName": "Concusive throw",
+      "afterName": "Concussive throw",
+      "beforeRules": "You can opt to make a <b>concusive throw</b> when making a thrown weapon attack which deals bludgeoning or piercing damage. The attack stuns the target for 1 round instead of critically striking. This only applies to direct attacks, and not splash or aoe effects.",
+      "afterRules": "You can opt to make a <strong>Concussive throw</strong> when making a thrown weapon attack which deals bludgeoning or piercing damage. The attack stuns the target for 1 round instead of critically striking. This only applies to direct attacks, and not splash or AoE effects.",
+      "edits": [
+        {
+          "before": "<b>concusive throw</b>",
+          "after": "<b>Concussive throw</b>"
+        },
+        {
+          "before": "aoe effects",
+          "after": "AoE effects"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 44
+    },
+    {
+      "sourceLine": 121,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Conditioning",
+      "afterName": "Conditioning",
+      "beforeRules": "Gain a +1 bonus to physical saves.",
+      "afterRules": "Gain a +1 bonus to physical saves.",
+      "edits": [],
+      "index": 45
+    },
+    {
+      "sourceLine": 122,
+      "depth": 2,
+      "parentIndex": 45,
+      "parentPath": [
+        "Survival training",
+        "Conditioning"
+      ],
+      "beforeName": "Extended conditioning",
+      "afterName": "Extended conditioning",
+      "beforeRules": "Gain a further +2 bonus to a physical save of choice.",
+      "afterRules": "Gain a further +2 bonus to a physical save of choice.",
+      "edits": [],
+      "index": 46
+    },
+    {
+      "sourceLine": 123,
+      "depth": 2,
+      "parentIndex": 45,
+      "parentPath": [
+        "Survival training",
+        "Conditioning"
+      ],
+      "beforeName": "Physical training",
+      "afterName": "Physical training",
+      "beforeRules": "Gain a +1 bonus to a physical attribute of choice.",
+      "afterRules": "Gain a +1 bonus to a physical attribute of choice.",
+      "edits": [],
+      "index": 47
+    },
+    {
+      "sourceLine": 124,
+      "depth": 2,
+      "parentIndex": 45,
+      "parentPath": [
+        "Survival training",
+        "Conditioning"
+      ],
+      "beforeName": "Fortified will",
+      "afterName": "Fortified will",
+      "beforeRules": "Gain a +2 bonus to wisdom saves.",
+      "afterRules": "Gain a +2 bonus to wisdom saves.",
+      "edits": [],
+      "index": 48
+    },
+    {
+      "sourceLine": 125,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Field repairs",
+      "afterName": "Field repairs",
+      "beforeRules": "Once per rest, you may utilize a resource(rest dice or class resources) costing ability from <i>smiths tools, leatherworkers tools, thieves tools, or alchemists tools</i> to repair or create equipment, free of cost.",
+      "afterRules": "Once per rest, you may utilize a resource-costing (rest dice or class resources) ability from <em>smith's tools, leatherworker's tools, thieves' tools, or alchemist's tools</em> to repair or create equipment, free of cost.",
+      "edits": [
+        {
+          "before": "resource(rest dice or class resources) costing",
+          "after": "resource-costing (rest dice or class resources)"
+        },
+        {
+          "before": "smiths tools, leatherworkers tools, thieves tools, or alchemists tools",
+          "after": "smith's tools, leatherworker's tools, thieves' tools, or alchemist's tools"
+        },
+        {
+          "before": "<i>",
+          "after": "<em>"
+        },
+        {
+          "before": "</i>",
+          "after": "</em>"
+        }
+      ],
+      "index": 49
+    },
+    {
+      "sourceLine": 126,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Weight training",
+      "afterName": "Weight training",
+      "beforeRules": "Treat your strength score as 2 higher for determining bulk reduction and carry capacity.",
+      "afterRules": "Treat your strength score as 2 higher for determining bulk reduction and carry capacity.",
+      "edits": [],
+      "index": 50
+    },
+    {
+      "sourceLine": 127,
+      "depth": 2,
+      "parentIndex": 50,
+      "parentPath": [
+        "Survival training",
+        "Weight training"
+      ],
+      "beforeName": "Extended weight training",
+      "afterName": "Extended weight training",
+      "beforeRules": "Treat your strength score as a further 2 higher for determining bulk reduction and carry capacity.",
+      "afterRules": "Treat your strength score as a further 2 higher for determining bulk reduction and carry capacity.",
+      "edits": [],
+      "index": 51
+    },
+    {
+      "sourceLine": 128,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Self-defence training",
+      "afterName": "Self-defence training",
+      "beforeRules": "While wielding no weapons or shields, gain a +1 bonus to AC and block checks. Otherwise, gain 1 extra block at the start of combat.",
+      "afterRules": "While wielding no weapons or shields, gain a +1 bonus to AC and block checks. Otherwise, gain 1 extra block at the start of combat.",
+      "edits": [],
+      "index": 52
+    },
+    {
+      "sourceLine": 129,
+      "depth": 2,
+      "parentIndex": 52,
+      "parentPath": [
+        "Survival training",
+        "Self-defence training"
+      ],
+      "beforeName": "Brawl tactics",
+      "afterName": "Brawl tactics",
+      "beforeRules": "Your unarmed attacks deal an extra 1d4 damage if your previous attack was not an unarmed attack.",
+      "afterRules": "Your unarmed attacks deal an extra 1d4 damage if your previous attack was not an unarmed attack.",
+      "edits": [],
+      "index": 53
+    },
+    {
+      "sourceLine": 130,
+      "depth": 2,
+      "parentIndex": 52,
+      "parentPath": [
+        "Survival training",
+        "Self-defence training"
+      ],
+      "beforeName": "Footwork",
+      "afterName": "Footwork",
+      "beforeRules": "You can move 5ft as a free action before or after you make an attack. Each attack may only grant one. This allows you to treat an attacks range as 5ft further if the target would be in range, but it commits you to carrying out the action.",
+      "afterRules": "You can move 5ft as a free action before or after you make an attack. Each attack may only grant one. This allows you to treat an attack's range as 5ft further if the target would be in range, but it commits you to carrying out the action.",
+      "edits": [
+        {
+          "before": "an attacks range",
+          "after": "an attack's range"
+        }
+      ],
+      "index": 54
+    },
+    {
+      "sourceLine": 131,
+      "depth": 3,
+      "parentIndex": 54,
+      "parentPath": [
+        "Survival training",
+        "Self-defence training",
+        "Footwork"
+      ],
+      "beforeName": "Swift footwork",
+      "afterName": "Swift footwork",
+      "beforeRules": "When an enemy misses an attack, you may reduce your initiative by 1 to move 5ft without provoking a reaction. This can only happen once per turn. ",
+      "afterRules": "When an enemy misses an attack, you may reduce your initiative by 1 to move 5ft without provoking a reaction. This can only happen once per turn.",
+      "edits": [],
+      "index": 55
+    },
+    {
+      "sourceLine": 132,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Ruthlessness",
+      "afterName": "Ruthlessness",
+      "beforeRules": "Gain a +1d4 bonus to hit and block DC for your attacks of opportunity.",
+      "afterRules": "Gain a +1d4 bonus to hit and block DC for your attacks of opportunity.",
+      "edits": [],
+      "index": 56
+    },
+    {
+      "sourceLine": 133,
+      "depth": 2,
+      "parentIndex": 56,
+      "parentPath": [
+        "Survival training",
+        "Ruthlessness"
+      ],
+      "beforeName": "Opportunism",
+      "afterName": "Opportunism",
+      "beforeRules": "When an attack of opportunity, a shield bash, or a reaction that requires a d20 roll results in a natural 20, the reaction cost is refunded.",
+      "afterRules": "When an attack of opportunity, a shield bash, or a reaction that requires a d20 roll results in a natural 20, the reaction cost is refunded.",
+      "edits": [],
+      "index": 57
+    },
+    {
+      "sourceLine": 134,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Endurance training",
+      "afterName": "Endurance training",
+      "beforeRules": "Ignore 1 point of fatigue damage once per rest.",
+      "afterRules": "Ignore 1 point of fatigue damage once per rest.",
+      "edits": [],
+      "index": 58
+    },
+    {
+      "sourceLine": 135,
+      "depth": 2,
+      "parentIndex": 58,
+      "parentPath": [
+        "Survival training",
+        "Endurance training"
+      ],
+      "beforeName": "Ignore pain",
+      "afterName": "Ignore pain",
+      "beforeRules": "Once per rest, you may make a wisdom or constitution save vs the damage taken, reducing it to 1 on a success. Failing the effect does not count towards the per-rest limit.",
+      "afterRules": "Once per rest, you may make a wisdom or constitution save vs the damage taken, reducing it to 1 on a success. Failing the effect does not count towards the per-rest limit.",
+      "edits": [],
+      "index": 59
+    },
+    {
+      "sourceLine": 136,
+      "depth": 1,
+      "parentIndex": 41,
+      "parentPath": [
+        "Survival training"
+      ],
+      "beforeName": "Sprint",
+      "afterName": "Sprint",
+      "beforeRules": "Your movement speed is treated as 5ft higher so long as you commit to spending all possible actions for movement.",
+      "afterRules": "Your movement speed is treated as 5ft higher so long as you commit to spending all possible actions for movement.",
+      "edits": [],
+      "index": 60
+    },
+    {
+      "sourceLine": 138,
+      "depth": 0,
+      "parentIndex": null,
+      "parentPath": [],
+      "beforeName": "Tactics training",
+      "afterName": "Tactics training",
+      "beforeRules": "Once per long rest, you can grant an ally within 30 feet advantage on a d20 roll as a reaction to them making the roll. They must be able to at least see or hear you, or you must be able to interact with them or the subject of the roll.",
+      "afterRules": "Once per long rest, you can grant an ally within 30 feet advantage on a d20 roll as a reaction to them making the roll. They must be able to at least see or hear you, or you must be able to interact with them or the subject of the roll.",
+      "edits": [],
+      "index": 61
+    },
+    {
+      "sourceLine": 139,
+      "depth": 1,
+      "parentIndex": 61,
+      "parentPath": [
+        "Tactics training"
+      ],
+      "beforeName": "Rallying call",
+      "afterName": "Rallying call",
+      "beforeRules": "Once per rest you can do a rallying call for you allies during combat as a free action. All allies within hearing restore 1 fatigue, and gain a +1 to their next save, attack, ability check, or death save.",
+      "afterRules": "Once per rest you can do a rallying call for your allies during combat as a free action. All allies within hearing restore 1 fatigue, and gain a +1 to their next save, attack, ability check, or death save.",
+      "edits": [
+        {
+          "before": "for you allies",
+          "after": "for your allies"
+        }
+      ],
+      "index": 62
+    },
+    {
+      "sourceLine": 140,
+      "depth": 2,
+      "parentIndex": 62,
+      "parentPath": [
+        "Tactics training",
+        "Rallying call"
+      ],
+      "beforeName": "Grant orders",
+      "afterName": "Grant orders",
+      "beforeRules": "Once per turn, you may spend a bonus action to issue an order to an ally within 10ft, granting them an extra bonus or move action for their next turn. Can only target allies whose turn comes after yours. ",
+      "afterRules": "Once per turn, you may spend a bonus action to issue an order to an ally within 10ft, granting them an extra bonus or move action for their next turn. Can only target allies whose turn comes after yours.",
+      "edits": [],
+      "index": 63
+    },
+    {
+      "sourceLine": 141,
+      "depth": 3,
+      "parentIndex": 63,
+      "parentPath": [
+        "Tactics training",
+        "Rallying call",
+        "Grant orders"
+      ],
+      "beforeName": "Vigilant orders",
+      "afterName": "Vigilant orders",
+      "beforeRules": "When you use <b>Grant orders<b> you may instead grant a reaction.",
+      "afterRules": "When you use <strong>Grant orders</strong>, you may instead grant a reaction.",
+      "edits": [
+        {
+          "before": "<b>Grant orders<b> you",
+          "after": "<b>Grant orders</b>, you"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 64
+    },
+    {
+      "sourceLine": 142,
+      "depth": 3,
+      "parentIndex": 63,
+      "parentPath": [
+        "Tactics training",
+        "Rallying call",
+        "Grant orders"
+      ],
+      "beforeName": "Defensive orders",
+      "afterName": "Defensive orders",
+      "beforeRules": "When you use a <b>Grant orders</b> you may instead grant a +1d3 bonus to a strength, dexterity, or wisdom saves until the start of your next turn.",
+      "afterRules": "When you use <strong>Grant orders</strong>, you may instead grant a +1d3 bonus to a strength, dexterity, or wisdom saves until the start of your next turn.",
+      "edits": [
+        {
+          "before": "use a <b>Grant orders</b> you",
+          "after": "use <b>Grant orders</b>, you"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 65
+    },
+    {
+      "sourceLine": 143,
+      "depth": 2,
+      "parentIndex": 62,
+      "parentPath": [
+        "Tactics training",
+        "Rallying call"
+      ],
+      "beforeName": "Sentinel",
+      "afterName": "Sentinel",
+      "beforeRules": "When an ally within 5ft of you would be pushed, moved, or pulled, you may spend a reaction to either contest the pull entirely(may require a contested athletics or weapon attack check) or to simply reduce it by 10ft. This may also be used in reaction to an ally becoming prone, allowing them to immediately stand up, and treating the fall as 5ft of reduced push distance.",
+      "afterRules": "When an ally within 5ft of you would be pushed, moved, or pulled, you may spend a reaction to either contest the pull entirely (may require a contested athletics or weapon attack check) or to simply reduce it by 10ft. This may also be used in reaction to an ally becoming prone, allowing them to immediately stand up, and treating the fall as 5ft of reduced push distance.",
+      "edits": [
+        {
+          "before": "entirely(may",
+          "after": "entirely (may"
+        }
+      ],
+      "index": 66
+    },
+    {
+      "sourceLine": 144,
+      "depth": 1,
+      "parentIndex": 61,
+      "parentPath": [
+        "Tactics training"
+      ],
+      "beforeName": "Reposition",
+      "afterName": "Reposition",
+      "beforeRules": "The first attack of opportunity against you each round has disadvantage.",
+      "afterRules": "The first attack of opportunity against you each round has disadvantage.",
+      "edits": [],
+      "index": 67
+    },
+    {
+      "sourceLine": 145,
+      "depth": 2,
+      "parentIndex": 67,
+      "parentPath": [
+        "Tactics training",
+        "Reposition"
+      ],
+      "beforeName": "Safeshot",
+      "afterName": "Safeshot",
+      "beforeRules": "You may disengage up to 10ft as a bonus action. If you wield a ranged weapon, you make an attack against the target of your disengage. The attack has disadvantage.",
+      "afterRules": "You may disengage up to 10ft as a bonus action. If you wield a ranged weapon, you make an attack against the target of your disengage. The attack has disadvantage.",
+      "edits": [],
+      "index": 68
+    },
+    {
+      "sourceLine": 146,
+      "depth": 3,
+      "parentIndex": 68,
+      "parentPath": [
+        "Tactics training",
+        "Reposition",
+        "Safeshot"
+      ],
+      "beforeName": "Improved safeshot",
+      "afterName": "Improved safeshot",
+      "beforeRules": "The disengage distance is increased to 15ft, and the attack no longer incurs disadvantage.",
+      "afterRules": "The disengage distance is increased to 15ft, and the attack no longer incurs disadvantage.",
+      "edits": [],
+      "index": 69
+    },
+    {
+      "sourceLine": 147,
+      "depth": 2,
+      "parentIndex": 67,
+      "parentPath": [
+        "Tactics training",
+        "Reposition"
+      ],
+      "beforeName": "Heightened awareness",
+      "afterName": "Heightened awareness",
+      "beforeRules": "You have advantage on saves vs spells and effects that would cause you to become dazed, disoriented, or confused. Gain a +1 bonus to cartography checks.",
+      "afterRules": "You have advantage on saves vs spells and effects that would cause you to become dazed, disoriented, or confused. Gain a +1 bonus to Cartography checks.",
+      "edits": [
+        {
+          "before": "bonus to cartography checks",
+          "after": "bonus to Cartography checks"
+        }
+      ],
+      "index": 70
+    },
+    {
+      "sourceLine": 148,
+      "depth": 3,
+      "parentIndex": 70,
+      "parentPath": [
+        "Tactics training",
+        "Reposition",
+        "Heightened awareness"
+      ],
+      "beforeName": null,
+      "afterName": "Invisible-target fighting",
+      "beforeRules": "When making attacks against invisible targets that are adjacent to you, incur no disadvantage. ",
+      "afterRules": "When making attacks against invisible targets that are adjacent to you, incur no disadvantage.",
+      "edits": [],
+      "index": 71
+    },
+    {
+      "sourceLine": 149,
+      "depth": 1,
+      "parentIndex": 61,
+      "parentPath": [
+        "Tactics training"
+      ],
+      "beforeName": "Flank tactics",
+      "afterName": "Flank tactics",
+      "beforeRules": "When an ally attacks an enemy within melee weapon reach of you, you may spend your reaction to assist, rolling your own weapons attack in addition to your allies. If your ally misses, your attack rolls result is used instead.",
+      "afterRules": "When an ally attacks an enemy within melee weapon reach of you, you may spend your reaction to assist, rolling your own weapon's attack in addition to your ally's. If your ally misses, your attack roll's result is used instead.",
+      "edits": [
+        {
+          "before": "your own weapons attack in addition to your allies",
+          "after": "your own weapon's attack in addition to your ally's"
+        },
+        {
+          "before": "your attack rolls result",
+          "after": "your attack roll's result"
+        }
+      ],
+      "index": 72
+    },
+    {
+      "sourceLine": 150,
+      "depth": 2,
+      "parentIndex": 72,
+      "parentPath": [
+        "Tactics training",
+        "Flank tactics"
+      ],
+      "beforeName": "Expose enemy flank",
+      "afterName": "Expose enemy flank",
+      "beforeRules": "When critially striking an enemy, you may spend a bonus reaction or move action to make them <b>exposed</b>, granting the next attack against them advantage. This applies to all weapons you wield.",
+      "afterRules": "When critically striking an enemy, you may spend a bonus reaction or move action to make them <strong>exposed</strong>, granting the next attack against them advantage. This applies to all weapons you wield.",
+      "edits": [
+        {
+          "before": "critially striking",
+          "after": "critically striking"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 73
+    },
+    {
+      "sourceLine": 151,
+      "depth": 2,
+      "parentIndex": 72,
+      "parentPath": [
+        "Tactics training",
+        "Flank tactics"
+      ],
+      "beforeName": "Team takedown",
+      "afterName": "Team takedown",
+      "beforeRules": "When you and an ally are both adjacen to a creature which the ally wishes to use a rest dice costing and damage dealing ability on, you may spend a reaction and 1 rest dice to pay for 1 rest dice worth of the allies ability cost.          ",
+      "afterRules": "When you and an ally are both adjacent to a creature which the ally wishes to use a rest dice costing and damage dealing ability on, you may spend a reaction and 1 rest dice to pay for 1 rest dice worth of the ally's ability cost.",
+      "edits": [
+        {
+          "before": "both adjacen to",
+          "after": "both adjacent to"
+        },
+        {
+          "before": "the allies ability cost",
+          "after": "the ally's ability cost"
+        }
+      ],
+      "index": 74
+    },
+    {
+      "sourceLine": 152,
+      "depth": 2,
+      "parentIndex": 72,
+      "parentPath": [
+        "Tactics training",
+        "Flank tactics"
+      ],
+      "beforeName": "Quick swap",
+      "afterName": "Quick swap",
+      "beforeRules": "You may swap tiles with a willing ally as a free action when not attacked or targeted, once per round.",
+      "afterRules": "You may swap tiles with a willing ally as a free action when not attacked or targeted, once per round.",
+      "edits": [],
+      "index": 75
+    },
+    {
+      "sourceLine": 153,
+      "depth": 2,
+      "parentIndex": 72,
+      "parentPath": [
+        "Tactics training",
+        "Flank tactics"
+      ],
+      "beforeName": "Strike first",
+      "afterName": "Strike first",
+      "beforeRules": "When an enemy enters your reach, you may spend a reaction to make a melee weapon attack against them. ",
+      "afterRules": "When an enemy enters your reach, you may spend a reaction to make a melee weapon attack against them.",
+      "edits": [],
+      "index": 76
+    },
+    {
+      "sourceLine": 154,
+      "depth": 1,
+      "parentIndex": 61,
+      "parentPath": [
+        "Tactics training"
+      ],
+      "beforeName": "Strategic reserve",
+      "afterName": "Strategic reserve",
+      "beforeRules": "Increase your rest dice maximum by 1.",
+      "afterRules": "Increase your rest dice maximum by 1.",
+      "edits": [],
+      "index": 77
+    },
+    {
+      "sourceLine": 155,
+      "depth": 2,
+      "parentIndex": 77,
+      "parentPath": [
+        "Tactics training",
+        "Strategic reserve"
+      ],
+      "beforeName": "Attunement training",
+      "afterName": "Attunement training",
+      "beforeRules": "When attuning to a magical weapon, you may grant it a +1 bonus to damage. The bonus damage can be force, fire, or psychic. No more than 1 weapon may benefit from this effect.",
+      "afterRules": "When attuning to a magical weapon, you may grant it a +1 bonus to damage. The bonus damage can be force, fire, or psychic. No more than 1 weapon may benefit from this effect.",
+      "edits": [],
+      "index": 78
+    },
+    {
+      "sourceLine": 156,
+      "depth": 3,
+      "parentIndex": 78,
+      "parentPath": [
+        "Tactics training",
+        "Strategic reserve",
+        "Attunement training"
+      ],
+      "beforeName": "Twin attunement",
+      "afterName": "Twin attunement",
+      "beforeRules": "Your elemental <b>attunement training</b> damage bonus may be applied to up to 2 weapons at once, and is increased by 1 size category (1 > 1d3 > 1d4 > 1d6 > 1d8)",
+      "afterRules": "Your elemental <strong>Attunement training</strong> damage bonus may be applied to up to 2 weapons at once, and is increased by 1 size category (1 > 1d3 > 1d4 > 1d6 > 1d8)",
+      "edits": [
+        {
+          "before": "<b>attunement training</b>",
+          "after": "<b>Attunement training</b>"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 79
+    },
+    {
+      "sourceLine": 157,
+      "depth": 3,
+      "parentIndex": 78,
+      "parentPath": [
+        "Tactics training",
+        "Strategic reserve",
+        "Attunement training"
+      ],
+      "beforeName": "Greater attunement",
+      "afterName": "Greater attunement",
+      "beforeRules": "You elemental <b>attunement training</b> bonus is increased by 1 dice size category (1 > 1d3 > 1d4 > 1d6 > 1d8)",
+      "afterRules": "Your elemental <strong>Attunement training</strong> bonus is increased by 1 dice size category (1 > 1d3 > 1d4 > 1d6 > 1d8)",
+      "edits": [
+        {
+          "before": "You elemental",
+          "after": "Your elemental"
+        },
+        {
+          "before": "<b>attunement training</b>",
+          "after": "<b>Attunement training</b>"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 80
+    },
+    {
+      "sourceLine": 158,
+      "depth": 4,
+      "parentIndex": 80,
+      "parentPath": [
+        "Tactics training",
+        "Strategic reserve",
+        "Attunement training",
+        "Greater attunement"
+      ],
+      "beforeName": "Weapon attunement expertise",
+      "afterName": "Weapon attunement expertise",
+      "beforeRules": "You may spend 1 rest dice and a component(a minor soul gem, a mana potion, or silver dust worth 10 gold) during a rest to enhance an <b>attunement training</b> enhanced weapon, increasing its damage bonus by 2 size categories until rest (1 > 1d3 > 1d4 > 1d6 > 1d8)",
+      "afterRules": "You may spend 1 rest dice and a component (a minor soul gem, a mana potion, or silver dust worth 10 gold) during a rest to enhance an <strong>Attunement training</strong>-enhanced weapon, increasing its damage bonus by 2 size categories until rest (1 > 1d3 > 1d4 > 1d6 > 1d8)",
+      "edits": [
+        {
+          "before": "a component(a",
+          "after": "a component (a"
+        },
+        {
+          "before": "<b>attunement training</b> enhanced",
+          "after": "<b>Attunement training</b>-enhanced"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 81
+    },
+    {
+      "sourceLine": 159,
+      "depth": 2,
+      "parentIndex": 77,
+      "parentPath": [
+        "Tactics training",
+        "Strategic reserve"
+      ],
+      "beforeName": "Warding sign",
+      "afterName": "Warding sign",
+      "beforeRules": "As a reaction, you may spend 3 rest dice, or 2 rest dice and 1 damage to fatigue, to gain a +1d4 bonus to a strength, dexterity, or wisdom save vs a spell that is targeting you.",
+      "afterRules": "As a reaction, you may spend 3 rest dice, or 2 rest dice and 1 damage to fatigue, to gain a +1d4 bonus to a strength, dexterity, or wisdom save vs a spell that is targeting you.",
+      "edits": [],
+      "index": 82
+    },
+    {
+      "sourceLine": 160,
+      "depth": 3,
+      "parentIndex": 82,
+      "parentPath": [
+        "Tactics training",
+        "Strategic reserve",
+        "Warding sign"
+      ],
+      "beforeName": "Improved warding sign",
+      "afterName": "Improved warding sign",
+      "beforeRules": "Increase the <b>warding sign</b> save bonus to 1d6.",
+      "afterRules": "Increase the <strong>Warding sign</strong> save bonus to 1d6.",
+      "edits": [
+        {
+          "before": "<b>warding sign</b>",
+          "after": "<b>Warding sign</b>"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 83
+    },
+    {
+      "sourceLine": 161,
+      "depth": 4,
+      "parentIndex": 83,
+      "parentPath": [
+        "Tactics training",
+        "Strategic reserve",
+        "Warding sign",
+        "Improved warding sign"
+      ],
+      "beforeName": "Improved warding sign II",
+      "afterName": "Improved warding sign II",
+      "beforeRules": "Increase the <b>warding sign</b> save bonus to 1d8. If you succeed and roll a natural 20 on your save, restore 1 rest dice. if you roll an 8 on the bonus dice, restore 1 rest dice.",
+      "afterRules": "Increase the <strong>Warding sign</strong> save bonus to 1d8. If you succeed and roll a natural 20 on your save, restore 1 rest dice. If you roll an 8 on the bonus dice, restore 1 rest dice.",
+      "edits": [
+        {
+          "before": "<b>warding sign</b>",
+          "after": "<b>Warding sign</b>"
+        },
+        {
+          "before": "dice. if",
+          "after": "dice. If"
+        },
+        {
+          "before": "<b>",
+          "after": "<strong>"
+        },
+        {
+          "before": "</b>",
+          "after": "</strong>"
+        }
+      ],
+      "index": 84
+    }
+  ],
+  "authorClarifications": {
+    "skillAllowance": "Keep the existing amount: two starting picks, recurring levels and class improvements.",
+    "armorReduction": "Weight shifting and Custom fitting both reduce Bulk."
+  }
+}

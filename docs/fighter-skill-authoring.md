@@ -1,6 +1,6 @@
 # Editing Fighter skills
 
-Edit `data/classes/fighter/base.yaml`, under **Fighting skills → skills**. Each skill's printed rule, actual sheet bonuses and child skills live in the same entry. Other classes and subclasses now use the same local bonuses with their existing list structures; see [editing class abilities](class-ability-authoring.md).
+Edit `data/classes/fighter/base.yaml`, under **Fighting Skills → skills**. Each skill's printed rule, actual sheet bonuses and child skills live in the same entry. The 10 December remake has 85 skills under Weapon training, Armor training, Survival training and Tactics training. Other classes and subclasses use the same local bonuses with their existing list structures; see [editing class abilities](class-ability-authoring.md).
 
 ```yaml
 - name: Armor training
@@ -22,7 +22,9 @@ Each skill starts with `name` so an editor can show its name when the entry is c
 
 `bonuses` supplies the actual supported automatic effects. To change Armor training from +1 to +2 AC, change its sentence and `ac: 1` to `ac: 2` **in this entry**. The build does not infer a numeric bonus from arbitrary prose. A skill with no bonus declaration remains usable as a printed table rule.
 
-`children` are the skills that require this skill. Adding or moving an entry here changes the prerequisites in both the compendium tree and the character builder. Keep optional crafting/item lists inside their original `rules` block, with one leading space before their bullets, rather than turning them into skills. The existing unusual sublists retain their original interpretation.
+`children` are the skills that require this skill. Adding or moving an entry here changes the prerequisites in both the compendium tree and the character builder. Keep crafting/item lists inside their original `rules` block rather than turning them into skills. The otherwise unnamed nested invisible-target benefit now has its own entry under Heightened awareness.
+
+Keep the section name `Fighting Skills`: the existing level grants, feats and subclasses refer to it. Fighter starts with two picks, gains one per further Fighter level, and keeps its additional class-improvement grants. This allowance was confirmed for the remake.
 
 ## Ordinary bonuses
 
@@ -36,9 +38,19 @@ An unconditional bonus is a short mapping:
     restDice: 1
 ```
 
-Other existing Fighter examples use `speed`, `armorBulkReduction`, `armorSlowReduction`, `skillBonuses`, `saveBonuses` and `reductions`. Copy an existing matching skill when adding a similar benefit. The full supported vocabulary is in [the effect reference](character-automation-reference.md).
+Current Fighter examples use `armorBulkReduction`, `armorSlowReduction`, `skillBonuses` and `saveBonuses`. Weight shifting reduces Bulk by one; it does not reduce Block. The full supported vocabulary is in [the effect reference](character-automation-reference.md).
 
-Equipment-dependent bonuses use a list of conditions. Existing examples use `armor`, `medium-or-heavy-armor`, `shield`, `no-weapons-or-shield` and `weapons-or-shield`. Self defense training has two rows for its two cases. Keep the condition and numbers together. Unsupported fields or conditions produce a build error naming the affected skill.
+Equipment-dependent bonuses use a list of conditions. Current examples use `armor`, `medium-or-heavy-armor`, `armor-at-zero-bulk`, `shield-at-zero-bulk`, `no-weapons-or-shield` and `weapons-or-shield`. Self-defence training has two rows for its two cases. Zero-Bulk conditions check equipment Bulk after flat Bulk reductions. Strength's separate mitigation of the AC penalty does not make equipment Bulk zero. Unsupported fields or conditions produce a build error naming the affected skill.
+
+Weight training uses `armorBulkStrength: 2` to treat the Strength score as two higher for armor's Bulk AC penalty. Extended weight training adds another two. These effects leave the actual ability score, attacks, saves and armor Slow unchanged. Apply the printed carrying-capacity benefit at the table.
+
+## Weapon and roll choices
+
+Weapon training keeps its weapon-group choice and `weaponGroupProficiency` effect in its own `automation`. The selected group's trained attacks gain the proficiency adjustment to hit and to Block DC. It grants no proficiency or damage bonus. Weapon expertise either expands that original choice to two distinct groups or adds `weaponGroupBlockDC` to the group selected for its DC benefit. In DC mode, select your existing Weapon training group. Changing mode removes the former benefit while retaining saved answers.
+
+Sharpshooting uses `rangedBlockDC: 2` for ranged and thrown attacks. High ground and Heightened awareness use the existing [contextual roll rules](character-context-rules.md). The roll dialog asks for relevant elevation, condition or Cartography facts; these bonuses only apply when those facts match.
+
+Custom fitting and Armor specialization modify an individual armor set. Their costs and effects remain printed rules to apply to that item. Do not add a blanket character bonus that would modify every equipped set. Reactions, critical triggers, maneuvers and other rules without a supported declaration likewise retain their complete printed text.
 
 The author removed the arcane ward and Vital strike branches, including both Hex training III entries, on 6 December 2026. The snapshots below preserve that older content as reference evidence. Advanced `automation` controls use the existing [choices and grants fields](character-automation.md). A wholly new kind of automatic mechanic can still require engine support; ordinary supported numeric changes do not require AI or code edits.
 
@@ -50,4 +62,6 @@ The complete old source is preserved at [reference/classes/fighter-before-local-
 
 The immediately preceding `intro`/`skills` layout, before names were separated from rules, is also preserved at [reference/classes/before-local-abilities-2026-12-05/fighter/base.yaml](../reference/classes/before-local-abilities-2026-12-05/fighter/base.yaml). That snapshot's manifest verifies its original bytes.
 
-To restore the previous authoring layout, copy that backup over `data/classes/fighter/base.yaml` and rebuild. This restores only Fighter; other files are unaffected. Keep a copy of any newer Fighter edits first.
+The source immediately before the remake is [before-remake.yaml](../reference/classes/fighter-remake-2026-12-10/before-remake.yaml). V's complete concept, including the retired tree alongside the preview, is [v-concept.yaml](../reference/classes/fighter-remake-2026-12-10/v-concept.yaml). Their companion manifest records revisions and SHA-256 hashes. These files are outside published data.
+
+To restore a previous source, copy the chosen backup over `data/classes/fighter/base.yaml` and rebuild. This restores only Fighter. Keep a copy of any newer Fighter edits first.

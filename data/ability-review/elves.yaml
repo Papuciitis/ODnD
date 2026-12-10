@@ -109,9 +109,9 @@ entries:
   current_rules:
   - section: classes
     name: Fighter
-    feature: Fighting skills / High-ground
-    notes: V. has now added a +1d3 ranged attack bonus against lower targets; compare that current rule
-      with the source elf's advantage rather than creating a duplicate.
+    feature: Fighting Skills / Weapon training / Sharpshooting / High ground
+    notes: V. has now added a +1d3 ranged attack bonus against lower targets; compare that current rule with the
+      source elf's advantage rather than creating a duplicate.
   review:
     status: needs-design
     author_response: weapon ; high-ground training could go into fighter or ranger
@@ -2071,18 +2071,20 @@ entries:
     add +4 AC against that attack, potentially turning it into a miss. If it still hits, ordinary Block
     remains available; this reaction neither supplies nor refunds Block. Recover uses after 24 hours.
   proposed_destination: Fighter Parry review — limited-use version
-  findings: The source grants an AC increase; current Fighter Parry instead grants an attack after a successful
-    Counter.
+  findings: The source grants an AC increase. The remade Fighter Parry instead grants a reaction attack after
+    a successful melee Block, and Deadly counter can turn a successful Counter into an attack. Neither supplies
+    this source’s AC increase.
   current_rules:
   - section: classes
     name: Fighter
-    feature: Fighting skills / Counter → Parry
-    notes: Current Parry grants a counterattack after Counter, not either proposed AC increase.
+    feature: Fighting Skills / Weapon training / Counter / Parry
+    notes: The remade Parry spends a reaction to attack after successfully Blocking a melee attack from a target
+      in range; it does not grant AC.
   - section: classes
     name: Fighter
-    feature: Fighting skills / Combat roll
-    notes: 'Actual existing AC-reaction overlap: a die-sized AC bonus and movement, rather than a fixed
-      AC increase.'
+    feature: Fighting Skills / Weapon training / Counter / Deadly counter
+    notes: A successful Counter that also meets the attacker’s AC can count as a real attack; the target can still
+      Block it. The retired Combat Roll is no longer in the tree.
   review:
     status: needs-design
     author_response: parry with uses should come with parry
@@ -2101,18 +2103,20 @@ entries:
     normally. Parry consumes its reaction, grants no free Block and does not refund any Block already
     spent.
   proposed_destination: Fighter Parry review — unrestricted version
-  findings: The source consumes the reaction and grants no free Block; its effect differs from current
-    Fighter Parry.
+  findings: The source grants an AC increase. The remade Fighter Parry instead grants a reaction attack after
+    a successful melee Block, and Deadly counter can turn a successful Counter into an attack. Neither supplies
+    this source’s AC increase.
   current_rules:
   - section: classes
     name: Fighter
-    feature: Fighting skills / Counter → Parry
-    notes: Current Parry grants a counterattack after Counter, not either proposed AC increase.
+    feature: Fighting Skills / Weapon training / Counter / Parry
+    notes: The remade Parry spends a reaction to attack after successfully Blocking a melee attack from a target
+      in range; it does not grant AC.
   - section: classes
     name: Fighter
-    feature: Fighting skills / Combat roll
-    notes: 'Actual existing AC-reaction overlap: a die-sized AC bonus and movement, rather than a fixed
-      AC increase.'
+    feature: Fighting Skills / Weapon training / Counter / Deadly counter
+    notes: A successful Counter that also meets the attacker’s AC can count as a real attack; the target can still
+      Block it. The retired Combat Roll is no longer in the tree.
   review:
     status: needs-design
     author_response: parry without uses, should come with parry with uses, fighter prolly

@@ -8,7 +8,8 @@
   const lower = value => String(value ?? "").toLowerCase().trim();
   const singular = value => lower(value).replace(/s$/, "");
   const number = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
-  const modifier = score => globalThis.RulesConfig.abilityModifier(number(score, globalThis.RulesConfig.values.abilityModifiers.base));
+  const modifier = (score, scoreBonus = 0) =>
+    globalThis.RulesConfig.abilityModifier(number(score, globalThis.RulesConfig.values.abilityModifiers.base) + scoreBonus);
   const properties = entry => {
     let text=Array.isArray(entry.details?.properties)?entry.details.properties.join(", "):String(entry.details?.properties || "");
     for(const [field,label] of [['bulk',armorRules.bulkName],['slow',armorRules.slowName],['block','block'],['protection','protection'],['bolster','bolster']]){
@@ -116,27 +117,26 @@
     });
   }
 
-  function armorCalculation(gear, mods, effects = {}) {
+  function armorCalculation(gear, dexterityModifier, strengthModifier, effects) {
     const props = properties(gear.entry);
     const bulk = Math.max(0, rating(props, armorRules.bulkName) - number(effects.armorBulkReduction));
     const base = number(gear.entry.details["Base AC"], armorRules.unarmoredBaseAC);
-    const dexterity = Math.max(0, mods.dex - bulk * armorRules.bulkDexterityPerPoint);
-    const strengthPenalty = bulk > 0 ? Math.max(0, bulk - mods.str) * armorRules.bulkStrengthPerPoint : 0;
+    const dexterity = Math.max(0, dexterityModifier - bulk * armorRules.bulkDexterityPerPoint);
+    const strengthPenalty = bulk > 0 ? Math.max(0, bulk - strengthModifier) * armorRules.bulkStrengthPerPoint : 0;
     const floor = Math.max(0, armorRules.minimumAC - (base + dexterity - strengthPenalty));
     const magic = number(gear.row.magicBonus);
-    return {base, bulk, dexterity, strengthModifier: mods.str, dexterityModifier: mods.dex,
+    return {base, bulk, dexterity, strengthModifier, dexterityModifier,
       strengthPenalty, floor, magic, total: base + dexterity - strengthPenalty + floor + magic};
   }
 
-  const armorAC = (gear, mods, effects) => armorCalculation(gear, mods, effects).total;
-
-  function equipmentBonuses(rules, armor, shield, armed, character) {
+  function equipmentBonuses(rules, armor, shield, armed, character, bulk) {
     const group = lower(armor?.entry.group);
     const applies = {
       armor: !!armor, "no-armor": !armor,
       "light-or-no-armor": !armor || group === "light armor",
       "medium-or-heavy-armor": /^(medium|heavy) armor$/.test(group),
       "heavy-armor": group === "heavy armor", shield: !!shield,
+      "armor-at-zero-bulk": !!armor && bulk === 0, "shield-at-zero-bulk": !!shield && bulk === 0,
       "no-weapons-or-shield": !armed && !shield, "weapons-or-shield": armed || !!shield,
       "armor-and-rest-dice": !!armor && number(character.restDice?.current) > 0
     };
@@ -169,11 +169,15 @@
 
   function weaponAttacks(gear, context, mods, warn) {
     const {entry, row} = gear;
+    const effects = context.effects || {};
+    const group = lower(entry.details?.group) || lower(entry.group);
+    const groupBonus = values => Object.entries(values || {}).reduce((total, [name, amount]) =>
+      lower(name) === group ? total + number(amount) : total, 0);
     const props = properties(entry);
     const ability = selectedAbility(row, entry, mods);
     const trained = weaponTrained(entry, row, context);
     const magic = number(row.magicBonus);
-    const proficiency = trained ? number(context.proficiency) : 0;
+    const proficiency = trained ? number(context.proficiency) + groupBonus(effects.weaponGroupProficiency) : 0;
     const attackMod = trained ? mods[ability] : 0;
     const effort = trained && has(props, weaponRules.effortName) ? mods[weaponRules.effortAbility] : 0;
     const overdraw = has(props, weaponRules.overdrawName);
@@ -188,6 +192,9 @@
     }
     const dc = props.match(/(?:^|[,;])\s*dc\s*([+-]+)/i)?.[1] || "";
     const dcBonus = [...dc].reduce((sum, sign) => sum + (sign === "+" ? 1 : -1), 0);
+    const blockDC = weaponRules.blockDCBase + proficiency + attackMod + effort + magic + dcBonus
+      + groupBonus(effects.weaponGroupBlockDC);
+    const rangedBlockDC = number(effects.rangedBlockDC);
     const notes = [];
     const range = props.match(/\brange\s+(\d+(?:\s*\/\s*\d+)?)/i)?.[1];
     if (range) notes.push("Range " + range + " ft.");
@@ -209,7 +216,7 @@
       name: row.name || entry.name,
       bonus: proficiency + attackMod + magic,
       damage: damageText(damage, baseDamageMod + effort + magic),
-      blockDC: weaponRules.blockDCBase + proficiency + attackMod + effort + magic + dcBonus,
+      blockDC: blockDC + (range ? rangedBlockDC : 0),
       properties: props,
       notes: notes.join(" "),
       maneuvers: clone(entry.details.maneuvers || []),
@@ -219,7 +226,7 @@
     };
     const result = [attack];
     const thrownRange = props.match(/\bthrow\s+(\d+(?:\s*\/\s*\d+)?)/i)?.[1];
-    if (thrownRange) result.push({...attack, name: attack.name + " (thrown)",
+    if (thrownRange) result.push({...attack, name: attack.name + " (thrown)", blockDC: blockDC + rangedBlockDC,
       notes: "Thrown range " + thrownRange + " ft. No ranged-attack disadvantage in melee range. "
         + notes.filter(note => !/^Melee reach/.test(note)).join(" ")});
     return result;
@@ -275,16 +282,19 @@
     const armors = active.filter(gear => category(gear.entry) === "armor");
     const shields = active.filter(gear => category(gear.entry) === "shield");
     const effects = context.effects || {};
-    const armor = best(armors, gear => armorAC(gear, mods, effects));
+    const bulkStrengthModifier = modifier(scores.str, number(effects.armorBulkStrength));
+    const calculateArmor = gear => armorCalculation(gear, mods.dex, bulkStrengthModifier, effects);
+    const armor = best(armors, gear => calculateArmor(gear).total);
     const shield = best(shields, gear => number(gear.entry.details["AC bonus"]) + number(gear.row.magicBonus));
     if (armors.length > 1) warn("Multiple armor items are equipped. Only the armor giving the highest AC applies; equip one armor to resolve the conflict.");
     if (shields.length > 1) warn("Multiple shields are equipped. Shield stacking is unresolved; only the highest shield AC bonus and that shield's properties apply.");
     const armorProps = armor ? properties(armor.entry) : "";
     const shieldProps = shield ? properties(shield.entry) : "";
     const armed = active.some(gear => category(gear.entry) === "weapon");
-    const conditionalBonuses = equipmentBonuses(effects.equipmentRules, armor, shield, armed, character);
+    const calculation = armor ? calculateArmor(armor) : null;
+    const bulk = calculation?.bulk ?? 0;
+    const conditionalBonuses = equipmentBonuses(effects.equipmentRules, armor, shield, armed, character, bulk);
     const bonus = key => conditionalBonuses.reduce((sum, rule) => sum + number(rule.effects[key]), 0);
-    const calculation = armor ? armorCalculation(armor, mods, effects) : null;
     const slow = Math.max(0, rating(armorProps, armorRules.slowName) - number(effects.armorSlowReduction));
     const speedPenalty = !effects.ignoreArmorSlow && slow > 0 ? armorRules.slowFeetPerPoint * Math.max(0, slow - mods.str) : 0;
     const shieldAC = shield ? number(shield.entry.details["AC bonus"]) + number(shield.row.magicBonus) : 0;
@@ -324,7 +334,7 @@
       speedPenalty, speedBonus: bonus("speed"), blockCheckBonus: bonus("blockCheck"),
       saveBonuses: {str: bonus("strSave"), dex: bonus("dexSave")},
       combatBlockBonus: bonus("combatBlock"), conditionalBonuses, acBreakdown, armorCalculation: calculation, armed,
-      bulk: calculation?.bulk || 0, slow, bolster: rating(shieldProps, "bolster"),
+      bulk, slow, bolster: rating(shieldProps, "bolster"),
       armorProperties: armorProps, shieldProperties: shieldProps,
       armorBlock: rating(armorProps, "block") + bonus("armorBlock"), shieldBlock: rating(shieldProps, "block"),
       protection: rating(armorProps, "protection") + rating(shieldProps, "protection"),

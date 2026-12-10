@@ -1,0 +1,473 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/fighter-x
+- name: Fighter
+  group: Base class
+  description: Be it the wilderness at the outskirts of civilization, the cursed tombs of antiquity, the high seas, or the
+    alleys and halls of the large trade metropolises of the subcontinents, there has never been more need for a man with
+    a good skill with a blade. A fighter is the archetypal warrior, one who knows he has embarked on the path of battle,
+    and the responsibility that this path demands.
+  sections:
+  - name: "Class Progression"
+    rules:
+      columns:
+      - Level
+      - "Proficiency Bonus"
+      - Features
+      rows:
+      - - '1'
+        - '+2'
+        - Fighting skills, second wind
+      - - '2'
+        - '+2'
+        - Ability score improvement, exert
+      - - '3'
+        - '+2'
+        - extra attack
+      - - '4'
+        - '+3'
+        - 1st archetype
+      - - '5'
+        - '+3'
+        - Ability score improvement
+      - - '6'
+        - '+3'
+        - Extra attack
+      - - '7'
+        - '+4'
+        - 2nd archetype
+      - - '8'
+        - '+4'
+        - Ability score improvement
+      - - '9'
+        - '+4'
+        - Extra attack
+      - - '10'
+        - '+5'
+        - 3rd Archetype
+      - - '11'
+        - '+5'
+        - Ability score improvement
+      - - '12'
+        - '+5'
+        - Extra attack
+  - name: "Health and Proficiencies"
+    rules: |-
+      Hit dice: 1d10
+
+      Armor proficiencies: all armor, all shields
+      Weapons: simple weapons, 4 martial weapon groups.
+      Tools: choose 1 from: carpenter's tools, smith's tools, leatherworker's tools, cook's utensils, vehicles (water)
+      Saving throws: Strength, Dexterity
+      Skills: choose two skills from: Acrobatics, Animal handling, Athletics, History, Insight, Intimidation, Perception, Investigation, and Survival
+  - name: Equipment
+    rules: |-
+      You start with the following equipment, in addition to the equipment granted by your background:
+
+      * (a) Ring shirt and buckler, (b) Chain coat and round shield, (c) metal breastplate, or (d) leather armor, longbow and 20 arrows.
+      * two weapons of choice.
+      * (a) a dungeoneer’s pack or (b) an explorer's pack
+  - name: "Fighting Skills"
+    view: skill-tree
+    # Edit each rule and its actual bonus numbers together. Children set prerequisites.
+    # Guide and old-file backup: docs/fighter-skill-authoring.md
+    intro: |-
+      At 1st level, gain access to the fighting skill tree, and choose two abilities. Whenever you level up, gain an extra fighting skill. The abilities are organized as a tree, allowing you to take a skill if you have taken the required fighting skill. Any DC is equal to 8 + your proficiency bonus + your strength or dexterity bonus, whichever is higher.
+    skills:
+    - name: "Armor Training"
+      rules: |-
+        Gain a +1 bonus to AC while wearing armor.
+      bonuses:
+      - when: armor
+        ac: 1
+      children:
+      - name: "Heavy Armor Training"
+        rules: |-
+          Heavy and medium armor provides an additional instance of block at the start of combat.
+        bonuses:
+        - when: medium-or-heavy-armor
+          armorBlock: 1
+        children:
+        - name: "Weight Shifting"
+          rules: |-
+            Ignore 1 bulk from your armor when calculating AC.
+          bonuses:
+            armorBulkReduction: 1
+          children:
+          - name: "Custom Fittings"
+            rules: |-
+              You can spend a rest die on a piece of armor during a rest, specializing it for yourself. You ignore one further bulk from it while wearing it.
+        - name: "Armor Absorption"
+          rules: |-
+            When receiving an instance of damage while wearing light or medium armor, you can gain resistance to the damage as a reaction at the cost of granting your armor a -1 penalty.
+          children:
+          - name: Bracing
+            rules: |-
+              When using armor absorption, instead make an athletics check vs 5 + the damage taken. On a success, the armor does not suffer any penalty.
+      - name: "Armored Sprint"
+        rules: |-
+          Ignore 1 slow from armor.
+        bonuses:
+          armorSlowReduction: 1
+      - name: Juggernaut
+        rules: |-
+          For every two points of your combined bulk (before any reductions, rounded up) add +1 damage to your melee and unarmed attacks.
+        children:
+        - name: "Armor Heft"
+          rules: |-
+            Pending. This feature applies while wearing medium or heavy armor. Heft is an attack trigger, and a weapon effect for meeting that trigger has not been specified.
+      - name: "Shield Training"
+        rules: |-
+          The critical range of your shield bash attacks is increased by 1.
+        children:
+        - name: "Defensive Training"
+          rules: |-
+            Gain a +2 bonus to all block checks while wielding a shield.
+          bonuses:
+          - when: shield
+            blockCheck: 2
+          children:
+          - name: "Shield Bracing"
+            rules: |-
+              When at 0 block, you can choose to still block the attack, taking a critical hit if you do not succeed the block check. You drop the shield afterwards and it takes a -1 penalty.
+          - name: "Surge of Strength"
+            rules: |-
+              When you roll a natural 20 on a block check while wielding a shield, no block is spent for the check.
+          - name: "Guard Training"
+            rules: |-
+              When a nearby ally within melee range is attacked, you can spend block and attempt the block check yourself to block the attack. The attack still hits the ally if you fail the block check.
+            children:
+            - name: Bodyguard
+              rules: |-
+                You can spend a reaction to swap tiles with an ally being attacked within 5 ft, and become the target of the attack.
+      - name: "Agile Armor Training"
+        rules: |-
+          While at 0 bulk (after any reductions) you gain a +2 bonus to all block checks and dexterity saves.
+        children:
+        - name: "Combat Roll"
+          rules: |-
+            When subject to an attack, or a strength or dexterity save, you can spend a reaction to gain 1 of the following: either a +1d4 bonus to AC against the attack, the next block check, or the save. At the end of this, move 5 ft without provoking a reaction.
+        - name: "Modify Constraints"
+          rules: |-
+            You can modify a piece of armor during a rest to reduce both its AC and bulk by 1. This can be repaired during a short rest, and cannot be applied to a piece of armor more than once.
+    - name: "Weapon Expertise"
+      rules: |-
+        Choose a weapon group you are proficient with and gain a +1 bonus to all damage dealt by weapons in that group.
+      children:
+      - name: Counter
+        rules: |-
+          When a maneuver is used against you that requires a block check or a save, you can spend a reaction to roll a weapon attack in place of a block or save roll.
+        children:
+        - name: Parry
+          rules: |-
+            If you succeed on a counter check, you can also make an attack against the attacker as a free action.
+        - name: "Expert Counter"
+          rules: |-
+            Gain a +2 bonus to the counter weapon roll.
+        - name: "Battle Wits"
+          rules: |-
+            While retaining one hand free during combat, you gain an extra reaction.
+      - name: "Extra Weapon Proficiency"
+        rules: |-
+          Choose 2 other weapon groups to gain proficiency with and apply weapon expertise to 1 of them.
+      - name: "Two Weapon Fighting"
+        rules: |-
+          When attacking with your offhand weapon, you can add your modifier to the damage of the off-hand attack. You gain a +1 bonus to AC while wielding two weapons. The bonus to AC stacks with the two weapon fighting feat.
+        children:
+        - name: "Twin Maneuvers"
+          rules: |-
+            You can perform one weapon maneuver per turn without spending a bonus action while wielding two weapons.
+      - name: "Attack Mastery"
+        rules: |-
+          Choose a weapon type. You can reroll an attack with this weapon type by spending a rest die. Can only be done once per turn.
+        children:
+        - name: "Attack Art"
+          rules: |-
+            You can use attack mastery to reroll an attack up to twice per turn.
+        - name: "Dire Attack"
+          rules: |-
+            The attack mastery reroll can be done by taking 1 damage to fatigue instead.
+      - name: "Expert Cleave"
+        rules: |-
+          Your cleave attacks hit and critically strike if rolled with disadvantage, if the ignored disadvantage die is a natural 20.
+        children:
+        - name: "Power Cleave"
+          rules: |-
+            Your cleave attacks can target an additional creature.
+      - name: "Expert Maneuvers"
+        rules: |-
+          You may perform a weapon maneuver with a weapon once per turn without incurring the bonus action or move action cost, so long as it is done with a weapon from your <b>weapon expertise</b> group.
+        children:
+        - name: "Tactical Maneuver"
+          rules: |-
+            You may perform an extra attack at the end of your attack action, which must be used as a maneuver, free of action cost, but it cannot deal damage.
+      - name: "Expert Throw"
+        rules: |-
+          Your thrown weapon range is doubled.
+        children:
+        - name: "Pinning Throw"
+          rules: |-
+            Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.
+        - name: "Anatomical Aim"
+          rules: |-
+            Your thrown weapon attacks can stun their targets on a critical hit instead of dealing additional damage. The target must make a constitution save. On a failure, it becomes stunned for 1 round. On a success, it takes regular critical strike damage.
+        - name: Grenadier
+          rules: |-
+            Any splash or AOE thrown weapon or tool that you use has its target or effect area increased by 5 feet.
+        - name: "Calculated Throw"
+          rules: |-
+            Your thrown weapon attacks ignore 1/2 cover and gain a +1 bonus to hit if the target is not behind cover.
+      - name: Sharpshooting
+        rules: |-
+          Your ranged attacks gain a +2 bonus to their block DC.
+        children:
+        - name: Snipe
+          rules: |-
+            You can forego your entire turn to make a single ranged attack at advantage. The attack deals an extra 1d6 damage, which is multiplied on a critical hit.
+          children:
+          - name: "Improved Snipe"
+            rules: |-
+              Increase the bonus damage from snipe to 2d6.
+        - name: "Rapid Reload"
+          rules: |-
+            Reduce the reload property of your weapons by 1.
+          children:
+          - name: "Rapid Reload II"
+            rules: |-
+              Further reduce the reload property of your weapons by 1.
+            children:
+            - name: "Rapid Reload III"
+              rules: |-
+                Further reduce the reload property of your weapons by 1.
+        - name: "Point Blank Shot"
+          rules: |-
+            Your ranged attacks against targets within 5 feet no longer have disadvantage.
+          children:
+          - name: Execution
+            rules: |-
+              Your crossbow attacks against targets within 5 feet gain a 1d6 bonus to damage. This damage is multiplied on a critical hit.
+        - name: "High-Ground"
+          rules: |-
+            You gain a +1d3 bonus to hit when making a ranged attack against an enemy at a lower position than yourself.
+    - name: "Battle Engineering"
+      rules: |-
+        You gain a +1d4 bonus on checks made to disarm, activate, create, or prepare traps or tools of combat. Weapons with the tool property have their bonuses doubled.
+      children:
+      - name: "Arson Tactics"
+        rules: |-
+          When dealing fire damage to a creature, increase any damage dealt by 1. You can ignite a weapon with the ignite property as a bonus action.
+        children:
+        - name: "Igniting Critical"
+          rules: |-
+            When critically striking with a weapon that deals fire damage, apply the Burning condition
+      - name: "Bomb Tinkering"
+        rules: |-
+          During a rest, you can tinker with bombs you possess or create in one of the following ways: exchange 1 dice of damage, 1 turn of duration, a +1 bonus worth of DC, or a +1 bonus to hit for one another. This ends up swapping around values. No value can be modified further than twice (more than -2 or +2.)
+        children:
+        - name: "Explosives Expertise"
+          rules: |-
+            Increase the damage dice of any thrown area of effect item or bomb-like thrown weapon you use by 1 size category.
+      - name: "Poison Preparation"
+        rules: |-
+          When you apply poison to a weapon or trap, it gains the following benefits, if applicable: damage dealt is increased by 1d4, duration is increased by 1 turn, DC is increased by 1.
+        children:
+        - name: "Toxin Preparation"
+          rules: |-
+            Any oil, poison or similar substance that you apply to a weapon or ammunition has its damage dice, if any, increased by 1 size category.
+      - name: "Siege Engineering"
+        rules: |-
+          Gain a +1d4 bonus on all checks made to reload, repair, or prime siege equipment and mounted ranged equipment. Weapons with the Capacity property can now be fully reloaded as a bonus and move action.
+        children:
+        - name: "Bolt Preparation"
+          rules: |-
+            You can spend 1 rest die during a short rest to prepare 1d6 incendiary or poison arrows or bolts, which deal an additional 1d8 fire, acid, or poison damage respectively. All arrows do not need to be of the same type. You can apply this effect to other non-basic ammunition you create.
+          children:
+          - name: "Alchemy Bolt Training"
+            rules: |-
+              Increase the bolt preparation bolt damage and amount to 3d4, and also allow for necrotic and acid damage.
+        - name: "Mechanical Training"
+          rules: |-
+            Gain proficiency with mechanics tools. Reduce the reload property of weapons with the launcher type by 1.
+      - name: "Tool Training"
+        rules: |-
+          Gain proficiency with a kit or set of tools of your choice. Weapons with the tool property now grant a +3 bonus instead.
+        children:
+        - name: "Weapon Modification"
+          rules: |-
+            Spend 1 rest die during a short rest to modify a Tool weapon or a weapon with fewer than six properties. Choose Swing (attack with block+ and crit range+), or an attack dealing +1d4 damage. The correct weapon-specific Slash, Thrust and Slam sequences for a newly granted maneuver are pending. The draft lists a die of 1d4 for Slash.
+    - name: "Survival Training"
+      rules: |-
+        Gain a +1 bonus to nature, survival, stealth, and perception checks.
+      bonuses:
+        skillBonuses:
+          Nature: 1
+          Survival: 1
+          Stealth: 1
+          Perception: 1
+      children:
+      - name: "Ambush Training"
+        rules: |-
+          Gain an extra attack and extra reaction on your first acting turn of combat.
+        children:
+        - name: Opportunism
+          rules: |-
+            When an attack of opportunity, a shield bash, or a reaction that requires a d20 roll rolls a natural 20, the reaction cost is refunded.
+        - name: "Situational Awareness"
+          rules: |-
+            Gain an extra reaction while wielding one hand free. Gain a +3 bonus to initiative.
+        - name: "Bag and Capture"
+          rules: |-
+            Treat all grapple, snare, and hook properties as being 1 tier higher.
+        - name: "Smoke Powder"
+          rules: |-
+            You can prepare 1d4 smoke pellets during a rest by spending a rest die. A smoke pellet can be thrown at a range of 30 feet and fill a 5 ft space with smoke. Creatures that start or end their turn in the smoke must make a constitution save to not be blinded for 1 round.
+        - name: "Surprise Attack"
+          rules: |-
+            Once per combat you can grant one of your attacks a 1d10 damage bonus. This damage is multiplied on a critical hit.
+          children:
+          - name: "Improved Surprise Attack"
+            rules: |-
+              Upgrade surprise attack damage to 2d8.
+      - name: "Alchemical Insight"
+        rules: |-
+          Increase all health restored from potions by 1d4 and all fatigue restored from potions by 1. Applies to potions you consume and potions you create.
+      - name: Conditioning
+        rules: |-
+          Gain a +1 bonus to physical saves
+        bonuses:
+          saveBonuses:
+            str: 1
+            dex: 1
+            con: 1
+        children:
+        - name: "Blood Infusion"
+          rules: |-
+            Increase max HP by 1d10.
+        - name: "Extended Conditioning"
+          rules: |-
+            Gain a further +2 bonus to a physical save of your choice.
+        - name: "Extensive Training"
+          rules: |-
+            Gain a +1 bonus to an ability score of your choice.
+        - name: "Fortified Will"
+          rules: |-
+            Gain a +2 bonus to wisdom saves.
+          bonuses:
+            saveBonuses:
+              wis: 2
+        - name: "Pain Tolerance"
+          rules: |-
+            Reduce all incoming damage by 1.
+          bonuses:
+            reductions:
+              all: 1
+          children:
+          - name: "Ignore Pain"
+            rules: |-
+              Once per long rest, you can choose to make an insight or intimidation check vs damage taken and reduce it to 1 on a success.
+      - name: "Make Do"
+        rules: |-
+          Once during a rest, you can create one of the following at no rest dice cost, depending on what set of tools you are proficient with:
+           * Alchemist’s Kit - 1 basic alchemist’s fire bomb.
+           * Brewer's Tools - a 1d8 healing flask
+           * Carpenter's Tools - 1d8 splinter bolts, each applying bleed on a critical hit.
+           * Cook's Utensils - 1d4 strength rations, each restoring 1 fatigue over 10 minutes.
+           * Herbalist’s Kit - 1 herbal potion, which allows you to remake a wisdom or constitution save vs an ongoing effect.
+           * Jeweler's Tools - 1d4 rock crystals, which can be thrown at a range of 40/80 feet, causing a rainbow spark and noise, and revealing invisible creatures for 1 round with their shards if any are within 5 feet of the target.
+           * Leatherworker’s Tools - 1 net
+           * Thieves’ Tools - 1d2 spool keys, which can be used to grant a +2 bonus to a check made to undo a lock-like mechanism, but fail and lock up in the keyhole on a failure. They can be deliberately misused/triggered in a lock to automatically lock a door.
+           * Smith’s Tools - 1 bear trap.
+      - name: "Pack Mule"
+        rules: |-
+          Gain a +2 bonus to all checks made to carry, lift, or move creatures or heavy objects. Ignore 1 bulk from armor.
+        bonuses:
+          armorBulkReduction: 1
+      - name: "Self Defense Training"
+        rules: |-
+          While wielding no weapons or shields, gain a +1 bonus to AC and block checks. Otherwise, gain 1 extra block at the start of combat.
+        bonuses:
+        - when: no-weapons-or-shield
+          ac: 1
+          blockCheck: 1
+        - when: weapons-or-shield
+          combatBlock: 1
+        children:
+        - name: "Brawl Tactics"
+          rules: |-
+            Your unarmed attacks deal an extra 1d4 damage if your previous attack was not an unarmed attack.
+        - name: "Dodge Roll"
+          rules: |-
+            The first time you take damage each turn, you can immediately reduce it by 1d4 and move 5 feet.
+        - name: Footwork
+          rules: |-
+            You can move 5 feet as a free action before or after an attack, allowing you to attempt to attack targets 5 feet further if you commit to the movement.
+        - name: "Unarmed Combat"
+          rules: |-
+            Your unarmed and improvised weapon attacks gain a +1 bonus to hit and damage. You can treat improvised weapons as having the force critical property, but using it will break the improvised weapon.
+    - name: "Tactical Training"
+      rules: |-
+        Once per long rest, you can grant an ally within 30 feet advantage on a d20 roll. They must be able to at least see or hear you, or you must be able to interact with them or the subject of the roll.
+      children:
+      - name: "Charge Tactics"
+        rules: |-
+          Your movement speed is increased by 10 feet. Animals you ride have their movement speed increased by 10 feet.
+        bonuses:
+          speed: 10
+      - name: "Evasive Maneuvers"
+        rules: |-
+          The first attack of opportunity against you each turn has disadvantage.
+      - name: "Flanking Presence"
+        rules: |-
+          Enemies within reach have a -2 penalty to block checks. This effect cannot stack from multiple sources.
+      - name: "Rallying Call"
+        rules: |-
+          Once per rest you can do a rallying call for your allies. All allies within hearing restore 1 fatigue, and gain a +1 to their next save, attack, ability check, or death save.
+        children:
+        - name: "Marching Orders"
+          rules: |-
+            You can spend 1 rest die to restore 1 fatigue to an ally and grant them an immediate movement action.
+      - name: "Tactical Preparation"
+        rules: |-
+          Your rest dice maximum is increased by 1.
+        bonuses:
+          restDice: 1
+  - name: "Second Wind"
+    rules: |-
+      At 1st level, you may spend any number of rest dice (up to your constitution bonus, min 1) as a bonus action to do one of the following per rest die spent
+
+      * heal 2d4 health, gaining overhealing as temporary health
+      * restore 1 point of fatigue
+  - name: "Ability Score Improvement"
+    rules: |-
+      At 2nd, 5th, 8th, and 11th level you gain an ability score improvement. You may increase one ability score of your choice by 2, or two ability scores of your choice by 1. Alternatively, gain a feat.
+
+      Also, a fighter gains an extra fighting skill per feat or ability score increase (from classes only) that they have.
+  - name: Exert
+    rules: |-
+      At 2nd level, you can spend 1 rest die as a free action on your turn to gain an extra turn right after. After the second turn ends, you take 1d3 damage to fatigue.
+
+      You can only use this ability once per round.
+  - name: "Extra Attack"
+    rules: At 3rd level, when making an attack action, you can make an additional attack. This increases to 2 attacks at
+      6th, 3 attacks at 9th level, and 4 attacks at 12th level.
+  - name: "Martial Archetype"
+    rules: |-
+      At 4th level, choose a martial archetype to follow. This archetype grants features at 4th, 5th, and 6th level. The following martial archetypes are available:
+
+      * Marksman
+      * Shieldbearer
+      * Duelist
+  - name: "Veteran Archetype"
+    rules: 'At 7th level, choose a martial archetype to follow. This archetype grants features at 7th, 8th, and 9th level.
+      The following veteran archetypes are available:'
+  - name: "Elite Archetype"
+    rules: At 10th level, choose a martial archetype to follow. This archetype grants a feature at 10th level, as well as
+      a powerful capstone feature at 12th level.
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      weapons: simple weapons, martial weapons
+    recurringChoices:
+    - feature: "Fighting Skills"
+      perLevel: 1
+      improvementFeature: "Ability Score Improvement"

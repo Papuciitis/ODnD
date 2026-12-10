@@ -665,3 +665,11 @@ Six requested comparisons are now documented beside their pending proposals. Dea
 - **Wotan’s Charge:** one charge is now 1d6, a hit ends the spell and electrification can damage a creature once per round. Reaction resolution, odd incoming dice, resistance duration, caster exposure, all-miss backlash and thrown-weapon hand loss remain unanswered.
 - **Woodland Grove Druid:** AC and obsolete casting references were corrected as approved. Its preserved two-handed Quarterstaff line still prints 4 (1d8 + 2), while the current ordinary Quarterstaff’s two-handed balanced property uses 1d3. This separate inherited damage discrepancy was not silently changed.
 - **Worldshell Ooze Guardian:** the original “contained turn’s start” was clarified to the captive’s turn for the requested 2d6 acid. Its More review card explicitly asks the author to confirm that turn owner.
+
+## 2026-12-10 — Fighter remake questions and client boundaries
+
+The active tree follows V's 10 December concept. The author confirmed the existing skill allowances and that Weight shifting and Custom fitting reduce Bulk. Those two questions are resolved.
+
+The Fighter remake card in Pending reviews retains four questions: Armor brace does not identify which armor statistic takes its repairable -1; Concussive throw does not clearly distinguish a critical replacement from an ordinary-hit stun; Expose enemy flank says "bonus reaction or move action"; Pack tactics has no rule or prerequisite beyond a TODO. Their source wording is retained, and Pack tactics stays a YAML comment rather than an invented skill.
+
+Weapon expertise's DC choice asks the player to choose an existing specialized group. Individual armor fitting and specialization remain changes to the chosen item, not character-wide bonuses. Carrying capacity, ammunition/reload state, critical and reaction sequencing, conditional damage-die upgrades and removal of a specific disadvantage remain table-managed printed rules. High ground and Heightened awareness do use the shared roll dialog with explicit facts. The conversion evidence also records smaller wording observations without supplying new rulings.

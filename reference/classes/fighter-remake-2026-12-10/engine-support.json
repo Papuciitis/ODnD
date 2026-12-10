@@ -1,0 +1,58 @@
+{
+  "schema": {
+    "maps": {
+      "weaponGroupProficiency": "Integer proficiency adjustment for trained attacks in a matching resolved equipment group. Adds to attack and Block DC.",
+      "weaponGroupBlockDC": "Integer Block DC adjustment for a matching resolved equipment group, including untrained attacks."
+    },
+    "integers": {
+      "rangedBlockDC": "Block DC modifier for ranged weapon and thrown attacks.",
+      "armorBulkStrength": "Strength score modifier evaluated only for the Strength-versus-Bulk armor AC deficit."
+    },
+    "equipmentPredicates": {
+      "armor-at-zero-bulk": "Armor is equipped and effective gear Bulk equals zero.",
+      "shield-at-zero-bulk": "A shield is equipped and effective gear Bulk equals zero. The condition also works with no armor equipped."
+    }
+  },
+  "implementation": {
+    "odnd/character/character_automation.py": "Registers the effects and predicates with the existing validation. The generic selected-map schema validates target/choice rows.",
+    "web/character-equipment.js": "Matches the canonical details group of the resolved weapon profile case-insensitively. Computes group modifiers and applies the ranged adjustment once per ranged or thrown attack. Applies the distinct armor-only adjustments and checks Bulk after flat reduction.",
+    "web/character-automation.js": "Adds human-readable character effect summaries. Existing map projection handles the new selected group adjustments."
+  },
+  "red": [
+    {
+      "command": "node --test --test-reporter=spec tests/character-equipment.test.cjs",
+      "passed": 26,
+      "failed": 6,
+      "reason": "The original six equipment cases observed unadjusted attack, Block DC, armor AC or Block-check results."
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m unittest -v tests.test_context_automation.EquipmentAutomationSchemaTests",
+      "testsRun": 3,
+      "subtestFailures": 4,
+      "errors": 2,
+      "reason": "The schema rejected unsupported effect names and equipment predicates before validating effect values."
+    }
+  ],
+  "green": [
+    {
+      "command": "node --test --test-reporter=spec tests/character-equipment.test.cjs",
+      "passed": 32,
+      "failed": 0
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m unittest -v tests.test_context_automation",
+      "passed": 7,
+      "failed": 0
+    }
+  ],
+  "additionalChecks": [
+    "git diff --check completed for all five changed source and test files.",
+    "CharacterAutomation.effectSummary produced distinct readable summaries for all four fields and both predicates."
+  ],
+  "limits": [
+    "Armor Bulk Strength leaves actual Strength, Slow, attack, save and Block ability calculations alone. Carry capacity remains a printed rule.",
+    "The ranged bonus applies to automatically derived ranged and thrown attacks. Shield bashes and player-defined manual attack rows do not receive it.",
+    "Per-item fitting and Fighter YAML authoring are outside this engine task. Full suites, site build and fixture regeneration were deferred to the parent workflow."
+  ],
+  "authorClarification": "The author confirmed that Weight shifting and Custom fitting both mean Bulk. The experimental armorBlockReduction field, its label and two focused tests were removed. The existing armorBulkReduction effect supports the clarified passive; item-specific fitting remains a printed rule."
+}

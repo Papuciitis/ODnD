@@ -12,6 +12,28 @@ def rule(**changes):
             "effects": {"advantage": True}, **changes}
 
 
+class EquipmentAutomationSchemaTests(unittest.TestCase):
+    def test_equipment_effects_accept_integer_modifiers(self):
+        add = {"weaponGroupProficiency": {"Test blades": 1},
+               "weaponGroupBlockDC": {"Test bows": 2},
+               "rangedBlockDC": 2, "armorBulkStrength": -2}
+        value = mechanics({"effects": [{"add": add}]}, "Equipment source")
+        self.assertEqual(value["effects"][0]["add"], add)
+
+    def test_equipment_effects_reject_invalid_shapes_and_nonintegers(self):
+        for add in ({"weaponGroupProficiency": 1},
+                    {"weaponGroupBlockDC": {"Test bows": 1.5}},
+                    {"rangedBlockDC": True}, {"armorBulkStrength": 2.5}):
+            with self.subTest(add=add), self.assertRaisesRegex(ValueError, "must be (?:a mapping|an integer)"):
+                mechanics({"effects": [{"add": add}]}, "Equipment source")
+
+    def test_equipment_effects_accept_both_zero_bulk_predicates(self):
+        rules = [{"when": when, "effects": {"blockCheck": 2}}
+                 for when in ("armor-at-zero-bulk", "shield-at-zero-bulk")]
+        value = mechanics({"effects": [{"add": {"equipmentRules": rules}}]}, "Equipment source")
+        self.assertEqual(value["effects"][0]["add"]["equipmentRules"], rules)
+
+
 class ContextAutomationTests(FixtureTestCase):
     def test_context_rules_validate_choice_and_level_gates(self):
         value = mechanics({"choices": [{"key": "element", "label": "Element", "type": "select",

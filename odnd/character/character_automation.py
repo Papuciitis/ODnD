@@ -16,12 +16,18 @@ NUMERIC_EFFECTS = {
     "restDice", "speed", "initiative", "weaponAttack", "weaponDamage", "damage",
     "spellAttack", "spellSave", "deathSaveSlots", "deathSaveBonus", "knownSpells",
     "occultSlots", "fullSlots", "eachSlotLevel", "metamagicMaximum",
-    "armorBulkReduction", "armorSlowReduction", "untrainedSkillBonus",
+    "armorBulkReduction", "armorBulkStrength", "armorSlowReduction", "rangedBlockDC", "untrainedSkillBonus",
 }
-MAP_EFFECTS = {"abilities", "skills", "skillBonuses", "saveBonuses", "abilitySkillBonuses", "slots", "reductions", "weaponGroupAttack", "weaponGroupDamage"}
+MAP_EFFECTS = {
+    "abilities", "skills", "skillBonuses", "saveBonuses", "abilitySkillBonuses", "slots", "reductions",
+    "weaponGroupAttack", "weaponGroupDamage", "weaponGroupProficiency", "weaponGroupBlockDC",
+}
 LIST_EFFECTS = {"resistances", "immunities", "removeResistances", "removeImmunities", "languages"}
 BOOLEAN_EFFECTS = {"offHandAbilityDamage", "ignoreArmorSlow"}
-EQUIPMENT_PREDICATES = {'armor', 'no-armor', 'light-or-no-armor', 'medium-or-heavy-armor', 'heavy-armor', 'shield', 'no-weapons-or-shield', 'weapons-or-shield', 'armor-and-rest-dice'}
+EQUIPMENT_PREDICATES = {
+    'armor', 'no-armor', 'light-or-no-armor', 'medium-or-heavy-armor', 'heavy-armor', 'shield',
+    'no-weapons-or-shield', 'weapons-or-shield', 'armor-and-rest-dice', 'armor-at-zero-bulk', 'shield-at-zero-bulk',
+}
 EQUIPMENT_BONUSES = {'ac', 'armorBlock', 'combatBlock', 'blockCheck', 'speed', 'strSave', 'dexSave'}
 PROFICIENCIES = {"armor", "weapons", "tools", "languages"}
 CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "hex", "owned-target", "weapon-group", "maneuver", "derived-count", "core-option"}
