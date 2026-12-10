@@ -1,0 +1,59 @@
+{
+  "pythonFocused": {
+    "passed": 43
+  },
+  "nodeFocused": {
+    "passed": 269
+  },
+  "publicationValidatorTests": {
+    "passed": 19
+  },
+  "actualPublicationValidator": {
+    "passed": true,
+    "sections": 13,
+    "entries": 2619,
+    "localHtmlFiles": 28
+  },
+  "sourceInvariants": {
+    "originalShadowRuleTextPreserved": true,
+    "monkChangesOnlyRedundantMinimumField": true,
+    "shadowwarpExactlyMatchesRecoveredReviewVersion": true,
+    "otherSpellsInSourceUnchanged": true,
+    "accumulatedReviewDecisionsByteUnchanged": true,
+    "archetypeProfiles": 77,
+    "shadowStage": 4,
+    "shadowFeatureLevels": [
+      4,
+      4,
+      5,
+      6
+    ],
+    "alchemistStageQuestions": [
+      "Engineer",
+      "Smuggler"
+    ],
+    "builtCounts": {
+      "rules": 44,
+      "classes": 92,
+      "items": 271,
+      "magic-items": 332,
+      "weapon-rules": 105,
+      "feats": 155,
+      "races": 14,
+      "spells": 594,
+      "geomancy-review": 258,
+      "conditions": 47,
+      "backgrounds": 116,
+      "monsters": 586,
+      "design-notes": 5
+    }
+  },
+  "browser": {
+    "shadowNormalFourChapterLayout": true,
+    "noRawLevelOrMinimumFields": true,
+    "shadowwarpOccult3SingleLongWarp": true,
+    "normalSchool": "conjuration",
+    "temporaryBrowserAndServerClosed": true
+  },
+  "fullRegressionSuites": "Run independently on the publishing code commit; not a Pages prerequisite."
+}

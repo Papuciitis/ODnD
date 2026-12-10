@@ -889,7 +889,7 @@ def apply(metadata, sections, *, inherited_options=()):
                 declarations.insert(0, {"select": {"entry": json.loads(entry_id)}, "mechanics": definition})
             elif entry_id in owners:
                 owner = owners[entry_id]
-                feature = {"id": entry_id + ":automation", "name": definition.get("label", entry["name"]), "level": owner.get("minLevel", 1), "details": "", "choices": []}
+                feature = {"id": entry_id + ":automation", "name": definition.get("label", entry["name"]), "level": owner.get("archetypeLevel", 1), "details": "", "choices": []}
                 owner.setdefault("traits" if section == "races" else "features", []).append(feature)
                 feature_ids.add(feature["id"])
                 declarations.insert(0, {"resolved": feature, "mechanics": definition})

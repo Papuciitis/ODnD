@@ -1,0 +1,41 @@
+{
+  "status": "clearance; no actionable blocker found in the reviewed archetype core diff",
+  "scope": "Independent read-only review of archetype-stage metadata compilation, feature progression, automation ownership, build projection, client derivation, both builder setter routes, prerequisites and changed tests. No production files were changed for this review.",
+  "findings": [],
+  "verified_contracts": [
+    "Archetype metadata uses archetypeLevel and archetypeLevelSource without minLevel compatibility aliases",
+    "archetypeFitsSlot requires exact stage equality and the matching parent class; derivation, rendered options, starting-class setters and secondary-class setters share this predicate",
+    "Owner class levels determine unlocked slots; chronological owner.levels determine character-level feature and prerequisite gates in multiclass characters",
+    "addFeature takes max(feature level, selected archetype slot), so a stage-4 archetype cannot grant a class-level-7 feature at class level 4",
+    "Native named parent menus take precedence over feature-derived stages; explicit archetype_level validates against actual parent slots; conflicting menus fail",
+    "Off-slot first features retain the first previously legal slot and emit review warnings. Engineer and Smuggler remain Alchemist stage 7",
+    "Bounded normalization of current Rogue source confirms Shadow stage 4 by native parent menu with feature levels 4, 4, 5 and 6",
+    "Bounded normalization confirms the four remaining Monk minimum_level fields are redundant with native parent menu stage 4; parent has already assigned their removal",
+    "Resource minLevel remains in class_mechanics.py and character-casting.js and still gates resource availability",
+    "archetype_level is suppressed in the generic rule reader, metadata source flags are not inserted into printed details, and builder archetype options omit repeated level labels"
+  ],
+  "evidence": [
+    {"command": ".venv/Scripts/python.exe -m unittest tests.test_archetype_stages -v", "result": "6 passed in 0.012 seconds"},
+    {"command": "node --test tests/archetype-stages.test.cjs", "result": "5 passed; 562 ms total"},
+    {"command": "Read-only in-memory source_records + source_local_annotations.normalize + compile_owners for selected Rogue, Alchemist and Monk source files", "result": "Shadow 4 parent menu; Engineer 7 first legal slot; Smuggler 7 first legal slot; Brawler, Disciple, Hex Warrior, Martial Artist and Ki Channeler 4 parent menu. No complete catalog compilation or build."},
+    {"command": "Independent inline Node synthetic probe with Wizard 4 / Rogue 7 history and a stage-4 archetype whose only feature starts at Rogue 7", "result": "No early feature at character 8 / Rogue 4; feature unlocks at character 11 / Rogue 7 with classRequiredLevel 7; historical archetype prerequisite false at character 7 and true at 8; stage-4 archetype rejected in slot 7."}
+  ],
+  "reviewed_lines": [
+    "odnd/character/character_rules.py:552-630",
+    "odnd/character/character_automation.py:892",
+    "odnd/character/character_selections.py:48-68",
+    "odnd/build.py:145-155",
+    "web/character-rules.js:11,176-181,210-218",
+    "web/character-builder.js:65-73,358-362,402",
+    "web/character-prerequisites.js:149",
+    "web/character-casting.js:118",
+    "odnd/character/class_mechanics.py:92-99",
+    "web/app.js:941"
+  ],
+  "declined_to_judge": [
+    "Engineer and Smuggler intended author stage is explicitly left for separate review; their previous first eligible slot 7 is preserved.",
+    "General pre-version-1 save migration is not required by FOR_AI.md; no compatibility alias requested.",
+    "Full live compilation, heavy fixture preparation and complete Python/Node regressions belong to parent integration and hosted CI. This review used bounded source inspection and small targeted tests only."
+  ],
+  "limitations": "Clearance applies to the current archetype core diff observed during review; parent owns the pending four Monk source-field deletions, final real build and complete hosted suites. Pipeline artifact findings are being corrected separately and are not an archetype-core blocker."
+}

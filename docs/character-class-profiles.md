@@ -30,7 +30,9 @@ For native list counts, prerequisites, nested options and optional pairs, use th
 
 ## Archetype starting level
 
-An archetype can declare `minimum_level` directly in its entry when its starting level differs from its first feature. Martial artist, for example, has `minimum_level: 4` because Monk offers it at level 4; Martial techniques still unlocks at Monk 5. This field controls eligibility, not feature timing. Without it, the compiler uses the earliest explicit feature level or the parent class's earliest archetype slot.
+An archetype belongs to one fixed parent-class slot. The compiler first uses its named entry in the class's archetype menu, then its feature timing and the parent's slots. A level-4 archetype cannot fill the level-7 or level-10 slot. Its later features still unlock at their printed class levels; Martial artist occupies Monk's level-4 slot while Martial techniques unlocks at Monk 5. A source may use `archetype_level` to explicitly declare a valid parent slot when necessary. Do not use `minimum_level` for archetypes.
+
+If the source does not identify a slot, the compiler preserves the first previously eligible parent slot and reports an inference warning instead of moving the archetype earlier. Engineer and Smuggler have features beginning at Alchemist 5 but no clear slot; their current stage 7 remains pending a separate author review. Empty drafts retain their existing parent fallback and warning. These are source questions rather than new timing rules.
 
 ## Casting tables and quantities
 

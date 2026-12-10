@@ -393,8 +393,8 @@ entries:
 
     def test_spellblade_belongs_to_occultist_at_explicit_fifth_level(self):
         spellblade = self.entry("archetypes", "Spellblade")
-        self.assertEqual((spellblade["className"], spellblade["minLevel"]), ("Occultist", 5))
-        self.assertEqual(spellblade["minLevelSource"], "explicit")
+        self.assertEqual((spellblade["className"], spellblade["archetypeLevel"]), ("Occultist", 5))
+        self.assertEqual(spellblade["archetypeLevelSource"], "explicit")
         art = next(item for item in spellblade["features"] if item["name"] == "Spell-blade art")
         self.assertEqual(art["level"], 5)
         self.assertEqual(art["choices"][0]["count"], 1)
@@ -426,24 +426,25 @@ entries:
         pursuant = next(item for item in monk["features"] if item["name"] == "Pursuant of the ways")
         self.assertEqual(pursuant["choices"][0]["count"], 2)
 
-    def test_declared_archetype_minimum_level_is_independent_of_its_first_feature(self):
+    def test_declared_archetype_stage_is_independent_of_its_first_feature(self):
         sections = [{"key": "classes", "entries": [
             {"name": "Renamed host", "group": "Base class", "details": {"sections": [
-                {"heading": "Archetype choice", "body": "At 4th level, choose an archetype."}]}},
+                {"heading": "Archetype choice", "body": "At 4th level, choose an archetype."},
+                {"heading": "Later archetype choice", "body": "At 7th level, choose an archetype."}]}},
             {"name": "Renamed path", "group": "Renamed host archetypes", "details": {
-                "minimum_level": 4, "sections": [
+                "archetype_level": 4, "sections": [
                     {"heading": "First path feature", "body": "At 5th level, gain a feature."}]}},
         ]}]
         path = self.catalog(sections)["archetypes"][0]
-        self.assertEqual(path["minLevel"], 4)
+        self.assertEqual(path["archetypeLevel"], 4)
         self.assertEqual(path["features"][0]["level"], 5)
         details = sections[0]["entries"][1]["details"]
         for invalid in (False, 0, "4.5"):
-            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "minimum_level"):
-                details["minimum_level"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "archetype_level"):
+                details["archetype_level"] = invalid
                 self.catalog(sections)
-        del details["minimum_level"]
-        self.assertEqual(self.catalog(sections)["archetypes"][0]["minLevel"], 5)
+        del details["archetype_level"]
+        self.assertEqual(self.catalog(sections)["archetypes"][0]["archetypeLevel"], 7)
 
     def test_cleric_oaths_are_a_single_choice_instead_of_automatic_features(self):
         features = self.entry("classes", "Cleric")["features"]
@@ -472,8 +473,8 @@ entries:
         self.assertTrue(self.entry("classes", "Monk")["warnings"])
         artificer = self.entry("archetypes", "Artificer")
         self.assertEqual(artificer["status"], "Unfinished draft")
-        self.assertEqual(artificer["minLevel"], 1)
-        self.assertEqual(artificer["minLevelSource"], "parent fallback")
+        self.assertEqual(artificer["archetypeLevel"], 1)
+        self.assertEqual(artificer["archetypeLevelSource"], "parent fallback")
         self.assertEqual(artificer["features"], [])
 
     def test_metadata_preserves_original_feature_details_and_stable_unique_ids(self):

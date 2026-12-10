@@ -1,0 +1,974 @@
+{
+  "incoming_sha256": "b108911895229ed358f6c5eb2c58a8918a1157a81e9c4781f59339f33c0d5619",
+  "request": {
+    "section": "classes",
+    "entryId": "[\"classes\",\"Rogue archetypes\",\"Shadow\"]",
+    "source": "classes/rogue/shadow.yaml",
+    "group": "Rogue archetypes",
+    "name": "Shadow",
+    "requested": true,
+    "notes": "This is all broken. Please fix this so that it does not list the level or have some minimum level stuff. It is a 4th level archetype and as such should be treated and cleaned up as one. Please bring it up to snuff with other compliant archetypes."
+  },
+  "request_disposition": "Applied directly under the accompanying explicit cleanup instruction; original request archived without changing existing review decisions.",
+  "shadow": {
+    "before": {
+      "name": "Shadow",
+      "group": "Rogue archetypes",
+      "minimum_level": 4,
+      "sections": [
+        {
+          "name": "Hex Casting",
+          "level": 4,
+          "rules": "At 4th rogue level, you learn to perform hex casting. A hex cantrip is an ordinary cantrip learned through strict technique: it gains a somatic component and all of its scaling uses dexterity.\n\nYou may learn a somatic cantrip of the illusion, enchantment, or necromancy school as a hex cantrip. Darkness, Innervate, and Wind Dash are also eligible exceptions.\n\nLearn 2 hex casting cantrips at 4th rogue level. Learn 1 extra at 5th and 6th rogue level.",
+          "automation": {
+            "choices": [
+              {
+                "key": "hex-cantrip-1",
+                "label": "First hex cantrip (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-1",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                }
+              },
+              {
+                "key": "confirm-hex-cantrip-1",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-1"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-1",
+                  "minimumSelected": 1
+                }
+              },
+              {
+                "key": "hex-cantrip-2",
+                "label": "Second hex cantrip (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-2",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                },
+                "excludeChoices": [
+                  "hex-cantrip-1"
+                ]
+              },
+              {
+                "key": "confirm-hex-cantrip-2",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-2"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-2",
+                  "minimumSelected": 1
+                }
+              },
+              {
+                "key": "hex-cantrip-3",
+                "label": "Hex cantrip learned at 5th rogue level (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-3",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                },
+                "when": {
+                  "level": 5
+                },
+                "excludeChoices": [
+                  "hex-cantrip-1",
+                  "hex-cantrip-2"
+                ]
+              },
+              {
+                "key": "confirm-hex-cantrip-3",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-3"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-3",
+                  "minimumSelected": 1
+                }
+              },
+              {
+                "key": "hex-cantrip-4",
+                "label": "Hex cantrip learned at 6th rogue level (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-4",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                },
+                "when": {
+                  "level": 6
+                },
+                "excludeChoices": [
+                  "hex-cantrip-1",
+                  "hex-cantrip-2",
+                  "hex-cantrip-3"
+                ]
+              },
+              {
+                "key": "confirm-hex-cantrip-4",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-4"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-4",
+                  "minimumSelected": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Shadow Traits",
+          "level": 4,
+          "intro": "At 4th, 5th, and 6th rogue level, pick an upgrade from the list below:",
+          "options": [
+            {
+              "name": "Darksight",
+              "rules": "Gain 300 ft of darkvision."
+            },
+            {
+              "name": "Silent Watcher",
+              "rules": "Gain a +3 bonus to stealth and insight checks.",
+              "bonuses": {
+                "skillBonuses": {
+                  "Stealth": 3,
+                  "Insight": 3
+                }
+              }
+            },
+            {
+              "name": "Extra Hex Cantrip",
+              "rules": "Learn an extra hex cantrip. May be taken multiple times.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "extra-hex-cantrip",
+                    "label": "Extra hex cantrip (somatic illusion, enchantment, necromancy, or named exception)",
+                    "type": "spell",
+                    "level": 0,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "free",
+                      "when": {
+                        "choice": "confirm-extra-hex-cantrip",
+                        "minimumSelected": 1
+                      },
+                      "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                    }
+                  },
+                  {
+                    "key": "confirm-extra-hex-cantrip",
+                    "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                    "type": "spell",
+                    "level": 0,
+                    "includeChoices": [
+                      "extra-hex-cantrip"
+                    ],
+                    "when": {
+                      "choice": "extra-hex-cantrip",
+                      "minimumSelected": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Nocturnal Shadow",
+              "rules": "Restore 1 rest die each sunset. Gain a +1d6 bonus to initiative during the night, or when deep underground.",
+              "automation": {
+                "contextRules": [
+                  {
+                    "label": "Nocturnal Shadow initiative",
+                    "match": {
+                      "all": [
+                        {
+                          "field": "roll.kind",
+                          "equals": "initiative"
+                        },
+                        {
+                          "field": "roll.tags",
+                          "in": [
+                            "night",
+                            "deep-underground"
+                          ]
+                        }
+                      ]
+                    },
+                    "effects": {
+                      "rollDice": [
+                        {
+                          "count": 1,
+                          "sides": 6
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Shadow-warp",
+              "rules": "Learn Shadowwarp. You may cast it 3 times per day, using your arcana bonus as the casting modifier. This increases to 5 times per day at 5th rogue level, and 7 times per day at 6th rogue level.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "casting-skill",
+                    "label": "Shadowwarp casting modifier",
+                    "type": "select",
+                    "options": [
+                      {
+                        "id": "Arcana",
+                        "name": "Arcana"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "shadowwarp-reference",
+                    "label": "Shadowwarp spell",
+                    "type": "select",
+                    "options": [
+                      {
+                        "id": "[\"spells\",\"id\",\"occult_shadowwarp\"]",
+                        "name": "Shadowwarp"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "shadowwarp",
+                    "label": "Granted Shadowwarp",
+                    "type": "spell",
+                    "level": 3,
+                    "includeChoices": [
+                      "shadowwarp-reference"
+                    ],
+                    "grantSpell": {
+                      "skillChoice": "casting-skill",
+                      "resource": "manual",
+                      "notes": "Cast only Shadowwarp, using its printed rules and the trait's daily limit (3, then 5 at rogue level 5, then 7 at rogue level 6)."
+                    },
+                    "traditions": [
+                      "occult"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Phantomslayer",
+              "rules": "Your sneak attack damage is increased by 3d6 against phantasms and ghosts, and reduces any relevant damage immunity to resistance, so long as you are attuned to the weapon."
+            },
+            {
+              "name": "Fade to Dark",
+              "rules": "You can hide in dim light and darkness, even when not near clear or obvious cover or terrain. This is a magical ability. While hidden or unobserved, the range of Shadow Step is doubled."
+            }
+          ],
+          "choice_layout": {
+            "groups": [
+              {
+                "label": "Choose features",
+                "count": 1,
+                "bullets": true,
+                "countByLevel": [
+                  {
+                    "level": 4,
+                    "count": 1
+                  },
+                  {
+                    "level": 5,
+                    "count": 2
+                  },
+                  {
+                    "level": 6,
+                    "count": 3
+                  }
+                ],
+                "repeatLimitByOption": {
+                  "Extra Hex Cantrip": [
+                    {
+                      "level": 4,
+                      "count": 100
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Shadow Step",
+          "level": 5,
+          "rules": "At 5th rogue level, you can shadow step as a bonus action, allowing you to blink up to your movement distance, so long as both you and the destination are in darkness.\n\nYou may spend 1 rest die to shadow step as a reaction to being targeted, causing an attack to fail or a spell to fizzle if you become an invalid target."
+        },
+        {
+          "name": "Shadowmancer Art",
+          "level": 6,
+          "intro": "At 6th rogue level, choose 1 upgrade from the list below:",
+          "options": [
+            {
+              "name": "Hex Casting Expertise",
+              "rules": "Learn a level 1, a level 2, and a level 3 spell. The spells have the same restrictions as hex cantrips (must be somatic and must be illusion, enchantment, or necromancy). The spells scale with dexterity, using your proficiency + your dexterity bonus as the casting bonus. You can cast them by expending rest dice equal to the spell's level.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "expertise-spell-1",
+                    "label": "Level 1 somatic illusion, enchantment, or necromancy spell",
+                    "type": "spell",
+                    "level": 1,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "restDice",
+                      "when": {
+                        "choice": "confirm-expertise-spell-1",
+                        "minimumSelected": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": "confirm-expertise-spell-1",
+                    "label": "Confirm this chosen spell is somatic illusion, enchantment, or necromancy",
+                    "type": "spell",
+                    "level": 1,
+                    "includeChoices": [
+                      "expertise-spell-1"
+                    ],
+                    "when": {
+                      "choice": "expertise-spell-1",
+                      "minimumSelected": 1
+                    }
+                  },
+                  {
+                    "key": "expertise-spell-2",
+                    "label": "Level 2 somatic illusion, enchantment, or necromancy spell",
+                    "type": "spell",
+                    "level": 2,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "restDice",
+                      "when": {
+                        "choice": "confirm-expertise-spell-2",
+                        "minimumSelected": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": "confirm-expertise-spell-2",
+                    "label": "Confirm this chosen spell is somatic illusion, enchantment, or necromancy",
+                    "type": "spell",
+                    "level": 2,
+                    "includeChoices": [
+                      "expertise-spell-2"
+                    ],
+                    "when": {
+                      "choice": "expertise-spell-2",
+                      "minimumSelected": 1
+                    }
+                  },
+                  {
+                    "key": "expertise-spell-3",
+                    "label": "Level 3 somatic illusion, enchantment, or necromancy spell",
+                    "type": "spell",
+                    "level": 3,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "restDice",
+                      "when": {
+                        "choice": "confirm-expertise-spell-3",
+                        "minimumSelected": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": "confirm-expertise-spell-3",
+                    "label": "Confirm this chosen spell is somatic illusion, enchantment, or necromancy",
+                    "type": "spell",
+                    "level": 3,
+                    "includeChoices": [
+                      "expertise-spell-3"
+                    ],
+                    "when": {
+                      "choice": "expertise-spell-3",
+                      "minimumSelected": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Greater Shadow-step",
+              "rules": "Double the range of Shadow Step. Using Shadow Step as a reaction no longer costs 1 rest die."
+            },
+            {
+              "name": "Shadow-blade",
+              "rules": "Weapons that you are attuned to deal an extra 1d8 psychic or necrotic damage. Choose the damage type only once. The damage is multiplied on a critical hit. Your sneak attack damage may become the same type.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "damage-type",
+                    "label": "Shadow-blade damage type (choose once)",
+                    "type": "select",
+                    "options": [
+                      {
+                        "id": "psychic",
+                        "name": "Psychic"
+                      },
+                      {
+                        "id": "necrotic",
+                        "name": "Necrotic"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "name": "Shadow",
+      "group": "Rogue archetypes",
+      "sections": [
+        {
+          "name": "Hex Casting",
+          "rules": "At 4th rogue level, you learn to perform hex casting. A hex cantrip is an ordinary cantrip learned through strict technique: it gains a somatic component and all of its scaling uses dexterity.\n\nYou may learn a somatic cantrip of the illusion, enchantment, or necromancy school as a hex cantrip. Darkness, Innervate, and Wind Dash are also eligible exceptions.\n\nLearn 2 hex casting cantrips at 4th rogue level. Learn 1 extra at 5th and 6th rogue level.",
+          "automation": {
+            "choices": [
+              {
+                "key": "hex-cantrip-1",
+                "label": "First hex cantrip (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-1",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                }
+              },
+              {
+                "key": "confirm-hex-cantrip-1",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-1"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-1",
+                  "minimumSelected": 1
+                }
+              },
+              {
+                "key": "hex-cantrip-2",
+                "label": "Second hex cantrip (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-2",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                },
+                "excludeChoices": [
+                  "hex-cantrip-1"
+                ]
+              },
+              {
+                "key": "confirm-hex-cantrip-2",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-2"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-2",
+                  "minimumSelected": 1
+                }
+              },
+              {
+                "key": "hex-cantrip-3",
+                "label": "Hex cantrip learned at 5th rogue level (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-3",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                },
+                "when": {
+                  "level": 5
+                },
+                "excludeChoices": [
+                  "hex-cantrip-1",
+                  "hex-cantrip-2"
+                ]
+              },
+              {
+                "key": "confirm-hex-cantrip-3",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-3"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-3",
+                  "minimumSelected": 1
+                }
+              },
+              {
+                "key": "hex-cantrip-4",
+                "label": "Hex cantrip learned at 6th rogue level (somatic illusion, enchantment, necromancy, or named exception)",
+                "type": "spell",
+                "level": 0,
+                "grantSpell": {
+                  "ability": "dex",
+                  "resource": "free",
+                  "when": {
+                    "choice": "confirm-hex-cantrip-4",
+                    "minimumSelected": 1
+                  },
+                  "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                },
+                "when": {
+                  "level": 6
+                },
+                "excludeChoices": [
+                  "hex-cantrip-1",
+                  "hex-cantrip-2",
+                  "hex-cantrip-3"
+                ]
+              },
+              {
+                "key": "confirm-hex-cantrip-4",
+                "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                "type": "spell",
+                "level": 0,
+                "includeChoices": [
+                  "hex-cantrip-4"
+                ],
+                "when": {
+                  "choice": "hex-cantrip-4",
+                  "minimumSelected": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Shadow Traits",
+          "intro": "At 4th rogue level, pick one upgrade from the list below. Pick one additional upgrade at 5th rogue level and one at 6th rogue level.",
+          "options": [
+            {
+              "name": "Darksight",
+              "rules": "Gain 300 ft of darkvision."
+            },
+            {
+              "name": "Silent Watcher",
+              "rules": "Gain a +3 bonus to stealth and insight checks.",
+              "bonuses": {
+                "skillBonuses": {
+                  "Stealth": 3,
+                  "Insight": 3
+                }
+              }
+            },
+            {
+              "name": "Extra Hex Cantrip",
+              "rules": "Learn an extra hex cantrip. May be taken multiple times.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "extra-hex-cantrip",
+                    "label": "Extra hex cantrip (somatic illusion, enchantment, necromancy, or named exception)",
+                    "type": "spell",
+                    "level": 0,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "free",
+                      "when": {
+                        "choice": "confirm-extra-hex-cantrip",
+                        "minimumSelected": 1
+                      },
+                      "notes": "Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules."
+                    }
+                  },
+                  {
+                    "key": "confirm-extra-hex-cantrip",
+                    "label": "Confirm this chosen cantrip meets the hex casting restrictions",
+                    "type": "spell",
+                    "level": 0,
+                    "includeChoices": [
+                      "extra-hex-cantrip"
+                    ],
+                    "when": {
+                      "choice": "extra-hex-cantrip",
+                      "minimumSelected": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Nocturnal Shadow",
+              "rules": "Restore 1 rest die each sunset. Gain a +1d6 bonus to initiative during the night, or when deep underground.",
+              "automation": {
+                "contextRules": [
+                  {
+                    "label": "Nocturnal Shadow initiative",
+                    "match": {
+                      "all": [
+                        {
+                          "field": "roll.kind",
+                          "equals": "initiative"
+                        },
+                        {
+                          "field": "roll.tags",
+                          "in": [
+                            "night",
+                            "deep-underground"
+                          ]
+                        }
+                      ]
+                    },
+                    "effects": {
+                      "rollDice": [
+                        {
+                          "count": 1,
+                          "sides": 6
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Shadow-warp",
+              "rules": "Learn Shadowwarp. You may cast it 3 times per day, using your arcana bonus as the casting modifier. This increases to 5 times per day at 5th rogue level, and 7 times per day at 6th rogue level.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "casting-skill",
+                    "label": "Shadowwarp casting modifier",
+                    "type": "select",
+                    "options": [
+                      {
+                        "id": "Arcana",
+                        "name": "Arcana"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "shadowwarp-reference",
+                    "label": "Shadowwarp spell",
+                    "type": "select",
+                    "options": [
+                      {
+                        "id": "[\"spells\",\"id\",\"occult_shadowwarp\"]",
+                        "name": "Shadowwarp"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "shadowwarp",
+                    "label": "Granted Shadowwarp",
+                    "type": "spell",
+                    "level": 3,
+                    "includeChoices": [
+                      "shadowwarp-reference"
+                    ],
+                    "grantSpell": {
+                      "skillChoice": "casting-skill",
+                      "resource": "manual",
+                      "notes": "Cast only Shadowwarp, using its printed rules and the trait's daily limit (3, then 5 at rogue level 5, then 7 at rogue level 6)."
+                    },
+                    "traditions": [
+                      "occult"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Phantomslayer",
+              "rules": "Your sneak attack damage is increased by 3d6 against phantasms and ghosts, and reduces any relevant damage immunity to resistance, so long as you are attuned to the weapon."
+            },
+            {
+              "name": "Fade to Dark",
+              "rules": "You can hide in dim light and darkness, even when not near clear or obvious cover or terrain. This is a magical ability. While hidden or unobserved, the range of Shadow Step is doubled."
+            }
+          ],
+          "choice_layout": {
+            "groups": [
+              {
+                "label": "Choose features",
+                "count": 1,
+                "bullets": true,
+                "countByLevel": [
+                  {
+                    "level": 4,
+                    "count": 1
+                  },
+                  {
+                    "level": 5,
+                    "count": 2
+                  },
+                  {
+                    "level": 6,
+                    "count": 3
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "Shadow Step",
+          "rules": "At 5th rogue level, you can shadow step as a bonus action, allowing you to blink up to your movement distance, so long as both you and the destination are in darkness.\n\nYou may spend 1 rest die to shadow step as a reaction to being targeted, causing an attack to fail or a spell to fizzle if you become an invalid target."
+        },
+        {
+          "name": "Shadowmancer Art",
+          "intro": "At 6th rogue level, choose 1 upgrade from the list below:",
+          "options": [
+            {
+              "name": "Hex Casting Expertise",
+              "rules": "Learn a level 1, a level 2, and a level 3 spell. The spells have the same restrictions as hex cantrips (must be somatic and must be illusion, enchantment, or necromancy). The spells scale with dexterity, using your proficiency + your dexterity bonus as the casting bonus. You can cast them by expending rest dice equal to the spell's level.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "expertise-spell-1",
+                    "label": "Level 1 somatic illusion, enchantment, or necromancy spell",
+                    "type": "spell",
+                    "level": 1,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "restDice",
+                      "when": {
+                        "choice": "confirm-expertise-spell-1",
+                        "minimumSelected": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": "confirm-expertise-spell-1",
+                    "label": "Confirm this chosen spell is somatic illusion, enchantment, or necromancy",
+                    "type": "spell",
+                    "level": 1,
+                    "includeChoices": [
+                      "expertise-spell-1"
+                    ],
+                    "when": {
+                      "choice": "expertise-spell-1",
+                      "minimumSelected": 1
+                    }
+                  },
+                  {
+                    "key": "expertise-spell-2",
+                    "label": "Level 2 somatic illusion, enchantment, or necromancy spell",
+                    "type": "spell",
+                    "level": 2,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "restDice",
+                      "when": {
+                        "choice": "confirm-expertise-spell-2",
+                        "minimumSelected": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": "confirm-expertise-spell-2",
+                    "label": "Confirm this chosen spell is somatic illusion, enchantment, or necromancy",
+                    "type": "spell",
+                    "level": 2,
+                    "includeChoices": [
+                      "expertise-spell-2"
+                    ],
+                    "when": {
+                      "choice": "expertise-spell-2",
+                      "minimumSelected": 1
+                    }
+                  },
+                  {
+                    "key": "expertise-spell-3",
+                    "label": "Level 3 somatic illusion, enchantment, or necromancy spell",
+                    "type": "spell",
+                    "level": 3,
+                    "grantSpell": {
+                      "ability": "dex",
+                      "resource": "restDice",
+                      "when": {
+                        "choice": "confirm-expertise-spell-3",
+                        "minimumSelected": 1
+                      }
+                    }
+                  },
+                  {
+                    "key": "confirm-expertise-spell-3",
+                    "label": "Confirm this chosen spell is somatic illusion, enchantment, or necromancy",
+                    "type": "spell",
+                    "level": 3,
+                    "includeChoices": [
+                      "expertise-spell-3"
+                    ],
+                    "when": {
+                      "choice": "expertise-spell-3",
+                      "minimumSelected": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "Greater Shadow-step",
+              "rules": "Double the range of Shadow Step. Using Shadow Step as a reaction no longer costs 1 rest die."
+            },
+            {
+              "name": "Shadow-blade",
+              "rules": "Weapons that you are attuned to deal an extra 1d8 psychic or necrotic damage. Choose the damage type only once. The damage is multiplied on a critical hit. Your sneak attack damage may become the same type.",
+              "automation": {
+                "choices": [
+                  {
+                    "key": "damage-type",
+                    "label": "Shadow-blade damage type (choose once)",
+                    "type": "select",
+                    "options": [
+                      {
+                        "id": "psychic",
+                        "name": "Psychic"
+                      },
+                      {
+                        "id": "necrotic",
+                        "name": "Necrotic"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "progression": "One Hex Casting/Traits owner at 4, Shadow Step at 5 and Shadowmancer Art at 6; cumulative trait choices retained."
+  },
+  "shadowwarp": {
+    "superseded": {
+      "name": "Shadowwarp",
+      "id": "occult_shadowwarp",
+      "group": "occult",
+      "lvl": "3",
+      "types": [
+        "Conjuration",
+        "Transmutation",
+        "Evocation",
+        "Teleportation"
+      ],
+      "casting": "Full-round action, action, or conditional reaction; see modes",
+      "components": "Somatic",
+      "duration": "Instantaneous, 1d6 rounds, or 3 rounds; see modes",
+      "range": "Self; 500 feet for Distant Warp or 60 feet per Shadow Steps blink",
+      "effect": "Choose one mode when you cast this spell.\n\nDistant Warp. As a full-round action, warp to a point of darkness within 500 feet. You must be aware of the target location. When not observed by other creatures, you can cast this mode as a reaction instead. You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice; you can warp to it instead regardless of range. When you cast this mode, roll 1d4. On a 4, refund the spell points or spell slot spent casting it.\n\nShadow Steps. Channel the spell, spending your action and any number of move and bonus actions. Afterwards, for the next 1d6 rounds, you can blink between two shadows or dark areas as a free action once per turn. The distance between them can be up to 60 feet. The duration increases per move and bonus action spent.\n\nSmoke Form. As an action, transform yourself and your belongings into smoke for 3 rounds, taking an ethereal perspective of the smoke as a disembodied spirit. You have a fly speed and can mesh walk. You cannot cast spells, use items or attack. When the spell ends, you recongeal in a slight flash. If you recongeal in a solid space, you are thrown out to the nearest possible space and take 3d8 force damage.",
+      "higher_levels": "For Distant Warp, increase the range to 1,000 feet with a 4th-level slot, 1 mile with a 5th-level slot, or 5 miles with a 6th-level slot.\n\nFor Smoke Form, increase the duration by 1 round per spell-slot level above 3rd."
+    },
+    "restored": {
+      "name": "Shadowwarp",
+      "id": "occult_shadowwarp",
+      "group": "occult",
+      "lvl": "3",
+      "types": [
+        "conjuration"
+      ],
+      "casting": "Full round action",
+      "components": "Somatic",
+      "duration": "Instant",
+      "range": "Self, 500 ft",
+      "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+      "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+    },
+    "selected_revision": "1c66d93",
+    "historical_review_selection": "Third preview, existing occult_shadowwarp; confirmed unchanged at d4d431b."
+  },
+  "separate_review": [
+    {
+      "name": "Engineer — Archetype Stage",
+      "id": "question-archetype-stage-engineer",
+      "group": "Class rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "classes",
+        "Alchemist archetypes",
+        "Engineer"
+      ],
+      "review_decision": "V requested a separate review of this timing. Its first feature says level 5, while Alchemist archetype slots are 4, 7 and 10. The current earliest eligible slot, 7, is preserved until the author resolves the stage.",
+      "review_questions": [
+        "Which Alchemist archetype slot should this archetype occupy: 4, 7 or 10? Its first listed feature is at level 5."
+      ]
+    },
+    {
+      "name": "Smuggler — Archetype Stage",
+      "id": "question-archetype-stage-smuggler",
+      "group": "Class rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "classes",
+        "Alchemist archetypes",
+        "Smuggler"
+      ],
+      "review_decision": "V requested a separate review of this timing. Its first feature says level 5, while Alchemist archetype slots are 4, 7 and 10. The current earliest eligible slot, 7, is preserved until the author resolves the stage.",
+      "review_questions": [
+        "Which Alchemist archetype slot should this archetype occupy: 4, 7 or 10? Its first listed feature is at level 5."
+      ]
+    }
+  ]
+}

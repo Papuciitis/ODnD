@@ -1,0 +1,134 @@
+{
+  "kind": "vara.shadow.live-verification",
+  "source": "site/data/catalog-manifest.json",
+  "builder": "data/character-rules.5cb54a06a3ee.json",
+  "profileCount": 77,
+  "profileMappingMatchesAudit": true,
+  "shadowStage": 4,
+  "shadowStageSource": "parent menu",
+  "rejectedLaterSlots": [
+    7,
+    10
+  ],
+  "progress": [
+    {
+      "rogueLevel": 4,
+      "features": [
+        "Hex Casting",
+        "Shadow Traits"
+      ],
+      "baseCantripCount": 2,
+      "traitCount": 1,
+      "grantedCantrips": [
+        {
+          "name": "Soulfire",
+          "ability": "dex",
+          "resource": "free"
+        },
+        {
+          "name": "Saving Grace",
+          "ability": "dex",
+          "resource": "free"
+        }
+      ]
+    },
+    {
+      "rogueLevel": 5,
+      "features": [
+        "Hex Casting",
+        "Shadow Traits",
+        "Shadow Step"
+      ],
+      "baseCantripCount": 3,
+      "traitCount": 2,
+      "grantedCantrips": [
+        {
+          "name": "Soulfire",
+          "ability": "dex",
+          "resource": "free"
+        },
+        {
+          "name": "Saving Grace",
+          "ability": "dex",
+          "resource": "free"
+        },
+        {
+          "name": "Bewitched Dagger",
+          "ability": "dex",
+          "resource": "free"
+        }
+      ]
+    },
+    {
+      "rogueLevel": 6,
+      "features": [
+        "Hex Casting",
+        "Shadow Traits",
+        "Shadow Step",
+        "Shadowmancer Art"
+      ],
+      "baseCantripCount": 4,
+      "traitCount": 3,
+      "grantedCantrips": [
+        {
+          "name": "Soulfire",
+          "ability": "dex",
+          "resource": "free"
+        },
+        {
+          "name": "Saving Grace",
+          "ability": "dex",
+          "resource": "free"
+        },
+        {
+          "name": "Bewitched Dagger",
+          "ability": "dex",
+          "resource": "free"
+        },
+        {
+          "name": "Dark Inscriptions",
+          "ability": "dex",
+          "resource": "free"
+        }
+      ]
+    }
+  ],
+  "silentWatcher": {
+    "Stealth": 3,
+    "Insight": 3
+  },
+  "expertiseGrants": [
+    {
+      "name": "Blur",
+      "level": 1,
+      "ability": "dex",
+      "resource": "restDice",
+      "restDiceCost": 1
+    },
+    {
+      "name": "Arcane Familiar",
+      "level": 2,
+      "ability": "dex",
+      "resource": "restDice",
+      "restDiceCost": 2
+    },
+    {
+      "name": "Animate Arcane Golem",
+      "level": 3,
+      "ability": "dex",
+      "resource": "restDice",
+      "restDiceCost": 3
+    }
+  ],
+  "separateReviewStages": [
+    {
+      "name": "Engineer",
+      "stage": 7
+    },
+    {
+      "name": "Smuggler",
+      "stage": 7
+    }
+  ],
+  "limitations": "Printed school/somatic restrictions and table-managed Shadow traits remain player-managed, as authored. This probe uses the existing current builder and compiled source; it creates no new simulation features."
+}

@@ -1,0 +1,59 @@
+name: Engine and browser regressions
+
+on:
+  push:
+    branches: [main]
+    paths: &regression-paths
+      - 'odnd/**'
+      - 'web/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - '.github/workflows/**'
+      - '.github/actions/**'
+      - 'data/rules-config.yaml'
+      - 'requirements*.txt'
+      - 'requirements/**'
+      - 'pyproject.toml'
+      - 'setup.cfg'
+      - 'tox.ini'
+      - 'uv.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.python-version'
+      - '.node-version'
+      - '*.cmd'
+      - '*.bat'
+  pull_request:
+    branches: [main]
+    paths: *regression-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regressions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install YAML parser
+        run: python -m pip install -r requirements.txt
+      - name: Prepare stable engine test inputs
+        run: python -m tests.build_browser_fixture
+      - name: Run full Python regressions
+        run: python -m unittest discover -s tests
+      - name: Build current site for browser live checks
+        run: python -m odnd.build
+      - name: Run full browser regressions
+        run: node --test tests/*.test.cjs

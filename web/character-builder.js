@@ -68,9 +68,9 @@
         if(owner.training?.instrument)html+=field('Musical instrument',`<input type="text" data-builder-class-tool="${escape(owner.id)}" value="${escape(draft.build.classTools[owner.id] || '')}">`);
         if(!slots.length)html+=`<p class="muted">${current.archetypeLevels?.length?'The first '+escape(ruleName(current))+' archetype slot opens at class level '+current.archetypeLevels[0]+'.':'This source has no specified archetype slots.'}</p>`;
         html+=grid(slots.map((level,index)=>{
-          const value=saved[index] || '',eligible=archetypes.filter(item=>item.className.toLowerCase()===current.name.toLowerCase() && item.minLevel<=level).sort((a,b)=>order.compare(a,b,'level-asc')),selected=archetypes.find(item=>item.id===value);
+          const value=saved[index] || '',eligible=archetypes.filter(item=>globalThis.CharacterRules.archetypeFitsSlot(item,current,level)).sort((a,b)=>order.compare(a,b,'level-asc')),selected=archetypes.find(item=>item.id===value);
           const input=owner.id===cls.id?`data-builder-path="build.archetypes.${index}"`:`data-builder-class-archetype="${escape(owner.id)}" data-builder-choice-index="${index}"`;
-          return `<div>${field(ruleName(current)+' level '+level+' archetype',`<select ${input}>${option('','Choose an archetype',!value)}${selected && !eligible.includes(selected)?option(value,ruleName(selected)+' — review eligibility',true,true):''}${eligible.map(item=>option(item.id,ruleName(item)+' · level '+item.minLevel+(item.status?' ('+item.status+')':''),item.id===value,saved.some((id,slot)=>slot!==index && id===item.id))).join('')}</select>`)}${selected?details(ruleName(selected)+': source details',selected.description || selected.status || selected.features?.map(feature=>({name:feature.name,details:feature.details}))):''}</div>`;
+          return `<div>${field(ruleName(current)+' level '+level+' archetype',`<select ${input}>${option('','Choose an archetype',!value)}${selected && !eligible.includes(selected)?option(value,ruleName(selected)+' — review eligibility',true,true):''}${eligible.map(item=>option(item.id,ruleName(item)+(item.status?' ('+item.status+')':''),item.id===value,saved.some((id,slot)=>slot!==index && id===item.id))).join('')}</select>`)}${selected?details(ruleName(selected)+': source details',selected.description || selected.status || selected.features?.map(feature=>({name:feature.name,details:feature.details}))):''}</div>`;
         }).join(''))+'</section>';
       }
       const available=classes.filter(item=>!derived.classProgressions.some(owner=>owner.id===item.id));
@@ -355,6 +355,11 @@
         if(value && !background)return true;
         draft.background=background?.name || '';
       }
+      const archetypePath=path.match(/^build\.archetypes\.(\d+)$/);
+      if(archetypePath){
+        const owner=rules.derive(draft).classProgressions.find(row=>row.id===draft.build.classId),slots=owner?.cls.archetypeLevels?.filter(level=>level<=owner.level) || [],index=Number(archetypePath[1]);
+        if(!owner || index>=slots.length || value && !archetypes.some(item=>item.id===value && globalThis.CharacterRules.archetypeFitsSlot(item,owner.cls,slots[index])))return true;
+      }
       if (numeric.test(path) && (!Number.isInteger(value) || value < (path.endsWith("restAdjustment") ? -1000000 : path === "level" ? 1 : 0))) return true;
       if (/health\.rolls\./.test(path) && target.value === "") value = null;
       if (path === "level") value = Math.min(100,value);
@@ -394,7 +399,7 @@
         draft.build.classOrder=history;draft.level=history.length;return true;
       }
       if(data.builderClassHistory!==undefined){const slot=Number(data.builderClassHistory),history=globalThis.CharacterState.classHistory(draft);if(slot>0 && slot<history.length && globalThis.CharacterState.classLevels(draft).some(owner=>owner.id===target.value)){history[slot]=target.value;draft.build.classOrder=history;}return true;}
-      if(data.builderClassArchetype!==undefined){const owner=rules.derive(draft).classProgressions.find(owner=>owner.id===data.builderClassArchetype),slots=owner?.cls.archetypeLevels?.filter(level=>level<=owner.level) || [];if(owner && index>=0 && index<slots.length && (!target.value || archetypes.some(item=>item.id===target.value && item.className===owner.cls.name && item.minLevel<=slots[index])))setSlot(draft.build.classArchetypes[owner.id] ||= [],index,target.value);return true;}
+      if(data.builderClassArchetype!==undefined){const owner=rules.derive(draft).classProgressions.find(owner=>owner.id===data.builderClassArchetype),slots=owner?.cls.archetypeLevels?.filter(level=>level<=owner.level) || [];if(owner && index>=0 && index<slots.length && (!target.value || archetypes.some(item=>item.id===target.value && globalThis.CharacterRules.archetypeFitsSlot(item,owner.cls,slots[index]))))setSlot(draft.build.classArchetypes[owner.id] ||= [],index,target.value);return true;}
       if(data.builderCastingClass!==undefined){if(rules.derive(draft).castings.some(item=>item.classId===target.value)){(draft.build.casting ||= {}).classId=target.value;spellToAdd='';spellLevel='';spellQuery='';spellKind='spells';}return true;}
       if(data.builderFeatureQuery!==undefined) {featureQuery=String(target.value || '');optionLimit=36;return true;}
       if(data.builderLocked!==undefined) {showLocked=!!target.checked;return true;}

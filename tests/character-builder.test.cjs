@@ -17,7 +17,7 @@ function setup(extraSections = []) {
   const metadata = {
     races:[{id:'race"<&',name:'Ancestry <script>',speed:25,size:'medium',description:'Ancestry prose',abilityBonuses:{con:2},abilityChoices:[{id:'allocation',count:1,amount:2,options:['str','dex'],repeat:false,label:'Choose an ability'}],traits:[{id:'trait',name:'Trait',level:1,details:'Readable trait',choices:[{id:'feature-choice',label:'Origin',count:1,options:[{id:'a',name:'Origin A',details:'Origin A rules'},{id:'b',name:'Origin B',details:'Origin B rules'}]}]}],proficiencies:['1 skill of choice']}],
     classes:[{id:'fighter',name:'Fighter',hitDie:'d10',description:'Fighter prose',saves:['str','dex'],proficiencies:{armor:'all armor',weapons:'simple weapons',tools:''},skillChoice:{count:1,options:['Athletics','Perception']},castingAbilities:[],archetypeLevels:[4,7],features:[]}],
-    archetypes:[{id:'arch4',name:'Early archetype',className:'Fighter',minLevel:4,features:[]},{id:'arch7',name:'Later archetype',className:'Fighter',minLevel:7,features:[]}]
+    archetypes:[{id:'arch4',name:'Early archetype',className:'Fighter',archetypeLevel:4,features:[]},{id:'arch7',name:'Later archetype',className:'Fighter',archetypeLevel:7,features:[]}]
   };
   const catalog=[{key:'items',entries:[{name:'Dagger',group:'Light blades',details:{damage:'1d4',type:'simple',properties:'light, versatile'}}]},...extraSections];
   const rules=context.CharacterRules.create(metadata,catalog),shows=[],finished=[],cancelled=[];

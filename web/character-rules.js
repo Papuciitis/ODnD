@@ -8,6 +8,8 @@
   const unique = values => [...new Set(values)];
   const mod = value => State.abilityModifier(value);
   const numeric = value => typeof value === "number" && Number.isFinite(value) ? value : 0;
+  const archetypeFitsSlot = (archetype,cls,level) => archetype?.archetypeLevel === level
+    && archetype.className.toLowerCase() === cls.name.toLowerCase();
   const pairComplete = (groups, set) => {
     const pair = [...groups.values()].filter(group => group.pairedSet === set);
     return pair.length === 2 && pair.every(group => group.selected.length > 0 && group.selected.length >= group.count);
@@ -171,12 +173,12 @@
       };
       const adjustments = build.adjustments || {};
       const proficiency = c.combat.proficiencyOverride ?? State.proficiencyBonus(c.level);
-      const addFeature = (feature,parent,archetypeMinLevel = null,owner = null,displayParent = feature.displayParent) => {
-        const required=Math.max(feature.level || 1,archetypeMinLevel || 1);
+      const addFeature = (feature,parent,archetypeLevel = null,owner = null,displayParent = feature.displayParent) => {
+        const required=Math.max(feature.level || 1,archetypeLevel || 1);
         if(required>(owner?.level ?? c.level))return;
         const derivedFeature={...feature,parent,...(displayParent && displayParent!==parent?{displayParent}:{})};
         if(owner){derivedFeature.classId=owner.id;derivedFeature.classLevel=owner.level;derivedFeature.classRequiredLevel=required;derivedFeature.requiredLevel=owner.levels[required-1];}
-        else if(archetypeMinLevel!==null)derivedFeature.requiredLevel=required;
+        else if(archetypeLevel!==null)derivedFeature.requiredLevel=required;
         features.push(derivedFeature);
       };
       if (race) {
@@ -209,10 +211,11 @@
         for(let index=0;index<slots.length;index++){
           const selected=archetypes.find(item=>item.id===saved[index]);
           if(!selected){warnings.push(`${current.name}: choose an archetype for class level ${slots[index]}.`);continue;}
-          if(selected.className.toLowerCase()!==current.name.toLowerCase() || selected.minLevel>slots[index] || seen.has(selected.id)){warnings.push(`${selected.name} is not eligible for the ${current.name} level ${slots[index]} archetype slot.`);continue;}
+          if(!archetypeFitsSlot(selected,current,slots[index]) || seen.has(selected.id)){warnings.push(`${selected.name} is not eligible for the ${current.name} level ${slots[index]} archetype slot.`);continue;}
           seen.add(selected.id);eligibleArchetypes.push({...selected,classId:owner.id,classLevel:owner.level,grantedAt:owner.levels[slots[index]-1]});
           for(const feature of selected.features || [])addFeature(feature,selected.name,slots[index],owner,globalThis.RuleIdentity.label(selected));
           if(selected.status)warnings.push(`${selected.name}: ${selected.status}`);
+          for(const warning of selected.warnings || [])warnings.push(`${selected.name}: ${warning}`);
         }
       }
       for(const feature of featPlan.features || [])addFeature(feature,feature.parent);
@@ -737,5 +740,5 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
     }
     return Object.freeze({metadata,catalog,derive,enable,reconcile,damage,heal,rest,startCombat,endCombat,fatiguePenalty,placeChoice,rememberChoiceSlots,setOrderedSpellChoice});
   }
-  globalThis.CharacterRules=Object.freeze({create,skillAbilities,placeChoice});
+  globalThis.CharacterRules=Object.freeze({create,skillAbilities,placeChoice,archetypeFitsSlot});
 })();

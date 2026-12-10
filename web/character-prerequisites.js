@@ -146,7 +146,7 @@
       return results.some(value=>value===true)?known(true):results.every(value=>value!==null)?known(false):unknown();
     }
     const archetype=text.match(/^(.+?) archetype(?: \((.+)\))?$/);
-    if(archetype)return known(facts.derived.eligibleArchetypes.some(item=>normalize(item.name)===archetype[1] && (item.grantedAt ?? item.minLevel)<=facts.level));
+    if(archetype)return known(facts.derived.eligibleArchetypes.some(item=>normalize(item.name)===archetype[1] && (item.grantedAt ?? item.archetypeLevel)<=facts.level));
     // A list of race/class/background identities is an OR clause. Match only
     // catalog identities, so misspelled or obsolete names cannot silently pass.
     const identity=text.replace(/\b(?:or has the|has the|has|the|background|class)\b/g,' ').replace(/\s+/g,' ').trim();

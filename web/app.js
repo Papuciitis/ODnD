@@ -838,7 +838,7 @@
   }
   function isSections(value) {
     return Array.isArray(value) && value.length && value.every(x => x && typeof x.heading === "string" &&
-      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "view", "reader_tree"].includes(k)));
+      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "level", "view", "reader_tree"].includes(k)));
   }
   function readerSection(section) {
     return section.reader_tree && globalThis.ClassSkillTree ? {
@@ -938,7 +938,7 @@
         ? raw.map(clause => clause?.text ?? clause?.confirm ?? clause)
         : /^(?:requirements|requires)$/i.test(key) ? raw?.text ?? raw?.confirm ?? raw : raw;
       if ((key === "name" && item === entry.name) || (key === "group" && item === entry.group)) continue;
-      if (key === "id" || key === "hex_tier") continue;
+      if (key === "id" || key === "hex_tier" || key === "archetype_level") continue;
       if (key === "upgrades" && upgrades) {
         chapters.push({heading:upgrades.heading,body:upgrades,renderBody:spellUpgradeProse});
         continue;

@@ -141,9 +141,9 @@ def build(output_dir):
     config_payload = json_text(configuration).replace('<', r'\u003c').replace('\u2028', r'\u2028').replace('\u2029', r'\u2029')
     metadata = compile_character_rules(sections)
     attach_monster_source_records(sections, data_dir)
-    # Reuse explicit author levels, without guessing from spell costs or prose.
-    archetype_levels = {(item["className"].casefold(), item["name"].casefold()): item["minLevel"]
-                       for item in metadata["archetypes"] if item["minLevelSource"] == "explicit"}
+    # Keep fixed archetype stages out of the printed rule fields.
+    archetype_levels = {(item["className"].casefold(), item["name"].casefold()): item["archetypeLevel"]
+                       for item in metadata["archetypes"] if item["archetypeLevelSource"] != "parent fallback"}
     for section in sections:
         if section["key"] == "classes":
             for entry in section["entries"]:
@@ -167,7 +167,7 @@ def build(output_dir):
         f"<script>globalThis.DND_CLIENT_VERSION={json_text(client_version)};\n"
         f"globalThis.DND_RULES_CONFIG ??= {config_payload};\n"
         f"globalThis.DND_CATALOG={payload};\n"
-        f"globalThis.DND_RULES_VERSION='{rules_version}';\n"
+        f"globalThis.DND_RULES_VERSION={json_text(rules_version)};\n"
         f"globalThis.DND_CHARACTER_RULES={mechanics};</script>"
     )
     output_dir.mkdir(parents=True, exist_ok=True)

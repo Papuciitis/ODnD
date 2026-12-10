@@ -1,0 +1,129 @@
+{
+  "status": "implemented; focused 19-test suite and existing live built-site validation passed; parent hosted full CI/deployment checks pending",
+  "design": {
+    "pages": "Python 3.12 with cached pip and existing PyYAML only; synthetic validator tests; one current-data build; validate its generated files; then existing artifact uploads and Pages deployment",
+    "validator": "odnd.check_site reads generated manifest, section JSON, character metadata, configuration JS/JSON, portable catalog, HTML and CSS plus current source YAML and workbook target declarations. It never invokes compile_data, compile_character_rules, tests.fixture_data or the frozen browser fixture build.",
+    "regressions": "Independent Engine and browser regressions workflow keeps fixture preparation, full Python discovery, live build for browser live checks, and full Node test command. No deployment needs dependency on this workflow.",
+    "concurrency": "pages-build-${{ github.ref }} cancels stale builds; regressions-${{ github.ref }} independently cancels stale full suites; existing shared github-pages deployment group finishes an active deploy and replaces older pending deploys. No workflow-level Pages cancellation can interrupt deployment."
+  },
+  "files": [
+    ".github/workflows/pages.yml",
+    ".github/workflows/tests.yml",
+    "odnd/check_site.py",
+    "tests/test_site_validation.py",
+    "docs/superpowers/plans/2026-12-10-fast-deployment.md",
+    "docs/deployment.md",
+    "odnd/build.py (only JSON quoting of catalog_script DND_RULES_VERSION; adjacent archetype projection belongs to the archetype worker)",
+    "tests/test_build.py (portable fingerprint extraction accepts matching single or double quotes; retains fingerprint and manifest equality assertions)"
+  ],
+  "tests": {
+    "command": ".venv/Scripts/python.exe -m unittest tests.test_site_validation -v",
+    "red": "Initial run failed because odnd.check_site did not exist. Tests then changed to express this as an explicit feature assertion; 11 methods / 19 cases or subtests failed with 'The built-site publication validator must exist' before implementation.",
+    "green": "11 tests passed, 6.938 seconds unittest duration on Windows; process exit 0.",
+    "cases": [
+      "Valid synthetic content and an added current entry pass without fixed live names/counts",
+      "Missing normal scripts, stylesheets and PNG image/icon assets fail",
+      "Portable scripts, stylesheets, images, icons and inline CSS may not require external resources",
+      "Root-relative embedded assets and missing CSS URLs fail",
+      "Manifest counts match generated section entries",
+      "Character owners resolve to current entries, collection and name",
+      "Automatic-effect sources belong to current entries or their child paths",
+      "Workbook target becomes invalid after a live spell rename and is rejected",
+      "Source inventory detects a silently dropped entry",
+      "Portable catalog must agree with the manifest payloads",
+      "Inventory accepts embedded summons, overridden original monster identities, generated review cards and explicitly resolved author reviews"
+    ],
+    "other_checks": [
+      "Both workflow files parsed with yaml.BaseLoader, with identical push/PR regression path filters",
+      "Pages run commands inspected: pip install, synthetic checker tests, one odnd.build, one odnd.check_site; no Node or frozen fixture commands",
+      "Deployment needs only the fast build job; permissions and existing action versions preserved",
+      "git diff --check exited 0",
+      "python -m odnd.check_site --help exited 0",
+      "Checker CLI invoked against a nonexistent build exits 1 with a concise 'Site validation failed' message",
+      "After review fixes, yaml.BaseLoader confirms scripts/** is included and push/PR paths match; git diff --check remains clean."
+    ],
+    "review_red": "New actual-writer four-entry integration failed on real single-quoted DND_RULES_VERSION. All 17 methods ran; 15 additional missing-validation cases/subtests failed, plus that actual-writer error, before the fixes.",
+    "review_green": "Same focused command passed 17 methods in 11.088 seconds on Windows, including actual tiny writer integration and the existing portable fingerprint contract. After making fingerprint extraction quote-agnostic, the tiny integration + existing contract passed again in 2.057 seconds.",
+    "review_cases": [
+      "Actual writer output is accepted, preventing the hand-shaped fake-writer quoting regression",
+      "Blank required main and offline pages fail",
+      "Normal main pages need config-first, catalog-loader and page runtime bootstraps, matching all current source-template scripts/styles",
+      "Each portable main page embeds the same current DND_* values as the manifest",
+      "Class, archetype, race and eligible spell-profile metadata inventories must be complete and unique",
+      "Every automationId in catalog or metadata resolves to a published automation definition"
+    ],
+    "dependent_contract_red": "Reused BuildTests.test_portable_pages_are_self_contained_and_share_the_rules_fingerprint on the tiny built output without invoking BuildTests.setUpClass; it failed on the previous single-quote-only extraction. Updated extraction to require matching single or double quotes and preserve the same actual fingerprint/manifest assertions.",
+    "latest_green": "19 focused checker tests passed in 11.600 seconds on Windows. The existing actual live site then passed odnd.check_site with 13 sections, 2619 entries and 28 HTML files. No live rebuild or frozen fixture refresh in this follow-up.",
+    "live_integration_followup": {
+      "root_cause": "Call Order has structured upgrade metadata but no permanent choices; every introductory upgrade clause scales at spell-slot levels. The character compiler correctly omits a permanent profile when choices and automatic character-level upgrades are both absent. The checker had duplicated only the initial eligibility conditions.",
+      "regression_red": "test_spell_slot_scaling_is_not_a_permanent_progression_owner reproduced a false missing spell-scaling owner; its companion character-level case keeps permanent automatic upgrade profiles required.",
+      "fix": "Reuse the existing bounded pure _spell_progressions helper on already-built section JSON to determine expected spell-profile owner identities. No source/catalog recompilation and no authored rule changes.",
+      "additional_root_cause": "The reused local site directory contains an older creature-review-preview/character.html. Basename-only checks incorrectly applied the current main character bootstrap contract to this nested snapshot.",
+      "additional_regression_red": "test_nested_example_page_is_not_a_canonical_main_entrypoint reproduced a false canonical bootstrap failure for examples/character.html.",
+      "additional_fix": "Apply canonical body/bootstrap/template/embedded-data requirements only to root and offline entrypoints. Continue asset and link validation for all nested HTML.",
+      "real_check_command": ".venv/Scripts/python.exe -m odnd.check_site",
+      "real_check_result": "PASS: Validated built site: 13 sections, 2619 entries, 28 pages",
+      "diff_check": "git diff --check exit 0; Git emitted existing CRLF-to-LF normalization warnings for parent-owned files."
+    }
+  },
+  "publish_gates": [
+    "Compiler handles YAML syntax, source normalization, supported mechanics/declarations and rule references during the one real build",
+    "All generated manifest sections and referenced metadata/configuration files exist and parse",
+    "Section keys and counts agree; entry IDs are nonempty and unique",
+    "Character metadata owner references and automation source roots resolve",
+    "Current source inventory equals generated inventory, accounting for author review decisions, overrides and generated review cards",
+    "Every current workbook spell comparison target resolves after renames or removals",
+    "Portable catalog and configuration bundle agree with their manifest payloads",
+    "Required main and offline pages exist; normal local assets/CSS/navigation exist within the site; portable embedded resources use data URLs or inline content",
+    "Complete current metadata owner inventories derived from catalog groups and the spell-progression model",
+    "All referenced automationId values have published definitions",
+    "Readable required pages and normal config-first/bootstrap inventories matching current source templates",
+    "Both portable main pages contain their own manifest-matching DND_* payloads"
+  ],
+  "background_behavior": {
+    "automatic_paths": [
+      "odnd/**",
+      "web/**",
+      "tests/**",
+      "scripts/**",
+      ".github/workflows/**",
+      ".github/actions/**",
+      "data/rules-config.yaml",
+      "requirements*.txt",
+      "requirements/**",
+      "pyproject.toml",
+      "setup.cfg",
+      "tox.ini",
+      "uv.lock",
+      "package.json",
+      "package-lock.json",
+      ".python-version",
+      ".node-version",
+      "*.cmd",
+      "*.bat"
+    ],
+    "content_only": "Normal data, reference evidence/backups and documentation edits run Pages without the full regression workflow; shared rules configuration is deliberately an exception.",
+    "code_or_mixed": "Implementation, browser, test, dependency or workflow changes run both workflows. Full regression success is visible on the commit/PR but is not a Pages prerequisite.",
+    "manual": "Both workflows retain workflow_dispatch. Publishing still requires main and a non-PR event.",
+    "repository_settings": "No changes to branch protection, required checks, secrets, environments or external permissions. Do not configure the path-filtered full workflow as an unconditional required check for content-only PRs."
+  },
+  "verified_github_documentation": [
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore",
+    "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency",
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#yaml-anchors-and-aliases"
+  ],
+  "metric_plan": {
+    "baseline": "Run 48609093516, job 149376170356: Python tests about 357 seconds; Node additional minutes; static site build about 7 seconds, per assignment. Parent collects authoritative complete logs/timestamps.",
+    "measure": "Compare push-to-completed-Pages timestamp and individual setup/build/validator/upload/deploy durations on the first new hosted run. Confirm code changes show independent regression execution. Confirm a subsequent content-only push omits full regressions. Use hosted timings rather than extrapolating from Windows synthetic temp-file timing.",
+    "expected": "Full fixture preparation and 750 Python / 1120 Node tests no longer lie on the critical publication path; actual queue/setup/artifact/Pages overhead remains variable."
+  },
+  "limitations_and_parent_checks": [
+    "Parent must run one current live build followed by python -m odnd.check_site, and inspect any genuine validation failure before publishing.",
+    "Full local suites and frozen fixture preparation were explicitly not run on the 8 GB machine. Parent verifies full Python/Node suites in hosted CI.",
+    "Workflow syntax parsed locally and official semantics checked, but only GitHub can validate the actual hosted trigger/scheduling/deployment integration.",
+    "Fast validation is structural/current-content verification, not simulation. Code regression results can arrive after a fast deployment by the authorized design.",
+    "Source inventory follows existing tests/test_live_catalog.py semantics without importing that module; future authoring-format changes should keep both inventory checks aligned.",
+    "No commits or pushes performed; parent owns integration and final fresh-context branch review.",
+    "Tiny actual-writer integration is now included in the fast checker suite. Its temporary four-entry build is deliberately distinct from the single live-data build in the Pages publication workflow."
+  ]
+}

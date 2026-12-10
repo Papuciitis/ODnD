@@ -1,0 +1,2989 @@
+{
+  "kind": "static-live-content-test-expectations-audit",
+  "repository_head": "22286755f8ea7718b1f48d6b9fa11342baa1a342",
+  "method": "Read-only AST/import tracing and source review of all tests/*.py compiler calls, all Node catalog/compiled-assets selectors, live build tests and their assertion helpers. No imports of test modules, data builds, tests, servers or fixture refreshes.",
+  "conclusion": "No hardcoded live spell count, resource count/amount, creature inventory or authored name/value expectation found in the live-catalog integration checks. Ordinary valid authored additions/edits do not require changing frozen test expectations.",
+  "violations": [],
+  "live_python_scopes": [
+    {
+      "path": "tests/test_live_catalog.py",
+      "class": "LiveCatalogTests",
+      "methods": [
+        {
+          "name": "setUpClass",
+          "line": 82,
+          "assertions": []
+        },
+        {
+          "name": "test_every_current_authored_entry_reaches_its_collection_without_old_counts",
+          "line": 86,
+          "assertions": [
+            {
+              "line": 87,
+              "expression": "self.assertEqual(compiled_inventory(self.sections), declared_inventory(REPO_ROOT / 'data'))"
+            }
+          ]
+        },
+        {
+          "name": "test_all_current_character_owners_resolve_to_current_catalog_entries",
+          "line": 89,
+          "assertions": [
+            {
+              "line": 97,
+              "expression": "self.assertEqual(key, section)"
+            },
+            {
+              "line": 98,
+              "expression": "self.assertEqual(current['name'], owner['name'])"
+            }
+          ]
+        },
+        {
+          "name": "test_all_current_automatic_effects_belong_to_existing_entries_or_options",
+          "line": 100,
+          "assertions": [
+            {
+              "line": 104,
+              "expression": "self.assertTrue(any(source == entry or source.startswith(entry + '/') for entry in entries))"
+            }
+          ]
+        },
+        {
+          "name": "test_current_workbook_alias_targets_resolve_after_spell_renames",
+          "line": 106,
+          "assertions": [
+            {
+              "line": 113,
+              "expression": "self.assertIn((target['group'], target['name']), spells,\n                                  'Update the comparison target when its spell is renamed or removed')"
+            }
+          ]
+        }
+      ],
+      "sha256": "4fe1852665bfbda5b5327e845d5feb401d69f5e5d91cc61a1365e7dc0062abe5",
+      "input_kind": "live-authored-data",
+      "assessment": "Real compiler on REPO_ROOT/data; all expected inventories, owners, automation links and aliases derive from current declarations.",
+      "hardcoded_live_game_counts_names_or_values": false
+    },
+    {
+      "path": "tests/test_hex_review.py",
+      "class": "HexReviewLiveSourceTests",
+      "methods": [
+        {
+          "name": "setUpClass",
+          "line": 234,
+          "assertions": []
+        },
+        {
+          "name": "test_current_hex_proposals_and_complete_printed_rules_reach_their_drafts",
+          "line": 248,
+          "assertions": [
+            {
+              "line": 255,
+              "expression": "self.assertCountEqual([(entry['source'], entry['name']) for entry in drafts], declared_hexes)"
+            },
+            {
+              "line": 262,
+              "expression": "self.assertEqual(details['review_conversion'], proposal['conversion'])"
+            },
+            {
+              "line": 263,
+              "expression": "self.assertEqual(details['review_decision'], proposal['decision'])"
+            },
+            {
+              "line": 264,
+              "expression": "self.assertEqual(details['review_questions'], proposal['questions'])"
+            },
+            {
+              "line": 265,
+              "expression": "self.assertEqual(details['review_status'], 'draft')"
+            },
+            {
+              "line": 266,
+              "expression": "self.assertEqual(details['review_origin'], {\n                    'section': 'spells', 'source': declared['source'], 'entry': declared['name'],\n                    'group': original['hex_tier'].title() + ' hexes', 'feature': declared['name'],\n                })"
+            },
+            {
+              "line": 277,
+              "expression": "self.assertEqual(details['upgrades'], '\\n'.join(text))"
+            },
+            {
+              "line": 272,
+              "expression": "self.assertEqual(details[field], value, field)"
+            }
+          ]
+        },
+        {
+          "name": "test_review_generation_only_consumes_proposals_and_adds_links_to_source_entries",
+          "line": 279,
+          "assertions": [
+            {
+              "line": 284,
+              "expression": "self.assertEqual(len(after), len(collection['entries']), section)"
+            },
+            {
+              "line": 292,
+              "expression": "self.assertEqual(actual, expected)"
+            }
+          ]
+        },
+        {
+          "name": "test_current_cards_have_resolving_origins_source_flags_and_review_only_metadata",
+          "line": 294,
+          "assertions": [
+            {
+              "line": 312,
+              "expression": "self.assertCountEqual(linked, cards)"
+            },
+            {
+              "line": 304,
+              "expression": "self.assertEqual(link['section'], 'geomancy-review')"
+            },
+            {
+              "line": 305,
+              "expression": "self.assertIn(key, cards)"
+            },
+            {
+              "line": 308,
+              "expression": "self.assertEqual((origin['section'], origin['source'], origin['group'], origin['entry']), identity)"
+            },
+            {
+              "line": 309,
+              "expression": "self.assertEqual(link['feature'], origin['feature'])"
+            },
+            {
+              "line": 310,
+              "expression": "self.assertEqual(card['source'], entry['source'])"
+            },
+            {
+              "line": 317,
+              "expression": "self.assertTrue(details['review_questions'])"
+            },
+            {
+              "line": 322,
+              "expression": "self.assertEqual(details['review_status'], 'needs-design')"
+            },
+            {
+              "line": 323,
+              "expression": "self.assertNotIn('review_conversion', details)"
+            },
+            {
+              "line": 327,
+              "expression": "self.assertTrue(declared, origin)"
+            },
+            {
+              "line": 330,
+              "expression": "self.assertIn(origin['feature'].split(' / ')[0], labels)"
+            },
+            {
+              "line": 319,
+              "expression": "self.assertNotIn(field, details)"
+            },
+            {
+              "line": 344,
+              "expression": "self.assertIn(details['description'], source_texts)"
+            },
+            {
+              "line": 342,
+              "expression": "self.assertIn(block['text'], source_texts)"
+            }
+          ]
+        },
+        {
+          "name": "test_pending_reviews_do_not_change_character_rules",
+          "line": 346,
+          "assertions": [
+            {
+              "line": 349,
+              "expression": "self.assertEqual(compile_character_rules(self.sections), compile_character_rules(without_review))"
+            }
+          ]
+        }
+      ],
+      "sha256": "d73ba9be87b6b02f13c763837a966db23a0059b1a55847a40563d9397c794f2b",
+      "input_kind": "live-authored-data",
+      "assessment": "Real compiler on repository ROOT/data; proposals/links/printed rules are compared with today's authored records and captured pre-review stage.",
+      "hardcoded_live_game_counts_names_or_values": false
+    },
+    {
+      "path": "tests/test_spreadsheet_review.py",
+      "class": "LiveSpreadsheetReviewTests",
+      "methods": [
+        {
+          "name": "setUpClass",
+          "line": 210,
+          "assertions": []
+        },
+        {
+          "name": "test_import_covers_all_spell_rows_in_the_original_workbook",
+          "line": 216,
+          "assertions": [
+            {
+              "line": 220,
+              "expression": "self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), source['sha256'])"
+            },
+            {
+              "line": 222,
+              "expression": "self.assertEqual(self.document['headers'], worksheet[1])"
+            },
+            {
+              "line": 223,
+              "expression": "self.assertEqual({row['row']: row['cells'] for row in self.document['rows']},\n                         {row: cells for row, cells in worksheet.items() if row > 1})"
+            }
+          ]
+        },
+        {
+          "name": "test_live_inventory_and_links_derive_from_all_source_rows_and_current_spells",
+          "line": 226,
+          "assertions": [
+            {
+              "line": 231,
+              "expression": "self.assertEqual({row['row'] for row in report['rows']}, set(named))"
+            },
+            {
+              "line": 232,
+              "expression": "self.assertEqual(report['named'], len(named))"
+            },
+            {
+              "line": 233,
+              "expression": "self.assertEqual(report['matched'] + report['unmatched'], len(named))"
+            },
+            {
+              "line": 234,
+              "expression": "self.assertEqual({card['details']['review_spreadsheet']['row'] for card in cards}, {\n            row['row'] for row in report['rows']\n            if (row['matches'] or row.get('source_issues')) and not row.get('author_decision')\n        })"
+            },
+            {
+              "line": 246,
+              "expression": "self.assertTrue(all((ref['name'], ref['group']) in spells for ref in row['matches']))"
+            },
+            {
+              "line": 250,
+              "expression": "self.assertEqual(source['cells'], named[source['row']])"
+            },
+            {
+              "line": 251,
+              "expression": "self.assertTrue(all((ref['name'], ref['group']) in spells for ref in details['review_current_spells']))"
+            },
+            {
+              "line": 252,
+              "expression": "self.assertTrue(all((ref['name'], ref['group']) in reviews for ref in details.get('review_related_reviews', [])))"
+            },
+            {
+              "line": 253,
+              "expression": "self.assertNotIn('review_conversion', details)"
+            },
+            {
+              "line": 242,
+              "expression": "self.assertIn(row['author_decision'], {'approved', 'rejected'})"
+            },
+            {
+              "line": 243,
+              "expression": "self.assertNotIn('review', row)"
+            },
+            {
+              "line": 245,
+              "expression": "self.assertIn((row['review']['name'], row['review']['group']), reviews)"
+            }
+          ]
+        },
+        {
+          "name": "test_comparisons_do_not_change_character_metadata",
+          "line": 255,
+          "assertions": [
+            {
+              "line": 263,
+              "expression": "self.assertEqual(compile_character_rules(current), compile_character_rules(without))"
+            }
+          ]
+        }
+      ],
+      "sha256": "f479b3f8d8421934e4d74af75520b06d0be2be6a77240da53b3baa4847356dbe",
+      "input_kind": "live-authored-data",
+      "assessment": "Real compiler on repository root/data; workbook checksum, extracted rows, current source-row count and resolving references are derived at runtime.",
+      "hardcoded_live_game_counts_names_or_values": false
+    },
+    {
+      "path": "tests/test_monster_source_data.py",
+      "class": "MonsterSourceDataTests",
+      "methods": [
+        {
+          "name": "test_all_current_monster_seeds_match_their_typed_source",
+          "line": 153,
+          "assertions": [
+            {
+              "line": 157,
+              "expression": "self.assert_source_records(data_dir, sections)"
+            }
+          ]
+        },
+        {
+          "name": "assert_source_records",
+          "line": 159,
+          "assertions": [
+            {
+              "line": 163,
+              "expression": "self.assertEqual(len(expected), len(authored))"
+            },
+            {
+              "line": 167,
+              "expression": "self.assertEqual(len(compiled), len(expected))"
+            },
+            {
+              "line": 181,
+              "expression": "self.assertEqual(expected, {})"
+            },
+            {
+              "line": 172,
+              "expression": "self.assertIn(identity, expected, 'The live seed check must accept supported source identities')"
+            },
+            {
+              "line": 175,
+              "expression": "self.assertNotIn('sourceRecord', entry, 'A replacement has no editable seed in its target source')"
+            },
+            {
+              "line": 176,
+              "expression": "self.assertEqual((record['group'].strip(), record['name'].strip()),\n                                     (owner['group'], owner['name']))"
+            },
+            {
+              "line": 179,
+              "expression": "self.assertEqual(json.dumps(entry.get('sourceRecord'), sort_keys=True),\n                                     json.dumps(record, sort_keys=True))"
+            }
+          ]
+        }
+      ],
+      "sha256": "17c80ff49011aaae6d6429348a114fcb62c0798c9cb9242b91abd33c229aa4cf",
+      "input_kind": "live-authored-data",
+      "assessment": "Real compile_live_data on REPO_ROOT/data; current source seeds, exact values/types and inventory compared with authored_monster_records.",
+      "hardcoded_live_game_counts_names_or_values": false
+    },
+    {
+      "path": "tests/test_monster_themes.py",
+      "class": "MonsterThemeTests",
+      "methods": [
+        {
+          "name": "test_all_current_profiles_keep_their_owning_source_themes",
+          "line": 22,
+          "assertions": [
+            {
+              "line": 26,
+              "expression": "self.assert_source_themes(data_root, sections)"
+            }
+          ]
+        },
+        {
+          "name": "assert_source_themes",
+          "line": 28,
+          "assertions": [
+            {
+              "line": 35,
+              "expression": "self.assertEqual(compiled_monster_inventory(monsters), authored_monster_inventory(data_root))"
+            },
+            {
+              "line": 53,
+              "expression": "self.assertIn(identity, by_source, 'The live theme check must accept supported source identities')"
+            },
+            {
+              "line": 58,
+              "expression": "self.assertEqual(monster['details'].get('encounter_theme'), expected)"
+            },
+            {
+              "line": 60,
+              "expression": "self.assertNotIn('encounter_theme', monster['details'])"
+            },
+            {
+              "line": 48,
+              "expression": "self.assertIn(identity, by_source)"
+            }
+          ]
+        }
+      ],
+      "sha256": "d6c00efc4acf3bd7b57b7a5f7f95f484cb5b9bd683a11582fd56c75f6abdf4cf",
+      "input_kind": "live-authored-data",
+      "assessment": "Real compile_live_data on REPO_ROOT/data; source themes and identity counts derive from owning records, including supported replacements.",
+      "hardcoded_live_game_counts_names_or_values": false
+    },
+    {
+      "path": "tests/test_build.py",
+      "class": "BuildTests",
+      "methods": [
+        {
+          "name": "setUpClass",
+          "line": 142,
+          "assertions": []
+        },
+        {
+          "name": "test_character_sheet_is_in_the_deployable_build",
+          "line": 151,
+          "assertions": [
+            {
+              "line": 152,
+              "expression": "self.assertTrue((self.output / \"character.html\").is_file(),\n                        \"The build must include the character sheet, not just the compendium\")"
+            }
+          ]
+        },
+        {
+          "name": "test_patch_notes_are_generated_from_the_shared_history_and_linked_on_both_pages",
+          "line": 155,
+          "assertions": [
+            {
+              "line": 157,
+              "expression": "self.assertIn(\"Character creation and spellcasting\", notes)"
+            },
+            {
+              "line": 158,
+              "expression": "self.assertIn(\"Cast spell\", notes)"
+            },
+            {
+              "line": 159,
+              "expression": "self.assertNotIn(\"PATCH_NOTES_CONTENT\", notes)"
+            },
+            {
+              "line": 163,
+              "expression": "self.assertEqual(Assets(portable).external, [])"
+            },
+            {
+              "line": 164,
+              "expression": "self.assertIn(\"Character creation and spellcasting\", portable)"
+            },
+            {
+              "line": 161,
+              "expression": "self.assertIn(\"patch-notes.html\", Assets((self.output / page).read_text(encoding=\"utf-8\")).links)"
+            }
+          ]
+        },
+        {
+          "name": "test_retired_elven_pages_redirect_to_the_one_pending_reviews_page",
+          "line": 166,
+          "assertions": [
+            {
+              "line": 172,
+              "expression": "self.assertEqual(Assets(html).links, [target])"
+            },
+            {
+              "line": 173,
+              "expression": "self.assertEqual(Assets(html).external, [])"
+            },
+            {
+              "line": 174,
+              "expression": "self.assertIn(f'content=\"0; url={target}\"', html)"
+            },
+            {
+              "line": 175,
+              "expression": "self.assertIn(f'location.replace(\"{target}\")', html)"
+            },
+            {
+              "line": 176,
+              "expression": "self.assertNotIn('kind=abilities', html)"
+            },
+            {
+              "line": 177,
+              "expression": "self.assertNotIn('review-ability', html)"
+            },
+            {
+              "line": 178,
+              "expression": "self.assertNotIn('Nullify', html)"
+            }
+          ]
+        },
+        {
+          "name": "test_normal_pages_use_small_relative_assets_and_no_embedded_rules",
+          "line": 180,
+          "assertions": [
+            {
+              "line": 184,
+              "expression": "self.assertLess(len(html.encode(\"utf-8\")), 18000)"
+            },
+            {
+              "line": 185,
+              "expression": "self.assertNotIn(\"globalThis.DND_CATALOG=\", html)"
+            },
+            {
+              "line": 186,
+              "expression": "self.assertNotIn(\"globalThis.DND_CHARACTER_RULES=\", html)"
+            },
+            {
+              "line": 188,
+              "expression": "self.assertEqual(next(asset for asset in assets if asset.endswith('.js')), manifest['configuration'],\n                             'Shared definitions must load before every browser consumer')"
+            },
+            {
+              "line": 190,
+              "expression": "self.assertGreater(len(assets), 2)"
+            },
+            {
+              "line": 192,
+              "expression": "self.assertFalse(asset.startswith((\"/\", \"http\")))"
+            },
+            {
+              "line": 193,
+              "expression": "self.assertTrue((self.output / asset).is_file(), asset)"
+            }
+          ]
+        },
+        {
+          "name": "test_manifest_sections_are_separate_and_builder_metadata_is_not_a_section",
+          "line": 195,
+          "assertions": [
+            {
+              "line": 197,
+              "expression": "self.assertRegex(manifest[\"version\"], r\"^catalog-[a-f0-9]{12}$\")"
+            },
+            {
+              "line": 198,
+              "expression": "self.assertRegex(manifest[\"clientVersion\"], r\"^client-[a-f0-9]{12}$\")"
+            },
+            {
+              "line": 200,
+              "expression": "self.assertEqual(json.loads((self.output / manifest['definitions']).read_text(encoding='utf-8')), load_configuration())"
+            },
+            {
+              "line": 201,
+              "expression": "self.assertIn('rules-config.', manifest['configuration'])"
+            },
+            {
+              "line": 202,
+              "expression": "self.assertIn('globalThis.DND_CLIENT_VERSION=' + json.dumps(manifest['clientVersion']), (self.output / manifest['configuration']).read_text(encoding='utf-8'))"
+            },
+            {
+              "line": 203,
+              "expression": "self.assertLess((self.output / \"data/catalog-manifest.json\").stat().st_size, 5000)"
+            },
+            {
+              "line": 204,
+              "expression": "self.assertIn(\"monsters\", [s[\"key\"] for s in manifest[\"sections\"]])"
+            },
+            {
+              "line": 212,
+              "expression": "self.assertEqual({owner['entryId'] for owner in builder['classes']},\n                         {entry['entryId'] for entry in current_classes['entries']\n                          if entry['group'].strip().casefold() == 'base class'})"
+            },
+            {
+              "line": 216,
+              "expression": "self.assertIn(\"globalThis.DND_CATALOG=\", portable)"
+            },
+            {
+              "line": 217,
+              "expression": "self.assertNotIn(\"<script>\", portable)"
+            },
+            {
+              "line": 207,
+              "expression": "self.assertEqual(section[\"key\"], summary[\"key\"])"
+            },
+            {
+              "line": 208,
+              "expression": "self.assertEqual(len(section[\"entries\"]), summary[\"count\"])"
+            }
+          ]
+        },
+        {
+          "name": "test_browser_only_changes_update_the_catalog_fingerprint_without_changing_rules_payloads",
+          "line": 219,
+          "assertions": [
+            {
+              "line": 225,
+              "expression": "self.assertNotEqual(original['version'], changed['version'])"
+            },
+            {
+              "line": 226,
+              "expression": "self.assertEqual(changed['clientVersion'], 'client-changed')"
+            },
+            {
+              "line": 227,
+              "expression": "self.assertEqual(original['builder'], changed['builder'])"
+            },
+            {
+              "line": 228,
+              "expression": "self.assertEqual(original['sections'], changed['sections'])"
+            }
+          ]
+        },
+        {
+          "name": "test_client_fingerprint_follows_browser_sources_and_ignores_non_runtime_notes",
+          "line": 230,
+          "assertions": [
+            {
+              "line": 237,
+              "expression": "self.assertEqual(old, builder.browser_version(web))"
+            },
+            {
+              "line": 239,
+              "expression": "self.assertNotEqual(old, builder.browser_version(web))"
+            },
+            {
+              "line": 243,
+              "expression": "self.assertNotEqual(before, builder.browser_version(web, config), 'configuration changes require the same reload boundary as browser code')"
+            }
+          ]
+        },
+        {
+          "name": "test_portable_pages_are_self_contained_and_share_the_rules_fingerprint",
+          "line": 245,
+          "assertions": [
+            {
+              "line": 259,
+              "expression": "self.assertEqual(len(set(versions)), 1)"
+            },
+            {
+              "line": 261,
+              "expression": "self.assertEqual(versions[0], manifest[\"version\"])"
+            },
+            {
+              "line": 250,
+              "expression": "self.assertTrue(path.is_file(), f\"Missing {page}\")"
+            },
+            {
+              "line": 252,
+              "expression": "self.assertEqual(Assets(html).external, [], \"Opening from disk must not require external scripts or CSS\")"
+            },
+            {
+              "line": 253,
+              "expression": "self.assertIn(\"globalThis.DND_CATALOG=\", html)"
+            },
+            {
+              "line": 254,
+              "expression": "self.assertLess(html.index('globalThis.DND_RULES_CONFIG ??='), html.index('const values = freeze(globalThis.DND_RULES_CONFIG)'))"
+            },
+            {
+              "line": 255,
+              "expression": "self.assertLess(html.index('const values = freeze(globalThis.DND_RULES_CONFIG)'), html.index('globalThis.RulesConfig.magicClasses'))"
+            },
+            {
+              "line": 257,
+              "expression": "self.assertIsNotNone(version, \"Backups need the compiled rules fingerprint\")"
+            }
+          ]
+        },
+        {
+          "name": "test_page_navigation_works_under_a_repository_prefix",
+          "line": 263,
+          "assertions": [
+            {
+              "line": 265,
+              "expression": "self.assertIn(\"character.html\", index.links)"
+            },
+            {
+              "line": 267,
+              "expression": "self.assertTrue(sheet.is_file(), \"Missing sheet navigation target\")"
+            },
+            {
+              "line": 268,
+              "expression": "self.assertIn(\"index.html\", Assets(sheet.read_text(encoding=\"utf-8\")).links)"
+            },
+            {
+              "line": 269,
+              "expression": "self.assertTrue((self.output / \".nojekyll\").exists())"
+            }
+          ]
+        },
+        {
+          "name": "test_context_resolver_precedes_sheet_in_modular_and_portable_entry_points",
+          "line": 271,
+          "assertions": [
+            {
+              "line": 277,
+              "expression": "self.assertLess(checks, actions)"
+            },
+            {
+              "line": 278,
+              "expression": "self.assertLess(actions, sheet)"
+            },
+            {
+              "line": 280,
+              "expression": "self.assertLess(portable.index('globalThis.CharacterChecks='), portable.index('globalThis.CharacterActions='))"
+            },
+            {
+              "line": 281,
+              "expression": "self.assertLess(portable.index('globalThis.CharacterActions='), portable.index('const ActionRules = globalThis.CharacterActions;'))"
+            }
+          ]
+        },
+        {
+          "name": "test_shared_selections_and_training_precede_their_consumers",
+          "line": 283,
+          "assertions": [
+            {
+              "line": 291,
+              "expression": "self.assertLess(portable.index('globalThis.CharacterSelections='), portable.index('globalThis.CharacterAutomation='))"
+            },
+            {
+              "line": 292,
+              "expression": "self.assertLess(portable.index('globalThis.CharacterTraining='), portable.index('globalThis.CharacterFeats='))"
+            },
+            {
+              "line": 289,
+              "expression": "self.assertLess(source, consumer)"
+            }
+          ]
+        }
+      ],
+      "sha256": "c4f8c824893184e4d1dfd4d593e5e89edacb097e83eb0558506e101659e25966",
+      "input_kind": "live-authored-data",
+      "assessment": "Real build using production ROOT/data. Manifest section counts and class membership compare with output payloads; fixed literals concern UI/navigation/fingerprints/size budgets, not game inventories or resource amounts.",
+      "hardcoded_live_game_counts_names_or_values": false
+    }
+  ],
+  "live_node_tests": [
+    {
+      "path": "tests/item-views.test.cjs",
+      "line": 23,
+      "test": "test('the six item shelves contain every live item exactly once without changing its source identity', () => {",
+      "source_excerpt": "test('the six item shelves contain every live item exactly once without changing its source identity', () => {\n  const views = setup('live'), entries = catalogItems('live'), before = JSON.stringify(entries);\n  const shelves = views.categoriesFor(entries), flat = shelves.flatMap(shelf => shelf.entries);\n  assert.deepEqual(plain(shelves.map(shelf => shelf.title)), ['Weapons', 'Armor & shields', 'Items', 'Consumables', 'Materials', 'Special plants & fungi']);\n  assert.equal(flat.length, entries.length);\n  assert.equal(new Set(flat).size, entries.length);\n  assert.equal(shelves.reduce((total, shelf) => total + shelf.count, 0), entries.length);\n  const weapons=entries.filter(entry=>views.category(entry)==='weapons');\n  assert.equal(shelves.find(shelf => shelf.key === 'weapons').count, weapons.length);\n  for (const item of entries) assert(shelves.find(shelf => shelf.key === views.category(item)).entries.includes(item));\n  assert.equal(JSON.stringify(entries), before);\n});\n",
+      "input_kind": "live-authored-build",
+      "assessment": "catalogItems(live) selects compiled-assets.live; item membership/counts derive from all current entries. Six shelf titles are the UI category contract, not six game items.",
+      "hardcoded_live_game_counts_names_or_values": false,
+      "sha256": "addac96c999d849e649a6836bc40b82db7a91af00f8a60480a28d265fa831a88"
+    },
+    {
+      "path": "tests/magic-categories.test.cjs",
+      "line": 69,
+      "test": "test('the live magic-item collection is fully partitioned without losing stable identities',()=>{",
+      "source_excerpt": "test('the live magic-item collection is fully partitioned without losing stable identities',()=>{\n  const catalog=require('./helpers/catalog.cjs').live();\n  const liveContext=vm.createContextFor('live',{});\n  vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-categories.js'),'utf8'),liveContext);\n  const api=liveContext.MagicCategories;\n  const entries=catalog.find(section=>section.key==='magic-items').entries;\n  const before=copy(entries),groups=api.categoriesFor(entries);\n  for (const entry of entries) assert.ok(api.categories.some(category=>category.key===entry.details.category), entry.name+' has no reviewed category');\n  assert.equal(groups.reduce((sum,group)=>sum+group.count,0),entries.length);\n  const ids=groups.flatMap(group=>Array.from(group.entries,entry=>entry.details.id));\n  assert.equal(new Set(ids).size,entries.length);\n  assert.deepEqual([...ids].sort(),entries.map(entry=>entry.details.id).sort());\n  for (const group of groups) assert.ok(api.categories.some(row=>row.key===group.key));\n  assert.deepEqual(entries,before);",
+      "input_kind": "live-authored-build",
+      "assessment": "catalog.live plus live configuration; every current item appears once with a supported category and unchanged identity.",
+      "hardcoded_live_game_counts_names_or_values": false,
+      "sha256": "5ff50c86239699a24081db2646113ba9e7aa511d0cf569f7c79501c2623e9d30"
+    },
+    {
+      "path": "tests/monster-catalog.test.cjs",
+      "line": 129,
+      "test": "test('the live monster manual includes every currently authored creature and the editor can open every statblock', () => {",
+      "source_excerpt": "test('the live monster manual includes every currently authored creature and the editor can open every statblock', () => {\n  const section = builtCatalog.live().find(section => section.key === 'monsters');\n  const authored=readAuthored('[identity for identity,count in authored_monster_inventory(SOURCE_ROOT/\"data\").items() for _ in range(count)]','live');\n  assert.deepEqual(Array.from(section.entries,sourceIdentity).sort(),authored.map(identity=>JSON.stringify(identity)).sort());\n  const editor=bootEditor('live');\n  for(const entry of section.entries)assert.doesNotThrow(()=>editor.validate(entry),entry.name);\n  const current=Array.from(section.entries,visibleIdentity);\n  editor.apply(section);\n  assert.deepEqual(Array.from(section.entries,visibleIdentity),current);\n  const families=editor.sourceChoices(section);\n  const standalone=section.entries.filter(entry=>families.includes(entry.source));\n  const inline=section.entries.filter(entry=>!families.includes(entry.source));\n  assert.equal(families.flatMap(source=>editor.sourceCollection(section,source).entries).length,standalone.length);\n  for(const entry of inline)assert.doesNotThrow(()=>editor.inlineFragment(entry),entry.name);\n  assert.equal(standalone.length+inline.length,authored.length);\n});\n",
+      "input_kind": "live-authored-build",
+      "assessment": "builtCatalog.live and authored_monster_inventory(repo/data); current identities, family export membership and editor validation derive from source.",
+      "hardcoded_live_game_counts_names_or_values": false,
+      "sha256": "fc30f8eea75f58ea5806ea6e1400dbb00ebc9751eeafd3cadb10b0605f7805b1"
+    },
+    {
+      "path": "tests/monster-catalog.test.cjs",
+      "line": 170,
+      "test": "test('live canonical exports retain exact authored records and types while legacy and inline owners use their supported formats', () => {",
+      "source_excerpt": "test('live canonical exports retain exact authored records and types while legacy and inline owners use their supported formats', () => {\n  const section=builtCatalog.live().find(section=>section.key==='monsters'),editor=bootEditor('live');\n  const seeded=assertCurrentExports(section,editor);\n  const compare=`\nimport json,sys\nfrom tests.catalog_expectations import authored_monster_records\nauthored={(source,record['group'].strip(),record['name'].strip()):json.loads(json.dumps(record,default=str))\n    for source,record in authored_monster_records('data')}\nerrors=[]\nfor row in json.load(sys.stdin.buffer):\n    record=row['record']\n    key=(row['source'],record['group'].strip(),record['name'].strip())\n    if key not in authored:\n        errors.append([*key,'missing current authored record'])\n    elif authored[key]!=record:\n        errors.append([*key,'authored fields or types changed'])\nprint(json.dumps(errors))\n`;\n  assert.deepEqual(readPython(compare,JSON.stringify(seeded)),[]);\n});\n",
+      "input_kind": "live-authored-build",
+      "assessment": "builtCatalog.live and direct Python authored_monster_records(data); exact export values/types compared with current YAML.",
+      "hardcoded_live_game_counts_names_or_values": false,
+      "sha256": "fc30f8eea75f58ea5806ea6e1400dbb00ebc9751eeafd3cadb10b0605f7805b1"
+    },
+    {
+      "path": "tests/monster-catalog.test.cjs",
+      "line": 224,
+      "test": "test('converted spell references navigate to existing current spells', () => {",
+      "source_excerpt": "test('converted spell references navigate to existing current spells', () => {\n  const catalog = builtCatalog.live();\n  const monsters = catalog.find(section => section.key === 'monsters').entries;\n  const spells = catalog.find(section => section.key === 'spells').entries;\n  for (const monster of monsters) {\n    for (const reference of monster.details.spell_references || []) {\n      assert(spells.some(spell => spell.name === reference.name && spell.group === reference.group),\n        monster.name + ': missing spell link ' + reference.name + ' / ' + reference.group);\n    }\n  }",
+      "input_kind": "live-authored-build",
+      "assessment": "builtCatalog.live; loops all current monsters and resolves each declared spell reference in all current spells.",
+      "hardcoded_live_game_counts_names_or_values": false,
+      "sha256": "fc30f8eea75f58ea5806ea6e1400dbb00ebc9751eeafd3cadb10b0605f7805b1"
+    },
+    {
+      "path": "tests/monster-views.test.cjs",
+      "line": 276,
+      "test": "test('every live monster appears once on each authored encounter theme or the unthemed fallback',()=>{",
+      "source_excerpt": "test('every live monster appears once on each authored encounter theme or the unthemed fallback',()=>{\n const {views}=setup('live'),entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);\n const authoredThemes=item=>Object.hasOwn(item.details,'encounter_theme')?[].concat(item.details.encounter_theme):['Other encounters'];\n const themeKey=label=>label.normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase();\n assert.equal(new Set(groups.flatMap(group=>group.entries)).size,entries.length);\n for(const item of entries){const labels=authoredThemes(item);assert.deepEqual(copy(groups.filter(group=>group.entries.includes(item)).map(group=>themeKey(group.title)).sort()),labels.map(themeKey).sort(),item.name);}\n assert.equal(groups.reduce((total,group)=>total+group.count,0),entries.reduce((total,item)=>total+authoredThemes(item).length,0));\n});\n",
+      "input_kind": "live-authored-build",
+      "assessment": "catalog.live; theme group membership and counts derive from each current entry and its authored encounter_theme.",
+      "hardcoded_live_game_counts_names_or_values": false,
+      "sha256": "c48a80df37a84578ef9e9dbe5a5bf4a1197803a06420dbe08b558e9e2cd96767"
+    },
+    {
+      "path": "tests/rule-presentation.test.cjs",
+      "line": 34,
+      "test": "test('every live catalog item retains every rule character and original order in its reading layout',()=>{",
+      "source_excerpt": "test('every live catalog item retains every rule character and original order in its reading layout',()=>{\n  const {render}=setup('live');\n  const entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='magic-items').entries;\n  for(const entry of entries) {\n    for(const key of ['desc','description'])if(typeof entry.details?.[key]==='string') {\n      const original=entry.details[key],before=JSON.stringify(entry),host=render(original,entry);\n      assert.equal(rulesText(host),original,entry.name);\n      assert.equal(JSON.stringify(entry),before,entry.name+' source was mutated');\n    }\n  }\n});\n",
+      "input_kind": "live-authored-build",
+      "assessment": "catalog.live; literal rendered rule text is compared with every current magic-item rule string, without fixed names or counts.",
+      "hardcoded_live_game_counts_names_or_values": false,
+      "sha256": "b45aea9e30fd2abd3e8993f331034d32533436f76e32d9745d80722a7a83c371"
+    }
+  ],
+  "other_live_api_exercise": [
+    {
+      "path": "tests/compiled-assets.test.cjs",
+      "line": 28,
+      "text": "the live output override cannot redirect",
+      "assessment": "Negative isolation contract redirects only live() to an intentionally nonexistent directory and expects ENOENT. It does not assert current authored content."
+    }
+  ],
+  "controlled_cases_most_likely_to_be_misreported": [
+    {
+      "path": "tests/test_contents_creatures_batch.py",
+      "line": 5,
+      "text": "from tests.fixture_data import",
+      "followup": {
+        "path": "tests/test_contents_creatures_batch.py",
+        "line": 6,
+        "text": "ROOT = FIXTURE_ROOT"
+      },
+      "assessment": "All fixed 24-creature counts, original names and bonuses use the frozen archive; legitimate edits to data/ do not change these inputs."
+    },
+    {
+      "path": "tests/test_spell_summon_policy.py",
+      "line": 3,
+      "text": "from tests.fixture_data import",
+      "followup": {
+        "path": "tests/test_spell_summon_policy.py",
+        "line": 75,
+        "text": "cls.root = FIXTURE_ROOT"
+      },
+      "assessment": "The class called PublishedSpellSummonTests reads FIXTURE_ROOT. The >25 link threshold, creature names, printed HP/AC/Block and command text are controlled historical engine examples."
+    },
+    {
+      "path": "tests/character-declared-resources.test.cjs",
+      "line": 3,
+      "text": "metadata=require('./helpers/compiled-assets.cjs').fixture().metadata",
+      "assessment": "Named powers, Talented resources.length=3, scars length21, bonuses and dice are frozen engine scenarios; do not rewrite when authored resources change."
+    },
+    {
+      "path": "tests/character-spells.test.cjs",
+      "line": 5,
+      "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata",
+      "assessment": "Named spells/classes and exact resource calculations belong to the frozen catalog/metadata pair."
+    },
+    {
+      "path": "tests/monster-catalog.test.cjs",
+      "line": 146,
+      "text": "the compiled fixture retains converted source profiles",
+      "assessment": "Fixed 279 converted profiles, 66 Chronica profiles and Adult Steel Dragon rename example are fixture branches. The live branches use source-derived inventories."
+    }
+  ],
+  "input_isolation_contracts": [
+    {
+      "path": "tests/fixture_data.py",
+      "line": 13,
+      "text": "ARCHIVE = REPO_ROOT / 'tests/fixtures/engine-inputs.zip'"
+    },
+    {
+      "path": "tests/fixture_data.py",
+      "line": 83,
+      "text": "if path == (REPO_ROOT / 'data').resolve():"
+    },
+    {
+      "path": "tests/fixture_data.py",
+      "line": 84,
+      "text": "raise ValueError('Use the real compiler explicitly for live authoring checks')"
+    },
+    {
+      "path": "tests/helpers/catalog.cjs",
+      "line": 4,
+      "text": "return assets.fixture().catalog;"
+    },
+    {
+      "path": "tests/helpers/compiled-assets.cjs",
+      "line": 41,
+      "text": "fixture: () => load(fixtureOutput"
+    },
+    {
+      "path": "tests/helpers/compiled-assets.cjs",
+      "line": 42,
+      "text": "live: () => load(path.resolve(process.env.VARA_MONSTER_TEST_OUTPUT"
+    },
+    {
+      "path": "tests/build_browser_fixture.py",
+      "line": 31,
+      "text": "shutil.copytree(FIXTURE_ROOT / folder, project / folder)"
+    },
+    {
+      "path": "tests/build_browser_fixture.py",
+      "line": 34,
+      "text": "with patch.object(builder, 'ROOT', project):"
+    }
+  ],
+  "existing_edit_proof": [
+    {
+      "path": "tests/test_live_catalog.py",
+      "line": 144,
+      "text": "def test_valid_tree_edits_and_collection_renames_additions_and_deletions_follow_yaml",
+      "assessment": "Synthetic authored project changes a numeric HP bonus 2→7 and adds/renames/deletes all collections, including spells, using the same real compiler and source-inventory comparison. Expectations describe the controlled scenario, not published game totals."
+    },
+    {
+      "path": "tests/test_spreadsheet_review.py",
+      "line": 81,
+      "text": "def test_live_additions_removals_and_renames_recompute_matches",
+      "assessment": "Controlled source examples already prove that adding, removing and renaming spells recomputes comparison coverage."
+    },
+    {
+      "path": "tests/character-resource-automation.test.cjs",
+      "line": 23,
+      "text": "source-owned resources/actions survive payment",
+      "assessment": "Synthetic arbitrary declared resource (maximum2) covers creation, payment, source removal/restoration, backup, short rest and long-rest restoration. It does not depend on live game resource counts."
+    },
+    {
+      "path": "tests/test_resource_casting_schema.py",
+      "line": 63,
+      "text": "def test_action_and_pool_source_conditions_validate_references",
+      "assessment": "Synthetic mechanics resources validate keys, maxima, costs and source conditions. Valid data edits using the existing schema require no new engine scenario merely because counts/amounts change."
+    }
+  ],
+  "fixed_non_content_contracts": [
+    {
+      "path": "tests/item-views.test.cjs",
+      "line": 26,
+      "assessment": "Six shelf labels are UI taxonomy; every current item count is derived from entries.length."
+    },
+    {
+      "path": "tests/test_build.py",
+      "line": 184,
+      "assessment": "HTML/manifest byte budgets, hash lengths, file links, fixed navigation and patch-note wording are build/UI contracts, not hardcoded spell/resource amounts."
+    }
+  ],
+  "recommendations": [
+    "Do not rewrite the frozen content/resource examples, delete their checks, or refresh engine-inputs.zip for ordinary authored data changes.",
+    "Keep the fast deployment gate focused on the freshly compiled live site and declaration/link/source invariants. Exhaustive engine regression suites remain appropriate for implementation changes.",
+    "When a data rename/removal changes declared references, update those authoring references (for example workbook matches) as source maintenance; expected live game counts should remain derived.",
+    "If a future fixed game name/count/value test reads repo/data or assets.live(), move that named calculation scenario to synthetic/frozen inputs and keep a source-derived live invariant.",
+    "No new count-regression test is needed for an ordinary spell/resource edit supported by the current schema; existing synthetic edit/resource scenarios and live structural validation cover that separation."
+  ],
+  "python_compiler_entrypoint_inventory": [
+    {
+      "path": "tests/test_ability_reviews.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 26,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_arcane_horror_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 42,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_automation_sources.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 22,
+          "call": "compile_data(Path(directory))",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_barrow_vampire_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 47,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_character_automation.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 163,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_character_rules.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 16,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 77,
+          "call": "compile_data(Path(directory))",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 109,
+          "call": "compile_data(Path(directory))",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 118,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 137,
+          "call": "compile_data(Path(directory))",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_class_list_layouts.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 29,
+          "call": "compile_data(Path(directory))",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_class_mechanics.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 36,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 105,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 111,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_class_reading.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 29,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_class_skill_source.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 22,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 64,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_class_source_folders.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 13,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 65,
+          "call": "compile_data(data)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_completed_spell_creatures.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 28,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_construct_sentinel_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 49,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_contents_creatures_batch.py",
+      "imports": [
+        {
+          "line": 5,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 14,
+          "call": "compile_data(ROOT / 'data')",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_core_choice_lists.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 36,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_creature_content.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 43,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_cross_system_monsters.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 15,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_cursecaster_compendium.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 12,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_feat_source.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 17,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_generic_monster_names.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 28,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_geomancy_builders.py",
+      "imports": [],
+      "calls": [
+        {
+          "line": 123,
+          "call": "compiler.compile_data(FIXTURE_ROOT / 'data')",
+          "input_kind": "controlled-frozen; explicit FIXTURE_ROOT"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_geomancy_decisions.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 396,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_geomancy_promotions.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 96,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_geomancy_review.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 75,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_hex_review.py",
+      "imports": [
+        {
+          "line": 11,
+          "local_name": "compile_data",
+          "from": "odnd.catalog.compiler.compile_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 190,
+          "call": "compile_data(Path(temporary))",
+          "input_kind": "controlled-synthetic; temporary project created by this test"
+        },
+        {
+          "line": 243,
+          "call": "compile_data(ROOT / 'data')",
+          "input_kind": "live-authored-data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_homebrewery_addon.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_live_catalog.py",
+      "imports": [
+        {
+          "line": 11,
+          "local_name": "compile_data",
+          "from": "odnd.catalog.compiler.compile_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 83,
+          "call": "compile_data(REPO_ROOT / 'data')",
+          "input_kind": "live-authored-data"
+        },
+        {
+          "line": 140,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-synthetic; temporary project created by this test"
+        },
+        {
+          "line": 187,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-synthetic; temporary project created by this test"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_lore_fifteen_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 14,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_magic_item_source.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 29,
+          "call": "compile_data(self.data)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_magic_items.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 34,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_many_dudes.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_marsh_sea_predator_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 51,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_mawbeast_vermin_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 55,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_mistfolk_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 49,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_monster_overrides.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 36,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_monster_provenance.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 41,
+          "call": "compile_data(self.data)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_monster_source_data.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        },
+        {
+          "line": 154,
+          "local_name": "compile_live_data",
+          "from": "odnd.catalog.compiler.compile_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 55,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 86,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 123,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 144,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 156,
+          "call": "compile_live_data(data_dir)",
+          "input_kind": "live-authored-data"
+        },
+        {
+          "line": 215,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_monster_source_families.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 25,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_monster_summon_preservation.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 20,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_monster_themes.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        },
+        {
+          "line": 23,
+          "local_name": "compile_live_data",
+          "from": "odnd.catalog.compiler.compile_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 25,
+          "call": "compile_live_data(data_root)",
+          "input_kind": "live-authored-data"
+        },
+        {
+          "line": 87,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 90,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 114,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 132,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 147,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 162,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 176,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_mutant_horror_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 46,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_ogre_troll_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 60,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_primeval_behemoth_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 54,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_ratfolk_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 48,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_readable_hex_grants.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 76,
+          "call": "compile_data(Path(directory))",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_recovered_monsters.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_related_content.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_review_feedback.py",
+      "imports": [
+        {
+          "line": 10,
+          "local_name": "compile_data",
+          "from": "odnd.catalog.compiler.compile_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 62,
+          "call": "compile_data(self.data)",
+          "input_kind": "controlled-synthetic; temporary project created by this test"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_rule_questions.py",
+      "imports": [
+        {
+          "line": 8,
+          "local_name": "compile_data",
+          "from": "odnd.catalog.compiler.compile_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 28,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-synthetic; temporary project created by this test"
+        },
+        {
+          "line": 87,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-synthetic; temporary project created by this test"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_rule_references.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 21,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_rules_configuration.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 39,
+          "call": "compile_data(path)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_smash_monsters.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 52,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_source_collections.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 35,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 73,
+          "call": "compile_data(self.root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 127,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 191,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 229,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_source_local_annotations.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "call": "compile_data(Path(directory))",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_source_spell_drafts.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 23,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_spell_learning_upgrades.py",
+      "imports": [
+        {
+          "line": 10,
+          "local_name": "compile_fixture_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 32,
+          "call": "compile_fixture_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_spell_sources.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 31,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 76,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_spell_summon_policy.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 27,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 76,
+          "call": "compile_data(cls.root / 'data')",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_spreadsheet_review.py",
+      "imports": [
+        {
+          "line": 211,
+          "local_name": "compile_data",
+          "from": "odnd.catalog.compiler.compile_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 214,
+          "call": "compile_data(cls.root / 'data')",
+          "input_kind": "live-authored-data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_summon_links.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 18,
+          "call": "compile_data(root)",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_urban_creature_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 59,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 98,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_web_spore_slime_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 65,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_wild_beast_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 62,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_wild_folk_fey_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 45,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        },
+        {
+          "line": 74,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_wild_hybrid_batch.py",
+      "imports": [
+        {
+          "line": 3,
+          "local_name": "compile_data",
+          "from": "tests.fixture_data.compile_fixture_data"
+        }
+      ],
+      "calls": [
+        {
+          "line": 63,
+          "call": "compile_data()",
+          "input_kind": "controlled-frozen-or-synthetic; fixture helper rejects repo/data"
+        }
+      ]
+    }
+  ],
+  "node_catalog_selector_inventory": [
+    {
+      "path": "tests/character-armor.test.cjs",
+      "source_lines": [
+        {
+          "line": 9,
+          "text": "const catalog = require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 10,
+          "text": "const metadata = require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-automation.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-basic-feat-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));"
+        },
+        {
+          "line": 4,
+          "text": "const compiled=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-builder.test.cjs",
+      "source_lines": [
+        {
+          "line": 152,
+          "text": "const builtCatalog=require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-casting.test.cjs",
+      "source_lines": [
+        {
+          "line": 414,
+          "text": "const built = require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-choices.test.cjs",
+      "source_lines": [
+        {
+          "line": 8,
+          "text": "const metadata = require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 9,
+          "text": "const catalog = require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-combined-casting.test.cjs",
+      "source_lines": [
+        {
+          "line": 126,
+          "text": "const catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 127,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-context-sources.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,plain=x=>JSON.parse(JSON.stringify(x));"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-data-effects.test.cjs",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 6,
+          "text": "const current=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-declared-resources.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,plain=x=>JSON.parse(JSON.stringify(x));"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-effects.test.cjs",
+      "source_lines": [
+        {
+          "line": 10,
+          "text": "const publishedCatalog = require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 11,
+          "text": "const published = require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-equipment.test.cjs",
+      "source_lines": [
+        {
+          "line": 363,
+          "text": "const real = require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-events.test.cjs",
+      "source_lines": [
+        {
+          "line": 9,
+          "text": "const catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 119,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 125,
+          "text": "storage.clear();const seed=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 136,
+          "text": "storage.clear();const seed=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 238,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 247,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 283,
+          "text": "storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({updates:true,metadata});await delay(0);"
+        },
+        {
+          "line": 317,
+          "text": "storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);"
+        },
+        {
+          "line": 331,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 355,
+          "text": "storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),profile=metadata.spellProgressions.find(profile=>profile.name==='Soulfire');"
+        },
+        {
+          "line": 361,
+          "text": "storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),bard=metadata.classes.find(cls=>cls.name==='Bard'),fighter=metadata.classes.find(cls=>cls.name==='Fighter');let c=rules.enable(State.normalizeCharacter({id:'multiclass-ui',level:4}));c.build.classId=bard.id;c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step=\"Class\"]').click();h.set(h.q('[data-builder-add-class]'),fighter.id);const input=h.q('#dialog-body').querySelectorAll('[data-builder-class-level]').find(node=>node.dataset.builderClassLevel===fighter.id);h.set(input,'4');const select=h.q('#dialog-body').querySelectorAll('[data-builder-class-archetype]').find(node=>node.dataset.builderClassArchetype===fighter.id),entry=metadata.archetypes.find(item=>item.className==='Fighter' && item.minLevel<=4);assert.ok(select);h.set(select,entry.id);h.q('[data-builder-step=\"Review\"]').click();h.action('builder-finish').click();let result=saved().characters[0];assert.equal(result.level,8);assert.ok(rules.derive(result).eligibleArchetypes.some(item=>item.id===entry.id));assert.match(result.className,/Bard 4 \\/ Fighter 4/);h.action('builder').click();h.q('[data-builder-step=\"Class\"]').click();h.q('#dialog-body').querySelectorAll('[data-action=\"builder-remove-class\"]').find(node=>node.dataset.classId===fighter.id).click();h.q('[data-builder-step=\"Review\"]').click();h.action('builder-finish').click();result=saved().characters[0];assert.equal(result.level,4);assert.ok(!rules.derive(result).classProgressions.some(owner=>owner.id===fighter.id));"
+        },
+        {
+          "line": 365,
+          "text": "storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),fighter=metadata.classes.find(cls=>cls.name==='Fighter'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer');let c=rules.enable(State.normalizeCharacter({id:'rest-pools-ui',level:5,restDice:{max:5,current:5}}));c.build.classId=fighter.id;c.build.classOrder=[fighter.id,fighter.id,fighter.id,sorcerer.id,sorcerer.id];c=rules.reconcile(c);const target=c.restDice.pools.find(row=>row.classId===sorcerer.id);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));let h=boot({metadata});h.set(h.q('[data-rest-dice-pool]'),target.id);h.q('.rest-dice-pools').querySelectorAll('[data-action=\"resource\"]').find(node=>node.dataset.key==='rest-pool:'+target.id && node.dataset.delta==='-1').click();let result=saved().characters[0];assert.equal(result.restDice.current,4);assert.equal(result.restDice.pools.find(row=>row.id===target.id).current,1);assert.equal(result.restDice.die,'d4');h=boot({metadata});assert.equal(h.q('[data-rest-dice-pool]').value,target.id);h.q('.rest-dice-pools').querySelectorAll('[data-action=\"resource\"]').find(node=>node.dataset.key==='rest-pool:'+target.id && node.dataset.delta==='1').click();result=saved().characters[0];assert.equal(result.restDice.current,5);assert.equal(result.restDice.pools.find(row=>row.id===target.id).current,2);"
+        },
+        {
+          "line": 369,
+          "text": "storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),wizard=metadata.classes.find(cls=>cls.name==='Wizard'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer'),Casting=init.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(item=>Casting.spellInfo(item).tradition==='arcane' && Casting.spellInfo(item).level===1);let c=rules.enable(State.normalizeCharacter({id:'casting-classes-ui',level:3}));c.build.classId=wizard.id;c.build.classOrder=[wizard.id,sorcerer.id,sorcerer.id];c.spells=[{id:'wizard-source',name:entry.name,entryId:Casting.spellId(entry),classId:wizard.id,prepared:true},{id:'sorcerer-source',name:entry.name,entryId:Casting.spellId(entry),classId:sorcerer.id,prepared:true}];c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));let h=boot({metadata});h.set(h.q('[data-casting-class]'),sorcerer.id);h=boot({metadata});assert.equal(h.q('[data-casting-class]').value,sorcerer.id);let card=h.q('#pane-spells').querySelector('[data-spell-card=\"sorcerer-source\"]'),select=card.querySelector('[data-spell-option]'),option=select.querySelectorAll('option').find(option=>/^Level 2/.test(option.textContent));assert.ok(option);h.set(select,option.value);card=h.q('#pane-spells').querySelector('[data-spell-card=\"sorcerer-source\"]');card.querySelector('[data-action=\"cast-known-spell\"]').click();const result=saved().characters[0],d=rules.derive(result);assert.equal(d.castings.find(item=>item.classId===sorcerer.id).pools.find(pool=>pool.level===2).current,0);assert.equal(d.castings.find(item=>item.classId===wizard.id).pools.find(pool=>pool.level===1).current,1);"
+        },
+        {
+          "line": 373,
+          "text": "storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const group=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=group.options.find(option=>option.name==='Deep past'),presence=group.options.find(option=>option.name==='Presence');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step=\"Features\"]').click();h.q('#dialog-body').querySelectorAll('[data-action=\"builder-task\"]').find(node=>node.dataset.taskId===group.id).click();h.q('#dialog-body').querySelectorAll('[data-action=\"builder-preview-option\"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const followUp=h.q('[data-builder-feat-choice]');assert.equal(followUp.attrs.type,'text');h.set(followUp,'Owned ancestral list: recorded additional ability');h.action('builder-remove-choice').click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-feat-choice]').length,0);h.q('#dialog-body').querySelectorAll('[data-action=\"builder-preview-option\"]').find(node=>node.dataset.optionId===presence.id).click();h.action('builder-choose-option').click();h.q('[data-builder-step=\"Review\"]').click();h.action('builder-finish').click();const d=rules.derive(saved().characters[0]);assert.deepEqual(Array.from(d.choices.find(item=>item.id===group.id).selected),[presence.id]);assert.ok(!d.featPlan.sources.some(source=>source.choiceModel==='bard:Deep past'));"
+        },
+        {
+          "line": 377,
+          "text": "storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-record-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const traits=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=traits.options.find(option=>option.name==='Deep past');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step=\"Features\"]').click();h.q('#dialog-body').querySelectorAll('[data-action=\"builder-task\"]').find(node=>node.dataset.taskId===traits.id).click();h.q('#dialog-body').querySelectorAll('[data-action=\"builder-preview-option\"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const field=h.q('[data-choice-key=\"additional-ability\"]');assert.equal(field.attrs.type,'text');h.set(field,'Owned custom list: a player-resolved ability');assert.doesNotMatch(h.q('#dialog-body').textContent,/Extra upgrade ·/);h.q('[data-builder-step=\"Review\"]').click();h.action('builder-finish').click();const result=saved().characters[0],d=rules.derive(result),source=d.featPlan.sources.find(source=>source.name==='Deep past');assert.equal(d.featPlan.specs[source.id].values['additional-ability'][0],'Owned custom list: a player-resolved ability');assert.equal(d.featPlan.extraLists.length,0);"
+        },
+        {
+          "line": 395,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 625,
+          "text": "storage.clear();const base=boot();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;const occultist=metadata.classes.find(row=>row.name==='Occultist');assert(occultist);"
+        },
+        {
+          "line": 634,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 653,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 775,
+          "text": "storage.clear();const base=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=base.context.CharacterState,Rules=base.context.CharacterRules.create(metadata,catalog),Casting=base.context.CharacterCasting;"
+        },
+        {
+          "line": 785,
+          "text": "storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({metadata});h.action('new').click();h.q('[data-builder-step=\"Equipment\"]').click();h.set(h.q('[data-builder-item-query]'),'Dagger',false);const preview=h.q('[data-action=\"builder-preview-item\"]');preview.click();h.action('builder-add-item').click();h.action('builder-add-item').click();h.q('[data-equipment-view=\"inventory\"]').click();const rows=h.q('[aria-label=\"Your equipment\"]').querySelectorAll('[data-action=\"builder-edit-item\"]');assert.equal(rows.length,2);rows[0].click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-gear=\"quantity\"]').length,1);h.set(h.q('[data-builder-gear=\"quantity\"]'),4);h.q('[data-builder-step=\"Review\"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters.find(c=>c.inventory.length===2).inventory.map(row=>row.quantity),[4,1]);"
+        },
+        {
+          "line": 825,
+          "text": "storage.clear();const seed=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-exchange-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-extra-spell-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 85,
+          "text": "const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')());"
+        },
+        {
+          "line": 86,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 104,
+          "text": "const catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 130,
+          "text": "const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')());"
+        },
+        {
+          "line": 131,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-facet-compatibility.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),published=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-feats.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-hex-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 85,
+          "text": "const catalog=require('./helpers/catalog.cjs')(),entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Hex casting');"
+        },
+        {
+          "line": 100,
+          "text": "const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')());"
+        },
+        {
+          "line": 101,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-multiclass.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-occult-rewards.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-prerequisite-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "const sourceFeats=require('./helpers/catalog.cjs')().find(section=>section.key==='feats').entries;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-prerequisites.test.cjs",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 5,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-progression.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-published-selections.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,plain=value=>JSON.parse(JSON.stringify(value));"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-readable-labels.test.cjs",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 6,
+          "text": "const published=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-rules.test.cjs",
+      "source_lines": [
+        {
+          "line": 16,
+          "text": "const catalog = require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 62,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 64,
+          "text": "const rules=context.CharacterRules.create(metadata,require('./helpers/catalog.cjs')());"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-sacrifice-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));"
+        },
+        {
+          "line": 4,
+          "text": "const built=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-shared-followups.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),published=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-shared-selections.test.cjs",
+      "source_lines": [
+        {
+          "line": 348,
+          "text": "const published=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-spell-grants.test.cjs",
+      "source_lines": [
+        {
+          "line": 53,
+          "text": "const catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-spells.test.cjs",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 5,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-starting-feat-grants.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 4,
+          "text": "const built=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-targeted-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 38,
+          "text": "const publishedRule=name=>plain(require('./helpers/catalog.cjs')().find(section=>section.key==='feats').entries.find(entry=>entry.name===name).automation);"
+        },
+        {
+          "line": 174,
+          "text": "const built=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        },
+        {
+          "line": 221,
+          "text": "const catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 227,
+          "text": "const catalog=require('./helpers/catalog.cjs')(),entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);assert.ok(entry?.automation,name+' must be declared');"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-training-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));"
+        },
+        {
+          "line": 91,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/character-weapon-declarations.test.cjs",
+      "source_lines": [
+        {
+          "line": 88,
+          "text": "const browser=context(),catalog=plain(require('./helpers/catalog.cjs')());"
+        },
+        {
+          "line": 89,
+          "text": "const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/compendium-reader.test.cjs",
+      "source_lines": [
+        {
+          "line": 155,
+          "text": "const feat=require('./helpers/catalog.cjs')().find(section=>section.key==='feats').entries.find(entry=>entry.name==='Small infiltrator');"
+        },
+        {
+          "line": 165,
+          "text": "const ancestry=require('./helpers/catalog.cjs')().find(section=>section.key==='races').entries.find(entry=>entry.name==='Dwarf');"
+        },
+        {
+          "line": 300,
+          "text": "const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));"
+        },
+        {
+          "line": 1860,
+          "text": "const catalog=require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/compiled-assets.test.cjs",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "const assets=require('./helpers/compiled-assets.cjs'),catalog=require('./helpers/catalog.cjs'),vm=require('./helpers/context.cjs');"
+        },
+        {
+          "line": 34,
+          "text": "assert.throws(()=>assets.live(),{code:'ENOENT'});"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/contents-creatures-batch.test.cjs",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "const sections=require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/cross-system-monster-catalog.test.cjs",
+      "source_lines": [
+        {
+          "line": 5,
+          "text": "const records=JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/source/cross-system-index.json'),'utf8')).records;"
+        },
+        {
+          "line": 7,
+          "text": "const catalog=require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/feat-current-creation.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/generic-monster-catalog.test.cjs",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "const catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 6,
+          "text": "const records=JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/source/generic-name-index.json'),'utf8')).records;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/geomancy-promotions.test.cjs",
+      "source_lines": [
+        {
+          "line": 10,
+          "text": "const catalog = require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 11,
+          "text": "const metadata = require('./helpers/compiled-assets.cjs').fixture().metadata;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/item-views.test.cjs",
+      "source_lines": [
+        {
+          "line": 17,
+          "text": "return require('./helpers/compiled-assets.cjs')[kind]().catalog.find(section => section.key === 'items').entries;"
+        },
+        {
+          "line": 24,
+          "text": "const views = setup('live'), entries = catalogItems('live'), before = JSON.stringify(entries);"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/lore-fifteen-batch.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const sections=require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/magic-categories.test.cjs",
+      "source_lines": [
+        {
+          "line": 70,
+          "text": "const catalog=require('./helpers/catalog.cjs').live();"
+        },
+        {
+          "line": 71,
+          "text": "const liveContext=vm.createContextFor('live',{});"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/many-dudes.test.cjs",
+      "source_lines": [
+        {
+          "line": 4,
+          "text": "const sections=require('./helpers/catalog.cjs')();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/mistfolk-batch.test.cjs",
+      "source_lines": [
+        {
+          "line": 3,
+          "text": "const catalog=require('./helpers/catalog.cjs');"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/monster-catalog.test.cjs",
+      "source_lines": [
+        {
+          "line": 8,
+          "text": "const builtCatalog = require('./helpers/catalog.cjs');"
+        },
+        {
+          "line": 9,
+          "text": "const assets = require('./helpers/compiled-assets.cjs');"
+        },
+        {
+          "line": 130,
+          "text": "const section = builtCatalog.live().find(section => section.key === 'monsters');"
+        },
+        {
+          "line": 133,
+          "text": "const editor=bootEditor('live');"
+        },
+        {
+          "line": 171,
+          "text": "const section=builtCatalog.live().find(section=>section.key==='monsters'),editor=bootEditor('live');"
+        },
+        {
+          "line": 225,
+          "text": "const catalog = builtCatalog.live();"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/monster-material-options.test.cjs",
+      "source_lines": [
+        {
+          "line": 36,
+          "text": "const {views}=setup(),source=require('./helpers/catalog.cjs')().find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),before=JSON.stringify(source),block=views.statblock(source),picker=block.byClass('monster-infusion-picker')[0];"
+        },
+        {
+          "line": 71,
+          "text": "const {views}=setup(),catalog=require('./helpers/catalog.cjs')(),source=catalog.find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),canonical=catalog.find(row=>row.key==='rules').entries;"
+        },
+        {
+          "line": 131,
+          "text": "const {views}=setup(),source=require('./helpers/catalog.cjs')().find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),options=source.details.material_options,policy=source.details.material_configuration;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/monster-views.test.cjs",
+      "source_lines": [
+        {
+          "line": 99,
+          "text": "const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');"
+        },
+        {
+          "line": 118,
+          "text": "const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');"
+        },
+        {
+          "line": 167,
+          "text": "const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 168,
+          "text": "const references=new Set(JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/provenance.json'),'utf8')).entries.filter(entry=>entry.source_recovery).map(entry=>entry.reference));"
+        },
+        {
+          "line": 277,
+          "text": "const {views}=setup('live'),entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);"
+        },
+        {
+          "line": 286,
+          "text": "const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();"
+        },
+        {
+          "line": 287,
+          "text": "const names=new Set(JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    },
+    {
+      "path": "tests/rule-presentation.test.cjs",
+      "source_lines": [
+        {
+          "line": 29,
+          "text": "return require('./helpers/catalog.cjs')().find(section=>section.key==='magic-items').entries;"
+        },
+        {
+          "line": 35,
+          "text": "const {render}=setup('live');"
+        },
+        {
+          "line": 36,
+          "text": "const entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='magic-items').entries;"
+        }
+      ],
+      "assessment": "Default catalog helper and fixture() are frozen. Only explicit live selection uses authored build; every such integration test is enumerated in live_node_tests."
+    }
+  ]
+}

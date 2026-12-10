@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-10 - Shadow follow-up and faster publishing
+
+- Cleaned Shadow's reading layout and spell selections. It occupies the level-4 Rogue archetype slot, with its existing level-5 and level-6 progression; archetypes fill their specific class slots.
+- Restored the selected historical Shadowwarp with its dark warp, sigil and refund mechanic, retaining the confirmed higher-level ranges. The smoke and repeated-blink alternatives are not modes of that spell.
+- Left Engineer and Smuggler's uncertain archetype placement in Pending reviews, retaining their current earliest slot until decided.
+- Publishing now waits for one build and fast source/artifact validation. Full engine and browser regressions run separately for implementation changes. Content checks derive their inventories from YAML rather than fixed game totals.
+
 ## 2026-12-10 - Apply feedback, Shadow rework and ODnD logo
 
 - Applied 17 approvals, removed 2 rejected cards, and incorporated the explicit corrections in the 37-record Dev JSON export. Combined Shadowwarp's three versions as modes of the existing Occult 3 spell.

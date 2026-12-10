@@ -1,0 +1,1599 @@
+{
+  "kind": "vara.shadow.archetype-application",
+  "date": "2026-12-10",
+  "contract": "An archetype fills only the matching parent-class slot. Feature progression and chronological multiclass levels remain independent.",
+  "redGreen": {
+    "pythonSyntheticRed": "6 tests failed before implementation; all 6 passed after implementation.",
+    "nodeSyntheticRed": "4 tests failed and the progression preservation check passed before implementation; all 5 passed after implementation.",
+    "readerMutation": "Native stage display regression fails when the reader skip is removed in memory, passes using canonical app.js. No shared production source was mutated for the check.",
+    "readerFeatureLevel": "The original section-level bug failed before the whitelist fix; final corrected assertion also fails against an in-memory whitelist-removal mutation and passes on canonical app.js."
+  },
+  "profileCount": 77,
+  "profiles": [
+    {
+      "name": "Brewer",
+      "className": "Alchemist",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Engineer",
+      "className": "Alchemist",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "first legal slot",
+      "featureLevels": [
+        5,
+        6
+      ],
+      "warnings": [
+        "The first explicit feature is at Alchemist level 5, rather than an archetype slot. Using the first previously eligible slot (7); review the archetype's intended stage."
+      ]
+    },
+    {
+      "name": "Experimenter",
+      "className": "Alchemist",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Mycologist",
+      "className": "Alchemist",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Powder-Keeper",
+      "className": "Alchemist",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Smuggler",
+      "className": "Alchemist",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "first legal slot",
+      "featureLevels": [
+        5,
+        6
+      ],
+      "warnings": [
+        "The first explicit feature is at Alchemist level 5, rather than an archetype slot. Using the first previously eligible slot (7); review the archetype's intended stage."
+      ]
+    },
+    {
+      "name": "Soulstone Alchemist",
+      "className": "Alchemist",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Berserker",
+      "className": "Barbarian",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Fury",
+      "className": "Barbarian",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Raider",
+      "className": "Barbarian",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Savage",
+      "className": "Barbarian",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Shaman",
+      "className": "Barbarian",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Stormblade",
+      "className": "Barbarian",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Warg",
+      "className": "Barbarian",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Warlord",
+      "className": "Barbarian",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Aspirant",
+      "className": "Bard",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Empath",
+      "className": "Bard",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Fool",
+      "className": "Bard",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Muse Caller",
+      "className": "Bard",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        7
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Poet",
+      "className": "Bard",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Black Priest",
+      "className": "Cleric",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Healer",
+      "className": "Cleric",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Oathspeaker",
+      "className": "Cleric",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Paladin",
+      "className": "Cleric",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Pilgrim",
+      "className": "Cleric",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Templar",
+      "className": "Cleric",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "White Priest",
+      "className": "Cleric",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Pyromancer",
+      "className": "Druid",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Seer",
+      "className": "Druid",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Wildshaper",
+      "className": "Druid",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Bannerlord",
+      "className": "Fighter",
+      "oldMinLevel": 10,
+      "oldAllowedSlots": [
+        10
+      ],
+      "archetypeLevel": 10,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Champion",
+      "className": "Fighter",
+      "oldMinLevel": 10,
+      "oldAllowedSlots": [
+        10
+      ],
+      "archetypeLevel": 10,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Duelist",
+      "className": "Fighter",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Guardian",
+      "className": "Fighter",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Knight",
+      "className": "Fighter",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Marksman",
+      "className": "Fighter",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Mercenary",
+      "className": "Fighter",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Shield Bearer",
+      "className": "Fighter",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Slayer",
+      "className": "Fighter",
+      "oldMinLevel": 10,
+      "oldAllowedSlots": [
+        10
+      ],
+      "archetypeLevel": 10,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Weapon Master",
+      "className": "Fighter",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Adversary",
+      "className": "Monk",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Ascendant",
+      "className": "Monk",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Brawler",
+      "className": "Monk",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Disciple",
+      "className": "Monk",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Hex Warrior",
+      "className": "Monk",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Ki Channeler",
+      "className": "Monk",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Martial Artist",
+      "className": "Monk",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Sensei",
+      "className": "Monk",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        9,
+        11
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Devotee",
+      "className": "Occultist",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Incanter",
+      "className": "Occultist",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Schemer",
+      "className": "Occultist",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Shadow Mage",
+      "className": "Occultist",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Soulsealer",
+      "className": "Occultist",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent fallback",
+      "featureLevels": [],
+      "warnings": [
+        "No explicit archetype stage; using the parent's earliest archetype slot. Review source status."
+      ]
+    },
+    {
+      "name": "Spellblade",
+      "className": "Occultist",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Bounty Hunter",
+      "className": "Ranger",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Huntsman",
+      "className": "Ranger",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Monster Slayer",
+      "className": "Ranger",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Outrider",
+      "className": "Ranger",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Seeker",
+      "className": "Ranger",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Wanderer",
+      "className": "Ranger",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Assassin",
+      "className": "Rogue",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Brigand",
+      "className": "Rogue",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Hexer",
+      "className": "Rogue",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Scoundrel",
+      "className": "Rogue",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Shadow",
+      "className": "Rogue",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Swashbuckler",
+      "className": "Rogue",
+      "oldMinLevel": 7,
+      "oldAllowedSlots": [
+        7,
+        10
+      ],
+      "archetypeLevel": 7,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Thief",
+      "className": "Rogue",
+      "oldMinLevel": 4,
+      "oldAllowedSlots": [
+        4,
+        7,
+        10
+      ],
+      "archetypeLevel": 4,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Arcanist",
+      "className": "Sorcerer",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Ascended Sorcerer",
+      "className": "Sorcerer",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "explicit",
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Evoker",
+      "className": "Sorcerer",
+      "oldMinLevel": 9,
+      "oldAllowedSlots": [
+        9
+      ],
+      "archetypeLevel": 9,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Graymage",
+      "className": "Sorcerer",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Warmage",
+      "className": "Sorcerer",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Wildmage",
+      "className": "Sorcerer",
+      "oldMinLevel": 5,
+      "oldAllowedSlots": [
+        5,
+        9
+      ],
+      "archetypeLevel": 5,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Artificer",
+      "className": "Wizard",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent fallback",
+      "featureLevels": [],
+      "warnings": [
+        "No explicit archetype stage; using the parent's earliest archetype slot. Review source status."
+      ]
+    },
+    {
+      "name": "Court Mage",
+      "className": "Wizard",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Scholar",
+      "className": "Wizard",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    },
+    {
+      "name": "Scribe",
+      "className": "Wizard",
+      "oldMinLevel": 1,
+      "oldAllowedSlots": [
+        1,
+        7
+      ],
+      "archetypeLevel": 1,
+      "archetypeLevelSource": "parent menu",
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "warnings": []
+    }
+  ],
+  "uncertainty": "Engineer and Smuggler retain their existing first legal slot 7 through generic off-slot inference. Their first features print level 5; author requested a separate review. Empty drafts retain the existing earliest-parent fallback with warnings.",
+  "migrationFiles": [
+    "odnd/character/character_rules.py",
+    "odnd/character/character_automation.py",
+    "odnd/build.py",
+    "web/character-rules.js",
+    "web/character-builder.js",
+    "web/character-prerequisites.js",
+    "web/entry-order.js",
+    "web/app.js",
+    "tests/test_archetype_stages.py",
+    "tests/archetype-stages.test.cjs",
+    "tests/test_character_rules.py",
+    "tests/character-automation.test.cjs",
+    "tests/character-builder.test.cjs",
+    "tests/character-events.test.cjs",
+    "tests/character-multiclass.test.cjs",
+    "tests/character-prerequisites.test.cjs",
+    "tests/character-rules.test.cjs",
+    "tests/compendium-reader.test.cjs"
+  ],
+  "stageResolution": [
+    "Optional native archetype_level validated as a parent slot.",
+    "Named options in parent archetype menus.",
+    "Earliest explicitly timed feature if it names a parent slot.",
+    "For an off-slot feature, the first parent slot that was previously eligible; warning preserves author review.",
+    "For empty drafts, the existing earliest-parent fallback plus warning."
+  ],
+  "validation": [
+    {
+      "command": ".venv/Scripts/python.exe -m unittest tests.test_archetype_stages -v",
+      "result": "6 passed in 0.011 seconds"
+    },
+    {
+      "command": "node --test tests/archetype-stages.test.cjs",
+      "result": "5 passed in 0.664 seconds"
+    },
+    {
+      "check": "Normalize only current data/classes and compile_owners in memory",
+      "result": "77 profiles; no earliest eligibility changes, no unresolved stages; Shadow fixed4 and features4/5/6."
+    },
+    {
+      "check": "Read existing frozen compiled classes and compile_owners in memory",
+      "result": "77 profiles; no earliest eligibility changes or unresolved stages."
+    },
+    {
+      "command": "git diff --check",
+      "result": "Passed before final integration."
+    },
+    {
+      "command": "node --test --test-name-pattern 'native archetype stage metadata' tests/compendium-reader.test.cjs",
+      "result": "1 passed; mutation removing only the native technical-key skip fails with Archetype level4 visible; rendering preserves source metadata."
+    },
+    {
+      "command": "node --test --test-name-pattern 'native archetype stage metadata|a class feature level' tests/compendium-reader.test.cjs",
+      "result": "2 passed; the class feature test also fails when the level whitelist is removed in memory, proving ordinary heading/body rendering depends on the fix. Both leave source metadata unchanged."
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m unittest tests.test_archetype_stages tests.test_character_rules -v",
+      "result": "43 passed, 0 failures in 29.529s after the coordinated fixture refresh.",
+      "log": ".task-tools/shadow-followup-2026-12-10/archetype-python-checks.log"
+    },
+    {
+      "command": "node --test --test-concurrency=1 tests/archetype-stages.test.cjs tests/character-rules.test.cjs tests/character-builder.test.cjs tests/character-multiclass.test.cjs tests/character-prerequisites.test.cjs tests/character-automation.test.cjs tests/character-events.test.cjs tests/compendium-reader.test.cjs",
+      "result": "269 passed, 0 failures, 0 skipped in 286.721s. Process exited before the later instruction to bound the remaining run; no process was terminated and no extra rerun was performed.",
+      "log": ".task-tools/shadow-followup-2026-12-10/archetype-node-checks.log"
+    }
+  ],
+  "remainingVerification": "No remaining delegated implementation or verification. Parent owns publication and overall delivery.",
+  "verificationScope": "New synthetic contracts, existing affected Python compiler file, and the eight affected Node files only. The independent hosted workflow owns full repository regression runs.",
+  "publishedVerification": {
+    "kind": "vara.shadow.live-verification",
+    "source": "site/data/catalog-manifest.json",
+    "builder": "data/character-rules.5cb54a06a3ee.json",
+    "profileCount": 77,
+    "profileMappingMatchesAudit": true,
+    "shadowStage": 4,
+    "shadowStageSource": "parent menu",
+    "rejectedLaterSlots": [
+      7,
+      10
+    ],
+    "progress": [
+      {
+        "rogueLevel": 4,
+        "features": [
+          "Hex Casting",
+          "Shadow Traits"
+        ],
+        "baseCantripCount": 2,
+        "traitCount": 1,
+        "grantedCantrips": [
+          {
+            "name": "Soulfire",
+            "ability": "dex",
+            "resource": "free"
+          },
+          {
+            "name": "Saving Grace",
+            "ability": "dex",
+            "resource": "free"
+          }
+        ]
+      },
+      {
+        "rogueLevel": 5,
+        "features": [
+          "Hex Casting",
+          "Shadow Traits",
+          "Shadow Step"
+        ],
+        "baseCantripCount": 3,
+        "traitCount": 2,
+        "grantedCantrips": [
+          {
+            "name": "Soulfire",
+            "ability": "dex",
+            "resource": "free"
+          },
+          {
+            "name": "Saving Grace",
+            "ability": "dex",
+            "resource": "free"
+          },
+          {
+            "name": "Bewitched Dagger",
+            "ability": "dex",
+            "resource": "free"
+          }
+        ]
+      },
+      {
+        "rogueLevel": 6,
+        "features": [
+          "Hex Casting",
+          "Shadow Traits",
+          "Shadow Step",
+          "Shadowmancer Art"
+        ],
+        "baseCantripCount": 4,
+        "traitCount": 3,
+        "grantedCantrips": [
+          {
+            "name": "Soulfire",
+            "ability": "dex",
+            "resource": "free"
+          },
+          {
+            "name": "Saving Grace",
+            "ability": "dex",
+            "resource": "free"
+          },
+          {
+            "name": "Bewitched Dagger",
+            "ability": "dex",
+            "resource": "free"
+          },
+          {
+            "name": "Dark Inscriptions",
+            "ability": "dex",
+            "resource": "free"
+          }
+        ]
+      }
+    ],
+    "silentWatcher": {
+      "Stealth": 3,
+      "Insight": 3
+    },
+    "expertiseGrants": [
+      {
+        "name": "Blur",
+        "level": 1,
+        "ability": "dex",
+        "resource": "restDice",
+        "restDiceCost": 1
+      },
+      {
+        "name": "Arcane Familiar",
+        "level": 2,
+        "ability": "dex",
+        "resource": "restDice",
+        "restDiceCost": 2
+      },
+      {
+        "name": "Animate Arcane Golem",
+        "level": 3,
+        "ability": "dex",
+        "resource": "restDice",
+        "restDiceCost": 3
+      }
+    ],
+    "separateReviewStages": [
+      {
+        "name": "Engineer",
+        "stage": 7
+      },
+      {
+        "name": "Smuggler",
+        "stage": 7
+      }
+    ],
+    "limitations": "Printed school/somatic restrictions and table-managed Shadow traits remain player-managed, as authored. This probe uses the existing current builder and compiled source; it creates no new simulation features."
+  }
+}

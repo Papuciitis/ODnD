@@ -1,0 +1,3946 @@
+{
+  "kind": "vara.shadow.archetype-contract-audit",
+  "date": "2026-12-10",
+  "baseHead": "22286755f8ea7718b1f48d6b9fa11342baa1a342",
+  "method": "Read-only class-source normalization and compile_owners; no full build, tests, server, or tracked edit.",
+  "archetypes": [
+    {
+      "name": "Brewer",
+      "className": "Alchemist",
+      "source": "data/classes/alchemist/brewer.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Extraction Cask",
+          "level": 4
+        },
+        {
+          "name": "Potion Alchemy",
+          "level": 4
+        },
+        {
+          "name": "Brewer Techniques",
+          "level": 4
+        },
+        {
+          "name": "Secret Brewing Technique",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Engineer",
+      "className": "Alchemist",
+      "source": "data/classes/alchemist/engineer.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Armor Training",
+          "level": 5
+        },
+        {
+          "name": "Engineering Expertise",
+          "level": 5
+        },
+        {
+          "name": "Charge Core Creation",
+          "level": 5
+        },
+        {
+          "name": "Personal Gear",
+          "level": 5
+        },
+        {
+          "name": "Upgrade",
+          "level": 6
+        },
+        {
+          "name": "Personal Projects",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 4
+    },
+    {
+      "name": "Experimenter",
+      "className": "Alchemist",
+      "source": "data/classes/alchemist/experimenter.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Field Notes",
+          "level": 4
+        },
+        {
+          "name": "Scribble Notes",
+          "level": 4
+        },
+        {
+          "name": "Method of Study",
+          "level": 4
+        },
+        {
+          "name": "Special Interest",
+          "level": 4
+        },
+        {
+          "name": "Special Interests II",
+          "level": 5
+        },
+        {
+          "name": "Experiment",
+          "level": 5
+        },
+        {
+          "name": "Alchemical Discoveries",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Mycologist",
+      "className": "Alchemist",
+      "source": "data/classes/alchemist/mycologist.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Fungal Essence",
+          "level": 4
+        },
+        {
+          "name": "Fungal Alchemy",
+          "level": 4
+        },
+        {
+          "name": "Mycologist’s Kit",
+          "level": 4
+        },
+        {
+          "name": "Mycologist Knowledge",
+          "level": 4
+        },
+        {
+          "name": "Advanced Fungal Alchemy",
+          "level": 5
+        },
+        {
+          "name": "Fungal Methods",
+          "level": 5
+        },
+        {
+          "name": "Extra Fungal Methods",
+          "level": 6
+        },
+        {
+          "name": "Specialized Mycologist’s Kit",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Powder-Keeper",
+      "className": "Alchemist",
+      "source": "data/classes/alchemist/powder-keeper.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Bombmaking",
+          "level": 4
+        },
+        {
+          "name": "Blasting Powder Secrets",
+          "level": 4
+        },
+        {
+          "name": "Explosive Alchemy",
+          "level": 4
+        },
+        {
+          "name": "Powder Alchemist Traits",
+          "level": 5
+        },
+        {
+          "name": "Great Powder Secret",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Smuggler",
+      "className": "Alchemist",
+      "source": "data/classes/alchemist/smuggler.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Smuggler Traits",
+          "level": 5
+        },
+        {
+          "name": "Skilled",
+          "level": 5
+        },
+        {
+          "name": "Special Stash",
+          "level": 5
+        },
+        {
+          "name": "Rare Potions and Powders",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 4
+    },
+    {
+      "name": "Soulstone Alchemist",
+      "className": "Alchemist",
+      "source": "data/classes/alchemist/soulstone-alchemist.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Soulgem Creation",
+          "level": 4
+        },
+        {
+          "name": "The Cost of Knowledge",
+          "level": 4
+        },
+        {
+          "name": "Magical Training",
+          "level": 4
+        },
+        {
+          "name": "Soulgem Use",
+          "level": 4
+        },
+        {
+          "name": "Soulgem Use II",
+          "level": 5
+        },
+        {
+          "name": "Soulgem Secrets",
+          "level": 5
+        },
+        {
+          "name": "Soulgem Use III",
+          "level": 6
+        },
+        {
+          "name": "Black Soulgem Creation",
+          "level": 6
+        },
+        {
+          "name": "Soulgem Secrets II",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Berserker",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/berserker.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Frenzy",
+          "level": 5
+        },
+        {
+          "name": "Berserker Tactic",
+          "level": 6
+        },
+        {
+          "name": "Perform the Rite of Fire",
+          "level": 7
+        },
+        {
+          "name": "Berserker Path",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Fury",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/fury.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        9
+      ],
+      "featureLevels": [
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Hatred",
+          "level": 9
+        },
+        {
+          "name": "Lesser Fury Traits",
+          "level": 9
+        },
+        {
+          "name": "Hatred II",
+          "level": 10
+        },
+        {
+          "name": "Greater Fury Trait",
+          "level": 11
+        },
+        {
+          "name": "Eternal Fury",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Raider",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/raider.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Battle Revelry",
+          "level": 5
+        },
+        {
+          "name": "Clan Trait",
+          "level": 5
+        },
+        {
+          "name": "Show of Strength",
+          "level": 6
+        },
+        {
+          "name": "Runes of Battle",
+          "level": 7
+        },
+        {
+          "name": "Raider's Totem",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Savage",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/savage.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Barbaric Defense",
+          "level": 5
+        },
+        {
+          "name": "Savage Trait",
+          "level": 5
+        },
+        {
+          "name": "Raw Power",
+          "level": 6
+        },
+        {
+          "name": "Savage Onslaught",
+          "level": 7
+        },
+        {
+          "name": "Great Unhinged One",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Shaman",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/shaman.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Shamanic Elixir",
+          "level": 5
+        },
+        {
+          "name": "Shamanic Gift",
+          "level": 5
+        },
+        {
+          "name": "Spirit Journey",
+          "level": 6
+        },
+        {
+          "name": "Shamanic Tradition",
+          "level": 6
+        },
+        {
+          "name": "Shadow Banishment",
+          "level": 7
+        },
+        {
+          "name": "Spirit Rage",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Stormblade",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/stormblade.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Storm Aspect",
+          "level": 9
+        },
+        {
+          "name": "Storm Aspect Invocation",
+          "level": 9
+        },
+        {
+          "name": "Storm Magic",
+          "level": 10
+        },
+        {
+          "name": "Stormblade Traits",
+          "level": 10
+        },
+        {
+          "name": "Greater Invocations",
+          "level": 11
+        },
+        {
+          "name": "Power Word: Storm",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Warg",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/warg.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Warg Transformation",
+          "level": 9
+        },
+        {
+          "name": "Primal Traits",
+          "level": 10
+        },
+        {
+          "name": "Rapid Transformation",
+          "level": 11
+        },
+        {
+          "name": "Primal Traits II",
+          "level": 11
+        },
+        {
+          "name": "Rapid Transformation II",
+          "level": 12
+        },
+        {
+          "name": "Primal Traits III",
+          "level": 12
+        },
+        {
+          "name": "Lycanthropic Nature",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Warlord",
+      "className": "Barbarian",
+      "source": "data/classes/barbarian/warlord.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        9
+      ],
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Weapon of War",
+          "level": 9
+        },
+        {
+          "name": "Contender",
+          "level": 9
+        },
+        {
+          "name": "Warlord Traits",
+          "level": 10
+        },
+        {
+          "name": "Warlord Traits II",
+          "level": 11
+        },
+        {
+          "name": "A Worthy Death",
+          "level": 11
+        },
+        {
+          "name": "Anointed Weapon of War",
+          "level": 11
+        },
+        {
+          "name": "Warlord Traits III",
+          "level": 12
+        },
+        {
+          "name": "Wage War",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Aspirant",
+      "className": "Bard",
+      "source": "data/classes/bard/aspirant.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Upgraded Inspiration",
+          "level": 4
+        },
+        {
+          "name": "Greater Inspiration Dice",
+          "level": 4
+        },
+        {
+          "name": "Pursue Excellence",
+          "level": 5
+        },
+        {
+          "name": "Mastery",
+          "level": 6
+        },
+        {
+          "name": "Jack of All Trades",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Empath",
+      "className": "Bard",
+      "source": "data/classes/bard/empath.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Memory Marks",
+          "level": 7
+        },
+        {
+          "name": "Name the Emotions",
+          "level": 7
+        },
+        {
+          "name": "Psychic Recall",
+          "level": 7
+        },
+        {
+          "name": "Process Impressions",
+          "level": 8
+        },
+        {
+          "name": "Empathic Magic",
+          "level": 8
+        },
+        {
+          "name": "Extra Empath Trait",
+          "level": 9
+        },
+        {
+          "name": "Grant Empathic Impression",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Fool",
+      "className": "Bard",
+      "source": "data/classes/bard/fool.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Foolishness",
+          "level": 4
+        },
+        {
+          "name": "Mockery",
+          "level": 4
+        },
+        {
+          "name": "Attributes of the Fool",
+          "level": 5
+        },
+        {
+          "name": "Special Talent",
+          "level": 6
+        },
+        {
+          "name": "Parody",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Muse Caller",
+      "className": "Bard",
+      "source": "data/classes/bard/muse-caller.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        7
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Inner Muse",
+          "level": 7
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Poet",
+      "className": "Bard",
+      "source": "data/classes/bard/poet.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Good Lines",
+          "level": 4
+        },
+        {
+          "name": "Name the Moment",
+          "level": 4
+        },
+        {
+          "name": "Forms of Poetry",
+          "level": 5
+        },
+        {
+          "name": "Words to Live By",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Black Priest",
+      "className": "Cleric",
+      "source": "data/classes/cleric/black-priest.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Turn Undead",
+          "level": 7
+        },
+        {
+          "name": "Dark Enlightenment",
+          "level": 7
+        },
+        {
+          "name": "Accuse",
+          "level": 8
+        },
+        {
+          "name": "Knowledge of the Spheres",
+          "level": 9
+        },
+        {
+          "name": "Tonal Throat Singing",
+          "level": 10
+        },
+        {
+          "name": "Knowledge of the Spheres II",
+          "level": 10
+        },
+        {
+          "name": "Knowledge of the Spheres III",
+          "level": 11
+        },
+        {
+          "name": "Knowledge of the Spheres IV",
+          "level": 12
+        },
+        {
+          "name": "Gaze into the Abyss",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Healer",
+      "className": "Cleric",
+      "source": "data/classes/cleric/healer.yaml",
+      "minLevel": 1,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [
+        1
+      ],
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Critical Heal",
+          "level": 1
+        },
+        {
+          "name": "Healing Touch",
+          "level": 1
+        },
+        {
+          "name": "Gifts of Life",
+          "level": 2
+        },
+        {
+          "name": "Gifts of Life",
+          "level": 4
+        },
+        {
+          "name": "Gifts of Life",
+          "level": 6
+        },
+        {
+          "name": "Power of Light",
+          "level": 3
+        },
+        {
+          "name": "Hope",
+          "level": 4
+        },
+        {
+          "name": "Diligence",
+          "level": 5
+        },
+        {
+          "name": "Breath of Life",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 1,
+      "inferredBand": 1
+    },
+    {
+      "name": "Oathspeaker",
+      "className": "Cleric",
+      "source": "data/classes/cleric/oathspeaker.yaml",
+      "minLevel": 1,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [
+        1
+      ],
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Knowledge of the Oaths",
+          "level": 1
+        },
+        {
+          "name": "Extra Spell Slot",
+          "level": 2
+        },
+        {
+          "name": "Banish",
+          "level": 3
+        },
+        {
+          "name": "Sacred Power",
+          "level": 4
+        },
+        {
+          "name": "Read the Lore",
+          "level": 5
+        },
+        {
+          "name": "Aspect of the Oaths",
+          "level": 6
+        },
+        {
+          "name": "Oppose",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 1,
+      "inferredBand": 1
+    },
+    {
+      "name": "Paladin",
+      "className": "Cleric",
+      "source": "data/classes/cleric/paladin.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Paladin Oath",
+          "level": 7
+        },
+        {
+          "name": "Divine Protection",
+          "level": 7
+        },
+        {
+          "name": "Divine Power",
+          "level": 7
+        },
+        {
+          "name": "Paladin Power",
+          "level": 7
+        },
+        {
+          "name": "Paladin Traits",
+          "level": 8
+        },
+        {
+          "name": "Paladin Power II",
+          "level": 9
+        },
+        {
+          "name": "Paladin Traits II",
+          "level": 10
+        },
+        {
+          "name": "Paladin Power III",
+          "level": 11
+        },
+        {
+          "name": "Paladin Traits III",
+          "level": 11
+        },
+        {
+          "name": "Slay Evil",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Pilgrim",
+      "className": "Cleric",
+      "source": "data/classes/cleric/pilgrim.yaml",
+      "minLevel": 1,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [
+        1
+      ],
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "In Search Of",
+          "level": 1
+        },
+        {
+          "name": "Extra Rest Dice",
+          "level": 1
+        },
+        {
+          "name": "Blessed Tools",
+          "level": 2
+        },
+        {
+          "name": "Ward of Protection",
+          "level": 3
+        },
+        {
+          "name": "Circle of Runes",
+          "level": 4
+        },
+        {
+          "name": "The Lost Runes",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 1,
+      "inferredBand": 1
+    },
+    {
+      "name": "Templar",
+      "className": "Cleric",
+      "source": "data/classes/cleric/templar.yaml",
+      "minLevel": 1,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [
+        1
+      ],
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Martial Training",
+          "level": 1
+        },
+        {
+          "name": "Might",
+          "level": 2
+        },
+        {
+          "name": "Favored Spells",
+          "level": 3
+        },
+        {
+          "name": "Templar Blessing",
+          "level": 4
+        },
+        {
+          "name": "Templar Traits",
+          "level": 5
+        },
+        {
+          "name": "Oath-Bearer",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 1,
+      "inferredBand": 1
+    },
+    {
+      "name": "White Priest",
+      "className": "Cleric",
+      "source": "data/classes/cleric/white-priest.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "White Arcana",
+          "level": 7
+        },
+        {
+          "name": "White Arcana Spell Slots",
+          "level": 7
+        },
+        {
+          "name": "Extra Spells Known",
+          "level": 7
+        },
+        {
+          "name": "Traits of Light",
+          "level": 8
+        },
+        {
+          "name": "Light Mana",
+          "level": 8
+        },
+        {
+          "name": "Channel Divinity",
+          "level": 9
+        },
+        {
+          "name": "Sacred Power",
+          "level": 10
+        },
+        {
+          "name": "Expanded White Arcana",
+          "level": 11
+        },
+        {
+          "name": "Aura of Light",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Pyromancer",
+      "className": "Druid",
+      "source": "data/classes/druid/pyromancer.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Order of Pyromancy",
+          "level": 5
+        },
+        {
+          "name": "Invoke Pyromancy",
+          "level": 5
+        },
+        {
+          "name": "Pyromancer Knowledge I",
+          "level": 5
+        },
+        {
+          "name": "Pyromancer Knowledge II",
+          "level": 6
+        },
+        {
+          "name": "Pyromancer Knowledge III",
+          "level": 7
+        },
+        {
+          "name": "Flame Mysticism",
+          "level": 7
+        },
+        {
+          "name": "Pyromancer Knowledge IV",
+          "level": 8
+        },
+        {
+          "name": "The Great Pyromancy Secrets",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Seer",
+      "className": "Druid",
+      "source": "data/classes/druid/seer.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Seer Mysticism",
+          "level": 5
+        },
+        {
+          "name": "Foretelling",
+          "level": 5
+        },
+        {
+          "name": "Seer Traits",
+          "level": 6
+        },
+        {
+          "name": "Awaken the Third Eye",
+          "level": 7
+        },
+        {
+          "name": "Extra Seer Trait",
+          "level": 8
+        },
+        {
+          "name": "Observer of Fate",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Wildshaper",
+      "className": "Druid",
+      "source": "data/classes/druid/wildshaper.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Wildshape",
+          "level": 5
+        },
+        {
+          "name": "Wildshape Traits",
+          "level": 5
+        },
+        {
+          "name": "Wildshape Traits II",
+          "level": 6
+        },
+        {
+          "name": "Dire Form",
+          "level": 7
+        },
+        {
+          "name": "Wildshape Traits III",
+          "level": 7
+        },
+        {
+          "name": "Wildshape Traits IV",
+          "level": 8
+        },
+        {
+          "name": "Beast Pact",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Bannerlord",
+      "className": "Fighter",
+      "source": "data/classes/fighter/bannerlord.yaml",
+      "minLevel": 10,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "To Arms!",
+          "level": 10
+        },
+        {
+          "name": "Commanding Traits",
+          "level": 10
+        },
+        {
+          "name": "Lord of War",
+          "level": 11
+        },
+        {
+          "name": "You! to Arms!",
+          "level": 12
+        },
+        {
+          "name": "Lead into Battle",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 10,
+      "inferredBand": 10
+    },
+    {
+      "name": "Champion",
+      "className": "Fighter",
+      "source": "data/classes/fighter/champion.yaml",
+      "minLevel": 10,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Skills of a Champion",
+          "level": 10
+        },
+        {
+          "name": "Critical Skill",
+          "level": 10
+        },
+        {
+          "name": "Inner Strength",
+          "level": 11
+        },
+        {
+          "name": "Seize the Day!",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 10,
+      "inferredBand": 10
+    },
+    {
+      "name": "Duelist",
+      "className": "Fighter",
+      "source": "data/classes/fighter/duelist.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Duelist Training",
+          "level": 4
+        },
+        {
+          "name": "Counter Attack",
+          "level": 4
+        },
+        {
+          "name": "Dueling Tactics",
+          "level": 5
+        },
+        {
+          "name": "Extra Reaction",
+          "level": 6
+        },
+        {
+          "name": "Overcome Adversity",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Guardian",
+      "className": "Fighter",
+      "source": "data/classes/fighter/guardian.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Stand Your Ground!",
+          "level": 7
+        },
+        {
+          "name": "Enduring",
+          "level": 7
+        },
+        {
+          "name": "Guardian Traits",
+          "level": 7
+        },
+        {
+          "name": "Downtime Habits",
+          "level": 8
+        },
+        {
+          "name": "Not on My Watch!",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Knight",
+      "className": "Fighter",
+      "source": "data/classes/fighter/knight.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Shining Armor",
+          "level": 7
+        },
+        {
+          "name": "Knightly Circles",
+          "level": 7
+        },
+        {
+          "name": "Wield Power",
+          "level": 8
+        },
+        {
+          "name": "Knight Commander",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Marksman",
+      "className": "Fighter",
+      "source": "data/classes/fighter/marksman.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Ranged Maneuvers",
+          "level": 4
+        },
+        {
+          "name": "Specialization",
+          "level": 4
+        },
+        {
+          "name": "Marksman Training",
+          "level": 5
+        },
+        {
+          "name": "Deadly Accuracy",
+          "level": 6
+        },
+        {
+          "name": "Advanced Combat Style",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Mercenary",
+      "className": "Fighter",
+      "source": "data/classes/fighter/mercenary.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Tactical Dice",
+          "level": 4
+        },
+        {
+          "name": "Battle Training",
+          "level": 4
+        },
+        {
+          "name": "Weapon Training",
+          "level": 4
+        },
+        {
+          "name": "Get a Grip",
+          "level": 5
+        },
+        {
+          "name": "Battle Tactics:",
+          "level": 5
+        },
+        {
+          "name": "Mercenary Trait",
+          "level": 5
+        },
+        {
+          "name": "Warband Signature",
+          "level": 6
+        },
+        {
+          "name": "Oath of War",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Shield Bearer",
+      "className": "Fighter",
+      "source": "data/classes/fighter/shield-bearer.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Bulwark",
+          "level": 4
+        },
+        {
+          "name": "Improved Shield Bash",
+          "level": 5
+        },
+        {
+          "name": "Defense Style",
+          "level": 5
+        },
+        {
+          "name": "Stand Resolute",
+          "level": 6
+        },
+        {
+          "name": "Ironclad",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Slayer",
+      "className": "Fighter",
+      "source": "data/classes/fighter/slayer.yaml",
+      "minLevel": 10,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Slayer Traits",
+          "level": 10
+        },
+        {
+          "name": "Adrenaline Surge",
+          "level": 10
+        },
+        {
+          "name": "Greater Adrenaline Surge",
+          "level": 11
+        },
+        {
+          "name": "Extra Slayer Trait",
+          "level": 11
+        },
+        {
+          "name": "Slay the Weak",
+          "level": 12
+        },
+        {
+          "name": "Final Slayer Trait",
+          "level": 12
+        },
+        {
+          "name": "Put It to Rest",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 10,
+      "inferredBand": 10
+    },
+    {
+      "name": "Weapon Master",
+      "className": "Fighter",
+      "source": "data/classes/fighter/weapon-master.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Arms of Choice",
+          "level": 7
+        },
+        {
+          "name": "Lifetime of Training",
+          "level": 7
+        },
+        {
+          "name": "Action Surge",
+          "level": 7
+        },
+        {
+          "name": "Master Arts of the Arms",
+          "level": 8
+        },
+        {
+          "name": "Master Strike",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Adversary",
+      "className": "Monk",
+      "source": "data/classes/monk/adversary.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        7
+      ],
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Darkened Path",
+          "level": 7
+        },
+        {
+          "name": "Forbidden Art",
+          "level": 8
+        },
+        {
+          "name": "Flurry Unlocked",
+          "level": 9
+        },
+        {
+          "name": "Dark Flurry",
+          "level": 9
+        },
+        {
+          "name": "Forsake Enlightenment",
+          "level": 10
+        },
+        {
+          "name": "Delve Further",
+          "level": 11
+        },
+        {
+          "name": "Immortal Master",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Ascendant",
+      "className": "Monk",
+      "source": "data/classes/monk/ascendant.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        7
+      ],
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "True Enlightenment",
+          "level": 7
+        },
+        {
+          "name": "Higher Path",
+          "level": 7
+        },
+        {
+          "name": "Higher Form",
+          "level": 8
+        },
+        {
+          "name": "Chosen Method",
+          "level": 9
+        },
+        {
+          "name": "Finished Path",
+          "level": 10
+        },
+        {
+          "name": "Clear Spirit",
+          "level": 11
+        },
+        {
+          "name": "Final Teaching",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Brawler",
+      "className": "Monk",
+      "source": "data/classes/monk/brawler.yaml",
+      "minLevel": 4,
+      "minLevelSource": "declared",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Power Attack",
+          "level": 5
+        },
+        {
+          "name": "Critical Flurry",
+          "level": 5
+        },
+        {
+          "name": "Brawler Traits",
+          "level": 5
+        },
+        {
+          "name": "Extra Brawler Trait",
+          "level": 6
+        },
+        {
+          "name": "Brawler’s Strength",
+          "level": 6
+        },
+        {
+          "name": "Raw Flurry",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 4
+    },
+    {
+      "name": "Disciple",
+      "className": "Monk",
+      "source": "data/classes/monk/disciple.yaml",
+      "minLevel": 4,
+      "minLevelSource": "declared",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Disciple Cantrip",
+          "level": 5
+        },
+        {
+          "name": "Sense Aura",
+          "level": 5
+        },
+        {
+          "name": "Inner Strength",
+          "level": 5
+        },
+        {
+          "name": "Disciple Insights",
+          "level": 6
+        },
+        {
+          "name": "Unlock Chakras",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 4
+    },
+    {
+      "name": "Hex Warrior",
+      "className": "Monk",
+      "source": "data/classes/monk/hex-warrior.yaml",
+      "minLevel": 4,
+      "minLevelSource": "declared",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        5
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Extra Feat",
+          "level": 5
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 4
+    },
+    {
+      "name": "Ki Channeler",
+      "className": "Monk",
+      "source": "data/classes/monk/ki-channeler.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Channel Ki",
+          "level": 4
+        },
+        {
+          "name": "Ki Powers",
+          "level": 4
+        },
+        {
+          "name": "Ki Powers II",
+          "level": 5
+        },
+        {
+          "name": "Ki Powers III",
+          "level": 6
+        },
+        {
+          "name": "Ki Secrets",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Martial Artist",
+      "className": "Monk",
+      "source": "data/classes/monk/martial-artist.yaml",
+      "minLevel": 4,
+      "minLevelSource": "declared",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Greater Flurry",
+          "level": 5
+        },
+        {
+          "name": "Martial Techniques",
+          "level": 5
+        },
+        {
+          "name": "Expanded Martial Arts",
+          "level": 6
+        },
+        {
+          "name": "Mastered Form",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 4
+    },
+    {
+      "name": "Sensei",
+      "className": "Monk",
+      "source": "data/classes/monk/sensei.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        9,
+        11
+      ],
+      "nativeMenuLevels": [
+        7
+      ],
+      "featureLevels": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Heightened Senses",
+          "level": 7
+        },
+        {
+          "name": "Master of an Art",
+          "level": 7
+        },
+        {
+          "name": "Extra Rest Dice",
+          "level": 8
+        },
+        {
+          "name": "Master of 2 Arts",
+          "level": 9
+        },
+        {
+          "name": "Master Defence",
+          "level": 10
+        },
+        {
+          "name": "Perfected Art",
+          "level": 11
+        },
+        {
+          "name": "Perfected Art II",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Devotee",
+      "className": "Occultist",
+      "source": "data/classes/occultist/devotee.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Occult Patronage",
+          "level": 9
+        },
+        {
+          "name": "Occult Providence",
+          "level": 10
+        },
+        {
+          "name": "Power Spike",
+          "level": 11
+        },
+        {
+          "name": "Mind Trick",
+          "level": 11
+        },
+        {
+          "name": "Cult Tradition",
+          "level": 11
+        },
+        {
+          "name": "Occult Ascension Magic",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Incanter",
+      "className": "Occultist",
+      "source": "data/classes/occultist/incanter.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Extra Occult Cantrip",
+          "level": 5
+        },
+        {
+          "name": "Occult Insight",
+          "level": 5
+        },
+        {
+          "name": "Practitioner of the Arts",
+          "level": 6
+        },
+        {
+          "name": "Lost Arts",
+          "level": 6
+        },
+        {
+          "name": "Extra Occult Capacity",
+          "level": 7
+        },
+        {
+          "name": "Master Occultist",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Schemer",
+      "className": "Occultist",
+      "source": "data/classes/occultist/schemer.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Moving People",
+          "level": 5
+        },
+        {
+          "name": "Dark Schemes",
+          "level": 5
+        },
+        {
+          "name": "Prepare for Trouble",
+          "level": 6
+        },
+        {
+          "name": "Somewhat Unhinged",
+          "level": 7
+        },
+        {
+          "name": "Greater Scheme",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Shadow Mage",
+      "className": "Occultist",
+      "source": "data/classes/occultist/shadow-mage.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Shadow Magic Points",
+          "level": 9
+        },
+        {
+          "name": "Shadow Magic",
+          "level": 9
+        },
+        {
+          "name": "Shadow Mage Upgrade Tree",
+          "level": 9
+        },
+        {
+          "name": "Secret Shadow Mage Art",
+          "level": 10
+        },
+        {
+          "name": "Become Shadow",
+          "level": 11
+        },
+        {
+          "name": "Eclipse of the Soul",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Soulsealer",
+      "className": "Occultist",
+      "source": "data/classes/occultist/soulsealer.yaml",
+      "minLevel": 5,
+      "minLevelSource": "parent fallback",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [],
+      "explicitFeatures": [],
+      "firstExplicitFeatureLevel": null,
+      "inferredBand": null
+    },
+    {
+      "name": "Spellblade",
+      "className": "Occultist",
+      "source": "data/classes/occultist/spellblade.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Spell-Blade Art",
+          "level": 5
+        },
+        {
+          "name": "Attunement Ritual",
+          "level": 5
+        },
+        {
+          "name": "Spell-Blade Exploit",
+          "level": 6
+        },
+        {
+          "name": "Soul Gem Artifice",
+          "level": 6
+        },
+        {
+          "name": "Greater Spell-Blade Exploit",
+          "level": 7
+        },
+        {
+          "name": "Final Spell-Blade Exploit",
+          "level": 8
+        },
+        {
+          "name": "Master Spell-Blade Attunement",
+          "level": 8
+        },
+        {
+          "name": "Master Spell-Blade Enchantment",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Bounty Hunter",
+      "className": "Ranger",
+      "source": "data/classes/ranger/bounty-hunter.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Experience",
+          "level": 4
+        },
+        {
+          "name": "Prepare for the Worst",
+          "level": 4
+        },
+        {
+          "name": "Trap Sense",
+          "level": 5
+        },
+        {
+          "name": "Bounty Hunter Traits",
+          "level": 5
+        },
+        {
+          "name": "Extra Bounty Hunter Upgrade",
+          "level": 6
+        },
+        {
+          "name": "Loose Ends, Rumors, and Connections",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Huntsman",
+      "className": "Ranger",
+      "source": "data/classes/ranger/huntsman.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Target",
+          "level": 4
+        },
+        {
+          "name": "Prepare for the Hunt",
+          "level": 4
+        },
+        {
+          "name": "Picking Things Up",
+          "level": 5
+        },
+        {
+          "name": "Vigilance",
+          "level": 6
+        },
+        {
+          "name": "The Hunt",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Monster Slayer",
+      "className": "Ranger",
+      "source": "data/classes/ranger/monster-slayer.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Enemy of Choice",
+          "level": 7
+        },
+        {
+          "name": "Monster Slayer Lodge",
+          "level": 7
+        },
+        {
+          "name": "Target Dissection",
+          "level": 8
+        },
+        {
+          "name": "Monster Slayer Traits:",
+          "level": 8
+        },
+        {
+          "name": "Extra Ranger Training",
+          "level": 8
+        },
+        {
+          "name": "Monster Slayer Speciality",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Outrider",
+      "className": "Ranger",
+      "source": "data/classes/ranger/outrider.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Outrider Animal Training",
+          "level": 7
+        },
+        {
+          "name": "Outrider Skill Training",
+          "level": 7
+        },
+        {
+          "name": "Skirmish",
+          "level": 7
+        },
+        {
+          "name": "Moonfern Cultivation",
+          "level": 8
+        },
+        {
+          "name": "Battle Focus",
+          "level": 9
+        },
+        {
+          "name": "Outrider Experience",
+          "level": 9
+        },
+        {
+          "name": "Seize the Moment",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Seeker",
+      "className": "Ranger",
+      "source": "data/classes/ranger/seeker.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Legendary Focus",
+          "level": 7
+        },
+        {
+          "name": "Special Method",
+          "level": 7
+        },
+        {
+          "name": "Minor Focus Magic",
+          "level": 7
+        },
+        {
+          "name": "Focus Magic",
+          "level": 7
+        },
+        {
+          "name": "Special Training",
+          "level": 8
+        },
+        {
+          "name": "Extra Special Training",
+          "level": 9
+        },
+        {
+          "name": "Secret Art",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Wanderer",
+      "className": "Ranger",
+      "source": "data/classes/ranger/wanderer.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Brisk",
+          "level": 4
+        },
+        {
+          "name": "Make It Count",
+          "level": 4
+        },
+        {
+          "name": "Rune-Bearer",
+          "level": 4
+        },
+        {
+          "name": "Experience",
+          "level": 5
+        },
+        {
+          "name": "Just a Weary Traveler...",
+          "level": 6
+        },
+        {
+          "name": "Strike True",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Assassin",
+      "className": "Rogue",
+      "source": "data/classes/rogue/assassin.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Assassinate",
+          "level": 4
+        },
+        {
+          "name": "Assassin Skills",
+          "level": 4
+        },
+        {
+          "name": "Odd Habits",
+          "level": 5
+        },
+        {
+          "name": "Death Dance",
+          "level": 6
+        },
+        {
+          "name": "Master Assassin",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Brigand",
+      "className": "Rogue",
+      "source": "data/classes/rogue/brigand.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        7
+      ],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Wild Criminality",
+          "level": 7
+        },
+        {
+          "name": "Brigand Traits",
+          "level": 7
+        },
+        {
+          "name": "Looter",
+          "level": 8
+        },
+        {
+          "name": "Nasty Tactics",
+          "level": 8
+        },
+        {
+          "name": "Brigand Traits II",
+          "level": 9
+        },
+        {
+          "name": "Notoriety",
+          "level": 9
+        },
+        {
+          "name": "Outlaw",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Hexer",
+      "className": "Rogue",
+      "source": "data/classes/rogue/hexer.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        7
+      ],
+      "featureLevels": [
+        7,
+        8,
+        9
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Hex Dice",
+          "level": 7
+        },
+        {
+          "name": "Hexer Traits",
+          "level": 8
+        },
+        {
+          "name": "Extra Trait.",
+          "level": 9
+        },
+        {
+          "name": "For the Hex of It",
+          "level": 9
+        },
+        {
+          "name": "Hidden Art",
+          "level": 9
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Scoundrel",
+      "className": "Rogue",
+      "source": "data/classes/rogue/scoundrel.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Scoundrel Maneuvers",
+          "level": 4
+        },
+        {
+          "name": "Street Smarts",
+          "level": 4
+        },
+        {
+          "name": "Improved Maneuvers:",
+          "level": 5
+        },
+        {
+          "name": "Extra Maneuvers",
+          "level": 6
+        },
+        {
+          "name": "Specialty",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Shadow",
+      "className": "Rogue",
+      "source": "data/classes/rogue/shadow.yaml",
+      "minLevel": 4,
+      "minLevelSource": "declared",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Hex Casting",
+          "level": 4
+        },
+        {
+          "name": "Shadow Traits",
+          "level": 4
+        },
+        {
+          "name": "Shadow Step",
+          "level": 5
+        },
+        {
+          "name": "Shadowmancer Art",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Swashbuckler",
+      "className": "Rogue",
+      "source": "data/classes/rogue/swashbuckler.yaml",
+      "minLevel": 7,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Merry Blade Wielder",
+          "level": 7
+        },
+        {
+          "name": "Go to Sleep",
+          "level": 7
+        },
+        {
+          "name": "Swashbuckler Traits",
+          "level": 7
+        },
+        {
+          "name": "Extra Trait",
+          "level": 8
+        },
+        {
+          "name": "Go to Sleep +",
+          "level": 8
+        },
+        {
+          "name": "Swashbuckler’s Skill",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 7,
+      "inferredBand": 7
+    },
+    {
+      "name": "Thief",
+      "className": "Rogue",
+      "source": "data/classes/rogue/thief.yaml",
+      "minLevel": 4,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        4,
+        7,
+        10
+      ],
+      "nativeMenuLevels": [
+        4
+      ],
+      "featureLevels": [
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Thief Skills",
+          "level": 4
+        },
+        {
+          "name": "Knack",
+          "level": 4
+        },
+        {
+          "name": "Run for It",
+          "level": 5
+        },
+        {
+          "name": "Light Step",
+          "level": 5
+        },
+        {
+          "name": "Work Experience",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 4,
+      "inferredBand": 4
+    },
+    {
+      "name": "Arcanist",
+      "className": "Sorcerer",
+      "source": "data/classes/sorcerer/arcanist.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Expanded Metamagic",
+          "level": 5
+        },
+        {
+          "name": "Extra Metamagic Points",
+          "level": 5
+        },
+        {
+          "name": "Overcharge Metamagic",
+          "level": 5
+        },
+        {
+          "name": "Arcanist Traits",
+          "level": 6
+        },
+        {
+          "name": "Spell-Catalyst",
+          "level": 7
+        },
+        {
+          "name": "Secret Metamagics",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Ascended Sorcerer",
+      "className": "Sorcerer",
+      "source": "data/classes/sorcerer/ascended-sorcerer.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Maturated Sorcerer Traits",
+          "level": 9
+        },
+        {
+          "name": "The Power to Overcome",
+          "level": 9
+        },
+        {
+          "name": "Elite Sorcerer Traits",
+          "level": 10
+        },
+        {
+          "name": "Elite Sorcerer Traits II",
+          "level": 11
+        },
+        {
+          "name": "Elite Sorcerer Traits III",
+          "level": 12
+        },
+        {
+          "name": "Sorcerer Prince",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Evoker",
+      "className": "Sorcerer",
+      "source": "data/classes/sorcerer/evoker.yaml",
+      "minLevel": 9,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        9
+      ],
+      "featureLevels": [
+        5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Power of Choice",
+          "level": 9
+        },
+        {
+          "name": "Evoker Traits",
+          "level": 9
+        },
+        {
+          "name": "Evoker Traits II",
+          "level": 10
+        },
+        {
+          "name": "Powerful Arts",
+          "level": 10
+        },
+        {
+          "name": "Evoker Traits III",
+          "level": 11
+        },
+        {
+          "name": "Powerful Arts II",
+          "level": 11
+        },
+        {
+          "name": "Evoker Traits IV",
+          "level": 12
+        },
+        {
+          "name": "Access the Source",
+          "level": 12
+        }
+      ],
+      "firstExplicitFeatureLevel": 9,
+      "inferredBand": 9
+    },
+    {
+      "name": "Graymage",
+      "className": "Sorcerer",
+      "source": "data/classes/sorcerer/graymage.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Knowledge of the Inner Arcane",
+          "level": 5
+        },
+        {
+          "name": "Unlock Magic",
+          "level": 5
+        },
+        {
+          "name": "Mend Trait",
+          "level": 6
+        },
+        {
+          "name": "Graymage Trait",
+          "level": 6
+        },
+        {
+          "name": "Mend Trait",
+          "level": 7
+        },
+        {
+          "name": "Mend Trait",
+          "level": 8
+        },
+        {
+          "name": "Extra Graymage Trait",
+          "level": 8
+        },
+        {
+          "name": "Arcane Secrets",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Warmage",
+      "className": "Sorcerer",
+      "source": "data/classes/sorcerer/warmage.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Arcane Combat Training",
+          "level": 5
+        },
+        {
+          "name": "Warmage Armaments",
+          "level": 5
+        },
+        {
+          "name": "Warmage Method",
+          "level": 5
+        },
+        {
+          "name": "Power Training",
+          "level": 6
+        },
+        {
+          "name": "Improved Warmage Method",
+          "level": 7
+        },
+        {
+          "name": "Power Casting",
+          "level": 8
+        },
+        {
+          "name": "Siphon Arcana",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Wildmage",
+      "className": "Sorcerer",
+      "source": "data/classes/sorcerer/wildmage.yaml",
+      "minLevel": 5,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        5,
+        9
+      ],
+      "nativeMenuLevels": [
+        5
+      ],
+      "featureLevels": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Raw Power I",
+          "level": 5
+        },
+        {
+          "name": "Wild Traits",
+          "level": 5
+        },
+        {
+          "name": "Raw Power II",
+          "level": 6
+        },
+        {
+          "name": "Wild Traits II",
+          "level": 6
+        },
+        {
+          "name": "Raw Power III",
+          "level": 7
+        },
+        {
+          "name": "Chaotic Overcharge",
+          "level": 7
+        },
+        {
+          "name": "Raw Power IV",
+          "level": 8
+        },
+        {
+          "name": "Wildmage Traits III",
+          "level": 8
+        },
+        {
+          "name": "Wild Magic Shroud",
+          "level": 8
+        }
+      ],
+      "firstExplicitFeatureLevel": 5,
+      "inferredBand": 5
+    },
+    {
+      "name": "Artificer",
+      "className": "Wizard",
+      "source": "data/classes/wizard/artificer.yaml",
+      "minLevel": 1,
+      "minLevelSource": "parent fallback",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [],
+      "featureLevels": [],
+      "explicitFeatures": [],
+      "firstExplicitFeatureLevel": null,
+      "inferredBand": null
+    },
+    {
+      "name": "Court Mage",
+      "className": "Wizard",
+      "source": "data/classes/wizard/court-mage.yaml",
+      "minLevel": 1,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [
+        1
+      ],
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Arcane Focus",
+          "level": 1
+        },
+        {
+          "name": "Art and Mastery",
+          "level": 2
+        },
+        {
+          "name": "Invoke Arcane Focus",
+          "level": 2
+        },
+        {
+          "name": "Extra Spell Slots",
+          "level": 3
+        },
+        {
+          "name": "Arcane Focus Training",
+          "level": 4
+        },
+        {
+          "name": "Diplomatic Composure",
+          "level": 5
+        },
+        {
+          "name": "Grand Arcane Focus.",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 1,
+      "inferredBand": 1
+    },
+    {
+      "name": "Scholar",
+      "className": "Wizard",
+      "source": "data/classes/wizard/scholar.yaml",
+      "minLevel": 1,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [
+        1
+      ],
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Arcane School",
+          "level": 1
+        },
+        {
+          "name": "Arcane School Specialization",
+          "level": 1
+        },
+        {
+          "name": "Signature Spell",
+          "level": 1
+        },
+        {
+          "name": "Essence Dice",
+          "level": 2
+        },
+        {
+          "name": "Arcane Scholar Trait",
+          "level": 3
+        },
+        {
+          "name": "Arcane School Secret",
+          "level": 4
+        },
+        {
+          "name": "Arcana Specialization",
+          "level": 5
+        },
+        {
+          "name": "Master the Subject",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 1,
+      "inferredBand": 1
+    },
+    {
+      "name": "Scribe",
+      "className": "Wizard",
+      "source": "data/classes/wizard/scribe.yaml",
+      "minLevel": 1,
+      "minLevelSource": "explicit",
+      "parentSlots": [
+        1,
+        7
+      ],
+      "nativeMenuLevels": [
+        1
+      ],
+      "featureLevels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "explicitFeatures": [
+        {
+          "name": "Arcane Inscription",
+          "level": 1
+        },
+        {
+          "name": "Minor Arcane Trinkets",
+          "level": 2
+        },
+        {
+          "name": "Arcane Notes",
+          "level": 3
+        },
+        {
+          "name": "Scribe Secrets",
+          "level": 4
+        },
+        {
+          "name": "Spell Book Project",
+          "level": 5
+        },
+        {
+          "name": "Read Between the Lines",
+          "level": 6
+        }
+      ],
+      "firstExplicitFeatureLevel": 1,
+      "inferredBand": 1
+    }
+  ],
+  "nativeMenus": {
+    "Alchemist": [
+      {
+        "feature": "1st Archetype",
+        "level": 4,
+        "bullets": [],
+        "rules": "At 4th alchemist level, choose your first Alchemist archetype from those available at your Alchemist level."
+      },
+      {
+        "feature": "2nd Archetype",
+        "level": 7,
+        "bullets": [],
+        "rules": "At 7th alchemist level, choose a second Alchemist archetype available at your level that you have not already chosen."
+      },
+      {
+        "feature": "3rd Archetype",
+        "level": 10,
+        "bullets": [],
+        "rules": "At 10th alchemist level, choose a third Alchemist archetype available at your level that you have not already chosen."
+      }
+    ],
+    "Barbarian": [
+      {
+        "feature": "1st Archetype",
+        "level": 5,
+        "bullets": [
+          "Berserker",
+          "Raider",
+          "Savage",
+          "Shaman"
+        ],
+        "rules": "At 5th level, choose your 1st archetype:\n\n* Berserker\n* Raider\n* Savage\n* Shaman"
+      },
+      {
+        "feature": "2nd Archetype",
+        "level": 9,
+        "bullets": [
+          "Warlord",
+          "Fury"
+        ],
+        "rules": "At 9th level, choose your 2nd archetype:\n\n* Warlord\n* Fury"
+      }
+    ],
+    "Bard": [
+      {
+        "feature": "1st Archetype",
+        "level": 4,
+        "bullets": [
+          "Fool",
+          "Poet",
+          "Aspirant"
+        ],
+        "rules": "At 4th level, choose your 1st archetype:\n\n* Fool\n* Poet\n* Aspirant"
+      },
+      {
+        "feature": "2nd Archetype",
+        "level": 7,
+        "bullets": [],
+        "rules": "At 7th level, choose your 2nd archetype"
+      },
+      {
+        "feature": "3rd Archetype",
+        "level": 10,
+        "bullets": [],
+        "rules": "At 10th level, choose your 3rd archetype"
+      }
+    ],
+    "Cleric": [
+      {
+        "feature": "1st Archetype",
+        "level": 1,
+        "bullets": [
+          "Healer - A cleric archetype that specializes in healing and can crit on heals, gaining the ability to heal at a mere touch.",
+          "Oathspeaker - An archetype that focuses on casting, as well as a powerful banishment tool.",
+          "Pilgrim - A survivalist utility archetype that focuses on rest-based blessings and runes to reach their goals.",
+          "Templar - A martial archetype that gains the ability to smite its enemies with great prejudice."
+        ],
+        "rules": "At 1st level, choose your first archetype:\n\n* Healer - A cleric archetype that specializes in healing and can crit on heals, gaining the ability to heal at a mere touch.\n* Oathspeaker - An archetype that focuses on casting, as well as a powerful banishment tool.\n* Pilgrim - A survivalist utility archetype that focuses on rest-based blessings and runes to reach their goals.\n* Templar - A martial archetype that gains the ability to smite its enemies with great prejudice."
+      },
+      {
+        "feature": "2nd Archetype",
+        "level": 7,
+        "bullets": [],
+        "rules": "At 7th level, choose your second archetype"
+      }
+    ],
+    "Druid": [
+      {
+        "feature": "1st Druid Archetype",
+        "level": 5,
+        "bullets": [
+          "Seer"
+        ],
+        "rules": "At 5th level, choose a druid archetype from the list below:\n\n* Seer"
+      }
+    ],
+    "Fighter": [
+      {
+        "feature": "Martial Archetype",
+        "level": 4,
+        "bullets": [
+          "Marksman",
+          "Shieldbearer",
+          "Duelist"
+        ],
+        "rules": "At 4th level, choose a martial archetype to follow. This archetype grants features at 4th, 5th, and 6th level. The following martial archetypes are available:\n\n* Marksman\n* Shieldbearer\n* Duelist"
+      },
+      {
+        "feature": "Veteran Archetype",
+        "level": 7,
+        "bullets": [],
+        "rules": "At 7th level, choose a martial archetype to follow. This archetype grants features at 7th, 8th, and 9th level. The following veteran archetypes are available:"
+      },
+      {
+        "feature": "Elite Archetype",
+        "level": 10,
+        "bullets": [],
+        "rules": "At 10th level, choose a martial archetype to follow. This archetype grants a feature at 10th level, as well as a powerful capstone feature at 12th level."
+      }
+    ],
+    "Monk": [
+      {
+        "feature": "Minor Archetype",
+        "level": 4,
+        "bullets": [
+          "Disciple",
+          "Martial Artist",
+          "Brawler",
+          "Hex Warrior",
+          "Ki Channeler"
+        ],
+        "rules": "At 4th monk level, choose your 1st archetype. The following archetypes are available:\n\n* Disciple\n* Martial Artist\n* Brawler\n* Hex Warrior\n* Ki Channeler"
+      },
+      {
+        "feature": "Major Archetype",
+        "level": 7,
+        "bullets": [
+          "Adversary",
+          "Ascendant",
+          "Sensei"
+        ],
+        "rules": "At 7th level, choose your 2nd archetype. The following archetypes are available:\n\n* Adversary\n* Ascendant\n* Sensei"
+      }
+    ],
+    "Occultist": [
+      {
+        "feature": "1st Archetype",
+        "level": 5,
+        "bullets": [],
+        "rules": "At 5th level, pick your first occultist archetype."
+      },
+      {
+        "feature": "2nd Archetype",
+        "level": 9,
+        "bullets": [],
+        "rules": "At 9th level, pick your second occultist archetype."
+      }
+    ],
+    "Ranger": [
+      {
+        "feature": "1st Ranger Archetype",
+        "level": 4,
+        "bullets": [
+          "Huntsman",
+          "Wanderer",
+          "Bounty Hunter"
+        ],
+        "rules": "At 4th level, choose your 1st ranger archetype:\n\n* Huntsman\n* Wanderer\n* Bounty Hunter"
+      },
+      {
+        "feature": "2nd Ranger Archetype",
+        "level": 7,
+        "bullets": [],
+        "rules": "At 7th level, choose your 2nd ranger archetype"
+      },
+      {
+        "feature": "3rd Ranger Archetype",
+        "level": 10,
+        "bullets": [],
+        "rules": "At 10th level, choose your 3rd ranger archetype"
+      }
+    ],
+    "Rogue": [
+      {
+        "feature": "1st Archetype",
+        "level": 4,
+        "bullets": [
+          "Assassin",
+          "Thief",
+          "Scoundrel",
+          "Shadow"
+        ],
+        "rules": "At 4th level, choose your first rogue archetype:\n\n* Assassin\n* Thief\n* Scoundrel\n* Shadow"
+      },
+      {
+        "feature": "2nd Archetype",
+        "level": 7,
+        "bullets": [
+          "Brigand",
+          "Hexer"
+        ],
+        "rules": "At 7th level, choose your second rogue archetype:\n\n* Brigand\n* Hexer"
+      },
+      {
+        "feature": "3rd Archetype",
+        "level": 10,
+        "bullets": [],
+        "rules": "At 10th level, choose your third archetype"
+      }
+    ],
+    "Sorcerer": [
+      {
+        "feature": "1st Archetype",
+        "level": 5,
+        "bullets": [
+          "Arcanist",
+          "Warmage",
+          "Graymage",
+          "Wildmage"
+        ],
+        "rules": "At 5th level, choose your 1st archetype:\n\n* Arcanist\n* Warmage\n* Graymage\n* Wildmage"
+      },
+      {
+        "feature": "2nd Archetype",
+        "level": 9,
+        "bullets": [
+          "Evoker"
+        ],
+        "rules": "At 9th level, choose your 2nd archetype:\n\n* Evoker"
+      }
+    ],
+    "Wizard": [
+      {
+        "feature": "1st Archetype",
+        "level": 1,
+        "bullets": [
+          "Scholar",
+          "Scribe",
+          "Court Mage"
+        ],
+        "rules": "At 1st level choose your first wizard archetype:\n\n* Scholar\n* Scribe\n* Court Mage"
+      },
+      {
+        "feature": "Specialization Archetype",
+        "level": 7,
+        "bullets": [],
+        "rules": "At 7th level, choose a specialization archetype"
+      }
+    ]
+  },
+  "shadowSourceProbe": {
+    "removedRedundantLevelsOnly": {
+      "featureRows": [
+        {
+          "name": "Hex Casting",
+          "level": 4,
+          "choices": 0
+        },
+        {
+          "name": "Shadow Traits",
+          "level": 4,
+          "choices": 1
+        },
+        {
+          "name": "Shadow Traits",
+          "level": 5,
+          "choices": 1
+        },
+        {
+          "name": "Shadow Traits",
+          "level": 6,
+          "choices": 1
+        },
+        {
+          "name": "Shadow Step",
+          "level": 5,
+          "choices": 0
+        },
+        {
+          "name": "Shadowmancer Art",
+          "level": 6,
+          "choices": 1
+        }
+      ],
+      "layout": "error",
+      "error": "data/classes/rogue/shadow.yaml: Shadow / Shadow Traits: ordinary local automation has an ambiguous owning occurrence"
+    },
+    "rephrasedSingleCumulativeGrant": {
+      "featureRows": [
+        {
+          "name": "Hex Casting",
+          "level": 4,
+          "choices": 0
+        },
+        {
+          "name": "Shadow Traits",
+          "level": 4,
+          "choices": 1
+        },
+        {
+          "name": "Shadow Step",
+          "level": 5,
+          "choices": 0
+        },
+        {
+          "name": "Shadowmancer Art",
+          "level": 6,
+          "choices": 1
+        }
+      ],
+      "layout": "resolved",
+      "traitSchedule": [
+        {
+          "level": 4,
+          "count": 1
+        },
+        {
+          "level": 5,
+          "count": 2
+        },
+        {
+          "level": 6,
+          "count": 3
+        }
+      ],
+      "extraRepeatLimit": 100,
+      "extraRepeatLimitByLevel": null
+    },
+    "proposedTraitIntro": "At 4th rogue level, pick one upgrade from the list below. Pick one additional upgrade at 5th rogue level and one at 6th rogue level."
+  }
+}

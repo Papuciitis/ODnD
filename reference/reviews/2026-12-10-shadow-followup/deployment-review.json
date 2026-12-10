@@ -1,0 +1,792 @@
+{
+  "kind": "independent-fast-deployment-code-review",
+  "scope": [
+    ".github/workflows/pages.yml",
+    ".github/workflows/tests.yml",
+    "odnd/check_site.py",
+    "tests/test_site_validation.py",
+    "docs/deployment.md"
+  ],
+  "method": "Read-only source review and yaml.BaseLoader parsing. Tiny controlled checks used temporary synthetic publications from SiteValidationTests without running a suite, rebuilding data, preparing fixtures or launching servers. No tracked changes.",
+  "cleared_checks": [
+    "Pages runs only the focused checker tests, one python -m odnd.build, and python -m odnd.check_site before upload; there is no frozen fixture preparation, Node setup, full discovery or full browser command in the publisher.",
+    "Deploy needs only the local build job. It has no workflow_run or dependency on the independent regression workflow.",
+    "Regression workflow retains fixture preparation, full Python discovery, current site build and full Node test command, with a manual workflow_dispatch trigger.",
+    "Ordinary content/reference/docs paths do not match regression filters, while mixed odnd/web/tests/workflow/dependency/config changes do.",
+    "Build job uses pages-build per ref with cancel-in-progress true; regression workflow uses a distinct per-ref group with cancellation; deployments use a separate shared group with cancel-in-progress false, matching the recorded noncancelled active deployment policy.",
+    "Checker imports neither compiler nor tests.fixture_data and does not compile another catalog. It reads built manifest, sections, metadata, configuration and portable file plus current YAML and feedback.",
+    "Current source inventory is derived from YAML and saved review decisions, including embedded summons, replacement identities and generated review exclusions; no fixed live game counts/names/numerics were introduced.",
+    "Workbook target validation checks current spell identities and fails stale named references with a useful error.",
+    "Referenced normal HTML/CSS assets must be relative existing local files inside output; portable resource references must be data URLs; local navigation targets are checked.",
+    "Both workflow YAML files parse and the anchored regression push/PR path lists are identical."
+  ],
+  "controlled_check_results": {
+    "temporary_publication_cases_elapsed_seconds": 2.665895099984482,
+    "blank_normal_page_accepted": true,
+    "blank_offline_page_accepted": true,
+    "missing_class_metadata_accepted": true,
+    "missing_all_owner_metadata_accepted": true,
+    "actual_single_quoted_rules_version_accepted": false,
+    "synthetic_double_quoted_rules_version_accepted": true
+  },
+  "limitations": "This narrow follow-up ran no tests, builds, fixture preparation, servers, commits or pushes. The earlier 17-method clearance preceded two actual-output false positives; the history preserves it, and current clearance covers both corrected edge cases with 19 defined focused tests. Runtime pass results are explicitly attributed to worker/parent evidence.",
+  "initial_findings_resolved": [
+    {
+      "severity": "P1",
+      "title": "Actual build string quoting is rejected by the JSON-only assignment parser",
+      "path": "odnd/check_site.py",
+      "line_start": 49,
+      "line_end": 56,
+      "related_locations": [
+        {
+          "path": "odnd/build.py",
+          "line": 170
+        },
+        {
+          "path": "odnd/check_site.py",
+          "line": 252
+        },
+        {
+          "path": "tests/test_site_validation.py",
+          "line": 89
+        }
+      ],
+      "observed_source": "build emits globalThis.DND_RULES_VERSION='{rules_version}'; while assignment() calls json.JSONDecoder().raw_decode",
+      "impact": "Every real build reaches the DND_RULES_VERSION check in portable-catalog.js and fails on the single-quoted JavaScript string. Synthetic tests use json.dumps and therefore double quotes, hiding the incompatibility.",
+      "reproduction": {
+        "source": "globalThis.DND_RULES_VERSION='catalog-abc123def456';",
+        "accepted": false,
+        "exception": "invalid DND_RULES_VERSION: Expecting value: line 1 column 30 (char 29)"
+      },
+      "recommendation": "Emit this build value with json_text(rules_version), or explicitly support the safe scalar syntax actually generated. Add a controlled case preserving actual build quoting rather than only the double-quoted fixture.",
+      "resolution": {
+        "status": "resolved",
+        "path": "odnd/build.py",
+        "line": 170
+      }
+    },
+    {
+      "severity": "P2",
+      "title": "Required pages can lose all bootstrap and embedded runtime data while passing validation",
+      "path": "odnd/check_site.py",
+      "line_start": 202,
+      "line_end": 214,
+      "related_locations": [
+        {
+          "path": "odnd/check_site.py",
+          "line": 249
+        },
+        {
+          "path": "tests/test_site_validation.py",
+          "line": 47
+        }
+      ],
+      "impact": "The page checker requires files to exist and validates only resources that are referenced. A blank index.html or offline/character.html passes even though the app cannot start. Checking the separate portable-catalog.js does not verify its data was embedded into the actual offline pages.",
+      "reproduction": {
+        "normal_replacement": "<!doctype html><title>Empty</title>",
+        "normal_index_accepted": true,
+        "offline_character_accepted": true,
+        "checker_result": {
+          "sections": 3,
+          "entries": 3,
+          "pages": 6
+        }
+      },
+      "recommendation": "Require normal index/character bootstrap and configuration references. Require the embedded catalog, metadata, configuration and matching versions in offline index/character. Keep patch-notes and redirect-page rules distinct; do not require game payloads in those pages.",
+      "resolution": {
+        "status": "resolved",
+        "path": "odnd/check_site.py",
+        "line": 241
+      }
+    },
+    {
+      "severity": "P2",
+      "title": "Owner validation permits all current character owners to disappear from metadata",
+      "path": "odnd/check_site.py",
+      "line_start": 123,
+      "line_end": 130,
+      "related_locations": [
+        {
+          "path": "tests/test_build.py",
+          "line": 213
+        },
+        {
+          "path": "odnd/character/character_rules.py",
+          "line": 599
+        }
+      ],
+      "impact": "Only supplied metadata rows are validated. Empty classes/races/archetypes/spellProgressions arrays pass while matching current catalog entries remain. Thus a dropped class or ancestry can vanish from the character builder without failing the fast gate.",
+      "reproduction": {
+        "metadata_classes_empty_accepted": true,
+        "all_owner_arrays_and_automation_sources_empty_accepted": true,
+        "catalog_entries_unchanged": true
+      },
+      "recommendation": "In addition to resolving each supplied row, compare character-owner membership with the source-derived eligible catalog entries, at least all races and Base class entries (the existing build test already derives the latter set). Apply current eligibility rules to archetypes and spell progression owners, without adding fixed names or counts.",
+      "resolution": {
+        "status": "resolved",
+        "path": "odnd/check_site.py",
+        "line": 118
+      }
+    },
+    {
+      "severity": "P2",
+      "title": "Importer and legacy-builder implementation changes do not trigger regressions",
+      "path": ".github/workflows/tests.yml",
+      "line_start": 8,
+      "line_end": 13,
+      "impact": "Regression path filters include odnd/web/tests but omit scripts/**. Changes to scripts/import_monsters.py, import_chronica_monsters.py, import_tarta_monsters.py or build_legacy_redirects.py therefore run neither their existing Python regressions nor the full browser suite automatically, despite being implementation changes.",
+      "source_proof": [
+        {
+          "path": "tests/test_chronica_monsters.py",
+          "line": 19,
+          "text": "Loads current scripts/import_chronica_monsters.py"
+        },
+        {
+          "path": "tests/test_monster_import_themes.py",
+          "line": 12,
+          "text": "Imports current scripts importers"
+        },
+        {
+          "path": "tests/test_legacy_pages_redirect.py",
+          "line": 25,
+          "text": "Loads scripts/build_legacy_redirects.py"
+        }
+      ],
+      "recommendation": "Add scripts/** to the anchored push/PR regression path list, and document it with the other implementation paths.",
+      "resolution": {
+        "status": "resolved",
+        "path": ".github/workflows/tests.yml",
+        "line": 10
+      }
+    }
+  ],
+  "initial_snapshot_hashes": {
+    ".github/workflows/pages.yml": "8a83a189c897e66644aee8592b4fbb4133a65a8fe782ae04171a06901236597c",
+    ".github/workflows/tests.yml": "43d79e816e790755af58eb725c8a9db2f43177ee1e4535ee02f6593517d8c5c9",
+    "odnd/check_site.py": "b83cb31970e61f599dd947efa3394f6c4e6ca9d9fd88b16fbb2055d2ff823685",
+    "tests/test_site_validation.py": "8f5dc5d39220f77fe85768aa013b7d6e63553c32192e919b8dfa0b6401a185d3",
+    "docs/deployment.md": "1ef52704b201db96efff8045d315678d741b8770cab82eb4dd179007eafdec6f"
+  },
+  "initial_workflow_snapshots": {
+    ".github/workflows/pages.yml": {
+      "name": "Build and deploy rules",
+      "on": {
+        "push": {
+          "branches": [
+            "main"
+          ]
+        },
+        "pull_request": {
+          "branches": [
+            "main"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "permissions": {
+        "contents": "read"
+      },
+      "jobs": {
+        "build": {
+          "runs-on": "ubuntu-latest",
+          "concurrency": {
+            "group": "pages-build-${{ github.ref }}",
+            "cancel-in-progress": "true"
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@v4"
+            },
+            {
+              "uses": "actions/setup-python@v5",
+              "with": {
+                "python-version": "3.12",
+                "cache": "pip"
+              }
+            },
+            {
+              "name": "Install YAML parser",
+              "run": "python -m pip install -r requirements.txt"
+            },
+            {
+              "name": "Test publication validator",
+              "run": "python -m unittest tests.test_site_validation -v"
+            },
+            {
+              "name": "Build static site",
+              "run": "python -m odnd.build"
+            },
+            {
+              "name": "Validate built publication",
+              "run": "python -m odnd.check_site"
+            },
+            {
+              "name": "Upload downloadable site",
+              "uses": "actions/upload-artifact@v4",
+              "with": {
+                "name": "vara-dnd-site",
+                "path": "site",
+                "include-hidden-files": "true",
+                "if-no-files-found": "error"
+              }
+            },
+            {
+              "name": "Upload Pages artifact",
+              "if": "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'",
+              "uses": "actions/upload-pages-artifact@v3",
+              "with": {
+                "path": "site"
+              }
+            }
+          ]
+        },
+        "deploy": {
+          "if": "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'",
+          "needs": "build",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "pages": "write",
+            "id-token": "write"
+          },
+          "concurrency": {
+            "group": "github-pages",
+            "cancel-in-progress": "false"
+          },
+          "environment": {
+            "name": "github-pages",
+            "url": "${{ steps.deployment.outputs.page_url }}"
+          },
+          "steps": [
+            {
+              "name": "Deploy to GitHub Pages",
+              "id": "deployment",
+              "uses": "actions/deploy-pages@v4"
+            }
+          ]
+        }
+      }
+    },
+    ".github/workflows/tests.yml": {
+      "name": "Engine and browser regressions",
+      "on": {
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "odnd/**",
+            "web/**",
+            "tests/**",
+            ".github/workflows/**",
+            ".github/actions/**",
+            "data/rules-config.yaml",
+            "requirements*.txt",
+            "requirements/**",
+            "pyproject.toml",
+            "setup.cfg",
+            "tox.ini",
+            "uv.lock",
+            "package.json",
+            "package-lock.json",
+            ".python-version",
+            ".node-version",
+            "*.cmd",
+            "*.bat"
+          ]
+        },
+        "pull_request": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "odnd/**",
+            "web/**",
+            "tests/**",
+            ".github/workflows/**",
+            ".github/actions/**",
+            "data/rules-config.yaml",
+            "requirements*.txt",
+            "requirements/**",
+            "pyproject.toml",
+            "setup.cfg",
+            "tox.ini",
+            "uv.lock",
+            "package.json",
+            "package-lock.json",
+            ".python-version",
+            ".node-version",
+            "*.cmd",
+            "*.bat"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "permissions": {
+        "contents": "read"
+      },
+      "concurrency": {
+        "group": "regressions-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "jobs": {
+        "regressions": {
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "uses": "actions/checkout@v4"
+            },
+            {
+              "uses": "actions/setup-python@v5",
+              "with": {
+                "python-version": "3.12",
+                "cache": "pip"
+              }
+            },
+            {
+              "uses": "actions/setup-node@v4",
+              "with": {
+                "node-version": "24"
+              }
+            },
+            {
+              "name": "Install YAML parser",
+              "run": "python -m pip install -r requirements.txt"
+            },
+            {
+              "name": "Prepare stable engine test inputs",
+              "run": "python -m tests.build_browser_fixture"
+            },
+            {
+              "name": "Run full Python regressions",
+              "run": "python -m unittest discover -s tests"
+            },
+            {
+              "name": "Build current site for browser live checks",
+              "run": "python -m odnd.build"
+            },
+            {
+              "name": "Run full browser regressions",
+              "run": "node --test tests/*.test.cjs"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "findings": [],
+  "status": "final narrow follow-up review clear after actual-output edge-case fixes; no remaining actionable findings",
+  "final_review": {
+    "method": "Read current source/diffs, trace metadata eligibility against production compile_owners and _spell_progressions, parse all changed Python with ast and both workflows with yaml.BaseLoader, inspect synthetic actual-writer regression and worker test evidence. No test/build execution in this final review.",
+    "resolved_contracts": [
+      "Writer emits the rules version using json_text; the JSON-only assignment parser now accepts the actual emitted syntax.",
+      "The existing portable fingerprint test requires paired matching quote styles and still asserts portable/manifest fingerprint equality.",
+      "Required pages must have readable bodies; normal main pages require configuration first, minimal bootstrap modules/styles and exact current source-template script/style inventories.",
+      "Each offline index/character page must contain its own manifest-matching catalog, character metadata, rules configuration and version assignments.",
+      "Complete unique metadata owner membership derives from the current catalog. Base class, archetype and race eligibility matches compile_owners; spell profile eligibility matches _spell_progressions, including structured upgrades for leveled spells.",
+      "Every referenced automationId in catalog or metadata resolves in published automation sources; those sources retain catalog-owner root checks.",
+      "scripts/** now shares automatic push/PR regression path filters with the other implementation paths."
+    ],
+    "independently_checked": {
+      "python_syntax_files": [
+        "odnd/check_site.py",
+        "tests/test_site_validation.py",
+        "odnd/build.py",
+        "tests/test_build.py"
+      ],
+      "focused_test_methods_defined": 19,
+      "publisher_commands": [
+        "python -m pip install -r requirements.txt",
+        "python -m unittest tests.test_site_validation -v",
+        "python -m odnd.build",
+        "python -m odnd.check_site"
+      ],
+      "one_live_build_command": true,
+      "publisher_has_no_fixture_or_full_suite_command": true,
+      "deploy_needs_only_build": true,
+      "shared_push_pr_regression_patterns_equal": true,
+      "scripts_path_included": true,
+      "both_workflows_have_manual_dispatch": true,
+      "separate_build_regression_deploy_concurrency_preserved": true,
+      "no_fixed_live_game_counts_names_or_numerics_added": true,
+      "checker_has_no_compiler_call_or_frozen_fixture_import": true
+    },
+    "worker_test_evidence": {
+      "path": ".task-tools/shadow-followup-2026-12-10/deployment-application.json",
+      "review_green": "Same focused command passed 17 methods in 11.088 seconds on Windows, including actual tiny writer integration and the existing portable fingerprint contract. After making fingerprint extraction quote-agnostic, the tiny integration + existing contract passed again in 2.057 seconds.",
+      "actual_writer_case": "RealWriterValidationTests creates a four-entry temporary project with current real web/config, invokes the actual writer, validates its result and reuses the existing portable fingerprint contract without full-live setUpClass.",
+      "independently_rerun_in_final_review": false
+    },
+    "remaining_validation": "Parent reports the actual live-data checker now passes with 13 sections, 2619 entries and 28 HTML files, independently repeated after the worker pass. Hosted workflow/full regression execution remains outside this read-only review."
+  },
+  "snapshot_hashes": {
+    ".github/workflows/pages.yml": "8a83a189c897e66644aee8592b4fbb4133a65a8fe782ae04171a06901236597c",
+    ".github/workflows/tests.yml": "14cd02bd69b4115e23534a70b120c5509a223a23780daf07bfe336add846ce7e",
+    "odnd/check_site.py": "a863573bd62c9c137ae6110eba205ce31ac897ddd191796a797bfdc5cc32f145",
+    "tests/test_site_validation.py": "af197247c3b7aec8b379f53856733b1d8eae340136d560ddf885d62b188faa3a",
+    "docs/deployment.md": "4dcbed35331f8f991a45f4c111dec8d2024c4b4b60f0c26aff0a07bc15ff6b7f",
+    "odnd/build.py": "2232909a359e8e4f5705eab3e8dba8ce8e1158328968365e85ef4d5ec1c4e981",
+    "tests/test_build.py": "fae78d400c550d3b353ad05ed1bde1fae246d26bf19d36418602a3930aa70a7d"
+  },
+  "workflow_snapshots": {
+    ".github/workflows/pages.yml": {
+      "name": "Build and deploy rules",
+      "on": {
+        "push": {
+          "branches": [
+            "main"
+          ]
+        },
+        "pull_request": {
+          "branches": [
+            "main"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "permissions": {
+        "contents": "read"
+      },
+      "jobs": {
+        "build": {
+          "runs-on": "ubuntu-latest",
+          "concurrency": {
+            "group": "pages-build-${{ github.ref }}",
+            "cancel-in-progress": "true"
+          },
+          "steps": [
+            {
+              "uses": "actions/checkout@v4"
+            },
+            {
+              "uses": "actions/setup-python@v5",
+              "with": {
+                "python-version": "3.12",
+                "cache": "pip"
+              }
+            },
+            {
+              "name": "Install YAML parser",
+              "run": "python -m pip install -r requirements.txt"
+            },
+            {
+              "name": "Test publication validator",
+              "run": "python -m unittest tests.test_site_validation -v"
+            },
+            {
+              "name": "Build static site",
+              "run": "python -m odnd.build"
+            },
+            {
+              "name": "Validate built publication",
+              "run": "python -m odnd.check_site"
+            },
+            {
+              "name": "Upload downloadable site",
+              "uses": "actions/upload-artifact@v4",
+              "with": {
+                "name": "vara-dnd-site",
+                "path": "site",
+                "include-hidden-files": "true",
+                "if-no-files-found": "error"
+              }
+            },
+            {
+              "name": "Upload Pages artifact",
+              "if": "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'",
+              "uses": "actions/upload-pages-artifact@v3",
+              "with": {
+                "path": "site"
+              }
+            }
+          ]
+        },
+        "deploy": {
+          "if": "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'",
+          "needs": "build",
+          "runs-on": "ubuntu-latest",
+          "permissions": {
+            "pages": "write",
+            "id-token": "write"
+          },
+          "concurrency": {
+            "group": "github-pages",
+            "cancel-in-progress": "false"
+          },
+          "environment": {
+            "name": "github-pages",
+            "url": "${{ steps.deployment.outputs.page_url }}"
+          },
+          "steps": [
+            {
+              "name": "Deploy to GitHub Pages",
+              "id": "deployment",
+              "uses": "actions/deploy-pages@v4"
+            }
+          ]
+        }
+      }
+    },
+    ".github/workflows/tests.yml": {
+      "name": "Engine and browser regressions",
+      "on": {
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "odnd/**",
+            "web/**",
+            "tests/**",
+            "scripts/**",
+            ".github/workflows/**",
+            ".github/actions/**",
+            "data/rules-config.yaml",
+            "requirements*.txt",
+            "requirements/**",
+            "pyproject.toml",
+            "setup.cfg",
+            "tox.ini",
+            "uv.lock",
+            "package.json",
+            "package-lock.json",
+            ".python-version",
+            ".node-version",
+            "*.cmd",
+            "*.bat"
+          ]
+        },
+        "pull_request": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "odnd/**",
+            "web/**",
+            "tests/**",
+            "scripts/**",
+            ".github/workflows/**",
+            ".github/actions/**",
+            "data/rules-config.yaml",
+            "requirements*.txt",
+            "requirements/**",
+            "pyproject.toml",
+            "setup.cfg",
+            "tox.ini",
+            "uv.lock",
+            "package.json",
+            "package-lock.json",
+            ".python-version",
+            ".node-version",
+            "*.cmd",
+            "*.bat"
+          ]
+        },
+        "workflow_dispatch": ""
+      },
+      "permissions": {
+        "contents": "read"
+      },
+      "concurrency": {
+        "group": "regressions-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "jobs": {
+        "regressions": {
+          "runs-on": "ubuntu-latest",
+          "steps": [
+            {
+              "uses": "actions/checkout@v4"
+            },
+            {
+              "uses": "actions/setup-python@v5",
+              "with": {
+                "python-version": "3.12",
+                "cache": "pip"
+              }
+            },
+            {
+              "uses": "actions/setup-node@v4",
+              "with": {
+                "node-version": "24"
+              }
+            },
+            {
+              "name": "Install YAML parser",
+              "run": "python -m pip install -r requirements.txt"
+            },
+            {
+              "name": "Prepare stable engine test inputs",
+              "run": "python -m tests.build_browser_fixture"
+            },
+            {
+              "name": "Run full Python regressions",
+              "run": "python -m unittest discover -s tests"
+            },
+            {
+              "name": "Build current site for browser live checks",
+              "run": "python -m odnd.build"
+            },
+            {
+              "name": "Run full browser regressions",
+              "run": "node --test tests/*.test.cjs"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "review_history": [
+    {
+      "status": "final independent read-only review clear; no remaining actionable findings within the bounded publication-gate scope",
+      "final_review": {
+        "method": "Read current source/diffs, trace metadata eligibility against production compile_owners and _spell_progressions, parse all changed Python with ast and both workflows with yaml.BaseLoader, inspect synthetic actual-writer regression and worker test evidence. No test/build execution in this final review.",
+        "resolved_contracts": [
+          "Writer emits the rules version using json_text; the JSON-only assignment parser now accepts the actual emitted syntax.",
+          "The existing portable fingerprint test requires paired matching quote styles and still asserts portable/manifest fingerprint equality.",
+          "Required pages must have readable bodies; normal main pages require configuration first, minimal bootstrap modules/styles and exact current source-template script/style inventories.",
+          "Each offline index/character page must contain its own manifest-matching catalog, character metadata, rules configuration and version assignments.",
+          "Complete unique metadata owner membership derives from the current catalog. Base class, archetype and race eligibility matches compile_owners; spell profile eligibility matches _spell_progressions, including structured upgrades for leveled spells.",
+          "Every referenced automationId in catalog or metadata resolves in published automation sources; those sources retain catalog-owner root checks.",
+          "scripts/** now shares automatic push/PR regression path filters with the other implementation paths."
+        ],
+        "independently_checked": {
+          "python_syntax_files": [
+            "odnd/check_site.py",
+            "tests/test_site_validation.py",
+            "odnd/build.py",
+            "tests/test_build.py"
+          ],
+          "focused_test_methods_defined": 19,
+          "publisher_commands": [
+            "python -m pip install -r requirements.txt",
+            "python -m unittest tests.test_site_validation -v",
+            "python -m odnd.build",
+            "python -m odnd.check_site"
+          ],
+          "one_live_build_command": true,
+          "publisher_has_no_fixture_or_full_suite_command": true,
+          "deploy_needs_only_build": true,
+          "shared_push_pr_regression_patterns_equal": true,
+          "scripts_path_included": true,
+          "both_workflows_have_manual_dispatch": true,
+          "separate_build_regression_deploy_concurrency_preserved": true,
+          "no_fixed_live_game_counts_names_or_numerics_added": true,
+          "checker_has_no_compiler_call_or_frozen_fixture_import": true
+        },
+        "worker_test_evidence": {
+          "path": ".task-tools/shadow-followup-2026-12-10/deployment-application.json",
+          "review_green": "Same focused command passed 17 methods in 11.088 seconds on Windows, including actual tiny writer integration and the existing portable fingerprint contract. After making fingerprint extraction quote-agnostic, the tiny integration + existing contract passed again in 2.057 seconds.",
+          "actual_writer_case": "RealWriterValidationTests creates a four-entry temporary project with current real web/config, invokes the actual writer, validates its result and reuses the existing portable fingerprint contract without full-live setUpClass.",
+          "independently_rerun_in_final_review": false
+        },
+        "remaining_validation": "Parent reports the actual live-data checker now passes with 13 sections, 2619 entries and 28 HTML files, independently repeated after the worker pass. Hosted workflow/full regression execution remains outside this read-only review."
+      },
+      "snapshot_hashes": {
+        ".github/workflows/pages.yml": "8a83a189c897e66644aee8592b4fbb4133a65a8fe782ae04171a06901236597c",
+        ".github/workflows/tests.yml": "14cd02bd69b4115e23534a70b120c5509a223a23780daf07bfe336add846ce7e",
+        "odnd/check_site.py": "a863573bd62c9c137ae6110eba205ce31ac897ddd191796a797bfdc5cc32f145",
+        "tests/test_site_validation.py": "af197247c3b7aec8b379f53856733b1d8eae340136d560ddf885d62b188faa3a",
+        "docs/deployment.md": "4dcbed35331f8f991a45f4c111dec8d2024c4b4b60f0c26aff0a07bc15ff6b7f",
+        "odnd/build.py": "2232909a359e8e4f5705eab3e8dba8ce8e1158328968365e85ef4d5ec1c4e981",
+        "tests/test_build.py": "fae78d400c550d3b353ad05ed1bde1fae246d26bf19d36418602a3930aa70a7d"
+      }
+    }
+  ],
+  "final_followup_review": {
+    "scope": [
+      "odnd/check_site.py",
+      "tests/test_site_validation.py",
+      "docs/deployment.md"
+    ],
+    "method": "Read-only inspection of only the final spell-profile eligibility and canonical-page scoping fixes, corresponding regression methods and deployment documentation. Checked Python AST syntax and test definitions. No imports/execution of tests, no builds/suites, no source changes, no commits/pushes.",
+    "findings": [],
+    "contracts": [
+      {
+        "status": "resolved",
+        "path": "odnd/check_site.py",
+        "line": 121,
+        "review": "Expected permanent spell owners reuse the exact bounded _spell_progressions helper over the already-loaded section JSON. Its choices/automatic filtering correctly excludes slot-level-only scaling while retaining character-level permanent profiles. This reads no YAML and invokes neither compile_data nor compile_character_rules."
+      },
+      {
+        "status": "resolved",
+        "path": "odnd/check_site.py",
+        "line": 257,
+        "review": "Canonical required-body/bootstrap/template/embedded-data constraints are limited to root and offline entrypoints. Resource, CSS and local link validation occurs before the canonical guard and therefore remains active for nested preview/example HTML."
+      }
+    ],
+    "regression_coverage": [
+      {
+        "path": "tests/test_site_validation.py",
+        "test": "test_spell_slot_scaling_is_not_a_permanent_progression_owner",
+        "review": "Same synthetic spell accepts spell-level-only scaling without a profile; changing the clause to character-level scaling still requires a permanent metadata owner."
+      },
+      {
+        "path": "tests/test_site_validation.py",
+        "test": "test_nested_example_page_is_not_a_canonical_main_entrypoint",
+        "review": "Synthetic examples/character.html passes without being mistaken for the canonical root character bootstrap."
+      }
+    ],
+    "focused_test_methods_defined": 19,
+    "worker_test_evidence": {
+      "command": ".venv/Scripts/python.exe -m unittest tests.test_site_validation -v",
+      "red": "Initial run failed because odnd.check_site did not exist. Tests then changed to express this as an explicit feature assertion; 11 methods / 19 cases or subtests failed with 'The built-site publication validator must exist' before implementation.",
+      "green": "11 tests passed, 6.938 seconds unittest duration on Windows; process exit 0.",
+      "cases": [
+        "Valid synthetic content and an added current entry pass without fixed live names/counts",
+        "Missing normal scripts, stylesheets and PNG image/icon assets fail",
+        "Portable scripts, stylesheets, images, icons and inline CSS may not require external resources",
+        "Root-relative embedded assets and missing CSS URLs fail",
+        "Manifest counts match generated section entries",
+        "Character owners resolve to current entries, collection and name",
+        "Automatic-effect sources belong to current entries or their child paths",
+        "Workbook target becomes invalid after a live spell rename and is rejected",
+        "Source inventory detects a silently dropped entry",
+        "Portable catalog must agree with the manifest payloads",
+        "Inventory accepts embedded summons, overridden original monster identities, generated review cards and explicitly resolved author reviews"
+      ],
+      "other_checks": [
+        "Both workflow files parsed with yaml.BaseLoader, with identical push/PR regression path filters",
+        "Pages run commands inspected: pip install, synthetic checker tests, one odnd.build, one odnd.check_site; no Node or frozen fixture commands",
+        "Deployment needs only the fast build job; permissions and existing action versions preserved",
+        "git diff --check exited 0",
+        "python -m odnd.check_site --help exited 0",
+        "Checker CLI invoked against a nonexistent build exits 1 with a concise 'Site validation failed' message",
+        "After review fixes, yaml.BaseLoader confirms scripts/** is included and push/PR paths match; git diff --check remains clean."
+      ],
+      "review_red": "New actual-writer four-entry integration failed on real single-quoted DND_RULES_VERSION. All 17 methods ran; 15 additional missing-validation cases/subtests failed, plus that actual-writer error, before the fixes.",
+      "review_green": "Same focused command passed 17 methods in 11.088 seconds on Windows, including actual tiny writer integration and the existing portable fingerprint contract. After making fingerprint extraction quote-agnostic, the tiny integration + existing contract passed again in 2.057 seconds.",
+      "review_cases": [
+        "Actual writer output is accepted, preventing the hand-shaped fake-writer quoting regression",
+        "Blank required main and offline pages fail",
+        "Normal main pages need config-first, catalog-loader and page runtime bootstraps, matching all current source-template scripts/styles",
+        "Each portable main page embeds the same current DND_* values as the manifest",
+        "Class, archetype, race and eligible spell-profile metadata inventories must be complete and unique",
+        "Every automationId in catalog or metadata resolves to a published automation definition"
+      ],
+      "dependent_contract_red": "Reused BuildTests.test_portable_pages_are_self_contained_and_share_the_rules_fingerprint on the tiny built output without invoking BuildTests.setUpClass; it failed on the previous single-quote-only extraction. Updated extraction to require matching single or double quotes and preserve the same actual fingerprint/manifest assertions.",
+      "latest_green": "19 focused checker tests passed in 11.600 seconds on Windows. The existing actual live site then passed odnd.check_site with 13 sections, 2619 entries and 28 HTML files. No live rebuild or frozen fixture refresh in this follow-up.",
+      "live_integration_followup": {
+        "root_cause": "Call Order has structured upgrade metadata but no permanent choices; every introductory upgrade clause scales at spell-slot levels. The character compiler correctly omits a permanent profile when choices and automatic character-level upgrades are both absent. The checker had duplicated only the initial eligibility conditions.",
+        "regression_red": "test_spell_slot_scaling_is_not_a_permanent_progression_owner reproduced a false missing spell-scaling owner; its companion character-level case keeps permanent automatic upgrade profiles required.",
+        "fix": "Reuse the existing bounded pure _spell_progressions helper on already-built section JSON to determine expected spell-profile owner identities. No source/catalog recompilation and no authored rule changes.",
+        "additional_root_cause": "The reused local site directory contains an older creature-review-preview/character.html. Basename-only checks incorrectly applied the current main character bootstrap contract to this nested snapshot.",
+        "additional_regression_red": "test_nested_example_page_is_not_a_canonical_main_entrypoint reproduced a false canonical bootstrap failure for examples/character.html.",
+        "additional_fix": "Apply canonical body/bootstrap/template/embedded-data requirements only to root and offline entrypoints. Continue asset and link validation for all nested HTML.",
+        "real_check_command": ".venv/Scripts/python.exe -m odnd.check_site",
+        "real_check_result": "PASS: Validated built site: 13 sections, 2619 entries, 28 pages",
+        "diff_check": "git diff --check exit 0; Git emitted existing CRLF-to-LF normalization warnings for parent-owned files."
+      }
+    },
+    "parent_reported_actual_validation": {
+      "sections": 13,
+      "entries": 2619,
+      "pages": 28,
+      "reported_independent_passes": [
+        "worker",
+        "coordinating parent"
+      ],
+      "rerun_by_this_reviewer": false
+    },
+    "clearance": "Cleared for parent archive/commit based on the narrow source review, worker 19-method focused pass and separately reported worker/parent actual-output checker passes. Hosted full-regression and deployment behavior remain separate verification."
+  }
+}

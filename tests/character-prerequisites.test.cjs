@@ -23,7 +23,7 @@ function takeOption(h,name) {
 }
 function takeArchetype(h,name) {
  const item=metadata.archetypes.find(item=>item.name===name),cls=metadata.classes.find(item=>item.id===h.c.build.classId);
- assert.ok(item);const slot=cls.archetypeLevels.findIndex(level=>level>=item.minLevel);assert.ok(slot>=0);
+ assert.ok(item);const slot=cls.archetypeLevels.findIndex(level=>level===item.archetypeLevel);assert.ok(slot>=0);
  h.c.build.archetypes[slot]=item.id;
 }
 

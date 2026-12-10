@@ -13,25 +13,23 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages-build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
       - name: Install YAML parser
         run: python -m pip install -r requirements.txt
-      - name: Prepare stable engine test inputs
-        run: python -m tests.build_browser_fixture
-      - name: Test portable build
-        run: python -m unittest discover -s tests
+      - name: Test publication validator
+        run: python -m unittest tests.test_site_validation -v
       - name: Build static site
         run: python -m odnd.build
-      - name: Test character state and browser events
-        run: node --test tests/*.test.cjs
+      - name: Validate built publication
+        run: python -m odnd.check_site
       - name: Upload downloadable site
         uses: actions/upload-artifact@v4
         with:
@@ -54,6 +52,7 @@ jobs:
       id-token: write
     concurrency:
       group: github-pages
+      # Finish an active deployment; GitHub replaces an older pending one.
       cancel-in-progress: false
     environment:
       name: github-pages

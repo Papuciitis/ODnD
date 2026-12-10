@@ -2,10 +2,8 @@ section: classes
 entries:
 - name: Shadow
   group: Rogue archetypes
-  minimum_level: 4
   sections:
   - name: Hex Casting
-    level: 4
     rules: |-
       At 4th rogue level, you learn to perform hex casting. A hex cantrip is an ordinary cantrip learned through strict technique: it gains a somatic component and all of its scaling uses dexterity.
 
@@ -14,102 +12,25 @@ entries:
       Learn 2 hex casting cantrips at 4th rogue level. Learn 1 extra at 5th and 6th rogue level.
     automation:
       choices:
-      - key: hex-cantrip-1
-        label: First hex cantrip (somatic illusion, enchantment, necromancy, or named exception)
+      - key: hex-cantrips
+        label: Hex cantrips (somatic illusion, enchantment, necromancy, or named exception)
         type: spell
         level: 0
         grantSpell:
           ability: dex
           resource: free
-          when:
-            choice: confirm-hex-cantrip-1
-            minimumSelected: 1
-          notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules.
-      - key: confirm-hex-cantrip-1
-        label: Confirm this chosen cantrip meets the hex casting restrictions
-        type: spell
-        level: 0
-        includeChoices:
-        - hex-cantrip-1
-        when:
-          choice: hex-cantrip-1
-          minimumSelected: 1
-      - key: hex-cantrip-2
-        label: Second hex cantrip (somatic illusion, enchantment, necromancy, or named exception)
-        type: spell
-        level: 0
-        grantSpell:
-          ability: dex
-          resource: free
-          when:
-            choice: confirm-hex-cantrip-2
-            minimumSelected: 1
-          notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules.
-        excludeChoices:
-        - hex-cantrip-1
-      - key: confirm-hex-cantrip-2
-        label: Confirm this chosen cantrip meets the hex casting restrictions
-        type: spell
-        level: 0
-        includeChoices:
-        - hex-cantrip-2
-        when:
-          choice: hex-cantrip-2
-          minimumSelected: 1
-      - key: hex-cantrip-3
-        label: Hex cantrip learned at 5th rogue level (somatic illusion, enchantment, necromancy, or named exception)
-        type: spell
-        level: 0
-        grantSpell:
-          ability: dex
-          resource: free
-          when:
-            choice: confirm-hex-cantrip-3
-            minimumSelected: 1
-          notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules.
-        when:
-          level: 5
-        excludeChoices:
-        - hex-cantrip-1
-        - hex-cantrip-2
-      - key: confirm-hex-cantrip-3
-        label: Confirm this chosen cantrip meets the hex casting restrictions
-        type: spell
-        level: 0
-        includeChoices:
-        - hex-cantrip-3
-        when:
-          choice: hex-cantrip-3
-          minimumSelected: 1
-      - key: hex-cantrip-4
-        label: Hex cantrip learned at 6th rogue level (somatic illusion, enchantment, necromancy, or named exception)
-        type: spell
-        level: 0
-        grantSpell:
-          ability: dex
-          resource: free
-          when:
-            choice: confirm-hex-cantrip-4
-            minimumSelected: 1
-          notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules.
-        when:
-          level: 6
-        excludeChoices:
-        - hex-cantrip-1
-        - hex-cantrip-2
-        - hex-cantrip-3
-      - key: confirm-hex-cantrip-4
-        label: Confirm this chosen cantrip meets the hex casting restrictions
-        type: spell
-        level: 0
-        includeChoices:
-        - hex-cantrip-4
-        when:
-          choice: hex-cantrip-4
-          minimumSelected: 1
+          notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed
+            rules.
+        countByLevel:
+        - level: 4
+          count: 2
+        - level: 5
+          count: 3
+        - level: 6
+          count: 4
   - name: Shadow Traits
-    level: 4
-    intro: 'At 4th, 5th, and 6th rogue level, pick an upgrade from the list below:'
+    intro: At 4th rogue level, pick one upgrade from the list below. Pick one additional upgrade at 5th rogue
+      level and one at 6th rogue level.
     options:
     - name: Darksight
       rules: Gain 300 ft of darkvision.
@@ -130,21 +51,11 @@ entries:
           grantSpell:
             ability: dex
             resource: free
-            when:
-              choice: confirm-extra-hex-cantrip
-              minimumSelected: 1
-            notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed rules.
-        - key: confirm-extra-hex-cantrip
-          label: Confirm this chosen cantrip meets the hex casting restrictions
-          type: spell
-          level: 0
-          includeChoices:
-          - extra-hex-cantrip
-          when:
-            choice: extra-hex-cantrip
-            minimumSelected: 1
+            notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed
+              rules.
     - name: Nocturnal Shadow
-      rules: Restore 1 rest die each sunset. Gain a +1d6 bonus to initiative during the night, or when deep underground.
+      rules: Restore 1 rest die each sunset. Gain a +1d6 bonus to initiative during the night, or when deep
+        underground.
       automation:
         contextRules:
         - label: Nocturnal Shadow initiative
@@ -161,8 +72,8 @@ entries:
             - count: 1
               sides: 6
     - name: Shadow-warp
-      rules: Learn Shadowwarp. You may cast it 3 times per day, using your arcana bonus as the casting modifier. This increases
-        to 5 times per day at 5th rogue level, and 7 times per day at 6th rogue level.
+      rules: Learn Shadowwarp. You may cast it 3 times per day, using your arcana bonus as the casting modifier.
+        This increases to 5 times per day at 5th rogue level, and 7 times per day at 6th rogue level.
       automation:
         choices:
         - key: casting-skill
@@ -186,16 +97,16 @@ entries:
           grantSpell:
             skillChoice: casting-skill
             resource: manual
-            notes: Cast only Shadowwarp, using its printed rules and the trait's daily limit (3, then 5 at rogue level 5,
-              then 7 at rogue level 6).
+            notes: Cast only Shadowwarp, using its printed rules and the trait's daily limit (3, then 5 at rogue
+              level 5, then 7 at rogue level 6).
           traditions:
           - occult
     - name: Phantomslayer
-      rules: Your sneak attack damage is increased by 3d6 against phantasms and ghosts, and reduces any relevant damage immunity
-        to resistance, so long as you are attuned to the weapon.
+      rules: Your sneak attack damage is increased by 3d6 against phantasms and ghosts, and reduces any relevant
+        damage immunity to resistance, so long as you are attuned to the weapon.
     - name: Fade to Dark
-      rules: You can hide in dim light and darkness, even when not near clear or obvious cover or terrain. This is a magical
-        ability. While hidden or unobserved, the range of Shadow Step is doubled.
+      rules: You can hide in dim light and darkness, even when not near clear or obvious cover or terrain. This
+        is a magical ability. While hidden or unobserved, the range of Shadow Step is doubled.
     choice_layout:
       groups:
       - label: Choose features
@@ -208,24 +119,19 @@ entries:
           count: 2
         - level: 6
           count: 3
-        repeatLimitByOption:
-          Extra Hex Cantrip:
-          - level: 4
-            count: 100
   - name: Shadow Step
-    level: 5
     rules: |-
       At 5th rogue level, you can shadow step as a bonus action, allowing you to blink up to your movement distance, so long as both you and the destination are in darkness.
 
       You may spend 1 rest die to shadow step as a reaction to being targeted, causing an attack to fail or a spell to fizzle if you become an invalid target.
   - name: Shadowmancer Art
-    level: 6
     intro: 'At 6th rogue level, choose 1 upgrade from the list below:'
     options:
     - name: Hex Casting Expertise
-      rules: Learn a level 1, a level 2, and a level 3 spell. The spells have the same restrictions as hex cantrips (must
-        be somatic and must be illusion, enchantment, or necromancy). The spells scale with dexterity, using your proficiency
-        + your dexterity bonus as the casting bonus. You can cast them by expending rest dice equal to the spell's level.
+      rules: Learn a level 1, a level 2, and a level 3 spell. The spells have the same restrictions as hex cantrips
+        (must be somatic and must be illusion, enchantment, or necromancy). The spells scale with dexterity,
+        using your proficiency + your dexterity bonus as the casting bonus. You can cast them by expending rest
+        dice equal to the spell's level.
       automation:
         choices:
         - key: expertise-spell-1
@@ -235,18 +141,6 @@ entries:
           grantSpell:
             ability: dex
             resource: restDice
-            when:
-              choice: confirm-expertise-spell-1
-              minimumSelected: 1
-        - key: confirm-expertise-spell-1
-          label: Confirm this chosen spell is somatic illusion, enchantment, or necromancy
-          type: spell
-          level: 1
-          includeChoices:
-          - expertise-spell-1
-          when:
-            choice: expertise-spell-1
-            minimumSelected: 1
         - key: expertise-spell-2
           label: Level 2 somatic illusion, enchantment, or necromancy spell
           type: spell
@@ -254,18 +148,6 @@ entries:
           grantSpell:
             ability: dex
             resource: restDice
-            when:
-              choice: confirm-expertise-spell-2
-              minimumSelected: 1
-        - key: confirm-expertise-spell-2
-          label: Confirm this chosen spell is somatic illusion, enchantment, or necromancy
-          type: spell
-          level: 2
-          includeChoices:
-          - expertise-spell-2
-          when:
-            choice: expertise-spell-2
-            minimumSelected: 1
         - key: expertise-spell-3
           label: Level 3 somatic illusion, enchantment, or necromancy spell
           type: spell
@@ -273,23 +155,12 @@ entries:
           grantSpell:
             ability: dex
             resource: restDice
-            when:
-              choice: confirm-expertise-spell-3
-              minimumSelected: 1
-        - key: confirm-expertise-spell-3
-          label: Confirm this chosen spell is somatic illusion, enchantment, or necromancy
-          type: spell
-          level: 3
-          includeChoices:
-          - expertise-spell-3
-          when:
-            choice: expertise-spell-3
-            minimumSelected: 1
     - name: Greater Shadow-step
       rules: Double the range of Shadow Step. Using Shadow Step as a reaction no longer costs 1 rest die.
     - name: Shadow-blade
-      rules: Weapons that you are attuned to deal an extra 1d8 psychic or necrotic damage. Choose the damage type only once.
-        The damage is multiplied on a critical hit. Your sneak attack damage may become the same type.
+      rules: Weapons that you are attuned to deal an extra 1d8 psychic or necrotic damage. Choose the damage
+        type only once. The damage is multiplied on a critical hit. Your sneak attack damage may become the
+        same type.
       automation:
         choices:
         - key: damage-type

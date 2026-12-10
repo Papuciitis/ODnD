@@ -1158,6 +1158,30 @@ test('archetype links and group lists use only explicitly supplied unlock levels
   await h.route('#section=classes&browse=all'); assert.deepEqual(names(h), ['A advanced','B unknown','Fighter','Z early']);
 });
 
+test('native archetype stage metadata stays out of printed rules without mutating its source', async () => {
+  const path=entry('Unregistered Path','Rogue archetypes',{archetype_level:4,sections:[
+    {heading:'Path feature',body:'At 5th rogue level, gain the printed feature.'}
+  ]});
+  const before=JSON.stringify(path),h=boot({classes:[entry('Rogue','Base class'),path]});
+  await h.route('#section=classes&entry=Unregistered+Path&group=Rogue+archetypes');
+  assert.match(h.reader.textContent,/Path feature/);
+  assert.match(h.reader.textContent,/At 5th rogue level, gain the printed feature/);
+  assert.doesNotMatch(h.reader.textContent,/Archetype level|archetype_level/i);
+  assert.equal(JSON.stringify(path),before);
+});
+
+test('a class feature level keeps its ordinary heading and body without technical record labels', async () => {
+  const path=entry('Unregistered Path','Rogue archetypes',{sections:[
+    {heading:'Path feature',level:4,body:'Gain the printed path feature.'}
+  ]});
+  const before=JSON.stringify(path),h=boot({classes:[entry('Rogue','Base class'),path]});
+  await h.route('#section=classes&entry=Unregistered+Path&group=Rogue+archetypes');
+  assert.deepEqual(h.reader.querySelectorAll('.field').flatMap(node=>node.querySelectorAll('h2')).map(node=>node.textContent),['Path feature']);
+  assert.match(h.reader.textContent,/Gain the printed path feature\./);
+  assert.doesNotMatch(h.reader.textContent,/Heading|Level4|Body|Sections/);
+  assert.equal(JSON.stringify(path),before);
+});
+
 test('home uses manifest counts without fetching sections', async () => {
   const h = boot({classes: classData, spells: [entry('Arcane hex')]}); await settle();
   assert.match(h.reader.textContent, /Classes15 entries/);

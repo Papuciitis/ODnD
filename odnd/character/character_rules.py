@@ -549,10 +549,54 @@ def compile_character_rules(sections):
         return _compile_character_rules(sections)
 
 
-def compile_owners(sections, origins=None):
-    """Build the actual class, archetype and ancestry rows, optionally tracing their source positions."""
+def _archetype_stage(entry, parent, features):
+    """Resolve one parent-class slot without changing the feature progression."""
     from odnd.character.character_automation import number
 
+    slots = sorted(set(parent["archetypeLevels"]))
+    details = entry["details"]
+    if "archetype_level" in details:
+        level = number(details["archetype_level"], f"{entry['name']}.archetype_level", 1, 100)
+        if level not in slots:
+            raise ValueError(f"{entry['name']}.archetype_level must identify a {parent['name']} archetype slot")
+        return level, "declared", []
+
+    # Native parent menus can place a path before its first printed feature.
+    # Match the named option, including ordinary spelling/spacing variations,
+    # rather than maintaining a second registry of class or archetype names.
+    identity = lambda value: re.sub(r"[\W_]+", "", value.casefold())
+    menu_levels = {feature["level"] for feature in parent["features"]
+                   if "archetype" in feature["name"].casefold() and feature["level"] in slots
+                   and isinstance(feature["details"], str)
+                   and any(identity(name) == identity(entry["name"])
+                           for name, _ in _bullet_options(feature["details"], allow_plain=True))}
+    if len(menu_levels) > 1:
+        raise ValueError(f"{entry['name']}: conflicting parent archetype levels {sorted(menu_levels)}")
+    if menu_levels:
+        return next(iter(menu_levels)), "parent menu", []
+
+    explicit = [feature["level"] for feature in features if feature["levelSource"] == "explicit"]
+    if not explicit:
+        return min(slots, default=1), "parent fallback", [
+            "No explicit archetype stage; using the parent's earliest archetype slot. Review source status."]
+    first = min(explicit)
+    if first in slots:
+        return first, "explicit", []
+    # Preserve the first slot that the previous eligibility contract allowed.
+    # A feature printed between slots does not authorize moving the archetype
+    # into the earlier slot; leave that rules question for an author review.
+    level = next((slot for slot in slots if slot >= first), None)
+    if level is None:
+        return None, "unresolved", [
+            f"No {parent['name']} archetype slot can grant the first explicit feature at level {first}. "
+            "Review the archetype's intended stage."]
+    return level, "first legal slot", [
+        f"The first explicit feature is at {parent['name']} level {first}, rather than an archetype slot. "
+        f"Using the first previously eligible slot ({level}); review the archetype's intended stage."]
+
+
+def compile_owners(sections, origins=None):
+    """Build the actual class, archetype and ancestry rows, optionally tracing their source positions."""
     result = {"races": [], "classes": [], "archetypes": []}
     archetypes = []
     for section in sections:
@@ -576,19 +620,14 @@ def compile_owners(sections, origins=None):
         details = entry["details"]
         trace = origins.setdefault(entry_id, {}) if origins is not None else None
         features = _features(entry_id, details, default_level=fallback, origins=trace)
-        explicit = [feature["level"] for feature in features if feature["levelSource"] == "explicit"]
-        minimum_level = min(explicit, default=fallback)
-        level_source = "explicit" if explicit else "parent fallback"
-        if "minimum_level" in details:
-            minimum_level = number(details["minimum_level"], f"{entry['name']}.minimum_level", 1, 100)
-            level_source = "declared"
+        level, level_source, warnings = _archetype_stage(entry, parent, features)
         notes = _notes(details)
         result["archetypes"].append({"id": entry_id, "entryId": entry_id, "name": entry["name"],
-                                     "className": parent["name"], "minLevel": minimum_level,
-                                     "minLevelSource": level_source, "features": features,
+                                     "className": parent["name"], "archetypeLevel": level,
+                                     "archetypeLevelSource": level_source, "features": features,
                                      "status": str(details.get("status", "")), "notes": notes,
                                      "description": details.get("description", ""),
-                                     "warnings": ["No explicit starting level; using the parent's earliest archetype level. Review source status."] if level_source == "parent fallback" else []})
+                                     "warnings": warnings})
     return result
 
 
