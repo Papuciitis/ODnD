@@ -11,3 +11,5 @@ The application, choice cleanup, fixed-stage audit, independent reviews and veri
 The actual source and builder probe confirms Shadow's fixed level-4 slot, its unchanged level-4/5/6 feature progression, spell/trait counts, Dexterity casting, rest-die costs and Silent Watcher bonuses. Engineer and Smuggler retain their current stage 7 with separate review questions. Saved Shadow characters using the old base-cantrip controls must reselect those spells in the simplified picker.
 
 Publishing uses one current build and artifact/source validation. Full implementation regressions run independently for code changes. Hosted deployment and regression results are checked after pushing; the pre-push record makes no hosted success or deployment-speed claim.
+
+`hosted-publication.json` records successful publication of `746a4bf` in 107.736 seconds from push-command start, with a 30.061-second publishing build. `live-verification.json` records all 56 matching published files. The full regression workflow was still running at that snapshot; its current result is available through the linked Actions run.

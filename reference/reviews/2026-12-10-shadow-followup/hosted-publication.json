@@ -1,0 +1,35 @@
+{
+  "commit": "746a4bf067156c817c0901a934cdad7e5de45e39",
+  "pagesRun": {
+    "id": 48630599520,
+    "url": "https://github.com/Papuciitis/ODnD/actions/runs/48630599520",
+    "conclusion": "success",
+    "buildJob": 149453170693,
+    "deployJob": 149453578850
+  },
+  "measurement": {
+    "pushCommandStartedAt": "2026-12-10T19:38:40Z",
+    "pagesJobCompletedAt": "2026-12-10T19:40:27.7364658Z",
+    "pushToPagesJobCompletionSeconds": 107.736,
+    "publisherBuildJobSeconds": 30.061,
+    "pagesDeployJobSeconds": 55.678,
+    "publicationValidatorTests": 19,
+    "validatorTestSeconds": 0.6
+  },
+  "previousPipeline": {
+    "run": 48609093516,
+    "buildJob": 149376170356,
+    "buildJobSeconds": 994.867,
+    "pythonTests": 750,
+    "pythonSeconds": 357.088,
+    "nodeTests": 1120
+  },
+  "independentRegressions": {
+    "run": 48630599604,
+    "url": "https://github.com/Papuciitis/ODnD/actions/runs/48630599604",
+    "statusAtSuccessfulPublication": "in_progress",
+    "stepAtObservation": "Run full Python regressions",
+    "publicationWaitsForThisWorkflow": false
+  },
+  "sourceAndBuildCounts": "Derived from authored YAML; no live catalogue totals are asserted in test expectations."
+}

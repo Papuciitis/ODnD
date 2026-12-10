@@ -22,4 +22,4 @@
 - [x] Implement fixed archetype-stage eligibility with synthetic regressions for exact slots and multiclass levels; retain unresolved source timing for review.
 - [x] Apply the fast publication workflow and source-derived built-site checker. Keep full tests as independent code/config/test checks and manual dispatch.
 - [x] Audit every live catalogue test entry point for fixed content counts and document the existing fixture/content distinction.
-- [ ] Review, run focused checks and a real build/check, archive evidence, push main, measure deployment and verify published files.
+- [x] Review, run focused checks and a real build/check, archive evidence, push main, measure deployment and verify published files. Published `746a4bf` in 107.736 seconds from push-command start; all 56 checked live files match. Full implementation regressions run separately.
