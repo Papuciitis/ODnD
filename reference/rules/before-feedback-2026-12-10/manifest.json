@@ -1,0 +1,470 @@
+{
+  "source_revision": "d4d431b9b5b18a13abeb4961618654d0fe7d7b14",
+  "files": [
+    {
+      "path": "data/ability-review/elves.yaml",
+      "backup": "data/ability-review/elves.yaml",
+      "change": "modified",
+      "git_blob": "c8e0ad74dc06dafc84a6f722c36274ac704a5321",
+      "sha256": "12c164ba63af2c7022be55b5fd20921814558eb441d0156e737aeefe74e9b48b"
+    },
+    {
+      "path": "data/classes/alchemist/soulstone-alchemist.yaml",
+      "backup": "data/classes/alchemist/soulstone-alchemist.yaml",
+      "change": "modified",
+      "git_blob": "2f6d5fa649fbd752589230b2e79944dadce0abec",
+      "sha256": "364b5fb2863ce9639976d614b30034195b220c9d31218c154f8c5f9586f0b214"
+    },
+    {
+      "path": "data/classes/cleric/base.yaml",
+      "backup": "data/classes/cleric/base.yaml",
+      "change": "modified",
+      "git_blob": "c39a8cc43a61c96ab3975d67468cf1ed301525cf",
+      "sha256": "b0fb109a89dfa0132330cc752c5b5c56c69e9f8ff67a8fde93514414ed7ad19b"
+    },
+    {
+      "path": "data/classes/cleric/black-priest.yaml",
+      "backup": "data/classes/cleric/black-priest.yaml",
+      "change": "modified",
+      "git_blob": "0216d55708b62dfbb716c65f57d646f6c8a1670c",
+      "sha256": "8a73e69055f40e751dc7300e1ff208041167ab644c8de67f2c1a5f433f97558f"
+    },
+    {
+      "path": "data/classes/cleric/paladin.yaml",
+      "backup": "data/classes/cleric/paladin.yaml",
+      "change": "modified",
+      "git_blob": "c3be7a9437ce46537fbfb52f3c8aa5f7bda9a414",
+      "sha256": "9ee3887284f1d1ce5f5e8fd5b9b905158ca454ca9f97388f601e7cdc689dfb23"
+    },
+    {
+      "path": "data/classes/cleric/templar.yaml",
+      "backup": "data/classes/cleric/templar.yaml",
+      "change": "modified",
+      "git_blob": "b6c4a20c2c697f1f1dc6eaae436a267e148e17f2",
+      "sha256": "7d98a2b5fe12df8f09dd2a79a4e66df3e15867992813e09c2f37ccd441c1217d"
+    },
+    {
+      "path": "data/classes/druid/seer.yaml",
+      "backup": "data/classes/druid/seer.yaml",
+      "change": "modified",
+      "git_blob": "16df6ed7be9e1b6be4364a03ba27b66c1db05872",
+      "sha256": "2ee612e516cde3833da9639471f181551edc5b7909502bda116cd4e6230b8f61"
+    },
+    {
+      "path": "data/classes/fighter/guardian.yaml",
+      "backup": "data/classes/fighter/guardian.yaml",
+      "change": "modified",
+      "git_blob": "7b50a1c4101ae01d11489da0e93fd2d19b07b396",
+      "sha256": "08223085d3eddf64eca67427b45f45f8d1a46eeb3f08100f396c0628f9467bc7"
+    },
+    {
+      "path": "data/classes/fighter/knight.yaml",
+      "backup": "data/classes/fighter/knight.yaml",
+      "change": "modified",
+      "git_blob": "283462caf5c994845d7d305a1e4bef847788fd23",
+      "sha256": "932ec458c0b6cc2863338047c8fcf41c9a17372f04f3a7cc8ce599ff88816e53"
+    },
+    {
+      "path": "data/classes/fighter/slayer.yaml",
+      "backup": "data/classes/fighter/slayer.yaml",
+      "change": "modified",
+      "git_blob": "824c22781302bb702febce2de856d2765f27d32f",
+      "sha256": "6707f74f6cd662c748e07729b971145dd7eceea34765e6d107d4f7066da38841"
+    },
+    {
+      "path": "data/classes/monk/adversary.yaml",
+      "backup": "data/classes/monk/adversary.yaml",
+      "change": "modified",
+      "git_blob": "cbec9e8f5886a30000828a8a22620342c3c60472",
+      "sha256": "858d5342f59ca13b57b560e5ff34496c0ff3df4f485dfc2e8ac7e9845ee84eff"
+    },
+    {
+      "path": "data/classes/monk/base.yaml",
+      "backup": "data/classes/monk/base.yaml",
+      "change": "modified",
+      "git_blob": "2cb40d85a3e6cab5e19e4d64b08fbcfffc3fa1fe",
+      "sha256": "8a6251c7dd882675948938a735dbe664512a74b34f77196721ed280c668c7108"
+    },
+    {
+      "path": "data/classes/monk/hex-warrior.yaml",
+      "backup": "data/classes/monk/hex-warrior.yaml",
+      "change": "modified",
+      "git_blob": "1ae4e5eb4ddca12cbdc439ef25e936128d787114",
+      "sha256": "2f95f7df3ab41ca6473235601b6abb2739a20a92eeed2fe03a0821a0ebb0a9ee"
+    },
+    {
+      "path": "data/classes/occultist/base.yaml",
+      "backup": "data/classes/occultist/base.yaml",
+      "change": "modified",
+      "git_blob": "8f9a20a1a20fc2652c5e0dfbd746126aeedca4e8",
+      "sha256": "f385e1da1714e880d5977516d46fb3f97e50d0c4fd179dd6b15d32468aa606f6"
+    },
+    {
+      "path": "data/classes/occultist/devotee.yaml",
+      "backup": "data/classes/occultist/devotee.yaml",
+      "change": "modified",
+      "git_blob": "f5cd902bc6d104cae0bf75264157552714940ac9",
+      "sha256": "492944f55190da8898ea5e1714d830b96356f80ee871355fcecddc3385026898"
+    },
+    {
+      "path": "data/classes/occultist/schemer.yaml",
+      "backup": "data/classes/occultist/schemer.yaml",
+      "change": "modified",
+      "git_blob": "5c0ff5a0e2672ddcdf4a8ef4928c66d3135a5034",
+      "sha256": "c8844386550275b3e543682e9757020ae43547fb9e475d2e62bd2be0db62c026"
+    },
+    {
+      "path": "data/classes/occultist/spellblade.yaml",
+      "backup": "data/classes/occultist/spellblade.yaml",
+      "change": "modified",
+      "git_blob": "1e8fd072ff690899965b5769157ed454b62459ca",
+      "sha256": "8a13a3159d98e94d5a8de6387ac6b4db2ce6867ee4e6bfc06ca3dbb0bf1747ea"
+    },
+    {
+      "path": "data/classes/ranger/bounty-hunter.yaml",
+      "backup": "data/classes/ranger/bounty-hunter.yaml",
+      "change": "modified",
+      "git_blob": "e8f99984dfb411a65dd9d2ac7e6ab430fe589f46",
+      "sha256": "2849986c738f01c1b7e9c86a25605a53e5a7fb816bad4f82d08fe1c2bf4b2b83"
+    },
+    {
+      "path": "data/classes/ranger/monster-slayer.yaml",
+      "backup": "data/classes/ranger/monster-slayer.yaml",
+      "change": "modified",
+      "git_blob": "da4f1867de4937e64ec2ce9a0e7c4e7c429b3920",
+      "sha256": "f5c880745dfb2f78d443e35747f23b1f097abfe830b916ab29a7af542c3128d0"
+    },
+    {
+      "path": "data/classes/ranger/seeker.yaml",
+      "backup": "data/classes/ranger/seeker.yaml",
+      "change": "modified",
+      "git_blob": "10cd84db1c38c4b2bbe79f21ba95bc05a72448f0",
+      "sha256": "5e7c4333e002a92dfd119300406a33e99ce0d58c94cd50d6c31dcb2d149796cb"
+    },
+    {
+      "path": "data/classes/rogue/hexer rework.yaml",
+      "backup": "data/classes/rogue/hexer rework.yaml",
+      "change": "deleted",
+      "git_blob": "4f29d4f2ec5e31a904b2c6ed1dc7ed026a21cb64",
+      "sha256": "497a3b3c4b33078fc63c679eb6afba49378e4607cfa25745db1acbe04504f196"
+    },
+    {
+      "path": "data/classes/rogue/hexer.yaml",
+      "backup": "data/classes/rogue/hexer.yaml",
+      "change": "modified",
+      "git_blob": "bfdcfdc6814b5a93b65765cefbd0d676cf03b029",
+      "sha256": "18c9a7e09016dcf69afa468e54ed98ad55ef3cebf8c4c01f725b840c9dcb1e24"
+    },
+    {
+      "path": "data/classes/rogue/shadow.yaml",
+      "backup": "data/classes/rogue/shadow.yaml",
+      "change": "modified",
+      "git_blob": "7c58ae0fb2fb75adf6aeaf4ceeedff5e0ab6b182",
+      "sha256": "261611405cb9a59b3bebdfb362a280fa2ca03ea6ed371776a15260c0c8022b78"
+    },
+    {
+      "path": "data/classes/wizard/court-mage.yaml",
+      "backup": "data/classes/wizard/court-mage.yaml",
+      "change": "modified",
+      "git_blob": "d8899d193bb6a07ce0071c073e6890ee10c1f1e8",
+      "sha256": "a2ec256092069c33d11ec2ad311718ee9f6b18f7971b116fbe1cd6b172c84c24"
+    },
+    {
+      "path": "data/conditions.yaml",
+      "backup": "data/conditions.yaml",
+      "change": "modified",
+      "git_blob": "834ddfb5cc5f233fd95c958bf7cc1371d288c6ee",
+      "sha256": "68677980f4699ff7ae4118a4b15b67a45eab2a735214155395b6db2691549de9"
+    },
+    {
+      "path": "data/draft-reference/items.yaml",
+      "backup": "data/draft-reference/items.yaml",
+      "change": "modified",
+      "git_blob": "b744842eb3c266a91d0a269247bd8f46e05f7492",
+      "sha256": "5715af07eb0c2432bc149ef20b7c9791fa45de3bdeefbcb25e44fc9a24465832"
+    },
+    {
+      "path": "data/draft-reference/shadowling.yaml",
+      "backup": "data/draft-reference/shadowling.yaml",
+      "change": "modified",
+      "git_blob": "30ef15d53fb14ff027305e0483acdd84576df0dd",
+      "sha256": "da4578dacbb89f2903355c2a3cecace18924922f458f67c188c546c0dd80da7d"
+    },
+    {
+      "path": "data/draft-spells/hex-magic.yaml",
+      "backup": "data/draft-spells/hex-magic.yaml",
+      "change": "modified",
+      "git_blob": "c088171e39c626f9fd787b0f7fe9ece6e9d95bba",
+      "sha256": "70a68e7769521bc7f6ff96d288be9a04d21ba11213eddaa98870e9578c01f067"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "backup": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "change": "modified",
+      "git_blob": "dab2dfb29f43ca4f675de2dd1ccd0c6808e46382",
+      "sha256": "f6a12ea2a92c6ebca317801d5f78f7c5567732e70034d8b35b24849143f17934"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "backup": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "change": "modified",
+      "git_blob": "cea6d8ac251e76656c2e2ee058d2d6419758a010",
+      "sha256": "9ec4ef6822c8ef7b634b5b744d9bdecc1c7eb138299d93857c1b9ee9fe01be10"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "backup": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "change": "modified",
+      "git_blob": "52410689779db4fcce526a1090051d87e8cb6622",
+      "sha256": "78c558c34fd94cb7e1e6de73812de6404d72efec4b7e56ca1d9275c852c30609"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "backup": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "change": "modified",
+      "git_blob": "7fa65b7a33074db513ea047ef1255be6c4bbabb0",
+      "sha256": "f64b6a57355118b75deae9fe75ffc5bace8e65b5beeb829b3a60cd65e8a15f45"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "backup": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "change": "modified",
+      "git_blob": "491b88ebe214090788ff1727e5665b57c6305fa8",
+      "sha256": "727168cce1a1f4ca43451fb6669e386e469feed3c706031f8af9e6b6ebd7c6b1"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "backup": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "change": "modified",
+      "git_blob": "923d0602223af55c8006863a89ab6958ae4551e2",
+      "sha256": "d7a59edc8b616f05f1846eb29c6941841bebbfd2dd5696d6d8f158c1c06d0908"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "backup": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "change": "modified",
+      "git_blob": "3fb8bb1e578bfde0fba856c8244f41e9f89baf34",
+      "sha256": "9c718ed26245cfefaba99937fe44a7b24d397c77ab3cc5dca008926f28ea02c4"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "backup": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "change": "modified",
+      "git_blob": "2aa884c85faa9cee64c393e603ba2e0ba343859e",
+      "sha256": "8ee240caba92ba7b1ccc4f447b8e62b5d22b225ef8af6b2fae0d7b870a36da61"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "backup": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "change": "modified",
+      "git_blob": "c565c6dbe089a1bf770feca5a465e1c4c86efd7d",
+      "sha256": "9c7d35b2c3ff4dbeb6c636a8b50ed54a248564469936201bf3d74d57e7b7a401"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "backup": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "change": "modified",
+      "git_blob": "c727c651cee15cf1bf392524d673ecf54796a81c",
+      "sha256": "64ed62bcf1428a421cd792029b092337f2ebf27c060df55e5dc807ac2b32b128"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "backup": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "change": "modified",
+      "git_blob": "1787629c290a1d16ad964b0014e11627139277b7",
+      "sha256": "bad2e85d6f94e97f042e88a1b640b45ba7252a18e7af3f5e7881757fb577d06e"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "backup": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "change": "modified",
+      "git_blob": "a5c21f5d3e03d514a6949721e964dbb456945c61",
+      "sha256": "d65ee04407e1906329b6db28fb047c332c8417c68d36f13ad5868373185b0316"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "backup": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "change": "modified",
+      "git_blob": "1c223cbf7803c54022dc41270285bc5027ea86b8",
+      "sha256": "1ca6e6df3fcfc89fc6fc366dc34d7f06f0437f90d36ce698120ff482cc6e3b15"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "backup": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "change": "modified",
+      "git_blob": "f200a92e99039f82b84801cfcb8cb2b5b4f4a479",
+      "sha256": "8dc5d80554301a6e68b978e40bd3b6fa311b2a602af2a48b42845a9fb0ac85cb"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "backup": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "change": "modified",
+      "git_blob": "d82e6af03dc5ce89fe57bca810c1ee52c6473ee1",
+      "sha256": "b6524a3c925e5f8aa8ec52790bbdb9d017a75a3d024b32426e162ef022df9688"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "backup": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "change": "modified",
+      "git_blob": "b390c3991254878aeeeb5fcabfe0cd8298e6e45c",
+      "sha256": "3d55a680233032eb25f541ecc850358ffd7f84d87bf6eaef13c37096247c56e8"
+    },
+    {
+      "path": "data/draft-spells/spells.yaml",
+      "backup": "data/draft-spells/spells.yaml",
+      "change": "modified",
+      "git_blob": "f292d0899766335a6f5fd1781608d07a178aa52a",
+      "sha256": "1cebf75d73b4d7a9c60808f8b145f860e09d6c87d580e78b0e4b57774b9aab56"
+    },
+    {
+      "path": "data/feats.yaml",
+      "backup": "data/feats.yaml",
+      "change": "modified",
+      "git_blob": "5fbac259b96597d14eacede53c6c5e5fe6ec31fa",
+      "sha256": "0284c3e1a3f2e61e8f71ff14e37158689e5b7a641a7ec22be162c4cae7b600de"
+    },
+    {
+      "path": "data/magic-items/rare.yaml",
+      "backup": "data/magic-items/rare.yaml",
+      "change": "modified",
+      "git_blob": "f6d257ebd2381c94896767848db692d60d3ab645",
+      "sha256": "97118f6a823fe78a66668a5d3e665085419c837e02e7ef80cebbbde64a5ffb82"
+    },
+    {
+      "path": "data/monsters/constructs.yaml",
+      "backup": "data/monsters/constructs.yaml",
+      "change": "modified",
+      "git_blob": "e7db433edd8c847c24e6107ed605f7ced7f44b75",
+      "sha256": "aa6fcc2e4c45ba543ad01cc8844882f6f72765f21917369c0d9a5fe664788015"
+    },
+    {
+      "path": "data/monsters/elves.yaml",
+      "backup": "data/monsters/elves.yaml",
+      "change": "modified",
+      "git_blob": "a7615da329237ce860f1e20a4d2de552f3774f9b",
+      "sha256": "1b7800417d1318247122a1ee15acc9e73858bee6a0204e89fd28d52898d042f3"
+    },
+    {
+      "path": "data/monsters/fey.yaml",
+      "backup": "data/monsters/fey.yaml",
+      "change": "modified",
+      "git_blob": "faa83c4aaa4477d5f3ec647fb4ea561ddc4bebe1",
+      "sha256": "46f68e4eab7a3de061a580b1f3662795f3dea7f1528723af9b7f58d074609f22"
+    },
+    {
+      "path": "data/monsters/plants.yaml",
+      "backup": "data/monsters/plants.yaml",
+      "change": "modified",
+      "git_blob": "3f5666871d91b85e8e6cd242b833033faebbaeca",
+      "sha256": "7cfcf2b865a66a44306a82715610d00f2e493b7e6f86a7ae327cc36a29e9e09c"
+    },
+    {
+      "path": "data/monsters/spellcasters.yaml",
+      "backup": "data/monsters/spellcasters.yaml",
+      "change": "modified",
+      "git_blob": "19791fcb458a91dc3a12c9be22ab854a798f3601",
+      "sha256": "453e5e0b5232ef51c512fdec2536fa90e2c556a544883eb2dd6423a49367b429"
+    },
+    {
+      "path": "data/races.yml",
+      "backup": "data/races.yml",
+      "change": "modified",
+      "git_blob": "8413bc623f53ad8d67b5d5f4953d352c632386b2",
+      "sha256": "529096d6aa02bf1ad3ce50617468e0047ffc7998bd0a0846abb3a2052dbf7400"
+    },
+    {
+      "path": "data/rule-review/compendium-questions.yaml",
+      "backup": "data/rule-review/compendium-questions.yaml",
+      "change": "modified",
+      "git_blob": "fa4740f55bbcd08495cc101b44cd2569b8088fbb",
+      "sha256": "76ddfe352219c17d4ca4aa7b398ad41b0a00c72f2cc212eac4d36f11116c72b4"
+    },
+    {
+      "path": "data/rule-review/feedback-followup-questions.yaml",
+      "backup": "data/rule-review/feedback-followup-questions.yaml",
+      "change": "modified",
+      "git_blob": "553c206118abc24c3510023b09d81d9cc511e8b9",
+      "sha256": "41d1a06bf10fd589ad6bdc09d90d137c3dae90bcf2b2d7f1c72ca4d359b4352c"
+    },
+    {
+      "path": "data/rule-review/spell-questions.yaml",
+      "backup": "data/rule-review/spell-questions.yaml",
+      "change": "modified",
+      "git_blob": "0cd22ae89eb1dccc134a56dae2d976698cb52716",
+      "sha256": "6151fe8e03d37af0f39d2ca686bba8fac4db04a13c46c9298c0b695097853f77"
+    },
+    {
+      "path": "data/spell-review/creature-source-spells.yaml",
+      "backup": "data/spell-review/creature-source-spells.yaml",
+      "change": "modified",
+      "git_blob": "f4f0011780850b45a10ed34dfbdb6aea4292ef5c",
+      "sha256": "f32b421bc90c321240f1726e3aa55fd63ec9174e242c20d59b71f2b4c2b0f820"
+    },
+    {
+      "path": "data/spells/arcane_cantrips.yaml",
+      "backup": "data/spells/arcane_cantrips.yaml",
+      "change": "modified",
+      "git_blob": "8df429248045f5f5376b90fd839d7694792e49f2",
+      "sha256": "4af26234a02d13654d82d42e0192b65bda96c8a0cdd48db7d29032605eaba91c"
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "backup": "data/spells/geomancy-approved.yaml",
+      "change": "modified",
+      "git_blob": "d36dd8acbedd178cda62ed4085e2b27b40a5c9d7",
+      "sha256": "95ccc951c09f4c59c6c33ea9556037a754fe08fa968137d8f2d336200b5f5ef7"
+    },
+    {
+      "path": "data/spells/review-approved-creature-spells.yaml",
+      "backup": "data/spells/review-approved-creature-spells.yaml",
+      "change": "modified",
+      "git_blob": "1e87df1eb04231867c43e23cb19d8c9f4c146f47",
+      "sha256": "c8ad8995a49650ef349c464f13bec8abd9978e545f54eadcb0c57264a1d5599d"
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "backup": "data/spells/review-approved-hexes.yaml",
+      "change": "modified",
+      "git_blob": "18decf3691a8533c2db20eff6536ec01e71ff7bf",
+      "sha256": "e6e6e89195cfa9c36e6505cb849202ba9efdc95c10c660dda36128bb0841c307"
+    },
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "backup": "data/spells/workbook-mystic.yaml",
+      "change": "modified",
+      "git_blob": "c24e0e2fb984f310cd84be34307a66c60ab5d45e",
+      "sha256": "5fd18741da92144917c9b55d369e63d06dfc61954c7b5979040798d61f088981"
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-0-3.yaml",
+      "backup": "data/spells/workbook-oath-levels-0-3.yaml",
+      "change": "modified",
+      "git_blob": "cbd18503fab9aa0efca8fe6f67f29469be5bf335",
+      "sha256": "e1d2b1da443c5b2a0b3709cfe733d7baf953903344b9ac4175cb326996738b8c"
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "backup": "data/spells/workbook-oath-levels-4-6.yaml",
+      "change": "modified",
+      "git_blob": "6f7474711325cb0bda9f0b53a56783ec62e1d384",
+      "sha256": "ba10794748ece72ee9a541362f83bbee7c9a29c5c65d3d3475af418352bd0aff"
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "backup": "data/spells/workbook-occult.yaml",
+      "change": "modified",
+      "git_blob": "a0341f952f06e2fe2303747018a6bad4441f07ee",
+      "sha256": "d48880b21c84bb524ecd2ff1e7f540c15e53e2f446be35d5c9ef1fad41ab2ce0"
+    }
+  ],
+  "added_files": [
+    {
+      "path": "data/monsters/phantasms.yaml",
+      "sha256": "269f6d446a19f71c04f7df4f416b297d3a22d5dce31fff0d41bc9d501f3c0227"
+    },
+    {
+      "path": "data/rule-review/spell-components.yaml",
+      "sha256": "511c4c554a791475be5bb650bd4c52bb3b8360c3ee59e157ead748e3e065c0d9"
+    }
+  ]
+}

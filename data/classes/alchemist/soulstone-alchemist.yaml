@@ -26,7 +26,6 @@ entries:
 
       * An arcane cantrip
       * An occult cantrip
-      * A major hex
 
       Use your int or dex as the casting modifier.
   - name: "Soulgem Use"
@@ -48,10 +47,10 @@ entries:
         Modify an alchemical item, granting it a die size increase and damage dice increase equal to the soulgem’s bonus (ex: 1d4 damage > 2d6 damage > 3d8 damage > 4d10 damage.) and durations by that many units (rounds, minutes, hours, or days.)
     - name: "Enhanced Magic"
       rules: |-
-        As a bonus action, upgrade one hex or cantrip that you know as many times as the soulgem’s bonus. Lasts 2d4 rounds.
+        As a bonus action, upgrade one cantrip that you know as many times as the soulgem’s bonus. Lasts 2d4 rounds.
     - name: "Swap Powers"
       rules: |
-        During a rest, spend 1 rest die and a +2 or greater soulgem to replace a cantrip or hex you know with a different cantrip or hex of their original class (arcane to arcane, major hex to major hex.)
+        During a rest, spend 1 rest die and a +2 or greater soulgem to replace a cantrip you know with a different cantrip of its original class (arcane to arcane.)
     - name: "Learn Soulgem Magic"
       rules: |-
         As a full-round action, sacrifice a soulgem to learn a spell of a level equal to the soulgem’s bonus, which the creature whose death powered the soulgem either knew, or has a strong affinity for (Subject to GM.) You can only learn up to as many spells through this method as your int bonus -1 (min 1) and as you learn a spell over the limit, the oldest one is lost. You may spend a number of rest dice equal to the level at which you wish to cast the spell (max 1/2 your level, rounded up) to cast them, using intelligence as your casting modifier.

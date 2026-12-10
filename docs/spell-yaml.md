@@ -33,13 +33,17 @@ entries:
           type: multi-2
 ```
 
-`group` is `arcane`, `mystic`, `oath` or `occult`; `lvl` is the printed spell level, with zero for cantrips. The browser derives its cantrip/spell shelves from these fields. Hexes use `group: hex`, `hex_tier: minor`, `major` or `greater`, and their existing printed `lvl: 0`. Keep the actual `types` tags separately, even if an old tag disagrees with the shelf. Do not silently correct a game rule while rearranging fields.
+`group` is `arcane`, `mystic`, `oath` or `occult`; `lvl` is the printed spell level, with zero for cantrips. The browser derives its cantrip/spell shelves from these fields. `types` contains the spell's actual schools and other printed tags. The global minor/major/greater hex system is retired: its former source entries are review-only cards, not a fifth spell tradition. Shadow's named hex-casting technique instead learns ordinary cantrips; see [editing Shadow](shadow-authoring.md).
 
 Leave fields absent when the rule does not supply them. Optional `area`, `higher_levels`, costs, notes and other existing spell fields stay beside `effect`. Spell-slot improvements belong in `higher_levels`; existing Call order retains its equivalent prose-only upgrades section. Keep the actual timing and range wording.
 
 ## Upgrades
 
-`upgrades` works on cantrips, hexes and leveled spells. Keep the spell's actual `lvl`; an upgrade list does not make it a cantrip. `meta.name` is the heading, and `meta.desc` is the introduction. Keep character-level instructions and automatic improvements there. Character-level pick schedules are derived from that introduction, so retain its complete wording when editing. An automatic improvement section can have `items: []`. Spell-slot improvements stay in `higher_levels`.
+`upgrades` works on cantrips and leveled spells. Keep the spell's actual `lvl`; an upgrade list does not make it a cantrip. `meta.name` is the heading, and `meta.desc` is the introduction. Keep character-level instructions and automatic improvements there. Character-level pick schedules are derived from that introduction, so retain its complete wording when editing. An automatic improvement section can have `items: []`. Spell-slot improvements stay in `higher_levels`.
+
+An upgrade can be chosen once by default, so its rule need not repeat “cannot be taken more than once.” State repeat permission or a cap when it applies. If a list explicitly makes repetition its default, retain that instruction and give each affected item's `type` the matching repeat permission.
+
+Component headers should include requirements already stated by the spell, including a focus, held weapon, blood or consumed material. Keep requirements specific to a mode or upgrade qualified as such. Do not turn another version's material into a new cost, or invent an item, price or consumption rule to fill an unexplained “special” field. Missing source requirements stay in Pending reviews.
 
 Explicit character-level lists support both ordinal and plain numbers with `level` or `lvl`. A printed instruction to pick one upgrade when learning the spell grants one choice while that spell is known, including when learned at a later level. This does not grant another pick at each later level. Creature-specific choice menus, such as the eidolon's forms and later improvements, stay with the spell's printed summon rules; they do not automatically change the caster's statistics.
 

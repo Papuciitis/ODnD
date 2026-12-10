@@ -459,7 +459,7 @@ entries:
     lvl: 5
     types: [evocation]
     casting: "Action"
-    components: "Verbal, somatic"
+    components: "Verbal, somatic; a melee weapon to enchant; optionally sacrifice 1d4 HP by slicing your palm with that weapon"
     range: "Touch"
     duration: 1 hour
     effect: |-
@@ -693,7 +693,7 @@ entries:
     lvl: 6
     types: [abjuration]
     casting: "Action"
-    components: "Verbal, somatic"
+    components: "Verbal, somatic; 1 rest die for the rejuvenation mode"
     range: 15ft
     effect: |-
       Requires a loving spirit (Subject to GM.)

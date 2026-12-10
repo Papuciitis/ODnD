@@ -218,7 +218,7 @@
     note.append(el("strong", "", "Pending reviews"));
     note.append(el("p", "", "Spell drafts, ability proposals, unresolved decisions and source gaps that still need V.'s attention. Read the full source descriptions, author notes, proposed future use and findings together. Proposals await approval before joining the current rules and character sheet."));
     note.append(link("Current spell rules", {section: "spells"}, "text-link"));
-    note.append(el("p", "", "Hex spell drafts and ★ hex-dependent abilities are included here. Use the group or status filters to focus the review. Stars on original entries link to their abilities; keep, rewrite, replace and delete decisions are still pending."));
+    note.append(el("p", "", "Hex spell drafts preserve the retired system's source rules for comparison. Remaining ★ hex-dependent abilities are also included here. Use the group or status filters to focus the review; stars on current entries link to their unresolved questions."));
     if (section?.spreadsheet_review) {
       note.append(el("p", "", "Spreadsheet overlaps include both complete versions for comparison. The coverage list accounts for every spell in the supplied workbook."));
       note.append(geomancyReview.coverage(section.spreadsheet_review, {el, link}));

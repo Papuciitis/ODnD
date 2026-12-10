@@ -1,0 +1,88 @@
+section: geomancy-review
+entries:
+- name: Adapt — Casting Components
+  id: question-components-mystic_adapt
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - mystic_adapt
+  review_decision: The metadata audit preserved the current component requirements. The source does not support
+    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_questions:
+  - The current rule supplies no component field. Does it require verbal, somatic, material or focus components?
+- name: Empower — Casting Components
+  id: question-components-mystic_empower
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - mystic_empower
+  review_decision: The metadata audit preserved the current component requirements. The source does not support
+    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_questions:
+  - The current rule supplies no component field. Does it require verbal, somatic, material or focus components?
+- name: Shroud — Casting Components
+  id: question-components-mystic_shroud
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - mystic_shroud
+  review_decision: The metadata audit preserved the current component requirements. The source does not support
+    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_questions:
+  - The current rule supplies no component field. Does it require verbal, somatic, material or focus components?
+- name: Cold Presence — Casting Components
+  id: question-components-oath_cold_presence
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - oath_cold_presence
+  review_decision: The metadata audit preserved the current component requirements. The source does not support
+    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_questions:
+  - The component field says “special” without identifying a casting requirement. Does it mean the existing
+    extinguished-fire effects, or another requirement?
+- name: Behold, the Eidolon — Casting Components
+  id: question-components-oath_behold_the_eidolon
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - oath_behold_the_eidolon
+  review_decision: The metadata audit preserved the current component requirements. The source does not support
+    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_questions:
+  - The source component field says “Special”, but does not name a concrete casting component. What is required?
+- name: Geomancy — Casting Components
+  id: question-components-arcane_geomancy
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - arcane_geomancy
+  review_decision: The metadata audit preserved the current component requirements. The source does not support
+    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_questions:
+  - The component field says verbal, somatic and special. Do the printed ground and mode requirements fully
+    define “special”, or is another casting component required?
+- name: Wild Hair — Casting Components
+  id: question-components-mystic_wild_hair
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - mystic_wild_hair
+  review_decision: The metadata audit preserved the current component requirements. The source does not support
+    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_questions:
+  - The component field requires a material but does not identify it. What material is required, and is it consumed?

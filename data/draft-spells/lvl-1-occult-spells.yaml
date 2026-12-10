@@ -186,15 +186,3 @@ entries:
     When cast from a 2nd level spell slot or higher, the spell can target a creature that has died within the last 1 round, instead allowing it to make another death save. On a success, it is returned to life at 0 HP, stabilized, and with 1 failed death save. A creature revived in this way permanently loses 1 max HP.
 
     When cast from a 3rd level spell slot or higher, the healing is increased to 3d4 + casting bonus, revived creatures are returned with no failed death saves, and the spell can target allies that have died within 2 rounds.
-- name: "Shadow Warp"
-  id: occult_shadow_warp
-  group: occult
-  lvl: '1'
-  types: [Occult 1, Teleportation]
-  casting: 1 action
-  components: Somatic
-  range: "Conditional, 60 ft."
-  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,
-    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus
-    action spent. For the duration, you can blink between two shadows or dark areas as a free action,
-    once per turn. The distance between the two can be up to 60 feet.

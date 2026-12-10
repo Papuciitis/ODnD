@@ -77,13 +77,17 @@ entries:
   id: arcane_charm
   group: arcane
   lvl: '3'
-  types: [Enchantment, Arcane 3]
+  types:
+  - Enchantment
+  - Arcane 3
   casting: action
   components: somatic, verbal
-  duration: "concentration, up to 10 minutes."
+  duration: concentration, up to 10 minutes.
   range: 20 feet
-  effect: |-
-    As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect is dispelled if you harm the target.
+  effect: As an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion
+    and deception checks made to influence the creature for the duration. Creatures that critically fail the save
+    are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect
+    is dispelled if you harm the target.
 - name: "Conjuration Circle"
   id: arcane_conjuration_circle
   group: arcane

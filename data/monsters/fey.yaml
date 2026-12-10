@@ -297,7 +297,7 @@ entries:
       Action; cast the existing Faefire spell, centering its 10-ft. sphere on the wisp itself as this creature’s targeting restriction. Its current psychic damage, Dexterity save, faefire duration and increased critical range apply, including to the wisp/allies in the sphere. No components are required. This does not grant outlining, invisibility reveal or attack advantage. Use CHA +4 and save DC 14; initially available and roll recharge at turn start while unavailable.
   - name: "Glamour (1/24 Hours)"
     description: |-
-      Cast the existing Charm spell at its base current Arcane level 3, with its normal action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 14, using the target’s modifier. One daily use; no slot. The original source’s second-level cast does not add another target or preserve the old spell’s effects.
+      Cast the existing Charm spell at its base current Arcane level 3, with its normal action, verbal/somatic components, 20-ft. range, one-target Charisma save, social bonuses, concentration and critical outcomes. The target makes its own Charisma save against DC 14, using the target’s modifier. One daily use; no slot. The original source’s second-level cast does not add another target or preserve the old spell’s effects.
   bonus_actions:
   - name: Light Form
     description: Turns its own Light Form illumination on or off.
@@ -345,7 +345,7 @@ entries:
       duration: "concentration, up to 10 minutes."
       range: 20 feet
       effect: |-
-        As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
+        As an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
   block_rules: |-
     Rested Block 5, check +5. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
 - name: Dragonfly Sprite
@@ -389,14 +389,14 @@ entries:
       Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations.
   - name: Innate Magic
     description: |-
-      Its Charm use casts the linked existing Arcane 3 spell, with its current rule and one daily use returning 24 hours after expenditure. Charisma +3 is its casting bonus; Charm has the target make its own Charisma check against DC 13. It has no spell slots or class upgrades. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration.
+      Its Charm use casts the linked existing Arcane 3 spell, with its current rule and one daily use returning 24 hours after expenditure. Charisma +3 is its casting bonus; Charm has the target make its own Charisma save against DC 13. It has no spell slots or class upgrades. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration.
   actions:
   - name: "Invisibility (1/Short Rest)"
     description: |-
       Action; becomes Invisible for up to 1 minute or until it attacks or casts a spell. It may end this without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. No components or concentration. The use returns after a completed short rest (1 day) or long rest (1 week).
   - name: "Charm (1/24 Hours)"
     description: |-
-      Cast the linked existing Charm spell at base current Arcane level 3, using its current action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 13, using the target’s modifier. No three-humanoid target scaling is granted.
+      Cast the linked existing Charm spell at base current Arcane level 3, using its current action, verbal/somatic components, 20-ft. range, one-target Charisma save, social bonuses, concentration and critical outcomes. The target makes its own Charisma save against DC 13, using the target’s modifier. No three-humanoid target scaling is granted.
   - name: Multiattack
     description: Makes two Dagger attacks.
   - name: Dagger
@@ -424,7 +424,7 @@ entries:
       duration: "concentration, up to 10 minutes."
       range: 20 feet
       effect: |-
-        As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
+        As an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
   block_rules: |-
     Rested Block 4, check +4. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
 - name: Shimmerdust Feybird

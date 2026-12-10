@@ -73,6 +73,19 @@ def hex_review_labels(value):
 class HexReviewMechanismTests(unittest.TestCase):
     """These small, fixed examples specify behavior, not catalogue membership."""
 
+    def test_independent_cantrips_resources_and_names_are_not_legacy_hex_dependencies(self):
+        sections = hex_review_fixture(
+            ('classes', 'Veil scholar', {'rules': 'Learn two hex casting cantrips. A hex cantrip is an ordinary cantrip with a somatic component.'}, 'Fixture archetypes'),
+            ('classes', 'Rune gambler', {'rules': 'Your hex dice are d8s. Spend one hex die to add its roll to damage.'}, 'Fixture archetypes'),
+            ('classes', 'Curse speaker', {'rules': 'Spend one rest die to hex a creature, reducing its next roll by 1.'}, 'Fixture archetypes'),
+            ('classes', 'Training menu', {'rules': 'Choose an archetype:\n\n* Hex Knight\n* Night Guard'}, 'Fixture archetypes'),
+            ('classes', 'Unclear resource', {'rules': 'Spend 1 hex to change your appearance.'}, 'Fixture archetypes'),
+            ('classes', 'Old curriculum', {'rules': 'Learn a minor hex and upgrade a hex you know.'}, 'Fixture archetypes'),
+        )
+        apply_hex_review(sections)
+        self.assertCountEqual([e['name'] for e in sections['geomancy-review']['entries']],
+                              ['Unclear resource', 'Old curriculum'])
+
     def test_hex_draft_carries_both_proposed_traditions_without_publishing_a_spell(self):
         conversion = {'name': 'Evening chime', 'magic_class': ['Mystic', 'Occult'], 'level': '0',
                       'casting': 'Action', 'components': 'Verbal', 'range': 'Self',

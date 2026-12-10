@@ -19,7 +19,7 @@ entries:
   lvl: '2'
   types: [conjuration]
   casting: Bonus action
-  components: Verbal, Somatic; one free casting hand
+  components: "Verbal, Somatic; one free casting hand; a ranged weapon you wield"
   range: Self
   duration: 2d3 rounds
   effect: |-
@@ -124,7 +124,7 @@ entries:
   lvl: '4'
   types: [evocation, necromancy]
   casting: Action
-  components: Verbal, Somatic; one free casting hand
+  components: "Verbal, Somatic; one free casting hand; a death save (lock that slot on a failure)"
   range: Self
   duration: 1 minute or until all power dice are spent
   effect: |-
@@ -180,7 +180,7 @@ entries:
   lvl: '1'
   types: [transmutation]
   casting: Action
-  components: Verbal, Somatic; one free casting hand
+  components: "Verbal, Somatic; one free casting hand; a piercing or slashing weapon used for the attack"
   range: The weapon's range
   duration: Instantaneous
   effect: |-
@@ -200,3 +200,166 @@ entries:
     Mark a 10-foot-diameter circle on a surface adjacent to or beneath you. Ethereal creatures in the circle lose immunity and resistance to physical damage, and lose resistance to cold, acid and lightning damage, while they remain inside it.
   higher_levels: |-
     For each spell-slot level above 3, increase the diameter by 5 feet. With a slot of level 4 or higher, undead in the circle also lose poison and acid resistance and immunity. With a slot of level 5 or higher, eldritch creatures in it lose psychic resistance, while psychic immunity becomes resistance instead.
+- name: Disruption
+  id: arcane_disruption
+  group: arcane
+  lvl: '1'
+  types: [Abjuration, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 15 feet
+  duration: Concentration, up to the suppression duration
+  effect: |-
+    Choose one of the following effects against a target within range.
+
+    Break Concentration. Choose a creature concentrating on a spell. It makes a concentration check. On a failure, end a level-1 spell it is concentrating on, or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.
+
+    Disrupt an Effect. Choose an ongoing spell effect on a tile or object. Make a concentration check against that spell's DC. On a success, end a level-1 spell, or suppress a level-2 or level-3 spell for 1d3 rounds.
+
+    Disrupt a Curse. Choose a curse affecting a creature. Make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse, or suppress a higher-level curse for 1d10 minutes.
+
+    You must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes.
+- name: Syndr's Spark
+  id: mystic_syndr_s_spark
+  group: mystic
+  lvl: '0'
+  types:
+  - Evocation
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Self (10-foot cone) or touch
+  duration: Instantaneous
+  effect: Release a small flame in a 10-foot cone. Each creature in the cone takes 1d3 fire damage. Alternatively,
+    create a controlled flame in your palm to ignite a flammable object you touch that is not worn or carried.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At character levels 3, 7 and 11, choose one upgrade.
+    items:
+    - name: Larger Damage Die
+      id: larger_damage_die
+      desc: Increase the damage die by one size. You can choose this upgrade twice.
+      type: multi-2
+    - name: Longer Range
+      id: longer_range
+      desc: Extend the cone by 5 feet. You can choose this upgrade more than once.
+      type: multi
+    - name: Reverse Invocation
+      id: reverse_invocation
+      desc: You can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.
+    - name: Narrow Cone
+      id: narrow_cone
+      desc: You can narrow the cone and extend it by 10 feet.
+    - name: Controlled Flame
+      id: controlled_flame
+      desc: When you cast the cone, choose one creature in it. That creature takes no damage from this casting.
+- name: Stormlord Weapon
+  id: oath_stormlord_weapon
+  group: oath
+  lvl: '1'
+  types:
+  - Evocation
+  casting: Bonus action or reaction to taking lightning damage
+  components: "Verbal, Somatic; one free casting hand; a metal weapon held by the caster"
+  range: Self
+  duration: One round per damage die in the weapon's charge
+  effect: |-
+    You must be holding a metal weapon. Charge it with three charges. Each charge is worth 1d6 lightning damage.
+
+    If you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.
+
+    The charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage. A creature can take this electrification damage only once per round.
+
+    The next attack that hits with the weapon deals the charge as extra lightning damage, then discharges the weapon and ends the spell. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage.
+- name: Lifesight
+  id: mystic_lifesight
+  group: mystic
+  lvl: '0'
+  types:
+  - Divination
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Self
+  duration: Until the end of your next turn
+  effect: |-
+    You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.
+
+    When you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At character levels 4 and 8, choose one of the following upgrades.
+    items:
+    - name: Longer Duration
+      id: longer_duration
+      desc: Increase the duration by 1 round. You can choose this upgrade more than once.
+      type: multi
+    - name: Greater Maximum HP Gain
+      id: greater_maximum_hp_gain
+      desc: Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more
+        than once.
+      type: multi
+    - name: Permanent Darkvision
+      id: permanent_darkvision
+      desc: Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.
+      type: multi
+- name: Lifesight
+  id: occult_lifesight
+  group: occult
+  lvl: '0'
+  types:
+  - Divination
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Self
+  duration: Until the end of your next turn
+  effect: |-
+    You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.
+
+    When you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At character levels 4 and 8, choose one of the following upgrades.
+    items:
+    - name: Longer Duration
+      id: longer_duration
+      desc: Increase the duration by 1 round. You can choose this upgrade more than once.
+      type: multi
+    - name: Greater Maximum HP Gain
+      id: greater_maximum_hp_gain
+      desc: Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more
+        than once.
+      type: multi
+    - name: Permanent Darkvision
+      id: permanent_darkvision
+      desc: Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.
+      type: multi
+- name: Rune of Yjs
+  id: oath_rune_of_yjs
+  group: oath
+  lvl: '1'
+  types:
+  - Abjuration
+  casting: Action
+  components: Verbal, somatic
+  range: Reach
+  duration: 3d4 rounds
+  effect: Bless a creature within reach for 3d4 rounds. At the start of each of its turns, if it has less than 1
+    temporary HP, it gains 2 temporary HP. Any temporary HP granted by this spell disappears when the spell ends.
+    While the spell lasts, the creature gains +1 on saves against necromancy spells and spells cast by undead or
+    eldritch creatures.
+- name: Foretelling Ward
+  id: mystic_foretelling_ward
+  group: mystic
+  lvl: '2'
+  types:
+  - Abjuration
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Self
+  duration: 1d6+1 rounds
+  effect: For the duration, automatically Block the first attack that hits you each round without expending Block.

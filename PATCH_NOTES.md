@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-10 - Apply feedback, Shadow rework and ODnD logo
+
+- Applied 17 approvals, removed 2 rejected cards, and incorporated the explicit corrections in the 37-record Dev JSON export. Combined Shadowwarp's three versions as modes of the existing Occult 3 spell.
+- Integrated V's Shadow rework with editable local rules and effects. Retired the global hex system and its exclusive grants while keeping independent abilities and class resources. Historical hex rules remain review-only source material.
+- Added missing schools and made component headers reflect requirements already present in the rules. Seven unresolved component questions join Pending reviews; missing workbook material stays visibly incomplete.
+- Added the requested provisional Lesser Phantasm to the pending Private Phantasm review. Updated Wind-slice Slash's proposed upgrades and the clarified spell, item, condition and plant rules.
+- Added V's cleaned book-and-six-dice logo and book favicon, including self-contained portable copies. Original sources, feedback and artwork are backed up outside the site.
+
 ## 2026-12-10 - Rebuild Fighter's Fighting Skills
 
 - Replaced the old tree and separate concept preview with V's connected 85-skill remake. All four branches use editable name-first entries with rules, effects and prerequisites together.

@@ -181,17 +181,6 @@ entries:
     As an action, suppress a creature within range. The creature must make a Charisma save at the start of their turn. On a failure, the creature has disadvantage on attacks, and creatures that must make saves against their abilities have advantage. On a success, the spell ends. The creature can retry the save at the start of their turn as a bonus action. The concentration can last up to a number of rounds equal to 2 * your casting bonus (min 1).
   higher_levels: |-
     Per spell slot level above 1st, you can take 1 damage to fatigue to ignore a successful save by the target once.
-- name: Temperance
-  id: oath_temperance
-  group: oath
-  lvl: '1'
-  types: [Abjuration]
-  casting: "Action"
-  components: "Verbal, somatic"
-  duration: 3d4 turns
-  range: "Reach"
-  effect: |-
-    Bless a creature with temporary health. For the next 3d4 turns, if the creature has less than 1 temporary health, they gain 2 temporary health.
 - name: Withstand
   id: oath_withstand
   group: oath
@@ -296,6 +285,7 @@ entries:
   casting: 10 minutes(ritual)
   duration: 1 hour
   range: "Self"
+  components: "Verbal"
   effect: |-
     Over the course of 10 minutes, prepare yourself and invoke a prayer to the powers above (the gods, the ancestors, or the embodiment of your oaths.)
 

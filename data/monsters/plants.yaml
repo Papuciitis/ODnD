@@ -344,7 +344,9 @@ entries:
 - name: Resilient Plant
   group: Tarta Homebrewery - Summons
   reference: draft2.pdf / PDF page 59
-  encounter_theme: [Forests, Jungles]
+  encounter_theme:
+  - Forests
+  - Jungles
   meta: Huge plant, unaligned
   size: Huge
   type: plant
@@ -361,23 +363,19 @@ entries:
     wis: '3'
     cha: '1'
   traits:
-  - name: "Optional Controlled Companion"
-    description: |-
-      When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: False Appearance
     description: While the resilient plant remains motionless, it is indistinguishable from an ordinary, inanimate
       plant.
   - name: Regeneration
     description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit point.
-  - name: "Rooted Barrier"
-    description: |-
-      It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
-  - name: "Controller-Linked Vitality (Optional)"
-    description: |-
-      If an existing effect or the GM uses the source controller-linked variant, add its assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use the printed 200 HP.
+  - name: Rooted Barrier
+    description: It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage
+      according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
   - name: Bloomguard Profile
-    description: |-
-      An organism grown by Bloomguard uses the following defenses in place of conflicting reference values. It has AC 0, automatically fails all saves, cannot block, has resistance to all nonmagical damage, and has Regeneration 20. If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
+    description: 'Each 5-foot cube grown by Bloomguard is a separate creature with its own 200 HP. It uses the following
+      defenses in place of conflicting reference values: AC 0, automatically fails all saves, cannot Block, resistance
+      to all nonmagical damage, and Regeneration 20. The cube cannot move or attack. The spell governs the organism''s
+      growth, static shapes and regrowth; the GM adjudicates regrowth timing.'
   actions:
   - name: None
     description: Cannot take actions. This is a stationary created plant, not a combat attacker.

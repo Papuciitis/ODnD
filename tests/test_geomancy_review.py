@@ -15,6 +15,40 @@ from odnd.character.character_rules import compile_character_rules
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class InlineReviewOwnershipTests(unittest.TestCase):
+    def test_same_title_in_distinct_groups_keeps_each_inline_review_on_its_owner(self):
+        from odnd.reviews.geomancy_review import apply_geomancy_review
+
+        def entry(group, proposal, note):
+            return {'name': 'Evening veil', 'group': group, 'source': group + '.yaml', 'details': {
+                'review_kind': 'source-spell', 'description': note,
+                'review': {'status': 'draft', 'decision': note, 'questions': [note], 'conversion': {
+                    'name': proposal, 'magic_class': 'Mystic', 'level': '0', 'casting': 'Action',
+                    'components': 'Verbal', 'range': 'Self', 'duration': '1 round', 'effect': note}}}}
+
+        first = entry('Retired sources', 'Evening curtain', 'Review the retired source.')
+        second = entry('New proposals', 'Evening screen', 'Review the new source.')
+        untouched = {'name': 'Evening veil', 'group': 'Rule questions', 'source': 'questions.yaml',
+                     'details': {'review_kind': 'rule-question', 'review_questions': ['Which limit applies?']}}
+        sections = {'geomancy-review': {'entries': [first, second, untouched]}, 'spells': {'entries': []}}
+        apply_geomancy_review([], None, sections)
+        for owner, proposal, decision in ((first, 'Evening curtain', 'Review the retired source.'),
+                                          (second, 'Evening screen', 'Review the new source.')):
+            self.assertEqual(owner['details']['review_conversion']['name'], proposal)
+            self.assertEqual(owner['details']['review_decision'], decision)
+            self.assertEqual(owner['details']['review_questions'], [decision])
+        self.assertNotIn('review_conversion', untouched['details'])
+        self.assertEqual(untouched['details']['review_questions'], ['Which limit applies?'])
+
+    def test_flat_external_decisions_still_reject_an_ambiguous_title(self):
+        from odnd.reviews.geomancy_review import apply_geomancy_review
+        sections = {'geomancy-review': {'entries': [
+            {'name': 'Evening veil', 'group': group, 'details': {}}
+            for group in ('One source', 'Another source')]}, 'spells': {'entries': []}}
+        with self.assertRaisesRegex(ValueError, 'unambiguous'):
+            apply_geomancy_review([], {'geomancy_decisions': []}, sections)
+
+
 class PendingSummonOwnershipTests(FixtureTestCase):
     def test_pending_summon_spells_link_complete_canonical_creature_blocks(self):
         creatures = {record['name']: (source, record) for source, record in authored_monster_records(FIXTURE_ROOT / 'data')}

@@ -351,8 +351,11 @@ entries:
   - id
   - occult_chaos_mutation
   review_questions:
-  - The 8d6 attribute procedure names six attributes without stating how die results allocate the +1 bonuses. Are
-    individual dice assigned by face value, and do repeated faces stack?
+  - The author specified 6d6, one die per attribute. The rule still says each attribute increases by 1. What do
+    the individual die results determine?
+  review_decision: Applied 6d6 and one die per attribute. The existing +1 wording remains rather than inventing
+    how the rolls change it.
+
 - name: Consume
   id: question-occult_consume
   group: Spell rule questions
@@ -373,8 +376,10 @@ entries:
   - id
   - occult_blood_spell_invocatio
   review_questions:
-  - The DC 20 Arcana check is followed by "refunding the spell slots or points spent" without an explicit success/failure
-    condition. What result triggers a refund, and which of the two spells is refunded?
+  - Review the clarified successful DC 20 Arcana check refunding Blood Spell Invocatio itself.
+  review_decision: The invocation refunds its own casting expenditure on a success. It remains marked for more
+    review.
+
 - name: Moon Presence
   id: question-occult_moon_presence
   group: Spell rule questions
@@ -438,7 +443,9 @@ entries:
   - id
   - occult_essence_leech
   review_questions:
-  - The range field is 5 feet while the effect targets a creature within 30 feet. Which range applies?
+  - Review the corrected 30-foot range header alongside its existing 30-foot effect.
+  review_decision: Applied the author’s 30-foot range; the decision remains unselected.
+
 - name: Force Invocation
   id: question-mystic_force_invocation
   group: Spell rule questions
@@ -555,8 +562,10 @@ entries:
   - id
   - oath_binding
   review_questions:
-  - The target may resist with a will save, yet the slot-lock consequence is assigned on a success. The result of
-    a failed will save and the intended save category need clarification.
+  - Which saving throw is meant by the retained “will save” wording?
+  review_decision: A successful binding now locks its slot; if the target succeeds on its one save, the binding
+    fails. The author did not identify an ability for the will save.
+
 - name: Colossal Weapon
   id: question-oath_colossal_weapon
   group: Spell rule questions

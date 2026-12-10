@@ -478,13 +478,15 @@ entries:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
       row: '206'
-  - name: "Burn Magic"
+  - name: Burn Magic
     id: oath_burn_magic
     group: oath
     lvl: 3
-    types: [evocation, abjuration]
-    casting: "Action + bonus action"
-    components: "Verbal, somatic, rest dice"
+    types:
+    - evocation
+    - abjuration
+    casting: Action + bonus action
+    components: Verbal, somatic, rest dice
     range: 15ft
     effect: |-
       As an action and bonus action, spend a rest die and force a creature within range to make a Wisdom save, entering spell burn on a failure.
@@ -493,7 +495,7 @@ entries:
 
       The caster can choose to prioritize beneficial or detrimental magic.
 
-      A valid magical effect includes: a spell effect, a curse, a hex, an illusory or enchantment effect, a magical potion effect, a magical racial ability.
+      A valid magical effect includes: a spell effect, a curse, an illusory or enchantment effect, a magical potion effect, a magical racial ability.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells

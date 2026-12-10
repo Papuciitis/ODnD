@@ -22,9 +22,9 @@ entries:
     id: mystic_heightened_vigor
     group: mystic
     lvl: 1
-    types: []
+    types: [transmutation]
     casting: "Action"
-    components: "None, special"
+    components: "None, special; a focus only for its cone upgrade"
     range: "Self"
     duration: 1 hour
     effect: |-
@@ -52,7 +52,7 @@ entries:
       Missing effect: Excel row 146 supplies the name, Mystic level 1, the transmutation tag and a full-round
       casting time, but no rules describing what the staff enchantment does. Supply the intended effect
       before approving the spell. Components, range, duration and higher-level effects are also unspecified
-      in the source; none have been invented.
+      in the source; none have been invented. The worksheet also leaves its casting components blank.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -81,7 +81,7 @@ entries:
     draft_note: |-
       Missing effect: Excel row 148 supplies only the name and Mystic level 1. It has no effect text, spell
       types, casting time, components, range or duration. Supply the intended spell rules before approving
-      it; the title alone does not establish what Cloud-burst does.
+      it; the title alone does not establish what Cloud-burst does. The worksheet also leaves its school/type and casting components blank.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells

@@ -79,8 +79,8 @@ entries:
     description: Trip targets.
   - name: "Chalk Dust"
     group: Traps and components
-    description: Exposes invisible creatures, and blinds creatures if thrown at melee range. Requires a Dexterity
-      save.
+    description: Exposes invisible creatures, and blinds creatures if thrown at melee range unless they succeed
+      on a DC 10 Dexterity save.
   - name: "Iron Spike"
     group: Traps and components
     description: |-
@@ -118,7 +118,7 @@ entries:
   - name: "Blade Oil"
     group: Flasks and similar consumables
     description: |-
-      When applied to weapons, grants a +1 bonus to them for 1 minute.
+      When applied to weapons, grants a +1 bonus to their attack rolls, Block DC, and damage for 1 minute.
   - name: "Cleansing Balm"
     group: Flasks and similar consumables
     description: Can be applied to 1 item, tile, or body part to cleanse, or consumed by a creature to grant

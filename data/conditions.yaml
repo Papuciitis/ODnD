@@ -32,7 +32,7 @@ entries:
   - name: Bleeding
     group: "other conditions"
     desc: |-
-      Creatures that are bleeding take damage at the end of their turn. Damage is determined by size: (small/smaller - 1d4, medium 1d6, large/larger - 1d8) Bleeding stacks, multiplying the dice per stack. At the start of a character's turn, they may make a DC 15 Constitution save to remove 1 stack of bleeding. A DC 15 medical check with either a rag, bandage, or a set of healer's or doctor's tools may be performed by a character to remove 1 stack of bleeding. If magic or alchemy heals you with an effect that restores health and involves dice ("restore 2d6+2 HP" instead of "Restore 2 HP") you may forgo one die and remove one instance of bleeding instead.
+      Creatures that are bleeding take damage at the end of their turn. Damage is determined by size: (small/smaller - 1d4, medium 1d6, large/larger - 1d8) Bleeding stacks, multiplying the dice per stack. At the start of a character's turn, they may make a DC 15 Constitution save to remove 1 stack of bleeding. A character may use an action to make a DC 15 Medicine check using cloth, bandages, a tourniquet, healer's or doctor's tools, or similar supplies; on a success, remove 1 stack of bleeding. If magic or alchemy heals you with an effect that restores health and involves dice ("restore 2d6+2 HP" instead of "Restore 2 HP") you may forgo one die and remove one instance of bleeding instead.
   - name: Frostbite
     group: "other conditions"
     desc: |-

@@ -5,13 +5,17 @@ entries:
   id: oath_binding
   group: oath
   lvl: '3'
-  types: [oath 3, evocation, abjuration, transmutation]
-  casting: "Free action"
-  components: "Verbal,"
+  types:
+  - oath 3
+  - evocation
+  - abjuration
+  - transmutation
+  casting: Free action
+  components: "Verbal; spell slot locked on a successful binding"
   range: 15 feet
-  duration: "Special"
+  duration: Special
   effect: |-
-    As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target may make a will save to try and resist this effect. On a success, the spell slot used to cast this spell is locked until the creature is dismissed, or slain.
+    As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target may make one will save. On a success, the binding fails. On a successful binding, the spell slot used to cast this spell is locked until the creature is dismissed or slain.
 
     A bound creature is under the following effects:
 

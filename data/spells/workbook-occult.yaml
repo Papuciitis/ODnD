@@ -164,23 +164,25 @@ entries:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
       row: '335'
-  - name: "Blood Spell Invocatio"
+  - name: Blood Spell Invocatio
     id: occult_blood_spell_invocatio
     group: occult
     lvl: 1
-    types: [necromancy, evocation]
-    casting: "Action and bonus action"
-    components: "Verbal, somatic, material(1d4 HP worth of blood)"
-    range: "Self"
+    types:
+    - necromancy
+    - evocation
+    casting: Action and bonus action
+    components: Verbal, somatic, material(1d4 HP worth of blood)
+    range: Self
     duration: 1 round
     effect: |-
       As an action and bonus action, grant yourself an enchantment for 1 round, causing your next spell you cast until the end of the next round to be upcast by 1 level.
 
-      When casting the spell, make a DC 20 Arcana check, refunding the spell slots or points spent to cast the spell.
+      When casting Blood Spell Invocatio, make a DC 20 Arcana check. On a success, refund the spell slot or points spent to cast Blood Spell Invocatio.
 
       When the spell is cast, it will require sacrificing phials of blood worth 1d4 HP per level of the spell initially being cast, or it will automatically consume 1d4 HP per initial level from the caster.
-    higher_levels: |-
-      If cast using a 2nd level slot, you may change the enchantment to upgrade a cantrip the caster can cast for 1 hour.
+    higher_levels: If cast using a 2nd level slot, you may change the enchantment to upgrade a cantrip the caster
+      can cast for 1 hour.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -289,7 +291,7 @@ entries:
     lvl: 1
     types: [conjuration, evocation]
     casting: "Action, bonus action"
-    components: "Verbal, somatic"
+    components: "Verbal, somatic; a focus; 1 rest die only when using the learned entire-cone modification"
     range: 50ft cone outer half
     effect: |-
       As an action and bonus action, conjure lesser burning world-rain, forcing creatures in the outer half of a 50ft cone emanating from your focus to make a Dexterity save or block check, taking 2d6 + casting mod force damage and 2d6 + casting mod fire damage on a failure, and half on a success.
@@ -347,7 +349,7 @@ entries:
     lvl: 2
     types: [evocation, illusion]
     casting: "Action and bonus action"
-    components: "Verbal, somatic"
+    components: "Verbal, somatic; a focus item for Charging Force only"
     range: 60ft
     effect: |-
       As an action and bonus action, tap magic directly from a phantasmic source, and disperse it in one of the following ways:
@@ -566,7 +568,7 @@ entries:
     lvl: 2
     types: [conjuration, abjuration, divination]
     casting: 10 minute ritual
-    components: "Verbal, somatic, material(special)"
+    components: "Verbal, somatic; sacrifice 3 black pages, 5 mana potions, a gemstone worth at least 500 gold, or the skull of a mage; spell slot locked while bound"
     range: 15ft
     duration: "Slot lock"
     effect: |-

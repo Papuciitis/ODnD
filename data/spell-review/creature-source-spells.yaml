@@ -262,8 +262,8 @@ entries:
   review_kind: source-spell
   review:
     status: draft
-    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not
-      been added to the normal spell list.
+    decision: Updated from the author’s requested creature model. The new Lesser Phantasm and the spell remain
+      proposals for further review.
     conversion:
       name: Private Phantasm
       magic_class: Mystic
@@ -273,17 +273,20 @@ entries:
       components: Verbal, somatic, material (fleece, reusable)
       duration: Concentration, up to 1 minute
       effect: |-
-        Choose one creature you can see and one point within range for a phantasm. The target makes an Intelligence save against your spell DC. If it fails, the phantasm exists for that creature. If it succeeds, the phantasm does not exist for it.
+        Choose one creature you can see and one point within range for a Lesser Phantasm. The target makes an Intelligence save against your spell DC. On a failure, the phantasm exists for that creature; on a success, it does not exist for it.
 
-        The phantasm uses a creature statblock with the Phantasm property: “Any creature that sees the phantasm may attempt to disbelieve it as an action, making an Intelligence save.” On a success, the phantasm disappears and no longer exists for that creature. Different phantasm statblocks can have different abilities.
-      design_notes: 'Proposed type: Illusion, concentration. The supplied Phantasm property is staged in reference/monsters/proposals/private-phantasm.yaml.
-        No AC, HP, movement, action economy or creature ability values have been invented. The previous free psychic-damage
-        pulse and Investigation check are not carried into the new creature model.'
+        You control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It can perceive, interact with and harm only the target for which this casting exists. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.
+
+        At 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.
+      design_notes: 'Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell.
+        The author requested a basic psychic-damage Phantasm creature and caster control. The linked Lesser Phantasm’s
+        numerical profile is provisional for author review; the spell limits its interactions to its affected
+        target.'
     related_spells:
     - name: Minor Illusion
       group: Arcane cantrips
-      notes: Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a whole
-        multisensory scene with a dedicated save and escape check.
+      notes: Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a
+        whole multisensory scene with a dedicated save and escape check.
     - name: False Image
       group: Occult cantrips
       notes: Changes the appearance of an actual creature or object for observers.
@@ -291,14 +294,11 @@ entries:
       group: Occult spells
       notes: Existing-rule comparison requested in the author feedback.
     questions:
-    - Which phantasm statblocks can this spell create, with what AC, HP, Block, movement, ability scores, attacks
-      and other abilities?
-    - Who controls the phantasm, when does it act, and which actions or resources pay for its abilities?
-    - Does this casting initially exist only for the target that failed its save, or can other observers also perceive
-      and disbelieve it?
-    - Can a phantasm affect a creature for which it no longer exists, and what happens if its apparent HP reaches
-      zero?
+    - Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attack and challenge
+      rating. Which additional Phantasm profiles should eventually be available?
   source_name: Phantasmal Force
+  summon_links:
+  - Lesser Phantasm
 
 - name: Lightning Line
   group: Creature-source spells

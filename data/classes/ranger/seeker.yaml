@@ -31,9 +31,6 @@ entries:
     - name: "Occult Focus"
       rules: |
         If you have spell points, learn an occult cantrip that can only be cast while in focus. Grant it 3 extra upgrades.
-    - name: "Hex Focus"
-      rules: |-
-        Learn a greater hex that can only be cast while in focus. Upgrade it twice.
   - name: "Focus Magic"
     intro: |+
       At 7th ranger level, choose one:
@@ -50,22 +47,19 @@ entries:
         Learn 2 spells that are any of: arcane, mystic, or occult. They must be of 3rd or lower level. Gain a +1 bonus to arcana checks.
     - name: "Hex Insight"
       rules: |-
-        Learn 2 major hexes. Upgrade every hex and cantrip you know once. You can spend either Ki, Spell points, or consume a mana tincture to upgrade a hex or cantrip you know once for 1 hour.
+        Upgrade every cantrip you know once. You can spend either Ki, Spell points, or consume a mana tincture to upgrade a cantrip you know once for 1 hour.
 
         For any spells learned in this manner, use wisdom as the casting modifier.
       automation:
         choices:
         - key: chosen-upgrades
-          label: Hexes, cantrips and chosen upgrades
+          label: Cantrips and chosen upgrades
           type: text
           optional: true
   - name: "Special Training"
     intro: |-
       At 8th ranger level, choose 1 upgrade from the list below:
     options:
-    - name: "Deeper Hex Focus"
-      rules: |
-        Learn one of the following hexes that you can cast only when in focus: 1 greater hex, 3 minor hexes.
     - name: "Extra Spell Points"
       rules: |
         If you have at least one spell point, increase your maximum by 1.
@@ -86,21 +80,6 @@ entries:
     - name: "General Skill"
       rules: |
         Gain proficiency with 2 languages, 1 tool, 1 weapon group, 1 skill of choice, medium armor, and heavy shields.
-    - name: "Greater Hex"
-      rules: |
-        Learn 1 major hex. Upgrade a hex. Upgrade a hex again.
-      automation:
-        choices:
-        - key: spell-upgrade-target
-          label: Hex to upgrade
-          type: owned-target
-          scope: spells
-          filter: upgradeable-hex
-          count: 2
-          repeat: true
-        grants:
-        - from: spell-upgrade-target
-          count: 1
     - name: "Mana Refinement"
       rules: |
         Gain +2 max AP. You can spend up to 3 AP when using mana tincture. When you do so, produce 1d4+1 mana tinctures instead.
@@ -143,13 +122,7 @@ entries:
     options:
     - name: "Hex Mysteries"
       rules: |
-        Learn a greater hex. Upgrade every hex you know once. +1 to initiative.
-      automation:
-        choices:
-        - key: chosen-upgrades
-          label: Hexes and chosen upgrades
-          type: text
-          optional: true
+        +1 to initiative.
     - name: "Occult Focus"
       rules: |
         Learn a level 5 occult spell. You can cast it once per long rest while in focus. Uses wisdom or dexterity as the casting modifier, and the casting modifier is increased by 1. The spell is cast at 1/2 your character level (rounded up.)

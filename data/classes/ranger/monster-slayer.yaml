@@ -59,19 +59,9 @@ entries:
         You can wield weapons 1 size category larger than your normal wielding limit, but while doing so you have 1 less reaction per round. Gain medium armor proficiency, or heavy if already proficient. Reduce bulk by 1.
     - name: Owlseye
       rules: |
-        You gain 120 ft of darkvision, and a +1 bonus to perception and arcana checks. While under the effects of focus, you have echosight at 90 ft range. Learn 1 minor and 1 major hex of choice. Upgrade one hex you know once. You can use wisdom as the casting modifier for hexes. Gain +1 max rest dice.
+        You gain 120 ft of darkvision, and a +1 bonus to perception and arcana checks. While under the effects of focus, you have echosight at 90 ft range. Gain +1 max rest dice.
       bonuses:
         restDice: 1
-      automation:
-        choices:
-        - key: spell-upgrade-target
-          label: Hex to upgrade
-          type: owned-target
-          scope: spells
-          filter: upgradeable-hex
-        grants:
-        - from: spell-upgrade-target
-          count: 1
     - name: Snakescale
       rules: |-
         Gain a +1 bonus to dexterity, +1 bonus to ac, +5 movement speed, and +1 to block checks. Choose one:

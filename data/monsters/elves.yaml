@@ -1234,13 +1234,14 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: |-
-      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
-  - name: "Elven Trait: Outcast House Descendant"
-    description: 'Proficient with Insight and Religion, the daggers & knives weapon group, and a diviner’s card
-      set. Learns the minor Hex of distraction, cast with Wisdom (DC 13). Equivalent level 6 for this trait only:
-      its single level-2 upgrade is Double range, raising range from 15 to 30 ft. No other hex upgrades are selected.
-      Complete effect and cooldown are below.'
+    description: '5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest
+      (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed
+      ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level
+      or Hit Dice calculation.'
+  - name: 'Elven Trait: Outcast House Descendant'
+    description: Proficient with Insight and Religion, the daggers & knives weapon group, and a diviner’s card set.
+      Its inherited distraction curse is a standalone magical creature ability, cast with Wisdom (DC 13); its complete
+      effect is below.
   - name: Omen-Craft
     description: Its Thought Needle and other named omen actions are learned NPC techniques, not further ancestral
       cantrips. All limits and DCs appear in those actions.
@@ -1251,12 +1252,12 @@ entries:
   - name: Thought Needle
     description: 'Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 13. Unblocked strike: 3d6 +
       3 psychic damage.'
-  - name: "Ominous Gaze (1/Rest)"
+  - name: Ominous Gaze (1/Rest)
     description: One creature within 30 ft. that can see the hexer makes a DC 12 Wisdom save. On failure, it is
       Afraid of the hexer for up to 1 minute; repeat the save at the end of each of its turns, ending the effect
       on success. Ending the minute also ends it. This save-only effect cannot be Blocked. One use returns after
       a short or long rest.
-  - name: "Sunder Senses (1/Long Rest)"
+  - name: Sunder Senses (1/Long Rest)
     description: One creature the hexer can see within 30 ft. makes a DC 13 Constitution save. On failure, choose
       Blinded or Deafened for 1 minute. It repeats the save at the end of each of its turns, ending the effect on
       success; the effect also ends after 1 minute. This save-only effect cannot be Blocked. One use returns after
@@ -1266,26 +1267,21 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: "Leather Armor"
+  - name: Leather Armor
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Dagger
     description: Agile, Light, Swift, Throw 20/40; 1d4 piercing. Swift permits one attack as a bonus action, subject
       to the normal one-bonus-action limit.
   - name: Diviner’s card set
-    description: Trained through Outcast house descendant; the cards neither guarantee predictions nor grant a second
-      hex.
+    description: Trained through Outcast house descendant; the cards do not guarantee predictions.
   skills: Insight +5, Intimidation +4, Religion +5
   bonus_actions:
-  - name: "Hex of Distraction"
-    description: A creature within 30 ft. makes a DC 13 Wisdom save. Failure hexes it for 1 hour, imposing a 1d3
-      penalty on attacks and skill checks. One creature at a time; a new successful hex ends the old one, and this
-      hex cannot stack on a creature. Wisdom is the casting ability. After each attempt, the hex is unavailable
-      until a start-of-turn cooldown roll of 1d3 exceeds 2; outside combat roll once per 6 seconds. An hour ending
-      removes the penalty. This save-only effect cannot be Blocked. No component is specified by the current hex.
-  spell_references:
-  - name: "Hex of Distraction"
-    group: Minor hexes
+  - name: Hex of Distraction
+    description: A creature within 30 ft. makes a DC 13 Wisdom save. On a failure, it takes a 1d3 penalty to attacks
+      and skill checks for 1 hour. Only one creature can be affected at a time; a new successful use ends the previous
+      effect, and this curse cannot stack on a creature. Wisdom is the casting ability. The penalty ends after 1
+      hour. This save-only effect cannot be Blocked.
 - name: Star Elf Mindseer
   group: Omen observatories
   reference: Elven resource batch / 2026-12-03 / Star Elf Mindseer

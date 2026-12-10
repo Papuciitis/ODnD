@@ -7,7 +7,7 @@ entries:
   lvl: '5'
   types: [Enchantment, Occult 5]
   casting: "Reaction"
-  components: "Verbal, somatic, special."
+  components: "Verbal, somatic; 1d4 psychic damage, then 1 fatigue and no spellcasting for 1d4+1 rounds after the effect"
   range: "Self"
   duration: 1 minute.
   effect: |-
@@ -24,7 +24,7 @@ entries:
   lvl: '5'
   types: [Enchantment, Occult 5]
   casting: Pending author ruling
-  components: "Verbal, somatic, special."
+  components: "Verbal, somatic; on a failed DC 20 Arcana check, 1 rest die (or 1d20 psychic damage if unable); on a failed DC 20 Constitution check, 1d20 necrotic damage"
   range: "Target 100 ft area within sight or structure"
   duration: "Permanent"
   effect: |-
@@ -87,31 +87,33 @@ entries:
   group: occult
   lvl: '3'
   types:
-  - conjuration
-  casting: Full round action
+  - Conjuration
+  - Transmutation
+  - Evocation
+  - Teleportation
+  casting: Full-round action, action, or conditional reaction; see modes
   components: Somatic
-  duration: Instant
-  range: Self, 500 ft
+  duration: Instantaneous, 1d6 rounds, or 3 rounds; see modes
+  range: Self; 500 feet for Distant Warp or 60 feet per Shadow Steps blink
   effect: |-
-    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.
+    Choose one mode when you cast this spell.
 
-    When not observed by other creatures, can be done as a reaction.
+    Distant Warp. As a full-round action, warp to a point of darkness within 500 feet. You must be aware of the target location. When not observed by other creatures, you can cast this mode as a reaction instead. You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice; you can warp to it instead regardless of range. When you cast this mode, roll 1d4. On a 4, refund the spell points or spell slot spent casting it.
 
-    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.
+    Shadow Steps. Channel the spell, spending your action and any number of move and bonus actions. Afterwards, for the next 1d6 rounds, you can blink between two shadows or dark areas as a free action once per turn. The distance between them can be up to 60 feet. The duration increases per move and bonus action spent.
 
-    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.
+    Smoke Form. As an action, transform yourself and your belongings into smoke for 3 rounds, taking an ethereal perspective of the smoke as a disembodied spirit. You have a fly speed and can mesh walk. You cannot cast spells, use items or attack. When the spell ends, you recongeal in a slight flash. If you recongeal in a solid space, you are thrown out to the nearest possible space and take 3d8 force damage.
   higher_levels: |-
-    At 4th level, increase the range to 1,000 feet.
-    At 5th level, increase the range to 1 mile.
-    At 6th level, increase the range to 5 miles.
+    For Distant Warp, increase the range to 1,000 feet with a 4th-level slot, 1 mile with a 5th-level slot, or 5 miles with a 6th-level slot.
 
+    For Smoke Form, increase the duration by 1 round per spell-slot level above 3rd.
 - name: Hemomancy
   id: occult_hemomancy
   group: occult
   lvl: '5'
   types: [Conjuration, Occult 5]
   casting: "Full round action"
-  components: Somatic, Verbal
+  components: "Somatic, Verbal; 1d4 HP, a phial of blood worth 1d4 HP, or a Small or Medium creature remains containing blood (sacrificed)"
   duration: 1 minute
   range: "Self"
   effect: |-

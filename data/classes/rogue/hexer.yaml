@@ -4,21 +4,6 @@ entries:
 - name: Hexer
   group: Rogue archetypes
   sections:
-  - name: "Hex Magic"
-    rules: |-
-      At 7th rogue level, learn a major and greater hex.
-
-      Afterwards, upgrade a hex you know once.
-    automation:
-      choices:
-      - key: spell-upgrade-target
-        label: Hex to upgrade
-        type: owned-target
-        scope: spells
-        filter: upgradeable-hex
-      grants:
-      - from: spell-upgrade-target
-        count: 1
   - name: "Hex Dice"
     rules: |-
       At 7th rogue level, you have a number of hex dice equal to your dexterity modifier (min 1.)
@@ -27,9 +12,7 @@ entries:
 
       hex dice can be spent as a free action to do one of the following:
 
-      * Used in place of rest dice when casting a hex that requires a rest die.
       * Cause a sneak attack to deal extra necrotic, fire, or cold damage equal to the hex dice.
-      * Reroll a hex’s cooldown dice.
 
       All hex dice are restored each rest.
 
@@ -44,36 +27,20 @@ entries:
         Gain an extra attack. You can spend 1 hex die to gain it as a bonus to AC as a reaction.
     - name: "Hexer Knowledge"
       rules: |
-        Learn a minor, major, and greater hex. Upgrade every hex you know once. You gain +1 max hex dice.
-      automation:
-        choices:
-        - key: chosen-upgrades
-          label: Hexes and chosen upgrades
-          type: text
-          optional: true
+        You gain +1 max hex dice.
     - name: "Hex Power"
       rules: |
-        Learn one hex of choice. Then upgrade a hex you know three times. Your hex dice are increased by 1 dice size category (1d10)
-      automation:
-        choices:
-        - key: spell-upgrade-target
-          label: Hex to upgrade
-          type: owned-target
-          scope: spells
-          filter: upgradeable-hex
-        grants:
-        - from: spell-upgrade-target
-          count: 3
+        Your hex dice are increased by 1 dice size category (1d10)
     - name: Hexmage
       rules: |-
-        Learn one major hex. Learn an occult or arcane cantrip, and use dexterity as the casting modifier. Then upgrade a cantrip or hex you know once. Learn a level 3 arcane or occult spell which can be cast by spending 1 hex die, and which uses your dexterity as the casting modifier.
+        Learn an occult or arcane cantrip, and use dexterity as the casting modifier. Then upgrade a cantrip you know once. Learn a level 3 arcane or occult spell which can be cast by spending 1 hex die, and which uses your dexterity as the casting modifier.
       automation:
         choices:
         - key: spell-upgrade-target
-          label: Cantrip or hex to upgrade
+          label: Cantrip to upgrade
           type: owned-target
           scope: spells
-          filter: upgradeable-spell
+          filter: upgradeable-cantrip
         grants:
         - from: spell-upgrade-target
           count: 1
@@ -113,10 +80,4 @@ entries:
         You can spend 1 rest die or 1 hex die to become ethereal for 1d3 rounds. Your movement speed is doubled while ethereal, and you have an extra attack while ethereal or while in the ethereal plane.
     - name: "Hex Master"
       rules: |-
-        You learn a minor, major, and greater hex. Upgrade every hex you know twice. Your maximum amount of hex dice is increased by 1.
-      automation:
-        choices:
-        - key: chosen-upgrades
-          label: Hexes and chosen upgrades
-          type: text
-          optional: true
+        Your maximum amount of hex dice is increased by 1.

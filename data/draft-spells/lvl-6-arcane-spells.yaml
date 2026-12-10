@@ -33,7 +33,7 @@ entries:
   lvl: '6'
   types: [Necromancy, Abjuration, Arcane 6]
   casting: 1-hour ritual during a rest
-  components: verbal, somatic, material (special)
+  components: "Verbal, somatic; a jar, clay pot or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood"
   duration: Until triggered by your death
   range: self
   effect: |-
@@ -162,7 +162,7 @@ entries:
   lvl: '6'
   types: [Illusion, Conjuration, Arcane 6]
   casting: 1 action.
-  components: verbal, somatic
+  components: "verbal, somatic; optionally 4 rest dice to last 1d8 days"
   duration: 1 hour
   range: 100 ft
   effect: |-
@@ -201,7 +201,7 @@ entries:
   lvl: '6'
   types: [Transmutation, Arcane 6]
   casting: 6 full round actions.
-  components: verbal, somatic
+  components: "verbal, somatic; a weapon to enchant; lock 2 rest dice; optionally spend 2 additional rest dice for the extra damage"
   duration: 1 hour
   range: duration
   effect: |-
@@ -233,7 +233,7 @@ entries:
   lvl: '6'
   types: [Necromancy, Arcane 6]
   casting: 1 action
-  components: verbal, somatic.
+  components: "verbal, somatic; optionally make a death save for +3d10 damage"
   duration: instant
   range: 40 ft
   effect: |-

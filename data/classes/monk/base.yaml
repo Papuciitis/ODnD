@@ -104,19 +104,6 @@ entries:
     - name: "Healer’s Gift"
       rules: |-
         You can spend a rest die to heal yourself or a creature you touch as a bonus action for 1d10 + 1 health. All other healing you apply is increased by 1 HP per die.
-    - name: "Hex Discipline"
-      rules: |
-        Learn 2 minor hexes, or if you already know at least 2 minor hexes, learn 1 major hex. Upgrade 1 hex you know.
-      automation:
-        choices:
-        - key: spell-upgrade-target
-          label: Hex to upgrade
-          type: owned-target
-          scope: spells
-          filter: upgradeable-hex
-        grants:
-        - from: spell-upgrade-target
-          count: 1
     - name: "Moon Worship"
       rules: |
         You can immediately impose disadvantage to the roll of a creature within 30 ft, twice per rest.

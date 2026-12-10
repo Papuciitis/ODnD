@@ -1,13 +1,15 @@
 """Build a modular website and explicit portable copies from the same YAML."""
 
 import argparse
+import base64
 import hashlib
-from html import escape
+from html import escape, unescape
 import json
 import os
 from pathlib import Path
 import re
 import tempfile
+from urllib.parse import urlsplit
 
 from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
@@ -23,9 +25,42 @@ def inline_asset(template, pattern, replacement, asset, page):
     return re.sub(pattern, lambda _: replacement, template, count=1, flags=re.IGNORECASE)
 
 
+def image_assets(template, web, output_dir=None):
+    """Publish local PNG image/icon references, or embed them for portable HTML."""
+    def replace_tag(match):
+        tag = match.group(0)
+        if re.match(r'<link\b', tag, re.IGNORECASE):
+            rel = re.search(r'\srel\s*=\s*(["\'])(.*?)\1', tag, re.IGNORECASE)
+            if not rel or 'icon' not in rel.group(2).casefold().split():
+                return tag
+            attribute = 'href'
+        else:
+            attribute = 'src'
+        source = re.search(rf'\s{attribute}\s*=\s*(["\'])(.*?)\1', tag, re.IGNORECASE)
+        if not source:
+            return tag
+        reference = unescape(source.group(2))
+        url = urlsplit(reference)
+        if url.scheme or url.netloc or reference.startswith('/') or url.query or url.fragment:
+            return tag
+        asset = Path(reference)
+        if asset.suffix.casefold() != '.png':
+            return tag
+        path = (web / asset).resolve()
+        if not path.is_relative_to(web.resolve()):
+            raise ValueError(f'Image reference must stay inside web/: {reference}')
+        content = path.read_bytes()
+        if output_dir is None:
+            replacement = 'data:image/png;base64,' + base64.b64encode(content).decode('ascii')
+        else:
+            replacement = hashed_file(output_dir, 'assets', asset.stem, 'png', content)
+        return tag[:source.start(2)] + replacement + tag[source.end(2):]
+    return re.sub(r'<(?:img|link)\b[^>]*>', replace_tag, template, flags=re.IGNORECASE)
+
+
 def render_page(page, stylesheet, scripts, catalog_script):
     web = ROOT / "web"
-    template = (web / page).read_text(encoding="utf-8")
+    template = image_assets((web / page).read_text(encoding="utf-8"), web)
     styles = (web / stylesheet).read_text(encoding="utf-8")
     template = inline_asset(
         template, rf'<link\b[^>]*\bhref=["\'](?:\./)?{re.escape(stylesheet)}["\'][^>]*>',
@@ -48,7 +83,7 @@ def write_page(path, html):
     temp = tempfile.NamedTemporaryFile(dir=path.parent, delete=False, suffix=".tmp")
     try:
         with temp:
-            temp.write(html.encode("utf-8"))
+            temp.write(html.encode("utf-8") if isinstance(html, str) else html)
         os.replace(temp.name, path)
     finally:
         Path(temp.name).unlink(missing_ok=True)
@@ -59,7 +94,8 @@ def json_text(value):
 
 
 def hashed_file(output_dir, folder, stem, suffix, content):
-    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+    payload = content.encode("utf-8") if isinstance(content, str) else content
+    digest = hashlib.sha256(payload).hexdigest()[:12]
     relative = f"{folder}/{stem}.{digest}.{suffix}"
     write_page(output_dir / relative, content)
     return relative
@@ -68,6 +104,8 @@ def hashed_file(output_dir, folder, stem, suffix, content):
 def browser_version(web, configuration=None):
     sources = ''.join(path.name + '\0' + path.read_text(encoding='utf-8')
                       for path in sorted(web.iterdir()) if path.suffix in {'.js', '.html'})
+    sources += ''.join(path.relative_to(web).as_posix() + '\0' + hashlib.sha256(path.read_bytes()).hexdigest()
+                       for path in sorted(web.rglob('*')) if path.is_file() and path.suffix.casefold() == '.png')
     if configuration is not None:
         sources += json_text(configuration)
     return 'client-' + hashlib.sha256(sources.encode('utf-8')).hexdigest()[:12]
@@ -156,12 +194,14 @@ def build(output_dir):
                 asset = Path(name)
                 assets[name] = hashed_file(output_dir, "assets", asset.stem, asset.suffix[1:], source)
             normal = normal.replace(f'"{name}"', f'"{assets[name]}"')
-        write_page(output_dir / page, normal)
+        write_page(output_dir / page, image_assets(normal, ROOT / 'web', output_dir))
         write_page(output_dir / "offline" / page, render_page(page, stylesheet, scripts, catalog_script))
     notes = (ROOT / "web/patch-notes.html").read_text(encoding="utf-8").replace("<!-- PATCH_NOTES_CONTENT -->", patch_notes_html())
-    write_page(output_dir / "patch-notes.html", notes.replace('"styles.css"', f'"{assets["styles.css"]}"'))
-    write_page(output_dir / "offline/patch-notes.html", notes.replace('<link rel="stylesheet" href="styles.css">',
-               "<style>" + (ROOT / "web/styles.css").read_text(encoding="utf-8") + "</style>"))
+    write_page(output_dir / "patch-notes.html", image_assets(
+        notes.replace('"styles.css"', f'"{assets["styles.css"]}"'), ROOT / 'web', output_dir))
+    write_page(output_dir / "offline/patch-notes.html", image_assets(
+        notes.replace('<link rel="stylesheet" href="styles.css">',
+                      "<style>" + (ROOT / "web/styles.css").read_text(encoding="utf-8") + "</style>"), ROOT / 'web'))
     for name in DOCUMENTS:
         redirect = pending_review_redirect()
         write_page(output_dir / (name + '.html'), redirect)

@@ -1,0 +1,395 @@
+{
+  "submitted": 37,
+  "submitted_decisions": {
+    "approved": 17,
+    "": 14,
+    "more-review": 4,
+    "rejected": 2
+  },
+  "previous_records": 355,
+  "merged_records": 372,
+  "merged_decisions": {
+    "rejected": 272,
+    "approved": 56,
+    "": 29,
+    "more-review": 15
+  },
+  "edits": [
+    {
+      "file": "data/draft-spells/hex-magic.yaml",
+      "action": "31 retired spell sources converted to review-only cards with unchanged identities and proposals",
+      "names": [
+        "Disruption",
+        "Frenzy",
+        "Hex of Distraction",
+        "Hex of Negation",
+        "Hex of Noth",
+        "Hex of Syndr",
+        "Hex of Wotan",
+        "Light",
+        "Sanguine Blade",
+        "Shielding Rune",
+        "Strength Rune",
+        "Vanish",
+        "Hex of Doom",
+        "Hex of Force",
+        "Lifesight",
+        "Momentum Force",
+        "Rune of Dispelling",
+        "Rune of Njorn",
+        "Rune of the Snare",
+        "Rune of Yjs",
+        "Warping Circle",
+        "Blink Hex",
+        "Bullet Hex",
+        "Decoy Hex",
+        "Hex of Death",
+        "Greater Rune of Yjs",
+        "Greater Rune of Wotan",
+        "Greater Rune of Chaos",
+        "Hex of Paralysis",
+        "Rune of Savat",
+        "Ward Hex"
+      ]
+    },
+    {
+      "file": "data/draft-spells/spells.yaml",
+      "name": "Casting from Scrolls",
+      "removed": false,
+      "before": {
+        "description": "A scroll contains a spell. Casting it requires an Arcana check and rest dice. The scroll is consumed on use, usually burning up harmlessly."
+      },
+      "after": {
+        "description": "A scroll contains a spell. Casting it requires an Arcana check and rest dice; the check DC and rest-dice cost are specified by that scroll. The scroll is consumed on use, usually burning up harmlessly."
+      }
+    },
+    {
+      "file": "data/draft-spells/spells.yaml",
+      "name": "Casting from Wands",
+      "removed": false,
+      "before": {
+        "description": "A wand specifies the spell it casts and its number of charges. A wielder without proficiency in magical items and implements must make the associated Arcana check to use it. Each use consumes 1 charge. At 0 charges, the wand is expended."
+      },
+      "after": {
+        "description": "A wand specifies the spell it casts, its number of charges and its Arcana check DC. A wielder without proficiency in magical items and implements must make that Arcana check to use it. On a failed check, the casting fizzles without expending a charge. A successful casting consumes 1 charge. At 0 charges, the wand is expended."
+      }
+    },
+    {
+      "file": "data/draft-spells/spells.yaml",
+      "name": "Casting and Upgrading Hexes",
+      "removed": true,
+      "before": {
+        "name": "Casting and Upgrading Hexes",
+        "group": "Magic rules",
+        "description": "Unlike the other 4 classes of magic, hex magic can be taught by imitation and discipline, uses Dexterity or Wisdom as the modifier, and involves the invocation of hand-signs and runes, and can consume either stamina (fatigue), rest dice, or class resources. All hexes have a verbal and somatic component, and so require at least 1 free casting hand.\n\nAs a hex invocation is a movement-based power, most animals react to it with fear. Some companions and servant animals can be trained to avoid this, but most will still react with shock, spook, and disturbance, as they can understand it partially (subject to the GM).\n\nThere are minor hexes, major hexes, and greater hexes. However, all hexes are treated as cantrips, as they can be cast indefinitely. If a hex does not feature a cost, it is presumed to not have one.\n\nEvery time a character gains a feat, they also upgrade every hex they know once, if they can."
+      },
+      "after": null
+    },
+    {
+      "file": "data/magic-items/rare.yaml",
+      "name": "Amulet of the Warmage",
+      "action": "Remove obsolete hex exclusion; preserve the existing Arcane-cantrip-only restriction."
+    },
+    {
+      "file": "data/spell-review/creature-source-spells.yaml",
+      "name": "Private Phantasm",
+      "removed": false,
+      "before": {
+        "review": {
+          "status": "draft",
+          "decision": "Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not been added to the normal spell list.",
+          "conversion": {
+            "name": "Private Phantasm",
+            "magic_class": "Mystic",
+            "level": "2",
+            "casting": "Action",
+            "range": "60 feet, one visible creature and one apparent space within range",
+            "components": "Verbal, somatic, material (fleece, reusable)",
+            "duration": "Concentration, up to 1 minute",
+            "effect": "Choose one creature you can see and one point within range for a phantasm. The target makes an Intelligence save against your spell DC. If it fails, the phantasm exists for that creature. If it succeeds, the phantasm does not exist for it.\n\nThe phantasm uses a creature statblock with the Phantasm property: “Any creature that sees the phantasm may attempt to disbelieve it as an action, making an Intelligence save.” On a success, the phantasm disappears and no longer exists for that creature. Different phantasm statblocks can have different abilities.",
+            "design_notes": "Proposed type: Illusion, concentration. The supplied Phantasm property is staged in reference/monsters/proposals/private-phantasm.yaml. No AC, HP, movement, action economy or creature ability values have been invented. The previous free psychic-damage pulse and Investigation check are not carried into the new creature model."
+          },
+          "related_spells": [
+            {
+              "name": "Minor Illusion",
+              "group": "Arcane cantrips",
+              "notes": "Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a whole multisensory scene with a dedicated save and escape check."
+            },
+            {
+              "name": "False Image",
+              "group": "Occult cantrips",
+              "notes": "Changes the appearance of an actual creature or object for observers."
+            },
+            {
+              "name": "Phantasmal Force",
+              "group": "Occult spells",
+              "notes": "Existing-rule comparison requested in the author feedback."
+            }
+          ],
+          "questions": [
+            "Which phantasm statblocks can this spell create, with what AC, HP, Block, movement, ability scores, attacks and other abilities?",
+            "Who controls the phantasm, when does it act, and which actions or resources pay for its abilities?",
+            "Does this casting initially exist only for the target that failed its save, or can other observers also perceive and disbelieve it?",
+            "Can a phantasm affect a creature for which it no longer exists, and what happens if its apparent HP reaches zero?"
+          ]
+        },
+        "summon_links": null
+      },
+      "after": {
+        "review": {
+          "status": "draft",
+          "decision": "Updated from the author’s requested creature model. The new Lesser Phantasm and the spell remain proposals for further review.",
+          "conversion": {
+            "name": "Private Phantasm",
+            "magic_class": "Mystic",
+            "level": "2",
+            "casting": "Action",
+            "range": "60 feet, one visible creature and one apparent space within range",
+            "components": "Verbal, somatic, material (fleece, reusable)",
+            "duration": "Concentration, up to 1 minute",
+            "effect": "Choose one creature you can see and one point within range for a Lesser Phantasm. The target makes an Intelligence save against your spell DC. On a failure, the phantasm exists for that creature; on a success, it does not exist for it.\n\nYou control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It can perceive, interact with and harm only the target for which this casting exists. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.\n\nAt 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.",
+            "design_notes": "Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell. The author requested a basic psychic-damage Phantasm creature and caster control. The linked Lesser Phantasm’s numerical profile is provisional for author review; the spell limits its interactions to its affected target."
+          },
+          "related_spells": [
+            {
+              "name": "Minor Illusion",
+              "group": "Arcane cantrips",
+              "notes": "Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a whole multisensory scene with a dedicated save and escape check."
+            },
+            {
+              "name": "False Image",
+              "group": "Occult cantrips",
+              "notes": "Changes the appearance of an actual creature or object for observers."
+            },
+            {
+              "name": "Phantasmal Force",
+              "group": "Occult spells",
+              "notes": "Existing-rule comparison requested in the author feedback."
+            }
+          ],
+          "questions": [
+            "Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attack and challenge rating. Which additional Phantasm profiles should eventually be available?"
+          ]
+        },
+        "summon_links": [
+          "Lesser Phantasm"
+        ]
+      }
+    },
+    {
+      "file": "data/rule-review/compendium-questions.yaml",
+      "name": "Animate Item",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "What Constitution saving throw should the animated item use, since that save is excluded from the caster’s save bonuses?",
+          "What movement, weapon damage and wand-charge procedures apply to an actual spell-created item, beyond the standalone encounter assumptions?"
+        ],
+        "review_decision": "Applied caster ability/proficiency and save rules, natural item HP/AC, and no Block. The remaining object-specific procedures are still open."
+      },
+      "after": {
+        "review_questions": [
+          "Review the clarified item-save fallback, 30-foot movement and up-to-5-foot levitation, and the item-specific damage and charge rules."
+        ],
+        "review_decision": "Applied the author’s clarifications. An item uses an existing save when it has one and the caster’s stats otherwise. The author retained item-specific damage and charges and GM judgment for unconventional attacks. This card remains marked for more review."
+      }
+    },
+    {
+      "file": "data/rule-review/compendium-questions.yaml",
+      "name": "Black Priest",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "Knowledge of the Spheres: Knowledge of the spheres leaves “Cosmic weight - You can change accuse to” unfinished and supplies no Undeath upgrades. What are these options intended to do?",
+          "Knowledge of the Spheres: Does “You no are immune to compulsion effects” in Celestial curses mean “You now are immune”, or something else?",
+          "Gaze Into the Abyss: Gaze into the abyss has a heading ending “equal to your wisdom bonus” followed by “5 (min 1.)”. What operation joins the Wisdom bonus and 5?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Knowledge of the Spheres: Cosmic weight now casts Arcane Chains as an alternate Accuse effect. The Undeath option still supplies no upgrades; what should those be?",
+          "Knowledge of the Spheres: Does “You no are immune to compulsion effects” in Celestial curses mean “You now are immune”, or something else?",
+          "Gaze Into the Abyss: Gaze into the abyss has a heading ending “equal to your wisdom bonus” followed by “5 (min 1.)”. What operation joins the Wisdom bonus and 5?"
+        ],
+        "review_decision": "Applied the Cosmic weight instruction. The unrelated incomplete Undeath, Celestial curses and Gaze Into the Abyss wording remains for review."
+      }
+    },
+    {
+      "file": "data/rule-review/compendium-questions.yaml",
+      "name": "Bleeding",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "Removing a stack with a medical check: The DC 15 medical check does not name its action cost. Does it use the Medicine skill or a tool check, and how much time/action does the treatment take?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Review the clarified action, DC 15 Medicine check and cloth, bandages, tourniquet or similar supplies needed to remove a stack."
+        ],
+        "review_decision": "Applied the named skill, action and supply requirements; the decision remains unselected."
+      }
+    },
+    {
+      "file": "data/rule-review/compendium-questions.yaml",
+      "name": "Casting from Scrolls",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "Arcana check and rest dice: The rule requires an Arcana check and rest dice but gives no DC or number of dice to spend. How are both determined, and what happens on a failed check?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "What happens on a failed Arcana check, including whether the scroll is consumed?"
+        ],
+        "review_decision": "The scroll itself now specifies its Arcana DC and rest-dice cost. The failed-check outcome was not supplied."
+      }
+    },
+    {
+      "file": "data/rule-review/compendium-questions.yaml",
+      "name": "Casting from Wands",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "Associated Arcana check: An unproficient wielder must make an associated Arcana check, but no DC or failed-check outcome is supplied. Where are those determined?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Review the item-specific Arcana DC and the default failed casting that fizzles without spending a charge."
+        ],
+        "review_decision": "Applied both author clarifications; the decision remains unselected."
+      }
+    },
+    {
+      "file": "data/rule-review/compendium-questions.yaml",
+      "name": "Chalk Dust",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "Blinding dust: What is the Dexterity save DC and what does a success prevent?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Review the DC 10 Dexterity save, which prevents the blinding effect on a success."
+        ],
+        "review_decision": "Applied the supplied DC and successful-save outcome; the decision remains unselected."
+      }
+    },
+    {
+      "file": "data/rule-review/compendium-questions.yaml",
+      "name": "Charm",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "Target Check and Critical Outcome: The effect requires a Charisma check but calls its critical outcome a failed save. Should the critical outcome use that Charisma check?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Review the corrected Charisma saving throw and its critical-failure outcome."
+        ],
+        "review_decision": "Changed the target’s check to a save as requested; the decision remains unselected."
+      }
+    },
+    {
+      "file": "data/rule-review/spell-questions.yaml",
+      "name": "Binding",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "The target may resist with a will save, yet the slot-lock consequence is assigned on a success. The result of a failed will save and the intended save category need clarification."
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Which saving throw is meant by the retained “will save” wording?"
+        ],
+        "review_decision": "A successful binding now locks its slot; if the target succeeds on its one save, the binding fails. The author did not identify an ability for the will save."
+      }
+    },
+    {
+      "file": "data/rule-review/spell-questions.yaml",
+      "name": "Blood Spell Invocatio",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "The DC 20 Arcana check is followed by \"refunding the spell slots or points spent\" without an explicit success/failure condition. What result triggers a refund, and which of the two spells is refunded?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Review the clarified successful DC 20 Arcana check refunding Blood Spell Invocatio itself."
+        ],
+        "review_decision": "The invocation refunds its own casting expenditure on a success. It remains marked for more review."
+      }
+    },
+    {
+      "file": "data/rule-review/spell-questions.yaml",
+      "name": "Chaos Mutation",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "The 8d6 attribute procedure names six attributes without stating how die results allocate the +1 bonuses. Are individual dice assigned by face value, and do repeated faces stack?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "The author specified 6d6, one die per attribute. The rule still says each attribute increases by 1. What do the individual die results determine?"
+        ],
+        "review_decision": "Applied 6d6 and one die per attribute. The existing +1 wording remains rather than inventing how the rolls change it."
+      }
+    },
+    {
+      "file": "data/rule-review/spell-questions.yaml",
+      "name": "Essence Leech",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "The range field is 5 feet while the effect targets a creature within 30 feet. Which range applies?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Review the corrected 30-foot range header alongside its existing 30-foot effect."
+        ],
+        "review_decision": "Applied the author’s 30-foot range; the decision remains unselected."
+      }
+    },
+    {
+      "file": "data/rule-review/feedback-followup-questions.yaml",
+      "name": "Bloomguard — Remaining Rule Questions",
+      "removed": false,
+      "before": {
+        "review_questions": [
+          "Does a successful bonus-action DC 17 Arcana or Nature check grow an additional 5-foot cube that round or direct the same round's growth? What happens on a failed check?",
+          "When does the 3d4-round growth period begin, what size is the organism at first, and how does growth interact with occupied spaces or obstacles?",
+          "What counts as maintaining the original focus tool, how far away can the caster direct growth, and can they resume directing it after becoming preoccupied or losing the tool?",
+          "Is the 200 HP shared by the organism or does each segment have its own pool? When does the plant regenerate 20 HP, and can it regenerate or reconnect at 0 HP?",
+          "What material must survive for a segment to reconnect, what gaps can the regrowth bridge, and can it add volume after the initial growth period? Is the attempt guaranteed to succeed within 1d3+1 rounds?",
+          "What shapes and functions can the rest die create in a 5-foot area? What is the action cost, and what statistics apply when the shape moves, attacks, restrains, supports a load, or provides cover?",
+          "After eight hours, how quickly does the organism become frail or mutate, which statistics change, and when does it die or collapse?"
+        ],
+        "review_decision": null
+      },
+      "after": {
+        "review_questions": [
+          "Review the clarified bonus-action growth, held focus, static shapes and separate HP/statblock for each 5-foot cube. Other placement and timing details are left to the GM."
+        ],
+        "review_decision": "Applied all seven author clarifications and removed the optional controlled-movement profile. The decision remains unselected."
+      }
+    }
+  ]
+}

@@ -390,13 +390,9 @@ matches:
   targets:
   - name: Shadowwarp
     group: Occult spells
-  - name: "Shadow Warp"
-    group: Occult spells
-  reason: 'Possible counterparts; confirm identity before choosing a version. Shadowwarp: Both blink to an
-    aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site
-    is level5 1000-ft full-round warp with sigils and refund chance. Could be related separate tiers. Shadow
-    warp: Both blink between shadows, but site level1 channels repeated free-action blinks and already has
-    same-name source row332 (whose rules instead become smoke). Requires author choice; do not silently remap.'
+  reason: 'Possible counterpart: compare the worksheet’s short-range shadow teleport with the merged Occult
+    3 Shadowwarp, including its Distant Warp and Shadow Steps modes. The former Shadow Warp is now one mode
+    of that spell. This comparison does not merge the worksheet Shadow Blink into it.'
 - row: 360
   name: infuse flask
   certainty: possible

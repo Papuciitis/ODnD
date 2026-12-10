@@ -15,6 +15,12 @@ SKIP = {'automation', 'option_automation', 'automation_rules', 'class_mechanics'
 
 
 def uses_hex(text):
+    # Independent class resources, ordinary cantrip techniques, curse verbs and
+    # bare archetype names are not grants of the retired global tier system.
+    # Keep the broad fallback for legacy grants, upgrades and interactions.
+    text = re.sub(r'\bhex\s+(?:die|dice)\b|\bhex\s+(?:casting\s+)?cantrips?\b|\bhex\s+casting\b', '', text, flags=re.I)
+    text = re.sub(r'\bto\s+hex(?=\s+(?:a|an|one|the|that)\s+(?:creature|target)\b)', 'to curse', text, flags=re.I)
+    text = re.sub(r'(?m)^\s*\*\s+Hex(?:\s+[A-Z][a-z]+)+\s*$', '', text)
     # A weapon's proper name and an explicit exclusion do not grant hex magic.
     text = re.sub(r'\bHex Dagger\b', '', text, flags=re.I)
     text = re.sub(r'\bhex maneuver\b|\bPersonal hex\b|\bHex casting(?=\s*-\s*You may downcast)', '', text, flags=re.I)

@@ -1,0 +1,48 @@
+section: monsters
+entries:
+- name: Lesser Phantasm
+  group: Phantasms
+  description: A psychic manifestation shaped by doubt, memory, dreams or fear. Its appearance can resemble a person,
+    a nightmare or an impossible presence.
+  meta: Medium phantasm, unaligned
+  size: Medium
+  type: phantasm
+  alignment: unaligned
+  cr: 1/4
+  ac: '12'
+  hp: 14 (4d6)
+  speed: 30 ft.
+  block: 0 pool / +2 check
+  abilities:
+    str: '6'
+    dex: '14'
+    con: '10'
+    int: '6'
+    wis: '10'
+    cha: '12'
+  proficiency_bonus: '+2'
+  ability_score_status: provisional
+  senses: passive Perception 10
+  languages: Understands its creator but cannot speak
+  encounter_theme:
+  - Horror & hauntings
+  - Magic & artifice
+  traits:
+  - name: Phantasm
+    description: Any creature that sees the phantasm may attempt to disbelieve it as an action, making a DC 12 Intelligence
+      save, or using the creating spell’s save DC when created by a spell. On a success, the phantasm disappears
+      and no longer exists for that creature. It cannot affect a creature for which it no longer exists. The creating
+      spell limits which creatures can perceive or interact with it.
+  - name: Unraveled
+    description: At 0 HP, the phantasm ceases to exist.
+  actions:
+  - name: Psychic Touch
+    description: 'Melee spell attack: +4 to hit, reach 5 ft., one creature for which the phantasm exists; Block
+      DC 12. Unblocked strike: 1d6 + 2 psychic damage.'
+  block_rules: It has no rested Block. Psychic Touch is an ordinary blockable spell attack; a successful Block prevents
+    its damage.
+  notes: Provisional profile for author review. The author supplied the new phantasm creature type, Lesser Phantasm
+    name, psychic-damaging creature concept, disbelief property and disappearance at 0 HP. Medium size, CR 1/4,
+    AC 12, 14 HP, 30 ft. speed, ability scores, proficiency +2, attack +4, Block DC 12, 1d6 + 2 damage, standalone
+    disbelief DC 12, senses and language are proposed playable values. They are not approved numerical rules. The
+    creating spell supplies control, initiative, duration and eligible targets.

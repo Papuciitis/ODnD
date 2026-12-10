@@ -364,7 +364,7 @@ entries:
             target: proficiencies.tools
       - name: "Outcast House Descendant"
         rules: You gain proficiency with 2 skills of choice, 1 weapon group, and with
-          1 tool. Learn a minor hex and upgrade it once upon reaching 2nd character level.
+          1 tool.
         automation:
           choices:
           - key: skills
@@ -378,20 +378,6 @@ entries:
           - key: tool
             label: Tool proficiency
             type: text
-          - key: learn-hex
-            label: Granted minor hex
-            type: hex
-            tier: minor
-            grantSpell:
-              ability: wis
-              resource: manual
-          - key: racial-upgrade
-            label: Minor hex upgrade at character level 2
-            type: text
-            optional: true
-            when:
-              level: 2
-              basis: character
           effects:
           - choice: skills
             target: skills
@@ -1019,34 +1005,13 @@ entries:
       - name: "Lucky"
         rules: You can use odd luck twice per rest.
       - name: "Magical Gift"
-        rules: Learn a cantrip or lesser hex of choice. Use wisdom as the casting modifier.
+        rules: Learn a cantrip of choice. Use wisdom as the casting modifier.
         automation:
           choices:
-          - key: gift-kind
-            label: Magical gift
-            type: select
-            options:
-            - id: cantrip
-              name: Cantrip
-            - id: hex
-              name: Minor hex
           - key: learn-cantrip
             label: Granted cantrip
             type: spell
             level: 0
-            when:
-              choice: gift-kind
-              includes: cantrip
-            grantSpell:
-              ability: wis
-              resource: manual
-          - key: learn-hex
-            label: Granted minor hex
-            type: hex
-            tier: minor
-            when:
-              choice: gift-kind
-              includes: hex
             grantSpell:
               ability: wis
               resource: manual

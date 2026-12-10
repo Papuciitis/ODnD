@@ -282,7 +282,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '3'
-    current_rule: "Casting: action.\n\nRange: 20 feet.\n\nDuration: concentration, up to 10 minutes.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect is dispelled if you harm the target."
+    current_rule: "Casting: action.\n\nRange: 20 feet.\n\nDuration: concentration, up to 10 minutes.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect is dispelled if you harm the target."
   - source_spell: fire bolt
     name: "Minor Pyromancy"
     group: Arcane cantrips
@@ -838,7 +838,7 @@ entries:
       Spend one rest die as an action to touch a creature and restore 1d10 +4 HP, then apply any applicable healing traits.
   - name: "Divine Magic (6/24h Total)"
     description: |-
-      Spend one use and the current spell's normal action/components to cast Heal, Rune of light, Temperance or Preach death using WIS, attack +6 and save DC 14. Use printed base levels and all current effects; repeating Preach death requires another action and reserve use. Bolster is available at will with its current duration and nonstacking temporary HP. No optional upgrades are assumed.
+      Spend one use and the current spell's normal action/components to cast Heal, Rune of light, Rune of Yjs or Preach death using WIS, attack +6 and save DC 14. Use printed base levels and all current effects; repeating Preach death requires another action and reserve use. Bolster is available at will with its current duration and nonstacking temporary HP. No optional upgrades are assumed.
   - name: Wand of Healing
     description: |-
       Use the carried wand as an action, spending one of its ten charges to restore 1d8 +4 HP to one visible creature within 20 ft. Apply Aura of Life if applicable. These are the same physical wand's charges, shared with any other wielder; regain 1d6 at dawn, up to ten. Losing the wand removes this action.
@@ -855,7 +855,7 @@ entries:
     group: Oath spells
   - name: "Rune of Light"
     group: Oath spells
-  - name: Temperance
+  - name: Rune of Yjs
     group: Oath spells
   - name: "Preach Death"
     group: Oath spells

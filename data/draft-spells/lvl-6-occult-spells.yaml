@@ -46,19 +46,23 @@ entries:
     Creatures slain by a chaos flame have their soul incinerated (subject to the GM) and leave behind null embers, which have a powerful necrotic, evocation, and transmutation affinity, and have all their items incinerated or melted ( subject to the GM. )
 
     Sacrifice to the gods of chaos is the most costly
-- name: "Chaos Mutation"
+- name: Chaos Mutation
   id: occult_chaos_mutation
   group: occult
   lvl: '6'
-  types: [Evocation, Necromancy, Transmutation, Occult 6]
-  casting: "Action or reaction"
+  types:
+  - Evocation
+  - Necromancy
+  - Transmutation
+  - Occult 6
+  casting: Action or reaction
   components: Verbal, Somatic, 1d4 HP worth of blood
-  duration: "Special"
+  duration: Special
   range: 20 ft
   effect: |-
     As an action, cause a creature to violently mutate by magical means. An unwilling creature can make a Constitution or Wisdom save to resist.
 
-    On mutation, the target must roll 8d6, granting a +1 bonus to the attribute (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma) for the duration. And the target gains 4 of the following traits at random (roll 1d6):
+    On mutation, the target must roll 6d6, one die for each attribute (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma), granting a +1 bonus to that attribute for the duration. And the target gains 4 of the following traits at random (roll 1d6):
 
     * Claws - Gain or increase claw attack damage by 2d8 damage. Claw attack damage is cursed and cannot be healed, and ignores damage resistance.
     * Eldritch eyes - Gain 50 ft of darkvision, tremorsense. Can stare as an action, forcing an Intelligence or Dexterity save from a target within sight, taking 3d6 radiant damage on a failure.

@@ -1348,7 +1348,7 @@ entries:
   review:
     status: draft
     author_response: mystic spell (sweep mechanic)
-    decision: Rewritten as the requested Mystic 3 Wind-slice Slash proposal. Its native spell card and seven upgrade
+    decision: Rewritten as the requested Mystic 3 Wind-slice Slash proposal. Its native spell card and eight upgrade
       options remain in Pending reviews for further decisions; the original creature ability stays unchanged.
     questions:
     - 'How is the first half of the flat cone chosen: by distance, by a half of its area, or by selecting half
@@ -1357,8 +1357,8 @@ entries:
     - Does weapon damage mean only the weapon’s base damage dice or its full normal attack damage, including attribute
       bonuses?
     - Confirm Long Arc’s proposed formula of adding reach beyond 5 feet to the base 15-foot arc.
-    - Confirm the three additional proposed upgrades and whether upgrade picks change immediately when weapon-group
-      proficiency changes.
+    - Confirm the additional proposed upgrades and whether upgrade picks change immediately when weapon-group proficiency
+      changes.
     conversion:
       name: Wind-slice Slash
       magic_class: Mystic
@@ -1372,24 +1372,26 @@ entries:
 
         The slice deals 3d10 + the weapon's damage + your casting bonus, using the weapon's damage type. The attack counts as magical.
       upgrades: |-
-        Gain one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon. The following options are proposals; this schedule uses weapon-group proficiency, not character level.
+        Gain one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon.
 
         Ruinous Edge. A critical failure on a save or Block check against this spell is treated as a critical hit against that creature.
 
-        Long Arc. Increase the cone's length by the amount that the weapon's reach exceeds 5 feet. Choose this upgrade only once.
+        Long Arc. Increase the cone's length by the amount that the weapon's reach exceeds 5 feet.
 
         Wounding Sweep. Apply all of the weapon's on-hit effects to each target that fails its save or Block check.
 
         Greater Cleave. Increase the spell's damage by 1d10. You may choose this upgrade more than once.
 
-        Guarded Sweep. Choose one creature in the cone to be unaffected by the slice. Choose this upgrade only once.
+        Guarded Sweep. Choose one creature in the cone to be unaffected by the slice.
 
-        Driving Cut. Each target that fails its save or Block check is pushed 5 feet directly away from you. Choose this upgrade only once.
+        Driving Cut. Each target that fails its save or Block check is pushed 5 feet directly away from you.
 
-        Staggering Cut. Each target that fails its save or Block check has its movement speed reduced by 5 feet until the start of your next turn. Choose this upgrade only once.
+        Wider Sweep. Increase the cone's range by 5 feet.
+
+        Wind Lance Cut. Double the range and make the slice a ray instead of a cone.
       design_notes: 'Proposed type: Evocation. The author supplied the Mystic 3 flat-cone, slashing-weapon delivery,
-        damage and four upgrade concepts. Guarded Sweep, Driving Cut and Staggering Cut are the three additional
-        requested proposals. Long Arc’s reach formula is a proposed interpretation and remains a question. The
+        damage and four upgrade concepts. Guarded Sweep and Driving Cut are additional proposals. Wider Sweep
+        and Wind Lance Cut follow the latest author feedback. Long Arc’s reach formula is a proposed interpretation and remains a question. The
         base successful-save/Block outcomes and the geometry of the chosen first half have not been settled.'
 - name: Biting Charm
   group: Elf ability reuse

@@ -1,0 +1,128 @@
+{
+  "kind": "vara.logo-integration",
+  "version": 1,
+  "status": "integrated-and-browser-verified",
+  "files": [
+    "odnd/build.py",
+    "tests/test_build.py",
+    "web/index.html",
+    "web/character.html",
+    "web/patch-notes.html",
+    "web/styles.css",
+    "web/character.css"
+  ],
+  "changes": [
+    "Decorative 56 px PNG logo in the compendium and character headers; accessible ODnD text and subtitles retained.",
+    "Warm off-white logo backplate preserves contrast against the dark green header.",
+    "Book-only 64 px PNG favicon on all three pages.",
+    "Shared PNG helper publishes relative hash-named assets and embeds portable image and favicon data URIs.",
+    "Atomic file publication supports original binary bytes; existing text hashing is unchanged.",
+    "Client version includes relative PNG paths and image-byte SHA-256; changing bytes at the same filename invalidates the cached client."
+  ],
+  "assets": [
+    {
+      "source": "web/branding/odnd-logo.png",
+      "observedSha256": "3cdb06896105974a1078cac6a19684d60b15c829046e9d8728d041c88392861f",
+      "observedBytes": 53603,
+      "expectedPublishedName": "assets/odnd-logo.3cdb06896105.png",
+      "portablePrefix": "data:image/png;base64,",
+      "managedByParent": true
+    },
+    {
+      "source": "web/branding/odnd-icon.png",
+      "observedSha256": "c5f7835a58c1c74d00d12f62132231ef26e21b1a40cb5d6a47ed14dc2ecc2ca9",
+      "observedBytes": 4651,
+      "expectedPublishedName": "assets/odnd-icon.c5f7835a58c1.png",
+      "portablePrefix": "data:image/png;base64,",
+      "managedByParent": true
+    }
+  ],
+  "assetNamePattern": "assets/<source-stem>.<sha256-of-source-bytes-first12>.png",
+  "assetObservationNote": "Final original-six-dice artwork replaced the temporary draft. Header images, favicon, portable embedding and current hashes were verified.",
+  "redCommands": [
+    {
+      "command": ".venv/Scripts/python.exe -m unittest tests.test_build.ImageAssetTests -v",
+      "result": "FAIL: 4 expected failures",
+      "expectedFailures": [
+        "Binary PNG publication attempted text.encode.",
+        "No shared image helper existed.",
+        "Portable image and favicon references remained external.",
+        "Changing nested PNG bytes did not change the client version."
+      ]
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m unittest tests.test_build.ImageAssetTests.test_image_rewriting_uses_real_attributes_instead_of_data_attributes -v",
+      "result": "FAIL: 1 expected failure",
+      "reason": "The regex selected data-src/data-rel instead of actual src/rel and loaded the nonexistent custom-data path."
+    },
+    {
+      "command": ".venv/Scripts/python.exe -m unittest tests.test_build.ImageAssetTests.test_portable_page_embeds_its_image_and_favicon_bytes -v",
+      "result": "FAIL: 1 expected failure after stronger script-string input",
+      "reason": "Processing images after script inlining attempted to read an image mentioned only in JavaScript text."
+    }
+  ],
+  "greenCommands": [
+    {
+      "command": ".venv/Scripts/python.exe -m unittest tests.test_build.ImageAssetTests -v",
+      "result": "PASS: 5 tests",
+      "durationSeconds": 0.678
+    },
+    {
+      "command": "Synthetic-catalog render_page and image_assets checks against the actual three HTML templates",
+      "result": "PASS: all image and favicon references valid; portable output embeds images and favicons with zero external assets."
+    },
+    {
+      "command": "git diff --check -- odnd/build.py tests/test_build.py web/index.html web/character.html web/patch-notes.html web/styles.css web/character.css",
+      "result": "PASS: no whitespace errors; existing character.css CRLF normalization warning only."
+    }
+  ],
+  "templateObservations": [
+    {
+      "page": "index.html",
+      "normalImages": [
+        "assets/odnd-logo.38ef21bc58d7.png"
+      ],
+      "normalIcons": [
+        "assets/odnd-icon.c5f7835a58c1.png"
+      ],
+      "portableImageCount": 1,
+      "portableIconCount": 1,
+      "portableExternalAssetCount": 0
+    },
+    {
+      "page": "character.html",
+      "normalImages": [
+        "assets/odnd-logo.38ef21bc58d7.png"
+      ],
+      "normalIcons": [
+        "assets/odnd-icon.c5f7835a58c1.png"
+      ],
+      "portableImageCount": 1,
+      "portableIconCount": 1,
+      "portableExternalAssetCount": 0
+    },
+    {
+      "page": "patch-notes.html",
+      "normalImages": [],
+      "normalIcons": [
+        "assets/odnd-icon.c5f7835a58c1.png"
+      ],
+      "portableImageCount": 0,
+      "portableIconCount": 1,
+      "portableExternalAssetCount": 0
+    }
+  ],
+  "boundaries": [
+    "Only local quoted PNG src on img elements and PNG href on link rel=icon are rewritten. Other formats, remote/data URLs, root-absolute URLs, query/fragment URLs, and ordinary anchor hrefs are untouched.",
+    "Image embedding runs on source HTML before portable JavaScript and CSS inlining, preserving script source.",
+    "No dependencies, frameworks, image edits, data changes, root report edits, commits, or pushes.",
+    "No live catalog compile, full build, BuildTests.setUpClass, or full test suite run; the parent requested focused validation on the 8 GB machine.",
+    "The parent handles desktop and narrow UI inspection, final artwork approval, and the final full build."
+  ],
+  "rulings": [
+    "Keep the logo at 56 px on mobile; existing header wrapping remains.",
+    "Use existing bookmark CSS classes on decorative img elements and remove superseded character logo dimensions.",
+    "Do not add permanent dice-count tests; the user revoked the D3 addition.",
+    "Run the parent-requested focused tests; final integrated build and UI review remain parent-owned."
+  ]
+}

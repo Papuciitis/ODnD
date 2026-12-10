@@ -19,11 +19,10 @@ def apply_geomancy_review(snapshots, decisions, sections):
             if "name" in review:
                 raise ValueError(f"{entry.get('source', 'geomancy review')}: inline review uses its owning entry name")
             entry["details"].pop("review")
-            inline.append({"name": entry["name"], **review})
+            inline.append((entry, {"name": entry["name"], **review}))
     if inline:
         if decisions is not None:
             raise ValueError("review decisions must be authored on their owning entries")
-        decisions = {"geomancy_decisions": inline}
     originals = {(entry["group"], entry["name"]): entry for entry in entries}
     names = {entry["name"]: entry for entry in entries}
     if (snapshots or decisions is not None) and len(names) != len(entries):
@@ -66,18 +65,22 @@ def apply_geomancy_review(snapshots, decisions, sections):
         details = entry["details"]
         details["review_status"] = ("source-missing" if "description missing" in details.get("draft_note", "")
                                     else "needs-design" if "review" in details else "unreviewed")
-    if decisions is None:
+    if decisions is None and not inline:
         return
     source_label = "geomancy review"
     try:
-        if not isinstance(decisions, dict) or set(decisions) != {"geomancy_decisions"}:
-            raise ValueError("expected only geomancy_decisions")
-        records = decisions["geomancy_decisions"]
-        if not isinstance(records, list):
-            raise ValueError("geomancy_decisions must be a list")
+        if inline:
+            records = inline
+        else:
+            if not isinstance(decisions, dict) or set(decisions) != {"geomancy_decisions"}:
+                raise ValueError("expected only geomancy_decisions")
+            records = decisions["geomancy_decisions"]
+            if not isinstance(records, list):
+                raise ValueError("geomancy_decisions must be a list")
+            records = [(None, record) for record in records]
         seen, proposal_names = set(), set()
         spells = {(entry["group"], entry["name"]) for entry in sections["spells"]["entries"]}
-        for record in records:
+        for owner, record in records:
             if not isinstance(record, dict) or record.keys() - {
                 "name", "status", "decision", "conversion", "related_spells", "questions", "author_response", "final-answer",
                 "reference", "builder", *VERDICT_FIELDS
@@ -86,11 +89,13 @@ def apply_geomancy_review(snapshots, decisions, sections):
             name, status = record.get("name"), record.get("status")
             if name not in names:
                 raise ValueError(f"unknown decision target {name!r}")
-            source_label = names[name].get("source", "geomancy review")
-            if name in seen:
+            owner = owner if owner is not None else names[name]
+            source_label = owner.get("source", "geomancy review")
+            identity = (owner.get("group", ""), name)
+            if identity in seen:
                 raise ValueError(f"duplicate decision for {name!r}")
-            seen.add(name)
-            details = names[name]["details"]
+            seen.add(identity)
+            details = owner["details"]
             if status not in STATUSES:
                 raise ValueError(f"invalid review status {status!r}")
             if not isinstance(record.get("decision"), str) or not record["decision"].strip():

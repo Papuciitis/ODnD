@@ -32,7 +32,7 @@ entries:
     casting: "action"
     duration: "1 minute"
     effect: |-
-      Force a creature within 30 ft to make a wisdom save. On a failure, they become the subject of a lesser arcane curse for 1 minute. For the duration of the spell, your spell attacks and spell DCs are increased by 1 against the target. Only one hex can be applied at a time. Casting a new hex dispels the previous hex.
+      Force a creature within 30 ft to make a wisdom save. On a failure, they become the subject of a lesser arcane curse for 1 minute. For the duration of the spell, your spell attacks and spell DCs are increased by 1 against the target. Only one creature can be affected by your Arcane Hex at a time. Casting it again dispels your previous casting.
     upgrades:
       meta:
         name: Upgrades

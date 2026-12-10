@@ -115,16 +115,18 @@ entries:
     As an action, attempt an Arcana check against a spell or arcane effect's DC. On a success, you can alter the spell's duration, diminish its harmful effects (subject to the GM), cause it to be negated for a duration up to 1 day, or cause it to improperly trigger, as though some condition had been met.
 
     On a critical success, you can dispel it entirely.
-- name: "Essence Leech"
+- name: Essence Leech
   id: occult_essence_leech
   group: occult
   lvl: '2'
-  types: [Necromancy]
+  types:
+  - Necromancy
   casting: 1 action
   components: Verbal, Somatic
-  range: 5 feet
-  effect: |-
-    As an action, cause a creature within 30 feet to make a Charisma save. On a failure, they take 4d6 necrotic damage and you are healed for 1d10 health. On a success, they take 1d6 necrotic damage and one damage to fatigue. If the creature is slain by this ability, the spell slot is not lost.
+  range: 30 feet
+  effect: As an action, cause a creature within 30 feet to make a Charisma save. On a failure, they take 4d6 necrotic
+    damage and you are healed for 1d10 health. On a success, they take 1d6 necrotic damage and one damage to fatigue.
+    If the creature is slain by this ability, the spell slot is not lost.
 - name: "Fire Flask"
   id: occult_fire_flask
   group: occult
@@ -308,7 +310,7 @@ entries:
   lvl: '2'
   types: [illusion, enchantment, concentration]
   casting: 1 action
-  components: Somatic, Verbal
+  components: "Somatic, Verbal; optionally consume a sleeping potion when casting"
   duration: "Up to 8 hours. Conditionally dispellable"
   range: 25 feet
   effect: |-

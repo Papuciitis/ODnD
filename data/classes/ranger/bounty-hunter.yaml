@@ -85,35 +85,14 @@ entries:
           suffix: ' (+1 to checks)'
     - name: "Learn a cantrip of a class of magic that you know the least cantrips from"
       rules: |-
-        Learn a cantrip of a class of magic that you know the least cantrips from. Use wisdom as the casting attribute. If you know equal amounts of cantrips from all classes, you may learn a major hex instead.
+        Learn a cantrip of a class of magic that you know the least cantrips from. Use wisdom as the casting attribute.
       format: text
       automation:
         choices:
-        - key: learning
-          label: Choose a qualifying spell
-          type: select
-          options:
-          - id: cantrip
-            name: Cantrip from a least-known tradition
-          - id: hex
-            name: Major hex if all cantrip tradition counts are equal
         - key: learn-cantrip
           label: Cantrip from a least-known tradition
           type: spell
           level: 0
-          when:
-            choice: learning
-            includes: cantrip
-          grantSpell:
-            ability: wis
-            resource: manual
-        - key: learn-hex
-          label: Major hex if all cantrip tradition counts are equal
-          type: hex
-          tier: major
-          when:
-            choice: learning
-            includes: hex
           grantSpell:
             ability: wis
             resource: manual

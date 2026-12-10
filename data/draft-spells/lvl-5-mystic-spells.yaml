@@ -27,7 +27,7 @@ entries:
   lvl: '5'
   types: [Transmutation, Abjuration, Mystic 5]
   casting: "Action"
-  components: Somatic, verbal, special
+  components: "Somatic, verbal; a bite attack"
   duration: "Concentration"
   range: "Self"
   effect: |-
@@ -80,7 +80,7 @@ entries:
   lvl: '5'
   types: [Evocation, Transmutation, Concentration, Mystic 5]
   casting: Full-round action
-  components: Somatic, verbal
+  components: "Somatic, verbal; a sacrificed blood token for Blood Rain only"
   duration: 1 hour
   range: "Special"
   effect: |-
@@ -103,7 +103,7 @@ entries:
   lvl: '5'
   types: [Divination, Conjuration, Concentration, Mystic 5]
   casting: "Full round action"
-  components: Somatic, verbal, special
+  components: "Somatic, verbal; touch roots or bark of a living sacred tree, plant, grove or worldtree offshoot still attached to its original plant"
   duration: "Concentration"
   range: "Special"
   effect: |-

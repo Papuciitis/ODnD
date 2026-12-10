@@ -4,7 +4,7 @@ entries:
   id: oath_votive_gem
   group: oath
   lvl: '0'
-  types: [oath]
+  types: [oath, evocation]
   casting: 1 action
   components: Verbal, somatic, material (a gemstone, which is not consumed)
   range: Touch
@@ -24,7 +24,7 @@ entries:
   id: mystic_compass
   group: mystic
   lvl: '1'
-  types: [mystic, concentration]
+  types: [mystic, concentration, divination]
   casting: 1 minute
   components: Verbal, somatic, material (a small iron needle, which is not consumed)
   range: Self; destination within 100 miles
@@ -41,7 +41,7 @@ entries:
   id: mystic_lithoresonance
   group: mystic
   lvl: '1'
-  types: [mystic, ritual]
+  types: [mystic, ritual, transmutation, divination]
   casting: 10 minutes (ritual)
   components: Verbal, somatic, material (a natural stone or crystal suitable for the chosen mode, which is
     not consumed)
@@ -65,7 +65,7 @@ entries:
   id: mystic_wind_slash
   group: mystic
   lvl: '0'
-  types: [mystic]
+  types: [mystic, evocation]
   casting: 1 action
   components: Verbal, somatic, material (a slashing weapon, staff or wand held in one hand)
   range: 60 feet
@@ -100,7 +100,7 @@ entries:
   id: oath_rebuke_thy_name
   group: oath
   lvl: '1'
-  types: [oath]
+  types: [oath, enchantment]
   casting: 1 action
   components: Verbal
   range: 30 feet
@@ -115,7 +115,7 @@ entries:
   id: oath_gemstone_keenness
   group: oath
   lvl: '1'
-  types: [oath, concentration]
+  types: [oath, concentration, transmutation]
   casting: 1 action
   components: Verbal, somatic, material (a gemstone worth at least 5 gold, which is consumed)
   range: Touch
@@ -130,7 +130,7 @@ entries:
   id: mystic_geomantic_awareness
   group: mystic
   lvl: '1'
-  types: [mystic, ritual]
+  types: [mystic, ritual, divination]
   casting: 10 minutes (ritual)
   components: Verbal, somatic, material (a fragment of a map, which is not consumed)
   range: Self; 1-mile sensing radius
@@ -145,7 +145,7 @@ entries:
   id: mystic_granite_gaze
   group: mystic
   lvl: '1'
-  types: [mystic, concentration]
+  types: [mystic, concentration, divination]
   casting: 1 action
   components: Verbal, somatic
   range: Touch
@@ -160,7 +160,7 @@ entries:
   id: mystic_barkskin
   group: mystic
   lvl: '1'
-  types: [mystic]
+  types: [mystic, transmutation]
   casting: 1 action
   components: Verbal, somatic, material (an oak leaf, which is not consumed)
   range: Touch
@@ -177,7 +177,7 @@ entries:
   id: oath_bestow_comfort
   group: oath
   lvl: '1'
-  types: [oath]
+  types: [oath, abjuration]
   casting: 1 bonus action
   components: Verbal, somatic
   range: 20 feet
@@ -190,7 +190,7 @@ entries:
   id: occult_thornmantle
   group: occult
   lvl: '1'
-  types: [occult, concentration]
+  types: [occult, concentration, abjuration, evocation]
   casting: 1 action
   components: Verbal, somatic, material (petals and thorns worth 15 gold, not consumed)
   range: Self
@@ -207,7 +207,7 @@ entries:
   id: occult_crystal_blight
   group: occult
   lvl: '2'
-  types: [occult]
+  types: [occult, transmutation]
   casting: 1 action
   components: Verbal, somatic
   range: 60 feet
@@ -224,7 +224,7 @@ entries:
   id: oath_earthen_bonds
   group: oath
   lvl: '1'
-  types: [oath, concentration]
+  types: [oath, concentration, transmutation]
   casting: 1 action
   components: Verbal, somatic, material (a fistful of dirt, not consumed)
   range: 60 feet
@@ -241,7 +241,7 @@ entries:
   id: mystic_landmemory
   group: mystic
   lvl: '2'
-  types: [mystic, ritual]
+  types: [mystic, ritual, divination]
   casting: 10 minutes (ritual; spends a spell slot)
   components: Verbal, somatic, material (a naturally occurring piece of the chosen feature, not consumed)
   range: Touch
@@ -258,9 +258,9 @@ entries:
   id: oath_binding_smite
   group: oath
   lvl: '2'
-  types: [oath]
+  types: [oath, evocation, conjuration]
   casting: 1 bonus action
-  components: Verbal, somatic
+  components: "Verbal, somatic; a melee weapon you wield"
   range: Self; next melee weapon attack
   duration: Until the end of your next turn; binding up to 1 minute
   effect: |-
@@ -275,7 +275,7 @@ entries:
   id: oath_stoneshell
   group: oath
   lvl: '2'
-  types: [oath]
+  types: [oath, transmutation, abjuration]
   casting: 1 action
   components: Verbal, somatic, material (at least 50 pounds of loose nonmagical stone within reach)
   range: Self; touch the stone
@@ -294,7 +294,7 @@ entries:
   id: mystic_earthwalk
   group: mystic
   lvl: '3'
-  types: [mystic, concentration]
+  types: [mystic, concentration, transmutation]
   casting: 1 action
   components: Verbal, somatic
   range: Self
@@ -311,7 +311,7 @@ entries:
   id: oath_siege_stone
   group: oath
   lvl: '3'
-  types: [oath]
+  types: [oath, evocation]
   casting: 1 action
   components: Verbal, somatic, material (one loose nonmagical boulder between 100 and 1,000 pounds, within
     reach)
@@ -329,7 +329,7 @@ entries:
   id: mystic_one_with_the_land
   group: mystic
   lvl: '3'
-  types: [mystic, concentration, ritual]
+  types: [mystic, concentration, ritual, divination]
   casting: 10 minutes (ritual; spends a spell slot)
   components: Verbal, somatic, material (a handful of local earth or stone, not consumed)
   range: Self; sensing radius 500 feet
@@ -342,7 +342,7 @@ entries:
   id: mystic_grasping_green
   group: mystic
   lvl: '2'
-  types: [mystic, concentration]
+  types: [mystic, concentration, transmutation]
   casting: 1 action
   components: Verbal, somatic
   range: 90 feet
@@ -359,7 +359,7 @@ entries:
   id: mystic_crystal_shard
   group: mystic
   lvl: '3'
-  types: [mystic, concentration]
+  types: [mystic, concentration, conjuration, abjuration]
   casting: 1 action
   components: Verbal, somatic
   range: 60 feet
@@ -372,7 +372,7 @@ entries:
   id: oath_quake_hammer
   group: oath
   lvl: '2'
-  types: [oath]
+  types: [oath, evocation]
   casting: 1 action
   components: Verbal, Somatic, Material (a melee weapon held by the caster)
   range: Self (10-foot radius)
@@ -385,7 +385,7 @@ entries:
   id: oath_seal_of_protection
   group: oath
   lvl: '5'
-  types: [oath, concentration]
+  types: [oath, concentration, abjuration]
   casting: 1 action
   components: Verbal, Somatic, Material (a piece of unworked stone touched to the target)
   range: Touch
@@ -396,7 +396,7 @@ entries:
   id: mystic_stoneskin
   group: mystic
   lvl: '3'
-  types: [mystic, concentration]
+  types: [mystic, concentration, transmutation, abjuration]
   casting: 1 action
   components: "Verbal, Somatic, Material (A gemstone or higher metal dust worth 100gp, which is consumed.)"
   range: Touch
@@ -409,7 +409,7 @@ entries:
   id: mystic_breeze_whisper
   group: mystic
   lvl: '0'
-  types: [mystic]
+  types: [mystic, evocation]
   casting: 1 action
   components: Verbal, somatic
   range: 120 feet
@@ -422,7 +422,7 @@ entries:
   id: occult_clay_simulacra
   group: occult
   lvl: '4'
-  types: [occult]
+  types: [occult, transmutation]
   casting: 1 hour
   components: Verbal, somatic, material (enough clay to shape a body your size, mixed with powdered silver worth
     500 gold and a drop of your blood; consumed)
@@ -448,7 +448,7 @@ entries:
   id: occult_dunedash
   group: occult
   lvl: '3'
-  types: [occult, polymorph]
+  types: [occult, polymorph, transmutation]
   casting: 1 bonus action
   components: Verbal, somatic
   range: Self
@@ -465,7 +465,7 @@ entries:
   id: mystic_rockrise
   group: mystic
   lvl: '3'
-  types: [mystic]
+  types: [mystic, transmutation]
   casting: 1 action
   components: Verbal, Somatic, Material (an existing stone object or stone surface that is touched)
   range: Touch
@@ -478,7 +478,7 @@ entries:
   id: mystic_bloomheal
   group: mystic
   lvl: '4'
-  types: [mystic, concentration]
+  types: [mystic, concentration, transmutation, abjuration, necromancy]
   casting: 1 action
   components: Verbal, Somatic, Material (an emerald worth at least 500 gold, held against the target)
   range: Touch
@@ -491,7 +491,7 @@ entries:
   id: arcane_crystal_prison
   group: arcane
   lvl: '5'
-  types: [arcane, concentration]
+  types: [arcane, concentration, conjuration]
   casting: 1 action
   components: Verbal, Somatic
   range: 60 feet
@@ -504,7 +504,7 @@ entries:
   id: mystic_raise_highland
   group: mystic
   lvl: '5'
-  types: [mystic]
+  types: [mystic, transmutation]
   casting: 1 minute
   components: Verbal, Somatic, Focus (a piece of mountain rock worth at least 500 gold)
   range: 500 feet
@@ -517,7 +517,7 @@ entries:
   id: oath_brethren_unite
   group: oath
   lvl: '4'
-  types: [oath]
+  types: [oath, enchantment]
   casting: 1 action
   components: Verbal, Somatic
   range: Self (30-foot radius)
@@ -530,7 +530,7 @@ entries:
   id: occult_malefic_mirror
   group: occult
   lvl: '5'
-  types: [occult, concentration]
+  types: [occult, concentration, abjuration]
   casting: 1 action
   components: Verbal, Somatic, Material (a hand-held polished mirror)
   range: Self
@@ -543,7 +543,7 @@ entries:
   id: mystic_seismic_echo
   group: mystic
   lvl: '4'
-  types: [mystic, concentration]
+  types: [mystic, concentration, evocation]
   casting: 1 action
   components: Verbal, somatic, material (a shard of obsidian worth at least 500 gold and a focus, staff, or polearm)
   range: 150 feet
@@ -558,7 +558,7 @@ entries:
   id: mystic_geomantic_ascendancy
   group: mystic
   lvl: '6'
-  types: [mystic, concentration]
+  types: [mystic, concentration, transmutation]
   casting: 10 minutes
   components: Verbal, Somatic, Material (an earth-encrusted diamond worth at least 5,000 gold, which is consumed)
   range: Self
@@ -579,20 +579,20 @@ entries:
   id: mystic_bloomguard
   group: mystic
   lvl: '5'
-  types: [mystic]
+  types: [mystic, transmutation]
   casting: 1 action
-  components: A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing a fungal
-    or floral strain or microbe
+  components: A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing a fungal or
+    floral strain or microbe
   range: Touch to initiate
   duration: Up to 3d4 rounds of growth; 8 hours before deterioration begins
   effect: |-
-    As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud. A fungal or floral strain or microbe in that substrate mutates into a rapidly growing large organism. Its growth, size and direction can be directed by you so long as you maintain the same focus tool used to cast the spell.
+    As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud containing a fungal or floral strain or microbe. It mutates into a rapidly growing organism, instantly filling the first 5-foot cube. You can direct its growth, size and direction only while physically holding the same focus tool used to cast the spell.
 
-    The organism grows for up to 3d4 rounds. Each round it grows, you can use an action to direct the new growth, allowing up to a 5-foot cube of mass to grow in an area of your choice. You may also attempt to direct growth as a bonus action by succeeding on a DC 17 Arcana or Nature check.
+    The organism grows for up to 3d4 rounds, growing one additional 5-foot cube each round. Each round it grows, you can use an action to direct the new growth. You can also attempt to direct an extra 5-foot cube of growth as a bonus action by succeeding on a DC 17 Arcana or Nature check. If you do not direct its growth, the GM decides how it grows. The GM adjudicates its placement and growth timing.
 
-    You may sacrifice one rest die to force a 5-foot area of the organism into a shape or function. If you are preoccupied and do not direct its growth, the GM decides how it grows.
+    You may sacrifice one rest die to force one 5-foot cube into a static shape or function, such as stairs, supports, latches or hooks. These shapes cannot move or attack.
 
-    Use the linked Resilient Plant's hit points and Bloomguard Profile trait for the organism.
+    Each 5-foot cube is a separate Resilient Plant with its own HP, using the linked creature's Bloomguard Profile. Destroyed cubes can regrow in adjacent spaces previously occupied by the organism, reconnecting its surviving parts. The GM decides the details and timing of regrowth.
 
     The organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating.
 

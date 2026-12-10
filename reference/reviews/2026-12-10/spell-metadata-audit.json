@@ -1,0 +1,3405 @@
+{
+  "date": "2026-12-10",
+  "generated_at_utc": "2026-12-10T17:03:10.654331+00:00",
+  "mode": "read-only spell audit; only this report written",
+  "scope": {
+    "roots": [
+      "data/spells",
+      "data/draft-spells",
+      "other native section: spells collections found by rg"
+    ],
+    "includes": "Native tradition-specific spell entries. Magic-rule wrappers lack a spell level/tradition and are excluded. Existing pending global hex entries are excluded because this feedback explicitly retires that system.",
+    "schools_recognized": [
+      "abjuration",
+      "conjuration",
+      "divination",
+      "enchantment",
+      "evocation",
+      "illusion",
+      "necromancy",
+      "transmutation"
+    ],
+    "recent_priority": [
+      "118 current workbook import entries",
+      "36 geomancy-approved entries",
+      "21 reviewed hex conversions including separate Mystic and Occult Lifesight entries",
+      "2 reviewed creature-spell conversions"
+    ],
+    "concurrent_edits": "Spell worker was editing sources during the audit. Source hashes below identify this report snapshot; parent should apply changes only after the worker handoff."
+  },
+  "counts": {
+    "ordinary_spell_entries_scanned": 591,
+    "source_files_scanned": 41,
+    "excluded_legacy_hex_entries": 31,
+    "workbook_native_entries": 118,
+    "missing_or_non_school_types": 38,
+    "missing_components": 6,
+    "component_requirement_summary_omissions": 22,
+    "proposed_metadata_field_changes": 71,
+    "school_gaps_by_path": {
+      "data/spells/workbook-mystic.yaml": 2,
+      "data/spells/geomancy-approved.yaml": 36
+    },
+    "component_gaps_by_path": {
+      "data/spells/workbook-mystic.yaml": 2,
+      "data/draft-spells/mystic-cantrips.yaml": 3,
+      "data/draft-spells/lvl-1-oath-spells.yaml": 1
+    },
+    "spell_entries_by_path": {
+      "data/spells/workbook-occult.yaml": 29,
+      "data/spells/workbook-oath-levels-4-6.yaml": 43,
+      "data/spells/workbook-oath-levels-0-3.yaml": 39,
+      "data/spells/workbook-mystic.yaml": 6,
+      "data/spells/workbook-arcane.yaml": 1,
+      "data/spells/review-approved-hexes.yaml": 21,
+      "data/spells/review-approved-creature-spells.yaml": 2,
+      "data/spells/geomancy-approved.yaml": 36,
+      "data/spells/arcane_cantrips.yaml": 13,
+      "data/draft-spells/occult-cantrips.yaml": 17,
+      "data/draft-spells/oath-cantrips.yaml": 9,
+      "data/draft-spells/mystic-cantrips.yaml": 12,
+      "data/draft-spells/lvl-3-oath-spells.yaml": 13,
+      "data/draft-spells/lvl-5-arcane-spells.yaml": 24,
+      "data/draft-spells/lvl-6-occult-spells.yaml": 11,
+      "data/draft-spells/lvl-1-occult-spells.yaml": 11,
+      "data/draft-spells/lvl-3-mystic-spells.yaml": 9,
+      "data/draft-spells/lvl-6-oath-spells.yaml": 21,
+      "data/draft-spells/lvl-3-arcane-spells.yaml": 18,
+      "data/draft-spells/lvl-4-occult-spells.yaml": 7,
+      "data/draft-spells/lvl-1-oath-spells.yaml": 21,
+      "data/draft-spells/lvl-6-mystic-spells.yaml": 14,
+      "data/draft-spells/lvl-2-occult-spells.yaml": 19,
+      "data/draft-spells/lvl-4-oath-spells.yaml": 9,
+      "data/draft-spells/lvl-1-mystic-spells.yaml": 14,
+      "data/draft-spells/lvl-6-arcane-spells.yaml": 27,
+      "data/draft-spells/lvl-2-oath-spells.yaml": 14,
+      "data/draft-spells/lvl-4-mystic-spells.yaml": 6,
+      "data/draft-spells/lvl-1-arcane-spells.yaml": 21,
+      "data/draft-spells/lvl-5-occult-spells.yaml": 6,
+      "data/draft-spells/lvl-4-arcane-spells.yaml": 24,
+      "data/draft-spells/lvl-3-occult-spells.yaml": 14,
+      "data/draft-spells/lvl-2-mystic-spells.yaml": 19,
+      "data/draft-spells/lvl-5-oath-spells.yaml": 10,
+      "data/draft-spells/lvl-2-arcane-spells.yaml": 21,
+      "data/draft-spells/lvl-5-mystic-spells.yaml": 8,
+      "data/draft-spells/arcane-cantrips.yaml": 2
+    },
+    "generic_special_headers_audited_additionally": 11,
+    "generic_special_header_expansions_proposed": 8
+  },
+  "workbook_metadata_comparison": {
+    "reference_path": "reference/spells/workbook/spells.json",
+    "D": "type/schools",
+    "F": "components",
+    "native_imports": 118,
+    "conclusion": "No populated D/F cell has been lost from the 118 explicit-provenance import entries. Differences are spelling corrections and existing authored wording. Two school and two component gaps are already blank in the workbook.",
+    "source_blank_D": [
+      {
+        "name": "Heightened Vigor",
+        "row": "145"
+      },
+      {
+        "name": "Cloud-Burst",
+        "row": "148"
+      }
+    ],
+    "source_blank_F": [
+      {
+        "name": "Staff of Thorns Enchantment",
+        "row": "146"
+      },
+      {
+        "name": "Cloud-Burst",
+        "row": "148"
+      }
+    ],
+    "existing_normalizations_or_clarifications": [
+      {
+        "path": "data/spells/workbook-oath-levels-4-6.yaml",
+        "entry_index": 1,
+        "yaml_path": "entries[1]",
+        "name": "Behold, the Eidolon",
+        "id": "oath_behold_the_eidolon",
+        "group": "oath",
+        "source_row": "230",
+        "current_types": [
+          "conjuration",
+          "divination"
+        ],
+        "source_D": "conjuration, divination",
+        "current_components": "Special",
+        "source_F": "specual",
+        "assessment": "Existing spelling normalization or authored clarification; no missing source metadata detected.",
+        "proposed": null
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-4-6.yaml",
+        "entry_index": 2,
+        "yaml_path": "entries[2]",
+        "name": "Lesser Banish",
+        "id": "oath_lesser_banish",
+        "group": "oath",
+        "source_row": "238",
+        "current_types": [
+          "evocation",
+          "conjuration",
+          "abjuration"
+        ],
+        "source_D": "avocation, conjuration, abjuration",
+        "current_components": "Verbal, somatic",
+        "source_F": "verbal, somatic",
+        "assessment": "Existing spelling normalization or authored clarification; no missing source metadata detected.",
+        "proposed": null
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-4-6.yaml",
+        "entry_index": 5,
+        "yaml_path": "entries[5]",
+        "name": "Balance the Scales",
+        "id": "oath_balance_the_scales",
+        "group": "oath",
+        "source_row": "242",
+        "current_types": [
+          "illusion",
+          "enchantment",
+          "necromancy"
+        ],
+        "source_D": "elliusion, enchantment, necromancy",
+        "current_components": "Verbal",
+        "source_F": "verbal",
+        "assessment": "Existing spelling normalization or authored clarification; no missing source metadata detected.",
+        "proposed": null
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-4-6.yaml",
+        "entry_index": 30,
+        "yaml_path": "entries[30]",
+        "name": "Oak Priest's Staff",
+        "id": "oath_oak_priests_staff",
+        "group": "oath",
+        "source_row": "274",
+        "current_types": [
+          "evocation",
+          "transmutation"
+        ],
+        "source_D": "evocation, transmuation",
+        "current_components": "Verbal, somatic, slot lock, weapon",
+        "source_F": "verbal, somatic, slot lock, weapon",
+        "assessment": "Existing spelling normalization or authored clarification; no missing source metadata detected.",
+        "proposed": null
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-4-6.yaml",
+        "entry_index": 41,
+        "yaml_path": "entries[41]",
+        "name": "Oath and Blessing of the Shieldbearer",
+        "id": "oath_oath_and_blessing_of_the_shieldbearer",
+        "group": "oath",
+        "source_row": "305",
+        "current_types": [
+          "Evocation",
+          "Abjuration",
+          "Conjuration"
+        ],
+        "source_D": "evocation, abjuration, conjuration",
+        "current_components": "Verbal, somatic, rest die, material (shield)",
+        "source_F": "verbal, somatic, rest dice, material(shield)",
+        "assessment": "Existing spelling normalization or authored clarification; no missing source metadata detected.",
+        "proposed": null
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-0-3.yaml",
+        "entry_index": 6,
+        "yaml_path": "entries[6]",
+        "name": "Oath of the Penitent One",
+        "id": "oath_oath_of_the_penitant_one",
+        "group": "oath",
+        "source_row": "181",
+        "current_types": [
+          "divination",
+          "evocation"
+        ],
+        "source_D": "divination, evocation",
+        "current_components": "Verbal, somatic, rest dice, slot lock",
+        "source_F": "varbal, somatic, rest dice, slot lock",
+        "assessment": "Existing spelling normalization or authored clarification; no missing source metadata detected.",
+        "proposed": null
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-0-3.yaml",
+        "entry_index": 13,
+        "yaml_path": "entries[13]",
+        "name": "Cold Fate Curse",
+        "id": "oath_cold_fate_curse",
+        "group": "oath",
+        "source_row": "192",
+        "current_types": [
+          "necromancy"
+        ],
+        "source_D": "necromancy",
+        "current_components": "Verbal, somatic, material(weapon)",
+        "source_F": "verbal, somatic, meterial(weapon)",
+        "assessment": "Existing spelling normalization or authored clarification; no missing source metadata detected.",
+        "proposed": null
+      }
+    ]
+  },
+  "school_findings": [
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Heightened Vigor",
+      "id": "mystic_heightened_vigor",
+      "group": "mystic",
+      "field": "types",
+      "current": [],
+      "issue": "absent-types",
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "145",
+        "cells": {
+          "A": "mystic",
+          "B": "1",
+          "C": "heightened vigor",
+          "E": "action",
+          "F": "none, special",
+          "G": "self",
+          "H": "1 hour",
+          "I": "as an action, summon vigor and health, gaining 2d12 temporary health and a +3 bonus to strength based checks for the duration.",
+          "J": "per spell slot level above 1st, increase temp hp by 1d6.",
+          "L": "can attune the spell to a focus, allowing its casting to affect allt creatures in a 10ft cone."
+        }
+      },
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "The effect enhances the caster Strength and vigor. Workbook D145 is blank, so this is a new school judgment.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "entry_index": 4,
+      "yaml_path": "entries[4]",
+      "name": "Cloud-Burst",
+      "id": "mystic_cloud_burst",
+      "group": "mystic",
+      "field": "types",
+      "current": [],
+      "issue": "absent-types",
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "148",
+        "cells": {
+          "A": "mystic",
+          "B": "1",
+          "C": "cloud-burst"
+        }
+      },
+      "classification": "insufficient-authored-rule",
+      "proposed": null,
+      "add_schools": [],
+      "rationale": "Workbook D148 and the effect are absent. A name alone is insufficient to assign a school; keep this pending until the rule is supplied.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 0,
+      "yaml_path": "entries[0]",
+      "name": "Votive Gem",
+      "id": "oath_votive_gem",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "add_schools": [
+        "evocation"
+      ],
+      "rationale": "Creates and maintains magical light on a gemstone and luminous signs.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Compass",
+      "id": "mystic_compass",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "add_schools": [
+        "divination"
+      ],
+      "rationale": "Reveals a bearing to a previously known stationary destination.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 2,
+      "yaml_path": "entries[2]",
+      "name": "Lithoresonance",
+      "id": "mystic_lithoresonance",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "ritual"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "ritual",
+        "transmutation",
+        "divination"
+      ],
+      "add_schools": [
+        "transmutation",
+        "divination"
+      ],
+      "rationale": "Enchants a physical stone with sound-storage/signalling modes, including movement sensing.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 3,
+      "yaml_path": "entries[3]",
+      "name": "Wind Slash",
+      "id": "mystic_wind_slash",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "evocation"
+      ],
+      "add_schools": [
+        "evocation"
+      ],
+      "rationale": "Projects a transient cutting gust as a damaging spell attack.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 4,
+      "yaml_path": "entries[4]",
+      "name": "Rebuke Thy Name",
+      "id": "oath_rebuke_thy_name",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "enchantment"
+      ],
+      "add_schools": [
+        "enchantment"
+      ],
+      "rationale": "An audible invocation directly stuns a creature through a Wisdom save.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 5,
+      "yaml_path": "entries[5]",
+      "name": "Gemstone Keenness",
+      "id": "oath_gemstone_keenness",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Alters a held weapon to improve its attack and damage.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 6,
+      "yaml_path": "entries[6]",
+      "name": "Geomantic Awareness",
+      "id": "mystic_geomantic_awareness",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "ritual"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "add_schools": [
+        "divination"
+      ],
+      "rationale": "Reveals the surrounding natural geography.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 7,
+      "yaml_path": "entries[7]",
+      "name": "Granite Gaze",
+      "id": "mystic_granite_gaze",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "add_schools": [
+        "divination"
+      ],
+      "rationale": "Grants sight through existing stone without changing the stone.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 8,
+      "yaml_path": "entries[8]",
+      "name": "Barkskin",
+      "id": "mystic_barkskin",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Alters the resilience of the target skin.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 9,
+      "yaml_path": "entries[9]",
+      "name": "Bestow Comfort",
+      "id": "oath_bestow_comfort",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "abjuration"
+      ],
+      "add_schools": [
+        "abjuration"
+      ],
+      "rationale": "Grants temporary health; the existing Bolster cantrip uses Abjuration for the same protective benefit.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 10,
+      "yaml_path": "entries[10]",
+      "name": "Thornmantle",
+      "id": "occult_thornmantle",
+      "group": "occult",
+      "field": "types",
+      "current": [
+        "occult",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "occult",
+        "concentration",
+        "abjuration",
+        "evocation"
+      ],
+      "add_schools": [
+        "abjuration",
+        "evocation"
+      ],
+      "rationale": "Combines a protective AC mantle with retaliatory damage.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 11,
+      "yaml_path": "entries[11]",
+      "name": "Crystal Blight",
+      "id": "occult_crystal_blight",
+      "group": "occult",
+      "field": "types",
+      "current": [
+        "occult"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "occult",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Causes body-covering crystals that damage and hinder a creature.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 12,
+      "yaml_path": "entries[12]",
+      "name": "Earthen Bonds",
+      "id": "oath_earthen_bonds",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Shapes existing earth or stone into restraints.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 13,
+      "yaml_path": "entries[13]",
+      "name": "Landmemory",
+      "id": "mystic_landmemory",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "ritual"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "add_schools": [
+        "divination"
+      ],
+      "rationale": "Reveals historical impressions of a natural feature.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 14,
+      "yaml_path": "entries[14]",
+      "name": "Binding Smite",
+      "id": "oath_binding_smite",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "evocation",
+        "conjuration"
+      ],
+      "add_schools": [
+        "evocation",
+        "conjuration"
+      ],
+      "rationale": "Charges a weapon with radiant damage and manifests binding bands.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 15,
+      "yaml_path": "entries[15]",
+      "name": "Stoneshell",
+      "id": "oath_stoneshell",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "transmutation",
+        "abjuration"
+      ],
+      "add_schools": [
+        "transmutation",
+        "abjuration"
+      ],
+      "rationale": "Shapes existing loose stone into a protective shell granting temporary health and defenses.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 16,
+      "yaml_path": "entries[16]",
+      "name": "Earthwalk",
+      "id": "mystic_earthwalk",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Alters how the caster and equipment pass through existing earth and stone.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 17,
+      "yaml_path": "entries[17]",
+      "name": "Siege Stone",
+      "id": "oath_siege_stone",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "add_schools": [
+        "evocation"
+      ],
+      "rationale": "Propels and shatters an existing boulder as a direct damaging attack.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 18,
+      "yaml_path": "entries[18]",
+      "name": "One with the Land",
+      "id": "mystic_one_with_the_land",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration",
+        "ritual"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "ritual",
+        "divination"
+      ],
+      "add_schools": [
+        "divination"
+      ],
+      "rationale": "Extends the caster senses through connected earth or stone.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 19,
+      "yaml_path": "entries[19]",
+      "name": "Grasping Green",
+      "id": "mystic_grasping_green",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Animates existing vegetation rather than creating new plants.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 20,
+      "yaml_path": "entries[20]",
+      "name": "Crystal Shard",
+      "id": "mystic_crystal_shard",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "conjuration",
+        "abjuration"
+      ],
+      "add_schools": [
+        "conjuration",
+        "abjuration"
+      ],
+      "rationale": "Conjures a physical crystal and redirects incoming single-target magic.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 21,
+      "yaml_path": "entries[21]",
+      "name": "Quake Hammer",
+      "id": "oath_quake_hammer",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "add_schools": [
+        "evocation"
+      ],
+      "rationale": "Channels a strike into a damaging ground shock wave.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 22,
+      "yaml_path": "entries[22]",
+      "name": "Seal of Protection",
+      "id": "oath_seal_of_protection",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "concentration",
+        "abjuration"
+      ],
+      "add_schools": [
+        "abjuration"
+      ],
+      "rationale": "Grants temporary Block and a defensive AC bonus.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 23,
+      "yaml_path": "entries[23]",
+      "name": "Stoneskin",
+      "id": "mystic_stoneskin",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration"
+      ],
+      "add_schools": [
+        "transmutation",
+        "abjuration"
+      ],
+      "rationale": "Covers a creature in a movement-limiting stone shell that protects it from nonmagical physical attacks.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 24,
+      "yaml_path": "entries[24]",
+      "name": "Breeze Whisper",
+      "id": "mystic_breeze_whisper",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "evocation"
+      ],
+      "add_schools": [
+        "evocation"
+      ],
+      "rationale": "A magical air current carries an actual whispered message.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 25,
+      "yaml_path": "entries[25]",
+      "name": "Clay Simulacra",
+      "id": "occult_clay_simulacra",
+      "group": "occult",
+      "field": "types",
+      "current": [
+        "occult"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "occult",
+        "transmutation",
+        "illusion"
+      ],
+      "add_schools": [
+        "transmutation",
+        "illusion"
+      ],
+      "rationale": "Animates prepared clay into a living physical likeness of the caster.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 26,
+      "yaml_path": "entries[26]",
+      "name": "Dunedash",
+      "id": "occult_dunedash",
+      "group": "occult",
+      "field": "types",
+      "current": [
+        "occult",
+        "polymorph"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "occult",
+        "polymorph",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Transforms the caster into a moving whirlwind of sand.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 27,
+      "yaml_path": "entries[27]",
+      "name": "Rockrise",
+      "id": "mystic_rockrise",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Reshapes and extends existing stone.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 28,
+      "yaml_path": "entries[28]",
+      "name": "Bloomheal",
+      "id": "mystic_bloomheal",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration"
+      ],
+      "add_schools": [
+        "transmutation",
+        "abjuration"
+      ],
+      "rationale": "Stimulates natural healing; existing Heal and Heal Nature use Transmutation and Abjuration.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 29,
+      "yaml_path": "entries[29]",
+      "name": "Crystal Prison",
+      "id": "arcane_crystal_prison",
+      "group": "arcane",
+      "field": "types",
+      "current": [
+        "arcane",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "arcane",
+        "concentration",
+        "conjuration"
+      ],
+      "add_schools": [
+        "conjuration"
+      ],
+      "rationale": "Creates a physical crystal cage around the target.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 30,
+      "yaml_path": "entries[30]",
+      "name": "Raise Highland",
+      "id": "mystic_raise_highland",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Reshapes existing natural earth or stone into raised terrain.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 31,
+      "yaml_path": "entries[31]",
+      "name": "Brethren Unite",
+      "id": "oath_brethren_unite",
+      "group": "oath",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "oath",
+        "enchantment"
+      ],
+      "add_schools": [
+        "enchantment"
+      ],
+      "rationale": "An invocation strengthens willing companions common purpose and grants advantage.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 32,
+      "yaml_path": "entries[32]",
+      "name": "Malefic Mirror",
+      "id": "occult_malefic_mirror",
+      "group": "occult",
+      "field": "types",
+      "current": [
+        "occult",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "occult",
+        "concentration",
+        "abjuration"
+      ],
+      "add_schools": [
+        "abjuration"
+      ],
+      "rationale": "Protects the wielder by turning a targeted spell back on its caster.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 33,
+      "yaml_path": "entries[33]",
+      "name": "Seismic Echo",
+      "id": "mystic_seismic_echo",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "evocation"
+      ],
+      "add_schools": [
+        "evocation"
+      ],
+      "rationale": "Creates damaging shock waves and repeated tremors.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 34,
+      "yaml_path": "entries[34]",
+      "name": "Geomantic Ascendancy",
+      "id": "mystic_geomantic_ascendancy",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Transforms the caster into a half-elemental form.",
+      "preserve_existing_tags": true
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 35,
+      "yaml_path": "entries[35]",
+      "name": "Bloomguard",
+      "id": "mystic_bloomguard",
+      "group": "mystic",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "issue": "non-school-tags-only",
+      "workbook_match": null,
+      "classification": "new-authoring-judgment",
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "add_schools": [
+        "transmutation"
+      ],
+      "rationale": "Mutates an existing organism and directs its rapid physical growth.",
+      "preserve_existing_tags": true
+    }
+  ],
+  "missing_components": [
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "entry_index": 2,
+      "yaml_path": "entries[2]",
+      "name": "Staff of Thorns Enchantment",
+      "id": "mystic_staff_of_thorns_enchantment",
+      "group": "mystic",
+      "field": "components",
+      "current": null,
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "146",
+        "cells": {
+          "A": "mystic",
+          "B": "1",
+          "C": "staff of thorns enchantment",
+          "D": "transmutation",
+          "E": "full round action"
+        }
+      },
+      "proposed": null,
+      "classification": "insufficient-authored-rule",
+      "rationale": "The preserved workbook F cell and effect are blank; do not invent components from the title."
+    },
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "entry_index": 4,
+      "yaml_path": "entries[4]",
+      "name": "Cloud-Burst",
+      "id": "mystic_cloud_burst",
+      "group": "mystic",
+      "field": "components",
+      "current": null,
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "148",
+        "cells": {
+          "A": "mystic",
+          "B": "1",
+          "C": "cloud-burst"
+        }
+      },
+      "proposed": null,
+      "classification": "insufficient-authored-rule",
+      "rationale": "The preserved workbook F cell and effect are blank; do not invent components from the title."
+    },
+    {
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Adapt",
+      "id": "mystic_adapt",
+      "group": "mystic",
+      "field": "components",
+      "current": null,
+      "workbook_match": null,
+      "proposed": "Somatic",
+      "classification": "new-authoring-judgment",
+      "rationale": "Suggested deliberate bodily gesture for full-round self-adjustment; the rule itself supplies no component."
+    },
+    {
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "entry_index": 2,
+      "yaml_path": "entries[2]",
+      "name": "Empower",
+      "id": "mystic_empower",
+      "group": "mystic",
+      "field": "components",
+      "current": null,
+      "workbook_match": null,
+      "proposed": "None",
+      "classification": "new-authoring-judgment",
+      "rationale": "Suggested inward exertion for a bonus-action personal boost; the rule itself supplies no component."
+    },
+    {
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "entry_index": 7,
+      "yaml_path": "entries[7]",
+      "name": "Shroud",
+      "id": "mystic_shroud",
+      "group": "mystic",
+      "field": "components",
+      "current": null,
+      "workbook_match": null,
+      "proposed": "None",
+      "classification": "new-authoring-judgment",
+      "rationale": "Suggested no external component for an explicitly passive, at-will cosmetic shroud. The source supplies no component."
+    },
+    {
+      "path": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "entry_index": 20,
+      "yaml_path": "entries[20]",
+      "name": "Seance of Prayer",
+      "id": "oath_seanse_of_prayer",
+      "group": "oath",
+      "field": "components",
+      "current": null,
+      "workbook_match": null,
+      "proposed": "Verbal",
+      "classification": "explicit-current-rule",
+      "rationale": "The effect expressly requires the caster to speak the prayer. No gesture or material is specified."
+    }
+  ],
+  "component_requirement_summary_omissions": [
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Force-Marked Shot",
+      "id": "arcane_force_marked_shot",
+      "group": "arcane",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a ranged weapon you wield",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "Mark a ranged weapon you wield.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "entry_index": 8,
+      "yaml_path": "entries[8]",
+      "name": "Savat's Desperate Rune",
+      "id": "occult_savats_desperate_rune",
+      "group": "occult",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a death save (lock that slot on a failure)",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "Make a death save and lock that death save slot on a failure.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "entry_index": 12,
+      "yaml_path": "entries[12]",
+      "name": "Sanguine Blade",
+      "id": "occult_sanguine_blade",
+      "group": "occult",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a piercing or slashing weapon used for the attack",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "Enchant a piercing or slashing weapon and make an attack with it against a target within its range.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "entry_index": 16,
+      "yaml_path": "entries[16]",
+      "name": "Stormlord Weapon",
+      "id": "oath_stormlord_weapon",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a metal weapon held by the caster",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "You must be holding a metal weapon.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "entry_index": 14,
+      "yaml_path": "entries[14]",
+      "name": "Binding Smite",
+      "id": "oath_binding_smite",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a melee weapon you wield",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "Enchant a melee weapon you wield. If the charged weapon leaves your hand before the hit, the unused charge ends.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "entry_index": 12,
+      "yaml_path": "entries[12]",
+      "name": "Dark Barrage",
+      "id": "occult_dark_barrage",
+      "group": "occult",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a focus; optionally 1 rest die for the entire-cone modification",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting-and-selected-modification",
+      "evidence": "Cone emanates from your focus. One modification can spend a rest die to affect the entire cone.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "341",
+        "cells": {
+          "A": "occult",
+          "B": "1",
+          "C": "dark barrage",
+          "D": "conjuration, evocation",
+          "E": "action, bonus action",
+          "F": "verbal, somatic",
+          "G": "50ft cone outer half",
+          "I": "As an action and bonus action, conjure lesser burning world-rain, forcing creatures in the outer half of a 50ft eminating from your focus to make a dexterity save or block check, taking 2d6 + casting mod force damage and 2d6 + casting mod fire damage on a failure, and half on a success.||when learning the spell, choose one modification:[targets are ignited on a failed save;creates difficult terrain in the affected tiles.;targets that critically fail the save take an extra 1d6 + casting bonus necrotic damage.;can spend a rest dice to affect entire cone.;can target a single target creature beyond half range and within range, increasing dc by 2 and disallowing block checks.]",
+          "J": "Per spell slot level above 1st, allows extending range by 10ft and increases all damage by 1d8."
+        }
+      }
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "entry_index": 15,
+      "yaml_path": "entries[15]",
+      "name": "Phantasmal Force",
+      "id": "occult_phantasmal_force",
+      "group": "occult",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a focus item for Charging Force only",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "selected-mode-only",
+      "evidence": "Charging Force: Requires a focus item.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "348",
+        "cells": {
+          "A": "occult",
+          "B": "2",
+          "C": "phantasmal force",
+          "D": "evocation, illusion",
+          "E": "action and bonus action",
+          "F": "verbal, somatic",
+          "G": "60ft",
+          "I": "As an action and bonus action, tap magic directly from a phantasmic source, and dispersing it in one of the following ways[ray: project a ray of force, targeting all creatures, requiring a dex or str check, dealing 3d10 force damage and knocking creatures prone on a failure, dealing only half on a success.; cone: reduce range by half(rounded up.) Project force in a cone, targeting all creatures, allowing for a dex or strength save, dealing 2d6 + casting bonus force damage to creatures and knocking them prone on a failure, and only dealing half damage on a success.;surroundings - reduce range to 1/4(rounded up.) project the force outwards, dealing 4d8 + casting mod force damage and knocking down all creatures that fail a dexterity or strength save, dealing only half damage on a success.;Charging force - requires focus item. The force moves outwards, crawling surfaces to the casters liking, allowing the caster to select a chain of tiles to their liking, up to 1 tile per 5ft of spell. Creatures hit by the force and objects inbetween the forces path take 2d6 + casting mod force damage and are knocked prone on a failure, and take only half on a success.]|The caster can choose to make the damage nonlethal.",
+          "J": "Per spell slot level above 2nd, increase range by 20ft and damage by 1 dice."
+        }
+      }
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "entry_index": 39,
+      "yaml_path": "entries[39]",
+      "name": "Power Word: Life",
+      "id": "oath_power_word_life",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; 1 rest die for the rejuvenation mode",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "rejuvenation-mode-only",
+      "evidence": "As an action, spend 1 rest die, granting a character a slightly more youthful appearance ...",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "302",
+        "cells": {
+          "A": "oath",
+          "B": "6",
+          "C": "power word: Life",
+          "D": "abjuration",
+          "E": "action",
+          "F": "verbal, somatic",
+          "G": "15ft",
+          "I": "Requires loving spirit (Subject to GM.)||As an action, spend 1 rest dice, granting a character a  slightly more youthful appearance(down to middle age)  gains 2d20 temporary health, restoring 4 rest dice, and has their natural lifespan extended by half a year. Can only be cast once per long rest.||Alternatively can be used to heal a child or young creature as an action, removing desease and afflictions, healing wounds and missing limbs and digits, restoring sight and hearing, and healing them to full health."
+        }
+      },
+      "note": "Do not extend this cost to the alternative child-healing mode without a ruling."
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "entry_index": 25,
+      "yaml_path": "entries[25]",
+      "name": "Brimstone Blade",
+      "id": "oath_brimstone_blade",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; optionally 1d4 HP from slicing your palm with the enchanted weapon",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "optional-casting-enhancement",
+      "evidence": "If you sacrifice 1d4 HP by slicing your palm with the weapon, you may make it deal an extra 1d6 psychic or acid damage as well.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "269",
+        "cells": {
+          "A": "oath",
+          "B": "5",
+          "C": "brimstone blade",
+          "D": "evocation,",
+          "E": "action",
+          "F": "verbal, somatic",
+          "G": "touch",
+          "H": "1 hour",
+          "I": "Requires a dark, vengeful, warlike, or powerhungry spirit (subject to GM.)||As an action, infuse a melee weapon with grim and dark magic, causing its attacks to deal an extra 1d6 fire damage, 1d6 necrotic damage, and 1d6 force damage. lasts for 1 hour.||if you sacrifice 1d4 HP by slicing you palm with the weapon, you may make it deal an extra 1d6 psychic or acid damage as well, chosen when casting the spell."
+        }
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "entry_index": 5,
+      "yaml_path": "entries[5]",
+      "name": "Hemomancy",
+      "id": "occult_hemomancy",
+      "group": "occult",
+      "field": "components",
+      "current": "Somatic, Verbal",
+      "proposed": "Somatic, Verbal; 1d4 HP, a phial of blood worth 1d4 HP, or a Small or Medium creature remains containing blood (sacrificed)",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "As a full round action, sacrifice either 1d4 HP, a phial of blood worth 1d4 HP, or a small or medium creature remains with blood in them ...",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "entry_index": 3,
+      "yaml_path": "entries[3]",
+      "name": "Arcane Gauntlet",
+      "id": "arcane_gauntlet",
+      "group": "arcane",
+      "field": "components",
+      "current": "verbal, somatic",
+      "proposed": "verbal, somatic; a ring, glove, bracer or gauntlet you wield; optionally lock 3 rest dice for permanence",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting-and-optional-permanent-mode",
+      "evidence": "Enchant a ring, glove, bracer, or gauntlet you wield ... permanently if you lock 3 rest dice.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "normalized-name-only",
+        "row": "78",
+        "cells": {
+          "A": "arcane",
+          "B": "4",
+          "C": "arcane gauntlet",
+          "D": "abjuration, transmutation",
+          "E": "action",
+          "F": "verbal, somatic",
+          "G": "self, touch",
+          "H": "10 minutes",
+          "I": "As an action, enchant a ring, glove, bracer, or gauntlet you wield to have it manifest an arcane interface and shield. Either for the duration, or permanently if you lock 3 rest dice which can only be unlocked by disenchanting the item furint a rest. Choose up to as many benefits from the list below as your casting modifier -4 (min 1) when creating the gauntlet and add them as enchantments:[You gave a +2 bonus to saves vs spells and magical effects.;You have a +2 bonus to block checks and a +1 bonus to AC.;You can spend 1 rest dice as a bonus action or reaction to force a golem or construct to make an inteligence save. On a failure, you can issue a command to them. You can expend a spell slot instead, granting its level as a bonus to the save DC.5;You can use any spell granted ability that would require you to use an action, move action, or bonus action as a free action instead once per round.;You can cast 1 extra cantrip as a free action once per round. Has a 1d3=1 cooldown chance.;You gain a +4 bonus to checks made to interact with magical artifacts or energies.;You can spend a rest dice to detect magic in a 15ft cone, highlighting schools of magic used. This cone can be moved and lasts up to 1 minute.;You gain a +2 bonus to strength while wielding it.]",
+          "J": "Per slot level level above 4th, grant an extra upgrade."
+        }
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "entry_index": 12,
+      "yaml_path": "entries[12]",
+      "name": "Master Weapon Enchantment",
+      "id": "arcane_master_weapon_enchantment",
+      "group": "arcane",
+      "field": "components",
+      "current": "verbal, somatic",
+      "proposed": "verbal, somatic; lock 2 rest dice; optionally spend 2 additional rest dice for the extra damage",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "During a rest, you can lock 2 rest dice ... You can also spend 2 extra rest dice during the item enchantment ...",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "normalized-name-only",
+        "row": "130",
+        "cells": {
+          "A": "arcane",
+          "B": "6",
+          "C": "master weapon enchantment",
+          "D": "transmutation",
+          "E": "6 full round actions",
+          "F": "verbal, somatic, locked rest dice",
+          "G": "touch",
+          "H": "special",
+          "I": "During a rest, you can lock 2 rest dice to grant a weapon a +3 enchantment and increase its damage dice by 1 size category. You can unlock and dispell enchantments during a rest. ||Weapons with this enchantment ignore regeneration and physical damage resistance or immunity.||You can also spend 2 extra rest dice during the item enchantment to grant all its attacks an extra 1d8 damage of your choosing."
+        }
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "entry_index": 2,
+      "yaml_path": "entries[2]",
+      "name": "Deathlessness",
+      "id": "oath_deathlessness",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal",
+      "proposed": "Verbal; lose 1 rest die and lock 1 death save slot until a long rest",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "... lose 1 rest die, and lock 1 death save slot until you finish a long rest.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "entry_index": 4,
+      "yaml_path": "entries[4]",
+      "name": "Storm",
+      "id": "mystic_storm",
+      "group": "mystic",
+      "field": "components",
+      "current": "Somatic, verbal",
+      "proposed": "Somatic, verbal; a sacrificed blood token for Blood Rain only",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "selected-mode-only",
+      "evidence": "Blood rain - Requires sacrificing a blood token during casting.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "entry_index": 17,
+      "yaml_path": "entries[17]",
+      "name": "Dream Warp",
+      "id": "occult_dream_warp",
+      "group": "occult",
+      "field": "components",
+      "current": "Somatic, Verbal",
+      "proposed": "Somatic, Verbal; optionally consume a sleeping potion when casting",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "optional-casting-enhancement",
+      "evidence": "If you yourself consume a sleeping potion as part of casting this spell, the target has disadvantage.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "entry_index": 3,
+      "yaml_path": "entries[3]",
+      "name": "Major Blessing",
+      "id": "oath_major_blessing",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; optionally 1 rest die to increase the duration to 1 hour",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "optional-casting-enhancement",
+      "evidence": "You can expend a rest die when casting the spell to increase the duration to 1 hour.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "normalized-name-only",
+        "row": "233",
+        "cells": {
+          "A": "oath",
+          "B": "4",
+          "C": "major blessing",
+          "D": "evocation, transmutation, abjuration",
+          "E": "action",
+          "F": "verbal, somatic",
+          "G": "15ft",
+          "H": "1d10 minutes or 1 hour",
+          "I": "As an action, bless a creature, allowing it  to remake a save vs a spell or ongoing curse effect to dispell it, and grant it a +1d6 bonus to an attribute of choice for 1d10 minutes.||You can expend a rest dice when casting the spell to increase the duration to 1 hour."
+        }
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "entry_index": 9,
+      "yaml_path": "entries[9]",
+      "name": "Illusory Realm",
+      "id": "arcane_illusory_realm",
+      "group": "arcane",
+      "field": "components",
+      "current": "verbal, somatic",
+      "proposed": "verbal, somatic; optionally 4 rest dice to last 1d8 days",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "optional-casting-enhancement",
+      "evidence": "You can expend 4 rest dice when casting the spell to make it last for 1d8 days.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "normalized-name-only",
+        "row": "127",
+        "cells": {
+          "A": "arcane",
+          "B": "6",
+          "C": "illusory realm",
+          "D": "illusion",
+          "E": "action",
+          "F": "verbal, somatic",
+          "G": "100ft",
+          "H": "1 hour, special",
+          "I": "As an action, cause a structure or area you are in up to the range of the spell to be hidden from the mundane world. Its doors, entrances, and passages become hidden doors to the outside world and the area becomes shielded from the spells of the outside world so long as their casters are have not found the realm. Unwanted sound and light does not emit out from the spells affected structure or area to the outside world.||You can expend 4 rest dice when casting the spell to make it last for 1d8 days."
+        }
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "entry_index": 14,
+      "yaml_path": "entries[14]",
+      "name": "Necrofex",
+      "id": "arcane_necrofex",
+      "group": "arcane",
+      "field": "components",
+      "current": "verbal, somatic.",
+      "proposed": "verbal, somatic; optionally make a death save for +3d10 damage",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "optional-casting-enhancement",
+      "evidence": "You can choose to make a death save to increase the damage by 3d10.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "normalized-name-only",
+        "row": "132",
+        "cells": {
+          "A": "arcane",
+          "B": "6",
+          "C": "necrofex",
+          "D": "necromancy",
+          "E": "action",
+          "F": "somatic",
+          "G": "40ft",
+          "I": "As an action, force a creature within range to make a wisdom save. On a failure, they take 8d10 + casting bonus necrotic damage. If this kills a creature, you regain 2 rest dice, gain 1d20 arcane health, restore 2 block, restore 1d4 fatigue, and allow you to remake saves vs ongoing effects and conditions.|| Creatures slain by this spell gain an extra feat when brought back as undead."
+        }
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "entry_index": 0,
+      "yaml_path": "entries[0]",
+      "name": "Binding",
+      "id": "oath_binding",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal,",
+      "proposed": "Verbal; spell slot locked on a successful binding",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "successful-binding-only",
+      "evidence": "On a successful binding, the spell slot used to cast this spell is locked until the creature is dismissed or slain.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "normalized-name-only",
+        "row": "209",
+        "cells": {
+          "A": "oath",
+          "B": "3",
+          "C": "binding",
+          "D": "necromancy, abjuration, evocation",
+          "E": "action",
+          "F": "verbal, somatic, rest dice",
+          "G": "15ft",
+          "I": "As a free action when landing a killing blow on a supernatural, elemental, arcane, eldrich, or similar (subject to GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target may make a will save to try and resist this effect. On a success, the spell slot used to cast this spell is locked until the creature is dismissed, or slain.|A creature that fails and becomes bound is under the following effects:[It cannot attack you or attempt to cause injury to you.;It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (subject to GM.);The caster can cause the bound target to be still as a free action, or suffer any number of nonlethal damage.;The caster can dismiss the target, in which case they resume the death that was prevented by this spell.]|Invoking binding magic is taxing, and when cast requires the caster to expend 1d3 rest dice. For every rest dice the caster cannot pay, they take 2d12 necrotic damage."
+        }
+      },
+      "note": "Current header also has a trailing comma. Do not copy workbook rest-dice or somatic costs: those are absent from this current version."
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Enchanted Edge",
+      "id": "arcane_enchanted_edge",
+      "group": "arcane",
+      "field": "components",
+      "current": "somatic",
+      "proposed": "somatic; a melee slashing or piercing weapon you wield",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "... invoke arcane power in a melee slashing or piercing weapon you wield ...",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "normalized-name-only",
+        "row": "17",
+        "cells": {
+          "A": "arcane",
+          "B": "1",
+          "C": "enchanted edge",
+          "D": "transmutation, abjuration",
+          "E": "action",
+          "F": "somatic",
+          "G": "melee weapon attack",
+          "H": "2 rounds",
+          "I": "As an action, invoke arcane power in a melee slashing or piercing weapon you wield. Allowing you to make one attack with it as a free action until the end of your next round, so long as you continue to wield it. This attack deals an extra 1d8 force damage and allows you to apply one of the weapons attack maneuvers to it without expending a bonus action or rest dice.",
+          "J": "Per spell slot above 1st, increase the force damage dealt by 1d8."
+        }
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "entry_index": 3,
+      "yaml_path": "entries[3]",
+      "name": "Holy Smite",
+      "id": "oath_holy_smite",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal",
+      "proposed": "Verbal; a weapon used for the attack",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "evidence": "As a bonus action, cast the spell and make a weapon attack.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": null
+    },
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Heightened Vigor",
+      "id": "mystic_heightened_vigor",
+      "group": "mystic",
+      "field": "components",
+      "current": "None, special",
+      "proposed": "None, special; a focus only for its cone upgrade",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "upgrade-only",
+      "evidence": "Can attune the spell to a focus, allowing its casting to affect all creatures in a 10ft cone.",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "workbook_match": {
+        "kind": "explicit-source-row",
+        "row": "145",
+        "cells": {
+          "A": "mystic",
+          "B": "1",
+          "C": "heightened vigor",
+          "E": "action",
+          "F": "none, special",
+          "G": "self",
+          "H": "1 hour",
+          "I": "as an action, summon vigor and health, gaining 2d12 temporary health and a +3 bonus to strength based checks for the duration.",
+          "J": "per spell slot level above 1st, increase temp hp by 1d6.",
+          "L": "can attune the spell to a focus, allowing its casting to affect allt creatures in a 10ft cone."
+        }
+      },
+      "note": "This header is None, special rather than a V/S default. Preserve the special base casting instead of adding arbitrary V/S components."
+    }
+  ],
+  "name_only_workbook_version_conflicts": [
+    {
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "entry_index": 10,
+      "yaml_path": "entries[10]",
+      "name": "Sangrila",
+      "id": "occult_sangrila",
+      "group": "occult",
+      "source_row": "334",
+      "source_D": "divination, necromancy",
+      "source_F": "verbal, somatic, material(weapon)",
+      "current_types": [
+        "evocation",
+        "enchantment"
+      ],
+      "current_components": "Verbal, Somatic",
+      "proposed": null,
+      "classification": "different-source-version-author-decision",
+      "rationale": "Workbook uses a piercing-weapon attack; the live spell is a stealth melee spell attack with different level, damage, tags and reward."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "entry_index": 0,
+      "yaml_path": "entries[0]",
+      "name": "Earthshatter",
+      "id": "oath_earthshatter",
+      "group": "oath",
+      "source_row": "259",
+      "source_D": "evocation",
+      "source_F": "somatic, focus",
+      "current_types": [
+        "Evocation",
+        "Oath 5"
+      ],
+      "current_components": "Verbal, somatic",
+      "proposed": null,
+      "classification": "different-source-version-author-decision",
+      "rationale": "Workbook requires a focus and has different area/dice; the live rule permits a stomp OR a staff strike. Making a focus mandatory would change that option."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "entry_index": 7,
+      "yaml_path": "entries[7]",
+      "name": "Prayer of Life",
+      "id": "oath_prayer_of_life",
+      "group": "oath",
+      "source_row": "307",
+      "source_D": "abjuration, divination, evocation",
+      "source_F": "verbal, somatic, rest dice",
+      "current_types": [
+        "Abjuration",
+        "Oath 5"
+      ],
+      "current_components": "Verbal, somatic",
+      "proposed": null,
+      "classification": "different-source-version-author-decision",
+      "rationale": "Workbook costs 1 rest die and has a different revival window/check; the live version has no rest-die cost. Needs an author decision."
+    },
+    {
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "entry_index": 0,
+      "yaml_path": "entries[0]",
+      "name": "Binding",
+      "id": "oath_binding",
+      "group": "oath",
+      "source_row": "209",
+      "source_D": "necromancy, abjuration, evocation",
+      "source_F": "verbal, somatic, rest dice",
+      "current_types": [
+        "oath 3",
+        "evocation",
+        "abjuration",
+        "transmutation"
+      ],
+      "current_components": "Verbal,",
+      "proposed": null,
+      "classification": "different-source-version-author-decision",
+      "rationale": "Workbook has somatic and 1d3 rest-die casting costs (or necrotic damage substitution); current approved-corrected rule omits these. Do not restore them through metadata."
+    },
+    {
+      "path": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "entry_index": 2,
+      "yaml_path": "entries[2]",
+      "name": "Colossal Weapon",
+      "id": "oath_colossal_weapon",
+      "group": "oath",
+      "source_row": "232",
+      "source_D": "transmutation",
+      "source_F": "verbal, somatic, special",
+      "current_types": [
+        "Conjuration",
+        "Transmutation",
+        "Oath 4"
+      ],
+      "current_components": "Verbal, somatic",
+      "proposed": null,
+      "classification": "different-source-version-author-decision",
+      "rationale": "Workbook special cost is a rune plus 1 rest die to enlarge; the current version has materially different handling and no rest-die cost. Do not add a resource cost from name matching."
+    }
+  ],
+  "not_every_requirement_is_a_casting_component": [
+    {
+      "names": [
+        "Holy Blade",
+        "Brimstone Blade",
+        "Dark Blade",
+        "Spirit Blade",
+        "Power Word: Life"
+      ],
+      "reason": "Their GM-assessed spirit/personality prerequisites stay in the effect. Do not invent a material cost to represent a temperament."
+    },
+    {
+      "names": [
+        "Blessing of the Moon",
+        "Lesser Weapon Enchantment",
+        "Assassin's Arrow",
+        "Colossal Weapon"
+      ],
+      "reason": "The existing item/ammunition is the enchantment target. The current effect supplies no separate material cost or consumption; listing a target as a material component is an authoring choice."
+    },
+    {
+      "names": [
+        "Lesser Skeleton",
+        "Occult Harvest",
+        "Grasping Green"
+      ],
+      "reason": "Skeletal remains, access to the deceased remains, or existing vegetation are target/substrate eligibility, not an unstated consumed component. They may be summarized without inventing costs."
+    },
+    {
+      "names": [
+        "Dragon Aspect: Rolling Breath",
+        "Dragon Aspect: Scales",
+        "Dragon Aspect: Wings",
+        "Dragon Aspect: Great Claw",
+        "Dragon Aspect: Jaws of Death"
+      ],
+      "reason": "Dragon-heart sacrifices occur in learning/unlocking rituals or during a rest. They are not required again on every cast."
+    },
+    {
+      "names": [
+        "Mana-Prion"
+      ],
+      "reason": "The flask and one minute are required to harvest mana-rot after the spell, not to cast it."
+    },
+    {
+      "names": [
+        "Summoned Blade",
+        "Rune of Power",
+        "Shadowwarp",
+        "Channel Power"
+      ],
+      "reason": "Resource spending in later duration refreshes, power activations, sigil preparation during a rest, or defensive checks is not an extra cost of every initial cast."
+    }
+  ],
+  "unresolved_generic_material_header": [
+    {
+      "path": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "entry_index": 12,
+      "yaml_path": "entries[12]",
+      "name": "Wild Hair",
+      "id": "mystic_wild_hair",
+      "group": "mystic",
+      "current": "Verbal, Material",
+      "proposed": null,
+      "classification": "unspecified-material-needs-author",
+      "rationale": "The effect supplies no particular material; no matching preserved workbook row supplies it. Do not invent a component."
+    }
+  ],
+  "proposed_changes": [
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "name": "Heightened Vigor",
+      "id": "mystic_heightened_vigor",
+      "yaml_path": "entries[1].types",
+      "field": "types",
+      "current": [],
+      "proposed": [
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "The effect enhances the caster Strength and vigor. Workbook D145 is blank, so this is a new school judgment."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Votive Gem",
+      "id": "oath_votive_gem",
+      "yaml_path": "entries[0].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Creates and maintains magical light on a gemstone and luminous signs."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Compass",
+      "id": "mystic_compass",
+      "yaml_path": "entries[1].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Reveals a bearing to a previously known stationary destination."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Lithoresonance",
+      "id": "mystic_lithoresonance",
+      "yaml_path": "entries[2].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "ritual",
+        "transmutation",
+        "divination"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Enchants a physical stone with sound-storage/signalling modes, including movement sensing."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Wind Slash",
+      "id": "mystic_wind_slash",
+      "yaml_path": "entries[3].types",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "evocation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Projects a transient cutting gust as a damaging spell attack."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Rebuke Thy Name",
+      "id": "oath_rebuke_thy_name",
+      "yaml_path": "entries[4].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "enchantment"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "An audible invocation directly stuns a creature through a Wisdom save."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Gemstone Keenness",
+      "id": "oath_gemstone_keenness",
+      "yaml_path": "entries[5].types",
+      "field": "types",
+      "current": [
+        "oath",
+        "concentration"
+      ],
+      "proposed": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Alters a held weapon to improve its attack and damage."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Geomantic Awareness",
+      "id": "mystic_geomantic_awareness",
+      "yaml_path": "entries[6].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Reveals the surrounding natural geography."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Granite Gaze",
+      "id": "mystic_granite_gaze",
+      "yaml_path": "entries[7].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Grants sight through existing stone without changing the stone."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Barkskin",
+      "id": "mystic_barkskin",
+      "yaml_path": "entries[8].types",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Alters the resilience of the target skin."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Bestow Comfort",
+      "id": "oath_bestow_comfort",
+      "yaml_path": "entries[9].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "abjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Grants temporary health; the existing Bolster cantrip uses Abjuration for the same protective benefit."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Thornmantle",
+      "id": "occult_thornmantle",
+      "yaml_path": "entries[10].types",
+      "field": "types",
+      "current": [
+        "occult",
+        "concentration"
+      ],
+      "proposed": [
+        "occult",
+        "concentration",
+        "abjuration",
+        "evocation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Combines a protective AC mantle with retaliatory damage."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Crystal Blight",
+      "id": "occult_crystal_blight",
+      "yaml_path": "entries[11].types",
+      "field": "types",
+      "current": [
+        "occult"
+      ],
+      "proposed": [
+        "occult",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Causes body-covering crystals that damage and hinder a creature."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Earthen Bonds",
+      "id": "oath_earthen_bonds",
+      "yaml_path": "entries[12].types",
+      "field": "types",
+      "current": [
+        "oath",
+        "concentration"
+      ],
+      "proposed": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Shapes existing earth or stone into restraints."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Landmemory",
+      "id": "mystic_landmemory",
+      "yaml_path": "entries[13].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Reveals historical impressions of a natural feature."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Binding Smite",
+      "id": "oath_binding_smite",
+      "yaml_path": "entries[14].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation",
+        "conjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Charges a weapon with radiant damage and manifests binding bands."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Stoneshell",
+      "id": "oath_stoneshell",
+      "yaml_path": "entries[15].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "transmutation",
+        "abjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Shapes existing loose stone into a protective shell granting temporary health and defenses."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Earthwalk",
+      "id": "mystic_earthwalk",
+      "yaml_path": "entries[16].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Alters how the caster and equipment pass through existing earth and stone."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Siege Stone",
+      "id": "oath_siege_stone",
+      "yaml_path": "entries[17].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Propels and shatters an existing boulder as a direct damaging attack."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "One with the Land",
+      "id": "mystic_one_with_the_land",
+      "yaml_path": "entries[18].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "ritual",
+        "divination"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Extends the caster senses through connected earth or stone."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Grasping Green",
+      "id": "mystic_grasping_green",
+      "yaml_path": "entries[19].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Animates existing vegetation rather than creating new plants."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Crystal Shard",
+      "id": "mystic_crystal_shard",
+      "yaml_path": "entries[20].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "conjuration",
+        "abjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Conjures a physical crystal and redirects incoming single-target magic."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Quake Hammer",
+      "id": "oath_quake_hammer",
+      "yaml_path": "entries[21].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Channels a strike into a damaging ground shock wave."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Seal of Protection",
+      "id": "oath_seal_of_protection",
+      "yaml_path": "entries[22].types",
+      "field": "types",
+      "current": [
+        "oath",
+        "concentration"
+      ],
+      "proposed": [
+        "oath",
+        "concentration",
+        "abjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Grants temporary Block and a defensive AC bonus."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Stoneskin",
+      "id": "mystic_stoneskin",
+      "yaml_path": "entries[23].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Covers a creature in a movement-limiting stone shell that protects it from nonmagical physical attacks."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Breeze Whisper",
+      "id": "mystic_breeze_whisper",
+      "yaml_path": "entries[24].types",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "evocation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "A magical air current carries an actual whispered message."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Clay Simulacra",
+      "id": "occult_clay_simulacra",
+      "yaml_path": "entries[25].types",
+      "field": "types",
+      "current": [
+        "occult"
+      ],
+      "proposed": [
+        "occult",
+        "transmutation",
+        "illusion"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Animates prepared clay into a living physical likeness of the caster."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Dunedash",
+      "id": "occult_dunedash",
+      "yaml_path": "entries[26].types",
+      "field": "types",
+      "current": [
+        "occult",
+        "polymorph"
+      ],
+      "proposed": [
+        "occult",
+        "polymorph",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Transforms the caster into a moving whirlwind of sand."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Rockrise",
+      "id": "mystic_rockrise",
+      "yaml_path": "entries[27].types",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Reshapes and extends existing stone."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Bloomheal",
+      "id": "mystic_bloomheal",
+      "yaml_path": "entries[28].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Stimulates natural healing; existing Heal and Heal Nature use Transmutation and Abjuration."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Crystal Prison",
+      "id": "arcane_crystal_prison",
+      "yaml_path": "entries[29].types",
+      "field": "types",
+      "current": [
+        "arcane",
+        "concentration"
+      ],
+      "proposed": [
+        "arcane",
+        "concentration",
+        "conjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Creates a physical crystal cage around the target."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Raise Highland",
+      "id": "mystic_raise_highland",
+      "yaml_path": "entries[30].types",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Reshapes existing natural earth or stone into raised terrain."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Brethren Unite",
+      "id": "oath_brethren_unite",
+      "yaml_path": "entries[31].types",
+      "field": "types",
+      "current": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "enchantment"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "An invocation strengthens willing companions common purpose and grants advantage."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Malefic Mirror",
+      "id": "occult_malefic_mirror",
+      "yaml_path": "entries[32].types",
+      "field": "types",
+      "current": [
+        "occult",
+        "concentration"
+      ],
+      "proposed": [
+        "occult",
+        "concentration",
+        "abjuration"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Protects the wielder by turning a targeted spell back on its caster."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Seismic Echo",
+      "id": "mystic_seismic_echo",
+      "yaml_path": "entries[33].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "evocation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Creates damaging shock waves and repeated tremors."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Geomantic Ascendancy",
+      "id": "mystic_geomantic_ascendancy",
+      "yaml_path": "entries[34].types",
+      "field": "types",
+      "current": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Transforms the caster into a half-elemental form."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Bloomguard",
+      "id": "mystic_bloomguard",
+      "yaml_path": "entries[35].types",
+      "field": "types",
+      "current": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "classification": "new-authoring-judgment",
+      "rationale": "Mutates an existing organism and directs its rapid physical growth."
+    },
+    {
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "name": "Adapt",
+      "id": "mystic_adapt",
+      "yaml_path": "entries[1].components",
+      "field": "components",
+      "current": null,
+      "proposed": "Somatic",
+      "classification": "new-authoring-judgment",
+      "rationale": "Suggested deliberate bodily gesture for full-round self-adjustment; the rule itself supplies no component."
+    },
+    {
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "name": "Empower",
+      "id": "mystic_empower",
+      "yaml_path": "entries[2].components",
+      "field": "components",
+      "current": null,
+      "proposed": "None",
+      "classification": "new-authoring-judgment",
+      "rationale": "Suggested inward exertion for a bonus-action personal boost; the rule itself supplies no component."
+    },
+    {
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "name": "Shroud",
+      "id": "mystic_shroud",
+      "yaml_path": "entries[7].components",
+      "field": "components",
+      "current": null,
+      "proposed": "None",
+      "classification": "new-authoring-judgment",
+      "rationale": "Suggested no external component for an explicitly passive, at-will cosmetic shroud. The source supplies no component."
+    },
+    {
+      "path": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "name": "Seance of Prayer",
+      "id": "oath_seanse_of_prayer",
+      "yaml_path": "entries[20].components",
+      "field": "components",
+      "current": null,
+      "proposed": "Verbal",
+      "classification": "explicit-current-rule",
+      "rationale": "The effect expressly requires the caster to speak the prayer. No gesture or material is specified."
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Force-Marked Shot",
+      "id": "arcane_force_marked_shot",
+      "yaml_path": "entries[1].components",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a ranged weapon you wield",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Savat's Desperate Rune",
+      "id": "occult_savats_desperate_rune",
+      "yaml_path": "entries[8].components",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a death save (lock that slot on a failure)",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Sanguine Blade",
+      "id": "occult_sanguine_blade",
+      "yaml_path": "entries[12].components",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a piercing or slashing weapon used for the attack",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Stormlord Weapon",
+      "id": "oath_stormlord_weapon",
+      "yaml_path": "entries[16].components",
+      "field": "components",
+      "current": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a metal weapon held by the caster",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Binding Smite",
+      "id": "oath_binding_smite",
+      "yaml_path": "entries[14].components",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a melee weapon you wield",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "name": "Dark Barrage",
+      "id": "occult_dark_barrage",
+      "yaml_path": "entries[12].components",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a focus; optionally 1 rest die for the entire-cone modification",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "name": "Phantasmal Force",
+      "id": "occult_phantasmal_force",
+      "yaml_path": "entries[15].components",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a focus item for Charging Force only",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "name": "Power Word: Life",
+      "id": "oath_power_word_life",
+      "yaml_path": "entries[39].components",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; 1 rest die for the rejuvenation mode",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "name": "Brimstone Blade",
+      "id": "oath_brimstone_blade",
+      "yaml_path": "entries[25].components",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; optionally 1d4 HP from slicing your palm with the enchanted weapon",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "name": "Hemomancy",
+      "id": "occult_hemomancy",
+      "yaml_path": "entries[5].components",
+      "field": "components",
+      "current": "Somatic, Verbal",
+      "proposed": "Somatic, Verbal; 1d4 HP, a phial of blood worth 1d4 HP, or a Small or Medium creature remains containing blood (sacrificed)",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "name": "Arcane Gauntlet",
+      "id": "arcane_gauntlet",
+      "yaml_path": "entries[3].components",
+      "field": "components",
+      "current": "verbal, somatic",
+      "proposed": "verbal, somatic; a ring, glove, bracer or gauntlet you wield; optionally lock 3 rest dice for permanence",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "name": "Master Weapon Enchantment",
+      "id": "arcane_master_weapon_enchantment",
+      "yaml_path": "entries[12].components",
+      "field": "components",
+      "current": "verbal, somatic",
+      "proposed": "verbal, somatic; lock 2 rest dice; optionally spend 2 additional rest dice for the extra damage",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "name": "Deathlessness",
+      "id": "oath_deathlessness",
+      "yaml_path": "entries[2].components",
+      "field": "components",
+      "current": "Verbal",
+      "proposed": "Verbal; lose 1 rest die and lock 1 death save slot until a long rest",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "name": "Storm",
+      "id": "mystic_storm",
+      "yaml_path": "entries[4].components",
+      "field": "components",
+      "current": "Somatic, verbal",
+      "proposed": "Somatic, verbal; a sacrificed blood token for Blood Rain only",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "name": "Dream Warp",
+      "id": "occult_dream_warp",
+      "yaml_path": "entries[17].components",
+      "field": "components",
+      "current": "Somatic, Verbal",
+      "proposed": "Somatic, Verbal; optionally consume a sleeping potion when casting",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "name": "Major Blessing",
+      "id": "oath_major_blessing",
+      "yaml_path": "entries[3].components",
+      "field": "components",
+      "current": "Verbal, somatic",
+      "proposed": "Verbal, somatic; optionally 1 rest die to increase the duration to 1 hour",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "name": "Illusory Realm",
+      "id": "arcane_illusory_realm",
+      "yaml_path": "entries[9].components",
+      "field": "components",
+      "current": "verbal, somatic",
+      "proposed": "verbal, somatic; optionally 4 rest dice to last 1d8 days",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "name": "Necrofex",
+      "id": "arcane_necrofex",
+      "yaml_path": "entries[14].components",
+      "field": "components",
+      "current": "verbal, somatic.",
+      "proposed": "verbal, somatic; optionally make a death save for +3d10 damage",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "name": "Binding",
+      "id": "oath_binding",
+      "yaml_path": "entries[0].components",
+      "field": "components",
+      "current": "Verbal,",
+      "proposed": "Verbal; spell slot locked on a successful binding",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "name": "Enchanted Edge",
+      "id": "arcane_enchanted_edge",
+      "yaml_path": "entries[1].components",
+      "field": "components",
+      "current": "somatic",
+      "proposed": "somatic; a melee slashing or piercing weapon you wield",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "name": "Holy Smite",
+      "id": "oath_holy_smite",
+      "yaml_path": "entries[3].components",
+      "field": "components",
+      "current": "Verbal",
+      "proposed": "Verbal; a weapon used for the attack",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "name": "Heightened Vigor",
+      "id": "mystic_heightened_vigor",
+      "yaml_path": "entries[1].components",
+      "field": "components",
+      "current": "None, special",
+      "proposed": "None, special; a focus only for its cone upgrade",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules."
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "name": "Bound Imp",
+      "id": "occult_bound_imp",
+      "yaml_path": "entries[24].components",
+      "field": "components",
+      "current": "Verbal, somatic, material(special)",
+      "proposed": "Verbal, somatic; sacrifice 3 black pages, 5 mana potions, a gemstone worth at least 500 gold, or the skull of a mage; spell slot locked while bound",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand the existing material(special) from the current explicit casting sacrifices. Keep the 2 rest dice or 1d3 HP resummoning ritual separate from initial casting."
+    },
+    {
+      "path": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "name": "Communion of the Moon",
+      "id": "mystic_communion_of_the_moon",
+      "yaml_path": "entries[5].components",
+      "field": "components",
+      "current": "Verbal, Material (special)",
+      "proposed": "Verbal; sacrifice an elf, gnome, dwarf or firbolg heart, 4 rest dice, or a spellcaster eye plus a sentient creature skull",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand the existing Material (special) with the three alternatives expressly listed in the current rule. Preserve alternatives rather than charging them all."
+    },
+    {
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "name": "Ethermancy",
+      "id": "arcane_ethermancy",
+      "yaml_path": "entries[8].components",
+      "field": "components",
+      "current": "verbal, somatic, special",
+      "proposed": "Verbal, somatic; for Arcana Focusing Technique, hold or wield a gemstone worth at least 50 gold (destroyed when the spell ends), or a mundane copper or iron ring (heats for 1 fire damage)",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand special for the one mode requiring an existing item. Do not require this item for the other Ethermancy modes."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "name": "Primal Bite",
+      "id": "mystic_primal_bite",
+      "yaml_path": "entries[1].components",
+      "field": "components",
+      "current": "Somatic, verbal, special",
+      "proposed": "Somatic, verbal; a bite attack",
+      "classification": "explicit-current-rule",
+      "rationale": "The special entry is the explicit prerequisite that the caster possess and use a bite attack; no separate material cost is stated."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "name": "Worldtree Root-Whispers",
+      "id": "mystic_worldtree_root_whispers",
+      "yaml_path": "entries[5].components",
+      "field": "components",
+      "current": "Somatic, verbal, special",
+      "proposed": "Somatic, verbal; touch roots or bark of a living sacred tree, plant, grove or worldtree offshoot still attached to its original plant",
+      "classification": "explicit-current-rule",
+      "rationale": "The special entry is the specified living, rooted contact target. This is a summary of the existing contact condition, not a consumed component."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "name": "Burn Karmic Aura",
+      "id": "occult_burn_karmic_aura",
+      "yaml_path": "entries[0].components",
+      "field": "components",
+      "current": "Verbal, somatic, special.",
+      "proposed": "Verbal, somatic; 1d4 psychic damage, then 1 fatigue and no spellcasting for 1d4+1 rounds after the effect",
+      "classification": "explicit-current-rule",
+      "rationale": "Replace the vague special with the existing costs and aftereffect, keeping the original timing."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "name": "Outer Dark Invocation",
+      "id": "occult_outer_dark_invocation",
+      "yaml_path": "entries[1].components",
+      "field": "components",
+      "current": "Verbal, somatic, special.",
+      "proposed": "Verbal, somatic; on a failed DC 20 Arcana check, 1 rest die (or 1d20 psychic damage if unable); on a failed DC 20 Constitution check, 1d20 necrotic damage",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand special with the existing conditional casting costs. Successful checks do not incur these payments."
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "name": "Arcane Jar",
+      "id": "arcane_jar",
+      "yaml_path": "entries[2].components",
+      "field": "components",
+      "current": "verbal, somatic, material (special)",
+      "proposed": "Verbal, somatic; a jar, clay pot or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand material (special) with the vessel and precise mixture expressly required by the current rule. Do not invent a quantity or value for the other blood."
+    }
+  ],
+  "limits": [
+    "This audit proposes metadata only; it does not alter schools, components, effects, resources, files or generated output.",
+    "Material target/focus summaries do not authorize consuming an item, paying a new cost, replacing a required item, or requiring it during a different action.",
+    "New school assignments and the component suggestions for Adapt, Empower and Shroud are authoring judgments, clearly separated from source-backed corrections.",
+    "Cloud-Burst and Staff of Thorns Enchantment lack enough authored rules for a responsible component assignment. Cloud-Burst also lacks a defensible school assignment.",
+    "No builds or test suites run. All inputs are read with YAML/JSON only."
+  ],
+  "source_snapshots": [
+    {
+      "path": "data/ability-review/elves.yaml",
+      "sha256": "b2d31d8c31b2525c2f92e4a54ddd1a800e32b8c9c4139171625c11bbbda1a8c2"
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "sha256": "e9de2cac4c3653ccff1cc6dad011d433fc4cde6bea66bf9e6a3dfcd534b5a1e8"
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "sha256": "ba10794748ece72ee9a541362f83bbee7c9a29c5c65d3d3475af418352bd0aff"
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-0-3.yaml",
+      "sha256": "7c44bd68143cae68dd1223b9ecdf7db51158dddc2b5b96bfadab145d6f887210"
+    },
+    {
+      "path": "data/spells/workbook-mystic.yaml",
+      "sha256": "a439a016b44dd3437e52b8ccf9ebf6639f19fa50b8dcdfa303a22c5168f01f26"
+    },
+    {
+      "path": "data/spells/workbook-arcane.yaml",
+      "sha256": "f6fa42475aa8d0e0af0a2f40f3250f43047f27ebf91bac1c766ba2734bdd1359"
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "sha256": "e35b6becd58d6576cfc67d35387ea4dccd18dee3d79478310937bf73cb434db4"
+    },
+    {
+      "path": "data/spells/review-approved-creature-spells.yaml",
+      "sha256": "f885ea7cf23a041b1ae0c94aec191756f35015d28146c0daeddbc3cf30bca468"
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "sha256": "2bc38e98a66d62b5a361dcb8720602b594289567d4116fc0f24cc456e18412dd"
+    },
+    {
+      "path": "data/spells/arcane_cantrips.yaml",
+      "sha256": "c2618c8ea2612bc8919df731c215d3c1ce5a91d62ba6016a7f49be268011dc49"
+    },
+    {
+      "path": "data/draft-spells/spells.yaml",
+      "sha256": "1cebf75d73b4d7a9c60808f8b145f860e09d6c87d580e78b0e4b57774b9aab56"
+    },
+    {
+      "path": "data/draft-spells/occult-cantrips.yaml",
+      "sha256": "f9a8fb7e70ab932411cd780a6b00075b53f5da481c020b39d71cde9c35ea9cde"
+    },
+    {
+      "path": "data/draft-spells/oath-cantrips.yaml",
+      "sha256": "c03e7c2dcb5027563c859adf8f857a3c5c5cf7f6801de86fcbd304715c0d1668"
+    },
+    {
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "sha256": "b344372cc3c44d0e00f964a032fb83b66355857257fab4314f683b6c9608db60"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "sha256": "c7a3ef86c29ae1817baf53cca88907ecfdcf14a17317a64a4f5abf37b8dc8b13"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "sha256": "6afe33ff8471a246a1d739d1d4ec5ad970bec6ff8e4c6cc8044720651ef87fa2"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "sha256": "70d1b931f3d1ad713ab880f649aceb2320212d90eecb412eac9c74f7220f9b71"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "sha256": "43ea0c5790e0ede0b1e734e94d19f295db741622d011d5e0ecd384682b6e670a"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "sha256": "2fc0eb9493a6616c49655df9d532535c085090d3a1d2cc2467f82596316c547a"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "sha256": "b8a9d2e1b0b3211ad55a049def80fd00ab8f9028b5690c59e4d2fe0a5ea9ea1f"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "sha256": "a0c4943828579df0ea2195126953123b1bd9a8228143d5a36669e839778a8ecd"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "sha256": "266a7fb1a0f6b8f2967f03cbd93a8d4657fe10b45d8057309fa615ef4f48791a"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "sha256": "1a9c61dc256e5349c845c719fe3d701a88501c8d14f86c38e3081f3f67b9ecb4"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "sha256": "2f823c1037764d3e5394f2a8f795f8bf8bc613eae6b86e142358443f88543e6d"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "sha256": "97a6c7f542e6d1d8378512c355cece4096b523bf7d7d97bb09543292770a8cd9"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "sha256": "b4ccad9e1f50522ab9fd71ed9fb1fc5485ee0357b5c18a74d3fc652d37701fa2"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "sha256": "967eb7a02d23a2b5c23738ce79cc9fe02f11580088578da42378000ae9886eaf"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "sha256": "b6524a3c925e5f8aa8ec52790bbdb9d017a75a3d024b32426e162ef022df9688"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "sha256": "82c77b7b0e6fb1a7ac1a747f60b05e298373ebf82d069dd3101635f5c6f6f5b3"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "sha256": "64ed62bcf1428a421cd792029b092337f2ebf27c060df55e5dc807ac2b32b128"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "sha256": "f6a12ea2a92c6ebca317801d5f78f7c5567732e70034d8b35b24849143f17934"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "sha256": "01d79b5eb81d946971132a7cdc9639d42859a3a076329be100cb8746d59623fd"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "sha256": "d24818fad2a0ba90462b8e9e3a0ee6505e63b8d851854f87e715999f085e52da"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "sha256": "03d43027840fdb88d252ea04c8a3de7ea8e5ad929fff6307adad8b82d6da66f9"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "sha256": "c28d0641b364f882ca74d1b5c695176b80cf97de03669ca054f8f2f5f633cbae"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "sha256": "3501a488fbab28104676904fbf406700c3757cea2b752120b5e5913c5194bf8b"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "sha256": "f64b6a57355118b75deae9fe75ffc5bace8e65b5beeb829b3a60cd65e8a15f45"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "sha256": "d1e43b356f84612fb22d3e1722c80aa68881aef55fe0a368b0f098ac7ff1904f"
+    },
+    {
+      "path": "data/draft-spells/hex-magic.yaml",
+      "sha256": "70a68e7769521bc7f6ff96d288be9a04d21ba11213eddaa98870e9578c01f067"
+    },
+    {
+      "path": "data/draft-spells/arcane-cantrips.yaml",
+      "sha256": "c53a17e12b2fb4b93a2098ae2412b1f2dc5b663afdd5a95032b0716f4a2c3849"
+    },
+    {
+      "path": "data/monsters/constructs.yaml",
+      "sha256": "3b65aa2c805dcbe9d7f0d91a0796940d5f950d70caa18b2614ac52ab7ee86feb"
+    }
+  ],
+  "reference_sha256": "7a3cf8609c87e385c5b389b1e16898295952f583d452e507199dcd57e5d013f2",
+  "generic_special_component_headers": [
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "entry_index": 24,
+      "yaml_path": "entries[24]",
+      "name": "Bound Imp",
+      "id": "occult_bound_imp",
+      "group": "occult",
+      "field": "components",
+      "current": "Verbal, somatic, material(special)",
+      "proposed": "Verbal, somatic; sacrifice 3 black pages, 5 mana potions, a gemstone worth at least 500 gold, or the skull of a mage; spell slot locked while bound",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "rationale": "Expand the existing material(special) from the current explicit casting sacrifices. Keep the 2 rest dice or 1d3 HP resummoning ritual separate from initial casting.",
+      "evidence": "Doing so requires sacrificing either 3 black pages, 5 mana potions, or a gemstone worth 500gold or more, or the skull of a mage. The imp remains bound ... as long as the spent slot and this spell remain locked."
+    },
+    {
+      "path": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "entry_index": 5,
+      "yaml_path": "entries[5]",
+      "name": "Communion of the Moon",
+      "id": "mystic_communion_of_the_moon",
+      "group": "mystic",
+      "field": "components",
+      "current": "Verbal, Material (special)",
+      "proposed": "Verbal; sacrifice an elf, gnome, dwarf or firbolg heart, 4 rest dice, or a spellcaster eye plus a sentient creature skull",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "rationale": "Expand the existing Material (special) with the three alternatives expressly listed in the current rule. Preserve alternatives rather than charging them all.",
+      "evidence": "As a full round action, sacrifice one of the following: the heart of an elder race; 4 rest dice; the eye of a spellcaster and skull of a sentient creature that could speak and dream."
+    },
+    {
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "entry_index": 8,
+      "yaml_path": "entries[8]",
+      "name": "Ethermancy",
+      "id": "arcane_ethermancy",
+      "group": "arcane",
+      "field": "components",
+      "current": "verbal, somatic, special",
+      "proposed": "Verbal, somatic; for Arcana Focusing Technique, hold or wield a gemstone worth at least 50 gold (destroyed when the spell ends), or a mundane copper or iron ring (heats for 1 fire damage)",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "selected-mode-only",
+      "rationale": "Expand special for the one mode requiring an existing item. Do not require this item for the other Ethermancy modes.",
+      "evidence": "Arcana Focusing Technique - Enchant a gemstone worth 50g or more, or a mundane copper or iron ring ... still requires the caster to hold or wield the item."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Primal Bite",
+      "id": "mystic_primal_bite",
+      "group": "mystic",
+      "field": "components",
+      "current": "Somatic, verbal, special",
+      "proposed": "Somatic, verbal; a bite attack",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "rationale": "The special entry is the explicit prerequisite that the caster possess and use a bite attack; no separate material cost is stated.",
+      "evidence": "While possessing a bite attack, as an action make an attack with it ..."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "entry_index": 5,
+      "yaml_path": "entries[5]",
+      "name": "Worldtree Root-Whispers",
+      "id": "mystic_worldtree_root_whispers",
+      "group": "mystic",
+      "field": "components",
+      "current": "Somatic, verbal, special",
+      "proposed": "Somatic, verbal; touch roots or bark of a living sacred tree, plant, grove or worldtree offshoot still attached to its original plant",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "rationale": "The special entry is the specified living, rooted contact target. This is a summary of the existing contact condition, not a consumed component.",
+      "evidence": "Touch the roots or bark of a living sacred tree, plant, grove, or offshoot of the worldtree which is not potted or removed from the original plant ..."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "entry_index": 0,
+      "yaml_path": "entries[0]",
+      "name": "Burn Karmic Aura",
+      "id": "occult_burn_karmic_aura",
+      "group": "occult",
+      "field": "components",
+      "current": "Verbal, somatic, special.",
+      "proposed": "Verbal, somatic; 1d4 psychic damage, then 1 fatigue and no spellcasting for 1d4+1 rounds after the effect",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "rationale": "Replace the vague special with the existing costs and aftereffect, keeping the original timing.",
+      "evidence": "Taking 1d4 psychic damage ... Afterwards, take 1 damage to fatigue and lose the ability to cast spells for the next 1d4+1 rounds."
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Outer Dark Invocation",
+      "id": "occult_outer_dark_invocation",
+      "group": "occult",
+      "field": "components",
+      "current": "Verbal, somatic, special.",
+      "proposed": "Verbal, somatic; on a failed DC 20 Arcana check, 1 rest die (or 1d20 psychic damage if unable); on a failed DC 20 Constitution check, 1d20 necrotic damage",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "failed-casting-checks-only",
+      "rationale": "Expand special with the existing conditional casting costs. Successful checks do not incur these payments.",
+      "evidence": "On a failed Arcana check, you must spend 1 rest die and suffer 1d20 psychic damage if you cannot. On a failed Constitution check, you take 1d20 necrotic damage."
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "entry_index": 2,
+      "yaml_path": "entries[2]",
+      "name": "Arcane Jar",
+      "id": "arcane_jar",
+      "group": "arcane",
+      "field": "components",
+      "current": "verbal, somatic, material (special)",
+      "proposed": "Verbal, somatic; a jar, clay pot or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood",
+      "classification": "explicit-current-rule",
+      "requirement_scope": "casting",
+      "rationale": "Expand material (special) with the vessel and precise mixture expressly required by the current rule. Do not invent a quantity or value for the other blood.",
+      "evidence": "Enchant a jar, clay pot, or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood."
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-0-3.yaml",
+      "entry_index": 12,
+      "yaml_path": "entries[12]",
+      "name": "Cold Presence",
+      "id": "oath_cold_presence",
+      "group": "oath",
+      "field": "components",
+      "current": "Verbal, somatic, special",
+      "proposed": null,
+      "classification": "generic-header-needs-author",
+      "requirement_scope": "casting",
+      "rationale": "Special is not explained as a casting cost. Fires are extinguished to determine benefits; adding a new material would invent a rule.",
+      "evidence": "For each extinguished small or larger fire (tile), gain the following benefits ..."
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "entry_index": 1,
+      "yaml_path": "entries[1]",
+      "name": "Behold, the Eidolon",
+      "id": "oath_behold_the_eidolon",
+      "group": "oath",
+      "field": "components",
+      "current": "Special",
+      "proposed": null,
+      "classification": "generic-header-needs-author",
+      "requirement_scope": "casting",
+      "rationale": "Workbook F230 already says special (misspelled specual); the current effect supplies no concrete casting component. A new component would require authoring judgment.",
+      "evidence": "As a full round action, conjure one of the fragments of the archetypal beasts ..."
+    },
+    {
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "entry_index": 7,
+      "yaml_path": "entries[7]",
+      "name": "Geomancy",
+      "id": "arcane_geomancy",
+      "group": "arcane",
+      "field": "components",
+      "current": "verbal, somatic, special",
+      "proposed": null,
+      "classification": "generic-header-needs-author",
+      "requirement_scope": "casting",
+      "rationale": "The effect gives environmental and mode requirements, including solid ground or softer. These may stay in its mode text; do not invent a carried material from special.",
+      "evidence": "Geomancy requires solid ground or softer to function."
+    }
+  ],
+  "resolved_during_audit": [
+    {
+      "name": "Shadow Warp / Shadowwarp",
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "current_types": [
+        "Conjuration",
+        "Transmutation",
+        "Evocation",
+        "Teleportation"
+      ],
+      "assessment": "The spell worker combined the former level-1 entry into the canonical Shadowwarp during this audit; the final snapshot has the preserved workbook schools. No further type edit proposed."
+    }
+  ],
+  "verification": {
+    "json_round_trip": true,
+    "proposal_identities_checked_against_native_sources": true,
+    "source_hashes_unchanged_after_audit": true,
+    "spell_sources_modified_by_auditor": false,
+    "builds_or_tests_run": false
+  }
+}

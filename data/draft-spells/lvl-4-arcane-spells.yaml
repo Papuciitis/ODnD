@@ -18,11 +18,13 @@ entries:
     If the target is an object, it has its reload property reduced by 2, an extra attack, double the range if it has range, and a +1 bonus to hit and damage for the duration.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
-- name: "Animate Item"
+- name: Animate Item
   id: arcane_animate_item
   group: arcane
   lvl: '4'
-  types: [Enchantment, Conjuration]
+  types:
+  - Enchantment
+  - Conjuration
   casting: 1 action
   components: verbal, somatic
   duration: 1 hour
@@ -30,11 +32,11 @@ entries:
   effect: |-
     As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.
 
-    The animated item uses your ability scores and proficiency bonus for its rolls. It retains its normal HP and AC and has no Block. It uses your saving throw bonuses for all saves except Constitution saves.
-  higher_levels: |-
-    At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.
+    The animated item uses your ability scores and proficiency bonus for its rolls. It retains its normal HP and AC and has no Block. For a save, use the item's own saving throw bonus if it has one; otherwise use yours. It has a movement speed of 30 feet and can levitate up to 5 feet above the ground. It retains its own weapon damage, charges and other item rules. The GM decides how an unconventional item attacks, if it can attack at all.
+  higher_levels: At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1
+    to AC, saves, and item bonus.
   summon_links:
-  - "Animated Item"
+  - Animated Item
 - name: "Arcane Enervation"
   id: arcane_enervation
   group: arcane
@@ -54,7 +56,7 @@ entries:
   lvl: '4'
   types: [Abjuration, Arcane 4]
   casting: 1 action.
-  components: verbal, somatic
+  components: "verbal, somatic; a ring, glove, bracer or gauntlet you wield; optionally lock 3 rest dice for permanence"
   duration: 10 minutes.
   range: self
   effect: |-

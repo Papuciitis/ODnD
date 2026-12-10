@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-10",
+  "owner": "misc rules subagent",
+  "changed_files": [
+    "data/draft-reference/items.yaml",
+    "data/draft-reference/shadowling.yaml",
+    "data/ability-review/elves.yaml",
+    "data/conditions.yaml",
+    "data/feats.yaml",
+    "data/races.yml"
+  ],
+  "yaml_paths_changed": {
+    "data/draft-reference/items.yaml": [
+      "entries[21].description",
+      "entries[31].description"
+    ],
+    "data/draft-reference/shadowling.yaml": [
+      "entries[0].traits[2].minitrait_list.entries[2].rules"
+    ],
+    "data/ability-review/elves.yaml": [
+      "entries[61].review.conversion.design_notes",
+      "entries[61].review.conversion.upgrades",
+      "entries[61].review.decision",
+      "entries[61].review.questions[4]"
+    ],
+    "data/conditions.yaml": [
+      "entries[4].desc"
+    ]
+  },
+  "record_actions": [
+    {
+      "record_index": 14,
+      "name": "Arcane Sweep",
+      "decision": "more-review",
+      "status": "applied-to-pending-proposal",
+      "files": [
+        "data/ability-review/elves.yaml"
+      ],
+      "actions": [
+        "Kept draft review status, full existing spell effect and numeric values.",
+        "Removed editorial proposal/schedule sentence and redundant one-use sentences.",
+        "Replaced last upgrade Staggering Cut with Wider Sweep (+5-foot cone range).",
+        "Added Wind Lance Cut (double range; ray instead of cone).",
+        "Updated review option count to eight and matching review notes; preserved Greater Cleave repeat permission."
+      ]
+    },
+    {
+      "record_index": 21,
+      "name": "Biting Charm",
+      "decision": "rejected",
+      "status": "source-evidence-preserved",
+      "files": [
+        "data/ability-review/elves.yaml"
+      ],
+      "actions": [
+        "Parsed entry is identical to HEAD. Parent handles feedback filtering."
+      ]
+    },
+    {
+      "record_index": 23,
+      "name": "Blade Oil",
+      "decision": "approved",
+      "status": "applied",
+      "files": [
+        "data/draft-reference/items.yaml"
+      ],
+      "actions": [
+        "Specified +1 attack rolls, Block DC and damage for the original one-minute duration after application.",
+        "No automatic passive bonus was added for an unapplied consumable; there was no existing local effect declaration."
+      ]
+    },
+    {
+      "record_index": 24,
+      "name": "Bleeding",
+      "decision": "",
+      "status": "explicit-note-applied",
+      "files": [
+        "data/conditions.yaml"
+      ],
+      "actions": [
+        "Specified an action and DC 15 Medicine check using cloth, bandages, a tourniquet, existing healer/doctor tools or similar supplies.",
+        "Successful check removes one stack; damage by size, Constitution recovery, stacking and healing-die substitution remain unchanged."
+      ]
+    },
+    {
+      "record_index": 26,
+      "name": "Bloodfeeder Transformation",
+      "decision": "rejected",
+      "status": "source-evidence-preserved",
+      "files": [
+        "data/ability-review/elves.yaml"
+      ],
+      "actions": [
+        "Parsed entry is identical to HEAD. Parent handles feedback filtering."
+      ]
+    },
+    {
+      "record_index": 28,
+      "name": "Casting from Scrolls",
+      "status": "parent-owned",
+      "files": [
+        "data/draft-spells/spells.yaml"
+      ],
+      "actions": [
+        "Located current entry; parent applies scroll-specific DC and rest-die cost."
+      ]
+    },
+    {
+      "record_index": 29,
+      "name": "Casting from Wands",
+      "status": "parent-owned",
+      "files": [
+        "data/draft-spells/spells.yaml"
+      ],
+      "actions": [
+        "Located current entry; parent applies inherent wand DC and failed cast fizzle without charge by default."
+      ]
+    },
+    {
+      "record_index": 30,
+      "name": "Chalk Dust",
+      "decision": "",
+      "status": "explicit-note-applied",
+      "files": [
+        "data/draft-reference/items.yaml"
+      ],
+      "actions": [
+        "Specified DC 10 Dexterity save negating melee-range blindness; invisible-creature exposure remains unchanged. Review question explicitly concerns blinding."
+      ]
+    },
+    {
+      "record_index": 35,
+      "name": "Casting and Upgrading Hexes",
+      "status": "owned-files-audited",
+      "files": [
+        "data/draft-reference/shadowling.yaml"
+      ],
+      "actions": [
+        "Removed Shadowling Hex Experiment Survivor learning a global-system hex and its one-rest-die casting clause.",
+        "Retained origin name, +1 maximum rest die and restDice: 1 calculation.",
+        "No other owned active global hex grants/upgrades/interactions found."
+      ]
+    },
+    {
+      "record_index": 35,
+      "name": "Casting and Upgrading Hexes",
+      "status": "root-character-options-retired",
+      "files": [
+        "data/feats.yaml",
+        "data/races.yml"
+      ],
+      "actions": [
+        "Removed Hex Casting feat entirely; no empty feat or free ASI replacement.",
+        "Removed only hex-related parts of Outcast House Descendant and Magical Gift.",
+        "Validated 155 native feat declarations, 13 race entries and bound 62 local race declarations."
+      ]
+    }
+  ],
+  "hex_removal_paths": [
+    {
+      "file": "data/draft-reference/shadowling.yaml",
+      "yaml_path": "entries[0].traits[2].minitrait_list.entries[2].rules",
+      "entry": "Shadowling / Shadowling Origin / Hex Experiment Survivor",
+      "removed": "Learn one hex that costs one rest die to cast.",
+      "retained": "Increase maximum rest dice by 1.; bonuses.restDice: 1"
+    },
+    {
+      "file": "data/feats.yaml",
+      "entry": "Hex Casting",
+      "removed": "Whole pure-hex training feat, hex_grants and bundled conditional ASIs."
+    },
+    {
+      "file": "data/races.yml",
+      "entry": "Outcast House Descendant",
+      "yaml_path": "entries[3].traits[1].minitrait_list[9]",
+      "removed": "Minor hex grant, level-2 upgrade and their controls.",
+      "retained": "Two skills, one weapon group and one tool, with original effects."
+    },
+    {
+      "file": "data/races.yml",
+      "entry": "Magical Gift",
+      "yaml_path": "entries[10].traits[0].minitrait_list[9]",
+      "removed": "Hex alternative and obsolete branch controls/guard.",
+      "retained": "Wisdom cantrip grant."
+    }
+  ],
+  "retained_hex_mentions": [
+    "Shadowling origin name Hex Experiment Survivor is flavor.",
+    "Elf Hex Dagger / Elven Hexblade Initiate / Omen Elf Hexer references are creature or weapon names.",
+    "Rejected Biting Charm source evidence retains its incidental player-hex comparison per parent direction."
+  ],
+  "supported_calculations_preserved": [
+    "All existing bonuses/automation fields in the four changed files are structurally identical to HEAD.",
+    "Shadowling origin restDice remains 1.",
+    "No automatic item bonus was added for carrying Blade Oil."
+  ],
+  "questions_and_limits": [
+    "Wind Lance Cut remains draft geometry; no additional success/Block/first-half rulings invented.",
+    "Existing pending Wind-slice questions remain; additional-options wording now matches the changed list.",
+    "Parent documents general once-by-default upgrade convention and merges applied feedback/reports.",
+    "No build, full test suite, commit, push or generated-output mutation performed."
+  ],
+  "verification": {
+    "yaml_files_parsed": 18,
+    "yaml_diff_paths_checked": {
+      "data/draft-reference/items.yaml": [
+        "entries[21].description",
+        "entries[31].description"
+      ],
+      "data/draft-reference/shadowling.yaml": [
+        "entries[0].traits[2].minitrait_list.entries[2].rules"
+      ],
+      "data/ability-review/elves.yaml": [
+        "entries[61].review.conversion.design_notes",
+        "entries[61].review.conversion.upgrades",
+        "entries[61].review.decision",
+        "entries[61].review.questions[4]"
+      ],
+      "data/conditions.yaml": [
+        "entries[4].desc"
+      ]
+    },
+    "rejected_entries_unchanged": true,
+    "pending_status_preserved": true,
+    "existing_automation_unchanged": true,
+    "diff_whitespace_check": "git diff --check completed without findings"
+  },
+  "root_character_option_hex_retirement": {
+    "changed_files": [
+      "data/feats.yaml",
+      "data/races.yml"
+    ],
+    "removed_entries": [
+      {
+        "file": "data/feats.yaml",
+        "name": "Hex Casting",
+        "yaml_path": "entries[66]",
+        "removed_fields": [
+          "rules",
+          "requirements",
+          "repeat",
+          "hex_grants",
+          "notes"
+        ],
+        "reason": "Every acquisition option required retired hexes; bundled conditional ASIs do not justify retaining a standalone free-ASI feat."
+      }
+    ],
+    "changed_traits": [
+      {
+        "file": "data/races.yml",
+        "yaml_path": "entries[3].traits[1].minitrait_list[9]",
+        "name": "Outcast House Descendant",
+        "removed": [
+          "Minor hex grant",
+          "Level-2 minor hex upgrade",
+          "learn-hex and racial-upgrade automation controls"
+        ],
+        "retained": [
+          "2 chosen skills",
+          "1 chosen weapon group",
+          "1 chosen tool",
+          "All matching nonhex choices/effects"
+        ]
+      },
+      {
+        "file": "data/races.yml",
+        "yaml_path": "entries[10].traits[0].minitrait_list[9]",
+        "name": "Magical Gift",
+        "removed": [
+          "Hex alternative",
+          "gift-kind selector",
+          "learn-hex control",
+          "Cantrip gift-kind guard"
+        ],
+        "retained": [
+          "One cantrip of choice",
+          "Wisdom casting modifier",
+          "learn-cantrip key and existing level-0 manual grant"
+        ]
+      }
+    ],
+    "other_audited_root_files": [
+      "data/weapons.yaml",
+      "data/rules-config.yaml",
+      "data/maneuver-notes.yaml"
+    ],
+    "root_path_notes": [
+      "Canonical races file is data/races.yml; data/races.yaml does not exist.",
+      "No root backgrounds file; backgrounds were already audited under draft-reference."
+    ],
+    "outside_root_findings": [
+      {
+        "file": "data/magic-items/rare.yaml",
+        "line": 652,
+        "kind": "obsolete-global-hex-exclusion",
+        "text": "It does not grant permanent knowledge of the cantrip or allow a leveled spell, hex or non-Arcane cantrip.",
+        "recommended_action": "Parent removes obsolete hex exclusion while preserving ordinary-spell restriction.",
+        "owner": "parent"
+      },
+      {
+        "file": "data/monsters/elves.yaml",
+        "kind": "creature/weapon names and original NPC source evidence",
+        "recommended_action": "Retain flavor Hex Dagger/Hexblade/Hexer names and rejected Biting Charm source evidence."
+      },
+      {
+        "file": "data/monsters/undead.yaml",
+        "kind": "reference evidence Hexwraith",
+        "recommended_action": "Retain provenance/original creature name."
+      }
+    ],
+    "verification": {
+      "native_source_records_validated": {
+        "data/feats.yaml": 155,
+        "data/races.yml": 13
+      },
+      "race_local_declarations_validated_and_bound": 62,
+      "remaining_feats_exactly_equal_HEAD": true,
+      "races_equal_HEAD_except_two_exact_targeted_trait_edits": true,
+      "root_hex_references_remaining": []
+    },
+    "limits": [
+      "No class, spell, condition, monster or magic-item sources edited in this follow-up.",
+      "No build, full test, commit or push."
+    ]
+  }
+}
