@@ -73,10 +73,15 @@ function boot(options={}){
 
 test('character naming keeps ODnD in the page title and masthead',()=>{
  storage.clear();const h=boot();
- assert.equal(h.q('.brand-mark').textContent,'O');
+ const mark=h.q('.brand-mark'),masthead=h.q('.brand').textContent;
+ assert.equal(mark.localName,'img');
+ assert.equal(mark.getAttribute('alt'),'');
+ assert.equal(mark.getAttribute('aria-hidden'),'true');
+ assert.ok(fs.existsSync(path.join(web,mark.getAttribute('src'))),'The masthead logo must use an existing local asset');
  assert.match(h.q('.brand').textContent,/ODnD/);
  h.set(h.field('name'),'Naura of Druva');
  assert.equal(h.document.title,'Naura of Druva · ODnD');
+ assert.equal(h.q('.brand').textContent,masthead);
  h.set(h.field('name'),'');
  assert.equal(h.document.title,'Character sheet · ODnD');
  h.flush();const reloaded=boot();
