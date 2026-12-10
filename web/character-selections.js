@@ -6,6 +6,7 @@
 (() => {
   function options(choice,source,ctx,saved={}) {
     const result=[],seen=new Set(),active=ctx.d.choices || [];
+    const excluded=new Set(choice.excludedOptionIds);
     const groups=new Map([...['classes','archetypes','races'].flatMap(key=>(ctx.metadata[key] || []).flatMap(owner=>(owner.features || owner.traits || []).flatMap(feature=>feature.choices || []))),...(choice.groups || []).map(group=>({...group,id:group.groupId || group.id})),...active].map(group=>[group.id,group]));
     const meetsChoice = requirement => {
       if (!requirement) return true;
@@ -28,7 +29,7 @@
       if(!meetsChoice(definition.requiresChoice))continue;
       const coreGroup={...definition,groupId},native=current?.options || definition.options || [];
       for(const item of native){
-        if(seen.has(item.id) || !choice.allowFeatGrants && grantsFeat(item))continue;
+        if(excluded.has(item.id) || seen.has(item.id) || !choice.allowFeatGrants && grantsFeat(item))continue;
         if(!(item.requires || []).every(id=>current?.selected?.includes(id)))continue;
         if(!meetsChoice(item.requiresChoice))continue;
         const maximum=item.repeatLimit ?? 1,ordinary=choice.excludeOwned?(current?.selectedSlots || current?.selected || []).filter((id,index)=>index<(current?.baseCount ?? current?.count ?? 0) && id===item.id).length:0;

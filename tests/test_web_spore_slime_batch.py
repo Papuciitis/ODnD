@@ -1,12 +1,12 @@
 """Source-number retention and live catalog integration for the plants, oozes and spiders."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import re
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
 
-ROOT=Path(__file__).resolve().parents[1]
+
 # Independent transcription of the sixteen printed source statblocks.
 EXPECTED={
  'Dragon-Mawed Thorn Plant': ('plants',15,161,'9',[20,10,17,2,6,6],5000,2),
@@ -27,16 +27,16 @@ EXPECTED={
  'Giant Trapdoor Spider': ('spiders',14,60,'2',[15,14,12,2,12,4],450,2),
 }
 
-class WebSporeSlimeBatchTests(unittest.TestCase):
+class WebSporeSlimeBatchTests(FixtureTestCase):
  @classmethod
  def setUpClass(cls):
   cls.catalog={}
-  for path in (ROOT/'data/monsters').glob('*.yaml'):
+  for path in (FIXTURE_ROOT / 'data/monsters').glob('*.yaml'):
    doc=yaml.safe_load(path.read_text(encoding='utf-8-sig'))
    for col in doc if isinstance(doc,list) else [doc]:
     if col.get('section')=='monsters':
      for e in col.get('entries',[]): cls.catalog.setdefault(e['name'],[]).append((path.stem,e))
-  archive=json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))
+  archive=json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))
   cls.archive={e['reference']:e for e in archive['entries']}
 
  def profile(self,name):
@@ -62,7 +62,7 @@ class WebSporeSlimeBatchTests(unittest.TestCase):
 
  def test_compiled_profiles_join_evidence_and_unique_batch(self):
   for name in EXPECTED: self.profile(name)
-  sections=compile_data(ROOT/'data')
+  sections=compile_data()
   entries={e['name']:e for s in sections if s['key']=='monsters' for e in s['entries']}
   ids=[]
   for name in EXPECTED:
@@ -91,8 +91,8 @@ class WebSporeSlimeBatchTests(unittest.TestCase):
       self.assertIn('Unblocked strike:',text)
 
  def test_inventory_and_names_mark_integrated_profiles(self):
-  inv=json.loads((ROOT/'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-  names=json.loads((ROOT/'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+  inv=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+  names=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
   for name in EXPECTED:
    self.profile(name)
    record=next(r for r in inv['records'] if r['proposed_name']==name)

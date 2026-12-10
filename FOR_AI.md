@@ -19,6 +19,8 @@ The final planned authoring cleanup is the fixed 225-declaration inventory and f
 
 ## Source locations
 
+- Tests separate engine contracts from authored content. Fixed names, counts and numerical examples belong to `tests/fixtures/engine-inputs.zip` or small synthetic fixtures, loaded with `tests.fixture_data` and `tests/helpers/compiled-assets.cjs`. These test inputs are outside the published rules and do not update automatically after game edits. Live checks compile the actual `data/` and validate current inventories, source exports, declarations and links. Valid author additions, removals and renames must not require changing old test examples. Never restore deleted live abilities to satisfy tests. Build browser fixture assets with `python -m tests.build_browser_fixture` before Node tests; keep live and fixture catalog, metadata and configuration bundles separate.
+
 - Python implementation lives under `odnd/`: `catalog/` compiles collections and shared definitions, `character/` derives character mechanics, `sources/` reads authoring formats, `monsters/` handles creature references and evidence, and `reviews/` builds review metadata. Build from the repository root with `python -m odnd.build`, or use the root CMD launcher. Tests and import scripts use these package paths; there are no root-level Python module aliases.
 
 - Spells use V's entry format in their existing collections: bare tradition and level, tag arrays, local `upgrades.meta` / `items`, and `summon_links` to canonical creatures. Do not embed monster definitions or base statblocks in spell effects/helper fields. See `docs/spell-yaml.md`. V's annotated template is documentation under `docs/examples/`, outside published data.

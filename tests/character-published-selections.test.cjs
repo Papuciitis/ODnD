@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
-const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),plain=value=>JSON.parse(JSON.stringify(value));
+const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,plain=value=>JSON.parse(JSON.stringify(value));
 function setup(className='Fighter',raceName='Human',level=3){
  const context=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['entry-order','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-selections','character-automation','character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),context);
  const rules=context.CharacterRules.create(metadata,catalog),c=rules.enable(context.CharacterState.normalizeCharacter({level}));c.build.classId=metadata.classes.find(cls=>cls.name===className).id;c.build.raceId=metadata.races.find(race=>race.name===raceName).id;

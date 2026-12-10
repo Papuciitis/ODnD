@@ -97,8 +97,8 @@ test('the published Hex casting declaration retains all bundle keys and source-d
 });
 
 test('published repeated hex picks keep slot ownership, backups and inactive answers through removal and restoration',()=>{
-  const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')()),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+  const h=fixture(),catalog=plain(require('./helpers/catalog.cjs')());
+  const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
   const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Hex casting');assert.ok(entry.automation,'Hex casting must be declared');
   const race=metadata.races.find(row=>row.name==='Human'),trait=race.traits.find(row=>row.name==='Extra Feat');trait.grantsFeat=2;
   const rules=h.context.CharacterRules.create(metadata,catalog);let c=rules.enable(h.context.CharacterState.normalizeCharacter({level:6,abilities:{str:16,dex:16,con:16,int:16,wis:16,cha:16},restDice:{current:3,max:6}}));

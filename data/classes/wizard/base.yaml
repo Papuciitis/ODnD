@@ -11,13 +11,13 @@ entries:
     arcane to be extendable to the material world, and as such most wizards rely on the use of rune magic in some form,
     typically personal spell books.
   sections:
-  - name: Class progression
+  - name: "Class Progression"
     rules:
       columns:
       - Level
-      - Proficiency bonus
+      - "Proficiency Bonus"
       - Features
-      - Cantrips known
+      - "Cantrips Known"
       rows:
       - - '1'
         - '2'
@@ -67,7 +67,7 @@ entries:
         - '5'
         - —
         - '2'
-  - name: Health and proficiencies
+  - name: "Health and Proficiencies"
     rules: |-
       Hit dice: 1d6
 
@@ -93,10 +93,10 @@ entries:
       Your casting attribute is intelligence.
 
       The DC of your spells is equal to 8 + your proficiency + your intelligence modifier (min 0)
-  - name: Spell slots by level
+  - name: "Spell Slots by Level"
     rules:
       columns:
-      - Wizard level
+      - "Wizard Level"
       - Level 1
       - Level 2
       - Level 3
@@ -191,7 +191,7 @@ entries:
   - name: Cantrips
     rules: At 1st level you gain use of an arcane cantrip. At 7th level you learn an additional cantrip. You use intelligence
       as the casting attribute for these cantrips.
-  - name: Arcane recovery
+  - name: "Arcane Recovery"
     rules: |-
       At 1st level, whenever you take a short rest, you gain a number of arcane points equal to your intelligence modifier to spend to regain spell slots. You can spend any number of rest dice up to your intelligence modifier to gain that many arcane points. You can then regain spell slots or swap out prepared spells in exchange for arcane points.
 
@@ -202,8 +202,8 @@ entries:
 
       * Scholar
       * Scribe
-      * Court mage
-  - name: Ability score improvement
+      * Court Mage
+  - name: "Ability Score Improvement"
     rules: At 3rd, 5th, 9th, and 11th level, increase one ability score by 2 or two ability scores by 1.
   - name: Specialization Archetype
     rules: At 7th level, choose a specialization archetype
@@ -213,11 +213,11 @@ entries:
       mode: leveled
       tradition: arcane
       sourceHeadings:
-      - Class progression
-      - Spell slots by level
+      - "Class Progression"
+      - "Spell Slots by Level"
       - Spellcasting
       - Cantrips
-      - Arcane recovery
+      - "Arcane Recovery"
       warnings:
       - The Wizard source references a prepared-spell count but supplies no prepared-count column.
       - Other archetype pools, including arcane focus points and arcane essence dice, require separate tracking.
@@ -226,17 +226,17 @@ entries:
       abilities:
       - int
       recovery:
-      - Arcane recovery
+      - "Arcane Recovery"
       startingSpellbook:
         base: 2
         ability: int
         spellLevel: 1
         perAdditionalClassLevel: 1
-      slotsTable: Spell slots by level
-      progressionTable: Class progression
+      slotsTable: "Spell Slots by Level"
+      progressionTable: "Class Progression"
       cantrips:
-        table: Class progression
-        column: Cantrips known
+        table: "Class Progression"
+        column: "Cantrips Known"
       preparationRequired: true
       saveAbilityMinimum: 0
       modifiers:
@@ -244,8 +244,8 @@ entries:
           entry:
           - classes
           - Wizard archetypes
-          - Court mage
-          feature: Extra spell slots
+          - "Court Mage"
+          feature: "Extra Spell Slots"
           level: 3
         resource: eachSlotLevel
         amount: 1

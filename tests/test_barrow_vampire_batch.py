@@ -1,10 +1,10 @@
 """Verified undead cores, action distinctions and source/catalog joins."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
-ROOT=Path(__file__).resolve().parents[1]
+
 EXPECTED={
  'Wheelbound Skeleton':(12,26,'1/2',[8,14,14,6,8,5],100,2),
  'Barrow Wraith':(11,31,'3',[8,13,11,7,11,4],700,2),
@@ -21,11 +21,11 @@ ATTACKS={
  'Frostbound Famine Specter':{'Claw':8},'Deathshriek Bat':{'Bite':12,'Claws':12},
  'Winged Feral Vampire':{'Bite':6,'Claws':6},'Vampire Ravager':{'Bite':9,'Claws':9},
 }
-class BarrowVampireBatchTests(unittest.TestCase):
+class BarrowVampireBatchTests(FixtureTestCase):
  @classmethod
  def setUpClass(cls):
-  cls.creatures={e['name']:e for e in yaml.safe_load((ROOT/'data/monsters/undead.yaml').read_text(encoding='utf-8-sig'))['entries'] if e['name'] in EXPECTED}
-  cls.archive={e['reference']:e for e in json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
+  cls.creatures={e['name']:e for e in yaml.safe_load((FIXTURE_ROOT / 'data/monsters/undead.yaml').read_text(encoding='utf-8-sig'))['entries'] if e['name'] in EXPECTED}
+  cls.archive={e['reference']:e for e in json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
  def profile(self,name):
   self.assertIn(name,self.creatures)
   return self.creatures[name]
@@ -44,7 +44,7 @@ class BarrowVampireBatchTests(unittest.TestCase):
     self.assertEqual(len(o['printed_ability_modifiers']),6)
  def test_compiled_profiles_join_unique_source_and_batch(self):
   for name in EXPECTED:self.profile(name)
-  compiled=next(s['entries'] for s in compile_data(ROOT/'data') if s['key']=='monsters')
+  compiled=next(s['entries'] for s in compile_data() if s['key']=='monsters')
   ids=[]
   for name in EXPECTED:
    matches=[e for e in compiled if e['name']==name]
@@ -57,8 +57,8 @@ class BarrowVampireBatchTests(unittest.TestCase):
    ids.append(e['entryId'])
   self.assertEqual(len(set(ids)),8)
  def test_inventory_and_names_join_added_profiles(self):
-  inv=json.loads((ROOT/'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-  names=json.loads((ROOT/'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+  inv=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+  names=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
   for name in EXPECTED:
    self.profile(name)
    r=next(e for e in inv['records'] if e['proposed_name']==name)

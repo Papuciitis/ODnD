@@ -99,7 +99,11 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(section["key"], summary["key"])
             self.assertEqual(len(section["entries"]), summary["count"])
         builder = json.loads((self.output / manifest["builder"]).read_text(encoding="utf-8"))
-        self.assertTrue(builder["classes"])
+        class_summary = next(section for section in manifest['sections'] if section['key'] == 'classes')
+        current_classes = json.loads((self.output / class_summary['url']).read_text(encoding='utf-8'))
+        self.assertEqual({owner['entryId'] for owner in builder['classes']},
+                         {entry['entryId'] for entry in current_classes['entries']
+                          if entry['group'].strip().casefold() == 'base class'})
         portable = (self.output / "data/portable-catalog.js").read_text(encoding="utf-8")
         self.assertIn("globalThis.DND_CATALOG=", portable)
         self.assertNotIn("<script>", portable)

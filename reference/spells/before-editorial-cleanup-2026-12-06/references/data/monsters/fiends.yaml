@@ -1,0 +1,943 @@
+section: monsters
+entries:
+- name: Fiend Follower
+  group: Chronica · Enemies/building
+  reference: Chronica Tales of Custead pt.2 / Enemies/building / entity 15880
+  encounter_theme:
+  - Magic & artifice
+  - Fiends & cults
+  meta: Humanoid
+  ac: '10'
+  hp: 2d8+2
+  speed: '30'
+  abilities:
+    str: '14'
+    dex: '14'
+    con: '12'
+    int: '12'
+    wis: '8'
+    cha: '10'
+  actions:
+  - name: Dagger
+    description: 'Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d4+2 Piercing.'
+  - name: Eldritch blast
+    description: |-
+      Spell: Eldritch blast (Occult cantrips).
+
+      Casting: action.
+
+      Range: 60/120 feet spell attack.
+
+      Components: somatic, verbal.
+
+      Make a ranged spell attack against a target within range, dealing 1d8 + casting modifier force damage.
+
+      Monster spell attack +2; ordinary Block DC 10. Monster spell save DC 10. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  cr: 1/4
+  ability_score_status: reconstructed
+  senses: passive Perception 9 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 2 pool / +2 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  casting_ability: CHA +0
+  spell_attack: '+2'
+  spell_save_dc: 10
+  spell_references:
+  - source_spell: eldritch blast
+    name: Eldritch blast
+    group: Occult cantrips
+    source: draft-spells/occult-cantrips.yaml
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: 60/120 feet spell attack.
+
+      Components: somatic, verbal.
+
+      Make a ranged spell attack against a target within range, dealing 1d8 + casting modifier force damage.
+  type: humanoid
+- name: Imp
+  group: Chronica · Portal
+  reference: Chronica Tales of Custead pt.2 / Portal / entity 31256
+  encounter_theme:
+  - Magic & artifice
+  - Fiends & cults
+  meta: Small Humanoid
+  ac: '13'
+  hp: 10 (3d4 + 3)
+  speed: 20 ft., fly 40 ft.
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '12'
+    int: '4'
+    wis: '6'
+    cha: '16'
+  actions:
+  - name: Claws (2x)
+    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 feet. Unblocked strike: 1d6+1 Slashing.'
+  - name: Fire bolt
+    description: |-
+      Spell: minor pyromancy (Arcane cantrips).
+
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+  immunities: Poison; Poisoned
+  height: 3 feet
+  cr: '1'
+  ability_score_status: reconstructed
+  senses: passive Perception 8 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 3 pool / +3 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  casting_ability: CHA +3
+  spell_attack: '+6'
+  spell_save_dc: 14
+  spell_references:
+  - source_spell: fire bolt
+    name: minor pyromancy
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+  multiattack: |-
+    The source permits repeated physical attacks: Claws (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  size: Small
+  type: humanoid
+- name: Stormcloud Devourer
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=2
+  meta: Large fiend, unaligned
+  size: Large
+  type: fiend
+  alignment: unaligned
+  cr: '5'
+  ac: '16'
+  hp: '60'
+  speed: 45 ft., fly 35 ft.
+  block: 6 / +6 check
+  abilities:
+    str: '18'
+    dex: '22'
+    con: '12'
+    int: '20'
+    wis: '14'
+    cha: '10'
+  proficiency_bonus: '+3'
+  senses: passive Perception 12
+  languages: Abyssal
+  traits: []
+  actions:
+  - name: Multiattack
+    description: Makes one Whirling Claws attack and one Bite attack, or one Lightning attack.
+  - name: Bite
+    description: "Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 4 piercing\
+      \ damage. The target makes a DC 12 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the\
+      \ save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun\
+      \ for 24 hours. "
+  - name: Whirling Claws
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d6 + 4 slashing
+      damage. '
+  - name: Lightning
+    description: "Ranged attack: +8 to hit, range 35/70 ft., one target; Block DC 16. Unblocked strike: 2d6 + 5\
+      \ lightning damage. "
+  - name: Stormburst (Recharge 5–6)
+    description: |-
+      Creatures within 20 ft. make a DC 16 DEX save. Failure: 3d6 lightning damage and pushed 10 ft.; success: half damage and no push. The source's 24-yard battlefield stunt becomes a bounded area power.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +4, DEX +6, CON +1, INT +5, WIS +2, CHA +0
+  casting_ability: INT
+  spell_attack: '+8'
+  spell_save_dc: '16'
+  bonus_actions:
+  - name: Storm Form (Recharge 5–6)
+    description: |-
+      Becomes a storm cloud until the start of its next turn: can move through gaps and other creatures using its flying speed and gains resistance to nonmagical bludgeoning, piercing and slashing damage. Cannot Bite or use Claws in this form. A creature that hits it with a magical attack immediately forces it solid for the remaining duration.
+  encounter_theme:
+  - Elemental forces
+  - Fiends & cults
+  source_naming:
+    original_name: Ala
+    previous_names:
+    - Ala
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Gilded Devil
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=25
+  encounter_theme: Fiends & cults
+  meta: Medium fiend, unaligned
+  size: Medium
+  type: fiend
+  alignment: unaligned
+  cr: '5'
+  ac: '15'
+  hp: '60'
+  speed: 40 ft.
+  block: 5 / +10 check
+  abilities:
+    str: '20'
+    dex: '18'
+    con: '16'
+    int: '14'
+    wis: '16'
+    cha: '18'
+  proficiency_bonus: '+3'
+  senses: passive Perception 13
+  languages: Infernal, Common
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 2 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Liar's Largess
+    description: |-
+      A target knowingly carrying a gift received from this devil takes -2 on its save against Dominate the Weak. This applies once, not once per gift. The gift grants no automatic tracking across distance.
+  - name: Scorn Base Metals
+    description: |-
+      Its unblocked Morningstar damage ignores physical damage reduction granted specifically by ordinary metal armor. Does not ignore AC, natural armor, Block, resistance or magical/special-metal armor.
+  actions:
+  - name: Jewelry Morningstar
+    description: |-
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 1d6 + 8 piercing damage. The conjured weapon's source +2 accuracy and fixed +8 damage are explicit creature exceptions. Reverts to jewelry when disarmed or the devil dies.
+  - name: Betrayal of Riches (Recharge 5–6)
+    description: |-
+      A creature wearing jewelry within 90 ft. makes a DC 15 CON save. Failure: 1d6 + 6 piercing and one Bleeding stack; success: 1d6 piercing and no Bleeding. The twisted item returns to normal when the devil is Incapacitated or farther than 90 ft.; ongoing Bleeding then ends. Only one item can be twisted at a time.
+  - name: Dominate the Weak (1/day)
+    description: |-
+      One creature within 90 ft. makes a DC 15 WIS save. Failure: Charmed for up to 1 minute, requiring concentration and a bonus action to sustain each turn. On its turn it follows one simple command using only its normal action/movement; cannot be compelled to self-harm, spend limited-use class resources or cast spells. It repeats the save at the start of each turn and whenever damaged. Success ends it and grants immunity for 24 hours.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Lamellar (coin armor). Rested Block = max(0, DEX modifier) + 1 armor Block. Check +10 includes proficiency +3 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +5, DEX +4, CON +3, INT +2, WIS +3, CHA +4
+  casting_ability: CHA
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  equipment: Lamellar (coin armor); jewelry weapon; treasure worth 1,000 gp
+  bonus_actions:
+  - name: Liar's Shape
+    description: |-
+      Assumes an ordinary humanoid appearance until it changes again; statistics/equipment benefits do not change. A creature can use an action for WIS (Insight) against its CHA (Deception) to detect the disguise.
+  - name: Voracious Greed
+    description: |-
+      Consumes up to 1,000 gp of its carried precious metal/gems, healing 5 HP per 200 gp consumed. Count treasure actually consumed; carrying 1,000 gp is a finite total. Cannot recover charges by eating its conjured weapon.
+- name: Infernal Commando
+  group: Smash and grab
+  reference: Smash and grab.docx / Infernal Commando
+  encounter_theme: Fiends & cults
+  meta: Medium fiend (Infernal Descendant), chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '5'
+  xp: 1,800
+  ac: 18 (plate armor and shield)
+  block: 4 / +10 (Strength); combat armor floor 2
+  hp: 75 (10d8 + 30)
+  speed: 30 ft.
+  abilities:
+    str: '18'
+    dex: '14'
+    con: '16'
+    int: '12'
+    wis: '11'
+    cha: '15'
+  skills: Intimidation +5, Perception +3
+  senses: darkvision 120 ft., passive Perception 13
+  languages: Common, Infernal, Abyssal
+  traits:
+  - name: Magic Resistance Shield
+    description: While using its shield, the Commando has advantage on saves against spells and other magical effects.
+  - name: Equipment Block
+    description: |-
+      Base Dexterity Block 2 plus armor Block 2. At combat start raise remaining Block to at least 2. It is trained with its printed armor and shield using the existing monster-equipment proficiency rule. Block check uses Strength +4, proficiency +3 and Protection +3, total +10.
+  - name: Fiendish resilience (1/short rest)
+    description: |-
+      On its turn, take one additional action. It does not grant another bonus action, move action or reaction. This uses the existing 2014 Action Surge procedure to complete the source's missing activation timing; it remains the source's monster power, not the Fighter class feature.
+  actions:
+  - name: Multiattack
+    description: Make two Hellfire Blade attacks; resolve and Block each separately.
+  - name: Hellfire Blade
+    description: |-
+      Melee attack: +7 to hit; reach 5 ft.; one target; Block DC 15. On an unblocked strike, deal 10 (1d8 + 6) slashing damage plus 7 (2d6) fire damage. The fire rider belongs to the blockable strike.
+  - name: Darkness (1/day)
+    description: |-
+      Cast the current Darkness Occult cantrip without a spell slot, using its action, somatic component, concentration and 30-foot sphere within 60 feet. It dims existing light and grants its printed passive effects; it does not create the old 5e magical-darkness effect. No optional upgrade is assumed.
+  damage_resistances: fire; bludgeoning, piercing and slashing from nonmagical attacks
+  equipment:
+  - name: Plated armor suit
+    description: |-
+      Current plate equivalent: Bulk 9, Block 2, Slow 4, physical Reduction 2, Protection 3. The armor is included in the fixed AC and speed above; apply Reduction 2 to physical damage.
+  - name: Round shield
+    description: |-
+      Current shield baseline for the unnamed source shield: +2 AC (already in fixed AC), Bolster 1, Brace 2, Bash 1d6. Bolster can grant 1 temporary Block by spending an action. The source Shield Parry is retained below.
+  bonus_actions:
+  - name: Misty Step (1/long rest)
+    description: |-
+      Teleport up to 30 feet to an unoccupied space it can see. This is the complete source-specific bonus-action power and spends no spell slot.
+  reactions:
+  - name: Shield Parry
+    description: |-
+      When hit by an attack while using its shield, spend its reaction to add +3 AC against that triggering attack; if the attack no longer hits it deals no damage. This uses the existing Parry procedure to complete the source duration.
+  - name: Hellish Rebuke (1/day)
+    description: |-
+      After a creature it can see within 60 feet damages it, spend its reaction and use verbal and somatic components. The triggering creature makes a DC 14 Dexterity save, taking 16 (3d10) fire damage on failure or half on success. This self-contained second-level Hellish Rebuke effect cannot be Blocked and spends no spell slot. The omitted DC is supplied by the existing Infernal Saboteur's same second-level Hellish Rebuke.
+  hp_max_variant: 120
+- name: Infernal Reaver
+  group: Smash and grab
+  reference: Smash and grab.docx / Infernal Reaver
+  encounter_theme: Fiends & cults
+  meta: Medium fiend (Infernal Descendant), chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '3'
+  xp: '700'
+  ac: 16 (natural armor)
+  block: 2 / +2
+  hp: 60 (8d8 + 24)
+  speed: 30 ft.
+  abilities:
+    str: '17'
+    dex: '15'
+    con: '16'
+    int: '9'
+    wis: '10'
+    cha: '14'
+  skills: Athletics +6
+  senses: darkvision 60 ft., passive Perception 10
+  languages: Common, Infernal
+  actions:
+  - name: Multiattack
+    description: Make two Chain Whip attacks.
+  - name: Chain Whip
+    description: |-
+      Melee attack: +6 to hit; reach 10 ft.; one target; Block DC 14. On an unblocked strike, deal 10 (2d6 + 3) slashing damage. The unblocked strike pulls the target up to 10 feet closer to the Reaver; a successful Block prevents the pull.
+  - name: Fiery Nova (1/encounter)
+    description: |-
+      Each creature within 10 feet makes a DC 14 Dexterity save, taking 14 (4d6) fire damage on failure or half on success. This saving-throw area cannot be Blocked. It is usable once in the combat encounter, rather than once each turn.
+  damage_resistances: fire
+  hp_max_variant: 88
+- name: Infernal Technomancer
+  group: Smash and grab
+  reference: Smash and grab.docx / Infernal Technomancer
+  encounter_theme:
+  - Fiends & cults
+  - Magic & artifice
+  meta: Medium fiend (Infernal Descendant), chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '4'
+  xp: 1,100
+  ac: 15 (arcane protection)
+  block: 2 / +2
+  hp: 44 (8d8 + 8)
+  speed: 30 ft.
+  abilities:
+    str: '10'
+    dex: '14'
+    con: '12'
+    int: '17'
+    wis: '12'
+    cha: '13'
+  skills: Arcana +6
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common, Infernal
+  actions:
+  - name: Eldritch Blaster
+    description: "Ranged attack: +6 to hit; range 120 ft.; one target; Block DC 14. On an unblocked strike, deal\
+      \ 16 (2d10 + 5) force damage. "
+  - name: Mute (1/day; replaces Silence)
+    description: |-
+      Cast the current level-1 Arcane Mute spell without a slot: action, somatic component, one creature within 60 feet, DC 13 Wisdom save. On failure it is mute for 1d4 + 3 rounds and Shaken for 1 round; on success halve the duration and do not apply Shaken. This is not the source's obsolete 20-foot silence sphere.
+  damage_resistances: fire
+  reactions:
+  - name: Shield (1/day)
+    description: |-
+      Cast the current level-1 Arcane Shield spell as a reaction to an incoming attack, gaining 1 temporary Block for 1 turn. Spend that Block and make the normal Block check if using it against the attack. It does not grant the old +5 AC bonus. No spell slot is spent; use verbal and somatic components.
+  hp_max_variant: 72
+- name: Infernal Saboteur
+  group: Smash and grab
+  reference: Smash and grab.docx / Infernal Saboteur
+  encounter_theme:
+  - Fiends & cults
+  - Magic & artifice
+  meta: Medium fiend (Infernal Descendant), chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '3'
+  xp: '700'
+  ac: 14 (leather armor)
+  block: 4 / +6 (Dexterity)
+  hp: 52 (8d8 + 16)
+  speed: 30 ft., fly 50 ft.
+  abilities:
+    str: '12'
+    dex: '18'
+    con: '14'
+    int: '11'
+    wis: '13'
+    cha: '10'
+  skills: Stealth +7, Acrobatics +7
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common, Infernal
+  traits:
+  - name: Sneak Attack
+    description: |-
+      An attack made with advantage deals an extra 4d6 damage of the attack's type on an unblocked strike. The trigger is the current Rogue Sneak attack rule; it does not add the old 5e ally-adjacency trigger.
+  - name: Stealthy
+    description: Advantage on Dexterity (Stealth) checks.
+  - name: Leather armor training
+    description: |-
+      Using the existing monster-equipment proficiency rule, it is trained with its printed leather armor. Block check: Dexterity 4 + proficiency 2 =+6; base pool 4.
+  actions:
+  - name: Serrated Dagger
+    description: "Melee attack: +7 to hit; reach 5 ft.; one target; Block DC 15. On an unblocked strike, deal 6\
+      \ (1d4 + 4) piercing damage. "
+  - name: Cloaking Device
+    description: |-
+      Become Invisible until the end of its next turn, or until it attacks, casts a spell or uses a device, whichever happens first. Use the current Invisible condition.
+  - name: Explosive Charge (1/day)
+    description: |-
+      Set the source explosive charge, which detonates at the start of the Saboteur's next turn. Creatures within 10 feet of the charge make a DC 14 Dexterity save, taking 18 (4d8) fire damage on failure or half on success. This saving-throw area cannot be Blocked.
+  damage_resistances: fire
+  equipment:
+  - name: Leather armor
+    description: Current Leather armor baseline; no extra Block or Protection. Fixed source AC 14 and speed remain
+      unchanged.
+  reactions:
+  - name: Hellish Rebuke (1/day)
+    description: |-
+      After a creature it can see within 60 feet damages it, spend its reaction and use verbal and somatic components. The creature makes the source DC 14 Dexterity save, taking 16 (3d10) fire damage on failure or half on success. This self-contained second-level effect cannot be Blocked and spends no spell slot.
+  hp_max_variant: 80
+- name: Infernal Behemoth
+  group: Smash and grab
+  reference: Smash and grab.docx / Infernal Behemoth
+  encounter_theme: Fiends & cults
+  meta: Large fiend (Infernal Descendant), chaotic evil
+  size: Large
+  type: fiend
+  alignment: chaotic evil
+  cr: '7'
+  xp: 2,900
+  ac: 18 (natural armor)
+  block: 0 / +0
+  hp: 142 (15d10 + 60)
+  speed: 25 ft.
+  abilities:
+    str: '22'
+    dex: '10'
+    con: '18'
+    int: '7'
+    wis: '11'
+    cha: '12'
+  skills: Intimidation +5
+  senses: darkvision 60 ft., passive Perception 10
+  languages: Common, Infernal
+  traits:
+  - name: Menacing Presence
+    description: |-
+      A creature that starts its turn within 30 feet and can see the Behemoth makes a DC 15 Wisdom save or becomes Afraid until the end of that turn. Use the existing Afraid condition and its escalation rules, replacing the undefined Frightened condition.
+  - name: Fiendish Durability
+    description: |-
+      When damage would reduce it to 0 HP, it makes a Constitution save with DC 5 + the damage taken. On success it drops to 1 HP instead. This cannot prevent being reduced to 0 by radiant damage or a critical hit.
+  actions:
+  - name: Multiattack
+    description: Make two Maul attacks.
+  - name: Maul
+    description: "Melee attack: +10 to hit; reach 10 ft.; one target; Block DC 18. On an unblocked strike, deal\
+      \ 19 (3d8 + 6) bludgeoning damage. "
+  - name: Ground Slam
+    description: |-
+      Make a separate +10 melee attack roll against every other creature within 10 feet, using the source's explicit 10-foot area rather than its conflicting reach 5 notation. Each hit can be Blocked separately against DC 18. An unblocked strike deals 17 (2d10 +6) bludgeoning damage and forces that target to make a DC 16 Strength save or fall Prone.
+  damage_resistances: fire; bludgeoning, piercing and slashing from nonmagical attacks
+  saving_throws: STR +10, CON +8
+  reactions:
+  - name: Retaliatory Strike
+    description: |-
+      When a creature within its Maul reach damages it, make one Maul attack against that creature, with the normal Block DC and unblocked-strike rules.
+  hp_max_variant: 210
+- name: Infernal Hound
+  group: Smash and grab
+  reference: Smash and grab.docx / Infernal Hound
+  encounter_theme: Fiends & cults
+  meta: Medium fiend (Infernal Descendant), chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '3'
+  xp: '700'
+  ac: 15 (natural armor)
+  block: 1 / +1
+  hp: 45 (7d8 + 14)
+  speed: 50 ft.
+  abilities:
+    str: '17'
+    dex: '12'
+    con: '14'
+    int: '6'
+    wis: '13'
+    cha: '6'
+  skills: Perception +5
+  senses: darkvision 60 ft., passive Perception 15
+  languages: understands Infernal but cannot speak
+  traits:
+  - name: Keen Hearing and Smell
+    description: Advantage on Wisdom (Perception) checks based on hearing or smell.
+  - name: Pack Tactics
+    description: |-
+      Advantage on an attack roll if an ally of the hound is within 5 feet of the target and that ally is not Incapacitated.
+  actions:
+  - name: Bite
+    description: "Melee attack: +5 to hit; reach 5 ft.; one target; Block DC 13. On an unblocked strike, deal 7\
+      \ (1d8 +3) piercing damage. "
+  - name: Fire Breath (Recharge 5-6)
+    description: |-
+      Exhale a 15-foot cone. Creatures in it make a DC 12 Dexterity save, taking 21 (6d6) fire damage on failure or half on success. This saving-throw area cannot be Blocked. After use, roll 1d6 at the start of each turn;5-6 restores the breath.
+  damage_resistances: fire
+  reactions:
+  - name: Master's Best Friend
+    description: |-
+      When an ally takes damage from a creature within the hound's 5-foot Bite reach, make one Bite attack against that creature.
+  hp_max_variant: 70
+- name: Infernal Healer
+  group: Smash and grab
+  reference: Smash and grab.docx / Infernal Healer
+  encounter_theme:
+  - Fiends & cults
+  - Magic & artifice
+  meta: Medium fiend (Infernal Descendant), chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '8'
+  xp: 3,900
+  ac: 16 (natural armor)
+  block: 2 / +2
+  hp: 105 (14d8 + 42)
+  speed: 30 ft.
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '16'
+    int: '12'
+    wis: '18'
+    cha: '16'
+  skills: Medicine +8, Insight +8
+  senses: darkvision 60 ft., passive Perception 14
+  languages: Common, Infernal
+  traits:
+  - name: Fiendish Vitality
+    description: |-
+      At the start of its turn, regain 10 HP if it has at least 1 HP. After it takes radiant damage, this regeneration does not function at the start of its next turn.
+  - name: Aura of Resilience
+    description: Friendly creatures within 10 feet have advantage on saves against poison and disease.
+  actions:
+  - name: Multiattack
+    description: Make two Heavy Mace attacks.
+  - name: Heavy Mace
+    description: |-
+      Melee attack: +7 to hit; reach 5 ft.; one target; Block DC 15. On an unblocked strike, deal 10 (2d6 +3) bludgeoning damage plus 5 (2d4) fire damage. The fire rider is part of the blockable strike.
+  - name: Corrupting Touch
+    description: |-
+      Melee attack: +7 to hit; reach 5 ft.; one target; Block DC 15. On an unblocked strike, deal 13 (3d6 +3) necrotic damage. On the unblocked strike, the target makes a DC 15 Constitution save or becomes Poisoned for 1 minute. It repeats the save at the end of each of its turns, ending Poisoned on success. Use current Poisoned: disadvantage on saves and skill checks.
+  - name: Infernal Restoration (3/day)
+    description: |-
+      Touch a creature and restore up to 30 HP, also curing poison and disease currently affecting it. Apply current Diseased healing reduction while resolving a healing effect if that condition still applies.
+  - name: Fiendish Revival (1/day)
+    description: |-
+      Revive a fiendish ally within 30 feet that died within the last minute. It returns with half its maximum HP and may immediately take one action. This self-contained source power does not spend class spell slots.
+  - name: Plague of Despair (Recharge 6)
+    description: |-
+      Choose creatures within 30 feet. Each makes a DC 16 Constitution save, taking 36 (8d8) necrotic damage on failure or half on success; this saving-throw area cannot be Blocked. For the source's undefined healing multiplier, use the existing Mass Cure Wounds healing portion: choose up to six fiendish allies within the 30-foot radius; each regains 3d8 +4 HP. It does not affect undead or constructs. Healing is independent of how many enemies took damage; do not multiply it by the damage total. The complete action shares one recharge: after use roll 1d6 at the start of each turn; a 6 restores it.
+  damage_resistances: fire; bludgeoning, piercing and slashing from nonmagical attacks
+  saving_throws: CON +7, WIS +8
+  reactions:
+  - name: Protective Ward
+    description: |-
+      When a friendly creature within 30 feet takes damage, spend its reaction to reduce that instance of damage by 1d10.
+  legendary_actions:
+  - name: Legendary action pool
+    description: |-
+      3 legendary actions per round; use one option at the end of another creature's turn and pay its listed cost. Restore spent legendary actions at the start of the Healer's turn.
+  - name: Detect (1 action)
+    description: Make a Wisdom (Perception) check.
+  - name: Corrupting Touch (1 action)
+    description: Make one Corrupting Touch attack.
+  - name: Infernal Mend (2 actions)
+    description: Touch a fiendish ally within 5 feet and restore 20 HP to it.
+  hp_max_variant: 154
+- name: arcane imp
+  group: Workbook reference creatures
+  reference: dnd spreadsheet.xlsx / creatures!A21:P21
+  encounter_theme:
+  - Magic & artifice
+  - Fiends & cults
+  meta: small humanoid fiend elemental
+  cr: '2'
+  ac: '16'
+  block: 1 / +3
+  hp: 3d6 + 6
+  speed: 30ft, fly
+  abilities:
+    str: '9'
+    dex: '16'
+    con: '16'
+    int: '14'
+    wis: '11'
+    cha: '10'
+  traits:
+  - name: Traits
+    description: resistance to magical damage
+  properties: |-
+    Arcane nature: Knows 3 arcane or occult cantrips, gains proficiency with arcana and a +7 bonus to arcana checks.
+  actions:
+  - name: Claw +6
+    description: 1d6+4, DC 14, magical
+  notes:
+  - |-
+    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
+- name: Emberhorn Satyr
+  group: Corrupted horned fiends
+  reference: Elven resource batch / 2026-12-03 / Emberhorn Satyr
+  encounter_theme: [Magic & artifice, Forests]
+  description: A horned pact-fiend wields heat through claw and gesture. Some were transformed horned elves; this
+    origin is optional and says nothing about ordinary satyrs or elven houses.
+  meta: Medium fiend, chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '4'
+  ac: '15'
+  hp: 78 (12d8 + 24)
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '15'
+    con: '14'
+    int: '12'
+    wis: '13'
+    cha: '15'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common, Elvish, Infernal, Orcish
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Fiendish transformation
+    description: Its fixed AC, darkvision and fiery claws are individual fiend powers. It has no elf trait, Tracing
+      or racial rest-die pool.
+  actions:
+  - name: Multiattack
+    description: Make two attacks in any combination of Claw and Fire Bolt. Resolve each attack and Block separately.
+  - name: Claw
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 slashing
+      plus 1d6 fire damage.'
+  - name: Fire Bolt
+    description: 'Ranged attack: +4 to hit, range 100 ft., one target; Block DC 12. Unblocked strike: 2d12 fire
+      damage.'
+  - name: Ember Burst (1/day)
+    description: Choose a visible point within 100 ft. Each creature within 20 ft. makes a DC 12 Dexterity save,
+      taking 6d6 fire damage on failure or half on success. Requires a spoken invocation and free hand, no material
+      component. Cannot be Blocked. Ignites unattended flammable objects, not worn equipment or creatures automatically.
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: None. Natural attacks and innate defenses are not worn equipment.
+  ability_score_status: sourced
+  skills: Stealth +4
+- name: Gloamknife Satyr
+  group: Corrupted horned fiends
+  reference: Elven resource batch / 2026-12-03 / Gloamknife Satyr
+  encounter_theme: [Magic & artifice, Forests]
+  description: A transformed horned infiltrator shapes a dark blade and uses broken light to disappear. Its corruption
+    is an individual history, not a universal ancestral alignment.
+  meta: Medium fiend, chaotic evil
+  size: Medium
+  type: fiend
+  alignment: chaotic evil
+  cr: '2'
+  ac: '15'
+  hp: 55 (10d8 + 10)
+  speed: 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '12'
+    dex: '17'
+    con: '13'
+    int: '11'
+    wis: '13'
+    cha: '14'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Common, Elvish, Infernal, Orcish
+  traits:
+  - name: Fiendish shadows
+    description: Fixed AC 15 and darkvision are individual fiend adaptations. The physical Short sword's attacks
+      are magical; it adds 1d4 necrotic damage only on an unblocked strike. No ordinary elf racial resources apply.
+  actions:
+  - name: Multiattack
+    description: Make two Gloam Blade attacks, choosing physical strikes or projections. Resolve each attack and
+      Block separately.
+  - name: Gloam Blade
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
+      plus 1d4 necrotic damage. Current Short sword: Balanced, Light, Swift; in two hands physical damage is 1d8
+      + 3 piercing instead. No shield is carried.'
+  - name: Gloam Projection
+    description: 'Ranged attack: +5 to hit, range 30 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
+      plus 1d4 necrotic damage. A creature-specific magical projection using Dexterity, not a thrown weapon; requires
+      wielding its Short sword.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: Short sword (trained, darkly enchanted); no armor or shield.
+  ability_score_status: sourced
+  saving_throws: Dex +5
+  skills: Perception +3, Stealth +7
+  bonus_actions:
+  - name: Shadow Stealth
+    description: Attempt Hide while in dim light or darkness, following ordinary cover/concealment requirements;
+      darkvision or other senses can still defeat concealment.
+  - name: Swift Short Sword
+    description: While wielding its Short sword in two hands, make one physical Gloam Blade attack. Shares its one
+      bonus action with Shadow Stealth.
+- name: Firebreathing Siege Mammoth
+  group: Siege beasts
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=7 / Rakdos Mammoth
+  encounter_theme:
+  - Settlements & roads
+  - Fiends & cults
+  description: |-
+    A colossal infernal parade beast carries chains and a raised howdah, sweeping obstacles aside with tusks and bursts of fire.
+  meta: Huge fiend, neutral evil
+  size: Huge
+  type: fiend
+  alignment: neutral evil
+  cr: '7'
+  ac: '13'
+  hp: '132'
+  speed: 40 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '22'
+    dex: '11'
+    con: '20'
+    int: '5'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Understands Common and Infernal but cannot speak
+  traits:
+  - name: Trampling Charge
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Gore strike against it on the same turn, the target makes a DC 15 Strength save; on failure it falls Prone.
+  - name: Siege Beast
+    description: It deals double damage to objects and structures.
+  - name: Bloodied Rampage
+    description: While below half its maximum HP, it has advantage on melee attacks.
+  - name: Relentless Frame
+    description: |-
+      It has advantage on saving throws against being Grappled, Snared, Stunned or put to magical sleep. This applies when an effect calls for a save; it adds no automatic escape from a grapple.
+  actions:
+  - name: Gore
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 18 (3d8 + 6) piercing damage.
+  - name: Stomp
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 21 (3d10 + 6) bludgeoning damage.
+  - name: Fire Trunk (recharge 5–6)
+    description: |-
+      As an action, spray fire in a 30-foot cone. Creatures there make a DC 14 Dexterity save, taking 24 (8d6) fire damage on failure or half on success. This save-only area effect cannot be Blocked. At the start of its turn, roll a d6 if this action is spent; it recharges on 5 or 6.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Rakdos Mammoth
+    method: Reusable species or role title; original identity retained in evidence.
+  damage_resistances: Fire; bludgeoning, piercing and slashing from nonmagical weapons
+  condition_immunities: Shaken, Afraid, Terrified
+- name: Many-Eyed Maw Demon
+  group: Many-eyed maw demons
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 10 / Chaos Eater
+  encounter_theme:
+  - Dungeons & lairs
+  - Fiends & cults
+  meta: Large fiend (demon), chaotic evil
+  size: Large
+  type: fiend
+  alignment: chaotic evil
+  cr: '2'
+  xp: '450'
+  ac: '14'
+  hp: '52'
+  speed: 25 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '15'
+    dex: '11'
+    con: '14'
+    int: '10'
+    wis: '10'
+    cha: '6'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: passive Perception 10
+  languages: —
+  source_naming:
+    original_name: Chaos Eater
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: |-
+    A broad, many-eyed maw balanced on two grasping tentaclaws, guarding deep chambers and consuming captured prey.
+  traits:
+  - name: Multiple Eyes
+    description: |-
+      Has advantage on saving throws against Blinded and can see in all directions at once. This grants no darkvision, sight through cover, or detection of Invisible creatures.
+  - name: Two Tentaclaws
+    description: |-
+      Each tentaclaw can hold one creature, at most two total. A held creature is Grappled and can spend an action for a DC 14 Strength or Dexterity check to escape. Release without an action, the demon becoming Incapacitated or separation beyond 5 ft. ends that hold. A Tentaclaw attack needs a free tentaclaw or one already holding that target. The current Grappled move-action contested Strength option still applies. Captives occupy legal adjacent spaces; carrying any captive no larger than the demon halves speed once, and a larger captive anchors it until released.
+  - name: Gullet
+    description: |-
+      Can contain one Medium or smaller creature. A swallowed victim is Blinded and Snared, has total cover from outside attacks/effects and cannot target outside through that cover, but can act against the demon from inside using normal range and the demon’s normal AC/defenses. At the end of each demon turn, the victim takes 21 (6d6) acid damage automatically, without Block. Track actual damage the victim deals from inside during each turn. If it deals at least 20 damage in a single turn, the demon makes a DC 15 Constitution save at the end of that turn; failure regurgitates the victim Prone in unoccupied space within 5 ft. If the demon cannot make that save, it fails. Check this threshold at most once per turn; extra damage does not demand extra saves. As an action it may regurgitate its current victim or corpse using the same ejection procedure; a corpse continues to occupy its one gullet slot until removed. On the demon’s death the acid ticks stop, Snared from this gullet ends, and the victim can leave the corpse by spending 10 ft. of movement, exiting Prone; Blinded from the gullet ends on exit. An adjacent helper can spend an action to pull a victim from the dead demon. Ejection uses the nearest free space if no adjacent one exists, without granting an extra turn.
+  - name: Power Nature
+    description: |-
+      Its weapon attacks, corrosive spray and digestive acid are nonmagical creature effects.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two Tentaclaw attacks. Resolve each attack and Block separately. Corroding Spray and Toss and Eat are separate actions and cannot replace or join this routine.
+  - name: Tentaclaw
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 11 (2d8 + 2) slashing damage. A creature struck is also held by that tentaclaw, without an initial save, if the limb is free or already holds that target. The hold and damage require an unblocked strike.
+  - name: Corroding Spray
+    description: |-
+      Each creature in a 15-ft. cone makes a DC 15 Dexterity save. On failure, choose uniformly at random one item among that creature’s worn armor and wielded weapons. If it has no eligible item, no effect. The chosen weapon gains a permanent cumulative −1 penalty to its damage rolls, or armor a permanent cumulative −1 AC penalty. Track corrosion separately from the item’s intrinsic bonuses; at five such penalties the item is destroyed. Weapon penalties change neither attack bonus nor Block DC; armor penalties do not reduce Block or other item benefits before destruction. Apply the weapon penalty once to its primary weapon-damage component per strike, not separately to every die or added damage rider; that component cannot become negative. Carried gear, bodies, ammunition and shields not being wielded as weapons are outside this item pool. No material or magic-item exception is inferred. Success has no effect. This causes no creature HP damage or Melting, uses no attack roll and cannot be Blocked; ordinary rest/cleaning does not remove permanent corrosion.
+  - name: Toss and Eat
+    description: |-
+      Spend an action to swallow one Medium or smaller creature already Grappled by one of its tentaclaws, if its gullet is empty. No new attack roll, save or Block is made. Every tentaclaw hold this demon has on that victim ends, freeing all those limbs; its holds on any different creature remain. Apply Gullet to the swallowed victim instead. This creates no second stomach and adds no immediate acid damage.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check +0. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Famine Spirit
+  group: Famine-spirit folklore
+  encounter_theme:
+  - Horror & hauntings
+  - Fiends & cults
+  meta: Medium fiend, neutral evil
+  size: Medium
+  type: fiend
+  alignment: neutral evil
+  cr: '7'
+  xp: '2900'
+  ac: '15'
+  hp: 110 (13d8 + 52)
+  speed: 30 ft., fly 30 ft. (hover)
+  block: 3 / +3 check
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '18'
+    int: '14'
+    wis: '17'
+    cha: '18'
+  proficiency_bonus: '+3'
+  ability_score_status: authored
+  saving_throws: CON +7, WIS +6, CHA +7
+  skills: Perception +6, Stealth +6
+  senses: darkvision 120 ft., passive Perception 16
+  languages: Common, Abyssal
+  damage_resistances: cold, necrotic; bludgeoning, piercing and slashing damage from nonmagical weapons
+  damage_immunities: poison
+  condition_immunities: Diseased, Poisoned
+  description: A gaunt, ash-colored figure with chaff falling from its sleeves and tiny teeth stirring in its shadow. It haunts
+    hoarded grain, calling unnatural rats and leaving the scent of spoiled flour behind it.
+  source_naming:
+    original_name: Hollow Maw / Grain-Thief
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  traits:
+  - name: Gnawing Presence
+    description: Each other creature that ends its turn within 5 ft. of the spirit takes 7 (2d6) necrotic damage. Rats and
+      rat swarms are unaffected. This automatic damage cannot be Blocked.
+  - name: Ruin a Granary (1/24 hours)
+    description: The spirit can spend 10 uninterrupted minutes within 5 ft. of one unattended pile of harvested, nonmagical
+      food weighing no more than 1000 lb. At the end the food becomes spoiled and inedible; no creature takes damage or contracts
+      a disease merely by being nearby. Worn or carried supplies, living plants and creatures are ineligible. During this
+      work it must spend its action each turn, cannot move away, and may take no other action or bonus action. Becoming Incapacitated,
+      taking damage or losing contact ends the attempt without spoiling the food. The daily use is expended when the attempt
+      begins and returns after 24 hours. Replacing the food or an existing effect that explicitly restores spoiled food can
+      restore the supply; this power grants no new restoration spell.
+  - name: Power Nature
+    description: Gnawing Presence, Withering Claw, Devouring Draught, Ruin a Granary and Call Famine Rats are magical creature
+      effects, not cast spells. The spirit has a tangible body and does not gain the Ethereal condition or an ability to pass
+      through solid objects.
+  actions:
+  - name: Multiattack
+    description: Makes two Withering Claw attacks. Resolve each attack and Block separately. Its other actions cannot replace
+      or join this routine.
+  - name: Withering Claw
+    description: 'Melee attack: +7 to hit, reach 5 ft., one creature; Block DC 15. Unblocked strike: 15 (2d10 + 4) necrotic
+      damage.'
+  - name: Devouring Draught (Recharge 5–6)
+    description: 'Each other creature in a 30-ft. cone makes a DC 15 Constitution save. Failure: 28 (8d6) necrotic damage
+      and Hobbled until the end of its next turn. Success: half damage and no Hobbled. Total cover protects. Reapplication
+      only refreshes this short duration. This save-only effect cannot be Blocked. While expended, roll 1d6 at the start of
+      each of the spirit''s turns; recharge on 5 or 6.'
+  - name: Call Famine Rats (1/24 hours)
+    description: Conjures one existing Swarm of Famine Rats in an unoccupied space the spirit can see within 30 ft. The swarm
+      is allied to the spirit and uses its complete current canonical profile, including its own HP, Block and ordinary actions.
+      Its first turn occurs immediately after the spirit's next turn, and its later turns occur immediately after the spirit's
+      turn each round. The spirit may spend a bonus action to issue a simple command to this swarm within 120 ft.; on its
+      next turn the swarm follows that command if able. With no new command it takes Dodge and uses movement only to avoid
+      immediate danger. The swarm remains for 1 minute, until reduced to 0 HP, or until the spirit dies or becomes Incapacitated,
+      whichever comes first, and then vanishes. Only one swarm conjured by this spirit can exist at once; no actual nearby
+      swarm is duplicated or absorbed. The use returns after 24 hours.
+  block_rules: Rested Block is max(0, Dexterity modifier), here 3; check +3. Natural armor grants no equipment Block or armor
+    training. After a hit and before damage, spend 1 Block and make the check against the attack's Block DC; success negates
+    its blockable damage and attached unblocked-strike effects. Critical hits impose disadvantage on this check. Saving-throw-only
+    and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent
+    Block returns after a rest.
+  reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Hollow Maw / Grain-Thief

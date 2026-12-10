@@ -31,10 +31,15 @@ entries:
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 60/240 ft. Unblocked strike: 2d10 Necrotic.'
   - name: Release Soul
     description: |-
-      Action; expend one collected soul and choose one source benefit. Guide: advantage on attack rolls until the end of its next turn. Harm: make one Death Shard attack; an unblocked strike deals an additional 2d10 necrotic damage and forces a DC 15 Constitution save or Paralyzed until the end of the target's next turn. Heal: regain 4d10 HP. Trap: create one soul stone containing that soul; only one soul stone can exist at a time. The current Resurrect spell is the identified existing alternative to the unavailable Wish spell for restoring a soul trapped this way; on successful restoration the stone is destroyed. Source benefits, dice and durations are retained.
-  - name: Consume Soul (existing alternative)
+      Action; expend one collected soul and choose one benefit.
+
+      * Guide: advantage on attack rolls until the end of its next turn.
+      * Harm: make one Death Shard attack; an unblocked strike deals an additional 2d10 necrotic damage and forces a DC 15 Constitution save or Paralyzed until the end of the target's next turn.
+      * Heal: regain 4d10 HP.
+      * Trap: create one soul stone containing that soul; only one soul stone can exist at a time. The current Resurrect spell can restore a soul trapped this way; on successful restoration the stone is destroyed.
+  - name: "Consume Soul"
     description: |-
-      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone as specified by the source). Use the existing current Occult Harvest burn-soul option: restore 3d10 HP to yourself or one undead within 10 ft. The soul is consumed. This supplies the omitted Consume Soul effect with an identified existing rule.
+      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone). Use the current Occult Harvest burn-soul option: restore 3d10 HP to yourself or one undead within 10 ft. The soul is consumed.
   additional_rules: |-
     Senses: darkvision 120 ft.; passive Perception 16
     Languages: Common, Giant, Primordial
@@ -43,14 +48,13 @@ entries:
     3/day each: Raise zombies, Wither
   senses: darkvision 120 ft.; passive Perception 16
   languages: Common, Giant, Primordial
-  immunities: necrotic; poison; posioned
+  immunities: "necrotic; poison; poisoned"
   resistances: bludgeoning NM; piercing NM; slashing NM
   vulnerabilities: radiant
   saving_throws: STR +7; DEX +0; CON +10; INT +6; WIS +6; CHA +3
   height: 15 ft
   weight: 2000 pounds
-  armor_rules: |-
-    Source splint uses existing Splint armor suit: Block 1, Protection 3, Physical reduction 1, Bulk 8, Slow 3. Source AC 17 and speed 40 ft. are retained as fixed creature statistics.
+  armor_rules: "Splint armor suit: Block 1, Protection 3, Physical reduction 1, Bulk 8, Slow 3. AC 17 and speed 40 ft. are fixed creature statistics."
   cr: '9'
   ability_score_status: sourced
   block: 1 pool / +14 check (STR +7, trained armor +4, Protection 3); armor floor 1
@@ -60,25 +64,15 @@ entries:
   spell_save_dc: 15
   spell_references:
   - source_spell: speak with dead
-    name: Question evil
+    name: "Question Evil"
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: |-
-      Casting: action.
-
-      Range: 60 ft.
-
-      Duration: instant.
-
-      Components: verbal, somatic.
-
-      As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
-      The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
+    current_rule: "Casting: Action.\n\nRange: 60 ft.\n\nDuration: Instant.\n\nComponents: Verbal, somatic.\n\nAs an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer."
   - source_spell: detect magic
-    name: arcane eye
+    name: "Arcane Eye"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -95,7 +89,7 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: animate dead
-    name: Raise zombies
+    name: "Raise Zombies"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -120,15 +114,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 foot sphere within 60 feet.
-
-      Components: somatic.
-
-      As an action, cause an 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
-      Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -146,8 +132,7 @@ entries:
       Components: somatic, verbal.
 
       As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.
-  multiattack: |-
-    The source permits repeated physical attacks: Greataxe (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Greataxe (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   size: Huge
   type: giant
 - name: Death Titan
@@ -174,26 +159,32 @@ entries:
   - name: Innate Spellcasting
     description: The giant's innate spellcasting ability is Charisma (spell save DC 20).
   - name: Fall Undead
-    description: Every time when he got's hit by more than 10% of his current HP 1 dead creature falls from his
-      body.
+    description: |-
+      Whenever it takes a hit for more than 10% of its current HP, 1 dead creature falls from its body.
   actions:
   - name: Greatsword (2x)
-    description: 'Attack +15 to hit; Block DC 23. Reach/range: 15 ft.. Unblocked strike: 4d12+8 + 4d6 Slashing +
-      necrotic.'
+    description: |-
+      Attack +15 to hit; Block DC 23. Reach/range: 15 ft. Unblocked strike: 4d12+8 + 4d6 Slashing + necrotic.
   - name: Death Shard (1x)
     description: 'Attack +12 to hit; Block DC 20. Reach/range: 60/240 ft. Unblocked strike: 4d10 Necrotic.'
   - name: Release Soul
     description: |-
-      Action; expend one collected soul and choose one source benefit. Guide: advantage on attack rolls until the end of its next turn. Harm: make one Death Shard attack; an unblocked strike deals an additional 4d10 necrotic damage and forces a DC 20 Constitution save or Paralyzed until the end of the target's next turn. Heal: regain 8d10 HP. Trap: create one soul stone containing that soul; only one soul stone can exist at a time. The current Resurrect spell is the identified existing alternative to the unavailable Wish spell for restoring a soul trapped this way; on successful restoration the stone is destroyed. Source benefits, dice and durations are retained.
-  - name: Consume Soul (existing alternative)
+      Action; expend one collected soul and choose one benefit.
+
+      * Guide: advantage on attack rolls until the end of its next turn.
+      * Harm: make one Death Shard attack; an unblocked strike deals an additional 4d10 necrotic damage and forces a DC 20 Constitution save or Paralyzed until the end of the target's next turn.
+      * Heal: regain 8d10 HP.
+      * Trap: create one soul stone containing that soul; only one soul stone can exist at a time. The current Resurrect spell can restore a soul trapped this way; on successful restoration the stone is destroyed.
+  - name: "Consume Soul"
     description: |-
-      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone as specified by the source). Use the existing current Occult Harvest burn-soul option: restore 3d10 HP to yourself or one undead within 10 ft. The soul is consumed. This supplies the omitted Consume Soul effect with an identified existing rule.
-  - name: Summon Wraith (1/day)
+      Action; spend one collected soul, or one soul stone held by the giant (destroying the stone as specified by the source). Use the existing current Occult Harvest burn-soul option: restore 3d10 HP to yourself or one undead within 10 ft. The soul is consumed.
+  - name: "Summon Wraith (1/Day)"
     description: |-
-      Action; summon one Wraith into an unoccupied space within 60 ft. It acts as an ally and remains for 10 minutes, until it dies, or until dismissed by the titan as an action. This complete ability is already supplied in the campaign notes.
+      Action; summon one Wraith into an unoccupied space within 60 ft. It acts as an ally and remains for 10 minutes, until it dies, or until dismissed by the titan as an action.
   description: |-
     Death titans are dastardly giants that are feared as masters of undeath and necromantic lore. A death titan is constantly surrounded by wisps of translucent smoke that grow thicker the more souls it has gathered. Within the smoke, the tormented faces of those whose souls it has taken can be seen.
-    This titan wields the power of death and darkness. He's huge (about 50 ft/15m tall), muscular, and armed with black plate armor (though its open around his ribs and stomach) and a jagged greatsword, ornamented with dangling human and not-so-human skulls. His chest cavity is stuffed with various corpses, that slowly fall from his exposed rib cage as he moves.. and army of undead that fall from him.
+
+    This titan wields the power of death and darkness. It is huge (about 50 ft/15m tall), muscular, and armed with black plate armor (though it is open around its ribs and stomach) and a jagged greatsword ornamented with dangling human and not-so-human skulls. Its chest cavity is stuffed with various corpses that slowly fall from its exposed rib cage as it moves, forming an army of undead.
   additional_rules: |-
     Senses: darkvision 120 ft, passive Perception 20
     Languages: Common, Giant, Primordial
@@ -218,25 +209,15 @@ entries:
   spell_save_dc: 20
   spell_references:
   - source_spell: speak with dead
-    name: Question evil
+    name: "Question Evil"
     group: Oath spells
     source: draft-spells/lvl-1-oath-spells.yaml
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '1'
-    current_rule: |-
-      Casting: action.
-
-      Range: 60 ft.
-
-      Duration: instant.
-
-      Components: verbal, somatic.
-
-      As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
-      The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
+    current_rule: "Casting: Action.\n\nRange: 60 ft.\n\nDuration: Instant.\n\nComponents: Verbal, somatic.\n\nAs an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer."
   - source_spell: circle of death
-    name: Necrotic pulse
+    name: "Necrotic Pulse"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -253,7 +234,7 @@ entries:
 
       As an action, project a wave of energy out up to 50 ft around the caster. Enemy creatures struck take 1d6 + casting bonus necrotic damage and the caster gains 1d3 arcane health per creature hit. The effect restores 1d20 health to the caster if it slays at least a small or larger creature, and that creatures remains are considered as touch range of the caster for the purposes of spells and abilities until the end of their next round.
   - source_spell: create undead
-    name: Create greater undead
+    name: "Create Greater Undead"
     group: Arcane spells
     source: draft-spells/lvl-6-arcane-spells.yaml
     rule: |-
@@ -281,7 +262,7 @@ entries:
       * Crucified, Skewered, staked, or speared corpse -> Penitent ghoul - Has +2 max rest dice. Can spend 1 rest die to grant it to an ally or other undead.
       * Headless corpse -> Aspect ghoul - Choose an element. A spark of it occupies the targets head, granting it true sight at a range of 80 ft. Spells the target casts that deal the chosen kind of elemental damage, or are associated with that element have their level increased by 1.
   - source_spell: detect magic
-    name: arcane eye
+    name: "Arcane Eye"
     group: Arcane cantrips
     source: spells/arcane_cantrips.yaml
     rule: |-
@@ -298,7 +279,7 @@ entries:
 
       As an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft.
   - source_spell: animate dead
-    name: Raise zombies
+    name: "Raise Zombies"
     group: Arcane spells
     source: draft-spells/lvl-4-arcane-spells.yaml
     rule: |-
@@ -323,15 +304,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 foot sphere within 60 feet.
-
-      Components: somatic.
-
-      As an action, cause an 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.
-      Passive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.
+    current_rule: "Casting: Action.\n\nRange: 100 feet.\n\nComponents: Verbal.\n\nAs an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\nThe spell cannot overcome direct sun.\n\nPassive: Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
   - source_spell: blight
     name: Wither
     group: Arcane spells
@@ -349,8 +322,7 @@ entries:
       Components: somatic, verbal.
 
       As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.
-  multiattack: |-
-    The source permits repeated physical attacks: Greatsword (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Greatsword (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   size: Gargantuan
   type: giant
   alignment: neutral evil
@@ -396,7 +368,7 @@ entries:
   equipment:
   - name: Oversized anchor
     description: |-
-      Two-handed, Inaccurate, Unwieldy; uses current War Maul handling with the creature's explicitly oversized3d6 dice.
+      Two-handed, Inaccurate, Unwieldy; uses current War Maul handling with the creature's explicitly oversized 3d6 dice.
   bonus_actions:
   - name: Haul the Catch
     description: |-
@@ -445,16 +417,14 @@ entries:
   - name: Multiattack
     description: Makes one Claw and one Trident attack, or uses Barbed Net.
   - name: Claw
-    description: 'Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 slashing
-      damage. '
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 slashing damage.
   - name: Trident
     description: |-
       Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 6 piercing damage. Versatile 2d4 in two hands; Throw 20/40. Only one hand is available while holding the net.
   - name: Barbed Net
-    description: "Ranged attack: +5 to hit, range 10/20 ft., one target; Block DC 13. Unblocked strike: 1d6 piercing\
-      \ damage. A Medium or smaller creature is Snared. Escape action: STR or DEX DC 13. At the start of each of\
-      \ its turns it takes 1d6 piercing until freed. An adjacent ally can use an action to cut the net (AC 10, HP\
-      \ 5), freeing it. One net/target at a time. Successful Block prevents the snare and its ongoing damage. "
+    description: |-
+      Ranged attack: +5 to hit, range 10/20 ft., one target; Block DC 13. Unblocked strike: 1d6 piercing damage. A Medium or smaller creature is Snared. Escape action: STR or DEX DC 13. At the start of each of its turns it takes 1d6 piercing until freed. An adjacent ally can use an action to cut the net (AC 10, HP 5), freeing it. One net/target at a time. Successful Block prevents the snare and its ongoing damage.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.

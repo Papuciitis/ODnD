@@ -2,6 +2,10 @@
 
 Find the spell in `data/spells/` or `data/draft-spells/`. Edit its rules and upgrades there; edit any creature profile in its family file under `data/monsters/`, then rebuild. A new spell needs an entry in an existing collection or a new file with the same `section` and `entries` wrapper. No code change or registration step is needed for these supported fields.
 
+The added Excel entries live in `data/spells/workbook-*.yaml`, grouped by tradition and, for Oath, level range. They are normal spell-list entries. Edit their rules directly in those YAML files. `source_workbook` records the original file, sheet and row for comparison; it does not supply or override their current rules. The original workbook remains under `reference/spells/workbook/`, outside the site. Missing source effects and the copied Jackal TODO are marked with `draft_note` rather than invented rules.
+
+A workbook spell with a nonempty `draft_note` also appears in Pending reviews with that note shown openly. Missing effects use the missing-source status; copied placeholders retain their existing possible-counterpart review. Complete the source rules in the owning YAML and clear the draft note when resolved. An independent version comparison can remain pending afterward. No duplicate review file is needed.
+
 This is an illustrative entry, not an added game rule:
 
 ```yaml
@@ -36,6 +40,8 @@ Leave fields absent when the rule does not supply them. Optional `area`, `higher
 ## Upgrades
 
 `upgrades` works on cantrips, hexes and leveled spells. Keep the spell's actual `lvl`; an upgrade list does not make it a cantrip. `meta.name` is the heading, and `meta.desc` is the introduction. Keep character-level instructions and automatic improvements there. Character-level pick schedules are derived from that introduction, so retain its complete wording when editing. An automatic improvement section can have `items: []`. Spell-slot improvements stay in `higher_levels`.
+
+Explicit character-level lists support both ordinal and plain numbers with `level` or `lvl`. A printed instruction to pick one upgrade when learning the spell grants one choice while that spell is known, including when learned at a later level. This does not grant another pick at each later level. Creature-specific choice menus, such as the eidolon's forms and later improvements, stay with the spell's printed summon rules; they do not automatically change the caster's statistics.
 
 For upgrades unlocked by a skill bonus, add `meta.unlock` beside the printed introduction. Seanse of prayer uses its original rule:
 

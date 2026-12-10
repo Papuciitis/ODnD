@@ -66,6 +66,9 @@
     if (content !== undefined) node.textContent = String(content);
     return node;
   }
+  if (globalThis.ReviewFeedback && byId("dev-feedback")) {
+    byId("dev-feedback").append(globalThis.ReviewFeedback.devToolbar({el}));
+  }
   const cap = text => String(text).charAt(0).toUpperCase() + String(text).slice(1);
   const countText = n => n.toLocaleString("en") + (n === 1 ? " entry" : " entries");
   const plain = value => value === null || typeof value !== "object";
@@ -209,13 +212,18 @@
     document.title = name + " · ODnD";
     return h;
   }
-  function geomancyNotice() {
+  function geomancyNotice(section) {
     const note = el("aside", "geomancy-review-note");
     note.setAttribute("aria-label", "Pending reviews");
     note.append(el("strong", "", "Pending reviews"));
     note.append(el("p", "", "Spell drafts, ability proposals, unresolved decisions and source gaps that still need V.'s attention. Read the full source descriptions, author notes, proposed future use and findings together. Proposals await approval before joining the current rules and character sheet."));
     note.append(link("Current spell rules", {section: "spells"}, "text-link"));
     note.append(el("p", "", "Hex spell drafts and ★ hex-dependent abilities are included here. Use the group or status filters to focus the review. Stars on original entries link to their abilities; keep, rewrite, replace and delete decisions are still pending."));
+    if (section?.spreadsheet_review) {
+      note.append(el("p", "", "Spreadsheet overlaps include both complete versions for comparison. The coverage list accounts for every spell in the supplied workbook."));
+      note.append(geomancyReview.coverage(section.spreadsheet_review, {el, link}));
+    }
+    if (globalThis.ReviewFeedback && section) note.append(globalThis.ReviewFeedback.toolbar(section.entries, {el}));
     return note;
   }
   function crumbs(parts) {
@@ -340,16 +348,20 @@
       location.hash = next;
     }
   }
+  function reviewFilters(section, params) {
+    const kind = geomancyReview.selectedKind(params);
+    const entries = section.entries.filter(entry => kind === "all" || geomancyReview.kind(entry) === kind);
+    return {...params, kind, review: geomancyReview.selectedStatus(entries, params),
+      ...(["abilities", "questions"].includes(kind) ? {level: "", proposed: ""} : {})};
+  }
   function directory(section, params) {
     if (section.key === "monsters") reader.className = "monster-manual";
     const review = section.key === "geomancy-review";
     if (review && geomancyReview) {
-      params = {...params, kind: geomancyReview.selectedKind(params)};
-      if (params.kind === "abilities") params = {...params, level: "", proposed: ""};
+      params = reviewFilters(section, params);
     }
     const reviewEntries = review && geomancyReview ? section.entries.filter(entry =>
       params.kind === "all" || geomancyReview.kind(entry) === params.kind) : [];
-    if (review && geomancyReview) params = {...params, review: geomancyReview.selectedStatus(reviewEntries, params)};
     const base = {section: section.key};
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
     const category = categoryViews?.categories.find(item => item.key === params.category);
@@ -392,7 +404,7 @@
     }
     reader.append(head);
     if (review) {
-      reader.append(geomancyNotice());
+      reader.append(geomancyNotice(section));
       if (geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
         const choices = el("nav", "geomancy-review-statuses");
         choices.setAttribute("aria-label", "Pending review status");
@@ -513,7 +525,7 @@
       select.addEventListener("change", () => openFilters({...params, group: select.value, browse: "all", page: ""}));
       secondary.append(field);
     }
-    if (section.key === "spells" || review && params.kind !== "abilities") {
+    if (section.key === "spells" || review && !["abilities", "questions"].includes(params.kind)) {
       const levelEntries = review && geomancyReview ? section.entries.filter(entry => !geomancyReview.isAbility(entry)) : section.entries;
       const levels = [...new Set(levelEntries.map(entryLevel).filter(Boolean))].sort(collate.compare);
       if (levels.length) {
@@ -527,7 +539,7 @@
     }
     if (review && geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
       const [kindField, kindSelect] = labelledSelect("Review kind", "review-kind");
-      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell drafts"], ["abilities", "Ability reviews"]]) {
+      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell drafts"], ["abilities", "Ability reviews"], ["questions", "Rule questions"]]) {
         kindSelect.append(new Option(text, value));
       }
       kindSelect.value = params.kind;
@@ -541,7 +553,7 @@
       statusSelect.addEventListener("change", () => openFilters({...params, review: statusSelect.value,
         proposed: ["all", "draft"].includes(statusSelect.value) ? params.proposed : "", page: ""}));
       form.append(statusField);
-      if (params.kind !== "abilities") {
+      if (!["abilities", "questions"].includes(params.kind)) {
         const [classField, classSelect] = labelledSelect("Proposed class of magic", "review-magic-class");
         classSelect.append(new Option("All proposed classes", ""));
         for (const name of geomancyReview.classes) classSelect.append(new Option(name, name));
@@ -895,8 +907,13 @@
     if (!original) geomancyReview?.sourceFlags(entry, target, {el, link});
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
+      if (globalThis.ReviewFeedback) target.append(globalThis.ReviewFeedback.render(entry, {el}));
       geomancyReview.renderEntry(entry, target, {el, link,
-        renderOriginal: (source, body) => details(source, body, true),
+        resolveRule: reference => sectionByKey.get(reference.section)?.entries.find(rule => rule.entryId === reference.entryId),
+        resolveSpell: reference => sectionByKey.get("spells")?.entries.find(spell => spell.name === reference.name && spell.group === reference.group),
+        renderOriginal: (source, body, section) => section === "monsters" && monsterViews?.statblock
+          ? body.append(monsterBlock(source, 3)) : details(source, body, true),
+        renderSummons: source => summonPicker(source),
         renderBuilder: builder => monsterViews?.statblock ? monsterBlock(builder.entry, 3) : null});
       return;
     }
@@ -1199,8 +1216,9 @@
     if (section.key === "monsters" && monsterViews) header.querySelector("h1")?.classList.add("sr-only");
     const links = relatedLinks(section, entry);
     if (links.childElementCount) header.append(links);
+    if (globalThis.ReviewFeedback) header.append(globalThis.ReviewFeedback.renderRequest(section.key, entry, {el}));
     reader.append(header);
-    if (section.key === "geomancy-review") reader.append(geomancyNotice());
+    if (section.key === "geomancy-review") reader.append(geomancyNotice(section));
     let itemEditor;
     if (section.key === "magic-items" && globalThis.MagicItems) {
       itemEditor = globalThis.MagicItems.editor(section, entry, updated => {
@@ -1234,7 +1252,7 @@
     else if (section.key === "monsters") reader.append(monsterBlock(entry));
     else details(entry);
     if (itemEditor) reader.append(itemEditor);
-    const summons = hasReviewBuilder(entry) ? null : summonPicker(entry);
+    const summons = hasReviewBuilder(entry) || reader.querySelector(".summon-picker") ? null : summonPicker(entry);
     if (summons) reader.append(summons);
     const footer = el("footer", "entry-footer");
     if (entry.source) {
@@ -1285,6 +1303,7 @@
       picker.value = section?.key || "";
       if (search.value.trim() !== (params.q || "")) search.value = params.q || "";
       const required = params.q ? (sectionByKey.has(params.scope) ? [params.scope] : sections.map(item => item.key)) : section ? [section.key] : [];
+      if (required.includes("geomancy-review") && sectionByKey.has("spells") && !required.includes("spells")) required.push("spells");
       if (required.some(key => !loadedSections.has(key))) {
         loading(params.q ? "Loading search" : "Loading " + section.title.toLowerCase());
         await Promise.all(required.map(loadSection));
@@ -1293,9 +1312,26 @@
       let entry = null;
       if(section && params.entryId)entry=section.entries.find(record=>globalThis.RuleIdentity.entryId(section.key,record)===params.entryId);
       else if(section && params.entry){
-        const matches=section.entries.filter(record=>record.name===params.entry && (!params.group || record.group===params.group));
+        const matches=section.entries.filter(record=>record.name.toLocaleLowerCase()===params.entry.toLocaleLowerCase() && (!params.group || record.group===params.group));
         const unique=new Map(matches.map(record=>[globalThis.RuleIdentity.entryId(section.key,record),record]));
         if(unique.size===1)entry=[...unique.values()][0];
+      }
+      if (!params.q && section?.key === "geomancy-review") {
+        const effective = geomancyReview ? reviewFilters(section, params) : params;
+        const group = browseGroup(section, effective.group || "");
+        const rows = dataBySection.get(section.key).filter(({entry:card}) =>
+          (!group || browseGroup(section, card.group) === group) &&
+          (!effective.level || entryLevel(card) === effective.level) && geomancyReview?.matches(card, effective));
+        const cards = entry ? [entry] : effective.view === "pages" ? [] : matching(rows, effective.filter || "").map(row => row.entry);
+        const contexts = [...new Set([
+          ...cards.filter(card => card.details?.review_kind === "rule-question").map(card => card.details.review_origin.section),
+          ...(cards.some(card => card.details?.summons?.length && !hasReviewBuilder(card)) ? ["monsters"] : [])])]
+          .filter(key => sectionByKey.has(key) && !loadedSections.has(key));
+        if (contexts.length) {
+          loading("Loading current rules for review");
+          await Promise.all(contexts.map(loadSection));
+          if (version !== drawVersion) return false;
+        }
       }
       if (!params.q && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");

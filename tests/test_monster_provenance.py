@@ -1,16 +1,16 @@
 """Compact creature sources preserve current rules, evidence and summon identity."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
 import yaml
-
-from odnd.catalog.compiler import compile_data
 from odnd.monsters.monster_source_data import attach_monster_source_records
 
 
-class MonsterProvenanceTests(unittest.TestCase):
+class MonsterProvenanceTests(FixtureTestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

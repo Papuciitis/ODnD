@@ -6,15 +6,15 @@ entries:
   sections:
   - name: Assassinate
     rules: At 4th rogue level you can spend a rest die as two bonus actions to grant advantage to your next attack this turn.
-  - name: Assassin skills
+  - name: "Assassin Skills"
     intro: |+
       At 4th rogue level choose 2 upgrades:
 
     options:
-    - name: Proper assassination
+    - name: "Proper Assassination"
       rules: |
         The rest dice cost of assassinate is refunded if your next attack reduces the target to 0 health.
-    - name: Essence eater
+    - name: "Essence Eater"
       rules: |
         If you slay a creature with your assassinate attack, you gain 1d8 arcane health.
     - name: Reflexes
@@ -23,7 +23,7 @@ entries:
     - name: Stalker
       rules: |
         Attacking out of stealth deals an additional 1d6 damage. You gain a +1 bonus to stealth checks. You gain darkvision.
-    - name: Lethal edge
+    - name: "Lethal Edge"
       rules: |
         Assassinate also causes the next attack to have its critical range increased by 1.
     - name: Versatility
@@ -42,24 +42,24 @@ entries:
     - name: Bloodseeker
       rules: |-
         Whenever you deal piercing, force, or slashing damage, roll a 1d4<2 chance dice and inflict bleeding on the target on a success. Gain a +1 bonus to constitution.
-  - name: Odd habits
+  - name: "Odd Habits"
     intro: |+
       At 5th rogue level, choose one of the following abilities:
 
     options:
-    - name: Jittery nature
+    - name: "Jittery Nature"
       rules: |
         Swapping between weapons is a free action. Drawing a weapon is a free action. You have advantage on initiative checks. If you are the first character to act in the encounter, you have an extra action on the first turn.
     - name: Sadism
       rules: |
         Increase the damage die of Cruel or Regards by one size category when the effect supplies a die. A weapon’s Skewer uses its listed sequence. Improving Skewer when it supplies no separate damage die, and increasing the tier of Rend, are pending.
-    - name: Minor necromancy
+    - name: "Minor Necromancy"
       rules: |
         Learn a necromancy cantrip. Use intelligence as the casting attribute. If it has only a somatic component, you can use dexterity as the casting attribute. Gain a +1d4 bonus to all checks made to investigate or examine corpses.
     - name: Dependency
       rules: |
         After rolling a natural 1 on a save or skill check, you become afflicted, taking a -1 penalty to all d20 rolls until you take a long rest. This effect can stack, down to a -3. You procure 1d6+1 curative pills during a long rest, and can procure 1d2 pills at the cost of a rest die during a short rest. Consuming the curative pill restores 1 fatigue, ends the affliction, and requires the consumer to make a DC 18 constitution save. On a success, they regain 1 rest die.
-    - name: The list
+    - name: "The List"
       rules: |
         You have a list of characters, up to your charisma bonus + 1 (min 1.) Your attacks gain a +1 bonus to hit and damage against targets on the list. You can gain advantage on a d20 roll associated with a target on the list once per target as a free action. You can place a creature on the list during a rest by spending a rest die. A target is only removed from the list once slain, or by spending 4 rest dice during a rest. Killing a target restores 1d6 health.
     - name: Formality
@@ -71,12 +71,12 @@ entries:
     - name: Workaholism
       rules: |
         Gain proficiency with a skill and tool of choice. Gain +1 bonus to checks made to do a job or long-term physical task.
-    - name: Night person
+    - name: "Night Person"
       rules: |-
         Gain a +1 bonus to skill checks with skills you are proficient with during the night. You gain a temporary rest dice to use at dusk, which is lost at dawn if not used.
-  - name: Death dance
+  - name: "Death Dance"
     rules: At 6th rogue level, when you kill an enemy, you can spend 1 rest die to immediately gain another action.
-  - name: Master assassin
+  - name: "Master Assassin"
     intro: |+
       At 6th rogue level, choose 2 upgrades:
 
@@ -84,12 +84,12 @@ entries:
     - name: Exerted Assassination
       rules: |
         You can choose to take 1 point of damage to fatigue to use assassinate instead of spending a rest die.
-    - name: Combat training
+    - name: "Combat Training"
       rules: |
         Gain proficiency with two other weapon groups of your choice and increase the block DC of all your attacks by 2.
-    - name: Greater sneak attack
+    - name: "Greater Sneak Attack"
       rules: |
         Gain +1 sneak attack dice.
-    - name: Arcane insight
+    - name: "Arcane Insight"
       rules: |-
         Learn an arcane cantrip.

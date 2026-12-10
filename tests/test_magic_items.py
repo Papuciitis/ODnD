@@ -1,5 +1,7 @@
 """Guard the full workbook conversion against dropped rows and broken gear links."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 from pathlib import Path
 from collections import Counter
 import importlib.util
@@ -7,8 +9,7 @@ import json
 import re
 import unittest
 import yaml
-
-from odnd.catalog.compiler import RulesLoader, compile_data
+from odnd.catalog.compiler import RulesLoader
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ EXPECTED = {"Common": 43, "Uncommon": 67, "Rare": 75, "Very Rare": 63, "Legendar
 
 
 def authored_magic_item_records():
-    data_root = ROOT / "data"
+    data_root = FIXTURE_ROOT / "data"
     for path in sorted(data_root.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in {".yaml", ".yml"}:
             continue
@@ -27,12 +28,12 @@ def authored_magic_item_records():
                     yield path.relative_to(data_root).as_posix(), collection, entry
 
 
-class MagicItemTests(unittest.TestCase):
+class MagicItemTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sections = {section["key"]: section for section in compile_data(ROOT / "data")}
+        cls.sections = {section["key"]: section for section in compile_data()}
         cls.items = cls.sections["magic-items"]["entries"]
-        cls.source = json.loads((ROOT / "data/magic-items/source/workbook.json").read_text(encoding="utf-8"))
+        cls.source = json.loads((FIXTURE_ROOT / "data/magic-items/source/workbook.json").read_text(encoding="utf-8"))
 
     def test_named_crafted_equipment_is_only_in_the_magic_item_compendium(self):
         names = {"Weighted Battleaxe", "Emberforged Shortsword", "The Hornbreaker Mace",
@@ -130,7 +131,7 @@ class MagicItemTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("extract_magic", ROOT / "scripts/extract-magic-workbook.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        self.assertEqual(module.extract(ROOT / "data/magic-items/source/Magic-item-generator.xlsx"), self.source)
+        self.assertEqual(module.extract(FIXTURE_ROOT / "data/magic-items/source/Magic-item-generator.xlsx"), self.source)
 
     def test_conversion_conventions_are_in_the_rules_compendium(self):
         names = {entry["name"] for entry in self.sections["rules"]["entries"]}

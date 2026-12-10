@@ -180,7 +180,7 @@ entries:
       differ.
   - section: classes
     name: Occultist
-    feature: Occult blade
+    feature: "Occult Blade"
     notes: Exact magical-attack and +1 necrotic mechanism; the class feature applies more broadly to melee
       and thrown weapons.
   review:
@@ -254,13 +254,13 @@ entries:
   findings: The source grants advantage against Afraid, not immunity or automatic recovery.
   current_rules:
   - section: races
-    name: Half-orc
+    name: "Half-Orc"
     feature: Fearless
     notes: Existing fear/terror saving-throw advantage, with a separate stacking clause; no Fighter grant
       follows from it.
   - section: backgrounds
     name: Doomsayer
-    feature: We're ALL gonna die!
+    feature: "We're All Gonna Die!"
     notes: Existing advantage on fear saves; Religion expertise and climbing are separate source benefits.
   review:
     status: needs-design
@@ -421,7 +421,7 @@ entries:
   findings: The source is eight hours of tool work on living growth, not instant cover or tree creation.
   current_rules:
   - section: spells
-    name: Command nature
+    name: "Command Nature"
     feature: Grow
     notes: Existing vegetation shaping is an action-based magical growth effect; the source is slow tool-based
       training.
@@ -483,7 +483,7 @@ entries:
   findings: The source specifically requires flight directly toward the target and a legal ending space.
   current_rules:
   - section: magic-items
-    name: Arcane Propulsion Armor (Medium armor)
+    name: "Arcane Propulsion Armor (Medium Armor)"
     feature: Propulsion charge
     notes: Existing once-per-turn flying approach followed by an unblocked melee rider; damage type, amount
       and push differ.
@@ -575,7 +575,7 @@ entries:
     all recovery.
   current_rules:
   - section: feats
-    name: High metabolism
+    name: "High Metabolism"
     notes: Existing extra healing per rest, with a different amount and additional potion benefit.
   review:
     status: needs-design
@@ -626,13 +626,13 @@ entries:
     feature: Ranger training / Sure step
     notes: Existing difficult-terrain option; repetition and magical-plant coverage differ.
   - section: backgrounds
-    name: Marsh dweller
-    feature: Swamp legs
+    name: "Marsh Dweller"
+    feature: "Swamp Legs"
     notes: Same first-five-feet terrain concept; the background does not explicitly state its refresh
       timing.
   - section: backgrounds
     name: Delver
-    feature: Careful step
+    feature: "Careful Step"
     notes: First movement segment each turn ignores difficult terrain and traps; the NPC refreshes each
       move action.
   review:
@@ -810,11 +810,11 @@ entries:
   current_rules:
   - section: backgrounds
     name: Doomsayer
-    feature: We're ALL gonna die!
+    feature: "We're All Gonna Die!"
     notes: Existing advantage on fear saves; Religion expertise and climbing are separate source benefits.
   - section: backgrounds
-    name: Outlander sage
-    feature: Old-world remedies
+    name: "Outlander Sage"
+    feature: "Old-World Remedies"
     notes: Existing disease-save advantage, plus its own paid self-treatment; not a new resistance or
       immunity.
   review:
@@ -908,8 +908,8 @@ entries:
   findings: The source grants disease-save advantage only, without poison resistance or immunity.
   current_rules:
   - section: backgrounds
-    name: Outlander sage
-    feature: Old-world remedies
+    name: "Outlander Sage"
+    feature: "Old-World Remedies"
     notes: Existing disease-save advantage, plus its own paid self-treatment; not a new resistance or
       immunity.
   review:
@@ -951,7 +951,7 @@ entries:
     also has a concentration interaction.
   current_rules:
   - section: spells
-    name: Minor telepathy
+    name: "Minor Telepathy"
     notes: Existing telepathic messages and voluntary replies; compare concentration and range restrictions.
   review:
     status: needs-design
@@ -1071,7 +1071,7 @@ entries:
     grappling and occupied space.
   current_rules:
   - section: races
-    name: Half-orc
+    name: "Half-Orc"
     notes: Current trait menu does not include increased carrying-size limits.
   review:
     status: needs-design
@@ -1168,7 +1168,7 @@ entries:
   current_rules:
   - section: classes
     name: Fighter
-    feature: Health and proficiencies
+    feature: "Health and Proficiencies"
     notes: Existing weapon training is the starting point; review a proficiency choice before adding another
       ability.
   review:
@@ -1235,13 +1235,13 @@ entries:
   findings: The source combines Religion expertise with advantage against Afraid.
   current_rules:
   - section: races
-    name: Half-orc
+    name: "Half-Orc"
     feature: Fearless
     notes: Existing fear/terror saving-throw advantage, with a separate stacking clause; no Fighter grant
       follows from it.
   - section: backgrounds
     name: Doomsayer
-    feature: We're ALL gonna die!
+    feature: "We're All Gonna Die!"
     notes: Existing advantage on fear saves; Religion expertise and climbing are separate source benefits.
   review:
     status: needs-design
@@ -1338,20 +1338,59 @@ entries:
   description: Three times per day, use an action with verbal and somatic components to sweep a 15-ft.
     cone. Each creature in the cone makes a DC 17 Dexterity save, taking 8d6 fire damage on failure or
     half on success. This area effect cannot be Blocked; recover uses after 24 hours.
-  proposed_destination: Mystic spell proposal; existing Arcane spell comparison
-  findings: Cone of fire already occupies this effect area in Arcane; the source NPC's fixed damage and
-    daily uses are not a spell specification.
+  proposed_destination: 'Mystic 3 spell proposal: Wind-slice Slash'
+  findings: The proposed spell changes the source fire cone into a weapon-based flat slice. The normal NPC Arcane
+    Sweep and its daily uses remain unchanged. The new rules and additional upgrades need author review.
   current_rules:
   - section: spells
-    name: Cone of fire
+    name: "Cone of Fire"
     notes: Existing Arcane cone; damage, burning and free-hand effects differ from the NPC sweep.
   review:
-    status: needs-design
+    status: draft
     author_response: mystic spell (sweep mechanic)
-    decision: Review the sweep delivery idea against the existing fire-cone spell before making a Mystic
-      version.
+    decision: Rewritten as the requested Mystic 3 Wind-slice Slash proposal. Its native spell card and seven upgrade
+      options remain in Pending reviews for further decisions; the original creature ability stays unchanged.
     questions:
-    - Does the proposal need a new tradition or a different delivery mechanic?
+    - 'How is the first half of the flat cone chosen: by distance, by a half of its area, or by selecting half
+      of the affected creatures?'
+    - What damage does a successful Dexterity save or Block avoid, and what Block DC does the spell use?
+    - Does weapon damage mean only the weapon’s base damage dice or its full normal attack damage, including attribute
+      bonuses?
+    - Confirm Long Arc’s proposed formula of adding reach beyond 5 feet to the base 15-foot arc.
+    - Confirm the three additional proposed upgrades and whether upgrade picks change immediately when weapon-group
+      proficiency changes.
+    conversion:
+      name: Wind-slice Slash
+      magic_class: Mystic
+      level: '3'
+      casting: Action
+      components: Verbal, somatic, material (a slashing weapon you wield)
+      range: Self, 15-foot flat cone
+      duration: Instantaneous
+      effect: |-
+        Sweep a slashing weapon you wield to send a slice through a flat 15-foot cone. The arc is flat rather than a three-dimensional volume. Creatures in the first half of the cone, chosen by you, can only make a Dexterity save against your spell DC. Creatures in the second half may make that save or Block.
+
+        The slice deals 3d10 + the weapon's damage + your casting bonus, using the weapon's damage type. The attack counts as magical.
+      upgrades: |-
+        Gain one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon. The following options are proposals; this schedule uses weapon-group proficiency, not character level.
+
+        Ruinous Edge. A critical failure on a save or Block check against this spell is treated as a critical hit against that creature.
+
+        Long Arc. Increase the cone's length by the amount that the weapon's reach exceeds 5 feet. Choose this upgrade only once.
+
+        Wounding Sweep. Apply all of the weapon's on-hit effects to each target that fails its save or Block check.
+
+        Greater Cleave. Increase the spell's damage by 1d10. You may choose this upgrade more than once.
+
+        Guarded Sweep. Choose one creature in the cone to be unaffected by the slice. Choose this upgrade only once.
+
+        Driving Cut. Each target that fails its save or Block check is pushed 5 feet directly away from you. Choose this upgrade only once.
+
+        Staggering Cut. Each target that fails its save or Block check has its movement speed reduced by 5 feet until the start of your next turn. Choose this upgrade only once.
+      design_notes: 'Proposed type: Evocation. The author supplied the Mystic 3 flat-cone, slashing-weapon delivery,
+        damage and four upgrade concepts. Guarded Sweep, Driving Cut and Staggering Cut are the three additional
+        requested proposals. Long Arc’s reach formula is a proposed interpretation and remains a question. The
+        base successful-save/Block outcomes and the geometry of the chosen first half have not been settled.'
 - name: Biting Charm
   group: Elf ability reuse
   kind: ability-proposal
@@ -1485,7 +1524,7 @@ entries:
     effect.
   current_rules:
   - section: spells
-    name: Commune with nature
+    name: "Commune with Nature"
     notes: 'Name trap: current spell targets a creature and exchanges requests; it does not survey environmental
       area facts.'
   review:
@@ -1510,7 +1549,7 @@ entries:
     already done.
   current_rules:
   - section: spells
-    name: Disenchantment ritual
+    name: "Disenchantment Ritual"
     notes: Existing repeated dispelling checks while concentrating, rather than guaranteed removal under
       a fixed curse ceiling.
   - section: classes
@@ -1540,7 +1579,7 @@ entries:
     to Overwhelming recollection.
   current_rules:
   - section: spells
-    name: Overwhelming recollection
+    name: "Overwhelming Recollection"
     notes: Related memory-overload spell; touch, repeated damage and stun differ from brief sensory disruption.
   review:
     status: needs-design
@@ -1684,7 +1723,7 @@ entries:
     concentration and repeated saves.
   current_rules:
   - section: spells
-    name: Know other
+    name: "Know Other"
     notes: Existing emotional-state perception through a save; range, saving ability, concentration and
       recovery differ.
   review:
@@ -1773,7 +1812,7 @@ entries:
   findings: The source chooses one sense and allows repeated recovery saves; it is save-only.
   current_rules:
   - section: spells
-    name: Lesser arcane curse
+    name: "Lesser Arcane Curse"
     notes: Existing choice of blindness or deafness; saving ability, duration, recovery and additional
       options differ.
   review:
@@ -1863,15 +1902,17 @@ entries:
     allowing hands-free travel along walls and ceilings. The envoy cannot stand in empty air or pass through
     barriers. When the effect ends it falls if unsupported; the use returns after a long rest.
   proposed_destination: Occult spell proposal
-  findings: The source requires concentration and support at expiry; existing transformations bundle additional
-    benefits.
+  findings: 'Similar current spells exist: Aspect of the Weaver supplies wall/ceiling movement through its Wall-crawler
+    option, and Lesser Gift of the Spider Queen also grants wall-walking within a broader buff. Neither is identical
+    to the standalone hands-free 35-foot climb for 10 minutes. The author rejected this separate proposal; the
+    existing spells and source creature ability remain unchanged.'
   current_rules:
   - section: spells
-    name: Aspect of the weaver
+    name: "Aspect of the Weaver"
     feature: Wall-crawler
     notes: Existing wall/ceiling movement within a larger spider transformation.
   - section: spells
-    name: Lesser gift of the spider queen
+    name: "Lesser Gift of the Spider Queen"
     notes: Existing wall-walking within a broader buff; compare duration, movement and extra benefits.
   review:
     status: needs-design
@@ -1896,7 +1937,7 @@ entries:
   current_rules:
   - section: monsters
     name: Thug
-    feature: Pack tactics
+    feature: "Pack Tactics"
     notes: Same ally-adjacent attack advantage already exists on ordinary monsters; it is not a player
       class unlock.
   review:
@@ -1948,7 +1989,7 @@ entries:
     restrictions differ.
   current_rules:
   - section: spells
-    name: Wind dash
+    name: "Wind Dash"
     notes: Existing action-based magical leap; not the same bonus action.
   - section: classes
     name: Monk
@@ -2186,14 +2227,89 @@ entries:
     up to 10 ft. directly away, stopping before obstacles or occupied spaces. This area effect cannot
     be Blocked.
   proposed_destination: Occult spell proposal
-  findings: The source is a high-powered NPC effect; its fixed save DC and damage are not approved spell
-    values.
+  findings: |-
+    Aether Collapse combines a 20-foot-radius sphere centered up to 90 feet away, a Constitution save for half of 8d8 force damage, and a 10-foot outward push on failure that stops at obstacles. The area effect cannot be Blocked. The source creature uses it twice per day at DC 23. Its damage and DC are still creature values.
+
+    Fireball, Seismic Echo, and Spirit Bombard share its 20-foot area radius. Spirit Bombard combines fire and force, and Shattering Force uses a Constitution save against force damage in a 5-foot-radius sphere. Wrathful Thunder requires cloudy or stormy skies and several rounds to cast, dealing 8d8 nonlethal force damage around the point it strikes.
+
+    Force Invocation, Earthshatter, and Power Word: Force combine force damage and a push in cones. Rune of Power has a smaller, caster-centered force burst that uses a Constitution save and can push creatures into collisions. The Occult comparisons use a short cone or caster-centered burst, with riders such as prone or a Block option. Aether Collapse's combination of a remote sphere, outward push that stops at obstacles, and no Block is distinct among the spells listed below.
+  current_rules:
+  - section: spells
+    name: Phantasmal Force
+    group: Occult spells
+    notes: Occult 2. The 15-foot caster-centered option deals 4d8 + casting modifier force and knocks targets prone on a failed Dexterity or Strength save. Success halves damage. Ray and cone options also exist.
+  - section: spells
+    name: Burst Shards
+    group: Occult spells
+    notes: Occult 2. A 20-foot narrow cone deals 3d10 + casting bonus force. The save ability is unspecified and the text currently halves damage on a failed save.
+  - section: spells
+    name: Dark Barrage
+    group: Occult spells
+    notes: Occult 1. The outer half of a 50-foot cone deals 2d6 + casting modifier each of force and fire, halved by a successful Dexterity save or Block check.
+  - section: spells
+    name: Force Invocation
+    group: Mystic spells
+    notes: Mystic 3. The effect gives a 50-foot cone, while the range field says 20 feet. It deals 3d6 force. A successful Strength save halves damage and prevents a push of 10 tiles. Collisions add 1d6 damage.
+  - section: spells
+    name: Rune of Power
+    group: Mystic spells
+    feature: Rune of light
+    notes: Mystic 3. Spend a rest die for a 10-foot burst around the caster. A failed Constitution save deals 2d8 force and pushes creatures 1d4 × 5 feet. Collisions add 1d8 damage.
+  - section: spells
+    name: Earthshatter
+    group: Oath spells
+    notes: Oath 5. A 50-foot cone deals 5d8 + casting bonus force, halved on a successful Dexterity save. Failure pushes creatures 5 feet and knocks them prone. Collisions and structures take additional damage.
+  - section: spells
+    name: 'Power Word: Force'
+    group: Oath spells
+    notes: Oath 6. A 30-foot cone costs a rest die. A failed Strength or Constitution save deals 4d8 force and pushes up to 50 feet. A successful save still allows a 10-foot push. Collisions add force damage.
+  - section: spells
+    name: Ethermancy
+    group: Arcane spells
+    feature: Whirlburst
+    notes: Arcane 2. A sustained gust within 30 feet fills a cylinder 10 feet across and 10 feet high. A failed Strength save on contact pushes 10 feet. Impact or collision deals 1d6 bludgeoning.
+  - section: spells
+    name: Earth-Claw
+    group: Mystic spells
+    notes: Mystic 2. Shifts a 10-foot-radius patch of unworked stone within 50 feet by 20 feet. Dexterity halves the shift. Forced movement or collisions can trigger a Constitution save against 3d10 bludgeoning.
+  - section: spells
+    name: Quake Hammer
+    group: Oath spells
+    notes: Oath 2. A 10-foot burst along continuous ground deals 3d6 + casting bonus bludgeoning. Dexterity halves damage and avoids prone.
+  - section: spells
+    name: Fireball
+    group: Arcane spells
+    notes: Arcane 3. A 20-foot-radius sphere within 80 feet deals 6d8 fire. Dexterity halves damage for creatures, and Constitution halves it for objects.
+  - section: spells
+    name: Seismic Echo
+    group: Mystic spells
+    notes: Mystic 4. A 20-foot radius within 150 feet deals 4d8 bludgeoning. Dexterity halves damage and avoids prone. The ground becomes difficult terrain and the caster can repeat the tremor while concentrating.
+  - section: spells
+    name: Spirit Bombard
+    group: Oath spells
+    notes: Oath 3. A blast within 120 feet deals 3d10 force and 3d10 fire to creatures within 20 feet of the point. Dexterity halves the damage. Preparing and aiming the cannon takes extra effort.
+  - section: spells
+    name: Shattering Force
+    group: Oath spells
+    notes: Oath 4. A 5-foot-radius sphere deals 4d12 + casting bonus force, halved on a successful Constitution save and doubled on a critical failure. The range header says 40 feet and the effect says 80 feet.
+  - section: spells
+    name: Crush
+    group: Arcane spells
+    notes: Arcane 4. A 10-foot sphere within 70 feet deals 8d6 force on a failed Dexterity save.
+  - section: spells
+    name: Wrathful Thunder
+    group: Oath spells
+    notes: Oath 3. A bolt within 500 feet deals 10d10 lightning at the point and 8d8 nonlethal force within 30 feet. It takes 2 or 3 full-round actions under an open sky with clouds or a storm.
+  - section: spells
+    name: Arcane Bombardment
+    group: Arcane spells
+    notes: Arcane 5. A 40-foot radius within 300 feet deals 6d10 of a chosen damage type. Dexterity halves damage on success and a critical failure doubles it.
   review:
     status: needs-design
     author_response: occult spell
     decision: Consider an area force burst with an outward displacement rider.
     questions:
-    - Which current force-area spell supplies a suitable level and scale?
+    - Which of these blasts should set the spell's level and damage, and should the Occult version keep the outward push?
 - name: Bloodfeeder Transformation
   group: Elf ability reuse
   kind: ability-proposal
@@ -2230,17 +2346,17 @@ entries:
     name: Deathlessness
     notes: Existing reaction to reaching 0 HP, with rest-die and death-save-slot costs.
   - section: races
-    name: Half-orc
-    feature: Fighting spirit
+    name: "Half-Orc"
+    feature: "Fighting Spirit"
     notes: Existing once-per-long-rest rest-die survival at 1 HP, without the NPC's saving throw.
   - section: classes
-    name: Black priest
+    name: "Black Priest"
     group: Cleric archetypes
     feature: Knowledge of the spheres / The mad myth
     notes: Existing rest-die Constitution-save survival option; threshold and remaining HP differ.
   - section: classes
     name: Barbarian
-    feature: Rage against death
+    feature: "Rage Against Death"
     notes: Same Constitution-save DC of 5 plus damage; requires rage, costs rage duration and leaves different
       HP.
   review:
@@ -2282,7 +2398,7 @@ entries:
   current_rules:
   - section: monsters
     name: Thug
-    feature: Pack tactics
+    feature: "Pack Tactics"
     notes: Same ally-adjacent attack advantage already exists on ordinary monsters; it is not a player
       class unlock.
   review:
@@ -2414,7 +2530,7 @@ entries:
     can also repair another construct over a minute.
   current_rules:
   - section: feats
-    name: Self-modification
+    name: "Self-Modification"
     feature: self-repair
     notes: Existing self-repair during a rest; requirements are remnant and 17 Intelligence, not an automatic
       Relic grant.
@@ -2443,7 +2559,7 @@ entries:
   findings: This was left undecided; no magic-item classification or ordinary Net rule change is approved.
   current_rules:
   - section: items
-    name: net
+    name: "Net"
     group: thrown & other
     feature: net throw
     notes: The ordinary item already has Throw 15/30 and a DEX-save entangled maneuver. Compare that printed

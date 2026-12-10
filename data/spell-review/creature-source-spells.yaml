@@ -33,10 +33,10 @@ entries:
       upgrades: At character levels 5 and 9, increase base damage by 1d6. Add the casting bonus once. The rider keeps
         the same duration.
     related_spells:
-    - name: Lesser curse
+    - name: "Lesser Curse"
       group: Occult cantrips
       notes: A longer general curse leaves healing available.
-    - name: Eldritch blast
+    - name: "Eldritch Blast"
       group: Occult cantrips
       notes: Ghostly Grasp trades direct damage options for healing suppression.
     questions:
@@ -75,10 +75,10 @@ entries:
         Proposed type: Evocation, cantrip. Mystic has elemental magic and a higher-level sonic area spell. The small indiscriminate area keeps this cantrip situational.
       upgrades: At character levels 5 and 9, increase damage by 1d6. Range and targets stay the same.
     related_spells:
-    - name: Primordial roar
+    - name: "Primordial Roar"
       group: Mystic spells
       notes: A much larger sonic Constitution-save effect with a fatigue cost.
-    - name: Banshee visage
+    - name: "Banshee Visage"
       group: Arcane spells
       notes: A ranged hostile speech effect that repeats over multiple turns.
     questions:
@@ -117,11 +117,11 @@ entries:
         Proposed type: Enchantment, concentration. Two targets is a conservative baseline for an effect that can make subsequent save spells more reliable. The penalty invokes no fear condition.
       higher_levels: Each slot level above 1st lets you choose one additional creature.
     related_spells:
-    - name: Evil hex
+    - name: "Evil Hex"
       group: Occult spells
       notes: |-
         An Occult 1 curse has a single target and a separate hex effect. Consider an alternate mode if a standalone group debuff is unnecessary.
-    - name: Curse of failure
+    - name: "Curse of Failure"
       group: Occult spells
       notes: A higher-level curse changes specific rolls to a natural 1.
     questions:
@@ -137,36 +137,45 @@ entries:
   components: Verbal, somatic
   duration: Instantaneous
   source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=154
-  source_notes: |-
-    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. SRD 5.1 supplies the reaction-spell donor. The active Cursecaster instead uses the existing Palm of force spell. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
-  description: |-
-    A creature that has just damaged the caster is engulfed in fire, taking full damage on a failed Dexterity save and half on a success. Higher slots increase damage.
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. SRD 5.1 supplies the reaction-spell donor. The active Cursecaster instead uses
+    the existing Palm of force spell. The original counterpart title is retained as source_name; the pending draft
+    uses the requested original ODnD name.
+  description: A creature that has just damaged the caster is engulfed in fire, taking full damage on a failed Dexterity
+    save and half on a success. Higher slots increase damage.
   review_kind: source-spell
   review:
     status: draft
-    decision: |-
-      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has
+      not been added to the normal spell list.
     conversion:
       name: Searing Retort
       magic_class: Occult
-      level: '1'
-      casting: Reaction immediately after taking damage from a creature you can see within 60 feet
-      range: 60 feet
+      level: '3'
+      casting: Reaction to a spell or magical ability being cast on you or targeting you
+      range: Self; the responding spell retains its own range
       components: Verbal, somatic
       duration: Instantaneous
-      effect: |-
-        Target the creature that just dealt the damage. It makes a Dexterity save against your spell DC and takes 2d8 fire damage on a failure or half on a success. This is a save and cannot be Blocked. If a Block or other defense reduces the triggering damage to zero, you cannot cast this reaction. Resolve the triggering damage first. You must still be able to take a reaction and provide both components. Spend a 1st-level or higher spell slot and your reaction.
-      design_notes: 'Proposed type: Evocation. The source uses d10s. The d8s account for casting outside your turn.'
-      higher_levels: Each slot level above 1st adds 1d8 fire damage.
+      effect: When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2
+        spell you know whose normal casting time is an action or bonus action. Your responding spell is delivered
+        at the same time as the incoming effect is received. The responding spell must target either yourself
+        or the source of the incoming spell or magical effect, and must otherwise have a legal target within its
+        normal range.
+      design_notes: 'Proposed school: unresolved for the revised spell-response mechanism; the former fire-retaliation
+        draft used Evocation. The author replaced the fire-damage retaliation with a simultaneous spell response.
+        Its payment and targeting details remain below for review.'
     related_spells:
     - name: Hellfire
       group: Occult spells
-      notes: |-
-        A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would still need separate slot costs and triggers.
+      notes: A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would
+        still need separate slot costs and triggers.
     questions:
-    - Is 2d8 appropriate for a conditional 1st-level reaction, or should it use d10s?
-    - Should the trigger require damage from an unblocked attack?
+    - Does Searing Retort’s level-3 slot also pay for the responding level-2 spell, or is a second slot required?
+    - Which components of the responding spell must be supplied, and how are simultaneous effects resolved if
+      one would incapacitate its caster?
+    - Which spell type or school should the revised spell-response mechanism use?
   source_name: Hellish Rebuke
+
 - name: Heat Clamp
   group: Creature-source spells
   level: '2'
@@ -176,38 +185,65 @@ entries:
   components: Verbal, somatic, material (a piece of iron and a flame)
   duration: Concentration, up to 1 minute
   source_ref: https://5thsrd.com/Spellcasting/spells/heat_metal/
-  source_notes: |-
-    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. This draft uses the full SRD 5.1 object-heating spell. The active Cursecaster instead uses the existing Hellfire spell. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
-  description: |-
-    A manufactured metal object burns creatures touching it. The caster can repeat damage as a bonus action. A holder can be forced to drop it or suffer a roll penalty if they keep it. Higher slots add damage.
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. This draft uses the full SRD 5.1 object-heating spell. The active Cursecaster
+    instead uses the existing Hellfire spell. The original counterpart title is retained as source_name; the pending
+    draft uses the requested original ODnD name.
+  description: A manufactured metal object burns creatures touching it. The caster can repeat damage as a bonus
+    action. A holder can be forced to drop it or suffer a roll penalty if they keep it. Higher slots add damage.
   review_kind: source-spell
   review:
     status: draft
-    decision: |-
-      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    decision: Rewritten as The Great Infernal Rune from the author’s new specification. The upgrade options and
+      remaining procedures are proposals for further review; no active spell is added.
     conversion:
-      name: Heat Clamp
-      magic_class: Mystic
-      level: '2'
+      name: The Great Infernal Rune
+      magic_class: Occult
+      level: '3'
       casting: Action
       range: 60 feet
       components: Verbal, somatic, material (an iron filing and a live flame)
-      duration: Concentration, up to 1 minute
+      duration: Concentration, up to 1 hour
       effect: |-
-        Choose one manufactured metal object you can see within range. Each creature touching its metal surface takes 2d6 fire damage. On each later turn, you may spend a bonus action to repeat that damage if the object is within range and you can see it. Contact between pulses causes no damage. The magic cools the object when concentration ends and never damages the object itself.
+        Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.
 
-        A creature damaged while holding or wearing the object makes a Constitution save against your spell DC. On failure it immediately drops the object if it can simply let go of it. If it cannot drop the object, it has disadvantage on attacks and skill checks until the start of your next turn. A successful save still leaves the fire damage. The spell makes no attack and cannot be Blocked. If multiple versions heat the same object, only the one most recently cast can deal damage or impose the associated penalty. Spend a 2nd-level or higher spell slot.
-      design_notes: |-
-        Proposed type: Transmutation, concentration. Mystic alters metal and natural materials. Pulse damage is lower than the donor. Maintaining range and sight for each pulse gives armour-wearers counterplay.
-      higher_levels: Each slot level above 2nd adds 1d6 fire damage to the initial pulse and each later pulse.
+        The affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.
+
+        You can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.
+      higher_levels: With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell
+        slot, it is 1 day. A level-6 casting may apply one additional upgrade to that casting beyond the upgrades
+        you have learned through the resting procedure.
+      upgrades: |-
+        Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels. The extra upgrade on a level-6 casting can bring that casting to four upgrades after all three learning procedures.
+
+        Chosen Hands. When you create the rune, choose one creature that is not harmed by its heat. You may learn this upgrade more than once; each pick lets you choose one additional creature.
+
+        Distant Brand. Increase the rune's casting range by 30 feet. You may learn this upgrade more than once.
+
+        Gentle Forge. When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose a different cap for each casting. Choose this upgrade only once.
+      design_notes: 'Proposed type: Transmutation, concentration. The author requested continuous heating, an
+        owner’s initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations and sacrifice-based upgrade
+        learning. Constitution is retained from the former draft as the proposed save ability. Chosen Hands, Distant
+        Brand and Gentle Forge are newly proposed options for the requested three-option menu. Once-per-round
+        contact timing, rounding the level-6 duration to the level-5 duration, and applying its extra upgrade
+        only to that casting are drafting choices that require confirmation; they are not established rules. The
+        former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed.'
     related_spells:
-    - name: 'Power word: Rust'
+    - name: 'Power Word: Rust'
       group: Mystic spells
-      notes: High-level equipment-damage area spell. Heat Clamp instead affects creatures contacting one intact object.
+      notes: High-level equipment-damage area spell. The Great Infernal Rune instead heats one intact object continuously.
     questions:
-    - Should a pulse deal reduced damage to a creature wearing armour it cannot promptly remove?
-    - Should Arcane carry manufactured-material transmutation instead of Mystic?
+    - 'Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting
+      creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?'
+    - Which saving throw should the owner make? The draft retains Constitution from the previous version; what
+      establishes ownership, and how is an object with multiple owners handled?
+    - Does the level-6 extra upgrade apply only to that casting, or permanently add a fourth learned upgrade?
+      Should level 6 retain the level-5 one-day duration?
+    - Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice
+      must meet any power threshold.
+    - How is the spell level of a sacrificed wizard’s spellbook determined?
   source_name: Heat Metal
+
 - name: Private Phantasm
   group: Creature-source spells
   level: '2'
@@ -217,41 +253,53 @@ entries:
   components: Verbal, somatic, material (fleece)
   duration: Concentration, up to 1 minute
   source_ref: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151
-  source_notes: |-
-    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. SRD 5.2.1 is the available rules donor. The 2d8 reference damage belongs to this later text. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
-  description: |-
-    One creature that fails an Intelligence save perceives a personally convincing multisensory illusion. It can investigate to dismiss it. A dangerous phantasm can cause psychic damage while the target remains close.
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. SRD 5.2.1 is the available rules donor. The 2d8 reference damage belongs to this
+    later text. The original counterpart title is retained as source_name; the pending draft uses the requested
+    original ODnD name.
+  description: One creature that fails an Intelligence save perceives a personally convincing multisensory illusion.
+    It can investigate to dismiss it. A dangerous phantasm can cause psychic damage while the target remains close.
   review_kind: source-spell
   review:
     status: draft
-    decision: |-
-      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not
+      been added to the normal spell list.
     conversion:
       name: Private Phantasm
-      magic_class: Arcane
+      magic_class: Mystic
       level: '2'
       casting: Action
       range: 60 feet, one visible creature and one apparent space within range
       components: Verbal, somatic, material (fleece, reusable)
       duration: Concentration, up to 1 minute
       effect: |-
-        Choose one creature you can see and one point within range. Describe an illusion no larger than a 10-foot cube centered at the chosen point. The target makes an Intelligence save against your spell DC. On failure only it sees, hears and otherwise senses the illusion in that space. It interprets contradictory evidence as best it can. It can spend an action to study the illusion, making an Intelligence (Investigation) check against your spell DC. Success ends this casting. The illusion stays at the chosen location and has no physical body, force, cover or restraint. It cannot confer a condition.
+        Choose one creature you can see and one point within range for a phantasm. The target makes an Intelligence save against your spell DC. If it fails, the phantasm exists for that creature. If it succeeds, the phantasm does not exist for it.
 
-        When you cast and once on each later turn of yours, you may deal 1d8 psychic damage to the target if it is in or within 5 feet of the illusion and the illusion presents an apparent physical hazard to it. Later pulses use no extra action. The spell makes no attack roll and cannot be Blocked. A successful initial save avoids the entire spell. Spend a 2nd-level or higher spell slot. Higher slots add no benefit.
-      design_notes: |-
-        Proposed type: Illusion, concentration. Arcane has lower-tier sensory illusions. This proposal uses lower damage than the later reference and a fixed placement with counterplay through distance, Investigation or breaking concentration.
+        The phantasm uses a creature statblock with the Phantasm property: “Any creature that sees the phantasm may attempt to disbelieve it as an action, making an Intelligence save.” On a success, the phantasm disappears and no longer exists for that creature. Different phantasm statblocks can have different abilities.
+      design_notes: 'Proposed type: Illusion, concentration. The supplied Phantasm property is staged in reference/monsters/proposals/private-phantasm.yaml.
+        No AC, HP, movement, action economy or creature ability values have been invented. The previous free psychic-damage
+        pulse and Investigation check are not carried into the new creature model.'
     related_spells:
-    - name: minor illusion
+    - name: Minor Illusion
       group: Arcane cantrips
-      notes: |-
-        Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a whole multisensory scene with a dedicated save and escape check.
-    - name: False image
+      notes: Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a whole
+        multisensory scene with a dedicated save and escape check.
+    - name: False Image
       group: Occult cantrips
       notes: Changes the appearance of an actual creature or object for observers.
+    - name: Phantasmal Force
+      group: Occult spells
+      notes: Existing-rule comparison requested in the author feedback.
     questions:
-    - Is the single-target, fixed-space effect worth a 2nd-level slot?
-    - Could a harmless personalized effect join minor illusion, leaving only the dangerous effect here?
+    - Which phantasm statblocks can this spell create, with what AC, HP, Block, movement, ability scores, attacks
+      and other abilities?
+    - Who controls the phantasm, when does it act, and which actions or resources pay for its abilities?
+    - Does this casting initially exist only for the target that failed its save, or can other observers also perceive
+      and disbelieve it?
+    - Can a phantasm affect a creature for which it no longer exists, and what happens if its apparent HP reaches
+      zero?
   source_name: Phantasmal Force
+
 - name: Lightning Line
   group: Creature-source spells
   level: '3'
@@ -286,17 +334,23 @@ entries:
     related_spells:
     - name: Fireball
       group: Arcane spells
-      notes: |-
-        Current Arcane 3 deals 6d8 in a wide sphere. Lightning Line covers a narrower shape, with more reach and lightning instead of fire.
-    - name: Wield the lightning
+      notes: Current Arcane 3 deals 6d8 in a wide sphere. Lightning Line covers a narrower shape, with more reach and
+        lightning instead of fire.
+    - name: Wield the Lightning
       group: Mystic spells
       notes: Charges a later single-target attack and can capture natural lightning.
-    - name: Warp lightning
+    - name: Warp Lightning
       group: Occult spells
       notes: Starts from a designated target and arcs under conditions.
+    - name: Energy Beam
+      group: Arcane spells
+      notes: Existing-rule comparison requested in the author feedback.
     questions:
     - Are 100 feet and 7d6 appropriate in corridor-heavy play?
     - Should Mystic carry the weather-shaped line to avoid giving Arcane both the line and Fireball?
+    - 'Existing-rule comparison: Energy Beam (Arcane 3) is a direct same-level alternative: a 60-foot ray, Dexterity
+      save, 3d6 fire and 3d6 lightning, with only lightning damage on a success. This proposal instead uses a 100-foot
+      line and lightning only. Compare the damage, geometry and successful-save results before adding it.'
   source_name: Lightning Bolt
 - name: Withering Gaze
   group: Creature-source spells
@@ -339,7 +393,7 @@ entries:
       group: Arcane spells
       notes: |-
         An area reaction that risks the caster and uses separate target ordering. Withering Gaze applies a single, short, choice-driven Sleep result.
-    - name: 'Power word: Fear'
+    - name: "Power Word: Fear"
       group: Oath spells
       notes: Controls a burst of targets immediately. Withering Gaze selects individual creatures over multiple turns.
     - name: 'Enchant: Fear'
@@ -384,17 +438,27 @@ entries:
     related_spells:
     - name: Faefire
       group: Mystic spells
-      notes: |-
-        Already marks a blast area for psychic damage and improved critical range. Strong consolidation candidate if V. wants one spell with alternative modes.
+      notes: Already marks a blast area for psychic damage and improved critical range. Strong consolidation candidate
+        if V. wants one spell with alternative modes.
     - name: Illumination
       group: Mystic spells
       notes: Broader exploratory light without area revelation or attack advantage.
-    - name: Third eye
+    - name: Third Eye
       group: Mystic cantrips
       notes: Reveals invisible creatures to the caster only. Revealing Glow can reveal a group to allies.
+    - name: Prismatic Shards
+      group: Arcane spells
+      notes: Existing-rule comparison requested in the author feedback.
+    - name: Soulfire
+      group: Mystic cantrips
+      notes: Existing-rule comparison requested in the author feedback.
     questions:
     - Could this become the revelation mode of Faefire?
     - Should the cube remain 20 feet with advantage limited to the first qualifying attack each round?
+    - 'Existing-rule comparison: Prismatic Shards (Arcane 2) illuminates concealed or invisible creatures. Third Eye
+      is caster-only anti-invisibility; Faefire applies an area light mark and improves critical range; Soulfire supplies
+      illumination and damage. Revealing Glow proposes revelation plus attack advantage for any attacker who sees the
+      outline. Its distinction still needs a decision.'
   source_name: Faerie Fire
 - name: Fey Glamour
   group: Creature-source spells

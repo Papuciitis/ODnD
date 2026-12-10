@@ -4,9 +4,9 @@ entries:
 - name: Poet
   group: Bard archetypes
   sections:
-  - name: Good lines
+  - name: "Good Lines"
     rules: |-
-      At 4th bard level, you gain 3 good lines every long rest. You gain an extra good lines if any of the following occur:
+      At 4th bard level, you gain 3 good lines every long rest. You gain an extra good line if any of the following occur:
 
       * You witness an ally succeeding in a check thanks to your bardic inspiration.
       * You end combat without retreating, surrendering, or falling unconscious.
@@ -22,7 +22,7 @@ entries:
       You cannot exceed more good lines than your total charisma + half your bard level (rounded down.)
 
       After every long rest, your number of good lines is reset to 3.
-  - name: Name the moment
+  - name: "Name the Moment"
     rules: |-
       At 4th bard level, you may spend 1 good line as a free action on your turn, or as a reaction to do any of the following:
 
@@ -30,12 +30,12 @@ entries:
       * Grant yourself or an ally a 1d4 bonus to a social skill check (Subject to GM.) of your choice.
 
       You cannot use this ability more than once per turn.
-  - name: Forms of poetry
+  - name: "Forms of Poetry"
     intro: |+
       At 5th bard level, choose 2 upgrades:
 
     options:
-    - name: Arcane display
+    - name: "Arcane Display"
       rules: |
         Gain an extra bardic inspiration upgrade. Learn an arcane cantrip of your choice. Use charisma as the casting attribute.
       automation:
@@ -45,24 +45,24 @@ entries:
             - classes
             - Base class
             - Bard
-            feature: Inspiration dice upgrade
+            feature: "Inspiration Dice Upgrade"
             group: Choose features
-    - name: Song of blades
+    - name: "Song of Blades"
       rules: |
         Gain proficiency with 2 martial weapon groups of your choice. You also gain a good line whenever you disarm, pin, or otherwise disable or restrain a creature with a weapon (Subject to GM.)
-    - name: Grim words
-      rules: |
-        You gain a 1d2 good lines whenever you reduce a small or larger creature to 0 hp. Name the moment can also grant an enemy a -1 penalty to a dexterity or intelligence check.
+    - name: "Grim Words"
+      rules: |-
+        You gain 1d2 good lines whenever you reduce a small or larger creature to 0 hp. Name the moment can also grant an enemy a -1 penalty to a dexterity or intelligence check.
     - name: Wit
       rules: |
         You gain 1 good line every rest, your good line reset count is now 4, and name the moment can be used to grant an attack of opportunity disadvantage.
-    - name: Words of power
+    - name: "Words of Power"
       rules: |
         You can spend 1d4+1 good lines to regain 1 spell slot as an action. If the number exceeds your number of good lines, then you simply waste the action.
-    - name: Living in the moment
+    - name: "Living in the Moment"
       rules: |-
         You gain a good line whenever an ally within 30 feet spends a rest die.
-  - name: Words to live by
+  - name: "Words to Live By"
     rules: At 6th bard level, when you grant an ally an inspiration die, you can also spend 3 good lines to restore 1 rest
       die to them. This cannot bring them above their rest dice maximum. You cannot restore another rest dice to an ally
       until they use up the inspiration die.

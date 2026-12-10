@@ -1,5 +1,7 @@
 """Author approvals become normal spells while unresolved work stays review-only."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 from collections import Counter
 import hashlib
 import json
@@ -7,10 +9,9 @@ from pathlib import Path
 import unittest
 
 import yaml
-
 from odnd.character.character_rules import compile_character_rules
-from odnd.catalog.compiler import RulesLoader, compile_data
-from catalog_expectations import authored_review_records
+from odnd.catalog.compiler import RulesLoader
+from tests.catalog_expectations import authored_review_records
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,21 +88,21 @@ def historical_spell_record(record):
     return original
 
 
-class GeomancyPromotionTests(unittest.TestCase):
+class GeomancyPromotionTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
         cls.archive = json.loads(ARCHIVE.read_text(encoding='utf-8'))
         cls.completion = json.loads(COMPLETION.read_text(encoding='utf-8'))
-        cls.catalog = compile_data(ROOT / 'data')
+        cls.catalog = compile_data()
         cls.sections = {section['key']: section for section in cls.catalog}
         cls.spells = cls.sections['spells']['entries']
         cls.promoted = {entry['name']: entry for entry in cls.spells if entry['source'] == APPROVED_SOURCE}
-        document = yaml.load((ROOT / 'data' / APPROVED_SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
+        document = yaml.load((FIXTURE_ROOT / 'data' / APPROVED_SOURCE).read_text(encoding='utf-8'), Loader=RulesLoader)
         cls.promoted_sources = {record['name']: record for record in document['entries']}
         cls.pending = {entry['name']: entry for entry in cls.sections['geomancy-review']['entries']
                        if entry['details'].get('kind') != 'ability-proposal'
                        and not entry['details'].get('review_kind')}
-        cls.decisions = authored_review_records(ROOT / 'data')
+        cls.decisions = authored_review_records(FIXTURE_ROOT / 'data')
 
     def details(self, name):
         return self.promoted[name]['details']
@@ -154,7 +155,7 @@ class GeomancyPromotionTests(unittest.TestCase):
         sources = {}
         for directory in ('geomancy-review', 'geomancy-review-but-like-reviewed-this-time'):
             source_names = set()
-            for path in (ROOT / 'data' / directory).glob('source-*.yaml'):
+            for path in (FIXTURE_ROOT / 'data' / directory).glob('source-*.yaml'):
                 records = yaml.load(path.read_text(encoding='utf-8-sig'), Loader=RulesLoader)['entries']
                 source_names.update(record['name'] for record in records)
             sources[directory] = source_names

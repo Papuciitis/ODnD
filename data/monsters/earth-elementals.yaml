@@ -477,7 +477,7 @@ entries:
   block_rules: |-
     Spend 1 Block after an attack hits and before damage. A successful check against its Block DC negates blockable damage and unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Natural armor grants no extra Block or armor training.
   bonus_actions:
-  - name: Emmission
+  - name: "Emission"
     description: |-
       Once per long rest, use a bonus action to enhance one option for 1 minute: one ability score, one movement speed, Armor Class, or the range of one sense increases by one third of its unmodified value, rounded down (minimum +1). Alternatively gain 28 temporary HP instead of changing maximum HP. Choose only one option; it cannot stack with itself. If an ability score changes, apply its new modifier to checks/saves using that score; a Strength change also adjusts Slam attack, damage and Block DC by the modifier difference, and a Dexterity change adjusts initiative and natural Block. Other printed attack/save values stay fixed. These changes end after 1 minute; any temporary HP from this power also expires then.
 - name: Whirlwind Sand Elemental
@@ -578,14 +578,14 @@ entries:
     description: |-
       At the start of its turn while standing on earth or stone and above 0 HP, the elemental regains 10 HP, up to its maximum.
   actions:
-  - name: Primordial Presence (3/rest)
+  - name: "Primordial Presence (3/Rest)"
     description: |-
       As an action, the ground within 15 feet becomes difficult terrain for 1 minute. Each other creature on that ground when activated makes a DC 15 Dexterity save or falls Prone. Three uses; recover all after a short or long rest. This saving-throw-only effect cannot be Blocked.
   - name: Multiattack
     description: Make two Slam attacks. Resolve a separate attack roll and Block opportunity for each.
   - name: Slam
     description: 'Melee attack +8, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 bludgeoning damage.'
-  - name: Seismic Shift (Every 2 rounds)
+  - name: "Seismic Shift (Every 2 Rounds)"
     description: |-
       Each other creature within 30 feet makes a DC 17 Dexterity save. Failure: 4d6 bludgeoning damage and Prone. Success: no damage or Prone. Objects and structures in the area take twice the same rolled damage; this replaces, rather than stacks with, Siege Monster. After using this action it is unavailable on the elemental's next turn and becomes available at the start of its following turn. This saving-throw-only effect cannot be Blocked.
   block: 0 pool / -1 check
@@ -772,7 +772,7 @@ entries:
   damage_resistances: bludgeoning, piercing, and slashing from nonmagical attacks
   skills: Perception +8
   bonus_actions:
-  - name: Gleam (1/long rest)
+  - name: "Gleam (1/Long Rest)"
     description: |-
       For 1 minute, the elemental is heavily obscured in its brightly lit space and has resistance to radiant damage.
   xp: '700'
@@ -1101,7 +1101,7 @@ entries:
     wis: '10'
     cha: '5'
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Earth Glide
@@ -1146,16 +1146,16 @@ entries:
     wis: '10'
     cha: '1'
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: False Appearance
     description: |-
       While the awakened earth remains motionless, it is indistinguishable from an ordinary, inanimate area of ground.
-  - name: Anchored ground
+  - name: "Anchored Ground"
     description: |-
       Occupies a 50-foot-radius area chosen by the GM when placed. It cannot leave or translate that area. Burrowing manipulates ground inside this same boundary; it does not move the entire area or grant reach beyond it.
-  - name: Controller-linked vitality (optional)
+  - name: "Controller-Linked Vitality (Optional)"
     description: |-
       If an existing effect or the GM uses the source controller-linked variant, add its assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use the printed 75 HP.
   actions:
@@ -1165,7 +1165,7 @@ entries:
   - name: Slam
     description: |-
       Melee attack +8; reach 5 ft. from a point of its anchored ground; one target; Block DC 16. Unblocked strike: 4d10 bludgeoning damage.
-  - name: Break control
+  - name: "Break Control"
     description: |-
       While controlled, make a Strength check against its controller's spell save DC, or a control DC assigned by the GM if the controller has none. On a success, end the controller's control; the animated area remains anchored for any duration already set by an existing effect or the GM. It may choose this action independently instead of following an order or Dodging; the controller cannot prevent the attempt with a command. The GM decides whether the elemental attempts it. This action is unavailable when it is already independent.
   block: 0 pool / -1 check
@@ -1195,7 +1195,7 @@ entries:
     wis: '11'
     cha: '5'
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Sand Form
@@ -1240,7 +1240,7 @@ entries:
     wis: '10'
     cha: '5'
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Elemental Infusion
@@ -1373,5 +1373,4 @@ entries:
     cost_gp: 300
     effect: |-
       After an unblocked Geochemical Blast strike, its target makes a DC 14 Constitution save. On failure, the target is Blinded until the end of its next turn; on success, it is not Blinded. The Blast's ordinary damage is unchanged. A successful Block against the Blast prevents both its damage and this rider.
-  material_rules: |-
-    Base statistics below have no infusions. When configuring or creating a golem, choose one to four distinct materials. The optional source component estimate is at least 1,000 gp or the material subtotal, whichever is greater, plus 400 gp for a third material and a further 2,000 gp for a fourth. This estimate grants no crafting or spellcasting ability; an existing effect or the GM determines how a golem can be obtained. Only selected effects apply; the same material never stacks with itself. The configuration panel previews these optional changes.
+  material_rules: "Base statistics below have no infusions. When configuring or creating a golem, choose one to four distinct materials. The optional component estimate is at least 1,000 gp or the material subtotal, whichever is greater, plus 400 gp for a third material and a further 2,000 gp for a fourth. This estimate grants no crafting or spellcasting ability; an existing effect or the GM determines how a golem can be obtained. Only selected effects apply; the same material never stacks with itself."

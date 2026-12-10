@@ -1,12 +1,12 @@
 """Every supplied creature-template example remains a converted, traceable monster."""
 
-from pathlib import Path
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
+
 import unittest
 
-from catalog_expectations import authored_relocated_monsters
+from tests.catalog_expectations import authored_relocated_monsters
 
 
-ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
     'Adult Red Dragon', 'Rootbound Stalker', 'Sprig Buddy', 'Orc Psycho',
     'The False One', 'Horned Skirmisher', 'Antlered Witness',
@@ -14,10 +14,10 @@ EXPECTED = {
 }
 
 
-class TemplateMonsterTests(unittest.TestCase):
+class TemplateMonsterTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = {entry['name']: entry for entry in authored_relocated_monsters(ROOT / 'data', {'monsters/template.yaml'})}
+        cls.entries = {entry['name']: entry for entry in authored_relocated_monsters(FIXTURE_ROOT / 'data', {'monsters/template.yaml'})}
 
     def test_all_examples_and_two_distinct_ravager_profiles_are_kept(self):
         self.assertEqual(set(self.entries), EXPECTED)

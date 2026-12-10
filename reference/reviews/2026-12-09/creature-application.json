@@ -1,0 +1,368 @@
+{
+  "changed_files": [
+    "data/monsters/oozes.yaml",
+    "data/monsters/spellcasters.yaml",
+    "data/monsters/undead.yaml",
+    "data/monsters/fiends.yaml"
+  ],
+  "records": [
+    {
+      "index": 6,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Monster rule questions",
+        "name": "Worldshell Ooze Guardian",
+        "decision": "more-review",
+        "notes": "fix monster blocks for monster entries(the card that displays) \n\nalso the engulf needs to deal 2d6 acid damage at start of turn."
+      },
+      "file": "data/monsters/oozes.yaml",
+      "changed": true,
+      "before_sha256": "b3130421e1982e5c59877820da0f051d4afb4b601ba4f2d5a0a6430f2ff0385f",
+      "after_sha256": "89f495fb5fe587ce28db28eb44095fa80dd733d7a82d4df3e22b7a5508a240c4",
+      "before": {
+        "actions.Contain.description": "Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. At each contained turn's start take 2d6 acid. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature."
+      },
+      "after": {
+        "actions.Contain.description": "Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. The contained creature takes 2d6 acid damage at the start of each of its turns. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature."
+      },
+      "exact_source_diff": "--- before/data/monsters/oozes.yaml\n+++ data/monsters/oozes.yaml\n@@ -34,3 +34,3 @@\n     description: |-\n-      Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. At each contained turn's start take 2d6 acid. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature.\n+      Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. The contained creature takes 2d6 acid damage at the start of each of its turns. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature.\n   ability_score_status: reconstructed",
+      "rationale": "The published and recovered Contain action already specifies 2d6 acid damage. Interpreted the existing phrase \"contained turn\" as a reference to the captive.",
+      "unresolved_questions": [
+        "The author specifies start of turn without naming the creature. The current text uses the captive's turn based on the recovered and published wording. Confirm if the ooze's turn was intended."
+      ]
+    },
+    {
+      "index": 8,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Monster rule questions",
+        "name": "Woodland Grove Druid",
+        "decision": "approved",
+        "notes": "Fix ac and remove references to old content. Otherwise, approved."
+      },
+      "file": "data/monsters/spellcasters.yaml",
+      "changed": true,
+      "before_sha256": "da28eab57cecff33b02482977fbfd4c9a7642cc55c518ac0aa8e805bbae69015",
+      "after_sha256": "453e5e0b5232ef51c512fdec2536fa90e2c556a544883eb2dd6423a49367b429",
+      "before": {
+        "ac": "11 (16 with barkskin)",
+        "quarterstaff": "Block DC 10. +2 to hit (+4 with shillelagh); reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning damage, or 4 (1d8 + 2) bludgeoning damage with shillelagh or if wielded with two hands.",
+        "casting_rules": "Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.",
+        "spell_reference_names": [
+          {
+            "name": "Commune with Nature",
+            "source_spell": "speak with animals"
+          },
+          {
+            "name": "Animal Companion",
+            "source_spell": "animal messenger"
+          },
+          {
+            "name": "Minor Pyromancy",
+            "source_spell": "produce flame"
+          },
+          {
+            "name": "Wind Dash",
+            "source_spell": "longstrider"
+          },
+          {
+            "name": "Zaaam",
+            "source_spell": "thunderwave"
+          },
+          {
+            "name": "Adapt",
+            "source_spell": "druidcraft"
+          },
+          {
+            "name": "Claws",
+            "source_spell": "shillelagh"
+          },
+          {
+            "name": "Command Nature",
+            "source_spell": "entangle"
+          },
+          {
+            "name": "Life Shroud",
+            "source_spell": "barkskin"
+          }
+        ]
+      },
+      "after": {
+        "ac": "11",
+        "quarterstaff": "Block DC 10. +2 to hit; reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning damage, or 4 (1d8 + 2) bludgeoning damage if wielded with two hands.",
+        "casting_rules": "Use the listed spells' current rules. Spend a listed spell slot at least as high as the spell's level. At-will spells do not spend a slot. Use the printed slots and use limits.",
+        "spell_reference_names": [
+          {
+            "name": "Commune with Nature"
+          },
+          {
+            "name": "Animal Companion"
+          },
+          {
+            "name": "Minor Pyromancy"
+          },
+          {
+            "name": "Wind Dash"
+          },
+          {
+            "name": "Zaaam"
+          },
+          {
+            "name": "Adapt"
+          },
+          {
+            "name": "Claws"
+          },
+          {
+            "name": "Command Nature"
+          },
+          {
+            "name": "Life Shroud"
+          }
+        ]
+      },
+      "exact_source_diff": "--- before/data/monsters/spellcasters.yaml\n+++ data/monsters/spellcasters.yaml\n@@ -4,3 +4,3 @@\n   meta: Medium humanoid (any race), any alignment\n-  ac: 11 (16 with barkskin)\n+  ac: '11'\n   hp: 27 (5d8 + 5)\n@@ -17,3 +17,3 @@\n     description: |-\n-      Block DC 10. +2 to hit (+4 with shillelagh); reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning damage, or 4 (1d8 + 2) bludgeoning damage with shillelagh or if wielded with two hands.\n+      Block DC 10. +2 to hit; reach 5 ft.; one target. Unblocked strike: 3 (1d6) bludgeoning damage, or 4 (1d8 + 2) bludgeoning damage if wielded with two hands.\n   height: 6 feet 5 inches\n@@ -47,3 +47,3 @@\n     rules: |-\n-      Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression.\n+      Use the listed spells' current rules. Spend a listed spell slot at least as high as the spell's level. At-will spells do not spend a slot. Use the printed slots and use limits.\n   ability_score_status: sourced\n@@ -55,4 +55,3 @@\n   spell_references:\n-  - source_spell: speak with animals\n-    name: \"Commune with Nature\"\n+  - name: \"Commune with Nature\"\n     group: Mystic spells\n@@ -63,4 +62,3 @@\n     current_rule: \"Casting: 1 action.\\n\\nRange: Reach.\\n\\nDuration: Special.\\n\\nComponents: Somatic.\\n\\nAs an action, make yourself known to a creature. You can understand its intent, recent past, and nature, and charm it, asking of it one task in return for it making one request. If the creature is unwilling, it must make a Charisma save to resist. If you do not complete the request, the spell is dispelled.\"\n-  - source_spell: animal messenger\n-    name: \"Animal Companion\"\n+  - name: \"Animal Companion\"\n     group: Mystic spells\n@@ -71,4 +69,3 @@\n     current_rule: \"Casting: 1 action.\\n\\nRange: 30 feet.\\n\\nDuration: Instantaneous.\\n\\nComponents: Verbal, Somatic, Spell slot binding.\\n\\nAs an action, attempt to tame a woodland creature. This requires an Animal Handling check subject to the GM. On a success, you can link the animal to you as your animal companion.\\n\\nThe companion gains the following benefits:\\n\\n* An animal companion has their HP increased by 1d10.\\n* Allows the caster to speak with the animal companion while in sight of one another\\n* The caster can cast other spells with a range of self or touch, as though the animal companion was the caster.\\n* The caster may dismiss the animal companion during a rest by spending a rest die.\\n\\nWhile the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain.\"\n-  - source_spell: produce flame\n-    name: \"Minor Pyromancy\"\n+  - name: \"Minor Pyromancy\"\n     group: Arcane cantrips\n@@ -79,4 +76,3 @@\n     current_rule: \"Casting: action.\\n\\nRange: 30 ft.\\n\\nDuration: 1 minute.\\n\\nComponents: somatic, verbal.\\n\\nAs an action, produce one of the following effects:\\n\\n* Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage\\n\\n* Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\\n\\n* Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\\n\\n* Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.\\n\\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.\"\n-  - source_spell: longstrider\n-    name: \"Wind Dash\"\n+  - name: \"Wind Dash\"\n     group: Mystic cantrips\n@@ -87,4 +83,3 @@\n     current_rule: \"Casting: Free action.\\n\\nRange: Self.\\n\\nComponents: None.\\n\\nActive: As an action, leap up to 5 feet per casting modifier -1 in any direction. If wearing a cloak, increase the distance by 5 feet.\"\n-  - source_spell: thunderwave\n-    name: Zaaam\n+  - name: Zaaam\n     group: Occult spells\n@@ -95,4 +90,3 @@\n     current_rule: \"Casting: 1 action + 1 bonus action + 1 move action.\\n\\nRange: 10 feet.\\n\\nComponents: Verbal, Somatic, Material (flame within 10 feet).\\n\\nAs an action, move action, and bonus action perform the lesser killing word of power against a target creature within range, forcing them to make a Charisma save.\\n\\nThe target can spend a reaction to do one of the following during the casting of the spell, if possible:\\n\\n* Attack you, automatically failing the save, but forcing you to make a concentration check to not miscast the spell.\\n* Gain a 1d4 bonus to the save against this spell.\\n\\nYou can spend your reaction to make a Performance check if the target succeeds on the save, forcing them to reroll if your check exceeds their save result.\\n\\nIf the creature fails the save or check, it takes 1d4 + casting bonus damage of any types of the caster's choice 4 times.\"\n-  - source_spell: druidcraft\n-    name: Adapt\n+  - name: Adapt\n     group: Mystic cantrips\n@@ -103,4 +97,3 @@\n     current_rule: \"Casting: Full-round action.\\n\\nRange: Self.\\n\\nAs a full round action, grant yourself a +1 bonus to an attribute of your choice. Lasts until dispelled, or a new attribute is chosen.\"\n-  - source_spell: shillelagh\n-    name: Claws\n+  - name: Claws\n     group: Mystic cantrips\n@@ -111,4 +104,3 @@\n     current_rule: \"Casting: Action.\\n\\nRange: Self.\\n\\nDuration: 1 minute.\\n\\nComponents: Verbal, somatic.\\n\\nAs an action, manifest claws. Wielding most weapons or shields with claws either incurs disadvantage or is impossible while the claws remain, but your unarmed attacks deal an extra 1d6 slashing damage.\"\n-  - source_spell: entangle\n-    name: \"Command Nature\"\n+  - name: \"Command Nature\"\n     group: Mystic spells\n@@ -119,4 +111,3 @@\n     current_rule: \"Casting: 1 action.\\n\\nRange: 30 feet.\\n\\nDuration: Instantaneous.\\n\\nComponents: Verbal, Somatic.\\n\\nAs an action, cause nearby vegetation to alter in one of the following ways:\\n\\n* Entangle: Target grounded creature must make a Dexterity save. On a failure they become snared (cannot move.) The creature can attempt a Strength check to untangle themselves as an action.\\n* Grow: Target vegetation (Such as roots, vines, wood, or even fungus) grows to occupy target area, up to a 5 ft cube within 5 feet of the vegetation. You can choose to concentrate on this spell and continue this effect on a nearby 5 ft cube area. The exact nature of the growth is up to you. It can be difficult terrain or solid.\\n* Wither: Cause up to a 5 ft cube of vegetation to recede and wither, or deal 3d8 damage to all plant or fungus based creatures within the area.\"\n-  - source_spell: barkskin\n-    name: \"Life Shroud\"\n+  - name: \"Life Shroud\"\n     group: Mystic spells",
+      "rationale": "Life Shroud grants temporary health only, and Claws adds damage to unarmed attacks. The druid has neither an AC-boosting spell nor a staff-enhancing spell in its casting list. All listed spells and slot values remain. The original source and byte-exact archive preserve the former casting aliases.",
+      "unresolved_questions": [
+        "Retained the independently printed two-handed damage 4 (1d8 + 2). The fixed number and dice disagree, and the current equipment catalog describes its Quarterstaff as 1d3 bludgeoning, two-handed and balanced. Confirm whether the creature should retain an independent printed attack or use the catalog weapon."
+      ]
+    },
+    {
+      "index": 20,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Monster rule questions",
+        "name": "Unborn Death Colossus",
+        "decision": "",
+        "notes": "just remove arcane enervation from it."
+      },
+      "file": "data/monsters/undead.yaml",
+      "changed": true,
+      "before_sha256": "35242ab229a20e4b551fb501d9055b288a32cf1bc35c253aa4c9940b34db0e4e",
+      "after_sha256": "aeb2162042c79a0d7de701608e268051231691ff4a2e1a757ccc4948ff3572dc",
+      "before": {
+        "additional_rules": "The unborn death colossus can cast the following spells, requiring no material components:\nAt will: Telekinesis (at its printed level), Direfrost (at its printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Arcane enervation (necrotic; at its printed level), Concealment rune (self only), Ethereal gate, Question evil, Waypoint\n5/day: Accelerate, Illusory decoy, Power word: Nightmare\nSenses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\nLanguages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft",
+        "arcane_enervation_reference": {
+          "source_spell": "elemental bane",
+          "name": "Arcane Enervation",
+          "group": "Arcane spells",
+          "source": "draft-spells/lvl-4-arcane-spells.yaml",
+          "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+          "level": "4",
+          "current_rule": "Casting: 1 full round action.\n\nRange: special.\n\nDuration: 10 minutes.\n\nComponents: verbal, somatic, material (1 mana potion or gemstone, which is consumed).\n\nAs a full-round action, enhance your own abilities. For the duration, gain a +4 bonus to Intelligence and initiative checks, gain 300 ft darkvision, gain echolocation, and gain a +1 bonus to saves.\n\nAt higher levels: Per level above 4th, increase the Intelligence and initiative bonus by 1."
+        }
+      },
+      "after": {
+        "additional_rules": "The unborn death colossus can cast the following spells, requiring no material components:\nAt will: Telekinesis (at its printed level), Direfrost (at its printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Concealment rune (self only), Ethereal gate, Question evil, Waypoint\n5/day: Accelerate, Illusory decoy, Power word: Nightmare\nSenses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\nLanguages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft",
+        "arcane_enervation_reference": null
+      },
+      "exact_source_diff": "--- before/data/monsters/undead.yaml\n+++ data/monsters/undead.yaml\n@@ -52,3 +52,3 @@\n     In combat, an unborn death colossus sends undead minions and nightcrawlers before it. An unborn death colossus is quick to cast dispel magic on foes, especially those using spells like death ward to protect themselves from negative energy.\n-  additional_rules: \"The unborn death colossus can cast the following spells, requiring no material components:\\nAt will: Telekinesis (at its printed level), Direfrost (at its printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Arcane enervation (necrotic; at its printed level), Concealment rune (self only), Ethereal gate, Question evil, Waypoint\\n5/day: Accelerate, Illusory decoy, Power word: Nightmare\\nSenses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\\nLanguages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft\"\n+  additional_rules: \"The unborn death colossus can cast the following spells, requiring no material components:\\nAt will: Telekinesis (at its printed level), Direfrost (at its printed level), Dispel magic (as a 5th-level spell), Minor invisibility, Concealment rune (self only), Ethereal gate, Question evil, Waypoint\\n5/day: Accelerate, Illusory decoy, Power word: Nightmare\\nSenses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\\nLanguages: Abyssal, Celestial, Infernal, Common; telepathy 1000 ft\"\n   senses: blindsight 120 ft., darkvision 120 ft., truesight 120 ft., passive Perception 25\n@@ -104,10 +104,2 @@\n     current_rule: \"Casting: Action.\\n\\nRange: 60 ft.\\n\\nDuration: Instant.\\n\\nComponents: Verbal, somatic.\\n\\nAs an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.\"\n-  - source_spell: elemental bane\n-    name: \"Arcane Enervation\"\n-    group: Arcane spells\n-    source: draft-spells/lvl-4-arcane-spells.yaml\n-    rule: |-\n-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.\n-    level: '4'\n-    current_rule: \"Casting: 1 full round action.\\n\\nRange: special.\\n\\nDuration: 10 minutes.\\n\\nComponents: verbal, somatic, material (1 mana potion or gemstone, which is consumed).\\n\\nAs a full-round action, enhance your own abilities. For the duration, gain a +4 bonus to Intelligence and initiative checks, gain 300 ft darkvision, gain echolocation, and gain a +1 bonus to saves.\\n\\nAt higher levels: Per level above 4th, increase the Intelligence and initiative bonus by 1.\"\n   - source_spell: dispel magic",
+      "rationale": "Removed the at-will spell entry and its copied rules together.",
+      "unresolved_questions": []
+    },
+    {
+      "index": 44,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Monster rule questions",
+        "name": "Arcane Imp",
+        "decision": "",
+        "notes": "its the same as basic movement"
+      },
+      "file": "data/monsters/fiends.yaml",
+      "changed": true,
+      "before_sha256": "71d5658a306f76c3150494ab2c72e99a914499ed94da85bd2bdea8d4258ac941",
+      "after_sha256": "fab648b845840876e2caa8223565f53f62564526d38c2c146c0cb8d0a4232790",
+      "before": {
+        "speed": "30 ft, fly"
+      },
+      "after": {
+        "speed": "30 ft., fly 30 ft."
+      },
+      "exact_source_diff": "--- before/data/monsters/fiends.yaml\n+++ data/monsters/fiends.yaml\n@@ -11,3 +11,3 @@\n   hp: 3d6 + 6\n-  speed: \"30 ft, fly\"\n+  speed: \"30 ft., fly 30 ft.\"\n   abilities:",
+      "rationale": "Flying speed matches walking speed, as clarified in the author note.",
+      "unresolved_questions": []
+    },
+    {
+      "index": 49,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Monster rule questions",
+        "name": "Armored Lancer",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "file": "data/monsters/guards-and-knights.yaml",
+      "changed": false,
+      "before_sha256": "3fc759379d5a780dfa39946ee7aa608f448521a6da2a5ed246cbc68417f9fb9f",
+      "after_sha256": "3fc759379d5a780dfa39946ee7aa608f448521a6da2a5ed246cbc68417f9fb9f",
+      "before": {
+        "evasive_footwork": {
+          "name": "Evasive Footwork",
+          "description": "When you move you can expend one superiority die rolling the die and adding the number rolled to your AC until you stop moving."
+        }
+      },
+      "after": {
+        "evasive_footwork": {
+          "name": "Evasive Footwork",
+          "description": "When you move you can expend one superiority die rolling the die and adding the number rolled to your AC until you stop moving."
+        }
+      },
+      "exact_source_diff": "",
+      "rationale": "Rejection applies to the Pending review card. Creature data is byte-identical to the baseline.",
+      "unresolved_questions": []
+    }
+  ],
+  "copied_spell_references": [
+    {
+      "index": 10,
+      "spell": "Wither",
+      "affected": [
+        {
+          "file": "data/monsters/mistfolk.yaml",
+          "creature": "Mistfolk Cursecaster",
+          "fields": [
+            "spell_references[Wither].current_rule.higher_levels"
+          ],
+          "before": "Per spell slot level above 2nd, increase the range by 10 feet, and the all damage by 1d6."
+        }
+      ],
+      "observations": [
+        "Death Giant, Death Titan and Graveworm Colossus copy base text without higher-level rules. Frost Arcanist has only a named link."
+      ]
+    },
+    {
+      "index": 15,
+      "spell": "Waypoint",
+      "affected": [
+        {
+          "file": "data/monsters/humanoid-horrors.yaml",
+          "creature": "Blinking Void Stalker",
+          "fields": [
+            "traits[Teleport].description",
+            "spell_references[Waypoint].current_rule"
+          ],
+          "before": "Duration: instant."
+        },
+        {
+          "file": "data/monsters/undead.yaml",
+          "creature": "Unborn Death Colossus",
+          "fields": [
+            "spell_references[Waypoint].current_rule"
+          ],
+          "before": "Duration: instant."
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "spell": "The Great Mist",
+      "affected": [],
+      "observations": [
+        "No corresponding copied creature rule found."
+      ]
+    },
+    {
+      "index": 41,
+      "spell": "Animate Arcane Golem",
+      "affected": [],
+      "observations": [
+        "Animated Golem copies summon statistics only. Its trait does not specify a casting time."
+      ]
+    },
+    {
+      "index": 42,
+      "spell": "Animate Item",
+      "affected": [
+        {
+          "file": "data/monsters/constructs.yaml",
+          "creature": "Animated Item",
+          "fields": [
+            "traits[Item Function].description",
+            "notes"
+          ],
+          "before": "Both player-facing passages say the spell does not specify attack ability. Follow the corrected spell for cast items. Retain the standalone encounter values and unresolved procedures."
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "spell": "Arcane Gauntlet",
+      "affected": [],
+      "observations": [
+        "No corresponding copied creature rule found."
+      ]
+    },
+    {
+      "index": 45,
+      "spell": "Arcane Jar",
+      "affected": [],
+      "observations": [
+        "No corresponding copied creature rule found."
+      ]
+    },
+    {
+      "index": 48,
+      "spell": "Arcfire",
+      "affected": [],
+      "observations": [
+        "No corresponding copied creature rule found."
+      ]
+    },
+    {
+      "index": 51,
+      "spell": "Avatar",
+      "affected": [],
+      "observations": [
+        "No corresponding copied creature rule found."
+      ]
+    },
+    {
+      "index": 53,
+      "spell": "Battle Prayer",
+      "affected": [],
+      "observations": [
+        "No corresponding copied creature rule found."
+      ]
+    },
+    {
+      "index": 54,
+      "spell": "Bestow Affliction",
+      "affected": [
+        {
+          "file": "data/monsters/mistfolk.yaml",
+          "creature": "Mistfolk Cursecaster",
+          "fields": [
+            "spell_references[Bestow Affliction].current_rule.range"
+          ],
+          "before": "80/240 feet"
+        },
+        {
+          "file": "data/monsters/undead.yaml",
+          "creature": "Graveworm Colossus",
+          "fields": [
+            "spell_references[Bestow Affliction].current_rule"
+          ],
+          "before": "Range: 80/240 feet."
+        },
+        {
+          "file": "data/monsters/undead.yaml",
+          "creature": "Nightshade Zombie",
+          "fields": [
+            "spell_references[Bestow Affliction].current_rule"
+          ],
+          "before": "Range: 80/240 feet."
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "spell": "Bestow Greatness",
+      "affected": [],
+      "observations": [
+        "No corresponding copied creature rule found."
+      ]
+    }
+  ],
+  "verification": "Four changed families and the unchanged Armored Lancer family parsed successfully. Asserted unchanged raw peer records and section headers, unchanged entry order and names, expected per-record field differences and byte-identical Armored Lancer family against the archived baseline."
+}

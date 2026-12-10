@@ -1,5 +1,7 @@
 """Review annotations stay traceable and can never become character spell grants."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -7,8 +9,7 @@ import tempfile
 import unittest
 
 import yaml
-
-from odnd.catalog.compiler import RulesLoader, compile_data
+from odnd.catalog.compiler import RulesLoader
 from odnd.character.character_rules import compile_character_rules
 from odnd.reviews.geomancy_review import apply_geomancy_review
 
@@ -53,7 +54,7 @@ def reference_material(**changes):
     return reference
 
 
-class ReviewOverlayTests(unittest.TestCase):
+class ReviewOverlayTests(FixtureTestCase):
     def test_inline_review_metadata_uses_existing_validation_without_publishing_a_spell(self):
         sections = fixture()
         owner = sections['geomancy-review']['entries'][0]
@@ -389,10 +390,10 @@ class ReviewOverlayTests(unittest.TestCase):
             apply_geomancy_review(copies, None, fixture())
 
 
-class GeomancyDecisionCatalogTests(unittest.TestCase):
+class GeomancyDecisionCatalogTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sections = compile_data(ROOT / "data")
+        cls.sections = compile_data()
         cls.catalog = {section["key"]: section for section in cls.sections}
         cls.entries = [entry for entry in cls.catalog["geomancy-review"]["entries"]
                        if entry['details'].get('kind') != 'ability-proposal'
@@ -403,7 +404,7 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
     def test_all_author_comments_survive_and_original_fields_are_preserved(self):
         entries = {entry["name"]: entry for entry in self.entries}
         comments = {}
-        for file in (ROOT / "data/geomancy-review-but-like-reviewed-this-time").glob("*.yaml"):
+        for file in (FIXTURE_ROOT / "data/geomancy-review-but-like-reviewed-this-time").glob("*.yaml"):
             source = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
             for record in source["entries"]:
                 text = record.get("review", record.get("revidew"))
@@ -416,7 +417,7 @@ class GeomancyDecisionCatalogTests(unittest.TestCase):
         self.assertLessEqual(set(comments), archived_comments & set(entries))
         for name, text in comments.items():
             self.assertEqual(entries[name]["details"]["review"], text, name)
-        for file in (ROOT / "data/geomancy-review").glob("source-*.yaml"):
+        for file in (FIXTURE_ROOT / "data/geomancy-review").glob("source-*.yaml"):
             source = yaml.load(file.read_text(encoding="utf-8-sig"), Loader=RulesLoader)
             for record in source["entries"]:
                 details = entries[record["name"]]["details"]

@@ -342,7 +342,8 @@ test('golem compact edits preserve every material ID selection and typed configu
 
 test('readable YAML uses compact rows and mappings and literal prose without losing blank lines trailing newlines or escaped controls',()=>{
   const editor=boot(),long='A long rule description explains how the creature holds the gate and keeps all of its current rules together for the person editing the family file.';
-  const values=['',long,'First line\nSecond line','First line\n','First line\n\n','\n','\n\n','\n  Indented line\n\n','  First line\n    Second line\n  \n','\tIndented\n\tAgain','Only spaces follow\n   ','carriage\rreturn','NEL\u0085 separator','line\u2028 separator','paragraph\u2029 separator','nul\0 and bell\x07','DEL\x7f and C1\x9f'];
+  const options='Action; choose two different rays.\n\n* Freeze: DC 16 Dexterity save.\n* Ice: Snared for up to 1 minute.\n  Repeat the check before acting.\n\nThese rays cannot be Blocked.';
+  const values=['',long,options,'First line\nSecond line','First line\n','First line\n\n','\n','\n\n','\n  Indented line\n\n','  First line\n    Second line\n  \n','\tIndented\n\tAgain','Only spaces follow\n   ','carriage\rreturn','NEL\u0085 separator','line\u2028 separator','paragraph\u2029 separator','nul\0 and bell\x07','DEL\x7f and C1\x9f'];
   for(const description of values){
     const value={section:'monsters',entries:[{name:'Guard',group:'Humanoids',abilities:{str:16,dex:12},description,traits:[{name:'Rule',description}],material_selection:['material:iron','retired:option'],number:1e21,empty:{}}]},yaml=editor.stringifyYaml(value);
     assert.deepEqual(copy(editor.parseYaml(yaml)),value,JSON.stringify(description));assert.deepEqual(copy(editor.parseYaml(yaml+'\n')),value,JSON.stringify(description)+' with final newline');

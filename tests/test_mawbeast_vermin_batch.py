@@ -1,10 +1,10 @@
 """Printed source retention and catalog integration for fungal mawbeasts and vermin."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json,re
-from pathlib import Path
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
-ROOT=Path(__file__).resolve().parents[1]
+
 # Independent visual transcription; fixed values are not recalculated from modifiers.
 EXPECTED={
  'Mutant War Rat':('monstrosities',12,290,'12',[24,14,26,3,12,2],8400,4),
@@ -23,16 +23,16 @@ ATTACKS={
  'Cave Mawbeast':{'Bite':5,'Spit':5},'Greater Cave Mawbeast':{'Bite':6,'Spit':6},
  'Colossal Cave Mawbeast':{'Bite':9,'Spit':9},
 }
-class MawbeastVerminBatchTests(unittest.TestCase):
+class MawbeastVerminBatchTests(FixtureTestCase):
  @classmethod
  def setUpClass(cls):
   cls.creatures={}
   for stem in ('monstrosities','spiders','fungal-mawbeasts'):
-   path=ROOT/'data/monsters'/f'{stem}.yaml'
+   path=FIXTURE_ROOT / 'data/monsters'/f'{stem}.yaml'
    if path.exists():
     for e in yaml.safe_load(path.read_text(encoding='utf-8-sig'))['entries']:
      if e['name'] in EXPECTED:cls.creatures[e['name']]=(stem,e)
-  cls.archive={e['reference']:e for e in json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
+  cls.archive={e['reference']:e for e in json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
  def profile(self,name):
   self.assertIn(name,self.creatures)
   return self.creatures[name][1]
@@ -52,7 +52,7 @@ class MawbeastVerminBatchTests(unittest.TestCase):
     self.assertEqual(len(original['printed_ability_modifiers']),6)
  def test_compiled_profiles_join_unique_source_and_batch(self):
   for name in EXPECTED:self.profile(name)
-  compiled=next(s['entries'] for s in compile_data(ROOT/'data') if s['key']=='monsters')
+  compiled=next(s['entries'] for s in compile_data() if s['key']=='monsters')
   ids=[]
   for name in EXPECTED:
    matches=[e for e in compiled if e['name']==name]
@@ -65,8 +65,8 @@ class MawbeastVerminBatchTests(unittest.TestCase):
    ids.append(e['entryId'])
   self.assertEqual(len(set(ids)),8)
  def test_inventory_and_names_join_added_profiles(self):
-  inv=json.loads((ROOT/'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-  names=json.loads((ROOT/'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+  inv=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+  names=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
   for name in EXPECTED:
    self.profile(name)
    r=next(e for e in inv['records'] if e['proposed_name']==name)

@@ -1,5 +1,7 @@
 """Canonical monster ownership and safe historical import workflows."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 from collections import Counter
 import os
 from pathlib import Path
@@ -11,24 +13,23 @@ import unittest
 
 import yaml
 
-from catalog_expectations import authored_monster_inventory
-from odnd.catalog.compiler import compile_data
+from tests.catalog_expectations import authored_monster_inventory
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class MonsterSourceFamilyTests(unittest.TestCase):
+class MonsterSourceFamilyTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.monsters = next(section['entries'] for section in compile_data(ROOT / 'data')
+        cls.monsters = next(section['entries'] for section in compile_data()
                             if section['key'] == 'monsters')
         cls.by_name = {entry['name']: entry for entry in cls.monsters}
 
     def test_published_creatures_have_one_active_authored_owner(self):
         self.assertEqual(len(self.by_name), len(self.monsters))
         self.assertEqual(Counter((entry['source'], entry['group'], entry['name'])
-                                 for entry in self.monsters), authored_monster_inventory(ROOT / 'data'))
+                                 for entry in self.monsters), authored_monster_inventory(FIXTURE_ROOT / 'data'))
         self.assertTrue(all('monster_target' not in entry for entry in self.monsters))
         self.assertTrue(all(entry['source'].startswith('monsters/') for entry in self.monsters))
 
@@ -57,14 +58,14 @@ class MonsterSourceFamilyTests(unittest.TestCase):
                 self.assertEqual({self.by_name[name]['source'] for name in names}, {f'monsters/{family}.yaml'})
 
 
-class MonsterImporterStagingTests(unittest.TestCase):
+class MonsterImporterStagingTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
         directory = tempfile.TemporaryDirectory()
         cls.addClassCleanup(directory.cleanup)
         cls.root = Path(directory.name)
-        shutil.copytree(ROOT / 'data', cls.root / 'data')
-        shutil.copytree(ROOT / 'reference/monsters', cls.root / 'reference/monsters')
+        shutil.copytree(FIXTURE_ROOT / 'data', cls.root / 'data')
+        shutil.copytree(FIXTURE_ROOT / 'reference/monsters', cls.root / 'reference/monsters')
         (cls.root / 'scripts').mkdir()
         for importer in ('chronica', 'tarta'):
             script = f'import_{importer}_monsters.py'

@@ -8,12 +8,12 @@ entries:
     others have it inflicted on them, either willingly or otherwise. For some this grants great power, allowing them to
     will the arcane, while for others it manifests in negative side-effects.
   sections:
-  - name: Class progression
+  - name: "Class Progression"
     rules:
       columns:
       - Level
-      - Proficiency bonus
-      - Spells known
+      - "Proficiency Bonus"
+      - "Spells Known"
       - Metamagics
       - Features
       rows:
@@ -77,7 +77,7 @@ entries:
         - '24'
         - '21'
         - —
-  - name: Health and proficiencies
+  - name: "Health and Proficiencies"
     rules: |-
       Hit dice: 1d4
 
@@ -103,17 +103,17 @@ entries:
       Casting ability score is charisma. Spell slots are given in the chart below.
 
       You can spend rest dice to regain a spell slot as a bonus action. The rest dice cost is equal to the level of the spell slot.
-  - name: Spell slots by level
+  - name: "Spell Slots by Level"
     rules:
       columns:
-      - Sorcerer level
+      - "Sorcerer Level"
       - Level 1
       - Level 2
       - Level 3
       - Level 4
       - Level 5
       - Level 6
-      - Spells known
+      - "Spells Known"
       rows:
       - - '1'
         - '2'
@@ -214,19 +214,18 @@ entries:
   - name: Cantrips
     rules: At 1st level you know 2 arcane cantrips. You use charisma as the casting attribute.
   - name: Overcharge
-    rules: At 1st level, you gain the ability to overcharge your spells. You can spend a rest die as a free action when casting
-      a spell to increase the level at which the spell is cast by 1. Make a DC 15 constitution check when doing so. On a
-      success the rest dice is refunded.
-  - name: Innate magic
+    rules: |-
+      At 1st level, you gain the ability to overcharge your spells. You can spend a rest die as a free action when casting a spell to increase the level at which the spell is cast by 1. Make a DC 15 constitution check when doing so. On a success the rest die is refunded.
+  - name: "Innate Magic"
     intro: |+
       At 2nd level, your innate magic manifests, which grants both new abilities, and downsides. Choose two of the following:
 
     options:
-    - name: Arcane dreams
+    - name: "Arcane Dreams"
       rules: |
         You have strange lucid dreams. You gain a dream spell slot. It can be occupied by any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest spell level you could cast from any class or source.
         Downside: Your maximum number of spells known is reduced by 1.
-    - name: Arcane intuition
+    - name: "Arcane Intuition"
       rules: |
         It all seems to just make sense. +1 to arcana checks. Learn the use of an extra arcane cantrip. Learn another cantrip at 6th level.
         Downside: You gain a -1 penalty to strength.
@@ -251,7 +250,7 @@ entries:
           grantSpell:
             ability: cha
             resource: manual
-    - name: Blood-infused
+    - name: "Blood-Infused"
       rules: |
         Your blood is tainted from an arcane source. Gain a +1 bonus to constitution, and a +1 bonus to medicine and initiative checks. You always heal 1d4 health when entering a rest. At 6th level, you gain a +1 bonus to either dexterity or strength (your choice.)
         Downside: you heal 1 HP less from all other sources.
@@ -267,7 +266,7 @@ entries:
         Downside: You have 2 less max HP.
       bonuses:
         hpFlat: -2
-    - name: Elder blood
+    - name: "Elder Blood"
       rules: |
         You are oddly pale and distant. Any spell you cast that requires any HP or death save cost as a component has its duration doubled. Your rest dice maximum is increased by 1. At 7th level, your rest dice maximum further increases by 1.
         Downside: You gain a -2 penalty to saves vs divination spells.
@@ -279,7 +278,7 @@ entries:
             restDice: 1
           when:
             level: 7
-    - name: Elemental soul
+    - name: "Elemental Soul"
       rules: |
         Your eyes shimmer. You reduce all fire, cold, lightning, acid, and sonic damage that you take by 1, and deal 1 more damage of those types with your spells, cantrips, abilities, and attacks. Increases to 2 at 6th level, and 3 at 10th level.
         Downside: You take a -1 penalty to wisdom.
@@ -292,18 +291,18 @@ entries:
           lightning: 1
           acid: 1
           sonic: 1
-    - name: Mana-symbiosis
+    - name: "Mana-Symbiosis"
       rules: |
         You have survived mana-exposure, and gotten stronger. You have a number of mana points equal to half your rest dice (rounded up.) You can spend 1 mana point as a bonus action to regain 1 fatigue, or you can spend 2 mana points to use overcharge without paying any rest dice cost.
         Downside: You have a -1 penalty to death saves.
-    - name: Odd aura
+    - name: "Odd Aura"
       rules: |
         Detection spells never quite read you right. You gain a +1 bonus to saves vs spells. Once per long rest, you can ignore the effect of a hostile or negative spell.
         Downside: You have a -3 penalty to handle animal checks.
       bonuses:
         skillBonuses:
           Animal Handling: -3
-    - name: Serpentine blood
+    - name: "Serpentine Blood"
       rules: |
         You gain scaled flesh. Your dexterity increases by 1. At 5th level you gain resistance to poison. At 9th level gain immunity to poison.
         Downside: Gain a -1 penalty to persuasion checks.
@@ -312,7 +311,7 @@ entries:
           dex: 1
         skillBonuses:
           Persuasion: -1
-    - name: Arcane ascension
+    - name: "Arcane Ascension"
       rules: |-
         You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
         Downside: You take a -1 penalty to constitution.
@@ -338,7 +337,7 @@ entries:
             metamagicMaximum: 3
           when:
             level: 8
-  - name: Ability score improvement
+  - name: "Ability Score Improvement"
     rules: |-
       At 3rd, 7th, and 11th level, gain +2 to ability scores in any distribution, or a feat.
 
@@ -378,42 +377,42 @@ entries:
         * (3) Grant a spell attack a +1d4 bonus
         * (1) Choose the outcome of 1 non d20 dice used in the spell.
         * (2) Cause the spell to be cast as a bonus action instead of an action.
-        * (1) Choose which creatures in the spells area of effect are ignored by the spell.
-        * (2) You may reroll one dice used in the casting of the spell.
+        * (1) Choose which creatures in the spell’s area of effect are ignored by the spell.
+        * (2) You may reroll one die used in the casting of the spell.
       * Illusion
         * (3) An area affecting spell can also display minor illusion within the area, for the duration of the spell.
         * (2) An illusion created by the spell gains a heightened effect (Subject to GM)
         * (3) The spell deals 1d6 psychic or sonic damage to all affected creatures
         * (2) The spell requires no verbal component
         * (2) The spell requires no somatic component
-        * (1) The spells save becomes an intelligence save, but it cannot reduce creatures to below 1 hp.
-        * (4) When casting the spell, become invisible for 2 turns and leave an illusory double that will appear to complete casting it the spell and remain in place until interacted with, or until the start of your next turn.
+        * (1) The spell’s save becomes an intelligence save, but it cannot reduce creatures to below 1 hp.
+        * (4) When casting the spell, become invisible for 2 turns and leave an illusory double that will appear to complete casting the spell and remain in place until interacted with, or until the start of your next turn.
       * Necromancy
         * (2) Any temporary health, arcane health, or healing provided by a spell is converted into damage.
         * (3) A single target spell deals an extra 1d12 necrotic damage
         * (2) The spell restores 1d4 health to the caster for every small or larger creature it kills.
-        * (2) The spells save becomes a constitution save.
-        * (2) The spells poison damage becomes acid damage and is increased by 1 dice category.
+        * (2) The spell’s save becomes a constitution save.
+        * (2) The spell’s poison damage becomes acid damage and is increased by 1 dice category.
         * (2) If the spell has a save, it also applies one of the conditions: shaken, shocked, winded, sickened, staggered for 1d4 turns to all targets on a failed save.
         * (4) Creatures slain by the spell allow the caster to ignore material components when casting necromancy spells on the remains.
       * Enchantment
-        * (2) The duration of a spells sleep, charm, fear, domination, or emotional effect is doubled.
-        * (3) A single target spell to become a multi-target spell that can target an extra target within the range of the spell.
-        * (3) Change the spells save type to wisdom and increase the DC by 1
+        * (2) The duration of a spell’s sleep, charm, fear, domination, or emotional effect is doubled.
+        * (3) A single target spell becomes a multi-target spell that can target an extra target within the range of the spell.
+        * (3) Change the spell’s save type to wisdom and increase the DC by 1
         * (2) Increase a penalty applied by a spell by 1.
-        * (3) Change the spells DC to be reduced by 3 but grant the spells targets disadvantage on the save.
+        * (3) Change the spell’s DC to be reduced by 3 but grant the spell’s targets disadvantage on the save.
         * (3) When the target of a ranged spell is in melee range, grant advantage on a spell attack, or grant disadvantage on the save for the melee targets of the spell.
         * (3) Creatures targeted by the spell have disadvantage on the next spell you target them with. Lasts until next rest.
       * Transmutation
         * (1) Alter the damage dealt by a spell to another damage type.
-        * (3) Increase a roll bonus die (Any dice provided by a spell as a bonus to d20 rolls, such as a +1d4 to a skill check) and increase it by one dice category.
-        * (3) Increase a roll penalty die (Any dice provided by a spell as a penalty to d20 rolls, such as a -1d4 to block checks) and increase it by one dice category.
+        * (3) Increase a roll bonus die (Any dice provided by a spell as a bonus to d20 rolls, such as a +1d4 to a skill check) and increase it by one die category.
+        * (3) Increase a roll penalty die (Any dice provided by a spell as a penalty to d20 rolls, such as a -1d4 to block checks) and increase it by one die category.
         * (1) Cause a ray spell to be treated as a cone at half range.
         * (1) Cause a cone spell to be treated as a ray at double range.
         * (2) Cause a spell that grants temporary health to grant half as much arcane health instead.
         * (4) Cause a spell to be emplaced into a burned out wand or metallic object instead of casting it. The target gains 1d3 charges, allowing you to cast the spell.
 
-      A metamagic effect can be applied to any spell, but the MP cost is reduced by 1 for spells that are of the effects school of magic.
+      A metamagic effect can be applied to any spell, but the MP cost is reduced by 1 for spells that are of the effect’s school of magic.
   - name: 1st Archetype
     rules: |-
       At 5th level, choose your 1st archetype:
@@ -433,10 +432,10 @@ entries:
       mode: leveled
       tradition: arcane
       sourceHeadings:
-      - Class progression
-      - Spell slots by level
+      - "Class Progression"
+      - "Spell Slots by Level"
       - Cantrips
-      - Ability score improvement
+      - "Ability Score Improvement"
       - Metamagic
       - Spellcasting
       warnings:
@@ -448,14 +447,14 @@ entries:
       - cha
       recovery:
       - Spellcasting
-      slotsTable: Spell slots by level
-      progressionTable: Class progression
+      slotsTable: "Spell Slots by Level"
+      progressionTable: "Class Progression"
       knownSpells:
-        table: Spell slots by level
-        column: Spells known
+        table: "Spell Slots by Level"
+        column: "Spells Known"
       cantrips:
         base: 2
-        feature: Ability score improvement
+        feature: "Ability Score Improvement"
         amount: 1
       pointResources:
       - id: metamagic
@@ -474,7 +473,7 @@ entries:
           - classes
           - Sorcerer archetypes
           - Wildmage
-          feature: Raw power I
+          feature: "Raw Power I"
           level: 5
         resource: slot
         amount: 1
@@ -484,7 +483,7 @@ entries:
           - classes
           - Sorcerer archetypes
           - Wildmage
-          feature: Raw power II
+          feature: "Raw Power II"
           level: 6
         resource: slot
         amount: 1
@@ -494,7 +493,7 @@ entries:
           - classes
           - Sorcerer archetypes
           - Wildmage
-          feature: Raw power III
+          feature: "Raw Power III"
           level: 7
         resource: slot
         amount: 1
@@ -504,7 +503,7 @@ entries:
           - classes
           - Sorcerer archetypes
           - Wildmage
-          feature: Raw power IV
+          feature: "Raw Power IV"
           level: 8
         resource: slot
         amount: 1

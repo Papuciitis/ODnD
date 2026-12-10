@@ -1,0 +1,115 @@
+{
+  "catalog_version": "catalog-034a4c154741",
+  "client_version": "client-c3c037582fe4",
+  "submitted_records": 55,
+  "submitted_decisions": {
+    "approved": 6,
+    "more-review": 18,
+    "rejected": 7,
+    "": 24
+  },
+  "merged_records": 355,
+  "merged_decisions": {
+    "rejected": 270,
+    "approved": 39,
+    "more-review": 22,
+    "": 24
+  },
+  "spells": 620,
+  "pending_reviews": 340,
+  "resolved_submitted_cards_removed": 13,
+  "more_review_cards_with_exact_notes": 18,
+  "unselected_cards_with_exact_notes": 17,
+  "unselected_source_cards_retired_by_hex_removals": [
+    "Wildmage — Wild Magic List / Slight Miscast",
+    "Wanderer — Experience / Hex Training",
+    "Adversary — Darkened Path / Hex discipline -> Hex Mastery",
+    "Adversary — Delve Further",
+    "Arcanist — Arcanist Traits / Cantrip Manipulation",
+    "Ascended Sorcerer — Maturated Sorcerer Traits / Arcane Intuition",
+    "Bard — Bardic Traits"
+  ],
+  "other_retired_cards": [
+    "Bard — Class Progression",
+    "Bard — Magical Talent"
+  ],
+  "unchanged_collections": [
+    "rules",
+    "items",
+    "magic-items",
+    "weapon-rules",
+    "feats",
+    "races",
+    "conditions",
+    "backgrounds",
+    "design-notes"
+  ],
+  "changed_entries": {
+    "classes": [
+      "Alchemist",
+      "Bard",
+      "Wildshaper",
+      "Adversary",
+      "Wanderer",
+      "Arcanist",
+      "Ascended Sorcerer",
+      "Wildmage"
+    ],
+    "spells": [
+      "Sanguine Blade",
+      "Animal Companion",
+      "Wither",
+      "Bestow Greatness",
+      "Battle Prayer",
+      "Animate Arcane Golem",
+      "Waypoint",
+      "Bestow Affliction",
+      "Animate Item",
+      "Arcane Gauntlet",
+      "Arcfire",
+      "Shadowwarp",
+      "Arcane Jar",
+      "The Great Mist",
+      "Avatar",
+      "Sanguine Blade",
+      "Wrathful Thunder"
+    ],
+    "monsters": [
+      "Animated Item",
+      "Arcane Imp",
+      "Blinking Void Stalker",
+      "Mistfolk Cursecaster",
+      "Worldshell Ooze Guardian",
+      "Woodland Grove Druid",
+      "Graveworm Colossus",
+      "Nightshade Zombie",
+      "Unborn Death Colossus"
+    ]
+  },
+  "legacy_hex_gameplay_unchanged": 31,
+  "automation_changes": [
+    "[\"classes\",\"Monk archetypes\",\"Adversary\"]/feature/Delve Further/0/11/choice/Upgrade list/1 Extra: Pursuant of the Ways/0",
+    "[\"classes\",\"Sorcerer archetypes\",\"Arcanist\"]/feature/Arcanist Traits/0/6/choice/Choose features/Cantrip Manipulation/0",
+    "[\"classes\",\"Sorcerer archetypes\",\"Ascended Sorcerer\"]/feature/Maturated Sorcerer Traits/0/9/choice/Current upgrades/Arcane Intuition/0"
+  ],
+  "source_backups_verified": 32,
+  "review_links_verified": 92,
+  "worksheet_rows": 364,
+  "feedback_filter": {
+    "approved": 37,
+    "rejected": 270,
+    "more-review": 22,
+    "cleared": 17,
+    "unmatched": 9
+  },
+  "focused_checks": {
+    "python": 37,
+    "node": 190
+  },
+  "integration_corrections": [
+    "Disruption retains within range and its 15-foot header.",
+    "Delve Further uses native exact-option grants with a scoped exclusion; its prose no longer creates a stale hex warning.",
+    "Rune of Yjs retains a final review prompt after its timing questions were answered."
+  ],
+  "phase_reports": "Initial implementer reports preserve their earlier excerpts. This summary and final source reflect integration corrections."
+}

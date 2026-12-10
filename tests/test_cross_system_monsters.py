@@ -1,21 +1,18 @@
 """Different source systems must not silently share a conversion formula."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import unittest
 
-from catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
+from tests.catalog_expectations import (MONSTER_REFERENCE, archived_monster_records,
                                   authored_monster_inventory, authored_monster_records,
                                   compiled_monster_inventory)
 
-from odnd.catalog.compiler import compile_data
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-class CrossSystemMonsterTests(unittest.TestCase):
+class CrossSystemMonsterTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = {s['key']: s for s in compile_data(ROOT / 'data')}
+        cls.catalog = {s['key']: s for s in compile_data()}
         cls.all = {e['name']: e for e in cls.catalog['monsters']['entries']}
         cls.records = json.loads((MONSTER_REFERENCE / 'source/cross-system-index.json').read_text(encoding='utf-8'))['records']
         cls.new = {r['name']: cls.all[r['name']]['details'] for r in cls.records}
@@ -25,12 +22,12 @@ class CrossSystemMonsterTests(unittest.TestCase):
 
     def test_complete_inventory_preserves_every_authored_profile_and_indexed_conversion(self):
         entries = self.catalog['monsters']['entries']
-        self.assertEqual(compiled_monster_inventory(entries), authored_monster_inventory(ROOT / 'data'))
+        self.assertEqual(compiled_monster_inventory(entries), authored_monster_inventory(FIXTURE_ROOT / 'data'))
         self.assertEqual(len({r['name'] for r in self.records}), len(self.records))
         sources = {r['file'] for r in self.records}
         self.assertEqual({(source, e['id']) for source, e in archived_monster_records(sources)},
                          {(r['file'], r['id']) for r in self.records})
-        authored = {entry['name']: entry for _, entry in authored_monster_records(ROOT / 'data')}
+        authored = {entry['name']: entry for _, entry in authored_monster_records(FIXTURE_ROOT / 'data')}
         for record in self.records:
             entry = self.all[record['name']]
             self.assertRegex(entry['details']['id'], r'^mon-[a-f0-9]{20}$')

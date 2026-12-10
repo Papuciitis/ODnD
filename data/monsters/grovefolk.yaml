@@ -35,7 +35,7 @@ entries:
     description: Advantage on saves against becoming Charmed. Magic cannot put it to sleep; it is not immune to all charms
       or nonmagical sleep.
   actions:
-  - name: Healing Touch (2/24 hours)
+  - name: "Healing Touch (2/24 Hours)"
     description: |-
       Action; touch one creature to restore 5 (1d8 + 1) HP, up to its maximum. It has two uses from its printed Wisdom modifier; each use returns 24 hours after expenditure. This is magical healing, not a spell, and spends no rest die. It does not restore a dead creature or bypass an effect preventing healing.
   - name: Shortbow
@@ -46,7 +46,7 @@ entries:
   reactions:
   - name: Protective Instinct
     description: |-
-      When an ally within 30 ft. is hit by an attack, it may use its reaction to impose disadvantage on that attack. Resolve this after the hit is determined but before Block or damage. Add disadvantage to that attack using normal cancellation: if it was a normal roll, roll one additional d20 and keep the lower; if it had advantage, cancel that advantage and use the first original die (randomly choose one original die if their order was not recorded); if it already had disadvantage, keep its existing result. Recheck the attack against AC; on a miss none of that attack’s damage or on-hit riders apply. The reaction is spent either way. This earlier trigger completes the source’s after-damage wording so the defensive roll can affect the hit.
+      When an ally within 30 ft. is hit by an attack, it may use its reaction to impose disadvantage on that attack. Resolve this after the hit is determined but before Block or damage. Add disadvantage to that attack using normal cancellation: if it was a normal roll, roll one additional d20 and keep the lower; if it had advantage, cancel that advantage and use the first original die (randomly choose one original die if their order was not recorded); if it already had disadvantage, keep its existing result. Recheck the attack against AC; on a miss none of that attack’s damage or on-hit riders apply. The reaction is spent either way.
   skills: Nature +3, Medicine +4, Perception +4
   block_rules: |-
     Rested Block 2, check +2. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

@@ -348,8 +348,18 @@ def _compile_data(data_dir: Path) -> list[dict]:
     apply_geomancy_review([], None, sections)
     from odnd.reviews.hex_review import apply_hex_review
     apply_hex_review(sections)
+    from odnd.reviews.spreadsheet_review import apply_spreadsheet_review, load_workbook
+    workbook = load_workbook(data_dir.parent)
+    if workbook is not None:
+        apply_spreadsheet_review(sections, *workbook)
+    from odnd.reviews.review_feedback import apply_feedback, load_feedback
+    feedback = load_feedback(data_dir.parent)
+    if feedback is not None:
+        apply_feedback(sections, feedback)
     apply_monster_reference_names(sections)
     resolve_summon_references(sections)
+    from odnd.reviews.rule_questions import resolve_rule_questions
+    resolve_rule_questions(sections)
     from odnd.catalog.rule_identities import current_references
     current_references().attach(sections)
     from odnd.catalog.related_content import attach as attach_related_entries

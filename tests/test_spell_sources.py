@@ -1,13 +1,13 @@
 """Compile author-facing spell YAML into the compendium and builder catalog."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 import yaml
-
 from odnd.character.character_rules import compile_character_rules
-from odnd.catalog.compiler import compile_data
 
 
 def spell(name='Lantern', group='arcane', lvl=0, **rules):
@@ -35,7 +35,7 @@ def entries(catalog, section):
     return next(collection['entries'] for collection in catalog if collection['key'] == section)
 
 
-class StructuredSpellSourceTests(unittest.TestCase):
+class StructuredSpellSourceTests(FixtureTestCase):
     def test_leveled_spells_publish_their_native_upgrade_choices(self):
         catalog = compile_spells([
             spell(f'{tradition} lantern', group=tradition, lvl=2, upgrades=upgrades([
@@ -73,7 +73,7 @@ class StructuredSpellSourceTests(unittest.TestCase):
                 ], unlock=unlock))])
 
     def test_seanse_of_prayer_publishes_the_upgrade_rules_from_varis_commit(self):
-        catalog = compile_data(Path(__file__).resolve().parents[1] / 'data')
+        catalog = compile_data()
         profiles = compile_character_rules(catalog)['spellProgressions']
         profile = next((profile for profile in profiles if profile['name'] == 'Seanse of prayer'), None)
         self.assertIsNotNone(profile)
@@ -99,7 +99,7 @@ class StructuredSpellSourceTests(unittest.TestCase):
         self.assertEqual((article['group'], article['details']), ('Magic rules', 'Printed rules.'))
 
     def test_custom_configured_tradition_controls_the_display_group(self):
-        config_path = Path(__file__).resolve().parents[1] / 'data/rules-config.yaml'
+        config_path = FIXTURE_ROOT / 'data/rules-config.yaml'
         configuration = yaml.safe_load(config_path.read_text(encoding='utf-8'))
         configuration['magicTraditions'].append({'id': 'dream', 'name': 'Dreamcraft'})
         configuration['magicSortOrder'].append('dream')

@@ -457,6 +457,17 @@ def _level_notes(text):
     return notes
 
 
+def _upgrade_choice_levels(text):
+    levels = {int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", text)}
+    number = r"\d+(?:st|nd|rd|th)?"
+    level_list = rf"{number}(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+){number})*"
+    unit = r"(?:character\s+)?(?:levels?|lvls?)"
+    for pattern in (rf"\b({level_list})\s+{unit}\b", rf"\b{unit}\s+({level_list})\b"):
+        for match in re.finditer(pattern, text, re.I):
+            levels.update(int(n) for n in re.findall(r"\d+", match[1]))
+    return sorted(levels)
+
+
 def _spell_progressions(sections):
     profiles = []
     for section in sections:
@@ -508,10 +519,15 @@ def _spell_progressions(sections):
             skill_unlock = structured.get('meta', {}).get('unlock')
             if skill_unlock:
                 profile['skillUnlock'] = skill_unlock
-            if choices and choice_clause and not skill_unlock and not re.search(r'\bspell(?: slot)? levels?\b', choice_clause[0], re.I):
-                levels = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", choice_clause[0])})
+            if choices and choice_clause and not skill_unlock and not re.search(r'\bspell(?: slot)? (?:levels?|lvls?)\b', choice_clause[0], re.I):
+                levels = _upgrade_choice_levels(choice_clause[0])
                 if not levels and re.search(r"those levels", choice_clause[0], re.I):
-                    levels = sorted({int(n) for n in re.findall(r"\b(\d+)(?:st|nd|rd|th)\b", prefix)})
+                    levels = _upgrade_choice_levels(prefix)
+                if (not levels
+                        and re.search(r"\b(?:choose|pick)\s+(?:one|an?|1)\s+upgrade\b", choice_clause[0], re.I)
+                        and re.search(r"\bwhen\s+(?:you\s+learn|learning)\s+(?:this|the)\s+(?:spell|cantrip|hex)\b", choice_clause[0], re.I)):
+                    # The builder offers this immediate pick only while the spell is known.
+                    levels = [1]
             automatic = []
             for paragraph in re.split(r"(?<=\.)\s+|\n\s*\n", prefix):
                 if kind == 'spell' and re.search(r'\bspell(?: slot)? levels?\b', paragraph, re.I):

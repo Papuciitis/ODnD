@@ -1,18 +1,16 @@
 """Check source coverage and the complete converted encounter's mechanical links."""
-from pathlib import Path
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import re
 import unittest
 
-from catalog_expectations import MONSTER_REFERENCE, authored_relocated_monsters
-from odnd.catalog.compiler import compile_data
-
-ROOT = Path(__file__).resolve().parents[1]
+from tests.catalog_expectations import MONSTER_REFERENCE, authored_relocated_monsters
 
 
-class SmashMonsterTests(unittest.TestCase):
+class SmashMonsterTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = {entry['name']: entry for entry in authored_relocated_monsters(ROOT / 'data', {'monsters/smash-and-grab.yaml'})}
+        cls.entries = {entry['name']: entry for entry in authored_relocated_monsters(FIXTURE_ROOT / 'data', {'monsters/smash-and-grab.yaml'})}
 
     def test_all_ten_source_blocks_are_present_including_object(self):
         source = (MONSTER_REFERENCE / 'source/smash-and-grab.txt').read_text(encoding='utf-8')
@@ -51,7 +49,7 @@ class SmashMonsterTests(unittest.TestCase):
 
     def test_guard_only_references_real_current_spells_at_actual_levels(self):
         guard = self.entries['Magical Guard']
-        spells = next(section for section in compile_data(ROOT/'data') if section['key']=='spells')['entries']
+        spells = next(section for section in compile_data() if section['key']=='spells')['entries']
         by_identity={(entry['group'],entry['name']):entry for entry in spells}
         self.assertEqual(guard['spell_slots'],{'1':'3','2':'3','3':'2'})
         for reference in guard['spell_references']:

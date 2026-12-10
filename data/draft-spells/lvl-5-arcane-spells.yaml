@@ -1,7 +1,7 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells/arcane-magic/lvl-5-arcane-spells
 section: spells
 entries:
-- name: Arcane bombardment
+- name: "Arcane Bombardment"
   id: arcane_bombardment
   group: arcane
   lvl: '5'
@@ -11,14 +11,14 @@ entries:
   duration: instant
   range: 300 ft
   effect: |-
-    As an full round action, conjure a great arcane projectile. Launch it at a target area within range upon completing, causing all creatures within a 40 ft radius area to take 6d10 damage of your choice: Fire, sonic, cold, necrotic, acid, or poison. Creatures take half damage on a successful dexterity save.
+    As a full round action, conjure a great arcane projectile. Launch it at a target area within range upon completing, causing all creatures within a 40 ft radius area to take 6d10 damage of your choice: Fire, sonic, cold, necrotic, acid, or poison. Creatures take half damage on a successful dexterity save.
 
     Creatures that critically fail the save take double damage.
 
     Deals double damage to structures and objects.
-  higher_levels: 'At 6th level, increase damage by 6d10 of a chosen type: Psychic, Force, or Radiant.
-    Increase range by 200 ft.'
-- name: Arcane chains
+  higher_levels: |-
+    At 6th level, increase damage by 6d10 of a chosen type: Psychic, Force, or Radiant. Increase range by 200 ft.
+- name: "Arcane Chains"
   id: arcane_chains
   group: arcane
   lvl: '5'
@@ -31,9 +31,9 @@ entries:
     As an action, force a creature within range to make a charisma save. On a failure, you manifest runed chains that bind the creature in place, and tether to 1d4 + 1 surfaces within 50 ft of the target as an action. For the duration, the creature is in stasis and cannot take or deal damage, cannot be harmed, and cannot teleport or be subject to teleport effect, but can attempt to remake the save as an action, breaking 1 chain on a success.
 
     Other creatures can also attempt to break or dispel the chains.
-  higher_levels: At 6th level, the chains can reach 100 ft, are increased to 2d4 chains, and the range
-    is extended to 100 ft.
-- name: Arcane crown
+  higher_levels: |-
+    At 6th level, the chains can reach 100 ft, are increased to 2d4 chains, and the range is extended to 100 ft.
+- name: "Arcane Crown"
   id: arcane_crown
   group: arcane
   lvl: '5'
@@ -45,14 +45,14 @@ entries:
   effect: |-
     As an action, conjure an enchanted halo of runes to envelop your temple. For the duration of the spell, you have the following benefits:
 
-    * You can spend an action and move action to fire beam from 10 ft above you at the ground in a 60 ft half circle area in front of you. The beam deals 5d10 + casting bonus radiant damage to all creatures it passes through, allowing them to halve the damage with a successful dexterity save.
+    * You can spend an action and move action to fire a beam from 10 ft above you at the ground in a 60 ft half circle area in front of you. The beam deals 5d10 + casting bonus radiant damage to all creatures it passes through, allowing them to halve the damage with a successful dexterity save.
     * You have a +2 bonus to wisdom saves.
     * You have echolocation and aura sight.
     * You can zoom in to view objects up to 2000 ft away as though up close, though this may require an action to focus (subject to the GM).
     * You can spend a reaction to force a creature within 40 ft to make a strength save. On a failure, it ends its movement speed and cannot move.
-  higher_levels: At 6th level, this can be cast on a helmet or other metallic head slot item, allowing
-    the enchantment to lasts 2d6 days.
-- name: Arcane reconstruction
+  higher_levels: |-
+    At 6th level, this can be cast on a helmet or other metallic head slot item, allowing the enchantment to last 2d6 days.
+- name: "Arcane Reconstruction"
   id: arcane_reconstruction
   group: arcane
   lvl: '5'
@@ -64,9 +64,9 @@ entries:
   effect: |-
     As an action, do one of the following:
 
-    * Conjure enchanted material to rebuild a willing living creatures damaged, crippled, or missing limb with arcana, granting them a +1 bonus to an ability score of choice, and reducing their max death save slots by 1.
+    * Conjure enchanted material to rebuild a willing living creature's damaged, crippled, or missing limb with arcana, granting them a +1 bonus to an ability score of choice, and reducing their max death save slots by 1.
     * Heal a construct or elemental creature for 7d6 health.
-- name: Decentralize karma
+- name: "Decentralize Karma"
   id: arcane_decentralize_karma
   group: arcane
   lvl: '5'
@@ -75,11 +75,10 @@ entries:
   components: verbal, somatic
   duration: Permanent
   range: touch
-  effect: As a reaction to taking damage, distribute it among all creatures within range. For up to as
-    many times as your casting attribute total, reduce the incoming damage by 1d4 and deal 1 damage to
-    a random creature within 40 ft of you (subject to the GM). This can reduce the incoming damage to
-    half.
-  higher_levels: When cast at 6th level, reduce all incoming damage.
+  effect: |-
+    As a reaction to taking damage, distribute it among all creatures within range. For up to as many times as your casting attribute total, reduce the incoming damage by 1d4 and deal 1 damage to a random creature within 40 ft of you (subject to the GM). This can reduce the incoming damage to half.
+  higher_levels: |-
+    When cast at 6th level, reduce all incoming damage.
 - name: Doomcharge
   id: arcane_doomcharge
   group: arcane
@@ -94,7 +93,7 @@ entries:
 
     At the start of your turn, roll a 1d4. On a 1, the rune detonates, dealing 2d6 fire and 2d6 radiant damage to you.
 
-    All damage of the rune is increased by 1 dice per damage type for every turn that the rune has been active.
+    All damage of the rune is increased by 1 die per damage type for every turn that the rune has been active.
 - name: 'Enchant: Fear'
   id: arcane_enchant_fear
   group: arcane
@@ -102,7 +101,7 @@ entries:
   types: [Enchantment, Illusion, Arcane 5]
   casting: 1 action
   components: verbal, somatic
-  duration: 1 minutes.
+  duration: "1 minute."
   range: 30 ft
   effect: |-
     As an action, force a creature to make an intelligence save. On a failure, it becomes Afraid of you or a target you choose within range. Apply the Afraid condition’s movement rules.
@@ -110,7 +109,8 @@ entries:
     On a critical failure, the target becomes Terrified instead, and the duration increases to 10 minutes.
 
     If the target is tackled/intercepted, they can be allowed another save vs the spell (subject to the GM).
-  higher_levels: At 6th level, can target creatures within a 30 ft sphere, within a range of 60 ft.
+  higher_levels: |-
+    At 6th level, can target creatures within a 30 ft sphere, within a range of 60 ft.
 - name: 'Enchant: Madness'
   id: arcane_enchant_madness
   group: arcane
@@ -126,8 +126,8 @@ entries:
     On a failure, the target is distracted and under a madness effect, requiring them to spend a bonus action or move action to giggle for the duration of the spell. If they fail both saves, they must do so twice.
 
     On a critical failure in either, the creature takes 2d8 psychic damage and you can issue it a command or question that it must answer truthfully.
-  higher_levels: At 6th level, can target creatures within a 30 ft diameter sphere, within a range of
-    60 ft.
+  higher_levels: |-
+    At 6th level, can target creatures within a 30 ft diameter sphere, within a range of 60 ft.
 - name: 'Enchant: Rage'
   id: arcane_enchant_rage
   group: arcane
@@ -137,11 +137,11 @@ entries:
   components: verbal, somatic
   duration: 10 minutes.
   range: 30 ft
-  effect: As an action, force a creature to make an intelligence save. On a failure, choose another creature
-    within range. The target is immediately charmed to attack the target and treat it as hostile. Other
-    creatures can attempt to make them retry the save (subject to the GM).
-  higher_levels: At 6th level, both targets are affected by the charm and the range is doubled.
-- name: Ethereal gate
+  effect: |-
+    As an action, force a creature to make an intelligence save. On a failure, choose another creature within range. The target is immediately charmed to attack the target and treat it as hostile. Other creatures can attempt to make them retry the save (subject to the GM).
+  higher_levels: |-
+    At 6th level, both targets are affected by the charm and the range is doubled.
+- name: "Ethereal Gate"
   id: arcane_ethereal_gate
   group: arcane
   lvl: '5'
@@ -152,12 +152,12 @@ entries:
   duration: permanent
   range: 15 ft
   effect: |-
-    As an hour long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd level spell slot or equivalent scroll to open a gate to this locations equivalent location in the ethereal realm ( subject to the GM). The portal remains open for 6d10 turns.
+    As an hour long ritual, create an arcane circle of runes on a stone floor or wall, up to a radius of 10 ft. The runes can be invoked by spending a 2nd level spell slot or equivalent scroll to open a gate to this location's equivalent location in the ethereal realm ( subject to the GM). The portal remains open for 6d10 turns.
 
     An equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (subject to the GM).
 
     Portals that are placed too close to one another may disrupt one another ( subject to the GM. )
-- name: Elder direfrost
+- name: "Elder Direfrost"
   id: arcane_elder_direfrost
   group: arcane
   lvl: '5'
@@ -174,9 +174,9 @@ entries:
     Creatures slain or reduced to 0hp by the spell become petrified in ice until dispelled.
 
     Causes all exposed liquids to freeze solid, encasing creatures submerged in direfrost.
-  higher_levels: At 6th level, the damage is increased by 1d12, the range by 10 ft, the area by 5t, and
-    cause creatures to take a -1d4 penalty to constitution as part of the direfrost effect.
-- name: Greater geomancy
+  higher_levels: |-
+    At 6th level, the damage is increased by 1d12, the range by 10 ft, the area by 5 ft, and cause creatures to take a -1d4 penalty to constitution as part of the direfrost effect.
+- name: "Greater Geomancy"
   id: arcane_greater_geomancy
   group: arcane
   lvl: '5'
@@ -194,8 +194,8 @@ entries:
     * Cause stone to break or reorganize to provide a path
     * Ensnare all creatures within a 30 ft radius area on a surface connected to the stone, requiring a strength save to break free as an action.
 
-    You can attempt an arcana check after the casting the spell to attempt to maintain it, allowing you to repeat the effect next turn.
-- name: Greater windbinding
+    You can attempt an arcana check after casting the spell to attempt to maintain it, allowing you to repeat the effect next turn.
+- name: "Greater Windbinding"
   id: arcane_greater_windbinding
   group: arcane
   lvl: '5'
@@ -207,16 +207,15 @@ entries:
   effect: |-
     As an action, conjure one of the following:
 
-    * Wind wall - Prevent up to 20 tiles as a wall, or any part of a 20 ft sphere around you to repel all projectiles, preventing attacks.
-    * Dense air - Prevent fall damage for you and adjacent ally creatures for the next 2 rounds, and reduce all incoming physical damage within range by 1d10 for the duration, applies to everyone.
-    * Storm push - Force creatures in a 20 ft sphere to make a strength save, moving 20 ft in a direction of the caster's choosing on a failure and falling prone and becoming disarmed on a critical failure.
-    * Sky leap - You gain a jump distance equal to the spells range, and take no fall damage for the duration.
-    * Bind winds - Accelerate a sail driven craft by twice its normal speed.
+    * Wind Wall - Prevent up to 20 tiles as a wall, or any part of a 20 ft sphere around you to repel all projectiles, preventing attacks.
+    * Dense Air - Prevent fall damage for you and adjacent ally creatures for the next 2 rounds, and reduce all incoming physical damage within range by 1d10 for the duration, applies to everyone.
+    * Storm Push - Force creatures in a 20 ft sphere to make a strength save, moving 20 ft in a direction of the caster's choosing on a failure and falling prone and becoming disarmed on a critical failure.
+    * Sky Leap - You gain a jump distance equal to the spell's range, and take no fall damage for the duration.
+    * Bind Winds - Accelerate a sail driven craft by twice its normal speed.
     * Suffocate - Force a creature within range to take 1d4 damage to fatigue and 2d12 necrotic damage, become winded, and become deafened. On a successful constitution save, the target takes half damage. On a critical failure, the target is exhausted for the duration.
-  higher_levels: At 5th level, sky leap can affect all allies within 10 ft of you, suffocate deals 2d12
-    extra damage, and wind walls area is doubled. At 6th level, you can choose to attempt to calm a storm
-    instead, making a DC 22 arcana check (subject to the GM) to attempt to reduce the severity of weather.
-- name: Hemomancy touch
+  higher_levels: |-
+    At 5th level, sky leap can affect all allies within 10 ft of you, suffocate deals 2d12 extra damage, and wind wall's area is doubled. At 6th level, you can choose to attempt to calm a storm instead, making a DC 22 arcana check (subject to the GM) to attempt to reduce the severity of weather.
+- name: "Hemomancy Touch"
   id: arcane_hemomancy_touch
   group: arcane
   lvl: '5'
@@ -235,7 +234,7 @@ entries:
     If the target critically fails the block check or save, you deal an extra 2d6 lightning damage and gain 1 extra resource.
 
     If this slays the target, you gain 2d10 temporary health and 1 extra resource.
-- name: Spectral blade array
+- name: "Spectral Blade Array"
   id: arcane_spectral_blade_array
   group: arcane
   lvl: '5'
@@ -247,12 +246,12 @@ entries:
   effect: |-
     As an action, conjure 3d4 + 2 spectral blades which hover above you for the next 3d4 rounds. You can spend an action to cause a number of blades equal to your casting bonus to fly at a target creature within 50/100 ft. Make a spell attack per blade launched, dealing 1d12 + casting bonus psychic damage to the target, which cannot be blocked.
 
-    While any blade persist, you gain a +4 bonus to block checks and can use your casting modifier to block at all times, and can sacrifice 1d3 rounds of duration from the spell to make a block check.
+    While any blade persists, you gain a +4 bonus to block checks and can use your casting modifier to block at all times, and can sacrifice 1d3 rounds of duration from the spell to make a block check.
 
     You can end the spell prematurely by making a sweep with all blades, dealing 1d10 psychic damage per remaining blade to all creatures within 10 ft, halved on a successful dexterity save.
-  higher_levels: If cast at 6th level, increase amount of blades by an extra 1d4 + 1 and allows you to
-    change damage type to force.
-- name: Mage knight armor
+  higher_levels: |-
+    If cast at 6th level, increase amount of blades by an extra 1d4 + 1 and allows you to change damage type to force.
+- name: "Mage Knight Armor"
   id: arcane_mage_knight_armor
   group: arcane
   lvl: '5'
@@ -270,18 +269,18 @@ entries:
     * 2 block at the start of combat.
     * Levitate speed of 30 ft.
     * Can block in place of making saves vs spells.
-- name: Metamancy arcana
+- name: "Metamancy Arcana"
   id: arcane_metamancy_arcana
   group: arcane
   lvl: '5'
   types: [Divination, Conjuration, Arcane 5]
-  casting: 1 full round actions.
+  casting: "1 full round action."
   components: verbal, somatic
   duration: special
   range: special
-  effect: As a full round action, manifest a 2nd level or lower spell effect of your choice from any class
-    of magic, which you then cast at the start of your next turn. Gain a +1 bonus to its casting modifier.
-- name: Necromantic plague
+  effect: |-
+    As a full round action, manifest a 2nd level or lower spell effect of your choice from any class of magic, which you then cast at the start of your next turn. Gain a +1 bonus to its casting modifier.
+- name: "Necromantic Plague"
   id: arcane_necromantic_plague
   group: arcane
   lvl: '5'
@@ -295,13 +294,13 @@ entries:
 
     An infected creature takes 1d10 + casting bonus necrotic damage at the start of their, or half on a successful constitution save.
 
-    Creatures slain while under the effect of this spell remain contaminated for up to 1 day. Creatures that come within melee range of a contaminated corpse contract the Necromantic plague unless they save a constitution save.
+    Creatures slain while under the effect of this spell remain contaminated for up to 1 day. Creatures that come within melee range of a contaminated corpse contract the Necromantic plague unless they succeed on a constitution save.
 
-    Necromantic plague can transferred by bite, and claw attacks, requiring a constitution save.
+    Necromantic plague can be transferred by bite, and claw attacks, requiring a constitution save.
 
     Can be dispelled by the caster at will, thereby ending the plague effect. Requires a successful DC 20 arcana check to dispel the effect from corpses when doing so.
-  higher_levels: At 6th level, add 1d12 acid damage and cause contaminated corpses to rise as a lesser
-    mindless, uncontrolled undead (subject to the GM).
+  higher_levels: |-
+    At 6th level, add 1d12 acid damage and cause contaminated corpses to rise as a lesser mindless, uncontrolled undead (subject to the GM).
 - name: Polarize
   id: arcane_polarize
   group: arcane
@@ -318,7 +317,8 @@ entries:
     The first lightning damage dealing spell, ability, or attack it receives since receiving the curse deals an extra 5d6 lightning damage.
 
     If cast in a storm or under strange cosmic weather ( subject to the GM. ) the range is increased to sight. Cursed targets naturally attract lightning strikes (Subject to gm.)
-  higher_levels: At 6th level, double the damage and penalties.
+  higher_levels: |-
+    At 6th level, double the damage and penalties.
 - name: Scry
   id: arcane_scry
   group: arcane
@@ -329,10 +329,9 @@ entries:
     GM)
   duration: Permanent
   range: touch
-  effect: As 3 full round actions, make 3 arcana checks and gain 3 insights on a creature, location, or
-    object you are aware of, of a quality corresponding to your arcana checks. Results below 20 are unreliable.
-    (subject to the GM).
-- name: Siege golem
+  effect: |-
+    As 3 full round actions, make 3 arcana checks and gain 3 insights on a creature, location, or object you are aware of, of a quality corresponding to your arcana checks. Results below 20 are unreliable. (subject to the GM).
+- name: "Siege Golem"
   id: arcane_siege_golem
   group: arcane
   lvl: '5'
@@ -345,29 +344,29 @@ entries:
   effect: |-
     As a full round action, sacrifice 1 mana potion and have it animate a large or medium siege engine, cannon, chariot, wheeled battering ram, or similar complex enough mechanism of war (subject to the GM).
 
-    The siege mechanism is transformed into a large (2x2 tile) legged platform that retains the siege engines original attack, and provides ammunition, reloads and winds up or charges, and manifests fuel, while powered if necessary. It can be piloted by the caster, or by a creature that succeeds a DC 25 arcana check, and has the following properties:
+    The siege mechanism is transformed into a large (2x2 tile) legged platform that retains the siege engine's original attack, and provides ammunition, reloads and winds up or charges, and manifests fuel, while powered if necessary. It can be piloted by the caster, or by a creature that succeeds on a DC 25 arcana check, and has the following properties:
 
     * Pilot has partial cover and advantage on physical saves while in the siege golem.
     * Pilot can spend any action to make the golem perform it instead.
 
     Also, choose one upgrade to grant it from below:
 
-    * Spider legs - Climb speed of 40 ft
-    * Golem hands - The siege golem has 2 crude arms and hands that can be used to either interact, or make a +10 3d8 + casting bonus bludgeoning damage. Can throw medium and smaller creatures up to 20 ft.
-    * Shielding dome - The siege golem grants its pilot full cover.
-    * Arcane turret - You can sacrifice a crossbow you can use to cause it to meld with the golem, allowing it to make a +6 crossbow attack once per turn and reload automatically.
-    * Furnace engine - You can sacrifice a flammable material, a flask of oil or similar substance, or a fire affinity item (subject to the GM) when casting the spell to increase the siege golems STR bonus to +12 and give it a 40 ft jump distance.
-    * Shielded aura - You can sacrifice a magical artifact (A wand, soulgem, black page) to grant the golem charges equal to the quality or quantity of charges in the item (min 1. max 6.) Can spend 1 charge as a reaction to grant all creatures within 10 ft +5 to saves and 1d10 temporary health for 1 turn (for only the turn which the reaction interrupted)
+    * Spider Legs - Climb speed of 40 ft
+    * Golem Hands - The siege golem has 2 crude arms and hands that can be used to either interact, or make a +10 3d8 + casting bonus bludgeoning damage. Can throw medium and smaller creatures up to 20 ft.
+    * Shielding Dome - The siege golem grants its pilot full cover.
+    * Arcane Turret - You can sacrifice a crossbow you can use to cause it to meld with the golem, allowing it to make a +6 crossbow attack once per turn and reload automatically.
+    * Furnace Engine - You can sacrifice a flammable material, a flask of oil or similar substance, or a fire affinity item (subject to the GM) when casting the spell to increase the siege golem's STR bonus to +12 and give it a 40 ft jump distance.
+    * Shielded Aura - You can sacrifice a magical artifact (A wand, soulgem, black page) to grant the golem charges equal to the quality or quantity of charges in the item (min 1. max 6.) Can spend 1 charge as a reaction to grant all creatures within 10 ft +5 to saves and 1d10 temporary health for 1 turn (for only the turn which the reaction interrupted)
 
     After the spell's duration, it becomes inert and inoperable except by arcane means.
   summon_links:
-  - Siege golem
-- name: Shadow apparition
+  - "Siege Golem"
+- name: "Shadow Apparition"
   id: arcane_shadow_apparition
   group: arcane
   lvl: '5'
   types: [Necromancy, Illusion, Arcane 5]
-  casting: 1 full round actions.
+  casting: "1 full round action."
   components: verbal, somatic
   duration: 1 minute.
   range: 10 ft
@@ -384,8 +383,8 @@ entries:
 
     Possess pauses the duration of the spell for its 1d4-round possession.
   summon_links:
-  - Shadow apparition
-- name: Skeletal servant
+  - "Shadow Apparition"
+- name: "Skeletal Servant"
   id: arcane_skeletal_servant
   group: arcane
   lvl: '5'
@@ -403,14 +402,14 @@ entries:
 
     Skeletal servant type - Choose a type when created:
 
-    * Skeletal archer - Proficiencies with bows or crossbows, +1 AC, conjures a skeletal crossbow or longbow with spectral ammunition, has +4 bonus to investigation checks.
-    * Skeletal mage - Gains a cantrip you can cast, has +4 as the casting modifier for it. Gains a +2 bonus to arcana and religion checks. Gains 3 lvl 1 slots, 2 lvl 2 slots, and 1 lvl 3 slots per rest, and knows 3 spells.
-    * Skeletal spearman - Gains proficiency with spears, conjures a skeletal polearm of choice, has crit range increased by 1, and has the reconstitution dice size changed to 1d3.
-    * Skeletal assassin - Gains two light skeletal weapons of choice that it is proficient with. Gains a +4 bonus to stealth, has +10 movement speed, and has crit range increased by 1.
-    * Skeletal swordsman - Gains an arcane martial medium or heavy blade that it is proficient with. Gains 1 block at the start of combat and has a +1 to block checks. +3d12 max HP
-    * Skeletal priest - Conjures a horn that the skeletal servant can use as an action to either deal 1d12 psychic damage to a creature within 40 ft, or grant an ally within 40 ft 1d12 temporary health, or heal an undead within range for 1d12 health. Grant it a cantrip that you can cast. It has a +3 as the casting modifier.
+    * Skeletal Archer - Proficiencies with bows or crossbows, +1 AC, conjures a skeletal crossbow or longbow with spectral ammunition, has +4 bonus to investigation checks.
+    * Skeletal Mage - Gains a cantrip you can cast, has +4 as the casting modifier for it. Gains a +2 bonus to arcana and religion checks. Gains 3 lvl 1 slots, 2 lvl 2 slots, and 1 lvl 3 slot per rest, and knows 3 spells.
+    * Skeletal Spearman - Gains proficiency with spears, conjures a skeletal polearm of choice, has crit range increased by 1, and has the reconstitution dice size changed to 1d3.
+    * Skeletal Assassin - Gains two light skeletal weapons of choice that it is proficient with. Gains a +4 bonus to stealth, has +10 movement speed, and has crit range increased by 1.
+    * Skeletal Swordsman - Gains an arcane martial medium or heavy blade that it is proficient with. Gains 1 block at the start of combat and has a +1 to block checks. +3d12 max HP
+    * Skeletal Priest - Conjures a horn that the skeletal servant can use as an action to either deal 1d12 psychic damage to a creature within 40 ft, or grant an ally within 40 ft 1d12 temporary health, or heal an undead within range for 1d12 health. Grant it a cantrip that you can cast. It has a +3 as the casting modifier.
   summon_links:
-  - monster: skeleton servant
+  - monster: "Skeleton Servant"
   summon_source: dnd spreadsheet.xlsx / spells!M117
 - name: Yterpolate
   id: arcane_yterpolate
@@ -426,8 +425,8 @@ entries:
 
     Roll 1d10:
 
-    * 1, 2, 3, 4 - nothing additional happens.
-    * 5, 6 - Damage structures and objects, but not creatures, around yourself and the targets location in a 10 ft radius.
+    * 1, 2, 3, 4 - Nothing additional happens.
+    * 5, 6 - Damage structures and objects, but not creatures, around yourself and the target's location in a 10 ft radius.
     * 7, 8 - Blink, conjuration, and teleportation effects in a 100 ft area flicker and fail (subject to the GM) for 2d4 rounds.
     * 9 - You lose 1 rest die, or 1d4 fatigue if at 0 rest dice.
-    * 10 - The creature is blinked in time for a duration up to a year ( subject to the GM. ) If the target succeeds the save, you become the new target of the spell.
+    * 10 - The creature is blinked in time for a duration up to a year ( subject to the GM. ) If the target succeeds on the save, you become the new target of the spell.

@@ -23,19 +23,20 @@ entries:
 
       Range: 20 feet.
 
-      Duration: instant.
+      Duration: 1 hour.
 
       Components: somatic, verbal.
 
       As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.
 
-       Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
-  - name: Pick up
-    description: Has advantage to grapple
-  - name: Frightful stare
-    description: If someone looks at this creature it has to make Wisdom 14 saving throw or be Afraid for 1 minute
+      Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
+  - name: Pick Up
+    description: Has advantage on grapple attempts.
+  - name: Frightful Stare
+    description: A creature that looks at this creature must make a DC 14 Wisdom saving throw or be Afraid for
+      1 minute.
   actions:
-  - name: Unarmed attack (2x)
+  - name: "Unarmed Attack (2x)"
     description: 'Attack +7 to hit; Block DC 15. Reach/range: 10 feet. Unblocked strike: 1d6+4 Bludgeoning.'
   vulnerabilities: Cold; Water
   height: 10 feet 2 inches
@@ -51,21 +52,20 @@ entries:
     name: Waypoint
     group: Arcane spells
     source: draft-spells/lvl-3-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    rule: Use the current compendium entry's casting time, range, level, components and effects. Printed monster
+      attack/save modifiers still apply.
     level: '3'
     current_rule: |-
       Casting: action.
 
       Range: 20 feet.
 
-      Duration: instant.
+      Duration: 1 hour.
 
       Components: somatic, verbal.
 
       As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.
-  multiattack: |-
-    The source permits repeated physical attacks: Unarmed attack (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Unarmed attack (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   type: humanoid
   encounter_theme: Horror & hauntings
   source_naming:
@@ -106,9 +106,9 @@ entries:
   - name: Terrifying Thought (Recharge 5–6)
     description: |-
       One creature within 30 ft. makes a DC 15 WIS save. Failure: Afraid for 1 minute; repeat at the end of each turn, ending it on success. Success initially has no effect.
-  - name: Soul Exchange (1/day)
+  - name: "Soul Exchange (1/Day)"
     description: |-
-      One creature with a mind within 30 ft. makes a DC 15 WIS save. Failure: until the end of the savant's next turn, the savant chooses the target's move and action, using only movement and basic weapon/unarmed attacks (no spells, class resources, self-harm or attacks against itself). The target may use its reaction after the save to repeat it, ending control on success. The savant's own body is Incapacitated while controlling it. Both minds remain in their original bodies for damage and saves; this bounded control replaces literal body/stat exchange. It ends if either body takes damage, becomes Incapacitated from another cause, or leaves 30 ft.
+      One creature with a mind within 30 ft. makes a DC 15 WIS save. Failure: until the end of the savant's next turn, the savant chooses the target's move and action, using only movement and basic weapon/unarmed attacks (no spells, class resources, self-harm or attacks against itself). The target may use its reaction after the save to repeat it, ending control on success. The savant's own body is Incapacitated while controlling it. Both minds remain in their original bodies for damage and saves; this control does not exchange their bodies or statistics. It ends if either body takes damage, becomes Incapacitated from another cause, or leaves 30 ft.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -352,7 +352,7 @@ entries:
   senses: passive Perception 10
   languages: Common, Elvish
   traits:
-  - name: Resource timing
+  - name: "Resource Timing"
     description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
       this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
       one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
@@ -365,7 +365,7 @@ entries:
       save (+2) against DC 5 + that damage. Success leaves it at 1 HP. It cannot use this against radiant damage
       or a critical hit, or while unable to make saves. This is a creature-specific survival check; it grants no
       extra death-save slots.
-  - name: Altered natural weapons
+  - name: "Altered Natural Weapons"
     description: Its claws and bite are magical. Its transformation supplies fixed AC 16 and its listed resistances,
       not ordinary elven ancestry traits.
   actions:
@@ -374,7 +374,7 @@ entries:
   - name: Claw
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 4d4 + 3 slashing
       damage.'
-  - name: Bite (recharge 5–6)
+  - name: "Bite (Recharge 5–6)"
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 5d4 + 3 piercing
       damage. If the target is a living hostile creature, regain HP up to the actual HP it lost to this bite, capped
       by the bloodfeeder''s missing HP. Temporary HP damage does not count.'
@@ -498,7 +498,7 @@ entries:
   - name: Mind Warp
     description: |-
       Action; one visible creature within 60 ft. makes a DC 14 Wisdom save. Failure: 18 (4d8) psychic damage and Stunned until the end of that target’s next turn. Success: half damage and no Stunned. Current Stunned is Incapacitated, gives disadvantage on Block and only semi-coherent speech; STR/DEX/INT/WIS saves automatically fail if the relevant score is below 15, otherwise they have disadvantage. No reaction or additional save ends this fixed duration. No attack or Block.
-  - name: Gloom Strike (1/24 hours)
+  - name: "Gloom Strike (1/24 Hours)"
     description: |-
       Action; every creature in a 30-ft. cone makes a DC 15 Constitution save, taking 27 (6d8) necrotic damage on failure or half on success. Its use returns 24 hours after expenditure. No attack or Block.
   bonus_actions:
@@ -512,3 +512,143 @@ entries:
   damage_immunities: psychic
   block_rules: |-
     Rested Block 4, check +4. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+
+- name: Frost-Breath Werewolf
+  group: Lycanthropes
+  meta: Medium or Small humanoid (shapechanger), neutral evil
+  size: Medium or Small
+  type: humanoid (shapechanger)
+  alignment: neutral evil
+  cr: '3'
+  ac: 11 (humanoid form), 12 (natural armor in wolf or hybrid form)
+  hp: 58 (9d8 + 18)
+  speed: 30 ft. (40 ft. in wolf form)
+  abilities:
+    str: '15'
+    dex: '13'
+    con: '16'
+    int: '10'
+    wis: '11'
+    cha: '10'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  description: A pale lycanthrope of northern tundra and snowy woodland. Its wolf and hybrid bodies carry thick
+    white fur; snow conceals its approach before a freezing breath betrays it.
+  traits:
+  - name: Shapechanger
+    description: As an action, change between humanoid, wolf-humanoid hybrid and wolf forms. Only AC, movement
+      and the available attacks change as printed here; HP, abilities and expended resources do not reset. Equipment
+      remains unchanged and is not absorbed. Death returns it to humanoid form. Choose Medium or Small when placing
+      the creature; that choice remains fixed in all forms.
+  - name: Keen Hearing and Smell
+    description: Advantage on WIS (Perception) checks relying on hearing or smell.
+  - name: Snow Camouflage
+    description: Advantage on Stealth checks in snowy environments.
+  - name: Ice Walk
+    description: Move across and climb icy surfaces without an ability check. Ice and snow do not cost extra movement
+      as difficult terrain. Climbing uses its current walking speed; this does not allow walking on ceilings or
+      unsupported air.
+  - name: Frost-Breath Curse
+    description: Only an unblocked Bite against a humanoid can transmit this curse. On a failed DC 12 CON save,
+      the target is cursed for seven days. At the next sunset, and each later sunset while cursed, it becomes
+      Sickened for 1 hour; it can repeat the DC 12 CON save at the end of each minute of that hour, ending that
+      sunset's Sickened effect on success. A completed long rest ends the curse and its Sickened effect early.
+      Repeated bites do not stack or extend an existing curse. This encounter curse grants no forms, statistics,
+      immunities, attacks, ability scores or other creature features, and never transfers control of a player
+      character.
+  - name: Power Recovery
+    description: 'Recharge is rolled at the start of this creature''s turn: roll 1d6 only while the power is expended,
+      regaining it on the listed result. It starts an encounter ready unless already used. A daily use returns
+      24 hours after expenditure.'
+  actions:
+  - name: Multiattack (Humanoid or Hybrid Form Only)
+    description: As one action, make two Spear attacks in humanoid form, or one Bite and one Claws attack in hybrid
+      form. Wolf form instead uses one Bite or Frost Breath as its action.
+  - name: Bite (Wolf or Hybrid Form Only)
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d8 + 2)
+      piercing damage. A humanoid target then makes the DC 12 CON save described in Frost-Breath Curse; success
+      prevents the curse.'
+  - name: Claws (Hybrid Form Only)
+    description: 'Melee attack: +4 to hit, reach 5 ft., one creature; Block DC 12. Unblocked strike: 7 (2d4 +
+      2) slashing damage.'
+  - name: Spear (Humanoid Form Only)
+    description: 'Melee or ranged attack: +4 to hit, reach 5 ft. or range 20/60 ft., one creature; Block DC 12.
+      Unblocked strike: 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) when used in two hands for a melee attack.
+      The second range increment imposes disadvantage. A thrown spear must be recovered before it can be used
+      again; the creature carries two spears.'
+  - name: Frost Breath (Wolf Form Only; Recharge 5-6)
+    description: As an action, exhale into a 20-ft. cone. Each creature in it makes a DC 14 CON save, taking 25
+      (6d6) cold damage on failure or half on success. This save-only damage cannot be Blocked.
+  block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
+    DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
+    Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot
+    be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment
+    Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
+    after a rest. A short rest takes one day; a long rest takes one week.'
+  block: 1 / +1 check
+  encounter_theme:
+  - Tundra & taiga
+  - Horror & hauntings
+  xp: '700'
+  skills: Perception +4, Stealth +3
+  saving_throws: STR +2, DEX +1, CON +3, INT +0, WIS +0, CHA +0
+  damage_immunities: cold; bludgeoning, piercing and slashing from nonmagical attacks that are not silvered
+  senses: passive Perception 14
+  languages: Common (cannot speak in wolf form)
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Werewolf, Frostfang
+- name: Werefalcon
+  group: Lycanthropes
+  meta: Medium humanoid (shapechanger), lawful neutral
+  size: Medium
+  type: humanoid (shapechanger)
+  alignment: lawful neutral
+  cr: '3'
+  ac: 15 (natural armor)
+  hp: 52 (8d8 + 16)
+  speed: 30 ft., fly 60 ft.
+  abilities:
+    str: '14'
+    dex: '17'
+    con: '14'
+    int: '10'
+    wis: '13'
+    cha: '11'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  description: A disciplined winged sentinel that patrols high vantage points and the open ground below. Its humanoid
+    and falcon-hybrid bodies share the printed movement and combat statistics.
+  traits:
+  - name: Shapechanger
+    description: As an action, change between its humanoid and falcon-humanoid hybrid forms. Both use the same
+      AC, HP, abilities, speeds, attacks and resources; nothing refreshes. Equipment is not transformed. Death
+      returns it to humanoid form. These are its only two forms.
+  - name: Keen Sight
+    description: Advantage on WIS (Perception) checks relying on sight.
+  - name: Sky Hunter
+    description: While flying, advantage on the first melee attack it makes on each turn against a creature that
+      is not flying.
+  - name: Diving Strike
+    description: |-
+      After flying at least 20 ft. straight toward a target, its next melee attack against that target on the same turn deals 7 (2d6) additional slashing damage on an unblocked strike. A new qualifying 20 ft. approach is required before another attack can gain this damage. The approach uses actual paid movement; the trait supplies no extra movement or action.
+  actions:
+  - name: Multiattack
+    description: As one action, make two Talons attacks.
+  - name: Talons
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d6 + 3) slashing damage. A creature then makes a DC 13 STR save, falling Prone on failure; success has no further effect. Successful Block prevents the damage, the knockdown save and any Diving Strike damage.
+  block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
+    DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
+    Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot
+    be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment
+    Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
+    after a rest. A short rest takes one day; a long rest takes one week.'
+  block: 3 / +3 check
+  encounter_theme:
+  - Mountains & highlands
+  - Grasslands & savannas
+  xp: '700'
+  saving_throws: STR +2, DEX +5, CON +2, INT +0, WIS +3, CHA +0
+  skills: Athletics +4, Perception +5, Stealth +5
+  senses: darkvision 60 ft., passive Perception 15
+  languages: Common, Auran
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Werefalcon

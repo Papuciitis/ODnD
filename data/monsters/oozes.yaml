@@ -20,21 +20,22 @@ entries:
       Whenever the ooze is subjected to damage caused by magic it takes no damage and instead regains a number of hit points equal to the damage dealt.
   - name: Engulf
     description: |-
-      The ooze moves up to its speed. While doing so it can enter it's size or smaller creatures' spaces. Whenever the ooze enters a creature's space the creature must make a DC 15 Dexterity saving throw. On a successful save the creature can choose to be pushed 5 feet back or to the side of the ooze. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save the ooze enters the creature's space and the creature takes 10 (3d6) acid damage and is engulfed. The engulfed creature is Pinned and takes 21 (6d6) acid damage at the start of each of the ooze's turns. When the ooze moves the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 15 Strength check. On a success the creature escapes and enters a space of its choice within 5 feet of the ooze.
-  - name: Amorphus
+      The ooze moves up to its speed. While doing so it can enter the spaces of creatures its size or smaller. Whenever the ooze enters a creature's space the creature must make a DC 15 Dexterity saving throw. On a successful save the creature can choose to be pushed 5 feet back or to the side of the ooze. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save the ooze enters the creature's space and the creature takes 10 (3d6) acid damage and is engulfed. The engulfed creature is Pinned and takes 21 (6d6) acid damage at the start of each of the ooze's turns. When the ooze moves the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 15 Strength check. On a success the creature escapes and enters a space of its choice within 5 feet of the ooze.
+  - name: "Amorphous"
     description: The ooze can move through a space as narrow as 1 inch wide without squeezing.
   - name: Transparent
     description: |-
       Even when the ooze is in plain sight it takes a successful DC 15 Wisdom (Perception) check to spot a cube that has neither moved nor attacked. A creature that tries to enter the cube's space while unaware of the cube is surprised by the cube.
   - name: Enlarge
-    description: The ooze can use its bonus action to make it self twice as large becoming Large creature
+    description: |-
+      The ooze can use its bonus action to make itself twice as large, becoming a Large creature.
   actions:
   - name: Pseudopod (2x)
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+3 + 3d6 Bludgeoning +
       Acid.'
   description: |-
     Blindsight 60 ft.,
-    Passive perception 10,
+    Passive Perception 10,
     Languages ----
     CR 6
   languages: —
@@ -91,9 +92,8 @@ entries:
       Each Slam deals an additional 1d6 acid damage on an unblocked strike. On an unblocked strike, choose one nonmagical metal/wood weapon or worn armor touching the creature; its wielder/wearer makes a CON save against the listed DC. On failure, that item's attack rolls (weapon) or AC (armor) take a -1 penalty, to a maximum -2 from this creature's corrosion. One hour with suitable tools and a DC 12 smithing or woodworking check repairs 1 penalty. This does not destroy items or lower Block, and magical items are unaffected. Corrosion save DC 18. A nonmagical wood or metal object held continuously against it for a whole round takes 12 acid damage; stone is unaffected.
   actions:
   - name: Slam
-    description: "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 4 bludgeoning\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 13). Only one creature\
-      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. "
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 4 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 13). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.
   - name: Constrict
     description: |-
       One creature already Grappled by this ooze makes a DC 13 STR save; failure: 1d6 + 1 bludgeoning and 1d6 acid damage; success: no damage. Requires an action and does not add a free Slam.
@@ -140,12 +140,8 @@ entries:
     description: Breathes water, not air; outside water it uses the current suffocation rules.
   actions:
   - name: Slam
-    description: "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 4 bludgeoning\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 13). Only one creature\
-      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.\
-      \ The target also makes a DC 18 CON save; failure: Stunned for 1 minute. Repeat the save at the end of each\
-      \ turn, ending the stun on success. On initial success, no paralysis. A creature freed from paralysis is immune\
-      \ to this ooze's stun for 24 hours. "
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 4 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 13). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. The target also makes a DC 18 CON save; failure: Stunned for 1 minute. Repeat the save at the end of each turn, ending the stun on success. On initial success, no paralysis. A creature freed from paralysis is immune to this ooze's stun for 24 hours.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -187,9 +183,8 @@ entries:
       Each Slam deals an additional 1d6 acid damage on an unblocked strike. On an unblocked strike, choose one nonmagical metal/wood weapon or worn armor touching the creature; its wielder/wearer makes a CON save against the listed DC. On failure, that item's attack rolls (weapon) or AC (armor) take a -1 penalty, to a maximum -2 from this creature's corrosion. One hour with suitable tools and a DC 12 smithing or woodworking check repairs 1 penalty. This does not destroy items or lower Block, and magical items are unaffected. Corrosion save DC 21. A nonmagical wood or metal object held continuously against it for a whole round takes 12 acid damage; stone is unaffected.
   actions:
   - name: Slam
-    description: "Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 5 bludgeoning\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 16). Only one creature\
-      \ can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. "
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 5 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 16). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.
   - name: Constrict
     description: 'One Grappled target makes a DC 16 STR save. Failure: 1d6 + 1 bludgeoning and 1d6 acid; success:
       none.'
@@ -236,7 +231,7 @@ entries:
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 bludgeoning plus 2d6 acid damage. A Large or smaller target is Grappled (escape DC 13: spend an action to make a Strength (Athletics) or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves its reach.
   - name: Contain
     description: |-
-      Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. At each contained turn's start take 2d6 acid. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature.
+      Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. The contained creature takes 2d6 acid damage at the start of each of its turns. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
@@ -277,10 +272,9 @@ entries:
       For 3 rounds after taking cold damage, speed is 10 ft., Summer's Step is suppressed and it cannot begin Soul Sap. If both effects are present, Winter's Kiss takes priority.
   actions:
   - name: Fist
-    description: "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 bludgeoning\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 13). Holds only one target\
-      \ with this limb and releases it if Incapacitated or separated beyond 5 ft.. "
-  - name: Soul Sap (1/day)
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 13). Holds only one target with this limb and releases it if Incapacitated or separated beyond 5 ft.
+  - name: "Soul Sap (1/Day)"
     description: |-
       One living creature Grappled by it within 5 ft. makes a DC 13 WIS save. Failure: possessed for up to 1 minute, with concentration; repeat the save at the start of each turn and whenever damaged. The demon merges into the host, and only the host acts: the demon may choose its normal movement and one basic attack, without spells, limited resources or deliberate self-harm. The demon is untargetable inside but gains no separate turn or damage immunity for the host. The host takes 1 necrotic damage at the start of each turn. Ends on a successful save, either creature Incapacitated, magical possession-removal or duration ending; the demon appears adjacent. A creature recovering is immune for 24 hours.
   ability_score_status: reconstructed
@@ -334,7 +328,7 @@ entries:
   - name: Pseudopod
     description: |-
       Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 2d10 + 3 bludgeoning plus 2d8 acid damage.
-  - name: Infectious Spores (recharge 5-6)
+  - name: "Infectious Spores (Recharge 5-6)"
     description: |-
       Other breathing creatures within 15 ft. make a DC 16 Constitution save. Failure: Poisoned and Weakened for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending both conditions from these spores on success. A creature immune to poison or Poisoned is unaffected. Repeated exposure refreshes the duration rather than stacking penalties. This saving-throw-only effect cannot be Blocked.
   - name: Engulf
@@ -344,7 +338,7 @@ entries:
     description: |-
       Choose one creature within 60 ft., or two creatures within 60 ft. that are within 5 ft. of one another. Each target makes a DC 16 Dexterity save. Failure: 2d6 acid damage; success: no damage. This is one action and a saving-throw-only effect; make no attack roll and it cannot be Blocked.
   description: |-
-    A flowerlike mass of sewer vegetation and luminous sludge, with ooze tendrils, corrosive mucus and hallucinatory spores. It ambushes prey while camouflaged among sewer growth; this description supplies no unprinted automatic hiding or surprise bonus.
+    A flowerlike mass of sewer vegetation and luminous sludge, with ooze tendrils, corrosive mucus and hallucinatory spores. It ambushes prey while camouflaged among sewer growth; this grants no automatic hiding or surprise bonus.
   encounter_theme:
   - Dungeons & lairs
   - Horror & hauntings

@@ -4,7 +4,7 @@ entries:
 - name: Slayer
   group: Fighter archetypes
   sections:
-  - name: Slayer traits
+  - name: "Slayer Traits"
     intro: |+
       At 10th fighter level, choose an upgrade from the list below:
 
@@ -21,12 +21,12 @@ entries:
     - name: Overpowered
       rules: |
         Double the damage from the overpower weapon property.
-    - name: Skull-splitter
+    - name: "Skull-Splitter"
       rules: |
         Increase the damage of weapons you wield that have the chop property by 1 dice size category. This also applies to additional damage.
     - name: Reaper
-      rules: |
-        Weapons you wield with the cleave property deal an extra 1d6 damage of the weapons base type. You can target an additional creature with cleave and your cleave attacks gain a +1 bonus to hit.
+      rules: |-
+        Weapons you wield with the cleave property deal an extra 1d6 damage of the weapon’s base type. You can target an additional creature with cleave and your cleave attacks gain a +1 bonus to hit.
     - name: Slicer
       rules: |
         When using a weapon’s Wild Swings maneuver or the Swift property, make one extra attack. When a weapon’s Double-strike or Follow-up triggers, make two attacks instead of one. Weapons that change your number of attacks deal +1 damage of their base type.
@@ -40,12 +40,12 @@ entries:
       rules: |
         The maximum distance enemies are moved by your maneuvers, attacks, and abilities is increased by 5 ft. Weapons you wield that have an ability to move creatures deal an extra 1d6 damage.
     - name: Specialized
-      rules: |
-        Chose a creature type (humanoid, construct, elemental, spirit, undead, beast, monstrosity, eldritch, fae, aberration, or draconic.) your weapons deal an extra 1d10 damage to that creature type.
-    - name: Reveler slayer
+      rules: |-
+        Choose a creature type (humanoid, construct, elemental, spirit, undead, beast, monstrosity, eldritch, fae, aberration, or draconic.) Your weapons deal an extra 1d10 damage to that creature type.
+    - name: "Reveler Slayer"
       rules: |-
         When you slay a small or larger creature with a melee or thrown weapon, you trigger your second wind ability.
-  - name: Adrenaline surge
+  - name: "Adrenaline Surge"
     rules: |-
       At 10th fighter level, you can spend 3 rest dice to enter a surge of adrenaline as an immediate action. If you do so in the surprise round, it costs 1 less rest dice.
 
@@ -58,60 +58,60 @@ entries:
       * a +1 bonus to AC.
 
       Once the effect ends, it has a cooldown chance dice of 1d8>7.
-  - name: Greater adrenaline surge
+  - name: "Greater Adrenaline Surge"
     intro: |+
       At 11th fighter level, choose an upgrade from the list below:
 
     options:
-    - name: Death surge
+    - name: "Death Surge"
       rules: |
         While under the effects of Adrenaline surge, your second wind can be used to apply any health restored or temporary health gained as extra damage to your next attack instead.
-    - name: Lasting adrenaline
+    - name: "Lasting Adrenaline"
       rules: |
         Increase the duration of surge by 1d3 rounds.
-    - name: Surge of speed
+    - name: "Surge of Speed"
       rules: |
         Gain an extra movement action when surge is active. Increase jump distance bonus from adrenaline surge by 10 ft.
-    - name: Surge of power
-      rules: |
-        Choose an evocation cantrip or minor hex. You can cast it using your highest physical attribute as the casting modifier while under the effects of surge. You can cast in place of an attack if it requires an action or less to cast. Gain a +1 bonus to saves while under surge.
+    - name: "Surge of Power"
+      rules: |-
+        Choose an evocation cantrip or minor hex. You can cast it using your highest physical attribute as the casting modifier while under the effects of surge. You can cast it in place of an attack if it requires an action or less to cast. Gain a +1 bonus to saves while under surge.
     - name: Deathless
       rules: |-
         When you are under the effects of adrenaline surge, you gain a +5 bonus to death saves.
-  - name: Extra slayer trait
+  - name: "Extra Slayer Trait"
     rules: At 11th fighter level, choose an extra slayer traits upgrade.
     automation:
       baseGrants:
       - target:
-          feature: Slayer traits
+          feature: "Slayer Traits"
           level: 10
           group: Choose features
         count: 1
-  - name: Slay the weak
+  - name: "Slay the Weak"
     rules: At 12th fighter level, you deal an extra 1d6 damage to creatures below half health.
-  - name: Final slayer trait
+  - name: "Final Slayer Trait"
     rules: At 12th fighter level, either choose an extra slayer traits or greater adrenaline surge upgrade.
     choice_layout:
       groups:
-      - label: Upgrade list
+      - label: "Upgrade list"
         count: 1
         options:
-        - name: '1 extra: Slayer traits'
+        - name: "1 Extra: Slayer Traits"
           automation:
             baseGrants:
             - target:
-                feature: Slayer traits
+                feature: "Slayer Traits"
                 group: Choose features
               count: 1
-        - name: '1 extra: Greater adrenaline surge'
+        - name: "1 Extra: Greater Adrenaline Surge"
           automation:
             baseGrants:
             - target:
-                feature: Greater adrenaline surge
+                feature: "Greater Adrenaline Surge"
                 group: Choose features
               count: 1
-  - name: Put it to rest
+  - name: "Put It to Rest"
     rules: |-
       At 12th fighter level, your attacks ignore regeneration, undead fortitude, or similar "ignore dropping to 0 HP" effects.
 
-      If at 12th fighter level you slay a creature with an attuned weapon, and the weapon is a +3, the slain creature must make a charisma check vs a DC of 20 + your insight bonus. On a failure, it is slain and all prepared revivification spells, resurrection effects, or similar magic is severed from the target, and its remains are consecrated with the same DC, preventing them for any use with necromancy or bio-alchemical forms of necromantic effects.
+      If at 12th fighter level you slay a creature with an attuned weapon, and the weapon is a +3, the slain creature must make a charisma check vs a DC of 20 + your insight bonus. On a failure, it is slain and all prepared revivification spells, resurrection effects, or similar magic is severed from the target, and its remains are consecrated with the same DC, preventing them from any use with necromancy or bio-alchemical forms of necromantic effects.

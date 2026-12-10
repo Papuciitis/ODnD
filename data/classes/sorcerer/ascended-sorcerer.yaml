@@ -1,57 +1,56 @@
 section: classes
 entries:
 # https://sites.google.com/view/dnd5plus/home/classes/sorcerer-x/ascended-sorcerer
-- name: Ascended sorcerer
+- name: "Ascended Sorcerer"
   group: Sorcerer archetypes
-  description: Some sorcerers a made by being exposed or derived from one who was exposed to some profound magical power.
-    But this does not make them worthy of their power. An ascended sorcerer is one who manifests far deeper traits, and
-    becomes a proper heir of their magical power.
+  description: |-
+    Some sorcerers are made by being exposed or derived from one who was exposed to some profound magical power. But this does not make them worthy of their power. An ascended sorcerer is one who manifests far deeper traits, and becomes a proper heir of their magical power.
   sections:
-  - name: Maturated sorcerer traits
+  - name: "Maturated Sorcerer Traits"
     intro: |+
       At 9th sorcerer level, upgrade every sorcerer trait (sorcerer 2) you have:
 
     options:
-    - name: Arcane dreams
+    - name: "Arcane Dreams"
       rules: |
         Your number of dream slots is increased by 1.
-    - name: Arcane intuition
+    - name: "Arcane Intuition"
       rules: |
-        Upgrade every cantrip or hex you know an additional time.
+        Upgrade every cantrip you know an additional time.
       automation:
         choices:
         - key: chosen-upgrades
-          label: Cantrips, hexes and chosen upgrades
+          label: Cantrips and chosen upgrades
           type: text
           optional: true
-    - name: Blood-infused
+    - name: "Blood-Infused"
       rules: |
         Choose an ability score that is not charisma. Gain a +2 bonus to it. Your max HP is increased by 4.
     - name: Determination
       rules: |
         Reduce the fatigue damage from using overcharge at 0HP to only 1 damage to fatigue.
-    - name: Elder blood
+    - name: "Elder Blood"
       rules: |
         1d8 HP worth of your blood can replace any spell component worth up to 1000 gold. Your rest dice maximum is increased by 1 more.
       bonuses:
         restDice: 1
-    - name: Elemental soul
+    - name: "Elemental Soul"
       rules: |
         Increase the initial damage reduction and damage bonus from elemental soul by 1. You are considered as an elemental for the purposes of spells and magical effects/abilities. Choose one damage type and gain resistance to it, as well as an additional ability:
           * Fire - When using Overcharge, you can also add 1d8 fire damage to the spell.
           * Cold - You ignore frost, cold, or ice based difficult terrain.
           * Lightning - You gain 30 ft of aurasight.
           * Sonic - You cannot be deafened. Any jump, fly, or dash distances you grant or have (either via abilities, feats, or spells) are increased by 10 ft.
-    - name: Mana-symbiosis
+    - name: "Mana-Symbiosis"
       rules: |
         Your initial maximum number of mana points granted by mana-symbiosis is increased to 4. You regain 1 extra mana point when consuming mana potions. You regain 1 mana point per rest (not affected by the bonus.)
-    - name: Odd aura
+    - name: "Odd Aura"
       rules: |
         You can become ethereal at will as either a bonus action or reaction, granting you immunity to non-magical attacks and damage, aurasight at a range of 300 ft, ability to walk through solid objects (but not walls of force) but also susceptibility to magical damage (disadvantage on mental saves, magical damage is increased by 1/2 (rounded down.) You can exit this state as a bonus action or reaction. Rematerializing in a solid object displaces you to the nearest free space and deals 1d6 force damage per 5 ft traveled to the target location.
-    - name: Serpentine blood
+    - name: "Serpentine Blood"
       rules: |
         You gain a +2 bonus to dex. You either learn draconic, or if already proficient, you also can communicate with all serpents and reptiles. You gain resistance to acid and fire damage.
-    - name: Arcane ascension
+    - name: "Arcane Ascension"
       rules: |-
         Your spell slot progression is further advanced by 1 level (learn your 1st level 6 spell at sorcerer level 10.) but your number of spells known is reduced by 1. Upgrade one cantrip you know once. Gain an extra level 6 spell slot at level 12.
       automation:
@@ -66,37 +65,36 @@ entries:
           count: 1
     choice_layout:
       groups:
-      - label: Current upgrades
+      - label: "Current upgrades"
         bullets: true
         automaticFrom:
-          feature: Innate magic
+          feature: "Innate Magic"
           group: Choose features
           entry:
           - classes
           - Base class
           - Sorcerer
         matches:
-          Arcane dreams: Arcane dreams
-          Arcane intuition: Arcane intuition
-          Blood-infused: Blood-infused
+          "Arcane Dreams": "Arcane Dreams"
+          "Arcane Intuition": "Arcane Intuition"
+          "Blood-Infused": "Blood-Infused"
           Determination: Determination
-          Elder blood: Elder blood
-          Elemental soul: Elemental soul
-          Mana-symbiosis: Mana-symbiosis
-          Odd aura: Odd aura
-          Serpentine blood: Serpentine blood
-          Arcane ascension: Arcane ascension
-  - name: The power to overcome
+          "Elder Blood": "Elder Blood"
+          "Elemental Soul": "Elemental Soul"
+          "Mana-Symbiosis": "Mana-Symbiosis"
+          "Odd Aura": "Odd Aura"
+          "Serpentine Blood": "Serpentine Blood"
+          "Arcane Ascension": "Arcane Ascension"
+  - name: "The Power to Overcome"
     rules: At 9th sorcerer level, whenever a spell or magical ability that you cast/use would incur a penalty or deal damage
       to you, you may roll a 1d6<2 chance dice. On a success, you ignore the negative condition, damage, or effect.
-  - name: Elite sorcerer traits
-    intro: |+
-      At 10th sorcerer level, choose 1 upgrades from the list below:
-
+  - name: "Elite Sorcerer Traits"
+    intro: |-
+      At 10th sorcerer level, choose 1 upgrade from the list below:
     options:
-    - name: Cantrip mastery
-      rules: |
-        Cantrip mastery
+    - name: "Cantrip Mastery"
+      rules: |-
+        Cantrip Mastery
         It's natural for a sorcerer supreme to sculpt something incredible from the tools they've used the most.
 
         Upgrade an arcane cantrip you have twice. Grant it two special upgrades from the list below:
@@ -130,16 +128,16 @@ entries:
           optional: true
         notes:
         - Apply the two ordinary upgrades and your two choices from the special upgrade list to the recorded cantrip.
-    - name: Magical knowledge
-      rules: |
-        Magical knowledge
+    - name: "Magical Knowledge"
+      rules: |-
+        Magical Knowledge
         A lot of this is actually intuition, but it hardly matters for most plebs.
 
         Learn 5 extra arcane spells. At 11th and 12th level learn an extra arcane spell. Gain a +3 bonus to arcana checks.
       format: text
-    - name: Magical manipulation
-      rules: |
-        Magical manipulation
+    - name: "Magical Manipulation"
+      rules: |-
+        Magical Manipulation
         It's actually quite easy once you get it.
 
         Learn 10 additional metamagic effects from your level 4 sorcerer list. You can sacrifice a potion (such as a health potion that heals at least 2d4+2 health, or a potion that grants at least a +2 bonus to an ability score, or at least a +15 bonus to movement speed) to regain 1 MP (or more, subject to GM.)
@@ -153,17 +151,17 @@ entries:
 
         Choose a level 1 spell you can cast. You may cast it innately without spending spell slots or rest dice, as a 1st level spell.
       format: text
-    - name: Sword and sorcery
-      rules: |
-        Sword and sorcery
+    - name: "Sword and Sorcery"
+      rules: |-
+        Sword and Sorcery
         True sorcerer kings always wield a blade or weapon of some kind.
 
         Gain proficiency with a light, medium, or large blade. You add your charisma bonus to the damage of the chosen weapon. Touch and melee spell attack type spells can be applied by spending 1 rest die (in place of a casting time) when landing an attack with the chosen weapon.
       format: text
-    - name: True erudition
-      rules: |
-        True erudition
-        Magic can certainly help in ones training.
+    - name: "True Erudition"
+      rules: |-
+        True Erudition
+        Magic can certainly help in one’s training.
 
         Learn 1 extra language, gain 2 upgrades from the list below:
           * Gain proficiency with 2 skills of choice.
@@ -172,36 +170,36 @@ entries:
           * Gain a +5 bonus to one of your lowest skills.
           * Learn 3 extra languages.
       format: text
-    - name: Draconic blood manifestation
-      rules: |
-        Draconic blood manifestation
+    - name: "Draconic Blood Manifestation"
+      rules: |-
+        Draconic Blood Manifestation
         Your blood is mixed with that of the draconic mages.
 
         You gain 1 block at the start of combat. Choose a dragonborn or kobold racial trait and gain it (if already a dragonborn or a kobold, you cannot take the same trait twice.) You are considered draconic for the purposes of spells.
 
         Breath spells you cast have their damage dice increased by 1 dice size category.
       format: text
-    - name: Eldritch blood manifestation
-      rules: |
-        Eldritch blood manifestation
+    - name: "Eldritch Blood Manifestation"
+      rules: |-
+        Eldritch Blood Manifestation
         You descend from someone who once defeated a very dire curse.
 
         You learn an occult spell of 1st, 2nd, 3rd, 4th, and 5th level. You may cast and treat them as sorcerer spells.
 
         You gain advantage on saves vs magical and psychic abilities originating from eldritch, aberrant, or cosmic entities.
       format: text
-    - name: Faeblood manifestation
-      rules: |
-        Faeblood manifestation
+    - name: "Faeblood Manifestation"
+      rules: |-
+        Faeblood Manifestation
         The blood of an elder race manifests in you.
 
         Gain an elf, firbolg, or gnome racial trait (If already that race, the same trait cannot be taken twice.) Gain a +1 bonus to charisma. Your rest dice maximum is increased by 3.
       format: text
       bonuses:
         restDice: 3
-    - name: Moonkyne blood manifestation
-      rules: |
-        Moonkyne blood manifestation
+    - name: "Moonkyne Blood Manifestation"
+      rules: |-
+        Moonkyne Blood Manifestation
         Your blood is mixed with that of the moonblood mages.
 
         Your rest dice maximum is increased by 1. During a full moon (or equivalent cosmic event, subject to GM) or a lunar or solar eclipse (or equivalent, subject to GM) overcharge further upcasts spells by 1 level, and you gain regeneration 1.
@@ -210,9 +208,9 @@ entries:
       format: text
       bonuses:
         restDice: 1
-    - name: Ogz blood manifestation
-      rules: |
-        Ogz blood manifestation
+    - name: "Ogz Blood Manifestation"
+      rules: |-
+        Ogz Blood Manifestation
         You have the blood of Og or his followers in you, and as such you still bear its curse, despite the power. Must be dwarf, half-orc, or human.
 
         Your HP maximum is increased by 5, your rest dice maximum is increased by 1. Weapon enchantments that you apply via spells have their duration increased by 1 unit category (rounds > minutes > hours > days > years)
@@ -221,23 +219,23 @@ entries:
       format: text
       bonuses:
         restDice: 1
-    - name: Paleblood manifestation
-      rules: |
-        Paleblood manifestation
+    - name: "Paleblood Manifestation"
+      rules: |-
+        Paleblood Manifestation
         You appear to be a descendant of the sorcerer kings that attempted a cataclysmic necromantic experiment.
 
         You gain resistance to necrotic damage. You can speak and understand all undead, and you can spend 1 rest die to command them to answer truthfully.
       format: text
-    - name: Serpentine blood manifestation
-      rules: |
-        Serpentine blood manifestation
+    - name: "Serpentine Blood Manifestation"
+      rules: |-
+        Serpentine Blood Manifestation
         Your blood is mixed with that of the serpent mages.
 
         You are immune to poison and acid damage. You gain resistance to physical damage, and gain a +1 bonus to AC. You are considered draconic for the purposes of spells.
       format: text
-    - name: Sorcerer line
+    - name: "Sorcerer Line"
       rules: |-
-        Sorcerer line
+        Sorcerer Line
         You descend from several sorcerers, magi, and arcane scholars.
 
         Gain a +3 bonus to social checks with other wizards, sorcerers, magical entities, and arcane constructs and intelligences. Gain a +3 bonus to checks made to interact with magical items and arcane artifacts.
@@ -246,17 +244,17 @@ entries:
       format: text
     choice_layout:
       groups:
-      - label: Choose features
+      - label: "Choose features"
         count: 1
         bullets: true
-      - label: Special cantrip upgrades
+      - label: "Special cantrip upgrades"
         count: 2
         nestedUnder:
           group: Choose features
-          option: Cantrip mastery
-  - name: Elite sorcerer traits II
+          option: "Cantrip Mastery"
+  - name: "Elite Sorcerer Traits II"
     rules: At 11th sorcerer level, whenever you use rest dice to restore spell slots, the cost is reduced by 1 (min 1.)
-  - name: Elite sorcerer traits III
+  - name: "Elite Sorcerer Traits III"
     rules: At 12th sorcerer level, whenever you use rest dice to restore spell slots, the cost is reduced by 1 (min 1.)
   - name: Sorcerer Prince
     rules: At 12th sorcerer level, your spells no longer require concentration. If a spell’s duration depends solely

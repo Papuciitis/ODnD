@@ -1,4 +1,6 @@
 """Validate generic training controls and source-defined extra spell counts."""
+
+from tests.fixture_data import FixtureTestCase
 import unittest
 from odnd.character.character_automation import mechanics
 
@@ -16,7 +18,7 @@ def spells(**changes):
                  maximumLevel={"castingTradition": "oath", "fallback": 1}, traditions=["oath"], **changes)
 
 
-class TrainingAndSpellChoiceSchemaTests(unittest.TestCase):
+class TrainingAndSpellChoiceSchemaTests(FixtureTestCase):
     def validate(self, choices, **changes):
         return mechanics({"choices": choices, **changes}, "training/spell test")
 

@@ -1,0 +1,941 @@
+{
+  "approved_rows": [
+    22,
+    35,
+    52,
+    72,
+    76,
+    233,
+    313
+  ],
+  "live_spell_updates": [
+    {
+      "worksheet_row": 313,
+      "worksheet_name": "darkness",
+      "decision": "approved",
+      "canonical_spell_id": "occult_darkness",
+      "canonical_source": "data/draft-spells/occult-cantrips.yaml",
+      "disposition": "Use the worksheet action, verbal component, abjuration, area, light effects, passive and 7th-level scaling. The original range field (100 feet) and the original distance to the chosen center (60 feet) disagree and are both retained.",
+      "changed_fields": {
+        "components": {
+          "before": "Somatic",
+          "after": "Verbal"
+        },
+        "effect": {
+          "before": "As an action, cause a 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.\n\nPassive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.",
+          "after": "As an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.\n\nSmall or dim lights such as candles, small torches, and matches within the target area are extinguished.\n\nThe spell cannot overcome direct sun."
+        },
+        "passive": {
+          "before": null,
+          "after": "Gain darkvision at a range of 100 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness."
+        },
+        "range": {
+          "before": "30 foot sphere within 60 feet",
+          "after": "100 feet"
+        },
+        "types": {
+          "before": [
+            "evocation",
+            "abjuration",
+            "passive",
+            "concentration",
+            "occult",
+            "cantrip"
+          ],
+          "after": [
+            "Abjuration"
+          ]
+        },
+        "upgrades": {
+          "before": {
+            "meta": {
+              "name": "Upgrades",
+              "id": "upgrades",
+              "desc": "At 7th level, the area becomes a 60 foot sphere, and the inner 30 feet always become dark."
+            },
+            "items": []
+          },
+          "after": {
+            "meta": {
+              "name": "Upgrades",
+              "id": "upgrades",
+              "desc": "At 7th level, the range increases by 50 feet and the radius by 30 feet, and the inner half of the sphere's radius is always dark."
+            },
+            "items": []
+          }
+        }
+      }
+    },
+    {
+      "worksheet_row": 22,
+      "worksheet_name": "shocking grasp",
+      "decision": "approved",
+      "canonical_spell_id": "arcane_shocking_grasp",
+      "canonical_source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "disposition": "Add only the worksheet higher-level effect, as the note specifies.",
+      "changed_fields": {
+        "higher_levels": {
+          "before": null,
+          "after": "Per spell slot above 1st, increase damage dealt by 1d6 and potential stun duration by 1 round."
+        }
+      }
+    },
+    {
+      "worksheet_row": 35,
+      "worksheet_name": "sleep",
+      "decision": "approved",
+      "canonical_spell_id": "arcane_sleep",
+      "canonical_source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "disposition": "Use the worksheet action and remove the obsolete reaction-trigger draft note. The creature cap, save and upcast rules follow the worksheet.",
+      "changed_fields": {
+        "casting": {
+          "before": "reaction",
+          "after": "action"
+        },
+        "draft_note": {
+          "before": "The draft specifies a reaction without naming the event that triggers it.",
+          "after": null
+        },
+        "effect": {
+          "before": "As a reaction, target a 15 ft radius sphere area within 80 feet. All creatures within the target area, starting with the highest health creature, must make a constitution save. On a failure, the creature falls asleep. Once a number of creatures equal to your casting bonus (min 1) have fallen asleep, the spell no longer targets additional creatures, and you must make a wisdom save against the spell DC yourself. On a failure, you can either fall asleep yourself, or take 1 point of damage to fatigue.",
+          "after": "As an action, target a 15-foot-radius sphere within 80 feet. All creatures within the target area, starting with the creature with the highest health, must make a Constitution save. On a failure, the creature falls asleep. Once a number of creatures equal to your casting bonus (minimum 1) have fallen asleep, the spell no longer targets additional creatures, and you must make a Wisdom save against the spell DC yourself. On a failure, you can either fall asleep yourself or take 1 point of damage to fatigue."
+        },
+        "types": {
+          "before": [
+            "Enchantment",
+            "Arcane 1"
+          ],
+          "after": [
+            "Enchantment"
+          ]
+        }
+      }
+    },
+    {
+      "worksheet_row": 52,
+      "worksheet_name": "slow",
+      "decision": "approved",
+      "canonical_spell_id": "arcane_slow",
+      "canonical_source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "disposition": "Use the worksheet version with separate paragraphs and remove copied Point Lightning text.",
+      "changed_fields": {
+        "components": {
+          "before": "somatic, material (key)",
+          "after": "somatic"
+        },
+        "effect": {
+          "before": "As an action, slow target creature. Reducing its movement speed by 10 feet. If it\n\nIf you do not make the attack, you must make a concentration check. On a failure, you take 2d6 lightning damage.\n\nIf the casting of the spell is interrupted, you must make a charisma save against your own spell. On a failure, you take 2d6 lightning damage.",
+          "after": "As an action, slow a target creature, reducing its movement and jump speed by 10 feet and imposing a -1 penalty on its weapon and spell attacks.\n\nAt the start of each of its turns, the target must make a Constitution or Wisdom save to end the slow effect.\n\nA creature slowed in this way reduces fall damage by half."
+        },
+        "range": {
+          "before": "special",
+          "after": "15 feet"
+        },
+        "types": {
+          "before": [
+            "Abjuration",
+            "Arcane 2"
+          ],
+          "after": [
+            "Abjuration"
+          ]
+        }
+      }
+    },
+    {
+      "worksheet_row": 72,
+      "worksheet_name": "override undead",
+      "decision": "approved",
+      "canonical_spell_id": "arcane_override_undead",
+      "canonical_source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "disposition": "Use the worksheet's control rules, Intelligence save, concentration, already-controlled target rule, sentient-undead immunity and additional-target upcast. Remove copied Miasma Cloud scaling.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, force an undead.",
+          "after": "As an action, force an undead within range to make an Intelligence save. On a failure, you may compel it as a free action to act to your liking for as long as you can maintain concentration. Casting the spell itself does not break concentration.\n\nIf the undead is bound or directly controlled, it has advantage on its save, and the effect only lasts 1d10 minutes.\n\nFully sentient undead are immune to this effect."
+        },
+        "higher_levels": {
+          "before": "For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc) the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round.",
+          "after": "Per spell slot level above 3rd, you may target an additional undead within range."
+        },
+        "types": {
+          "before": [
+            "Necromancy",
+            "Enchantment",
+            "Arcane 3"
+          ],
+          "after": [
+            "Necromancy",
+            "Enchantment"
+          ]
+        }
+      }
+    },
+    {
+      "worksheet_row": 76,
+      "worksheet_name": "animate item",
+      "decision": "approved",
+      "canonical_spell_id": "arcane_animate_item",
+      "canonical_source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "disposition": "Use the worksheet's item animation rule and range, with its matching fixed creature statistics in the already linked Animated Item profile. The approved worksheet supplies no additional control or combat procedure.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, animate a wand, tool or tool-set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct or intercept, or to halt, and it can do so within a range of 500 ft of its creation, or to fulfill its function if it is a tool (subject to the GM). If the enchanted object exits this range, it is dispelled.",
+          "after": "As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled."
+        },
+        "range": {
+          "before": "Object within 10 ft",
+          "after": "10 feet"
+        },
+        "types": {
+          "before": [
+            "Enchantment",
+            "Conjuration",
+            "Arcane 4"
+          ],
+          "after": [
+            "Enchantment",
+            "Conjuration"
+          ]
+        }
+      }
+    },
+    {
+      "worksheet_row": 233,
+      "worksheet_name": "major blessing",
+      "decision": "approved",
+      "canonical_spell_id": "oath_major_blessing",
+      "canonical_source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "disposition": "Use the worksheet's three schools, save retry, +1d6 attribute bonus, 1d10-minute duration and optional rest die for one hour.",
+      "changed_fields": {
+        "duration": {
+          "before": "1 minute",
+          "after": "1d10 minutes or 1 hour"
+        },
+        "effect": {
+          "before": "As an action, allow a creature to remake a save vs a spell or ongoing curse to dispel it, and grant it a +1d4 bonus to d20 rolls for the next minute.",
+          "after": "As an action, bless a creature, allowing it to remake a save against a spell or ongoing curse effect to dispel it, and grant it a +1d6 bonus to an attribute of choice for 1d10 minutes.\n\nYou can expend a rest die when casting the spell to increase the duration to 1 hour."
+        },
+        "types": {
+          "before": [
+            "Abjuration",
+            "Oath 4"
+          ],
+          "after": [
+            "Evocation",
+            "Transmutation",
+            "Abjuration"
+          ]
+        }
+      }
+    },
+    {
+      "worksheet_row": 310,
+      "worksheet_name": "corrode",
+      "decision": "rejected",
+      "canonical_spell_id": "occult_corrode",
+      "canonical_source": "data/draft-spells/occult-cantrips.yaml",
+      "disposition": "Removed the incomplete creature fragment. The existing construct rule and unrelated incomplete upgrade remain authored as before.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, target an item. The item must make a Constitution save, or the wielder must make a Wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty. Can be used to reduce a creature\n\nCan be cast on a construct, in which case you choose the save type and double the damage.",
+          "after": "As an action, target an item. The item must make a Constitution save, or the wielder must make a Wisdom save to prevent corrosion. On a failure, the item either takes 1d6 + casting modifier acid or necrotic damage, or a -1 penalty.\n\nCan be cast on a construct, in which case you choose the save type and double the damage."
+        }
+      }
+    },
+    {
+      "worksheet_row": 157,
+      "worksheet_name": "fire, take my blade",
+      "decision": "rejected",
+      "canonical_spell_id": "oath_purifying_fire",
+      "canonical_source": "data/draft-spells/oath-cantrips.yaml",
+      "disposition": "Added the cap to the level 7 upgrade. A failed Constitution save applies one instance of On-Fire/Burning only if absent.",
+      "changed_fields": {
+        "upgrades": {
+          "before": {
+            "meta": {
+              "name": "Upgrades",
+              "id": "upgrades",
+              "desc": "At 4th and 10th level, increase the duration and damage dice by 1 die category.\n\nAt 7th level, targets damaged by this must also make a Constitution save to not catch fire."
+            },
+            "items": []
+          },
+          "after": {
+            "meta": {
+              "name": "Upgrades",
+              "id": "upgrades",
+              "desc": "At 4th and 10th level, increase the duration and damage dice by 1 die category.\n\nAt 7th level, targets damaged by this spell must also make a Constitution save. On a failure, the target gains the On-Fire/Burning condition if it does not already have it."
+            },
+            "items": []
+          }
+        }
+      }
+    },
+    {
+      "worksheet_row": 155,
+      "worksheet_name": "guidance",
+      "decision": "rejected",
+      "canonical_spell_id": "oath_guidance",
+      "canonical_source": "data/draft-spells/oath-cantrips.yaml",
+      "disposition": "Moved the site passive text into the dedicated Passive field.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, determine the following about a known object or person that you have access to:\n\n* If a known entity or group considers the target dangerous.\n* If a known entity or group considers the target important.\n\nAnswers are subject to the GM.\n\nPassive: You gain a +1 bonus on checks made to evaluate decisions.",
+          "after": "As an action, determine the following about a known object or person that you have access to:\n\n* If a known entity or group considers the target dangerous.\n* If a known entity or group considers the target important.\n\nAnswers are subject to the GM."
+        },
+        "passive": {
+          "before": null,
+          "after": "You gain a +1 bonus on checks made to evaluate decisions."
+        }
+      }
+    },
+    {
+      "worksheet_row": 158,
+      "worksheet_name": "saving grace",
+      "decision": "rejected",
+      "canonical_spell_id": "oath_saving_grace",
+      "canonical_source": "data/draft-spells/oath-cantrips.yaml",
+      "disposition": "Moved the site passive text into the dedicated Passive field.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, cause a dying creature to become stable, lose up to 1 failed death save, and gain one temporary hit point.\n\nPassive: Once per long rest, when reduced to 0 health, remain at 1 health instead.",
+          "after": "As an action, cause a dying creature to become stable, lose up to 1 failed death save, and gain one temporary hit point."
+        },
+        "passive": {
+          "before": null,
+          "after": "Once per long rest, when reduced to 0 health, remain at 1 health instead."
+        }
+      }
+    },
+    {
+      "worksheet_row": 25,
+      "worksheet_name": "animate skull",
+      "decision": "rejected",
+      "canonical_spell_id": "arcane_animate_skull",
+      "canonical_source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "disposition": "Removed the unused MOD definition. Kept the servant-count cap tied to the casting bonus and restored the printed choice of one skill using the caster's Arcana check bonus in the summon-link notes.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\nA skull servant lasts until destroyed, dispelled, or dismissed. It understands the caster's commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus.\n\nFor the skull's statistics, MOD represents the casting modifier (min 1).",
+          "after": "As an action, touch a dead medium or small creature's skull, and animate it as a sentient floating servant.\n\nA skull servant lasts until destroyed, dispelled, or dismissed. It understands the caster's commands, and is loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited to as many skull servants as your casting bonus."
+        },
+        "summon_links": {
+          "before": [
+            {
+              "monster": "Animated Skull"
+            }
+          ],
+          "after": [
+            {
+              "monster": "Animated Skull",
+              "notes": "Choose one skill for the skull. The skull uses your Arcana check bonus for that skill."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "worksheet_row": 145,
+      "worksheet_name": "heightened vigor",
+      "decision": "rejected",
+      "canonical_spell_id": "mystic_heightened_vigor",
+      "canonical_source": "data/spells/workbook-mystic.yaml",
+      "disposition": "The live named Mystic spell already contains the worksheet's focus upgrade for the 10-foot cone. The single suggested counterpart, Bestow Might, is only possible and has a separate worksheet row 160, so it was not assigned this upgrade.",
+      "changed_fields": {}
+    },
+    {
+      "worksheet_row": 167,
+      "worksheet_name": "question evil",
+      "decision": "rejected",
+      "canonical_spell_id": "oath_question_evil",
+      "canonical_source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "disposition": "Removed the duplicated eligibility sentence from the site effect.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.\n\nThe target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.",
+          "after": "As an action, ask a target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the caster's presence. It must make a Wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer."
+        }
+      }
+    },
+    {
+      "worksheet_row": 334,
+      "worksheet_name": "sangrila",
+      "decision": "rejected",
+      "canonical_spell_id": "occult_sangrila",
+      "canonical_source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "disposition": "Moved the site upcast to the dedicated higher_levels field and clarified it uses spell slot level.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, make a melee spell attack from stealth, or against a target that has not acted in combat yet. If successful, the block DC is equal to 13 + your proficiency bonus + your casting bonus. Deal 4d8 + casting bonus radiant damage.\n\nIf this kills the creature, gain 1d3 black pages.\n\nFor every level above 2nd, increase damage by 1d8, and gain a +1 bonus on the spell attack.",
+          "after": "As an action, make a melee spell attack from stealth, or against a target that has not acted in combat yet. If successful, the block DC is equal to 13 + your proficiency bonus + your casting bonus. Deal 4d8 + casting bonus radiant damage.\n\nIf this kills the creature, gain 1d3 black pages."
+        },
+        "higher_levels": {
+          "before": null,
+          "after": "Per spell slot level above 2nd, increase damage by 1d8 and gain a +1 bonus on the spell attack."
+        }
+      }
+    },
+    {
+      "worksheet_row": 171,
+      "worksheet_name": "smite",
+      "decision": "rejected",
+      "canonical_spell_id": "oath_smite",
+      "canonical_source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "disposition": "Kept the current Smite under the rejection.",
+      "changed_fields": {}
+    },
+    {
+      "worksheet_row": 351,
+      "worksheet_name": "assassins arrow",
+      "decision": "rejected",
+      "canonical_spell_id": "occult_cursed_bolt",
+      "canonical_source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "disposition": "Renamed the site spell from Cursed Bolt to Assassin's Arrow and updated the workbook match target. The canonical spell ID and rules are preserved.",
+      "changed_fields": {
+        "name": {
+          "before": "Cursed Bolt",
+          "after": "Assassin's Arrow"
+        }
+      }
+    },
+    {
+      "worksheet_row": 149,
+      "worksheet_name": "cloak of mist",
+      "decision": "rejected",
+      "canonical_spell_id": "oath_cloak_of_mist",
+      "canonical_source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "disposition": "Moved the site upcast to the dedicated higher_levels field and expanded DR to damage reduction.",
+      "changed_fields": {
+        "effect": {
+          "before": "As an action, touch a creature and surround it in a cloak of mist. For the duration of the spell, the creature reduces all incoming damage by 1, and all incoming fire damage by 1d4.\n\nIf the target takes more than 10 points of fire or radiant damage while under the spell's effect, the spell is ended.\n\nUpcast: Per spell slot level used above 2nd level, increase all damage DR by 1, and fire DR by 1 die size category.",
+          "after": "As an action, touch a creature and surround it in a cloak of mist. For the duration of the spell, the creature reduces all incoming damage by 1, and all incoming fire damage by 1d4.\n\nIf the target takes more than 10 points of fire or radiant damage while under the spell's effect, the spell is ended."
+        },
+        "higher_levels": {
+          "before": null,
+          "after": "Per spell slot level above 2nd, increase all damage reduction by 1 and fire damage reduction by 1 die size category."
+        }
+      }
+    },
+    {
+      "worksheet_row": 350,
+      "worksheet_name": "jackal spirits. todo",
+      "decision": "rejected",
+      "canonical_spell_id": "occult_jackal_spirits_todo",
+      "canonical_source": "data/spells/workbook-occult.yaml",
+      "disposition": "The root agent handles review rejection and suppression. This spell-data pass retains the workbook import and its warning, which still records the copied placeholder rather than substitute rules.",
+      "changed_fields": {}
+    }
+  ],
+  "deleted_duplicate_ids": [],
+  "consolidations": [],
+  "changed_files": [
+    "data/draft-spells/lvl-1-arcane-spells.yaml",
+    "data/draft-spells/lvl-1-oath-spells.yaml",
+    "data/draft-spells/lvl-2-arcane-spells.yaml",
+    "data/draft-spells/lvl-2-oath-spells.yaml",
+    "data/draft-spells/lvl-2-occult-spells.yaml",
+    "data/draft-spells/lvl-3-arcane-spells.yaml",
+    "data/draft-spells/lvl-4-arcane-spells.yaml",
+    "data/draft-spells/lvl-4-oath-spells.yaml",
+    "data/draft-spells/oath-cantrips.yaml",
+    "data/draft-spells/occult-cantrips.yaml",
+    "reference/spells/workbook/matches.yaml"
+  ],
+  "all_nonempty_feedback_note_dispositions": [
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C303",
+      "group": "Spreadsheet · Oath",
+      "name": "cleanse",
+      "decision": "more-review",
+      "notes": "an upgrade to this might be useful, but the upgrades from the original are a bit off. leave for thought later",
+      "disposition": "Deferred. Discuss a possible Cleanse upgrade later."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C310",
+      "group": "Spreadsheet · Occult",
+      "name": "corrode",
+      "decision": "rejected",
+      "notes": "the \"can be used to reduce a creature\" part needs to be fixed, but otherwise site version is fine.",
+      "disposition": "Removed the incomplete creature fragment. The existing construct rule and unrelated incomplete upgrade remain authored as before."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Disruption",
+      "decision": "more-review",
+      "notes": "disruption is a great concept for a low-level dispell. However, the effect text is a bit garbled, but the concept IS solid. Its an arcane \"Wild magics\" sorta, but it needs some work.\n\nit should: \n* Be able to target a concentrating creature, making them make a concentration check to end the spell if its lvl 1, or pause(mute) its effect for up to 1d3 rounds otherwise. \n* Be able to target an ongoing spell effect in a target tile or affecting a target object, making a concentration check vs its DC, ending it if it is lvl 1, or pausing it for 1d3 rounds if its lvl 3 or lower.\n* Be able to target a creature affected by a curse, making a concentration check vs the curses spell DC, dispelling it on a success if it is lvl 1, or pausing it for 1d10 minutes on a success otherwise.\n\nThe disruption itself requires the caster to maintain concentration.",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C157",
+      "group": "Spreadsheet · Oath",
+      "name": "fire, take my blade",
+      "decision": "rejected",
+      "notes": "Keep site version, but purifying fire should not be able to inflict more than 1 \"on fire\" condition on the target(Normally it can stack. this is too early of an effect and too useful to let you stack it)",
+      "disposition": "Added the cap to the level 7 upgrade. A failed Constitution save applies one instance of On-Fire/Burning only if absent."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Greater rune of Chaos",
+      "decision": "more-review",
+      "notes": "we want a big \"unleash chaotic energy\" kinda spell but after consideration, this one is quite weird and hard to handle. leave for analysis",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Greater rune of Wotan",
+      "decision": "rejected",
+      "notes": "we have too many \"just blast lightning here\" spells :(",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C155",
+      "group": "Spreadsheet · Oath",
+      "name": "guidance",
+      "decision": "rejected",
+      "notes": "The passive effects need to be their own category. Passives for specifically cantrips(and some spells) are meant to be an upside thats always active for learning a relatively simple or narrow spell. The site version is better but it just needs this one thing fixed.",
+      "disposition": "Moved the site passive text into the dedicated Passive field."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of death",
+      "decision": "more-review",
+      "notes": "Do we really not have similar spells to this? Please check.",
+      "disposition": "Checked current counterpart rules; kept the proposal pending. Existing-rule comparison: Mystic 4 Primordial Roar already forces a death save on a critical failure. Occult 5 Power Word: Contract has a conditional forced death save; Occult 2 Necrotic Curse overlaps on one-target necrotic damage and a critical-failure payoff. Death Omen also combines poison and Fatigue damage. Review those differences before adding another spell."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of distraction",
+      "decision": "approved",
+      "notes": "I think its good. might need some work to grant a more serious condition at higher levels but its good.",
+      "disposition": "The approved-Hex agent owns the spell and its approved changes."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of doom",
+      "decision": "rejected",
+      "notes": "curses need to be more interesting than this. the basic \"stat\" curse is already handled in lesser curse cantrip for occult.",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of force",
+      "decision": "rejected",
+      "notes": "too similar to palm of force",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of Noth",
+      "decision": "approved",
+      "notes": "approved cus it reduces THEIR DCs. ",
+      "disposition": "The approved-Hex agent owns the spell and its approved changes."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of Syndr",
+      "decision": "more-review",
+      "notes": "Theres some potential. needs work",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of Wotan",
+      "decision": "more-review",
+      "notes": "this needs reconsideration. holding lightning and getting zapped if you dont use it is a good alternative to just \"blast a bolt here\" spells.",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Lifesight",
+      "decision": "more-review",
+      "notes": "this might have to be a cantrip. unsure.",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Momentum force",
+      "decision": "rejected",
+      "notes": "will incorporate more ranged options as time goes on. reject this for now.",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Rune of dispelling",
+      "decision": "rejected",
+      "notes": "too many dispells alongside disrupt.",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Rune of Njorn",
+      "decision": "approved",
+      "notes": "ice ice baby",
+      "disposition": "The approved-Hex agent owns the spell and its approved changes."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Rune of Savat",
+      "decision": "approved",
+      "notes": "should be knocked down to a lvl 4.",
+      "disposition": "The approved-Hex agent owns the spell and its approved changes."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Rune of the snare",
+      "decision": "more-review",
+      "notes": "I mean yeah it makes sense in arcane. snare I guess.\n\nIt should be modified. Since there are other snare options, we should check how many are concentration based. This is a smaller area than the mystic or oath option, and as a result might require something like no concentration.\n\nremove concentration and then it should be ok. The \"only one of your runes should exist at a time\" should also be removed.",
+      "disposition": "Checked current counterpart rules; kept the proposal pending. Existing-rule comparison: Earthen Bonds (Oath 1) and Grasping Green (Mystic 2) are concentration area effects. Binding Smite (Oath 2), Command Nature's Entangle (Mystic 1), and Druidic Staff's Snare (Mystic 2) provide nearby non-concentration options. This pending proposal marks one 5-foot tile. Its concentration and one-rune restrictions remain under review with the author's note."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Rune of Yjs",
+      "decision": "more-review",
+      "notes": "Need to consider what to do. its too generic, but having \"named\" spells like Yjs or Savat and so on is kinda cool. We should reconsider how to make it a bit more interesting.",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Sanguine blade",
+      "decision": "more-review",
+      "notes": "Extra damage should be changed to slashing, needs slight tweak overall. A single spell for 1 stack of bleed is a bit limited. The extra crit condition does help a bit, it increases crit chance to roughly 8~12% which is fine. ",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C158",
+      "group": "Spreadsheet · Oath",
+      "name": "saving grace",
+      "decision": "rejected",
+      "notes": "Keep site version but change passive to be a capitalized section as with the spreadsheet version. ",
+      "disposition": "Moved the site passive text into the dedicated Passive field."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Shielding rune",
+      "decision": "rejected",
+      "notes": "too simple, sorry",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Strength rune",
+      "decision": "rejected",
+      "notes": "steps on the feet of adapt. Too many attribute recalculation spells.",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Thunder Pulse",
+      "decision": "rejected",
+      "notes": "too similar to spinning disc.",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Vanish",
+      "decision": "more-review",
+      "notes": "need to examine our invisibility and non-detection effects and spells.",
+      "disposition": "Checked current counterpart rules; kept the proposal pending. Existing-rule comparison: Minor Invisibility (Arcane 1) and Illusory Decoy (Arcane 3) supply short self-invisibility. Concealment Rune (Arcane 4) and Go Unseen (Mystic 6) also cover magical nondetection. Compare their targeting, timing and detection limits before choosing Vanish's role."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Ward hex",
+      "decision": "more-review",
+      "notes": "interesting concept, but needs consideration",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Warping circle",
+      "decision": "more-review",
+      "notes": "needs consideration and irl review.",
+      "disposition": "Remains under review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C25",
+      "group": "Spreadsheet · Arcane",
+      "name": "animate skull",
+      "decision": "rejected",
+      "notes": "the \"For the skull's statistics...\" phrase needs to be removed from site version, though. If something scales with the casting mod, it needs to be worded better.",
+      "disposition": "Removed the unused MOD definition. Kept the servant-count cap tied to the casting bonus and restored the printed choice of one skill using the caster's Arcana check bonus in the summon-link notes."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Crippling Hex",
+      "decision": "rejected",
+      "notes": "bad wording, not unique enough. overall we will discuss curses irl separately. reject.",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Fey Glamour",
+      "decision": "rejected",
+      "notes": "imported spell. nah",
+      "disposition": "The root agent handles review rejection. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C145",
+      "group": "Spreadsheet · Mystic",
+      "name": "heightened vigor",
+      "decision": "rejected",
+      "notes": "The upgrade should be transfered to the site version.",
+      "disposition": "The live named Mystic spell already contains the worksheet's focus upgrade for the 10-foot cone. The single suggested counterpart, Bestow Might, is only possible and has a separate worksheet row 160, so it was not assigned this upgrade."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C167",
+      "group": "Spreadsheet · Oath",
+      "name": "question evil",
+      "decision": "rejected",
+      "notes": "also, fix duplicate wording.",
+      "disposition": "Removed the duplicated eligibility sentence from the site effect."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Revealing Glow",
+      "decision": "more-review",
+      "notes": "interesting idea but im almost certain this exists either for faefire or soulfire or similar stuff. If not, sure we might have to add this. ",
+      "disposition": "Checked current counterpart rules; kept the proposal pending. Existing-rule comparison: Prismatic Shards (Arcane 2) illuminates concealed or invisible creatures. Third Eye is caster-only anti-invisibility; Faefire applies an area light mark and improves critical range; Soulfire supplies illumination and damage. Revealing Glow proposes revelation plus attack advantage for any attacker who sees the outline. Its distinction still needs a decision."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C334",
+      "group": "Spreadsheet · Occult",
+      "name": "sangrila",
+      "decision": "rejected",
+      "notes": "fix at higher levels text in site version.",
+      "disposition": "Moved the site upcast to the dedicated higher_levels field and clarified it uses spell slot level."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Searing Retort",
+      "decision": "more-review",
+      "notes": "retaliation flames might be a decent spell. needs consideration.",
+      "disposition": "Remains under creature-source design review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C332",
+      "group": "Spreadsheet · Occult",
+      "name": "shadow warp",
+      "decision": "more-review",
+      "notes": "combined version is actually quite neat. we will discuss this IRL when we meet.",
+      "disposition": "Deferred. Discuss the combined rules in person."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C22",
+      "group": "Spreadsheet · Arcane",
+      "name": "shocking grasp",
+      "decision": "approved",
+      "notes": "Take the higher_levels part and put it in the site version.",
+      "disposition": "Add only the worksheet higher-level effect, as the note specifies."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C171",
+      "group": "Spreadsheet · Oath",
+      "name": "smite",
+      "decision": "rejected",
+      "notes": "Smites simplicity in the site version is too good to ruin with a massive wall of text.",
+      "disposition": "Kept the current Smite under the rejection."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C351",
+      "group": "Spreadsheet · Occult",
+      "name": "assassins arrow",
+      "decision": "rejected",
+      "notes": "assassins arrow is a far better name for this spell. the site version has better text, but the name should be taken.",
+      "disposition": "Renamed the site spell from Cursed Bolt to Assassin's Arrow and updated the workbook match target. The canonical spell ID and rules are preserved."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C149",
+      "group": "Spreadsheet · Mystic",
+      "name": "cloak of mist",
+      "decision": "rejected",
+      "notes": "fix upcast text. Any upcast  text is meant to be in the \"higher levels\" category.",
+      "disposition": "Moved the site upcast to the dedicated higher_levels field and expanded DR to damage reduction."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Heat Clamp",
+      "decision": "more-review",
+      "notes": "its basically heat metal but more wordy. Also heat metal is a low-level accessibility warcrime so... we have to discuss this one irl.",
+      "disposition": "Remains under creature-source design review. No live spell changes in this spreadsheet pass."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C350",
+      "group": "Spreadsheet · Occult",
+      "name": "jackal spirits. todo",
+      "decision": "rejected",
+      "notes": "jackal spirits was meant to be a follow up for the jackal theme, but I didnt finish it. This was an error. This is rejected as a result.",
+      "disposition": "The root agent handles review rejection and suppression. This spell-data pass retains the workbook import and its warning, which still records the copied placeholder rather than substitute rules."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Private Phantasm",
+      "decision": "more-review",
+      "notes": "Are we sure this did not exist? If not, a phantasm(A summon that isnt purely physical) might be a great addition.",
+      "disposition": "Checked current counterpart rules; kept the proposal pending. Existing-rule comparison: The name Phantasmal Force already belongs to an Occult 2 area force-damage and knockdown spell. Minor Illusion provides nearby sensory effects and upgrades. Private Phantasm's proposed single-observer multisensory illusion has no physical body, so the existing name alone does not establish an equivalent summon."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C52",
+      "group": "Spreadsheet · Arcane",
+      "name": "slow",
+      "decision": "approved",
+      "notes": "Approved version is far better. The \"||\" part is meant to be a newline or break between paragraphs. Also no idea what the fuck is going on with the current site version.. Lightning damage?...",
+      "disposition": "Use the worksheet version with separate paragraphs and remove copied Point Lightning text."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C349",
+      "group": "Spreadsheet · Occult",
+      "name": "summoned blade",
+      "decision": "more-review",
+      "notes": "please fix the upgrades for the preview so theres a visual comparison between the two.",
+      "disposition": "The root agent owns the Summoned Blade upgrade comparison preview repair."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C222",
+      "group": "Spreadsheet · Oath",
+      "name": "invoke the signs",
+      "decision": "more-review",
+      "notes": "probably reject but we gotta fix the action parts.",
+      "disposition": "The root agent owns the Invoke the Signs preview action fix. The comparison remains under review."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Lightning Line",
+      "decision": "more-review",
+      "notes": "does this not exist? If not, we should review this and add it. needs bit of work though.",
+      "disposition": "Checked current counterpart rules; kept the proposal pending. Existing-rule comparison: Energy Beam (Arcane 3) is a direct same-level alternative: a 60-foot ray, Dexterity save, 3d6 fire and 3d6 lightning, with only lightning damage on a success. This proposal instead uses a 100-foot line and lightning only. Compare the damage, geometry and successful-save results before adding it."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C79",
+      "group": "Spreadsheet · Arcane",
+      "name": "arcfire",
+      "decision": "more-review",
+      "notes": "gotta fix wording",
+      "disposition": "The root agent owns the Arcfire preview wording work. No revised spell mechanics were approved."
+    },
+    {
+      "source": "geomancy-review/source-55-60.yaml",
+      "group": "5th level",
+      "name": "Bloomguard",
+      "decision": "more-review",
+      "notes": "put the resilient plant stat block back in pls.",
+      "disposition": "The root agent owns restoring the Resilient Plant display in the Bloomguard review."
+    }
+  ],
+  "follow_ups": {
+    "resolved_rule_questions": {
+      "question-arcane_slow": [
+        "The effect ends its first paragraph with “If it” and then repeats Point Lightning concentration and interruption damage text. Actual slow timing, saves and resolution are incomplete; all existing text preserved."
+      ],
+      "question-arcane_override_undead": [
+        "Effect is only “As an action, force an undead”; higher-level text is copied Miasma Cloud scaling. Preserved incomplete source rules."
+      ]
+    },
+    "partially_resolved_rule_question": {
+      "id": "question-occult_corrode",
+      "before": [
+        "The effect ends with \"Can be used to reduce a creature\"; its Fire Damage to Wielder upgrade says \"1d6 + fire damage\" without a second operand. What is missing from each clause?"
+      ],
+      "remaining": "Fire Damage to Wielder says '1d6 + fire damage' without a second operand. What is missing from this upgrade?"
+    },
+    "remaining_author_questions": [
+      "Darkness workbook G313 says 100 feet but I313 says choose a point within 60 feet. Both supplied distances remain in the spell.",
+      "Heightened Vigor is a Mystic self-buff with the focus upgrade already attached. Bestow Might is a separate Oath touch-buff with row 160 rules. Their row 145 pairing is possible only.",
+      "The approved Animate Item still leaves movement, attack ability, damage and wand charges unspecified. The existing rule question question-compendium-spells-animate-item still applies."
+    ],
+    "spell_name_changes": [
+      {
+        "id": "occult_cursed_bolt",
+        "before": "Cursed Bolt",
+        "after": "Assassin's Arrow",
+        "workbook_matches_updated": [
+          351
+        ]
+      }
+    ],
+    "spell_reference_snapshots_for_root": [
+      {
+        "spell": "Darkness",
+        "files": [
+          "data/monsters/giants.yaml",
+          "data/monsters/undead.yaml",
+          "data/monsters/fiends.yaml"
+        ],
+        "scope": "Five old current_rule snapshots and explicit linked devil action and passive descriptions use the prior size, somatic component or 60-foot darkvision."
+      },
+      {
+        "spell": "Question Evil",
+        "files": [
+          "data/monsters/giants.yaml",
+          "data/monsters/undead.yaml"
+        ],
+        "scope": "Three current_rule snapshots include the duplicated eligibility sentence."
+      },
+      {
+        "spell": "Corrode",
+        "files": [
+          "data/monsters/orcs.yaml"
+        ],
+        "scope": "One copied action and one current_rule snapshot include the incomplete creature fragment."
+      },
+      {
+        "spell": "Sleep",
+        "files": [
+          "data/monsters/undead.yaml"
+        ],
+        "scope": "The vestige has an explicitly creature-specific reaction trigger and waking rules. Retain the creature's override when adjusting any linked prose."
+      },
+      {
+        "spell": "Purifying Fire",
+        "files": [
+          "data/monsters/elephantfolk.yaml"
+        ],
+        "scope": "The snapshot omits character-level upgrades and has the preserved base effect. The new fire cap applies only if the level 7 upgrade is present."
+      },
+      {
+        "spell": "Shocking Grasp",
+        "files": [
+          "data/monsters/elementals.yaml",
+          "data/monsters/spellcasters.yaml"
+        ],
+        "scope": "Independent monster attacks use their own damage. Worksheet approval changes only the player spell's upcast."
+      }
+    ],
+    "restored_skull_evidence": {
+      "path": ".task-tools/review-ca35872/checkout/data/draft-spells/lvl-1-arcane-spells.yaml",
+      "line": 159,
+      "printed_skill": "Skills: 1 skill of choice, using the casters arcana bonus for it.",
+      "profile": "The printed statistics did not use the symbol MOD. The only other current caster scaling is the unchanged servant count cap.",
+      "retained_excerpt": "reference/reviews/2026-12-07/animate-skull-source-excerpt.yaml"
+    }
+  }
+}

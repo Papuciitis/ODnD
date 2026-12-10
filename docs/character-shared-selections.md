@@ -27,6 +27,8 @@ This example references an existing group. The compiler resolves its current gro
 
 `excludeOwned: true` excludes exhausted ordinary picks while preserving a saved constrained pick when it moves between ordinary and bonus slots. Native repeat limits and prerequisite chains still apply. Removing one source deactivates only its grant; inactive saved answers remain available for restoration and backups.
 
+An optional `excludeOptions: [Option name]` removes named options from this additional selection only. Each exact name must resolve to one option across the queried groups; unknown, duplicate or ambiguous names fail the build. The original owner’s list and every option’s native rules stay intact. Excluded saved answers become inactive. For example, Adversary’s extra Pursuant selection excludes Hex Discipline while ordinary Monk choices keep their own list.
+
 Options that grant feats, directly or through follow-ups, are excluded by default. `allowFeatGrants: true` explicitly permits them, as required by Mixed elemental descendant's source list. Circular grants cannot authorize their own source. A `select: true` grant has one exact option per selected slot; it cannot multiply its count.
 
 Expanded alchemy references the base tool/method lists and the explicit archetype upgrade lists. The generic parser also exposes the previously missing Alchemical discoveries, Specialized mycologists kit and Soulgem secrets II options. An explicitly available menu with no printed pick count has zero ordinary picks; borrowing a declared option does not invent an ordinary allowance or automate crafting costs.

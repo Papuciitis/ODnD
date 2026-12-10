@@ -1,21 +1,21 @@
 """Cross-collection integrity for the Tarta Homebrewery add-on."""
-from pathlib import Path
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 import unittest
 
-from catalog_expectations import (ARCHIVED_ORIGINAL_MONSTER_SOURCES, archived_monster_records,
+from tests.catalog_expectations import (ARCHIVED_ORIGINAL_MONSTER_SOURCES, archived_monster_records,
                                   original_monster_name)
-from odnd.catalog.compiler import compile_data
 
-ROOT = Path(__file__).resolve().parents[1]
+
 REVIEW_CREATURE_NAMES = {'Resilient Plant', 'Geochemical Golem'}
 TARTA_CREATURE_OPTION_SOURCES = {'monsters/tarta-elementals-low.yaml', 'monsters/tarta-elementals-high.yaml',
                                  'monsters/tarta-summons.yaml'}
 
 
-class HomebreweryAddonTests(unittest.TestCase):
+class HomebreweryAddonTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
+        cls.catalog = {section['key']: section for section in compile_data()}
         cls.monsters = {e['name']: e for e in cls.catalog['monsters']['entries']}
         cls.by_id = {entry['details']['id']: entry for entry in cls.monsters.values() if 'id' in entry['details']}
         cls.by_original = {(entry['group'], original_monster_name(entry)): entry for entry in cls.monsters.values()}

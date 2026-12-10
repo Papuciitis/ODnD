@@ -18,7 +18,7 @@ entries:
   actions:
   - name: Scimitar
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 5 ft. Unblocked strike: 1d6+1 Slashing.'
-  - name: Light crossbow
+  - name: "Light Crossbow"
     description: 'Attack +3 to hit; Block DC 11. Reach/range: 80/320 ft. Unblocked strike: 1d8+1 Piercing.'
   cr: 1/8
   senses: passive Perception 10
@@ -45,9 +45,9 @@ entries:
     wis: '10'
     cha: '11'
   traits:
-  - name: Pack tactics
+  - name: "Pack Tactics"
     description: |-
-      The Thug has advantage on an attack roll against a creature if atleast one of the thugs allies is within 5 ft of the creature and the ally isn't incapacitated
+      The thug has advantage on an attack roll against a creature if at least one of the thug's allies is within 5 ft. of the creature and the ally isn't incapacitated.
   actions:
   - name: Mace
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d6+2 Bludgeoning.'
@@ -110,12 +110,12 @@ entries:
   saving_throws: Dex+7, Int+4
   skills: Acrobatics +7, Athletics +5, Perception +6, Stealth +7, Sleight of Hand +7
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Current trained light armor; no equipment Block. Fixed AC 16 includes its agility.
   - name: Rapier
     description: |-
       agile; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
-  - name: Short bow
+  - name: "Short Bow"
     description: |-
       range 60/180 ft.; two-handed; reload I; crit range+. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   bonus_actions:
@@ -152,24 +152,22 @@ entries:
   - name: Ambush Damage
     description: |-
       Once on its turn, an unblocked weapon strike deals 2d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
-  - name: Poison Doses (5 total)
+  - name: "Poison Doses (5 Total)"
     description: |-
       After an unblocked Hairpin/Stiletto strike, may spend one dose. Target makes a DC 14 CON save; failure: Paralyzed until the end of its next turn, success: no effect. Alternatively the dose deals 1d6 poison and Poisoned for 1 minute on failure, no added effect on success, repeating the CON save at the end of each turn to end Poisoned. Select the dose type before the attack. All poison-bearing attacks share five doses, replaced only with actual prepared poison.
   actions:
   - name: Fist
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 2 bludgeoning
-      damage. '
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 2 bludgeoning damage.
   - name: Poison Hairpin
-    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 1 piercing\
-      \ damage. May spend one Poison Dose to apply the dose's effects. "
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 1 piercing damage. May spend one Poison Dose to apply the dose's effects.
   - name: Stiletto
     description: |-
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. May spend one Poison Dose to apply the dose's effects. Uses current Dagger: Agile, Light, Swift, Throw 20/40 (thrown option uses the same bonus and Block DC).
   - name: Garrote
-    description: "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 bludgeoning\
-      \ damage. Only against a creature it had advantage against, its size or smaller. A Medium or smaller target\
-      \ is Grappled (escape action: STR or DEX DC 12). Holds only one target with this limb and releases it if Incapacitated\
-      \ or separated beyond 5 ft.. While holding the garrote with both hands it cannot attack with another weapon. "
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 bludgeoning damage. Only against a creature it had advantage against, its size or smaller. A Medium or smaller target is Grappled (escape action: STR or DEX DC 12). Holds only one target with this limb and releases it if Incapacitated or separated beyond 5 ft. While holding the garrote with both hands it cannot attack with another weapon.
   - name: Maintain Strangle
     description: |-
       One target Grappled by Garrote makes a DC 14 CON save. Failure: 1d6 + 3 bludgeoning damage and cannot speak until the start of the assassin's next turn; success: no damage or speech restriction. The target can breathe normally between attempts; use current suffocation rules only if another effect actually prevents breathing.

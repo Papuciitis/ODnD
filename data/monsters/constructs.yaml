@@ -35,8 +35,14 @@ entries:
       The cannon is part of its body; regrows over 1d4 hours if severed. This does not grant a second cannon or restore HP.
   - name: Aberrant Physiology
     description: |-
-      When critically hit, roll 1d6: 1–3 normal; 4–5 after damage it may spend its reaction to make one Tentacle Slam against the attacker if in reach; 6 halve the triggering damage as flesh shifts. No retaliation can trigger another retaliation from this trait.
-  - name: Legendary action budget
+      When critically hit, roll 1d6:
+
+      * 1–3 normal;
+      * 4–5 after damage it may spend its reaction to make one Tentacle Slam against the attacker if in reach;
+      * 6 halve the triggering damage as flesh shifts.
+
+      No retaliation can trigger another retaliation from this trait.
+  - name: "Legendary Action Budget"
     description: |-
       2 legendary actions, regained at the start of its turn. Spend one option at a time, at the end of another creature's turn. Each listed cost is deducted from this shared budget.
   actions:
@@ -46,10 +52,10 @@ entries:
   - name: Tentacle Slam
     description: |-
       Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 3d10 + 6 bludgeoning damage. DC 18 Strength save or Prone.
-  - name: Bio-Cannon (recharge 5-6)
+  - name: "Bio-Cannon (Recharge 5-6)"
     description: |-
       A 90-ft. line 10 ft. wide; DC 17 Dexterity save. Failure: 5d8 force plus 5d8 necrotic damage. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
-  - name: Flesh Quake (recharge 6)
+  - name: "Flesh Quake (Recharge 6)"
     description: |-
       Creatures on the ground within 20 ft.; DC 17 Strength save. Failure: no initial damage; Snared by flesh for 1 minute; an action and DC 17 Strength (Athletics) or Dexterity (Acrobatics) check ends it. Each affected creature takes 4d8 bludgeoning at its turn's start until freed. Success: no effect. Saving-throw-only damage cannot be Blocked. The growth ends if the juggernaut is Incapacitated or creates another Flesh Quake; automatic ongoing damage cannot be Blocked.
   ability_score_status: sourced
@@ -61,11 +67,11 @@ entries:
   damage_immunities: poison, psychic
   condition_immunities: Charmed, Afraid, Terrified, Poisoned
   legendary_actions:
-  - name: Tentacle Swipe (1 action)
+  - name: "Tentacle Swipe (1 Action)"
     description: Make one Tentacle Slam against a creature within 10 ft.
-  - name: Move (1 action)
+  - name: "Move (1 Action)"
     description: Move half its speed without opportunity attacks.
-  - name: Overcharge Blast (2 actions)
+  - name: "Overcharge Blast (2 Actions)"
     description: A 30-ft. cone; DC 17 Dexterity save, 4d8 force on failure, half on success. Cannot be Blocked.
 - name: Frostbound Wraith
   group: Recovered frost encounters
@@ -97,7 +103,7 @@ entries:
   - name: Claw Strike
     description: |-
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d8 slashing plus 1d6 cold damage.
-  - name: Frozen Gaze (recharge 5-6)
+  - name: "Frozen Gaze (Recharge 5-6)"
     description: |-
       One visible creature within 30 ft.; DC 13 Constitution save. Failure: 3d6 cold damage; Snared until the end of its next turn. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
   ability_score_status: reconstructed
@@ -206,7 +212,7 @@ entries:
   damage_immunities: poison
   condition_immunities: Poisoned, Exhausted
   reactions:
-  - name: Spell Turning (1/day)
+  - name: "Spell Turning (1/Day)"
     description: |-
       When a single-target spell attack misses it, redirect that same attack roll against the visible original caster within 60 ft. Compare to that caster's AC; on a hit they may Block against the original spell's Block DC if it was blockable. Area and saving-throw-only effects cannot be redirected.
 - name: Six-Handed Surgical Automaton
@@ -245,12 +251,12 @@ entries:
   - name: Hand
     description: 'Melee attack: +8 to hit, reach 15 ft., one target; Block DC 16. Unblocked strike: 1d6 + 5 bludgeoning
       damage.'
-  - name: Surgical Repair (3/day)
+  - name: "Surgical Repair (3/Day)"
     description: |-
       Touch one living creature or construct within 15 ft.; restore 3d8 + 5 HP. Requires one prepared medical/repair kit per use, consumed.
   - name: Laboratory Tools
     description: |-
-      Use integrated tools for an Arcana or Medicine check at+8. This grants no automatic crafting success or free items.
+      Use integrated tools for an Arcana or Medicine check at +8. This grants no automatic crafting success or free items.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +5. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
@@ -286,7 +292,7 @@ entries:
   traits:
   - name: Patchwork Fortitude
     description: |-
-      When reduced to 0 HP by damage other than fire or a critical hit, make a Constitution save DC 5+damage taken; success leaves 1 HP.
+      When reduced to 0 HP by damage other than fire or a critical hit, make a Constitution save DC 5 + damage taken; success leaves 1 HP.
   actions:
   - name: Multiattack
     description: Make two Slam attacks. Resolve each attack and Block separately.
@@ -336,11 +342,11 @@ entries:
     description: Does not need air, food, drink or sleep.
   - name: Tireless Tracker
     description: |-
-      Has advantage on WIS (Survival) checks to follow a trail it has smelled within the last hour. This completes its tracking role without importing eight-attribute focus bonuses.
+      Has advantage on WIS (Survival) checks to follow a trail it has smelled within the last hour. It grants no eight-attribute focus bonuses.
   actions:
   - name: Bite
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
-      damage. '
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage.
   - name: Whip Tongue
     description: |-
       Melee attack: +4 to hit, reach 10 ft., one held object; Block DC 12. On an unblocked strike, the holder makes a DC 12 STR save, dropping it on failure. Deals no damage. It cannot steal armor, shields strapped on, or objects larger than itself.
@@ -387,13 +393,13 @@ entries:
   actions:
   - name: Heavy Pick
     description: |-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing damage. Integrated natural implement; fixed source dice, not a player heavy-pick item.
-  - name: Flame Jet (1 fuel charge)
-    description: 'Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3
-      fire damage. '
-  - name: Flame Fan (1 fuel charge)
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing damage. Integrated natural implement; fixed dice, not a player heavy-pick item.
+  - name: "Flame Jet (1 Fuel Charge)"
+    description: |-
+      Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 fire damage.
+  - name: "Flame Fan (1 Fuel Charge)"
     description: 'Creatures in a 15-ft. cone make a DC 14 DEX save: 2d6 + 3 fire damage on failure, half on success.'
-  - name: Grease Discharge (1 grease charge)
+  - name: "Grease Discharge (1 Grease Charge)"
     description: |-
       Coats a 10-ft. square within 30 ft. for 1 minute. It is difficult terrain; a creature entering or starting there makes a DC 13 DEX save, at most once per turn, falling Prone on failure. There is no ongoing fire rider unless another effect actually ignites the area.
   ability_score_status: reconstructed
@@ -444,11 +450,11 @@ entries:
   - name: Multiattack
     description: Makes two Crushing Fist attacks, or one Eye Beam attack.
   - name: Crushing Fist
-    description: "Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 + 9 bludgeoning\
-      \ damage. "
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d6 + 9 bludgeoning damage.
   - name: Eye Beam
-    description: 'Ranged attack: +8 to hit, range 35/70 ft., one target; Block DC 16. Unblocked strike: 2d6 + 5
-      radiant damage. '
+    description: |-
+      Ranged attack: +8 to hit, range 35/70 ft., one target; Block DC 16. Unblocked strike: 2d6 + 5 radiant damage.
   - name: Gaze of Ancient Light (Recharge 5–6)
     description: |-
       Creatures within 20 ft. that can see it make a DC 16 CON save. Failure: 3d6 radiant damage, Prone and Dazed until the end of their next turn. Success: 2d6 radiant damage, no conditions.
@@ -497,8 +503,8 @@ entries:
       Beasts within 30 ft. that can sense it make a DC 14 WIS save. Failure: Afraid until the end of their next turn; success grants immunity to this aura for 24 hours. Rolls only on first entry or first starting a turn there; a recovered beast is also immune for 24 hours.
   actions:
   - name: Draining Strike
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 necrotic
-      damage. '
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 necrotic damage.
   - name: Violent Escapement (Recharge 5–6)
     description: |-
       Creatures within 10 ft. make a DC 14 DEX save: 2d6 + 3 piercing damage on failure or half on success. The wraithbound automaton then takes a cumulative -1 to AC, attack and damage rolls, -1 physical reduction, and -5 ft. speed (minimum 0; damage/reduction minimum 0). At speed 0 it becomes Incapacitated until repaired. One hour of workshop repairs restores these penalties; they do not heal HP.
@@ -541,7 +547,7 @@ entries:
     cha: '6'
   proficiency_bonus: '+3'
   senses: passive Perception 13
-  languages: understands creator commands
+  languages: "understands creator’s commands"
   traits:
   - name: Physical Reduction
     description: |-
@@ -559,8 +565,8 @@ entries:
     description: |-
       Melee attack: +12 to hit, reach 10 ft., one target; Block DC 21. Unblocked strike: 1d12 + 9 slashing damage. Two-handed (both arm blades combine), Very Inaccurate (disadvantage if it moved since the start of its previous turn), DC+ included.
   - name: Arm Blade
-    description: 'Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 + 9 slashing
-      damage. '
+    description: |-
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 2d6 + 9 slashing damage.
   - name: Steam Vent (Recharge 5–6)
     description: |-
       Creatures in a 10-ft. radius around it, or a 25-ft. cone 5 ft. wide, make a DC 19 DEX save: 3d6 + 6 fire damage on failure or half on success. Extinguishes unprotected nonmagical flames smaller than a bonfire in the area.
@@ -607,13 +613,11 @@ entries:
       On an unblocked Flensing Blade strike against worn nonmagical armor, may reduce that armor's AC contribution by 1 (maximum -2 from this spider) until repaired. Does not reduce Block, attack bonus or armor training. One hour with suitable tools and a DC 12 smithing/leatherworking check repairs 1 penalty. Does not destroy armor. Declare the use before the strike; it is expended only if the strike deals damage.
   actions:
   - name: Flensing Blade
-    description: "Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d6 + 1 slashing\
-      \ damage. May choose to apply Unmaking if its recharge is available. "
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d6 + 1 slashing damage. May choose to apply Unmaking if its recharge is available.
   - name: Shuttle Shot (Recharge 5–6)
-    description: "Ranged attack: +9 to hit, range 30/60 ft., one target; Block DC 17. Unblocked strike: 1d4 piercing\
-      \ damage. The target makes a DC 11 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the\
-      \ save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun\
-      \ for 24 hours. A thread remains attached until cut (AC 10, HP 1) or the victim leaves 60 ft.. "
+    description: |-
+      Ranged attack: +9 to hit, range 30/60 ft., one target; Block DC 17. Unblocked strike: 1d4 piercing damage. The target makes a DC 11 CON save; failure: Stunned for 1 minute, success: unaffected. Repeat the save at the end of each turn, ending it on success. After recovering, it is immune to this creature's stun for 24 hours. A thread remains attached until cut (AC 10, HP 1) or the victim leaves 60 ft.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -667,7 +671,7 @@ entries:
       Melee attack: +7 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 + 5 slashing damage. Two-handed, Unwieldy (natural 2 critical failure), DC+++ included; uses defenses without shield.
   - name: Light Crossbow
     description: |-
-      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
+      Ranged attack: +5 to hit, range 100/200 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Automatic/rapid reload is not free.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is DEX +3; the Round shield grants +2 AC but no extra rested Block. While the shield is equipped, its trained Block check is DEX +3 + proficiency +2 = +5. Without the shield the check is +3. Natural metal body grants no armor training or equipment Block. Success negates blockable damage and attached strike effects; saving throws/automatic damage cannot be Blocked. Temporary Block does not stack.
@@ -701,14 +705,14 @@ entries:
     wis: '13'
     cha: '1'
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: Immutable Form
     description: The golem is immune to any spell or effect that would alter its form.
   - name: Magic Resistance
     description: The golem has advantage on saving throws against spells and other magical effects.
-  - name: Noncombat servant
+  - name: "Noncombat Servant"
     description: |-
       Cannot make attacks, opportunity attacks, cast spells or activate offensive magic items. It can carry, clean, mend, build, break unattended objects, dig or defend without attacking. When used as a controlled companion, it stops and does nothing beyond 60 feet from its controller until within 60 feet again. An independent servant has no controller-distance restriction.
   actions:
@@ -746,19 +750,19 @@ entries:
   senses: darkvision 60 ft., passive Perception 13
   languages: Controller's spoken languages when created; can provide verbal components
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
-  - name: Template setup
+  - name: "Template Setup"
     description: |-
       Default profile: Boulder Guardian model, with half its HP (17), otherwise its printed base scores and actions; no second Block or resource pool. The GM may instead choose a model creature, including an NPC, before the encounter and replace the template fields using the archived setup. Record the model statistics and its CR on that variant. Merely selecting a model neither creates a creature nor grants control. The model supplies statistics and shared resources even if a different controller is assigned.
-  - name: Shared finite resources
+  - name: "Shared Finite Resources"
     description: |-
       Copies the model creature's available action options when configured, subject to their ordinary requirements. Any spell slot, MP, HP cost, item charge, ammunition or limited-use resource is spent from the model creature's existing supply, recorded as the Controller profile. It creates no extra items, ammunition, slots, charges or class-feature uses. Costs cannot be paid if that shared resource is unavailable. Its spell actions use that creature's current spell attack and save DC. Concentration belongs to that same creature; the duplicate gains no independent concentration capacity. If that creature is already maintaining concentration, the duplicate cannot cast a spell that requires concentration without ending it normally. Block points are shared with that creature, not copied into a second pool.
-  - name: Bound duplicate
+  - name: "Bound Duplicate"
     description: |-
       Cannot move farther than 30 feet from its assigned controller, or its model creature if independent; if forced beyond that distance, it disappears. It ends at 0 HP, at the end of any duration set by an existing effect or the GM, or when its controller dismisses it as an action. Use one duplicate per model creature by default; a replacement ends the previous duplicate. It cannot create another duplicate or summon through a copied action.
-  - name: Challenge and chosen models
+  - name: "Challenge and Chosen Models"
     description: |-
       The listed CR applies to the default body. If a different model is selected, use that model's CR as the provisional encounter estimate and record it for the configured variant; never treat a copied powerful creature as the low-CR default. A harmless decoy that retains no attacks remains CR 0.
   actions:
@@ -771,7 +775,7 @@ entries:
   - name: Swipe
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 4 slashing
       damage.'
-  - name: Copied action
+  - name: "Copied Action"
     description: |-
       Take one action available to the model creature when configured, using that action's printed attack bonus, Block DC, damage and save DC. Attacks and their riders require an unblocked strike; saving-throw-only effects cannot be Blocked. Pay all costs from the recorded shared finite resources. No extra action, bonus action or reaction is gained.
   source_template:
@@ -798,7 +802,7 @@ entries:
     - Rockplica duplicate
     note: Reusable encounter title; stable identity and combat statistics retained.
   ability_score_status: reconstructed
-- name: Stone illusion duplicate
+- name: "Stone Illusion Duplicate"
   group: Tarta Homebrewery - Summons
   reference: draft2.pdf / PDF page 34
   encounter_theme: Magic & artifice
@@ -821,19 +825,19 @@ entries:
   senses: passive Perception 10
   languages: understands its controller's languages but cannot speak
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
-  - name: Template setup
+  - name: "Template Setup"
     description: |-
       Default profile: Medium unarmored humanoid-shaped decoy: AC 10, HP 1, Block 0, walking speed 30 ft., six scores 10; no damaging actions or spellcasting. The GM may instead choose a model creature, including an NPC, before the encounter and replace the template fields using the archived setup. Record the model statistics and its CR on that variant. Merely selecting a model neither creates a creature nor grants control. The model supplies statistics and shared resources even if a different controller is assigned.
-  - name: Noncombat illusion
+  - name: "Noncombat Illusion"
     description: |-
       Cannot attack, make opportunity attacks, cast spells or activate offensive magic items. It can move, distract, take Dodge or Help on a nonattack task.
-  - name: Bound duplicate
+  - name: "Bound Duplicate"
     description: |-
       Place within 30 feet of its assigned controller, or its model creature if independent. It crumbles if more than 60 feet away, reduced to 0 HP or dismissed by its controller as an action. An existing effect or the GM sets its duration and active limit; if none are specified, use 1 minute and one duplicate per model creature, with a replacement ending the previous one.
-  - name: Challenge and chosen models
+  - name: "Challenge and Chosen Models"
     description: |-
       The listed CR applies to the default body. If a different model is selected, use that model's CR as the provisional encounter estimate and record it for the configured variant; never treat a copied powerful creature as the low-CR default. A harmless decoy that retains no attacks remains CR 0.
   actions:
@@ -899,18 +903,17 @@ entries:
     description: |-
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 bludgeoning damage. These are standalone defaults; Caster Scaling replaces them when an actual creating spell is used.
   ability_score_status: reconstructed
-  block_rules: |-
-    Uses the current Mud servant spell's explicit Block pool max(1, casting modifier−2). The completed DEX 9 supplies an ordinary −1 Block check, without armor training. Its special Strength/Constitution save/check bonuses do not replace Dexterity Block checks. Use the creating effect's casting bonus and spell attack bonus; standalone default casting bonus+3/spell attack+5.
-  saving_throws: 'Str and Con: 1+casting bonus; all others−1'
-  skills: 'Athletics and Insight: 2+casting bonus; all others−1'
+  block_rules: "Uses the current Mud servant spell's explicit Block pool max(1, casting modifier − 2). The completed DEX 9 supplies an ordinary −1 Block check, without armor training. Its special Strength/Constitution save/check bonuses do not replace Dexterity Block checks. Use the creating effect's casting bonus and spell attack bonus; standalone default casting bonus +3/spell attack +5."
+  saving_throws: "Str and Con: 1 + casting bonus; all others −1"
+  skills: "Athletics and Insight: 2 + casting bonus; all others −1"
   damage_resistances: cold, slashing, necrotic
   damage_immunities: poison
   damage_vulnerabilities: fire
   summoned_by:
-  - name: Mud servant
+  - name: "Mud Servant"
     section: spells
     group: Occult spells
-- name: mud golem
+- name: "Mud Golem"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A20:P20
   encounter_theme:
@@ -921,7 +924,7 @@ entries:
   ac: '9'
   block: 3 / +2
   hp: 3d4
-  speed: 20ft
+  speed: "20 ft"
   abilities:
     str: '9'
     dex: '9'
@@ -931,17 +934,16 @@ entries:
     cha: '8'
   traits:
   - name: Traits
-    description: poison & psychic immune, resist to cold & necrotic, vulnerable to fire.
-  properties: |-
-    Pittiful existence: bonus and prof with insight ( +5 )|Toiler: bonus and prof with athletics and str checks made to toil  ( +3 )
+    description: |-
+      Poison & psychic immune, resistance to cold & necrotic, vulnerable to fire.
+  properties: "Pitiful Existence: bonus and prof with insight ( +5 ) | Toiler: bonus and prof with athletics and str checks made to toil  ( +3 )"
   actions:
   - name: Slam +1
     description: 1d6 bludgeoning. DC 9.
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
   - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
-- name: animated golem
+- name: "Animated Golem"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A5:P5
   encounter_theme: Magic & artifice
@@ -950,7 +952,7 @@ entries:
   ac: '14'
   block: 1 / +3
   hp: 3d8 + 8
-  speed: 20ft
+  speed: "20 ft"
   abilities:
     str: '14'
     dex: '14'
@@ -960,8 +962,9 @@ entries:
     cha: '7'
   traits:
   - name: Traits
-    description: athletics +4, perception +1, construct immunities
-  - name: Animate arcane golem differences
+    description: |-
+      Athletics +4, perception +1, construct immunities
+  - name: "Animate Arcane Golem Differences"
     description: |-
       When created by Animate arcane golem: HP 3d8 + 3 + 1d6 per casting bonus; Block +1 / 3; proficiency +3; Con and Wis saves +2; immunities poison, sleep, sickened and poisoned. It also counts as a golem.
   properties: 'Resistant: has resistance to non-magical physical damage'
@@ -969,9 +972,8 @@ entries:
   - name: Slam +5
     description: 1d8 +4b. DC 15.
   notes:
-  - |-
-    Workbook reference variant. The existing spell's rules and embedded creature statistics take priority where they differ.
-- name: Animated item
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
+- name: "Animated Item"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-4-arcane-spells.yaml / Animate item
   meta: Small construct, unaligned
@@ -995,17 +997,20 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Item Function
-    description: |-
-      Can perform the animated item's own function, subject to the GM and Animate item. The spell governs its orders, duration, operating boundary and higher-level bonuses. The source does not specify movement, attack ability, damage or how a wand uses charges; use the actual item's rules and resolve source omissions with the GM rather than treating Item Strike as a universal spell attack.
+    description: Can perform the animated item's own function, subject to the GM and Animate Item. The spell governs
+      its orders, duration, operating boundary and higher-level bonuses. A spell-created item uses the caster's
+      ability scores and proficiency bonus for rolls, its own natural HP and AC, no Block, and the caster's saving
+      throw bonuses except Constitution. Movement, damage, Constitution saves and wand-charge handling still need
+      an object-specific ruling; Item Strike is not a universal spell attack.
   actions:
-  - name: Item Strike (standalone tool only)
+  - name: "Item Strike (Standalone Tool Only)"
     description: |-
       Standalone encounter only; this attack is not supplied by an actual Animate item casting. Tool attack (Strength +1 and the printed +2 item (prof) bonus): +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d6 + 1 bludgeoning damage. This is the chosen encounter tool's attack; actual items retain their own functions and require their own weapon or wand rules.
   notes: |-
     Provisional CR 1/4; its reconstructed abilities and Small striking-tool form are encounter assumptions. For this standalone encounter only, use 20 ft. ground movement; this movement and Item Strike are not extra capabilities granted by Animate item. Printed AC, HP, Block and save bonuses remain fixed rather than recalculated from reconstructed scores.
 
-    Source review: The spell animates the chosen wand, tool, tool-set or weapon but does not specify movement, attack ability, damage or wand-charge handling. The actual item's rules and the GM remain authoritative; unprinted spell rulings remain open.
-- name: Siege golem
+    For a spell-created item, use the chosen object's natural HP and AC, no Block, and the caster's ability scores, proficiency bonus and saving throw bonuses except Constitution. The movement, damage, Constitution-save and wand-charge procedures remain open; the standalone encounter assumptions above do not fill in those spell rules.
+- name: "Siege Golem"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-5-arcane-spells.yaml / Siege golem
   meta: Large construct, unaligned
@@ -1014,7 +1019,7 @@ entries:
   alignment: unaligned
   cr: '8'
   hp: 200
-  ac: casters AC - 5
+  ac: "caster’s AC - 5"
   block: 8 block; block bonus arcana bonus +1
   saving_throws: Automatically fails dex saves; immune to mental saves
   skills: Athletics +15
@@ -1029,9 +1034,9 @@ entries:
     cha: '1'
   ability_score_status: reconstructed
   traits:
-  - name: Printed creature rules
+  - name: "Printed Creature Rules"
     description: Has construct immunities and is resistant to physical damage.
-  - name: Printed ability bonuses
+  - name: "Printed Ability Bonuses"
     description: CON +10, STR +10. These are the printed bonuses; no ability scores are supplied.
   - name: Reconstructed Ability Scores
     description: |-
@@ -1043,13 +1048,13 @@ entries:
     description: |-
       An actual casting grants the one upgrade chosen under Siege golem, with that option's printed costs and restrictions. Spider legs, Golem hands, Shielding dome, Arcane turret, Furnace engine and Shielded aura are choices, not powers automatically granted by this creature profile. In particular, Ram does not grant Golem hands or a crossbow turret.
   actions:
-  - name: Ram (standalone chassis only)
+  - name: "Ram (Standalone Chassis Only)"
     description: |-
       Standalone encounter only; this attack is not supplied by an actual Siege golem casting. The eligible pilot spends an action for this engine attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 3d8 + 10 bludgeoning damage. The attack and damage are fixed encounter assumptions for this battering ram, with one strike per pilot action. Actual summoned frames use their retained engine attack and chosen spell upgrade; this attack grants neither Golem hands nor throwing ability.
   notes: |-
     Provisional CR 8 for an eligible pilot using the standalone wheeled battering ram without optional spell upgrades. Reference inputs: creator AC 18 and Arcana bonus +7 give AC 13 and a Block check of +8; casting bonus +3, casting attribute total 16 and save DC 15. Different engine weapons or selected upgrades need their own encounter assessment.
 
-    Source review: The source does not define the complete list meant by construct immunities or whose Arcana bonus supplies the Block check, and the casting field says three full-round actions while the effect says one; these questions are not resolved here.
+    The source does not define the complete list meant by construct immunities or whose Arcana bonus supplies the Block check, and the casting field says three full-round actions while the effect says one; these questions are not resolved here.
 - name: Alchemical Homunculus
   group: Homunculi
   reference: Let's call this location _The Shimmering Hollows_.docx / Homunculus Bartender
@@ -1075,7 +1080,7 @@ entries:
   proficiency_bonus: '+2'
   skills: Perception +3, Performance +4
   damage_immunities: poison
-  condition_immunities: charmed, Poisoned, Exhausted, Fatigue
+  condition_immunities: "Charmed, Poisoned, Exhausted, Fatigue"
   senses: darkvision 60 ft., passive Perception 13
   languages: Understands its creator's languages; speaks languages retained by Linguistic Memory
   traits:
@@ -1157,7 +1162,7 @@ entries:
       Melee or thrown attack +7, reach 5 ft. or range 20/40 ft., one target; Block DC 15. Unblocked strike deals 1d4 +4 piercing. A thrown dagger leaves its hand and must be retrieved or replaced to throw again.
   - name: Javelin
     description: |-
-      Melee or thrown attack +7, reach 5 ft. or range 30/60 ft., one target; Block DC 15. Unblocked strike deals 1d6 +4 piercing. Its DEX-based accuracy/damage are fixed creature exceptions; thrown weapons must be retrieved or replaced. Source attack/damage are retained, range is a documented completion.
+      Melee or thrown attack +7, reach 5 ft. or range 30/60 ft., one target; Block DC 15. Unblocked strike deals 1d6 +4 piercing. Its DEX-based accuracy/damage are fixed creature exceptions; thrown weapons must be retrieved or replaced.
   - name: Lantern Splash (Recharge 5-6)
     description: |-
       Use the carried Searing Lantern as an action: a 15-ft. cone, DC 13 DEX save, 4d6 fire damage on failure or half on success. This save-only area cannot be Blocked. Recharge belongs to the physical item, rolled once at the start of its holder's turn while expended, at most once per round; handing it off grants no extra roll. Losing the lantern removes this action.
@@ -1217,10 +1222,10 @@ entries:
   actions:
   - name: Multiattack
     description: Makes two smiths hammer attacks.
-  - name: smiths hammer
+  - name: "Smiths Hammer"
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 bludgeoning
       damage. Unwieldy: a natural 2 is also a critical failure.'
-  - name: Workshop Repair (1/long rest)
+  - name: "Workshop Repair (1/Long Rest)"
     description: Over 1 minute with smith’s tools, spare metal and oil, restores 2d8 + 3 missing HP to itself or
       an adjacent willing construct. Interrupted work restores no HP and still consumes the use. Cannot restore
       a destroyed creature, repair a magic item, or exceed maximum HP. One use returns after a long rest.
@@ -1234,7 +1239,7 @@ entries:
     the check against that attack’s Block DC; success negates its blockable damage and unblocked-strike riders.
     Spent Block returns after a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: smiths hammer
+  - name: "Smith's Hammer"
     description: Tool, Unwieldy; 1d4 bludgeoning. A natural 2 is also a critical failure.
   - name: Workshop pack
     description: Smith’s tools, repair metal and oil for one Workshop Repair, water reservoir. No construct immunity
@@ -1266,7 +1271,7 @@ entries:
   senses: darkvision 90 ft., passive Perception 11
   languages: Common, Elvish
   traits:
-  - name: Construct body
+  - name: "Construct Body"
     description: Does not need food, drink, air or sleep. Its fragile scrap shell supplies fixed AC 15 and no equipment
       Block.
   actions:
@@ -1309,7 +1314,7 @@ entries:
   senses: darkvision 60 ft., passive Perception 10
   languages: understands its creator's languages but cannot speak
   traits:
-  - name: Stone body
+  - name: "Stone Body"
     description: Does not need food, air, drink or sleep. Its stone armor grants no equipment Block or training.
   - name: Buried Camouflage
     description: Spend 1 uninterrupted hour outside combat burying itself in loose ground deep enough to conceal
@@ -1623,13 +1628,13 @@ entries:
   damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
   condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
   legendary_actions:
-  - name: Solar Ray (1 point)
+  - name: "Solar Ray (1 Point)"
     description: |-
       Make one Solar Ray attack using its normal attack roll, Block, damage and Exposed rider.
-  - name: Pound (1 point)
+  - name: "Pound (1 Point)"
     description: |-
       All creatures touching the ground within 15 ft., including this construct and its allies, make a DC 21 Strength save or fall Prone. Success has no effect; airborne creatures are unaffected. This is a physical ground shock with no attack roll or Block.
-  - name: Soul Drain (1 point)
+  - name: "Soul Drain (1 Point)"
     description: |-
       One creature it can see within 120 ft. makes a DC 21 Constitution save, taking 14 (4d6) necrotic damage on failure or half on success. The titan then regains HP equal to the resolved damage the target takes after saves, resistance and immunity, including damage absorbed by temporary HP, capped at its maximum. It cannot revive a dead titan. This is a magical ability, not a cast spell, with no attack roll or Block.
 - name: Scythewing Sphinx
@@ -1700,13 +1705,13 @@ entries:
   damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
   condition_immunities: Charmed, Fatigue, Exhausted, Shaken, Afraid, Terrified, Paralyzed, Poisoned
   legendary_actions:
-  - name: Leap (1 point)
+  - name: "Leap (1 Point)"
     description: |-
       While standing on a surface, make a standing high jump up to 30 ft., limited by actual headroom, then use Gliding Wings during the descent. A return to the launch height can glide up to 300 ft. horizontally; landing on higher terrain allows less, and a longer fall follows the segment procedure. The entire jump and its first descent segment belong to this option, without spending its ordinary movement budget. It cannot leap again while airborne. Use a legal unobstructed path and normal opportunity attacks; this grants no free attack or landing damage.
-  - name: Pound (1 point)
+  - name: "Pound (1 Point)"
     description: |-
       All creatures touching the ground within 15 ft., including this construct and its allies, make a DC 24 Strength save or fall Prone. Success has no effect; airborne creatures are unaffected. This is a physical ground shock with no attack roll or Block.
-  - name: Stinger (1 point)
+  - name: "Stinger (1 Point)"
     description: |-
       Make one Stinger attack using its normal attack roll, Block, damage and poison save.
 - name: Serpentine Tomb Sentinel

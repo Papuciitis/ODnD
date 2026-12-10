@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
-const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),published=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),published=require('./helpers/compiled-assets.cjs').fixture().metadata;
 function context(){const ctx=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-training','character-selections','character-automation','character-feats','character-rules'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),ctx);return ctx;}
 
 test('published Cleric Vigilance records its agreed Sign separately from its borrowable blessing',()=>{

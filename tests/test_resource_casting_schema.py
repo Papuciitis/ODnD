@@ -1,4 +1,6 @@
 """Shared storage, casting choices and history effects are validated before use."""
+
+from tests.fixture_data import FixtureTestCase
 import unittest
 from odnd.character.character_automation import mechanics
 
@@ -11,7 +13,7 @@ def spell(**extra):
     return {"key": "learn", "label": "Spell", "type": "spell", "level": 0, **extra}
 
 
-class ResourceCastingSchemaTests(unittest.TestCase):
+class ResourceCastingSchemaTests(FixtureTestCase):
     def rule(self, choices=(), **extra):
         return mechanics({"choices": list(choices), **extra}, "shared rule")
 

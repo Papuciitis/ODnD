@@ -1,16 +1,15 @@
 """Generic encounter names retain all creatures, source identities and mechanics."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import re
 import unittest
 
 import yaml
 
-from catalog_expectations import MONSTER_REFERENCE, authored_monster_inventory, compiled_monster_inventory
+from tests.catalog_expectations import MONSTER_REFERENCE, authored_monster_inventory, compiled_monster_inventory
+from odnd.catalog.compiler import RulesLoader
 
-from odnd.catalog.compiler import compile_data, RulesLoader
-
-ROOT = Path(__file__).resolve().parents[1]
 PROVENANCE = re.compile(r'^(?:original_|source_|conversion_|replacement_sources$|fallback_reference$|ability_score_sources$)')
 ACTION_FIELDS = ('traits', 'actions', 'bonus_actions', 'reactions', 'legendary_actions', 'mythic_actions', 'lair_actions', 'regional_effects')
 
@@ -23,10 +22,10 @@ def numbers(value):
     return re.findall(r'[+-]?\d+(?:\.\d+)?', str(value))
 
 
-class GenericMonsterNameTests(unittest.TestCase):
+class GenericMonsterNameTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
+        cls.catalog = {section['key']: section for section in compile_data()}
         cls.monsters = {entry['name']: entry for entry in cls.catalog['monsters']['entries']}
         cls.records = json.loads((MONSTER_REFERENCE / 'source/generic-name-index.json').read_text(encoding='utf-8'))['records']
 
@@ -37,7 +36,7 @@ class GenericMonsterNameTests(unittest.TestCase):
 
     def test_reviewed_generic_titles_replace_records_without_removing_any_monster(self):
         entries = self.catalog['monsters']['entries']
-        self.assertEqual(compiled_monster_inventory(entries), authored_monster_inventory(ROOT / 'data'))
+        self.assertEqual(compiled_monster_inventory(entries), authored_monster_inventory(FIXTURE_ROOT / 'data'))
         self.assertEqual(len(self.monsters), len(entries), 'Public monster names must remain unique.')
         self.assertEqual(len({(r['source'], r['group'], r['from']) for r in self.records}), len(self.records))
         self.assertEqual(len({r['to'] for r in self.records}), len(self.records))

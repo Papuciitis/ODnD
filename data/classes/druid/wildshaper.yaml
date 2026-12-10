@@ -103,7 +103,7 @@ entries:
 
       * bite 1d6, agile, effort, lunge, poisoned (DC 13 + constitution bonus). Pending natural-weapon sequence for Lunge.
       * tail whip 1d4, effort, crush, push, cleave, reap, redirect, disarm, trip, reach II. Pending natural-weapon sequences for Redirect, Crush.
-      * Slithering grapple - You may attempt a single grapple check on all creatures whose tiles you occupy.
+      * Slithering Grapple - You may attempt a single grapple check on all creatures whose tiles you occupy.
   - name: Amphibian
     rules: |-
       Stat bonus: +2 to dexterity and constitution. +2 to nature, athletics, and insight checks. +3 to push maneuvers.
@@ -160,17 +160,15 @@ entries:
 
       * claws 1d8, effort, crush, heft. Pending natural-weapon sequences for Heft, Crush.
       * bite 1d10, effort, rip, crit multiplier +1. Pending natural-weapon sequence for Rip.
-  - name: Wildshape traits
-    rules: At 5th druid level, you gain access to the wildshape traits. You gain an upgrade from it 5th level, 6th, 7th,
-      and 8th druid level. You also can choose an upgrade from the wildshape traits list instead of the standard list given
-      under the druid ability score improvement list. This only applies whenever you get an ability score improvement(6th
-      and 10th druid level.)
+  - name: "Wildshape Traits"
+    rules: |-
+      At 5th druid level, you gain access to the wildshape traits. You gain an upgrade from it at 5th level, 6th, 7th, and 8th druid level. You also can choose an upgrade from the wildshape traits list instead of the standard list given under the druid ability score improvement list. This only applies whenever you get an ability score improvement (6th and 10th druid level.)
     choice_layout:
       groups:
-      - label: Wildshape traits
+      - label: "Wildshape traits"
         count: 1
         bullets: true
-        section: 'Wildshape Trait list:'
+        section: "Wildshape Trait List:"
         countByLevel:
         - level: 5
           count: 1
@@ -181,86 +179,86 @@ entries:
         - level: 8
           count: 4
         bonusAlternative: parentClass
-  - name: 'Wildshape Trait list:'
+  - name: "Wildshape Trait List:"
     rules: |-
-      * Apex wildshaper - You may consume a small or larger natural creature's heart while transformed. This must be a beast, humanoid, or elemental creature you or your allies have hunted during the current transformation. When doing so, it resets the timer for how long you can remain transformed and restored 3d8 health to you. Can be taken an additional time to not only reset the duration but also increase it further by 2 hours.
-      * Beast of many burdens - Requires not having avian, serpent, or mustelid form. You gain a +1 bonus to strength, both while transformed and when not. Your strength modifier is doubled when calculating carry, lift, and push capacity while transformed (modifier is doubled for athletics checks, if those are involved. Subject to GM.)
-      * Bloody claws - Requires claw or talon attack. Increase claw damage dice by 1 size category, reduce serrated chance dice by 1 size category. +1 to claw attack block DC. Repeatable.
-      * Blood sucker - Requires rodent, mustelid, or reptilian form. Your bite attacks on living targets heal you for 2d4 +1 HP on a critical hit while transformed.
-      * Cat's eyes - Requires felid shape. +3 to insight and perception checks while transformed. You can see lingering emotions and the auras of mystical and occult magic, though you cannot distinguish their colors and therefore immediate nature when transformed.
+      * Apex Wildshaper - You may consume a small or larger natural creature's heart while transformed. This must be a beast, humanoid, or elemental creature you or your allies have hunted during the current transformation. When doing so, it resets the timer for how long you can remain transformed and restores 3d8 health to you. Can be taken an additional time to not only reset the duration but also increase it further by 2 hours.
+      * Beast of Many Burdens - Requires not having avian, serpent, or mustelid form. You gain a +1 bonus to strength, both while transformed and when not. Your strength modifier is doubled when calculating carry, lift, and push capacity while transformed (modifier is doubled for athletics checks, if those are involved. Subject to GM.)
+      * Bloody Claws - Requires claw or talon attack. Increase claw damage dice by 1 size category, reduce serrated chance dice by 1 size category. +1 to claw attack block DC. Repeatable.
+      * Blood Sucker - Requires rodent, mustelid, or reptilian form. Your bite attacks on living targets heal you for 2d4 +1 HP on a critical hit while transformed.
+      * Cat's Eyes - Requires felid shape. +3 to insight and perception checks while transformed. You can see lingering emotions and the auras of mystical and occult magic, though you cannot distinguish their colors and therefore immediate nature when transformed.
       * Constrictor - Requires mustelid or serpent form. When grappling, you can deal 1d6 + strength bonus (1d4 for small, 1d8 for large) force damage to creatures you are grappling whenever: you succeed a grapple check, they fail a check to break free, or you succeed at a check to maintain the grapple.
-      * Charging beast - Requires felid, canid, suid, or ursine form. If you have an attack without a ram property you may add it. Your ram bonuses to damage are doubled.
+      * Charging Beast - Requires felid, canid, suid, or ursine form. If you have an attack without a ram property you may add it. Your ram bonuses to damage are doubled.
       * Camouflage - Gain a +2 bonus to disguise and stealth checks. Choose up to as many specific natural environments as your charisma bonus -1 (min 1. Environments such as temperate grasslands, mountain taiga, salt fens, earthen caves/passages, etc.) where this bonus is instead increased to +7.
       * Draconic - Requires serpent, amphibian, or reptilian form. You gain a +1 bonus to ac. You can perform a fire belch as a bonus action, dealing 2d4 + constitution bonus fire damage to a tile adjacent to you. Any innate breath attacks you may have in your regular form and are carried into wildshape are extended by 10 ft.
       * Echolocation - Requires rodent form. You gain echosight at a range of 100 ft, allowing you to detect invisible creatures while transformed. You gain a +1 bonus to investigation and perception checks while transformed.
-      * Empowered form - Your wildshape forms max HP is increased by 1d10 + constitution bonus ( 1d12 + constitution bonus for large.) Repeatable.
+      * Empowered Form - Your wildshape form’s max HP is increased by 1d10 + constitution bonus ( 1d12 + constitution bonus for large.) Repeatable.
       * Electrogenesis - Requires amphibian form. You may spend 1 rest die or take 1 damage to fatigue as a free action to deal contact damage equal to 2d8 + constitution bonus lightning damage (+1d8 per size above small.) If you are submerged, this effect instead extends to all submerged creatures within 20 ft and all creatures that they are in direct contact with. Damaged creatures must make a constitution save (DC 8 + prof + con bonus,) becoming stunned for 1 round on a failure.
-      * Frenzy - When below 1/2 your wildshape forms HP, you become immune to being stunned and gain a +5 bonus to all movement speeds and increase all wildshape damage dice by 1 size category.
+      * Frenzy - When below 1/2 your wildshape form’s HP, you become immune to being stunned and gain a +5 bonus to all movement speeds and increase all wildshape damage dice by 1 size category.
       * Glider - Requires rodent, mustelid, or avian form. Gain 30 ft of glide distance and +10 ft of climb speed. Gain resistance to fall damage.
-      * Great strength - requires large form. Your melee non-bite attacks deal an extra 1d8 damage.
-      * Heavy fur - Requires rodent, suid, felid, canid, or ursid form. You gain resistance to cold damage. Reduce incoming physical, acid, and fire damage by 1.
-      * Hyper scent - Requires canid, ursid, or suid shape. You roll 3d20s for smell based checks now instead of just advantage. You can innately know how much HP is remaining on a living creature within 30 ft just by smelling them.
-      * Hypnotic stare - Requires avian or serpent form. While transformed, you can spend 1 rest die as an action to begin to perform a hypnotic stare at a creature within 15 ft, forcing them to make a wisdom save (DC 10 + prof + wisdom bonus.) On a failure, you can compel the target to move in a direction of your choice, or to disarm themselves.
-      * Increased mobility - Increase up to 2 movement categories granted by the wildshape by 10 ft. Repeatable.
+      * Great Strength - requires large form. Your melee non-bite attacks deal an extra 1d8 damage.
+      * Heavy Fur - Requires rodent, suid, felid, canid, or ursid form. You gain resistance to cold damage. Reduce incoming physical, acid, and fire damage by 1.
+      * Hyper Scent - Requires canid, ursid, or suid shape. You roll 3d20s for smell based checks now instead of just advantage. You can innately know how much HP is remaining on a living creature within 30 ft just by smelling them.
+      * Hypnotic Stare - Requires avian or serpent form. While transformed, you can spend 1 rest die as an action to begin to perform a hypnotic stare at a creature within 15 ft, forcing them to make a wisdom save (DC 10 + prof + wisdom bonus.) On a failure, you can compel the target to move in a direction of your choice, or to disarm themselves.
+      * Increased Mobility - Increase up to 2 movement categories granted by the wildshape by 10 ft. Repeatable.
       * Jackalope - Requires rodent or mustelid form. You gain a new attack, which gains a bonus to attack and damage equal to your headgear's enchantment bonus (or equivalent, subject to GM.) The attack permits adding one maneuver without bonus action cost:
-        * Horns - 1d6 (1d4 for small, 1d8 for large,) ram, lunge, thrust (-1 to hit, crits if target critically fails a block check) sidestep.Jaws of death - Requires bite attack. Your wildshape bite attacks gain a +1d6 bonus to damage, a +1 bonus to hit, and a +1 bonus to block DC and any accompanying DCs (Maneuvers, poison, grapple, etc.)
-      * Long tail - Requires rodent, serpent, or reptilian form. Your tail whip attacks gain 1 reach increment and have their damage dice increased by 1 size category.
-      * Mad bouncing - Requires felid or mustelid form. When dropping below 1/2 health or when coming under a fear or terror effect, and if not restrained, you may spend 1 rest die or take 1 damage to HP to bounce around in a mad dash, immediately relocating to a random valid surface within 30 ft ( Subject to GM and player negotiation.) You or the GM may decide to push up to 2d4 creatures or objects when doing so.
-      * Moonkin wildshape - You may trigger your wildshape transformation automatically at midnight as a free action, costing only 1 rest die, and granting your transformation a +2d10 bonus to HP. You have a +1 bonus to saves vs transmutation spells. Your transformations last 1 hour longer when doing so, or when performed at night.
+        * Horns - 1d6 (1d4 for small, 1d8 for large,) ram, lunge, thrust (-1 to hit, crits if target critically fails a block check) sidestep. Jaws of death - Requires bite attack. Your wildshape bite attacks gain a +1d6 bonus to damage, a +1 bonus to hit, and a +1 bonus to block DC and any accompanying DCs (Maneuvers, poison, grapple, etc.)
+      * Long Tail - Requires rodent, serpent, or reptilian form. Your tail whip attacks gain 1 reach increment and have their damage dice increased by 1 size category.
+      * Mad Bouncing - Requires felid or mustelid form. When dropping below 1/2 health or when coming under a fear or terror effect, and if not restrained, you may spend 1 rest die or take 1 damage to HP to bounce around in a mad dash, immediately relocating to a random valid surface within 30 ft ( Subject to GM and player negotiation.) You or the GM may decide to push up to 2d4 creatures or objects when doing so.
+      * Moonkin Wildshape - You may trigger your wildshape transformation automatically at midnight as a free action, costing only 1 rest die, and granting your transformation a +2d10 bonus to HP. You have a +1 bonus to saves vs transmutation spells. Your transformations last 1 hour longer when doing so, or when performed at night.
       * Mimicry - requires avian or serpent form. You gain a +6 bonus while transformed to performance and disguise checks made to imitate voices and sounds.
-      * Opposable thumbs - Requires felid or rodent shape. You can wield weapons and items normally, and you gain an extra attack while transformed. For rodents the -1 penalty to item manipulation is removed.
-      * Partial shift - You may spend 1 rest die to only partially shift; remaining recognizably humanoid, remaining your size, gaining only half the stat and mobility bonuses (rounded down) but gaining the rest of the changes as normal. Lasts only 10 minutes.
-      * Primal scream - Requires felid, canid, ursine, suid, or avian form. You may spend 1 rest die as a free action to unleash a great shriek, howl, or roar that can be heard far away. Creatures within 40 ft must make a wisdom save vs your intimidation check. Creatures that fail become terrified of you for 1d4 rounds. Apply the Terrified condition. For each time this is used in the same combat, the DC is reduced by 2.
+      * Opposable Thumbs - Requires felid or rodent shape. You can wield weapons and items normally, and you gain an extra attack while transformed. For rodents the -1 penalty to item manipulation is removed.
+      * Partial Shift - You may spend 1 rest die to only partially shift; remaining recognizably humanoid, remaining your size, gaining only half the stat and mobility bonuses (rounded down) but gaining the rest of the changes as normal. Lasts only 10 minutes.
+      * Primal Scream - Requires felid, canid, ursine, suid, or avian form. You may spend 1 rest die as a free action to unleash a great shriek, howl, or roar that can be heard far away. Creatures within 40 ft must make a wisdom save vs your intimidation check. Creatures that fail become terrified of you for 1d4 rounds. Apply the Terrified condition. For each time this is used in the same combat, the DC is reduced by 2.
       * Razorback - Requires ursine, rodent, reptilian, or suid form. You deal an extra 1d4 piercing contact damage (upon grappling, being grappled, round start of enemy while grappled by you, unarmed unexposed attacks on you, collisions with you, or unarmed and unprotected maneuvers on you.) repeatable.
-      * Poison bite - Requires lizard, amphibian, or serpent form. If your bite attack deals an extra 1d8 poison damage. If your bite attack applies the poisoned condition, then the DC for it is increased by 2. Repeatable.
-      * Prolonged wildshape - Your wildshape duration is increased to 3 hours. Can be taken again to further increase it to 6 hours.
+      * Poison Bite - Requires lizard, amphibian, or serpent form. Your bite attack deals an extra 1d8 poison damage. If your bite attack applies the poisoned condition, then the DC for it is increased by 2. Repeatable.
+      * Prolonged Wildshape - Your wildshape duration is increased to 3 hours. Can be taken again to further increase it to 6 hours.
       * Psychotoxin - Requires ability to deal poison damage or apply the poisoned condition while transformed. When you apply the poisoned condition, or when you deal poison damage to a creature, they accumulate 1 point of psychotoxin. As a bonus action you may spend 1 rest die or take 1 damage to fatigue to force a creature with any psychotoxin points to make a constitution save (DC 7 + proficiency + wisdom bonus + psychotoxin points) and to then lose 1d6 points. Creatures that fail the save are made to hallucinate depictions vaguely in line with your choosing (subject to GM,) forcing them to become dazed, hobbled, and distracted for 1d20 minutes. Creatures that fail the save when at 7 points or above (before reduction) are instead paralyzed for 1 hour.
-      * Quiet stalk - Requires felid, serpent, avian, canid, or mustelid shape. You gain a +2 bonus to stealth while transformed. Attacking from stealth deals an extra 1d10 damage. You can spend 1 rest die to attempt to hide in plain sight while transformed even when visible, so long as you are not completely exposed.
-      * Quickened shift - Your wildshape transformation is reduced by 1 step (full round action > action > bonus action > free action.) Repeatable.Salamander breath - Requires reptilian or amphibian form. Choose a spit/breath attack, which you can use while transformed as an action, at the cost of 1 rest die or 1 damage to fatigue. Can be taken multiple times, but always enhancing the same attack (in area, damage, and distance.) They scale with constitution (adding it to the damage dealt, having a dexterity save DC of 10 + your constitution bonus + proficiency):
+      * Quiet Stalk - Requires felid, serpent, avian, canid, or mustelid shape. You gain a +2 bonus to stealth while transformed. Attacking from stealth deals an extra 1d10 damage. You can spend 1 rest die to attempt to hide in plain sight while transformed even when visible, so long as you are not completely exposed.
+      * Quickened Shift - Your wildshape transformation is reduced by 1 step (full round action > action > bonus action > free action.) Repeatable. Salamander breath - Requires reptilian or amphibian form. Choose a spit/breath attack, which you can use while transformed as an action, at the cost of 1 rest die or 1 damage to fatigue. Can be taken multiple times, but always enhancing the same attack (in area, damage, and distance.) They scale with constitution (adding it to the damage dealt, having a dexterity save DC of 10 + your constitution bonus + proficiency):
         * 1d8 acid glob. 5 ft radius area within 30 ft. Creates acid covered surface (1d3 acid damage) for 1 minute.
         * 2d8 fire breath. 15 ft cone.
         * 3d10 poison stream. 30 ft ray.
       * Scurrying - requires small form. All granted movement speeds are increased by 15 ft.
-      * Slime coating - Requires amphibian form. You start each with 4 points of slime coating, regaining all when you become submerged. A point can be removed when attacked or contacted as a reaction to do one of the following:
+      * Slime Coating - Requires amphibian form. You start each transformation with 4 points of slime coating, regaining all when you become submerged. A point can be removed when attacked or contacted as a reaction to do one of the following:
         * reduce incoming bludgeoning, force, or fire damage by 1d6
         * deal 1d4 + constitution poison damage to all creatures in contact
         * make a surface you are on difficult slippery (DC 15 trip) terrain for 1 minute. Does not function when dry (Subject to GM.)
-      * Soaring fighter - Requires avian form. Attacks made while you are flying gain a +2 bonus to hit.
-      * Tough hide - Gain a +1 bonus to AC, strength saves, and block checks while in your wildshape form. Upon entering the form, you gain 1 temporary block that lasts until you revert back to your original form.
-      * Tough as nails - requires mustelid, ursine, or suid form. You can ignore the first time you are reduced to 0HP, returning back to 1d6 HP. If a critical strike would reduce you to 0 HP, you may instead choose to ignore the damage and instead take a failed death save.
-      * Wildshape casting - You can cast spells that have no somatic components while transformed. If you are a rodent, mustelid, or ursine, you may also cast spells that have somatic components but requiring a concentration check before casting to succeed. The concentration check is negated if you have the opposable thumbs wildshape trait.
-  - name: Wildshape traits II
+      * Soaring Fighter - Requires avian form. Attacks made while you are flying gain a +2 bonus to hit.
+      * Tough Hide - Gain a +1 bonus to AC, strength saves, and block checks while in your wildshape form. Upon entering the form, you gain 1 temporary block that lasts until you revert back to your original form.
+      * Tough as Nails - requires mustelid, ursine, or suid form. You can ignore the first time you are reduced to 0HP, returning back to 1d6 HP. If a critical strike would reduce you to 0 HP, you may instead choose to ignore the damage and instead take a failed death save.
+      * Wildshape Casting - You can cast spells that have no somatic components while transformed. If you are a rodent, mustelid, or ursine, you may also cast spells that have somatic components but require a concentration check before casting to succeed. The concentration check is negated if you have the opposable thumbs wildshape trait.
+  - name: "Wildshape Traits II"
     rules: At 6th druid level, choose an extra wildshape traits upgrade.
-  - name: Dire form
+  - name: "Dire Form"
     rules: |-
       At 7th druid level, your wildshape form gains the following permanent benefits:
 
       * Resistance to non-magical physical attacks. This is bypassed by silver weapons.
       * Can perform a crude human voice, though it sounds bestial.
-  - name: Wildshape traits III
+  - name: "Wildshape Traits III"
     rules: At 7th druid level, choose an extra wildshape traits upgrade.
-  - name: Wildshape traits IV
+  - name: "Wildshape Traits IV"
     rules: At 8th druid level, choose an extra wildshape traits upgrade.
-  - name: Beast pact
+  - name: "Beast Pact"
     intro: |+
       At 8th druid level, choose one pact from the list below:
 
     options:
-    - name: Pure form
+    - name: "Pure Form"
       rules: |
         Gain an extra wildshape traits upgrade and an extra feat.
       automation:
         grantsFeat: 1
         baseGrants:
         - target:
-            feature: Wildshape traits
+            feature: "Wildshape Traits"
             group: Wildshape traits
-    - name: Hybrid form
+    - name: "Hybrid Form"
       rules: |
         Choose another bestial form, adding its type and perks to your own wildshape transformation, as well as half of its mobility bonuses. You may also add one of its attacks to your wildshape transformation, but it must be an attack that your wildshape form did not possess previously.
-    - name: Elder form
+    - name: "Elder Form"
       rules: |
         Your wildshape form gains an extra +3d6 max HP. Your attacks deal an extra 1d4 damage while transformed and are considered magical.
-    - name: Elemental form
+    - name: "Elemental Form"
       rules: |-
         Choose a damage type: fire, cold, or lightning. Your claw, talon, and bite attacks deal an extra 1d10 damage of the chosen type, and you gain resistance to it, both while transformed and when not. You also learn either infernal, hyperborean, or celestial, respectively.

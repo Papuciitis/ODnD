@@ -113,17 +113,22 @@ entries:
     wis: '12'
     cha: '12'
   traits:
-  - name: Lance adept
-    description: By training can hold lance with one hand
+  - name: "Lance Adept"
+    description: |-
+      Through training, it can hold a lance with one hand.
   - name: Evasive Footwork
     description: |-
       When you move you can expend one superiority die rolling the die and adding the number rolled to your AC until you stop moving.
   - name: Shield Master
     description: |-
-      You use shields not just for protection but also for offense. You gain the following benefits while you are wielding a shield: If you take the Attack action on your turn you can use a bonus action to try to shove a creature within 5 feet of you with your shield. If you aren't incapacitated you can add your shield's AC bonus to any Dexterity saving throw you make against a spell or other harmful effect that targets only you. If you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage you can use your reaction to take no damage if you succeed on the saving throw interposing your shield between yourself and the source of the effect.
+      You use shields not just for protection but also for offense. You gain the following benefits while you are wielding a shield:
+
+      * If you take the Attack action on your turn you can use a bonus action to try to shove a creature within 5 feet of you with your shield.
+      * If you aren't incapacitated you can add your shield's AC bonus to any Dexterity saving throw you make against a spell or other harmful effect that targets only you.
+      * If you are subjected to an effect that allows you to make a Dexterity saving throw to take only half damage you can use your reaction to take no damage if you succeed on the saving throw interposing your shield between yourself and the source of the effect.
   - name: Heavy Armor Master
     description: |-
-      While you are wearing heavy armor bludgeoning piercing and slashing damage that you take from nonmagical weapons is reduced by 3.
+      While you are wearing heavy armor, bludgeoning, piercing and slashing damage that you take from nonmagical weapons is reduced by 3.
   actions:
   - name: Lance
     description: 'Attack +8 to hit; Block DC 16. Reach/range: 10 ft. Unblocked strike: 1d12+5 Piercing.'
@@ -168,7 +173,7 @@ entries:
     description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 10 (2d6 + 3) slashing damage.'
   - name: Heavy Crossbow
     description: 'Block DC 10. +2 to hit; range 100/400 ft.; one target. Unblocked strike: 5 (1d10) piercing damage.'
-  - name: Leadership (Recharges after a Short or Long Rest)
+  - name: "Leadership (Recharges After a Short or Long Rest)"
     description: |-
       For 1 minute, whenever a nonhostile creature it can see within 30 feet makes an attack roll or a saving throw, it can utter a command or warning. If that creature can hear and understand it, the creature adds 1d4 to the roll. A creature can benefit from one Leadership die at a time. The effect ends if the knight is incapacitated.
   height: 5 feet
@@ -226,42 +231,42 @@ entries:
   traits:
   - name: Magic Resistance
     description: Advantage on saves against spells and other magical effects.
-  - name: Geomancy choice
+  - name: "Geomancy Choice"
     description: |-
       The guard knows the existing Pillar resonance option of Geomancy. Its Intelligence modifier 3 allows one known effect under that spell's current rule.
-  - name: Counterspell Expert (replaced by Dispel magic; Recharge 5-6)
+  - name: "Counterspell Expert (Recharge 5-6)"
     description: |-
-      Use current Dispel magic without a spell slot: an action,20-foot range, Arcana+6 check and the current spell's target/DC and permanent-enchantment suppression rules. It ends or suppresses existing effects rather than countering a cast as an old5e reaction. Once used, roll 1d6 at the start of each turn;5-6 restores this free casting.
+      Use current Dispel magic without a spell slot: an action, 20-foot range, Arcana +6 check and the current spell's target/DC and permanent-enchantment suppression rules. It ends or suppresses existing effects rather than countering a cast. Once used, roll 1d6 at the start of each turn; 5-6 restores this free casting.
   actions:
   - name: Multiattack
     description: |-
       Make one Shortsword attack and perform one cantrip action, using that cantrip's actual sequence and any existing prepared lightning mote. This does not compress both conjuring and launching an arcane dart into one cantrip action.
   - name: Shortsword
-    description: "Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal 5\
-      \ (1d6 +2) piercing damage. "
+    description: |-
+      Melee attack: +4 to hit; reach 5 ft.; one target; Block DC 12. On an unblocked strike, deal 5 (1d6 +2) piercing damage.
   - name: Wind Slash
     description: |-
-      Ranged attack: +6 to hit; range 60 ft.; one target; Block DC 14. On an unblocked strike, deal 12 (2d8 +3) slashing damage. This is the source's self-contained ranged spell attack, not an additional named cantrip.
+      Ranged attack: +6 to hit; range 60 ft.; one target; Block DC 14. On an unblocked strike, deal 12 (2d8 +3) slashing damage. This is a self-contained ranged spell attack, not an additional named cantrip.
   damage_resistances: damage from spells
   saving_throws: INT +6, WIS +5
   spellcasting:
-    name: Wizard-style spellcasting
+    name: "Wizard-Style Spellcasting"
     description: |-
-      6th-level Intelligence caster; spell save DC14, spell attack+6. Use current spell entries with their actual levels, components, actions, ranges and costs. Slot pool: three1st-level, three2nd-level and two3rd-level slots, from the current Wizard6 table. Cantrips are listed as source NPC capabilities rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane recovery for slot restoration, without assuming an unstated automatic long-rest reset.
+      6th-level Intelligence caster; spell save DC 14, spell attack +6. Use current spell entries with their actual levels, components, actions, ranges and costs. Slot pool: three 1st-level, three 2nd-level and two 3rd-level slots, from the current Wizard 6 table. Cantrips are NPC capabilities rather than a player-character build. Long rests permit preparing spells; use current Wizard Arcane recovery for slot restoration, without assuming an unstated automatic long-rest reset.
   spell_references:
-  - name: arcane eye
+  - name: "Arcane Eye"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
-  - name: prestidigitation
+  - name: "Prestidigitation"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
-  - name: minor geomancy
+  - name: "Minor Geomancy"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
-  - name: arcane dart
+  - name: "Arcane Dart"
     group: Arcane cantrips
     level: 0
     source: spells/arcane_cantrips.yaml
@@ -269,15 +274,15 @@ entries:
     group: Arcane spells
     level: 1
     source: draft-spells/lvl-1-arcane-spells.yaml
-  - name: Arcane darts
+  - name: "Arcane Darts"
     group: Arcane spells
     level: 1
     source: draft-spells/lvl-1-arcane-spells.yaml
-  - name: Acid bolt
+  - name: "Acid Bolt"
     group: Arcane spells
     level: 1
     source: draft-spells/lvl-1-arcane-spells.yaml
-  - name: Prismatic shards
+  - name: "Prismatic Shards"
     group: Arcane spells
     level: 2
     source: draft-spells/lvl-2-arcane-spells.yaml
@@ -285,15 +290,15 @@ entries:
     group: Arcane spells
     level: 2
     source: draft-spells/lvl-2-arcane-spells.yaml
-  - name: Lock and chain
+  - name: "Lock and Chain"
     group: Arcane spells
     level: 2
     source: draft-spells/lvl-2-arcane-spells.yaml
-  - name: Dispel magic
+  - name: "Dispel Magic"
     group: Arcane spells
     level: 3
     source: draft-spells/lvl-3-arcane-spells.yaml
-  - name: Illusory decoy
+  - name: "Illusory Decoy"
     group: Arcane spells
     level: 3
     source: draft-spells/lvl-3-arcane-spells.yaml
@@ -335,9 +340,9 @@ entries:
     description: Advantage on saves against the current Shaken, Afraid and Terrified fear conditions.
   - name: Dutybound
     description: Protects the event and its attendees and will fight to the death to uphold that duty.
-  - name: Armor and shield training
+  - name: "Armor and Shield Training"
     description: |-
-      Using the existing monster-equipment proficiency rule, it is trained with its printed chain shirt and shield. Dexterity supplies 1 Block and armor supplies 1: pool 2, combat floor 1. In medium armor use Strength 2 + proficiency 2 for Block checks, total+4.
+      Using the existing monster-equipment proficiency rule, it is trained with its printed chain shirt and shield. Dexterity supplies 1 Block and armor supplies 1: pool 2, combat floor 1. In medium armor use Strength 2 + proficiency 2 for Block checks, total +4.
   actions:
   - name: Multiattack
     description: Make two melee attacks.
@@ -348,9 +353,10 @@ entries:
     description: |-
       Ranged attack: +3 to hit; range 100/400 ft.; one target; Block DC 11. On an unblocked strike, deal 5 (1d10) piercing damage. Use the current weapon handling and loading rules; it requires both hands, so its Round shield must be put away while firing.
   equipment:
-  - name: Chain shirt
-    description: 'Current Chain shirt: Bulk 1, Block 1, Slow 1. Already included in fixed AC 16/speed30.'
-  - name: Round shield
+  - name: "Chain Shirt"
     description: |-
-      Existing baseline for the unnamed source shield: +2 AC (included in fixed AC), Bolster 1, Brace 2 and Bash 1d6. Spend an action to gain 1 temporary Block via Bolster.
+      Current Chain shirt: Bulk 1, Block 1, Slow 1. Already included in fixed AC 16/speed 30.
+  - name: "Round Shield"
+    description: |-
+      Shield benefits: +2 AC (included in fixed AC), Bolster 1, Brace 2 and Bash 1d6. Spend an action to gain 1 temporary Block via Bolster.
   hp_max_variant: 90

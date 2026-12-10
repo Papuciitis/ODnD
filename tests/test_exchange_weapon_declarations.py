@@ -1,4 +1,6 @@
 """Validate literal dependent controls and scoped weapon mechanics."""
+
+from tests.fixture_data import FixtureTestCase
 import unittest
 from odnd.character.character_automation import mechanics
 
@@ -15,7 +17,7 @@ def dynamic(**changes):
     return {**field("training", "text", typeByChoice={"choice": "kind", "types": {"skill": "skill", "weapon": "weapon-group", "tool": "text"}}), **changes}
 
 
-class ExchangeWeaponSchemaTests(unittest.TestCase):
+class ExchangeWeaponSchemaTests(FixtureTestCase):
     def validate(self, choices, **changes):
         return mechanics({"choices": choices, **changes}, "exchange/weapon test")
 

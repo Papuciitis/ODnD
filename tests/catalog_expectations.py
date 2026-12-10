@@ -3,12 +3,21 @@
 from collections import Counter
 from pathlib import Path
 
+from tests.fixture_data import FIXTURE_ROOT
+
 import yaml
 
 from odnd.catalog.compiler import RulesLoader
 
 
-MONSTER_REFERENCE = Path(__file__).resolve().parents[1] / 'reference/monsters'
+MONSTER_REFERENCE = FIXTURE_ROOT / 'reference/monsters'
+
+
+class AuthoredMonsterLoader(yaml.SafeLoader):
+    """Keep authored timestamp spelling while retaining other native YAML types."""
+
+
+AuthoredMonsterLoader.add_constructor('tag:yaml.org,2002:timestamp', AuthoredMonsterLoader.construct_scalar)
 
 
 def monster_fields(entry, default_group=''):
@@ -34,7 +43,7 @@ def authored_monster_records(data_root, sources=None):
         source = path.relative_to(data_root).as_posix()
         if not path.is_file() or sources is not None and source not in sources:
             continue
-        document = yaml.safe_load(path.read_text(encoding='utf-8-sig'))
+        document = yaml.load(path.read_text(encoding='utf-8-sig'), Loader=AuthoredMonsterLoader)
         for collection in document if isinstance(document, list) else [document]:
             if isinstance(collection, dict) and collection.get('section') == 'monsters':
                 for entry in collection.get('entries', []):

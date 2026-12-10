@@ -2,7 +2,7 @@ section: magic-items
 rarity: Very Rare
 attunement: 'No'
 entries:
-- name: Starmetal Sliver (dagger)
+- name: "Starmetal Sliver (Dagger)"
   reference: Magic item generator.xlsx — Very Rare!A2:D2
   category: weapons
   price: 24000 GP
@@ -13,7 +13,7 @@ entries:
 
     While it orbits, reduce damage from each ranged weapon attack that reaches you by 1d10 + 4, after any Block check. If reduced to 0, its missile falls at your feet. Another creature can spend an action to seize it with an attack against AC 24 or a DC 24 Dexterity (Acrobatics) check; a successful seizure ends the orbit.
 
-- name: Phasing Bow (longbow)
+- name: "Phasing Bow (Longbow)"
   reference: Magic item generator.xlsx — Very Rare!A3:D3
   category: weapons
   price: 26000 GP
@@ -35,7 +35,7 @@ entries:
 
     Curse: attuning binds the cloak to you. You refuse to remove or surrender it, and ordinary food becomes tasteless although it sustains you. Whenever you reduce a creature within 5 feet to 0 HP, make a DC 13 Wisdom save; automatically succeed for constructs, undead, and plants. On failure, forfeit your remaining action, bonus action, and move action to feast. Repeat the save at the start of each turn; success ends the compulsion. A curse-removing effect ends the binding.
 
-- name: Timepiercer (rapier)
+- name: "Timepiercer (Rapier)"
   reference: Magic item generator.xlsx — Very Rare!A5:D5
   category: weapons
   price: 26000 GP
@@ -135,7 +135,7 @@ entries:
 
     A creature can spend 1 hour researching one topic in the library. Make an Intelligence (History, Arcana, Nature, or Religion) check: DC 12 for common lore, 16 for specialist knowledge, or 20 for rare historical records. Success supplies a truthful useful lead about that topic, never a creature's present private thoughts or unknowable future. The key becomes usable again 24 hours after its doorway closes.
 
-- name: Winter's Howl (greataxe)
+- name: "Winter's Howl (Greataxe)"
   reference: Magic item generator.xlsx — Very Rare!A14:D14
   category: weapons
   price: 7000 GP
@@ -149,7 +149,7 @@ entries:
   reference: Magic item generator.xlsx — Very Rare!A15:D15
   category: weapons
   price: 3000 GP
-  base_item: Heavy crossbow
+  base_item: "Heavy Crossbow"
   desc: |-
     Use a Heavy crossbow's damage, properties, training, and maneuvers. Its critical range is 19-20; this does not stack with another critical-range increase. If its attack roll misses AC, deal half of one roll of the weapon's base damage dice, rounded down, with no modifiers. The target may block this glancing shot against the attack's normal Block DC. A shot that hits AC but is blocked does not also become a glancing shot.
 
@@ -186,7 +186,7 @@ entries:
   desc: |-
     While wearing this ring and having at least 1 current HP, regain 1d6 HP every 10 minutes. This does not restore Arcane Health, Temp HP, Block, or rest dice, and cannot raise you from 0 HP. Apply Diseased and other healing modifiers normally. If you lose a body part, it regrows to full function after 1d6 + 1 days of continuous wear while you remain at 1 HP or more throughout; falling to 0 HP restarts that regrowth period. The ring does not remove curses, disease, Fatigue, or magical replacements.
 
-- name: The Black Seal (ring)
+- name: "The Black Seal (Ring)"
   reference: Magic item generator.xlsx — Very Rare!A19:D19
   category: wearables
   price: 1500 GP
@@ -210,27 +210,26 @@ entries:
 
     Once per round, after an unblocked thrown strike, you may teleport with carried equipment to an unoccupied space within 5 feet of that target, without an action. The spear remains where the attack left it; you can retrieve it using an available object interaction. If no adjacent space is free, you cannot teleport.
 
-- name: Crucibow (Hand crossbow)
+- name: "Crucibow (Hand Crossbow)"
   reference: Magic item generator.xlsx — Very Rare!A21:D21
   category: weapons
   price: 2000 GP
-  base_item: Hand crossbow
+  base_item: "Hand Crossbow"
   damage: 1d4 radiant
   desc: |-
     This magical Hand crossbow retains its normal damage, properties, maneuvers, and Reload rules. Its weapon damage is radiant instead of piercing. It can fire fitted silvered stakes in place of bolts. When a silvered stake makes an unblocked strike, add 1d6 piercing damage against an ordinary target, or 2d6 radiant damage instead against an undead target. A stake is consumed by the shot; the bonus requires actual silvered ammunition. These additional dice are part of the same attack and a successful Block prevents them.
 
-- name: Slime armor (Any type)
+- name: "Slime Armor (Any Type)"
   reference: Magic item generator.xlsx — Very Rare!A22:D22
   category: armor-shields
   price: 5000 GP
-  base_item: Plated leather armor
+  base_item: "Plated Leather Armor"
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
-    The default converted suit is Plated leather armor with its normal Bulk, Block, Slow, and Protection properties, and +2 AC. While worn, gain slashing resistance, bludgeoning vulnerability, and advantage on checks or saves to resist or escape Grappled.
+    The default suit is Plated leather armor with its normal Bulk, Block, Slow, and Protection properties, and +2 AC. While worn, gain slashing resistance, bludgeoning vulnerability, and advantage on checks or saves to resist or escape Grappled.
 
     Three times per dawn, use an action to become amorphous slime with your carried equipment for 1 minute. You retain your HP, AC, and slime defenses, can pass through openings at least 1 inch wide, and have advantage on grapple checks. You cannot use equipment, attack with weapons, activate items, or cast spells in this form. You can end it as a bonus action; it also ends at 0 HP. Re-form in the nearest free space large enough for your body. A newly created variant may use another specifically named armor as its base, retaining that armor's properties and the same +2 AC.
-
 - name: Ring of Introspection
   reference: Magic item generator.xlsx — Very Rare!A23:D23
   category: wearables
@@ -251,7 +250,7 @@ entries:
   reference: Magic item generator.xlsx — Very Rare!A25:D25
   category: weapons
   price: 800 GP per piece
-  base_item: javelin
+  base_item: "Javelin"
   attunement: 'Yes'
   damage: 1d4p + 3 force
   properties: Agile, Light, Throw 45/90
@@ -262,7 +261,7 @@ entries:
 
     As part of each throw, you may return the dart to an empty hand after the attack resolves. If separated from it, use a bonus action to call it from within 200 feet on the same plane; it flies to you only if a path wide enough for the dart exists. Its homing does not waive normal training or allow additional attacks.
 
-- name: Divim Extract (potion)
+- name: "Divim Extract (Potion)"
   reference: Magic item generator.xlsx — Very Rare!A26:D26
   category: consumables
   price: 300 GP
@@ -319,7 +318,7 @@ entries:
 
     Each creature in the flash makes a DC 15 Constitution save. On failure it is Blinded until the end of its next turn. After making that save, successfully or otherwise, a creature is immune to this circlet's flash for 24 hours. The flash is a save-based effect, not a weapon attack, and Block does not prevent it.
 
-- name: Ancient seed
+- name: "Ancient Seed"
   reference: Magic item generator.xlsx — Very Rare!A32:D32
   category: misc
   price: 600 GP
@@ -335,7 +334,7 @@ entries:
   reference: Magic item generator.xlsx — Very Rare!A33:D33
   category: weapons
   price: 18000 GP
-  base_item: halberd
+  base_item: "Halberd"
   magic_bonus: '3'
   attunement: 'Yes'
   damage: 1d12p
@@ -352,7 +351,7 @@ entries:
   desc: |-
     These gauntlets are made from the hands of the ogre Takkok. While wearing them, your Strength score is 19 if it would otherwise be lower. They do not add 19 to your score, raise an existing score of 19 or higher, or change its maximum. Use the resulting modifier for Strength-based attacks, damage, Block checks where Strength is allowed, armor Bulk calculations, carrying, and other Strength checks or saves. Removing the gauntlets immediately restores the score you would have without them.
 
-- name: Talion's Brutalizer (dagger)
+- name: "Talion's Brutalizer (Dagger)"
   reference: Magic item generator.xlsx — Very Rare!A35:D35
   category: weapons
   price: 12000 GP
@@ -363,11 +362,11 @@ entries:
 
     If a critical strike kills a creature, each other hostile creature within 10 feet makes a DC 15 Constitution save. On failure, until the end of its next turn it cannot willingly move closer to you and has disadvantage on attacks while it can see you. Success grants immunity to this dagger's fear power for 24 hours; failure does not grant immunity.
 
-- name: The True Glaive (glaive)
+- name: "The True Glaive (Glaive)"
   reference: Magic item generator.xlsx — Very Rare!A36:D36
   category: weapons
   price: 3500 GP
-  base_item: glaive
+  base_item: "Glaive"
   magic_bonus: '1'
   attunement: 'Yes'
   desc: |-
@@ -383,11 +382,11 @@ entries:
 
     After a drink, roll 1d6 + 1 days as your safe interval. Drinking for another rage before that interval ends requires a DC 15 Constitution save. On failure, the rage does not begin and you fall unconscious for 1d12 hours, ending early if you take damage or a creature spends an action waking you. Ordinary pouring produces nonmagical beer and cannot be stockpiled for rage effects.
 
-- name: Demolisher (War-hammer)
+- name: "Demolisher (War-Hammer)"
   reference: Magic item generator.xlsx — Very Rare!A38:D38
   category: weapons
   price: 1000 GP
-  base_item: war hammer
+  base_item: "War Hammer"
   automation:
     contextRules:
     - label: 'Demolisher: unattended Large or larger object'
@@ -447,7 +446,7 @@ entries:
   desc: |-
     While wearing these glasses, spend an action examining one magical object within reach and expend one of three uses. Learn its activation instructions, charges remaining, attunement requirement, and all deliberately activated powers and passive benefits it grants its wearer. The floating instructions are visible only to you. You also learn whether it is cursed, but not how to remove the curse. This examination does not trigger the item, establish attunement, reveal a hidden creature's identity, or remove safeguards. Regain all three uses after a long rest.
 
-- name: Gibbering Ichor (potion)
+- name: "Gibbering Ichor (Potion)"
   reference: Magic item generator.xlsx — Very Rare!A42:D42
   category: consumables
   price: 750 GP
@@ -457,11 +456,11 @@ entries:
 
     Until the potion ends, gain one of the consumed creature's nonmagical movement speeds, one damage resistance, or a +2 bonus to your lowest ability score, maximum 20; choose one available benefit when absorbed. A new absorption replaces the previous benefit. You cannot copy legendary actions, spellcasting, item effects, immunities, or abilities that create further creatures. Equipment and valuables fall in its space rather than being absorbed. The effect ends if you become unconscious.
 
-- name: Origami Armor (plate)(scroll)
+- name: "Origami Armor (Plate) (Scroll)"
   reference: Magic item generator.xlsx — Very Rare!A43:D43
   category: armor-shields
   price: 5000 GP
-  base_item: Plated armor suit
+  base_item: "Plated Armor Suit"
   desc: |-
     Read this paper scroll as an action while not wearing another suit of armor. It folds around you as a Plated armor suit, with that suit's normal AC, Bulk, Block, Slow, and Protection properties, and grants 6d6 temporary HP. The scroll is consumed. You use normal armor training and Strength/Bulk calculations; the paper does not waive them.
 
@@ -476,7 +475,7 @@ entries:
   desc: |-
     While wearing these gloves, use an action to extinguish nonliving, nonmagical heat sources you can see within 60 feet, affecting up to three adjacent 5-foot cubes. Examples include flames, hot coals, and heated stone. You cannot target a creature, its body heat, an actively cast spell, or the sun. Gain 5 temporary HP for each cube containing substantial heat that is actually cooled, maximum 15 temporary HP per activation. These temporary HP replace rather than add to other temporary HP and last 1 hour. The same cooled material cannot grant temporary HP again until it has been reheated by another source. While any temporary HP from these gloves remain, you automatically withstand ordinary environmental cold; this does not grant cold-damage resistance or immunity.
 
-- name: The Means of Destruction (Hammer and sickle)
+- name: "The Means of Destruction (Hammer and Sickle)"
   reference: Magic item generator.xlsx — Very Rare!A45:D45
   category: weapons
   price: 3000 GP
@@ -488,13 +487,13 @@ entries:
   reference: Magic item generator.xlsx — Very Rare!A46:D46
   category: weapons
   price: 24000 GP
-  base_item: halberd
+  base_item: "Halberd"
   magic_bonus: '2'
   attunement: 'Yes'
   desc: |-
     This halberd grants +2 to attack rolls, damage, and Block DC. It holds 3 charges and regains all spent charges after a long rest. When a creature you can see within 30 feet takes damage from a hostile creature's attack, you may spend a reaction and 1 charge to reap the attacker's allies. Choose up to two hostile creatures you can see within 60 feet with the lowest current HP among eligible targets; ties are your choice. Deal necrotic damage equal to the triggering attack's damage actually received, capped at 30 total, split as evenly as possible between them. If there is one target it takes the whole amount. Each makes a DC 16 Constitution save, taking half its share on success. This damage cannot be blocked and does not count as a weapon strike or trigger the halberd again.
 
-- name: Elixir of Sorcery (potion)
+- name: "Elixir of Sorcery (Potion)"
   reference: Magic item generator.xlsx — Very Rare!A47:D47
   category: consumables
   price: 1200 GP
@@ -502,7 +501,7 @@ entries:
   desc: |-
     Drink this elixir as an action to restore up to 5 expended Metamagic points in your existing Sorcerer Metamagic pool, never exceeding its current maximum. The entire potion is consumed even if fewer than 5 points were missing. A creature without that Sorcerer resource gains no benefit. It does not restore rest dice, ordinary spell slots, Cleric full-slot levels, Occultist slots, or a different class's named point pool, and cannot grant a Metamagic pool before the class feature unlocks.
 
-- name: The Order's blade (dagger)
+- name: "The Order's Blade (Dagger)"
   reference: Magic item generator.xlsx — Very Rare!A48:D48
   category: weapons
   price: 30000 GP
@@ -512,11 +511,11 @@ entries:
   desc: |-
     This Round Table dagger bears an elven prayer for the departed. Use the Dagger with +2 to attack rolls, damage, and Block DC. Three times per long rest, use an action to project a soul-draining tether at a creature you can see within 60 feet. It makes a DC 16 Constitution save, taking 4d8 necrotic damage on failure or half on success. On a failed save, you may concentrate for up to 1 minute: while the target stays within 60 feet and your sight, use an action on a later turn to deal another 4d8 necrotic damage; the target repeats the save at the end of each of its turns, ending the tether on success. Each time this power deals damage, regain HP equal to half the damage actually received, rounded down. Constructs and undead are immune. This save-based power cannot be blocked.
 
-- name: IL-98 Arc Induction Lance (musket)
+- name: "IL-98 Arc Induction Lance (Musket)"
   reference: Magic item generator.xlsx — Very Rare!A49:D49
   category: weapons
   price: 20000 GP
-  base_item: Heavy crossbow
+  base_item: "Heavy Crossbow"
   damage: 1d12 lightning
   properties: Two-handed, Range 80/240, Capacity 6, Reload III
   maneuvers: []
@@ -546,11 +545,11 @@ entries:
   desc: |-
     When this stone is first introduced, fix one ancestry or creature subtype as its target; write that choice with the item. While uncovered, it emits an alluring aura within 60 feet. A targeted creature entering the aura for the first time between dawns makes a DC 18 Wisdom save. On failure, it is compelled for 1 hour to approach the stone by a safe visible route and remain within 5 feet, touching or admiring it when able. It does not walk into obvious lethal danger, attack other creatures, surrender valuables, or abandon immediate self-defense. It can repeat the save after taking damage and at the end of each minute; success ends the compulsion and grants immunity until the next dawn. On an initial success it gains the same immunity. A closed lead-lined container suppresses the aura. The stone cannot compel creatures immune to charm.
 
-- name: Ron 50 (rifle)
+- name: "Ron 50 (Rifle)"
   reference: Magic item generator.xlsx — Very Rare!A52:D52
   category: weapons
   price: 25000 GP
-  base_item: Heavy crossbow
+  base_item: "Heavy Crossbow"
   damage: 3d10p
   properties: Two-handed, Range 100/300, Capacity 1, Reload III
   maneuvers: []
@@ -565,7 +564,7 @@ entries:
   reference: Magic item generator.xlsx — Very Rare!A53:D53
   category: weapons
   price: 12000 GP
-  base_item: two-handed war hammer
+  base_item: "Two-Handed War Hammer"
   damage: 1d10b
   properties: Two-handed, Inaccurate, Unwieldy
   desc: |-
@@ -605,7 +604,7 @@ entries:
 
     You can use blood casting at most once on each of your turns and at most three times between short or long rests. Cantrips cannot be blood-cast, and this staff does not grant spells or spellcasting to a noncaster.
 
-- name: Transmuters Orb
+- name: "Transmuter's Orb"
   reference: Magic item generator.xlsx — Very Rare!A57:D57
   category: misc
   price: 5000 GP
@@ -621,7 +620,7 @@ entries:
   reference: Magic item generator.xlsx — Very Rare!A58:D58
   category: weapons
   price: 10000 GP
-  base_item: Hand crossbow
+  base_item: "Hand Crossbow"
   damage: Coin count force (maximum 60)
   properties: Range 60/100, Capacity 1, Reload III
   maneuvers: []
@@ -656,7 +655,7 @@ entries:
 
     At character level 6, your own spells no longer need somatic components. At character level 10, they no longer need verbal components. These benefits do not change a spell's action, concentration, target, visibility of its effects, or susceptibility to interruption. Casting without components is not automatically undetectable to magical senses. The implant cannot cast or activate a spell on your behalf.
 
-- name: Cloud Splitter (longsword)
+- name: "Cloud Splitter (Longsword)"
   reference: Magic item generator.xlsx — Very Rare!A61:D61
   category: weapons
   price: 10000 GP

@@ -1,0 +1,42 @@
+section: rules
+entries:
+- name: Using converted monsters
+  group: Monsters
+  description: >-
+    The monster manual includes every creature from the campaign's creature template, Steel Dragons,
+    Chronica export, and Smash and grab encounter. Imported examples and encounter objects are included.
+    Original statistics and sourced alternatives remain available in collapsed source panels.
+  sections:
+  - heading: At the table
+    body: >-
+      Use the current Block, condition, spell and rest rules. Ordinary proficient attacks show a Block DC
+      of 8 plus their attack bonus unless an explicit rule modifies it. Damage and effects that depend on
+      an unblocked strike do not apply after a successful Block. Saving-throw-only effects cannot be Blocked.
+      Natural armor alone grants no equipment training. Daily abilities retain their daily timing.
+      A source challenge rating is an encounter estimate, not a guarantee of balance after conversion.
+  - heading: Missing source data
+    body: >-
+      Incomplete mechanics use fitting existing rules or statblocks, identified in conversion notes and
+      replacement sources. Chronica's playable ability scores use matching published profiles where available;
+      otherwise reconstructed scores preserve the original modifiers. Reconstructed scores are labelled, and
+      the source panels explain their method. The original text remains available for comparison.
+  - heading: Find and compare monsters
+    body: >-
+      Monster manual groups profiles by creature family. Choose a family for its expandable creature list,
+      or browse all monsters. Theme / setting, Creature type, Challenge rating and text search can be combined.
+      Source details remain in notes. Challenge choices include
+      exact fractions, numeric ranges, and Unrated / unknown; an unknown challenge is not CR 0.
+      Display can switch to ordinary Pages. Expanded rows, creature pages and the editor preview use the
+      same parchment statblock layout, with two columns on wide screens and one on phones.
+  - heading: Add or edit a monster
+    body: >-
+      Open Monster manual and choose Add your monster statblock, or open a creature and use Edit statblock
+      or Duplicate monster. The preview updates while you type. Save monster updates browsing and search
+      and saves the change in this browser. Cancel discards the current draft.
+  - heading: Save edits to the shared catalog
+    body: >-
+      Use Export source file or Save source file to get the complete editable family YAML with the other
+      creatures in that file. Put it at the indicated path in data/monsters, rebuild the compendium, and
+      refresh. Spell and pending-review creatures use the same canonical family export; retain their
+      spell's summon_links reference and spell-specific modifications. Export browser backup
+      stores the browser's edits for restoration in another browser.

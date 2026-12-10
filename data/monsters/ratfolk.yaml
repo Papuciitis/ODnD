@@ -42,7 +42,7 @@ entries:
   - name: Opening Ambush
     description: |-
       During the first round of combat it has advantage on all attack rolls. This expires at the end of that round; entering an ongoing battle does not restart the first round.
-  - name: Deep Venom (1/24 hours)
+  - name: "Deep Venom (1/24 Hours)"
     description: |-
       After a creature fails the Venomblade’s Constitution save, may replace that failure’s normal result with 18 (4d8) poison damage plus 9 (2d8) necrotic damage and Paralyzed until the end of that creature’s next turn. This replaces the normal Poisoned condition; it does not add a second poison-damage roll. The fixed paralysis ends automatically and has no recovery save. The use returns 24 hours after activation.
   actions:
@@ -62,7 +62,7 @@ entries:
     Rested Block 7 = DEX 7. Check +11 includes proficiency +4 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Stealth +11, Acrobatics +11
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: |-
       Trained light armor; current Block donor only, with no equipment Block. Printed AC 18 and speed remain fixed; no current armor AC replacement is applied.
 - name: Ratfolk Night Scout
@@ -115,7 +115,7 @@ entries:
     Rested Block 4 = DEX 4. Check +6 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Stealth +6, Acrobatics +6
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: |-
       Trained light armor; current Block donor only, with no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.
   bonus_actions:
@@ -172,7 +172,7 @@ entries:
     Rested Block 5 = DEX 5. Check +7 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Stealth +9, Acrobatics +9
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: |-
       Trained light armor; current Block donor only, with no equipment Block. Printed AC 16 and speed remain fixed; no current armor AC replacement is applied.
   bonus_actions:
@@ -228,7 +228,7 @@ entries:
   block_rules: |-
     Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: |-
       Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.
   bonus_actions:
@@ -290,7 +290,7 @@ entries:
   block_rules: |-
     Rested Block 3 = DEX 2 + 1 armor. Check +4 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
-  - name: Chain shirt
+  - name: "Chain Shirt"
     description: |-
       Trained medium armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.
 - name: Ratfolk Heavy Infantry
@@ -345,7 +345,7 @@ entries:
   block_rules: |-
     Rested Block 4 = DEX 3 + 1 armor. Check +5 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
-  - name: Splint armor suit
+  - name: "Splint Armor Suit"
     description: |-
       Trained heavy armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.
 - name: Ratfolk Warlord
@@ -410,24 +410,24 @@ entries:
     Rested Block 7 = DEX 5 + 1 armor + 1 shield. Check +10 includes proficiency +5 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest. Without the shield, AC is 17, rested Block 6 and the trained Block check remains +10.
   skills: Deception +8, Insight +8, Perception +8
   equipment:
-  - name: Splint armor suit
+  - name: "Splint Armor Suit"
     description: |-
       Trained heavy armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.
-  - name: Kite shield
+  - name: "Kite Shield"
     description: |-
-      Trained heavy shield supplies the source’s +2 AC and 1 rested Block. Shield-dependent benefits require it to be wielded. The profile uses only its declared AC/Block benefits, not extra unlisted attacks or maneuvers.
+      Trained heavy shield supplies +2 AC and 1 rested Block. Shield-dependent benefits require it to be wielded. The profile uses only its declared AC/Block benefits, not extra unlisted attacks or maneuvers.
   reactions:
   - name: Riposte
     description: |-
       When a creature within reach misses the warlord with a melee attack, spend its reaction to make one Tail or Shortglaive attack against that creature. Use normal attack, Block, damage and riders. A hit negated by Block is not a miss and does not trigger Riposte.
   legendary_actions:
-  - name: Command (1 point)
+  - name: "Command (1 Point)"
     description: |-
       One allied ratfolk humanoid other than the warlord within 120 ft. that can hear the command may spend its reaction to make one listed attack that uses an attack roll against a legal target in its normal reach/range. This grants no Multiattack, Spellcasting, save-only area ability, extra turn or further Command. A Weapons Crew is one recipient with one shared reaction. Command may be chosen again if points and a recipient’s reaction are available.
-  - name: Tail Strike (1 point)
+  - name: "Tail Strike (1 Point)"
     description: |-
       Make one Tail attack, using its normal attack roll, Block, damage and poison save.
-  - name: Pistol Shot (1 point; once between turns)
+  - name: "Pistol Shot (1 Point; Once Between Turns)"
     description: |-
       Make one Pistol attack, using its normal attack roll, Block and damage. Cannot choose this option again until the start of its next turn.
 - name: Ratfolk Foot Soldier
@@ -479,10 +479,10 @@ entries:
   block_rules: |-
     Rested Block 3 = DEX 2 + 1 shield. Check +4 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest. Without the shield, AC is 13, rested Block 2 and the trained Block check remains +4.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: |-
       Trained light armor; current Block donor only, with no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.
-  - name: Kite shield
+  - name: "Kite Shield"
     description: |-
       Trained heavy shield supplies the source’s +2 AC and 1 rested Block. Shield-dependent benefits require it to be wielded. The profile uses only its declared AC/Block benefits, not extra unlisted attacks or maneuvers.
 - name: Enslaved Ratfolk Laborer
@@ -582,7 +582,7 @@ entries:
   block_rules: |-
     Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: |-
       Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.
 - name: Ratfolk Rotary Gun Crew
@@ -634,7 +634,7 @@ entries:
   block_rules: |-
     Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: |-
       Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.
 - name: Ratfolk Poison Mortar Crew
@@ -689,6 +689,6 @@ entries:
   block_rules: |-
     Rested Block 3 = DEX 2 + 1 armor. Check +4 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
-  - name: Chain shirt
+  - name: "Chain Shirt"
     description: |-
       Trained medium armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.

@@ -35,10 +35,8 @@ entries:
   - name: Multiattack
     description: Makes four Slam attacks, distributing them among free tendrils and their held targets.
   - name: Slam
-    description: "Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 2d6 + 9 bludgeoning\
-      \ damage. A Large or smaller target may be Grappled (escape action STR or DEX DC 22). Each of its four tendrils\
-      \ holds at most one target and cannot strike another target while holding. The target also suffers Sticky\
-      \ Acid. "
+    description: |-
+      Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 2d6 + 9 bludgeoning damage. A Large or smaller target may be Grappled (escape action STR or DEX DC 22). Each of its four tendrils holds at most one target and cannot strike another target while holding. The target also suffers Sticky Acid.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -75,9 +73,8 @@ entries:
     description: Sheds dim light within 15 ft.; can suppress or resume the glow as a bonus action.
   actions:
   - name: Mossy Tendril
-    description: "Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d6 + 6 bludgeoning\
-      \ damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 16). Holds only one target\
-      \ with this limb and releases it if Incapacitated or separated beyond 10 ft.. "
+    description: |-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d6 + 6 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 16). Holds only one target with this limb and releases it if Incapacitated or separated beyond 10 ft.
   - name: Drain the Held (Recharge 5–6)
     description: |-
       One creature Grappled by a tendril makes a DC 14 CON save. Failure: 2d6 necrotic and the moss heals half the actual HP damage dealt; success: half damage and no healing. This costs its whole action and does not include a Tendril attack.
@@ -122,11 +119,11 @@ entries:
       Exposure requires a DC 11 CON save. Failure: Diseased. At each dawn repeat the save; one success ends it. A failed dawn save adds 1 Fatigue (maximum 3 from this disease). After 3 failed dawn saves, it is Weakened until cured; it does not lose its character or become an NPC automatically. Normal Diseased recovery applies. A creature administering magical affliction-removal ends the infection normally; mundane treatment during a short rest can grant advantage on the next dawn save with a DC 15 WIS (Medicine) check.
   actions:
   - name: Fist
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 1 bludgeoning
-      damage. '
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 1 bludgeoning damage.
   - name: Spore Breath
-    description: "Ranged attack: +6 to hit, range 10/20 ft., one target; Block DC 14. Unblocked strike: 2d6 + 1\
-      \ acid damage. If it deals HP damage, the target is exposed to Spore Infection. "
+    description: |-
+      Ranged attack: +6 to hit, range 10/20 ft., one target; Block DC 14. Unblocked strike: 2d6 + 1 acid damage. If it deals HP damage, the target is exposed to Spore Infection.
   - name: Spore Cloud (Recharge 5–6)
     description: |-
       Creatures in a 10-ft.-radius area within 20 ft. make a DC 11 DEX save. Failure: 2d6 + 1 acid and exposure to Spore Infection; success: half damage, no infection.
@@ -175,8 +172,8 @@ entries:
       A living creature starting its turn within 5 ft. makes a DC 14 CON save: 1d6 poison damage on failure, half on success. Other mycolids are immune to this aura.
   actions:
   - name: Debilitating Touch
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison
-      damage. '
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison damage.
   - name: Paralytic Spores (Recharge 5–6)
     description: |-
       Living creatures within 20 ft. make a DC 14 CON save. Failure: Paralyzed until the end of their next turn; success: unaffected. A creature recovering from or succeeding against these spores is immune for 24 hours.
@@ -221,8 +218,8 @@ entries:
       Other living creatures starting within 5 ft. make a DC 14 CON save; failure: Disoriented until the start of their next turn, success: unaffected. It gains no extra free forced movement from this haze.
   actions:
   - name: Debilitating Touch
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison
-      damage. '
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 poison damage.
   - name: Hallucinogenic Spores (Recharge 5–6)
     description: |-
       Living creatures within 30 ft. make a DC 14 WIS save. On failure, they perceive three illusory copies for up to 1 minute, requiring the mycolid's concentration. Copies appear within 20 ft., share its AC and vanish when hit; they have no attacks, turns or object interactions. When an affected creature attacks the mycolid, randomly assign the attack among it and visible copies. A successful WIS save at the end of each turn ends the effect for that creature. Initial success sees through the copies immediately.
@@ -260,10 +257,10 @@ entries:
     wis: '12'
     cha: '7'
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
-  - name: Rooted plant
+  - name: "Rooted Plant"
     description: |-
       Cannot move from the space where it is placed. It can still take actions and reactions, but has only the attacks listed here.
   actions:
@@ -364,7 +361,7 @@ entries:
     wis: '3'
     cha: '1'
   traits:
-  - name: Optional controlled companion
+  - name: "Optional Controlled Companion"
     description: |-
       When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it.
   - name: False Appearance
@@ -372,15 +369,15 @@ entries:
       plant.
   - name: Regeneration
     description: The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit point.
-  - name: Rooted barrier
+  - name: "Rooted Barrier"
     description: |-
       It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage according to its occupied space; it makes no attacks. It still has a turn for Regeneration.
-  - name: Controller-linked vitality (optional)
+  - name: "Controller-Linked Vitality (Optional)"
     description: |-
       If an existing effect or the GM uses the source controller-linked variant, add its assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use the printed 200 HP.
-  - name: Bloomguard differences (pending draft)
+  - name: Bloomguard Profile
     description: |-
-      For Bloomguard's pending draft, replace differing converted reference values with: AC 0; automatically fails all saves; cannot block; resistance to all nonmagical damage; Regeneration 20. If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
+      An organism grown by Bloomguard uses the following defenses in place of conflicting reference values. It has AC 0, automatically fails all saves, cannot block, has resistance to all nonmagical damage, and has Regeneration 20. If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds.
   actions:
   - name: None
     description: Cannot take actions. This is a stationary created plant, not a combat attacker.
@@ -396,8 +393,8 @@ entries:
   group: Elder living groves
   reference: Elven resource batch / 2026-12-03 / Elder Grove Shepherd
   encounter_theme: Forests
-  description: An ancient tree guardian counsels woodland creatures and briefly rouses nearby trees to defend a
-    grove. Its magic is individual power, independent of any universal elven history.
+  description: |-
+    An ancient tree guardian counsels woodland creatures and briefly rouses nearby trees to defend a grove.
   meta: Gargantuan plant, chaotic good
   size: Gargantuan
   type: plant
@@ -418,12 +415,12 @@ entries:
   senses: darkvision 120 ft., passive Perception 22
   languages: Celestial, Common, Druidic, Elvish, Sylvan
   traits:
-  - name: Resource timing
+  - name: "Resource Timing"
     description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
       this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
       one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
       actions do not create extra reactions.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: 3 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
       end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
   - name: Elder's Presence
@@ -448,7 +445,7 @@ entries:
   - name: Rock
     description: 'Ranged attack: +14 to hit, range 90/270 ft., one target; Block DC 22. Unblocked strike: 5d10 +
       8 bludgeoning damage. Must have a loose rock to throw; not a player weapon profile.'
-  - name: Animate Grove Trees (3/day)
+  - name: "Animate Grove Trees (3/Day)"
     description: Choose one or two ordinary, nonmagical Huge trees rooted in earth within 60 ft., only up to the
       two-tree active limit. Each uses the exact Awakened Grove Tree profile for up to 1 minute while the shepherd
       concentrates; no additional trees can be animated at the limit and a failed use consumes nothing. They act
@@ -459,12 +456,12 @@ entries:
       creatures/equipment. Concentration is limited to one such ability and ends when Incapacitated, dismissed,
       or after failing a Constitution save on damage (DC 10 or half damage, whichever is higher). Animated trees
       cannot animate or summon anything.
-  - name: Binding Roots (3/day)
+  - name: "Binding Roots (3/Day)"
     description: Choose a 20-ft.-radius patch of ground within 90 ft. Each creature of its choice there makes a
       DC 20 Strength save or is Snared for up to 1 minute. An affected creature can spend an action to make a DC
       20 Athletics or Acrobatics check to escape. Roots end if the shepherd is Incapacitated or uses Binding Roots
       again. Cannot be Blocked.
-  - name: Briar Wall (1/day)
+  - name: "Briar Wall (1/Day)"
     description: Create a wall of thorny vegetation on visible ground within 90 ft., up to 30 ft. long, 10 ft. high
       and 5 ft. thick, in unoccupied spaces. It lasts 1 minute, blocks sight and is difficult terrain. A creature
       entering it the first time on a turn or starting there takes 4d8 piercing damage, at most once per turn; automatic
@@ -492,14 +489,14 @@ entries:
     description: Issue one shared move/attack command to its active Awakened Grove Trees, following Animate Grove
       Trees. Consumes its one bonus action.
   legendary_actions:
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make one Nature, Perception or Survival check using its printed ability/proficiency; Survival is
       +6.
-  - name: Heal Flora or Fauna (1 action)
+  - name: "Heal Flora or Fauna (1 Action)"
     description: One visible beast or plant within 60 ft. regains up to 15 missing HP from the remaining daily Healing
       Reserve. If that target is a plant, also end its Burning condition. Healing cannot exceed missing HP and grants
       no temporary HP.
-  - name: Hurl Rock (2 actions)
+  - name: "Hurl Rock (2 Actions)"
     description: Make one Rock attack. This attack ignores disadvantage caused solely by a hostile creature being
       within 5 ft.; all other disadvantage and normal Block still apply.
   related_entries:
@@ -510,8 +507,8 @@ entries:
   group: Spellward living groves
   reference: Elven resource batch / 2026-12-03 / Spellward Grove Sentinel
   encounter_theme: Forests
-  description: A long-limbed plant guardian shields a threatened woodland. Its spell-reactive bark distinguishes
-    it from the separate elemental Forest Guardian already in the catalog.
+  description: |-
+    A long-limbed plant guardian with spell-reactive bark shields a threatened woodland.
   meta: Huge plant, lawful neutral
   size: Huge
   type: plant
@@ -532,7 +529,7 @@ entries:
   senses: darkvision 120 ft., passive Perception 15
   languages: —
   traits:
-  - name: Resource timing
+  - name: "Resource Timing"
     description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
       this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
       one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
@@ -563,7 +560,7 @@ entries:
   - name: Sharp Branch
     description: 'Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 3d8 + 8 slashing
       damage.'
-  - name: Razor Leaves (recharge 5–6)
+  - name: "Razor Leaves (Recharge 5–6)"
     description: Each other creature within 15 ft. makes a DC 16 Dexterity save, taking 8d4 slashing damage on failure
       or half on success. Cannot be Blocked.
   block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor

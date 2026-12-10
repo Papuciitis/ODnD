@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
-function setup(){
+function setup(kind='fixture'){
   class Node{
     constructor(tag,className='',text=''){this.tag=tag;this.className=className||'';this.text=String(text??'');this.children=[];this.attributes={};this.events={};this.open=false;}
     append(...nodes){this.children.push(...nodes);}
@@ -12,11 +12,41 @@ function setup(){
     all(tag){return this.children.flatMap(node=>[...(node.tag===tag?[node]:[]),...node.all(tag)]);}
     byClass(name){return this.children.flatMap(node=>[...(node.className.split(' ').includes(name)?[node]:[]),...node.byClass(name)]);}
   }
-  const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-views.js'),'utf8'),context);
+  const context=vm.createContextFor(kind,{});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-views.js'),'utf8'),context);
   const helpers={el:(tag,className,text)=>new Node(tag,className,text),link(text,params,className){const link=new Node('a',className,text);link.href='#'+new URLSearchParams(params);return link;},entryRoute:(section,entry)=>({section:section.key,entry:entry.name,group:entry.group})};
   return{views:context.MonsterViews,helpers};
 }
 const entry=(details={})=>({name:'Steel wyrmling',group:'Dragons',source:'monsters/steel-dragons.yaml',details:{meta:'Medium dragon, lawful neutral',cr:'1/2',ac:'16 (natural armor)',hp:'30 (4d8 + 12)',block:'2 / +4',speed:'30 ft., fly 60 ft.',abilities:{str:'15',dex:'10',con:'16',int:'12',wis:'11',cha:'13'},...details}});
+
+test('named ability options render as real bullets with separate shared rules',()=>{
+  const {views,helpers}=setup();
+  const description='Action; choose two different rays.\n\n* Freeze: DC 16 Dexterity save; 22 (5d8) cold damage.\n* Ice: DC 16 Constitution save or Snared.\n  Repeat the check before acting.\n\nThese save-only rays cannot be Blocked.';
+  const source=entry({actions:[{name:'Eye Rays',description}]}),before=JSON.stringify(source);
+  const row=views.statblock(source,helpers).byClass('monster-named-rule')[0];
+  assert.equal(row.all('ul').length,1);
+  assert.deepEqual(row.all('li').map(li=>li.textContent),[
+    'Freeze: DC 16 Dexterity save; 22 (5d8) cold damage.',
+    'Ice: DC 16 Constitution save or Snared. Repeat the check before acting.'
+  ]);
+  assert.deepEqual(row.all('li').map(li=>li.all('strong')[0].textContent),['Freeze: ','Ice: ']);
+  assert.equal(row.all('p').at(-1).textContent,'These save-only rays cannot be Blocked.');
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('ability lists retain spell links and literal markup without interpreting inline prose as a list',()=>{
+  const {views,helpers}=setup();
+  const description='Use Shield first.\n\n- <script>Choice</script>: Cast Shield.\n• Other: Keep <img src=x onerror=alert(1)> literal.\n* Unweave: Use Dispel\n  magic against one effect.\n\nThen use Shield normally.';
+  const block=views.statblock(entry({actions:[{name:'Options',description},{name:'Plain',description:'On 1–3, take 2 damage; otherwise move - 5 ft.'}],spell_references:[{name:'Shield',group:'Arcane spells'},{name:'Dispel magic',group:'Arcane spells'}]}),helpers);
+  const [options,plain]=block.byClass('monster-named-rule');
+  assert.equal(options.all('li').length,3);
+  assert.equal(options.byClass('monster-spell-link').length,4);
+  assert.equal(options.all('li')[2].byClass('monster-spell-link')[0].textContent,'Dispel magic');
+  assert.equal(options.all('script').length,0);
+  assert.equal(options.all('img').length,0);
+  assert.match(options.all('li')[0].textContent,/<script>Choice<\/script>:/);
+  assert.equal(plain.all('ul').length,0);
+  assert.equal(plain.byClass('monster-rule-description')[0].tag,'span');
+});
 
 test('addition groups use explicit membership newest first and preserve the selected row order',()=>{
   const {views}=setup(),section={key:'monsters'},row=(name,batch,extra={})=>({section,entry:{...entry({source_addition_batch:batch,...extra}),name}});
@@ -135,7 +165,7 @@ test('monster names and literal mechanics remain text, including markup-looking 
 
 test('archived recovered profiles render complete combat blocks with source aliases kept in collapsed notes',()=>{
   const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
-  const references=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'..','reference/monsters/provenance.json'),'utf8')).entries.filter(entry=>entry.source_recovery).map(entry=>entry.reference));
+  const references=new Set(JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/provenance.json'),'utf8')).entries.filter(entry=>entry.source_recovery).map(entry=>entry.reference));
   const entries=catalog.find(section=>section.key==='monsters').entries.filter(entry=>references.has(entry.monsterSource?.reference));
   assert.ok(references.size>0);assert.equal(entries.length,references.size);
   assert.deepEqual(entries.map(entry=>entry.monsterSource.reference).sort(),[...references].sort());
@@ -243,8 +273,8 @@ test('multi-theme monsters match either label and count once on each theme',()=>
  assert.equal(JSON.stringify(shared),before);
 });
 
-test('every built monster appears once on each authored encounter theme or the unthemed fallback',()=>{
- const {views}=setup(),entries=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
+test('every live monster appears once on each authored encounter theme or the unthemed fallback',()=>{
+ const {views}=setup('live'),entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='monsters').entries,groups=views.themesFor(entries);
  const authoredThemes=item=>Object.hasOwn(item.details,'encounter_theme')?[].concat(item.details.encounter_theme):['Other encounters'];
  const themeKey=label=>label.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
  assert.equal(new Set(groups.flatMap(group=>group.entries)).size,entries.length);
@@ -254,7 +284,7 @@ test('every built monster appears once on each authored encounter theme or the u
 
 test('all mixed-system profiles render six scores and keep system facts in closed source notes',()=>{
  const {views,helpers}=setup(),catalog=require('./helpers/catalog.cjs')();
- const names=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../reference/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
+ const names=new Set(JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/source/cross-system-index.json'),'utf8')).records.map(r=>r.name));
  const entries=catalog.find(s=>s.key==='monsters').entries.filter(e=>names.has(e.name));assert.equal(entries.length,87);
  for(const entry of entries){
    const block=views.statblock(entry,helpers),notes=block.byClass('monster-source-notes');

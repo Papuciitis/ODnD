@@ -1,11 +1,13 @@
 """Generic nonspell entries can own statblocks and reference shared monsters."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from pathlib import Path
 import tempfile
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
 
-class EmbeddedSummonTests(unittest.TestCase):
+
+class EmbeddedSummonTests(FixtureTestCase):
     def compile(self, summons, monsters=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -1,0 +1,116 @@
+{
+  "base_commit": "5585eea",
+  "approvals": [
+    {
+      "source": "geomancy-review/source-55-60.yaml",
+      "group": "5th level",
+      "name": "Bloomguard",
+      "decision": "approved",
+      "notes": "",
+      "changes": [
+        {
+          "file": "data/spells/geomancy-approved.yaml",
+          "id": "mystic_bloomguard",
+          "group": "mystic",
+          "level": 5,
+          "fields": [
+            "name",
+            "id",
+            "group",
+            "lvl",
+            "types",
+            "casting",
+            "components",
+            "range",
+            "duration",
+            "effect",
+            "summon_label",
+            "summon_links"
+          ],
+          "detail": "Published the approved Mystic 5 proposal with all known growth and focus mechanics. Touch describes initiation. No concentration or higher-slot progression was specified. The spell points to the shared Resilient Plant HP and Bloomguard Profile for the defensive values and reconnection rule."
+        },
+        {
+          "file": "data/monsters/plants.yaml",
+          "id": "mon-b18f5e01b3c724a3c88a",
+          "entry_id": "[\"monsters\",\"id\",\"mon-b18f5e01b3c724a3c88a\"]",
+          "fields": [
+            "traits.Bloomguard Profile.name",
+            "traits.Bloomguard Profile.description"
+          ],
+          "detail": "Retitled and clarified the existing Bloomguard override. Both variants use the authored 200 HP value. Bloomguard uses AC 0, automatic save failures, no Block, resistance to nonmagical damage, Regeneration 20 and a 1d3+1-round reconnection attempt. The canonical reference keeps AC 20, its distinct defenses and Regeneration 10, with its separate controller-linked option intact. Existing consumers continue to refer to the same named monster and reference."
+        },
+        {
+          "file": "data/rule-review/feedback-followup-questions.yaml",
+          "id": "question-mystic_bloomguard",
+          "target": [
+            "spells",
+            "id",
+            "mystic_bloomguard"
+          ],
+          "questions": [
+            "Does a successful bonus-action DC 17 Arcana or Nature check grow an additional 5-foot cube that round or direct the same round's growth? What happens on a failed check?",
+            "When does the 3d4-round growth period begin, what size is the organism at first, and how does growth interact with occupied spaces or obstacles?",
+            "What counts as maintaining the original focus tool, how far away can the caster direct growth, and can they resume directing it after becoming preoccupied or losing the tool?",
+            "Is the 200 HP shared by the organism or does each segment have its own pool? When does the plant regenerate 20 HP, and can it regenerate or reconnect at 0 HP?",
+            "What material must survive for a segment to reconnect, what gaps can the regrowth bridge, and can it add volume after the initial growth period? Is the attempt guaranteed to succeed within 1d3+1 rounds?",
+            "What shapes and functions can the rest die create in a 5-foot area? What is the action cost, and what statistics apply when the shape moves, attacks, restrains, supports a load, or provides cover?",
+            "After eight hours, how quickly does the organism become frail or mutate, which statistics change, and when does it die or collapse?"
+          ],
+          "detail": "Seven unresolved mechanics moved to a current-rule card. Approval resolved the classification question."
+        }
+      ]
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Withering Gaze",
+      "decision": "approved",
+      "notes": "Approved but change it to occult lvl 3",
+      "changes": [
+        {
+          "file": "data/spells/review-approved-creature-spells.yaml",
+          "id": "occult_withering_gaze",
+          "group": "occult",
+          "level": 3,
+          "fields": [
+            "name",
+            "id",
+            "group",
+            "lvl",
+            "types",
+            "casting",
+            "range",
+            "components",
+            "duration",
+            "effect"
+          ],
+          "detail": "Published the reviewed Necromancy and concentration conversion with the requested level 3 and a matching 3rd-level slot requirement. All other conversion text is exact. The source proposal and creature-sourced abilities were outside this edit."
+        }
+      ]
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Equipment rule questions",
+      "name": "Abyssal Harpoon (Spear)",
+      "decision": "approved",
+      "notes": "it uses the 30/60 I guess. but also there is a harpoon weapon.",
+      "changes": [
+        {
+          "file": "data/magic-items/rare.yaml",
+          "id": "mi-31379466f56591c2c4bc",
+          "reference": "Magic item generator.xlsx — Rare!A66:D66",
+          "fields": [
+            "properties"
+          ],
+          "detail": "Added the item’s printed Throw 30/60 weapon property. The item-local list preserves both existing Spear properties, Versatile 1d8 and Balanced. Its current description now refers to an actual printed Throw property, and keeps the existing Throw, Tether and Pull rendering. Spear remains the base item and the separate martial Harpoon remains independent."
+        }
+      ]
+    }
+  ],
+  "verification": [
+    "Compared edited YAML entries with baseline, including exact Withering Gaze rule text except slot level, exact approved Bloomguard rules except editorial removals and linked-rule placement, preserved plant and item peers, and unchanged generic plant and weapon consumers.",
+    "Using baseline compiled records and source compiler functions, verified approval removes the three corresponding prior cards, the new question points to the current spell, both spell IDs are new, and the spell resolves its unique canonical plant target.",
+    "Using character equipment derivation, verified the attuned Harpoon displays a 30/60-foot thrown attack and preserves two-handed damage and Spear maneuvers. An unattuned item derives its mundane Spear profile.",
+    "Scoped git diff --check passed."
+  ]
+}

@@ -9,15 +9,15 @@ entries:
     of higher powers or gods, others partake in royal rituals and ceremonies, while others see the oaths themselves to bear
     a spirit that they serve, all clerics understand that their life is burdened with great purpose.
   sections:
-  - name: Class progression
+  - name: "Class Progression"
     rules:
       columns:
       - Level
-      - Proficiency bonus
+      - "Proficiency Bonus"
       - Features
-      - Cantrips known
-      - Spells known
-      - Full Spell slots
+      - "Cantrips Known"
+      - "Spells Known"
+      - "Full Spell Slots"
       rows:
       - - '1'
         - '2'
@@ -91,7 +91,7 @@ entries:
         - '3'
         - '13'
         - '5'
-  - name: Health and proficiencies
+  - name: "Health and Proficiencies"
     rules: |-
       Hit dice: 1d6
 
@@ -114,7 +114,7 @@ entries:
 
       Spellcasting attribute is wisdom.
 
-      You have a number of oath spells known as shown in the chart, and a number of full spell slots. A full spell slot is always the maximum possible level slot. You can cast lower level spells by either up-casting, and thereby spending the whole slot, or by reducing the slot: casting the spell at the desired level, and reducing the slots overall level by that much.
+      You have a number of oath spells known as shown in the chart, and a number of full spell slots. A full spell slot is always the maximum possible level slot. You can cast lower level spells by either up-casting, and thereby spending the whole slot, or by reducing the slot: casting the spell at the desired level, and reducing the slot’s overall level by that much.
 
       You regain your slots at the end of a long rest.
   - name: Oath
@@ -125,7 +125,7 @@ entries:
         Choose one of the following oaths:
       Oaths:
         entries:
-          - name: "Oath of truth"
+          - name: "Oath of Truth"
             rules: |-
               "Pursue truth"
 
@@ -146,7 +146,7 @@ entries:
                   notes:
                   - You gain advantage on checks made to detect illusions. As a bonus action, you may end an enchantment spell affecting
                     you by spending rest dice equal to its level (minimum 1).
-          - name: "Oath of the lore keeper"
+          - name: "Oath of the Lore Keeper"
             rules: |-
               "Pursue knowledge, preserve the lore, understand."
 
@@ -172,13 +172,13 @@ entries:
                   notes:
                   - Whenever you or someone else spends your rest dice, you are healed for 1d6 health per rest die spent. Resolve this
                     healing when that event occurs.
-          - name: "Oath of justice"
+          - name: "Oath of Justice"
             rules: |-
               "Let no Evil persist"
 
               Sign - You gain proficiency with 3 weapon groups of choice, and 1 of: medium armor, heavy shields, or an extra weapon group of choice.
 
-              Blessing - Your weapon attacks deal an additional amount of damage equal to you wisdom modifier.
+              Blessing - Your weapon attacks deal an additional amount of damage equal to your wisdom modifier.
             automation:
               facets:
                 blessing:
@@ -187,7 +187,7 @@ entries:
                     amountFrom:
                       ability: wis
                       basis: modifier
-          - name: "Oath of redemption"
+          - name: "Oath of Redemption"
             rules: |-
               "Light illuminates darkness"
 
@@ -200,7 +200,7 @@ entries:
                   notes:
                   - As a free action, spend 1 rest die to stabilize a dying character within 10 feet, or 2 rest dice to raise a character
                     who died this round. Each can be done once per rest.
-          - name: "Oath of courage"
+          - name: "Oath of Courage"
             rules: |-
               "Strength is necessary"
 
@@ -214,13 +214,13 @@ entries:
                   - add:
                       abilities:
                         str: 2
-          - name: "Oath of vigilance"
+          - name: "Oath of Vigilance"
             rules: |-
               "I shall be ready for the great battle"
 
               Sign - Your maximum rest dice count is increased by half your wisdom modifier - 1 (min 1.) You gain proficiency with either investigation, or perception.
 
-              Blessing - You can spend 2 rest dice as a free action to grant a yourself or an ally within 30 feet 1 instance of block. This can only be done once per turn.
+              Blessing - You can spend 2 rest dice as a free action to grant yourself or an ally within 30 feet 1 instance of block. This can only be done once per turn.
 
               Oath of power
 
@@ -251,7 +251,7 @@ entries:
       * Oathspeaker - An archetype that focuses on casting, as well as a powerful banishment tool.
       * Pilgrim - A survivalist utility archetype that focuses on rest-based blessings and runes to reach their goals.
       * Templar - A martial archetype that gains the ability to smite its enemies with great prejudice.
-  - name: Ability score improvement
+  - name: "Ability Score Improvement"
     rules: At 3rd, 5th, 9th, and 11th level you gain an ability score improvement. Gain a +2 bonus to one ability score,
       or a +1 bonus to two ability scores. Alternatively, you can choose a feat.
   - name: 2nd Archetype
@@ -263,7 +263,7 @@ entries:
       mode: full
       tradition: oath
       sourceHeadings:
-      - Class progression
+      - "Class Progression"
       - Spellcasting
       warnings:
       - Cleric full-slot counts are specified, but their numeric maximum slot level is not; set it manually
@@ -274,16 +274,16 @@ entries:
       - wis
       recovery:
       - Spellcasting
-      progressionTable: Class progression
+      progressionTable: "Class Progression"
       knownSpells:
-        table: Class progression
-        column: Spells known
+        table: "Class Progression"
+        column: "Spells Known"
       cantrips:
-        table: Class progression
-        column: Cantrips known
+        table: "Class Progression"
+        column: "Cantrips Known"
       slotCount:
-        table: Class progression
-        column: Full Spell slots
+        table: "Class Progression"
+        column: "Full Spell Slots"
       restoreOn: long
       modifiers:
       - source:
@@ -291,7 +291,7 @@ entries:
           - classes
           - Cleric archetypes
           - Oathspeaker
-          feature: Extra spell slot
+          feature: "Extra Spell Slot"
           level: 2
         resource: fullSlots
         amount: 1

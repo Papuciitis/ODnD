@@ -263,8 +263,7 @@ test('equipping a zero-quantity item does not replace usable armor', () => {
   assert.deepEqual(plain(result.inventory.map(row => row.equipped)), [true, false]);
 });
 
-const builtCatalog = path.join(root, 'site', 'data', 'catalog-manifest.json');
-test('built catalog smoke derives real armor, shield and weapon records', {skip: !fs.existsSync(builtCatalog)}, () => {
+test('compiled fixture catalog derives armor, shield and weapon records', () => {
   assert.equal(typeof browser.CharacterEquipment?.derive, 'function');
   const real = require('./helpers/catalog.cjs')();
   const items = real.find(section => section.key === 'items').entries;

@@ -1,0 +1,314 @@
+{
+  "kind": "vara.pending-review-feedback",
+  "version": 1,
+  "records": [
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C303",
+      "group": "Spreadsheet · Oath",
+      "name": "cleanse",
+      "decision": "more-review",
+      "notes": "To AI: include the upgrades(separated by the ;) to the current site version. And make it both oath and mystic. Alter the bonus damage to undead part as so: \"If the spell is taken as an oath spell, it will instead deal 3d4 fire damage to undead. \nIf the spell is taken as a mystic spell, it will instead deal 3d4 damage to aberrations.\""
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Disruption",
+      "decision": "more-review",
+      "notes": "Recreate the spell as instructed in the last review."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Greater Rune of Chaos",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of Death",
+      "decision": "approved",
+      "notes": "make it level one and then it is approved. Fix higher levels to instead say \"Add an extra 1d10 to one of the damage types.\""
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of Syndr",
+      "decision": "more-review",
+      "notes": "fix upgrade text, remove maximum damage dice size from upgrade text. Remove save requirement from damage and reduce initial damage to 1d3. Remove cold damage upgrade. Add narrow cone upgrade which makes the cone narrow but adds like 10ft of range. Surprise me with another upgrade for testing out."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Hex of Wotan",
+      "decision": "more-review",
+      "notes": "should be reworked into the following:\n\nrequires metal weapon.\n\nas a bonus action or as a reaction to taking lightning damage, cast this spell.  Charge the weapon with a 3d6 lightning damage. If cast as a reaction, roll 1d6 for every 2 damage dice(min 1) of lightning damage taken, reduce it by that amount, and then grant yourself resistance to lightning damage, and add as many charges as d6 rolled to the weapon charge. Charge the weapon with 3d6 lightning damage. The charge last for as many rounds as there are damage dice in it. \n\nWhile the charge persists, the area 10ft around the caster is electirifed. creatures that start or enter it take 1d6 lightning damage.\n\nThe next attack that lands with the weapon deals the charge as extra lightning damage. If no attack is made and the spell ends, or if the caser loses hold of the charged weapon, they take the damage themselves. The damage is multiplied on a crit. The lightning damage hits regardless of being blocked.\n\n"
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Lifesight",
+      "decision": "more-review",
+      "notes": "Change to cantrip. make it dual, so it is both mystic and occult. alter the crit range bonus to be so that \"If taken as a mystic spell, crit range is increased vs creatures without hearbeats. If taken as occult, increased vs creatures with heartbeats.\"\n\nPut back the max hp increase, up to a max of +2 from this cantrip. Reapply upgrades."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Rune of the Snare",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Rune of Yjs",
+      "decision": "more-review",
+      "notes": "Needs to be combined with temperance. Keep this spells +1 to saves vs specifics and rename temperance to this. keep the 3d4 rounds of temperance though, and the temp hp effect. \n\nPlease recreate the spell description here with this in mind."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Sanguine Blade",
+      "decision": "more-review",
+      "notes": "It needs to be rewritten. The idea would be as follows:\n\nAs an action, enchant a piercing or slashing weapon and make an attack with it against a target within range. The attack gains a +1 bonus to hit, it deals an extra 1d10 damage of its kind(slashing or piercing.) \n\nThe enemy has disadvantage on their block check. If the attack lands and is not blocked, the enemy must also make a constitution save, gaining the bleed condition on a failure. If the enemy critically fails the save, the attack instead becomes a crit. The extra damage is multiplied on a crit. \n\nIf you crit and they critically fail afterwards, thats like a x3 multiplier."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Vanish",
+      "decision": "approved",
+      "notes": "Change to occult, but otherwise approved as an occult 1 spell. Fix components. free hand statement is not necessary."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Ward Hex",
+      "decision": "more-review",
+      "notes": "Change to mystic. Change effect to block the first attack without expending block for the next 1d6+1 rounds.\n\nremove higher level effect."
+    },
+    {
+      "source": "draft-spells/hex-magic.yaml",
+      "group": "Hex spell drafts",
+      "name": "Warping Circle",
+      "decision": "approved",
+      "notes": "Reduce level to 2. Otherwise approved."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Revealing Glow",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Searing Retort",
+      "decision": "more-review",
+      "notes": "Change it so that it is a lvl 3, and so it is as follows:\n\nAs a reaction to a spell or magical ability being cast on your or targeting you, cast a lvl 2 spell you know which has a casting time of action or bonus action in response,. The spell returned is delivered at the same time as the incoming effect is received."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C332",
+      "group": "Spreadsheet · Occult",
+      "name": "shadow warp",
+      "decision": "more-review",
+      "notes": "the combined spell should be accepted(the shawwarp one) but it should be changed to level 3, with the initial range being 500, eventually reaching 5 miles at lvl 6. The 1d4 chance dice should say \"On a 4\" instea of 1 so it fits the normal crit stuff(biggest number = best) the rest should stay."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Heat Clamp",
+      "decision": "more-review",
+      "notes": "Change to occult lvl 3. Make damage initially climb up from 1d6 to 3d6., with 1d6 per round. Increase duration to 1 hour. make it last 2 hours at lvl 4, 4 hours at lvl 5, and 8 hours at lvl 6."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C51",
+      "group": "Spreadsheet · Arcane",
+      "name": "prismatic shards",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Private Phantasm",
+      "decision": "more-review",
+      "notes": "change to mystic. Make a phantasm a stat block creature that \"only exists\" for the target creature if it fails a save. A phantasm must have the phantasm property: \"Any creature that sees the phantasm may attempt to disbelieve it as an action, maing an intelligence save\" and it then it disappears/doesnt exist for that creature anymore if it makes the save. This way phantasms can have different abilities."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C178",
+      "group": "Spreadsheet · Oath",
+      "name": "rebuke",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C353",
+      "group": "Spreadsheet · Occult",
+      "name": "shadow blink",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C349",
+      "group": "Spreadsheet · Occult",
+      "name": "summoned blade",
+      "decision": "approved",
+      "notes": "spreadsheet version approved, but change the damage granted to 1d4."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C68",
+      "group": "Spreadsheet · Arcane",
+      "name": "forcefield",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C222",
+      "group": "Spreadsheet · Oath",
+      "name": "invoke the signs",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Lightning Line",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C71",
+      "group": "Spreadsheet · Arcane",
+      "name": "miasma cloud",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C206",
+      "group": "Spreadsheet · Oath",
+      "name": "wrathful thunder",
+      "decision": "approved",
+      "notes": "imo wrathful thunder is the way to go, and thunder gods wrath should be removed."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C79",
+      "group": "Spreadsheet · Arcane",
+      "name": "arcfire",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C249",
+      "group": "Spreadsheet · Oath",
+      "name": "oath and blessing of the frostsworn",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C305",
+      "group": "Spreadsheet · Oath",
+      "name": "oath and blessing of the shieldbearer",
+      "decision": "approved",
+      "notes": "approved. Also, the shield of dawn has nothing to do with this."
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C92",
+      "group": "Spreadsheet · Arcane",
+      "name": "shielding rune",
+      "decision": "rejected",
+      "notes": ""
+    },
+    {
+      "source": "geomancy-review/source-55-60.yaml",
+      "group": "5th level",
+      "name": "Bloomguard",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "geomancy-review/source-61-67.yaml",
+      "group": "5th level",
+      "name": "Geochemical Golem",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C297",
+      "group": "Spreadsheet · Oath",
+      "name": "onto glory",
+      "decision": "approved",
+      "notes": "Approve the sheet version, but include the screaming part from the site version."
+    },
+    {
+      "source": "spell-review/creature-source-spells.yaml",
+      "group": "Creature-source spells",
+      "name": "Withering Gaze",
+      "decision": "approved",
+      "notes": "Approved but change it to occult lvl 3"
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Abyssal Curse",
+      "decision": "approved",
+      "notes": "its obviously meant to be full dmg on failure and half on success. What spell would ever give you half damage on failure? pls fix it."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Equipment rule questions",
+      "name": "Abyssal Harpoon (Spear)",
+      "decision": "approved",
+      "notes": "it uses the 30/60 I guess. but also there is a harpoon weapon."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Adder's Kiss",
+      "decision": "approved",
+      "notes": "yes because if you become shaken twice, you become afraid, I think. Alter the text to explain this."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Aether Collapse",
+      "decision": "more-review",
+      "notes": "give me a list of blast boom spells. lets make sure this is unique"
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Alchemist",
+      "decision": "more-review",
+      "notes": "it means during a rest.\nit adds 2 to the DC. it increases DC of something by 2.\n3rd archetype is at 10th. "
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Ancestral Counsel",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Ancestral Echoes",
+      "decision": "more-review",
+      "notes": ""
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Animal Cant",
+      "decision": "approved",
+      "notes": "Approve as firbolg racial option. Change to twice per rest."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Animal Companion",
+      "decision": "more-review",
+      "notes": ""
+    }
+  ]
+}

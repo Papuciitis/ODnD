@@ -1,14 +1,15 @@
 """Name-first options retain their existing reader and character definitions."""
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 from copy import deepcopy
-from pathlib import Path
 import hashlib
 import json
 import unittest
 
-from test_source_local_annotations import compile_entries
+from tests.test_source_local_annotations import compile_entries
 
 
-class CharacterOptionNameTests(unittest.TestCase):
+class CharacterOptionNameTests(FixtureTestCase):
     def test_race_and_trait_rules_restore_exact_descriptions_and_option_shapes(self):
         old = {'name': 'Fixture', 'description': 'An ancestry.', 'speed': '30 feet', 'traits': [
             {'name': 'Gift', 'description': 'Gain 2 HP.', 'bonuses': {'hpFlat': 2}},
@@ -86,11 +87,10 @@ class CharacterOptionNameTests(unittest.TestCase):
                 compile_entries('backgrounds', [{'name': 'Fixture', 'proficiencies': 'Athletics.', 'abilities': abilities}])
 
     def test_original_options_and_both_launchers_are_backed_up_outside_site_sources(self):
-        root = Path(__file__).resolve().parents[1]
-        folder = root / 'reference/character-options/before-name-first-2026-12-05'
+        folder = FIXTURE_ROOT / 'reference/character-options/before-name-first-2026-12-05'
         manifest = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
         self.assertEqual(len(manifest['files']), 7)
-        self.assertNotIn(root / 'data', folder.parents)
+        self.assertNotIn(FIXTURE_ROOT / 'data', folder.parents)
         for path, digest in manifest['files'].items():
             self.assertEqual(hashlib.sha256((folder / path).read_bytes()).hexdigest(), digest, path)
 

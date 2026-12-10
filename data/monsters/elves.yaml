@@ -36,9 +36,9 @@ entries:
   - name: Hex Dagger
     description: |-
       Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing plus 1 necrotic damage.
-  - name: Subjugate (1/day)
+  - name: "Subjugate (1/Day)"
     description: |-
-      Charisma, spell save DC 14, casting bonus+4. Requires its current healing-potion material and an eligible dying/recently dead creature; no alternate healthy-target domination is granted. Use the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional upgrades are assumed.
+      Charisma, spell save DC 14, casting bonus +4. Requires its current healing-potion material and an eligible dying/recently dead creature; no alternate healthy-target domination is granted. Use the current spell's casting time, components, duration, concentration and any HP/Fatigue costs. These innate uses replace slot expenditure; no optional upgrades are assumed.
   - name: Devitalize
     description: |-
       Cast current Devitalize: verbal/somatic, 30 ft., up to 10-ft. sphere, 1d4 + 1 cold. DC 14 Constitution; failure Weakened for 1 turn, success half damage. No optional upgrades; saving-throw-only effect cannot be Blocked.
@@ -88,11 +88,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Noble-line'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Noble-Line"
     description: Proficient with the light blades and daggers & knives weapon groups; speaks extra Dwarvish; proficient
       with calligrapher’s tools, a chess set, and the flute. Gains +1 Persuasion (included in +5). Learns minor
       illusion, an illusion cantrip, using Charisma (DC 12); its complete action is below.
@@ -110,7 +108,7 @@ entries:
   - name: Dagger
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 piercing
       damage.'
-  - name: minor illusion
+  - name: "Minor Illusion"
     description: As an action with a somatic component, create one stationary image of an object or creature within
       30 ft. occupying at most a 5-ft. cube (at most dim light, no sound or smell), a sound within 30 ft. from almost
       silent to a scream, or light from a Small or smaller object within 30 ft. reaching at most 15 ft. (chosen
@@ -122,7 +120,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Rapier
@@ -138,7 +136,7 @@ entries:
   - name: Swift Blade
     description: Makes one Rapier or Dagger attack through Swift. It has only one bonus action each turn.
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
 - name: Corrupted Elf Avenger
   group: Scarred oathkeepers
@@ -169,17 +167,15 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Heavy soul'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Heavy Soul"
     description: Add 1d6 to every saving throw against a necromancy, transmutation, enchantment, or illusion magical
       spell or ability. This is a bonus to the save, not advantage or damage resistance.
   - name: Scorned by the Courts
     description: Advantage on Intimidation checks against elves and fae who can understand it; this reflects its
       practiced accusations, not a universal elven feud.
-  - name: Frenzied Spirit (1/rest)
+  - name: "Frenzied Spirit (1/Rest)"
     description: When an ally it can see within 30 ft. falls to 0 HP, it may enter a frenzy as a free action. Until
       the end of its next turn, its unblocked weapon strikes deal +2 damage. One use returns after a short or long
       rest. It cannot trigger from its own fall.
@@ -197,10 +193,10 @@ entries:
     unblocked-strike riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack;
     use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
-  - name: Kite shield
+  - name: "Kite Shield"
     description: Trained heavy shield. +2 AC, Block 1, Bolster 1, Brace 2, Bash 1d8. Benefits require wielding it;
       set it aside for two-handed attacks.
   - name: Longsword
@@ -236,11 +232,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Fae luck'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Fae Luck"
     description: Twice per rest, may reroll an ability check or chance die it rolls and use the new result. This
       does not reroll attacks or saves. Both uses return after a short or long rest (normally one day or one week).
   - name: High-Pass Hardiness
@@ -248,10 +242,10 @@ entries:
       natural rock costs no additional movement, but still requires free hands and any checks demanded by a hazardous
       surface.
   actions:
-  - name: Battle axe
+  - name: "Battle Axe"
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 slashing
       damage. Versatile 1d10 + 3 in two hands; shield benefits are lost while using two hands.'
-  - name: hand-axe
+  - name: "Hand-Axe"
     description: 'Ranged attack: +5 to hit, range 20/40 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
       slashing damage. Can instead make the same attack in melee, reach 5 ft.'
   block_rules: Rested Block maximum 3 = max(0, Dexterity modifier +2) + 1 from the Kite shield. Block check +5 includes
@@ -262,20 +256,20 @@ entries:
     unblocked-strike riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack;
     use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
-  - name: Kite shield
+  - name: "Kite Shield"
     description: Trained heavy shield. +2 AC, Block 1, Bolster 1, Brace 2, Bash 1d8. Benefits require wielding it;
       set it aside for two-handed attacks.
-  - name: Battle axe
+  - name: "Battle Axe"
     description: 1d6 slashing; Versatile 1d10 in two hands. The shield grants no benefits while the weapon is held
       in two hands.
-  - name: hand-axe
+  - name: "Hand-Axe"
     description: Light, Tool, Throw 20/40; 1d6 slashing; uses Strength.
   skills: Athletics +5, Survival +3
   reactions:
-  - name: Brace the Pass (2/long rest)
+  - name: "Brace the Pass (2/Long Rest)"
     description: When a creature it can see within 5 ft. is pushed or pulled, reduce that forced movement by up
       to 10 ft. if the axeguard is standing on a solid surface. It does not prevent teleportation. Both uses return
       after a long rest.
@@ -308,11 +302,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Eladrii descendant'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Eladrii Descendant"
     description: The included Strength 19 already contains this trait’s +1 Strength. Has horns and cannot wear a
       helmet unless it is made for those horns. When making a Strength or Dexterity ability check (including a skill
       check), may spend 1 rest die as a free action to add 1d6 to that check. This does not apply to attacks or
@@ -329,7 +321,7 @@ entries:
   - name: Spear
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing
       damage. Versatile 1d8 + 4 in two hands; shield benefits are lost while using two hands.'
-  - name: javelin
+  - name: "Javelin"
     description: 'Ranged attack: +6 to hit, range 30/60 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4
       piercing damage.'
   block_rules: Rested Block maximum 3 = max(0, Dexterity modifier +2) + 1 from the Kite shield. Block check +6 includes
@@ -340,16 +332,16 @@ entries:
     unblocked-strike riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack;
     use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
-  - name: Kite shield
+  - name: "Kite Shield"
     description: Trained heavy shield. +2 AC, Block 1, Bolster 1, Brace 2, Bash 1d8. Benefits require wielding it;
       set it aside for two-handed attacks.
   - name: Spear
     description: Balanced; 1d6 piercing, Versatile 1d8 in two hands. The listed attack is an ordinary 5-foot thrust,
       without a reach maneuver. The shield grants no benefits in two hands.
-  - name: javelin
+  - name: "Javelin"
     description: Balanced, Throw 30/60; 1d4 piercing.
   - name: Hauling harness
     description: Custom horn-safe cap, harness, 50 ft. of rope, block and tackle. No mechanical benefit beyond the
@@ -384,11 +376,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Fae-blooded'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Fae-Blooded"
     description: The included Charisma score already contains the trait’s +2 Charisma. May use Charisma instead
       of Intelligence for Nature checks; the printed Nature bonus uses Charisma.
   - name: Claws and Wild Leap
@@ -400,7 +390,7 @@ entries:
   - name: Vigilant Tracker
     description: Its practiced vigilance adds another +2 to passive Perception, included in 16. This does not increase
       active Perception checks.
-  - name: Animal Cant (1/long rest)
+  - name: "Animal Cant (1/Long Rest)"
     description: For 10 minutes, can convey and understand simple ideas through sounds and gestures with beasts
       within 30 ft. that it can see and hear. This grants no friendship, obedience, special knowledge, or speech
       to others. One use returns after a long rest.
@@ -413,7 +403,7 @@ entries:
   - name: Spear
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
       damage. Balanced; can instead use two hands for 1d8 + 3 piercing.'
-  - name: javelin
+  - name: "Javelin"
     description: 'Ranged attack: +5 to hit, range 30/60 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3
       piercing damage.'
   block_rules: Rested Block maximum 3 = max(0, Dexterity modifier +3). Block check +3 uses Dexterity only; natural
@@ -424,11 +414,11 @@ entries:
   - name: Spear
     description: Balanced; 1d6 piercing, Versatile 1d8 in two hands. The listed attack is an ordinary 5-foot thrust,
       without a reach maneuver. The shield grants no benefits in two hands.
-  - name: javelin
+  - name: "Javelin"
     description: Balanced, Throw 30/60; 1d4 piercing.
   skills: Nature +4 (Charisma), Perception +4, Stealth +5, Survival +4
   bonus_actions:
-  - name: Predator’s Bound (2/long rest)
+  - name: "Predator’s Bound (2/Long Rest)"
     description: Jumps up to 15 ft. to an unoccupied space it can see, spending that much movement; this jump needs
       no running start. Both uses return after a long rest. This is not flight and still provokes normally.
 - name: Alluvium Elf Slinker
@@ -460,11 +450,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Attuned form'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Attuned Form"
     description: Can wear one extra ring and one extra medallion beyond the normal limits, and gains +1 on checks
       made to interact with magical items. The bonus is not an attack bonus; no magic items are assumed in this
       profile.
@@ -478,7 +466,7 @@ entries:
   - name: Dagger
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing
       damage. May instead throw the dagger, range 20/40 ft.; the same attack and Block DC apply.'
-  - name: Caustic Palm (2/long rest)
+  - name: "Caustic Palm (2/Long Rest)"
     description: A creature within 5 ft. makes a DC 12 Dexterity save, taking 3d6 acid damage on failure or half
       on success. This save-only effect cannot be Blocked. Both uses return after a long rest.
   block_rules: Rested Block maximum 4 = max(0, Dexterity modifier +4). Block check +4 uses Dexterity only; natural
@@ -492,7 +480,7 @@ entries:
   skills: Acrobatics +6, Sleight of Hand +6, Stealth +6
   damage_resistances: acid
   bonus_actions:
-  - name: Slip the Grip (2/long rest)
+  - name: "Slip the Grip (2/Long Rest)"
     description: Makes an Acrobatics check +6 against a grappler’s Athletics or a printed escape DC; success ends
       one Grappled, Pinned, or Snared effect physically holding it if that effect permits escape by a check. It
       cannot escape magic without an escape rule. Both uses return after a long rest.
@@ -526,11 +514,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Heavy soul'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Heavy Soul"
     description: Add 1d6 to every saving throw against a necromancy, transmutation, enchantment, or illusion magical
       spell or ability. This is a bonus to the save, not advantage or damage resistance.
   - name: Mire Acclimatization
@@ -559,16 +545,16 @@ entries:
     unblocked-strike riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack;
     use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
-  - name: Kite shield
+  - name: "Kite Shield"
     description: Trained heavy shield. +2 AC, Block 1, Bolster 1, Brace 2, Bash 1d8. Benefits require wielding it;
       set it aside for two-handed attacks.
   - name: Spear
     description: Balanced; 1d6 piercing, Versatile 1d8 in two hands. The listed attack is an ordinary 5-foot thrust,
       without a reach maneuver. The shield grants no benefits in two hands.
-  - name: net
+  - name: "Net"
     description: Agile, Throw 15/30, no damage. Its complete creature-specific current-condition throw is described
       in the action.
   skills: Athletics +4, Perception +4, Survival +4
@@ -602,16 +588,14 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Arcane intuition'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Arcane Intuition"
     description: 'Learns prestidigitation, using its highest mental score, Intelligence 16. Equivalent level 5 for
       this trait only: the level-1 ancestry upgrade selects Five active effects and the level-5 ancestry upgrade
       selects Bonus action casting from the cantrip’s own list. These are the only selected upgrades. Complete effects
       are below.'
-  - name: Elemental Edge (1/long rest)
+  - name: "Elemental Edge (1/Long Rest)"
     description: As a bonus action, touch its Rapier and choose acid, cold, fire, lightning, or sonic. For 1 minute,
       its unblocked Rapier strikes deal +1d4 of that type. Requires concentration; ends if it releases the weapon.
       One use returns after a long rest. The extra damage is not included in the ordinary attack.
@@ -621,11 +605,11 @@ entries:
   - name: Rapier
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
       damage.'
-  - name: Threshold Climb (1/long rest)
+  - name: "Threshold Climb (1/Long Rest)"
     description: As an action, gains climb speed 35 ft. for 10 minutes and can move along walls and ceilings without
       hands, while concentrating. It cannot stand in empty air or pass through a barrier. When the effect ends it
       falls if unsupported. One use returns after a long rest.
-  - name: prestidigitation
+  - name: "Prestidigitation"
     description: 'As an action or bonus action with verbal and somatic components, create one effect within 10 ft.:
       manifest a nearly worthless mundane hand-sized object; light or snuff a candle, torch, or small campfire;
       clean or soil 1 cubic foot; make pen, ink and scroll write; create a harmless instantaneous sensory effect;
@@ -638,7 +622,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Rapier
@@ -650,7 +634,7 @@ entries:
     description: Makes one Rapier attack through Swift. This competes with Elemental Edge and prestidigitation for
       its single bonus action.
   spell_references:
-  - name: prestidigitation
+  - name: "Prestidigitation"
     group: Arcane cantrips
 - name: Silt Elf Wayfarer
   group: Dryland guides
@@ -681,17 +665,15 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 2 dice, +1 from Tracing, +1 from Moon-blooded. Expended
-      dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest
-      rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one
-      day. The reserve is not a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Moon-blooded'
+    description: |-
+      4d8 rest dice: an NPC reserve of 2 dice, +1 from Tracing, +1 from Moon-blooded. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Moon-Blooded"
     description: Sees perfectly in darkness. Its rest-die maximum is increased by one additional die, included in
       Tracing and Rest Dice. This grants no sight through opaque objects or other obscurement.
   - name: Stretched Supplies
     description: Local adaptation halves the normal daily food and water requirement. Travel at a fast pace does
       not penalize this wayfarer’s Perception; this does not help companions or defeat concealment.
-  - name: Measured March (2/long rest)
+  - name: "Measured March (2/Long Rest)"
     description: When a forced march would make it gain Fatigue, may prevent one level of that Fatigue as a free
       action. Both uses return after a long rest; it remains subject to other Fatigue sources and normal marching
       limits.
@@ -702,7 +684,7 @@ entries:
   - name: Spear
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
       damage. Balanced; Versatile 1d8 + 3 in two hands.'
-  - name: javelin
+  - name: "Javelin"
     description: 'Ranged attack: +5 to hit, range 30/60 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3
       piercing damage.'
   block_rules: Rested Block maximum 3 = max(0, Dexterity modifier +3). Block check +5 includes proficiency +2 once
@@ -710,13 +692,13 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Spear
     description: Balanced; 1d6 piercing, Versatile 1d8 in two hands. The listed attack is an ordinary 5-foot thrust,
       without a reach maneuver. The shield grants no benefits in two hands.
-  - name: javelin
+  - name: "Javelin"
     description: Balanced, Throw 30/60; 1d4 piercing.
   - name: Navigator’s tools
     description: Trained; includes a route map, tally cord and water markers.
@@ -750,11 +732,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 2 dice, +1 from Tracing, +1 from Moon-blooded. Expended
-      dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest
-      rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one
-      day. The reserve is not a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Moon-blooded'
+    description: |-
+      4d8 rest dice: an NPC reserve of 2 dice, +1 from Tracing, +1 from Moon-blooded. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Moon-Blooded"
     description: Sees perfectly in darkness. Its rest-die maximum is increased by one additional die, included in
       Tracing and Rest Dice. This grants no sight through opaque objects or other obscurement.
   - name: Winter Adaptation
@@ -780,7 +760,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Longbow
@@ -825,11 +805,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Elven marksmanship'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Elven Marksmanship"
     description: Every ranged attack adds Intelligence modifier +2 to damage, included once in each printed ranged
       attack. Melee Dagger damage gains no such bonus. It has no additional spellcasting from this trait.
   - name: Hunter’s Eye
@@ -857,7 +835,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Longbow
@@ -902,11 +880,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Heavy soul'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Heavy Soul"
     description: Add 1d6 to every saving throw against a necromancy, transmutation, enchantment, or illusion magical
       spell or ability. This is a bonus to the save, not advantage or damage resistance.
   - name: Grave Resilience
@@ -922,7 +898,7 @@ entries:
   - name: Spear
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing
       damage. Versatile 1d8 + 2 in two hands, losing shield benefits.'
-  - name: Quiet the Restless (2/long rest)
+  - name: "Quiet the Restless (2/Long Rest)"
     description: One undead within 30 ft. that it can see makes a DC 13 Wisdom save. On failure, it takes 3d6 radiant
       damage and cannot use reactions until the end of its next turn; on success, half damage and no other effect.
       This save-only effect cannot be Blocked. Both uses return after a long rest.
@@ -934,10 +910,10 @@ entries:
     unblocked-strike riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack;
     use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
-  - name: Kite shield
+  - name: "Kite Shield"
     description: Trained heavy shield. +2 AC, Block 1, Bolster 1, Brace 2, Bash 1d8. Benefits require wielding it;
       set it aside for two-handed attacks.
   - name: Spear
@@ -974,23 +950,21 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Fae-blooded'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Fae-Blooded"
     description: The included Charisma score already contains the trait’s +2 Charisma. May use Charisma instead
       of Intelligence for Nature checks; the printed Nature bonus uses Charisma.
   actions:
   - name: Spear
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing
       damage. Balanced; Versatile 1d8 + 2 in two hands.'
-  - name: Green Tongue (1/long rest)
+  - name: "Green Tongue (1/Long Rest)"
     description: As an action, begins a 10-minute conversation with plants within 30 ft. It can convey simple ideas
       and receive impressions of recent sunlight, rain, injury, passage, or disturbance within the last day. Plants
       lack ordinary language and may know little; this grants no control, movement, attack, friendship, or ability
       to communicate with a plant beyond the range. One use returns after a long rest.
-  - name: Bramble Rebuke (2/long rest)
+  - name: "Bramble Rebuke (2/Long Rest)"
     description: A creature standing on earth within 30 ft. makes a DC 13 Dexterity save. On failure, takes 2d6
       piercing damage and is Snared until the end of its next turn (cannot move); on success, half damage and no
       Snared. An action and DC 13 Strength check ends the Snared early. This save-only effect cannot be Blocked.
@@ -1000,7 +974,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Spear
@@ -1036,11 +1010,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Heavy soul'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Heavy Soul"
     description: Add 1d6 to every saving throw against a necromancy, transmutation, enchantment, or illusion magical
       spell or ability. This is a bonus to the save, not advantage or damage resistance.
   - name: Theologian
@@ -1050,18 +1022,18 @@ entries:
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing
       damage. Balanced; Versatile 1d8 + 2 in two hands.'
   - name: Silver Rebuke
-    description: 'Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 13. Unblocked strike: 2d8 +
-      3 radiant damage. An authored exorcist technique; does not automatically identify or expel a possessing creature.'
-  - name: Spirit Ward (1/long rest)
+    description: |-
+      Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 13. Unblocked strike: 2d8 + 3 radiant damage. An exorcist technique; does not automatically identify or expel a possessing creature.
+  - name: "Spirit Ward (1/Long Rest)"
     description: As an action, touch a willing creature. For 1 minute while the exorcist concentrates, aberrations,
       fae, fiends, and undead have disadvantage on attacks against that creature, and it has advantage on saves
       against being Charmed, Afraid, or possessed by them. Does not end an existing effect. One use returns after
       a long rest.
-  - name: Purifying Salts (1/long rest)
+  - name: "Purifying Salts (1/Long Rest)"
     description: As an action, touch a willing creature and end one Poisoned condition caused by poison, then grant
       resistance to poison damage for 1 hour. This does not cure disease, remove unrelated curses, or restore HP.
       One use returns after a long rest.
-  - name: Threshold Circle (1/long rest)
+  - name: "Threshold Circle (1/Long Rest)"
     description: Over 1 minute with salt, mark a 10-ft.-radius circle on solid ground. For 1 hour while concentrating,
       an undead or fiend first trying to cross into it on a turn must succeed on a DC 13 Charisma save or stop outside;
       a creature can try again on a later turn. A creature already inside can leave freely. The circle does not
@@ -1072,7 +1044,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Spear
@@ -1111,11 +1083,9 @@ entries:
   ability_score_status: sourced
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Shadow-lineage'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Shadow-Lineage"
     description: Proficient with all Agile weapons. May use Dexterity instead of Charisma or Intelligence as the
       casting modifier for cantrips, spells, scrolls, and wands. Has darkvision 160 ft.; no spells, scrolls, or
       wands are supplied by this trait.
@@ -1138,7 +1108,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Rapier
@@ -1183,11 +1153,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: an authored NPC reserve of 3 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Attuned form'
+    description: |-
+      4d8 rest dice: an NPC reserve of 3 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Attuned Form"
     description: Can wear one extra ring and one extra medallion beyond the normal limits, and gains +1 on checks
       made to interact with magical items. The bonus is not an attack bonus; no magic items are assumed in this
       profile.
@@ -1203,13 +1171,13 @@ entries:
   actions:
   - name: Multiattack
     description: Makes two javelin attacks in melee or at range; each thrown attack consumes a carried javelin.
-  - name: javelin
+  - name: "Javelin"
     description: 'Ranged attack: +4 to hit, range 30/60 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2
       piercing damage. May instead make this attack in melee, reach 5 ft.'
   - name: Dagger
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing
       damage.'
-  - name: Splinter Guard (2/long rest)
+  - name: "Splinter Guard (2/Long Rest)"
     description: As an action, causes a 5-ft. patch of loose bone within 15 ft. to become sharp until the start
       of its next turn. The first creature other than the carver entering it on a turn makes a DC 13 Dexterity save,
       taking 2d6 piercing on failure or half on success. A stationary creature is not damaged. This save-only effect
@@ -1222,10 +1190,10 @@ entries:
     riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack; use the higher
     grant.
   equipment:
-  - name: Kite shield
+  - name: "Kite Shield"
     description: Trained heavy shield. +2 AC, Block 1, Bolster 1, Brace 2, Bash 1d8. Benefits require wielding it;
       set it aside for two-handed attacks.
-  - name: javelin
+  - name: "Javelin"
     description: Balanced, Throw 30/60; 1d4 piercing.
   - name: Dagger
     description: Agile, Light, Swift, Throw 20/40; 1d4 piercing. Swift permits one attack as a bonus action, subject
@@ -1266,11 +1234,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Outcast house descendant'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Outcast House Descendant"
     description: 'Proficient with Insight and Religion, the daggers & knives weapon group, and a diviner’s card
       set. Learns the minor Hex of distraction, cast with Wisdom (DC 13). Equivalent level 6 for this trait only:
       its single level-2 upgrade is Double range, raising range from 15 to 30 ft. No other hex upgrades are selected.
@@ -1285,12 +1251,12 @@ entries:
   - name: Thought Needle
     description: 'Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 13. Unblocked strike: 3d6 +
       3 psychic damage.'
-  - name: Ominous Gaze (1/rest)
+  - name: "Ominous Gaze (1/Rest)"
     description: One creature within 30 ft. that can see the hexer makes a DC 12 Wisdom save. On failure, it is
       Afraid of the hexer for up to 1 minute; repeat the save at the end of each of its turns, ending the effect
       on success. Ending the minute also ends it. This save-only effect cannot be Blocked. One use returns after
       a short or long rest.
-  - name: Sunder Senses (1/long rest)
+  - name: "Sunder Senses (1/Long Rest)"
     description: One creature the hexer can see within 30 ft. makes a DC 13 Constitution save. On failure, choose
       Blinded or Deafened for 1 minute. It repeats the save at the end of each of its turns, ending the effect on
       success; the effect also ends after 1 minute. This save-only effect cannot be Blocked. One use returns after
@@ -1300,7 +1266,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Dagger
@@ -1311,14 +1277,14 @@ entries:
       hex.
   skills: Insight +5, Intimidation +4, Religion +5
   bonus_actions:
-  - name: Hex of distraction
+  - name: "Hex of Distraction"
     description: A creature within 30 ft. makes a DC 13 Wisdom save. Failure hexes it for 1 hour, imposing a 1d3
       penalty on attacks and skill checks. One creature at a time; a new successful hex ends the old one, and this
       hex cannot stack on a creature. Wisdom is the casting ability. After each attempt, the hex is unavailable
       until a start-of-turn cooldown roll of 1d3 exceeds 2; outside combat roll once per 6 seconds. An hour ending
       removes the penalty. This save-only effect cannot be Blocked. No component is specified by the current hex.
   spell_references:
-  - name: Hex of distraction
+  - name: "Hex of Distraction"
     group: Minor hexes
 - name: Star Elf Mindseer
   group: Omen observatories
@@ -1349,11 +1315,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Heavy soul'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Heavy Soul"
     description: Add 1d6 to every saving throw against a necromancy, transmutation, enchantment, or illusion magical
       spell or ability. This is a bonus to the save, not advantage or damage resistance.
   - name: Mindspeak
@@ -1374,7 +1338,7 @@ entries:
   - name: Astral Needle
     description: 'Ranged spell attack: +6 to hit, range 60 ft., one target; Block DC 14. Unblocked strike: 3d6 +
       4 psychic damage.'
-  - name: Overlapping Thoughts (2/long rest)
+  - name: "Overlapping Thoughts (2/Long Rest)"
     description: Up to two creatures within 30 ft. that it can see each make a DC 14 Intelligence save. Failure
       deals 2d6 psychic damage and makes the creature Dazed (cannot use bonus actions) until the end of its next
       turn; success halves the damage and prevents Dazed. This save-only effect cannot be Blocked. Both uses return
@@ -1384,7 +1348,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Dagger
@@ -1420,16 +1384,14 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '6d8 rest dice: an authored NPC reserve of 5 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Arcane intuition'
+    description: |-
+      6d8 rest dice: an NPC reserve of 5 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Arcane Intuition"
     description: 'Learns arcane dart, using highest mental score Intelligence 18. Equivalent level 9 for this trait
       only: level-1 ancestry upgrade selects More damage (+1d10), level-5 selects Bonus action dart, and level-9
       selects Longer range (+40/80 ft.) from that cantrip’s own list. Only these three upgrades are selected; its
       complete effect is below.'
-  - name: Extensive Charge (1/long rest)
+  - name: "Extensive Charge (1/Long Rest)"
     description: When using Unweave, may choose not to expend that ability’s daily use. This conservation can happen
       once per long rest, permitting at most two Unweave attempts that long rest. It restores no item charges, rest
       dice, spell slots, other abilities, or conservation uses.
@@ -1437,22 +1399,22 @@ entries:
   - name: Dagger
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing
       damage.'
-  - name: 'arcane dart: Conjure'
+  - name: "Arcane Dart: Conjure"
     description: As an action with verbal and somatic components and its arcane focus, conjures one spark in its
       palm for 3 rounds. Launching it consumes the spark. May launch it as an action or bonus action, using the
       printed attack below. Conjuring another replaces the previous spark.
-  - name: Launch arcane dart
+  - name: "Launch Arcane Dart"
     description: 'Ranged spell attack: +6 to hit, range 80/160 ft., one creature; Block DC 14. Unblocked strike:
       2d10 + 4 force damage. Disadvantage in the second range increment. Requires and consumes its conjured spark.
       If the target critically fails its Block check, treat the attack as a critical hit. May be used as an action
       or bonus action through the selected upgrade.'
-  - name: Unweave (1/long rest)
+  - name: "Unweave (1/Long Rest)"
     description: One ongoing magical effect created by a spell of level 3 or lower within 60 ft. and visible to
       the mage is targeted. Make an Arcana check +6 against the effect’s save DC (DC 14 if it has none); success
       ends that one effect, failure does not. Does not affect artifacts, permanent magic items, creature anatomy,
       instantaneous effects already resolved, or a spell above level 3. Cannot remove only part of an effect or
       restore its costs. One use returns after a long rest; Extensive Charge can conserve that use once.
-  - name: Wand Vent (2/long rest)
+  - name: "Wand Vent (2/Long Rest)"
     description: A focused burst in a 15-ft. cone forces a DC 14 Dexterity save, dealing 4d6 force damage on failure
       or half on success. This area effect cannot be Blocked. Both uses return after a long rest.
   block_rules: Rested Block maximum 2 = max(0, Dexterity modifier +2). Block check +4 includes proficiency +2 once
@@ -1460,7 +1422,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Dagger
@@ -1475,7 +1437,7 @@ entries:
     description: May launch its conjured arcane dart using its selected cantrip upgrade, or make one Dagger attack
       through Swift. Either uses its one bonus action.
   spell_references:
-  - name: arcane dart
+  - name: "Arcane Dart"
     group: Arcane cantrips
 - name: Radiant Elf Healer
   group: Radiant field healers
@@ -1506,11 +1468,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Fae-blooded'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Fae-Blooded"
     description: The included Charisma score already contains the trait’s +2 Charisma. May use Charisma instead
       of Intelligence for Nature checks; the printed Nature bonus uses Charisma.
   - name: Radiant Adaptation
@@ -1524,15 +1484,15 @@ entries:
   - name: Guiding Ray
     description: 'Ranged spell attack: +6 to hit, range 60 ft., one target; Block DC 14. Unblocked strike: 2d8 +
       4 radiant damage.'
-  - name: Hands of the Heavens (3/long rest)
+  - name: "Hands of the Heavens (3/Long Rest)"
     description: As an action, touch one willing living creature other than a construct and restore 2d8 + 4 missing
       HP. Each use is separate; all three uses return after a long rest. Cannot exceed maximum HP or revive a dead
       creature.
-  - name: Prayer of Recovery (1/long rest)
+  - name: "Prayer of Recovery (1/Long Rest)"
     description: After 10 uninterrupted minutes of care, up to three willing living nonconstruct creatures within
       10 ft. each recover 2d8 + 4 missing HP. The healer may be one target. Interrupted care consumes the use and
       restores none. One use returns after a long rest.
-  - name: Lift a Lesser Curse (1/long rest)
+  - name: "Lift a Lesser Curse (1/Long Rest)"
     description: After 1 minute touching a willing creature, end one curse whose originating save DC is 14 or lower.
       A curse without a DC can be lifted only if it is explicitly removable by curse-removing magic. Cannot end
       an artifact’s curse, sever an oath willingly maintained, lift a curse with an explicit stronger removal requirement,
@@ -1542,7 +1502,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Spear
@@ -1582,21 +1542,18 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '3d8 rest dice: an authored NPC reserve of 2 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Fae luck'
+    description: |-
+      3d8 rest dice: an NPC reserve of 2 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Fae Luck"
     description: Twice per rest, may reroll an ability check or chance die it rolls and use the new result. This
       does not reroll attacks or saves. Both uses return after a short or long rest (normally one day or one week).
   - name: Tropical Adaptation
     description: Tolerates ordinary extreme heat weather without a heat-related save when adequately watered and
       shaded. This does not grant fire resistance, water breathing, or immunity to dehydration. Its 30-ft. swim
       speed is local adaptation and training.
-  - name: Fey Leisure (1/long rest)
-    description: At the end of a short rest, can recover an additional 6 missing HP. This is a fixed authored NPC
-      benefit, not a character-level formula. Cannot exceed maximum HP or be used as combat healing. One use returns
-      after a long rest.
+  - name: "Fey Leisure (1/Long Rest)"
+    description: |-
+      At the end of a short rest, can recover an additional 6 missing HP. This is a fixed NPC benefit, not a character-level formula. Cannot exceed maximum HP or be used as combat healing. One use returns after a long rest.
   - name: Travel by Sea
     description: Proficient with water vehicles; Dexterity-based pilot checks are +5, or Intelligence-based route
       checks +2. The generic water-vehicle bonus is not used in place of an ability appropriate to the task.
@@ -1616,7 +1573,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Spear
@@ -1660,16 +1617,14 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '6d8 rest dice: an authored NPC reserve of 5 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Noble-line'
+    description: |-
+      6d8 rest dice: an NPC reserve of 5 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Noble-Line"
     description: Proficient with the light blades and simple polearms weapon groups; speaks extra Celestial; proficient
       with calligrapher’s tools, a chess set, and the harp. Gains +1 Persuasion (included in +7). Learns arcane
       inscription, a divination/illusion cantrip, using Charisma; the full action is below. No further cantrip upgrades
       are selected.
-  - name: Ancestral Counsel (1/long rest)
+  - name: "Ancestral Counsel (1/Long Rest)"
     description: After a 10-minute rite, ask one question about a recorded event involving its own household or
       tradition. The GM gives a brief perspective drawn from that history, which may be incomplete or mistaken;
       no knowledge of unknown current events is guaranteed. Once before its next long rest, it or one listener may
@@ -1678,12 +1633,12 @@ entries:
   - name: Rapier
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing
       damage.'
-  - name: arcane inscription
+  - name: "Arcane Inscription"
     description: As an action with somatic components and ink or chalk, touch an object and inscribe a rune up to
       1 square foot containing up to 25 symbols. It persists until replaced, is visible only to the caster and creatures
       using arcane or true sight, and can be found with magical detection. Only one rune can remain; creating another
       dispels the previous rune. Charisma is the casting attribute. No upgrades are selected.
-  - name: Call the Spirit Weapon (1/long rest)
+  - name: "Call the Spirit Weapon (1/Long Rest)"
     description: 'As an action, creates a spectral weapon in an unoccupied space it can see within 60 ft. For 1
       minute while concentrating, can use a bonus action to move it up to 20 ft. through a clear path, remaining
       within 60 ft., and make one Spirit Weapon attack against a creature within 5 ft. of it. It vanishes if concentration
@@ -1699,7 +1654,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Rapier
@@ -1714,13 +1669,13 @@ entries:
     description: While Call the Spirit Weapon lasts, may move and strike with it as described, or make one Rapier
       attack through Swift. These compete for its single bonus action.
   reactions:
-  - name: Raging Essence (3/long rest)
+  - name: "Raging Essence (3/Long Rest)"
     description: After taking damage other than poison, necrotic, or psychic from a source other than this feature,
       may ignite spilled blood. Other creatures within 5 ft. each take 2 fire damage; this automatic effect cannot
       be Blocked. Does not trigger from damage reflected or caused by another Raging Essence, and cannot trigger
       a retaliation loop. All three uses return after a long rest.
   spell_references:
-  - name: arcane inscription
+  - name: "Arcane Inscription"
     group: Arcane cantrips
 - name: Horned Elf Pact Envoy
   group: Pact negotiators
@@ -1751,11 +1706,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Tiefling'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Tiefling"
     description: Small horns prevent wearing a helmet unless made for those horns. Learns occult Eldritch blast
       and uses Charisma 18. The two selected Tiefling upgrades each add 1d4 damage, included as +2d4 in the printed
       attack. Neither action reduction nor range doubling is selected; no ordinary cantrip upgrades are assumed.
@@ -1763,7 +1716,7 @@ entries:
     description: This envoy owes a named patron a specific service agreed with the GM. The pact grants no general
       resurrection-price change, automatic return from death, or authority over another creature’s soul. The envoy
       can identify its patron’s seal and customary contract terms with an Insight check.
-  - name: Contract Brand (2/long rest)
+  - name: "Contract Brand (2/Long Rest)"
     description: After an unblocked Eldritch blast strike, may deal an additional 2d6 psychic damage to that same
       target. This is a personal learned pact technique; a blocked strike cannot apply it. Both uses return after
       a long rest.
@@ -1774,12 +1727,12 @@ entries:
   - name: Horns
     description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1 piercing
       damage. Local horn anatomy; requires an unblocked strike and grants no free bonus attack.'
-  - name: Eldritch blast
+  - name: "Eldritch Blast"
     description: 'As an action with verbal and somatic components, make one ranged spell attack: +6 to hit, range
       60/120 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 force plus 2d4 force damage (both selected
       Tiefling damage upgrades included). Disadvantage in the second range increment. No additional rays or upgrades
       are supplied.'
-  - name: Read the Bargain (1/long rest)
+  - name: "Read the Bargain (1/Long Rest)"
     description: After 1 minute listening to or reading a proposed agreement in a language it knows, gains advantage
       on one Insight or Investigation check to notice a hidden obligation or misleading clause in it. The check
       cannot prove good faith or reveal magical facts not present in the text. One use returns after a long rest.
@@ -1788,7 +1741,7 @@ entries:
     attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after
     a rest. Temporary Block is spent first and does not stack; use the higher grant.
   equipment:
-  - name: Leather armor
+  - name: "Leather Armor"
     description: Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are
       included in the printed AC and Block check.
   - name: Dagger
@@ -1799,7 +1752,7 @@ entries:
   - name: Swift Dagger
     description: Makes one Dagger attack through Swift. Eldritch blast remains an action.
   spell_references:
-  - name: Eldritch blast
+  - name: "Eldritch Blast"
     group: Occult cantrips
 - name: Wyrmscale Elf Skirmisher
   group: Winged scale skirmishers
@@ -1830,11 +1783,9 @@ entries:
   ability_score_status: reconstructed
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: an authored NPC reserve of 4 dice, +1 from Tracing. Expended dice return after
-      a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly
-      listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not
-      a character-level or Hit Dice calculation.'
-  - name: 'Elven trait: Attuned form'
+    description: |-
+      5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation.
+  - name: "Elven Trait: Attuned Form"
     description: Can wear one extra ring and one extra medallion beyond the normal limits, and gains +1 on checks
       made to interact with magical items. The bonus is not an attack bonus; no magic items are assumed in this
       profile.
@@ -1856,7 +1807,7 @@ entries:
   - name: Spear
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing
       damage. Balanced; Versatile 1d8 + 3 in two hands.'
-  - name: javelin
+  - name: "Javelin"
     description: 'Ranged attack: +5 to hit, range 30/60 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3
       piercing damage.'
   block_rules: Rested Block maximum 3 = max(0, Dexterity modifier +3). Block check +3 uses Dexterity only; natural
@@ -1867,7 +1818,7 @@ entries:
   - name: Spear
     description: Balanced; 1d6 piercing, Versatile 1d8 in two hands. The listed attack is an ordinary 5-foot thrust,
       without a reach maneuver. The shield grants no benefits in two hands.
-  - name: javelin
+  - name: "Javelin"
     description: Balanced, Throw 30/60; 1d4 piercing.
   - name: Patrol kit
     description: Four javelins and a wing-cut harness; no shield or worn armor is supplied.
@@ -1899,15 +1850,14 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '6d8 rest dice: 5 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Arcane intuition'
+    description: |-
+      6d8 rest dice: 5 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Arcane Intuition"
     description: Knows minor illusion, using Intelligence, its highest mental ability. Equivalent level 5 for this
       feature only. At ancestry levels 1, 5, selects associated DC +1 each (2 total, included in DC 15). The cantrip's
       own level upgrades select Moving image with sound. No other optional upgrades are known.
   actions:
-  - name: minor illusion
+  - name: "Minor Illusion"
     description: 'Cantrip; action, somatic, Intelligence, save DC 15; range 60 ft., concentration up to 10 minutes.
       Create or maintain one effect: a stationary image occupying at most a 5-ft. cube, giving off at most dim light
       and no smell; a sound from a whisper to a scream; or light of chosen color/brightness on a Small or smaller
@@ -1918,7 +1868,7 @@ entries:
   - name: Force Lance
     description: 'Ranged spell attack: +5 to hit, range 90 ft., one target; Block DC 13. Unblocked strike: 4d6 +
       3 force damage. Action, verbal and somatic; this is a trained NPC evocation, not a player cantrip.'
-  - name: Ember Burst (3/day)
+  - name: "Ember Burst (3/Day)"
     description: Action, verbal and somatic. Choose a visible point within 90 ft.; creatures in a 15-ft.-radius
       sphere make a DC 13 Dexterity save, taking 6d6 fire damage on failure or half on success. Area effect cannot
       be Blocked. The evoker may exclude up to two creatures it sees. Recover uses after 24 hours.
@@ -1933,11 +1883,11 @@ entries:
   - name: Travel clothes
     description: No armor or shield; no equipment Block.
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Arcana +5, History +5, Perception +3
   bonus_actions:
-  - name: Short Translation (1/day)
+  - name: "Short Translation (1/Day)"
     description: Teleport up to 30 ft. to a visible unoccupied space with a clear line of effect. Cannot pass through
       a solid barrier. This is NPC spell training, not an ancestry benefit. Recover after 24 hours.
 - name: Moonwolf Elf Scout
@@ -1967,18 +1917,16 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '6d8 rest dice: 4 authored NPC base dice, +1 from Tracing and +1 from Moon-blooded. Restore spent
-      dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit
-      Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short
-      rest takes one day.'
-  - name: 'Elven trait: Moon-blooded'
+    description: |-
+      6d8 rest dice: 4 NPC base dice, +1 from Tracing and +1 from Moon-blooded. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Moon-Blooded"
     description: Sees perfectly in darkness; this does not see through solid objects, fog or other obscurement.
       One extra rest die from this trait is included in Tracing and Rest Dice.
   - name: Canine Speech
     description: Can exchange simple thoughts and emotions with canines in either form; does not grant complex thoughts,
       obedience or a shared humanoid language.
   actions:
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Humanoid form only. Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike:
       1d6 + 3 piercing, or 1d8 + 3 with both hands. Current balanced, light, swift weapon; a two-handed Swift attack
       uses its one bonus action.'
@@ -1991,7 +1939,7 @@ entries:
       weapons, use tools requiring hands, or cast spells needing unavailable components. It remains one creature
       and reverts at death. A Medium rider imposes disadvantage on both rider''s and wolf''s d20 rolls; no independent
       mount profile appears.'
-  - name: Bite (wolf form)
+  - name: "Bite (Wolf Form)"
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2d4 + 2 piercing;
       target makes DC 12 Strength save or is Prone until it spends a bonus action to stand. Wolf-form Pack Tactics
       grants advantage if a conscious ally is within 5 ft. of the target. No disease transmission.'
@@ -2003,11 +1951,11 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Trained current Short sword: 1d6 piercing, balanced (Strength or Dexterity), light, swift, versatile
       1d8. Swift grants one bonus-action attack only when wielded in two hands; the usual single bonus action is
       shared with all other options.'
-  - name: Woven armor
+  - name: "Woven Armor"
     description: 'Trained current Woven armor: base AC 11, no equipment Block; humanoid AC 14 (11+DEX 3). Drops
       or merges in wolf form and grants no benefit there.'
   skills: Perception +5, Stealth +5, Survival +5
@@ -2038,10 +1986,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: 4 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Arcane intuition'
+    description: |-
+      5d8 rest dice: 4 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Arcane Intuition"
     description: Knows minor illusion, using Intelligence, its highest mental ability. Equivalent level 5 for this
       feature only. At ancestry levels 1, 5, selects associated DC +1 each (2 total, included in DC 15). The cantrip's
       own level upgrades select Moving image with sound. No other optional upgrades are known.
@@ -2049,7 +1996,7 @@ entries:
     description: A personal magical ward adds 1 AC, included in the listed 14 (10+DEX 3+1). This is not worn armor,
       Protection or equipment Block.
   actions:
-  - name: minor illusion
+  - name: "Minor Illusion"
     description: 'Cantrip; action, somatic, Intelligence, save DC 15; range 60 ft., concentration up to 10 minutes.
       Create or maintain one effect: a stationary image occupying at most a 5-ft. cube, giving off at most dim light
       and no smell; a sound from a whisper to a scream; or light of chosen color/brightness on a Small or smaller
@@ -2060,14 +2007,14 @@ entries:
   - name: Star Needle
     description: 'Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 13. Unblocked strike: 3d6 +
       3 psychic damage. Somatic action; a creature-specific attack, not a spell granted to other elves.'
-  - name: Veil Sanctuary (2/day)
+  - name: "Veil Sanctuary (2/Day)"
     description: Action, concentration up to 10 minutes. Choose up to four willing creatures within 30 ft.; while
       within 30 ft. of the warden they cannot be viewed through remote divination sensors or located by divination
       spells. The ward does not make them Invisible, stop ordinary vision/hearing/tracks, suppress a visible aura
       examined directly, protect an area or hide the unwarded surroundings. A creature that attacks or forces a
       save loses its protection. Truesight observing directly is unaffected. Ends if warden is incapacitated; recover
       uses after 24 hours.
-  - name: Threshold Chime (1/day)
+  - name: "Threshold Chime (1/Day)"
     description: Spend one minute touching a doorway or a 10-ft. square. For eight hours, the warden hears a mental
       chime when a Small or larger creature crosses it while the warden is within 300 ft. One ward only, dismissed
       at will; it does not identify or harm the intruder. Recover after 24 hours.
@@ -2082,7 +2029,7 @@ entries:
   - name: Travel clothes
     description: No armor or shield; no equipment Block.
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Arcana +5, Perception +4, Stealth +5
 - name: Winged Elf Skirmisher
@@ -2112,10 +2059,9 @@ entries:
   languages: Common, Elvish, Sylvan
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: 4 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Noble-line'
+    description: |-
+      5d8 rest dice: 4 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Noble-Line"
     description: Proficient with simple polearms and simple bows; speaks the extra language Sylvan; proficient with
       woodcarver’s tools, chess set, and flute. Persuasion includes +1. Knows the illusion cantrip minor illusion,
       using Charisma (DC 12); equivalent cantrip level 1, no optional upgrades.
@@ -2124,7 +2070,7 @@ entries:
       Flight requires spread, functioning wings; cannot hover. Exchanges simple thoughts with birds without giving
       them complex reasoning or control.
   actions:
-  - name: minor illusion
+  - name: "Minor Illusion"
     description: 'Cantrip; action, somatic, Charisma, save DC 12; range 30 ft., concentration up to 10 minutes.
       Create or maintain one effect: a stationary image occupying at most a 5-ft. cube, giving off at most dim light
       and no smell; a sound from a whisper to a scream; or light of chosen color/brightness on a Small or smaller
@@ -2134,7 +2080,7 @@ entries:
   - name: Spear
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing,
       or 1d8 + 3 with two hands.'
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Ranged attack: +5 to hit, range 60/180 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3
       piercing. Two hands; no shield benefits while using it. After firing, Reload I costs an action, bonus action
       or move action before firing again; each paid reload is separate from attacks inside Multiattack. Long range
@@ -2147,22 +2093,22 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Padded armor
+  - name: "Padded Armor"
     description: 'Trained current Padded armor: base AC 12, no equipment Block or Protection; AC 15 includes DEX
       3 and is light enough for flight.'
   - name: Spear
     description: 'Trained current Spear: 1d6 piercing, balanced, versatile 1d8. Two hands prevent shield benefits.'
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Trained current Short bow: 1d4 piercing, range 60/180 ft., two-handed, Reload I, crit range +1
       (natural 19–20). Two hands; no shield benefits while using it. After firing, Reload I costs an action, bonus
       action or move action before firing again; each paid reload is separate from attacks inside Multiattack. Long
       range imposes disadvantage.'
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Perception +4, Acrobatics +5, Persuasion +5
   bonus_actions:
-  - name: Wingbeat Withdrawal (2/day)
+  - name: "Wingbeat Withdrawal (2/Day)"
     description: Move up to 15 ft. using its available walking/flying movement without provoking opportunity attacks.
       It must end in a legal space and cannot use this to fly with a prohibited load. Recover uses after 24 hours.
   variants:
@@ -2197,10 +2143,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: 4 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Sun-blooded'
+    description: |-
+      5d8 rest dice: 4 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Sun-Blooded"
     description: The listed maximum HP includes +4; spell save DCs and every attack Block DC include +1. Increase
       each healing effect this elf gives or receives by 1, capped by the recipient's missing HP. The +1 is already
       included in any printed healing amount this elf gives; do not apply that given-healing bonus twice. If it
@@ -2216,12 +2161,12 @@ entries:
   - name: Radiant Ray
     description: 'Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 14 (Sun-blooded included).
       Unblocked strike: 3d8 + 3 radiant damage. Action, verbal and somatic.'
-  - name: Dawn Flare (2/day)
+  - name: "Dawn Flare (2/Day)"
     description: 'Action. Creatures the elf chooses within 10 ft. make DC 14 Constitution saves. Failure: 4d6 radiant
       and Blinded until the end of their next turn; success: half damage, no Blinded. A Blinded target may spend
       an action to shield/clear its eyes and end this blindness early. Area/save-only effect cannot be Blocked.
       Recover after 24 hours.'
-  - name: Restoring Light (3/day)
+  - name: "Restoring Light (3/Day)"
     description: 'Action, touch one creature: restores 2d8 + 4 missing HP (+1 Sun-blooded already included). Does
       not revive the dead or restore resources. Recover after 24 hours.'
   ability_score_status: reconstructed
@@ -2266,10 +2211,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '3d8 rest dice: 2 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Fae luck'
+    description: |-
+      3d8 rest dice: 2 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Fae Luck"
     description: Twice per rest, reroll an ability check or chance die and use the new result. Recover both uses
       after a short rest of one day or long rest of one week. This does not reroll attacks or saves.
   - name: Cultivated Trees
@@ -2288,8 +2232,9 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Leather armor
-    description: Trained current Leather armor; source AC 16 retained as fixed monster statistic.
+  - name: "Leather Armor"
+    description: |-
+      Trained current Leather armor; AC 16 is a fixed monster statistic.
   - name: Longsword
     description: 'Trained current Longsword: 1d8 slashing, versatile 1d10. Two-handed use prevents shield benefits.'
   skills: Athletics +6, Perception +3
@@ -2325,10 +2270,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '9d8 rest dice: 8 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Arcane intuition'
+    description: |-
+      9d8 rest dice: 8 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Arcane Intuition"
     description: Knows minor illusion, using Intelligence, its highest mental ability. Equivalent level 9 for this
       feature only. At ancestry levels 1, 5, 9, selects associated DC +1 each (3 total, included in DC 20). The
       cantrip's own level upgrades select Moving image with sound, Damaging phantasmal sound. No other optional
@@ -2336,7 +2280,7 @@ entries:
   - name: Brave
     description: Advantage on saves against Afraid; a veteran training benefit, not an ancestry immunity.
   actions:
-  - name: minor illusion
+  - name: "Minor Illusion"
     description: 'Cantrip; action, somatic, Intelligence, save DC 20; range 90 ft., concentration up to 10 minutes.
       Create or maintain one effect: a stationary image occupying at most a 5-ft. cube, giving off at most dim light
       and no smell; a sound from a whisper to a scream; or light of chosen color/brightness on a Small or smaller
@@ -2349,7 +2293,7 @@ entries:
   - name: Multiattack
     description: Make three Short sword attacks. May replace one with Force Thread or minor illusion. This is one
       action, not three separate actions; it grants no additional bonus action.
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 3 piercing,
       or 2d8 + 3 with both hands; its personal Brute technique adds one weapon die, included. During Blade Song,
       add 5 damage once per strike. Current balanced, light, swift, versatile weapon; a two-handed Swift attack
@@ -2357,7 +2301,7 @@ entries:
   - name: Force Thread
     description: 'Ranged spell attack: +9 to hit, range 60 ft., one target; Block DC 17. Unblocked strike: 3d6 +
       5 force damage. Somatic; an NPC combat spell, not an additional ancestry cantrip.'
-  - name: Arcane Sweep (3/day)
+  - name: "Arcane Sweep (3/Day)"
     description: Action, verbal/somatic. Each creature in a 15-ft. cone makes DC 17 Dexterity save, taking 8d6 fire
       damage or half on success. Area effect cannot be Blocked. Recover after 24 hours.
   ability_score_status: sourced
@@ -2368,26 +2312,24 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Studded leather armor
-    description: 'Trained current armor: base AC 13, bulk 1, Protection 2, no equipment Block. Fixed source AC may
-      differ from current worn-armor arithmetic as documented in the description.'
-  - name: Short sword
+  - name: "Studded Leather Armor"
+    description: |-
+      Trained current armor: base AC 13, bulk 1, Protection 2, no equipment Block.
+  - name: "Short Sword"
     description: 'Trained current Short sword: 1d6 piercing, balanced (Strength or Dexterity), light, swift, versatile
       1d8. Swift grants one bonus-action attack only when wielded in two hands; the usual single bonus action is
       shared with all other options.'
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Acrobatics +7, Arcana +9, History +9, Perception +7, Performance +5
   saves: Int +9, Wis +7
   bonus_actions:
-  - name: Blade Song (1/short rest)
-    description: 'Lasts 1 minute: AC 20, walking 45 ft., advantage on Acrobatics checks, +5 to concentration saves,
-      and +5 melee damage (add once to the printed strikes). Ends if incapacitated, uses a two-handed attack, dons
-      medium/heavy armor or a shield, or dismisses it without an action. Source +5 effects are personal sword magic.
-      Recover after a one-day short rest or one-week long rest.'
+  - name: "Blade Song (1/Short Rest)"
+    description: |-
+      Lasts 1 minute: AC 20, walking 45 ft., advantage on Acrobatics checks, +5 to concentration saves, and +5 melee damage (add once to the printed strikes). Ends if incapacitated, uses a two-handed attack, dons medium/heavy armor or a shield, or dismisses it without an action. The +5 effects are personal sword magic. Recover after a one-day short rest or one-week long rest.
   reactions:
-  - name: Measured Parry (3/day)
+  - name: "Measured Parry (3/Day)"
     description: When hit by a visible melee attack while wielding a melee weapon, add 4 AC against that attack,
       potentially making it miss. If it still hits, may spend ordinary Block normally; this reaction does not supply
       or refund Block. Recover after 24 hours.
@@ -2418,10 +2360,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: 4 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Elven marksmanship'
+    description: |-
+      5d8 rest dice: 4 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Elven Marksmanship"
     description: Add Intelligence +2 once to damage from every ranged attack; already included in the listed damage,
       including enchanted arrows. This grants no extra attack or accuracy bonus.
   actions:
@@ -2434,15 +2375,15 @@ entries:
       piercing (Overdraw STR 0, marksmanship INT 2). Two hands; no shield benefits while using it. After firing,
       Reload I costs an action, bonus action or move action before firing again; each paid reload is separate from
       attacks inside Multiattack. Long range imposes disadvantage.'
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 +3 piercing,
       or 1d8 +3 with two hands. Swift two-handed attack uses the single bonus action.'
-  - name: Piercing Arrow (1/short rest)
+  - name: "Piercing Arrow (1/Short Rest)"
     description: 'Fire one loaded Longbow arrow down a clear 30-ft.-long, 5-ft.-wide line. Make a separate +5 ranged
       attack against each creature in the line; each has Block DC 13. Unblocked strike: 1d10 +2 piercing plus 2d6
       force. Cannot pass through total cover; damage and force require each individual unblocked strike. Firing
       expends the load; pay Reload I before firing again. Recover after a one-day short rest or one-week long rest.'
-  - name: Seeking Arrow (1/short rest)
+  - name: "Seeking Arrow (1/Short Rest)"
     description: 'Fire one loaded Longbow at a creature seen in the last minute. Range 340 ft. measured along a
       continuous route the archer can describe; the arrow may turn around corners and ignores lesser cover, but
       every segment must be at least 5 ft. wide and unobstructed. Cannot cross walls, closed doors or total cover
@@ -2457,7 +2398,7 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Studded leather armor
+  - name: "Studded Leather Armor"
     description: 'Trained current armor: base AC 13, bulk 1, Protection 2, no equipment Block. Fixed source AC may
       differ from current worn-armor arithmetic as documented in the description.'
   - name: Longbow
@@ -2465,7 +2406,7 @@ entries:
       Strength instead of Dexterity for damage in this NPC profile. Two hands; no shield benefits while using it.
       After firing, Reload I costs an action, bonus action or move action before firing again; each paid reload
       is separate from attacks inside Multiattack. Long range imposes disadvantage.'
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Trained current Short sword: 1d6 piercing, balanced (Strength or Dexterity), light, swift, versatile
       1d8. Swift grants one bonus-action attack only when wielded in two hands; the usual single bonus action is
       shared with all other options.'
@@ -2497,10 +2438,9 @@ entries:
   languages: Common, Elvish, Gnomish
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: 3 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Noble-line'
+    description: |-
+      4d8 rest dice: 3 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Noble-Line"
     description: Proficient with heavy blades and simple polearms; speaks the extra language Gnomish; proficient
       with calligrapher’s tools, chess set, and lute. Persuasion includes +1. Knows the illusion cantrip minor illusion,
       using Charisma (DC 11); equivalent cantrip level 1, no optional upgrades.
@@ -2508,7 +2448,7 @@ entries:
     description: Knows the current audience procedure, official seals and household personnel of its employer. This
       supplies factual familiarity, not magical command, automatic persuasion or authority outside that institution.
   actions:
-  - name: minor illusion
+  - name: "Minor Illusion"
     description: 'Cantrip; action, somatic, Charisma, save DC 11; range 30 ft., concentration up to 10 minutes.
       Create or maintain one effect: a stationary image occupying at most a 5-ft. cube, giving off at most dim light
       and no smell; a sound from a whisper to a scream; or light of chosen color/brightness on a Small or smaller
@@ -2518,13 +2458,13 @@ entries:
   - name: Longsword
     description: 'Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d8 slashing,
       or 1d10 with both hands. Two-handed use prevents shield benefits.'
-  - name: Read Intent (3/day)
+  - name: "Read Intent (3/Day)"
     description: Action, concentration up to 1 minute, one visible creature within 30 ft. DC 13 Wisdom save; on
       failure the chamberlain senses the target’s present surface emotional intent, such as fear, hostility or desire
       to bargain. Does not read memories, reveal truth, force speech or change attitude. Target repeats the save
       at the end of each turn and on taking damage, ending the effect on success. A success grants immunity to this
       chamberlain’s Read Intent for 24 hours. Save-only, cannot be Blocked; recover uses after 24 hours.
-  - name: Distant Audience (1/day)
+  - name: "Distant Audience (1/Day)"
     description: Spend 10 minutes with a named willing creature’s token to establish a two-way spoken conversation
       for 1 minute if it is within 1 mile on the same plane. It must choose to accept; shares no images or senses
       and cannot be used to see a hidden location. No answer if unavailable or unwilling. Recover after 24 hours.
@@ -2536,17 +2476,17 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Leather armor
-    description: Trained current Leather armor. Source AC 13 retained as a fixed monster statistic although current
-      leather plus Dexterity would differ.
+  - name: "Leather Armor"
+    description: |-
+      Trained current Leather armor. AC 13 is a fixed monster statistic.
   - name: Longsword
     description: 'Trained current Longsword: 1d8 slashing, versatile 1d10. Two-handed use prevents shield benefits.'
   spell_references:
-  - name: minor illusion
+  - name: "Minor Illusion"
     group: Arcane cantrips
   skills: Insight +5, Perception +5, Persuasion +4
   reactions:
-  - name: Intercessor’s Word (2/day)
+  - name: "Intercessor’s Word (2/Day)"
     description: When a visible creature within 30 ft. makes an attack against someone other than the chamberlain,
       impose disadvantage on that one attack if the attacker can hear and understand it. This is a brief distraction,
       not Charmed; no effect on a resolved attack. Recover after 24 hours.
@@ -2563,7 +2503,7 @@ entries:
   cr: '1'
   ac: '15'
   hp: '32'
-  speed: 35 ft., swim40 ft.
+  speed: "35 ft., swim 40 ft."
   block: 3 / +5 check
   abilities:
     str: '12'
@@ -2577,18 +2517,14 @@ entries:
   languages: Common, Elvish, Aquan
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: 3 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Fae-blooded'
+    description: |-
+      4d8 rest dice: 3 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Fae-Blooded"
     description: The final Charisma score includes +2 from this trait. Nature checks may use Charisma instead of
       Intelligence; the skills line gives the relevant totals.
   - name: Gills
-    description: Breathes water, not air. After leaving water has 28 rounds of grace (two rounds per Constitution
-      14); after this grace, makes a DC 10 Constitution save at the end of each turn, increasing DC by 1 per previous
-      check since leaving water. On failure falls to 0 HP and begins dying. Cannot recover HP until breathing water
-      again; immersion resets grace and checks. This explicit suffocation procedure is a local NPC completion, not
-      a change to global breath rules. A bubble of air does not restore its breathing.
+    description: |-
+      Breathes water, not air. After leaving water has 28 rounds of grace (two rounds per Constitution 14); after this grace, makes a DC 10 Constitution save at the end of each turn, increasing DC by 1 per previous check since leaving water. On failure falls to 0 HP and begins dying. Cannot recover HP until breathing water again; immersion resets grace and checks. A bubble of air does not restore its breathing.
   actions:
   - name: Spear
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 +3 piercing,
@@ -2601,14 +2537,14 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Padded armor
+  - name: "Padded Armor"
     description: 'Trained current Padded armor: base AC 12, no equipment Block or Protection; AC 15 includes DEX
       3.'
   - name: Spear
     description: Current trained Spear, 1d6 piercing, balanced, versatile 1d8; two hands prevent shield benefits.
   skills: Athletics +3, Perception +3, Nature +4 (Charisma)
   bonus_actions:
-  - name: Reef Cover (2/day)
+  - name: "Reef Cover (2/Day)"
     description: While swimming adjacent to substantial underwater cover, move up to 15 ft. without provoking opportunity
       attacks, ending in an unoccupied space still adjacent to that cover. Cannot cross solids. Recover after 24
       hours.
@@ -2639,10 +2575,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '3d8 rest dice: 2 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Sun-blooded'
+    description: |-
+      3d8 rest dice: 2 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Sun-Blooded"
     description: The listed maximum HP includes +4; spell save DCs and every attack Block DC include +1. Increase
       each healing effect this elf gives or receives by 1, capped by the recipient's missing HP. The +1 is already
       included in any printed healing amount this elf gives; do not apply that given-healing bonus twice. If it
@@ -2655,7 +2590,7 @@ entries:
       May suppress or resume this aura as a bonus action. Automatic damage cannot be Blocked; no Fatigue or condition
       is applied.
   actions:
-  - name: Heated Short sword
+  - name: "Heated Short Sword"
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 14 (Sun-blooded included). Unblocked
       strike: 1d6 +3 piercing plus 1 fire, or 1d8 +3 piercing plus 1 fire with both hands. Swift two-handed attack
       uses its single bonus action; no shield bash while both hands are on the versatile sword.'
@@ -2664,11 +2599,9 @@ entries:
       strike: 1d10 +1 piercing (Overdraw STR 1). Two hands; no shield benefits while using it. After firing, Reload
       I costs an action, bonus action or move action before firing again; each paid reload is separate from attacks
       inside Multiattack. Long range imposes disadvantage.'
-  - name: Fire Breath (2/day)
-    description: Action. Each creature in a 30-ft. cone makes DC 11 Dexterity save (Sun-blooded included), taking
-      6d8 fire damage on failure or half on success. Area effect cannot be Blocked. Does not ignite equipment or
-      create ongoing Burning. Recover after 24 hours. With only 8 HP, this warden is a fragile burst threat; CR
-      1 is provisional.
+  - name: "Fire Breath (2/Day)"
+    description: |-
+      Action. Each creature in a 30-ft. cone makes DC 11 Dexterity save (Sun-blooded included), taking 6d8 fire damage on failure or half on success. Area effect cannot be Blocked. Does not ignite equipment or create ongoing Burning. Recover after 24 hours.
   ability_score_status: sourced
   block_rules: 'Rested Block maximum 3: Dexterity 3 + equipment 0. Block check +7 (Dexterity +3, trained armor proficiency
     +2, Protection +2). After an attack hits, spend one Block as a free action before damage and check against its
@@ -2677,13 +2610,13 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Studded leather armor
+  - name: "Studded Leather Armor"
     description: 'Trained current armor: base AC 13, bulk 1, Protection 2, no equipment Block. Fixed source AC may
       differ from current worn-armor arithmetic as documented in the description.'
   - name: Buckler
-    description: 'Trained current Buckler: AC +1, no equipment Block; spar, versatile, bash 1d4. Fixed source AC
-      17 includes this shield; lose 1 AC when it is unavailable.'
-  - name: Short sword
+    description: |-
+      Trained current Buckler: AC +1, no equipment Block; spar, versatile, bash 1d4. AC 17 includes this shield; lose 1 AC when it is unavailable.
+  - name: "Short Sword"
     description: Current trained Short sword, balanced, light, swift, versatile 1d8; heated by this individual’s
       physiology.
   - name: Longbow
@@ -2719,10 +2652,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '4d8 rest dice: 3 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Elven marksmanship'
+    description: |-
+      4d8 rest dice: 3 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Elven Marksmanship"
     description: Add Intelligence +1 once to damage from every ranged attack; already included in the listed damage,
       including enchanted arrows. This grants no extra attack or accuracy bonus.
   - name: Heat Endurance
@@ -2734,7 +2666,7 @@ entries:
       Rider and mount retain their own HP, actions and resource limits; this trait grants neither a free attack
       nor a free independent turn.
   actions:
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Ranged attack: +5 to hit, range 60/180 ft., one target; Block DC 13. Unblocked strike: 1d4 +4
       piercing (DEX 3 and marksmanship INT 1). Two hands; no shield benefits while using it. After firing, Reload
       I costs an action, bonus action or move action before firing again; each paid reload is separate from attacks
@@ -2750,10 +2682,10 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Padded armor
+  - name: "Padded Armor"
     description: 'Trained current Padded armor: base AC 12, no equipment Block or Protection; AC 15 includes DEX
       3.'
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Trained current Short bow: 1d4 piercing, range 60/180 ft., two-handed, Reload I, crit range +1
       (natural 19–20). Two hands; no shield benefits while using it. After firing, Reload I costs an action, bonus
       action or move action before firing again; each paid reload is separate from attacks inside Multiattack. Long
@@ -2774,7 +2706,7 @@ entries:
   cr: '2'
   ac: '15'
   hp: '46'
-  speed: 35 ft., climb25 ft.
+  speed: "35 ft., climb 25 ft."
   block: 3 / +5 check
   abilities:
     str: '12'
@@ -2788,10 +2720,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: 4 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Heavy soul'
+    description: |-
+      5d8 rest dice: 4 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Heavy Soul"
     description: Add 1d6 to saves against necromancy, transmutation, enchantment and illusion spells and magical
       abilities. This is not advantage or immunity.
   - name: Canopy and Ruin Training
@@ -2802,10 +2733,10 @@ entries:
   - name: Multiattack
     description: Make two Short sword attacks, or one Short sword attack and one Short bow attack. Reload I remains
       required before a later bow shot; switching weapons grants no additional hands or actions.
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 +3 piercing,
       or 1d8 +3 with both hands. Swift two-handed bonus attack shares the one bonus action.'
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Ranged attack: +5 to hit, range 60/180 ft., one target; Block DC 13. Unblocked strike: 1d4 +3
       piercing. Two hands; no shield benefits while using it. After firing, Reload I costs an action, bonus action
       or move action before firing again; each paid reload is separate from attacks inside Multiattack. Long range
@@ -2818,21 +2749,21 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Padded armor
+  - name: "Padded Armor"
     description: 'Trained current Padded armor: base AC 12, no equipment Block or Protection; AC 15 includes DEX
       3.'
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Trained current Short sword: 1d6 piercing, balanced (Strength or Dexterity), light, swift, versatile
       1d8. Swift grants one bonus-action attack only when wielded in two hands; the usual single bonus action is
       shared with all other options.'
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Trained current Short bow: 1d4 piercing, range 60/180 ft., two-handed, Reload I, crit range +1
       (natural 19–20). Two hands; no shield benefits while using it. After firing, Reload I costs an action, bonus
       action or move action before firing again; each paid reload is separate from attacks inside Multiattack. Long
       range imposes disadvantage.'
   skills: History +6, Investigation +4, Perception +4, Stealth +5
   reactions:
-  - name: Read the Ruin (2/day)
+  - name: "Read the Ruin (2/Day)"
     description: When a visible creature within 30 ft. triggers a nonmagical structural trap or collapsing surface,
       warn one hearing creature affected, granting advantage on its one Dexterity save against that event. Must
       react before the save; does not disarm the trap. Recover after 24 hours.
@@ -2863,10 +2794,9 @@ entries:
   languages: Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '6d8 rest dice: 5 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Elven marksmanship'
+    description: |-
+      6d8 rest dice: 5 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Elven Marksmanship"
     description: Add Intelligence +4 once to damage from every ranged attack; already included in the listed damage,
       including enchanted arrows. This grants no extra attack or accuracy bonus.
   - name: Weave Severance
@@ -2890,11 +2820,11 @@ entries:
   - name: Longsword
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 +4 slashing,
       or 1d10 +4 with two hands. Personal finesse uses DEX 4, PB 2; no shield benefits with two hands.'
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 +4 piercing,
       or 1d8 +4 with both hands. Balanced, light, swift; a Swift bonus attack requires two-handed grip and spends
       its one bonus action.'
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Ranged attack: +6 to hit, range 60/180 ft., one target; Block DC 14. Unblocked strike: 1d4 +8
       piercing (DEX 4 plus marksmanship INT 4, each once). Two hands; no shield benefits while using it. After firing,
       Reload I costs an action, bonus action or move action before firing again; each paid reload is separate from
@@ -2907,16 +2837,16 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Studded leather armor
+  - name: "Studded Leather Armor"
     description: 'Trained current armor: base AC 13, bulk 1, Protection 2, no equipment Block. Fixed source AC may
       differ from current worn-armor arithmetic as documented in the description.'
   - name: Longsword
     description: 'Trained current Longsword: 1d8 slashing, versatile 1d10. Two-handed use prevents shield benefits.'
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Trained current Short sword: 1d6 piercing, balanced (Strength or Dexterity), light, swift, versatile
       1d8. Swift grants one bonus-action attack only when wielded in two hands; the usual single bonus action is
       shared with all other options.'
-  - name: Short bow
+  - name: "Short Bow"
     description: 'Trained current Short bow: 1d4 piercing, range 60/180 ft., two-handed, Reload I, crit range +1
       (natural 19–20). Two hands; no shield benefits while using it. After firing, Reload I costs an action, bonus
       action or move action before firing again; each paid reload is separate from attacks inside Multiattack. Long
@@ -2929,7 +2859,7 @@ entries:
       potentially making it miss. If it still hits, may spend ordinary Block normally. This consumes its reaction,
       grants no free Block and refunds no spent Block.
   variants:
-  - name: 'Far Traveler: choose zero or one before play'
+  - name: "Far Traveler: Choose Zero or One Before Play"
     description: Each selected package adds its listed language. Packages do not stack; no combat roll determines
       packages. More than one requires a new encounter estimate.
   - name: Determined — Common
@@ -2968,7 +2898,7 @@ entries:
   cr: '3'
   ac: '13'
   hp: '97'
-  speed: 35 ft., climb30 ft.
+  speed: "35 ft., climb 30 ft."
   block: 3 / +3 check
   abilities:
     str: '14'
@@ -2982,10 +2912,9 @@ entries:
   languages: Common, Elvish, Sylvan
   traits:
   - name: Tracing and Rest Dice
-    description: '6d8 rest dice: 5 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Fae-blooded'
+    description: |-
+      6d8 rest dice: 5 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Fae-Blooded"
     description: The final Charisma score includes +2 from this trait. Nature checks may use Charisma instead of
       Intelligence; the skills line gives the relevant totals.
   - name: Growthbond
@@ -3042,7 +2971,7 @@ entries:
       or an item-catalog entry.
   skills: Nature +7 (Intelligence) or +5 (Charisma), Perception +4, Stealth +5, Survival +6
   reactions:
-  - name: Enrich the Soil (3/day)
+  - name: "Enrich the Soil (3/Day)"
     description: When a visible creature within 30 ft. becomes Prone, force it to make DC 13 Constitution save.
       On failure it takes 2d4 necrotic damage; on success no effect. If it actually loses HP, each conscious allied
       plant within 30 ft. gains advantage on its first attack before the end of its next turn. No HP are restored
@@ -3079,11 +3008,9 @@ entries:
   languages: Druidic, Elvish, Sylvan
   traits:
   - name: Tracing and Rest Dice
-    description: '8d8 rest dice: 6 authored NPC base dice, +1 from Tracing and +1 from Moon-blooded. Restore spent
-      dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit
-      Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short
-      rest takes one day.'
-  - name: 'Elven trait: Moon-blooded'
+    description: |-
+      8d8 rest dice: 6 NPC base dice, +1 from Tracing and +1 from Moon-blooded. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Moon-Blooded"
     description: Sees perfectly in darkness; this does not see through solid objects, fog or other obscurement.
       One extra rest die from this trait is included in Tracing and Rest Dice.
   - name: Land’s Stride
@@ -3107,20 +3034,20 @@ entries:
   - name: Nature Pulse
     description: 'Ranged spell attack: +6 to hit, range 60 ft., one target; Block DC 14. Unblocked strike: 3d8 +3
       poison damage. Action, somatic, focus; personal druidic evocation.'
-  - name: Living Bark (3/day)
+  - name: "Living Bark (3/Day)"
     description: Action, somatic, focus; concentration up to 1 hour. Self AC becomes 16 if lower; no equipment Block,
       Protection or armor proficiency is granted. Ends on incapacitation or concentration loss. Recover after 24
       hours.
-  - name: Root Circle (3/day)
+  - name: "Root Circle (3/Day)"
     description: 'Action, somatic, focus. Creatures the sage chooses in a 10-ft.-radius circle centered on visible
       ground within 60 ft. make DC 14 Strength saves. Failure: 3d6 bludgeoning and Snared until the end of their
       next turn; success: half damage, no Snared. Affected creatures may spend an action to make Athletics or Acrobatics
       DC 14, ending Snared on success. Area/save-only effect cannot be Blocked. Roots then wither; recover after
       24 hours.'
-  - name: Grove Mending (3/day)
+  - name: "Grove Mending (3/Day)"
     description: 'Action, touch, somatic, focus: one living nonconstruct creature regains 2d8 +3 missing HP, capped
       at its maximum. Does not restore rest dice or revive the dead. Recover after 24 hours.'
-  - name: Grove Counsel (1/day)
+  - name: "Grove Counsel (1/Day)"
     description: Spend 10 minutes communing with a natural site using focus. Learn up to three broad facts about
       terrain, bodies of water, major plant concentrations or obvious unnatural blight within 1 mile. Does not name
       hidden creatures, read minds, reveal future events or grant remote senses. Recover after 24 hours.
@@ -3140,7 +3067,7 @@ entries:
       Root Circle and Grove Mending until replaced.
   skills: Animal Handling +6, Insight +6, Medicine +6, Nature +4, Perception +6, Religion +4
   bonus_actions:
-  - name: Verdant Staff (3/day)
+  - name: "Verdant Staff (3/Day)"
     description: With focus, touch its Quarterstaff; for 1 minute uses Wisdom to wield it and adds 1d6 poison on
       each unblocked strike as stated above. Weapon becomes magical for resistance purposes. Ends if it lets go
       for a full turn or dies. Recover after 24 hours.
@@ -3161,7 +3088,7 @@ entries:
   cr: '5'
   ac: '15'
   hp: '120'
-  speed: 35 ft.,climb30 ft.
+  speed: "35 ft., climb 30 ft."
   block: 5 / +8 check
   abilities:
     str: '17'
@@ -3175,10 +3102,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '7d8 rest dice: 6 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Elven marksmanship'
+    description: |-
+      7d8 rest dice: 6 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Elven Marksmanship"
     description: Add Intelligence +1 once to damage from every ranged attack; already included in the listed damage,
       including enchanted arrows. This grants no extra attack or accuracy bonus.
   - name: Sure-Footed
@@ -3199,19 +3125,18 @@ entries:
     description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: no damage; push
       target 5 ft. directly away into a legal unoccupied space, stopping at an obstacle. A creature more than one
       size larger is not pushed.'
-  - name: Great-bow
+  - name: "Great-Bow"
     description: 'Ranged attack: +7 to hit, range 200/400 ft., one target; Block DC 15. Unblocked strike: 2d6 +5
       piercing (DEX 4 and marksmanship INT 1). Personal high-ground training gives advantage against a lower-elevation
       target. Very inaccurate gives disadvantage if it moved since the start of its previous turn. Two hands, no
       shield; Reload III costs a separate action after firing; bow must already be loaded for reaction shots.'
-  - name: 'Grow Arrow: choose rider when preparing'
-    description: 'Moonglove Resin: unblocked strike adds 2d6 poison damage. Bramble Trail: unblocked strike forces
-      DC 15 Strength save; failure: Snared for 1 minute and takes 1d8 piercing at the end of each of its turns while
-      Snared. Target or an adjacent helper may use an action for Athletics/Acrobatics DC 15 to tear away brambles,
-      ending the effect; also ends if brambles take 5 slashing or fire damage (AC 10). Alarm Pheromone: for 1 minute,
-      willing allied beasts/plants within 30 ft. of the struck target know its direction and have advantage on checks
-      to follow its trail; grants no attack, control or involuntary hostility. No rider activates on a successful
-      Block.'
+  - name: "Grow Arrow: Choose Rider When Preparing"
+    description: |-
+      * Moonglove Resin: unblocked strike adds 2d6 poison damage.
+      * Bramble Trail: unblocked strike forces DC 15 Strength save; failure: Snared for 1 minute and takes 1d8 piercing at the end of each of its turns while Snared. Target or an adjacent helper may use an action for Athletics/Acrobatics DC 15 to tear away brambles, ending the effect; also ends if brambles take 5 slashing or fire damage (AC 10).
+      * Alarm Pheromone: for 1 minute, willing allied beasts/plants within 30 ft. of the struck target know its direction and have advantage on checks to follow its trail; grants no attack, control or involuntary hostility.
+
+      No rider activates on a successful Block.
   ability_score_status: sourced
   block_rules: 'Rested Block maximum 5: Dexterity 4 + equipment 1. Block check +8 (Dexterity +4, trained armor proficiency
     +3, Protection +1). After an attack hits, spend one Block as a free action before damage and check against its
@@ -3220,10 +3145,10 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Plated leather breastplate
-    description: 'Trained current armor used as the equivalent of source Ironleaf Armor: base AC 14, bulk 3, Block
-      1, Slow 1, Protection 1. Source fixed AC 15 retained.'
-  - name: Great-bow
+  - name: "Plated Leather Breastplate"
+    description: |-
+      Trained armor: base AC 14, bulk 3, Block 1, Slow 1, Protection 1. AC 15 is fixed.
+  - name: "Great-Bow"
     description: 'Trained current Great-bow: 2d6 piercing, range 200/400 ft., Reload III, two-handed, arc, very
       inaccurate. Reload III costs a full action after each shot; Multiattack cannot supply this reload. Attacks
       have disadvantage if it moved since the start of its previous turn. No shield while firing.'
@@ -3260,10 +3185,9 @@ entries:
   languages: Common, Elvish, Giant Owl
   traits:
   - name: Tracing and Rest Dice
-    description: '7d8 rest dice: 6 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Eladrii descendant'
+    description: |-
+      7d8 rest dice: 6 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Eladrii Descendant"
     description: Final Strength includes +1. Its horns prevent wearing helmets not made for it. As a free action
       when making a Strength or Dexterity ability/skill check, spend one rest die to add 1d6; this does not apply
       to attacks or saves.
@@ -3304,9 +3228,9 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Metal breastplate
-    description: 'Trained current equivalent of source Heartwood Armor: base AC 15, bulk 4, Block 1, Slow 2, Protection
-      2. Fixed source AC 17 retained.'
+  - name: "Metal Breastplate"
+    description: |-
+      Trained armor: base AC 15, bulk 4, Block 1, Slow 2, Protection 2. AC 17 is fixed.
   - name: Longsword
     description: Current trained Longsword 1d8 slashing, versatile 1d10; special living lacquer adds 2d6 as specified
       in the attack.
@@ -3355,10 +3279,9 @@ entries:
   languages: Common, Elvish, Sylvan
   traits:
   - name: Tracing and Rest Dice
-    description: '3d8 rest dice: 2 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Sun-blooded'
+    description: |-
+      3d8 rest dice: 2 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Sun-Blooded"
     description: The listed maximum HP includes +4; spell save DCs and every attack Block DC include +1. Increase
       each healing effect this elf gives or receives by 1, capped by the recipient's missing HP. The +1 is already
       included in any printed healing amount this elf gives; do not apply that given-healing bonus twice. If it
@@ -3369,7 +3292,7 @@ entries:
       to Disengage. This grants no extra rider bonus action, attack, mount or personal fly speed. Spectral echoes
       are summoned on foot without mounts.
   actions:
-  - name: Short sword
+  - name: "Short Sword"
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 14 (Sun-blooded included). Unblocked
       strike: 1d6 +3 piercing, or 1d8 +3 with two hands. Current balanced, light, swift; Swift two-handed attack
       uses the single bonus action.'
@@ -3385,10 +3308,10 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Chain coat
-    description: 'Trained current equivalent of source Elven Chain: base AC 16, bulk 6, Block 1, Slow 1, Protection
-      1. Fixed source AC 16 and role walking 35 retained; does not become an equipment-catalog entry.'
-  - name: Short sword
+  - name: "Chain Coat"
+    description: |-
+      Trained armor: base AC 16, bulk 6, Block 1, Slow 1, Protection 1. AC 16 and walking speed 35 are fixed.
+  - name: "Short Sword"
     description: 'Trained current Short sword: 1d6 piercing, balanced (Strength or Dexterity), light, swift, versatile
       1d8. Swift grants one bonus-action attack only when wielded in two hands; the usual single bonus action is
       shared with all other options.'
@@ -3420,15 +3343,14 @@ entries:
   languages: Common, Elvish, Sylvan
   traits:
   - name: Tracing and Rest Dice
-    description: '8d8 rest dice: 7 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Sun-blooded'
+    description: |-
+      8d8 rest dice: 7 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Sun-Blooded"
     description: The listed maximum HP includes +4; spell save DCs and every attack Block DC include +1. Increase
       each healing effect this elf gives or receives by 1, capped by the recipient's missing HP. The +1 is already
       included in any printed healing amount this elf gives; do not apply that given-healing bonus twice. If it
       heals itself, its separate +1 healing-received bonus still applies once.
-  - name: Keeper’s Guidance (3/day)
+  - name: "Keeper’s Guidance (3/Day)"
     description: As a bonus action choose one hearing ally within 30 ft.; add 1d4 to its next ability check before
       the end of its next turn. One guidance at a time on a creature; no free critical range or bonus based on ancestry.
       Recover after 24 hours.
@@ -3448,7 +3370,7 @@ entries:
       Blinded and Deafened until the end of the loremaster’s next turn; target may spend an action grounding itself
       in the present to end both early. A successful Block prevents damage and conditions. Verbal/somatic NPC memory
       magic.'
-  - name: Ancestral Echoes (1/day)
+  - name: "Ancestral Echoes (1/Day)"
     description: Action, verbal/somatic, concentration up to 1 minute. Conjure up to five spectral Sun Elf Outriders
       in unoccupied visible spaces within 30 ft.; maximum five active from this loremaster. They use that complete
       profile with 23 HP each, act immediately after the loremaster, and have no mounts. One bonus action commands
@@ -3464,15 +3386,15 @@ entries:
     is a floor, not another additive grant. Temporary Block is spent first and does not stack; keep the higher grant.
     Natural armor grants neither equipment Block nor proficiency.'
   equipment:
-  - name: Chain coat
-    description: 'Trained current equivalent of source Elven Chain: base AC 16, bulk 6, Block 1, Slow 1, Protection
-      1. Fixed source AC 16 and role walking 35 retained.'
+  - name: "Chain Coat"
+    description: |-
+      Trained armor: base AC 16, bulk 6, Block 1, Slow 1, Protection 1. AC 16 and walking speed 35 are fixed.
   - name: Quarterstaff
     description: 'Current trained Quarterstaff: 1d3 bludgeoning, two-handed, balanced. Branchgold Enchantment is
       an explicit NPC spell technique using Intelligence, not a replacement catalog weapon.'
   skills: History +10, Nature +7, Survival +5, Perception +5
   reactions:
-  - name: Protective Myth (2/day)
+  - name: "Protective Myth (2/Day)"
     description: When a willing living ally visible within 60 ft. falls to 0 HP but is not killed outright, move
       it into a harmless personal refuge for at most 1 minute and stabilize it. No HP or resources are restored;
       it cannot affect or be affected by outside creatures. At the end of each of its turns it may choose to return;
@@ -3511,10 +3433,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '10d8 rest dice: 9 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Heavy soul'
+    description: |-
+      10d8 rest dice: 9 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Heavy Soul"
     description: Add 1d6 to saves against necromancy, transmutation, enchantment and illusion spells and magical
       abilities. This is not advantage or immunity.
   - name: Practiced Attraction
@@ -3528,13 +3449,13 @@ entries:
     description: 'Ranged spell attack: +10 to hit, range 90 ft., one target; Block DC 18. Unblocked strike: 4d8
       +5 psychic damage. Action, somatic; trained NPC force of thought.'
   - name: Quarterstaff
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d3 bludgeoning.
-      Two-handed, balanced; choosing STR 0 here avoids treating Charisma as ordinary weapon training.'
-  - name: Spellcatcher’s Aegis (1/day)
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d3 bludgeoning. Two-handed, balanced; uses STR 0 for this attack.
+  - name: "Spellcatcher’s Aegis (1/Day)"
     description: Action, verbal/somatic; concentration up to 1 hour. Personal ward sets AC 16 if lower; no armor
       training, Protection, extra Block or resistance. Ends on concentration loss or incapacitation. Recover after
       24 hours.
-  - name: Overwhelming Pattern (2/day)
+  - name: "Overwhelming Pattern (2/Day)"
     description: 'Action, verbal/somatic. Choose a visible point within 60 ft.; creatures in a 15-ft.-radius sphere
       make DC 18 Wisdom saves. Failure: Dazed and Weakened for 1 minute; repeat Wisdom save at end of each turn,
       ending both on success. Taking damage also ends both effects immediately. Success: no effect. Save/area-only,
@@ -3553,22 +3474,18 @@ entries:
   skills: Arcana +12, Perception +6
   saves: Con +9, Cha +10
   reactions:
-  - name: Catch and Redirect (5/day)
-    description: 'When it sees a caster within 60 ft. begin a single-target hostile spell targeting the spellcatcher
-      or one visible creature within 15 ft. of it, spend one use before the spell resolves and make Arcana +12 against
-      that spell’s current effect save DC. The caster and threatened target must be in clear line of effect. If
-      no current effect DC can be determined, this reaction cannot be used. Only a non-area spell with exactly one
-      creature target is eligible; self-only, beneficial, willing-only, multi-target, already-resolved and already-redirected/reflected
-      spells are ineligible. On failure the original spell resolves normally. On success choose one legal hostile
-      target, including the original caster, that the spellcatcher sees with a clear legal route within the original
-      spell’s range measured from the spellcatcher; if none exists, the original target remains and no redirection
-      occurs. Resolve the original one effect once at its originally paid level and components, using the spellcatcher’s
-      CHA 5, spell attack +10, save DC 18 where an attack/save is required. Keep its original damage, duration and
-      concentration responsibility with original caster; if caster cannot legally maintain it, it ends normally.
-      Gain no copied targets, free optional upgrades, slots or second spell. Mark it redirected: it cannot trigger
-      any reflection/redirect ability again, including another spellcatcher. A redirected attack uses Block DC 18
-      unless the current effect explicitly modifies Block or cannot be Blocked; a save-only effect remains unblockable.
-      This spends the normal single reaction and one use even on failure; recover uses after 24 hours.'
+  - name: "Catch and Redirect (5/Day)"
+    description: |-
+      When it sees a caster within 60 ft. begin a single-target hostile spell targeting the spellcatcher or one visible creature within 15 ft. of it, spend one use before the spell resolves and make Arcana +12 against that spell’s current effect save DC. The caster and threatened target must be in clear line of effect. If no current effect DC can be determined, this reaction cannot be used.
+
+      * Only a non-area spell with exactly one creature target is eligible; self-only, beneficial, willing-only, multi-target, already-resolved and already-redirected/reflected spells are ineligible.
+      * On failure the original spell resolves normally.
+      * On success choose one legal hostile target, including the original caster, that the spellcatcher sees with a clear legal route within the original spell’s range measured from the spellcatcher; if none exists, the original target remains and no redirection occurs.
+      * Resolve the original one effect once at its originally paid level and components, using the spellcatcher’s CHA 5, spell attack +10, save DC 18 where an attack/save is required. Keep its original damage, duration and concentration responsibility with original caster; if caster cannot legally maintain it, it ends normally. Gain no copied targets, free optional upgrades, slots or second spell.
+      * Mark it redirected: it cannot trigger any reflection/redirect ability again, including another spellcatcher.
+      * A redirected attack uses Block DC 18 unless the current effect explicitly modifies Block or cannot be Blocked; a save-only effect remains unblockable.
+
+      This spends the normal single reaction and one use even on failure; recover uses after 24 hours.
 - name: Swamp Elf Charmwright
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Swamp Elf Charmwright
@@ -3596,10 +3513,9 @@ entries:
   languages: Common, Elvish
   traits:
   - name: Tracing and Rest Dice
-    description: '5d8 rest dice: 4 authored NPC base dice, +1 from Tracing. Restore spent dice after a long rest
-      of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for
-      normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.'
-  - name: 'Elven trait: Attuned form'
+    description: |-
+      5d8 rest dice: 4 NPC base dice, +1 from Tracing. Restore spent dice after a long rest of one week. These are NPC resources, not a declaration of character level, CR or Hit Dice. Spend them for normal rest recovery under the current rest rules; they grant no combat healing. A short rest takes one day.
+  - name: "Elven Trait: Attuned Form"
     description: Can wear one extra ring and one extra medallion, and gains +1 to checks made to interact with magical
       items. Extra slots grant neither free items nor additional actions.
   - name: Marsh Resilience
@@ -3612,7 +3528,7 @@ entries:
       Alternatively, ranged attack: +4 to hit, throw 20/40 ft., one target; Block DC 12. Unblocked strike: 1d4 +2
       piercing. Agile, light, swift; may make one Dagger attack with its bonus action, sharing the usual one bonus
       action limit. Thrown attacks do not have disadvantage solely for being in melee.'
-  - name: Charmwright’s Chime (3/day)
+  - name: "Charmwright’s Chime (3/Day)"
     description: 'Action: touch the Reed Chime and choose one willing creature within 30 ft. For 1 minute, it gains
       one available 1d4 warning die. After rolling one Dexterity save or one Perception check but before its outcome,
       it may add the die; then the charm ends. One active chime at a time and one warning die per creature; new
@@ -3631,7 +3547,7 @@ entries:
     additive grant. Temporary Block is spent first and does not stack; keep the higher grant. Natural armor grants
     neither equipment Block nor proficiency.'
   equipment:
-  - name: Padded armor
+  - name: "Padded Armor"
     description: 'Trained current Padded armor: base AC 12, no equipment Block or Protection.'
   - name: Dagger
     description: 'Trained current Dagger: 1d4 piercing, agile, light, throw 20/40, swift.'

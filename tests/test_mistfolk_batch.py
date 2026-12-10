@@ -1,10 +1,10 @@
 """Mistfolk printed cores, family activation and complete spell resource joins."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
-ROOT=Path(__file__).resolve().parents[1]
+
 BATCH={'id':'2026-12-06-mistfolk-clans','label':'Mistfolk marsh clans','order':'15'}
 EXPECTED={
  'Mistfolk Warrior':(17,66,'2',[19,15,18,13,15,9],450,12,'4 / +6 check'),
@@ -19,12 +19,12 @@ PREPARED={
  '4':['blight','phantasmal killer'],
  '5':['contagion','destructive wave'],'6':['eyebite'],
 }
-class MistfolkBatchTests(unittest.TestCase):
+class MistfolkBatchTests(FixtureTestCase):
  @classmethod
  def setUpClass(cls):
-  p=ROOT/'data/monsters/mistfolk.yaml'
+  p=FIXTURE_ROOT / 'data/monsters/mistfolk.yaml'
   cls.creatures={e['name']:e for e in yaml.safe_load(p.read_text(encoding='utf-8-sig'))['entries']} if p.exists() else {}
-  cls.archive={e['reference']:e for e in json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf8'))['entries']}
+  cls.archive={e['reference']:e for e in json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf8'))['entries']}
  def profile(self,name):
   self.assertIn(name,self.creatures);return self.creatures[name]
  def test_printed_cores_skills_passive_and_caster_resources(self):
@@ -46,7 +46,7 @@ class MistfolkBatchTests(unittest.TestCase):
   self.assertEqual({k:int(v) for k,v in e['spellcasting']['slots'].items()},s['slots_by_level'])
  def test_compiled_unique_family_batch_and_archive_joins(self):
   for name in EXPECTED:self.profile(name)
-  compiled=next(s['entries'] for s in compile_data(ROOT/'data') if s['key']=='monsters');ids=[]
+  compiled=next(s['entries'] for s in compile_data() if s['key']=='monsters');ids=[]
   for name in EXPECTED:
    matches=[e for e in compiled if e['name']==name];self.assertEqual(len(matches),1);e=matches[0]
    self.assertEqual((e['source'],e['group']),('monsters/mistfolk.yaml','Mistfolk'))
@@ -55,8 +55,8 @@ class MistfolkBatchTests(unittest.TestCase):
    ids.append(e['entryId'])
   self.assertEqual(len(set(ids)),3)
  def test_active_inventory_and_names_retain_printed_type(self):
-  inv=json.loads((ROOT/'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-  names=json.loads((ROOT/'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+  inv=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+  names=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
   for name in EXPECTED:
    e=self.profile(name);r=next(e for e in inv['records'] if e['proposed_name']==name)
    self.assertEqual((r['import_status'],r['addition_batch'],r['family_file']),('added',BATCH['id'],'data/monsters/mistfolk.yaml'))

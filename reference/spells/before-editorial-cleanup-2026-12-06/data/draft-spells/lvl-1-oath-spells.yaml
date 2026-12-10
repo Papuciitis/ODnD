@@ -1,0 +1,335 @@
+# Source: https://sites.google.com/view/dnd5plus/home/spells/oath-magic/lvl-1-oath-spells
+section: spells
+entries:
+- name: Bestow might
+  id: oath_bestow_might
+  group: oath
+  lvl: '1'
+  types: [transmutation, concentration]
+  casting: action
+  components: verbal
+  duration: concentration (up to 10 minutes)
+  range: touch
+  effect: As an action, touch a creature, granting it 1d6 temporary health, 1 temporary block, and grant
+    its melee and strength-based attacks an additional 1d4 damage. The creatures jump, shove, pull, and
+    push distances are increased by 5 feet.
+  higher_levels: Per spell slot level above 1st, you can either increase the block by 1, increase temporary
+    health by 1d6, or increase the extra damage dice by 1 category(1d6, 1d8, 1d10, 1d12) for each level.
+- name: Bless abode
+  id: oath_bless_abode
+  group: oath
+  lvl: '1'
+  types: [Abjuration, Oath 1]
+  casting: action
+  components: verbal
+  duration: 1 day
+  range: 15 ft
+  effect: As an action when standing in front and within range of a doorway to a small abode, no larger
+    than 40 5 ft tiles (subject to the GM) and bless it, granting allies and friends within a +1 bonus
+    to checks made during rest, and a +1 bonus to saves vs necromancy spells or spells originating from
+    undead, eldritch, or occult sources (subject to the GM).
+  higher_levels: Per level above 1st, increase the permitted target structure to medium(100 tiles) at
+    2nd, large(250 tiles) at 3rd, or a small settlement up to a range of 150 ft (subject to the GM) at
+    4th.
+- name: Harm
+  id: oath_harm
+  group: oath
+  lvl: '1'
+  types: [necromancy, transmutation]
+  casting: action
+  components: verbal, somatic
+  range: touch
+  effect: |-
+    Make a spell attack against a creature within melee range. On a success, deal 3d6 + your casting modifier necrotic damage. This damage cannot be blocked.
+
+    Upcast: Per spell slot level above 1st, increase damage by 1d6.
+- name: Heal
+  id: oath_heal
+  group: oath
+  lvl: '1'
+  types: [abjuration, transmutation]
+  casting: action
+  components: verbal, somatic
+  range: touch
+  effect: Heal a creature for 1d8 + your casting modifier damage.
+  higher_levels: Per spell slot level above 1st, increase healing by 1d8.
+- name: Ignite
+  id: oath_ignite
+  group: oath
+  lvl: '1'
+  types: [oath 1, evocation]
+  casting: action
+  components: verbal, somatic
+  duration: combat
+  range: touch
+  effect: As an action, try to grab a creature or object within reach. The target takes 2d8 fire damage
+    and gains one stack of Burning. A creature aware of you can negate the spell with a successful Dexterity
+    save.
+  higher_levels: Each slot level above 1st adds 1d8 initial fire damage and one stack of Burning.
+- name: Know other
+  id: oath_know_other
+  group: oath
+  lvl: '1'
+  types: [divination, enchantment]
+  casting: action
+  components: none
+  range: 30 feet
+  effect: As an action, compel a creature within range to make a charisma save. On a failure, you know
+    their current highest concern or desire, as well as emotional state.
+- name: Piercing word
+  id: oath_piercing_word
+  group: oath
+  lvl: '1'
+  types: [necromancy, enchantment]
+  casting: action
+  components: verbal
+  range: 30 feet.
+  effect: As an action, cause a creature within range that can hear you and understand you to take 2d8
+    + your casting modifier damage. The damage can be either psychic, or necrotic. The creature must make
+    a wisdom save. On a success, they take half damage. On a failure, they become shocked for 1d4 rounds.
+  higher_levels: Per spell slot level above 1st, increase damage by 1d10.
+- name: Promise
+  id: oath_promise
+  group: oath
+  lvl: '1'
+  types: [divination]
+  casting: action
+  components: verbal, somatic, focus (ring, necklace, or crown)
+  range: self
+  effect: As an action, briefly cause an aura of light to surround you, indicating to others that you
+    mean them no harm. Creatures generally see this as being an indication of safety. If you ever cause
+    harm one that you have given a promise of peace to, or use it to ensnare, trap, or grapple a creature,
+    you can never cast it again.
+- name: Question evil
+  id: oath_question_evil
+  group: oath
+  lvl: '1'
+  types: [divination, oath 1]
+  casting: action
+  components: verbal, somatic
+  duration: instant
+  range: 60 ft
+  effect: |-
+    As an action, ask target entity a question. The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity. It hears the question and is made aware of the casters presence. It must make a wisdom save, and must answer to the best of its ability on a failure, being granted telepathy if it cannot speak, just for the answer.
+
+    The target must be an undead, eldritch, occult, infernal, fiendish or demonic entity.
+  higher_levels: If cast at 3rd level, the target can be asked 2 other questions on a failed save.
+- name: Runes of devilry
+  id: oath_runes_of_devilry
+  group: oath
+  lvl: '1'
+  types: [Abjuration, necromancy, concentration]
+  casting: action
+  components: verbal, somatic, material (chalk, paint, or other substance to inscribe or draw with)
+  duration: 2d6 rounds
+  range: special
+  effect: |-
+    As an action, write runes of fire and devilry on a creature within 10 feet, an object in your possession, or on a 5 ft square on a surface within 15 feet.
+
+    When cast on creature - The creature must make a dexterity save, and the caster must make a concentration check to not miscast the spell. On a failed save, deal 1d4 fire damage to the creature, then give it resistance to fire damage. At any point during the casting of the spell, the caster can spend a bonus action to deal 1d6 extra fire damage to the creature, and can choose to make it nonlethal.
+
+    When cast on a weapon - The weapons attacks deal an additional 1d6 fire damage and are treated as magical, and gains the Critical I property.
+
+    When cast on an item - grant the item fire immunity.
+
+    When cast on an area - create a sigil of fire. Any creature that steps on it take 2d6 + casting bonus fire damage, and must make a dexterity save to halve it. The sigil is hidden with a DC of 10 + the casters disguise bonus. Surrounding creatures within 5 feet of the blast must do the same for half damage.
+
+  higher_levels: Per spell slot level above 1st, increase any damage dealt by 1d6, except the initial damage dealt when cast on a creature.
+- name: Rune of light
+  id: oath_rune_of_light
+  group: oath
+  lvl: '1'
+  types: [Oath 1, Abjuration]
+  casting: action
+  components: verbal, somatic
+  duration: 1 day
+  range: 10 ft
+  effect: |-
+    As an action, speak a rune of light into being upon a creature, which dims to imperceptibility in 1 turn, but remains for a day. Such a rune is invisible to mortals, but perceptible by eldritch, undead, profane, psychic, or celestial entities. The target gains a single 1d8 dice of light, which lasts for a day or until used.
+
+    A die of light can be granted as a bonus to a save vs an eldritch, undead, profane, psychic, or elemental creatures abilities, in place of a rest die, or as a bonus to a skill check made to seek safety, or to reduce incoming damage by the amount rolled from the dice.
+- name: Sanctuary
+  id: oath_sanctuary
+  group: oath
+  lvl: '1'
+  types: [Abjuration, concentration]
+  casting: action
+  components: verbal, somatic
+  duration: concentration, up to 3 * casting bonus rounds (min 3)
+  range: 30 feet sphere around the caster
+  effect: Create a 15 foot radius circle. It can either follow a target as an aura, or remain in a static
+    location. All attacks made by or against creatures in the circle have disadvantage and a block DC
+    of 8. Whenever a creature within the area is damaged or damages another creature, you must remake
+    a concentration check to not lose concentration of the spell.
+- name: Smite
+  id: oath_smite
+  group: oath
+  lvl: '1'
+  types: [Evocation]
+  casting: bonus action
+  components: verbal, somatic, melee attack
+  duration: 2 rounds.
+  range: 40 feet
+  effect: |-
+    As a bonus action, when landing a hit on a creature, also deal 2d6 radiant damage to the target.
+
+  higher_levels: Per spell slot level above 1st, increase the damage dealt by 1d6.
+- name: Suppress
+  id: oath_suppress
+  group: oath
+  lvl: '1'
+  types: [Abjuration, necromancy, concentration]
+  casting: action
+  components: verbal, somatic
+  duration: special
+  range: 40 feet
+  effect: |-
+    As an action, suppress a creature within range. The creature must make a charisma save at the start of their turn. On a failure, the creature has disadvantage on attacks, and creatures that must make saves against their abilities have advantage. On a success, the spell ends. The creature can retry the save at the start of their turn as a bonus action. The concentration can last up to a number of rounds equal to 2 * your casting bonus (min 1)
+
+  higher_levels: Per spell slot level above 1st, you can take 1 damage to fatigue to ignore a successful save by the target once.
+- name: Temperance
+  id: oath_temperance
+  group: oath
+  lvl: '1'
+  types: [Abjuration]
+  casting: action
+  components: verbal, somatic
+  duration: 3d4 turns
+  range: reach
+  effect: Bless a creature with temporary health. For the next 3d4 turns, if the creature has less than
+    1 temporary health, they gain 2 temporary health.
+- name: Withstand
+  id: oath_withstand
+  group: oath
+  lvl: '1'
+  types: [evocation, abjuration]
+  casting: action
+  components: verbal, somatic
+  duration: instant
+  range: 10 ft area
+  effect: As an action, repel all creatures within 10 feet. All creatures within 10 feet of the caster
+    must make a constitution save. On a failure, they are pushed back 10 feet and knocked prone. After
+    successfully casting the spell, the caster restores 1 fatigue and gains 1d4 temporary health.
+
+- name: Palm of force
+  id: oath_palm_of_force
+  group: oath
+  lvl: '1'
+  types: [evocation, abjuration]
+  casting: reaction or action
+  components: verbal, somatic
+  duration: 1d6 rounds
+  range: 15ft, 30ft ray, or 20ft cone.
+  effect: |-
+    As an action, push your open palm and conjure a pushing force, doing one of the following:
+
+    * Create a ray of force up to a range of 30ft. Creatures hit by the ray must make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.
+    * Create a 20ft cone of force. Creatures hit by the cone must make a dexterity save, taking 3d4 bludgeoninng damage on a failure and half as much on a success.
+
+    Or as a reaction to an enemy entering 15 of you, you may force them to make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.
+
+    Creatures that critically fail their dexterity save are knocked prone.
+  higher_levels: per slot level above 1st, increase all damage by 1d4, and increase the cone and ray distance by 5ft.
+
+- name: Firetongue
+  id: oath_firetongue
+  group: oath
+  lvl: '1'
+  types: [evocation, divination, conjuration]
+  casting: action
+  components: verbal(Infernal), somatic, material(fire)
+  duration: varies
+  range: 30ft
+  effect: |-
+    As an action, speak the language of fire into a flame and achieve one of the following effects:
+
+    * Fire serpent - Cause a serpent of fire to leap out of the flame and bite at a creaure within spell range. Make a spell attack against the target, dealing 3d6 fire damage on a hit, and setting the target on fire on a critical strike. The target may attempt to block.
+    * Flame, reveal - Cause a fire to depict what you have seen in its flames, from your perspective when you saw it. The fire may depict up to 1 minute of experience.
+    * Feed flame - Cause a burning creature on fire to worsen the condition by 1 (extra burning condition.) If a creature dies while burning, you regain 1 rest dice.
+  higher_levels: Per slot level above 1st, increase "fire serpent" damage by 1d6, increase "Flame, reveal" duration by 1 minute, and feed flame condition amount by 1.
+  
+- name: Abyssal curse
+  id: oath_abyssal_curse
+  group: oath
+  lvl: '1'
+  types: [necromancy, divination]
+  casting: action
+  components: verbal(abyssal), somatic
+  duration: instant
+  range: 30ft
+  effect: |-
+    As an action, utter an abyssal curse and invoke dark magic on a target creature, forcing them to make a wisdom saving throw. On a failure, the target takes 1d10 + religion bonus necrotic damage, and half as much on a failure. If the target critically fails the save, they become shaken for 1 hour.
+  higher_levels: Per spell slot level above 1st, increase range by 10ft and damage by 1d10.
+
+- name: Forgefathers Blessing
+  id: oath_forgerfathers_blessing
+  group: oath
+  lvl: '1'
+  types: [abjuration, divination]
+  casting: action
+  components: verbal(dwarven)
+  duration: 1 minute
+  range: 10ft
+  effect: |-
+    As an action, speak the forgefathers blessing on creature, restoring 1 block to them, and granting them a +1 bonus to AC and block checks for 1 minute.
+  higher_levels: |-
+    Per spell slot level above 1st, increase number of creatures you can bless at once with this spell by 1. 
+    If cast using a lvl 3 spell slot or higher, the duration is increased to 1 hour.
+
+- name: Golden spear
+  id: oath_golden_spear
+  group: oath
+  lvl: '1'
+  types: [evocation]
+  casting: bonus action
+  components: verbal, thrown attack(spear throw)
+  duration: instant
+  range: touch
+  effect: |-
+    When making a thrown spear or polearm attack, you may cast this spell as a bonus action to infuse it with power, granting the spear the following bonuses for the attack:
+    * an extra 20/40 ft of range
+    * +1d8 bonus lightning damage
+    * +1d8 bonus radiant damage
+    * The attack gains the breach property, requiring 2 instances of block to negate.
+
+  higher_levels: Per spell slot level above 1st, increase lightning and radiant damage by 1d8.
+
+- name: Seanse of prayer
+  id: oath_seanse_of_prayer
+  group: oath
+  lvl: '1'
+  types: [divination]
+  casting: 10 minutes(ritual)
+  duration: 1 hour
+  range: self
+  effect: |-
+    Over the course of 10 minutes, prepare yourself and invoke a prayer to the powers above(the gods, the ancestors, or the embodiment of your oaths.)
+
+    The caster must speak the prayer, gaining (at least one) the following benefits, if the GM deems it worthy and within the power of the higher powers to grant:
+    * Restore 1 block, 1 fatigue, and 1d6 HP.
+    * +1 bonus to a skill of choice for the duration.
+    * Grant a small insight into a subject matter, or a direct message from the GM. The information may not exceed the complexity and format of a simple sentence to the caster (Subject to GM.)
+
+    Depending on the skill of the performed prayer, the higher powers being prayed to, and the casters nature, the GM may extend the duration, increase one or multiple bonuses granted by the spell, 
+    or permit the effect to target a close ally of the caster.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: 'Choose an upgrade once you reach a +7, +10, and +13 bonus to religion:'
+      unlock:
+        skill: Religion
+        bonuses: [7, 10, 13]
+    items:
+      - name: To overcame mine enemies
+        id: upgrade_1
+        desc: The spell may grant a +1 bonus to weapon and spell damage as one of its benefits to the caster.
+        type: solo
+      - name: To have the strength and will to endure
+        id: upgrade_2
+        desc: The spell may grant a +1 bonus to saves as one of its benefits to the caster.
+        type: solo
+      - name: To help mine allies
+        id: upgrade_3
+        desc: The spell may grant its benefits to an ally instead of yourself
+        type: solo

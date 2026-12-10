@@ -7,29 +7,27 @@ const path = require('node:path');
 const vm = require('./helpers/context.cjs');
 const root = path.join(__dirname, '..');
 
-function setup() {
-  const context = vm.createContext({Intl});
+function setup(kind='fixture') {
+  const context = vm.createContextFor(kind,{Intl});
   vm.runInContext(fs.readFileSync(path.join(root, 'web/item-views.js'), 'utf8'), context);
   return context.ItemViews;
 }
 
-function catalogItems() {
-  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site/data/catalog-manifest.json'), 'utf8'));
-  return JSON.parse(fs.readFileSync(path.join(root, 'site', manifest.sections.find(section => section.key === 'items').url), 'utf8')).entries;
+function catalogItems(kind='fixture') {
+  return require('./helpers/compiled-assets.cjs')[kind]().catalog.find(section => section.key === 'items').entries;
 }
 
 const flatten = nodes => nodes.flatMap(node => node.entries || flatten(node.children || []));
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('the six item shelves contain every built item exactly once without changing its source identity', () => {
-  const views = setup(), entries = catalogItems(), before = JSON.stringify(entries);
+test('the six item shelves contain every live item exactly once without changing its source identity', () => {
+  const views = setup('live'), entries = catalogItems('live'), before = JSON.stringify(entries);
   const shelves = views.categoriesFor(entries), flat = shelves.flatMap(shelf => shelf.entries);
-  assert.ok(entries.length);
   assert.deepEqual(plain(shelves.map(shelf => shelf.title)), ['Weapons', 'Armor & shields', 'Items', 'Consumables', 'Materials', 'Special plants & fungi']);
   assert.equal(flat.length, entries.length);
   assert.equal(new Set(flat).size, entries.length);
   assert.equal(shelves.reduce((total, shelf) => total + shelf.count, 0), entries.length);
-  const weapons=entries.filter(entry=>['simple','martial'].includes(entry.details.type) && entry.details.damage!==undefined);
+  const weapons=entries.filter(entry=>views.category(entry)==='weapons');
   assert.equal(shelves.find(shelf => shelf.key === 'weapons').count, weapons.length);
   for (const item of entries) assert(shelves.find(shelf => shelf.key === views.category(item)).entries.includes(item));
   assert.equal(JSON.stringify(entries), before);

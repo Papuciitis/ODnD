@@ -1,13 +1,11 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const vm=require('./helpers/context.cjs'),root=path.resolve(__dirname,'..'),plain=value=>JSON.parse(JSON.stringify(value));
-const localPython=path.join(root,'.venv','Scripts','python.exe'),python=process.env.PYTHON||(fs.existsSync(localPython)?localPython:'python');
-const fixture=JSON.parse(cp.execFileSync(python,['-c',[
-  'import json', 'from pathlib import Path', 'from odnd.catalog.compiler import compile_data',
-  "c={s['key']:s['entries'] for s in compile_data(Path('data'))}",
-  "d=next((x['details']['builder'] for x in c['rules'] if x['name']=='Many Dudes — Dwarf builder'),None)",
-  "print(json.dumps({'definition':d,'catalog':{k:c[k] for k in ['items','races','spells','monsters']}}))"
-].join('\n')],{cwd:root,encoding:'utf8',maxBuffer:30*1024*1024}));
+const sections=require('./helpers/catalog.cjs')();
+const fixture={
+  definition:sections.find(section=>section.key==='rules').entries.find(entry=>entry.name==='Many Dudes — Dwarf builder').details.builder,
+  catalog:Object.fromEntries(sections.filter(section=>['items','races','spells','monsters'].includes(section.key)).map(section=>[section.key,section.entries])),
+};
 function setup(){
   const context=vm.createContext({});
   vm.runInContext(fs.readFileSync(path.join(root,'web/creature-cr.js'),'utf8'),context);

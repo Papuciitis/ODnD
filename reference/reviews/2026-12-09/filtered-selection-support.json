@@ -1,0 +1,81 @@
+{
+  "scope": "Generic filtering for borrowed core-option selections",
+  "files": [
+    "odnd/character/character_selections.py",
+    "web/character-selections.js",
+    "tests/test_shared_selections.py",
+    "tests/character-shared-selections.test.cjs"
+  ],
+  "authoring": {
+    "choiceType": "core-option",
+    "example": {
+      "excludeOptions": [
+        "Hex Discipline"
+      ]
+    },
+    "accepted": "An optional list of distinct nonempty option names. Each exact, case-sensitive name must resolve to one native option across the queried groups. The name comparison follows the existing option selector. An empty list excludes nothing.",
+    "errors": "Invalid lists, duplicate names, unknown names, ambiguous names, and option IDs supplied in place of names are rejected.",
+    "compiledShape": {
+      "excludeOptions": [
+        "Excluded option"
+      ],
+      "excludedOptionIds": [
+        "native-option-id"
+      ],
+      "groups": [
+        {
+          "groupId": "native-group-id",
+          "options": [
+            {
+              "id": "native-option-id",
+              "name": "Excluded option"
+            },
+            {
+              "id": "another-option-id",
+              "name": "Another option"
+            }
+          ]
+        }
+      ]
+    },
+    "effect": "The filter applies only to the requesting choice. The complete native group, option IDs and grants are retained. The client omits excluded options before applying saved-choice and ownership rules, so stale answers remain saved and inactive."
+  },
+  "verification": {
+    "before": [
+      {
+        "command": ".\\.venv\\Scripts\\python.exe -m unittest -v tests.test_shared_selections",
+        "exitCode": 1,
+        "tests": 8,
+        "errors": 5,
+        "evidence": "Three new or extended test methods stopped at the schema before resolving or compiling native names. ValueError: source.choice: unsupported fields excludeOptions."
+      },
+      {
+        "command": "node --test --test-name-pattern 'a filtered follow-up' tests/character-shared-selections.test.cjs",
+        "exitCode": 1,
+        "tests": 1,
+        "failures": 1,
+        "evidence": "The excluded native option remained in the derived follow-up menu after selecting it in saved answers."
+      }
+    ],
+    "after": [
+      {
+        "command": ".\\.venv\\Scripts\\python.exe -m unittest -v tests.test_shared_selections",
+        "exitCode": 0,
+        "tests": 8,
+        "failures": 0,
+        "evidence": "Schema and compiler coverage confirms the actual ID, preserved native payload, and rejection of invalid, unknown and ambiguous names."
+      },
+      {
+        "command": "node --test tests/character-shared-selections.test.cjs",
+        "exitCode": 0,
+        "tests": 27,
+        "failures": 0,
+        "evidence": "Stale excluded answer is preserved but inactive, allowed borrowed option grants +7 HP, and ordinary native option still grants +5 HP."
+      },
+      {
+        "command": "git diff --check -- odnd/character/character_selections.py web/character-selections.js tests/test_shared_selections.py tests/character-shared-selections.test.cjs",
+        "exitCode": 0
+      }
+    ]
+  }
+}

@@ -34,7 +34,7 @@ entries:
   - name: Surgical Needle
     description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 4 piercing
       damage.'
-  - name: Emergency Surgery (3/day)
+  - name: "Emergency Surgery (3/Day)"
     description: |-
       Touch one living creature and expend a prepared medical kit to restore 2d8 + 4 HP; the daily use and kit are both consumed.
   ability_score_status: reconstructed
@@ -84,10 +84,10 @@ entries:
   - name: Suture Launcher
     description: |-
       Ranged attack: +7 to hit, range 30/60 ft., one target; Block DC 15. Unblocked strike: 2d6 + 4 piercing damage. DC 15 Strength save or Snared until the end of its next turn. Can spend an action for a DC 15 Athletics/Acrobatics check to end it early. Capacity 1, Reload I; must reload after each shot.
-  - name: Graft Repair (3/day)
+  - name: "Graft Repair (3/Day)"
     description: |-
       Touch a living creature or construct with flesh components; restore 2d8 + 4 HP. Requires a prepared surgical kit, consumed.
-  - name: Build Stitchwork (1/day)
+  - name: "Build Stitchwork (1/Day)"
     description: |-
       At a working surgical station with four Medium corpses, spend a full-round action to create one Stitched Flesh Hulk within 5 ft.; maximum one living hulk created by this surgeon. It obeys for 1 hour then becomes independent, taking normal turns immediately after the surgeon. This is an enemy-specific construction power, not a player spell.
   ability_score_status: reconstructed
@@ -95,7 +95,7 @@ entries:
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   skills: Medicine +7, Arcana +7
   equipment:
-  - name: Butchers cleaver
+  - name: "Butcher's Cleaver"
     description: |-
       unwieldy; inaccurate; tool. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
   - name: Suture launcher

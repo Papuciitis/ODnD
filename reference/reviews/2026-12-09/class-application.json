@@ -1,0 +1,279 @@
+{
+  "changedFiles": [
+    "data/classes/alchemist/base.yaml",
+    "data/classes/bard/base.yaml",
+    "data/classes/druid/wildshaper.yaml",
+    "data/classes/monk/adversary.yaml",
+    "data/classes/ranger/wanderer.yaml",
+    "data/classes/sorcerer/arcanist.yaml",
+    "data/classes/sorcerer/ascended-sorcerer.yaml",
+    "data/classes/sorcerer/wildmage.yaml"
+  ],
+  "records": [
+    {
+      "index": 11,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Class rule questions",
+        "name": "Wildshaper",
+        "decision": "approved",
+        "notes": "poison bite is meant to just add an extra 1d8 poison damage in that sentence. the \"if\" is a typo. Slime coating is meant to have the points for the transformation. please fix."
+      },
+      "changedFiles": [
+        "data/classes/druid/wildshaper.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Poison Bite",
+          "before": "      * Poison Bite - Requires lizard, amphibian, or serpent form. If your bite attack deals an extra 1d8 poison damage. If your bite attack applies the poisoned condition, then the DC for it is increased by 2. Repeatable.",
+          "after": "      * Poison Bite - Requires lizard, amphibian, or serpent form. Your bite attack deals an extra 1d8 poison damage. If your bite attack applies the poisoned condition, then the DC for it is increased by 2. Repeatable."
+        },
+        {
+          "title": "Slime Coating",
+          "before": "      * Slime Coating - Requires amphibian form. You start each with 4 points of slime coating, regaining all when you become submerged. A point can be removed when attacked or contacted as a reaction to do one of the following:\n        * reduce incoming bludgeoning, force, or fire damage by 1d6\n        * deal 1d4 + constitution poison damage to all creatures in contact\n        * make a surface you are on difficult slippery (DC 15 trip) terrain for 1 minute. Does not function when dry (Subject to GM.)",
+          "after": "      * Slime Coating - Requires amphibian form. You start each transformation with 4 points of slime coating, regaining all when you become submerged. A point can be removed when attacked or contacted as a reaction to do one of the following:\n        * reduce incoming bludgeoning, force, or fire damage by 1d6\n        * deal 1d4 + constitution poison damage to all creatures in contact\n        * make a surface you are on difficult slippery (DC 15 trip) terrain for 1 minute. Does not function when dry (Subject to GM.)"
+        }
+      ],
+      "automationEffects": "Existing Wildshape Trait List choice source and pick counts remain in place.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 12,
+      "feedback": {
+        "source": "classes/sorcerer/wildmage.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Wildmage — Wild Magic List / Slight Miscast",
+        "decision": "",
+        "notes": "remove all hex reference from this please."
+      },
+      "changedFiles": [
+        "data/classes/sorcerer/wildmage.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Slight Miscast",
+          "before": "      * Slight Miscast - Either roll a d8 (d6 for hex) die to retarget an adjacent tile when targeting a point, choose an adjacent creature or object when targeting a creature or object with touch or attacks, or a nearby valid creature within range when targeting a creature within range.",
+          "after": "      * Slight Miscast - Either roll a d8 to retarget an adjacent tile when targeting a point, choose an adjacent creature or object when targeting a creature or object with touch or attacks, or a nearby valid creature within range when targeting a creature within range."
+        }
+      ],
+      "automationEffects": "Rule text only.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 13,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Class rule questions",
+        "name": "Wildmage",
+        "decision": "",
+        "notes": "stasis is meant to have the 1d3 decide the type of duration, yes. you may fix the wording a bit.\nGathering is meant to just apply to the creatures affected. alter text pls."
+      },
+      "changedFiles": [
+        "data/classes/sorcerer/wildmage.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Stasis",
+          "before": "      * Stasis - the tiles the caster occupies become frozen in time for the next 1d3(1d4-1 rounds, 1d10 minutes, 1d12 hours.) the caster and frozen creatures are impervious to outside effects for the duration.",
+          "after": "      * Stasis - The tiles the caster occupies become frozen in time. Roll 1d3 to determine the duration: 1 = 1d4 - 1 rounds, 2 = 1d10 minutes, 3 = 1d12 hours. The caster and frozen creatures are impervious to outside effects for the duration."
+        },
+        {
+          "title": "Gathering",
+          "before": "      * Gathering - 1d4 random targets are chosen from among the caster, all creatures within 10 ft of the caster, and all creatures targeted by the spell. The targeted creatures have their hair, beards, manes, and mustaches grow long and appear sagelike. The 4 creatures can speak sylvan so long as the hair is not cut. All targets lose 1 month from their natural lifespan.",
+          "after": "      * Gathering - Choose 1d4 creatures at random from among the caster, all creatures within 10 ft of the caster, and all creatures targeted by the spell. The chosen creatures' hair, beards, manes, and mustaches grow long and appear sagelike. The chosen creatures can speak Sylvan so long as their hair is not cut. Each chosen creature loses 1 month from its natural lifespan."
+        }
+      ],
+      "automationEffects": "Rule text only.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 16,
+      "feedback": {
+        "source": "classes/ranger/wanderer.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Wanderer — Experience / Hex Training",
+        "decision": "",
+        "notes": "remove hex alltogether."
+      },
+      "changedFiles": [
+        "data/classes/ranger/wanderer.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Hex Training",
+          "before": "    - name: \"Hex Training\"\n      rules: |\n        Learn a minor and major hex. Can be taken again to learn a greater hex. Can be taken a third time to learn a minor hex and gain 3 hex upgrades in any combination of your choice.",
+          "after": null
+        }
+      ],
+      "automationEffects": "The native Experience menu loses this option and still grants three picks.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 17,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Class rule questions",
+        "name": "Wanderer",
+        "decision": "",
+        "notes": "thats a mistake. Remove \"bearing runes\""
+      },
+      "changedFiles": [
+        "data/classes/ranger/wanderer.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Bearing Runes",
+          "before": "    - name: \"Bearing Runes\"\n      rules: |\n        Your rune-bearer item has 2 more max points of power. Gain a +1 bonus to checks made to enchant, create, dispel, or identify items.",
+          "after": null
+        }
+      ],
+      "automationEffects": "The native Just a Weary Traveler... menu loses this option and still grants three picks.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 35,
+      "feedback": {
+        "source": "classes/monk/adversary.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Adversary — Darkened Path / Hex discipline -> Hex Mastery",
+        "decision": "",
+        "notes": "remove hex related sub-abilities, preserve the rest."
+      },
+      "changedFiles": [
+        "data/classes/monk/adversary.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Hex discipline -> Hex Mastery",
+          "before": "      * Hex discipline -> Hex Mastery - Learn 1 minor hex, 1 major hex, and 1 greater hex. Upgrade a single hex you know, do so 5 times.",
+          "after": null
+        }
+      ],
+      "automationEffects": "Rule text only. The other Darkened Path upgrades are preserved.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 36,
+      "feedback": {
+        "source": "classes/monk/adversary.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Adversary — Delve Further",
+        "decision": "",
+        "notes": "remove hex sub abilitites please."
+      },
+      "changedFiles": [
+        "data/classes/monk/adversary.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Delve Further",
+          "before": "  - name: \"Delve Further\"\n    rules: At 11th monk level, either choose an extra Pursuant of the ways (monk 1) ability which is immediately upgraded\n      through darkened path or an extra monk training (monk 3) ability.\n    choice_layout:\n      groups:\n      - label: \"Upgrade list\"\n        count: 1\n        options:\n        - name: \"1 Extra: Pursuant of the Ways\"\n          automation:\n            baseGrants:\n            - target:\n                feature: \"Pursuant of the Ways\"\n                group: Choose features\n                entry:\n                - classes\n                - Base class\n                - Monk\n              count: 1\n        - name: \"1 Extra: Monk Training\"\n          automation:\n            baseGrants:\n            - target:\n                feature: \"Monk Training\"\n                group: Choose features\n                entry:\n                - classes\n                - Base class\n                - Monk\n              count: 1",
+          "after": "  - name: \"Delve Further\"\n    rules: At 11th monk level, choose either an extra Pursuant of the Ways (monk 1) ability other than Hex Discipline,\n      which you immediately upgrade through Darkened Path, or an extra Monk Training (monk 3) ability.\n    choice_layout:\n      groups:\n      - label: \"Upgrade list\"\n        count: 1\n        options:\n        - name: \"1 Extra: Pursuant of the Ways\"\n          automation:\n            baseGrants:\n            - target:\n                feature: \"Pursuant of the Ways\"\n                group: Choose features\n                entry:\n                - classes\n                - Base class\n                - Monk\n              count: 1\n        - name: \"1 Extra: Monk Training\"\n          automation:\n            baseGrants:\n            - target:\n                feature: \"Monk Training\"\n                group: Choose features\n                entry:\n                - classes\n                - Base class\n                - Monk\n              count: 1"
+        }
+      ],
+      "automationEffects": "Both bonus choice routes still use their original local baseGrants.",
+      "unresolvedQuestions": [
+        "The original Pursuant of the Ways grant is unrestricted and can still supply Hex Discipline in the character builder. Its printed exclusion needs matching automation. Base Monk retains Hex Discipline as an ordinary pick."
+      ]
+    },
+    {
+      "index": 37,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Class rule questions",
+        "name": "Alchemist",
+        "decision": "",
+        "notes": "those are old and dont exist anymore. leave reference only to content that exists. the intent is to have the 1st archetype at lvl 4, then 2nd at lvl 7th, and  3rd at 10th."
+      },
+      "changedFiles": [
+        "data/classes/alchemist/base.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Superseded archetype draft note",
+          "before": "  draft_note: The third archetype is gained at level 10; its available archetype choices have not yet been supplied.",
+          "after": null
+        },
+        {
+          "title": "First and second archetype choices",
+          "before": "  - name: \"1st Archetype\"\n    rules: |-\n      At 4th alchemist level, choose your 1st archetype:\n\n      * Brewer\n      * powder-keeper\n      * Experimenter\n      * Mycologist\n  - name: \"2nd Archetype\"\n    rules: |-\n      At 7th level, choose your 2nd archetype:\n\n      * Engineer\n      * Smuggler",
+          "after": "  - name: \"1st Archetype\"\n    rules: At 4th alchemist level, choose your first Alchemist archetype from those available at your Alchemist level.\n  - name: \"2nd Archetype\"\n    rules: At 7th alchemist level, choose a second Alchemist archetype available at your level that you have not already chosen."
+        },
+        {
+          "title": "Third archetype choice",
+          "before": "  - name: \"3rd Archetype\"\n    rules: At 10th Alchemist level, choose your third archetype.",
+          "after": "  - name: \"3rd Archetype\"\n    rules: At 10th alchemist level, choose a third Alchemist archetype available at your level that you have not already chosen."
+        }
+      ],
+      "automationEffects": "All three slots use the existing Alchemist archetype group and per-archetype minimum levels. The builder already prevents duplicate picks. Existing archetype features and class levels are preserved.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 47,
+      "feedback": {
+        "source": "classes/sorcerer/arcanist.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Arcanist — Arcanist Traits / Cantrip Manipulation",
+        "decision": "",
+        "notes": "remove hex reference."
+      },
+      "changedFiles": [
+        "data/classes/sorcerer/arcanist.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Cantrip Manipulation",
+          "before": "    - name: \"Cantrip Manipulation\"\n      rules: |-\n        Upgrade a cantrip or hex you know twice. Your MP maximum is increased by 1.\n      bonuses:\n        metamagicMaximum: 1\n      automation:\n        choices:\n        - key: spell-upgrade-target\n          label: Cantrip or hex to upgrade\n          type: owned-target\n          scope: spells\n          filter: upgradeable-spell\n        grants:\n        - from: spell-upgrade-target\n          count: 2",
+          "after": "    - name: \"Cantrip Manipulation\"\n      rules: |-\n        Upgrade a cantrip you know twice. Your MP maximum is increased by 1.\n      bonuses:\n        metamagicMaximum: 1\n      automation:\n        choices:\n        - key: spell-upgrade-target\n          label: Cantrip to upgrade\n          type: owned-target\n          scope: spells\n          filter: upgradeable-cantrip\n        grants:\n        - from: spell-upgrade-target\n          count: 2"
+        }
+      ],
+      "automationEffects": "Cantrip Manipulation filters to upgradeable cantrips and still grants two upgrades and +1 maximum MP.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 50,
+      "feedback": {
+        "source": "classes/sorcerer/ascended-sorcerer.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Ascended Sorcerer — Maturated Sorcerer Traits / Arcane Intuition",
+        "decision": "",
+        "notes": "just remove hex reference."
+      },
+      "changedFiles": [
+        "data/classes/sorcerer/ascended-sorcerer.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Arcane Intuition",
+          "before": "    - name: \"Arcane Intuition\"\n      rules: |\n        Upgrade every cantrip or hex you know an additional time.\n      automation:\n        choices:\n        - key: chosen-upgrades\n          label: Cantrips, hexes and chosen upgrades\n          type: text\n          optional: true",
+          "after": "    - name: \"Arcane Intuition\"\n      rules: |\n        Upgrade every cantrip you know an additional time.\n      automation:\n        choices:\n        - key: chosen-upgrades\n          label: Cantrips and chosen upgrades\n          type: text\n          optional: true"
+        }
+      ],
+      "automationEffects": "The original optional free-text field still records chosen upgrades, now for cantrips.",
+      "unresolvedQuestions": []
+    },
+    {
+      "index": 52,
+      "feedback": {
+        "source": "classes/bard/base.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Bard — Bardic Traits",
+        "decision": "",
+        "notes": "just remove hex casting and references to hexes."
+      },
+      "changedFiles": [
+        "data/classes/bard/base.yaml"
+      ],
+      "excerpts": [
+        {
+          "title": "Magical Talent",
+          "before": "  - name: \"Magical Talent\"\n    rules: |-\n      At 1st bard level, you gain the ability to learn magic in an improvised way.\n\n      Talent spell learning - You can learn up to as many spells as indicated on your talent spells array. Talent spells can be learned by:\n\n      * Learning from someone who knows how to cast the spell. This requires both of you to spend a rest die during a short rest.\n      * Learning the spell after seeing it be cast in the wild. This requires you to spend a rest die during the next rest and make a talent check with disadvantage during a rest.\n      * Learning a spell from a scroll, spell book, or magical item. This requires you to spend a rest die during a rest and make a talent check with disadvantage. On a failure, the spell is miscast, or the scroll is used up (Subject to GM.)\n      * Attempt to recall a previous talent spell you once knew. This requires you to spend a rest die during a rest and make a talent check.\n\n      Talent check - A talent check can be a charisma check or an arcana check vs the save DC of the spell. The spell learned cannot exceed 1/2 your bard level. When learning a new talent spell, you can replace an already known spell with a new spell. These spells can be of any magical school or class.\n\n      Casting - You can spend a number of rest dice equal to the level at which you wish to cast the spell (1/2 your level max, rounded up.) Talent spells you cast use charisma as their casting modifier.\n\n      Hex practice - You can learn lesser, major, and greater hexes as equivalent level 1, level 2, and level 3 spells.",
+          "after": "  - name: \"Magical Talent\"\n    rules: |-\n      At 1st bard level, you gain the ability to learn magic in an improvised way.\n\n      Talent spell learning - You can learn up to as many spells as indicated on your talent spells array. Talent spells can be learned by:\n\n      * Learning from someone who knows how to cast the spell. This requires both of you to spend a rest die during a short rest.\n      * Learning the spell after seeing it be cast in the wild. This requires you to spend a rest die during the next rest and make a talent check with disadvantage during a rest.\n      * Learning a spell from a scroll, spell book, or magical item. This requires you to spend a rest die during a rest and make a talent check with disadvantage. On a failure, the spell is miscast, or the scroll is used up (Subject to GM.)\n      * Attempt to recall a previous talent spell you once knew. This requires you to spend a rest die during a rest and make a talent check.\n\n      Talent check - A talent check can be a charisma check or an arcana check vs the save DC of the spell. The spell learned cannot exceed 1/2 your bard level. When learning a new talent spell, you can replace an already known spell with a new spell. These spells can be of any magical school or class.\n\n      Casting - You can spend a number of rest dice equal to the level at which you wish to cast the spell (1/2 your level max, rounded up.) Talent spells you cast use charisma as their casting modifier."
+        }
+      ],
+      "automationEffects": "Bardic Traits already contained no hex option and its two level-2 picks and its extra level-3 pick are preserved. The sole Bard base class hex practice paragraph was under Magical Talent.",
+      "unresolvedQuestions": []
+    }
+  ],
+  "verification": "Compiled 19 owners from the affected class subset and checked current choices against baseline metadata."
+}

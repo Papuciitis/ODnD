@@ -1,10 +1,11 @@
 """Declared actions validate data without registering source names."""
-import unittest
 
+from tests.fixture_data import FixtureTestCase
+import unittest
 from odnd.character.character_actions import actions, resources
 
 
-class ActionSchemaTests(unittest.TestCase):
+class ActionSchemaTests(FixtureTestCase):
     def test_compiler_integer_strings_normalize_without_accepting_floats_or_booleans(self):
         value = resources([{"key": "favor", "maximum": "1"}], "Compiler source")
         self.assertEqual(value[0]["maximum"], 1)

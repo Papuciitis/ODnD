@@ -1,12 +1,13 @@
 """Reader trees retain the character hierarchy without turning recipes into skills."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from pathlib import Path
 import tempfile
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
 
 
-class ClassReadingTests(unittest.TestCase):
+class ClassReadingTests(FixtureTestCase):
     def compile(self, view='skill-tree', body=None):
         if body is None:
             body = ('Choose two skills from this tree.\n\n'

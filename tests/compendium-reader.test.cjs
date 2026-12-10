@@ -15,6 +15,125 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('named rule links find current titles regardless of capitalization', async () => {
+  const h=boot({rules:[entry('Using Converted Monsters','Monsters',{description:'Current conversion instructions.'})]});
+  await h.route('#section=rules&group=Monsters&entry=Using+converted+monsters');
+  assert.match(h.reader.textContent,/Current conversion instructions/);
+  assert.match(h.reader.textContent,/Using Converted Monsters/);
+  await h.route('#section=rules&entry=Using+converted+monsters&entryId=missing');
+  assert.match(h.reader.textContent,/Entry unavailable/);
+});
+
+test('spreadsheet reviews load current rules, show coverage and save decisions in list and page views', async () => {
+  const comparison = entry('Paper light', 'Spreadsheet · Arcane', {
+    review_kind: 'spreadsheet-comparison', review_status: 'needs-design',
+    review_spreadsheet: {file: 'example.xlsx', sheet: 'spells', row: 2, headers: {},
+      url: 'https://example.com/worksheet', cells: {A: 'arcane', B: '0', C: 'Paper light', I: 'Complete workbook rules.', L: 'Workbook upgrade.'}},
+    review_current_spells: [{name: 'Paper light', group: 'Arcane cantrips'}]});
+  const data = {'geomancy-review': [comparison], spells: [entry('Paper light', 'Arcane cantrips', {lvl: '0', effect: 'Complete current rules.',
+    summons: [{monster: 'Paper moth', notes: 'Profile notes retained.'}]})]};
+  const storage = new Map(), h = boot(data, '', {storage});
+  h.sections.find(section => section.key === 'geomancy-review').spreadsheet_review = {named: 1, matched: 1, unmatched: 0,
+    source: {file: 'example.xlsx'}, incomplete_rows: [], rows: [{row: 2, name: 'Paper light', magic_class: 'arcane', level: '0',
+      matches: [{name: 'Paper light', group: 'Arcane cantrips'}], review: {name: 'Paper light', group: 'Spreadsheet · Arcane'}}]};
+  await h.route('#section=geomancy-review');
+  assert.ok(h.calls.includes('spells'), 'Current spell data is required before rendering comparisons');
+  assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
+  assert.match(h.reader.textContent, /Complete workbook rules/);
+  assert.match(h.reader.textContent, /Complete current rules/);
+  assert.match(h.reader.textContent, /Profile notes retained/);
+  let editor = h.reader.querySelector('.review-feedback');
+  editor.querySelector('textarea').value = 'Prefer the current casting time.';
+  editor.querySelector('textarea').dispatch('input');
+  editor.querySelectorAll('input')[2].click();
+  await h.route('#section=geomancy-review&entry=Paper+light&group=Spreadsheet+%C2%B7+Arcane');
+  editor = h.reader.querySelector('.review-feedback');
+  assert.equal(editor.querySelector('textarea').value, 'Prefer the current casting time.');
+  assert.equal(editor.querySelectorAll('input')[2].checked, true);
+  assert.ok(h.reader.querySelector('.review-feedback-toolbar'));
+  assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
+});
+
+test('rule questions load nonspell context and keep decisions across list and page views',async()=>{
+  const identity=JSON.stringify(['items','Test equipment','Paper Shield']);
+  const current={...entry('Paper Shield','Test equipment',{description:'Full shield rule: gain 1 AC.'}),entryId:identity};
+  const question=entry('Shield question','Equipment rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',review_decision:'Current rules remain unchanged.',
+    review_origin:{section:'items',entry:'Paper Shield',group:'Test equipment',entryId:identity,source:'items.yaml',collection:'Items'},
+    review_questions:['Which <shield type> is intended?']});
+  const h=boot({'geomancy-review':[question],items:[current],classes:classData},'',{storage:new Map()});
+  await h.route('#section=geomancy-review&kind=questions');
+  assert.ok(h.calls.includes('items'),'Load question context before rendering');
+  assert.ok(!h.calls.includes('classes'),'Unrelated compendiums remain lazy');
+  assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
+  assert.match(h.reader.textContent,/Which <shield type> is intended/);
+  assert.equal(h.document.getElementById('review-kind').value,'questions');
+  assert.equal(h.document.getElementById('spell-level'),null);
+  assert.equal(h.document.getElementById('review-magic-class'),null);
+  let editor=h.reader.querySelector('.review-feedback');editor.querySelector('textarea').value='Keep the rule; explain the shield.';editor.querySelector('textarea').dispatch('input');editor.querySelectorAll('input')[2].click();
+  await h.route('#section=geomancy-review&entry=Shield+question&group=Equipment+rule+questions');
+  editor=h.reader.querySelector('.review-feedback');
+  assert.equal(editor.querySelector('textarea').value,'Keep the rule; explain the shield.');
+  assert.equal(editor.querySelectorAll('input')[2].checked,true);
+  assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
+});
+
+test('monster rule questions show the current statblock card in list and page views',async()=>{
+  const identity=JSON.stringify(['monsters','id','wax_guardian']);
+  const current={...entry('Wax Guardian','Constructs',{id:'wax_guardian',meta:'Medium construct',ac:'14',hp:'22',speed:'30 ft.',
+    abilities:{str:14,dex:8,con:12,int:3,wis:10,cha:1},actions:[{name:'Contain',description:'A captive takes 2d6 acid damage at the start of its turn.'}]}),entryId:identity};
+  const question=entry('Guardian question','Monster rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',
+    review_origin:{section:'monsters',entry:current.name,group:current.group,entryId:identity,source:'monsters/constructs.yaml',collection:'Monster manual'},
+    review_questions:['Confirm the captive-turn timing.']});
+  const h=boot({'geomancy-review':[question],monsters:[current]});
+  for(const route of ['#section=geomancy-review&kind=questions','#section=geomancy-review&entry=Guardian+question&group=Monster+rule+questions']){
+    await h.route(route);
+    const card=h.reader.querySelector('.geomancy-rule-context')?.querySelector('.monster-parchment');
+    assert.ok(card,'Reviewed creatures should use the readable monster statblock card');
+    assert.match(card.textContent,/Wax Guardian/);assert.match(card.textContent,/14/);assert.match(card.textContent,/22/);
+    assert.match(card.textContent,/Contain/);assert.match(card.textContent,/start of its turn/);
+  }
+});
+
+test('rule questions normalize stale draft filters before loading their current context',async()=>{
+  const identity=JSON.stringify(['items','Test equipment','Paper Shield']);
+  const current={...entry('Paper Shield','Test equipment',{description:'Full shield rule remains current.'}),entryId:identity};
+  const question=entry('Shield question','Equipment rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',review_origin:{section:'items',entry:'Paper Shield',group:'Test equipment',entryId:identity,source:'items.yaml',collection:'Items'},
+    review_questions:['Which shield is intended?']});
+  const draft=entry('Draft Spark','Spell drafts',{lvl:'0',review_status:'draft',description:'A test draft.'});
+  const data={'geomancy-review':[question,draft],items:[current]};
+  const h=boot(data);
+  await h.route('#section=geomancy-review&kind=spells&review=draft');
+  assert.ok(!h.calls.includes('items'));
+  await h.change('review-kind','questions');
+  assert.equal(h.document.getElementById('review-status').value,'all');
+  assert.ok(h.calls.includes('items'));
+  assert.match(h.reader.textContent,/Full shield rule remains current/);
+  const direct=boot(data);
+  await direct.route('#section=geomancy-review&kind=questions&review=draft&proposed=Arcane');
+  assert.ok(direct.calls.includes('items'),'Normalize invalid status and stale magic filter on direct links too');
+  assert.match(direct.reader.textContent,/Full shield rule remains current/);
+});
+
+test('rule questions load context only for text and source-level matching cards',async()=>{
+  const shieldId=JSON.stringify(['items','Test equipment','Paper Shield']),wizardId=JSON.stringify(['classes','Base class','Wizard']);
+  const question=(name,section,current,group,entryId,lvl)=>entry(name,'Rule questions',{
+    lvl,review_kind:'rule-question',review_status:'needs-design',review_questions:['Clarify '+name],
+    review_origin:{section,entry:current,group,entryId,source:'test.yaml',collection:section}});
+  const data={'geomancy-review':[question('Shield','items','Paper Shield','Test equipment',shieldId,'1'),question('Wizard','classes','Wizard','Base class',wizardId,'2')],
+    items:[{...entry('Paper Shield','Test equipment',{description:'The matching shield rules.'}),entryId:shieldId}],
+    classes:[{...entry('Wizard','Base class',{description:'Unrelated wizard rules.'}),entryId:wizardId}]};
+  for(const hash of ['#section=geomancy-review&kind=questions&filter=Shield','#section=geomancy-review&level=1']){
+    const h=boot(data,'',{load:key=>{if(key==='classes')throw Error('Unrelated data unavailable');}});
+    await h.route(hash);
+    assert.ok(h.calls.includes('items'));
+    assert.ok(!h.calls.includes('classes'),'Do not let unrelated context block a filtered review');
+    assert.match(h.reader.textContent,/The matching shield rules/);
+  }
+});
+
 test('compendium navigation keeps ODnD in the page title',async()=>{
   const h=boot();await settle();
   assert.equal(h.document.title,'Rules compendium · ODnD');
@@ -104,7 +223,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
   }
   document = new Node('document');
-  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
+  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a'], ['dev-feedback','div']]) { const node = new Node(tag); node.id = id; document.append(node); }
   document.getElementById = id => document.querySelector('#' + id);
   document.createElement = tag => new Node(tag);
   document.createElementNS = (_namespace, tag) => new Node(tag);
@@ -133,7 +252,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   if (options.manifestGlobal) context.DND_CATALOG = sections;
   if (options.portable) { context.DND_CATALOG = sections; sections.forEach(s => { s.entries = data[s.key]; }); delete context.DndCatalog; }
   vm.runInContext(orderSource, context, {filename:'entry-order.js'});
-  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
+  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js', 'review-feedback.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
@@ -144,6 +263,39 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
+
+test('individual entries save review requests with dialog notes and export them beside review decisions from any page',async()=>{
+  const storage=new Map();
+  const shield={...entry('Paper Shield','Gear',{id:'paper_shield',description:'Original shield rules.'}),source:'items/shields.yaml',entryId:'["items","id","paper_shield"]'};
+  const draft={...entry('Paper Mist','Drafts',{review_status:'draft',effect:'Draft effect.'}),source:'reviews/drafts.yaml',entryId:'["geomancy-review","Drafts","Paper Mist"]'};
+  const data={items:[shield],feats:[{...entry('Paper Shield','Feats'),source:'feats/paper.yaml',entryId:'["feats","Feats","Paper Shield"]'}],'geomancy-review':[draft]};
+  const h=boot(data,'',{storage});
+  await h.route('#section=items&entry=Paper+Shield&group=Gear');
+  let control=h.reader.querySelector('.review-request');assert.ok(control,'Ordinary entries need the request checkbox');
+  control.querySelector('input').click();
+  const dialog=control.querySelector('dialog');assert.equal(dialog.open,true);
+  dialog.querySelector('textarea').value='Is the bonus for every shield?';
+  dialog.querySelectorAll('button').find(node=>node.textContent==='Save request').click();
+  await h.route('#section=geomancy-review&entry=Paper+Mist&group=Drafts');
+  assert.ok(h.reader.querySelector('.review-request'),'Review entries have the same request control');
+  const editor=h.reader.querySelector('.review-feedback');editor.querySelector('textarea').value='Keep this pending.';editor.querySelector('textarea').dispatch('input');
+  editor.querySelectorAll('input')[2].click();
+  await h.route('#section=feats&entry=Paper+Shield&group=Feats');
+  assert.equal(Boolean(h.reader.querySelector('.review-request').querySelector('input').checked),false,'The same title in another collection is independent');
+  await h.route('#section=items&entry=Paper+Shield&group=Gear');
+  assert.equal(h.reader.querySelector('.review-request').querySelector('input').checked,true);
+  await h.route('#');
+  const dev=h.document.getElementById('dev-feedback').querySelector('button');assert.ok(dev,'Export remains available on the home page');
+  dev.click();assert.equal(h.downloads.length,1);
+  const file=JSON.parse(await h.downloads[0].blob.text());
+  assert.equal(file.requests.length,1);assert.equal(file.requests[0].section,'items');
+  assert.equal(file.requests[0].source,'items/shields.yaml');assert.equal(file.requests[0].entryId,'["items","id","paper_shield"]');
+  assert.equal(file.requests[0].notes,'Is the bonus for every shield?');
+  assert.equal(file.records[0].decision,'more-review');assert.equal(file.records[0].notes,'Keep this pending.');
+  const reopened=boot(data,'',{storage});await reopened.route('#section=items&entry=Paper+Shield&group=Gear');
+  assert.equal(reopened.reader.querySelector('.review-request').querySelector('input').checked,true);
+  assert.equal(shield.details.description,'Original shield rules.');
+});
 
 const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
 const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
@@ -586,7 +738,7 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   const h = boot({monsters:[original]}, '', {storage});
   await h.route('#section=monsters');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Create monster').click();
-  let dialog = h.document.querySelector('dialog');
+  let dialog = h.document.querySelector('dialog.monster-editor-dialog');
   const input = (title, root=dialog) => root.querySelectorAll('label').find(label => label._text === title).querySelector('input');
   const destination = dialog.querySelectorAll('label').find(label => label._text === 'Source file').querySelector('select');
   assert.equal(destination.value, 'monsters/new-creatures.yaml');
@@ -614,9 +766,9 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert(names(reloaded).includes('Lantern wisp'));
   await h.route('#section=monsters&entry=Lantern+wisp&group=Custom+monsters');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Edit statblock').click();
-  dialog = h.document.querySelector('dialog'); input('Name').value = 'Discard this';
+  dialog = h.document.querySelector('dialog.monster-editor-dialog'); input('Name').value = 'Discard this';
   dialog.querySelectorAll('button').find(button => button.textContent === 'Cancel').click();
-  assert.equal(h.document.querySelector('dialog'), null);
+  assert.equal(h.document.querySelector('dialog.monster-editor-dialog'), null);
   assert.match(h.reader.textContent, /Lantern wisp/);
   assert.doesNotMatch(h.reader.textContent, /Discard this/);
 });
@@ -628,7 +780,7 @@ test('editing one browser statblock field leaves untouched numeric and authored 
   const h=boot({monsters:[creature]},'',{storage:new Map()});
   await h.route('#section=monsters&entry=Watch+captain&group=Guard');
   h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
-  const dialog=h.document.querySelector('dialog');
+  const dialog=h.document.querySelector('dialog.monster-editor-dialog');
   dialog.querySelectorAll('label').find(label=>label._text==='Name').querySelector('input').value='Gate captain';
   dialog.querySelector('form').dispatch('submit');await settle();
   const menu=h.reader.querySelector('.monster-entry-menu');
@@ -642,7 +794,7 @@ test('multi-theme editing shows one label per line and preserves unedited scalar
   const make=(name,id,theme)=>({...entry(name,'Guard',{id,hp:20,encounter_theme:theme}),source:'monsters/guards.yaml'});
   const storage=new Map(),originals=[make('Sea captain','sea',['Seas & coasts','Night encounters']),make('Night guard','night','Night encounters'),make('Lone scout','scout',['Forests & wilds'])];
   const h=boot({monsters:originals},'',{storage});
-  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog');};
+  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog.monster-editor-dialog');};
   let dialog=await open('Sea captain');
   const theme=()=>dialog.querySelectorAll('label').find(label=>label._text==='Theme / setting').querySelector('textarea');
   assert.equal(theme().value,'Seas & coasts\nNight encounters');
@@ -666,7 +818,7 @@ test('browser monster renames keep summon cards linked to their original identit
   const h = boot({monsters:[monster], spells:[spell]}, '', {storage:new Map()});
   await h.route('#section=monsters&entry=Skeleton&group=Undead');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Edit statblock').click();
-  const dialog = h.document.querySelector('dialog');
+  const dialog = h.document.querySelector('dialog.monster-editor-dialog');
   dialog.querySelectorAll('label').find(label => label._text === 'Name').querySelector('input').value = 'Rattler';
   dialog.querySelector('form').dispatch('submit'); await settle();
   await h.route('#section=spells&entry=Raise+skeleton&group=Occult+spells');
@@ -1390,7 +1542,7 @@ test('review kind filters separate ability proposals and clear spell-only filter
   await h.route('#section=geomancy-review&proposed=Mystic&level=0');
   assert(h.document.getElementById('review-kind'),'Mixed reviews need a kind filter');
   assert.deepEqual(h.document.getElementById('review-kind').children.map(option=>[option.value,option.textContent]),
-    [['all','All reviews'],['spells','Spell drafts'],['abilities','Ability reviews']]);
+    [['all','All reviews'],['spells','Spell drafts'],['abilities','Ability reviews'],['questions','Rule questions']]);
   await h.change('review-kind','abilities');
   assert.deepEqual(names(h),['Claw swipe','Fey step']);
   let route=new URLSearchParams(h.hash.slice(1));
@@ -1483,6 +1635,21 @@ test('Geomancy proposed class, source level, text and display filters combine an
   assert.deepEqual(names(h),['Geomorpher compass']);
 });
 
+test('A pending cantrip with two proposed traditions matches either tradition filter', async () => {
+  const draft = entry('Bell hex', 'Hex spell drafts', {lvl:'0', effect:'Ring a bell.',
+    review_kind:'hex-conversion', review_status:'draft',
+    review_conversion:{name:'Evening chime', magic_class:['Mystic','Occult'], level:'0', casting:'Action',
+      components:'Verbal', range:'Self', duration:'Instantaneous', effect:'Sound a distant chime.'}});
+  const h = boot({'geomancy-review':[draft]});
+  for (const tradition of ['Mystic', 'Occult']) {
+    await h.route('#section=geomancy-review&proposed=' + tradition + '&view=pages');
+    assert.deepEqual(names(h), ['Bell hex']);
+    assert.match(h.reader.textContent, /Mystic \/ Occult · Cantrip/);
+  }
+  await h.route('#section=geomancy-review&proposed=Arcane');
+  assert.deepEqual(names(h), []);
+});
+
 test('Geomancy stale status routes show the pending queue and older rejected routes remain supported when present', async () => {
   const h=boot({'geomancy-review':geomancyFixture()});
   await h.route('#section=geomancy-review&review=rejected');
@@ -1493,6 +1660,39 @@ test('Geomancy stale status routes show the pending queue and older rejected rou
   await legacy.route('#section=geomancy-review&review=rejected');
   assert.equal(legacy.document.getElementById('review-status').value,'rejected');
   assert.deepEqual(names(legacy),['Magma pebble']);
+});
+
+test('worksheet comparison shows formatted upgrades beside the current version without changing raw cells',async()=>{
+  const cells={A:'occult',B:'2',C:'Paper Blade',I:'First.||Second.',L:'Choose one:[Edge - Gain 1 damage.;Return - Recall <weapon>.]'};
+  const comparison=entry('Paper Blade','Spreadsheet · Occult',{
+    review_kind:'spreadsheet-comparison',review_status:'needs-design',
+    review_spreadsheet:{file:'test.xlsx',sheet:'spells',row:2,url:'https://example.com',headers:{},cells,
+      formatted_cells:{I:'First.\n\nSecond.',L:'Choose one:\n\n* Edge - Gain 1 damage.\n* Return - Recall <weapon>.'}},
+    review_current_spells:[{name:'Paper Blade',group:'Occult spells'}]});
+  const before=JSON.stringify(cells),h=boot({'geomancy-review':[comparison],spells:[entry('Paper Blade','Occult spells',{effect:'Current effect.',upgrades:'Current upgrades.'})]});
+  await h.route('#section=geomancy-review&entry=Paper+Blade&group=Spreadsheet+%C2%B7+Occult');
+  const sheet=h.reader.querySelector('.spreadsheet-version');
+  assert.equal(sheet.querySelectorAll('li').length,2);
+  assert.match(sheet.textContent,/Return - Recall <weapon>/);
+  assert.doesNotMatch(sheet.textContent,/\|\||\[Edge|damage\.;Return/);
+  assert.match(h.reader.textContent,/Current upgrades/);
+  assert.equal(JSON.stringify(cells),before);
+});
+
+test('pending spell creatures show their canonical statblocks once in list and page views',async()=>{
+  const bloom=geomancyFixture().find(record=>record.name==='Bloomguard');
+  bloom.details.summons=[{monster:'Fixture Plant',entryId:'fixture-plant'}];
+  const plant={...entry('Fixture Plant','Test plants',{meta:'Huge plant',ac:17,hp:88,speed:'0 ft.',traits:[{name:'Rooted',description:'Cannot move.'}]}),entryId:'fixture-plant'};
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
+    const h=boot({'geomancy-review':[bloom],monsters:[plant]});
+    await h.route(route);
+    assert.ok(h.calls.includes('monsters'),'Load the creature before rendering its review');
+    assert.equal(h.reader.querySelectorAll('.summon-picker').length,1,'One canonical creature picker in either view');
+    const picker=h.reader.querySelector('.summon-picker');
+    assert.match(picker.textContent,/Fixture Plant/);
+    assert.match(picker.textContent,/88/);
+    assert.match(picker.textContent,/Rooted/);
+  }
 });
 
 test('Geomancy latest incomplete author follow-up is separate from the original review and keeps markup literal', async () => {
@@ -1675,7 +1875,9 @@ function golemBuilderFixture() {
   // Keep the legacy summon link and a monster-section manifest available. The
   // embedded builder must not depend on fetching that section or add a second UI.
   golem.details.summons=[{monster:profile.name}];
-  return {golem,profile,data:{'geomancy-review':reviews,monsters:[profile]}};
+  // Isolate the embedded builder: other review cards can independently need
+  // their linked creature catalog, as covered by the summon-picker tests.
+  return {golem,profile,data:{'geomancy-review':[golem],monsters:[profile]}};
 }
 
 function golemInfusionControl(builder,name) {
@@ -1917,4 +2119,43 @@ test('elf proposals coexist with hex reviews and offer groups from the selected 
   await h.change('review-kind','all');
   assert.equal(names(h).length,3);
   assert.equal(new Set(names(h)).size,3);
+});
+
+test('ability proposal with a spell conversion shows both in list and page views', async () => {
+  const proposal=abilityProposalFixture();
+  proposal.details.source_ability='Fey step (1/day)';
+  proposal.details.review_status='draft';
+  proposal.details.review_conversion={
+    name:'Reed ward',magic_class:'Mystic',level:'3',casting:'1 action',range:'40 ft',
+    duration:'1 minute',components:'V, S',effect:'A ring of reeds shields one ally.',
+    higher_levels:'At level 4, choose a second ally.',
+    upgrades:'Reed shelter grants cover.',design_notes:'The duration still needs review.'
+  };
+  const h=boot({'geomancy-review':[proposal,geomancyFixture()[0]]});
+  await h.route('#section=geomancy-review&kind=abilities');
+  assert.deepEqual(names(h),['Fey step']);
+  const openProposal=h.reader.querySelector('.comparison-open');
+
+  for(const route of [h.hash,openProposal.href]){
+    await h.route(route);
+    const wrap=h.reader.querySelector('.geomancy-ability-proposal');
+    const draft=wrap.querySelector('.geomancy-conversion');
+    assert.ok(draft,'The converted spell must appear on its ability review card');
+    assert.equal(draft.querySelector('.geomancy-conversion-name').textContent,'Reed ward');
+    assert.match(draft.textContent,/Mystic · Level 3/);
+    assert.deepEqual(draft.querySelector('.geomancy-conversion-stats').querySelectorAll('dd').map(node=>node.textContent),
+      ['1 action','40 ft','1 minute','V, S']);
+    assert.match(draft.textContent,/A ring of reeds shields one ally/);
+    assert.match(draft.textContent,/At higher spell levels.*At level 4, choose a second ally/);
+    assert.match(draft.textContent,/Upgrades.*Reed shelter grants cover/);
+    assert.match(draft.querySelector('.geomancy-drafting-notes').textContent,/The duration still needs review/);
+    assert.match(wrap.querySelector('.geomancy-source-ability').textContent,/Fey step \(1\/day\)/);
+    assert.match(wrap.querySelector('.geomancy-ability-description').textContent,/Teleport to a space you can see/);
+    assert.match(wrap.querySelector('.geomancy-questions').textContent,/Which limit should/);
+    const source=wrap.querySelector('.geomancy-source-creatures').querySelector('a');
+    const sourceRoute=new URLSearchParams(source.href.slice(1));
+    assert.equal(sourceRoute.get('section'),'monsters');
+    assert.equal(sourceRoute.get('entry'),'Moon elf');
+  }
+  assert.equal(h.reader.querySelector('h1').textContent,'Fey step');
 });

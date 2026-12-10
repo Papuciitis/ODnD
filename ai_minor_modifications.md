@@ -22,3 +22,11 @@ These fixes were retained from the earlier recovery task. No additional unrelate
 03:12:2026 delivery integration
 
 - Preserved new upstream spell edits while delivering the authorized feat and paragraph changes. The upstream additions Stillness, Battle prayer and Lesser curse lacked the required lvl field and stopped the build. Added explicit level 2 from their level-2 Oath collection, retaining all rule wording and the existing strict compiler. Logged the separate Stillness upcast-level question without changing its rule.
+
+06:12:2026 Fighter author-edit integration during creature delivery
+
+- Preserved author commit c88ea413ee25ca41351120514598459fe26c7a1e, which removed Fighter's arcane ward and Vital strike branches. No Fighter source rules or engine code were changed during this integration.
+- Updated tests/test_character_rules.py to remove the two retired Hex training III grants from its expected published list and verify all removed Fighter skill names are absent. Updated tests/character-progression.test.cjs to exercise saved target binding with the existing Sorcerer Arcane ascension and independent grants with a cloned, test-only pair of same-named Monk options.
+- Updated tests/test_hex_review.py to require the remaining Monk dependency owner and verify Fighter no longer generates hex dependency review cards.
+- Updated the two current guides docs/automation-remaining-work.md and docs/fighter-skill-authoring.md to describe the author's removal. Historical cleanup plans, specifications, inventory counts, source snapshots and FOR_AI.md remain intact.
+- Verification: the two affected character-rules Python tests failed before the expectation update and passed afterward (2 tests). The retired Fighter dependency expectation failed in the delivery suite; its focused rerun passed after the update (1 test, 31.938 seconds). Both edited JavaScript cases passed with --test-name-pattern (2 tests, 0 failures, 34.074 seconds). The complete character-progression.test.cjs file passed (70 tests, 0 failures, 1,083.242 seconds). JavaScript syntax validation and git diff --check passed.

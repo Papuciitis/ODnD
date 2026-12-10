@@ -1,0 +1,859 @@
+{
+  "files": [
+    "data/draft-spells/lvl-1-oath-spells.yaml",
+    "data/draft-spells/lvl-2-oath-spells.yaml",
+    "data/draft-spells/lvl-2-occult-spells.yaml",
+    "data/draft-spells/lvl-3-arcane-spells.yaml",
+    "data/draft-spells/lvl-4-arcane-spells.yaml",
+    "data/draft-spells/lvl-6-oath-spells.yaml",
+    "data/draft-spells/mystic-cantrips.yaml",
+    "data/draft-spells/oath-cantrips.yaml",
+    "data/spells/workbook-oath-levels-0-3.yaml",
+    "data/spells/workbook-oath-levels-4-6.yaml",
+    "reference/spells/workbook/matches.yaml"
+  ],
+  "decisions": [
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C68",
+      "group": "Spreadsheet · Arcane",
+      "name": "forcefield",
+      "decision": "approved",
+      "notes": "",
+      "row": 68,
+      "spells": [
+        {
+          "id": "arcane_force_field",
+          "before_source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+          "after_source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+          "before_name": "Force Field",
+          "after_name": "Forcefield",
+          "changes": {
+            "name": {
+              "before": "Force Field",
+              "after": "Forcefield"
+            },
+            "types": {
+              "before": [
+                "Abjuration",
+                "Conjuration",
+                "Arcane 3"
+              ],
+              "after": [
+                "Abjuration",
+                "Conjuration"
+              ]
+            },
+            "casting": {
+              "before": "action or reaction",
+              "after": "Action or reaction"
+            },
+            "components": {
+              "before": "somatic",
+              "after": "Somatic, concentration"
+            },
+            "duration": {
+              "before": "concentration, up to 1 minute",
+              "after": "Concentration, up to 1 minute"
+            },
+            "range": {
+              "before": "30 ft, self",
+              "after": "30 feet"
+            },
+            "effect": {
+              "before": "As an action or reaction, begin concentrating. For the duration, you can project a barrier to block off an area within range of you, cause any number of falling or collapsing objects within range to be maintained and levitated, cause all ranged attacks entering the area to fail, and cause all force, fire, cold, radiant, necrotic, sonic, or physical damage dealt within range to be reduced by 1d4.\n\nEvery time the created barrier is damaged, or a great force is exerted on it, make a concentration check. The DC is equal to 1/3 the damage dealt.",
+              "after": "As an action or reaction, begin concentrating. For the duration, you can:\n\n* Project a barrier to block off an area within range.\n* Hold any number of falling or collapsing objects within range suspended in the air.\n* Cause all ranged attacks entering the area to fail.\n* Reduce all force, fire, cold, radiant, necrotic, sonic, or physical damage dealt within range by 1d4.\n\nWhenever the barrier takes damage or a great force is exerted on it, make a concentration check with a DC equal to one-third of the damage dealt."
+            },
+            "higher_levels": {
+              "before": null,
+              "after": "The duration increases to 10 minutes with a 4th-level slot, 1 hour with a 5th-level slot, or 8 hours with a 6th-level slot."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C71",
+      "group": "Spreadsheet · Arcane",
+      "name": "miasma cloud",
+      "decision": "approved",
+      "notes": "",
+      "row": 71,
+      "spells": [
+        {
+          "id": "arcane_miasma_cloud",
+          "before_source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+          "after_source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+          "before_name": "Miasma Cloud",
+          "after_name": "Miasma Cloud",
+          "changes": {
+            "types": {
+              "before": [
+                "Transmutation",
+                "Arcane 3"
+              ],
+              "after": [
+                "Transmutation",
+                "Necromancy"
+              ]
+            },
+            "casting": {
+              "before": "action",
+              "after": "Action"
+            },
+            "components": {
+              "before": "verbal, somatic, material(1 flask of acid, poison, or similar foul substance)",
+              "after": "Verbal, somatic, material (1 flask of acid, poison, or a similar foul substance)"
+            },
+            "duration": {
+              "before": "1d4 + casting bonus hours",
+              "after": "1d4 + casting bonus rounds"
+            },
+            "effect": {
+              "before": "As an action, conjure a cloud of miasma from a flask of acid centered within 50 feet. The cloud occupies a 20 foot sphere and can move over . You can spend a bonus action to move the cloud. Any creature that begins their turn in the cloud takes 1d8 poison damage, and must make a constitution save. On a failure, they take 1d6 necrotic damage and are sickened for 1 round.",
+              "after": "As an action, conjure a cloud of miasma from a flask of acid or poison, or a similar foul substance you have contained. Center the cloud at a point within 50 feet.\n\nThe cloud occupies a 20-foot sphere and can move over curves and through small cracks. You can spend a bonus action to move the cloud.\n\nA creature that starts its turn in the cloud takes 1d8 poison damage and makes a Constitution save. On a failure, it also takes 1d6 necrotic damage and becomes Sickened for 1 round."
+            },
+            "higher_levels": {
+              "before": "For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc) the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round.",
+              "after": "For each slot level above 3rd, increase the size of the sphere by 5 feet, the spell's range by 10 feet, the necrotic damage by 1d6, and the Sickened duration by 1 round."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C79",
+      "group": "Spreadsheet · Arcane",
+      "name": "arcfire",
+      "decision": "approved",
+      "notes": "",
+      "row": 79,
+      "spells": [
+        {
+          "id": "arcane_arcfire",
+          "before_source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+          "after_source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+          "before_name": "Arcfire",
+          "after_name": "Arcfire",
+          "changes": {
+            "types": {
+              "before": [
+                "Evocation",
+                "Abjuration",
+                "Arcane 4"
+              ],
+              "after": [
+                "Evocation",
+                "Abjuration"
+              ]
+            },
+            "casting": {
+              "before": "1 action",
+              "after": "Action"
+            },
+            "components": {
+              "before": "verbal, somatic",
+              "after": "Verbal, somatic"
+            },
+            "duration": {
+              "before": "10 minutes.",
+              "after": "10 minutes"
+            },
+            "range": {
+              "before": "special",
+              "after": "Self"
+            },
+            "effect": {
+              "before": "As an action, conjure an arcfire flame in your palm, a burning blue fire that originates from the aspect of abjuration that consumes other magic. It can be levitated in your palm for up to 10 minutes, at which point it expires. It starts with 1d4 charges, having a maximum of 4.\n\nFor the duration of the spell, as an action, you can throw the flame either as a 30/60 single target ranged spell attack, a 10 ft cone attack, or a 20 ft ray. Doing so deals 2d6 fire damage, consumes a charge after use, and in case of cones and rays it has a dexterity save to halve the damage.\n\nIt deals an extra 1d6 lightning damage per charge.\n\nYou can invoke the flame as a bonus action, restoring one charge.\n\nCreatures hit are dispelled of magical effects whose remaining duration is less than 4 rounds.",
+              "after": "As an action, conjure a blue flame from the aspect of abjuration that consumes other magic. The flame hovers above your palm for up to 10 minutes before going out. It starts with 1d4 charges and has a maximum of 4 charges.\n\nAs an action, throw the flame as a ranged spell attack against one target at a range of 30/60 feet, a 20-foot cone, or a 40-foot ray. The flame deals 2d6 fire damage plus 1d6 lightning damage per charge. Creatures in the cone or ray make a Dexterity save, taking half damage on a success. The flame loses one charge after the attack.\n\nAs a bonus action, you can invoke the flame to restore one charge.\n\nThe flame dispels magical effects with fewer than 4 rounds remaining on creatures it hits."
+            },
+            "higher_levels": {
+              "before": "Per level above 4th, the base damage and all range increments are increased by 10 ft.",
+              "after": "When cast with a 5th-level slot, the flame starts with two additional charges. You can also throw the entire flame, dealing 1d10 force, 1d8 lightning, and 1d6 fire damage per charge lost. You can make this a ranged spell attack against one target at a range of 30/60 feet, which can critically hit, or target a 5-foot-radius area within 20 feet. Creatures in the area make a Dexterity save, taking half damage on a success."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C206",
+      "group": "Spreadsheet · Oath",
+      "name": "wrathful thunder",
+      "decision": "approved",
+      "notes": "imo wrathful thunder is the way to go, and thunder gods wrath should be removed.",
+      "row": 206,
+      "spells": [
+        {
+          "id": "oath_wrathful_thunder",
+          "before_source": "data/spells/workbook-oath-levels-0-3.yaml",
+          "after_source": "data/spells/workbook-oath-levels-0-3.yaml",
+          "before_name": "Wrathful Thunder",
+          "after_name": "Wrathful Thunder",
+          "changes": {
+            "casting": {
+              "before": "3 full round actions",
+              "after": "3 full-round actions"
+            },
+            "range": {
+              "before": "500ft",
+              "after": "500 feet"
+            },
+            "effect": {
+              "before": "Requires having an exposed sky above, which is either clouded, or storming. Over the course of 3 full round actions, summon a lightning bolt from the sky to strike a target point you can see within range, dealing 10d10 lightning damage to any target at the exact target location, and 8d8 nonlethal force damage to structures and creatures within 30ft of the target point.\n\nThis can ignite the targeted point's surface, splinter wood, and shatter glass.\n\nIf cast during only cloudy conditions, has a 1d3 chance to start a storm.\n\nIf cast during a severe storm, the casting time is reduced to 2 full round actions.",
+              "after": "You must be under an open sky with clouds or a storm. Spend 3 full-round actions to call down a bolt of lightning at a point you can see within range. The bolt deals 10d10 lightning damage to any target at that exact point. Structures and creatures within 30 feet of the point take 8d8 nonlethal force damage.\n\nThe strike can ignite the surface at the point, splinter wood, and shatter glass.\n\nIf the sky is cloudy and there is no storm, the spell has a 1d3 chance to start one.\n\nIn a severe storm, the casting time is reduced to 2 full-round actions."
+            }
+          }
+        },
+        {
+          "id": "oath_thunder_god_s_wrath",
+          "before_source": "data/draft-spells/lvl-2-oath-spells.yaml",
+          "after_source": null,
+          "before_name": "Thunder God's Wrath",
+          "after_name": null,
+          "changes": {
+            "name": {
+              "before": "Thunder God's Wrath",
+              "after": null
+            },
+            "group": {
+              "before": "oath",
+              "after": null
+            },
+            "id": {
+              "before": "oath_thunder_god_s_wrath",
+              "after": null
+            },
+            "lvl": {
+              "before": "2",
+              "after": null
+            },
+            "types": {
+              "before": [
+                "abjuration",
+                "concentration"
+              ],
+              "after": null
+            },
+            "casting": {
+              "before": "Full-round action",
+              "after": null
+            },
+            "components": {
+              "before": "Verbal, somatic",
+              "after": null
+            },
+            "duration": {
+              "before": "Combat",
+              "after": null
+            },
+            "range": {
+              "before": "120 feet",
+              "after": null
+            },
+            "effect": {
+              "before": "As a full round action, call a lightning bolt to strike a creature when exposed to the elements and in the right circumstances (subject to the GM, typically just exposed to somewhat cloudy weather.) The target must make a Dexterity save, taking 4d8 + casting modifier damage on a failure, and half on a success.",
+              "after": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C297",
+      "group": "Spreadsheet · Oath",
+      "name": "onto glory",
+      "decision": "approved",
+      "notes": "Approve the sheet version, but include the screaming part from the site version.",
+      "row": 297,
+      "spells": [
+        {
+          "id": "oath_last_stand",
+          "before_source": "data/draft-spells/lvl-6-oath-spells.yaml",
+          "after_source": "data/draft-spells/lvl-6-oath-spells.yaml",
+          "before_name": "Last Stand",
+          "after_name": "Onto Glory",
+          "changes": {
+            "name": {
+              "before": "Last Stand",
+              "after": "Onto Glory"
+            },
+            "types": {
+              "before": [
+                "Abjuration",
+                "Oath 6"
+              ],
+              "after": [
+                "Enchantment",
+                "Evocation",
+                "Divination",
+                "Abjuration"
+              ]
+            },
+            "casting": {
+              "before": "Bonus action",
+              "after": "Reaction"
+            },
+            "components": {
+              "before": "Verbal, somatic, special (potentially death)",
+              "after": "Verbal, somatic"
+            },
+            "duration": {
+              "before": "3 rounds",
+              "after": "2 rounds"
+            },
+            "effect": {
+              "before": "As a bonus action, take on a final stand. For the next 3 rounds, you cannot be reduced below 1 HP as a death defiance effect.\n\nAll damage you would otherwise take must be recorded.\n\nFor the duration of the spell, you can spend 2 rest dice to scream defiantly as a bonus action and extend the duration by 1 round.\n\nIt is dealt all at once at the end of the spell's duration.",
+              "after": "As a reaction when you are reduced to 0 HP, remain at 1 HP and become immune to damage for 2 rounds. Keep a tally of all damage you would have taken while immune.\n\nWhile the spell lasts, you can spend 2 rest dice to scream defiantly as a bonus action and extend its duration by 1 round.\n\nTake all the tallied damage at the end of your turn when the spell expires."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C305",
+      "group": "Spreadsheet · Oath",
+      "name": "oath and blessing of the shieldbearer",
+      "decision": "approved",
+      "notes": "approved. Also, the shield of dawn has nothing to do with this.",
+      "row": 305,
+      "spells": [
+        {
+          "id": "oath_oath_and_blessing_of_the_shieldbearer",
+          "before_source": null,
+          "after_source": "data/spells/workbook-oath-levels-4-6.yaml",
+          "before_name": null,
+          "after_name": "Oath and Blessing of the Shieldbearer",
+          "changes": {
+            "name": {
+              "before": null,
+              "after": "Oath and Blessing of the Shieldbearer"
+            },
+            "group": {
+              "before": null,
+              "after": "oath"
+            },
+            "id": {
+              "before": null,
+              "after": "oath_oath_and_blessing_of_the_shieldbearer"
+            },
+            "lvl": {
+              "before": null,
+              "after": 4
+            },
+            "types": {
+              "before": null,
+              "after": [
+                "Evocation",
+                "Abjuration",
+                "Conjuration"
+              ]
+            },
+            "casting": {
+              "before": null,
+              "after": "Full-round action"
+            },
+            "components": {
+              "before": null,
+              "after": "Verbal, somatic, rest die, material (shield)"
+            },
+            "effect": {
+              "before": null,
+              "after": "Spend a full-round action and 1 rest die to take on the blessing of the shieldbearer, enchanting a shield and gaining the passive benefits below. The blessing lasts until you cast another 4th-level Oath and Blessing spell. While blessed, you consider thieves, assassins, and the fae races enemies of your oath."
+            },
+            "passive": {
+              "before": null,
+              "after": "Your enchanted shield has a +2 bonus and grants 2 Block at the start of combat.\n\nWhile wielding the shield, you can spend 1 Block to make a Block check in place of a save against a cone or ray attack. If you block the attack this way, you negate its effects in a narrow cone facing away from the effect.\n\nAs a bonus action, you can recall the shield to your hand."
+            },
+            "source_workbook": {
+              "before": null,
+              "after": {
+                "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+                "sheet": "spells",
+                "row": "305"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C349",
+      "group": "Spreadsheet · Occult",
+      "name": "summoned blade",
+      "decision": "approved",
+      "notes": "spreadsheet version approved, but change the damage granted to 1d4.",
+      "row": 349,
+      "spells": [
+        {
+          "id": "occult_ritual_blade",
+          "before_source": "data/draft-spells/lvl-2-occult-spells.yaml",
+          "after_source": "data/draft-spells/lvl-2-occult-spells.yaml",
+          "before_name": "Ritual Blade",
+          "after_name": "Summoned Blade",
+          "changes": {
+            "name": {
+              "before": "Ritual Blade",
+              "after": "Summoned Blade"
+            },
+            "types": {
+              "before": [
+                "conjuration",
+                "evocation"
+              ],
+              "after": [
+                "Conjuration",
+                "Abjuration",
+                "Divination"
+              ]
+            },
+            "casting": {
+              "before": "1 action",
+              "after": "Action and bonus action"
+            },
+            "components": {
+              "before": "Verbal, Somatic, Material(1 vial of liquid, specified in spell)",
+              "after": "Somatic"
+            },
+            "duration": {
+              "before": "2d4 + casting bonus rounds",
+              "after": "10 minutes"
+            },
+            "range": {
+              "before": "Special",
+              "after": "Touch"
+            },
+            "effect": {
+              "before": "As an action, summon a magical longsword, spear, or scimitar. The weapon crumbles to dust after 2d4 rounds. The weapon is +1, has the returning property, uses Charisma as the attack and damage attribute, and deals an extra 1d6 force damage. If the weapon is used to slay a creature, extend its duration by 1 round.",
+              "after": "Spend an action and a bonus action to conjure a spectral melee slashing weapon you are proficient with. The weapon is magical and deals an extra 1d4 force damage. It disappears when the spell ends or you are disarmed.\n\nWhile the weapon persists, you can spend 1 rest die to refresh the duration and increase it to the next unit: 10 minutes, 1 hour, 8 hours, 1 day, then 1 week.\n\nIf you make a scroll of this spell, choose the weapon when making the scroll."
+            },
+            "higher_levels": {
+              "before": "At 3rd and 5th level, increase extra damage dealt by 1d6. At 4th level, treat the weapon as being a +2 weapon. At 6th, treat the weapon as being a +3 weapon and give it critical 1.",
+              "after": null
+            },
+            "upgrades": {
+              "before": null,
+              "after": {
+                "meta": {
+                  "name": "Upgrades",
+                  "id": "upgrades",
+                  "desc": "At 4th level, choose one upgrade for this spell."
+                },
+                "items": [
+                  {
+                    "name": "Sage Weapon",
+                    "id": "sage_weapon",
+                    "desc": "You can use the weapon as a spellcasting focus and can summon any polearm with this spell."
+                  },
+                  {
+                    "name": "Infernal Blade",
+                    "id": "infernal_blade",
+                    "desc": "The weapon deals an extra 1d4 fire damage. Multiply this extra damage on a critical hit."
+                  },
+                  {
+                    "name": "Spirit Weapon",
+                    "id": "spirit_weapon",
+                    "desc": "You can summon any weapon with reach. A reach weapon summoned by this spell has 5 feet of additional reach."
+                  },
+                  {
+                    "name": "Hungering Blade",
+                    "id": "hungering_blade",
+                    "desc": "When you slay a Medium or smaller creature with the weapon, regain 1 HP."
+                  },
+                  {
+                    "name": "Bound Blade",
+                    "id": "bound_blade",
+                    "desc": "The weapon stays summoned when you are disarmed. You can recall it to your hand as a bonus action or reaction. Its thrown attacks gain the Returning property."
+                  },
+                  {
+                    "name": "Vorpal Edge",
+                    "id": "vorpal_edge",
+                    "desc": "The weapon's critical range increases by 1."
+                  },
+                  {
+                    "name": "Void Blade",
+                    "id": "void_blade",
+                    "desc": "The weapon deals an extra 1d4 void damage. Summoning it costs 1 HP."
+                  },
+                  {
+                    "name": "Mageslayer's Blade",
+                    "id": "mageslayers_blade",
+                    "desc": "Once while the blade is summoned, its wielder can spend 2 rest dice as an action to slash the threads of a spell if both its effect and its source are visible. Make a spell attack against the spell's DC, dispelling it on a success."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Abyssal Curse",
+      "decision": "approved",
+      "notes": "its obviously meant to be full dmg on failure and half on success. What spell would ever give you half damage on failure? pls fix it.",
+      "row": null,
+      "spells": [
+        {
+          "id": "oath_abyssal_curse",
+          "before_source": "data/draft-spells/lvl-1-oath-spells.yaml",
+          "after_source": "data/draft-spells/lvl-1-oath-spells.yaml",
+          "before_name": "Abyssal Curse",
+          "after_name": "Abyssal Curse",
+          "changes": {
+            "effect": {
+              "before": "As an action, utter an abyssal curse and invoke dark magic on a target creature, forcing them to make a Wisdom saving throw. On a failure, the target takes 1d10 + Religion bonus necrotic damage, and half as much on a failure. If the target critically fails the save, they become shaken for 1 hour.",
+              "after": "As an action, utter an abyssal curse and invoke dark magic on a target creature, forcing it to make a Wisdom save. The target takes 1d10 + your Religion bonus in necrotic damage on a failure, or half as much on a success. On a critical failure, the target also becomes Shaken for 1 hour."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Adder's Kiss",
+      "decision": "approved",
+      "notes": "yes because if you become shaken twice, you become afraid, I think. Alter the text to explain this.",
+      "row": null,
+      "spells": [
+        {
+          "id": "occult_adder_s_kiss",
+          "before_source": "data/draft-spells/lvl-2-occult-spells.yaml",
+          "after_source": "data/draft-spells/lvl-2-occult-spells.yaml",
+          "before_name": "Adder's Kiss",
+          "after_name": "Adder's Kiss",
+          "changes": {
+            "effect": {
+              "before": "As an action, make a melee spell attack against a creature. On a successful hit, they take 1d8 poison damage and 1d8 acid damage and must make the following saves:\n\n* Constitution. Target becomes poisoned on failure\n* Constitution. Target becomes shaken on failure\n* Constitution. Target becomes shaken on failure\n\nAll detrimental effects last 1d4 + casting bonus rounds",
+              "after": "As an action, make a melee spell attack against a creature. On a hit, the target takes 1d8 poison damage and 1d8 acid damage and makes three separate Constitution saves:\n\n* On a failed first save, the target becomes Poisoned.\n* On a failed second save, the target becomes Shaken.\n* On a failed third save, the target becomes Shaken.\n\nIf the spell would make an already Shaken target Shaken again, it must make a DC 14 Wisdom save. On a failure, it becomes Afraid for the duration instead.\n\nAll conditions imposed by this spell last 1d4 + casting bonus rounds."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "../reference/spells/workbook/spells.json#spells!C303",
+      "group": "Spreadsheet · Oath",
+      "name": "cleanse",
+      "decision": "more-review",
+      "notes": "To AI: include the upgrades(separated by the ;) to the current site version. And make it both oath and mystic. Alter the bonus damage to undead part as so: \"If the spell is taken as an oath spell, it will instead deal 3d4 fire damage to undead. \nIf the spell is taken as a mystic spell, it will instead deal 3d4 damage to aberrations.\"",
+      "row": 303,
+      "spells": [
+        {
+          "id": "oath_cleanse",
+          "before_source": "data/draft-spells/oath-cantrips.yaml",
+          "after_source": "data/draft-spells/oath-cantrips.yaml",
+          "before_name": "Cleanse",
+          "after_name": "Cleanse",
+          "changes": {
+            "effect": {
+              "before": "As a bonus action, cause a creature within range to take 1d4 fire damage, and lose the sickened, poisoned, diseased, staggered, confused, blinded, possessed, charmed, dominated, or stunned conditions. This damage cannot be blocked.",
+              "after": "As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, and Stunned conditions. This damage cannot be Blocked.\n\nWhen learned as an Oath spell, Cleanse deals 3d4 fire damage to undead instead."
+            },
+            "upgrades": {
+              "before": null,
+              "after": {
+                "meta": {
+                  "name": "Upgrades",
+                  "id": "upgrades",
+                  "desc": "At 7th level, choose one upgrade."
+                },
+                "items": [
+                  {
+                    "name": "Fiery Cleanse",
+                    "id": "fiery_cleanse",
+                    "desc": "When you target an undead creature or aberration, deal 1d6 fire damage per condition removed."
+                  },
+                  {
+                    "name": "Merciful Cleanse",
+                    "id": "merciful_cleanse",
+                    "desc": "When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them."
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "mystic_cleanse",
+          "before_source": null,
+          "after_source": "data/draft-spells/mystic-cantrips.yaml",
+          "before_name": null,
+          "after_name": "Cleanse",
+          "changes": {
+            "name": {
+              "before": null,
+              "after": "Cleanse"
+            },
+            "group": {
+              "before": null,
+              "after": "mystic"
+            },
+            "id": {
+              "before": null,
+              "after": "mystic_cleanse"
+            },
+            "lvl": {
+              "before": null,
+              "after": "0"
+            },
+            "types": {
+              "before": null,
+              "after": [
+                "Evocation"
+              ]
+            },
+            "casting": {
+              "before": null,
+              "after": "Bonus action"
+            },
+            "components": {
+              "before": null,
+              "after": "Somatic, verbal"
+            },
+            "save": {
+              "before": null,
+              "after": "Constitution"
+            },
+            "range": {
+              "before": null,
+              "after": "Touch"
+            },
+            "effect": {
+              "before": null,
+              "after": "As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, and Stunned conditions. This damage cannot be Blocked.\n\nWhen learned as a Mystic spell, Cleanse deals 3d4 damage to aberrations instead."
+            },
+            "upgrades": {
+              "before": null,
+              "after": {
+                "meta": {
+                  "name": "Upgrades",
+                  "id": "upgrades",
+                  "desc": "At 7th level, choose one upgrade."
+                },
+                "items": [
+                  {
+                    "name": "Fiery Cleanse",
+                    "id": "fiery_cleanse",
+                    "desc": "When you target an undead creature or aberration, deal 1d6 fire damage per condition removed."
+                  },
+                  {
+                    "name": "Merciful Cleanse",
+                    "id": "merciful_cleanse",
+                    "desc": "When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "removed_workbook_aliases": [
+    {
+      "row": 206,
+      "name": "wrathful thunder",
+      "certainty": "possible",
+      "targets": [
+        {
+          "name": "Thunder God's Wrath",
+          "group": "Oath spells"
+        }
+      ],
+      "reason": "Possible counterparts; confirm identity before choosing a version. Thunder god's wrath: Both call sky lightning only under clouds/storm conditions. Source is a three-full-round area strike for 10d10 lightning plus 8d8 force, while site is a one-full-round level-2 single-target 4d8 attack; not enough distinctive text to assert identity."
+    },
+    {
+      "row": 297,
+      "name": "onto glory",
+      "targets": [
+        {
+          "name": "Last Stand",
+          "group": "Oath spells"
+        }
+      ],
+      "reason": "Both level-6 Oath death-defiance spells leave the caster at 1 HP and require recording all prevented damage and applying it together when the spell ends. Site changes reaction/two rounds to bonus action/three rounds with extension."
+    },
+    {
+      "row": 305,
+      "name": "oath and blessing of the shieldbearer",
+      "targets": [
+        {
+          "name": "Shield of Dawn",
+          "group": "Oath spells"
+        }
+      ],
+      "reason": "Both bless/enchant a shield and explicitly let the wielder spend one block to negate a ray or cone while wielding it. Site turns the larger oath/passive package into a shorter shield blessing, so this is a substantial rewrite rather than equal rules."
+    },
+    {
+      "row": 349,
+      "name": "summoned blade",
+      "targets": [
+        {
+          "name": "Ritual Blade",
+          "group": "Occult spells"
+        }
+      ],
+      "reason": "Both level-2 Occult spells conjure a magical melee slashing weapon with extra force damage and have duration-extension and returning/bound-weapon behavior. Source permits more weapon choices and has a larger upgrade menu, while site supplies fixed enchantment and upcasts."
+    }
+  ],
+  "compiled_workbook_coverage": {
+    "68": {
+      "row": 68,
+      "name": "forcefield",
+      "magic_class": "arcane",
+      "level": "3",
+      "matches": [
+        {
+          "name": "Forcefield",
+          "group": "Arcane spells"
+        }
+      ],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A68:M68",
+      "review": {
+        "name": "forcefield",
+        "group": "Spreadsheet · Arcane"
+      }
+    },
+    "71": {
+      "row": 71,
+      "name": "miasma cloud",
+      "magic_class": "arcane",
+      "level": "3",
+      "matches": [
+        {
+          "name": "Miasma Cloud",
+          "group": "Arcane spells"
+        }
+      ],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A71:M71",
+      "review": {
+        "name": "miasma cloud",
+        "group": "Spreadsheet · Arcane"
+      }
+    },
+    "79": {
+      "row": 79,
+      "name": "arcfire",
+      "magic_class": "arcane",
+      "level": "4",
+      "matches": [
+        {
+          "name": "Arcfire",
+          "group": "Arcane spells"
+        }
+      ],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A79:M79",
+      "review": {
+        "name": "arcfire",
+        "group": "Spreadsheet · Arcane"
+      }
+    },
+    "206": {
+      "row": 206,
+      "name": "wrathful thunder",
+      "magic_class": "oath",
+      "level": "3",
+      "matches": [],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A206:M206",
+      "imported": [
+        {
+          "name": "Wrathful Thunder",
+          "group": "Oath spells"
+        }
+      ]
+    },
+    "297": {
+      "row": 297,
+      "name": "onto glory",
+      "magic_class": "oath",
+      "level": "6",
+      "matches": [
+        {
+          "name": "Onto Glory",
+          "group": "Oath spells"
+        }
+      ],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A297:M297",
+      "review": {
+        "name": "onto glory",
+        "group": "Spreadsheet · Oath"
+      }
+    },
+    "303": {
+      "row": 303,
+      "name": "cleanse",
+      "magic_class": "oath",
+      "level": "0",
+      "matches": [
+        {
+          "name": "Cleanse",
+          "group": "Oath cantrips"
+        },
+        {
+          "name": "Cleanse",
+          "group": "Mystic cantrips"
+        }
+      ],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A303:M303",
+      "review": {
+        "name": "cleanse",
+        "group": "Spreadsheet · Oath"
+      }
+    },
+    "305": {
+      "row": 305,
+      "name": "oath and blessing of the shieldbearer",
+      "magic_class": "oath",
+      "level": "4",
+      "matches": [],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A305:M305",
+      "imported": [
+        {
+          "name": "Oath and Blessing of the Shieldbearer",
+          "group": "Oath spells"
+        }
+      ]
+    },
+    "349": {
+      "row": 349,
+      "name": "summoned blade",
+      "magic_class": "occult",
+      "level": "2",
+      "matches": [
+        {
+          "name": "Summoned Blade",
+          "group": "Occult spells"
+        }
+      ],
+      "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A349:M349",
+      "review": {
+        "name": "summoned blade",
+        "group": "Spreadsheet · Occult"
+      }
+    }
+  },
+  "deletions": {
+    "oath_thunder_god_s_wrath": "oath_wrathful_thunder"
+  },
+  "live_creature_spell_references_to_refresh": {
+    "arcane_miasma_cloud": "data/monsters/monstrosities.yaml"
+  },
+  "rule_questions_for_integration": {
+    "question-arcane_miasma_cloud": "Obsolete question about incomplete movement prose and cube/sphere mismatch. The approved text still gives no movement distance or radius/diameter interpretation.",
+    "question-arcane_arcfire": "Obsolete question about the +10 ft damage-scaling typo. The approved 5th-level text specifies two extra initial charges but leaves the base four-charge maximum unchanged and does not specify a 6th-level benefit.",
+    "question-occult_ritual_blade": "Obsolete duration question. Summoned Blade preserves the old spell ID and has the approved 10-minute base duration and rest-die extensions.",
+    "question-oath_thunder_god_s_wrath": "Remove obsolete missing lightning damage type question for removed spell. Wrathful Thunder's separate question about which 1d3 result starts a storm remains unresolved.",
+    "question-oath_abyssal_curse": "Answered in canonical text as full damage for failure and half for success.",
+    "question-occult_adder_s_kiss": "Answered in canonical text as two separate Shaken saves, with a DC 14 Wisdom save when Shaken is reapplied. The Shaken condition's older 'demoralized' trigger wording was untouched.",
+    "question-compendium-spells-cleanse": "The current-site Constitution save header still lacks a resolution in the spell text. Preserved pending the author's direction."
+  },
+  "interpretation_notes": [
+    "For Forcefield and Shieldbearer, the casting headers follow the approved workbook prose (action or reaction and full-round action respectively), where the worksheet casting column only says action.",
+    "The Forcefield workbook does not specify a concentration DC for exertion that deals no damage.",
+    "Onto Glory adds exactly the current site's bonus-action scream extension for 2 rest dice and delays the damage tally until the end of the turn at expiry.",
+    "Cleanse has separate native entries for the two traditions with shared upgrade rules and separately scoped tradition effects. Mystic's alternate damage follows the author's 3d4 wording without specifying a new damage type.",
+    "Cleanse's upgrade option names were added for the native picker. The source does not specify whether Fiery Cleanse's condition-based damage replaces or adds to the spell's base damage, so the option simply says to deal that damage."
+  ],
+  "verification": "All ten feedback records matched. Scoped, parsed YAML showed exactly eleven changed/added/deleted spell IDs, with Shield of Dawn and the Shaken condition unchanged. Normalized spell progression and live workbook coverage checks passed."
+}

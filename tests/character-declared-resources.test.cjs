@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
-const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),plain=x=>JSON.parse(JSON.stringify(x));
+const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,plain=x=>JSON.parse(JSON.stringify(x));
 function browser(){const b=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules','character-checks','character-actions'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),b);return b;}
 function source(name,entry){const id=entry&&JSON.stringify(entry),row=metadata.automation.coverage.find(x=>x.name===name&&(!id||x.source===id)&&metadata.automation.sources[x.source]);assert.ok(row,'declared '+name);return {id:row.source,rule:metadata.automation.sources[row.source]};}
 test('ten published powers share declared actions and stable resource keys',()=>{

@@ -47,6 +47,36 @@ test('a borrowed list cannot authorize an owned-only query after the real owner 
  h.definition.choices[0].availability='catalog';assert.deepEqual(plain(h.spec().values.selection),['extra']);
 });
 
+test('a filtered follow-up ignores a stale excluded pick and grants an allowed native effect', () => {
+ const h=engineSetup({availability:'owned',excludedOptionIds:['extra']});
+ h.group.options.find(option=>option.id==='extra').effects={hpFlat:5};
+ h.group.options.find(option=>option.id==='repeat').effects={hpFlat:7};
+ h.metadata.classes[0].features.push({id:'core-feature',name:'Techniques',level:1,details:'',choices:[{
+  id:'core-list',label:'Techniques',count:1,options:h.group.options
+ }]});
+ h.c.build.choices['core-list']=['ordinary'];
+ const before=h.engine.derive(h.c).hpMaximum,sourceId=h.source().id;
+ h.decide({selection:['extra']});
+ const excluded=h.engine.derive(h.c),spec=excluded.featPlan.specs[sourceId];
+ assert.ok(!spec.fields[0].options.some(option=>option.id==='extra'));
+ assert.deepEqual(plain(spec.inactive.selection),['extra']);
+ assert.deepEqual(plain(h.c.build.featChoices[sourceId].selection),['extra']);
+ assert.deepEqual(plain(excluded.choices.find(group=>group.id==='core-list').selected),['ordinary']);
+ assert.equal(excluded.hpMaximum,before);
+
+ h.decide({selection:['repeat']});
+ const granted=h.engine.derive(h.c);
+ assert.deepEqual(plain(granted.choices.find(group=>group.id==='core-list').selected),['ordinary','repeat']);
+ assert.equal(granted.hpMaximum,before+7);
+
+ h.decide({selection:[]});
+ h.c.build.choices['core-list']=['extra'];
+ const native=h.engine.derive(h.c),nativeGroup=native.choices.find(group=>group.id==='core-list');
+ assert.ok(nativeGroup.options.some(option=>option.id==='extra'));
+ assert.deepEqual(plain(nativeGroup.selected),['extra']);
+ assert.equal(native.hpMaximum,before+5);
+});
+
 test('a catalog query preserves a borrowed nested list’s group gate', () => {
  const h=engineSetup();
  h.group.requiresChoice={groupId:'local-path',optionId:'opening',onlyChoice:true};
@@ -315,9 +345,7 @@ const publishedBorrowing=[
  ['archetypes','Outrider','Outrider experience','Skirmish+','archetypes','Outrider','Skirmish'],
 ];
 for(const [kind,ownerName,featureName,optionName,targetKind,targetOwnerName,targetName] of publishedBorrowing)test(`borrowing ${optionName} exposes its declared ${targetName} allowance`,()=>{
- const output=path.resolve(process.env.VARA_MONSTER_TEST_OUTPUT || path.join(root,'site'));
- const manifest=JSON.parse(fs.readFileSync(path.join(output,'data/catalog-manifest.json'),'utf8'));
- const published=JSON.parse(fs.readFileSync(path.join(output,manifest.builder),'utf8'));
+ const published=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const owner=published[kind].find(entry=>entry.name===ownerName),feature=owner.features.find(row=>row.name===featureName);
  const source=feature.choices.find(group=>group.options.some(row=>row.name===optionName));
  const option=source.options.find(row=>row.name===optionName);

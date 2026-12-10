@@ -1,0 +1,231 @@
+{
+  "files": [
+    "data/ability-review/elves.yaml"
+  ],
+  "feedback": {
+    "source": "ability-review/elves.yaml",
+    "group": "Elf ability reuse",
+    "name": "Aether Collapse",
+    "decision": "more-review",
+    "notes": "give me a list of blast boom spells. lets make sure this is unique"
+  },
+  "status": "needs-design",
+  "source_ability": {
+    "source": "data/monsters/aberrations.yaml",
+    "name": "Aether Collapse (2/Day)",
+    "description": "Action. Choose a visible point within 90 ft.; creatures in a 20-ft.-radius sphere make DC 23 Constitution saves, taking 8d8 force damage on failure or half on success. Failure also pushes them up to 10 ft. directly away from the point, ending in the nearest legal space before an obstacle; no movement through solids or occupied spaces. Area effect cannot be Blocked. Recover after 24 hours."
+  },
+  "findings": "Aether Collapse combines a 20-foot-radius sphere centered up to 90 feet away, a Constitution save for half of 8d8 force damage, and a 10-foot outward push on failure that stops at obstacles. The area effect cannot be Blocked. The source creature uses it twice per day at DC 23. Its damage and DC are still creature values.\n\nFireball, Seismic Echo, and Spirit Bombard share its 20-foot area radius. Spirit Bombard combines fire and force, and Shattering Force uses a Constitution save against force damage in a 5-foot-radius sphere. Wrathful Thunder requires cloudy or stormy skies and several rounds to cast, dealing 8d8 nonlethal force damage around the point it strikes.\n\nForce Invocation, Earthshatter, and Power Word: Force combine force damage and a push in cones. Rune of Power has a smaller, caster-centered force burst that uses a Constitution save and can push creatures into collisions. The Occult comparisons use a short cone or caster-centered burst, with riders such as prone or a Block option. Aether Collapse's combination of a remote sphere, outward push that stops at obstacles, and no Block is distinct among the spells listed below.",
+  "questions": [
+    "Which of these blasts should set the spell's level and damage, and should the Occult version keep the outward push?"
+  ],
+  "comparisons": [
+    {
+      "id": "occult_phantasmal_force",
+      "name": "Phantasmal Force",
+      "group": "Occult spells",
+      "level": 2,
+      "source": "data/spells/workbook-occult.yaml",
+      "range_field": "60ft",
+      "shape": "Caster-centered, 15 feet in Surroundings mode",
+      "damage": "4d8 + casting modifier force",
+      "notes": "Occult 2. The 15-foot caster-centered option deals 4d8 + casting modifier force and knocks targets prone on a failed Dexterity or Strength save. Success halves damage. Ray and cone options also exist.",
+      "current_rule": "As an action and bonus action, tap magic directly from a phantasmic source, and disperse it in one of the following ways:\n\n* Ray: Project a ray of force, targeting all creatures, requiring a Dexterity or Strength check, dealing 3d10 force damage and knocking creatures prone on a failure, dealing only half on a success.\n* Cone: Reduce range by half (rounded up). Project force in a cone, targeting all creatures, allowing for a Dexterity or Strength save, dealing 2d6 + casting bonus force damage to creatures and knocking them prone on a failure, and only dealing half damage on a success.\n* Surroundings: Reduce range to 1/4 (rounded up). Project the force outwards, dealing 4d8 + casting mod force damage and knocking down all creatures that fail a Dexterity or Strength save, dealing only half damage on a success.\n* Charging Force: Requires a focus item. The force moves outwards, crawling surfaces to the caster's liking, allowing the caster to select a chain of tiles to their liking, up to 1 tile per 5ft of spell. Creatures hit by the force and objects in the force's path take 2d6 + casting mod force damage and are knocked prone on a failure, and take only half on a success.\n\nThe caster can choose to make the damage nonlethal."
+    },
+    {
+      "id": "occult_burst_shards",
+      "name": "Burst Shards",
+      "group": "Occult spells",
+      "level": 2,
+      "source": "data/spells/workbook-occult.yaml",
+      "range_field": "20ft",
+      "shape": "20-foot narrow cone",
+      "damage": "3d10 + casting bonus force",
+      "notes": "Occult 2. A 20-foot narrow cone deals 3d10 + casting bonus force. The save ability is unspecified and the text currently halves damage on a failed save.",
+      "current_rule": "As an action, conjure and blast shards at targets in a narrow cone, dealing 3d10 + casting bonus force damage to all creatures in a narrow cone, taking only half on a failed save."
+    },
+    {
+      "id": "occult_dark_barrage",
+      "name": "Dark Barrage",
+      "group": "Occult spells",
+      "level": 1,
+      "source": "data/spells/workbook-occult.yaml",
+      "range_field": "50ft cone outer half",
+      "shape": "Outer half of a 50-foot cone",
+      "damage": "2d6 + casting modifier force and 2d6 + casting modifier fire",
+      "notes": "Occult 1. The outer half of a 50-foot cone deals 2d6 + casting modifier each of force and fire, halved by a successful Dexterity save or Block check.",
+      "current_rule": "As an action and bonus action, conjure lesser burning world-rain, forcing creatures in the outer half of a 50ft cone emanating from your focus to make a Dexterity save or block check, taking 2d6 + casting mod force damage and 2d6 + casting mod fire damage on a failure, and half on a success.\n\nWhen learning the spell, choose one modification:\n\n* Targets are ignited on a failed save\n* Creates difficult terrain in the affected tiles.\n* Targets that critically fail the save take an extra 1d6 + casting bonus necrotic damage.\n* Can spend a rest die to affect entire cone.\n* Can target a single target creature beyond half range and within range, increasing DC by 2 and disallowing block checks."
+    },
+    {
+      "id": "mystic_force_invocation",
+      "name": "Force Invocation",
+      "group": "Mystic spells",
+      "level": 3,
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "range_field": "Creatures within 20 feet.",
+      "shape": "50-foot cone in effect, 20 feet in range field",
+      "damage": "3d6 force, 1d6 additional damage on collision",
+      "notes": "Mystic 3. The effect gives a 50-foot cone, while the range field says 20 feet. It deals 3d6 force. A successful Strength save halves damage and prevents a push of 10 tiles. Collisions add 1d6 damage.",
+      "current_rule": "As an action, cast a wave of force with a staff or similar polearm. The wave emanates in a 50 ft cone from the caster. All creatures take 3d6 force damage and must make a Strength save to avoid being pushed back 10 tiles and reduce damage to half. Creatures that collide take an additional 1d6 damage."
+    },
+    {
+      "id": "mystic_rune_of_power",
+      "name": "Rune of Power",
+      "group": "Mystic spells",
+      "level": 3,
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "range_field": "Self",
+      "shape": "10 feet around caster in Rune of light mode",
+      "damage": "2d8 force, 1d8 additional damage on collision",
+      "notes": "Mystic 3. Spend a rest die for a 10-foot burst around the caster. A failed Constitution save deals 2d8 force and pushes creatures 1d4 × 5 feet. Collisions add 1d8 damage.",
+      "current_rule": "As an action, invoke a rune of power specific to you for 10 minutes, and gain 2 temporary rest dice. Once the type is chosen upon the first casting, it remains that for your character from now on.\n\n* Rune of fire - Gain fire resistance, or immunity if already resistant. Your melee and thrown attacks, as well as fire spell damage is increased by 1d6 fire damage. You can spend 1 rest die to immediately deal 3d10 + casting bonus fire damage to a creature within 10 feet.\n* Rune of lightning - Gain lightning resistance, or immunity if already resistant. You can spend a rest die to blink to a position within 40 feet, dealing 2d6 lightning damage to any creatures of choice along the path. You can do so to immediately escape a grapple, a snare, or similar restraints. Your lightning based spells deal an additional 1d6 lightning damage.\n* Rune of light - Gain 1d6 temporary health at the start of your turn. Emit light in range of 40 ft. Your spell DC is increased by 2. You can spend a rest die to grant a character within your light 2d10 temporary health. You can spend a rest die to cause all creatures within 10 ft to make a Constitution save. The DC is increased by 2, as it is a spell effect. On a failure, they take 2d8 force damage and are pushed back 1d4 * 5 feet. Creatures that collide take an additional 1d8 damage. This damage and DC ignore undead fortitude and eldritch resistances.\n* Rune of amber - Gain a +2 bonus to Strength and Constitution for the duration. You can spend 1 rest die as an action to cause roots to manifest on a tile within 60 ft. The roots can occupy an area (having 100 HP,) can support a structure (with a Strength of up to 30, subject to caster,) or can manifest thorns to create very difficult terrain that deals 1d8 damage on contact. Creatures caught in the tile when the roots sprout must make a Dexterity save, and become entangled on a failure.\n* Rune of blood - Regain 1 health at the start of your turn. Your death saves have advantage. You can spend a rest die or 1d6 HP as an action to cause a target within 30 ft to make a Constitution save. On a failure, they take 1d12 necrotic damage and you regain 1d8 HP. On a success, the target only takes half damage.",
+      "feature": "Rune of light"
+    },
+    {
+      "id": "oath_earthshatter",
+      "name": "Earthshatter",
+      "group": "Oath spells",
+      "level": 5,
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "range_field": "50 ft cone",
+      "shape": "50-foot cone",
+      "damage": "5d8 + casting bonus force, 1d8 + casting bonus damage on collision",
+      "notes": "Oath 5. A 50-foot cone deals 5d8 + casting bonus force, halved on a successful Dexterity save. Failure pushes creatures 5 feet and knocks them prone. Collisions and structures take additional damage.",
+      "current_rule": "As a full-round action, either stomp the earth or strike it with a staff. This shatters surfaces in a 50 ft cone area, creating difficult terrain and dealing 5d8 + casting bonus force damage to all creatures in the area, which can be reduced to half by a successful Dexterity save.\n\nOn a failed Dexterity save, creatures are pushed back 5 ft and knocked prone. Collisions cause 1d8 + casting bonus damage.\n\nDeals double damage to structures."
+    },
+    {
+      "id": "oath_power_word_force",
+      "name": "Power Word: Force",
+      "group": "Oath spells",
+      "level": 6,
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "range_field": "30 feet",
+      "shape": "Cone, 30-foot range header",
+      "damage": "4d8 force on failure, 2d8 additional force on collision",
+      "notes": "Oath 6. A 30-foot cone costs a rest die. A failed Strength or Constitution save deals 4d8 force and pushes up to 50 feet. A successful save still allows a 10-foot push. Collisions add force damage.",
+      "current_rule": "As an action, spend 1 rest die to force creatures in a cone to make a Strength or Constitution save. On a failure they take 4d8 force damage and are pushed up to 50 ft away from the caster.\n\nOn a success, targets resist and are pushed only 10 ft back.\n\nTargets are deafened for 1d8 rounds and knocked prone on a critical failure or collision. Targets that collide take an extra 2d8 force damage.\n\nWhen cast, roll a 1d4 chance die. On a 1, the spell slot is not expended."
+    },
+    {
+      "id": "arcane_ethermancy",
+      "name": "Ethermancy",
+      "group": "Arcane spells",
+      "level": 2,
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "range_field": "special",
+      "shape": "10-foot diameter and height cylinder within 30 feet in Whirlburst mode",
+      "damage": "1d6 bludgeoning on collision or impact",
+      "notes": "Arcane 2. A sustained gust within 30 feet fills a cylinder 10 feet across and 10 feet high. A failed Strength save on contact pushes 10 feet. Impact or collision deals 1d6 bludgeoning.",
+      "current_rule": "Invoke aspects of arcane ambient energy in the atmosphere. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):\n\n* Whirlburst - Create a 10 ft diameter and height cylinder gust centered on a point within 30 ft. Maintain it so long as you maintain concentration. Creatures coming into contact with it must make a strength save, being pushed 10 ft as an action and taking 1d6 bludgeoning damage on collision or impact. You can move the whirlburst up to 5 ft per casting modifier (min 1) as a move action or bonus action. Creatures cannot attack through the whirlburst. A creature falling into a whirlburst has its fall negated and automatically fails the contact save of the spell.\n* Draft-Jump - As a bonus action, reaction, or move action, launch yourself up to 15 + 5 ft per casting bonus (min 1.) When doing so, roll a 1d3 chance die. On a result larger than 1, the spell slot or resources used to cast this spell are refunded.\n* Charged Air - Enchant an ally with an aura of static wind for 1d4 minutes. Ranged metal projectile attacks against them have disadvantage, and the first creature to melee attack them takes 1d6 + casting bonus lightning damage and is shocked. Reduce lightning damage they take by 1d4.\n* Arcana Focusing Technique - Enchant a gemstone worth 50g or more, or a mundane copper or iron ring to transfer concentration from a spell into it, causing the item to either be destroyed when the spell ends, in case of a gem, or the equipped ring to heat up, dealing 1 point of fire damage to the wielder. This cannot be done to an already enchanted ring or crystal, and still requires the caster to hold or wield the item. Two resonant crystals or rings cause interference and adverse effects (subject to the GM).\n* Crushing Field - Choose a 10 ft-radius sphere within 30 ft. Creatures inside must make a strength save or become restrained for 1 round, and are moved to the center. On a failure, they take 2d6 force damage; half on a success.\n* Aural Harmony - Touch a spell-manifested object, artifact, or scroll that has an area of effect or number of tiles affected. Double either the area of effect or tiles affected by the spell for the next 1d6 hours, or as long as the spell lasts.",
+      "feature": "Whirlburst"
+    },
+    {
+      "id": "mystic_earth_claw",
+      "name": "Earth-Claw",
+      "group": "Mystic spells",
+      "level": 2,
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "range_field": "50ft",
+      "shape": "10-foot-radius ground area, 50-foot range",
+      "damage": "3d10 bludgeoning on failed Constitution save from forced movement or collision",
+      "notes": "Mystic 2. Shifts a 10-foot-radius patch of unworked stone within 50 feet by 20 feet. Dexterity halves the shift. Forced movement or collisions can trigger a Constitution save against 3d10 bludgeoning.",
+      "current_rule": "As an action, point your focus at a point of non-worked stone, causing a 10ft radius area centered on the point to move 20ft in a direction of choice. The movement is the earth itself being shifted as claw-like structures quickly emerge and dissolve after moving. Creatures caught in the area must make a Dexterity save vs the spell, being moved the full distance on a failure, and only half on a success.\n\nCreatures that critically fail the save are dropped prone.\n\nYou may choose to make the moved area difficult terrain to your liking after casting the spell.\n\nCreatures that are forced to move or collide with a solid wall, object, or other creatures, must make a Constitution save, taking 3d10 bludgeoning damage on a failure, and half as much on a success.\n\nThis movement can only be along solid ground, but it can push creatures over ledges or into pits."
+    },
+    {
+      "id": "oath_quake_hammer",
+      "name": "Quake Hammer",
+      "group": "Oath spells",
+      "level": 2,
+      "source": "data/spells/geomancy-approved.yaml",
+      "range_field": "Self (10-foot radius)",
+      "shape": "10-foot radius along continuous ground, centered on caster",
+      "damage": "3d6 + casting bonus bludgeoning",
+      "notes": "Oath 2. A 10-foot burst along continuous ground deals 3d6 + casting bonus bludgeoning. Dexterity halves damage and avoids prone.",
+      "current_rule": "Strike the ground with the held weapon. Each other creature touching the same continuous ground within 10 feet makes a Dexterity save against your spell DC. On a failure, it takes 3d6 + casting bonus bludgeoning damage and is knocked prone. On a success, it takes half damage and is not knocked prone. Creatures not touching the ground are unaffected. This casting replaces a weapon attack; it does not also deal the weapon's damage. If done on loose ground, sand, or dust, it also fills the area with dust for 1 round which obscures vision past 5ft. Deals double damage to the structure underneath the caster."
+    },
+    {
+      "id": "arcane_fireball",
+      "name": "Fireball",
+      "group": "Arcane spells",
+      "level": 3,
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "range_field": "20 foot radius sphere within 80 ft",
+      "shape": "20-foot-radius sphere within 80 feet",
+      "damage": "6d8 fire",
+      "notes": "Arcane 3. A 20-foot-radius sphere within 80 feet deals 6d8 fire. Dexterity halves damage for creatures, and Constitution halves it for objects.",
+      "current_rule": "As an action, cause all creatures and objects in a 20 foot radius sphere within 80 feet to make a dexterity or constitution save, respectively. On a failure, they take 6d8 fire damage. On a success they take half. Any potentially affected area must have line of sight (with allowance for slight corners) to the center of the sphere in order to be affected."
+    },
+    {
+      "id": "mystic_seismic_echo",
+      "name": "Seismic Echo",
+      "group": "Mystic spells",
+      "level": 4,
+      "source": "data/spells/geomancy-approved.yaml",
+      "range_field": "150 feet",
+      "shape": "20-foot radius within 150 feet",
+      "damage": "4d8 bludgeoning",
+      "notes": "Mystic 4. A 20-foot radius within 150 feet deals 4d8 bludgeoning. Dexterity halves damage and avoids prone. The ground becomes difficult terrain and the caster can repeat the tremor while concentrating.",
+      "current_rule": "You create a seismic wave at a point within range. All creatures in a 20-foot radius must make a Dexterity save. On a failure, they take 4d8 bludgeoning damage and are knocked prone, or half damage on a successful save. The ground becomes difficult terrain.\n\nThe seismic wave emits a loud echo, audible up to 600 feet away. While concentrating, you can use a bonus action on your turn to cause a secondary tremor, forcing creatures in the area to make the saving throw again."
+    },
+    {
+      "id": "oath_spirit_bombard",
+      "name": "Spirit Bombard",
+      "group": "Oath spells",
+      "level": 3,
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "range_field": "120 ft",
+      "shape": "20-foot blast around targeted point, 120-foot range",
+      "damage": "3d10 force and 3d10 fire",
+      "notes": "Oath 3. A blast within 120 feet deals 3d10 force and 3d10 fire to creatures within 20 feet of the point. Dexterity halves the damage. Preparing and aiming the cannon takes extra effort.",
+      "current_rule": "As an action and a bonus action, enchant and crush a gemstone or chunk of precious metal worth 20 gold or more. Its dust reforms and melts into a translucent shroud-like material to approximate the shape of a 4 ft cannon in your hands. Its weight requires either a successful DC 21 Athletics check to wield, or an adjacent ally in the direction you wish to aim that has not acted this turn yet and who is willing to sacrifice a move action or bonus action on their next turn to help you aim. Failure to properly aim can only result in targeting a tile directly next to you. The cannon shatters into shards of light on use.\n\nThe cannon can be used to launch a projectile of amber light at a target point within range. All creatures within 20 ft of the target point must make a Dexterity save, taking 3d10 force damage and 3d10 fire damage on a failure, and half on a successful save."
+    },
+    {
+      "id": "oath_shattering_force",
+      "name": "Shattering Force",
+      "group": "Oath spells",
+      "level": 4,
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "range_field": "40ft",
+      "shape": "5-foot-radius sphere, 40-foot range header and 80-foot range in effect",
+      "damage": "4d12 + casting bonus force",
+      "notes": "Oath 4. A 5-foot-radius sphere deals 4d12 + casting bonus force, halved on a successful Constitution save and doubled on a critical failure. The range header says 40 feet and the effect says 80 feet.",
+      "current_rule": "As an action and bonus action, use a focus to channel power at a point within range: cause all creatures or objects within a 5ft radius sphere within a range of 80ft to take 4d12 + casting bonus force damage. Ignores the resistances and damage reduction of objects, and deals double damage to constructs and crystalline creatures.\n\nCreatures affected can make a Constitution save to halve the damage, but double it on a critical failure.\n\nCan alternatively be used to launch a loose large or smaller object as a projectile at a target up to 80ft away from the projectile, dealing an extra 1d12 damage of an appropriate physical kind(based on launched object) and dealing 4d12 + casting mod force damage to both the creature and the target creature, allowing a Dexterity save by the creature to avoid the hit.\n\nIf the force is enough to destroy the launched object, instead reduce the damage dice of this spell by 2 size categories, and deal its damage as bludgeoning in a cone emanating from the shattered object, with a range equal to the spell's range."
+    },
+    {
+      "id": "arcane_crush",
+      "name": "Crush",
+      "group": "Arcane spells",
+      "level": 4,
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "range_field": "70 ft",
+      "shape": "10-foot sphere, 70-foot range",
+      "damage": "8d6 force",
+      "notes": "Arcane 4. A 10-foot sphere within 70 feet deals 8d6 force on a failed Dexterity save.",
+      "current_rule": "As an action, force a 10 ft sphere within range to experience a crushing arcane force. Creatures and objects caught must make a dexterity save. On a failure, they take 8d6 force damage."
+    },
+    {
+      "id": "oath_wrathful_thunder",
+      "name": "Wrathful Thunder",
+      "group": "Oath spells",
+      "level": 3,
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "range_field": "500 feet",
+      "shape": "30-foot blast around a point within 500 feet",
+      "damage": "10d10 lightning at the point, 8d8 nonlethal force within 30 feet",
+      "notes": "Oath 3. A bolt within 500 feet deals 10d10 lightning at the point and 8d8 nonlethal force within 30 feet. It takes 2 or 3 full-round actions under an open sky with clouds or a storm.",
+      "current_rule": "You must be under an open sky with clouds or a storm. Spend 3 full-round actions to call down a bolt of lightning at a point you can see within range. The bolt deals 10d10 lightning damage to any target at that exact point. Structures and creatures within 30 feet of the point take 8d8 nonlethal force damage.\n\nThe strike can ignite the surface at the point, splinter wood, and shatter glass.\n\nIf the sky is cloudy and there is no storm, the spell has a 1d3 chance to start one.\n\nIn a severe storm, the casting time is reduced to 2 full-round actions."
+    },
+    {
+      "id": "arcane_bombardment",
+      "name": "Arcane Bombardment",
+      "group": "Arcane spells",
+      "level": 5,
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "range_field": "300 ft",
+      "shape": "40-foot-radius area, 300-foot range",
+      "damage": "6d10 fire, sonic, cold, necrotic, acid, or poison",
+      "notes": "Arcane 5. A 40-foot radius within 300 feet deals 6d10 of a chosen damage type. Dexterity halves damage on success and a critical failure doubles it.",
+      "current_rule": "As a full round action, conjure a great arcane projectile. Launch it at a target area within range upon completing, causing all creatures within a 40 ft radius area to take 6d10 damage of your choice: Fire, sonic, cold, necrotic, acid, or poison. Creatures take half damage on a successful dexterity save.\n\nCreatures that critically fail the save take double damage.\n\nDeals double damage to structures and objects."
+    }
+  ],
+  "verification": "17 exact current spell links and cited mechanics checked. Only Aether Collapse's findings, current_rules, and review questions changed."
+}

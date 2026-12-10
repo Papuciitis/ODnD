@@ -1,12 +1,12 @@
 section: feats
 entries:
-  - name: Adrenaline rush
+  - name: "Adrenaline Rush"
     rules: |-
       Once per combat, when reduced to 1/2 HP, gain an extra attack and a +1 bonus to AC on your next 1 turn.
       You may extend this ability's duration by 1 round, as a free action once during your turn, by screaming.
       At the end of this effect, take 1 damage to fatigue for every round spent under the effect past the first.
     requirements: [14 constitution]
-  - name: Arcane insight
+  - name: "Arcane Insight"
     rules: |-
       Learn an arcane cantrip, and a lvl 1 arcane spell. Use intelligence as the casting modifier.
       You may spend 1 rest die or take 1d8 psychic damage to cast the spell.
@@ -18,13 +18,13 @@ entries:
         * Gain a +3 bonus to arcana checks.
     requirements: [15 intelligence, 'wizard, sorcerer, alchemist, or occultist']
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
-          - name: Reduce psychic damage to d6
+          - name: "Reduce Psychic Damage to d6"
             id: cost
-          - name: Learn a level 2 arcane spell
+          - name: "Learn a Level 2 Arcane Spell"
             id: spell
           - name: +1 Intelligence
             id: int
@@ -36,7 +36,7 @@ entries:
             bonuses:
               skillBonuses:
                 Arcana: 3
-      - name: Arcane cantrip
+      - name: "Arcane Cantrip"
         key: learn-cantrip
         type: spell
         level: 0
@@ -44,7 +44,7 @@ entries:
         grantSpell:
           ability: int
           resource: free
-      - name: 1st-level arcane spell
+      - name: "1st-Level Arcane Spell"
         key: learn-first
         type: spell
         level: 1
@@ -53,7 +53,7 @@ entries:
           ability: int
           resource: restDice
           manualAlternative: true
-      - name: 2nd-level arcane spell
+      - name: "2nd-Level Arcane Spell"
         key: learn-second
         type: spell
         level: 2
@@ -65,7 +65,7 @@ entries:
         when:
           choice: upgrade
           includes: spell
-  - name: Arcane ritual circle
+  - name: "Arcane Ritual Circle"
     rules: |-
       You may spend 10 minutes to form an arcane circle using chalk, salt, or fine sand, allowing you to cast a spell without paying its cost.
       The spell must not directly deal damage to other creatures, must be below the maximum level of spell you can cast, and must not involve material components worth more than 1 gold.
@@ -76,7 +76,7 @@ entries:
         casting:
           kind: spell
           traditions: [arcane, occult]
-  - name: Armor proficiency
+  - name: "Armor Proficiency"
     rules: |-
       Gain proficiency with light armor if you have at least 12 Strength.
       If already proficient with light armor, gain proficiency with medium armor instead if you have at least 13 Strength.
@@ -118,7 +118,7 @@ entries:
           label: +2 Block checks
           effects:
             blockCheck: 2
-  - name: Battle scars
+  - name: "Battle Scars"
     rules: |-
       +1 constitution.
       After every battle where you are reduced to 3 or less HP, increase maximum HP by 1, up to a max of +20.
@@ -128,14 +128,14 @@ entries:
       abilities:
         con: 1
     choices:
-      - name: Qualifying battles already recorded
+      - name: "Qualifying Battles Already Recorded"
         key: scars
         value_range: [0, 20]
         bonuses_per_value:
           hpFlat: 1
     notes:
-      - Record only battles satisfying the printed health threshold. The sheet does not infer a battle history.
-  - name: Blood-memories
+      - "Record only battles satisfying the printed health threshold."
+  - name: "Blood-Memories"
     rules: |-
       If you are a half-elf, gain proficiency with arcana, light blades and martial light bows.
       If you are a half-orc, gain proficiency with religion, martial axes and medium martial blades.
@@ -144,23 +144,23 @@ entries:
 
       The ancestor die is restored by 2d4 size categories every long rest, up to a max of 1d8.
     requirements: [half-elf or half-orc]
-  - name: Bloody talons
+  - name: "Bloody Talons"
     rules: |-
       Your claw and unarmed attacks apply bleed on a critical strike.
     requirements: [griphir]
-  - name: Bolt-stacking
+  - name: "Bolt-Stacking"
     rules: |-
       During a long rest, spend one rest die to maintain one personal crossbow. Choose one benefit: load one additional bolt whenever you reload it, or increase its Capacity by 3. Use the crossbow’s listed Reload cost.
     requirements: 13 Dexterity, 13 Intelligence, proficiency with a crossbow of any kind.
     choices:
-      - name: Maintained personal crossbow
+      - name: "Maintained Personal Crossbow"
         key: crossbow
         type: text
         optional: true
-      - name: Crossbow benefit
+      - name: "Crossbow Benefit"
         key: bolt-benefit
         options:
-          - name: Load one extra bolt per reload
+          - name: "Load One Extra Bolt per Reload"
             id: bolt
           - name: Capacity +3
             id: capacity
@@ -182,9 +182,8 @@ entries:
     notes:
       - Apply the printed +2 bow attack bonus only against targets within the second range increment. Bow critical
         hits deal an additional 1d4 damage, and all bows gain the printed aimed-shot maneuver.
-      - Each additional copy increases the critical-hit and aimed-shot bonus damage dice by one size category. Resolve
-        range, critical hits, and maneuvers during play.
-  - name: Brute force
+      - "Each additional copy increases the critical-hit and aimed-shot bonus damage dice by one size category."
+  - name: "Brute Force"
     rules: |-
       You gain a 1d8 battle die, which is identical to the barbarian battle dice.
       You may add its result to attack damage or Athletics checks.
@@ -195,11 +194,11 @@ entries:
     bonuses:
       abilities:
         str: 1
-  - name: Calculated angle
+  - name: "Calculated Angle"
     rules: |-
       Your ranged weapon attacks with the arc property have their range increased by 5/10 and gain a +1 bonus to hit.
     requirements: [13 intelligence]
-  - name: Cave explorer
+  - name: "Cave Explorer"
     rules: |-
       Gain 30 ft of darkvision.
       Gain a +2 bonus to checks made to discover hidden or secret underground passages.
@@ -218,12 +217,12 @@ entries:
     bonuses:
       skillBonuses: {Intimidation: 2}
       blockCheck: 2
-  - name: Combat dice
+  - name: "Combat Dice"
     rules: |-
       Each rest, regain 3 combat dice. They are 1d8 rest dice which cannot be used outside of combat.
       Combat dice cannot be spent to cast spells.
     requirements: [proficiency with a martial weapon group, 12 dexterity, 12 strength]
-  - name: Combat experience
+  - name: "Combat Experience"
     rules: |-
       All damage you deal is increased by 1 and is increased by 1 per archetype or class that you possess.
     requirements: [none]
@@ -244,28 +243,28 @@ entries:
       Once per long rest when creating an item with a cost (rest dice, alchemy points, etc.) reduce the cost by 1.
     requirements:
       - confirm: ability to create or procure items during rest
-  - name: Critical healing
+  - name: "Critical Healing"
     rules: |-
       The critical heal chance die is reduced by 1 size category (1d10 -> 1d8 -> 1d6 -> 1d4) and you heal an extra 1d6 health on critical heals.
     requirements: [Healer archetype (cleric)]
-  - name: Dark enlightenment
+  - name: "Dark Enlightenment"
     rules: |-
       You may choose to automatically fail 1 death save in order to restore 1 rest die.
       You cannot descend into terror (may still be shaken and afraid.)
     requirements: ['elf, half-elf, or shadowling']
-  - name: Deadeye shot
+  - name: "Deadeye Shot"
     rules: |-
       You can spend 1 rest die to make a "deadeye shot" maneuver with a crossbow when attacking:
 
         Deadeye shot - Attack with advantage. The block check has disadvantage. Any unblocked hit is immediately a critical strike.
     requirements: [proficiency with crossbows]
-  - name: Deeper focus
+  - name: "Deeper Focus"
     rules: |-
       When entering focus, increase the duration by 1d3 turns.
     requirements:
       - confirm: Ranger focus ability
       - Wisdom 13.
-  - name: Dirty kick
+  - name: "Dirty Kick"
     rules: |-
       Once per combat, you may perform a dirty kick maneuver (follows maneuver rules):
         "Dirty kick - Attack with block- and dmg 1d4b. On strike > apply hobbled, shocked, dazed, and weakened for 1d3 rounds."
@@ -283,11 +282,11 @@ entries:
 
       You can spend a rest die to gain a +1d4 bonus to a medicine or medicine related tool check, and on a natural 20, you restore 1 rest die to the creature you are tending to, or yourself.
     requirements: Proficiency with nature, investigation or survival, and proficiency with medicine.
-  - name: Dragons breath mastery
+  - name: "Dragon’s Breath Mastery"
     rules: |-
       Your dragon's breath ability has its range increased by 5 ft, its damage increased by 1d6, its DC increased by 1, and the recharge dice reduced by 1 size category (1d8 -> 1d6  -> 1d4 -> 1d3)
     requirements: [draconid]
-  - name: Dual wielding
+  - name: "Dual Wielding"
     rules: |-
       +1 dexterity or strength.
 
@@ -297,33 +296,33 @@ entries:
     repeat_requirements: [Dexterity 13, Dexterity 15, Dexterity 17]
     ability_increase: true
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
-          - name: Trained hand
+          - name: "Trained Hand"
             rules: |-
               Off-hand weapons apply your attribute to the damage roll (by default, off-hand weapons apply only the attribute bonus to hit, not to damage)
             id: trained
             bonuses:
               offHandAbilityDamage: true
-          - name: Quick strikes
+          - name: "Quick Strikes"
             rules: |-
               You may treat all light weapons as swift (may make an attack as a bonus action, even when not otherwise attacking.)
             id: quick
-          - name: Agile defense
+          - name: "Agile Defense"
             rules: |-
-              while dual wielding two light or agile weapons, you gain a +1 bonus to AC and block checks.
+              While dual wielding two light or agile weapons, you gain a +1 bonus to AC and block checks.
             id: defense
-          - name: Hasty reactions
+          - name: "Hasty Reactions"
             rules: |-
               While dual wielding two light or agile weapons, you gain an extra reaction (+1 reaction per round.)
             id: reaction
-          - name: Swift combat
+          - name: "Swift Combat"
             rules: |-
               While dual wielding two light weapons, you gain an extra attack (+1 attack when taking the attack action. The extra attack must be made with the off-hand weapon.)
             id: swift
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [dex, str]
@@ -331,13 +330,13 @@ entries:
       - target: abilities
         choice: ability
         amount: 1
-  - name: Dwarven artifice
+  - name: "Dwarven Artifice"
     rules: |-
       When crafting items, you may increase one property (one value in its properties or effect) by 1.
 
       When enchanting a weapon, you may improve one maneuver on the weapon (improve "attack-" to "attack", "block+" to "block"(regular) to "block-", removing "unwieldy" or "inaccurate", or reducing "unwieldy+" and "very inaccurate" to their weaker counterparts.)
     requirements: [dwarf]
-  - name: Dwarven veteran
+  - name: "Dwarven Veteran"
     rules: |-
       Choose 1 melee or crossbow weapon group of choice. Expand their critical range by 1.
       Reduce bulk from armor by 1.
@@ -345,14 +344,14 @@ entries:
     bonuses:
       armorBulkReduction: 1
     choices:
-      - name: Weapon group
+      - name: "Weapon Group"
         key: weapon-groups
         type: weapon-group
         groupSource: catalog
         excludeGroupTerms: [bow, firearm, launcher]
         allowGroupTerms: [crossbow]
-    notes: [Expand the chosen group's critical range by 1; resolve critical hits manually.]
-  - name: Elemental sigils
+    notes: ["Expand the chosen group's critical range by 1."]
+  - name: "Elemental Sigils"
     rules: |-
       Inscribe elemental runes upon your arms and body. Choose an element from: lightning, fire, or cold.
 
@@ -371,11 +370,14 @@ entries:
       - name: Element
         key: element
         options:
-          - name: lightning
-          - name: fire
-          - name: cold
+          - name: "Lightning"
+            id: lightning
+          - name: "Fire"
+            id: fire
+          - name: "Cold"
+            id: cold
     context_rules:
-      - label: 'Elemental sigils: lightning'
+      - label: "Elemental Sigils: Lightning"
         match:
           all:
             - field: roll.kind
@@ -389,7 +391,7 @@ entries:
         when:
           choice: element
           includes: lightning
-      - label: 'Elemental sigils: fire'
+      - label: "Elemental Sigils: Fire"
         match:
           all:
             - field: roll.kind
@@ -403,7 +405,7 @@ entries:
         when:
           choice: element
           includes: fire
-      - label: 'Elemental sigils: cold'
+      - label: "Elemental Sigils: Cold"
         match:
           all:
             - field: roll.kind
@@ -419,13 +421,13 @@ entries:
           includes: cold
     notes:
       - The once-per-long-rest rune invocation, saving throw and level-scaled damage follow the printed rule.
-  - name: Elven power
+  - name: "Elven Power"
     rules: |-
       Your rest dice maximum is increased by 1.
       +1 to a mental ability score.
     requirements: [elf]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [int, wis, cha]
@@ -435,7 +437,7 @@ entries:
     - target: abilities
       choice: ability
       amount: 1
-  - name: Enhanced spell recovery
+  - name: "Enhanced Spell Recovery"
     rules: |-
       You regain 1 extra arcane recovery point every rest. When you spend rest dice to regain a spell, you regain 1 extra.
     requirements: Spell recovery (wizard 1).
@@ -447,14 +449,13 @@ entries:
     repeat_requirements: [Dexterity 16, Dexterity 18]
     ability_increase: false
     notes:
-      - When wielding two Swift weapons, make one additional off-hand attack as part of your Swift bonus-action
-        attack, once per round. Resolve these conditional attacks during play.
+      - "When wielding two Swift weapons, make one additional off-hand attack as part of your Swift bonus-action attack, once per round."
       - A second copy also allows a move action to attack with a Swift weapon.
   - name: Exert +
     rules: |-
       You can use exert one additional time per encounter.
     requirements: Exert (fighter 3).
-  - name: Expanded alchemy
+  - name: "Expanded Alchemy"
     rules: |-
       Learn 1 extra alchemical tool from the base alchemist list, or any upgrade list from an alchemist archetype.
 
@@ -463,69 +464,69 @@ entries:
       Regain 1 more AP every rest.
     requirements: Alchemist 2.
     choices:
-      - name: Additional alchemical tool or archetype upgrade
+      - name: "Additional Alchemical Tool or Archetype Upgrade"
         key: alchemy-tool
         type: core-option
         availability: catalog
         excludeOwned: true
         query:
           - entry: [classes, Base class, Alchemist]
-            feature: Tool of choice
+            feature: "Tool of Choice"
             level: 3
             group: Choose features
           - entry: [classes, Alchemist archetypes, Brewer]
-            feature: Brewer techniques
+            feature: "Brewer Techniques"
             group: Choose features
-          - entry: [classes, Alchemist archetypes, Powder-keeper]
-            feature: Powder alchemist traits
+          - entry: [classes, Alchemist archetypes, "Powder-Keeper"]
+            feature: "Powder Alchemist Traits"
             group: Choose features
-          - entry: [classes, Alchemist archetypes, Powder-keeper]
-            feature: Great powder secret
-            group: Choose features
-          - entry: [classes, Alchemist archetypes, Experimenter]
-            feature: Special interest
+          - entry: [classes, Alchemist archetypes, "Powder-Keeper"]
+            feature: "Great Powder Secret"
             group: Choose features
           - entry: [classes, Alchemist archetypes, Experimenter]
-            feature: Method of study
+            feature: "Special Interest"
             group: Choose features
           - entry: [classes, Alchemist archetypes, Experimenter]
-            feature: Alchemical discoveries
+            feature: "Method of Study"
+            group: Choose features
+          - entry: [classes, Alchemist archetypes, Experimenter]
+            feature: "Alchemical Discoveries"
             group: Choose features
           - entry: [classes, Alchemist archetypes, Mycologist]
-            feature: Advanced fungal alchemy
+            feature: "Advanced Fungal Alchemy"
             group: Choose features
           - entry: [classes, Alchemist archetypes, Mycologist]
-            feature: Fungal methods
+            feature: "Fungal Methods"
             group: Choose features
           - entry: [classes, Alchemist archetypes, Mycologist]
-            feature: Specialized mycologists kit
+            feature: "Specialized Mycologist’s Kit"
             group: Choose features
           - entry: [classes, Alchemist archetypes, Smuggler]
-            feature: Smuggler traits
+            feature: "Smuggler Traits"
             group: Choose features
-          - entry: [classes, Alchemist archetypes, Soulstone alchemist]
-            feature: Soulgem use
+          - entry: [classes, Alchemist archetypes, "Soulstone Alchemist"]
+            feature: "Soulgem Use"
             group: Choose features
-          - entry: [classes, Alchemist archetypes, Soulstone alchemist]
-            feature: Soulgem secrets
+          - entry: [classes, Alchemist archetypes, "Soulstone Alchemist"]
+            feature: "Soulgem Secrets"
             group: Choose features
-          - entry: [classes, Alchemist archetypes, Soulstone alchemist]
-            feature: Soulgem secrets II
+          - entry: [classes, Alchemist archetypes, "Soulstone Alchemist"]
+            feature: "Soulgem Secrets II"
             group: Upgrade list
           - entry: [classes, Alchemist archetypes, Engineer]
             feature: Upgrade
             group: Choose features
           - entry: [classes, Alchemist archetypes, Engineer]
-            feature: Personal gear
+            feature: "Personal Gear"
             group: Choose features
-      - name: Additional alchemical method
+      - name: "Additional Alchemical Method"
         key: alchemy-method
         type: core-option
         availability: catalog
         excludeOwned: true
         query:
           - entry: [classes, Base class, Alchemist]
-            feature: Alchemy methods
+            feature: "Alchemy Methods"
             group: Choose features
     grants:
       - from: alchemy-tool
@@ -533,9 +534,8 @@ entries:
       - from: alchemy-method
         select: true
     notes:
-      - Regain the printed additional AP during each rest. AP recovery and crafted item use still follow the source
-        text.
-  - name: Expanded metamagic
+      - "Regain the printed additional AP during each rest."
+  - name: "Expanded Metamagic"
     rules: |-
       Learn 2 extra metamagic effects from the base sorcerer list.
 
@@ -546,13 +546,12 @@ entries:
     bonuses:
       metamagicMaximum: 1
     choices:
-      - name: Additional metamagic effects (use the base Sorcerer list)
+      - name: "Additional Metamagic Effects (Use the Base Sorcerer List)"
         key: metamagic
         type: text
         count: 2
     notes:
-      - Learn two extra metamagic effects from the base Sorcerer list. Record the effects here and resolve their
-        printed effects during play.
+      - "Learn two extra metamagic effects from the base Sorcerer list."
       - Regain one additional Metamagic point every rest.
   - name: Expertise
     rules: |-
@@ -560,12 +559,12 @@ entries:
       Gain a +1 bonus to it.
     requirements: [11 intelligence]
     choices:
-      - name: Skill to improve to expertise
+      - name: "Skill to Improve to Expertise"
         key: expertise
         type: skill
         rankAtLeast: 1
         satisfiedBy: [expert-tool]
-      - name: Tool expertise (optional)
+      - name: "Tool Expertise (Optional)"
         key: expert-tool
         type: text
         optional: true
@@ -579,16 +578,16 @@ entries:
       - target: proficiencies.tools
         choice: expert-tool
         suffix: ' (expertise)'
-    notes: ['For tool expertise, record the tool under Tool expertise instead of selecting a skill.']
-  - name: Extra attack
+    notes: []
+  - name: "Extra Attack"
     rules: |-
       When making an attack action, you make an extra attack (1 > 2 > 3, etc.)
     requirements: [monk or ranger, lvl 5]
-  - name: Extra battle dice
+  - name: "Extra Battle Dice"
     rules: |-
       Increase your maximum battle dice by 2.
     requirements: Battle dice (Barbarian 4).
-  - name: Extra cantrip upgrade
+  - name: "Extra Cantrip Upgrade"
     rules: |-
       Gain 1 extra upgrade to a cantrip you have learned to cast.
       +1 to an attribute of choice.
@@ -596,10 +595,10 @@ entries:
       - text: upgradeable cantrip
         nativeUpgrade: cantrip
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Cantrip to upgrade
+      - name: "Cantrip to Upgrade"
         key: cantrip
         type: owned-target
         scope: spells
@@ -611,29 +610,29 @@ entries:
     grants:
       - from: cantrip
         count: 1
-    notes: [Choose the extra upgrade on Spells → Cantrip & hex upgrades after choosing its cantrip.]
-  - name: Extra combat art
+    notes: []
+  - name: "Extra Combat Art"
     rules: |-
       Gain 1 extra combat art from the monk options gained at level 1.
 
       +1 to any attribute.
     requirements: Combat art (Monk 1).
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
       - target: abilities
         choice: ability
         amount: 1
-  - name: Extra fighting skills
+  - name: "Extra Fighting Skills"
     rules: |-
       Gain 2 extra fighting skills.
 
       +1 to any attribute.
     requirements: Fighting skill (fighter level 1 feature).
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
@@ -643,26 +642,26 @@ entries:
     grants:
       - target:
           entry: [classes, Base class, Fighter]
-          feature: Fighting skills
+          feature: "Fighting Skills"
           level: 1
           group: Choose features
         count: 2
     notes: [Choose two additional fighting skills from your Fighter fighting-skills list.]
-  - name: Extra insight
+  - name: "Extra Insight"
     rules: |-
       Gain 1 extra use per long rest of the bestow insight ability.
 
       +1 to any attribute.
     requirements: Bestow insight (Druid 1).
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
       - target: abilities
         choice: ability
         amount: 1
-  - name: Extra occult casting
+  - name: "Extra Occult Casting"
     rules: |-
       Increase one ability score of your choice by 1. If you have at least one Occultist level, increase your maximum number of occult slots by 1. Otherwise, once per long rest, you can cast one 1st-level occult spell you know at 1st level without expending a spell slot.
     requirements:
@@ -671,7 +670,7 @@ entries:
           kind: spell
           traditions: [occult]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
@@ -695,17 +694,15 @@ entries:
             level: 1
     casting_class: [classes, Base class, Occultist]
     notes:
-      - If you have no Occultist level, once per long rest you may cast one known 1st-level occult spell at 1st
-        level without a slot. Resolve the spell manually and mark this use on its resource tracker; this does not
-        grant an unbounded free casting option.
-  - name: Extra Ranger training
+      - "If you have no Occultist level, once per long rest you may cast one known 1st-level occult spell at 1st level without a slot."
+  - name: "Extra Ranger Training"
     rules: |-
       Gain 2 more ranger training options.
 
       +1 to any attribute.
     requirements: Ranger training (Ranger 3).
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
@@ -715,12 +712,12 @@ entries:
     grants:
       - target:
           entry: [classes, Base class, Ranger]
-          feature: Ranger training
+          feature: "Ranger Training"
           level: 3
           group: Choose features
         count: 2
     notes: [Choose two additional options from your Ranger training list.]
-  - name: Extra talent spell
+  - name: "Extra Talent Spell"
     rules: |-
       Gain 1 more magical talent spell.
 
@@ -731,45 +728,45 @@ entries:
       castingTradition: any
       skillBonuses:
         Arcana: 1
-  - name: Extra tricks of the trade
+  - name: "Extra Tricks of the Trade"
     rules: |-
       Gain 2 more abilities from your 2nd level alchemist list.
 
       +1 to any attribute.
     requirements: Tricks of the trade (Alchemist 2).
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
       - target: abilities
         choice: ability
         amount: 1
-  - name: Extreme critical
+  - name: "Extreme Critical"
     rules: |-
       When landing a weapon attack but not critically striking, you may spend a bonus action to roll a 1d20 chance die. On a 20, the attack crits instead.
     requirements: [18 strength or 18 dexterity]
-  - name: Extreme training
+  - name: "Extreme Training"
     rules: |-
       Lose proficiency with one skill. Upgrade a proficiency with a skill or tool to expertise.
 
       +1 to an ability score of choice.
     requirements: None.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Lose a skill proficiency
+      - name: "Lose a Skill Proficiency"
         key: lose-skill
         type: skill
         rankAtLeast: 1
-      - name: Skill to improve to expertise
+      - name: "Skill to Improve to Expertise"
         key: expertise
         type: skill
         rankAtLeast: 1
         excludeChoices: [lose-skill]
         satisfiedBy: [expert-tool]
-      - name: Tool expertise (optional)
+      - name: "Tool Expertise (Optional)"
         key: expert-tool
         type: text
         optional: true
@@ -785,8 +782,8 @@ entries:
       - target: proficiencies.tools
         choice: expert-tool
         suffix: ' (expertise)'
-    notes: ['For tool expertise, record the tool under Tool expertise instead of selecting a skill.']
-  - name: Fae luck
+    notes: []
+  - name: "Fae Luck"
     rules: |-
       You can re-roll a skill check, ability score check, death save, or chance dice up to twice per long rest.
       This is on top of any other traits that let you do so.
@@ -804,13 +801,13 @@ entries:
         dex: 1
         int: 1
     context_rules:
-      - label: 'Farsight: initiative'
+      - label: "Farsight: Initiative"
         match:
           field: roll.kind
           equals: initiative
         effects:
           advantage: true
-  - name: Firbolg spiritsong
+  - name: "Firbolg Spiritsong"
     rules: |-
       Choose one upgrade from the list below:
       * Learn a non-necromancy, non-arcane cantrip that does not deal damage directly.
@@ -819,19 +816,19 @@ entries:
       Use your performance or insight bonus as the casting attribute modifier for either (DC = 8 + prof + modifier.)
     requirements: [firbolg]
     choices:
-      - name: Spiritsong grant
+      - name: "Spiritsong Grant"
         key: song-mode
         options:
           - name: Cantrip
             id: cantrip
-          - name: 1st-level spell
+          - name: "1st-Level Spell"
             id: spell
-      - name: Casting skill
+      - name: "Casting Skill"
         key: song-casting
         options:
           - name: Performance
           - name: Insight
-      - name: Spiritsong spell
+      - name: "Spiritsong Spell"
         key: learn-song
         type: spell
         level: 0
@@ -855,7 +852,7 @@ entries:
           when:
             choice: song-eligibility
             minimumSelected: 1
-      - name: Confirm this chosen spell does not deal damage directly
+      - name: "Confirm This Chosen Spell Does Not Deal Damage Directly"
         key: song-eligibility
         type: spell
         level: 0
@@ -871,11 +868,10 @@ entries:
           choice: learn-song
           minimumSelected: 1
     notes:
-      - Select a non-necromancy, non-arcane cantrip or 1st-level spell that does not deal damage directly, and confirm
-        its eligibility. Changing the spell deactivates the old confirmation without deleting it.
+      - "Select a non-necromancy, non-arcane cantrip or 1st-level spell that does not deal damage directly, and confirm its eligibility."
       - Use the full selected Performance or Insight bonus as the casting modifier. The printed save DC is 8 + proficiency
         + that modifier.
-  - name: Flight feathers
+  - name: "Flight Feathers"
     rules: |-
       Your arms have greater flight feathers, allowing you to make up to 40 ft leaps as a move or bonus action, and granting you a glide speed of 60 ft.
       After performing such a leap, you gain 1 extra attack until the end of your turn or until you finish another action.
@@ -883,15 +879,15 @@ entries:
 
       Wearing armor suits or coats negates these benefits.
     requirements: [griphir]
-  - name: Flurry of blows
+  - name: "Flurry of Blows"
     rules: |-
       Your flurry attacks grant an extra attack.
     requirements: Flurry (monk 3) 18 Dexterity.
-  - name: Fool's luck
+  - name: "Fool's Luck"
     rules: |-
       You can choose to retry a save, cause an attacker to reroll an attack against you, or retry a block attempt by spending 2 of any of the following resources: A rest die, 1 damage to fatigue, 1 class resource (such as alchemy points, metamagic points, battle dice, etc) or a use of a per-rest or long rest ability. You can only do so once per round.
     requirements: 11 Dexterity.
-  - name: Forbidden magic
+  - name: "Forbidden Magic"
     rules: |-
       Learn an occult spell of any spell level that you can cast.
       You can spend any spell slot or an amount of rest dice equal to the spell's level to cast it.
@@ -903,13 +899,13 @@ entries:
           traditions: [arcane, mystic, oath]
       - 12 intelligence.
     choices:
-      - name: Casting ability (defaults to Intelligence)
+      - name: "Casting Ability (Defaults to Intelligence)"
         key: casting-ability
         type: ability
         abilities: [int]
         includeCastingAbilities: true
         optional: true
-      - name: Occult spell
+      - name: "Occult Spell"
         key: learn-forbidden
         type: spell
         level: 1
@@ -921,38 +917,38 @@ entries:
           resource: restDice
           manualAlternative: true
     notes:
-      - Alternatively spend a spell slot as described in the granting rule; resolve that alternative manually.
-  - name: Goblin mode
+      - "Alternatively spend a spell slot as described in the granting rule."
+  - name: "Goblin Mode"
     rules: |-
       You gain 1 temporary rest dice whenever you rest, which is lost upon exiting a rest.
 
       If you start combat and are first in initiative, your excitement is so great that you restore 1 rest die, heal 1 failed death save, and restore 1 damage to fatigue.
     requirements: [goblin]
-  - name: Great determination
+  - name: "Great Determination"
     rules: |-
       You can use determination two extra times per rest.
       +1 to an ability score of choice.
     requirements: [human, lvl 3]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
       - target: abilities
         choice: ability
         amount: 1
-    notes: [You can use determination two additional times per rest; track those uses during play.]
-  - name: Great warrior
+    notes: ["You can use determination two additional times per rest."]
+  - name: "Great Warrior"
     rules: |-
       Choose a damage-dealing ability with a rest die cost or a per rest or per long rest use count. You can use them an extra 2 times per rest at no rest dice cost.
     requirements:
       - confirm: A damage-dealing ability with a rest die cost or a per rest or long rest use count.
     choices:
-      - name: Affected ability or spell
+      - name: "Affected Ability or Spell"
         key: target
         type: owned-target
         scope: sources
-      - name: Confirm this source deals damage and either costs rest dice or has uses per rest or long rest
+      - name: "Confirm This Source Deals Damage and Either Costs Rest Dice or Has Uses per Rest or Long Rest"
         key: target-eligibility
         type: owned-target
         scope: sources
@@ -967,7 +963,7 @@ entries:
     notes:
       - Use the chosen damage-dealing ability an extra 2 times per rest at no rest dice cost. Resolve its other
         costs, effects and usage limits from the source rules.
-  - name: Greater summoning
+  - name: "Greater Summoning"
     rules: |-
       You can spend 10 extra minutes when summoning a creature or object once per rest. When doing so, either summon an extra creature, or grant the item the recall ability, allowing you to summon it to your hand as a bonus action.
     requirements:
@@ -985,7 +981,7 @@ entries:
         * +1 to charisma saves.
     requirements: ['barbarian, rogue, or occultist']
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
@@ -1001,7 +997,7 @@ entries:
             bonuses:
               skillBonuses:
                 Stealth: 2
-          - name: +1 Charisma saves
+          - name: "+1 Charisma Saves"
             id: charisma
             bonuses:
               saveBonuses:
@@ -1023,7 +1019,7 @@ entries:
       A grudge lasts until a new one is made, and only one such grudge per rest can be made.
     requirements: [goblin or dwarf]
     choices:
-      - name: Current grudge (optional)
+      - name: "Current Grudge (Optional)"
         key: grudge
         type: text
         optional: true
@@ -1031,25 +1027,25 @@ entries:
       - Hold one grudge against a creature that outperforms, humiliates, or harms you. Apply the printed +1d4 to
         checks, saves, and attacks against it, to destroy its creations, or to trick it during play.
       - Make at most one new grudge per rest. It lasts until replaced by a new grudge.
-  - name: Guts of steel
+  - name: "Guts of Steel"
     rules: |-
       When taking fatigue damage, reduce the damage taken by 1. If this would reduce it to 0, make a DC 16 constitution save.
       On a success, you take no damage to fatigue instead.
 
-      gain resistance to poison damage.
+      Gain resistance to poison damage.
       +6 max HP.
     requirements: [18 constitution]
     bonuses:
       hpFlat: 6
       resistances: [poison]
-  - name: Hand to hand combat
+  - name: "Hand to Hand Combat"
     rules: |-
       While not wielding any weapons or shields, gain a +1 bonus to AC.
       Your unarmed attacks deal an extra 1d4 bludgeoning damage.
       +1 to strength, constitution, or dexterity.
     requirements: [none]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [str, dex, con]
@@ -1064,8 +1060,8 @@ entries:
               effects:
                 ac: 1
     notes:
-      - Your unarmed attacks deal an additional 1d4 bludgeoning damage; apply this damage during play.
-  - name: Hardened scales
+      - "Your unarmed attacks deal an additional 1d4 bludgeoning damage."
+  - name: "Hardened Scales"
     rules: |-
       Gain a +1 bonus to AC.
       Gain 1 block at the start of combat.
@@ -1073,7 +1069,7 @@ entries:
     bonuses:
       ac: 1
       combatBlock: 1
-  - name: Heavy wielding
+  - name: "Heavy Wielding"
     rules: |-
       Treat all agile weapons as also being light (can effectively wield in offhand.)
       Treat all two-handed weapons as versatile (can be wielded one-handed, but decrease their damage dice by 1 size category if you wield them one-handed)
@@ -1081,7 +1077,7 @@ entries:
       +1 to strength or constitution
     requirements: [strength 14]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [str, con]
@@ -1090,33 +1086,31 @@ entries:
         choice: ability
         amount: 1
     notes:
-      - Treat agile weapons as light for off-hand wielding. Treat two-handed weapons as versatile; when wielded
-        one-handed, decrease their damage dice by one size category. Resolve these weapon-property changes during
-        play.
+      - "Treat agile weapons as light for off-hand wielding. Treat two-handed weapons as versatile; when wielded one-handed, decrease their damage dice by one size category."
   - name: Herbology
     rules: |-
-      During a rest, if in a location where you can gather herbs, and if in possession of a set of herbalists, alchemists, or brewers tools, you may spend 1 rest die and make a nature check. Per 4 points above 13 in the result, you can create 1 herbal potion.
+      During a rest, if in a location where you can gather herbs, and if in possession of a set of herbalist’s, alchemist’s, or brewer’s tools, you may spend 1 rest die and make a nature check. Per 4 points above 13 in the result, you can create 1 herbal potion.
 
       Pick an herbology potion recipe upgrade from the list below when picking the feat:
-      * herbal healing potion - When consumed, heal 1d4 HP and gain regeneration 1 for 3 rounds.
-      * herbal endurance potion - When consumed, gain resistance to cold and hot environments, and environmental effects and saves for 1 hour.
-      * herbal antidote potion - When consumed, remake saves vs ongoing mundane diseases and poisons, and gain a +1d3 bonus to those saves.
+      * Herbal Healing Potion - When consumed, heal 1d4 HP and gain regeneration 1 for 3 rounds.
+      * Herbal Endurance Potion - When consumed, gain resistance to cold and hot environments, and environmental effects and saves for 1 hour.
+      * Herbal Antidote Potion - When consumed, remake saves vs ongoing mundane diseases and poisons, and gain a +1d3 bonus to those saves.
       Reduce duration of ongoing poisons by 2d6 rounds.
-      * herbal vigor potion - When consumed, reduce duration of ongoing shocked, dazed, disoriented, sickened, poisoned, weakened, confused and hobbled conditions by 1d4 rounds.
+      * Herbal Vigor Potion - When consumed, reduce duration of ongoing shocked, dazed, disoriented, sickened, poisoned, weakened, confused and hobbled conditions by 1d4 rounds.
     requirements:
       - apprentice alchemist, brewers apprentice, hermit, physician, or woodsman background, or ranger or alchemist
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
-          - name: Herbal healing potion
+          - name: "Herbal Healing Potion"
             id: healing
-          - name: Herbal endurance potion
+          - name: "Herbal Endurance Potion"
             id: endurance
-          - name: Herbal antidote potion
+          - name: "Herbal Antidote Potion"
             id: antidote
-          - name: Herbal vigor potion
+          - name: "Herbal Vigor Potion"
             id: vigor
   - name: Hermeticism
     rules: |-
@@ -1129,7 +1123,7 @@ entries:
     bonuses:
       skillBonuses:
         Investigation: 1
-  - name: Hex casting
+  - name: "Hex Casting"
     rules: |-
       Learn 2 minor hexes, or learn 1 minor hex and gain +1 to an ability score of choice.
 
@@ -1188,9 +1182,8 @@ entries:
               ability_bonus: 1
     notes:
       - Resolve each hex's costs, cooldowns and components using its full rules.
-      - The shared rule upgrading known hexes when a feat is gained remains manual because acquisition history and
-        same-event timing are not recorded.
-  - name: High metabolism
+      - "The shared rule upgrading known hexes when a feat is gained remains in effect."
+  - name: "High Metabolism"
     rules: |-
       Healing potions heal you for 2 extra HP.
       You heal 1d3 extra HP each rest.
@@ -1198,7 +1191,7 @@ entries:
       +1 to strength, charisma, or constitution.
     requirements: [14 constitution]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [str, cha, con]
@@ -1207,15 +1200,14 @@ entries:
         choice: ability
         amount: 1
     notes:
-      - Healing potions heal you for two additional HP, and you heal 1d3 additional HP each rest. Apply these healing
-        bonuses during play.
+      - "Healing potions heal you for two additional HP, and you heal 1d3 additional HP each rest."
   - name: Honed Strength
     rules: |-
       Your push, shove, kick, and pull distances, either made bare-handed or by use of tool or weapon, as well as all your jump distances are increased by 5 feet.
 
       The damage dice of weapons you wield is increased by 1 size category. 1d12 damage weapons instead have their critical range increased by 1.
     requirements: 18 Strength.
-  - name: Ice magic
+  - name: "Ice Magic"
     rules: |-
       You can change spells to deal cold damage instead of fire or poison.
 
@@ -1231,7 +1223,7 @@ entries:
       reductions:
         fire: 2
         cold: 2
-  - name: Improved cleave
+  - name: "Improved Cleave"
     rules: |-
       Your attacks with cleave may target an additional creature, adjacent to the last.
       This also applies to attacks with the strikethrough property (cleave but outwards.)
@@ -1241,7 +1233,7 @@ entries:
     bonuses:
       abilities:
         str: 1
-  - name: Improved sneak attack
+  - name: "Improved Sneak Attack"
     rules: |-
       Your sneak attack dice damage is increased by 1 die size category.
       Can be taken an additional time to increase it by 1 die.
@@ -1249,9 +1241,8 @@ entries:
     repeat: 2
     ability_increase: false
     notes:
-      - The first copy increases your sneak-attack damage dice by one size category. A second copy adds one sneak-attack
-        damage die. Resolve sneak-attack damage during play.
-  - name: Infernal magic
+      - "The first copy increases your sneak-attack damage dice by one size category. A second copy adds one sneak-attack damage die."
+  - name: "Infernal Magic"
     rules: |-
       Learn a lvl 1, lvl 2, and lvl 3 occult spell. You may spend 1d4 HP, 1 rest die, or 1 point of damage to fatigue per spell level to cast them. Use your highest attribute as the casting modifier.
 
@@ -1265,7 +1256,7 @@ entries:
           traditions: []
       - lvl 4
     choices:
-      - name: Occult spell, level 1
+      - name: "Occult Spell, Level 1"
         key: learn-1
         type: spell
         level: 1
@@ -1274,7 +1265,7 @@ entries:
           abilityMaximum: [int, str, dex, con, wis, cha]
           resource: restDice
           manualAlternative: true
-      - name: Occult spell, level 2
+      - name: "Occult Spell, Level 2"
         key: learn-2
         type: spell
         level: 2
@@ -1283,7 +1274,7 @@ entries:
           abilityMaximum: [int, str, dex, con, wis, cha]
           resource: restDice
           manualAlternative: true
-      - name: Occult spell, level 3
+      - name: "Occult Spell, Level 3"
         key: learn-3
         type: spell
         level: 3
@@ -1294,34 +1285,32 @@ entries:
           manualAlternative: true
     grants:
       - target:
-          entry: [races, '', elf]
-          feature: Elven traits
+          entry: [races, '', "Elf"]
+          feature: "Elven Traits"
           level: 1
           group: minitrait_list
           option: Tiefling
           choice: racial-upgrades
         count: 1
     notes:
-      - Alternatively spend 1d4 HP or take 1 fatigue damage per spell level; resolve these alternative costs manually.
-        Use your highest attribute as the casting modifier.
-      - Choose the additional upgrade on the cantrip granted by your Tiefling trait. An old arbitrary cantrip answer
-        remains saved but does not authorize upgrading a different cantrip.
-  - name: Innate magic
+      - "Alternatively spend 1d4 HP or take 1 fatigue damage per spell level. Use your highest attribute as the casting modifier."
+      - "Choose the additional upgrade on the cantrip granted by your Tiefling trait."
+  - name: "Innate Magic"
     rules: |-
       Learn 1 cantrip of choice (from any class of magic). Pick a mental attribute or constitution to use as its casting attribute.
 
       +1 to a mental attribute of choice.
     requirements: [12 wisdom, 12 intelligence, 12 charisma]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [int, wis, cha]
-      - name: Cantrip casting ability
+      - name: "Cantrip Casting Ability"
         key: casting-ability
         type: ability
         abilities: [int, wis, cha, con]
-      - name: Granted cantrip
+      - name: "Granted Cantrip"
         key: learn-cantrip
         type: spell
         level: 0
@@ -1335,9 +1324,9 @@ entries:
         amount: 1
   - name: Inspirational
     rules: |-
-      Your bardic inspiration dice is increased by 1 size category (1d4 → 1d6 → 1d8 → 1d10 → 1d12).
+      Your bardic inspiration dice are increased by 1 size category (1d4 → 1d6 → 1d8 → 1d10 → 1d12).
     requirements: Bardic inspiration (bard 1).
-  - name: Invoke dark powers
+  - name: "Invoke Dark Powers"
     rules: |-
       Gain use of a cantrip of choice from any list, using Constitution as the casting modifier. When you cast it, take 1 point of psychic damage. You cannot reduce this damage to 0. It no longer has any component cost.
 
@@ -1357,7 +1346,7 @@ entries:
     bonuses:
       hpFlat: -3
     choices:
-      - name: Granted cantrip
+      - name: "Granted Cantrip"
         key: learn-cantrip
         type: spell
         level: 0
@@ -1368,8 +1357,8 @@ entries:
           notes: Take 1 psychic damage when casting; this cannot be reduced to zero. The cantrip has no component
             cost.
     notes:
-      - Gain +2 on checks to consult forces beyond the mortal plane; apply this situational bonus manually.
-  - name: Iron will
+      - "Gain +2 on checks to consult forces beyond the mortal plane."
+  - name: "Iron Will"
     rules: |-
       You gain a +1 bonus to mental saves.
       Ignore the first instance of fatigue you receive per rest.
@@ -1379,7 +1368,7 @@ entries:
         int: 1
         wis: 1
         cha: 1
-  - name: Latent power
+  - name: "Latent Power"
     rules: |-
       Learn a mystic cantrip. Learn either a mystic, occult, or arcane spell. It must be either lvl 1 or of a level you could cast. You can use wisdom as the casting modifier.
 
@@ -1392,7 +1381,7 @@ entries:
         psion, sorcerers child, or warlock devotee background
       - wisdom 13
     choices:
-      - name: Mystic cantrip
+      - name: "Mystic Cantrip"
         key: learn-cantrip
         type: spell
         level: 0
@@ -1400,7 +1389,7 @@ entries:
         grantSpell:
           ability: wis
           resource: free
-      - name: Granted spell
+      - name: "Granted Spell"
         key: learn-latent
         type: spell
         level: 1
@@ -1425,16 +1414,16 @@ entries:
                     includes: psychic
                   - choice: psychic-eligibility
                     minimumSelected: 1
-      - name: Casting method
+      - name: "Casting Method"
         key: casting-method
         options:
-          - name: One rest die per spell level
+          - name: "One Rest Die per Spell Level"
             id: rest
-          - name: Fatigue per half spell level, rounded up
+          - name: "Fatigue per Half Spell Level, Rounded Up"
             id: fatigue
-          - name: d4 psychic damage per spell level (non-healing spell)
+          - name: "d4 Psychic Damage per Spell Level (Non-Healing Spell)"
             id: psychic
-      - name: Confirm this chosen spell is not a healing spell
+      - name: "Confirm This Chosen Spell Is Not a Healing Spell"
         key: psychic-eligibility
         type: spell
         level: 1
@@ -1448,10 +1437,8 @@ entries:
             - choice: learn-latent
               minimumSelected: 1
     notes:
-      - Wisdom is the casting modifier. The psychic method requires confirming the selected spell is not a healing
-        spell; changing the spell deactivates the old confirmation without deleting it.
-      - Resolve fatigue or psychic damage manually using the selected method and the printed rounding and damage
-        rules.
+      - "Wisdom is the casting modifier. The psychic method requires confirming the selected spell is not a healing spell."
+      - "Resolve fatigue or psychic damage using the selected method and the printed rounding and damage rules."
   - name: Lifeforce
     rules: |-
       +7 max HP.
@@ -1460,7 +1447,7 @@ entries:
     bonuses:
       hpFlat: 7
       deathSaveSlots: 1
-  - name: Living metal
+  - name: "Living Metal"
     rules: |-
       You can be healed by healing spells like normal.
       You restore 1 HP at the start of your turn if below 10 HP.
@@ -1472,7 +1459,7 @@ entries:
       Increase one physical ability score by 1.
     requirements: 14 Dexterity.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [str, dex, con]
@@ -1480,7 +1467,7 @@ entries:
       - target: abilities
         choice: ability
         amount: 1
-  - name: Madness magick
+  - name: "Madness Magick"
     rules: |-
       You may spend 1 rest die as a free action when casting a spell to increase its level by 1.
       You may do so a number of times equal to your constitution bonus (min 1.) per long rest.
@@ -1495,18 +1482,18 @@ entries:
           traditions: [mystic, occult, oath]
       - lvl 3
     choices:
-      - name: Recorded learning sacrifice
+      - name: "Recorded Learning Sacrifice"
         key: benefits
         optional: true
         options:
-          - name: Next spell/cantrip learning sacrificed (+2 maximum rest dice)
+          - name: "Next Spell/Cantrip Learning Sacrificed (+2 Maximum Rest Dice)"
             id: learning-sacrifice
             bonuses:
               restDice: 2
     notes:
       - Confirm this only after the next new spell or cantrip learning has been lost, as the feat requires. Paid
         upcasting, psychic damage, maximum level and uses still follow the printed rule.
-  - name: Mana-refusal
+  - name: "Mana-Refusal"
     rules: |-
       Lose the ability to cast one arcane or occult cantrip, gaining a number of upgrades from the list below, equal to the number of upgrades that the cantrip had + 1 (min 1.):
       * You can make a mental save of choice against a spell in place of an affected ally within 30 feet, once per long rest, as a reaction.
@@ -1520,16 +1507,16 @@ entries:
           kind: cantrip
           traditions: [arcane, occult]
     choices:
-      - name: Permanently sacrificed cantrip
+      - name: "Permanently Sacrificed Cantrip"
         key: sacrificed-cantrip
         type: spell
         level: 0
         traditions: [arcane, occult]
         knownOnly: true
-      - name: Upgrades the cantrip had when sacrificed
+      - name: "Upgrades the Cantrip Had When Sacrificed"
         key: sacrificed-upgrades
         value_range: [0, 20]
-      - name: Mana-refusal upgrades
+      - name: "Mana-Refusal Upgrades"
         key: mana-upgrades
         countFrom:
           choice: sacrificed-upgrades
@@ -1537,15 +1524,15 @@ entries:
           minimum: 1
           maximum: 4
         options:
-          - name: Save in place of an ally (once per long rest)
+          - name: "Save in Place of an Ally (Once per Long Rest)"
             id: ally-save
-          - name: -2 maximum HP, +1 death-save slot, +1 rest die
+          - name: "-2 Maximum HP, +1 Death-Save Slot, +1 Rest Die"
             id: defensive-rest
-          - name: +1 to saves against spells
+          - name: "+1 to Saves Against Spells"
             id: saves
-          - name: Sacrifice a level-1 spell for +2 rest dice
+          - name: "Sacrifice a Level-1 Spell for +2 Rest Dice"
             id: spell-sacrifice
-      - name: Permanently sacrificed level-1 spell
+      - name: "Permanently Sacrificed Level-1 Spell"
         key: sacrificed-spell
         type: spell
         level: 1
@@ -1601,12 +1588,12 @@ entries:
       - Record the historical upgrade count at sacrifice; this allowance does not grow when you later level up.
         The sacrificed spells stay recorded and cannot be cast.
       - Resolve the selected ally-save reaction and bonus to saves against spells from the printed rule.
-  - name: Mastered maneuver
+  - name: "Mastered Maneuver"
     rules: |-
       Pick a maneuver (by name, such as "chop", "cleave", "poke", etc.) from a weapon you are proficient with. You may perform this maneuver free of cost (no bonus or move action, or rest dice/fatigue.)
     requirements: [14 strength, 14 dexterity]
     choices:
-      - name: Named maneuver
+      - name: "Named Maneuver"
         key: maneuvers
         type: maneuver
         trainedOnly: true
@@ -1619,9 +1606,9 @@ entries:
     requirements:
       - confirm: Any 'apprentice' background.
       - lvl 6
-  - name: 'Meta-break: Greater chance'
+  - name: "Meta-Break: Greater Chance"
     rules: |-
-      Choose a feat, cantrip, class features, spell, or background or race ability that uses a chance die. Either change the chance die by 1 size category, or improve the success chance by 1 ( a 1d4 resulting in a success on a 3 or higher is now a success on a 2 or higher, or can become a 1d6 roll resulting on a 3 or higher instead).
+      Choose a feat, cantrip, class feature, spell, or background or race ability that uses a chance die. Either change the chance die by 1 size category, or improve the success chance by 1 ( a 1d4 resulting in a success on a 3 or higher is now a success on a 2 or higher, or can become a 1d6 roll resulting on a 3 or higher instead).
 
       Can be taken multiple times. Cannot reduce the odds to fail to zero.
 
@@ -1629,19 +1616,19 @@ entries:
     requirements: At least 10 in all ability scores.
     repeat: unlimited
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Affected ability or spell and chance change
+      - name: "Affected Ability or Spell and Chance Change"
         key: target
         type: text
         optional: true
-      - name: Chance improvement
+      - name: "Chance Improvement"
         key: chance-mode
         options:
-          - name: Change the chance die by 1 size category
+          - name: "Change the Chance Die by 1 Size Category"
             id: size
-          - name: Improve the success chance by 1
+          - name: "Improve the Success Chance by 1"
             id: success
     effects:
       - target: abilities
@@ -1650,17 +1637,17 @@ entries:
     notes:
       - Record the affected source here or in your own notes. Apply the chosen improvement during play; the odds
         to fail cannot be reduced to zero.
-  - name: 'Meta-break: Longer'
+  - name: "Meta-Break: Longer"
     rules: |-
-      Choose a feat, cantrip, class features, spell, or background or race ability that allows you to gain a bonus, change, benefit, or transformation for a duration and increase the duration by 1d3 instances (such as turns, dice, minutes, 10s of minutes, hours, or days).
+      Choose a feat, cantrip, class feature, spell, or background or race ability that allows you to gain a bonus, change, benefit, or transformation for a duration and increase the duration by 1d3 instances (such as turns, dice, minutes, 10s of minutes, hours, or days).
 
       Gain a +1 bonus to an ability score of choice.
     requirements: At least 10 in all ability scores.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Affected ability or spell and duration change
+      - name: "Affected Ability or Spell and Duration Change"
         key: target
         type: text
         optional: true
@@ -1671,17 +1658,17 @@ entries:
     notes:
       - Record the affected source and duration change here or in your own notes. Apply the printed 1d3 duration
         increase during play.
-  - name: 'Meta-break: More uses'
+  - name: "Meta-Break: More Uses"
     rules: |-
-      Choose a feat, cantrip, class features, spell, or background or race ability that has a limited number of uses per rest or long rest. Increase the amount of uses by 1.
+      Choose a feat, cantrip, class feature, spell, or background or race ability that has a limited number of uses per rest or long rest. Increase the amount of uses by 1.
 
       Gain a +1 bonus to an ability score of choice.
     requirements: At least 10 in all ability scores.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Affected ability or spell and extra use
+      - name: "Affected Ability or Spell and Extra Use"
         key: target
         type: text
         optional: true
@@ -1692,21 +1679,21 @@ entries:
     notes:
       - Record the affected source here or in your own notes. Apply its one additional use per rest or long rest
         during play.
-  - name: Mind palace
+  - name: "Mind Palace"
     rules: |-
       You gain two mind palace points that are restored every long rest.
       Points can be used interchangeably with rest dice and class resources.
 
       A mind palace point can be used to grant a mental skill a +1d4 bonus as a free action.
     requirements: [18 intelligence]
-  - name: Mixed elemental descendant
+  - name: "Mixed Elemental Descendant"
     rules: |-
       Choose another Ginasi origin trait (from their racial ability "ginasi lineage").
       +1 to an ability score of choice.
       Gain proficiency with a skill or tool of choice.
     requirements: [ginasi]
     choices:
-      - name: Additional Ginasi lineage
+      - name: "Additional Ginasi Lineage"
         key: lineage
         type: core-option
         availability: owned
@@ -1714,19 +1701,19 @@ entries:
         allowFeatGrants: true
         query:
           - entry: [races, '', Ginasi]
-            feature: Ginasi lineage
+            feature: "Ginasi Lineage"
             group: minitrait_list
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Proficiency type
+      - name: "Proficiency Type"
         key: training-kind
         options:
           - name: Skill
             id: skill
           - name: Tool
             id: tool
-      - name: New proficiency
+      - name: "New Proficiency"
         key: training
         type: text
         typeByChoice:
@@ -1752,11 +1739,11 @@ entries:
     grants:
       - from: lineage
         select: true
-  - name: Moment of glory
+  - name: "Moment of Glory"
     rules: |-
       You may spend 2 rest dice as a free action to gain 1d3+1 rounds of glory, allowing you to ignore fear effects, stuns, and being winded or exhausted. After the effect ends, for each turn the effect lasted, you gain 1 fatigue.
     requirements: ['barbarian, fighter, or ranger']
-  - name: Moon-blood
+  - name: "Moon-Blood"
     rules: |-
       -1 to max HP.
 
@@ -1765,7 +1752,7 @@ entries:
     requirements: [shadowling]
     bonuses:
       hpFlat: -1
-  - name: More mystic spells known
+  - name: "More Mystic Spells Known"
     rules: |-
       Learn a number of additional mystic spells equal to half your proficiency bonus. This increases as your proficiency bonus increases. You can learn only spells up to the highest mystic spell level you can already cast. Use Wisdom or Charisma as their casting ability.
     requirements:
@@ -1777,17 +1764,17 @@ entries:
               kind: spell
               traditions: [occult]
     choices:
-      - name: 'Table ruling: number of extra spells'
+      - name: "Table Ruling: Number of Extra Spells"
         key: rounding
         type: derived-count
         basis: proficiency
         divisor: 2
         rounding: choice
-      - name: Casting ability
+      - name: "Casting Ability"
         key: casting-ability
         type: ability
         abilities: [wis, cha]
-      - name: Extra mystic spells
+      - name: "Extra Mystic Spells"
         key: learn-more
         type: spell
         countFrom: rounding
@@ -1799,7 +1786,7 @@ entries:
         grantSpell:
           abilityChoice: casting-ability
           resource: manual
-  - name: More oath spells known
+  - name: "More Oath Spells Known"
     rules: |-
       Learn a number of extra oath spells equal to 1/2 your proficiency bonus. This number increases as you level up. The spells learned cannot be higher than the highest level of oath spell you can cast. Use Wisdom as the main casting attribute.
     requirements:
@@ -1810,13 +1797,13 @@ entries:
               kind: spell
               traditions: [oath]
     choices:
-      - name: 'Table ruling: number of extra spells'
+      - name: "Table Ruling: Number of Extra Spells"
         key: rounding
         type: derived-count
         basis: proficiency
         divisor: 2
         rounding: choice
-      - name: Extra oath spells
+      - name: "Extra Oath Spells"
         key: learn-more
         type: spell
         countFrom: rounding
@@ -1828,7 +1815,7 @@ entries:
         grantSpell:
           ability: wis
           resource: manual
-  - name: More occult spells known
+  - name: "More Occult Spells Known"
     rules: |-
       Learn a number of extra occult spells equal to 1/2 your proficiency bonus. This number increases as you level up. The spells learned cannot be higher than the highest level of occult spell you can cast. Use either Intelligence or Charisma as the casting attribute.
     requirements:
@@ -1840,17 +1827,17 @@ entries:
               kind: spell
               traditions: [occult]
     choices:
-      - name: 'Table ruling: number of extra spells'
+      - name: "Table Ruling: Number of Extra Spells"
         key: rounding
         type: derived-count
         basis: proficiency
         divisor: 2
         rounding: choice
-      - name: Casting ability
+      - name: "Casting Ability"
         key: casting-ability
         type: ability
         abilities: [int, cha]
-      - name: Extra occult spells
+      - name: "Extra Occult Spells"
         key: learn-more
         type: spell
         countFrom: rounding
@@ -1862,7 +1849,7 @@ entries:
         grantSpell:
           abilityChoice: casting-ability
           resource: manual
-  - name: More upgrades
+  - name: "More Upgrades"
     rules: |-
       Choose two different feats, cantrips, class features, background or race abilities that allow you to choose permanent upgrades from a list (when it says "choose an upgrade from the list below..." or simply "choose one" but not when it calls them "abilities") and choose an additional upgrade from those lists.
 
@@ -1870,7 +1857,7 @@ entries:
       This cannot result in granting additional feats.
     requirements: [At least 10 in all ability scores.]
     choices:
-      - name: Source list and additional upgrade
+      - name: "Source List and Additional Upgrade"
         key: additional-upgrades
         type: text
         count: 2
@@ -1878,13 +1865,13 @@ entries:
     notes:
       - Record the two different qualifying source lists and the additional upgrade chosen from each, or keep these
         decisions in your own notes. Apply the printed restrictions and resolve their benefits during play.
-  - name: Mutant kobold
+  - name: "Mutant Kobold"
     rules: |-
       Choose one new kobold mutation upgrade from the list below:
     requirements: [kobold]
     ability_increase: true
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
@@ -1932,12 +1919,12 @@ entries:
             id: kobolid
           - name: Kobolisk
             rules: |-
-              Gain a -5 ft penalty to movement speed. Gain resistance to acid and slashing damage, and adding 1d3 poison damage to unarmed and bite attacks. You may spend 2 rest dice during a rest to produce 4 vials worth of basic poison.
+              Gain a -5 ft penalty to movement speed. Gain resistance to acid and slashing damage, and add 1d3 poison damage to unarmed and bite attacks. You may spend 2 rest dice during a rest to produce 4 vials worth of basic poison.
             id: kobolisk
             bonuses:
               speed: -5
               resistances: [acid, slashing]
-  - name: Necromantic circle
+  - name: "Necromantic Circle"
     rules: |-
       You may spend 10 minutes to create a necromantic circle around a creature, made from bone dust, blood, or iron filings. When doing so, the caster must make a DC 14 + spell lvl arcana check, allowing you to cast a necromancy spell without paying its cost (rest dice, spell slots, etc.) and incinerating the circle on a success.
 
@@ -1960,10 +1947,10 @@ entries:
       +1 to any attribute.
     requirements: None.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Cleric oath (blessing only)
+      - name: "Cleric Oath (Blessing Only)"
         key: oath
         type: core-option
         availability: catalog
@@ -1983,7 +1970,7 @@ entries:
     notes:
       - Only the chosen blessing applies. Record a broken oath as a condition to suspend the blessing; its action
         costs and timing remain those of the source.
-  - name: Oaths of might
+  - name: "Oaths of Might"
     rules: |-
       So long as you remain true to your cleric oath, your rest dice maximum is increased by 2.
     requirements: Cleric class.
@@ -2002,7 +1989,7 @@ entries:
     notes:
       - Oath adherence is player-recorded. A selected cleric oath is required; record a broken oath as a condition
         to suspend the benefit.
-  - name: Occult gnosis
+  - name: "Occult Gnosis"
     rules: |-
       Reduce your maximum number of death save slots by 1. Choose two benefits:
       * Learn one 1st-level oath or arcane spell. You can cast it with an occult slot.
@@ -2014,25 +2001,25 @@ entries:
       deathSaveSlots: -1
       castingTradition: occult
     choices:
-      - name: Choose two benefits
+      - name: "Choose Two Benefits"
         key: benefits
         count: 2
         options:
-          - name: Learn a 1st-level oath or arcane spell
+          - name: "Learn a 1st-Level Oath or Arcane Spell"
             id: spell
-          - name: One extra maximum occult slot
+          - name: "One Extra Maximum Occult Slot"
             id: occult-slot
             bonuses:
               occultSlots: 1
-          - name: +2 to death saving throws
+          - name: "+2 to Death Saving Throws"
             id: death-bonus
             bonuses:
               deathSaveBonus: 2
-          - name: One extra maximum rest die
+          - name: "One Extra Maximum Rest Die"
             id: rest-die
             bonuses:
               restDice: 1
-      - name: Granted 1st-level spell
+      - name: "Granted 1st-Level Spell"
         key: learn-gnosis
         type: spell
         level: 1
@@ -2046,18 +2033,17 @@ entries:
           poolKinds: [occult]
     casting_class: [classes, Base class, Occultist]
     notes:
-      - The granted spell uses an occult slot, including an owned secondary-class occult pool. Its existing Wisdom
-        casting default is retained; the feat does not specify a separate casting attribute.
-  - name: Occultist knowledge
+      - "The granted spell uses an occult slot, including an owned secondary-class occult pool."
+  - name: "Occultist Knowledge"
     rules: |-
       Learn one additional occult spell. Choose either +1 to one casting ability score or +1 to your maximum number of occult slots.
     requirements: 13 Intelligence, at least 1 level in occultist.
     choices:
-      - name: Additional benefit
+      - name: "Additional Benefit"
         key: occult-benefit
         includeCastingAbilities: true
         options:
-          - name: +1 maximum occult slot
+          - name: "+1 Maximum Occult Slot"
             id: slot
             bonuses:
               occultSlots: 1
@@ -2078,9 +2064,8 @@ entries:
           includes: slot
     casting_class: [classes, Base class, Occultist]
     notes:
-      - The additional occult spell belongs to the class learning allowance. Intelligence and Charisma retain their
-        existing answer IDs; other active casting abilities may also be selected.
-  - name: Odd bloodtype
+      - "The additional occult spell belongs to the class learning allowance."
+  - name: "Odd Bloodtype"
     rules: |-
       Your blood is rare. Creatures that can consume it heal 1 extra HP, and spell components and magical effects that have an HP cost have it reduced by 3 (min 1.)
 
@@ -2090,7 +2075,7 @@ entries:
     bonuses:
       abilities:
         con: 1
-  - name: Offensive magic
+  - name: "Offensive Magic"
     rules: |-
       Choose a cantrip or spell that has a spell attack, or a save associated with it. Either gain a permanent +1 bonus to the spell attack for that specific cantrip, or increase the DC of the cantrip by 1. If the cantrip has both an attack and a save, you can increase both.
 
@@ -2101,26 +2086,26 @@ entries:
           - 13 Intelligence
           - confirm: ability to cast a cantrip or spell that has a spell attack or save.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         includeCastingAbilities: true
         includeCombatAbility: true
         fallbackAbilities: [int, wis, cha]
-      - name: Spell or cantrip
+      - name: "Spell or Cantrip"
         key: spell-target
         type: owned-target
         scope: spells
       - name: Improve
         key: spell-mode
         options:
-          - name: Spell attack +1
+          - name: "Spell Attack +1"
             id: attack
           - name: Save DC +1
             id: save
-          - name: Spell attack and save DC +1
+          - name: "Spell Attack and Save DC +1"
             id: both
-      - name: Confirm this spell uses a spell attack
+      - name: "Confirm This Spell Uses a Spell Attack"
         key: spell-attack-eligibility
         type: owned-target
         scope: spells
@@ -2131,7 +2116,7 @@ entries:
               minimumSelected: 1
             - choice: spell-mode
               includes: attack
-      - name: Confirm this spell has a saving throw
+      - name: "Confirm This Spell Has a Saving Throw"
         key: spell-save-eligibility
         type: owned-target
         scope: spells
@@ -2142,7 +2127,7 @@ entries:
               minimumSelected: 1
             - choice: spell-mode
               includes: save
-      - name: Confirm this spell has both a spell attack and a saving throw
+      - name: "Confirm This Spell Has Both a Spell Attack and a Saving Throw"
         key: spell-both-eligibility
         type: owned-target
         scope: spells
@@ -2178,9 +2163,9 @@ entries:
         " Overpower - On block > force block reroll. "
       Allowing you to perform the maneuver on enemies that block your attacks, forcing them to reroll their block check.
     requirements: [16 strength]
-  - name: Pilgrims cantrip
+  - name: "Pilgrim’s Cantrip"
     rules: |-
-      wisdom +1.
+      Wisdom +1.
 
       Learn the following unique oath cantrip:
 
@@ -2199,7 +2184,7 @@ entries:
     notes:
       - You learn the unique oath cantrip Sojourn printed in this feat. Resolve its bonus-action casting, two-round
         duration, +1d3 skill-check or cantrip benefit, and GM-dependent properties from the source text.
-  - name: Power attack
+  - name: "Power Attack"
     rules: |-
       All melee non-agile weapons you wield have the following new maneuver:
 
@@ -2210,7 +2195,7 @@ entries:
     bonuses:
       abilities:
         str: 1
-  - name: Power source
+  - name: "Power Source"
     rules: |-
       Your rest dice maximum is increased by 2.
 
@@ -2221,17 +2206,17 @@ entries:
     requirements: [14 constitution, 13 intelligence or wisdom, remnant]
     bonuses: {restDice: 2}
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
-          - name: Arcane engine
+          - name: "Arcane Engine"
             id: engine
-          - name: Give power
+          - name: "Give Power"
             id: give
           - name: Polarity
             id: polarity
-  - name: primordial-soul
+  - name: "Primordial-Soul"
     rules: |-
       You have a natural bond to the primordial world. You gain a 1d12 primordial die.
 
@@ -2242,7 +2227,7 @@ entries:
       The primordial die is restored by 1d3 size categories every long rest (max 1d12)
       (1d12 > 1d10 > 1d8 > 1d6 > 1d4 > 1d3 > 1d2 > 1 > 0)
     requirements: ['griphir, firbolg, or ginasi']
-  - name: Quick throw
+  - name: "Quick Throw"
     rules: |-
       You can make a single basic attack with a thrown weapon as a bonus action.
 
@@ -2251,11 +2236,11 @@ entries:
     bonuses:
       abilities:
         dex: 1
-  - name: Rapid reload
+  - name: "Rapid Reload"
     rules: |-
       Reduce the reload property of ranged weapons by I. This feat can be taken multiple times.
 
-      dexterity +1.
+      Dexterity +1.
     requirements: [13 dexterity]
     repeat: unlimited
     bonuses:
@@ -2274,26 +2259,31 @@ entries:
       Gain proficiency with a skill, tool, language, weapon group, or instrument of choice.
     requirements: [none]
     choices:
-      - name: Move +1 from
+      - name: "Move +1 From"
         key: from
         type: ability
-      - name: Move +1 to
+      - name: "Move +1 To"
         key: to
         type: ability
         excludeChoices: [from]
-      - name: Additional +1 to a different score
+      - name: "Additional +1 to a Different Score"
         key: bonus
         type: ability
         excludeChoices: [to]
-      - name: Proficiency type
+      - name: "Proficiency Type"
         key: training-kind
         options:
-          - name: skill
-          - name: tool
-          - name: language
-          - name: weapon
-          - name: instrument
-      - name: New proficiency
+          - name: "Skill"
+            id: skill
+          - name: "Tool"
+            id: tool
+          - name: "Language"
+            id: language
+          - name: "Weapon"
+            id: weapon
+          - name: "Instrument"
+            id: instrument
+      - name: "New Proficiency"
         key: training
         type: text
         typeByChoice:
@@ -2380,7 +2370,7 @@ entries:
     bonuses:
       deathSaveBonus: 1
     context_rules:
-      - label: 'Righteousness: weapon attack and damage'
+      - label: "Righteousness: Weapon Attack and Damage"
         match:
           all:
             - &id001
@@ -2397,7 +2387,7 @@ entries:
           rollBonus: 1
           damageBonus:
             amount: 1
-      - label: 'Righteousness: Block check'
+      - label: "Righteousness: Block Check"
         match:
           all:
             - *id001
@@ -2405,39 +2395,39 @@ entries:
               equals: block
         effects:
           rollBonus: 1
-  - name: Rite magic
+  - name: "Rite Magic"
     rules: |-
       -1 max HP.
 
       Gain one of the following upgrades:
 
-      * Rite spell - Learn a lvl 2 oath spell. You can cast it by spending 2 rest dice. The spell uses wisdom as the casting modifier and has a 1d3 HP material component.
+      * Rite Spell - Learn a lvl 2 oath spell. You can cast it by spending 2 rest dice. The spell uses wisdom as the casting modifier and has a 1d3 HP material component.
 
-      * Rite slot - You regain a rite slot every rest, which can be used in place of other spell slots (if applicable) and is treated as a lvl 3 spell slot. It is treated as a lvl 4 spell slot if used for an oath spell.
+      * Rite Slot - You regain a rite slot every rest, which can be used in place of other spell slots (if applicable) and is treated as a lvl 3 spell slot. It is treated as a lvl 4 spell slot if used for an oath spell.
         It can be spent to grant a character within 20 ft a +1d8 bonus to a save as a reaction.
 
-      * Minor rites - Learn 2 oath or mystic cantrips. They use wisdom as the casting modifier. They cannot be upgraded.
+      * Minor Rites - Learn 2 oath or mystic cantrips. They use wisdom as the casting modifier. They cannot be upgraded.
 
-      * Rite dice - You regain a 1d6 rite die. You may spend it during a rest, rolling it and granting it as a temporary bonus to a skill you are proficient with, or to modify a spell you know and increase one of its property or effect values by the result (if range or area, 5 ft per bonus.) The bonus lasts for 1 day.
+      * Rite Dice - You regain a 1d6 rite die. You may spend it during a rest, rolling it and granting it as a temporary bonus to a skill you are proficient with, or to modify a spell you know and increase one of its property or effect values by the result (if range or area, 5 ft per bonus.) The bonus lasts for 1 day.
     requirements:
       - coven outcast, cult initiate, curse-bearer, disciple, exile, follower, heretic, madman, or mystic pupil
         background.
     bonuses:
       hpFlat: -1
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
-          - name: Rite spell
+          - name: "Rite Spell"
             id: spell
-          - name: Rite slot
+          - name: "Rite Slot"
             id: slot
-          - name: Minor rites
+          - name: "Minor Rites"
             id: cantrips
-          - name: Rite dice
+          - name: "Rite Dice"
             id: die
-      - name: 2nd-level oath spell
+      - name: "2nd-Level Oath Spell"
         key: learn-rite
         type: spell
         level: 2
@@ -2448,7 +2438,7 @@ entries:
         when:
           choice: upgrade
           includes: spell
-      - name: Cantrips (cannot be upgraded)
+      - name: "Cantrips (Cannot Be Upgraded)"
         key: learn-rites
         type: spell
         count: 2
@@ -2460,7 +2450,7 @@ entries:
         when:
           choice: upgrade
           includes: cantrips
-  - name: Rune circle
+  - name: "Rune Circle"
     rules: |-
       You may spend 10 minutes creating a runed circle from salt/silver dust/bone dust/blood, allowing a DC 14 + spell level religion check, allowing the casting of an oath or occult spell without paying its cost (rest dice or spell slots.) The spell is cast at its lowest possible level.
 
@@ -2486,48 +2476,48 @@ entries:
         int: 1
       skillBonuses:
         Survival: 1
-  - name: Second wind +
+  - name: "Second Wind +"
     rules: |-
       Second wind heals for an additional 1d4 health.
 
       +1 to an attribute of choice.
     requirements: Second wind (fighter 3).
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
       - target: abilities
         choice: ability
         amount: 1
-  - name: Seize the day
+  - name: "Seize the Day"
     rules: |-
       If both rolls are a critical success when rolling with advantage or disadvantage, you regain 1d4 rest dice.
 
       +1 to any attribute.
     requirements: None.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
     effects:
       - target: abilities
         choice: ability
         amount: 1
-  - name: Self-modification
+  - name: "Self-Modification"
     rules: |-
       You may spend 1 rest die during a rest to do one of the following:
 
-      * self-repair - Restore 3d6 health to yourself.
+      * Self-Repair - Restore 3d6 health to yourself.
 
-      * reconstitution - Gain a +1 bonus to a physical attribute and a -1 penalty to another physical attribute. May not reduce an attribute below 7.
+      * Reconstitution - Gain a +1 bonus to a physical attribute and a -1 penalty to another physical attribute. May not reduce an attribute below 7.
 
-      * weapon-integration - Sacrifice a melee weapon, applying one of its maneuvers to your unarmed attacks. Up to two such maneuvers may be stored in your unarmed attacks at a time. You may swap old ones out for new ones, but doing so requires new weapons.
+      * Weapon-Integration - Sacrifice a melee weapon, applying one of its maneuvers to your unarmed attacks. Up to two such maneuvers may be stored in your unarmed attacks at a time. You may swap old ones out for new ones, but doing so requires new weapons.
 
-      * crossbow-integration - Sacrifice a crossbow or launcher weapon, storing it in your wrist slot (bracer, arm-band) and either granting it or increasing its ammo capacity by 4. You may spend a bonus action to fire the weapon, or an action to use one of the weapon's maneuvers. It must otherwise still be reloaded as normal, but you gain advantage on any "bolt DC" related checks (strength checks needed to reload the weapon.)
+      * Crossbow-Integration - Sacrifice a crossbow or launcher weapon, storing it in your wrist slot (bracer, arm-band) and either granting it or increasing its ammo capacity by 4. You may spend a bonus action to fire the weapon, or an action to use one of the weapon's maneuvers. It must otherwise still be reloaded as normal, but you gain advantage on any "bolt DC" related checks (strength checks needed to reload the weapon.)
         The stored weapon applies 1 bulk if it is not light.
     requirements: [17 intelligence, remnant]
-  - name: Shield proficiency
+  - name: "Shield Proficiency"
     rules: |-
       Gain proficiency with light shields, or heavy shields if already proficient.
       If already proficient with heavy shields, gain a +2 bonus to block checks while wielding a shield.
@@ -2555,7 +2545,7 @@ entries:
               - when: shield
                 effects:
                   blockCheck: 2
-  - name: Shield-brother
+  - name: "Shield-Brother"
     rules: |-
       You gain a +1 bonus to AC while wielding a shield, and a further +1 if adjacent to an ally with a shield.
       Allies adjacent to you benefit from this bonus as well.
@@ -2568,10 +2558,8 @@ entries:
           effects:
             ac: 1
     notes:
-      - While wielding a shield, gain a further +1 AC if adjacent to an ally with a shield. Adjacent allies benefit
-        as printed; resolve adjacency during play. Multiple adjacent creatures with this feat cannot grant more
-        than +2 AC from it.
-  - name: Shielded mind
+      - "While wielding a shield, gain a further +1 AC if adjacent to an ally with a shield. Adjacent allies benefit as printed. Multiple adjacent creatures with this feat cannot grant more than +2 AC from it."
+  - name: "Shielded Mind"
     rules: |-
       Gain a +3 bonus to saves vs the mad, terrified, charmed, hypnotized, and compelled.
       Gain resistance to psychic damage.
@@ -2580,7 +2568,7 @@ entries:
     bonuses:
       resistances: [psychic]
     context_rules:
-      - label: 'Shielded mind: listed mental conditions'
+      - label: "Shielded Mind: Listed Mental Conditions"
         match:
           all:
             - field: roll.kind
@@ -2589,7 +2577,7 @@ entries:
               in: [mad, terrified, charmed, hypnotized, compelled]
         effects:
           rollBonus: 3
-      - label: 'Shielded mind: mental ability reduction'
+      - label: "Shielded Mind: Mental Ability Reduction"
         match:
           all:
             - field: roll.kind
@@ -2604,10 +2592,10 @@ entries:
       +1 to one attribute of choice.
     requirements: [none]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
-      - name: Two skill proficiencies
+      - name: "Two Skill Proficiencies"
         key: skills
         type: skill
         count: 2
@@ -2618,11 +2606,11 @@ entries:
       - target: skills
         choice: skills
         amount: 1
-  - name: Slap sense into people
+  - name: "Slap Sense into People"
     rules: |-
       You can spend 1 rest die as a reaction to a creature casting a spell (or using an action provided by a spell that requires concentration) within 5 feet of you to try and interrupt the casting of the spell. Make a performance check. If it exceeds the DC of the spell + 1d6 (even if the spell does not normally require a save) the spell is interrupted. You must be able to reach the creature. If the check fails and the spell would target an ally, you become the new target of the spell.
     requirements: Proficiency with performance.
-  - name: Small infiltrator
+  - name: "Small Infiltrator"
     rules: |-
       You gain a +3 bonus to stealth. You gain a +3 bonus to checks made to open and detect ducts, small passages, and small secret doors.
 
@@ -2638,7 +2626,7 @@ entries:
     rules: |-
       "You may spend 1 rest die to increase your movement speed by 20 ft for 5 rounds. Afterwards, you take 1 damage to fatigue."
     requirements: [16 dexterity, 10 constitution]
-  - name: Stable magic
+  - name: "Stable Magic"
     rules: |-
       Choose a cantrip or spell that has a duration, or has a concentration requirement. Increase the duration by 2 turns. Remove the concentration check from that spell. If the spell has a duration of concentration, you can sustain it indefinitely, so long as you remain within 60 feet of the target of the spell.
     requirements:
@@ -2647,11 +2635,11 @@ entries:
           - 13 Intelligence
           - confirm: ability to cast a cantrip or spell that has a duration, or has a concentration requirement.
     choices:
-      - name: Spell or cantrip
+      - name: "Spell or Cantrip"
         key: spell-target
         type: owned-target
         scope: spells
-      - name: Confirm this spell has a duration or requires concentration
+      - name: "Confirm This Spell Has a Duration or Requires Concentration"
         key: spell-eligibility
         type: owned-target
         scope: spells
@@ -2666,7 +2654,7 @@ entries:
             while you remain within 60 feet of the target.'
     notes:
       - Resolve the duration, concentration and distance conditions from the chosen spell and this feat's rules.
-  - name: Summoner specialization
+  - name: "Summoner Specialization"
     rules: |-
       When you summon, conjure, or materialize a creature by magical means, you may spend 1 rest die to increase its HP by 1/2, and may grant it a +1 bonus to AC and all its ability scores.
     requirements:
@@ -2696,17 +2684,17 @@ entries:
         * Forfeit your previously gained lvl 2 oath spell and learn a lvl 4 oath spell.
     requirements: ['cleric, monk, ranger, or druid', lvl 5]
     choices:
-      - name: Choose an upgrade
+      - name: "Choose an Upgrade"
         key: upgrade
         upgradeable: true
         options:
-          - name: Learn a level 3 oath spell
+          - name: "Learn a Level 3 Oath Spell"
             id: third
-          - name: Learn an oath cantrip
+          - name: "Learn an Oath Cantrip"
             id: cantrip
-          - name: Forfeit the level 2 spell for a level 4 oath spell
+          - name: "Forfeit the Level 2 Spell for a Level 4 Oath Spell"
             id: fourth
-      - name: 1st-level oath spell
+      - name: "1st-Level Oath Spell"
         key: learn-first
         type: spell
         level: 1
@@ -2714,7 +2702,7 @@ entries:
         grantSpell:
           ability: wis
           resource: manual
-      - name: 2nd-level oath spell
+      - name: "2nd-Level Oath Spell"
         key: learn-second
         type: spell
         level: 2
@@ -2726,7 +2714,7 @@ entries:
           not:
             choice: upgrade
             includes: fourth
-      - name: 3rd-level oath spell
+      - name: "3rd-Level Oath Spell"
         key: learn-third
         type: spell
         level: 3
@@ -2737,7 +2725,7 @@ entries:
         when:
           choice: upgrade
           includes: third
-      - name: Oath cantrip
+      - name: "Oath Cantrip"
         key: learn-cantrip
         type: spell
         level: 0
@@ -2748,7 +2736,7 @@ entries:
         when:
           choice: upgrade
           includes: cantrip
-      - name: 4th-level oath spell
+      - name: "4th-Level Oath Spell"
         key: learn-fourth
         type: spell
         level: 4
@@ -2766,11 +2754,11 @@ entries:
       Using the adaptation grants a -2 penalty to disguise checks while active, and may be hidden as an action (no bonus.)
     requirements: [shadowling]
     choices:
-      - name: Three ability scores
+      - name: "Three Ability Scores"
         key: adaptations
         type: ability
         count: 3
-      - name: Active adaptation
+      - name: "Active Adaptation"
         key: active
         type: ability
         includeChoices: [adaptations]
@@ -2782,13 +2770,13 @@ entries:
     notes:
       - Leave the active adaptation empty while hidden; no ability bonus applies. Changing or hiding an adaptation
         takes an action. Resolve the printed disguise-check penalty when it applies.
-  - name: Templar's might
+  - name: "Templar's Might"
     rules: |-
       The damage of might is increased by 1 die.
     requirements:
       - Strength 14
       - confirm: templar (cleric) might ability.
-  - name: Thick skull
+  - name: "Thick Skull"
     rules: |-
       When becoming stunned from a maneuver or damage-dealing spell or ability, make a constitution save with advantage vs the damage dealt.
       On a failure, no change.
@@ -2796,7 +2784,7 @@ entries:
 
       If either die rolls a nat 20, reduce the duration by 1d4 rounds.
     requirements: [16 constitution or 16 strength]
-  - name: Tiny frenzy
+  - name: "Tiny Frenzy"
     rules: |-
       You may spend 1 rest die as a free action to enter a tiny frenzy state, which lasts for 1d3+1 rounds.
       During a tiny frenzy, goblins have 2 extra bonus actions and 1 extra reaction.
@@ -2819,7 +2807,7 @@ entries:
     requirements:
       - confirm: Ability to cast poison damage-dealing spells or cantrips.
     choices:
-      - name: Spell or cantrip
+      - name: "Spell or Cantrip"
         key: spell-target
         type: owned-target
         scope: spells
@@ -2829,7 +2817,7 @@ entries:
     notes:
       - You may alter your spells and cantrips to deal acid damage instead of poison damage. Resolve the conversion
         and the chosen spell's extra poison damage from the source rules.
-  - name: Trigger happy
+  - name: "Trigger Happy"
     rules: |-
       You can fire a crossbow as a bonus action, but the attack will have disadvantage. A light crossbow does not suffer disadvantage.
 
@@ -2838,7 +2826,7 @@ entries:
     bonuses:
       abilities:
         dex: 1
-  - name: Twitch reflexes
+  - name: "Twitch Reflexes"
     rules: |-
       Gain an extra reaction.
 
@@ -2847,7 +2835,7 @@ entries:
     bonuses:
       abilities:
         dex: 1
-  - name: Veil-magic
+  - name: "Veil-Magic"
     rules: |-
       Learn an oath, mystic, or arcane cantrip, two lvl 1 spells, and a lvl 3 spell.
       You may spend 1d3 HP per spell level and 1 rest die to cast the spell.
@@ -2864,7 +2852,7 @@ entries:
         grantSpell:
           abilityMaximum: [int, wis, cha]
           resource: free
-      - name: 1st-level spells
+      - name: "1st-Level Spells"
         key: learn-first
         type: spell
         count: 2
@@ -2873,7 +2861,7 @@ entries:
         grantSpell:
           abilityMaximum: [int, wis, cha]
           resource: manual
-      - name: 3rd-level spell
+      - name: "3rd-Level Spell"
         key: learn-third
         type: spell
         level: 3
@@ -2884,7 +2872,7 @@ entries:
     notes:
       - Spend 1d3 HP per spell level and 1 rest die to cast a spell; resolve its casting level and costs from the
         source rule.
-  - name: Violent magic
+  - name: "Violent Magic"
     rules: |-
       Choose a cantrip or spell that deals damage. Increase damage dealt by 1d4. Remove either a verbal or somatic component.
     requirements:
@@ -2893,11 +2881,11 @@ entries:
           - 14 Charisma
           - confirm: ability to cast a cantrip or spell that deals damage.
     choices:
-      - name: Spell or cantrip
+      - name: "Spell or Cantrip"
         key: spell-target
         type: owned-target
         scope: spells
-      - name: Confirm this spell deals damage
+      - name: "Confirm This Spell Deals Damage"
         key: spell-eligibility
         type: owned-target
         scope: spells
@@ -2905,7 +2893,7 @@ entries:
         when:
           choice: spell-target
           minimumSelected: 1
-      - name: Remove component
+      - name: "Remove Component"
         key: component
         options:
           - name: Verbal
@@ -2931,16 +2919,16 @@ entries:
 
       (A delayed effect, unless tied to another ongoing source in the world, is ignored but does not have its duration reduced while ignored.)
     requirements: [at least 16 wisdom or charisma., at least 16 constitution.]
-  - name: Waeld-soul
+  - name: "Waeld-Soul"
     rules: |-
-      Learn two lvl 2 mystic or oath spells. You may spend 2 rest dice, or 1 rest die and 2 points of damage to fatigue to cast it.
+      Learn two lvl 2 mystic or oath spells. You may spend 2 rest dice, or 1 rest die and 2 points of damage to fatigue to cast them.
       Use wisdom as the casting attribute.
 
       The first such spell cast during midnight/a storm/full moon/an eclipse has its level increased by 1/2/3/4, respectively.
       The spell level increase can only occur once per rest.
     requirements: ['firbolg, half-elf, half-orc, or shadowling', lvl 3]
     choices:
-      - name: 2nd-level mystic or oath spells
+      - name: "2nd-Level Mystic or Oath Spells"
         key: learn-second
         type: spell
         count: 2
@@ -2951,8 +2939,8 @@ entries:
           resource: restDice
           manualAlternative: true
     notes:
-      - Alternatively spend 1 rest die and take 2 fatigue damage; resolve that alternative manually.
-  - name: Wand training
+      - "Alternatively spend 1 rest die and take 2 fatigue damage."
+  - name: "Wand Training"
     rules: |-
       Gain a +1 bonus to spell attacks made with wands, and the DC of spells cast with a wand.
 
@@ -2961,7 +2949,7 @@ entries:
       +1 Intelligence or Dexterity.
     requirements: 13 Intelligence.
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [int, dex]
@@ -2990,9 +2978,9 @@ entries:
             bonuses:
               abilities:
                 str: 1
-          - name: Weapon and shield proficiency
+          - name: "Weapon and Shield Proficiency"
             id: training
-      - name: Weapon and shield groups
+      - name: "Weapon and Shield Groups"
         key: training
         type: text
         count: 2
@@ -3014,19 +3002,18 @@ entries:
           choice: warpath-mode
           includes: training
     notes:
-      - Enter complete weapon and shield group names. Resolve the printed temporary-health timing and defeated-enemy
-        count manually.
-  - name: weapon proficiency
+      - "Enter complete weapon and shield group names."
+  - name: "Weapon Proficiency"
     rules: |-
       Choose two weapon groups to gain proficiency with.
       +1 to a physical attribute.
     requirements: [none]
     choices:
-      - name: Ability score +1
+      - name: "Ability Score +1"
         key: ability
         type: ability
         abilities: [str, dex, con]
-      - name: Two weapon groups
+      - name: "Two Weapon Groups"
         key: weapon-groups
         type: weapon-group
         count: 2
@@ -3036,12 +3023,12 @@ entries:
         amount: 1
       - target: weaponGroups
         choice: weapon-groups
-  - name: Weapon prowess
+  - name: "Weapon Prowess"
     rules: |-
       Choose a martial weapon group you are proficient with. Attack rolls and damage with those weapons are increased by 1. You may perform 1 maneuver with the chosen weapon group free of any action or rest dice cost, up to 3 times per combat.
     requirements: [proficiency with a martial weapon group]
     choices:
-      - name: Weapon group
+      - name: "Weapon Group"
         key: weapon-groups
         type: weapon-group
         groupSource: profile
@@ -3055,21 +3042,19 @@ entries:
         choice: weapon-groups
         amount: 1
     notes:
-      - Perform one maneuver with the chosen group without an action or rest-dice cost, up to three times per combat;
-        track these uses manually.
-  - name: Weapon technique
+      - "Perform one maneuver with the chosen group without an action or rest-dice cost, up to three times per combat."
+  - name: "Weapon Technique"
     rules: |-
       Choose two named maneuvers from weapons you are proficient with. When you replace an attack with either maneuver, you may spend one rest die instead of the usual bonus action or move action.
     requirements: Proficiency with a martial weapon.
     choices:
-      - name: Named maneuvers
+      - name: "Named Maneuvers"
         key: maneuvers
         type: maneuver
         trainedOnly: true
         count: 2
     notes:
-      - When replacing an attack with either chosen maneuver, you may spend one rest die instead of its usual bonus-action
-        or move-action cost; resolve this alternative manually.
+      - "When replacing an attack with either chosen maneuver, you may spend one rest die instead of its usual bonus-action or move-action cost."
   - name: Wildspeech
     rules: |-
       Gain proficiency with handle animal. If already proficient, gain expertise. If already expert, gain a +1 bonus to wisdom.
@@ -3088,7 +3073,7 @@ entries:
             - not: {skill: Animal Handling, rank: 2}
       - add: {abilities: {wis: 1}}
         when: {skill: Animal Handling, rank: 2}
-  - name: Will to power
+  - name: "Will to Power"
     rules: |-
       You may spend 3 rest dice as a free action to gain advantage on a mental skill check.
     requirements: [16 intelligence, 16 wisdom]
@@ -3108,7 +3093,7 @@ entries:
                 in: [int, wis, cha]
           effects:
             advantage: true
-  - name: Witching hour
+  - name: "Witching Hour"
     rules: |-
       During a long rest, you can prepare one occult or arcane spell of a level that you can cast (min 1). If you know only arcane spells or cantrips, you can prepare only an arcane spell. This spell can be cast once until you prepare a new spell in its place, and is lost upon casting. It is cast at the highest spell level you can cast and does not expend any spell slots.
     requirements:
@@ -3125,11 +3110,11 @@ entries:
       - 18 intelligence or bookworm, diplomat, merchant, minstrel, noble, savant, servant, or underdark traveler
         background.
     choices:
-      - name: Three languages
+      - name: "Three Languages"
         key: languages
         type: text
         count: 3
-      - name: Two skills for +1
+      - name: "Two Skills for +1"
         key: worldly-skills
         count: 2
         options:

@@ -4,8 +4,8 @@ entries:
   group: Vigilant martial adepts
   reference: Elven resource batch / 2026-12-03 / Half-Elf Vigilant Monk
   encounter_theme: Forests
-  description: A watchful half-elf martial artist turns measured steps and open-hand strikes into brief openings
-    for allies. These statistics are authored from a card's role and imagery.
+  description: |-
+    A watchful half-elf martial artist turns measured steps and open-hand strikes into brief openings for allies.
   meta: Medium humanoid (half-elf), any alignment
   size: Medium
   type: humanoid (half-elf)
@@ -31,14 +31,12 @@ entries:
       add its rolled result to a roll the monk performs; at most one talent die per roll. Expended dice return after
       every short or long rest (normally one day or one week respectively). These are not rest dice.'
   - name: Flow and Unarmored Training
-    description: Current monk Flow adds Wisdom +3 to Block checks and, while wearing no armor, grants 2 additional
-      Block at combat start; both are included in the Block rules. AC is ordinary unarmored 10 + Dexterity = 14;
-      Wisdom is not added to AC. Authored martial conditioning gives 40-ft. walking speed over the 30-ft. Half-elf
-      base. This grants no armor proficiency.
+    description: |-
+      Current monk Flow adds Wisdom +3 to Block checks and, while wearing no armor, grants 2 additional Block at combat start; both are included in the Block rules. AC is ordinary unarmored 10 + Dexterity = 14; Wisdom is not added to AC. Martial conditioning gives 40-ft. walking speed over the 30-ft. Half-elf base. This grants no armor proficiency.
   - name: Vigilance
     description: Has advantage on initiative and cannot be surprised while conscious and able to perceive the threat.
       This grants no extra turn or reaction.
-  - name: Discipline pool
+  - name: "Discipline Pool"
     description: 3 discipline points, restored after a long rest. Stunning Palm and Patient Guard share this pool;
       neither restores points during combat.
   actions:
@@ -61,7 +59,7 @@ entries:
   saving_throws: Dex +6, Wis +5
   skills: Acrobatics +6, Insight +5, Perception +7
   bonus_actions:
-  - name: Patient Guard (1 discipline point)
+  - name: "Patient Guard (1 Discipline Point)"
     description: Until the start of its next turn, attack rolls against it have disadvantage. Consumes its bonus
       action and one point from the shared pool.
   reactions:

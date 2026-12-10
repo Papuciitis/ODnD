@@ -1,13 +1,15 @@
 """Character mechanics are authored beside the entry they describe."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from copy import deepcopy
 from pathlib import Path
 import tempfile
 import unittest
 import yaml
 from odnd.character.character_rules import compile_character_rules
-from odnd.catalog.compiler import compile_data
 
-class InlineAutomationTests(unittest.TestCase):
+
+class InlineAutomationTests(FixtureTestCase):
     def compile(self, rules):
         document = {"section": "classes", "entries": [{
             "name": "Local fighter", "group": "Base class",

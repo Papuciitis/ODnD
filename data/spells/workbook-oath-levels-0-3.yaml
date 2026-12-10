@@ -1,0 +1,688 @@
+section: spells
+entries:
+  - name: "Presence"
+    id: oath_presence
+    group: oath
+    lvl: 0
+    types: [evocation]
+    casting: "Reaction or bonus action"
+    components: "None"
+    range: 10ft
+    effect: |-
+      As a reaction to an unknown or hostile magical effect within 10ft, reduce or increase one value (damage, duration, DC) of that effect by 1.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '159'
+  - name: "Silence"
+    id: oath_silence
+    group: oath
+    lvl: 1
+    types: [enchantment]
+    casting: "Bonus action"
+    components: "Verbal"
+    range: 20ft
+    effect: |-
+      As a bonus action, command all crowded creatures within a 10ft radius circle within range to make a Wisdom save, becoming silenced for 1d6 rounds on a failure.
+    higher_levels: |-
+      If cast using a 3rd level spell slot, increase radius by 5ft, range by 20ft, and duration to 1 hour.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '175'
+  - name: "Enchanted Flame"
+    id: oath_enchanted_flame
+    group: oath
+    lvl: 1
+    types: [evocation]
+    casting: "Action"
+    components: "Verbal, somatic, material( fire wielding item or weapon )"
+    range: 5ft
+    duration: 1 minute
+    effect: |-
+      As an action, enchant a flame nearby, either stationary, enchanted on or in an item, or held, doubling its luminosity, and increasing the damage it deals by 1d6 (items with the ignite property deal 1d6 extra damage, a wand of fireball deals 1d6 extra damage, a held arcane fire deals extra damage with its abilities.)
+    higher_levels: |-
+      Per spell slot level above 1st, increase fire damage dice by 1 size category ( 1d6 > 1d8 > 1d10 > 1d12 > 2d6 > 2d8)
+
+      At 6th level, the duration becomes permanent.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '176'
+  - name: "Rebuke"
+    id: oath_rebuke
+    group: oath
+    lvl: 2
+    types: [abjuration, necromancy]
+    casting: "Action"
+    components: "Verbal"
+    range: 30ft
+    effect: |-
+      As an action, rebuke a creature. If it is your enemy, the caster may cause it to instantly take 1d10 + casting bonus psychic damage. If the target is an enemy of your order or your oath, the damage is increased to 2d12 + casting bonus psychic damage.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '178'
+  - name: "Oath of the Thunderfather"
+    id: oath_oath_of_the_thunderfather
+    group: oath
+    lvl: 2
+    types: [divination, evocation]
+    casting: 1h ritual
+    components: "Verbal, somatic, slot lock, rest dice"
+    range: "Touch"
+    effect: |-
+      As a 1 hour long ritual, swear an oath to the thunderfather, automatically making all demonic and infernal creatures opponents of yourself and your oath. Doing so costs a rest die, and permanently locks this spell slot. As you do so, enchant a melee weapon of choice, treating it as a conduit and enchanting it with a +1 bonus and allowing it to deal an extra 1d4 lightning damage. The spell slot remains locked until either the weapon or the oath is broken.
+
+      The oath forbids the taking of other lvl 2 "oath of " spells.
+    higher_levels: |-
+      Per spell slot above 2nd, increase damage by 1 die size category.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '179'
+  - name: "Oath of the Sunking"
+    id: oath_oath_of_the_sunking
+    group: oath
+    lvl: 2
+    types: [divination, evocation]
+    casting: 1h ritual
+    components: "Verbal, somatic, rest dice, slot lock"
+    range: "Touch"
+    effect: |-
+      As a 1 hour long ritual, swear the oaths of the sun king, marking undead and necromancers as enemies of yourself and your oath. When doing so, you must sacrifice a rest die, allowing you to enchant one piece of equipment with a +1 bonus, and granting you a +2 bonus to an ability score of choice while worn, the ability score is chosen during enchantment, but permanently locking the spell slot until the item is destroyed, or if you break the oath, at which point the item becomes cursed(subject to GM.)
+
+      The oath forbids the taking of other lvl 2 "oath of " spells.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '180'
+  - name: "Oath of the Penitent One"
+    id: oath_oath_of_the_penitant_one
+    group: oath
+    lvl: 2
+    types: [divination, evocation]
+    casting: 1h ritual
+    components: "Verbal, somatic, rest dice, slot lock"
+    range: "Self"
+    effect: |-
+      As a 1 hour long ritual, swear the oaths of the penitent righter of wrongs, and declare all wicked mages and all enslavers as enemies of your oath. When you do so, lock the spell slot for the duration of the oath and expend 1 rest die. If you break the oath by becoming like its enemies, your max HP is permanently reduced by 3. While under its effect, you are under the effect of a permanent blessing, allowing you to always make one maneuver per round at no cost, and granting you a +2 bonus to death saves.
+
+      The oath forbids the taking of other lvl 2 "oath of " spells.
+    higher_levels: |-
+      If cast using a lvl 4 spell slot, increase the bonus to death saves by 2.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '181'
+  - name: "Oath of the Burning One"
+    id: oath_oath_of_the_burning_one
+    group: oath
+    lvl: 2
+    types: [divination, evocation]
+    casting: 1h ritual
+    components: "Verbal, somatic, rest dice, slot lock"
+    range: "Self"
+    effect: |-
+      As a 1 hour ritual, take the oaths of the one who burned himself so that mortals could learn the arts of fire. When doing so, lock the spell slot used and spend 1 rest die, declaring all aberrations and destroyers of civilization as enemies of your oath. The slot lock persists while the oath lasts. Learn a cantrip of your choice and use Wisdom as the casting modifier, and gain a +1 bonus to Arcana checks, which lasts until the oath is broken by becoming one who would encourage a dark age or the physical corruption of the world.
+
+      The oath forbids the taking of other lvl 2 "oath of " spells.
+    higher_levels: |-
+      If cast using a lvl 4 spell slot, gain 2 cantrips instead.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '182'
+  - name: "Oath of Silver"
+    id: oath_oath_of_silver
+    group: oath
+    lvl: 2
+    types: [divination, abjuration, transmutation]
+    casting: 1h ritual
+    components: "Verbal, somatic, rest dice, slot lock, -1 max HP"
+    range: "Self"
+    effect: |-
+      As a 1 hour ritual, take the oaths of the spirit of Noble Cleansing: permanently lose 1 max HP, spend 1 rest die and lock the slot to enchant a weapon you can wield, granting it the enchantment of silver:
+
+      * Attacks are considered magical.
+      * Attacks deal an extra 1d4 cold damage.
+
+      The enchanted weapon also loses one of the following properties, if it had them: unwieldy, inaccurate.
+
+      When taking the oath of silver, you declare vampiric and parasitic creatures as enemies of yourself and your oath.
+
+      The oath forbids the taking of other lvl 2 "oath of " spells.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '183'
+  - name: "Oath of the Sacrificed Seer"
+    id: oath_oath_of_the_sacrificed_seer
+    group: oath
+    lvl: 2
+    types: [divination, abjuration]
+    casting: 1h ritual
+    components: "Verbal, somatic, rest dice, slot lock"
+    range: "Self"
+    effect: |-
+      As a 1 hour ritual, take the oaths of the last great elven prophet, spend a rest die and lock the spell slot used to gain the following blessing:
+
+      * You gain 1 extra death save slot.
+      * Your rest dice maximum is increased by 2.
+      * Your healing spells with a range of touch can now be cast at a range of 15ft.
+
+      Taking the oath of the sacrificed seer requires you to declare infernal, demonic, and fiendish creatures as enemies of yourself and your oath.
+
+      The oath forbids the taking of other lvl 2 "oath of " spells.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '184'
+  - name: "Shielding Force"
+    id: oath_shielding_force
+    group: oath
+    lvl: 2
+    types: [abjuration, evocation]
+    casting: "Reaction"
+    components: "Verbal, somatic"
+    range: 10ft
+    effect: |-
+      As a reaction to yourself or an ally within 10ft being targeted by a spell, or by a spell effect intersecting a 10ft radius originating from the caster, make a Wisdom save vs the DC, retargeting the spell with any remaining range if possible, redirecting rays and slightly moving or deforming areas of effect, up to 10ft away.
+
+      Does not work on touch or melee spell attacks.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '185'
+  - name: "Flame Spirit"
+    id: oath_flame_spirit
+    group: oath
+    lvl: 2
+    types: [evocation]
+    casting: "Action"
+    components: "Verbal, somatic, material (spark)"
+    range: "Touch, special"
+    duration: 2d4 rounds
+    effect: |-
+      As an action, enchant a spark, which you must acquire by some means, creating a burning spark which can be held in the caster's palm and lasts up to 2d4 rounds. The spark starts with an intensity of 1d4, which cannot exceed half your total Wisdom attribute (rounded down,) and if it ever reaches 0, it is extinguished.
+
+      The wielder of the flame can do the following:
+
+      * Consume Flame Spirit: as an action, consume the flame, gaining fire resistance and cold resistance for a number of minutes equal to the flame spirit's intensity.
+      * Tend to the Fire: as an action, make a DC15 Athletics check, increasing the intensity of the spark by 3 on a success.
+      * Boost Spark: as a bonus action, boost the flame's intensity by 1.
+      * Throw Flame: as an action, throw the flame as a thrown weapon attack, with a base block DC of 15, dealing 1d6 fire damage per intensity of the flame. Reduces intensity by 1d6.
+      * Anoint with Fire: As an action, make a melee spell attack, with a block DC of 25, dealing 1d8 radiant damage per intensity of the flame. Reduces intensity by 1d12.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '190'
+  - name: "Cold Presence"
+    id: oath_cold_presence
+    group: oath
+    lvl: 2
+    types: [necromancy, conjuration]
+    casting: "Bonus action"
+    components: "Verbal, somatic, special"
+    range: "Self, 20ft"
+    duration: "Special"
+    effect: |-
+      As a bonus action, extinguish fires in a 20ft radius centered around the caster. For each extinguished small or larger fire (tile), gain the following benefits for 1d4 minutes:
+
+      * Resistance to cold damage.
+      * Resistance to fire damage.
+      * +2 bonus to Wisdom and Intelligence.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '191'
+  - name: "Cold Fate Curse"
+    id: oath_cold_fate_curse
+    group: oath
+    lvl: 2
+    types: [necromancy]
+    casting: "Action"
+    components: "Verbal, somatic, material(weapon)"
+    range: "Touch"
+    duration: 1d4 minutes
+    effect: |-
+      As an action, speak the name of a target creature you can see, whose name you either know or whom you may assign a title during the casting of the spell, and enchant a melee weapon you hold, or a piece of ammunition, granting the enchanted item the following:
+
+      * Melee Weapon - Deals 1d8 cold damage to the named target.
+      * Ammunition - Attacks' critical range is increased by 1, and it deals an extra 3d8 cold damage which is multiplied on a critical hit.
+
+      In either case, if the weapon or ammunition is used to reduce the target creature to 0 HP, they automatically fail 1 death save.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '192'
+  - name: "Hold"
+    id: oath_hold
+    group: oath
+    lvl: 2
+    types: [evocation, abjuration]
+    casting: "Action"
+    components: "Verbal, somatic, concentration"
+    range: 40ft
+    duration: "Special"
+    effect: |-
+      As an action, command a creature to halt, forcing them to make a Wisdom save, passing their turn on a failure. The effect persists until the creature succeeds on the save.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '193'
+  - name: "Strike Dumb"
+    id: oath_strike_dumb
+    group: oath
+    lvl: 2
+    types: [illusion, enchantment]
+    casting: "Reaction"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      As a reaction to a creature within 30ft insulting you, deal 1d8 psychic damage to it and force it to make a Wisdom save, becoming cursed for an hour on a failure, gaining the following modifiers:
+
+      * -2 penalty to Wisdom and Intelligence.
+      * After speaking(whenever you do it at least as an action,) become mute for 1d4 rounds.
+
+      On a critical failure, the curse is permanent.
+    higher_levels: |-
+      If cast using a 3rd level spell slot, the condition is permanent.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '194'
+  - name: "Mend"
+    id: oath_mend
+    group: oath
+    lvl: 2
+    types: [divination, transmutation]
+    casting: "Action"
+    components: "Verbal, material(horn)"
+    range: 5ft
+    effect: |-
+      As an action, cause a medium or smaller object to repair some pivotal part of damage, such as a torn sail, a broken lock, or a shattered window.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '195'
+  - name: "Speak Tongues"
+    id: oath_speak_tongues
+    group: oath
+    lvl: 2
+    types: [divination]
+    casting: "Action"
+    components: "Verbal, concentration"
+    range: 1 minute
+    effect: |-
+      As an action, concentrate and speak a sentence of your choosing in a language you know of or have heard but do not understand. The sentence or string of sentences can last up to a minute, and can allow you to slowly learn the language itself. During the effect, you must still make a DC 18 deduction check to determine what another creature is asking, and only in rough form.
+    passive: |-
+      Gain a +1 bonus to checks made to decipher or understand runes or languages.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '196'
+  - name: "Open Eyes"
+    id: oath_open_eyes
+    group: oath
+    lvl: 2
+    types: [divination, transmutation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      As an action, touch a creature, curing it of blindness, and granting it aurasight(can see magic as an outline) for an hour at a range of 100ft, which diminishes over time.
+    higher_levels: |-
+      If cast using a 3rd level slot, restores damaged eyes.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '197'
+  - name: "Shield Mind"
+    id: oath_shield_mind
+    group: oath
+    lvl: 2
+    types: [abjuration]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 3d10 minutes
+    effect: |-
+      As an action, speak and sign a protective rune and bless a creature, shielding its mind from corruption and intrusion. For the next 3d10 minutes, the target cannot be unwillingly contacted via mental, psychic, and magical means, and has advantage on saves vs fear and madness effects.
+
+      For the duration, the target reduces incoming psychic damage by 1d6.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '198'
+  - name: "The Ki Awakening Ritual"
+    id: oath_the_ki_awakening_ritual
+    group: oath
+    lvl: 2
+    types: [evocation, transmutation, divination]
+    casting: "Full round action"
+    components: "Somatic"
+    range: "Self"
+    effect: |-
+      As a full round action, gain 2 Ki points which last until rest.
+    higher_levels: |-
+      Per spell slot above 2nd, increase Ki amount by 1.
+    passive: |-
+      The caster can spend 1 Ki as a free action once on their turn, achieving a benefit of choice:
+
+      * Increase the level of a spell being cast by 1.
+      * Gain an extra attack for 2 rounds.
+      * Gain a +1d4 bonus to a save being made, and ignore partial effects on a success.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '199'
+  - name: "Deathly Presence"
+    id: oath_deathly_presence
+    group: oath
+    lvl: 2
+    types: [necromancy]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 20ft
+    effect: |-
+      As an action, pronounce a deathly curse, forcing creatures in a 20ft cone to make a Wisdom save, taking 4d8 + casting bonus necrotic damage on a failure, and half on a success.
+
+      This damage is nonlethal against foes that are not enemies of your oaths.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '200'
+  - name: "Power Staff"
+    id: oath_power_staff
+    group: oath
+    lvl: 2
+    types: [evocation, transmutation]
+    casting: 1 minute ritual, slot lock
+    components: "Verbal, somatic, material(focus staff or polearm, gemstone)"
+    range: "Touch"
+    duration: "Slot lock"
+    effect: |-
+      As a 1 minute ritual, place a gemstone atop a staff or polearm (or equivalent focus) and enchant it while locking the slot until the effect is dispelled, or the item is destroyed.
+
+      The enchanted item allows the caster to invoke it as an action to push creatures in a 15ft cone in a direction of the caster's choosing, being moved 10ft on a failed Wisdom or Constitution save.
+
+      Allows the caster to invoke the enchanted item as an action to grant an effect based on the gemstone used in the casting of the spell:
+
+      * Quartz - Shine light in either a radius, ray, or cone of choosing for 1 round, up to 50ft.
+      * Diamond - Up to four times per day(depending on gemstone quality), grant a creature within 30ft advantage on their next d20 roll until the end of their next turn.
+      * Ruby or Sunstone - Breathe a 25ft ray of 2d10 + casting mod fire damage from the staff, allowing creatures to make a Dexterity save to halve the damage, dealing double damage to objects and flammable structures.
+      * Emerald or Malachite - Up to twice per rest, either unlock restraints or a lock, or force plants and vegetation in a 15ft cone to meld and regrow to fit the caster's wishes.
+      * Opal - Spend 1 rest die to heal a creature within 30ft for 2d6 + casting bonus HP.
+      * Obsidian - Force a creature within 30ft to take 1d8 + casting bonus necrotic damage.
+      * Tourmaline or Aquamarine - Up to 4 times per rest, grant a creature within 30ft an extra movement action on their next round.
+      * Amber - Pick a target creature within 30ft, granting it a +1 bonus to AC until a new target is selected by the wielder.
+      * Pearl - Deal 1d6 + casting bonus cold damage to creatures in a narrow 50ft cone.
+      * Metal Gemstone - Zap a target within 30ft for 1d4 + casting modifier lightning damage.
+      * Moonstone or Lazuli - While exposed to a moonlit night sky, deal 1d8+casting mod radiant damage to target creature within 30ft. This damage cannot be healed until the target finishes a long rest.
+      * Glass - The caster can attempt to scry and see any tile within 50ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '201'
+  - name: "Sword Prayer"
+    id: oath_sword_prayer
+    group: oath
+    lvl: 2
+    types: [evocation]
+    casting: "Bonus action"
+    components: "Verbal, material(blade)"
+    range: "Touch"
+    duration: 2d4 rounds
+    effect: |-
+      As a bonus action, invoke magic in a blade you wield, causing its edge to sing distinctly as you swing it, granting its attacks a +1d4 force damage, and granting it the deadly property(critical damage multiplier +1, can stack if condition already exists)
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '203'
+  - name: "Counter Magics"
+    id: oath_counter_magics
+    group: oath
+    lvl: 2
+    types: [abjuration]
+    casting: "Reaction"
+    components: "Verbal, somatic, rest dice"
+    range: 10ft
+    effect: |-
+      As a reaction to an ally within range being targeted by a spell, make an Arcana or Religion check vs the DC. On a success, the spell is negated, so long as the level of this spell's slot is equal to or above the level of the spell being countered. If it is below the required level, the spell fizzles. On a critical success, the spell slot for this spell is not spent.
+
+      Requires expending a rest die.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '205'
+  - name: "Wrathful Thunder"
+    id: oath_wrathful_thunder
+    group: oath
+    lvl: 3
+    types: [conjuration, evocation]
+    casting: 3 full-round actions
+    components: "Verbal, somatic, environment"
+    range: 500 feet
+    effect: |-
+      You must be under an open sky with clouds or a storm. Spend 3 full-round actions to call down a bolt of lightning at a point you can see within range. The bolt deals 10d10 lightning damage to any target at that exact point. Structures and creatures within 30 feet of the point take 8d8 nonlethal force damage.
+
+      The strike can ignite the surface at the point, splinter wood, and shatter glass.
+
+      If the sky is cloudy and there is no storm, the spell has a 1-in-3 chance to start one.
+
+      In a severe storm, the casting time is reduced to 2 full-round actions.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '206'
+  - name: "Burn Magic"
+    id: oath_burn_magic
+    group: oath
+    lvl: 3
+    types: [evocation, abjuration]
+    casting: "Action + bonus action"
+    components: "Verbal, somatic, rest dice"
+    range: 15ft
+    effect: |-
+      As an action and bonus action, spend a rest die and force a creature within range to make a Wisdom save, entering spell burn on a failure.
+
+      When a character becomes spell burned, they must make a Wisdom save and the caster must make an Arcana check. If the caster's result exceeds the target's, they lose a magical effect and take 1d8 + casting bonus radiant damage, starting from the lowest level, and the process repeats. If the target creature critically fails the initial save or the spell burn Wisdom save, it loses two effects.
+
+      The caster can choose to prioritize beneficial or detrimental magic.
+
+      A valid magical effect includes: a spell effect, a curse, a hex, an illusory or enchantment effect, a magical potion effect, a magical racial ability.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '207'
+  - name: "Bolster Vigor"
+    id: oath_bolster_vigor
+    group: oath
+    lvl: 3
+    types: [abjuration, conjuration]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 15ft
+    duration: 1 hour
+    effect: |-
+      As an action, grant a target creature within range 4d12 temporary health.
+    higher_levels: |-
+      If cast at 4th level, also restore 1 death save and for the duration, any chance dice the target uses are improved by 1 size category.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '208'
+  - name: "Blade Blood and Fire"
+    id: oath_blade_blood_and_fire
+    group: oath
+    lvl: 3
+    types: [evocation]
+    casting: "Full round action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      As an action, cut your palm with a slashing weapon in your possession, sacrificing 1d4 HP in the process, and enchanting the blade with the following properties for the duration of the spell:
+
+      * Deals an extra 1d10 fire damage, which is multiplied on a crit.
+      * Burns in a flame that weaves past the caster, leaving them untouched, and radiates bright light.
+      * If it slays a creature with a critical strike, the caster restores 1 point of fatigue.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '210'
+  - name: "Rune of Home"
+    id: oath_rune_of_home
+    group: oath
+    lvl: 3
+    types: [evocation, abjuration]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 15ft
+    duration: 1 hour
+    effect: |-
+      As an action, sign the rune of home and cast it on a target object or structure. For the duration of the rune, creatures within a 40ft area of it have a +1 bonus to saves and increase all healing received by 1.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '216'
+  - name: "Rune of Battle"
+    id: oath_rune_of_battle
+    group: oath
+    lvl: 3
+    types: [evocation, abjuration]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 40ft
+    duration: 1 hour
+    effect: |-
+      As an action, sign the rune of battle and cast it on the ground beneath, marking the surrounding 40ft area, granting the caster and all allies a +1 bonus to AC, and restoring one block each time they land a critical strike.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '217'
+  - name: "Rune of Passage"
+    id: oath_rune_of_passage
+    group: oath
+    lvl: 3
+    types: [evocation, necromancy, abjuration]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 20ft
+    duration: 1 hour
+    effect: |-
+      As an action, sign the rune of passage on a target structure. If it facilitates passage, such as a door or gate or vault, but is broken, it becomes restored for as long as you maintain concentration, up to a maximum of 1 hour. If it is locked or chained, make a Religion check vs the lock DC(adding casting modifier to the roll,) unlocking it on a success.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '218'
+  - name: "Sunspear"
+    id: oath_sunspear
+    group: oath
+    lvl: 3
+    types: [transmutation, evocation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    effect: |-
+      As an action, enchant a polearm in your possession, locking the spell slot until the effect is dismissed. While enchanted, the wielder of the weapon can always recall it to their hand, and the weapon's crit range is increased by 1.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '220'
+  - name: "Fire Take You"
+    id: oath_fire_take_you
+    group: oath
+    lvl: 3
+    types: [evocation]
+    casting: "Action"
+    components: "Verbal"
+    range: 30ft
+    effect: |-
+      As an action, curse an area up to 15ft in radius, requiring all creatures present to make a Wisdom save, taking 7d8 + your casting modifier on a failed save, and only half on a success.
+
+      Surfaces affected ignite, and unattended objects take 4d8 radiant damage.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '223'
+  - name: "Freeze Spirit"
+    id: oath_freeze_spirit
+    group: oath
+    lvl: 3
+    types: [abjuration, evocation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 30ft
+    effect: |-
+      As an action, curse a 30ft cone area emanating from your outstretched hand. Creatures caught must make a Wisdom save, taking 9d6 + Wisdom bonus cold damage on a failure, and only half on a success. Creatures that critically fail the save require an additional Wisdom save, dispelling their lowest level magical enchantment, blessing, or spell ability on a failure.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '224'
+  - name: "Divine Command"
+    id: oath_divine_command
+    group: oath
+    lvl: 3
+    types: [evocation]
+    casting: "Action or reaction"
+    components: "Verbal"
+    range: 10ft
+    effect: |-
+      As a reaction or bonus action when performing an Athletics, Acrobatics, composure, tinkering, or might check, replace it with a command check instead, adding your casting bonus to the roll.
+    higher_levels: |-
+      Per spell slot level above 3rd, increase the bonus by 2.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '225'
+  - name: "Willed Fist"
+    id: oath_willed_fist
+    group: oath
+    lvl: 3
+    types: [evocation]
+    casting: "Bonus action, special"
+    components: "Attack"
+    effect: |-
+      When making an unarmed attack, or an attack with a fist weapon, or a claw attack, spend a bonus action to focus your will into it, increasing its damage by 2 dice size categories, dealing an extra 2d10 + casting bonus force damage, granting a +7 bonus to block DC, and increasing its crit range by 1.
+
+      You can cast this spell as a free action by expending 1 rest die when making an attack, or by taking 1d3 damage to fatigue.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '226'
+  - name: "Priest Staff"
+    id: oath_priest_staff
+    group: oath
+    lvl: 3
+    types: [transmutation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: "Slot lock"
+    effect: |-
+      As an action, enchant a staff you possess with a faint aura, and lock the spell slot in the process until the spell is either dismissed or the staff is destroyed.
+
+      An enchanted priest's staff allows its wielder to spend a move action when casting a spell to increase either the range or the effect area of the spell by 100% (15ft cone becomes 30ft cone, etc.)
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '227'
+  - name: "Valkyrie Strike"
+    id: oath_valkyrie_strike
+    group: oath
+    lvl: 3
+    types: [enchantment, conjuration, evocation]
+    casting: "Action"
+    components: "Verbal, somatic, attack"
+    effect: |-
+      As an action, throw your weapon in a 20ft line. The weapon must be melee, must be either light, agile, swift, or versatile, or have the breach maneuver. This cannot be done with segmented arms. The weapon requires all enemies in the line to make a block check, being hit on a failure, and being critically struck on a critical failure.
+
+      The weapon spins at the closest free end position, and returns to your hand at the start of your next turn, repeating the attack process on every tile between yourself and the weapon's position at the start of your next turn.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '228'

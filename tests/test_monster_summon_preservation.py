@@ -1,22 +1,23 @@
 """Monster authoring cleanup must preserve the creatures real spells create."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 import json
 from pathlib import Path
 import subprocess
 import unittest
 
 import yaml
-
-from odnd.catalog.compiler import RulesLoader, compile_data
+from odnd.catalog.compiler import RulesLoader
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class MonsterSummonPreservationTests(unittest.TestCase):
+class MonsterSummonPreservationTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = {section['key']: section for section in compile_data(ROOT / 'data')}
+        cls.catalog = {section['key']: section for section in compile_data()}
         cls.monsters = {entry['entryId']: entry for entry in cls.catalog['monsters']['entries']}
         cls.by_name = {entry['name']: entry for entry in cls.monsters.values()}
         cls.golem = cls.by_name['Geochemical Golem']
@@ -25,7 +26,7 @@ class MonsterSummonPreservationTests(unittest.TestCase):
         """Removing author-maintained IDs must not leave a dangling spell selector."""
         names = [entry['name'] for entry in self.monsters.values()]
         for folder in ('spells', 'draft-spells', 'geomancy-review'):
-            for path in sorted((ROOT / 'data' / folder).glob('*.yaml')):
+            for path in sorted((FIXTURE_ROOT / 'data' / folder).glob('*.yaml')):
                 document = yaml.load(path.read_text(encoding='utf-8-sig'), Loader=RulesLoader)
                 for spell in document['entries']:
                     for link in spell.get('summon_links', []):

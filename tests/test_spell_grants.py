@@ -1,4 +1,6 @@
 """Spell grant declarations reject ambiguous or unusable mechanics at build time."""
+
+from tests.fixture_data import FixtureTestCase
 import unittest
 from copy import deepcopy
 from odnd.character.character_automation import apply, mechanics
@@ -9,7 +11,7 @@ def spell(**changes):
             "traditions": ["arcane"], "grantSpell": {"ability": "int", "resource": "manual"}, **changes}
 
 
-class SpellGrantSchemaTests(unittest.TestCase):
+class SpellGrantSchemaTests(FixtureTestCase):
     def test_existing_picker_exclusions_do_not_depend_on_declaration_order(self):
         entry_id = '["races","","Test ancestry"]'
         upgrade = {"select": {"feature": "Source"}, "mechanics": mechanics({"grants": [

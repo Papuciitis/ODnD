@@ -1,0 +1,109 @@
+section: monsters
+entries:
+- name: Venom-Hand Chirurgeon
+  group: Recovered creature concepts
+  reference: |-
+    GPT discussion / 2025-09-24 / Aragmalaxis Jarzemassa, Poisoned Hand of Custead; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Magic & artifice
+  meta: Medium humanoid, neutral evil
+  size: Medium
+  type: humanoid
+  alignment: neutral evil
+  cr: '6'
+  ac: '15'
+  hp: '90'
+  speed: 30 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '10'
+    dex: '18'
+    con: '16'
+    int: '18'
+    wis: '14'
+    cha: '12'
+  proficiency_bonus: '+3'
+  senses: passive Perception 12
+  languages: Common
+  traits:
+  - name: Poison Doses
+    description: |-
+      Carries 3 prepared venom doses, replenished after 24 hours of preparation. On an unblocked Needle strike it may consume one dose: DC 15 Constitution; failure 3d6 poison and Poisoned for 1 minute (end-turn save to end); success half poison and no condition.
+  actions:
+  - name: Multiattack
+    description: Make two Surgical Needle attacks. Resolve each attack and Block separately.
+  - name: Surgical Needle
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 + 4 piercing
+      damage.'
+  - name: Emergency Surgery (3/day)
+    description: |-
+      Touch one living creature and expend a prepared medical kit to restore 2d8 + 4 HP; the daily use and kit are both consumed.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  skills: Medicine +10, Deception +4, Stealth +7
+  equipment:
+  - name: Dagger
+    description: |-
+      agile; light; throw 20/40; swift. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
+  bonus_actions:
+  - name: Disengage
+    description: Disengage as its bonus action.
+- name: Fleshweaver Surgeon
+  group: Recovered creature concepts
+  reference: |-
+    GPT discussion / 2025-09-24 / Dr. Mathias Renkov, the Flesh Weaver; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme:
+  - Magic & artifice
+  - Horror & hauntings
+  meta: Medium humanoid, neutral evil
+  size: Medium
+  type: humanoid
+  alignment: neutral evil
+  cr: '6'
+  ac: '14'
+  hp: '99'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '12'
+    dex: '14'
+    con: '16'
+    int: '18'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+3'
+  senses: passive Perception 11
+  languages: Common
+  traits: []
+  actions:
+  - name: Multiattack
+    description: Make two Suture Cleaver attacks, or one Suture Launcher attack. Resolve each attack and Block separately.
+  - name: Suture Cleaver
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 2 slashing damage. Attack with disadvantage if it moved since the start of this turn. A natural 2 is also a critical failure.
+  - name: Suture Launcher
+    description: |-
+      Ranged attack: +7 to hit, range 30/60 ft., one target; Block DC 15. Unblocked strike: 2d6 + 4 piercing damage. DC 15 Strength save or Snared until the end of its next turn. Can spend an action for a DC 15 Athletics/Acrobatics check to end it early. Capacity 1, Reload I; must reload after each shot.
+  - name: Graft Repair (3/day)
+    description: |-
+      Touch a living creature or construct with flesh components; restore 2d8 + 4 HP. Requires a prepared surgical kit, consumed.
+  - name: Build Stitchwork (1/day)
+    description: |-
+      At a working surgical station with four Medium corpses, spend a full-round action to create one Stitched Flesh Hulk within 5 ft.; maximum one living hulk created by this surgeon. It obeys for 1 hour then becomes independent, taking normal turns immediately after the surgeon. This is an enemy-specific construction power, not a player spell.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  skills: Medicine +7, Arcana +7
+  equipment:
+  - name: Butchers cleaver
+    description: |-
+      unwieldy; inaccurate; tool. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
+  - name: Suture launcher
+    description: Capacity 1, Reload I; 30/60 ft. Its complete monster-specific attack is listed above.
+  bonus_actions:
+  - name: Command Stitchwork
+    description: |-
+      One Stitched Flesh Hulk within 30 ft. that can hear it may use its reaction to move half speed or make one Slam attack.
+  summons:
+  - monster: Stitched Flesh Hulk
+    label: Stitched Flesh Hulk

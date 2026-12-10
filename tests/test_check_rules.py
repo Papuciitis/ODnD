@@ -1,9 +1,11 @@
 """Context facts and operations reject unsupported or ambiguous declarations."""
+
+from tests.fixture_data import FixtureTestCase
 import unittest
 from odnd.character.check_rules import context_rule, fields, rules
 
 
-class CheckRuleTests(unittest.TestCase):
+class CheckRuleTests(FixtureTestCase):
     def rule(self, **changes):
         return context_rule({"match": {"field": "target.magical", "equals": False},
                              "effects": {"advantage": True}, **changes}, "unregistered source")

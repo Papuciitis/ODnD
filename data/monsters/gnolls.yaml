@@ -24,7 +24,7 @@ entries:
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d4+2 Piercing.'
   - name: Spear
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft (20/60 ft). Unblocked strike: 1d6+2 Piercing.'
-  - name: Spear (Two handed)
+  - name: "Spear (Two Handed)"
     description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d8+2 Piercing.'
   description: |-
     Gnolls are feral, hyena-headed humanoids that attack without warning, slaughtering their victims and devouring their flesh.
@@ -97,7 +97,7 @@ entries:
   traits:
   - name: Unwavering Mark
     description: |-
-      After landing an unblocked melee weapon strike, the gnoll may mark the target until the end of the gnoll's next turn. The mark ends early if the gnoll is Incapacitated or dies, or someone else marks the target. While the target is within 5 ft. of the gnoll, it has disadvantage on attack rolls that do not target the gnoll. The missing trigger and duration use the existing Cavalier Unwavering Mark feature; no unrecorded fighter-level retaliation is added.
+      After landing an unblocked melee weapon strike, the gnoll may mark the target until the end of the gnoll's next turn. The mark ends early if the gnoll is Incapacitated or dies, or someone else marks the target. While the target is within 5 ft. of the gnoll, it has disadvantage on attack rolls that do not target the gnoll. No additional fighter-level retaliation is granted.
   actions:
   - name: Bite
     description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d4+3 Piercing.'

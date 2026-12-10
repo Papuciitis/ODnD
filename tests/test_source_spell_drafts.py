@@ -1,13 +1,12 @@
 """Honest unreviewed source drafts remain pending and never grant active spells."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 from copy import deepcopy
-from pathlib import Path
 import unittest
-from odnd.catalog.compiler import compile_data
 from odnd.reviews.geomancy_review import apply_geomancy_review
 from tests.test_geomancy_decisions import fixture
-ROOT=Path(__file__).resolve().parents[1]
 def conversion():return {'name':'Proposed source spell','magic_class':'Arcane','level':'1','casting':'Action','components':'Verbal, Somatic','range':'20 ft.','duration':'Instantaneous','effect':'Deal 1d6 lightning damage; save for half.'}
-class SourceSpellDraftTests(unittest.TestCase):
+class SourceSpellDraftTests(FixtureTestCase):
  def test_explicit_source_draft_needs_no_fabricated_author_review(self):
   s=fixture();old=deepcopy(s['spells']);d=s['geomancy-review']['entries'][0]['details'];d['review_kind']='source-spell';d['review']={'status':'draft','decision':'User requested this proposal for V.; not reviewed or approved.','conversion':conversion()}
   apply_geomancy_review([],None,s);self.assertEqual(d['review_status'],'draft');self.assertEqual(s['spells'],old)
@@ -21,7 +20,7 @@ class SourceSpellDraftTests(unittest.TestCase):
    s=fixture();d=s['geomancy-review']['entries'][0]['details'];c=conversion();c[key]=value;d['review_kind']='source-spell';d['review']={'status':'draft','decision':'Awaiting V.','conversion':c}
    with self.assertRaises(ValueError):apply_geomancy_review([],None,s)
  def test_ten_named_drafts_stay_out_of_active_spells(self):
-  sections={s['key']:s['entries'] for s in compile_data(ROOT/'data')};drafts=[e for e in sections['geomancy-review'] if e['details'].get('review_kind')=='source-spell']
+  sections={s['key']:s['entries'] for s in compile_data()};drafts=[e for e in sections['geomancy-review'] if e['details'].get('review_kind')=='source-spell']
   expected={'Ghostly Grasp','Thunder Pulse','Crippling Hex','Searing Retort','Heat Clamp','Private Phantasm','Lightning Line','Withering Gaze','Revealing Glow','Fey Glamour'}
   self.assertEqual({e['details']['review_conversion']['name'] for e in drafts},expected);self.assertEqual(len(drafts),10)
   for e in drafts:

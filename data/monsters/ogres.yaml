@@ -31,7 +31,7 @@ entries:
     description: |-
       At its turn's start it may take advantage on melee attacks until the turn ends. Attacks against it have advantage until its next turn.
   actions:
-  - name: Great-club
+  - name: "Great-Club"
     description: |-
       Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 4d3 + 5 bludgeoning damage. Attack with disadvantage if it moved since the start of this turn. A natural 2 is also a critical failure.
   - name: Hefting Crush
@@ -44,7 +44,7 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   equipment:
-  - name: Great-club
+  - name: "Great-Club"
     description: |-
       unwieldy; inaccurate; two-handed. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.
 - name: Ogre War Hulk
@@ -71,7 +71,7 @@ entries:
   senses: darkvision 60 ft., passive Perception 10
   languages: Giant
   traits:
-  - name: Two-handed Loadout
+  - name: "Two-Handed Loadout"
     description: |-
       With the War Maul held two-handed its shield is slung: AC 15, Block 0/check −1. With the shield raised use Crushing Fist and the printed defenses. Switching costs its move action.
   - name: Relentless Fury
@@ -86,7 +86,7 @@ entries:
   - name: Crushing Fist
     description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d6 + 6 bludgeoning
       damage.'
-  - name: Shockwave Smash (recharge 5-6)
+  - name: "Shockwave Smash (Recharge 5-6)"
     description: |-
       Other creatures within 10 ft.; DC 16 Strength save. Failure: no damage; Prone. Success: no effect. Saving-throw-only damage cannot be Blocked.
   - name: Bolster
@@ -101,7 +101,7 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier) plus 1 from named equipment; at initiative raise remaining equipment Block to at least 1, never add it repeatedly. Check +9 uses Strength with equipment proficiency. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
   equipment:
-  - name: Tower shield
+  - name: "Tower Shield"
     description: Block 1, Bolster 2, Bash 1d4; +3 AC is in printed shield-up AC. Its size does not multiply Block.
   - name: War Maul
     description: |-
@@ -209,7 +209,7 @@ entries:
   - name: Impact Shockwave
     description: |-
       After each Mountain Maul attack resolves, whether it hits, misses or is Blocked, every Huge or smaller creature within 10 ft. of the chosen attack target makes a DC 21 Strength save or falls Prone. The attack target and allies are included if eligible. This is separate from the strike, deals no damage and cannot be Blocked.
-  - name: Legendary Resistance (3/24 hours)
+  - name: "Legendary Resistance (3/24 Hours)"
     description: |-
       When it fails a saving throw, it may choose to succeed instead, without an action or reaction. Each expended use returns after 24 hours.
   actions:
@@ -226,10 +226,10 @@ entries:
   - name: Legendary Action Pool
     description: |-
       Has 3 legendary actions. At the end of another creature’s turn, use one option, spending 1 point. Regains the pool at the start of its own turn. It cannot use these while Incapacitated; only one option is used at a given turn end.
-  - name: Sky Bolt (1 action)
+  - name: "Sky Bolt (1 Action)"
     description: |-
       One creature it can locate within 300 ft. makes a DC 21 Dexterity save, taking 17 (3d10) lightning damage on failure and none on success. In stormy conditions add 5 (1d10) lightning damage on failure. No Block. It may target itself but must roll the save normally; a failure then heals it through Storm Renewal.
-  - name: Shed Affliction (1 action)
+  - name: "Shed Affliction (1 Action)"
     description: |-
       Ends one condition or one spell affecting it, without a check. It must be able to take the legendary action; this does not let it act while Incapacitated.
   lair_actions:
@@ -255,7 +255,7 @@ entries:
   - name: Lightning-Touched Growth
     description: |-
       Wild beasts and plants in the region can grow to twice their usual physical dimensions and are immune to lightning damage while there. This grants no automatic change to size category, HP, abilities, attacks or CR. The immunity ends on leaving the region or when the regional magic finishes fading.
-  - name: Shape Lair Weather (1/24 hours)
+  - name: "Shape Lair Weather (1/24 Hours)"
     description: |-
       Spend 10 minutes shaping weather, then concentrate for up to 8 hours on driving hail or a blizzard within 5 miles centered on the lair. It need not be outdoors. Every 10 minutes change one ordinary weather feature one step toward the chosen conditions, using the existing Shape Weather procedure. This adds no direct combat damage or extra lightning beyond the separately listed regional hazard. The change eases gradually back toward the region’s baseline weather when concentration or duration ends. Expended use returns after 24 hours.
 - name: Ratborn Ogre
@@ -335,8 +335,7 @@ entries:
   senses: darkvision 90 ft., passive Perception 10
   languages: Understands Ratfolk cant but cannot speak
   ability_score_status: sourced
-  block_rules: |-
-    Rested maximum Block is DEX +2 plus 2 from worn armor = 4. Check +12 uses STR +8 and armor proficiency +4. At initiative, if remaining Block is below 2, raise it to 2 once; this is not an additive refill. The chosen armor-Block donor and training are explicit NPC conversion assumptions. Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked.
+  block_rules: "Rested maximum Block is DEX +2 plus 2 from worn armor = 4. Check +12 uses STR +8 and armor proficiency +4. At initiative, if remaining Block is below 2, raise it to 2 once; this is not an additive refill.  Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked."
   saving_throws: DEX +5, CON +9
   source_naming:
     original_name: Stormfiend with Doomflayer Gauntlets
@@ -389,8 +388,7 @@ entries:
   senses: darkvision 90 ft., passive Perception 10
   languages: Understands Ratfolk cant but cannot speak
   ability_score_status: sourced
-  block_rules: |-
-    Rested maximum Block is DEX +2 plus 2 from worn armor = 4. Check +11 uses STR +7 and armor proficiency +4. At initiative, if remaining Block is below 2, raise it to 2 once; this is not an additive refill. The chosen armor-Block donor and training are explicit NPC conversion assumptions. Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked.
+  block_rules: "Rested maximum Block is DEX +2 plus 2 from worn armor = 4. Check +11 uses STR +7 and armor proficiency +4. At initiative, if remaining Block is below 2, raise it to 2 once; this is not an additive refill.  Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked."
   saving_throws: DEX +5, CON +9
   source_naming:
     original_name: Stormfiend with Shock Gauntlets
@@ -443,8 +441,7 @@ entries:
   senses: darkvision 90 ft., passive Perception 10
   languages: Understands Ratfolk cant but cannot speak
   ability_score_status: sourced
-  block_rules: |-
-    Rested maximum Block is DEX +2 plus 1 from worn armor = 3. Check +11 uses STR +7 and armor proficiency +4. At initiative, if remaining Block is below 1, raise it to 1 once; this is not an additive refill. The chosen armor-Block donor and training are explicit NPC conversion assumptions. Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked.
+  block_rules: "Rested maximum Block is DEX +2 plus 1 from worn armor = 3. Check +11 uses STR +7 and armor proficiency +4. At initiative, if remaining Block is below 1, raise it to 1 once; this is not an additive refill.  Temporary Block is spent first and does not stack. A successful Block negates damage and attached strike effects. Save-only/automatic effects cannot be Blocked."
   saving_throws: DEX +5, CON +9
   source_naming:
     original_name: Stormfiend with Grinder Fists
@@ -697,7 +694,7 @@ entries:
       within 10 ft. of the chosen attack target makes a DC 25 Strength save or falls Prone. The target and allies are included
       if eligible; total cover from the impact point protects. This is separate from the strike, deals no damage and cannot
       be Blocked.
-  - name: Legendary Resistance (3/24 hours)
+  - name: "Legendary Resistance (3/24 Hours)"
     description: When it fails a saving throw, it may choose to succeed instead without an action or reaction. Each expended
       use returns after 24 hours.
   - name: Power Nature
@@ -719,7 +716,7 @@ entries:
       stopping at an obstruction. Success: half of each damage component, with no push. Total cover protects. This save-only
       effect cannot be Blocked. While expended, roll 1d6 at the start of each of its turns; recharge on 5 or 6.'
   bonus_actions:
-  - name: Dread Awakening (1/24 hours)
+  - name: "Dread Awakening (1/24 Hours)"
     description: 'Each chosen creature within 120 ft. that can see the ogre makes a DC 20 Wisdom save. Failure: Afraid of
       this ogre for 1 minute. Repeat the save at the end of each affected turn, ending this effect on success; it also ends
       when the ogre dies. Success, or this effect ending by any means, grants immunity to this ogre''s Dread Awakening for
@@ -730,14 +727,14 @@ entries:
     description: Has 3 legendary action points, refreshed at the start of its turn. At the end of another creature's turn
       it may use one option, paying its listed cost. It cannot use these while Incapacitated. These do not replace its ordinary
       actions, and only one option can be used at a given turn end.
-  - name: Sky Bolt (1 point)
+  - name: "Sky Bolt (1 Point)"
     description: One other creature the ogre can see within 120 ft. makes a DC 24 Dexterity save, taking 14 (4d6) lightning
       damage on failure or half on success. Total cover protects. This save-only effect cannot be Blocked; it cannot target
       the ogre itself.
-  - name: Mountain Stride (1 point)
+  - name: "Mountain Stride (1 Point)"
     description: Moves up to 30 ft. using its listed movement modes. This movement provokes opportunity attacks normally and
       cannot cross a space it could not ordinarily enter.
-  - name: Tail Sweep (2 points)
+  - name: "Tail Sweep (2 Points)"
     description: Makes one Tail attack, with its normal target, reach, damage and Block DC.
   lair_actions:
   - name: Lair Timing

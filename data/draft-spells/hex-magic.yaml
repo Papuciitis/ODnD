@@ -12,26 +12,27 @@ entries:
   cost: 1 rest die or 1 fatigue
   target: creature or magical
   range: 15 ft
-  effect: As a bonus action, force a creature maintaining concentration within 15 ft to make a concentration
-    check. Alternatively, make an arcana check vs an ongoing tile, creature, or object affecting spells
-    DC. On a success, it is dissipated for 1 round, after which it returns to full effect.
+  effect: |-
+    As a bonus action, force a creature maintaining concentration within 15 ft to make a concentration check. Alternatively, make an Arcana check vs an ongoing tile, creature, or object affecting spells DC. On a success, it is dissipated for 1 round, after which it returns to full effect.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Double range
+      - name: "Double Range"
         id: upgrade_1
-        desc: Double range, geometrically. Repeatable.
+        desc: |-
+          Double range, geometrically. Repeatable.
         type: multi
-      - name: Longer dissipation
+      - name: "Longer Dissipation"
         id: upgrade_2
-        desc: Increase dissipation duration by 1 round.
+        desc: |-
+          Increase dissipation duration by 1 round.
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
       name: Disruption
       magic_class: Arcane
@@ -39,22 +40,24 @@ entries:
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: 15 feet
-      duration: 1 round
-      effect: Choose a creature within range maintaining concentration and force it to make a concentration check.
-        Alternatively, make an Arcana check against the DC of an ongoing spell affecting a creature, object or
-        area within range. On a success, suppress that spell for 1 round; it then returns to full effect if its
-        duration has not ended.
-      higher_levels: For each spell-slot level above 1, increase the range by 15 feet. With a slot of level 3
-        or higher, suppression lasts 2 rounds.
-      design_notes: Arcane 1 buys a brief interruption rather than permanent dispelling. The slot replaces the
-        rest-die/fatigue payment. All classification, costs and scaling here are proposals awaiting author review.
-        The original effect, costs, cooldown and upgrade list remain below for comparison.
+      duration: Concentration, up to the suppression duration
+      effect: |-
+        Choose one of the following effects against a target within range.
+
+        Break Concentration. Choose a creature concentrating on a spell. It makes a concentration check. On a failure, end a level-1 spell it is concentrating on, or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.
+
+        Disrupt an Effect. Choose an ongoing spell effect on a tile or object. Make a concentration check against that spell's DC. On a success, end a level-1 spell, or suppress a level-2 or level-3 spell for 1d3 rounds.
+
+        Disrupt a Curse. Choose a curse affecting a creature. Make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse, or suppress a higher-level curse for 1d10 minutes.
+
+        You must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes.
+      design_notes: Arcane 1 dispelling draft. The three target-dependent modes retain their existing rolls, limits
+        and suppression durations; the layout now matches a choose-one multi-effect spell.
     questions:
-    - Approve, revise, merge or reject Disruption as Arcane 1?
-    - Does suppression cover the entire spell or only the chosen affected creature, object or area? How does
-      concentration function while it is suppressed?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - What DC does the concentrating creature check against?
+    - Does suppression cover the entire spell or only its effect on the chosen creature, object or tile?
+    - Does the original caster have to maintain concentration during suppression, and does that spell's duration
+      continue to elapse?
 - name: Frenzy
   id: hex_frenzy
   group: hex
@@ -66,27 +69,29 @@ entries:
   cost: 1 rest die or 1 fatigue
   target: self
   range: self
-  effect: As a bonus action, cast a hex of frenzy by spending 1 rest die or 1 fatigue, gaining a 1d3 bonus
-    to your next attack and its damage. Per point of fatigue lost at time of casting, the bonus is increased
-    by 1 dice size category, granting an extra 1d3 and 1d4 dice at 7 and 8 fatigue, respectively.
+  effect: |-
+    As a bonus action, cast a hex of frenzy by spending 1 rest die or 1 fatigue, gaining a 1d3 bonus to your next attack and its damage. Per point of fatigue lost at time of casting, the bonus is increased by 1 die size category, granting an extra 1d3 and 1d4 dice at 7 and 8 fatigue, respectively.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Last-resort frenzy
+      - name: "Last-Resort Frenzy"
         id: upgrade_1
-        desc: Can be cast for free when at 0 rest dice and 0 fatigue.
+        desc: |-
+          Can be cast for free when at 0 rest dice and 0 fatigue.
         type: solo
-      - name: Lesser frenzy
+      - name: "Lesser Frenzy"
         id: upgrade_2
-        desc: You can choose to cast lesser frenzy, ignoring the rest dice or fatigue cost to 0 but also
-          reducing the bonus by 1 size category (in which case 1d3 can become 1d2)
+        desc: |-
+          You can choose to cast lesser frenzy, ignoring the rest dice or fatigue cost to 0 but also reducing the bonus by 1 size category (in which case 1d3 can become 1d2)
         type: solo
-      - name: Longer frenzy
+      - name: "Longer Frenzy"
         id: upgrade_3
-        desc: Duration is increased by 1 round.
+        desc: |-
+          Duration is increased by 1 round.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -112,7 +117,7 @@ entries:
       whether one roll supplies both bonuses.
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Hex of distraction
+- name: "Hex of Distraction"
   id: hex_of_distraction
   group: hex
   hex_tier: minor
@@ -124,18 +129,20 @@ entries:
   target: creature
   range: 15 ft
   effect: |-
-    As a bonus action force a creature within range to make a wisdom save. On a failure, it is hexed for 1 hour to take a 1d3 penalty to attacks and skill checks.
+    As a bonus action force a creature within range to make a Wisdom save. On a failure, it is hexed for 1 hour to take a 1d3 penalty to attacks and skill checks.
 
     A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Double range
+      - name: "Double Range"
         id: upgrade_1
-        desc: Double range, geometrically. repeatable.
+        desc: |-
+          Double range, geometrically. Repeatable.
         type: multi
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -162,7 +169,7 @@ entries:
     - Keep the original one-hour duration instead, and should the target receive repeat saves?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Hex of negation
+- name: "Hex of Negation"
   id: hex_of_negation
   group: hex
   hex_tier: minor
@@ -174,18 +181,20 @@ entries:
   target: creature
   range: 15 ft
   effect: |-
-    As a bonus action, force a creature within range to make a wisdom save. On a failure, it is hexed for 1d10 minutes and has a -1d3 penalty to saves vs spells for the duration.
+    As a bonus action, force a creature within range to make a Wisdom save. On a failure, it is hexed for 1d10 minutes and has a -1d3 penalty to saves vs spells for the duration.
 
     A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Additional doomed creature
+      - name: "Additional Doomed Creature"
         id: upgrade_1
-        desc: Increase limit of creatures that can be doomed by 1. Repeatable.
+        desc: |-
+          Increase limit of creatures that can be doomed by 1. Repeatable.
         type: multi
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -224,22 +233,25 @@ entries:
   target: creature
   range: 15 ft
   effect: |-
-    As a bonus action, force a creature within range to make a charisma save. On a failure, it is hexed for 1d12 rounds, having a 1d3 penalty to their spell, ability, maneuver, or block DC.
+    As a bonus action, force a creature within range to make a Charisma save. On a failure, it is hexed for 1d12 rounds, having a 1d3 penalty to their spell, ability, maneuver, or block DC.
 
     A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: 60-foot range
+      - name: "60-Foot Range"
         id: upgrade_1
-        desc: Increase range to 60 ft.
+        desc: |-
+          Increase range to 60 ft.
         type: solo
-      - name: Stronger penalty
+      - name: "Stronger Penalty"
         id: upgrade_2
-        desc: Increase penalty to 1d4.
+        desc: |-
+          Increase penalty to 1d4.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -277,61 +289,64 @@ entries:
   duration: instant
   target: special
   range: 15 ft cone or touch
-  effect: As a bonus action, spark a flame, dealing 1d4 fire damage to creatures in a 10 ft cone, or in
-    a controlled manner in your palm, allowing you ignite an object at will.
+  effect: |-
+    As a bonus action, spark a flame, dealing 1d4 fire damage to creatures in a 10 ft cone, or in a controlled manner in your palm, allowing you to ignite an object at will.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Larger damage dice
+      - name: "Larger Damage Dice"
         id: upgrade_1
-        desc: Increase damage dice by 1 size category. Can be taken twice.
+        desc: |-
+          Increase damage dice by 1 size category. Can be taken twice.
         type: multi-2
-      - name: Longer range
+      - name: "Longer Range"
         id: upgrade_2
-        desc: Increase range by 5 ft. Repeatable.
+        desc: |-
+          Increase range by 5 ft. Repeatable.
         type: multi
-      - name: Reverse invocation
+      - name: "Reverse Invocation"
         id: upgrade_3
-        desc: 'Allow invoking the hex in reverse: either extinguishing a target tile where you would ignite
-          instead, or dealing cold damage when you would deal fire damage with the spell. Doing so deals
-          double damage to fire elementals.'
+        desc: |-
+          Allow invoking the hex in reverse: either extinguishing a target tile where you would ignite instead, or dealing cold damage when you would deal fire damage with the spell. Doing so deals double damage to fire elementals.
         type: solo
-      - name: Combine with fire effects
+      - name: "Combine with Fire Effects"
         id: upgrade_4
-        desc: Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other
-          fire or ignite spells or abilities you cast.
+        desc: |-
+          Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other fire or ignite spells or abilities you cast.
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Syndr's spark
+      name: Syndr's Spark
       magic_class: Mystic
       level: '0'
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: Self (10-foot cone) or touch
       duration: Instantaneous
-      effect: Release a small flame in a 10-foot cone. Creatures in the cone make a Dexterity save, taking 1d4
-        fire damage on a failure and no damage on a success. Alternatively, create a controlled flame in your
-        palm to ignite a flammable object you touch that is not worn or carried.
-      upgrades: 'At character levels 3, 7 and 11, choose one upgrade: increase the damage die one size (maximum
-        1d8; may be chosen twice); extend the cone by 5 feet (repeatable); or learn a reversed invocation that
-        extinguishes mundane fire in one touched 5-foot tile or changes the cone to cold damage. The cold version
-        deals double damage to fire elementals.'
-      design_notes: A small elemental cantrip, with a proposed save and object-target restriction. Uses the 10-foot
-        cone in the original effect rather than the conflicting 15-foot range header. Combining it freely with
-        other fire spells is left out pending review. All classification, costs and scaling here are proposals
-        awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.
+      effect: Release a small flame in a 10-foot cone. Each creature in the cone takes 1d3 fire damage.
+        Alternatively, create a controlled flame in your palm to ignite a flammable object you touch that is not worn or carried.
+      upgrades: |-
+        At character levels 3, 7 and 11, choose one upgrade.
+
+        Larger Damage Die increases the damage die by one size. You can choose this upgrade twice.
+
+        Longer Range extends the cone by 5 feet. You can choose this upgrade more than once.
+
+        With Reverse Invocation, you can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.
+
+        Narrow Cone lets you narrow the cone and extend it by 10 feet.
+
+        With Controlled Flame, when you cast the cone, choose one creature in it. That creature takes no damage from this casting.
+      design_notes: Mystic Evocation cantrip. Controlled Flame is a provisional upgrade for playtesting.
     questions:
-    - Approve, revise, merge or reject Syndr's spark as Mystic cantrip?
-    - Approve the added save and the 10-foot cone, or retain automatic damage and the original 15-foot header?
-      Should combining with other fire effects become a separate feature?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - What width or grid shape counts as a narrow cone, and can it combine with Longer Range?
+    - Should the 3, 7 and 11 selection schedule and the two-pick limit for Larger Damage Die stay?
+    - Keep the extinguishing use of Reverse Invocation and the Controlled Flame test upgrade?
 - name: Hex of Wotan
   id: hex_of_wotan
   group: hex
@@ -343,45 +358,47 @@ entries:
   duration: 1 turn
   target: self
   range: self
-  effect: As a bonus action, empower your next melee or thrown attack to deal 1d10 extra lightning damage.
-    The bonus is lost if you do not attack by the end of your turn, and you suffer 1d4 lightning damage
-    instead.
+  effect: |-
+    As a bonus action, empower your next melee or thrown attack to deal 1d10 extra lightning damage. The bonus is lost if you do not attack by the end of your turn, and you suffer 1d4 lightning damage instead.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: More lightning damage
+      - name: "More Lightning Damage"
         id: upgrade_1
-        desc: You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1
-          size category. Repeatable, up to a maximum cooldown dice of 1d12.
+        desc: |-
+          You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1 size category. Repeatable, up to a maximum cooldown dice of 1d12.
         type: multi-5
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Wotan's charge
+      name: Wotan's Charge
       magic_class: Oath
       level: '1'
-      casting: Bonus action
+      casting: Bonus action or reaction to taking lightning damage
       components: Verbal, Somatic; one free casting hand
       range: Self
-      duration: Until the end of this turn
-      effect: Empower your next melee or thrown weapon attack this turn. On a hit, it deals an extra 1d10 lightning
-        damage. If you do not make an eligible attack before the end of your turn, the power discharges into
-        you for 1d4 lightning damage and the spell ends. Making the attack expends the charge whether it hits
-        or misses.
-      higher_levels: For each spell-slot level above 1, increase the extra lightning damage by 1d10.
-      design_notes: Preserves the immediate attack and backlash identity; higher slots replace the damage-versus-recovery-die
-        tradeoff. All classification, costs and scaling here are proposals awaiting author review. The original
-        effect, costs, cooldown and upgrade list remain below for comparison.
+      duration: One round per damage die in the weapon's charge
+      effect: |-
+        You must be holding a metal weapon. Charge it with three charges. Each charge is worth 1d6 lightning damage.
+
+        If you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.
+
+        The charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage. A creature can take this electrification damage only once per round.
+
+        The next attack that hits with the weapon deals the charge as extra lightning damage, then discharges the weapon and ends the spell. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage.
+      design_notes: Oath 1 Evocation draft. One charge now explicitly means 1d6 lightning damage; the initial
+        three charges retain the 3d6 base. A hit ends the spell and electrification can damage a creature only
+        once per round.
     questions:
-    - Approve, revise, merge or reject Wotan's charge as Oath 1?
-    - Does missing expend the effect, and is the original backlash intended only when no attack is attempted?
-      Confirm the proposed interpretation.
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - At what step of damage resolution does the reaction trigger? How do odd numbers of incoming dice count,
+      and how long does the lightning resistance last?
+    - Can the electrified area damage its caster?
+    - If every attack misses before the charge expires, do you take the backlash? How should a ranged or thrown
+      attack resolve losing hold of the weapon?
 - name: Light
   id: hex_light
   group: hex
@@ -392,22 +409,24 @@ entries:
   duration: 1 minute
   target: object
   range: touch
-  effect: As a bonus action, imbue an object with light for 1 minute. It sheds a light of choice in a
-    30 ft radius for the duration. If cast on a projectile, it deals +1d3 radiant damage.
+  effect: |-
+    As a bonus action, imbue an object with light for 1 minute. It sheds a light of choice in a 30 ft radius for the duration. If cast on a projectile, it deals +1d3 radiant damage.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Greater radiance
+      - name: "Greater Radiance"
         id: upgrade_1
-        desc: Increase radiant damage dealt by 1 dice size category and increase duration by 1 minute. Repeatable.
+        desc: |-
+          Increase radiant damage dealt by 1 die size category and increase duration by 1 minute. Repeatable.
         type: multi
-      - name: Radiant touch attack
+      - name: "Radiant Touch Attack"
         id: upgrade_2
-        desc: You can instead make a melee spell attack, dealing 1d3 radiant damage. The damage cannot be
-          blocked.
+        desc: |-
+          You can instead make a melee spell attack, dealing 1d3 radiant damage. The damage cannot be blocked.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -436,7 +455,7 @@ entries:
       radiant attack into separate spells?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Sanguine blade
+- name: "Sanguine Blade"
   id: hex_sanguine_blade
   group: hex
   hex_tier: minor
@@ -447,46 +466,39 @@ entries:
   duration: 1 round
   target: self
   range: self
-  effect: 'As a bonus action, grant your next melee slashing weapon attack an extra feature for 1 round:
-    If unblocked, creatures hit take and extra 1d4 force damage and must make a constitution save or receive
-    the bleed condition. On a critical constitution failure, the attack critically strikes instead.'
+  effect: |-
+    As a bonus action, grant your next melee slashing weapon attack an extra feature for 1 round: If unblocked, creatures hit take an extra 1d4 force damage and must make a Constitution save or receive the bleed condition. On a critical Constitution failure, the attack critically strikes instead.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Greater damage and DC
+      - name: "Greater Damage and DC"
         id: upgrade_1
-        desc: Increase bonus damage by 1d4 and effect DC by 1.
+        desc: |-
+          Increase bonus damage by 1d4 and effect DC by 1.
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Sanguine blade
+      name: Sanguine Blade
       magic_class: Occult
       level: '1'
-      casting: Bonus action
+      casting: Action
       components: Verbal, Somatic; one free casting hand
-      range: Self
-      duration: Until the start of your next turn
-      effect: The next melee attack you make with a slashing weapon before the spell ends gains the following
-        effect. If the attack hits and is not Blocked, it deals an extra 1d4 force damage and the target must
-        make a Constitution save or gain Bleed. On a critical failure of that save, the triggering attack becomes
-        a critical strike. The spell ends after the attack.
-      higher_levels: With a slot of level 2 or higher, the extra damage is 2d4 and the effect DC increases by
-        1.
-      design_notes: Keeps the force damage and save-triggered critical strike as authored rather than changing
-        them to necrotic damage or ordinary bonus damage. All classification, costs and scaling here are proposals
-        awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.
+      range: The weapon's range
+      duration: Instantaneous
+      effect: |-
+        Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.
+
+        If the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, use a ×3 critical multiplier.
+      design_notes: Occult 1 Transmutation draft. The weapon attack happens as part of the spell's action.
     questions:
-    - Approve, revise, merge or reject Sanguine blade as Occult 1?
-    - How does the retroactive critical strike interact with already resolved damage and Block? Retain this mechanic,
-      or replace it with a clearly timed extra damage effect?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
-- name: Shielding rune
+    - Does the ×3 multiplier replace a weapon's own critical multiplier, including one already at ×3 or higher?
+    - Can a ranged or thrown piercing weapon use this spell?
+- name: "Shielding Rune"
   id: hex_shielding_rune
   group: hex
   hex_tier: minor
@@ -496,26 +508,29 @@ entries:
   duration: 1 round
   target: self
   range: self
-  effect: As a bonus action, invoke a rune of shielding, granting you a +1d4 bonus to your next block
-    checks until the start of your next turn.
+  effect: |-
+    As a bonus action, invoke a rune of shielding, granting you a +1d4 bonus to your next block checks until the start of your next turn.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Larger strength die
+      - name: "Larger Strength Die"
         id: upgrade_1
-        desc: Increase strength bonus dice by 1 size category. Repeatable (1d8 max.)
+        desc: |-
+          Increase Strength bonus dice by 1 size category. Repeatable (1d8 max.)
         type: multi-2
-      - name: Cast while raising shield
+      - name: "Cast While Raising Shield"
         id: upgrade_2
-        desc: Can be cast while raising a shield for temporary block, combining the actions as one bonus
-          action. This makes raising the block a hex.
+        desc: |-
+          Can be cast while raising a shield for temporary block, combining the actions as one bonus action. This makes raising the block a hex.
         type: solo
-      - name: Two-round duration
+      - name: "Two-Round Duration"
         id: upgrade_3
-        desc: Increase duration to 2 rounds instead.
+        desc: |-
+          Increase duration to 2 rounds instead.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -541,7 +556,7 @@ entries:
       be part of the same bonus action?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Strength rune
+- name: "Strength Rune"
   id: hex_strength_rune
   group: hex
   hex_tier: minor
@@ -552,17 +567,19 @@ entries:
   duration: 1 round
   target: self
   range: self
-  effect: As a bonus action, invoke a hex of strength. Until the start of your next turn, you have a +2
-    bonus to strength.
+  effect: |-
+    As a bonus action, invoke a hex of Strength. Until the start of your next turn, you have a +2 bonus to Strength.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Greater strength bonus
+      - name: "Greater Strength Bonus"
         id: upgrade_1
-        desc: Increase strength bonus by +1
+        desc: |-
+          Increase Strength bonus by +1
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -597,18 +614,20 @@ entries:
   target: self
   range: self
   effect: |-
-    As a bonus action, shroud yourself and become invisible for 1d3 rounds. Attacking, casting other spells, or using objects from your person or inventory (such as potions, wands, scrolls, or similar) will end the effect. Disturbing objects, smells, noise, and leaving tracks may still attract attention ( subject to the GM).
+    As a bonus action, shroud yourself and become invisible for 1d3 rounds. Attacking, casting other spells, or using objects from your person or inventory (such as potions, wands, scrolls, or similar) will end the effect. Disturbing objects, smells, noise, and leaving tracks may still attract attention (subject to the GM).
 
     Repeating the hex still briefly makes you visible.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Longer duration
+      - name: "Longer Duration"
         id: upgrade_1
-        desc: +1 rounds to duration. Repeatable.
+        desc: |-
+          +1 rounds to duration. Repeatable.
         type: multi
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -632,9 +651,12 @@ entries:
     questions:
     - Approve, revise, merge or reject Brief vanishing as Arcane 1?
     - Approve the brief random duration and concentration, or merge into the existing invisibility family?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
-- name: Hex of doom
+    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade
+      system; decide which original upgrades should survive.
+    - 'Existing-rule comparison: Minor Invisibility (Arcane 1) and Illusory Decoy (Arcane 3) supply short self-invisibility.
+      Concealment Rune (Arcane 4) and Go Unseen (Mystic 6) also cover magical nondetection. Compare their targeting,
+      timing and detection limits before choosing Vanish''s role.'
+- name: "Hex of Doom"
   id: hex_of_doom
   group: hex
   hex_tier: major
@@ -645,22 +667,25 @@ entries:
   target: 5 ft surface tile
   range: 30 ft
   effect: |-
-    as a bonus action, force a creature within range to make a wisdom save. On a failure, they are hexed for 1 minute, taking an extra 1d6 necrotic damage from all your attacks for the next hour.
+    As a bonus action, force a creature within range to make a Wisdom save. On a failure, they are hexed for 1 minute, taking an extra 1d6 necrotic damage from all your attacks for the next hour.
 
     Only the last target of this spell is hexed, dispelling previous targets.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: More damage
+      - name: "More Damage"
         id: upgrade_1
-        desc: Increase damage by 1d6. Repeatable.
+        desc: |-
+          Increase damage by 1d6. Repeatable.
         type: multi
-      - name: Longer range
+      - name: "Longer Range"
         id: upgrade_2
-        desc: Increase range by 30 ft. Repeatable.
+        desc: |-
+          Increase range by 30 ft. Repeatable.
         type: multi
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -688,7 +713,7 @@ entries:
       to once per turn?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Hex of force
+- name: "Hex of Force"
   id: hex_of_force
   group: hex
   hex_tier: major
@@ -700,22 +725,25 @@ entries:
   target: self
   range: 15 ft cone
   effect: |-
-    As a bonus action, force creatures and objects in a cone to make a constitution or strength save. On a failure they are pushed 10 ft back, on a success the distance is halved, and on a critical failure they are knocked prone.
+    As a bonus action, force creatures and objects in a cone to make a Constitution or Strength save. On a failure they are pushed 10 ft back, on a success the distance is halved, and on a critical failure they are knocked prone.
 
     Creatures that collide take 1d4 force damage. Can be cast in such a way as to put out mundane fires.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Longer range
+      - name: "Longer Range"
         id: upgrade_1
-        desc: Increase range by 10 ft. Repeatable.
+        desc: |-
+          Increase range by 10 ft. Repeatable.
         type: multi
-      - name: Wide cone
+      - name: "Wide Cone"
         id: upgrade_2
-        desc: Range can be Increased from cone to wide cone ( half circle )
+        desc: |-
+          Range can be increased from cone to wide cone (half circle)
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -763,46 +791,54 @@ entries:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Longer duration
+      - name: "Longer Duration"
         id: upgrade_1
-        desc: Increase duration by 1 round (till the end of your next turn.) repeatable.
+        desc: |-
+          Increase duration by 1 round (till the end of your next turn.) Repeatable.
         type: multi
-      - name: Greater maximum HP gain
+      - name: "Greater Maximum HP Gain"
         id: upgrade_2
-        desc: Increase total max HP that can be gained by 3. Repeatable.
+        desc: |-
+          Increase total max HP that can be gained by 3. Repeatable.
         type: multi
-      - name: Permanent darkvision
+      - name: "Permanent Darkvision"
         id: upgrade_3
-        desc: Gain permanent darkvision at 60 ft, repeatable.
+        desc: |-
+          Gain permanent darkvision at 60 ft, repeatable.
         type: multi
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
       name: Lifesight
-      magic_class: Occult
-      level: '2'
+      magic_class:
+      - Mystic
+      - Occult
+      level: '0'
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: Self
       duration: Until the end of your next turn
-      effect: Your eyes perceive darkness and the pulse of living creatures. You gain darkvision to 60 feet and
-        can tell which creatures you can see have heartbeats. Increase the critical range of your melee attacks
-        against creatures with heartbeats by 1 for the duration.
-      higher_levels: For each spell-slot level above 2, increase the duration by 1 round.
-      design_notes: Keeps the temporary senses and critical-range identity. Permanent max-HP farming and permanent
-        darkvision purchases are left as feature candidates rather than repeatable spell benefits. All classification,
-        costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and
-        upgrade list remain below for comparison.
+      effect: |-
+        You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.
+
+        When you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.
+      upgrades: |-
+        At character levels 4 and 8, choose one of the following upgrades.
+
+        Longer Duration increases the duration by 1 round. You can choose this upgrade more than once.
+
+        Greater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.
+
+        Permanent Darkvision grants permanent darkvision to 60 feet. You can choose this upgrade more than once.
+      design_notes: Divination cantrip proposed for both Mystic and Occult. The original three upgrades are restored
+        for review.
     questions:
-    - Approve, revise, merge or reject Lifesight as Occult 2?
-    - Should the original kill-triggered permanent HP and permanent-darkvision upgrades be deleted or become
-      a feat/class feature? Confirm the proposed sensing range.
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
-- name: Momentum force
+    - What does a second pick of Permanent Darkvision grant?
+    - What happens if a character learns Lifesight from both traditions?
+- name: "Momentum Force"
   id: hex_momentum_force
   group: hex
   hex_tier: major
@@ -823,22 +859,23 @@ entries:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Stronger critical and Block DC
+      - name: "Stronger Critical and Block DC"
         id: upgrade_1
-        desc: Increase extra critical damage by 1d6 and block DC bonus by 1 dice size category. Repeatable.
+        desc: |-
+          Increase extra critical damage by 1d6 and block DC bonus by 1 die size category. Repeatable.
         type: multi
-      - name: Combine with preparation
+      - name: "Combine with Preparation"
         id: upgrade_2
-        desc: If you have another windup/aim/mark bonus action effect, you can merge this hex into it, applying
-          its bonuses, and using the longer duration of the two (permitting for the turns extended by standing
-          still by 1)
+        desc: |-
+          If you have another windup/aim/mark bonus action effect, you can merge this hex into it, applying its bonuses, and using the longer duration of the two (permitting for the turns extended by standing still by 1)
         type: solo
-      - name: Cursed damage
+      - name: "Cursed Damage"
         id: upgrade_3
-        desc: Make the damage dealt by the attack cursed, meaning it cannot be healed until the creature
-          passes a rest.
+        desc: |-
+          Make the damage dealt by the attack cursed, meaning it cannot be healed until the creature passes a rest.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -866,7 +903,7 @@ entries:
       healing survive as spell upgrades?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Rune of dispelling
+- name: "Rune of Dispelling"
   id: hex_rune_of_dispelling
   group: hex
   hex_tier: major
@@ -886,37 +923,38 @@ entries:
 
     Then choose a specific magical effect or ongoing spell that they are subject to.
 
-    Afterwards, you must remain in place an maintain concentration, breaking the runes effect otherwise. While maintaining concentration, you may spend an action, or a move and bonus action to attempt to dispel the target effect or spell by making an arcana check vs its DC. On a failure, you take 1d4 psychic and force damage per equivalent spell level of the effect (subject to the GM).
+    Afterwards, you must remain in place and maintain concentration, breaking the rune's effect otherwise. While maintaining concentration, you may spend an action, or a move and bonus action to attempt to dispel the target effect or spell by making an Arcana check vs its DC. On a failure, you take 1d4 psychic and force damage per equivalent spell level of the effect (subject to the GM).
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Target an area
+      - name: "Target an Area"
         id: upgrade_1
-        desc: 'You can add the following to the list of valid targets: Target 5 ft area within 15 ft of
-          range.'
+        desc: |-
+          You can add the following to the list of valid targets: Target 5 ft area within 15 ft of range.
         type: solo
-      - name: Maintain while stationary
+      - name: "Maintain While Stationary"
         id: upgrade_2
-        desc: You are no longer required to move in order to maintain the runes effect. The runes effect
-          is however lost if you move further than 60 ft from the target.
+        desc: |-
+          You are no longer required to move in order to maintain the rune's effect. The runes effect is however lost if you move further than 60 ft from the target.
         type: solo
-      - name: Suppress while concentrating
+      - name: "Suppress While Concentrating"
         id: upgrade_3
-        desc: When casting the hex, make an initial arcana check. If it is a success, the effect is suppressed
-          (negated) for as long as you maintain concentration.
+        desc: |-
+          When casting the hex, make an initial Arcana check. If it is a success, the effect is suppressed (negated) for as long as you maintain concentration.
         type: solo
-      - name: Fatigue casting cost
+      - name: "Fatigue Casting Cost"
         id: upgrade_4
-        desc: You can take 1d2 damage to fatigue to cast the rune instead of a rest die.
+        desc: |-
+          You can take 1d2 damage to fatigue to cast the rune instead of a rest die.
         type: solo
-      - name: Target the source creature
+      - name: "Target the Source Creature"
         id: upgrade_5
-        desc: You can cast it on a caster or creature originating a spell or magical effect. When doing
-          so, you can instead spend an action, or bonus and move action to try and end the spell or effect.
-          The target can make an arcana check vs your arcana check to try and negate it.
+        desc: |-
+          You can cast it on a caster or creature originating a spell or magical effect. When doing so, you can instead spend an action, or bonus and move action to try and end the spell or effect. The target can make an Arcana check vs your Arcana check to try and negate it.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -958,31 +996,35 @@ entries:
   target: 5 ft surface tile
   range: 30 ft
   effect: |-
-    as a bonus action, mark an area within range with a rune that affects up to a 10 ft square area. Creatures that enter or start their turn in the area marked by the rune take 1d8 cold damage and have disadvantage on dexterity saves while in the area. You can break the rune as a bonus action or reaction to force creatures within the marked area to make a dexterity save. On a failure, they take 2d10 cold damage and are hexed to have disadvantage to saves vs spells for the next 1d10 rounds.
+    As a bonus action, mark an area within range with a rune that affects up to a 10 ft square area. Creatures that enter or start their turn in the area marked by the rune take 1d8 cold damage and have disadvantage on Dexterity saves while in the area. You can break the rune as a bonus action or reaction to force creatures within the marked area to make a Dexterity save. On a failure, they take 2d10 cold damage and are hexed to have disadvantage to saves vs spells for the next 1d10 rounds.
 
     Only one rune can be placed at a time.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: More damage dice
+      - name: "More Damage Dice"
         id: upgrade_1
-        desc: Increase both instances of damage by 1 dice. Repeatable
+        desc: |-
+          Increase both instances of damage by 1 die. Repeatable
         type: multi
-      - name: Greater range and area
+      - name: "Greater Range and Area"
         id: upgrade_2
-        desc: Increase cast range by 15 ft and max rune area size by 5 ft. repeatable.
+        desc: |-
+          Increase cast range by 15 ft and max rune area size by 5 ft. Repeatable.
         type: multi
-      - name: Two active runes
+      - name: "Two Active Runes"
         id: upgrade_3
-        desc: Increase number of runes/areas you can mark to 2.
+        desc: |-
+          Increase number of runes/areas you can mark to 2.
         type: solo
-      - name: Split the rune
+      - name: "Split the Rune"
         id: upgrade_4
-        desc: Allows you to split the rune into smaller 5 ft tiles within range, equivalent to the area
-          covered, but doing so reduces the damage dice used by 1 size category.
+        desc: |-
+          Allows you to split the rune into smaller 5 ft tiles within range, equivalent to the area covered, but doing so reduces the damage dice used by 1 size category.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1012,7 +1054,7 @@ entries:
       Confirm reaction timing and whether the rune's own Dexterity save has disadvantage.
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Rune of the snare
+- name: "Rune of the Snare"
   id: hex_rune_of_the_snare
   group: hex
   hex_tier: major
@@ -1024,36 +1066,40 @@ entries:
   target: 5 ft surface tile
   range: 5 ft
   effect: |-
-    As a bonus action, mark a magical rune on a surface within 5 ft of you which quickly fades. You can only create one such rune at a time. You can activate it as a reaction, forcing any creature standing on it to make a dexterity save. On a failure, they are snared until they spend a bonus action or action to make a strength save to escape.
+    As a bonus action, mark a magical rune on a surface within 5 ft of you which quickly fades. You can only create one such rune at a time. You can activate it as a reaction, forcing any creature standing on it to make a Dexterity save. On a failure, they are snared until they spend a bonus action or action to make a Strength save to escape.
 
     You are alerted when a creature enters a runed area.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Larger rune area
+      - name: "Larger Rune Area"
         id: upgrade_1
-        desc: Increase area that a rune can cover to become a 2x2 tile area. Can be taken again to make
-          it be 3x3.
+        desc: |-
+          Increase area that a rune can cover to become a 2x2 tile area. Can be taken again to make it be 3x3.
         type: multi-2
-      - name: Additional active rune
+      - name: "Additional Active Rune"
         id: upgrade_2
-        desc: Increase number of simultaneous runes you can create by 1. Repeatable.
+        desc: |-
+          Increase number of simultaneous runes you can create by 1. Repeatable.
         type: multi
-      - name: 30-foot range
+      - name: "30-Foot Range"
         id: upgrade_3
-        desc: Increase range at which you can create a rune to 30 ft.
+        desc: |-
+          Increase range at which you can create a rune to 30 ft.
         type: solo
-      - name: Blinding snare
+      - name: "Blinding Snare"
         id: upgrade_4
-        desc: Cause enemies that fail the save to become blinded for 1d4 rounds.
+        desc: |-
+          Cause enemies that fail the save to become blinded for 1d4 rounds.
         type: solo
-      - name: Poison snare
+      - name: "Poison Snare"
         id: upgrade_5
-        desc: Cause enemies that fail the save to take 1d10 poison damage. Can be taken multiple times to
-          increase poison damage by 1d10.
+        desc: |-
+          Cause enemies that fail the save to take 1d10 poison damage. Can be taken multiple times to increase poison damage by 1d10.
         type: multi
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1080,10 +1126,13 @@ entries:
         for comparison.
     questions:
     - Approve, revise, merge or reject Snaring rune as Arcane 1?
-    - Is the rune consumed after activation, can it snare more than one creature, and what is the alert/activation
-      distance?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Is the rune consumed after activation, can it snare more than one creature, and what is the alert/activation distance?
+    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade
+      system; decide which original upgrades should survive.
+    - 'Existing-rule comparison: Earthen Bonds (Oath 1) and Grasping Green (Mystic 2) are concentration area effects.
+      Binding Smite (Oath 2), Command Nature''s Entangle (Mystic 1), and Druidic Staff''s Snare (Mystic 2) provide nearby
+      non-concentration options. This pending proposal marks one 5-foot tile. Its concentration and one-rune restrictions
+      remain under review with the author''s note.'
 - name: Rune of Yjs
   id: hex_rune_of_yjs
   group: hex
@@ -1095,51 +1144,50 @@ entries:
   cooldown: 1d10 <2
   target: self
   range: self
-  effect: As a bonus action, grant yourself 1d8 temporary health which lasts 1d10 rounds, and grant yourself
-    a +1 bonus vs necromancy spells and spells cast by undead or eldritch creatures.
+  effect: |-
+    As a bonus action, grant yourself 1d8 temporary health which lasts 1d10 rounds, and grant yourself a +1 bonus vs necromancy spells and spells cast by undead or eldritch creatures.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: More temporary health
+      - name: "More Temporary Health"
         id: upgrade_1
-        desc: Increase temporary health by 1d8. Repeatable.
+        desc: |-
+          Increase temporary health by 1d8. Repeatable.
         type: multi
-      - name: Greater bonus
+      - name: "Greater Bonus"
         id: upgrade_2
-        desc: Increase the bonus by 1. Repeatable.
+        desc: |-
+          Increase the bonus by 1. Repeatable.
         type: multi
-      - name: Longer duration
+      - name: "Longer Duration"
         id: upgrade_3
-        desc: Increase duration by 1d10 rounds
+        desc: |-
+          Increase duration by 1d10 rounds
         type: solo
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed draft combining Rune of Yjs with Temperance for further review.
     conversion:
-      name: Yjs's lesser ward
+      name: Rune of Yjs
       magic_class: Oath
       level: '1'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: Self
-      duration: 1d10 rounds
-      effect: Gain 1d8 temporary HP for the duration. While the spell lasts, gain +1 on saves against necromancy
-        spells and spells cast by undead or eldritch creatures.
-      higher_levels: For each spell-slot level above 1, increase the temporary HP by 1d8. With a slot of level
-        3 or higher, the saving-throw bonus becomes +2. With a slot of level 5 or higher, it becomes +3.
-      design_notes: The source does not identify which rolls receive its +1 bonus. This draft proposes saves,
-        retaining the defensive identity. All classification, costs and scaling here are proposals awaiting author
-        review. The original effect, costs, cooldown and upgrade list remain below for comparison.
+      casting: Action
+      components: Verbal, somatic
+      range: Reach
+      duration: 3d4 rounds
+      effect: Bless a creature within reach for 3d4 rounds. At the start of each of its turns, if it has less
+        than 1 temporary HP, it gains 2 temporary HP. Any temporary HP granted by this spell disappears when the
+        spell ends. While the spell lasts, the creature gains +1 on saves against necromancy spells and spells
+        cast by undead or eldritch creatures.
+      design_notes: Oath 1 Abjuration. This proposed replacement for Temperance uses its temporary HP rule together
+        with the Rune of Yjs saving-throw bonus.
     questions:
-    - Approve, revise, merge or reject Yjs's lesser ward as Oath 1?
-    - Does the bonus apply to saves only or also Block checks and other defences, and does it persist after temporary
-      HP are lost?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
-- name: Warping circle
+    - Review the combined Rune of Yjs proposal with start-of-turn temporary HP and expiration when the spell ends
+      before approving it as a replacement for Temperance.
+- name: "Warping Circle"
   id: hex_warping_circle
   group: hex
   hex_tier: major
@@ -1158,20 +1206,23 @@ entries:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Larger circle
+      - name: "Larger Circle"
         id: upgrade_1
-        desc: Increase diameter by 5 ft, repeatable.
+        desc: |-
+          Increase diameter by 5 ft, repeatable.
         type: multi
-      - name: Strip undead poison and acid defenses
+      - name: "Strip Undead Poison and Acid Defenses"
         id: upgrade_2
-        desc: Undead creatures within the circle lose poison and acid resistances or immunities.
+        desc: |-
+          Undead creatures within the circle lose poison and acid resistances or immunities.
         type: solo
-      - name: Weaken eldritch psychic defenses
+      - name: "Weaken Eldritch Psychic Defenses"
         id: upgrade_3
-        desc: Eldritch creatures within the circle either have their psychic immunity downgraded to a resistance,
-          or lose resistance.
+        desc: |-
+          Eldritch creatures within the circle either have their psychic immunity downgraded to a resistance, or lose resistance.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1201,7 +1252,7 @@ entries:
       permit a save and affect allies as well as enemies?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Blink hex
+- name: "Blink Hex"
   id: hex_blink_hex
   group: hex
   hex_tier: greater
@@ -1212,20 +1263,24 @@ entries:
   cooldown: 1d10 >9
   target: self/area
   range: 30 ft
-  effect: As a bonus action, blink to a target area within range that you can see.
+  effect: |-
+    As a bonus action, blink to a target area within range that you can see.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Longer blink
+      - name: "Longer Blink"
         id: upgrade_1
-        desc: Increase range by 20 ft. Repeatable.
+        desc: |-
+          Increase range by 20 ft. Repeatable.
         type: multi
-      - name: Easier cooldown roll
+      - name: "Easier Cooldown Roll"
         id: upgrade_2
-        desc: Either increase cooldown chance dice by 1 size category or reduce success requirement by 2.
+        desc: |-
+          Either increase cooldown chance dice by 1 size category or reduce success requirement by 2.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1248,7 +1303,7 @@ entries:
     - Approve as a separate spell or merge with an existing short-range teleport?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Bullet hex
+- name: "Bullet Hex"
   id: hex_bullet_hex
   group: hex
   hex_tier: greater
@@ -1260,26 +1315,29 @@ entries:
   cooldown: 1d10 >8
   target: self/area
   range: 30 ft
-  effect: 'As a bonus action, mark hex your ranged weapon for the next 2d3 rounds. For the duration, you
-    have a +1 bonus to block and perception checks while wielding it. The next attack you make with it
-    ends the effect and has the following benefits: +2d8 force damage, +2 block DC, and +1 to crit range.'
+  effect: |-
+    As a bonus action, mark your ranged weapon with a hex for the next 2d3 rounds. For the duration, you have a +1 bonus to block and Perception checks while wielding it. The next attack you make with it ends the effect and has the following benefits: +2d8 force damage, +2 block DC, and +1 to crit range.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Longer duration
+      - name: "Longer Duration"
         id: upgrade_1
-        desc: Increase duration by 2d3 rounds. Repeatable.
+        desc: |-
+          Increase duration by 2d3 rounds. Repeatable.
         type: multi
-      - name: Greater damage and Block DC
+      - name: "Greater Damage and Block DC"
         id: upgrade_2
-        desc: Increase damage bonus damage by 1d8 and block DC by 1. Repeatable.
+        desc: |-
+          Increase bonus damage by 1d8 and block DC by 1. Repeatable.
         type: multi
-      - name: Additional empowered attack
+      - name: "Additional Empowered Attack"
         id: upgrade_3
-        desc: Applies to an extra attack for the duration. Repeatable.
+        desc: |-
+          Applies to an extra attack for the duration. Repeatable.
         type: multi
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1306,7 +1364,7 @@ entries:
       of the proposed single-shot scaling?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Decoy hex
+- name: "Decoy Hex"
   id: hex_decoy_hex
   group: hex
   hex_tier: greater
@@ -1318,28 +1376,29 @@ entries:
   cooldown: 1d12 >11
   target: special
   range: 25 ft
-  effect: Spend 1 rest die, and create a semi-illusory decoy of yourself at the target tile within range.
-    It lasts for 2d6 rounds, has a -3 to skill checks and saves, and deals 1/2 damage, cannot cast spells
-    or hexes that are higher than lvl 2, has 0 rest dice, takes x3 damage, and behaves as you choose on
-    your turn, but does not share vision or perception with you.
+  effect: |-
+    Spend 1 rest die, and create a semi-illusory decoy of yourself at the target tile within range. It lasts for 2d6 rounds, has a -3 to skill checks and saves, and deals 1/2 damage, cannot cast spells or hexes that are higher than lvl 2, has 0 rest dice, takes x3 damage, and behaves as you choose on your turn, but does not share vision or Perception with you.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: More decoy health
+      - name: "More Decoy Health"
         id: upgrade_1
-        desc: Grant the decoy +20 max HP. Repeatable.
+        desc: |-
+          Grant the decoy +20 max HP. Repeatable.
         type: multi
-      - name: Longer duration
+      - name: "Longer Duration"
         id: upgrade_2
-        desc: Increase duration by 2d6 rounds. Repeatable.
+        desc: |-
+          Increase duration by 2d6 rounds. Repeatable.
         type: multi
-      - name: Shared senses and rest dice
+      - name: "Shared Senses and Rest Dice"
         id: upgrade_3
-        desc: The decoy shares vision and perception, and has 1 rest die. Repeatable to grant an extra rest
-          die.
+        desc: |-
+          The decoy shares vision and Perception, and has 1 rest die. Repeatable to grant an extra rest die.
         type: multi
   draft_note: The casting line specifies bonus action and action, but the effect specifies bonus action.
     The action cost needs an author ruling.
@@ -1371,7 +1430,7 @@ entries:
       use. Should this instead become a separately defined summon?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Hex of death
+- name: "Hex of Death"
   id: hex_of_death
   group: hex
   hex_tier: greater
@@ -1383,34 +1442,39 @@ entries:
   cooldown: 1d10 >8
   target: creature
   range: 30 ft
-  effect: As a bonus action, spend 1 rest die force a creature within range to make a constitution save.
-    On a failure, they take 1d10 poison damage and 1d10 necrotic damage. On a critical failure, they must
-    make a death save and take 1 damage to fatigue.
+  effect: |-
+    As a bonus action, spend 1 rest die to force a creature within range to make a Constitution save. On a failure, they take 1d10 poison damage and 1d10 necrotic damage. On a critical failure, they must make a death save and take 1 damage to fatigue.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: More poison and necrotic damage
+      - name: "More Poison and Necrotic Damage"
         id: upgrade_1
-        desc: Increase poison and necrotic damage by 1d6. Repeatable.
+        desc: |-
+          Increase poison and necrotic damage by 1d6. Repeatable.
         type: multi
-      - name: Longer range
+      - name: "Longer Range"
         id: upgrade_2
-        desc: Increase range by 15 ft. Repeatable.
+        desc: |-
+          Increase range by 15 ft. Repeatable.
         type: multi
-      - name: Greater fatigue damage
+      - name: "Greater Fatigue Damage"
         id: upgrade_3
-        desc: Increase fatigue damage to 1d3.
+        desc: |-
+          Increase fatigue damage to 1d3.
         type: solo
-      - name: Refresh on kill
+      - name: "Refresh on Kill"
         id: upgrade_4
-        desc: Creatures slain by this hex immediately refresh its cooldown.
+        desc: |-
+          Creatures slain by this hex immediately refresh its cooldown.
         type: solo
-      - name: Bonus to all poison and necrotic damage
+      - name: "Bonus to All Poison and Necrotic Damage"
         id: upgrade_5
-        desc: All poison and necrotic damage you deal is increased by 1.
+        desc: |-
+          All poison and necrotic damage you deal is increased by 1.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1434,11 +1498,15 @@ entries:
         original effect, costs, cooldown and upgrade list remain below for comparison.
     questions:
     - Approve, revise, merge or reject Death omen as Occult 3?
-    - Should the forced death save work on otherwise healthy creatures and NPCs without death-save slots, or
-      should it become a different critical-failure effect?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
-- name: Greater rune of Yjs
+    - Should the forced death save work on otherwise healthy creatures and NPCs without death-save slots, or should
+      it become a different critical-failure effect?
+    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade
+      system; decide which original upgrades should survive.
+    - 'Existing-rule comparison: Mystic 4 Primordial Roar already forces a death save on a critical failure. Occult
+      5 Power Word: Contract has a conditional forced death save; Occult 2 Necrotic Curse overlaps on one-target necrotic
+      damage and a critical-failure payoff. Death Omen also combines poison and Fatigue damage. Review those differences
+      before adding another spell.'
+- name: "Greater Rune of Yjs"
   id: hex_greater_rune_of_yjs
   group: hex
   hex_tier: greater
@@ -1450,19 +1518,19 @@ entries:
   cooldown: 1d12 >10
   target: 10 ft surface tile
   range: 30 ft
-  effect: As a bonus action, spend a rest die and sign a greater rune of Yjs at a target 10 ft square
-    area within range. Creatures within the area that died within 1 round are revived to 0hp. All creatures
-    within the area are healed for 2d10 health and are allowed to remake another save vs an ongoing effect.
+  effect: |-
+    As a bonus action, spend a rest die and sign a greater rune of Yjs at a target 10 ft square area within range. Creatures within the area that died within 1 round are revived to 0hp. All creatures within the area are healed for 2d10 health and are allowed to remake another save vs an ongoing effect.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Greater healing and revival window
+      - name: "Greater Healing and Revival Window"
         id: upgrade_1
-        desc: Increase healing by 1d10, and increase duration within which a target can be revived by 1
-          turn. Repeatable.
+        desc: |-
+          Increase healing by 1d10, and increase duration within which a target can be revived by 1 turn. Repeatable.
         type: multi
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1489,7 +1557,7 @@ entries:
       revival require consumed material or other limits? Is the extra save against one or every ongoing effect?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Greater rune of Wotan
+- name: "Greater Rune of Wotan"
   id: hex_greater_rune_of_wotan
   group: hex
   hex_tier: greater
@@ -1501,31 +1569,34 @@ entries:
   cooldown: 1d12 >10
   target: 10 ft surface tile
   range: 30 ft
-  effect: As a bonus action, spend a rest die and sign a greater rune of Wotan to channel at a target
-    10 ft square area within range. Creatures within the area must make a dexterity save, taking a full
-    4d10 + casting bonus lightning damage on a failure and half on a success.
+  effect: |-
+    As a bonus action, spend a rest die and sign a greater rune of Wotan to channel at a target 10 ft square area within range. Creatures within the area must make a Dexterity save, taking a full 4d10 + casting bonus lightning damage on a failure and half on a success.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: More lightning damage
+      - name: "More Lightning Damage"
         id: upgrade_1
-        desc: Increase damage by 1d10. Repeatable.
+        desc: |-
+          Increase damage by 1d10. Repeatable.
         type: multi
-      - name: Double damage on critical failure
+      - name: "Double Damage on Critical Failure"
         id: upgrade_2
-        desc: Critical failure doubles damage.
+        desc: |-
+          Critical failure doubles damage.
         type: solo
-      - name: Greater range and area
+      - name: "Greater Range and Area"
         id: upgrade_3
-        desc: Increase range by 30 ft and affected square area by 5 ft. Repeatable.
+        desc: |-
+          Increase range by 30 ft and affected square area by 5 ft. Repeatable.
         type: multi
-      - name: Combine with lightning spells
+      - name: "Combine with Lightning Spells"
         id: upgrade_4
-        desc: You can invoke the rune when casting a lightning damage dealing spell, adding its damage to
-          it instead of manifesting the effect.
+        desc: |-
+          You can invoke the rune when casting a lightning damage dealing spell, adding its damage to it instead of manifesting the effect.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1552,7 +1623,7 @@ entries:
       spells be removed or become a distinct feature?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Greater rune of Chaos
+- name: "Greater Rune of Chaos"
   id: hex_greater_rune_of_chaos
   group: hex
   hex_tier: greater
@@ -1564,27 +1635,29 @@ entries:
   cooldown: 1d12 >11
   target: special
   range: 25 ft
-  effect: As a bonus action and action, spend 1 rest die, invoke a great rune of chaos. For any number
-    of different tiles of choice within range, roll a 1d10 chance dice. On a 7 or higher, deal 1d8 radiant
-    and 1d8 necrotic damage to creatures and objects on the chosen tile. Repeat the chance dice effect
-    for every tile.
+  effect: |-
+    As a bonus action and action, spend 1 rest die, invoke a great rune of chaos. For any number of different tiles of choice within range, roll a 1d10 chance die. On a 7 or higher, deal 1d8 radiant and 1d8 necrotic damage to creatures and objects on the chosen tile. Repeat the chance die effect for every tile.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Longer range
+      - name: "Longer Range"
         id: upgrade_1
-        desc: Increase range by 25 ft. Repeatable.
+        desc: |-
+          Increase range by 25 ft. Repeatable.
         type: multi
-      - name: Extra fire damage
+      - name: "Extra Fire Damage"
         id: upgrade_2
-        desc: Add 1d8 fire damage to the damage dealt.
+        desc: |-
+          Add 1d8 fire damage to the damage dealt.
         type: solo
-      - name: Extra psychic damage
+      - name: "Extra Psychic Damage"
         id: upgrade_3
-        desc: Add 1d8 psychic damage to the damage dealt.
+        desc: |-
+          Add 1d8 psychic damage to the damage dealt.
         type: solo
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
@@ -1612,7 +1685,7 @@ entries:
       a save needed in addition to the chance roll?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Hex of paralysis
+- name: "Hex of Paralysis"
   id: hex_of_paralysis
   group: hex
   hex_tier: greater
@@ -1623,9 +1696,8 @@ entries:
   cooldown: 1d12 >101
   target: creature
   range: 25 ft
-  effect: As a bonus action and action, force a creature within range to make a constitution or wisdom
-    save. On a failure, they are paralyzed while you maintain concentration. Every round, they can remake
-    the save at the start of their turn.
+  effect: |-
+    As a bonus action and action, force a creature within range to make a Constitution or Wisdom save. On a failure, they are paralyzed while you maintain concentration. Every round, they can remake the save at the start of their turn.
   spell_review:
     decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
       is pending; do not add the proposal to normal spell lists.
@@ -1664,20 +1736,22 @@ entries:
   target: special
   range: 25 ft
   effect: |-
-    Make a death save, locking the slot on a failure. You restore 2d20 hp, remake a save vs all ongoing negative effects and conditions, and gain 5 power dice, which are 1d4 each.
+    Make a death save, locking the slot on a failure. You restore 2d20 HP, remake a save vs all ongoing negative effects and conditions, and gain 5 power dice, which are 1d4 each.
 
     Every time you use the power dice, you lose one. When you use them, you roll them all and add the total.
 
-    You can use power dice to add them as damage to a melee or thrown weapon attack, damage of a spell, duration of a spell, or affected areas or range of a spell or ability, or an athletics check.
+    You can use power dice to add them as damage to a melee or thrown weapon attack, damage of a spell, duration of a spell, or affected areas or range of a spell or ability, or an Athletics check.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Additional die
+      - name: "Additional Die"
         id: upgrade_1
-        desc: Add 1 dice. Repeatable.
+        desc: |-
+          Add 1 die. Repeatable.
         type: multi
   draft_note: The casting line specifies bonus action and action, but the effect specifies bonus action.
     The action cost needs an author ruling.
@@ -1709,7 +1783,7 @@ entries:
       manipulation or define its units and eligible effects?
     - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
       upgrade system; decide which original upgrades should survive.
-- name: Ward hex
+- name: "Ward Hex"
   id: hex_ward_hex
   group: hex
   hex_tier: greater
@@ -1721,49 +1795,40 @@ entries:
   cooldown: 1d12 > 11
   target: Special
   range: 25 ft
-  effect: Spend a rest die. The next time you would take damage within 2d4 rounds, you can block it automatically
-    without spending block.
+  effect: |-
+    Spend a rest die. The next time you would take damage within 2d4 rounds, you can block it automatically without spending block.
   upgrades:
     meta:
       name: Upgrades
       id: upgrades
-      desc: ''
+      desc: |-
+
     items:
-      - name: Easier cooldown and longer duration
+      - name: "Easier Cooldown and Longer Duration"
         id: upgrade_1
-        desc: Lower the cooldown threshold by 2 and extend the duration by 1d4 rounds. You can choose this
-          upgrade multiple times.
+        desc: |-
+          Lower the cooldown threshold by 2 and extend the duration by 1d4 rounds. You can choose this upgrade multiple times.
         type: multi
-      - name: Projectile block and spell saves
+      - name: "Projectile Block and Spell Saves"
         id: upgrade_2
-        desc: While the ward lasts, you may use a reaction to block projectiles without spending block.
-          You also gain +1 on saves against spells.
+        desc: |-
+          While the ward lasts, you may use a reaction to block projectiles without spending block. You also gain +1 on saves against spells.
         type: solo
   draft_note: The casting line specifies bonus action and action, but the effect specifies bonus action.
     The action cost needs an author ruling.
   spell_review:
-    decision: Provisional spell conversion requested for review. Keep the original hex available while this draft
-      is pending; do not add the proposal to normal spell lists.
+    decision: Author-directed rewrite for further review.
     conversion:
-      name: Foretelling ward
-      magic_class: Oath
+      name: Foretelling Ward
+      magic_class: Mystic
       level: '2'
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
       range: Self
-      duration: 2d4 rounds
-      effect: The next time you would take damage before the spell ends, automatically Block that instance of
-        damage without spending Block, then end this spell.
-      higher_levels: For each spell-slot level above 2, increase the duration by 1d4 rounds. With a slot of level
-        4 or higher, while waiting for the ward to trigger you also gain +1 on saves against spells and may use
-        a reaction to Block a projectile without spending Block.
-      design_notes: Proposes bonus action and self targeting instead of the conflicting casting lines and unexplained
-        range header. The slot replaces the rest-die payment and recovery roll. All classification, costs and
-        scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list
-        remain below for comparison.
+      duration: 1d6+1 rounds
+      effect: For the duration, automatically Block the first attack that hits you each round without expending
+        Block.
+      design_notes: Mystic 2 Abjuration draft. The author clarified that protection refreshes each round during
+        the existing 1d6+1-round duration; using a Block no longer ends the ward.
     questions:
-    - Approve, revise, merge or reject Foretelling ward as Oath 2?
-    - Can this Block damage that normally cannot be Blocked, does it consume a reaction, and how does the extra
-      projectile reaction interact with the one-use ward?
-    - Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based
-      upgrade system; decide which original upgrades should survive.
+    - Can the ward Block an attack that normally cannot be Blocked, and does it use a reaction?

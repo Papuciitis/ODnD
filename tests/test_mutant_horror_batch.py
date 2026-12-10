@@ -1,10 +1,10 @@
 """Printed horror cores, current equipment and multi-family catalog joins."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
-from pathlib import Path
 import unittest
 import yaml
-from odnd.catalog.compiler import compile_data
-ROOT=Path(__file__).resolve().parents[1]
+
 EXPECTED={
  'Many-Eyed Maw Demon':(14,52,'2',[15,11,14,10,10,6],450,2,'25 ft.','fiends','fiend'),
  'Unstable Flesh Mutant':(13,76,'2',[17,16,18,4,6,2],450,2,'20 ft.','aberrations','aberration'),
@@ -18,14 +18,14 @@ ATTACKS={
  'Madness Chimera':{'Claw':7,'Sly Tongue':7,'Tail':7},'Pike Slime':{'Pike':5},
  'Tentacled Guardian':{'Tentacle Spike':3,'Water Jet':2},'Shardscale Dragon':{'Bite':13,'Claw':13,'Tail':13},
 }
-class MutantHorrorBatchTests(unittest.TestCase):
+class MutantHorrorBatchTests(FixtureTestCase):
  @classmethod
  def setUpClass(cls):
   cls.creatures={}
   for family in {v[7] for v in EXPECTED.values()}:
-   for e in yaml.safe_load((ROOT/f'data/monsters/{family}.yaml').read_text(encoding='utf-8-sig'))['entries']:
+   for e in yaml.safe_load((FIXTURE_ROOT / f'data/monsters/{family}.yaml').read_text(encoding='utf-8-sig'))['entries']:
     if e['name'] in EXPECTED:cls.creatures[e['name']]=e
-  cls.archive={e['reference']:e for e in json.loads((ROOT/'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
+  cls.archive={e['reference']:e for e in json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))['entries']}
  def profile(self,name):
   self.assertIn(name,self.creatures)
   return self.creatures[name]
@@ -43,7 +43,7 @@ class MutantHorrorBatchTests(unittest.TestCase):
     self.assertEqual(len(o['printed_ability_modifiers']),6)
  def test_compiled_profiles_join_unique_source_and_batch(self):
   for name in EXPECTED:self.profile(name)
-  compiled=next(s['entries'] for s in compile_data(ROOT/'data') if s['key']=='monsters');ids=[]
+  compiled=next(s['entries'] for s in compile_data() if s['key']=='monsters');ids=[]
   for name in EXPECTED:
    matches=[e for e in compiled if e['name']==name];self.assertEqual(len(matches),1,name);e=matches[0]
    self.assertEqual(e['source'],f'monsters/{EXPECTED[name][7]}.yaml')
@@ -52,8 +52,8 @@ class MutantHorrorBatchTests(unittest.TestCase):
    self.assertTrue(e['details']['conversion_notes']);ids.append(e['entryId'])
   self.assertEqual(len(set(ids)),6)
  def test_inventory_and_names_join_added_profiles(self):
-  inv=json.loads((ROOT/'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
-  names=json.loads((ROOT/'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
+  inv=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-inventory-2026-12-03.json').read_text(encoding='utf8'))
+  names=json.loads((FIXTURE_ROOT / 'reference/monsters/source/creature-source-names-2026-12-03.json').read_text(encoding='utf8'))
   for name in EXPECTED:
    e=self.profile(name);r=next(e for e in inv['records'] if e['proposed_name']==name)
    self.assertEqual((r['import_status'],r['addition_batch']),('added','2026-12-06-mutant-horrors'))
@@ -78,7 +78,7 @@ class MutantHorrorBatchTests(unittest.TestCase):
   self.assertEqual(rules.get('budget'),3)
   self.assertTrue(rules.get('timing'))
   self.assertTrue(rules.get('recovery'))
-  snapshot=json.loads((ROOT/'reference/monsters/source/mutant-horror-source-2026-12-06.json').read_text(encoding='utf8'))
+  snapshot=json.loads((FIXTURE_ROOT / 'reference/monsters/source/mutant-horror-source-2026-12-06.json').read_text(encoding='utf8'))
   original=next(r['original_5e'] for r in snapshot['records'] if r['name']=='Shardscale Dragon')
   self.assertEqual(original['ability_and_action_facts']['legendary_action_rules'],rules)
 if __name__=='__main__':unittest.main()

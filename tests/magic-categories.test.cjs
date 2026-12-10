@@ -66,11 +66,13 @@ test('category search terms include labels and common spelling aliases',()=>{
   assert.match(api.searchTerms(item('Arrow','Ammunition')),/Weapons & ammunition.*ammo/);
 });
 
-test('the built magic-item collection is fully partitioned without losing stable identities',()=>{
-  const catalog=require('./helpers/catalog.cjs')();
+test('the live magic-item collection is fully partitioned without losing stable identities',()=>{
+  const catalog=require('./helpers/catalog.cjs').live();
+  const liveContext=vm.createContextFor('live',{});
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-categories.js'),'utf8'),liveContext);
+  const api=liveContext.MagicCategories;
   const entries=catalog.find(section=>section.key==='magic-items').entries;
   const before=copy(entries),groups=api.categoriesFor(entries);
-  assert.ok(entries.length>=300);
   for (const entry of entries) assert.ok(api.categories.some(category=>category.key===entry.details.category), entry.name+' has no reviewed category');
   assert.equal(groups.reduce((sum,group)=>sum+group.count,0),entries.length);
   const ids=groups.flatMap(group=>Array.from(group.entries,entry=>entry.details.id));

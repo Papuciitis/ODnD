@@ -7,8 +7,7 @@ const path = require('node:path');
 const vm = require('./helpers/context.cjs');
 const root = path.resolve(__dirname, '..');
 const catalog = require('./helpers/catalog.cjs')();
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site/data/catalog-manifest.json'), 'utf8'));
-const metadata = JSON.parse(fs.readFileSync(path.join(root, 'site', manifest.builder), 'utf8'));
+const metadata = require('./helpers/compiled-assets.cjs').fixture().metadata;
 const plain = value => JSON.parse(JSON.stringify(value));
 
 function setup(className = 'Fighter', raceName = '', level = 1) {

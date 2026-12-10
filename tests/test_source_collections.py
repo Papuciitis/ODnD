@@ -1,5 +1,7 @@
 """Ordinary source collections carry their meaning at any filename or location."""
 
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
+
 import importlib.util
 from pathlib import Path
 import shutil
@@ -7,8 +9,7 @@ import tempfile
 import unittest
 
 import yaml
-
-from odnd.catalog.compiler import compile_data, source_records
+from odnd.catalog.compiler import source_records
 from odnd.character.character_rules import compile_character_rules
 from scripts import import_monsters
 
@@ -19,7 +20,7 @@ CHRONICA = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CHRONICA)
 
 
-class SourceCollectionTests(unittest.TestCase):
+class SourceCollectionTests(FixtureTestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
@@ -171,12 +172,12 @@ class SourceCollectionTests(unittest.TestCase):
                     self.catalog()
 
 
-class SpellSourceLookupTests(unittest.TestCase):
+class SpellSourceLookupTests(FixtureTestCase):
     def test_importers_use_the_selected_catalog_traditions_for_references(self):
         for tradition, group in (('arcane', 'Arcana cantrips'), ('dream', 'Dreamcraft cantrips')):
             with self.subTest(tradition=tradition), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                config = yaml.safe_load((ROOT / 'data/rules-config.yaml').read_text(encoding='utf-8'))
+                config = yaml.safe_load((FIXTURE_ROOT / 'data/rules-config.yaml').read_text(encoding='utf-8'))
                 for row in config['magicTraditions']:
                     if row['id'] == 'arcane':
                         row['name'] = 'Arcana'
@@ -202,6 +203,7 @@ class SpellSourceLookupTests(unittest.TestCase):
     def test_importers_reference_display_groups_for_bare_spell_traditions(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', root / 'rules-config.yaml')
             (root / 'spells.yaml').write_text(yaml.safe_dump({'section': 'spells', 'entries': [
                 {'name': 'Create skeleton', 'group': 'arcane', 'lvl': 1, 'types': ['Necromancy']},
                 {'name': 'minor pyromancy', 'group': 'arcane', 'lvl': 0, 'types': ['Fire']},
@@ -219,6 +221,7 @@ class SpellSourceLookupTests(unittest.TestCase):
     def test_chronica_keeps_scalar_spell_rules_and_resolves_their_references(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', root / 'rules-config.yaml')
             path = root / 'local.yml'
             path.write_text(yaml.safe_dump({'section': 'spells', 'entries': [{
                 'name': 'minor pyromancy', 'group': 'Arcane spells', 'details': 'Original printed words.',
@@ -242,7 +245,7 @@ class SpellSourceLookupTests(unittest.TestCase):
                 {'section': 'spells', 'entries': [{'name': 'Coastal lantern', 'group': 'Mystic cantrips',
                     'details': {'effect': 'Light the shore.'}}]},
             ]), encoding='utf-8')
-            shutil.copyfile(ROOT / 'data/rules-config.yaml', root / 'rules-config.yaml')
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', root / 'rules-config.yaml')
             (root / 'notes.yaml').write_text('description: An unpublished source note.\n', encoding='utf-8')
             records = CHRONICA.spell_catalog(root)
             self.assertEqual(set(records), {'coastal lantern'})
@@ -253,6 +256,7 @@ class SpellSourceLookupTests(unittest.TestCase):
     def test_both_importers_read_explicit_collections_at_arbitrary_paths(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', root / 'rules-config.yaml')
             path = root / 'strange/cantrips.yml'
             path.parent.mkdir()
             path.write_text(yaml.safe_dump([
@@ -269,6 +273,7 @@ class SpellSourceLookupTests(unittest.TestCase):
     def test_cantrip_basename_does_not_publish_an_unwrapped_list(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', root / 'rules-config.yaml')
             path = root / 'spells/arcane_cantrips.yaml'
             path.parent.mkdir()
             path.write_text('- name: Unpublished list\n', encoding='utf-8')

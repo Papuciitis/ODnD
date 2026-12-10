@@ -78,8 +78,8 @@ entries:
     description: |-
       Makes one Longsword and one Short Sword attack. Cannot use Multiattack for a spell, a bow shot or Arcane Lance.
   - name: Longsword
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing
-      damage. '
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing damage.
   - name: Short Sword
     description: |-
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Balanced, Light, Swift, Versatile 1d8.
@@ -87,11 +87,11 @@ entries:
     description: |-
       Ranged attack: +6 to hit, range 180/340 ft., one target; Block DC 14. Unblocked strike: 1d10 + 3 piercing damage. Two-handed, Reload I, Overdraw (STR damage).
   - name: Arcane Lance
-    description: 'Ranged attack: +5 to hit, range 60/120 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
-      force damage. '
-  - name: Innate Spellcasting (3/day total)
     description: |-
-      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+      Ranged attack: +5 to hit, range 60/120 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 force damage.
+  - name: "Innate Spellcasting (3/Day Total)"
+    description: |-
+      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
   ability_score_status: reconstructed
   block_rules: |-
     Trained Lamellar. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +8 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
@@ -103,9 +103,9 @@ entries:
   spell_references:
   - name: Shield
     group: Arcane spells
-  - name: Point lightning
+  - name: "Point Lightning"
     group: Arcane spells
-  - name: Healing wish
+  - name: "Healing Wish"
     group: Mystic spells
 - name: Death Butterfly Swarm
   group: Setting creature conversions
@@ -138,8 +138,8 @@ entries:
   - name: Multiattack
     description: Makes one Souleaters attack against each creature sharing its space, at most once per target.
   - name: Souleaters
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 necrotic
-      damage. '
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 necrotic damage.
   - name: Weight of Wings (Recharge 5–6)
     description: |-
       Creates one 5-ft.-radius swarm zone centered within 10 ft. for up to 1 minute, requiring concentration. A creature starting its turn there takes 3 necrotic damage. A Prone creature must pass a DC 13 CON save to stand; failure wastes only that bonus action, not its whole turn. A bonus action sustains the zone; without it the zone ends at the end of the swarm's turn. The zone is not a second creature and grants no extra attacks.
@@ -178,8 +178,8 @@ entries:
     description: Breathes air and water.
   actions:
   - name: Bite
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing
-      damage. '
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing damage.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -294,8 +294,8 @@ entries:
       Action; transform into the appearance and size of a Small or Medium humanoid, or back to its Small true form. All other statistics, type, senses, movement, defenses and powers remain unchanged. Worn/carried equipment does not transform. No concentration or timed expiry; death restores its true form.
   - name: Faerie Fire (Recharge 5–6)
     description: |-
-      Action; cast the existing Faefire spell, centering its 10-ft. sphere on the wisp itself as this creature’s targeting restriction. Its current psychic damage, Dexterity save, faefire duration and increased critical range apply, including to the wisp/allies in the sphere. The source’s component waiver remains: no components. This does not grant the original spell’s outlining, invisibility reveal or attack advantage. Use CHA +4 and save DC 14; initially available and roll recharge at turn start while unavailable.
-  - name: Glamour (1/24 hours)
+      Action; cast the existing Faefire spell, centering its 10-ft. sphere on the wisp itself as this creature’s targeting restriction. Its current psychic damage, Dexterity save, faefire duration and increased critical range apply, including to the wisp/allies in the sphere. No components are required. This does not grant outlining, invisibility reveal or attack advantage. Use CHA +4 and save DC 14; initially available and roll recharge at turn start while unavailable.
+  - name: "Glamour (1/24 Hours)"
     description: |-
       Cast the existing Charm spell at its base current Arcane level 3, with its normal action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 14, using the target’s modifier. One daily use; no slot. The original source’s second-level cast does not add another target or preserve the old spell’s effects.
   bonus_actions:
@@ -325,8 +325,8 @@ entries:
       range: cone
       effect: |-
         As an action, cause a bolt of light to spring from your palm to a point within 40 feet and ignite in a 10 ft sphere. All creatures caught in the sphere take 1d4 + casting bonus psychic damage and must make a dexterity save. On a failure, they become ignited by faefire for 3d4 rounds or until dispelled, which deals 1 psychic damage to the affected targets at the start of their turn, and increases the critical range of all attacks made against the target by 1.
-      higher_levels: For every spell slot level above 1st, increase the duration by 1d4 and Increase the diameter of the sphere
-        by 5 feet.
+      higher_levels: |-
+        For every spell slot level above 1st, increase the duration by 1d4 and increase the diameter of the sphere by 5 feet.
   - source_spell: charm person
     name: Charm
     group: Arcane spells
@@ -342,7 +342,7 @@ entries:
       - Arcane 3
       casting: action
       components: somatic, verbal
-      duration: concentration, up to 10 minute.
+      duration: "concentration, up to 10 minutes."
       range: 20 feet
       effect: |-
         As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
@@ -389,14 +389,14 @@ entries:
       Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations.
   - name: Innate Magic
     description: |-
-      Its Charm use casts the linked existing Arcane 3 spell, with its current rule and one daily use returning 24 hours after expenditure. Charisma +3 is its casting bonus; Charm has the target make its own Charisma check against DC 13; these are explicit defaults because its source printed neither. It has no spell slots or class upgrades. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration.
+      Its Charm use casts the linked existing Arcane 3 spell, with its current rule and one daily use returning 24 hours after expenditure. Charisma +3 is its casting bonus; Charm has the target make its own Charisma check against DC 13. It has no spell slots or class upgrades. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration.
   actions:
-  - name: Invisibility (1/short rest)
+  - name: "Invisibility (1/Short Rest)"
     description: |-
-      Action; becomes Invisible for up to 1 minute or until it attacks or casts a spell. It may end this without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. No components or concentration. The use returns after a completed short rest (1 day) or long rest (1 week). The action cost is an explicit completion.
-  - name: Charm (1/24 hours)
+      Action; becomes Invisible for up to 1 minute or until it attacks or casts a spell. It may end this without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. No components or concentration. The use returns after a completed short rest (1 day) or long rest (1 week).
+  - name: "Charm (1/24 Hours)"
     description: |-
-      Cast the linked existing Charm spell at base current Arcane level 3, using its current action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 13, using the target’s modifier. No original three-humanoid target scaling is retained.
+      Cast the linked existing Charm spell at base current Arcane level 3, using its current action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 13, using the target’s modifier. No three-humanoid target scaling is granted.
   - name: Multiattack
     description: Makes two Dagger attacks.
   - name: Dagger
@@ -421,7 +421,7 @@ entries:
       - Arcane 3
       casting: action
       components: somatic, verbal
-      duration: concentration, up to 10 minute.
+      duration: "concentration, up to 10 minutes."
       range: 20 feet
       effect: |-
         As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
@@ -517,9 +517,9 @@ entries:
   - name: Fey Resilience
     description: Advantage on saves against Charmed, Shaken, Afraid and Terrified. This grants no immunity.
   actions:
-  - name: Nature’s Veil (2/24 hours)
+  - name: "Nature’s Veil (2/24 Hours)"
     description: |-
-      Action; become Invisible for up to 1 minute or until making an attack. It may end this effect without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. Casting or using a save-only power does not by itself end this source effect. It has two uses; as a declared reset completion, each returns 24 hours after expenditure. No concentration or components.
+      Action; become Invisible for up to 1 minute or until making an attack. It may end this effect without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. Casting or using a save-only power does not by itself end this effect. It has two uses; each returns 24 hours after expenditure. No concentration or components.
   - name: Multiattack
     description: Makes two Thorny Club attacks.
   - name: Thorny Club

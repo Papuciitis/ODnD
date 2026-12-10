@@ -1,16 +1,17 @@
 """Current content gets deterministic references without an authoring registry."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
 import yaml
-from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
 from tests.test_class_mechanics import document
 
 
-class RuleReferenceTests(unittest.TestCase):
+class RuleReferenceTests(FixtureTestCase):
     def compile(self, source):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)

@@ -7,7 +7,7 @@ entries:
   meta: Medium dragon
   ac: '14'
   hp: 4d8+8
-  speed: 10 ft;fly 50 ft
+  speed: "10 ft; fly 50 ft"
   abilities:
     str: '12'
     dex: '14'
@@ -21,7 +21,7 @@ entries:
   - name: Claws
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+4 Slashing.'
   description: |-
-    The night hunter is a malicious bat with velvet black fur, orange or red eyes and a long tail with a triangular razor-sharp end. Night hunters are nocturnal when they live on the surface, where they reside in large trees. In the Underdark, the are active at any time. Night hunters hunt in packs. They are not above eating carrion and even attack human settlements when they are hungry. Some night hunters serve as familiars for drow wizards.
+    The night hunter is a malicious bat with velvet black fur, orange or red eyes and a long tail with a triangular razor-sharp end. Night hunters are nocturnal when they live on the surface, where they reside in large trees. In the Underdark, they are active at any time. Night hunters hunt in packs. They are not above eating carrion and even attack human settlements when they are hungry. Some night hunters serve as familiars for drow wizards.
   height: Wingspan 7 feet
   weight: 10-15 pounds
   cr: '2'
@@ -70,18 +70,18 @@ entries:
   - name: Multiattack
     description: Makes one Bite and one Claw attack, or one Tail Lash.
   - name: Bite
-    description: "Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 piercing\
-      \ damage. The target makes a DC 18 CON save; on failure takes 1d6 poison damage, on success none. "
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 piercing damage. The target makes a DC 18 CON save; on failure takes 1d6 poison damage, on success none.
   - name: Claw
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 slashing
-      damage. '
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 slashing damage.
   - name: Tail Lash
-    description: "Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 1d6 + 8 bludgeoning\
-      \ damage. The target makes a DC 19 STR save or falls Prone. "
+    description: |-
+      Melee attack: +11 to hit, reach 15 ft., one target; Block DC 19. Unblocked strike: 1d6 + 8 bludgeoning damage. The target makes a DC 19 STR save or falls Prone.
   - name: Cavern Roar (Recharge 5–6)
     description: |-
       Creatures within 25 ft. that can hear it make a DC 18 CON save. Failure: 2d6 + 3 sonic damage and Dazed until the end of their next turn. Success: 1d6 + 3 sonic damage, no Dazed.
-  - name: Growing Darkness (1/day)
+  - name: "Growing Darkness (1/Day)"
     description: |-
       Creates a 10-ft.-radius sphere of magical darkness centered on itself for up to 1 minute, requiring concentration. A bonus action can increase the radius by 5 ft., to a maximum 20 ft. The sphere ends if the dragon leaves its area. Ordinary darkvision cannot see through it, but its blindsight works. Does not create a new player spell.
   ability_score_status: reconstructed
@@ -121,18 +121,18 @@ entries:
   - name: Multiattack
     description: Makes one Bite and one Claw attack, or one Tail Lash.
   - name: Bite
-    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 + 7 piercing
-      damage. '
+    description: |-
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 + 7 piercing damage.
   - name: Claw
-    description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 + 7 slashing
-      damage. '
+    description: |-
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 + 7 slashing damage.
   - name: Tail Lash
-    description: "Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 1d6 + 7 bludgeoning\
-      \ damage. A Large or smaller target makes a DC 18 STR save or falls Prone. "
+    description: |-
+      Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 1d6 + 7 bludgeoning damage. A Large or smaller target makes a DC 18 STR save or falls Prone.
   - name: Corrosive Breath (Recharge 5–6)
     description: |-
       Creatures in a 20-ft. cone make a DC 17 DEX save. Failure: 3d6 + 3 acid, then 1d6 acid at the start of their next turn; success: half initial damage and no ongoing damage. An action and 1 gallon of water before that turn prevents the ongoing damage.
-  - name: Merge with Stone (1/day)
+  - name: "Merge with Stone (1/Day)"
     description: |-
       Only at 15 HP or fewer while touching unworked stone: merges into its surface for up to 3 rounds, requiring concentration. Heals 1d6 HP at the start of its turns and cannot attack or use breath while merged. Its outlined stone patch remains visible and can be attacked at its normal AC; magical damage disrupts the merge and ends the healing. A bonus action exits to an adjacent unoccupied space. It cannot travel through stone while merged.
   ability_score_status: reconstructed
@@ -176,13 +176,13 @@ entries:
 
     A dragon may simulate a humanoid lifetime, feign its death, and return under another identity. Steel-grey hair, metallic nails, or a steel accessory often betrays its heritage. It prefers to avoid violence and uses its nonlethal poisonous breath when forced to defend its home or friends.
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; these uses do not refresh at the start of each turn.
   - name: Limited Magic Immunity
     description: |-
       The dragon is unaffected and undetectable by spells of level 7 or lower unless it allows the spell to affect or detect it. It has advantage on saves against other spells and magical effects. Compare the current spell's actual level; a self-contained ability is not automatically a spell merely because its effect resembles one.
-  - name: Block and natural armor
+  - name: "Block and Natural Armor"
     description: |-
       Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states otherwise.
   actions:
@@ -203,45 +203,50 @@ entries:
       Each creature the dragon chooses within 120 feet that is aware of it makes a DC 21 Wisdom save. On failure, it becomes Afraid for 1 minute: subtract 1d8 from its d20 rolls; while it can detect the dragon, it must use movement actions at the start of its turn to move away or forfeit those actions. It repeats the save at the end of each of its turns, ending the effect on success. Success or the effect ending grants immunity to this dragon's Frightful Presence for 24 hours. Use the current Afraid condition, including its repeated-fear escalation. This saving-throw effect cannot be Blocked.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 90-foot line 10 feet wide: each creature in it makes a DC 22 Dexterity save, taking 67 (15d8) acid damage on failure or half on success. Poison fills a 90-foot cone: each creature in it makes a DC 22 Constitution save, taking 77 (22d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 90-foot line 10 feet wide: each creature in it makes a DC 22 Dexterity save, taking 67 (15d8) acid damage on failure or half on success.
+      * Poison fills a 90-foot cone: each creature in it makes a DC 22 Constitution save, taking 77 (22d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Large size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn it may choose one option and pay its cost. It can use only one option at a time, and regains spent legendary actions at the start of its own turn. These are separate from its action, bonus action and reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: The dragon makes a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: The dragon makes one Tail attack, using its listed attack bonus, reach, Block DC and unblocked-strike
       damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each creature within 15 feet makes a DC 20 Dexterity save. On failure, it takes 15 (2d6 + 8) bludgeoning damage and is knocked Prone. On success, it takes no damage and is not knocked Prone. The dragon may then fly up to half its flying speed. This saving-throw area cannot be Blocked.
   lair_actions:
-  - name: Lair initiative
+  - name: "Lair Initiative"
     description: |-
       In its lair, on initiative count 20 (losing ties), the legendary dragon chooses one of the following lair actions. It cannot choose the same effect in consecutive rounds.
-  - name: Drain a spell slot
+  - name: "Drain a Spell Slot"
     description: |-
       Each creature the dragon chooses in the lair makes a DC 15 Intelligence save. On failure, it expends an available spell slot of its lowest unexpended level as though it had cast a spell. A creature without spell slots loses none; rest dice and other non-slot resources are not spell slots. The dragon gains 1d4 temporary HP for every spell level drained. Apply the current temporary-HP rules; these are temporary HP, not Arcane Health. This saving-throw effect cannot be Blocked.
-  - name: Falling rubble
+  - name: "Falling Rubble"
     description: |-
       A piece of ceiling falls into a 10-foot area within 120 feet of the dragon. Each creature in the area makes a DC 14 Dexterity save, taking 2d12 bludgeoning damage on failure, or half on success. A failure by 5 or more also knocks it Prone and Pins it beneath the rubble. Pinned prevents moving or changing prone/upright status but permits actions and bonus actions. It or an ally within 5 feet can use an action to move the rubble and end Pinned. This saving-throw area cannot be Blocked.
-  - name: Rearrange the lair
+  - name: "Rearrange the Lair"
     description: |-
-      The dragon lowers up to 30 feet of existing wall into the floor, or raises up to 30 feet of new wall from floor to ceiling. A new wall may have doors and windows or be featureless. A creature in the new wall's space makes a DC 15 Dexterity save. On success, it moves into an unoccupied space on either side that it chooses. On failure, it is pushed up to the ceiling and falls on a randomly chosen side. For the unspecified fall damage, use the existing Basic Rules falling rule: 1d6 bludgeoning damage per 10 feet fallen, maximum 20d6; it lands Prone unless it avoids the falling damage. This saving-throw effect cannot be Blocked.
+      The dragon lowers up to 30 feet of existing wall into the floor, or raises up to 30 feet of new wall from floor to ceiling. A new wall may have doors and windows or be featureless. A creature in the new wall's space makes a DC 15 Dexterity save. On success, it moves into an unoccupied space on either side that it chooses. On failure, it is pushed up to the ceiling and falls on a randomly chosen side. For fall damage, use the Basic Rules falling rule: 1d6 bludgeoning damage per 10 feet fallen, maximum 20d6; it lands Prone unless it avoids the falling damage. This saving-throw effect cannot be Blocked.
   regional_effects:
-  - name: Scholarly atmosphere
+  - name: "Scholarly Atmosphere"
     description: Creatures within 1 mile of the lair have advantage on Intelligence checks.
-  - name: Lair admiration (charm effect)
+  - name: "Lair Admiration (Charm Effect)"
     description: |-
-      A creature that spends more than 24 hours in the lair over a week makes a DC 15 Wisdom save. On failure, it cannot speak poorly of the lair and, if it enjoyed itself there, is forthcoming with others about its enjoyment. This is the source's specific charm effect, not the Fascinated condition; it does not impose that condition's targeting restrictions. On a successful save the creature is unaware of the charm attempt.
-  - name: Sense chaotic visitors
+      A creature that spends more than 24 hours in the lair over a week makes a DC 15 Wisdom save. On failure, it cannot speak poorly of the lair and, if it enjoyed itself there, is forthcoming with others about its enjoyment. This is a specific charm effect, not the Fascinated condition; it does not impose that condition's targeting restrictions. On a successful save the creature is unaware of the charm attempt.
+  - name: "Sense Chaotic Visitors"
     description: |-
       The dragon knows when creatures with a chaotic alignment are within 3 miles of its lair, but does not learn their exact positions.
-  - name: Dragon's death
+  - name: "Dragon's Death"
     description: All regional effects end immediately if the dragon dies.
 - name: Adult Steel Dragon
   group: Steel dragons
@@ -280,13 +285,13 @@ entries:
 
     A dragon may simulate a humanoid lifetime, feign its death, and return under another identity. Steel-grey hair, metallic nails, or a steel accessory often betrays its heritage. It prefers to avoid violence and uses its nonlethal poisonous breath when forced to defend its home or friends.
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; these uses do not refresh at the start of each turn.
   - name: Limited Magic Immunity
     description: |-
       The dragon is unaffected and undetectable by spells of level 6 or lower unless it allows the spell to affect or detect it. It has advantage on saves against other spells and magical effects. Compare the current spell's actual level; a self-contained ability is not automatically a spell merely because its effect resembles one.
-  - name: Block and natural armor
+  - name: "Block and Natural Armor"
     description: |-
       Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states otherwise.
   actions:
@@ -307,45 +312,50 @@ entries:
       Each creature the dragon chooses within 120 feet that is aware of it makes a DC 19 Wisdom save. On failure, it becomes Afraid for 1 minute: subtract 1d8 from its d20 rolls; while it can detect the dragon, it must use movement actions at the start of its turn to move away or forfeit those actions. It repeats the save at the end of each of its turns, ending the effect on success. Success or the effect ending grants immunity to this dragon's Frightful Presence for 24 hours. Use the current Afraid condition, including its repeated-fear escalation. This saving-throw effect cannot be Blocked.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 60-foot line 5 feet wide: each creature in it makes a DC 18 Dexterity save, taking 54 (12d8) acid damage on failure or half on success. Poison fills a 60-foot cone: each creature in it makes a DC 18 Constitution save, taking 56 (16d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 60-foot line 5 feet wide: each creature in it makes a DC 18 Dexterity save, taking 54 (12d8) acid damage on failure or half on success.
+      * Poison fills a 60-foot cone: each creature in it makes a DC 18 Constitution save, taking 56 (16d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Huge size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn it may choose one option and pay its cost. It can use only one option at a time, and regains spent legendary actions at the start of its own turn. These are separate from its action, bonus action and reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: The dragon makes a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: The dragon makes one Tail attack, using its listed attack bonus, reach, Block DC and unblocked-strike
       damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each creature within 15 feet makes a DC 20 Dexterity save. On failure, it takes 15 (2d6 + 8) bludgeoning damage and is knocked Prone. On success, it takes no damage and is not knocked Prone. The dragon may then fly up to half its flying speed. This saving-throw area cannot be Blocked.
   lair_actions:
-  - name: Lair initiative
+  - name: "Lair Initiative"
     description: |-
       In its lair, on initiative count 20 (losing ties), the legendary dragon chooses one of the following lair actions. It cannot choose the same effect in consecutive rounds.
-  - name: Drain a spell slot
+  - name: "Drain a Spell Slot"
     description: |-
       Each creature the dragon chooses in the lair makes a DC 15 Intelligence save. On failure, it expends an available spell slot of its lowest unexpended level as though it had cast a spell. A creature without spell slots loses none; rest dice and other non-slot resources are not spell slots. The dragon gains 1d4 temporary HP for every spell level drained. Apply the current temporary-HP rules; these are temporary HP, not Arcane Health. This saving-throw effect cannot be Blocked.
-  - name: Falling rubble
+  - name: "Falling Rubble"
     description: |-
       A piece of ceiling falls into a 10-foot area within 120 feet of the dragon. Each creature in the area makes a DC 14 Dexterity save, taking 2d12 bludgeoning damage on failure, or half on success. A failure by 5 or more also knocks it Prone and Pins it beneath the rubble. Pinned prevents moving or changing prone/upright status but permits actions and bonus actions. It or an ally within 5 feet can use an action to move the rubble and end Pinned. This saving-throw area cannot be Blocked.
-  - name: Rearrange the lair
+  - name: "Rearrange the Lair"
     description: |-
-      The dragon lowers up to 30 feet of existing wall into the floor, or raises up to 30 feet of new wall from floor to ceiling. A new wall may have doors and windows or be featureless. A creature in the new wall's space makes a DC 15 Dexterity save. On success, it moves into an unoccupied space on either side that it chooses. On failure, it is pushed up to the ceiling and falls on a randomly chosen side. For the unspecified fall damage, use the existing Basic Rules falling rule: 1d6 bludgeoning damage per 10 feet fallen, maximum 20d6; it lands Prone unless it avoids the falling damage. This saving-throw effect cannot be Blocked.
+      The dragon lowers up to 30 feet of existing wall into the floor, or raises up to 30 feet of new wall from floor to ceiling. A new wall may have doors and windows or be featureless. A creature in the new wall's space makes a DC 15 Dexterity save. On success, it moves into an unoccupied space on either side that it chooses. On failure, it is pushed up to the ceiling and falls on a randomly chosen side. For fall damage, use the Basic Rules falling rule: 1d6 bludgeoning damage per 10 feet fallen, maximum 20d6; it lands Prone unless it avoids the falling damage. This saving-throw effect cannot be Blocked.
   regional_effects:
-  - name: Scholarly atmosphere
+  - name: "Scholarly Atmosphere"
     description: Creatures within 1 mile of the lair have advantage on Intelligence checks.
-  - name: Lair admiration (charm effect)
+  - name: "Lair Admiration (Charm Effect)"
     description: |-
-      A creature that spends more than 24 hours in the lair over a week makes a DC 15 Wisdom save. On failure, it cannot speak poorly of the lair and, if it enjoyed itself there, is forthcoming with others about its enjoyment. This is the source's specific charm effect, not the Fascinated condition; it does not impose that condition's targeting restrictions. On a successful save the creature is unaware of the charm attempt.
-  - name: Sense chaotic visitors
+      A creature that spends more than 24 hours in the lair over a week makes a DC 15 Wisdom save. On failure, it cannot speak poorly of the lair and, if it enjoyed itself there, is forthcoming with others about its enjoyment. This is a specific charm effect, not the Fascinated condition; it does not impose that condition's targeting restrictions. On a successful save the creature is unaware of the charm attempt.
+  - name: "Sense Chaotic Visitors"
     description: |-
       The dragon knows when creatures with a chaotic alignment are within 3 miles of its lair, but does not learn their exact positions.
-  - name: Dragon's death
+  - name: "Dragon's Death"
     description: All regional effects end immediately if the dragon dies.
 - name: Young Steel Dragon
   group: Steel dragons
@@ -387,7 +397,7 @@ entries:
   - name: Limited Magic Immunity
     description: |-
       The dragon is unaffected and undetectable by spells of level 4 or lower unless it allows the spell to affect or detect it. It has advantage on saves against other spells and magical effects. Compare the current spell's actual level; a self-contained ability is not automatically a spell merely because its effect resembles one.
-  - name: Block and natural armor
+  - name: "Block and Natural Armor"
     description: |-
       Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states otherwise.
   actions:
@@ -402,7 +412,12 @@ entries:
       Melee attack: +10 to hit; reach 5 ft.; one target; Block DC 18. On an unblocked strike, deal 13 (2d6 + 6) slashing damage.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 30-foot line 5 feet wide: each creature in it makes a DC 14 Dexterity save, taking 49 (11d8) acid damage on failure or half on success. Poison fills a 30-foot cone: each creature in it makes a DC 14 Constitution save, taking 42 (12d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 30-foot line 5 feet wide: each creature in it makes a DC 14 Dexterity save, taking 49 (11d8) acid damage on failure or half on success.
+      * Poison fills a 30-foot cone: each creature in it makes a DC 14 Constitution save, taking 42 (12d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Large size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.
@@ -446,7 +461,7 @@ entries:
   - name: Limited Magic Immunity
     description: |-
       The dragon is unaffected and undetectable by spells of level 2 or lower unless it allows the spell to affect or detect it. It has advantage on saves against other spells and magical effects. Compare the current spell's actual level; a self-contained ability is not automatically a spell merely because its effect resembles one.
-  - name: Block and natural armor
+  - name: "Block and Natural Armor"
     description: |-
       Block pool 0; Block check +0. Natural armor alone grants no extra Block and does not confer worn-armor proficiency. If an effect grants temporary Block, use Dexterity for its check unless that effect states otherwise.
   actions:
@@ -455,11 +470,16 @@ entries:
       Melee attack: +6 to hit; reach 5 ft.; one creature; Block DC 14. On an unblocked strike, deal 9 (1d10 + 4) piercing damage plus 3 (1d6) acid damage. The acid rider is part of the blockable attack.
   - name: Breath Attack (Recharge 5-6)
     description: |-
-      Choose acid or poison gas; both share one recharge. Acid fills a 15-foot line 5 feet wide: each creature in it makes a DC 11 Dexterity save, taking 22 (5d8) acid damage on failure or half on success. Poison fills a 15-foot cone: each creature in it makes a DC 11 Constitution save, taking 21 (6d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition. Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
+      Choose acid or poison gas; both share one recharge.
+
+      * Acid fills a 15-foot line 5 feet wide: each creature in it makes a DC 11 Dexterity save, taking 22 (5d8) acid damage on failure or half on success.
+      * Poison fills a 15-foot cone: each creature in it makes a DC 11 Constitution save, taking 21 (6d6) poison damage on failure or half on success. A creature reduced to 0 HP by this poison damage immediately stabilizes and awakens 1d6 hours later with 1 HP. Poison damage alone does not apply the Poisoned condition.
+
+      Neither breath area can be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5-6, regain this action. A short or long rest also restores the breath.
   - name: Change Shape
     description: |-
       The dragon takes the shape of a humanoid or beast of Medium size or smaller, choosing its physical appearance. A beast form must have CR no greater than the dragon's. Its statistics remain unchanged except for size. The form lasts until it uses this action to change again or return to its true form, drops to 0 HP, or dies. Using a breath weapon or natural attack immediately ends the transformation.
-- name: Adult Aetherium Alloy dragon
+- name: "Adult Aetherium Alloy Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Aetherium_Alloy_dragon
   encounter_theme:
@@ -493,7 +513,7 @@ entries:
   languages: Common, Draconic, Celestial, Infernal
   proficiency_bonus: '+7'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   - name: Heat Resistant
@@ -519,17 +539,17 @@ entries:
     description: |-
       Exhale energy in a 120-foot line, 10 feet wide. Each creature in the area makes a DC 21 Dexterity save, taking 20d6 radiant damage on a failure, or half as much on a success. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 15 feet makes a DC 25 Dexterity save. On a failure, it takes 3d6 + 10 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Magical Pulse (2 actions)
+  - name: "Magical Pulse (2 Actions)"
     description: |-
       Each other creature within 60 feet makes a DC 19 Constitution save. On a failure, it takes 3d10 radiant damage and is Hobbled for 1 minute. An affected creature repeats the save at the end of each of its turns, ending the effect on a success. On an initial success, it takes no damage and is not Hobbled. This saving-throw-only effect cannot be Blocked.
 - name: Aetherium Alloy Dragon Sovereign
@@ -566,7 +586,7 @@ entries:
   languages: All, telepathy 120 ft.
   proficiency_bonus: '+10'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   actions:
@@ -586,17 +606,17 @@ entries:
     description: |-
       Exhale arcane energy in a 120-foot line, 20 feet wide. Each creature in the area makes a DC 26 Dexterity save, taking 28d6 radiant damage on a failure, or half as much on a success. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 30 feet makes a DC 28 Dexterity save. On a failure, it takes 4d6 + 10 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Prismatic Pulse (3 actions)
+  - name: "Prismatic Pulse (3 Actions)"
     description: |-
       Each other creature within 60 feet makes a DC 26 Constitution save, taking 6d10 force damage and becoming Hobbled for 1 minute on a failure, or taking half damage without becoming Hobbled on a success. An affected creature repeats the save at the end of each of its turns, ending Hobbled on a success. This saving-throw-only effect cannot be Blocked.
   bonus_actions:
@@ -609,7 +629,7 @@ entries:
     changed_on: '2026-11-27'
     note: |-
       Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
-- name: Adult Cerithal Stone dragon
+- name: "Adult Cerithal Stone Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Cerithal_Stone_dragon
   encounter_theme:
@@ -643,7 +663,7 @@ entries:
   languages: Common, Draconic, Terran
   proficiency_bonus: '+6'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   actions:
@@ -663,24 +683,24 @@ entries:
     description: |-
       Exhale rocks in a 60-foot cone. Each creature in the area makes a DC 19 Dexterity save, taking 14d6 bludgeoning damage on a failure, or half as much on a success. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 15 feet makes a DC 22 Dexterity save. On a failure, it takes 3d6 + 8 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Stone Spike (2 actions)
+  - name: "Stone Spike (2 Actions)"
     description: |-
       A spike erupts at a point within 60 feet, targeting one creature the dragon can see there. The target makes a DC 19 Dexterity save, taking 4d10 piercing damage and becoming Pinned on a failure, or taking half damage without becoming Pinned on a success. A Pinned creature can use an action to make a DC 19 Strength check to break free. The spike remains as a 5-foot-tall obstacle that can provide cover or hinder movement. This saving-throw-only effect cannot be Blocked.
   bonus_actions:
   - name: Difficult Terrain Creation
     description: |-
       Turn the ground within 60 feet into difficult terrain for 1 minute. Overlapping uses do not stack, and a creature is affected only by the most recent expiry for its space.
-- name: Adult Dyspraxium Salt dragon
+- name: "Adult Dyspraxium Salt Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Dyspraxium_Salt_Dragon
   encounter_theme: Dungeons & lairs
@@ -712,7 +732,7 @@ entries:
   languages: Common, Draconic, Aquan
   proficiency_bonus: '+6'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   - name: Phasing Movement
@@ -735,20 +755,20 @@ entries:
     description: |-
       Exhale ghostly salt in a 60-foot cone. Each creature in the area makes a DC 20 Constitution save, taking 14d6 force damage on a failure, or half as much on a success. On a failure, the creature is also Hobbled until the end of its next turn. The breath can affect Ethereal creatures in the area. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 21 Dexterity save. On a failure, it takes 2d6 + 7 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Ghostly Drift (1 action)
+  - name: "Ghostly Drift (1 Action)"
     description: |-
       Move up to 20 feet by flying or swimming without provoking opportunity attacks, obeying Phasing Movement's restrictions.
-- name: Adult Erbion Essence dragon
+- name: "Adult Erbion Essence Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Erbion_Essence_dragon
   encounter_theme: [Dungeons & lairs, Forests]
@@ -779,7 +799,7 @@ entries:
   languages: Common, Draconic, Celestial
   proficiency_bonus: '+5'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   - name: Restorative Aura
@@ -798,24 +818,24 @@ entries:
   - name: Tail
     description: 'Melee attack: +10 to hit, reach 15 ft., one target; Block DC 18. Unblocked strike: 2d8 + 5 bludgeoning
       damage.'
-  - name: Healing Breath (Recharge 5-6; 3/day)
+  - name: "Healing Breath (Recharge 5-6; 3/Day)"
     description: |-
       Exhale restorative essence in a 60-foot cone. Each friendly living creature in the cone regains 6d8 + 6 HP. Each hostile undead creature in the cone makes a DC 18 Constitution save, taking 6d8 radiant damage on a failure, or half on a success. It has three uses per 24 hours and must also recharge between uses: after use, roll 1d6 at the start of each of its turns; on 5 or 6, this breath recharges. The saving-throw damage cannot be Blocked.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 18 Dexterity save. On a failure, it takes 2d6 + 5 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Vital Shelter (1 action)
+  - name: "Vital Shelter (1 Action)"
     description: |-
       One friendly living creature the dragon can see within 30 feet gains 5 temporary HP until the start of the dragon's next turn. Temporary HP do not stack.
-- name: Adult Euralite Gem dragon
+- name: "Adult Euralite Gem Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Euralite_Gem_dragon
   encounter_theme: Dungeons & lairs
@@ -846,7 +866,7 @@ entries:
   languages: Common, Draconic
   proficiency_bonus: '+5'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   - name: Illuminating Presence
@@ -869,20 +889,20 @@ entries:
     description: |-
       Exhale radiant light in a 60-foot cone. Each creature in the area makes a DC 18 Constitution save, taking 14d6 radiant damage on a failure, or half as much on a success. On a failure, the creature is also Blinded until the end of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 18 Dexterity save. On a failure, it takes 2d6 + 5 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Light Burst (2 actions)
+  - name: "Light Burst (2 Actions)"
     description: |-
       Each other creature within 15 feet makes a DC 18 Constitution save, taking 3d8 radiant damage and becoming Blinded until the start of the dragon's next turn on a failure, or taking half damage without becoming Blinded on a success. This saving-throw-only effect cannot be Blocked.
-- name: Adult Holmara Rock dragon
+- name: "Adult Holmara Rock Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Holmara_Rock_dragon
   encounter_theme:
@@ -915,7 +935,7 @@ entries:
   languages: Common, Draconic, Terran
   proficiency_bonus: '+6'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   - name: Stone Anchorage
@@ -938,20 +958,20 @@ entries:
     description: |-
       Exhale shattering rock in a 60-foot cone. Each creature in the area makes a DC 21 Strength save, taking 16d6 bludgeoning damage on a failure, or half as much on a success. On a failure, the creature also falls Prone. Ground in the cone becomes difficult terrain for 1 minute; overlapping uses do not stack. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 22 Dexterity save. On a failure, it takes 2d6 + 8 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Fault Line (2 actions)
+  - name: "Fault Line (2 Actions)"
     description: |-
       Create a fracture in a 60-foot line, 5 feet wide, originating at the dragon. Each creature in the line makes a DC 21 Dexterity save, taking 3d8 bludgeoning damage and falling Prone on a failure, or taking half damage without falling Prone on a success. This saving-throw-only effect cannot be Blocked.
-- name: Adult Lanthara Crystal dragon
+- name: "Adult Lanthara Crystal Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Lanthara_Crystal_dragon
   encounter_theme: Dungeons & lairs
@@ -982,7 +1002,7 @@ entries:
   languages: Common, Draconic, Celestial
   proficiency_bonus: '+5'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   actions:
@@ -1002,24 +1022,24 @@ entries:
     description: |-
       Exhale refracted light in a 60-foot cone. Each creature in the area makes a DC 18 Dexterity save, taking 12d6 radiant damage on a failure, or half as much on a success. On a failure, the creature is also Blinded until the end of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 18 Dexterity save. On a failure, it takes 2d6 + 5 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Prismatic Flash (2 actions)
+  - name: "Prismatic Flash (2 Actions)"
     description: |-
       Each other creature within 15 feet makes a DC 18 Constitution save. On a failure, it is Blinded until the end of its next turn. This effect deals no damage. This saving-throw-only effect cannot be Blocked.
   reactions:
-  - name: Crystal Reflection (3/day)
+  - name: "Crystal Reflection (3/Day)"
     description: |-
       When the dragon takes damage from a spell cast by a creature it can see within 60 feet, halve that damage against the dragon. The caster then takes damage of the same type equal to the amount prevented, rounded down. Reflected automatic damage cannot be Blocked and cannot itself trigger Crystal Reflection. It has three uses per 24 hours.
-- name: Adult Neodrakite dragon
+- name: "Adult Neodrakite Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Neodrakite_dragon
   encounter_theme:
@@ -1052,7 +1072,7 @@ entries:
   languages: Common, Draconic
   proficiency_bonus: '+5'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   actions:
@@ -1075,20 +1095,20 @@ entries:
     description: |-
       Exhale a magnetic pulse in a 60-foot cone. Each creature in the area makes a DC 18 Dexterity save, taking 12d6 lightning damage on a failure, or half as much on a success. On a failure, a creature wearing metal is pulled 10 feet toward the dragon; another creature is pushed 10 feet away. This movement cannot pass through solid obstacles, and the creature then falls Prone. On a success, no movement or Prone is applied. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 19 Dexterity save. On a failure, it takes 2d6 + 6 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Magnetic Pull (1 action)
+  - name: "Magnetic Pull (1 Action)"
     description: |-
-      Pull one creature the dragon can see within 60 feet that is wearing or holding metal up to 30 feet toward itself. The movement stops before solid obstacles and in the nearest available space; it deals no collision damage. This source-specific movement has no additional save.
-- name: Adult Samarkium Ore dragon
+      Pull one creature the dragon can see within 60 feet that is wearing or holding metal up to 30 feet toward itself. The movement stops before solid obstacles and in the nearest available space; it deals no collision damage. This movement has no additional save.
+- name: "Adult Samarkium Ore Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Samarkium_Ore_dragon
   encounter_theme: Dungeons & lairs
@@ -1120,7 +1140,7 @@ entries:
   languages: Common, Draconic
   proficiency_bonus: '+5'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   actions:
@@ -1140,24 +1160,24 @@ entries:
     description: |-
       Exhale toxic gas in a 60-foot cone. Each creature in the area makes a DC 18 Constitution save, taking 13d6 poison damage on a failure, or half as much on a success. On a failure, the creature is also Poisoned for 1 minute. It repeats the save at the end of each of its turns, ending Poisoned on a success. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 19 Dexterity save. On a failure, it takes 2d6 + 6 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Miasma Pulse (2 actions)
+  - name: "Miasma Pulse (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 18 Constitution save, taking 2d6 poison damage and becoming Poisoned until the start of the dragon's next turn on a failure, or taking half damage without becoming Poisoned on a success. This saving-throw-only effect cannot be Blocked.
   bonus_actions:
-  - name: Noxious Cloud (shares breath recharge)
+  - name: "Noxious Cloud (Shares Breath Recharge)"
     description: |-
       If Poison Breath is charged, expend that charge to create a 20-foot-radius sphere of toxic gas centered on a point it can see within 60 feet. The cloud lasts for 1 minute and is heavily obscured; a new cloud ends its previous one. A creature that starts its turn in the cloud makes a DC 18 Constitution save, taking 2d6 poison damage and becoming Poisoned until the end of that turn on a failure, or taking no damage and not becoming Poisoned on a success. This saving-throw damage cannot be Blocked. The shared breath charge recovers on a 5 or 6 on the start-of-turn d6 roll.
-- name: Adult Terbithal Resin dragon
+- name: "Adult Terbithal Resin Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Terbithal_Resin_dragon
   encounter_theme: [Dungeons & lairs, Forests]
@@ -1189,7 +1209,7 @@ entries:
   languages: Common, Draconic, Sylvan
   proficiency_bonus: '+6'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   actions:
@@ -1208,24 +1228,24 @@ entries:
   - name: Blinding Breath (Recharge 5-6)
     description: |-
       Exhale luminous resin in a 60-foot cone. Each creature in the area makes a DC 21 Constitution save, taking 14d6 radiant damage on a failure, or half as much on a success. On a failure, the creature is also Blinded until the end of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
-  - name: Amber Restraint (shares breath recharge)
+  - name: "Amber Restraint (Shares Breath Recharge)"
     description: |-
       If Blinding Breath is charged, expend that charge to coat a 20-foot square of ground it can see within 60 feet in sticky resin for 1 minute; a new square ends its previous one. The area is difficult terrain. Each creature on the ground in the square when it appears makes a DC 21 Dexterity save, becoming Pinned on a failure. A Pinned creature can use an action to make a DC 21 Strength check, ending Pinned on a success; the condition also ends when the resin disappears. A creature entering the square later is affected by difficult terrain but is not automatically Pinned. The shared breath charge recovers on a 5 or 6 on the start-of-turn d6 roll. This effect deals no damage and cannot be Blocked.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 22 Dexterity save. On a failure, it takes 2d6 + 8 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Resin Veil (2 actions)
+  - name: "Resin Veil (2 Actions)"
     description: |-
       One creature the dragon can see within 60 feet makes a DC 21 Constitution save, becoming Blinded until the end of its next turn on a failure. This effect deals no damage. This saving-throw-only effect cannot be Blocked.
-- name: Adult Thulmara Dust dragon
+- name: "Adult Thulmara Dust Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Thulmara_Dust_dragon
   encounter_theme:
@@ -1258,7 +1278,7 @@ entries:
   languages: Common, Draconic, Giant
   proficiency_bonus: '+5'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   - name: Chilling Aura
@@ -1281,20 +1301,20 @@ entries:
     description: |-
       Exhale icy dust in a 60-foot cone. Each creature in the area makes a DC 19 Constitution save, taking 14d6 cold damage on a failure, or half as much on a success. On a failure, the creature is also Hobbled until the end of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 19 Dexterity save. On a failure, it takes 2d6 + 6 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Rime Pulse (2 actions)
+  - name: "Rime Pulse (2 Actions)"
     description: |-
       One creature the dragon can see within 30 feet makes a DC 19 Constitution save, taking 4d6 cold damage and having its movement speed reduced by 10 feet until the end of its next turn on a failure, or taking half damage without the speed reduction on a success. This speed reduction does not stack with Chilling Aura. This saving-throw-only effect cannot be Blocked.
-- name: Adult Ytriun Metal dragon
+- name: "Adult Ytriun Metal Dragon"
   group: Tarta wiki - Mythos dragons
   reference: https://tarta.fandom.com/wiki/Ytriun_Metal_dragon
   encounter_theme:
@@ -1327,7 +1347,7 @@ entries:
   languages: Common, Draconic, Forge Cant
   proficiency_bonus: '+6'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, the dragon can choose to succeed instead. It has three uses per 24 hours; uses do not refresh each turn.
   - name: Heat Aura
@@ -1350,17 +1370,17 @@ entries:
     description: |-
       Exhale fire in a 60-foot cone. Each creature in the area makes a DC 19 Dexterity save, taking 13d6 fire damage on a failure, or half as much on a success. This saving-throw-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; on 5 or 6, this breath recharges.
   legendary_actions:
-  - name: Legendary action pool
+  - name: "Legendary Action Pool"
     description: |-
       The dragon has 3 legendary actions. At the end of another creature's turn, it can use one listed option and pay its cost. Use only one option at a time. It regains all spent legendary actions at the start of its own turn. These do not consume its action, bonus action or reaction.
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack using its printed attack bonus, reach, Block DC and unblocked-strike damage.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each other creature within 10 feet makes a DC 21 Dexterity save. On a failure, it takes 2d6 + 7 bludgeoning damage and falls Prone. On a success, it takes no damage and does not fall Prone. The dragon may then fly up to half its flying speed. This saving-throw-only effect cannot be Blocked.
-  - name: Molten Metal Surge (3 actions)
+  - name: "Molten Metal Surge (3 Actions)"
     description: |-
       Choose one creature or a 10-foot-radius area the dragon can see within 60 feet. A targeted creature makes a DC 19 Dexterity save. On a failure, it takes 4d10 fire damage and is coated in molten metal, taking another 2d10 fire damage at the start of each of its turns. On a success, it takes no damage and is not coated. The coating falls off after 1 minute; the creature or an adjacent ally can use an action to scrape it off or douse it in water to end it early. If an area is targeted instead, it is hazardous for 1 minute; a creature entering it for the first time on a turn or starting its turn there takes 2d10 fire damage, at most once per turn. A new hazardous area ends the dragon's previous one. This saving-throw-only and automatic damage cannot be Blocked.
 - name: Adult Red Dragon
@@ -1389,10 +1409,10 @@ entries:
   languages: Common, Draconic
   proficiency_bonus: '+6'
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When the dragon fails a saving throw, it may choose to succeed instead. Uses recover per day, not per long rest.
-  - name: Legendary action budget
+  - name: "Legendary Action Budget"
     description: |-
       Three legendary actions each round, recovered at the start of its turn. Spend only one option at a time, at the end of another creature's turn.
   actions:
@@ -1410,15 +1430,15 @@ entries:
   - name: Frightful Presence
     description: |-
       Each chosen creature within 120 ft. that is aware of the dragon makes a DC 19 Wisdom save. Failure applies Afraid for 1 minute. Repeat the save at the end of each affected turn; success ends the effect. A successful save or ending the effect grants immunity to this dragon's presence for 24 hours.
-  - name: Fire Breath (recharge 5–6)
+  - name: "Fire Breath (Recharge 5–6)"
     description: |-
       60 ft. cone; DC 21 Dexterity save. Failure: 63 (18d6) fire damage; success: half. This saving-throw-only damage cannot be Blocked. At the start of each turn while expended, roll 1d6; recharge on 5 or 6.
   legendary_actions:
-  - name: Detect (1 action)
+  - name: "Detect (1 Action)"
     description: Make a Wisdom (Perception) check.
-  - name: Tail Attack (1 action)
+  - name: "Tail Attack (1 Action)"
     description: Make one Tail attack.
-  - name: Wing Attack (2 actions)
+  - name: "Wing Attack (2 Actions)"
     description: |-
       Each creature within 10 ft. makes a DC 22 Dexterity save. Failure: 15 (2d6 + 8) bludgeoning damage and Prone. The dragon may then fly up to half its flying speed. Saving-throw-only damage cannot be Blocked.
 - name: Celestial Storm Dragon
@@ -1447,12 +1467,12 @@ entries:
   senses: blindsight 30 ft., darkvision 120 ft., passive Perception 24
   languages: Celestial, Common, Draconic
   traits:
-  - name: Resource timing
+  - name: "Resource Timing"
     description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
       this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
       one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
       actions do not create extra reactions.
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: When it fails a saving throw, it may choose to succeed instead; each choice expends one daily use.
   - name: Divine Awareness
     description: Knows when a deliberate spoken statement it hears is a lie. This does not read thoughts, reveal
@@ -1472,7 +1492,7 @@ entries:
   - name: Claw
     description: 'Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 + 5 slashing
       damage.'
-  - name: Storm Breath (recharge 5–6)
+  - name: "Storm Breath (Recharge 5–6)"
     description: 'Exhale a 90-ft. line 10 ft. wide. Each creature in it makes a DC 18 Dexterity save. Failure: 6d6
       lightning, 6d6 sonic and 6d6 fire damage, and Deafened for 1 minute. Success: half damage and no Deafened.
       A Deafened target repeats a DC 18 Constitution save at the end of each turn, ending it on success. After resolving
@@ -1525,7 +1545,7 @@ entries:
   description: |-
     A huge-scaled subterranean dragon that stalks deep rock, hardens its armor and exhales nightmares.
   traits:
-  - name: Legendary Resistance (3/day)
+  - name: "Legendary Resistance (3/Day)"
     description: |-
       When it fails a saving throw, it can choose to succeed instead, without an action. Three uses, regained after 24 hours.
   - name: Razor Scales
@@ -1562,14 +1582,158 @@ entries:
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 4; check +4. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   legendary_actions:
-  - name: Harden (1 point)
+  - name: "Harden (1 Point)"
     description: |-
       Gain +2 AC until the start of its next turn, raising its listed AC 23 to 25 before other independent modifiers. Reapplying refreshes the same benefit without stacking another +2. No extra Block or armor training is granted.
-  - name: Rock Burn (2 points)
+  - name: "Rock Burn (2 Points)"
     description: |-
       Every creature within 10 ft., including the dragon and its allies, makes a DC 22 Dexterity save, taking 21 (6d6) acid damage on failure or 0 on success. This saving-throw-only burst cannot be Blocked. After resolving it, the dragon may move up to its current burrowing speed (base 30 ft.), even through solid rock, if still able to move. This movement is additional to its ordinary turn’s movement and does not refresh any action. Normal opportunity-attack rules and its physical burrow endpoints apply.
-  - name: Tail Attack (1 point)
+  - name: "Tail Attack (1 Point)"
     description: |-
       Make one Tail attack with its normal attack roll, reach and Block.
   saving_throws: DEX +10, CON +13, INT +4, WIS +9
   skills: Perception +9
+
+- name: Anaconda Dragon
+  group: Serpentine dragons
+  encounter_theme:
+  - Jungles
+  - Swamps & marshes
+  - Dungeons & lairs
+  meta: Large dragon, chaotic evil
+  size: Large
+  type: dragon
+  alignment: chaotic evil
+  cr: '5'
+  xp: '1800'
+  ac: '13'
+  hp: '65'
+  speed: 35 ft., fly 80 ft., swim 35 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '19'
+    dex: '14'
+    con: '16'
+    int: '8'
+    wis: '12'
+    cha: '7'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  description: A winged, amphibious dragon with an anaconda body, color-changing scales and coils strong enough
+    to hold prey while it feeds.
+  traits:
+  - name: Amphibious
+    description: It breathes air and water.
+  - name: Changing Scales
+    description: It has advantage on Dexterity (Stealth) checks. Perception checks made to locate it have disadvantage.
+      This does not make it Invisible or allow hiding while plainly visible without cover or concealment.
+  - name: Coil Hold
+    description: |-
+      It can hold one creature with Constrict. The captive is Grappled and Snared: it cannot move and has disadvantage on Block checks. The dragon has advantage on Bite attacks against that captive. At the start of each of the captive's turns it makes one DC 16 Strength check without an action; success ends the hold, and failure deals 2d8 + 4 bludgeoning damage once. This recurring damage cannot be Blocked. The captive can also spend its action to make a DC 16 Strength or Dexterity check, ending the hold on success without another damage event on failure.
+
+      The dragon cannot Constrict another target while holding one. It can Constrict its current captive again for the attack's ordinary damage, without creating an additional hold or recurring-damage trigger. It can release the hold without an action. The hold ends if the dragon is Incapacitated or the captive leaves its 10-ft. reach. Carrying the captive halves the dragon's movement and is limited by its carrying capacity and space for both creatures.
+  - name: Inside the Dragon
+    description: |-
+      One swallowed creature can be inside it at a time, independently of its one Coil Hold. A swallowed creature is Blinded and Snared and has total cover against attacks and effects originating outside the dragon. At the start of each of the dragon’s turns, that captive takes 4d6 acid damage, which cannot be Blocked. Interior attacks use the dragon’s body AC 13 and reduce the same HP pool as external damage; the dragon cannot Block attacks from inside. The captive can attack from adjacent range subject to Blinded, or spend its action for a DC 16 Strength or Dexterity check to escape.
+
+      A successful escape places it Prone in a legal unoccupied space within 5 ft. of the dragon, or the nearest legal unoccupied space beyond that if no adjacent space can hold it; it cannot be placed inside a creature or solid object, and ordinary falling applies if unsupported. Leaving ends the swallowed conditions. The dragon can regurgitate the captive without an action using this same placement. If it dies, digestion stops and the captive is no longer Snared by it; spending 5 ft. of movement lets the captive crawl out using the same placement, ending Blinded from swallowing. An adjacent ally may spend an action to pull out a willing or Incapacitated captive, using the same placement.
+
+      The swallowed state is not a second Coil Hold. Swallowing alone imposes no extra suffocation timer. Breath deprivation already caused by the surroundings continues under its existing rule until the captive can breathe.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 10 ft., one creature; Block DC 14. Unblocked strike: 11 (2d6
+      + 4) piercing damage. The target then makes a DC 15 Constitution save, taking 24 (7d6) poison damage on
+      failure or half on success. A successful Block prevents both damage and this venom save.'
+  - name: Constrict
+    description: 'Melee attack: +6 to hit, reach 10 ft., one creature; Block DC 14. Unblocked strike: 2d8 + 4
+      bludgeoning damage and the target enters its Coil Hold if that hold is empty. No size cap is added to the
+      printed hold; moving a captive still requires sufficient carrying capacity. A Block prevents the hold.'
+  block_rules: 'Rested Block 2 = DEX modifier 2, minimum 0; check +2. Natural armor and natural weapons add no
+    equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that
+    attack''s Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage.
+    Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and
+    spend it first. Spent Block recovers after a rest.'
+  skills: Perception +4
+  senses: darkvision 60 ft., passive Perception 14
+  languages: —
+  bonus_actions:
+  - name: Swallow
+    description: Immediately after its unblocked Bite strike on its own turn against a Medium or smaller creature
+      still within 10 ft., spend its bonus action to attempt to swallow that creature. If its stomach is empty,
+      the target makes a DC 16 Dexterity save. Failure swallows it; success leaves it outside with no additional
+      damage. If it was in Coil Hold, swallowing ends that hold. This ability makes no extra Bite attack and uses
+      the Inside the Dragon procedure.
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Draconda
+- name: Rattlesnake Wyrm
+  group: Rattling forest dragons
+  encounter_theme:
+  - Forests
+  meta: Large dragon, unaligned
+  size: Large
+  type: dragon
+  alignment: unaligned
+  cr: '7'
+  xp: '2900'
+  ac: '17'
+  hp: '142'
+  speed: 40 ft., fly 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '20'
+    dex: '16'
+    con: '18'
+    int: '12'
+    wis: '14'
+    cha: '10'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  description: A rattlesnake-bodied forest dragon whose warning tail becomes a fear-inducing rattle when intruders
+    approach its hunting ground.
+  traits:
+  - name: Warning Rattle
+    description: It can sound a slow warning rattle audible up to 100 ft. as ordinary communication on its turn.
+      This warning alone inflicts no fear or other condition. The rapid, fear-inducing rattle requires the separate
+      action.
+  actions:
+  - name: Multiattack
+    description: Action; make one Bite attack and two Claws attacks. Resolve each attack and Block separately.
+  - name: Bite
+    description: 'Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 15 (2d8 +
+      6) piercing damage plus 7 (2d6) poison damage.'
+  - name: Claws
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 12 (2d6 + 5)
+      slashing damage.'
+  - name: Rapid Rattle
+    description: Action; every other creature within 60 ft. that can hear the rattle makes a DC 16 Wisdom save.
+      Failure makes it afraid of the dragon for 1 minute; success has no effect. Afraid imposes a −1d8 penalty
+      to d20 rolls, and while it can detect the dragon it must spend its move actions moving away at the start
+      of its turn or forfeit them. At the end of each affected creature's turns it repeats the Wisdom save, with
+      disadvantage if the dragon is within its line of sight, ending this fear on success. The rattle does not
+      reapply or extend fear to a creature already afraid from this dragon, so repeated uses cannot escalate or
+      indefinitely refresh that same fear. This save-only effect cannot be Blocked.
+  - name: Venom Spittle (Recharge 5–6)
+    description: Action; spit venom in a 90-ft.-long, 10-ft.-wide line originating at the dragon. Every other
+      creature in the line makes a DC 16 Constitution save. Failure deals 42 (12d6) poison damage and makes it
+      Blinded for 1 minute; success deals half damage and avoids Blinded. A Blinded creature or an adjacent helper
+      can spend an action and enough clean water or another harmless washing liquid to rinse its eyes, ending
+      this blindness early. A creature that cannot be Blinded ignores only that condition, not the damage. This
+      save-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; recharge
+      on 5–6.
+  block_rules: 'Rested Block 3 = DEX modifier 3, minimum 0; check +3. Natural armor and natural weapons add no
+    equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that
+    attack''s Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage.
+    Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and
+    spend it first. Spent Block recovers after a rest.'
+  skills: Stealth +7
+  senses: blindsight 120 ft., darkvision 120 ft., passive Perception 15
+  languages: —
+  reactions:
+  - name: Tail Slap
+    description: 'When a creature within 10 ft. hits the dragon with an attack, the dragon can spend its reaction
+      after that triggering attack is resolved to make this melee attack against that creature: +9 to hit, reach
+      10 ft., one target; Block DC 17. Unblocked strike: 14 (2d8 + 5) bludgeoning damage. The target then makes
+      a DC 16 Dexterity save; failure pushes it 30 ft. directly away from the dragon, while success prevents the
+      push. Stop at solid obstacles; no extra collision damage is added. A Block prevents both damage and the
+      push save. A triggering hit can qualify even if the dragon Blocks it, but the dragon must still be able
+      to react after that attack.'
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Rattlewyrm

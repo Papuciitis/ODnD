@@ -1,5 +1,68 @@
 # Patch notes
 
+## 2026-12-09 - Apply Dev JSON rule feedback
+
+- Applied six approvals and seven rejections, published Sanguine Blade, and incorporated the explicit spell, class and creature corrections supplied with undecided reviews.
+- Removed the selected class hex abilities and references while keeping other choices and their stat effects. Adversary’s extra Pursuant choice now excludes the removed hex path without changing ordinary Monk choices.
+- Rewrote the pending rune and sweep proposals as The Great Infernal Rune and Wind-slice Slash, with proposed upgrade menus and visible questions. Updated the other reviewed drafts and kept them pending.
+- Monster rule questions now display the normal creature statblock. Ability reviews can show a proposed spell card alongside their original source ability. Original sources and the feedback export are archived outside the site.
+
+## 2026-12-08 - Reset Dev JSON
+
+- Added Reset beside the global Dev JSON download and Reset Dev JSON in Pending reviews. Both confirm before clearing this browser's saved decisions, review requests and notes.
+- Refresh open controls after reset, retain downloaded backups for import, and preserve character saves and published rules. A failed reset keeps feedback available and reports the storage problem.
+
+## 2026-12-07 — Apply follow-up review decisions
+
+- Applied 16 author approvals and removed 8 rejected cards while retaining 20 More review decisions with their notes. Earlier decisions remain recorded.
+- Published the approved spells, added Animal Cant as a Firbolg option with two uses per rest, clarified the reviewed spell/equipment rules, and replaced Thunder God’s Wrath with Wrathful Thunder.
+- Applied the requested Cleanse, Shadowwarp and Alchemist corrections. Rewrote pending hex/creature drafts, added the Aether Collapse spell comparison, and enabled dual-tradition Lifesight review filters.
+- Kept unresolved mechanics in Pending reviews and saved original sources and exports outside the site.
+
+## 2026-12-07 - Request entry reviews and export Dev JSON
+
+- Added a Bring into review checkbox to every individual compendium entry, including Pending reviews. Checking opens a dialog for an optional note; requests and notes persist in this browser and can be edited or cleared.
+- Added a small Dev JSON download at the top right. It includes all saved entry requests plus existing Pending reviews decisions and notes, from every page. The review section's backup download exports the same notebook, and imports still accept older feedback files.
+- Included exact section, entry ID, source, group and name with each request so future review applications can locate the intended rule directly. Published rules, trees and calculations are unchanged.
+
+## 2026-12-07 - Apply author decisions from Pending reviews
+
+- Published ten approved hex conversions as ordinary spells/cantrips and applied seven approved spreadsheet versions, including Shocking Grasp's higher-level text only and Savat's Desperate Rune at Occult 4.
+- Removed 255 rejected and 17 completed cards from Pending reviews. Kept 37 More review decisions and their notes, preserved cleared decisions and worksheet coverage, and prevented resolved generated cards from returning on rebuild.
+- Applied nine direct site corrections from rejected-comparison notes. Added the requested spell-overlap findings, restored Bloomguard's canonical plant display, and formatted the Summoned Blade upgrade comparison.
+- Updated linked creature spell text, resolved the old Slow/Override Undead questions, retained Corrode's remaining incomplete upgrade, and recorded the approved Darkness range conflict for review. Original exports and affected sources remain outside the site.
+
+## 2026-12-07 - Rule questions and compendium proofreading
+
+- Added all 68 spell questions to Pending reviews with explanatory notes, full current-rule context, source links and the existing decision/notes controls. Added another 83 cards covering 97 distinct questions from the other compendiums, including previously documented issues that had no review card.
+- Reviewed 1,802 other current entries, including the 15 creatures added during this work. Corrected titles, spelling, paragraph/list breaks and non-rule editorial text. Preserved rule values, restrictions, unfinished source evidence, tree structure and calculated effects; unresolved rules remain author decisions.
+- Kept original sources outside the site. Corrected current references alongside renamed titles, preserved internal choice values, and fixed named class options so nested rule bullets cannot become sibling choices.
+
+## 2026-12-06 - Polish confirmed spell names and rules
+
+- Reviewed all 568 active spells and cantrips, including upgrades. Corrected spelling and title capitalization, cleaned paragraphs and lists, and removed two editorial notes from ability text.
+- Kept authored mechanics, numeric values and IDs; updated current spell links to the cleaned titles. Source evidence, unfinished spells and pending decisions remain available.
+- Saved the originals outside the site and recorded substantive rule questions in the AI notes of interest.
+
+## 2026-12-06 - Track incomplete workbook spells in Pending reviews
+
+- Added missing-source review cards for Staff of thorns enchantment and Cloud-burst, explaining their absent effects and other unspecified fields.
+- Expanded the existing Jackal spirits TODO review with the copied Offer intelligence placeholder and the author decisions still needed. It remains one review, with its possible counterparts retained.
+- Source-issue notes stay visible on the review pages and worksheet coverage. All three keep their normal spell-list entries, decision checkboxes and editable reviewer notes. Game rules and character calculations are unchanged.
+
+## 2026-12-06 - Add the missing Excel spells and cantrips
+
+- Added all 117 previously unrepresented named worksheet entries to the normal spell list: 5 cantrips and 112 levelled spells. Their rules, levels, tags, passives, higher-level effects and upgrades are authored in five readable YAML collections under `data/spells/`.
+- Kept existing spell versions and their pending comparisons. Worksheet coverage now links the added spells and reports no named entries missing from the spell list, without opening new comparisons against a spell's own imported source.
+- Retained the workbook's two missing-effect entries and copied Jackal TODO as visibly incomplete source material. No missing rules were invented. Four creature references use existing canonical profiles.
+- Spell upgrade choices now recognize the final plain number in an explicit level list and a single choice when learning a spell. Existing character metadata and existing upgrade profiles are preserved.
+
+## 2026-12-06 - Complete spreadsheet spell comparisons and review notes
+
+- Checked all 364 named spells and the incomplete unnamed row in the supplied workbook. Pending reviews now compares 247 supported overlaps and 15 explicitly marked possible overlaps with complete current site versions, including upgrades, passive rules and higher-level effects. The coverage list accounts for all rows, including those without a confirmed counterpart.
+- Added Approved, Rejected and More review checkboxes with editable notes to every pending spell and ability review. Feedback saves in the browser; JSON backup export/import supports sharing and recovery.
+- Kept the original workbook and complete spell-row evidence outside the published site. No current spells, abilities or character calculations were replaced or approved by these additions.
+
 ## 2026-12-05 - Elf ability reuse proposals
 
 - Added the 109 annotated ability selections and the unresolved Net to Pending reviews, alongside the existing spell drafts. Each has its complete source description, V.'s destination note, a proposal, findings and questions; verified existing-rule comparisons link to their owning entries.

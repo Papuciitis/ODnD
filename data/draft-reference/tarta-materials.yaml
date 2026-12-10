@@ -2,30 +2,18 @@ section: rules
 entries:
 - name: Neodrakite
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 300 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 300 gp.
   sections:
-  - heading: Golem infusion
-    body: As an action, the golem creates a magnetic pulse affecting metallic objects within 10 feet. It may move
-      unattended metal objects up to 10 feet toward or away from itself. A creature holding a targeted metal item
-      makes a DC 14 Strength save; on failure, it drops one such item in its space. The pulse does not move or damage
-      the creature. This saving-throw-only effect cannot be Blocked. Only loose handheld objects weighing at most
-      50 pounds each may be moved; anchored objects, structures and worn armor are unaffected. A held weapon uses
-      the printed disarm save.
-  - heading: Weapon infusion
-    body: As an action while wielding the infused weapon, create a magnetic pulse affecting metallic objects within
-      10 feet. Move unattended metal objects up to 10 feet toward or away from you. A creature holding a targeted
-      metal item makes a DC 16 Strength save; on failure, it drops one such item in its space. The pulse does not
-      move or damage the creature and cannot be Blocked. Only loose handheld objects weighing at most 50 pounds
-      each may be moved; anchored objects, structures and worn armor are unaffected. A held weapon uses the printed
-      disarm save.
-  - heading: Bastion aura
-    body: As an action while within 20 feet of your Bastion, create the weapon infusion magnetic pulse centered
-      on the Bastion, with a 20-foot radius and DC 16 Strength save. Unattended metal objects move up to 10 feet
-      toward or away from the Bastion; holders that fail drop one targeted metal item in their space. The pulse
-      does not move creatures and cannot be Blocked. Only loose handheld objects weighing at most 50 pounds each
-      may be moved; anchored objects, structures and worn armor are unaffected. A held weapon uses the printed disarm
-      save.
+  - heading: "Golem Infusion"
+    body: |-
+      As an action, the golem creates a magnetic pulse affecting metallic objects within 10 feet. It may move unattended metal objects up to 10 feet toward or away from itself. A creature holding a targeted metal item makes a DC 14 Strength save; on failure, it drops one such item in its space. The pulse does not move or damage the creature. This saving-throw-only effect cannot be Blocked. Only loose handheld objects weighing at most 50 pounds each may be moved; anchored objects, structures and worn armor are unaffected. A held weapon uses the printed disarm save.
+  - heading: "Weapon Infusion"
+    body: |-
+      As an action while wielding the infused weapon, create a magnetic pulse affecting metallic objects within 10 feet. Move unattended metal objects up to 10 feet toward or away from you. A creature holding a targeted metal item makes a DC 16 Strength save; on failure, it drops one such item in its space. The pulse does not move or damage the creature and cannot be Blocked. Only loose handheld objects weighing at most 50 pounds each may be moved; anchored objects, structures and worn armor are unaffected. A held weapon uses the printed disarm save.
+  - heading: "Bastion Aura"
+    body: |-
+      As an action while within 20 feet of your Bastion, create the weapon infusion magnetic pulse centered on the Bastion, with a 20-foot radius and DC 16 Strength save. Unattended metal objects move up to 10 feet toward or away from the Bastion; holders that fail drop one targeted metal item in their space. The pulse does not move creatures and cannot be Blocked. Only loose handheld objects weighing at most 50 pounds each may be moved; anchored objects, structures and worn armor are unaffected. A held weapon uses the printed disarm save.
   source_golem_option:
     id: tarta-material:neodrakite
     aliases: [Neodrakite]
@@ -62,19 +50,18 @@ entries:
     objects and worn armor. This completes the source object-size omission without moving vehicles or fortifications.
 - name: Cerithal Stone
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 200 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 200 gp.
   sections:
-  - heading: Golem infusion
-    body: Each ground space the golem leaves while moving becomes difficult terrain until the start of its next
-      turn. The trail occupies the spaces the golem occupied; overlapping trail spaces do not multiply movement
-      costs. It affects creatures on the ground, not flying creatures.
-  - heading: Weapon infusion
-    body: After an unblocked strike with the infused weapon, ground within 5 feet of the struck target becomes difficult
-      terrain until the start of your next turn. Overlapping areas do not multiply movement costs.
-  - heading: Bastion aura
-    body: Ground within 20 feet of the Bastion is difficult terrain for the Bastion's duration. Overlapping difficult
-      terrain does not multiply movement costs.
+  - heading: "Golem Infusion"
+    body: |-
+      Each ground space the golem leaves while moving becomes difficult terrain until the start of its next turn. The trail occupies the spaces the golem occupied; overlapping trail spaces do not multiply movement costs. It affects creatures on the ground, not flying creatures.
+  - heading: "Weapon Infusion"
+    body: |-
+      After an unblocked strike with the infused weapon, ground within 5 feet of the struck target becomes difficult terrain until the start of your next turn. Overlapping areas do not multiply movement costs.
+  - heading: "Bastion Aura"
+    body: |-
+      Ground within 20 feet of the Bastion is difficult terrain for the Bastion's duration. Overlapping difficult terrain does not multiply movement costs.
   source_golem_option:
     id: tarta-material:cerithal-stone
     aliases: [Cerithal Stone]
@@ -103,17 +90,18 @@ entries:
     the creator's next turn. The Bastion terrain lasts while the Bastion does.
 - name: Lanthara Crystal
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 400 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 400 gp.
   sections:
-  - heading: Golem infusion
-    body: Increase the golem's Armor Class by 2 while this infusion is present. The ordinary Geochemical Golem AC
-      16 becomes AC 18. This does not add Block, armor training or damage reduction.
-  - heading: Weapon infusion
-    body: The infused weapon emits bright light in a 20-foot radius and dim light for another 20 feet while wielded.
-      This is illumination, not radiant damage.
-  - heading: Bastion aura
-    body: The Bastion sheds bright light in a 40-foot radius for its duration. It causes no radiant damage.
+  - heading: "Golem Infusion"
+    body: |-
+      Increase the golem's Armor Class by 2 while this infusion is present. The ordinary Geochemical Golem AC 16 becomes AC 18. This does not add Block, armor training or damage reduction.
+  - heading: "Weapon Infusion"
+    body: |-
+      The infused weapon emits bright light in a 20-foot radius and dim light for another 20 feet while wielded. This is illumination, not radiant damage.
+  - heading: "Bastion Aura"
+    body: |-
+      The Bastion sheds bright light in a 40-foot radius for its duration. It causes no radiant damage.
   source_golem_option:
     id: tarta-material:lanthara-crystal
     aliases: [Lanthara Crystal]
@@ -143,20 +131,18 @@ entries:
     Extra AC is not additional Block.
 - name: Samarkium Ore
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 250 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 250 gp.
   sections:
-  - heading: Golem infusion
-    body: At the start of the golem's turn, each other creature within 5 feet takes 1d6 poison damage. This automatic
-      cloud affects allies as well as enemies, permits no save, does not itself apply Poisoned, and cannot be Blocked.
-  - heading: Weapon infusion
-    body: After an unblocked strike with the infused weapon, the struck creature makes a DC 16 Constitution save.
-      On failure, it takes an additional 1d6 poison damage and becomes Poisoned until the end of its next turn.
-      On success, neither rider applies. The save does not allow a Block against the poison after an unblocked strike.
-  - heading: Bastion aura
-    body: A creature that starts its turn within 20 feet of the Bastion makes a DC 16 Constitution save. On failure,
-      it takes 1d6 poison damage and is Poisoned until the end of that turn; on success, neither effect applies.
-      Allies and enemies are affected. This saving-throw-only effect cannot be Blocked.
+  - heading: "Golem Infusion"
+    body: |-
+      At the start of the golem's turn, each other creature within 5 feet takes 1d6 poison damage. This automatic cloud affects allies as well as enemies, permits no save, does not itself apply Poisoned, and cannot be Blocked.
+  - heading: "Weapon Infusion"
+    body: |-
+      After an unblocked strike with the infused weapon, the struck creature makes a DC 16 Constitution save. On failure, it takes an additional 1d6 poison damage and becomes Poisoned until the end of its next turn. On success, neither rider applies. The save does not allow a Block against the poison after an unblocked strike.
+  - heading: "Bastion Aura"
+    body: |-
+      A creature that starts its turn within 20 feet of the Bastion makes a DC 16 Constitution save. On failure, it takes 1d6 poison damage and is Poisoned until the end of that turn; on success, neither effect applies. Allies and enemies are affected. This saving-throw-only effect cannot be Blocked.
   source_golem_option:
     id: tarta-material:samarkium-ore
     aliases: [Samarkium Ore]
@@ -187,17 +173,18 @@ entries:
     until the end of the affected creature's current turn.
 - name: Euralite Gem
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 150 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 150 gp.
   sections:
-  - heading: Golem infusion
-    body: The golem sheds bright light in a 20-foot radius and dim light for another 20 feet. It causes no damage.
-  - heading: Weapon infusion
-    body: The wielded infused weapon sheds bright light in a 20-foot radius and dim light for another 20 feet. It
-      causes no damage.
-  - heading: Bastion aura
-    body: The Bastion sheds bright light in a 20-foot radius and dim light for another 20 feet for its duration.
-      It causes no damage.
+  - heading: "Golem Infusion"
+    body: |-
+      The golem sheds bright light in a 20-foot radius and dim light for another 20 feet. It causes no damage.
+  - heading: "Weapon Infusion"
+    body: |-
+      The wielded infused weapon sheds bright light in a 20-foot radius and dim light for another 20 feet. It causes no damage.
+  - heading: "Bastion Aura"
+    body: |-
+      The Bastion sheds bright light in a 20-foot radius and dim light for another 20 feet for its duration. It causes no damage.
   source_golem_option:
     id: tarta-material:euralite-gem
     aliases: [Euralite Gem]
@@ -225,18 +212,18 @@ entries:
     for both.
 - name: Gadolix Shard
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 350 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 350 gp.
   sections:
-  - heading: Golem infusion
-    body: Each unblocked Slam strike by the golem deals an additional 1d8 fire damage. The fire is part of the blockable
-      attack, so a successful Block negates this rider with the Slam.
-  - heading: Weapon infusion
-    body: Each unblocked strike with the infused weapon deals an additional 1d8 fire damage. This is part of that
-      blockable attack.
-  - heading: Bastion aura
-    body: A creature that starts its turn within 20 feet of the Bastion takes 1d8 fire damage. This automatic aura
-      affects allies and enemies, permits no save, and cannot be Blocked.
+  - heading: "Golem Infusion"
+    body: |-
+      Each unblocked Slam strike by the golem deals an additional 1d8 fire damage. The fire is part of the blockable attack, so a successful Block negates this rider with the Slam.
+  - heading: "Weapon Infusion"
+    body: |-
+      Each unblocked strike with the infused weapon deals an additional 1d8 fire damage. This is part of that blockable attack.
+  - heading: "Bastion Aura"
+    body: |-
+      A creature that starts its turn within 20 feet of the Bastion takes 1d8 fire damage. This automatic aura affects allies and enemies, permits no save, and cannot be Blocked.
   source_golem_option:
     id: tarta-material:gadolix-shard
     aliases: [Gadolix Shard]
@@ -262,18 +249,18 @@ entries:
     or long rest.
 - name: Ytriun Metal
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 300 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 300 gp.
   sections:
-  - heading: Golem infusion
-    body: At the start of the golem's turn, each other creature within 5 feet takes 1d6 fire damage. This automatic
-      heat affects allies and enemies, permits no save, and cannot be Blocked.
-  - heading: Weapon infusion
-    body: At the start of your turn while wielding the infused weapon, each other creature within 5 feet of you
-      takes 1d6 fire damage. This automatic heat affects allies and enemies, permits no save, and cannot be Blocked.
-  - heading: Bastion aura
-    body: A creature that starts its turn within 20 feet of the Bastion takes 1d6 fire damage. This automatic heat
-      affects allies and enemies, permits no save, and cannot be Blocked.
+  - heading: "Golem Infusion"
+    body: |-
+      At the start of the golem's turn, each other creature within 5 feet takes 1d6 fire damage. This automatic heat affects allies and enemies, permits no save, and cannot be Blocked.
+  - heading: "Weapon Infusion"
+    body: |-
+      At the start of your turn while wielding the infused weapon, each other creature within 5 feet of you takes 1d6 fire damage. This automatic heat affects allies and enemies, permits no save, and cannot be Blocked.
+  - heading: "Bastion Aura"
+    body: |-
+      A creature that starts its turn within 20 feet of the Bastion takes 1d6 fire damage. This automatic heat affects allies and enemies, permits no save, and cannot be Blocked.
   source_golem_option:
     id: tarta-material:ytriun-metal
     aliases: [Ytriun Metal]
@@ -301,19 +288,18 @@ entries:
   - The golem and weapon heat exclude the originating golem or wielder itself; they do not exempt nearby allies.
 - name: Erbion Essence
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 450 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 450 gp.
   sections:
-  - heading: Golem infusion
-    body: As an action once on its turn, the golem touches itself or an ally and restores 1d8 HP to that creature,
-      up to its maximum HP. It cannot use this action more than once during the same turn.
-  - heading: Weapon infusion
-    body: As a bonus action once on your turn while wielding the infused weapon, touch a creature and restore 1d8
-      HP to it, up to its maximum HP.
-  - heading: Bastion aura
-    body: An ally of the Bastion's creator that starts its turn within 20 feet of the Bastion regains 1d8 HP, up
-      to its maximum HP. The creator counts as an ally of itself for this effect. A creature benefits from this
-      Bastion's healing only once per turn.
+  - heading: "Golem Infusion"
+    body: |-
+      As an action once on its turn, the golem touches itself or an ally and restores 1d8 HP to that creature, up to its maximum HP. It cannot use this action more than once during the same turn.
+  - heading: "Weapon Infusion"
+    body: |-
+      As a bonus action once on your turn while wielding the infused weapon, touch a creature and restore 1d8 HP to it, up to its maximum HP.
+  - heading: "Bastion Aura"
+    body: |-
+      An ally of the Bastion's creator that starts its turn within 20 feet of the Bastion regains 1d8 HP, up to its maximum HP. The creator counts as an ally of itself for this effect. A creature benefits from this Bastion's healing only once per turn.
   source_golem_option:
     id: tarta-material:erbion-essence
     aliases: [Erbion Essence]
@@ -342,21 +328,18 @@ entries:
     Healing does not raise HP above the recipient's maximum.
 - name: Thulmara Dust
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 200 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 200 gp.
   sections:
-  - heading: Golem infusion
-    body: At the start of the golem's turn, enemies within 10 feet have their movement speeds reduced by 10 feet,
-      to a minimum of 0, until the start of the golem's next turn. This speed reduction does not stack with itself.
-      It is not the old slow spell and does not grant a saving throw or a separate condition.
-  - heading: Weapon infusion
-    body: After an unblocked strike with the infused weapon, the struck creature makes a DC 16 Constitution save.
-      On failure, its movement speeds are reduced by 10 feet, to a minimum of 0, until the end of its next turn.
-      On success, the rider does not apply. Repeated applications do not stack.
-  - heading: Bastion aura
-    body: A creature that starts its turn within 20 feet of the Bastion makes a DC 16 Constitution save. On failure,
-      its movement speeds are reduced by 10 feet, to a minimum of 0, until the end of that turn; on success, the
-      rider does not apply. Allies and enemies are affected. Repeated applications do not stack.
+  - heading: "Golem Infusion"
+    body: |-
+      At the start of the golem's turn, enemies within 10 feet have their movement speeds reduced by 10 feet, to a minimum of 0, until the start of the golem's next turn. This speed reduction does not stack with itself. It does not grant a saving throw or a separate condition.
+  - heading: "Weapon Infusion"
+    body: |-
+      After an unblocked strike with the infused weapon, the struck creature makes a DC 16 Constitution save. On failure, its movement speeds are reduced by 10 feet, to a minimum of 0, until the end of its next turn. On success, the rider does not apply. Repeated applications do not stack.
+  - heading: "Bastion Aura"
+    body: |-
+      A creature that starts its turn within 20 feet of the Bastion makes a DC 16 Constitution save. On failure, its movement speeds are reduced by 10 feet, to a minimum of 0, until the end of that turn; on success, the rider does not apply. Allies and enemies are affected. Repeated applications do not stack.
   source_golem_option:
     id: tarta-material:thulmara-dust
     aliases: [Thulmara Dust]
@@ -388,20 +371,18 @@ entries:
     is retained rather than converting it to Hobbled, whose current effects are different.
 - name: Holmara Rock
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 400 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 400 gp.
   sections:
-  - heading: Golem infusion
-    body: Add +2 to the golem's melee attack rolls and melee damage rolls. Its ordinary Slam becomes +9 to hit,
-      Block DC 17, and 2d8 + 6 bludgeoning damage. This does not improve ranged attacks, saving-throw DCs, Armor
-      Class or Block checks.
-  - heading: Weapon infusion
-    body: Each unblocked strike with the infused weapon deals an additional 1d6 bludgeoning damage. This is part
-      of that blockable attack.
-  - heading: Bastion aura
-    body: Allies of the Bastion's creator within 20 feet gain +1 to attack rolls and attack damage rolls. The creator
-      counts as its own ally. The bonus ends immediately on leaving the aura and does not stack with another instance
-      of this same Bastion effect.
+  - heading: "Golem Infusion"
+    body: |-
+      Add +2 to the golem's melee attack rolls and melee damage rolls. Its ordinary Slam becomes +9 to hit, Block DC 17, and 2d8 + 6 bludgeoning damage. This does not improve ranged attacks, saving-throw DCs, Armor Class or Block checks.
+  - heading: "Weapon Infusion"
+    body: |-
+      Each unblocked strike with the infused weapon deals an additional 1d6 bludgeoning damage. This is part of that blockable attack.
+  - heading: "Bastion Aura"
+    body: |-
+      Allies of the Bastion's creator within 20 feet gain +1 to attack rolls and attack damage rolls. The creator counts as its own ally. The bonus ends immediately on leaving the aura and does not stack with another instance of this same Bastion effect.
   source_golem_option:
     id: tarta-material:holmara-rock
     aliases: [Holmara Rock]
@@ -434,26 +415,18 @@ entries:
     to its Strength score. The ordinary +7 Slam becomes +9, so its ordinary Block DC becomes 17.
 - name: Dyspraxium Salt
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 350 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 350 gp.
   sections:
-  - heading: Golem infusion
-    body: As a bonus action once on its turn, the golem becomes incorporeal until the end of that turn. During its
-      movement, it may pass through creatures and objects as difficult terrain. It must finish in an unoccupied
-      space outside solid matter. If it ends inside solid matter, it takes 5 force damage that cannot be Blocked
-      and moves to the nearest unoccupied space outside that matter. This does not otherwise grant damage resistance
-      or immunity.
-  - heading: Weapon infusion
-    body: Once on your turn while wielding the infused weapon, you may move up to 10 feet through creatures and
-      objects as difficult terrain. This uses your movement and is not a teleport. You must finish in an unoccupied
-      space outside solid matter; if you do not, take 5 force damage that cannot be Blocked and move to the nearest
-      unoccupied space outside that matter. No other resistance or immunity is granted.
-  - heading: Bastion aura
-    body: Once on its turn, an ally of the Bastion's creator that is within 20 feet of the Bastion may move up to
-      10 feet through creatures and objects as difficult terrain, using its movement. The creator counts as its
-      own ally. It must finish in an unoccupied space outside solid matter; otherwise it takes 5 force damage that
-      cannot be Blocked and moves to the nearest unoccupied space outside that matter. This grants no other resistance
-      or immunity.
+  - heading: "Golem Infusion"
+    body: |-
+      As a bonus action once on its turn, the golem becomes incorporeal until the end of that turn. During its movement, it may pass through creatures and objects as difficult terrain. It must finish in an unoccupied space outside solid matter. If it ends inside solid matter, it takes 5 force damage that cannot be Blocked and moves to the nearest unoccupied space outside that matter. This does not otherwise grant damage resistance or immunity.
+  - heading: "Weapon Infusion"
+    body: |-
+      Once on your turn while wielding the infused weapon, you may move up to 10 feet through creatures and objects as difficult terrain. This uses your movement and is not a teleport. You must finish in an unoccupied space outside solid matter; if you do not, take 5 force damage that cannot be Blocked and move to the nearest unoccupied space outside that matter. No other resistance or immunity is granted.
+  - heading: "Bastion Aura"
+    body: |-
+      Once on its turn, an ally of the Bastion's creator that is within 20 feet of the Bastion may move up to 10 feet through creatures and objects as difficult terrain, using its movement. The creator counts as its own ally. It must finish in an unoccupied space outside solid matter; otherwise it takes 5 force damage that cannot be Blocked and moves to the nearest unoccupied space outside that matter. This grants no other resistance or immunity.
   source_golem_option:
     id: tarta-material:dyspraxium-salt
     aliases: [Dyspraxium Salt]
@@ -488,20 +461,18 @@ entries:
     undefined end-inside-matter outcome. No general incorporeal damage defenses are inferred.
 - name: Terbithal Resin
   group: Tarta Homebrewery - Materials
-  description: A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications.
-    Its Geochemical Golem component costs 300 gp.
+  description: |-
+    A rare material with distinct Geochemical Golem, infused-weapon and Geomorphic Bastion applications. Its Geochemical Golem component costs 300 gp.
   sections:
-  - heading: Golem infusion
-    body: After an unblocked Geochemical Blast strike, its target makes a DC 14 Constitution save. On failure, the
-      target is Blinded until the end of its next turn; on success, it is not Blinded. The Blast's ordinary damage
-      is unchanged. A successful Block against the Blast prevents both its damage and this rider.
-  - heading: Weapon infusion
-    body: After an unblocked strike with the infused weapon, the struck creature makes a DC 16 Constitution save.
-      On failure, it is Blinded until the end of its next turn; on success, it is not Blinded.
-  - heading: Bastion aura
-    body: An enemy that starts its turn within 20 feet of the Bastion makes a DC 16 Constitution save. On failure,
-      it is Blinded until the end of that turn; on success, it is not Blinded. This saving-throw-only effect cannot
-      be Blocked.
+  - heading: "Golem Infusion"
+    body: |-
+      After an unblocked Geochemical Blast strike, its target makes a DC 14 Constitution save. On failure, the target is Blinded until the end of its next turn; on success, it is not Blinded. The Blast's ordinary damage is unchanged. A successful Block against the Blast prevents both its damage and this rider.
+  - heading: "Weapon Infusion"
+    body: |-
+      After an unblocked strike with the infused weapon, the struck creature makes a DC 16 Constitution save. On failure, it is Blinded until the end of its next turn; on success, it is not Blinded.
+  - heading: "Bastion Aura"
+    body: |-
+      An enemy that starts its turn within 20 feet of the Bastion makes a DC 16 Constitution save. On failure, it is Blinded until the end of that turn; on success, it is not Blinded. This saving-throw-only effect cannot be Blocked.
   source_golem_option:
     id: tarta-material:terbithal-resin
     aliases: [Terbithal Resin]
@@ -531,42 +502,26 @@ entries:
   - The source golem omitted its Constitution save DC and blindness duration. Use DC 14 and the end of the target's
     next turn, matching the source weapon rider's timing. A hit-dependent blinding rider requires an unblocked strike
     under the current rules.
-- name: Geochemical Golem infusion options
+- name: "Geochemical Golem Infusion Options"
   group: Tarta Homebrewery - Materials
-  description: Optional material configurations for one standalone Geochemical Golem. Each selected material modifies
-    that creature; it does not create another creature or grant a spell.
+  description: |-
+    Optional material configurations for one standalone Geochemical Golem. Each selected material modifies that creature; it does not create another creature or grant a spell.
   sections:
-  - heading: Choose the infusion context
-    body: A golem uses only the Golem infusion section of each selected material. Geomorphic Infusion and Geomorphic
-      Bastion are separate level-18 Earthwarden features with their own Weapon infusion and Bastion aura sections.
-      Their effects are not automatically added to the golem or to a material dragon.
-  - heading: Materials and total cost
-    body: 'For a material-configured variant, choose one to four different materials. Add their listed gp costs. The optional construction budget is the greater
-      of 1,000 gp or that sum, plus 400 gp if a third material is selected, plus another 2,000 gp if a fourth material
-      is selected. These source prices are configuration benchmarks; they do not grant a creation or casting ability. Two materials add no combination
-      surcharge. Each chosen material must be present at its full listed value; repeating a material does not stack
-      its effect. Example: Neodrakite (300 gp) and Lanthara Crystal (400 gp) cost 1,000 gp total; adding Erbion
-      Essence (450 gp) raises the total to 1,550 gp; adding Holmara Rock (400 gp) raises it to 3,950 gp.'
-  - heading: Duration and changes
-    body: The chosen infusions last for this golem's lifetime and end when it is destroyed or otherwise removed.
-      Choose them when configuring the creature. Later changes require the GM's agreement or an existing rule;
-      selecting a material does not grant a way to create, dismiss or rebuild a golem. If an existing effect creates
-      the creature, use that effect's duration and costs. Material prices are optional configuration benchmarks,
-      not general market prices for equipment.
-  - heading: Rules shared by infusion effects
-    body: The ordinary Geochemical Golem's infusion save DC is 14. The Earthwarden weapon and Bastion save DC is
-      16 where printed. Attacks and their attached damage or condition riders require an unblocked strike. Automatic
-      aura damage and saving-throw-only effects cannot be Blocked. A source that says allies or enemies uses that
-      restriction; otherwise damaging auras affect allies as well as enemies, excluding the originating golem or
-      weapon wielder itself. Identical named bonuses or terrain effects do not stack.
-  - heading: Earthwarden weapon and Bastion use
-    body: A character with the Earthwarden level-18 Geomorphic Infusion feature can infuse one weapon with one chosen
-      material during a short or long rest. That infusion lasts until this feature changes it or the character ceases
-      to possess it. Geomorphic Bastion is an action creating an inanimate stone structure 10 feet in diameter and
-      up to 30 feet tall. It lasts 10 minutes or until the creator dismisses it as a bonus action. Its aura is the
-      Bastion aura of the material infused into the creator's weapon when it is formed. After forming a Bastion,
-      finish a long rest before using that feature again. Current short- and long-rest durations apply. The Bastion
-      is an object, not a summoned creature.
+  - heading: "Choose the Infusion Context"
+    body: |-
+      A golem uses only the Golem infusion section of each selected material. Geomorphic Infusion and Geomorphic Bastion are separate level-18 Earthwarden features with their own Weapon infusion and Bastion aura sections. Their effects are not automatically added to the golem or to a material dragon.
+  - heading: "Materials and Total Cost"
+    body: |-
+      For a material-configured variant, choose one to four different materials. Add their listed gp costs. The optional construction budget is the greater of 1,000 gp or that sum, plus 400 gp if a third material is selected, plus another 2,000 gp if a fourth material is selected. These source prices are configuration benchmarks; they do not grant a creation or casting ability. Two materials add no combination surcharge. Each chosen material must be present at its full listed value; repeating a material does not stack its effect. Example: Neodrakite (300 gp) and Lanthara Crystal (400 gp) cost 1,000 gp total; adding Erbion Essence (450 gp) raises the total to 1,550 gp; adding Holmara Rock (400 gp) raises it to 3,950 gp.
+  - heading: "Duration and Changes"
+    body: |-
+      The chosen infusions last for this golem's lifetime and end when it is destroyed or otherwise removed. Choose them when configuring the creature. Later changes require the GM's agreement or an existing rule; selecting a material does not grant a way to create, dismiss or rebuild a golem. If an existing effect creates the creature, use that effect's duration and costs. Material prices are optional configuration benchmarks, not general market prices for equipment.
+  - heading: "Rules Shared by Infusion Effects"
+    body: |-
+      The ordinary Geochemical Golem's infusion save DC is 14. The Earthwarden weapon and Bastion save DC is 16 where printed. Attacks and their attached damage or condition riders require an unblocked strike. Automatic aura damage and saving-throw-only effects cannot be Blocked. A source that says allies or enemies uses that restriction; otherwise damaging auras affect allies as well as enemies, excluding the originating golem or weapon wielder itself. Identical named bonuses or terrain effects do not stack.
+  - heading: "Earthwarden Weapon and Bastion Use"
+    body: |-
+      A character with the Earthwarden level-18 Geomorphic Infusion feature can infuse one weapon with one chosen material during a short or long rest. That infusion lasts until this feature changes it or the character ceases to possess it. Geomorphic Bastion is an action creating an inanimate stone structure 10 feet in diameter and up to 30 feet tall. It lasts 10 minutes or until the creator dismisses it as a bonus action. Its aura is the Bastion aura of the material infused into the creator's weapon when it is formed. After forming a Bastion, finish a long rest before using that feature again. Current short- and long-rest durations apply. The Bastion is an object, not a summoned creature.
   source_ref: draft2.pdf / PDF pages 28, 61 and 62
   source_attribution: The Tarta Guide - The Homebrewery, author nerak, draft2.pdf. User-provided Homebrewery export.
   source_original:
@@ -600,21 +555,15 @@ entries:
     The source weapon and Bastion contexts are reference adaptations and do not grant a class feature.
 - name: Moissanite
   group: Tarta Homebrewery - Materials
-  description: Moissanite supplies the reflective theme of the paladin's Earth's Embrace feature. It is not one
-    of the twelve Geochemical Golem infusion choices and has no component price in this source.
+  description: |-
+    Moissanite supplies the reflective theme of the paladin's Earth's Embrace feature. It is not one of the twelve Geochemical Golem infusion choices and has no component price in this source.
   sections:
   - heading: Earth's Embrace
-    body: A paladin with this level-15 source feature can use a reaction when the paladin or another creature within
-      30 feet would take damage. The protected creature gains resistance to all damage against that triggering damage
-      and until the start of the paladin's next turn. After applying all reductions, resistance and other prevention,
-      an attacker responsible for the triggering damage takes damage of the same type equal to half the damage actually
-      dealt to the protected creature, rounded down. Damage from an environmental source without an attacker is
-      not reflected. This automatic reflected damage cannot be Blocked or reflected again by Earth's Embrace. The
-      feature has three uses, all restored after a short or long rest; use current rest durations.
-  - heading: Material context
-    body: This record documents the source class feature. Carrying a moissanite gem does not grant the reaction,
-      and this entry does not add a thirteenth Geochemical Golem material option. No general purchase price or dragon
-      trait is supplied.
+    body: |-
+      A paladin with this level-15 source feature can use a reaction when the paladin or another creature within 30 feet would take damage. The protected creature gains resistance to all damage against that triggering damage and until the start of the paladin's next turn. After applying all reductions, resistance and other prevention, an attacker responsible for the triggering damage takes damage of the same type equal to half the damage actually dealt to the protected creature, rounded down. Damage from an environmental source without an attacker is not reflected. This automatic reflected damage cannot be Blocked or reflected again by Earth's Embrace. The feature has three uses, all restored after a short or long rest; use current rest durations.
+  - heading: "Material Context"
+    body: |-
+      This record documents the source class feature. Carrying a moissanite gem does not grant the reaction, and this entry does not add a thirteenth Geochemical Golem material option. No general purchase price or dragon trait is supplied.
   source_ref: draft2.pdf / PDF page 32
   source_attribution: The Tarta Guide - The Homebrewery, author nerak, draft2.pdf. User-provided Homebrewery export.
   source_original:

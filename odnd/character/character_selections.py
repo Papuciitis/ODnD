@@ -2,7 +2,7 @@
 from copy import deepcopy
 
 
-CHOICE_FIELDS = {"query", "availability", "excludeOwned", "allowFeatGrants", "project", "projectWhen"}
+CHOICE_FIELDS = {"query", "availability", "excludeOwned", "excludeOptions", "allowFeatGrants", "project", "projectWhen"}
 FACET_FIELDS = {"label", "notes", "effects", "contextRules"}
 
 
@@ -18,6 +18,12 @@ def choice(row, label, selector, flag, text, items):
         raise ValueError(f"{label}: core availability must be owned or catalog")
     for key in ("excludeOwned", "allowFeatGrants"):
         row[key] = flag(row.get(key, False), label + "." + key)
+    if "excludeOptions" in row:
+        exclusion_label = label + ".excludeOptions"
+        names = [text(value, exclusion_label) for value in items(row["excludeOptions"], exclusion_label)]
+        if len(names) != len(set(names)):
+            raise ValueError(f"{exclusion_label}: duplicate option names")
+        row["excludeOptions"] = names
     if "project" in row:
         name = text(row["project"], label + ".project")
         if not name.replace("-", "").replace("_", "").isalnum() or name in {"__proto__", "constructor", "prototype"}:
@@ -59,3 +65,12 @@ def compile_groups(field, own_entry, locate, owners):
                        **({"classId": owner["id"]} if "features" in owner and not owner.get("className") else {}),
                        **({"className": owner["className"]} if owner.get("className") else {})})
     field["groups"] = result
+    if "excludeOptions" in field:
+        excluded_ids = []
+        for name in field["excludeOptions"]:
+            matches = [option["id"] for group in result for option in group["options"] if option["name"] == name]
+            if len(matches) != 1:
+                raise ValueError(f"automation: {own_entry} choice {field['key']} excludeOptions name {name!r} "
+                                 f"must resolve once, found {len(matches)}")
+            excluded_ids.append(matches[0])
+        field["excludedOptionIds"] = excluded_ids

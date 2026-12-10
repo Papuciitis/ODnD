@@ -1,8 +1,9 @@
 """Contextual mechanics compile with the same inline authoring path as passives."""
+
+from tests.fixture_data import FixtureTestCase
 from copy import deepcopy
 import json
 import unittest
-
 from odnd.character.character_automation import apply, mechanics
 
 
@@ -11,7 +12,7 @@ def rule(**changes):
             "effects": {"advantage": True}, **changes}
 
 
-class ContextAutomationTests(unittest.TestCase):
+class ContextAutomationTests(FixtureTestCase):
     def test_context_rules_validate_choice_and_level_gates(self):
         value = mechanics({"choices": [{"key": "element", "label": "Element", "type": "select",
                                          "options": [{"id": "fire", "name": "Fire"}]}],

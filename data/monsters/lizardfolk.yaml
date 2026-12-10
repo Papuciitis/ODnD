@@ -1,0 +1,79 @@
+section: monsters
+entries:
+
+- name: Komodofolk Venom-Spear Hunter
+  group: Komodofolk hunters
+  encounter_theme:
+  - Jungles
+  meta: Medium humanoid, neutral evil
+  size: Medium
+  type: humanoid
+  alignment: neutral evil
+  cr: '2'
+  xp: '450'
+  ac: '14'
+  hp: '45'
+  speed: 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '16'
+    dex: '12'
+    con: '16'
+    int: '8'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  description: A patient Komodo-like spear hunter whose blood-scenting tongue coats its weapon with venom that
+    briefly prevents recovery.
+  traits:
+  - name: Venom Resilience
+    description: It has advantage on saves against poison and resistance to poison damage.
+  - name: Keen Scent
+    description: It has advantage on Wisdom (Perception) checks relying on smell and can detect the presence of
+      exposed blood up to 1 mile away when scent can reach it. This does not reveal an exact square or identity
+      through obstacles or provide sight.
+  - name: Relentless Hunter
+    description: After it deals damage to a creature, its next attack roll against that creature before the end
+      of its next turn has advantage. The benefit is consumed by that next roll, whether it hits or misses; dealing
+      damage can establish it again. It grants no additional attack.
+  - name: Toxic Saliva
+    description: |-
+      A creature that fails its Bite or coated Spear venom save takes 5 (2d4) poison damage and becomes Poisoned for 1 minute. On a successful initial save it takes no venom damage and is not Poisoned by that strike. While Poisoned by this saliva, it cannot regain HP. At the end of each of its turns it repeats the DC 13 Constitution save, ending this saliva's Poisoned condition and healing restriction on success. Current Poisoned imposes disadvantage on saves and skill checks, including these recovery saves. Removing this poison by another rule also ends the healing restriction. Repeated exposures do not stack the condition or healing restriction; each failed exposure refreshes its one-minute duration.
+
+      The saliva is not a separate persistent disease. A creature immune to Poisoned cannot acquire the linked healing restriction, though poison damage still follows its own resistance or immunity.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d8 + 3)
+      piercing damage; then the target makes a DC 13 Constitution save against Toxic Saliva. A Block prevents
+      the venom save and all its effects.'
+  - name: Claws
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d6 + 3)
+      slashing damage.'
+  - name: Spear
+    description: 'Melee or ranged attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target; Block DC 13.
+      Disadvantage beyond 20 ft. Unblocked strike: 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) when used with
+      two hands in melee. If coated by Lick, an unblocked strike also requires the DC 13 Constitution save against
+      Toxic Saliva.'
+  - name: Lick
+    description: Action; coat one held spear tip with its saliva. The coating lasts until the first Spear attack
+      with that weapon hits, including a hit subsequently Blocked, or until the end of its next turn, whichever
+      comes first. A blocked hit expends the coating without exposing the target. An unblocked coated strike uses
+      Toxic Saliva once; coating again replaces the existing coating. This action makes no attack.
+  block_rules: 'Rested Block 1 = DEX modifier 1, minimum 0; check +1. Natural armor and natural weapons add no
+    equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that
+    attack''s Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage.
+    Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and
+    spend it first. Spent Block recovers after a rest.'
+  saving_throws: CON +5
+  skills: Athletics +5, Perception +3, Stealth +3
+  resistances: poison
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Draconic, Common
+  bonus_actions:
+  - name: Predatory Drive (Recharge 5–6)
+    description: Bonus action; move up to its current movement speed, normally 30 ft., toward one creature it
+      can see. Every part of this movement must bring it closer to that creature; it cannot move through creatures
+      or obstacles. This movement provokes no opportunity attacks and includes no attack. After use, roll 1d6
+      at the start of each of its turns; recharge on 5–6.
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Odomok

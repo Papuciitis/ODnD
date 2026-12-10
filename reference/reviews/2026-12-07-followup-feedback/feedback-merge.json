@@ -1,0 +1,892 @@
+{
+  "matched": 44,
+  "submitted_decisions": {
+    "more-review": 20,
+    "approved": 16,
+    "rejected": 8
+  },
+  "cumulative_records": 318,
+  "cumulative_decisions": {
+    "rejected": 263,
+    "approved": 33,
+    "more-review": 22
+  },
+  "changes": [
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C303",
+        "group": "Spreadsheet · Oath",
+        "name": "cleanse",
+        "decision": "more-review",
+        "notes": "To AI: include the upgrades(separated by the ;) to the current site version. And make it both oath and mystic. Alter the bonus damage to undead part as so: \"If the spell is taken as an oath spell, it will instead deal 3d4 fire damage to undead. \nIf the spell is taken as a mystic spell, it will instead deal 3d4 damage to aberrations.\""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C303",
+        "group": "Spreadsheet · Oath",
+        "name": "cleanse"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C303",
+        "group": "Spreadsheet · Oath",
+        "name": "cleanse",
+        "decision": "more-review",
+        "notes": "an upgrade to this might be useful, but the upgrades from the original are a bit off. leave for thought later"
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Disruption",
+        "decision": "more-review",
+        "notes": "Recreate the spell as instructed in the last review."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Disruption"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Disruption",
+        "decision": "more-review",
+        "notes": "disruption is a great concept for a low-level dispell. However, the effect text is a bit garbled, but the concept IS solid. Its an arcane \"Wild magics\" sorta, but it needs some work.\n\nit should: \n* Be able to target a concentrating creature, making them make a concentration check to end the spell if its lvl 1, or pause(mute) its effect for up to 1d3 rounds otherwise. \n* Be able to target an ongoing spell effect in a target tile or affecting a target object, making a concentration check vs its DC, ending it if it is lvl 1, or pausing it for 1d3 rounds if its lvl 3 or lower.\n* Be able to target a creature affected by a curse, making a concentration check vs the curses spell DC, dispelling it on a success if it is lvl 1, or pausing it for 1d10 minutes on a success otherwise.\n\nThe disruption itself requires the caster to maintain concentration."
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Greater Rune of Chaos",
+        "decision": "more-review",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Greater Rune of Chaos"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Greater rune of Chaos",
+        "decision": "more-review",
+        "notes": "we want a big \"unleash chaotic energy\" kinda spell but after consideration, this one is quite weird and hard to handle. leave for analysis"
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Death",
+        "decision": "approved",
+        "notes": "make it level one and then it is approved. Fix higher levels to instead say \"Add an extra 1d10 to one of the damage types.\""
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Death"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of death",
+        "decision": "more-review",
+        "notes": "Do we really not have similar spells to this? Please check."
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Syndr",
+        "decision": "more-review",
+        "notes": "fix upgrade text, remove maximum damage dice size from upgrade text. Remove save requirement from damage and reduce initial damage to 1d3. Remove cold damage upgrade. Add narrow cone upgrade which makes the cone narrow but adds like 10ft of range. Surprise me with another upgrade for testing out."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Syndr"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Syndr",
+        "decision": "more-review",
+        "notes": "Theres some potential. needs work"
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Wotan",
+        "decision": "more-review",
+        "notes": "should be reworked into the following:\n\nrequires metal weapon.\n\nas a bonus action or as a reaction to taking lightning damage, cast this spell.  Charge the weapon with a 3d6 lightning damage. If cast as a reaction, roll 1d6 for every 2 damage dice(min 1) of lightning damage taken, reduce it by that amount, and then grant yourself resistance to lightning damage, and add as many charges as d6 rolled to the weapon charge. Charge the weapon with 3d6 lightning damage. The charge last for as many rounds as there are damage dice in it. \n\nWhile the charge persists, the area 10ft around the caster is electirifed. creatures that start or enter it take 1d6 lightning damage.\n\nThe next attack that lands with the weapon deals the charge as extra lightning damage. If no attack is made and the spell ends, or if the caser loses hold of the charged weapon, they take the damage themselves. The damage is multiplied on a crit. The lightning damage hits regardless of being blocked.\n\n"
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Wotan"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Wotan",
+        "decision": "more-review",
+        "notes": "this needs reconsideration. holding lightning and getting zapped if you dont use it is a good alternative to just \"blast a bolt here\" spells."
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Lifesight",
+        "decision": "more-review",
+        "notes": "Change to cantrip. make it dual, so it is both mystic and occult. alter the crit range bonus to be so that \"If taken as a mystic spell, crit range is increased vs creatures without hearbeats. If taken as occult, increased vs creatures with heartbeats.\"\n\nPut back the max hp increase, up to a max of +2 from this cantrip. Reapply upgrades."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Lifesight"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Lifesight",
+        "decision": "more-review",
+        "notes": "this might have to be a cantrip. unsure."
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Rune of the Snare",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Rune of the Snare"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Rune of the snare",
+        "decision": "more-review",
+        "notes": "I mean yeah it makes sense in arcane. snare I guess.\n\nIt should be modified. Since there are other snare options, we should check how many are concentration based. This is a smaller area than the mystic or oath option, and as a result might require something like no concentration.\n\nremove concentration and then it should be ok. The \"only one of your runes should exist at a time\" should also be removed."
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Rune of Yjs",
+        "decision": "more-review",
+        "notes": "Needs to be combined with temperance. Keep this spells +1 to saves vs specifics and rename temperance to this. keep the 3d4 rounds of temperance though, and the temp hp effect. \n\nPlease recreate the spell description here with this in mind."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Rune of Yjs"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Rune of Yjs",
+        "decision": "more-review",
+        "notes": "Need to consider what to do. its too generic, but having \"named\" spells like Yjs or Savat and so on is kinda cool. We should reconsider how to make it a bit more interesting."
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Sanguine Blade",
+        "decision": "more-review",
+        "notes": "It needs to be rewritten. The idea would be as follows:\n\nAs an action, enchant a piercing or slashing weapon and make an attack with it against a target within range. The attack gains a +1 bonus to hit, it deals an extra 1d10 damage of its kind(slashing or piercing.) \n\nThe enemy has disadvantage on their block check. If the attack lands and is not blocked, the enemy must also make a constitution save, gaining the bleed condition on a failure. If the enemy critically fails the save, the attack instead becomes a crit. The extra damage is multiplied on a crit. \n\nIf you crit and they critically fail afterwards, thats like a x3 multiplier."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Sanguine Blade"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Sanguine blade",
+        "decision": "more-review",
+        "notes": "Extra damage should be changed to slashing, needs slight tweak overall. A single spell for 1 stack of bleed is a bit limited. The extra crit condition does help a bit, it increases crit chance to roughly 8~12% which is fine. "
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Vanish",
+        "decision": "approved",
+        "notes": "Change to occult, but otherwise approved as an occult 1 spell. Fix components. free hand statement is not necessary."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Vanish"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Vanish",
+        "decision": "more-review",
+        "notes": "need to examine our invisibility and non-detection effects and spells."
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Ward Hex",
+        "decision": "more-review",
+        "notes": "Change to mystic. Change effect to block the first attack without expending block for the next 1d6+1 rounds.\n\nremove higher level effect."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Ward Hex"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Ward hex",
+        "decision": "more-review",
+        "notes": "interesting concept, but needs consideration"
+      }
+    },
+    {
+      "submitted": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Warping Circle",
+        "decision": "approved",
+        "notes": "Reduce level to 2. Otherwise approved."
+      },
+      "matched_current": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Warping Circle"
+      },
+      "previous": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Warping circle",
+        "decision": "more-review",
+        "notes": "needs consideration and irl review."
+      }
+    },
+    {
+      "submitted": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Revealing Glow",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Revealing Glow"
+      },
+      "previous": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Revealing Glow",
+        "decision": "more-review",
+        "notes": "interesting idea but im almost certain this exists either for faefire or soulfire or similar stuff. If not, sure we might have to add this. "
+      }
+    },
+    {
+      "submitted": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Searing Retort",
+        "decision": "more-review",
+        "notes": "Change it so that it is a lvl 3, and so it is as follows:\n\nAs a reaction to a spell or magical ability being cast on your or targeting you, cast a lvl 2 spell you know which has a casting time of action or bonus action in response,. The spell returned is delivered at the same time as the incoming effect is received."
+      },
+      "matched_current": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Searing Retort"
+      },
+      "previous": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Searing Retort",
+        "decision": "more-review",
+        "notes": "retaliation flames might be a decent spell. needs consideration."
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "more-review",
+        "notes": "the combined spell should be accepted(the shawwarp one) but it should be changed to level 3, with the initial range being 500, eventually reaching 5 miles at lvl 6. The 1d4 chance dice should say \"On a 4\" instea of 1 so it fits the normal crit stuff(biggest number = best) the rest should stay."
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "more-review",
+        "notes": "combined version is actually quite neat. we will discuss this IRL when we meet."
+      }
+    },
+    {
+      "submitted": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Heat Clamp",
+        "decision": "more-review",
+        "notes": "Change to occult lvl 3. Make damage initially climb up from 1d6 to 3d6., with 1d6 per round. Increase duration to 1 hour. make it last 2 hours at lvl 4, 4 hours at lvl 5, and 8 hours at lvl 6."
+      },
+      "matched_current": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Heat Clamp"
+      },
+      "previous": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Heat Clamp",
+        "decision": "more-review",
+        "notes": "its basically heat metal but more wordy. Also heat metal is a low-level accessibility warcrime so... we have to discuss this one irl."
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C51",
+        "group": "Spreadsheet · Arcane",
+        "name": "prismatic shards",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C51",
+        "group": "Spreadsheet · Arcane",
+        "name": "prismatic shards"
+      },
+      "previous": null
+    },
+    {
+      "submitted": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Private Phantasm",
+        "decision": "more-review",
+        "notes": "change to mystic. Make a phantasm a stat block creature that \"only exists\" for the target creature if it fails a save. A phantasm must have the phantasm property: \"Any creature that sees the phantasm may attempt to disbelieve it as an action, maing an intelligence save\" and it then it disappears/doesnt exist for that creature anymore if it makes the save. This way phantasms can have different abilities."
+      },
+      "matched_current": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Private Phantasm"
+      },
+      "previous": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Private Phantasm",
+        "decision": "more-review",
+        "notes": "Are we sure this did not exist? If not, a phantasm(A summon that isnt purely physical) might be a great addition."
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C178",
+        "group": "Spreadsheet · Oath",
+        "name": "rebuke",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C178",
+        "group": "Spreadsheet · Oath",
+        "name": "rebuke"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C178",
+        "group": "Spreadsheet · Oath",
+        "name": "rebuke",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C353",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow blink",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C353",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow blink"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C353",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow blink",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C349",
+        "group": "Spreadsheet · Occult",
+        "name": "summoned blade",
+        "decision": "approved",
+        "notes": "spreadsheet version approved, but change the damage granted to 1d4."
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C349",
+        "group": "Spreadsheet · Occult",
+        "name": "summoned blade"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C349",
+        "group": "Spreadsheet · Occult",
+        "name": "summoned blade",
+        "decision": "more-review",
+        "notes": "please fix the upgrades for the preview so theres a visual comparison between the two."
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C68",
+        "group": "Spreadsheet · Arcane",
+        "name": "forcefield",
+        "decision": "approved",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C68",
+        "group": "Spreadsheet · Arcane",
+        "name": "forcefield"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C68",
+        "group": "Spreadsheet · Arcane",
+        "name": "forcefield",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C222",
+        "group": "Spreadsheet · Oath",
+        "name": "invoke the signs",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C222",
+        "group": "Spreadsheet · Oath",
+        "name": "invoke the signs"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C222",
+        "group": "Spreadsheet · Oath",
+        "name": "invoke the signs",
+        "decision": "more-review",
+        "notes": "probably reject but we gotta fix the action parts."
+      }
+    },
+    {
+      "submitted": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Lightning Line",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Lightning Line"
+      },
+      "previous": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Lightning Line",
+        "decision": "more-review",
+        "notes": "does this not exist? If not, we should review this and add it. needs bit of work though."
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C71",
+        "group": "Spreadsheet · Arcane",
+        "name": "miasma cloud",
+        "decision": "approved",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C71",
+        "group": "Spreadsheet · Arcane",
+        "name": "miasma cloud"
+      },
+      "previous": null
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C206",
+        "group": "Spreadsheet · Oath",
+        "name": "wrathful thunder",
+        "decision": "approved",
+        "notes": "imo wrathful thunder is the way to go, and thunder gods wrath should be removed."
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C206",
+        "group": "Spreadsheet · Oath",
+        "name": "wrathful thunder"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C206",
+        "group": "Spreadsheet · Oath",
+        "name": "wrathful thunder",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C79",
+        "group": "Spreadsheet · Arcane",
+        "name": "arcfire",
+        "decision": "approved",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C79",
+        "group": "Spreadsheet · Arcane",
+        "name": "arcfire"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C79",
+        "group": "Spreadsheet · Arcane",
+        "name": "arcfire",
+        "decision": "more-review",
+        "notes": "gotta fix wording"
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "more-review",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C305",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the shieldbearer",
+        "decision": "approved",
+        "notes": "approved. Also, the shield of dawn has nothing to do with this."
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C305",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the shieldbearer"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C305",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the shieldbearer",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C92",
+        "group": "Spreadsheet · Arcane",
+        "name": "shielding rune",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C92",
+        "group": "Spreadsheet · Arcane",
+        "name": "shielding rune"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C92",
+        "group": "Spreadsheet · Arcane",
+        "name": "shielding rune",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "geomancy-review/source-55-60.yaml",
+        "group": "5th level",
+        "name": "Bloomguard",
+        "decision": "approved",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "geomancy-review/source-55-60.yaml",
+        "group": "5th level",
+        "name": "Bloomguard"
+      },
+      "previous": {
+        "source": "geomancy-review/source-55-60.yaml",
+        "group": "5th level",
+        "name": "Bloomguard",
+        "decision": "more-review",
+        "notes": "put the resilient plant stat block back in pls."
+      }
+    },
+    {
+      "submitted": {
+        "source": "geomancy-review/source-61-67.yaml",
+        "group": "5th level",
+        "name": "Geochemical Golem",
+        "decision": "more-review",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "geomancy-review/source-61-67.yaml",
+        "group": "5th level",
+        "name": "Geochemical Golem"
+      },
+      "previous": {
+        "source": "geomancy-review/source-61-67.yaml",
+        "group": "5th level",
+        "name": "Geochemical Golem",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "../reference/spells/workbook/spells.json#spells!C297",
+        "group": "Spreadsheet · Oath",
+        "name": "onto glory",
+        "decision": "approved",
+        "notes": "Approve the sheet version, but include the screaming part from the site version."
+      },
+      "matched_current": {
+        "source": "../reference/spells/workbook/spells.json#spells!C297",
+        "group": "Spreadsheet · Oath",
+        "name": "onto glory"
+      },
+      "previous": {
+        "source": "../reference/spells/workbook/spells.json#spells!C297",
+        "group": "Spreadsheet · Oath",
+        "name": "onto glory",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Withering Gaze",
+        "decision": "approved",
+        "notes": "Approved but change it to occult lvl 3"
+      },
+      "matched_current": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Withering Gaze"
+      },
+      "previous": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Withering Gaze",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Abyssal Curse",
+        "decision": "approved",
+        "notes": "its obviously meant to be full dmg on failure and half on success. What spell would ever give you half damage on failure? pls fix it."
+      },
+      "matched_current": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Abyssal Curse"
+      },
+      "previous": null
+    },
+    {
+      "submitted": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Equipment rule questions",
+        "name": "Abyssal Harpoon (Spear)",
+        "decision": "approved",
+        "notes": "it uses the 30/60 I guess. but also there is a harpoon weapon."
+      },
+      "matched_current": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Equipment rule questions",
+        "name": "Abyssal Harpoon (Spear)"
+      },
+      "previous": null
+    },
+    {
+      "submitted": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Adder's Kiss",
+        "decision": "approved",
+        "notes": "yes because if you become shaken twice, you become afraid, I think. Alter the text to explain this."
+      },
+      "matched_current": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Adder's Kiss"
+      },
+      "previous": null
+    },
+    {
+      "submitted": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "more-review",
+        "notes": "give me a list of blast boom spells. lets make sure this is unique"
+      },
+      "matched_current": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse"
+      },
+      "previous": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Class rule questions",
+        "name": "Alchemist",
+        "decision": "more-review",
+        "notes": "it means during a rest.\nit adds 2 to the DC. it increases DC of something by 2.\n3rd archetype is at 10th. "
+      },
+      "matched_current": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Class rule questions",
+        "name": "Alchemist"
+      },
+      "previous": null
+    },
+    {
+      "submitted": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ancestral Counsel",
+        "decision": "more-review",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ancestral Counsel"
+      },
+      "previous": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ancestral Counsel",
+        "decision": "more-review",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ancestral Echoes",
+        "decision": "more-review",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ancestral Echoes"
+      },
+      "previous": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ancestral Echoes",
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "submitted": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Animal Cant",
+        "decision": "approved",
+        "notes": "Approve as firbolg racial option. Change to twice per rest."
+      },
+      "matched_current": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Animal Cant"
+      },
+      "previous": null
+    },
+    {
+      "submitted": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animal Companion",
+        "decision": "more-review",
+        "notes": ""
+      },
+      "matched_current": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animal Companion"
+      },
+      "previous": null
+    }
+  ]
+}

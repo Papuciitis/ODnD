@@ -263,9 +263,16 @@ def validate_conversion(conversion, source_name):
     if not isinstance(conversion, dict) or required - conversion.keys() or conversion.keys() - required - optional:
         raise ValueError(f"incomplete or unknown proposed spell fields for {source_name!r}")
     for key, value in conversion.items():
+        if key == "magic_class" and isinstance(value, list):
+            continue
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"proposed {key} must be nonempty text for {source_name!r}")
-    if conversion["magic_class"] not in {row['name'] for row in configuration()['magicTraditions']}:
-        raise ValueError(f"unknown proposed magic class for {source_name!r}")
+    traditions = conversion["magic_class"]
+    if isinstance(traditions, str):
+        traditions = [traditions]
+    known = {row['name'] for row in configuration()['magicTraditions']}
+    if (not traditions or any(not isinstance(value, str) or value not in known for value in traditions)
+            or len(set(traditions)) != len(traditions)):
+        raise ValueError(f"proposed magic class must specify distinct known traditions for {source_name!r}")
     if conversion["level"] not in {str(level) for level in range(7)}:
         raise ValueError(f"proposed spell level must be 0-6 for {source_name!r}")

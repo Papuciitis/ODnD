@@ -10,7 +10,8 @@ entries:
     speed: 30 ft
     traits:
     - name: Extra Feat
-      rules: you gain an extra feat at lvl 1.
+      rules: |-
+        You gain an extra feat at lvl 1.
       automation:
         grantsFeat: 1
     - name: Striving Nature
@@ -59,7 +60,7 @@ entries:
     size: medium
     speed: 25 ft
     traits:
-    - name: Dwarven traits
+    - name: "Dwarven Traits"
       rules: 'Choose 2 dwarven traits from the list below:'
       minitrait_list:
       - name: "Dwarven Drunkard"
@@ -68,10 +69,10 @@ entries:
         bonuses:
           abilities:
             str: 1
-      - name: "Dwarven craftsmanship"
+      - name: "Dwarven Craftsmanship"
         rules: Gain a +1d4 bonus to tool checks. Once per long rest, when creating an item,
           you can increase one of its properties by +1.
-      - name: "Dwarven fortitude"
+      - name: "Dwarven Fortitude"
         rules: Resistance to poison and advantage on all saves against being poisoned. You gain
           +1 health per level, including at lvl 1.
         bonuses:
@@ -90,7 +91,7 @@ entries:
                 - poison
             effects:
               advantage: true
-      - name: "Dwarven sturdiness"
+      - name: "Dwarven Sturdiness"
         rules: So long as you have at least 1 rest die, your armor provides you with an additional
           instance of block at the start of combat.
         bonuses:
@@ -99,17 +100,17 @@ entries:
         automation:
           notes:
           - So long as you have at least 1 rest die, your armor provides you with an additional instance of block at the start of combat.
-      - name: "Dwarven table-manners"
+      - name: "Dwarven Table-Manners"
         rules: Gain a +1 bonus to persuasion, intimidation, and insight checks.
         bonuses:
           skillBonuses:
             Persuasion: 1
             Intimidation: 1
             Insight: 1
-      - name: "Dwarven weapon training"
+      - name: "Dwarven Weapon Training"
         rules: Gain proficiency with 2 weapon groups of choice. They must be either melee
           or crossbows.
-      - name: "Heavy hauling"
+      - name: "Heavy Hauling"
         rules: Reduce bulk by 1. Armor does not reduce your movement speed.
         bonuses:
           armorBulkReduction: 1
@@ -126,7 +127,7 @@ entries:
         automation:
           notes:
           - You gain a +1 bonus to AC and block checks while wearing any armor.
-      - name: "Tunnel-sighted"
+      - name: "Tunnel-Sighted"
         rules: Gain darkvision at a range of 30 feet. Gain a +1d4 bonus to checks made to find
           hidden passages and doors.
     proficiencies:
@@ -151,13 +152,13 @@ entries:
     size: large
     speed: 30 ft
     traits:
-    - name: Fire breath
+    - name: "Fire Breath"
       rules: You can spend 1 rest die to breathe fire in a (5 ft + 5 ft per con bonus) cone. Creatures
         struck must make a dexterity save, taking 1d6 fire damage per proficiency bonus, and 1d6 fire damage
         per 2 character levels on a failed save, and half damage on a successful one. The DC is equal to
         8 + proficiency + CON bonus. After use, you must roll a 1d8 chance die at the start of each subsequent
         turn, regaining use of the ability on a 2 or lower
-    - name: Large lizard
+    - name: "Large Lizard"
       rules: You gain a -1 penalty to AC and have your maximum block reduced by 1. You can wield large
         agile and light weapons as normal, and can wield large one-handed or versatile weapons that are
         neither light nor agile as normal two-handed weapons.|<i>(Large weapons have their damage dice size
@@ -165,29 +166,30 @@ entries:
       bonuses:
         ac: -1
         block: -1
-    - name: Minor dragonborn traits
-      rules: 'pick 2 minor dragonborn traits from the list below:'
+    - name: "Minor Dragonborn Traits"
+      rules: |-
+        Pick 2 minor dragonborn traits from the list below:
       minitrait_list:
-      - name: "Scaled beast"
+      - name: "Scaled Beast"
         rules: You gain damage reduction 1.
         bonuses:
           reductions:
             all: 1
-      - name: "Dragon heart"
+      - name: "Dragon Heart"
         rules: Your rest dice maximum is increased by 1.
         bonuses:
           restDice: 1
-      - name: "Drake claws"
+      - name: "Drake Claws"
         rules: Your unarmed strikes deal slashing damage. Your unarmed damage dice are increased by
           1 size category.
-      - name: "Wyvern shriek"
+      - name: "Wyvern Shriek"
         rules: You can use fire-breath to deal sonic damage to all creatures within a radius equal
           to fire breath's range + 10 ft. The save for it is changed to con instead.
-      - name: "Draconic aspect"
+      - name: "Draconic Aspect"
         rules: 'Choose a damage type: fire, cold, lightning, acid, or poison. Fire breath''s damage
           is increased by 1d6, and half the damage dealt is changed to the chosen damage type. You gain
           resistance to the chosen damage type.'
-      - name: "Serpent eyes"
+      - name: "Serpent Eyes"
         rules: Gain perfect darkvision, gain a +2 bonus to perception checks, and gain a +2 bonus
           on checks made to follow tracks and detect hidden creatures
         bonuses:
@@ -196,7 +198,7 @@ entries:
     proficiencies:
     - 1 skill of choice from athletics, survival, nature, history, intimidation, or arcana.
     - 1 weapon group of choice.
-  - name: elf
+  - name: "Elf"
     rules: Elves are a long-lived people whose origins are lost to time. They retain instincts from
       an earlier age alongside traits acquired since. Some live among humans and dwarves, while others found
       isolated settlements. Their aptitude for study and their adaptability have produced many distinct
@@ -214,10 +216,10 @@ entries:
       rules: Your rest dice maximum is increased by 1.
       bonuses:
         restDice: 1
-    - name: Elven traits
+    - name: "Elven Traits"
       rules: 'Pick one elven trait from the list below:'
       minitrait_list:
-      - name: "Arcane intuition"
+      - name: "Arcane Intuition"
         rules: 'You learn 1 arcane cantrip of your choice. You use your highest mental ability
           score as the casting attribute. Upgrade the cantrip in one of the following ways at 1st, 5th,
           and 9th level: increase any associated duration by 1 turn, increase any associated DC by 1, gain
@@ -268,10 +270,10 @@ entries:
             optional: true
           notes:
           - Apply the recorded ancestry upgrades when using the cantrip.
-      - name: "Attuned form"
+      - name: "Attuned Form"
         rules: You can wear an extra ring and an extra medallion. You gain a +1 bonus to interact
           with magical items.
-      - name: "Eladrii descendant"
+      - name: "Eladrii Descendant"
         rules: You gain a +1 bonus to strength. You possess horns and thus cannot wear helmets
           not made for you. You can spend 1 rest die to gain a 1d6 bonus to a strength or dexterity check
           as a free action.
@@ -301,23 +303,23 @@ entries:
                 rollDice:
                 - count: 1
                   sides: 6
-      - name: "Fae luck"
+      - name: "Fae Luck"
         rules: You can reroll an ability check or chance dice twice per rest.
-      - name: "Elven marksmanship"
+      - name: "Elven Marksmanship"
         rules: Your ranged attacks add your intelligence modifier to the amount of damage dealt.
-      - name: "Fae-blooded"
+      - name: "Fae-Blooded"
         rules: You gain a +2 bonus to charisma. You can use charisma for your nature checks.
         bonuses:
           abilities:
             cha: 2
-      - name: "Heavy soul"
+      - name: "Heavy Soul"
         rules: You gain a +1d6 bonus to saves made against necromancy, transmutation, enchantment,
           and illusion type magical spells and abilities.
-      - name: "Moon-blooded"
+      - name: "Moon-Blooded"
         rules: You can see perfectly in the dark, and your rest dice maximum is increased by 1.
         bonuses:
           restDice: 1
-      - name: "Noble-line"
+      - name: "Noble-Line"
         rules: Gain proficiency with two weapon groups of choice. Learn an extra language. Gain proficiency
           with a tool, game set, and instrument of choice. Gain a +1 bonus to persuasion. Learn a divination,
           illusion, or enchantment cantrip and use charisma as the casting modifier.
@@ -360,7 +362,7 @@ entries:
             target: proficiencies.tools
           - choice: instrument
             target: proficiencies.tools
-      - name: "Outcast house descendant"
+      - name: "Outcast House Descendant"
         rules: You gain proficiency with 2 skills of choice, 1 weapon group, and with
           1 tool. Learn a minor hex and upgrade it once upon reaching 2nd character level.
         automation:
@@ -398,13 +400,13 @@ entries:
             target: weaponGroups
           - choice: tool
             target: proficiencies.tools
-      - name: "Shadow-lineage"
+      - name: "Shadow-Lineage"
         rules: You gain proficiency with all agile weapons. You can use dexterity as the casting
           modifier in place of charisma or intelligence for cantrips, spells, scrolls, and wands. Gain 160
           ft of darkvision.
-      - name: "Sun-blooded"
-        rules: You gain +4 max HP. The DC of your spells and the block dc of your attacks is increased
-          by 1. Healing you give and receive is increased by 1.
+      - name: "Sun-Blooded"
+        rules: |-
+          You gain +4 max HP. The DC of your spells and the block dc of your attacks are increased by 1. Healing you give and receive is increased by 1.
         bonuses:
           hpFlat: 4
       - name: "Tiefling"
@@ -492,21 +494,21 @@ entries:
     size: large
     speed: 25 ft
     traits:
-    - name: Gentle giant
+    - name: "Gentle Giant"
       rules: You gain a -1 penalty to AC and 1 less base block from dex (min 0.) You can wield large
         one-handed weapons as though they were two-handed medium weapons. <i>(large weapons have their damage
         dice size increased by 1 size category.)</i>
       bonuses:
         ac: -1
         dexBlock: -1
-    - name: Firbolg traits
+    - name: "Firbolg Traits"
       rules: 'Pick one trait from the list below:'
       minitrait_list:
-      - name: "Very hearty"
+      - name: "Very Hearty"
         rules: You gain +2 health per level, including at lvl 1.
         bonuses:
           hpPerLevel: 2
-      - name: "Know other"
+      - name: "Know Other"
         rules: You can spend 1 rest die to gain a +5 bonus to an insight check.
         automation:
           actions:
@@ -528,7 +530,7 @@ entries:
       - name: "Homebuilder"
         rules: Your ability scores gain a +2 bonus only during rests. You gain 1 free rest die to
           use for rest activities every rest.
-      - name: "Lumbering giant"
+      - name: "Lumbering Giant"
         rules: Your rest dice maximum is increased by 1. You have 1 extra death save slot. You
           gain a +1 bonus to strength. Your movement speed is reduced by 5 feet.
         bonuses:
@@ -537,6 +539,18 @@ entries:
           abilities:
             str: 1
           speed: -5
+      - name: Animal Cant
+        rules: Twice per rest, for 10 minutes you can convey and understand simple ideas through sounds and
+          gestures with beasts within 30 feet that you can both see and hear. The communication grants
+          no friendship, obedience, special knowledge or ability for other creatures to speak with those beasts.
+        automation:
+          resources:
+          - key: animal-cant
+            label: Animal Cant
+            maximum: 2
+            restoreOn:
+            - short
+            - long
     proficiencies:
     - 1 skill from survival, medicine, nature, handle-animal, or history.
     - 1 tool of choice.
@@ -555,17 +569,17 @@ entries:
     size: medium
     speed: 30 ft
     traits:
-    - name: Elemental affinity
+    - name: "Elemental Affinity"
       rules: 'Choose an energy type from the following: fire, cold, lightning, or sonic. You gain
         resistance to the damage type of choice. You can be healed by spells that heal elementals.'
-    - name: Ginasi lineage
+    - name: "Ginasi Lineage"
       rules: 'Choose a ginasi origin trait from the list below:'
       minitrait_list:
-      - name: "Distant descendant"
+      - name: "Distant Descendant"
         rules: Gain an extra feat at 1st level.
         automation:
           grantsFeat: 1
-      - name: "Enchanted birth"
+      - name: "Enchanted Birth"
         rules: 'At lvl 1, you have 1 elemental magic point (EMP.) At 1/3/5/7 character lvl you
           gain a new upgrade: At lvl 1 - Learn a cantrip and lvl 1 spell of choice. At lvl 3/5/7 you learn
           an extra lvl 1/2/3 spell, accordingly. Casting these spells requires expending existing spell
@@ -622,7 +636,7 @@ entries:
           - Track existing class slots or spell points, two rest dice per spell level, or one elemental magic point per spell level
             when casting.
           - Start with one maximum elemental magic point, add one at levels 2, 4 and 6, and regain up to two per rest.
-      - name: "Native elemental descendant"
+      - name: "Native Elemental Descendant"
         rules: Gain immunity to your elemental affinity type. Gain 120 ft of darkvision.
           Gain a +1 bonus to 3 saves of choice.
       - name: "Pactborn"
@@ -634,14 +648,14 @@ entries:
         bonuses:
           hpFlat: 5
           combatBlock: 1
-      - name: "Temple guardian elemental"
-        rules: your melee attacks deal an extra 1d4 damage of the type chosen in elemental
-          affinity.
+      - name: "Temple Guardian Elemental"
+        rules: |-
+          Your melee attacks deal an extra 1d4 damage of the type chosen in elemental affinity.
       - name: "Emberborn"
         rules: You gain a number of elemental magic (EMP) points equal to your CHA bonus +2 (min 1.)
           You regain all EMP during a long rest. You can spend 1 EMP in place of a bonus action or movement
           action. You cannot spend more than 1 per turn.
-      - name: "Dual-elemental"
+      - name: "Dual-Elemental"
         rules: Choose a second elemental affinity.
     proficiencies:
     - 1 skill of choice.
@@ -661,20 +675,19 @@ entries:
     size: large
     speed: 30 ft
     traits:
-    - name: Large talons
-      rules: you can wield large light or agile weapons as though they were medium. You can treat
-        heavy shields as light shields. You cannot wear boots, but you have two extra ring slots (Large
-        weapons have their damage dice size increased by 1 size category.)
-    - name: Griphir host
+    - name: "Large Talons"
+      rules: |-
+        You can wield large light or agile weapons as though they were medium. You can treat heavy shields as light shields. You cannot wear boots, but you have two extra ring slots (Large weapons have their damage dice size increased by 1 size category.)
+    - name: "Griphir Host"
       rules: 'Choose one Griphir origin trait from the list below:'
       minitrait_list:
-      - name: "The griphon lord"
+      - name: "The Griphon Lord"
         rules: Your appearance is more that of a brown, wide-beaked griphon. You gain +1 max
           HP per level, and your rest dice maximum is increased by 1.
         bonuses:
           hpPerLevel: 1
           restDice: 1
-      - name: "The crowfather"
+      - name: "The Crowfather"
         rules: Your appearance is more like that of a dark red-eyed crow. You gain a +1 bonus to
           arcana, investigation, and insight checks. You gain a +2 bonus on checks made to interact with
           magical items, runes, and arcane devices.
@@ -683,17 +696,17 @@ entries:
             Arcana: 1
             Investigation: 1
             Insight: 1
-      - name: "The morning-caller"
+      - name: "The Morning-Caller"
         rules: Your appearance is more that of a rooster or cockatrice-headed being with white
           or gray feathers. You can heal an extra 1d10 health and restore 1 extra rest die every rest. Your
           unarmed attacks deal an extra 1d6 slashing damage.
-      - name: "The serpent-slayer"
+      - name: "The Serpent-Slayer"
         rules: Your appearance is more that of a hawk-beaked being. You can wield non-light
           and non-agile large one-handed or versatile weapons as though they were light one-handed weapons
           or two-handed weapons respectively. You gain +1 block at the start of combat.
         bonuses:
           combatBlock: 1
-      - name: "The songbird"
+      - name: "The Songbird"
         rules: Your appearance is softer and that of a songbird, and you are small enough to have
           your size changed to medium. You gain a +1 bonus to charisma and dexterity.
         bonuses:
@@ -709,7 +722,7 @@ entries:
     proficiencies:
     - 1 skill of choice from either insight, investigation, or perception.
     - 2 languages of choice.
-  - name: Half-elf
+  - name: "Half-Elf"
     rules: Half-elves have elven ancestry despite the rarity of interbreeding. Chance, unusual circumstances,
       and sometimes arcane experimentation account for their births. They resemble humans in many respects,
       but to elves they seem to retain the outlook of elven youth. Their short lifespan by elven standards
@@ -818,7 +831,7 @@ entries:
     - expertise with 1 skill of choice
     - 1 tool or instrument of choice
     - 1 language of choice
-  - name: Half-orc
+  - name: "Half-Orc"
     rules: Half-orcs descend from great clans once enslaved to a god of war. After the god's death,
       the clans scattered into distinct tribes and bloodlines. Some still live in isolated warring clans
       and select kin for a fierce appearance. Others have joined human or dwarven societies. Many lead lives
@@ -831,20 +844,20 @@ entries:
     size: medium
     speed: 30 ft
     traits:
-    - name: Minor Half-Orc traits
+    - name: "Minor Half-Orc Traits"
       rules: 'Pick three from the list below:'
       minitrait_list:
-      - name: "Civilized clan"
+      - name: "Civilized Clan"
         rules: Gain proficiency with a skill and language of choice.
-      - name: "Dark sight"
+      - name: "Dark Sight"
         rules: You gain 120 ft of darkvision.
       - name: "Fearless"
         rules: You gain advantage on all saves made against fear and terror effects. If another effect
           would also grant you advantage against a fear effect, roll an extra d20.
-      - name: "Fighting spirit"
+      - name: "Fighting Spirit"
         rules: Once per long rest, you can spend a rest die when being reduced to 0 HP. If you
           choose to do so, you are instead reduced to 1 HP.
-      - name: "Half-orc fortitude"
+      - name: "Half-Orc Fortitude"
         rules: Gain a +2 bonus to constitution saves and rolls.
         bonuses:
           saveBonuses:
@@ -873,24 +886,24 @@ entries:
       - name: "Stubborn"
         rules: Once per rest, you can spend a rest die when rolling any d20 check with disadvantage to
           reroll the lowest die.
-      - name: "Tough hide"
+      - name: "Tough Hide"
         rules: Reduce all incoming damage by 1.
         bonuses:
           reductions:
             all: 1
-      - name: "Wandering clan"
+      - name: "Wandering Clan"
         rules: You learn 2 languages and gain a +1d4 bonus to survival checks.
-      - name: "Ogblood descendant"
+      - name: "Ogblood Descendant"
         rules: Gain sharp teeth and a bite attack, dealing 2d3 + CON damage. Gain a -1 penalty
           to mental saves vs spells, gain a +1 bonus to STR and CON.
         bonuses:
           abilities:
             str: 1
             con: 1
-      - name: "Warrior clan"
+      - name: "Warrior Clan"
         rules: Gain proficiency with a two-handed weapon, a light weapon, a reach weapon, a ranged
           weapon, a thrown weapon, and a shield of choice.
-      - name: "Runebreaker rage"
+      - name: "Runebreaker Rage"
         rules: Once per rest, you may spend 1d3 rest dice to make an anger roll (<i>roll 1d20
           + your CON bonus + your STR bonus + proficiency bonus</i>) in place of a STR/CON/WIS/CHA save
           vs a spell. If the rest dice roll exceeds available rest dice, lose all rest dice and take 2d4
@@ -915,25 +928,25 @@ entries:
     size: small
     speed: 25 ft
     traits:
-    - name: Kobold frailty
+    - name: "Kobold Frailty"
       rules: Gain 1 less max HP per level. This cannot reduce health gain below 1.
       bonuses:
         hpPerLevel: -1
-    - name: Minor kobold traits
+    - name: "Minor Kobold Traits"
       rules: 'Choose 2 minor kobold traits from the list below:'
       minitrait_list:
-      - name: "Kobold skittering"
+      - name: "Kobold Skittering"
         rules: Your movement speed is increased by 15.
         bonuses:
           speed: 15
-      - name: "Prehensile tail"
+      - name: "Prehensile Tail"
         rules: You can always hold on to one object with your tail. You can slap a creature with
           your tail or attack with a light one-handed weapon it is carrying as a bonus action. A simple
           slap deals 1 + dexterity bonus damage.
       - name: "Scaled"
         rules: You add your constitution bonus to death saving throws. If a critical hit would reduce you
           to 0 health, it instead reduces you to 1.
-      - name: "Scavenger belly"
+      - name: "Scavenger Belly"
         rules: You cannot be sickened or poisoned, and you take 1 less poison and acid damage
         bonuses:
           immunities:
@@ -942,7 +955,7 @@ entries:
           reductions:
             poison: 1
             acid: 1
-      - name: "Small and swift"
+      - name: "Small and Swift"
         rules: Gain a +1 bonus to AC, dexterity saves, and stealth checks.
         bonuses:
           ac: 1
@@ -950,12 +963,12 @@ entries:
             dex: 1
           skillBonuses:
             Stealth: 1
-      - name: "Snake fangs"
+      - name: "Snake Fangs"
         rules: You can spend a rest die to bite a creature as an action. Make a melee attack, dealing
           1d4 + your con bonus piercing damage and 1d4 + your con bonus poison damage. The target must make
           a constitution save vs a DC of 8 + your proficiency + your constitution bonus. On a failure, they
           become poisoned for 1 minute.
-      - name: "Thieving kobold"
+      - name: "Thieving Kobold"
         rules: You gain a +1d4 bonus to sleight of hand checks made to steal. Nocturnal sight
           — You have 120 feet of darkvision.
     proficiencies:
@@ -974,12 +987,12 @@ entries:
     size: small
     speed: 25 ft
     traits:
-    - name: Minor gnome traits
+    - name: "Minor Gnome Traits"
       rules: 'Choose 2 minor gnome traits from the list below:'
       minitrait_list:
       - name: "Aura"
         rules: Gain a +1d3 bonus to saves vs spells and magic.
-      - name: "Bound wisp"
+      - name: "Bound Wisp"
         rules: You gain a companion wisp that has a float speed of 40 ft, 1 HP, and can reach up to
           40 ft from you. It can carry objects weighing up to 5 pounds, can illuminate up to a 30 ft sphere,
           and can grant you a +1 bonus to push, climb, and pull checks. It recorporates near you each morning
@@ -991,21 +1004,21 @@ entries:
         rules: While not damaged since your past turn and not shocked, sickened, or distracted, you
           can spend 2 rest dice as an action to discorporate, becoming ethereal and invisible for 1d4+1
           rounds.
-      - name: "Dream tracing"
+      - name: "Dream Tracing"
         rules: You may choose to meditate all rest, taking no rest dice action, regaining 2 rest
           dice at the end of the rest period.
-      - name: "Elder gnome descendant"
+      - name: "Elder Gnome Descendant"
         rules: Every magical item that uses charges has an extra charge for use just by
           you that is restored every rest.
       - name: "Jynx"
-        rules: up to 5 times per long rest, you can reroll a d20 or a chance die roll. This is separate from
-          odd luck.
+        rules: |-
+          Up to 5 times per long rest, you can reroll a d20 or a chance die roll. This is separate from odd luck.
       - name: "Lifegiver"
         rules: You can spend a rest die to heal a creature for 1d4 + wisdom bonus health, or to cause
           a small plant or fruit to grow and mature.
       - name: "Lucky"
         rules: You can use odd luck twice per rest.
-      - name: "Magical gift"
+      - name: "Magical Gift"
         rules: Learn a cantrip or lesser hex of choice. Use wisdom as the casting modifier.
         automation:
           choices:
@@ -1042,21 +1055,21 @@ entries:
         bonuses:
           resistances:
           - psychic
-      - name: "Partial nondetection"
+      - name: "Partial Nondetection"
         rules: Creatures have a -2 penalty to checks made to find or detect you, both magically
           and via mundane means.
-      - name: "Paternal gift-rune"
+      - name: "Paternal Gift-Rune"
         rules: Choose a one-handed weapon, gain proficiency with it. It is bound to you and
           can be recalled as a bonus action. Your arm bears a mark of this. The bound weapon can be exchanged
           at a cost of 3 rest dice during a rest.
-      - name: "Small and swift"
+      - name: "Small and Swift"
         rules: Gain a +1 bonus to AC. Increase movement speed by 5 ft.
         bonuses:
           ac: 1
           speed: 5
-      - name: "Strange attunement"
+      - name: "Strange Attunement"
         rules: You gain an extra ring slot.
-      - name: "Strange senses"
+      - name: "Strange Senses"
         rules: 'You can spend a rest die as a full round action to feel the world around you, gaining
           knowledge of the following: How many creatures are within 500 ft, and how many of them are undead,
           aberrations, beasts, monstrosities, eldritch entities, or fiends. Gain a +1 bonus to perception
@@ -1087,22 +1100,22 @@ entries:
           Intimidation: -1
           Persuasion: -1
           Insight: -1
-    - name: Minor goblin traits
+    - name: "Minor Goblin Traits"
       rules: 'Choose 2 minor goblin traits from the list below:'
       minitrait_list:
-      - name: "Beyond reason"
+      - name: "Beyond Reason"
         rules: Once per long rest you can reroll any roll resulting in a natural 1.
-      - name: "Big eyes"
+      - name: "Big Eyes"
         rules: Gain 60 feet of darkvision, and a +1 bonus to one of perception, investigation, or insight.
       - name: "Civilized"
         rules: Gain proficiency with a tool and skill of choice. Reduce your hopeless persuasion penalty
           to only -1.
       - name: "Clawed"
         rules: Your unarmed attacks deal an extra 2 slashing damage.
-      - name: "Punching bag"
+      - name: "Punching Bag"
         rules: When receiving a critical hit, you can choose to reduce the damage by half and take
           1d3 damage to fatigue.
-      - name: "Tag along"
+      - name: "Tag Along"
         rules: You learn an extra 2 languages but speak them like a goblin would. Gain a +1 bonus to
           deception.
         bonuses:
@@ -1132,7 +1145,7 @@ entries:
     size: medium
     speed: 25 ft
     traits:
-    - name: Relic traits
+    - name: "Relic Traits"
       rules: ' You are immune to poison, bleed, sleep effects, paralysis, disease, and necromancy
         effects. You have resistance to cold, and psychic damage. You do not eat, sleep, or breathe. You
         cannot be raised or resurrected. +13 max HP, +1 max HP per level, including at lvl 1. Cannot be
@@ -1151,10 +1164,10 @@ entries:
         - paralysis
         - disease
         - necromancy
-    - name: Relic downside
+    - name: "Relic Downside"
       rules: You must pick 1 downside.
       minitrait_list:
-      - name: "fading spark"
+      - name: "Fading Spark"
         rules: You must now sleep and exhaust from sleeplessness as normal. You are not immune to
           sleep. -1 to mental saves.
         bonuses:
@@ -1164,7 +1177,7 @@ entries:
             cha: -1
           removeImmunities:
           - sleep
-      - name: "extensive wear"
+      - name: "Extensive Wear"
         rules: -1 to physical saves. -8 max HP.
         bonuses:
           saveBonuses:
@@ -1172,13 +1185,13 @@ entries:
             dex: -1
             con: -1
           hpFlat: -8
-      - name: "air-dependence"
+      - name: "Air-Dependence"
         rules: You must breathe like normal, can hold your breath like normal, and become paralyzed
           while without air. You lose resistance to cold damage.
         bonuses:
           removeResistances:
           - cold
-      - name: "cracked core"
+      - name: "Cracked Core"
         rules: You gain a -1 penalty to wisdom and charisma based skill checks. Your rest dice maximum
           is reduced by 1.
         bonuses:
@@ -1186,39 +1199,39 @@ entries:
           abilitySkillBonuses:
             wis: -1
             cha: -1
-      - name: "heavy frame"
+      - name: "Heavy Frame"
         rules: You gain 3 bulk and your movement speed is reduced by 5 ft.
         bonuses:
           speed: -5
-      - name: "interference"
+      - name: "Interference"
         rules: You lose resistance to psychic damage. You may spend a rest die to speak in a local
           language of choice for up to 1 minute.
         bonuses:
           removeResistances:
           - psychic
-    - name: Relic aspect
+    - name: "Relic Aspect"
       rules: 'You must pick 1 upgrade from the list below:'
       minitrait_list:
-      - name: "Armored core"
+      - name: "Armored Core"
         rules: You gain a +2 bonus to AC and gain 1 temporary block at the start of combat, which
           lasts until the end of combat.
         bonuses:
           ac: 2
           combatTempBlock: 1
-      - name: "Arcane augmentation"
+      - name: "Arcane Augmentation"
         rules: Learn an arcane or occult cantrip. It uses your constitution as the casting
           modifier. Spells that heal elementals also heal you.
-      - name: "Runic failsafes"
+      - name: "Runic Failsafes"
         rules: You may maintain up to 3 emergency runes every long rest. An emergency rune can
           be spent as a reaction to taking damage to heal 4d4+4 HP.
-      - name: "Golemancy shell"
+      - name: "Golemancy Shell"
         rules: Your movement speed is reduced by 5 ft. You gain a +2 bonus to STR and CON.
         bonuses:
           speed: -5
           abilities:
             str: 2
             con: 2
-      - name: "Alchemical engine"
+      - name: "Alchemical Engine"
         rules: You may consume alchemical beneficial potions that do not deal damage, healing
           1d4 HP per potion and restoring 1 fatigue.
       - name: "Submariner"
@@ -1229,7 +1242,7 @@ entries:
           abilities:
             int: 2
             wis: 2
-      - name: "Entombed soul"
+      - name: "Entombed Soul"
         rules: You gain a +2 bonus to CHA. Your rest dice maximum is increased by 1.
         bonuses:
           abilities:
@@ -1237,4 +1250,4 @@ entries:
           restDice: 1
     proficiencies:
     - 1 skill, tool, or weapon group of choice
-    - 1 of mechanics, golemancers, smiths, or artificers tools.
+    - "1 of mechanic’s, golemancer’s, smith’s, or artificer’s tools."

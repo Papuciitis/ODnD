@@ -17,8 +17,8 @@ entries:
     cha: '2'
   traits:
   - name: Blindsight 10 ft
-    description: Perceives its surroundings within the printed radius without relying on sight (existing SRD blindsight
-      sense).
+    description: |-
+      Perceives its surroundings within the printed radius without relying on sight.
   actions:
   - name: Sting
     description: |-
@@ -57,10 +57,10 @@ entries:
   actions:
   - name: Claw (2x)
     description: |-
-      Make two claw attacks as one Attack action, each +4 to hit, reach 5 ft., Block DC 12. Each unblocked strike deals 1d8+2 bludgeoning damage and Grapples the target (escape DC 12 Strength/Athletics or Dexterity/Acrobatics as an action). One target per claw; it cannot attack a different target with an occupied claw. Existing SRD Giant Scorpion supplies missing claw occupancy/escape procedure.
+      Make two claw attacks as one Attack action, each +4 to hit, reach 5 ft., Block DC 12. Each unblocked strike deals 1d8+2 bludgeoning damage and Grapples the target (escape DC 12 Strength/Athletics or Dexterity/Acrobatics as an action). One target per claw; it cannot attack a different target with an occupied claw.
   - name: Sting
     description: |-
-      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 1d10+2 piercing damage; DC 12 Constitution save or 4d10 poison damage, half on success. Existing SRD Giant Scorpion supplies missing save outcome.
+      Melee attack +4, reach 5 ft., Block DC 12. Unblocked strike: 1d10+2 piercing damage; DC 12 Constitution save or 4d10 poison damage, half on success.
   additional_rules: |-
     Senses Blindsight 60 Ft., passive Perception 9
     Challenge 3 (700 XP)
@@ -71,8 +71,7 @@ entries:
   block: 1 pool / +1 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  multiattack: |-
-    The source permits repeated physical attacks: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   size: Large
   type: beast
 - name: Girtablilu
@@ -97,10 +96,12 @@ entries:
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+3 Bludgeoning.'
   - name: Stinger (1x)
     description: |-
-      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+3 piercing damage; DC 14 Constitution save or 4d10 poison damage, half on success. Existing SRD Giant Scorpion supplies the missing save outcome.
+      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+3 piercing damage; DC 14 Constitution save or 4d10 poison damage, half on success.
   description: |-
     Girtablilu fiercely guard ancient places and treasures lost to history. Far from civilized eyes, they thrive and piously protect their charges with the aid of monstrously large scorpions that girtablilu keep as pets.
+
     All girtablilu share a zeal for religion, although the objects of veneration vary from tribe to tribe. Some girtablilu tribes still serve long-forgotten deities, preserving the divinities' names and holy rituals. Others embrace religions derived from prehistoric worship, devoted to the idea of gods that once were or might never have been.
+
     Girtablilu leaders are clerics or oracles, and are responsible for the tribe's religious observances and laws. Tradition and service to the group are important. Those who violate tribal beliefs are killed or exiled into the harsh wasteland. Girtablilu believe that no sacrifice in life (including death in the service of the gods) goes unrewarded in the hereafter; this belief makes them fierce and fearless fighters.
   additional_rules: |-
     Senses passive Perception 15
@@ -116,8 +117,7 @@ entries:
   block: 2 pool / +2 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  multiattack: |-
-    The source permits repeated physical attacks: Pincer (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Pincer (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   size: Large
   type: monstrosity
 - name: Necrobotic Giant Scorpion
@@ -150,15 +150,13 @@ entries:
 
       Components: Verbal, 1 fatigue.
 
-      As an action or reaction, manifest spectral wings and gain the ability to make a dash up to 60 ft + 5 ft per casting modifier bonus, or ignore or redirect a fall. You can choose to target the tile next to a creature within range and make an attack either with a weapon or innate attack you can use. This attack gains advantage to hit, deals an extra 1d10 force damage, and has its critical strike range increased by 1.
-      The dash does not need to be a straight line, as the wings offer excellent maneuverability.
-      When casting this spell, roll a 1d4 chance dice. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed.
+      As an action or reaction, manifest spectral wings and gain the ability to make a dash up to 60 ft + 5 ft per casting modifier bonus, or ignore or redirect a fall. You can choose to target the tile next to a creature within range and make an attack either with a weapon or innate attack you can use. This attack gains advantage to hit, deals an extra 1d10 force damage, and has its critical strike range increased by 1. The dash does not need to be a straight line, as the wings offer excellent maneuverability. When casting this spell, roll a 1d4 chance dice. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed.
 
-       Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a source use limit, not extra castings in one action.
+      Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
   actions:
   - name: Claw (2x)
     description: |-
-      Make two claw attacks as one Attack action, each +6 to hit, reach 5 ft., Block DC 14. Each unblocked strike deals 1d8+3 bludgeoning damage and Grapples the target (escape DC 13 Strength/Athletics or Dexterity/Acrobatics as an action). One target per claw; it cannot attack a different target with an occupied claw. Existing SRD Giant Scorpion supplies the missing claw occupancy/escape procedure.
+      Make two claw attacks as one Attack action, each +6 to hit, reach 5 ft., Block DC 14. Each unblocked strike deals 1d8+3 bludgeoning damage and Grapples the target (escape DC 13 Strength/Athletics or Dexterity/Acrobatics as an action). One target per claw; it cannot attack a different target with an occupied claw.
   - name: Stinger
     description: 'Attack +6 to hit; Block DC 14. Reach/range: 10 ft. Unblocked strike: 1d10+3 Piercing.'
   description: Blindsight 60 ft
@@ -174,7 +172,7 @@ entries:
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   spell_references:
   - source_spell: fly
-    name: Spirit wings
+    name: "Spirit Wings"
     group: Mystic spells
     source: draft-spells/lvl-4-mystic-spells.yaml
     rule: |-
@@ -192,8 +190,7 @@ entries:
       As an action or reaction, manifest spectral wings and gain the ability to make a dash up to 60 ft + 5 ft per casting modifier bonus, or ignore or redirect a fall. You can choose to target the tile next to a creature within range and make an attack either with a weapon or innate attack you can use. This attack gains advantage to hit, deals an extra 1d10 force damage, and has its critical strike range increased by 1.
       The dash does not need to be a straight line, as the wings offer excellent maneuverability.
       When casting this spell, roll a 1d4 chance dice. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed.
-  multiattack: |-
-    The source permits repeated physical attacks: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  multiattack: "Repeated physical attacks are permitted: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
   size: Large
   type: undead
 - name: Scarabscorpion
@@ -257,7 +254,7 @@ entries:
   - name: Rest Dice
     description: |-
       Three d12 rest dice, recovered after a long rest. These are the creature's explicit resource, not an automatic player recovery rule.
-  - name: Rage (once per combat)
+  - name: "Rage (Once per Combat)"
     description: |-
       Spend 1 rest die as a free action on its turn or immediately after taking damage. Lasts 1d4 + 1 rounds; advantage on Strength checks/saves, +8 damage on Strength-based melee/thrown weapon strikes, resistance to bludgeoning/piercing/slashing, and disadvantage on Block checks. A kill or incoming critical hit extends it by 1d4 rounds; may end it as a free action.
   - name: Reckless Combat
@@ -275,10 +272,10 @@ entries:
   - name: Stinger
     description: |-
       Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 1d6 + 4 piercing damage. The target makes a DC 18 Constitution save, taking 4d10 poison on failure or half on success. The poison requires an unblocked strike.
-  - name: Stinger Blast (recharge 5-6)
+  - name: "Stinger Blast (Recharge 5-6)"
     description: |-
       A 30-ft. line 5 ft. wide; DC 18 Dexterity save. Failure: 3d6 fire damage. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
-  - name: One-handed Poisoned Glaive
+  - name: "One-Handed Poisoned Glaive"
     description: |-
       Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 1d8 + 6 slashing plus 1d6 poison damage.
   ability_score_status: reconstructed
@@ -289,6 +286,6 @@ entries:
   damage_resistances: fire
   damage_immunities: poison
   equipment:
-  - name: glaive
+  - name: "Glaive"
     description: |-
       versatile 2d4; reach I. Current weapon properties and listed maneuvers apply; its trained loadout is included in the fixed monster statistics.

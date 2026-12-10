@@ -1,4 +1,6 @@
 """One validated configuration must feed parsing, declarations and publication."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, fixture_configuration
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -6,18 +8,15 @@ import tempfile
 import unittest
 
 import yaml
-
-from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
 from tests.test_class_mechanics import document
 
 
-class RulesConfigurationTests(unittest.TestCase):
+class RulesConfigurationTests(FixtureTestCase):
     def defaults(self):
-        from odnd.catalog.rules_configuration import load_configuration
-        return load_configuration()
+        return fixture_configuration()
 
-    def test_existing_defaults_are_preserved(self):
+    def test_fixture_default_parameters_are_preserved(self):
         config = self.defaults()
         self.assertEqual(config['skills']['Instinct'], 'con')
         self.assertEqual(config['skills']['Nature'], 'int')

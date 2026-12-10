@@ -6,6 +6,12 @@ Start with [Authoring tabletop content](docs/content-authoring.md). Keep readabl
 
 [Spell YAML](docs/spell-yaml.md) follows V's self-contained format: tradition and level, tag lists, named upgrades with their own rules, and `summon_links` to canonical creature profiles.
 
+[Pending reviews](https://papuciitis.github.io/ODnD/index.html#section=geomancy-review) includes complete spreadsheet/current-spell comparisons, a coverage list for every supplied worksheet row, and author questions about current rules. Choose **Rule questions** to see what is unclear beside the full current rule and its source link. Use Approved, Rejected or More review and add notes. Feedback autosaves in that browser; Export backup / Import backup shares it between people or browsers. It does not change published rules. The original workbook and inspected title matches are kept [outside the site](reference/spells/workbook/README.md).
+
+Excel spells missing from the site have been added to the normal spell list in `data/spells/workbook-*.yaml`. Edit their readable rules, passives and upgrades there; the workbook backup is reference evidence. Existing alternative versions stay in Pending reviews. Incomplete source entries display a draft note.
+
+The applied author feedback now publishes approved spell versions and removes completed or rejected reviews from the queue. Remaining cards show shared author notes alongside personal browser feedback. See [applying review feedback](docs/review-feedback.md) for the current decision file, original export and authoring workflow.
+
 Optional client choices and effects use `automation:` beside their rule or option; class-list layouts can sit beside their feature too. Base-class casting and progression use `class_mechanics:` beside that class's sections. Open-ended exceptions can use player records and table adjustments. Start with the short [bonuses and choices examples](docs/character-automation.md); the [technical field reference](docs/character-automation-reference.md) and [class fields](docs/character-class-profiles.md) cover less common declarations.
 
 Shared skills, ability math, magic traditions and ordinary calculation parameters come from `data/rules-config.yaml`. Item-specific numbers belong on the item. See [Shared rule definitions](docs/shared-rule-definitions.md).
@@ -140,7 +146,7 @@ The workbook review adds 20 creature reference drafts and links 11 existing spel
 
 See [the coverage comparison](docs/coverage.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
 
-The Spells section contains 486 entries, including 35 author-approved review spells. The normal Arcane, Oath, Occult and Mystic lists and character spell picker include those approvals. **Pending reviews** is the single review page, linked from both Spells and the Monster manual: 110 elf proposals, 31 hex spell drafts, 97 hex-dependent abilities and two geomancy spells. It opens with all 240 records; kind, group and status filters are optional. Both former elf reference URLs redirect there. Their original extraction documents remain under `docs/`, outside the published site.
+The normal Arcane, Oath, Occult and Mystic lists and character spell picker include author-approved review spells and the imported workbook spells. **Pending reviews** is the single review page, linked from both Spells and the Monster manual. It brings together elf proposals, hex spell drafts, hex-dependent abilities, geomancy proposals, spreadsheet comparisons, incomplete sources and rule questions. It opens with all current reviews; kind, group and status filters are optional. Both former elf reference URLs redirect there. Their original extraction documents remain under `docs/`, outside the published site.
 
 The two geomancy entries are a new Bloomguard draft with provisional Mystic 5 classification, and Geochemical Golem, restored for V.'s renewed full review. Across the original 156 geomancy review entries, 35 are approved, 117 rejected, two resolved duplicates and two pending. Everything in that original batch still lacking a current author review was rejected. Historical comments, prior spell text and complete outcome history are preserved outside the active catalog. Current verdicts, proposed wording, creature blocks and recovered source references live with the pending spell in its `data/geomancy-review/source-*.yaml` file. See [spell review and editing](docs/geomancy-spell-review.md).
 
@@ -202,15 +208,16 @@ For a new source change, create a branch from the version you want to change, ed
 ```powershell
 git switch -c codex/my-rule-change
 .\scripts\open-local.ps1 -NoBrowser
+.\.venv\Scripts\python.exe -m tests.build_browser_fixture
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 node --test tests/*.test.cjs
 git diff --check
 git diff
 ```
 
-The JavaScript checks use Node 24 and read the built catalog, so build before running them. Catalog inventory tests should derive expected membership and totals from the current YAML sources; centralize any unavoidable shared inventory values rather than repeating fixed whole-catalog spell or monster counts in individual tests. Documentation counts describe the current snapshot and are not a test contract.
+The JavaScript checks use Node 24. Build the actual site and prepare the separate engine test inputs before running them. Mechanics and named rendering examples use frozen test-owned YAML compiled by the current engine; live integration checks read the actual built catalog and independently compare it with the current YAML. See [test input policy](tests/fixtures/README.md). Valid changes to names, rules, options, bonuses and collection membership do not require editing these examples. Broken YAML, unsupported declarations and dangling references still fail.
 
-Use controlled catalogs for picker ordering, filtering and pagination tests. Live-catalog checks must allow valid additions without assuming a named entry is on the first page, limiting the number of eligible choices, or requiring optional import history and encounter themes. Exact inventories belong to fixed fixtures or archived source batches selected by their original references; keep rule values, identity uniqueness and reference validation strict.
+Use controlled catalogs for picker ordering, filtering, pagination and calculation tests. Keep fixed expected results against those fixtures; do not make a test silently skip when live content is absent. Live-catalog checks must derive membership from current source declarations and allow additions, removals and renames. Do not copy deleted abilities back into `data/` or refresh the fixed corpus merely to make author edits pass. Documentation counts describe the current snapshot and are not a test contract.
 
 Add the specific source files you changed with `git add`, commit them with `git commit -m "Describe the change"`, and publish your branch with `git push -u origin HEAD`. Open a pull request for review. Generated `site/` and character backups do not belong in commits.
 
