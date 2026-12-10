@@ -72,13 +72,69 @@ entries:
     desc: At 1st level, gain access to the fighting skill tree. Whenever you level up, learn an extra skill. Any DC is equal to 8 + your proficiency bonus + your strength or dexterity bonus, whichever is higher.
     Skills: |-
       * Weapon training - Choose a specialized weapon group. Your proficiency bonus is treated as 1 higher for the specialized group.
-        * 
-      
+        * Counter - When a maneuver or attack requires a block check, you may opt to instead roll an attack roll with a weapon you are proficient with as a reaction. 
+          * Deadly counter - If your counter roll succeeds and would also hit the attacking enemies AC, you may also treat it as a real attack. This attack cannot be turned into a maneuver, but the enemy may still attempt to block it themself.
+          * Parry - When you successfully block a melee attack from a target within range, you may spend a reaction to make an attack against the target. 
+          * Duelist training - While retaining one hand free during combat(or unarmed) you have an extra reaction per round.
+        * Two-weapon fighting - Your offhand weapon attacks may become maneuvers. 
+          * Cross-block - You may attempt to perform a cross-block with two light one-handed weapons as a reaction in place of a regular blok check. Make an attack roll with each weapon. If both equal or exceed the block DC, it is treated as a success.
+          * Two-weapon maneuvering - Once per round, you may perform one weapon maneuver free of cost, so long as you are wielding two light one-handed weapons that you are proficient with.
+          * All-in - You may perform one extra attack when making an attack action, so long as you are wielding two light one-handed weapons which have the "swift" property.
+        * Weapon expertise - You may either choose a second weapon group to benefit from <b>Weapon training</b>, or you may choose to grant weapons of that group a +1 bonus to block DC. 
+          * Weapon mastery - Up to as many times per rest as your highest STR/DEX bonus, you may grant advantage to one attack with your <b>weapon training</b> groups weapons.
+          * Weapon customization - You may sacrifice a weapon during a rest by expending 1 rest dice and making a successful DC 15 smiths tools check to modify another weapon, granting it one maneuver from the sacrificed weapon. A weapon cannot be modified in this manner more than once. Both weapons must be in your <b>weapon training</b> group.
+        * Power attack - While wielding a two-handed weapon, you may make a power-attack in place of a regular attack. This, unlike other maneuvers, has no extra action cost, but instead incurs a -1d3 penalty to hit. A power attack deals an extra 1d8 bonus to damage. A power attack cannot be turned into a maneuver.
+          * great-weapon master - When you critically strike with a two-handed weapon, or while wielding a versatile weapon two-handed, you may spend a maneuver cost to make another attack.
+        * Sharpshooting - Your ranged attacks gain a +2 bonus to block DC.
+          * High ground - You gain a +1d3 bonus to hit when making a ranged attack against an enemy at a lower position than yourself. 
+          * Rapid reload - Treat the reload property of weapons you are proficient with as 1 tier lower.
+            * Rapid reload 2 - Treat the reload property of weapons you are proficient with as 1 tier lower.
+              * Rapid reload 3 - Treat the reload property of weapons you are proficient with as 1 tier lower.
+          * Point blank shot - Your ranged attacks against targets within 5 feet no longer have disadvantage.
+            * Execution - Your crossbow attacks against targets within 5 feet gain a 1d6 bonus to damage. This damage is multiplied on a critical hit.
+          * Snipe - You can forego your entire turn to make a single ranged attack at advantage. The attack deals an extra 1d6 damage, which is multiplied on a critical hit.
+            * Improved Snipe - Improve the bonus damage of <b>snipe</b> to 2d6.
+
       * Armor training - Gain a +1 bonus to AC while wearing armor.
+        * Armor expertise - Gain a +2 bonus to block checks while armored, so long as your bulk(after calculations) is 0.
+          * Armor specialiation - You may modify a set of armor to perfectly fit you, granting it 1 extra block.
+            * Armor specialization II - The extra block is increased to 2.
+        * Shield training - Gain a +2 bonus to block checks while wearing a shield, so long as your bulk(after calculations) is 0.
+          * Strong shield bash - The damage dice of shield bashes is increased by 1 size category.
+            * Shield bash critical - If a shield bash attack rolls a critical hit, the reaction cost is refunded. If the shieldbash had no action cost to begin with, you instead restore 1 rest dice.
+        * Heavy armor training - Gain 1 extra block at the start of combat while wearing medium or heavy armor.
+          * Weight shifting - Reduce the block granted by armor by 1.
+            * Custom fitting - You may spend 1 rest dice during a rest(requires access to smiths and leatherworkers tools) further reducing the block an armor set grants you by 1. 
+          * Armor brace - You may choose to reduce an incoming critical attaks damage by half while wearing medium or heavy armor, but this incurs a -1 penalty to it. This can be repaired with smiths tools.
+        * Agile armor training - While wearing light armor, attacks of opportunity against incur disadvantage.
+          * Agile combat training - While wearing none, light, or medium armor, you may reduce your initiative in place of a spending a reaction. You may only do so once per round, and the reduction is 1d3 for no armor, 1d4 for light, and 2d4 for medium. You cannot use this ability when below an initiative of 1. This cannot gran additional turns.
+        * Juggernaut - Add your bulk(before calculations) to the damage of your shield bash and ram attacks.
+          * Armored sprint - Reduce the slow property of armor you wear by 1.
+        * Bodyguard - You may spend a reaction to attempt to block an incoming attack which is targeting an ally within 5ft. Spend 1 block, make a block check vs the incoming attacks DC or attack roll(whichever is lowest.) On a success, the attack is negated.
+          * Hold the line - You may spend a reaction to prevent an allys movement, whether being pushed or pulled, reducing it by 10ft.
+          * Bodyblock - You may spend a reaction to attempt to block a nearby enemies movement, so long as its path intersects a 5ft area around you. Make a contested athletics checks vs the enemies. The enemy may choose accrobatics. If you succeed, the enemies movement ends.
       
-      * Survival training - Gain a +1 bonus to stealth, survival, medicine, and nature checks.
-        * Forage 
-      
+      * Survival training - Gain a +1 bonus to stealth, survival, medicine, and nature checks. The <b>tool</b> weapon property grants a further +1 bonus to you.
+        * Thrown weapon training - Double the range of your thrown weapon attacks.
+          * Pinning throw - Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.
+          * Concusive throw - You can opt to make a <b>concusive throw</b> when making a thrown weapon attack which deals bludgeoning or piercing damage. The attack stuns the target for 1 round instead of critically striking. This only applies to direct attacks, and not splash or aoe effects.
+        * Conditioning - Gain a +1 bonus to physical saves.
+          * Extended conditioning - Gain a further +2 bonus to a physical save of choice.
+          * Physical training - Gain a +1 bonus to a physical attribute of choice.
+          * Fortified will - Gain a +2 bonus to wisdom saves.
+        * Field repairs - Once per rest, you may utilize a resource(rest dice or class resources) costing ability from <i>smiths tools, leatherworkers tools, thieves tools, or alchemists tools</i> to repair or create equipment, free of cost.
+        * Weight training - Treat your strength score as 2 higher for determining bulk reduction and carry capacity.
+          * Extended weight training - Treat your strength score as a further 2 higher for determining bulk reduction and carry capacity.
+        * Self-defence training - While wielding no weapons or shields, gain a +1 bonus to AC and block checks. Otherwise, gain 1 extra block at the start of combat.
+          * Brawl tactics - Your unarmed attacks deal an extra 1d4 damage if your previous attack was not an unarmed attack.
+          * Footwork - You can move 5ft as a free action before or after you make an attack. Each attack may only grant one. This allows you to treat an attacks range as 5ft further if the target would be in range, but it commits you to carrying out the action.
+            * Swift footwork - When an enemy misses an attack, you may reduce your initiative by 1 to move 5ft without provoking a reaction. This can only happen once per turn. 
+        * Ruthlessness - Gain a +1d4 bonus to hit and block DC for your attacks of opportunity.
+          * Opportunism - When an attack of opportunity, a shield bash, or a reaction that requires a d20 roll results in a natural 20, the reaction cost is refunded.
+        * Endurance training - Ignore 1 point of fatigue damage once per rest.
+          * Ignore pain - Once per rest, you may make a wisdom or constitution save vs the damage taken, reducing it to 1 on a success. Failing the effect does not count towards the per-rest limit.
+        * Sprint - Your movement speed is treated as 5ft higher so long as you commit to spending all possible actions for movement.
+
       * Tactics training - Once per long rest, you can grant an ally within 30 feet advantage on a d20 roll as a reaction to them making the roll. They must be able to at least see or hear you, or you must be able to interact with them or the subject of the roll.
         * Rallying call - Once per rest you can do a rallying call for you allies during combat as a free action. All allies within hearing restore 1 fatigue, and gain a +1 to their next save, attack, ability check, or death save.
           * Grant orders - Once per turn, you may spend a bonus action to issue an order to an ally within 10ft, granting them an extra bonus or move action for their next turn. Can only target allies whose turn comes after yours. 
@@ -104,6 +160,9 @@ entries:
             * Improved warding sign - Increase the <b>warding sign</b> save bonus to 1d6.
               * Improved warding sign II - Increase the <b>warding sign</b> save bonus to 1d8. If you succeed and roll a natural 20 on your save, restore 1 rest dice. if you roll an 8 on the bonus dice, restore 1 rest dice.
         
+# todo:
+# pack tactics
+
   - name: Fighting skills
     view: skill-tree
     # Edit each rule and its actual bonus numbers together. Children set prerequisites.
