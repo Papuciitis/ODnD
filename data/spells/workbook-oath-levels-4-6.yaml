@@ -27,7 +27,7 @@ entries:
     lvl: 4
     types: [conjuration, divination]
     casting: "Full round action"
-    components: "Special"
+    components: "Verbal, somatic"
     range: 15ft
     duration: "Special"
     effect: |-
@@ -39,24 +39,24 @@ entries:
 
       When first casting this spell, choose 3 upgrades for the eidolon.
 
-      * Oracle Eidolon - It can speak, read, and understand a language that the caster can, and can spend 1 block to increase a divination or conjuration spell the summoner casts by 1 level.
-      * Trickster Eidolon - Has a +13 to Deception and sleight checks, can blink 50 ft as an action.
-      * Collector Eidolon - The eidolon can be given items which it can hold onto in between being desummoned, up to a maximum that it could normally carry.
-      * Critter Eidolon - Loses flight, gains +30 movement speed, becomes tiny, gains +2 to dex and poison immunity.
-      * Serpent Eidolon - Loses flight, gains slither, gains burrowing, gains a +9 to Stealth, gains a +7 bite attack which deals 2d8+dex piercing damage and triples the damage on a critical strike.
-      * Messenger Eidolon - Can blink between far distances as an action, so long as it has visited them before, up to 10000 feet away. Can speak, read, write, and understand a language of the caster's choice.
-      * Survivalist Eidolon - Gain resistance to three damage types of choice. Gain 3 block at the start of combat.
-      * Hungry Eidolon - Has keen scent, darkvision, infravision 30ft, and tremorsense 30ft. Restores 1d6 HP when consuming the remains of a foe of your oath.
-      * Hunter Eidolon - Has an extra attack, +10ft to movement speed, attacks and spell attacks gain a +2 bonus.
-      * Sage Eidolon - Can speak understanding and intent telepathically, can cast scrolls, can spend 1 block and take 1 damage to fatigue to transport a creature within 20ft up to another point within 20ft. Both locations must be solid surfaces with roughly the same slope.
-      * Abstract Eidolon - The creature can jump onto a surface and occupy it as a living script of runes, either actively displaying itself or concealing this nature. When it resides in an item in this way, the item gains a +1 bonus and restores 1 charge every rest.
-      * Dire Eidolon - Increase size by 1 category, grant +3d12 max HP. +1. Grant +1d6 to melee attacks and melee spell attack damage.
-      * Enchanted Eidolon - Can see invisibility and has aurasight at range 50ft, can communicate telepathically at a range of 60ft, Learns an extra cantrip.
-      * Primal Eidolon - Gains a +6 bonus to handle animal and command checks and a +4 bonus to Strength. Attacks have ram(can spend bonus action to apply 1 damage per 5ft moved to attack.)
+      * <b>Oracle Eidolon</b> - It can speak, read, and understand a language that the caster can, and can spend 1 block to increase a divination or conjuration spell the summoner casts by 1 level.
+      * <b>Trickster Eidolon</b> - Has a +13 to Deception and sleight checks, can blink 50 ft as an action.
+      * <b>Collector Eidolon</b> - The eidolon can be given items which it can hold onto in between being desummoned, up to a maximum that it could normally carry.
+      * <b>Critter Eidolon</b> - Loses flight, gains +30 movement speed, becomes tiny, gains +2 to dex and poison immunity.
+      * <b>Serpent Eidolon</b> - Loses flight, gains slither, gains burrowing, gains a +9 to Stealth, gains a +7 bite attack which deals 2d8+dex piercing damage and triples the damage on a critical strike.
+      * <b>Messenger Eidolon</b> - Can blink between far distances as an action, so long as it has visited them before, up to 10000 feet away. Can speak, read, write, and understand a language of the caster's choice.
+      * <b>Survivalist Eidolon</b> - Gain resistance to three damage types of choice. Gain 3 block at the start of combat.
+      * <b>Hungry Eidolon</b> - Has keen scent, darkvision, infravision 30ft, and tremorsense 30ft. Restores 1d6 HP when consuming the remains of a foe of your oath.
+      * <b>Hunter Eidolon</b> - Has an extra attack, +10ft to movement speed, attacks and spell attacks gain a +2 bonus.
+      * <b>Sage Eidolon</b> - Can speak understanding and intent telepathically, can cast scrolls, can spend 1 block and take 1 damage to fatigue to transport a creature within 20ft up to another point within 20ft. Both locations must be solid surfaces with roughly the same slope.
+      * <b>Abstract Eidolon</b> - The creature can jump onto a surface and occupy it as a living script of runes, either actively displaying itself or concealing this nature. When it resides in an item in this way, the item gains a +1 bonus and restores 1 charge every rest.
+      * <b>Dire Eidolon</b> - Increase size by 1 category, grant +3d12 max HP. +1. Grant +1d6 to melee attacks and melee spell attack damage.
+      * <b>Enchanted Eidolon</b> - Can see invisibility and has aurasight at range 50ft, can communicate telepathically at a range of 60ft, Learns an extra cantrip.
+      * <b>Primal Eidolon</b> - Gains a +6 bonus to handle animal and command checks and a +4 bonus to Strength. Attacks have ram(can spend bonus action to apply 1 damage per 5ft moved to attack.)
     passive: |-
       When leveling up, grant the eidolon a feat. When gaining an ability score increase or feat class ability, instead grant the eidolon either an extra cantrip, a lvl 1 spell you know and 1 rest die to use to cast it, or grant it an extra upgrade from the spell.
     summon_links:
-      - "Baseline Eidolon"
+      - "Lesser Eidolon"
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -94,14 +94,14 @@ entries:
     effect: |-
       Learn the name of an element to command, allowing its effect to be invoked by this spell so long as you possess a focus or a staff.
 
-      * Fire:
+      * <b>Fire</b>:
         * Force a fire elemental to make a Wisdom save, obeying your commands on a failure for up to 1 hour.
         * Return a character that has died by fire within the last hour to attempt to revive by making a death save, requires remains or ashes. Force up to as many tiles as your casting modifier x3 to become engulfed in flame for 1 hour, obscuring vision and dealing 2d8 + casting modifier fire damage on contact or exposure.
-      * Ice:
+      * <b>Ice</b>:
         * Command an ice elemental to make a Wisdom save, obeying your commands for up to an hour on a failure.
         * Force up to as many tiles as your casting bonus x4 within range to freeze over, locking mechanisms and portals shut, and creating difficult terrain. Lasts 1 hour. Can be used to construct structures out of ice.
         * Blast a narrow cone of cold, forcing all creatures to make a Constitution save, taking 6d10 + casting bonus cold damage on a failure, and half on a success, and becoming hobbled for 1d3 rounds.
-      * Lightning:
+      * <b>Lightning</b>:
         * Force a lightning elemental to make a Wisdom save, obeying your commands for an hour on a failure.
         * Cause a zap of lightning to arc from your focus to a target creature within range, forcing them to make a Constitution save, taking 5d10 + casting mod lightning damage on a failure and half on a success, and becoming stunned for 1d3 rounds on a failure.
         * Force creatures in a cone to make a Constitution save, taking 1d8 lightning damage on a failure and negating it on a success. On a failure, they are also shocked and hobbled for 1 round.
@@ -122,9 +122,9 @@ entries:
     effect: |-
       As an action, sign and speak a rune of discord, then either leave it, allowing it to ring outwards, or as a bonus action link it to either a creature or item within range:
 
-      * Allowed to Ring - Disrupts concentration in a 300ft radius, all creatures under the effect of a curse take 2d10+casting bonus damage.
-      * Creature - It takes 3d10 + casting bonus damage, taking half on a successful spell. For the next 2 hours, if it failed the save, it has disadvantage on saves vs curses.
-      * Object - If magical, it is muted for 1d8 hours. If mundane, the surrounding 100ft area becomes hard to scry, applying disadvantage and interference to any attempt made to scry within or out of the area.
+      * <b>Allowed to Ring</b> - Disrupts concentration in a 300ft radius, all creatures under the effect of a curse take 2d10+casting bonus damage.
+      * <b>Creature</b> - It takes 3d10 + casting bonus damage, taking half on a successful spell. For the next 2 hours, if it failed the save, it has disadvantage on saves vs curses.
+      * <b>Object</b> - If magical, it is muted for 1d8 hours. If mundane, the surrounding 100ft area becomes hard to scry, applying disadvantage and interference to any attempt made to scry within or out of the area.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -198,7 +198,7 @@ entries:
     lvl: 4
     types: [transmutation]
     casting: "Reaction"
-    components: "Somatic"
+    components: "Somatic, 1d6 HP"
     range: "Self"
     effect: |-
       As a reaction to a spell targeting yourself, attempt to counter it by spending 1d6HP and making a Wisdom save with advantage. On a success, the spell is negated entirely.
@@ -394,7 +394,7 @@ entries:
     casting: "Action"
     components: "Verbal, somatic, environment"
     effect: |-
-      Can only be cast so long as the caster is not of a deceptive, innoble, or cowardly spirit (Subject to GM.)
+      Can only be cast so long as the caster is not of a deceptive, innoble, or cowardly spirit (Subject to the GM.)
 
       As an action, exposed to the sky during a storm, speak the runes of the thunderfather and invoke his deeds of honor, and strike true with a weapon attack at an enemy within range, and expend a rest die to invoke the mighty power. If you do so, a lightning bolt charges from the sky and down your weapon as it lands, dealing an extra 6d12 lightning damage, which is multiplied on a critical hit and cannot be blocked.
 
@@ -429,7 +429,7 @@ entries:
     range: "Touch"
     duration: 1 hour
     effect: |-
-      Requires having a pious, zealous, fair, beautiful, wise, or sacred spirit (Subject to GM.)
+      Requires having a pious, zealous, fair, beautiful, wise, or sacred spirit (Subject to the GM.)
 
       As an action, bless a melee weapon, granting it an extra 2d8 radiant damage on attacks for the next hour. The damage is multiplied on a critical strike.
     higher_levels: |-
@@ -448,7 +448,7 @@ entries:
     range: "Touch"
     duration: 1 hour
     effect: |-
-      Requires a dark, vengeful, warlike, or power-hungry spirit (subject to GM.)
+      Requires a dark, vengeful, warlike, or power-hungry spirit (Subject to the GM.)
 
       As an action, infuse a melee weapon with grim and dark magic, causing its attacks to deal an extra 1d6 fire damage, 1d6 necrotic damage, and 1d6 force damage. Lasts for 1 hour.
 
@@ -467,7 +467,7 @@ entries:
     range: "Touch"
     duration: 1 hour
     effect: |-
-      Requires a cold, grim, fatalistic, or dire spirit ( Subject to GM.)
+      Requires a cold, grim, fatalistic, or dire spirit (Subject to the GM.)
 
       As an action, enchant a melee weapon for an hour, granting it +4d4 cold damage. The damage is multiplied on a critical hit. Unblocked attacks with the weapon hobble the target for 1 round.
     source_workbook:
@@ -484,7 +484,7 @@ entries:
     range: "Touch"
     duration: 1 hour
     effect: |-
-      Requires a hopeful, desperate, or heroic spirit (subject to GM.)
+      Requires a hopeful, desperate, or heroic spirit (Subject to the GM.)
 
       As an action, enchant a melee weapon, granting its attacks an extra 2d6 force damage which is multiplied on a critical strike, and granting the weapon the swift property(can attack as a bonus action.)
     source_workbook:
@@ -681,7 +681,7 @@ entries:
     components: "Verbal, somatic; 1 rest die for the rejuvenation mode"
     range: 15ft
     effect: |-
-      Requires a loving spirit (Subject to GM.)
+      Requires a loving spirit (Subject to the GM.)
 
       As an action, spend 1 rest die, granting a character a slightly more youthful appearance (down to middle age), 2d20 temporary health, restoring 4 rest dice, and extending their natural lifespan by half a year. Can only be cast once per long rest.
 

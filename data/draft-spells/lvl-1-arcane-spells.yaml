@@ -126,7 +126,7 @@ entries:
 
     * Stop a falling character's descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
     * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
-    * Propel a small or smaller object, such as a stone or tool, at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (subject to the GM).
+    * Propel a small or smaller object, such as a stone or tool, at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (Subject to the GM.)
     * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
     * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
 - name: "Acid Bolt"
@@ -184,10 +184,10 @@ entries:
   effect: |-
     As a reaction, alter your appearance, or the appearance of an item you are holding in one of several ways.
 
-    * Dangerous - Creatures that see the effect must make an intelligence save. On a failure, they are shaken for 1d6 turns, and may make a check to exit combat and run away, or hide. The effect is instantaneous.
-    * Foul - Creatures that see the effect must make an intelligence save. On a failure, they are sickened for 1d6 rounds, and may take an action to throw up and end the effect early. The effect is instantaneous.
-    * Unimportant - Creatures that see the effect must make an intelligence save. On a failure, they will ignore you. Lasts for 1d12 rounds, or until you move more than 5 feet while they observe you, or until you make an attack. Once the duration is over, they will have the urge to check up on where they last saw you. If the creature was not keenly aware of you, and they do not find you, they will forget about you. If you are in a crowd, all creatures have disadvantage.
-    * Friendly - Creatures that see the effect must make an intelligence save. On a failure, they will believe you to be friendly. The effect ends once you attack or damage them or their allies, or make hostile demands of them. Lasts 1 hour.
+    * <b>Dangerous</b> - Creatures that see the effect must make an intelligence save. On a failure, they are shaken for 1d6 turns, and may make a check to exit combat and run away, or hide. The effect is instantaneous.
+    * <b>Foul</b> - Creatures that see the effect must make an intelligence save. On a failure, they are sickened for 1d6 rounds, and may take an action to throw up and end the effect early. The effect is instantaneous.
+    * <b>Unimportant</b> - Creatures that see the effect must make an intelligence save. On a failure, they will ignore you. Lasts for 1d12 rounds, or until you move more than 5 feet while they observe you, or until you make an attack. Once the duration is over, they will have the urge to check up on where they last saw you. If the creature was not keenly aware of you, and they do not find you, they will forget about you. If you are in a crowd, all creatures have disadvantage.
+    * <b>Friendly</b> - Creatures that see the effect must make an intelligence save. On a failure, they will believe you to be friendly. The effect ends once you attack or damage them or their allies, or make hostile demands of them. Lasts 1 hour.
   draft_note: The draft specifies a reaction without naming the event that triggers it.
 - name: "Banshee Visage"
   id: arcane_banshee_visage
@@ -214,17 +214,19 @@ entries:
   casting: action
   components: verbal, somatic
   range: 15 feet
-  duration: special
+  duration: 3d20 minutes
   effect: |-
-    As an action, conjure a tiny flying elemental wisp. It can be immediately told to either:
+    As an action, conjure a tiny flying elemental wisp for 3d20 minutes. You can have only one wisp from this spell at a time.
 
-    * Follow a Creature - If you can see the creature, or are keenly aware of them, the wisp will pursue it at a speed of 25 feet per round for 1d12 minutes.
-    * Bother a Creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round for 1 minute, and once it reaches it, the creature must make a dexterity save every round, for the next 1d6 rounds. On a failure, the creature is distracted for that round, and must remake any concentration check.
-    * Protect a Creature - If you can see the creature, or are keenly aware of them, the wisp will pursue the creature at a speed of 60 feet per round. Once it is reached, they can grant disadvantage to one incoming attack per turn.
+    As a bonus action, give the wisp one of the following instructions. It follows that instruction until you give it a new one or the spell ends.
+
+    * <b>Follow a Creature</b> - If you can see the creature, or are keenly aware of them, the wisp will pursue it at a speed of 25 feet per round.
+    * <b>Bother a Creature</b> - If you can see the creature, or are keenly aware of them, the wisp will pursue it at a speed of 60 feet per round. Once the wisp reaches the creature, the creature must make a Dexterity save every round. On a failure, the creature is distracted for that round and must remake any concentration check.
+    * <b>Protect a Creature</b> - If you can see the creature, or are keenly aware of them, the wisp will pursue it at a speed of 60 feet per round. Once the wisp reaches the creature, it can grant disadvantage to one incoming attack per turn.
 
     A wisp cannot take any other actions.
   higher_levels: |-
-    When cast from a 2nd level spell slot, when told to bother a creature, the wisp will also deal 1d4 lightning damage, and when told to protect, the protected creature can choose to grant advantage to one of their saving throws instead.
+    When cast from a 2nd-level spell slot, you can use a bonus action to command the wisp to zap a creature it is bothering and has reached, dealing 1d4 lightning damage. When the wisp protects a creature, that creature can choose to gain advantage on one of its saving throws instead of imposing disadvantage on an incoming attack.
   summon_links:
   - "Minor Wisp"
 - name: "Create Skeleton"

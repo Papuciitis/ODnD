@@ -28,17 +28,17 @@ entries:
 
     Depending on the golem’s properties at creation, grant it the following:
 
-    * Made of Stone - Grant 3 extra block at the start of combat. Make it immune to cold and fire damage, as well as immune to non-magical physical weapon attacks.
-    * Made of Wood - Grant it regeneration 2. It treats fire damage as cursed damage.
-    * Made of Clay - Grant a +2 bonus to wis and a +3 bonus to charisma. Allow it to speak in basic monotone.
-    * Made of Metal - Grant it an extra attack. All damage taken is reduced by 3. Make it immune to cold and fire damage.
-    * Made Wielding a Weapon - Grant it proficiency with weapons it wields.
-    * Made with tools or items integrated into form - Will utilize and gain proficiency with items and tools granted.
-    * Made with Purpose - Gains a +5 bonus to a skill of choice when in its dedicated environment (example: A scarecrow gains a deception bonus in fields, subject to the GM).
-    * Small - Gain +10 ft of movement speed. Gain a 10 ft jump distance.
-    * Medium - Gain 5 ft of movement speed. +4 max HP.
-    * Large - +4d8 max HP. +2 to damage and block DC.
-    * Attached Weapons, Claws, or Integrated Traps - Golems should be permitted to use their parts (subject to the GM).
+    * <b>Made of Stone</b> - Grant 3 extra block at the start of combat. Make it immune to cold and fire damage, as well as immune to non-magical physical weapon attacks.
+    * <b>Made of Wood</b> - Grant it regeneration 2. It treats fire damage as cursed damage.
+    * <b>Made of Clay</b> - Grant a +2 bonus to wis and a +3 bonus to charisma. Allow it to speak in basic monotone.
+    * <b>Made of Metal</b> - Grant it an extra attack. All damage taken is reduced by 3. Make it immune to cold and fire damage.
+    * <b>Made Wielding a Weapon</b> - Grant it proficiency with weapons it wields.
+    * <b>Made with Tools or Items Integrated into Form</b> - Will utilize and gain proficiency with items and tools granted.
+    * <b>Made with Purpose</b> - Gains a +5 bonus to a skill of choice when in its dedicated environment (example: A scarecrow gains a deception bonus in fields, subject to the GM).
+    * <b>Small</b> - Gain +10 ft of movement speed. Gain a 10 ft jump distance.
+    * <b>Medium</b> - Gain 5 ft of movement speed. +4 max HP.
+    * <b>Large</b> - +4d8 max HP. +2 to damage and block DC.
+    * <b>Attached Weapons, Claws, or Integrated Traps</b> - Golems should be permitted to use their parts (Subject to the GM.)
   higher_levels: |-
     For every level above 3rd, increase all ability scores by 1 and HP by 1d10.
   summon_links:
@@ -56,10 +56,10 @@ entries:
   effect: |-
     As an action, inscribe arcane runes on a weapon, object, up to a 5 ft square surface, or creature within touch. The runes write themselves on command and merely require a medium. The spell has a different effect for each target type:
 
-    * On Weapon - The weapon deals an extra 1d8 force damage and is considered magical. Lasts 1d4 hours.
-    * On Object - The object gains fire immunity. Lasts 1d6 days.
-    * On Area - Any creature that steps on the runes must make an intelligence save. On a failure, they take 3d6 force damage, and are thrown 20 feet into the air, typically taking another 2d6 damage from falling or collisions. On a success, they only take the force damage.
-    * On Creature - The creature takes 1d4 force damage and must make an intelligence save. On a failure, they become susceptible to your spells, gaining disadvantage on saves against them, but gain advantage on saves against spells from other creatures.
+    * <b>On Weapon</b> - The weapon deals an extra 1d8 force damage and is considered magical. Lasts 1d4 hours.
+    * <b>On Object</b> - The object gains fire immunity. Lasts 1d6 days.
+    * <b>On Area</b> - Any creature that steps on the runes must make an intelligence save. On a failure, they take 3d6 force damage, and are thrown 20 feet into the air, typically taking another 2d6 damage from falling or collisions. On a success, they only take the force damage.
+    * <b>On Creature</b> - The creature takes 1d4 force damage and must make an intelligence save. On a failure, they become susceptible to your spells, gaining disadvantage on saves against them, but gain advantage on saves against spells from other creatures.
 - name: Blank
   id: arcane_blank
   group: arcane
@@ -108,24 +108,24 @@ entries:
 
     3. Activation check: Make an arcana check vs the DC of the circle, altering its outcomes in the following way based on the arcana check:
 
-        * Critical Failure - Spell fizzles.
-        * Failure - Spell fizzles if range fails, or is miscast (subject to the GM).
-        * Success - Spell succeeds, guaranteeing at least a mistargeted conjured object.
-        * Critical Success - Spell succeeds, you gain the ability to reroll one future arcana check made as part of this spell.
+        * <b>Critical Failure</b> - Spell fizzles.
+        * <b>Failure</b> - Spell fizzles if range fails, or is miscast (Subject to the GM.)
+        * <b>Success</b> - Spell succeeds, guaranteeing at least a mistargeted conjured object.
+        * <b>Critical Success</b> - Spell succeeds, you gain the ability to reroll one future arcana check made as part of this spell.
 
     4. Range check: Make a second arcana check vs the DC of the circle, determining the range that the conjuration can reach to search for the target object:
 
-        * Critical Failure - Spell fizzles unless previous check was at least a success. Otherwise treat as failure.
-        * Failure - The spell's range is limited to a maximum of 1 mile.
-        * Success - The spell's range can be global.
-        * Critical Success - The spell's range can be planar.
+        * <b>Critical Failure</b> - Spell fizzles unless previous check was at least a success. Otherwise treat as failure.
+        * <b>Failure</b> - The spell's range is limited to a maximum of 1 mile.
+        * <b>Success</b> - The spell's range can be global.
+        * <b>Critical Success</b> - The spell's range can be planar.
 
     5. Accuracy check: Make a third arcana check vs the DC of the circle, determining the accuracy of the spell and what object it summons:
 
-        * Critical Failure - Total mismatch (subject to the GM).
-        * Failure - Match in 1 of: function, purpose, or type of object.
-        * Success - Match in 2 of: function, purpose, or type of object.
-        * Critical Success - Perfect match (if possible; subject to the GM).
+        * <b>Critical Failure</b> - Total mismatch (Subject to the GM.)
+        * <b>Failure</b> - Match in 1 of: function, purpose, or type of object.
+        * <b>Success</b> - Match in 2 of: function, purpose, or type of object.
+        * <b>Critical Success</b> - Perfect match (if possible; subject to the GM).
   higher_levels: |-
     If cast at 4th level, allows targeting an animal with 3 or less intelligence, but doing so increases the DC of the circle by 4. Cannot target creatures that possess or have equipped magical items. At 5th level, allows conjuring medium or large target creatures, increasing the DC by 3 or 6 respectively.
 - name: "Create Undead Warrior"
@@ -136,7 +136,7 @@ entries:
   casting: action
   components: somatic, verbal, material ( 1 silver coin )
   duration: special
-  range: 20 feet
+  range: 5 feet
   effect: |-
     As an action, create an undead warrior from a medium humanoid corpse within 5 feet. An undead warrior must be anointed by the caster when created, being given a purpose of the caster's description. It continues to follow this purpose for the rest of its existence.
 
@@ -297,14 +297,14 @@ entries:
   effect: |-
     As an action, begin a ritual to summon an elemental that serves you for a day, or until it is destroyed or dispelled. The spell requires a gemstone which is consumed by the spell and becomes the center of the elemental. The gemstone must have a clear line from your person to the target summoning location.
 
-    During the ritual, you must invoke (spend slots/points/scroll, but not gain the effect of it) another spell or cantrip that contains or manipulates the appropriate element( subject to the GM ) on the gemstone. This determines the kind of elemental you summon. If no such spell or cantrip is cast, the ritual fails and this spell fizzles. An elemental of multiple elements can be summoned, if such magic is used (subject to the GM).
+    During the ritual, you must invoke (spend slots/points/scroll, but not gain the effect of it) another spell or cantrip that contains or manipulates the appropriate element( subject to the GM ) on the gemstone. This determines the kind of elemental you summon. If no such spell or cantrip is cast, the ritual fails and this spell fizzles. An elemental of multiple elements can be summoned, if such magic is used (Subject to the GM.)
 
     Fire elementals
 
     * Base melee attack damage is increased by 1d6 fire.
     * Has 1d6 fire contact damage.
     * Gains Ranged Attack: Fire bolt +7, 1d12 fire, DC 14
-    * Fire immunity
+    * <b>Fire Immunity</b>
 
     Earth elemental
 
@@ -330,7 +330,7 @@ entries:
 
     * +10 movement speed.
     * Can carry an item and cast a given scroll, uses own arcana.
-    * Mundane physical damage immunity
+    * <b>Mundane Physical Damage Immunity</b>
     * +2 dexterity
 
     Blight elemental (acid/poison)
@@ -340,7 +340,7 @@ entries:
     * Immune to necrotic damage4d8
     * Explode on death, dealing 3d8 poison damage to all creatures in melee range. DC 16 dexterity save halves.
 
-    Note: An elemental created in this manner must roll a d100 if they are not dispelled or destroyed for a full day. On a 100, they remain alive in the current realm/plane, but are no longer bound to the caster or their will. On all other rolls they destabilize. Survivor elementals tend to undergo some form of arcane devolution for the sake of stabilization (subject to the GM).
+    Note: An elemental created in this manner must roll a d100 if they are not dispelled or destroyed for a full day. On a 100, they remain alive in the current realm/plane, but are no longer bound to the caster or their will. On all other rolls they destabilize. Survivor elementals tend to undergo some form of arcane devolution for the sake of stabilization (Subject to the GM.)
   summon_links:
   - monster: "Summoned Arcane Elemental"
   summon_source: dnd spreadsheet.xlsx / spells!M73

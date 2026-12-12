@@ -23,7 +23,9 @@ entries:
 - name: "Casting from Scrolls"
   group: Magic rules
   description: A scroll contains a spell. Casting it requires an Arcana check and rest dice; the check DC and
-    rest-dice cost are specified by that scroll. The scroll is consumed on use, usually burning up harmlessly.
+    rest-dice cost are specified by that scroll. Spend the rest dice whether the check succeeds or fails.
+    On a success, the spell is cast and the scroll is consumed, usually burning up harmlessly. On a failure,
+    the spell fails and the scroll remains intact.
 - name: "Casting from Wands"
   group: Magic rules
   description: A wand specifies the spell it casts, its number of charges and its Arcana check DC. A wielder without

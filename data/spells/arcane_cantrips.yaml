@@ -150,11 +150,11 @@ entries:
     effect: |-
       As an action, perform or maintain one of the following effects:
 
-      * Lesser Image - Create an image of an object or creature within range. The image cannot occupy more than a 5-foot cube. The image cannot emit more than a dim light, and the image must remain in place, either fixed to a point, or fixed to an object. The image cannot give off sound or smell, or other such sensory effects. If a creature examines the image, it must make an intelligence save. On a success, it sees that it is an illusion.
+      * <b>Lesser Image</b> - Create an image of an object or creature within range. The image cannot occupy more than a 5-foot cube. The image cannot emit more than a dim light, and the image must remain in place, either fixed to a point, or fixed to an object. The image cannot give off sound or smell, or other such sensory effects. If a creature examines the image, it must make an intelligence save. On a success, it sees that it is an illusion.
 
-      * Phantasmal Sound - Create a sound originating anywhere within range. The sound can vary in volume from almost silent to a scream, and can be of anything of your choosing. It can be either discrete or continuous.
+      * <b>Phantasmal Sound</b> - Create a sound originating anywhere within range. The sound can vary in volume from almost silent to a scream, and can be of anything of your choosing. It can be either discrete or continuous.
 
-      * Light - Cause a small or smaller object within range to shine a light up to half the range of this spell. The brightness and color of the light are up to you, and you can cause it to alternate in a particular pattern.
+      * <b>Light</b> - Cause a small or smaller object within range to shine a light up to half the range of this spell. The brightness and color of the light are up to you, and you can cause it to alternate in a particular pattern.
     upgrades:
       meta:
         name: Upgrades
@@ -197,11 +197,11 @@ entries:
     effect: |-
       You have dabbled in necromancy, gaining the ability to perform the following effects as an action:
 
-      * False Life: As an action, cause a recently dead creature to forcefully come to life for one turn. A creature cannot be subject to this effect more than twice in its existence. After 1 turn the creature collapses again and its decay is accelerated. The creature cannot act beyond speaking, looking, or pointing.
+      * <b>False Life</b>: As an action, cause a recently dead creature to forcefully come to life for one turn. A creature cannot be subject to this effect more than twice in its existence. After 1 turn the creature collapses again and its decay is accelerated. The creature cannot act beyond speaking, looking, or pointing.
 
-      * Suppress: As an action, deal 1d4 necrotic damage to a creature within range. Deals double damage to temporary health.
+      * <b>Suppress</b>: As an action, deal 1d4 necrotic damage to a creature within range. Deals double damage to temporary health.
 
-      * Shortcut: As a bonus action, take 1 necrotic damage and gain a +1 bonus to your next d20 roll until the end of your next turn (1 round)
+      * <b>Shortcut</b>: As a bonus action, take 1 necrotic damage and gain a +1 bonus to your next d20 roll until the end of your next turn (1 round)
     upgrades:
       meta:
         name: Upgrades
@@ -330,13 +330,13 @@ entries:
     effect: |-
       As an action, invoke a minor cryomancy effect:
 
-      * Ice Spike - Make a ranged spell attack, dealing 1d4 + casting bonus cold damage if the target does not block it. The critical multiplier of ice spike is x3.
+      * <b>Ice Spike</b> - Make a ranged spell attack, dealing 1d4 + casting bonus cold damage if the target does not block it. The critical multiplier of ice spike is x3.
 
-      * Ice Barrier - Conjure an ice barrier up to 5 ft in area. Requires nearby available water. It has 1d10 + casting bonus HP, and otherwise functions as regular ice.
+      * <b>Ice Barrier</b> - Conjure an ice barrier up to 5 ft in area. Requires nearby available water. It has 1d10 + casting bonus HP, and otherwise functions as regular ice.
 
-      * Freeze - Cause exposed liquids in a 5 ft cube to freeze, or a 5 ft surface to become difficult terrain. Creatures can become encased by this, requiring a strength check as an action to break free.
+      * <b>Freeze</b> - Cause exposed liquids in a 5 ft cube to freeze, or a 5 ft surface to become difficult terrain. Creatures can become encased by this, requiring a strength check as an action to break free.
 
-      * Dispel Fire - Cause a medium fire to go out, a creature to lose 1d6 instances of the burning condition, or a fire elemental to take twice the ice spike damage on a failed constitution save.
+      * <b>Dispel Fire</b> - Cause a medium fire to go out, a creature to lose 1d6 instances of the burning condition, or a fire elemental to take twice the ice spike damage on a failed constitution save.
     upgrades:
       meta:
         name: Upgrades
@@ -374,11 +374,11 @@ entries:
     effect: |-
       As an action, produce one of the following effects:
 
-      * Zap: Force a creature within 20 ft to make a constitution save, taking 1d6 + casting bonus lightning damage, or half the amount if they succeed on the save.
+      * <b>Zap</b>: Force a creature within 20 ft to make a constitution save, taking 1d6 + casting bonus lightning damage, or half the amount if they succeed on the save.
 
-      * Bubble: Create a small persistent bubble around the head of a creature within 10 ft, or a 5 ft bubble around a specific location or point underwater within 10 ft. The bubble repels liquids, contains fresh air, and lasts 5 minutes. You cannot have more bubbles active than your casting bonus - 2 (min 1.)
+      * <b>Bubble</b>: Create a small persistent bubble around the head of a creature within 10 ft, or a 5 ft bubble around a specific location or point underwater within 10 ft. The bubble repels liquids, contains fresh air, and lasts 5 minutes. You cannot have more bubbles active than your casting bonus - 2 (min 1.)
 
-      * Wind Jump: Jump 10 ft in a direction of your choice. Distance is increased by 5 ft per casting bonus.
+      * <b>Wind Jump</b>: Jump 10 ft in a direction of your choice. Distance is increased by 5 ft per casting bonus.
     upgrades:
       meta:
         name: Upgrades
@@ -441,9 +441,9 @@ entries:
     effect: |-
       Invoke one of the following effects:
 
-      * Move Earth - As an action, cause up to a 5 ft cube of soil or dirt within 30 feet to move and shift up to 5 feet. If this would encase a creature, it must make a strength save if its strength is below 14 when attempting to move. On a failure, the move attempt is wasted.
+      * <b>Move Earth</b> - As an action, cause up to a 5 ft cube of soil or dirt within 30 feet to move and shift up to 5 feet. If this would encase a creature, it must make a strength save if its strength is below 14 when attempting to move. On a failure, the move attempt is wasted.
 
-      * Erosion - As an action, turn a 5 ft area of hard rocky surfaces into soil or brittle earth, or erode a 5 ft cube area of soil, effectively granting you a tunneling speed of 5 feet in brittle earth or soil, and 5 feet per two rounds, in hard rocky earth.
+      * <b>Erosion</b> - As an action, turn a 5 ft area of hard rocky surfaces into soil or brittle earth, or erode a 5 ft cube area of soil, effectively granting you a tunneling speed of 5 feet in brittle earth or soil, and 5 feet per two rounds, in hard rocky earth.
     upgrades:
       meta:
         name: Upgrades
@@ -481,13 +481,13 @@ entries:
     effect: |-
       As an action, produce one of the following effects:
 
-      * Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * <b>Singe</b> - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
 
-      * Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * <b>Fire Bolt</b> - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
 
-      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * <b>Spark</b> - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
 
-      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+      * <b>Extinguish</b> - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
 
       If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
     upgrades:

@@ -66,7 +66,7 @@ entries:
 
       * Consume a consumable within range, gaining its effects.
       * Extinguish a fire or flame within range, gaining 1d8 temporary health
-      * Attempt to make a spell effect within range to flicker, becoming temporarily dispelled for 1 round on a failure. Doing so requires an Arcana check vs the spell.
+      * Make an Arcana check against a spell effect within range. On a success, the spell effect flickers and is dispelled for 1 round.
       * Cause up to a 1ft cube of food, or a small corpse to dematerialize, and gain the energy equivalent of a light meal.
 
       You do not suffer adverse effects from this kind of consumption as it is a conjuration effect.
@@ -172,15 +172,13 @@ entries:
     - necromancy
     - evocation
     casting: Action and bonus action
-    components: Verbal, somatic, material(1d4 HP worth of blood)
+    components: Verbal, somatic
     range: Self
     duration: 1 round
     effect: |-
-      As an action and bonus action, grant yourself an enchantment for 1 round, causing your next spell you cast until the end of the next round to be upcast by 1 level.
+      As an action and bonus action, grant yourself an enchantment. The next spell you cast by the end of your next round gains a component costing 1d4 HP per level of that spell. Calculate and pay the cost before increasing the next spell's level by 1. Sacrifice phials of blood worth the required HP, or lose that much HP yourself.
 
       When casting Blood Spell Invocatio, make a DC 20 Arcana check. On a success, refund the spell slot or points spent to cast Blood Spell Invocatio.
-
-      When the spell is cast, it will require sacrificing phials of blood worth 1d4 HP per level of the spell initially being cast, or it will automatically consume 1d4 HP per initial level from the caster.
     higher_levels: If cast using a 2nd level slot, you may change the enchantment to upgrade a cantrip the caster
       can cast for 1 hour.
     source_workbook:
@@ -199,16 +197,16 @@ entries:
     effect: |-
       As a bonus action, transmute yourself to have a beastly or monstrous benefit for 1d6 rounds. You may choose to spend an action to enhance the spell, extending the duration to 1d6 minutes.
 
-      * Claws - unarmed or claw attacks deal an extra 1d6 slashing damage and have the hook property.
-      * Jaws - gain a bite attack as an action, scaling with Constitution, dealing 2d6 damage, and healing the caster by 1d4HP on a success or when consuming a potion or creature.
-      * Hoofed feet - gain a +10 to jump and movement speed, and ignore difficult terrain.
-      * Eyes - gain a +5 bonus to Perception and Insight checks, gain darkvision 300ft.
-      * Ears - gain echosight at a range of 300ft, gain keen-hearing, gain tremorsense.
-      * Hide - gain a +1 bonus to AC and resistance to cold damage.
-      * Horns - you can make a push maneuver as a bonus action, adding your Constitution to the roll. You are always considered as having lunged or moved at least 5ft for the purposes of maneuvers.
-      * Whiskers - gain keen scent, gain tremorsense at a range of 20ft, and gain an extra reaction.
-      * Forked tongue - gain heat vision at a range of 40ft, gain poison resistance, and immunity to the poisoned condition.
-      * Scales - gain an extra instance of block at the start of combat and restore 1 when casting the spell.
+      * <b>Claws</b> - unarmed or claw attacks deal an extra 1d6 slashing damage and have the hook property.
+      * <b>Jaws</b> - gain a bite attack as an action, scaling with Constitution, dealing 2d6 damage, and healing the caster by 1d4HP on a success or when consuming a potion or creature.
+      * <b>Hoofed Feet</b> - gain a +10 to jump and movement speed, and ignore difficult terrain.
+      * <b>Eyes</b> - gain a +5 bonus to Perception and Insight checks, gain darkvision 300ft.
+      * <b>Ears</b> - gain echosight at a range of 300ft, gain keen-hearing, gain tremorsense.
+      * <b>Hide</b> - gain a +1 bonus to AC and resistance to cold damage.
+      * <b>Horns</b> - you can make a push maneuver as a bonus action, adding your Constitution to the roll. You are always considered as having lunged or moved at least 5ft for the purposes of maneuvers.
+      * <b>Whiskers</b> - gain keen scent, gain tremorsense at a range of 20ft, and gain an extra reaction.
+      * <b>Forked Tongue</b> - gain heat vision at a range of 40ft, gain poison resistance, and immunity to the poisoned condition.
+      * <b>Scales</b> - gain an extra instance of block at the start of combat and restore 1 when casting the spell.
 
       When casting, make a DC 14 Arcana check, becoming permanently stuck with the chosen transformation until dispelled. If you become stuck with 3 such effects, you can no longer cast the spell.
     source_workbook:
@@ -354,10 +352,10 @@ entries:
     effect: |-
       As an action and bonus action, tap magic directly from a phantasmic source, and disperse it in one of the following ways:
 
-      * Ray: Project a ray of force, targeting all creatures, requiring a Dexterity or Strength check, dealing 3d10 force damage and knocking creatures prone on a failure, dealing only half on a success.
-      * Cone: Reduce range by half (rounded up). Project force in a cone, targeting all creatures, allowing for a Dexterity or Strength save, dealing 2d6 + casting bonus force damage to creatures and knocking them prone on a failure, and only dealing half damage on a success.
-      * Surroundings: Reduce range to 1/4 (rounded up). Project the force outwards, dealing 4d8 + casting mod force damage and knocking down all creatures that fail a Dexterity or Strength save, dealing only half damage on a success.
-      * Charging Force: Requires a focus item. The force moves outwards, crawling surfaces to the caster's liking, allowing the caster to select a chain of tiles to their liking, up to 1 tile per 5ft of spell. Creatures hit by the force and objects in the force's path take 2d6 + casting mod force damage and are knocked prone on a failure, and take only half on a success.
+      * <b>Ray</b>: Project a ray of force, targeting all creatures, requiring a Dexterity or Strength check, dealing 3d10 force damage and knocking creatures prone on a failure, dealing only half on a success.
+      * <b>Cone</b>: Reduce range by half (rounded up). Project force in a cone, targeting all creatures, allowing for a Dexterity or Strength save, dealing 2d6 + casting bonus force damage to creatures and knocking them prone on a failure, and only dealing half damage on a success.
+      * <b>Surroundings</b>: Reduce range to 1/4 (rounded up). Project the force outwards, dealing 4d8 + casting mod force damage and knocking down all creatures that fail a Dexterity or Strength save, dealing only half damage on a success.
+      * <b>Charging Force</b>: Requires a focus item. The force moves outwards, crawling surfaces to the caster's liking, allowing the caster to select a chain of tiles to their liking, up to 1 tile per 5ft of spell. Creatures hit by the force and objects in the force's path take 2d6 + casting mod force damage and are knocked prone on a failure, and take only half on a success.
 
       The caster can choose to make the damage nonlethal.
     higher_levels: |-
@@ -380,7 +378,7 @@ entries:
       intelligence and request it to do your bidding. A creature with an intelligence of 4 or more is immune
       to this spell. For the duration of the spell, you can communicate with it telepathically.
 
-      The creature can reject the gift of knowledge and thereby not carry out your request (subject to GM.)
+      The creature can reject the gift of knowledge and thereby not carry out your request (Subject to the GM.)
     draft_note: |-
       Author TODO: Excel row 350 is titled "jackal spirits. todo", but its effect is copied verbatim from
       "offer intelligence" in row 347 (the imported counterpart is Bestow insight). That text grants
@@ -512,13 +510,13 @@ entries:
     group: occult
     lvl: 2
     types: [necromancy]
-    casting: "Full round action"
+    casting: "Action"
     components: "Verbal, somatic, focus, material ( heart of a tiny or larger creature )"
     range: 15ft
     effect: |-
       As an action, raise the skeletal remains of a creature and infuse them with the nascent energies in the area, animating a skeleton.
 
-      During casting, make a DC 20 Arcana or Insight check. On a success, the skeleton is imbued with a background feature of the caster's choice, on a failure it is random (subject to GM).
+      During casting, make a DC 20 Arcana or Insight check. On a success, the skeleton is imbued with a background feature of the caster's choice, on a failure it is random (Subject to the GM.)
 
       It understands and obeys the caster, but is otherwise motivated by strange archetypal will linked with the background.
 
@@ -552,7 +550,7 @@ entries:
     group: occult
     lvl: 2
     types: [transmutation, divination]
-    casting: "Action and full round action"
+    casting: "Action and bonus action"
     components: "Verbal, somatic, material (black page)"
     range: 5ft
     duration: "Permanent"
@@ -572,7 +570,7 @@ entries:
     range: 15ft
     duration: "Slot lock"
     effect: |-
-      As a 10 minute ritual, attempt to forge a forbidden arcane contract to conjure an arcane imp. Doing so requires sacrificing either 3 black pages, 5 mana potions, or a gemstone worth 500gold or more, or the skull of a mage(subject to GM.)
+      As a 10 minute ritual, attempt to forge a forbidden arcane contract to conjure an arcane imp. Doing so requires sacrificing either 3 black pages, 5 mana potions, or a gemstone worth 500gold or more, or the skull of a mage (Subject to the GM.)
 
       The imp remains bound and allied to you as long as the spent slot and this spell remain locked.
 

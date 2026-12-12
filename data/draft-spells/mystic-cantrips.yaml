@@ -8,12 +8,12 @@ entries:
   types: [Evocation]
   casting: Bonus action
   components: Somatic, verbal
-  save: Constitution
+  save: Constitution (unwilling ally)
   range: Touch
   effect: |-
-    As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.
+    As a bonus action, touch an ally and remove a number of conditions up to your casting modifier. You can remove Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, and Dominated. The ally takes 1d4 fire damage for each condition removed. This damage cannot be Blocked. An unwilling ally can make a Constitution save to resist the effect.
 
-    When learned as a Mystic spell, Cleanse deals 3d4 damage to aberrations instead.
+    As an alternative to removing conditions, you can touch an aberration as a bonus action to deal 3d4 fire damage.
   upgrades:
     meta:
       name: Upgrades
@@ -22,10 +22,14 @@ entries:
     items:
       - name: Fiery Cleanse
         id: fiery_cleanse
-        desc: When you target an undead creature or aberration, deal 1d6 fire damage per condition removed.
+        desc: Increase the damage this spell deals when you use its damage-only effect by 1d4. Can be taken multiple times.
+        type: multi
       - name: Merciful Cleanse
         id: merciful_cleanse
-        desc: When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them.
+        desc: When you remove conditions from an ally, that ally takes 1d4 total fire damage.
+      - name: Cleanse Doubt
+        id: cleanse_doubt
+        desc: Add Stunned, Shaken, and Dazed to the conditions you can remove.
 - name: Adapt
   id: mystic_adapt
   group: mystic
@@ -33,8 +37,10 @@ entries:
   types: [mystic, transmutation, passive]
   range: "Self"
   casting: Full-round action
+  components: "None"
   effect: As a full round action, grant yourself a +1 bonus to an attribute of your choice. Lasts until
-    dispelled, or a new attribute is chosen.
+    dispelled, or a new attribute is chosen. You can cast this spell even if bound, gagged, and without
+    equipment.
 - name: Empower
   id: mystic_empower
   group: mystic

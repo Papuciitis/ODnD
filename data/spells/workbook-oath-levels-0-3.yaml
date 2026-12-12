@@ -90,7 +90,7 @@ entries:
     components: "Verbal, somatic, rest dice, slot lock"
     range: "Touch"
     effect: |-
-      As a 1 hour long ritual, swear the oaths of the sun king, marking undead and necromancers as enemies of yourself and your oath. When doing so, you must sacrifice a rest die, allowing you to enchant one piece of equipment with a +1 bonus, and granting you a +2 bonus to an ability score of choice while worn, the ability score is chosen during enchantment, but permanently locking the spell slot until the item is destroyed, or if you break the oath, at which point the item becomes cursed(subject to GM.)
+      As a 1 hour long ritual, swear the oaths of the sun king, marking undead and necromancers as enemies of yourself and your oath. When doing so, you must sacrifice a rest die, allowing you to enchant one piece of equipment with a +1 bonus, and granting you a +2 bonus to an ability score of choice while worn, the ability score is chosen during enchantment, but permanently locking the spell slot until the item is destroyed, or if you break the oath, at which point the item becomes cursed (Subject to the GM.)
 
       The oath forbids the taking of other lvl 2 "oath of " spells.
     source_workbook:
@@ -208,11 +208,11 @@ entries:
 
       The wielder of the flame can do the following:
 
-      * Consume Flame Spirit: as an action, consume the flame, gaining fire resistance and cold resistance for a number of minutes equal to the flame spirit's intensity.
-      * Tend to the Fire: as an action, make a DC15 Athletics check, increasing the intensity of the spark by 3 on a success.
-      * Boost Spark: as a bonus action, boost the flame's intensity by 1.
-      * Throw Flame: as an action, throw the flame as a thrown weapon attack, with a base block DC of 15, dealing 1d6 fire damage per intensity of the flame. Reduces intensity by 1d6.
-      * Anoint with Fire: As an action, make a melee spell attack, with a block DC of 25, dealing 1d8 radiant damage per intensity of the flame. Reduces intensity by 1d12.
+      * <b>Consume Flame Spirit</b>: as an action, consume the flame, gaining fire resistance and cold resistance for a number of minutes equal to the flame spirit's intensity.
+      * <b>Tend to the Fire</b>: as an action, make a DC15 Athletics check, increasing the intensity of the spark by 3 on a success.
+      * <b>Boost Spark</b>: as a bonus action, boost the flame's intensity by 1.
+      * <b>Throw Flame</b>: as an action, throw the flame as a thrown weapon attack, with a base block DC of 15, dealing 1d6 fire damage per intensity of the flame. Reduces intensity by 1d6.
+      * <b>Anoint with Fire</b>: As an action, make a melee spell attack, with a block DC of 25, dealing 1d8 radiant damage per intensity of the flame. Reduces intensity by 1d12.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -221,11 +221,11 @@ entries:
     id: oath_cold_presence
     group: oath
     lvl: 2
-    types: [necromancy, conjuration]
+    types: [Abjuration, Necromancy]
     casting: "Bonus action"
-    components: "Verbal, somatic, special"
+    components: "Verbal, somatic"
     range: "Self, 20ft"
-    duration: "Special"
+    duration: 1d4 minutes
     effect: |-
       As a bonus action, extinguish fires in a 20ft radius centered around the caster. For each extinguished small or larger fire (tile), gain the following benefits for 1d4 minutes:
 
@@ -248,8 +248,8 @@ entries:
     effect: |-
       As an action, speak the name of a target creature you can see, whose name you either know or whom you may assign a title during the casting of the spell, and enchant a melee weapon you hold, or a piece of ammunition, granting the enchanted item the following:
 
-      * Melee Weapon - Deals 1d8 cold damage to the named target.
-      * Ammunition - Attacks' critical range is increased by 1, and it deals an extra 3d8 cold damage which is multiplied on a critical hit.
+      * <b>Melee Weapon</b> - Deals 1d8 cold damage to the named target.
+      * <b>Ammunition</b> - Attacks' critical range is increased by 1, and it deals an extra 3d8 cold damage which is multiplied on a critical hit.
 
       In either case, if the weapon or ammunition is used to reduce the target creature to 0 HP, they automatically fail 1 death save.
     source_workbook:
@@ -411,18 +411,18 @@ entries:
 
       Allows the caster to invoke the enchanted item as an action to grant an effect based on the gemstone used in the casting of the spell:
 
-      * Quartz - Shine light in either a radius, ray, or cone of choosing for 1 round, up to 50ft.
-      * Diamond - Up to four times per day(depending on gemstone quality), grant a creature within 30ft advantage on their next d20 roll until the end of their next turn.
-      * Ruby or Sunstone - Breathe a 25ft ray of 2d10 + casting mod fire damage from the staff, allowing creatures to make a Dexterity save to halve the damage, dealing double damage to objects and flammable structures.
-      * Emerald or Malachite - Up to twice per rest, either unlock restraints or a lock, or force plants and vegetation in a 15ft cone to meld and regrow to fit the caster's wishes.
-      * Opal - Spend 1 rest die to heal a creature within 30ft for 2d6 + casting bonus HP.
-      * Obsidian - Force a creature within 30ft to take 1d8 + casting bonus necrotic damage.
-      * Tourmaline or Aquamarine - Up to 4 times per rest, grant a creature within 30ft an extra movement action on their next round.
-      * Amber - Pick a target creature within 30ft, granting it a +1 bonus to AC until a new target is selected by the wielder.
-      * Pearl - Deal 1d6 + casting bonus cold damage to creatures in a narrow 50ft cone.
-      * Metal Gemstone - Zap a target within 30ft for 1d4 + casting modifier lightning damage.
-      * Moonstone or Lazuli - While exposed to a moonlit night sky, deal 1d8+casting mod radiant damage to target creature within 30ft. This damage cannot be healed until the target finishes a long rest.
-      * Glass - The caster can attempt to scry and see any tile within 50ft.
+      * <b>Quartz</b> - Shine light in either a radius, ray, or cone of choosing for 1 round, up to 50ft.
+      * <b>Diamond</b> - Up to four times per day(depending on gemstone quality), grant a creature within 30ft advantage on their next d20 roll until the end of their next turn.
+      * <b>Ruby or Sunstone</b> - Breathe a 25ft ray of 2d10 + casting mod fire damage from the staff, allowing creatures to make a Dexterity save to halve the damage, dealing double damage to objects and flammable structures.
+      * <b>Emerald or Malachite</b> - Up to twice per rest, either unlock restraints or a lock, or force plants and vegetation in a 15ft cone to meld and regrow to fit the caster's wishes.
+      * <b>Opal</b> - Spend 1 rest die to heal a creature within 30ft for 2d6 + casting bonus HP.
+      * <b>Obsidian</b> - Force a creature within 30ft to take 1d8 + casting bonus necrotic damage.
+      * <b>Tourmaline or Aquamarine</b> - Up to 4 times per rest, grant a creature within 30ft an extra movement action on their next round.
+      * <b>Amber</b> - Pick a target creature within 30ft, granting it a +1 bonus to AC until a new target is selected by the wielder.
+      * <b>Pearl</b> - Deal 1d6 + casting bonus cold damage to creatures in a narrow 50ft cone.
+      * <b>Metal Gemstone</b> - Zap a target within 30ft for 1d4 + casting modifier lightning damage.
+      * <b>Moonstone or Lazuli</b> - While exposed to a moonlit night sky, deal 1d8+casting mod radiant damage to target creature within 30ft. This damage cannot be healed until the target finishes a long rest.
+      * <b>Glass</b> - The caster can attempt to scry and see any tile within 50ft.
     source_workbook:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
@@ -522,8 +522,8 @@ entries:
     group: oath
     lvl: 3
     types: [evocation]
-    casting: "Full round action"
-    components: "Verbal, somatic"
+    casting: "Action"
+    components: "Verbal, somatic, slashing weapon in your possession, 1d4 HP"
     range: "Touch"
     duration: 1 hour
     effect: |-

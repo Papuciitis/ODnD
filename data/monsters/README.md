@@ -38,6 +38,8 @@ Browser renames retain the prior title in `source_naming.previous_names`; spell 
 
 The Geochemical Golem's nested material IDs identify selectable materials. Keep those IDs, full option effects, `material_configuration`, `material_rules` and any saved `material_selection` together. They have a different role from generated creature IDs.
 
+Lesser Eidolon reuses those local option fields with `material_configuration.kind: upgrades`. Its options are upgrade checkboxes, with no material prices or four-material limit. Keep the fourteen named options beside its base profile and the granting rules in Behold, the Eidolon. The card labels its base form and statistics separately from the adjusted statistics and selected rules. Selecting upgrades changes this preview; permanent variants still use the normal editor and YAML export. Conditional effects and unspecified values remain printed rules.
+
 Browser **Source file** selection and family export use these same source files. A complete family export retains its untouched peers. Replace that family file and rebuild. A browser backup is for restoring browser work, not an additional published rule source.
 
 Old import collections and source snapshots are under `reference/monsters/`. Importer output is review staging; it does not overwrite these hand-edited family files. See [source organization](../../docs/monster-organization.md) and [the editor guide](../../docs/monsters.md).

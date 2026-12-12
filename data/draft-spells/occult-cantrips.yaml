@@ -122,7 +122,7 @@ entries:
         type: multi
       - name: "Fire Damage to Wielder"
         id: upgrade_5
-        desc: If a wielder fails a save, they take 1d6 + fire damage unless they drop the item immediately.
+        desc: If a wielder fails a save, they take 1d6 fire damage unless they drop the item immediately.
         type: solo
 - name: "Dark Inscriptions"
   id: occult_dark_inscriptions
@@ -135,9 +135,9 @@ entries:
   effect: |-
     As an action, sacrifice 1 health and turn it into enchanted ink to inscribe eldritch runes on a surface, creature, or an object:
 
-    * A surface - You can inscribe a 5x5 foot surface in runes, causing it to cast a predetermined spell of yours on the next creature that comes into contact with the surface. You lose the associated spell slot of any spell cast in such a way, unless it is a cantrip. If a creature dies from this, you gain a black page.
-    * A creature - You can communicate with the target telepathically, and can share another cantrip with it, if you have one. You may have only as many creatures marked in this way as your casting bonus allows. If a marked creature dies, you gain a black page.
-    * An object - You can mark only 1 object at a time in this way. The marked object is treated as magical. You have an innate understanding of the direction and distance of the marked object. You are innately aware of creatures interacting with the object. Any creature that holds the marked object can be a valid target of any of your spells or abilities regardless of range. If a creature is killed while holding the marked object, gain a black page.
+    * <b>A Surface</b> - You can inscribe a 5x5 foot surface in runes, causing it to cast a predetermined spell of yours on the next creature that comes into contact with the surface. You lose the associated spell slot of any spell cast in such a way, unless it is a cantrip. If a creature dies from this, you gain a black page.
+    * <b>A Creature</b> - You can communicate with the target telepathically, and can share another cantrip with it, if you have one. You may have only as many creatures marked in this way as your casting bonus allows. If a marked creature dies, you gain a black page.
+    * <b>An Object</b> - You can mark only 1 object at a time in this way. The marked object is treated as magical. You have an innate understanding of the direction and distance of the marked object. You are innately aware of creatures interacting with the object. Any creature that holds the marked object can be a valid target of any of your spells or abilities regardless of range. If a creature is killed while holding the marked object, gain a black page.
 - name: Darkness
   id: occult_darkness
   group: occult
@@ -145,7 +145,7 @@ entries:
   types: [Abjuration]
   casting: "Action"
   components: "Verbal"
-  range: 100 feet
+  range: 60 feet
   effect: |-
     As an action, cause a 40-foot-radius sphere centered on a point within 60 feet to dim in brightness, causing bright areas to become dim and dim areas to become dark.
 
@@ -278,9 +278,9 @@ entries:
   effect: |-
     As a bonus action, enchant a melee weapon you are wielding. Its next attack until the start of your next turn will deal an extra 1d6 damage. This damage is multiplied on a critical hit. The attack is treated as magical. The damage type is chosen when casting the spell and has an associated effect:
 
-    * Force. On hit, the target of the attack must make a Strength save, or be pushed back 10 feet.
-    * Fire. On hit, the target of the attack must make a Dexterity save, or be set on fire.
-    * Necrotic. On hit, the target of the attack must make a Constitution save, or it gains 1 fatigue.
+    * <b>Force</b>. On hit, the target of the attack must make a Strength save, or be pushed back 10 feet.
+    * <b>Fire</b>. On hit, the target of the attack must make a Dexterity save, or be set on fire.
+    * <b>Necrotic</b>. On hit, the target of the attack must make a Constitution save, or it gains 1 fatigue.
   upgrades:
     meta:
       name: Upgrades

@@ -13,10 +13,10 @@ entries:
   effect: |-
     As a bonus action or reaction, cause one of the following effects:
 
-    * Keen senses - Gain keen scent, keen hearing, and 120 ft of darkvision for 1 hour.
-    * Lightning reflex - Grant yourself a +3 bonus to a Dexterity save or an Acrobatics check.
-    * Zoom - Grant yourself a +20 bonus to movement speed and a +1 bonus to AC for 2 rounds.
-    * 9 lives - Gain a +2 bonus to a death save. Can be cast while dying and unconscious ( special )
+    * <b>Keen Senses</b> - Gain keen scent, keen hearing, and 120 ft of darkvision for 1 hour.
+    * <b>Lightning Reflex</b> - Grant yourself a +3 bonus to a Dexterity save or an Acrobatics check.
+    * <b>Zoom</b> - Grant yourself a +20 bonus to movement speed and a +1 bonus to AC for 2 rounds.
+    * <b>9 Lives</b> - Gain a +2 bonus to a death save. Can be cast while dying and unconscious ( special )
 
     When casting this spell, roll a 1d6 chance die. The spell slot is not expended on a 3 or higher.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
@@ -33,10 +33,10 @@ entries:
   effect: |-
     As a bonus action or reaction, cause one of the following effects:
 
-    * Spectral wings - Gain a glide speed equal to either your movement speed or 40 ft, whichever is highest, for 1d4 rounds.
-    * Soaring leap - Leap up to 30 ft + 5 ft per casting bonus. Can be done mid-air.
-    * Dive - Grant a leaping or falling attack to deal an additional 2d8 piercing damage.
-    * Gust - Disperse cloud effects in a 5 ft radius of yourself.
+    * <b>Spectral Wings</b> - Gain a glide speed equal to either your movement speed or 40 ft, whichever is highest, for 1d4 rounds.
+    * <b>Soaring Leap</b> - Leap up to 30 ft + 5 ft per casting bonus. Can be done mid-air.
+    * <b>Dive</b> - Grant a leaping or falling attack to deal an additional 2d8 piercing damage.
+    * <b>Gust</b> - Disperse cloud effects in a 5 ft radius of yourself.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
 - name: "Aspect of the Ox"
@@ -51,10 +51,10 @@ entries:
   effect: |-
     As a bonus action or reaction, cause one of the following effects:
 
-    * Stampede - Grant yourself a +10 bonus to movement speed this turn and grant your next attack until the start of your next turn a bonus to damage equal to 2 per 5 ft traveled.
-    * Brawn - Grant yourself a +4 bonus to a block check, Strength save, or an Athletics check.
-    * Withstand - Grant yourself 1 temporary block for the duration of combat.
-    * Dig in - Ignore up to 10 ft of forced movement until the start of your next turn.
+    * <b>Stampede</b> - Grant yourself a +10 bonus to movement speed this turn and grant your next attack until the start of your next turn a bonus to damage equal to 2 per 5 ft traveled.
+    * <b>Brawn</b> - Grant yourself a +4 bonus to a block check, Strength save, or an Athletics check.
+    * <b>Withstand</b> - Grant yourself 1 temporary block for the duration of combat.
+    * <b>Dig In</b> - Ignore up to 10 ft of forced movement until the start of your next turn.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
 - name: "Aspect of the Wolf"
@@ -69,10 +69,10 @@ entries:
   effect: |-
     As a bonus action or reaction, cause one of the following effects:
 
-    * Onslaught - Grant yourself an extra attack until the start of your next turn.
-    * Howl - Force creatures within range to make a Constitution save, taking 2d8 sonic damage on a failure, and a Wisdom save, being shaken for 1d4 rounds on a failure.
-    * Hunter's instincts - Grant a Survival check made to track a creature a +1d4 bonus.
-    * Bloodthirst - When inflicting or receiving the bleed condition, gain a +2 bonus to d20 rolls for 1d4 rounds.
+    * <b>Onslaught</b> - Grant yourself an extra attack until the start of your next turn.
+    * <b>Howl</b> - Force creatures within range to make a Constitution save, taking 2d8 sonic damage on a failure, and a Wisdom save, being shaken for 1d4 rounds on a failure.
+    * <b>Hunter's Instincts</b> - Grant a Survival check made to track a creature a +1d4 bonus.
+    * <b>Bloodthirst</b> - When inflicting or receiving the bleed condition, gain a +2 bonus to d20 rolls for 1d4 rounds.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
 - name: "Aspect of the Serpent"
@@ -87,10 +87,10 @@ entries:
   effect: |-
     As a bonus action or reaction, cause one of the following effects:
 
-    * Slither - Grant yourself a +3 bonus to Stealth and disguise checks for the next 2d4 minutes.
-    * Snakebite - Grant an attack made out of Stealth an extra +1d6 bonus poison damage, and a 1d4 chance to stun and poison the target for 1d4 rounds.
-    * Forked tongue - Grant a Deception or Persuasion check a +2 bonus.
-    * Venomancy - Cause a poison or toxic damage dealing spell, item, or effect you are using/inflicting to have its poison and toxic damage increased by 1 die.
+    * <b>Slither</b> - Grant yourself a +3 bonus to Stealth and disguise checks for the next 2d4 minutes.
+    * <b>Snakebite</b> - Grant an attack made out of Stealth an extra +1d6 bonus poison damage, and a 1d4 chance to stun and poison the target for 1d4 rounds.
+    * <b>Forked Tongue</b> - Grant a Deception or Persuasion check a +2 bonus.
+    * <b>Venomancy</b> - Cause a poison or toxic damage dealing spell, item, or effect you are using/inflicting to have its poison and toxic damage increased by 1 die.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
 - name: "Aspect of the Owl"
@@ -105,10 +105,10 @@ entries:
   effect: |-
     As a bonus action or reaction, cause one of the following effects:
 
-    * Midnight Insight - Upgrade a cantrip you know once for the next 1d3 rounds. Cannot be cast during the day.
-    * Keen mind - Gain a +2 bonus to a Wisdom save or to a save vs a sleep effect.
-    * Touch of Wisdom - Restore 1d2 charges to a wand or staff.
-    * Winged dash - Immediately dash 20 ft in a straight line without provoking an attack of opportunity. Can be done again as a move action, and can be done again as a free action before the end of your turn.
+    * <b>Midnight Insight</b> - Upgrade a cantrip you know once for the next 1d3 rounds. Cannot be cast during the day.
+    * <b>Keen Mind</b> - Gain a +2 bonus to a Wisdom save or to a save vs a sleep effect.
+    * <b>Touch of Wisdom</b> - Restore 1d2 charges to a wand or staff.
+    * <b>Winged Dash</b> - Immediately dash 20 ft in a straight line without provoking an attack of opportunity. Can be done again as a move action, and can be done again as a free action before the end of your turn.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
 - name: "Communion of Violence"
@@ -138,11 +138,11 @@ entries:
 
     A druid's staff has a +1 bonus, an extra 5 ft of reach (which is magical,) and has 6 charges. The staff can be invoked by anyone who can cast mystic spells or cantrips as an action to do one of the following:
 
-    * Levitate - Levitate a large or smaller object with a levitate speed of 10 ft. Once triggered, can be cast repeatedly at no cost for 2 minutes. Only one object can be levitated at a time. Costs 1 charge.
-    * Snare - Cause a creature on solid ground, dirt, or vegetation within 40 ft to make a Dexterity save. On a failure, they are snared and unable to move unless they break free as an action, requiring a Strength save. Costs 1 charge.
-    * Magic bubble - Make a Wisdom or Dexterity based ranged attack against a creature within 40/80 ft. It cannot be blocked and deals 1d8 + casting bonus sonic damage. On a critical strike the target is pushed 5 ft in a direction of the caster's choice. Roll a 1d4 chance die. On a 2 or lower, costs 1 charge.
-    * Earthwork - Make a number of tiles within 30 ft equal to your casting bonus to undergo a change, either rebuilding, relocating within 10 ft, fortifying, reassembling stones and clay, or reforming and bending wood and earth to your liking. Can either cause or remove difficult terrain per tile affected, or break engraved runes on tiles. Costs 1 charge.
-    * Stone rune - Create a mark or rune on a stone. Creatures within 30 ft of the rune gain a +1 bonus to saves and are protected from eldritch mental effects. If the rune is on a stone structure, all creatures within are subject to the rune's effect.
+    * <b>Levitate</b> - Levitate a large or smaller object with a levitate speed of 10 ft. Once triggered, can be cast repeatedly at no cost for 2 minutes. Only one object can be levitated at a time. Costs 1 charge.
+    * <b>Snare</b> - Cause a creature on solid ground, dirt, or vegetation within 40 ft to make a Dexterity save. On a failure, they are snared and unable to move unless they break free as an action, requiring a Strength save. Costs 1 charge.
+    * <b>Magic Bubble</b> - Make a Wisdom or Dexterity based ranged attack against a creature within 40/80 ft. It cannot be blocked and deals 1d8 + casting bonus sonic damage. On a critical strike the target is pushed 5 ft in a direction of the caster's choice. Roll a 1d4 chance die. On a 2 or lower, costs 1 charge.
+    * <b>Earthwork</b> - Make a number of tiles within 30 ft equal to your casting bonus to undergo a change, either rebuilding, relocating within 10 ft, fortifying, reassembling stones and clay, or reforming and bending wood and earth to your liking. Can either cause or remove difficult terrain per tile affected, or break engraved runes on tiles. Costs 1 charge.
+    * <b>Stone Rune</b> - Create a mark or rune on a stone. Creatures within 30 ft of the rune gain a +1 bonus to saves and are protected from eldritch mental effects. If the rune is on a stone structure, all creatures within are subject to the rune's effect.
 
     The druid's staff restores all charges at rest.
   higher_levels: Per level above 2nd, grant the staff an extra 2 max charges.
@@ -169,10 +169,10 @@ entries:
   effect: |-
     As an action, inscribe elder runes on a creature, weapon, item, or rest area, granting different effects depending on the target:
 
-    * Creature - Target within 5 feet must make a Wisdom save. On a success, they gain 2 temporary block. The runes last until the target rests, and they break once the target loses all temporary block.
-    * Object - The target object cannot be located or scried by means of magic, and is immune to telekinesis or similar effects. Lasts for as long as runes are not dispelled or broken.
-    * Weapon - The runes glimmer on the weapon, and can be awoken by a wielder as an action, granting the weapon 1d4 extra lightning and 1d4 extra radiant damage. The runes last until dispelled, or until rest.
-    * Rest area - Protective runes guard the campsite from danger, allowing the first roll to prevent or deal with danger to gain advantage. The Stealth rolls of intruders have disadvantage. Lasts for the rest.
+    * <b>Creature</b> - Target within 5 feet must make a Wisdom save. On a success, they gain 2 temporary block. The runes last until the target rests, and they break once the target loses all temporary block.
+    * <b>Object</b> - The target object cannot be located or scried by means of magic, and is immune to telekinesis or similar effects. Lasts for as long as runes are not dispelled or broken.
+    * <b>Weapon</b> - The runes glimmer on the weapon, and can be awoken by a wielder as an action, granting the weapon 1d4 extra lightning and 1d4 extra radiant damage. The runes last until dispelled, or until rest.
+    * <b>Rest Area</b> - Protective runes guard the campsite from danger, allowing the first roll to prevent or deal with danger to gain advantage. The Stealth rolls of intruders have disadvantage. Lasts for the rest.
 
     Only a single set of runes can remain active at a time. Casting new runes breaks the previous instance of elder runes.
 
@@ -187,7 +187,7 @@ entries:
   duration: "Special"
   range: "Reach"
   effect: |-
-    As an action, enchant a seed, spore, or contained sapling (subject to the GM) imbuing it with lifeforce. Doing so costs you 1 HP. When planted, it will grow in the area, even if it is disturbed, stony, poisoned, or near-barren ground (subject to the GM. Total lack of any life-force or sustenance will lead to death) as well as leading it to develop at 10 times the speed, though this may cause it to take on some other unexpected attributes (subject to the GM).
+    As an action, enchant a seed, spore, or contained sapling (subject to the GM) imbuing it with lifeforce. Doing so costs you 1 HP. When planted, it will grow in the area, even if it is disturbed, stony, poisoned, or near-barren ground (subject to the GM. Total lack of any life-force or sustenance will lead to death) as well as leading it to develop at 10 times the speed, though this may cause it to take on some other unexpected attributes (Subject to the GM.)
 
     This cannot produce nutrition from non-nutritious soil.
 - name: Glimpse
@@ -204,14 +204,14 @@ entries:
 
     On a failure, you can trigger up to one of the following effects:
 
-    * Deliver a message to the creature's mind, it cannot exceed a short phrase (subject to the GM).
+    * Deliver a message to the creature's mind, it cannot exceed a short phrase (Subject to the GM.)
     * Deal 4d6 + casting bonus psychic damage to the target.
     * Learn what creatures or entities that you know the target also knows, and if they have met them or know of them.
     * Force the target to remake the save, either fleeing or being shocked for 1 round. This is a fear effect.
 
     The caster and the target must have eyes, line of sight to one another, and unimpaired vision in order for the spell to work.
   higher_levels: |-
-    Per level above 2nd, the caster can choose an additional effect. If cast at 6th level, the caster can choose to telepathically communicate with the target in compressed time, allowing for a short exchange in the span of a single turn (subject to the GM).
+    Per level above 2nd, the caster can choose an additional effect. If cast at 6th level, the caster can choose to telepathically communicate with the target in compressed time, allowing for a short exchange in the span of a single turn (Subject to the GM.)
 - name: "Wild Hair"
   id: mystic_wild_hair
   group: mystic
@@ -284,14 +284,14 @@ entries:
   effect: |-
     As an action, destroy a spell, either losing a spell slot and picking the spell of choice from your known spells, or by destroying a scroll within your possession if you can cast it, or by sacrificing the necessary spell slots needed to cast a spell that depends on it. Depending on the spell's types, gain the following bonuses per type:
 
-    * Abjuration - Gain +1 AC per two spell levels (rounded down, minimum 1)
-    * Divination - Gain 1 reroll per spell level. Gain one ability to dispel an illusion per spell level.
-    * Enchantment - Gain advantage on a mental save of choice.
-    * Evocation - Gain a temporary rest dice for the duration.
-    * Illusion - Gain 3 uses of light illusion per spell level: As an action become illusory and unseen, and create a false actor. You become visible after 1d4 rounds of using the ability.
-    * Necromancy - Gain 1d4 arcane health per spell level. Grant +1 level to the next necromancy spell cast for the duration.
-    * Conjuration - Gain 1 free blink per two levels of the spell, allowing you to spend a bonus action to blink 50 ft as a bonus action. Gain 2 shadow walk per spell level, allowing you to move between two points within 60 feet as a move action. The movement still provokes AOOs.
-    * Transmutation - Gain one ability of choice: Scent, darkvision, extra reaction, +1d4 bonus to unarmed, light blade, and fist weapon attacks.
+    * <b>Abjuration</b> - Gain +1 AC per two spell levels (rounded down, minimum 1)
+    * <b>Divination</b> - Gain 1 reroll per spell level. Gain one ability to dispel an illusion per spell level.
+    * <b>Enchantment</b> - Gain advantage on a mental save of choice.
+    * <b>Evocation</b> - Gain a temporary rest dice for the duration.
+    * <b>Illusion</b> - Gain 3 uses of light illusion per spell level: As an action become illusory and unseen, and create a false actor. You become visible after 1d4 rounds of using the ability.
+    * <b>Necromancy</b> - Gain 1d4 arcane health per spell level. Grant +1 level to the next necromancy spell cast for the duration.
+    * <b>Conjuration</b> - Gain 1 free blink per two levels of the spell, allowing you to spend a bonus action to blink 50 ft as a bonus action. Gain 2 shadow walk per spell level, allowing you to move between two points within 60 feet as a move action. The movement still provokes AOOs.
+    * <b>Transmutation</b> - Gain one ability of choice: Scent, darkvision, extra reaction, +1d4 bonus to unarmed, light blade, and fist weapon attacks.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
 - name: "Void Touch"

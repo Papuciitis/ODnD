@@ -21,8 +21,7 @@ entries:
     * The caster may dismiss the animal companion during a rest by spending a rest die.
 
     While the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain.
-  higher_levels: If cast with a 2nd level spell slot, the animal companion can also take a feat (subject
-    to the GM).
+  higher_levels: "If cast with a 2nd level spell slot, the animal companion can also take a feat (Subject to the GM.)"
 - name: Begone
   id: mystic_begone
   group: mystic
@@ -63,9 +62,9 @@ entries:
 
     As an action, enchant a melee weapon, shield, or crossbow, granting bonuses for 4d4 rounds based on the item type:
 
-    * Melee weapon - Deal an additional 1d4 radiant damage. The weapon can scale with Wisdom for the duration.
-    * Crossbow - Attacks ignore partial cover and gain a +1 bonus to hit.
-    * Shield - Gain a +1 bonus to block checks, and attackers take 1d12 radiant damage whenever you block a melee attack with it.
+    * <b>Melee Weapon</b> - Deal an additional 1d4 radiant damage. The weapon can scale with Wisdom for the duration.
+    * <b>Crossbow</b> - Attacks ignore partial cover and gain a +1 bonus to hit.
+    * <b>Shield</b> - Gain a +1 bonus to block checks, and attackers take 1d12 radiant damage whenever you block a melee attack with it.
 - name: "Command Nature"
   id: mystic_command_nature
   group: mystic
@@ -78,9 +77,9 @@ entries:
   effect: |-
     As an action, cause nearby vegetation to alter in one of the following ways:
 
-    * Entangle: Target grounded creature must make a Dexterity save. On a failure they become snared (cannot move.) The creature can attempt a Strength check to untangle themselves as an action.
-    * Grow: Target vegetation (Such as roots, vines, wood, or even fungus) grows to occupy target area, up to a 5 ft cube within 5 feet of the vegetation. You can choose to concentrate on this spell and continue this effect on a nearby 5 ft cube area. The exact nature of the growth is up to you. It can be difficult terrain or solid.
-    * Wither: Cause up to a 5 ft cube of vegetation to recede and wither, or deal 3d8 damage to all plant or fungus based creatures within the area.
+    * <b>Entangle</b>: Target grounded creature must make a Dexterity save. On a failure they become snared (cannot move.) The creature can attempt a Strength check to untangle themselves as an action.
+    * <b>Grow</b>: Target vegetation (Such as roots, vines, wood, or even fungus) grows to occupy target area, up to a 5 ft cube within 5 feet of the vegetation. You can choose to concentrate on this spell and continue this effect on a nearby 5 ft cube area. The exact nature of the growth is up to you. It can be difficult terrain or solid.
+    * <b>Wither</b>: Cause up to a 5 ft cube of vegetation to recede and wither, or deal 3d8 damage to all plant or fungus based creatures within the area.
   higher_levels: |-
     For every spell slot level above 1st, increase number of targets this spell can affect by 1, and increase the DC by 1.
 - name: "Druidic Spark"
@@ -104,7 +103,7 @@ entries:
   types: [transmutation, illusion]
   casting: 1 action
   components: Verbal, Somatic
-  range: "Cone"
+  range: "40 feet"
   effect: |-
     As an action, cause a bolt of light to spring from your palm to a point within 40 feet and ignite in a 10 ft sphere. All creatures caught in the sphere take 1d4 + casting bonus psychic damage and must make a Dexterity save. On a failure, they become ignited by faefire for 3d4 rounds or until dispelled, which deals 1 psychic damage to the affected targets at the start of their turn, and increases the critical range of all attacks made against the target by 1.
   higher_levels: |-
@@ -161,7 +160,7 @@ entries:
   duration: "Instantaneous"
   range: 60 feet
   effect: |-
-    Can only be cast at night or in significant enough darkness (subject to the GM).
+    Can only be cast at night or in significant enough darkness (Subject to the GM.)
 
     Cause a streak of light to beam from your fingertips to the target as an action. The target must make a Wisdom saving throw. On a failure, they take 2d8 radiant damage and are stunned for 1 round. On a success, they take half damage.
   higher_levels: For every spell slot level above 1st, increase damage by 1d8. For every spell slot level

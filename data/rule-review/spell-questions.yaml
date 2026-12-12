@@ -164,7 +164,8 @@ entries:
   - id
   - arcane_polarize
   review_questions:
-  - Casting header says 1 hour, effect says an action. Preserved.
+  - The casting time now follows the effect's explicit action. The component field appears copied from Ethereal Gate;
+    which of those materials does Polarize actually require?
 - name: Arcane Jar
   id: question-arcane_jar
   group: Spell rule questions
@@ -274,8 +275,9 @@ entries:
   - spells
   - id
   - occult_corrode
+  review_decision: Fire Damage to Wielder now states 1d6 fire damage after the failed save unless the item is dropped immediately.
   review_questions:
-  - Fire Damage to Wielder says '1d6 + fire damage' without a second operand. What is missing from this upgrade?
+  - Does the corrected upgrade read as intended?
 - name: Illumination
   id: question-mystic_illumination
   group: Spell rule questions
@@ -306,9 +308,9 @@ entries:
   - spells
   - id
   - occult_call_order
+  review_decision: Each healing or damage roll gains one die of its own kind at 5th level and again at 6th level.
   review_questions:
-  - The 5th- and 6th-slot instructions say "extra damage dice set for all benefits" without defining the dice or
-    amount. What increases at those levels?
+  - Does the revised scaling read as intended?
 - name: Primordial Roar
   id: question-mystic_primordial_roar
   group: Spell rule questions
@@ -339,9 +341,9 @@ entries:
   - id
   - occult_pseudolycanthropy
   review_questions:
-  - The casting field says action or reaction while the effect says full round action. The 6th-level text replaces
-    +2 Strength and Dexterity, but the base benefit grants +2 Strength and Constitution. Which timing and replaced
-    attributes apply?
+  - Normal casting now follows the effect's full-round action. What triggers the separately listed reaction casting?
+  - The 6th-level text replaces +2 Strength and Dexterity, but the base benefit grants +2 Strength and Constitution.
+    Which attributes does that improvement replace?
 - name: Chaos Mutation
   id: question-occult_chaos_mutation
   group: Spell rule questions
@@ -350,11 +352,9 @@ entries:
   - spells
   - id
   - occult_chaos_mutation
+  review_decision: The six d6 results become the six attribute bonuses in the printed attribute order.
   review_questions:
-  - The author specified 6d6, one die per attribute. The rule still says each attribute increases by 1. What do
-    the individual die results determine?
-  review_decision: Applied 6d6 and one die per attribute. The existing +1 wording remains rather than inventing
-    how the rolls change it.
+  - Does the corrected attribute scaling read as intended?
 
 - name: Consume
   id: question-occult_consume
@@ -364,9 +364,9 @@ entries:
   - spells
   - id
   - occult_consume
+  review_decision: A successful Arcana check temporarily dispels the spell effect for 1 round.
   review_questions:
-  - The third option temporarily dispels a spell effect "on a failure" while asking the caster to make an Arcana
-    check vs the spell. Whose failure triggers the dispelling?
+  - Does the corrected Arcana option read as intended?
 - name: Blood Spell Invocatio
   id: question-occult_blood_spell_invocatio
   group: Spell rule questions
@@ -375,10 +375,9 @@ entries:
   - spells
   - id
   - occult_blood_spell_invocatio
+  review_decision: The boosted spell costs 1d4 HP per original level, paid before it gains a level. The successful DC 20 Arcana check still refunds the invocation.
   review_questions:
-  - Review the clarified successful DC 20 Arcana check refunding Blood Spell Invocatio itself.
-  review_decision: The invocation refunds its own casting expenditure on a success. It remains marked for more
-    review.
+  - Does the revised blood cost and refund wording read as intended?
 
 - name: Moon Presence
   id: question-occult_moon_presence
@@ -561,10 +560,9 @@ entries:
   - spells
   - id
   - oath_binding
+  review_decision: The target makes a Wisdom save to resist binding. The slot is locked only if the save fails and the target is bound.
   review_questions:
-  - Which saving throw is meant by the retained “will save” wording?
-  review_decision: A successful binding now locks its slot; if the target succeeds on its one save, the binding
-    fails. The author did not identify an ability for the will save.
+  - Does the revised binding language read as intended?
 
 - name: Colossal Weapon
   id: question-oath_colossal_weapon
@@ -574,9 +572,9 @@ entries:
   - spells
   - id
   - oath_colossal_weapon
+  review_decision: The spell increases the weapon by one size category and its damage dice by one size category.
   review_questions:
-  - Enlarge by size category does not give the number of categories; the following weapon-die increase explicitly
-    says 1.
+  - Does the clarified weapon enlargement read as intended?
 - name: Major Curse
   id: question-oath_major_curse
   group: Spell rule questions
@@ -710,6 +708,6 @@ entries:
   - spells
   - id
   - occult_darkness
+  review_decision: The range header now matches the 60-foot targeting distance given in the effect.
   review_questions:
-  - The approved worksheet range header gives 100 feet, but its effect centers the sphere on a point within 60 feet.
-    Which targeting distance is intended? Both supplied distances remain in the current rule.
+  - Does the corrected range header read as intended?

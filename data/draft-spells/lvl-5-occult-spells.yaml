@@ -39,7 +39,7 @@ entries:
     * The damage dice of all cold and psychic damage within the area are increased by 1 size category and the durations of spells, effects, and alchemy that deals such damage are doubled.
     * Light is significantly diminished within the area, causing it to count as either dim darkness when illuminated, or magically dark when not.
 
-    Additionally, the area may now be accessible to other entities that may reside there, though the veil is not fully pierced (subject to the GM).
+    Additionally, the area may now be accessible to other entities that may reside there, though the veil is not fully pierced (Subject to the GM.)
   draft_note: The casting line specifies reaction, but the effect specifies full round action. The action
     cost needs an author ruling.
 - name: Pseudolycanthropy
@@ -47,20 +47,20 @@ entries:
   group: occult
   lvl: '5'
   types: [Transmutation, Necromancy, Occult 5]
-  casting: "Action or reaction"
+  casting: "Full-round action or reaction"
   components: Verbal, Somatic
   duration: 1 hour or special
   range: "Self"
   effect: |-
     As a full round action, undergo a bestial transformation, which lasts 1 hour and grants the following benefits:
 
-    * Abandoned by the light - You have disadvantage on d20 rolls during the day.
-    * Bestial claws - Your unarmed attacks deal an extra 2d6 slashing damage and can be used to climb and cling to surfaces. +1 to unarmed attacks.
-    * Bestial Strength - You gain a +2 bonus to Strength and Constitution, you gain 1d6 temporary health at the start of each of your turns.
-    * Cat's eyes - Gain darkvision at a range of 300 ft and gain advantage on Dexterity saves.
-    * Great leap - You gain a jump distance of 90 ft and take no fall damage. Gain a +10 bonus to movement speed.
-    * Unnatural instincts - You gain a +4 bonus to Instinct, Nature, and Perception checks, as well as initiative rolls.
-    * Whispers - You have disadvantage on concentration checks.
+    * <b>Abandoned by the Light</b> - You have disadvantage on d20 rolls during the day.
+    * <b>Bestial Claws</b> - Your unarmed attacks deal an extra 2d6 slashing damage and can be used to climb and cling to surfaces. +1 to unarmed attacks.
+    * <b>Bestial Strength</b> - You gain a +2 bonus to Strength and Constitution, you gain 1d6 temporary health at the start of each of your turns.
+    * <b>Cat's Eyes</b> - Gain darkvision at a range of 300 ft and gain advantage on Dexterity saves.
+    * <b>Great Leap</b> - You gain a jump distance of 90 ft and take no fall damage. Gain a +10 bonus to movement speed.
+    * <b>Unnatural Instincts</b> - You gain a +4 bonus to Instinct, Nature, and Perception checks, as well as initiative rolls.
+    * <b>Whispers</b> - You have disadvantage on concentration checks.
 
     Lasts 1 hour by default, but when cast on a full moon night or under an aurora, it lasts for 1d12 hours instead.
   higher_levels: |-
@@ -116,9 +116,9 @@ entries:
   effect: |-
     As a full round action, sacrifice either 1d4 HP, a phial of blood worth 1d4 HP, or a small or medium creature's remains with blood in them, to conjure an orb of hemomantic blood that levitates in your palm for up to a minute, or as long as there are charges remaining. It contains 2d4 + casting bonus charges. Charges can be used to trigger any of the following effects while wielding the hemomantic blood sphere:
 
-    * Blood spike - at the cost of one charge, make a ranged spell attack as a bonus action or action, dealing 3d6 + casting bonus piercing damage.
+    * <b>Blood Spike</b> - at the cost of one charge, make a ranged spell attack as a bonus action or action, dealing 3d6 + casting bonus piercing damage.
     * Frozen veins- at the cost of one charge, as an action or bonus action you can force a creature within 30 ft to make a Constitution save. On a failure, the target is stunned for 1 round. On a critical failure it is stunned for 1d3 rounds and takes 1d4 + casting bonus cold damage, and on a save the creature is shaken and weakened for 1 round instead.
-    * Blood talons - at the cost of 2 charges, make a melee spell attack vs every creature within a 10 ft cone as an action, dealing 3d12 + casting bonus necrotic damage. On a critical strike it applies bleed to all creatures affected. The spell attack is treated as and modified by abilities and features that affect unarmed attacks.
-    * Lifesteal - At the cost of 2 charges, force a creature within 10 ft to make a Constitution save, taking 1d6 acid damage on a successful save, and 4d10 + casting bonus necrotic damage on a failed save, healing yourself for half the amount.
-    * Bloodmute - At the cost of 3 charges, force a creature within 30 ft to make a Constitution save. On a failure, it cannot heal for the next 1d3 rounds.
-    * Bloodboil - At the cost of 3 charges, force a creature within 30 ft to make a Constitution save, taking 4d12 + casting bonus fire damage on a failed save, and half on a success.
+    * <b>Blood Talons</b> - at the cost of 2 charges, make a melee spell attack vs every creature within a 10 ft cone as an action, dealing 3d12 + casting bonus necrotic damage. On a critical strike it applies bleed to all creatures affected. The spell attack is treated as and modified by abilities and features that affect unarmed attacks.
+    * <b>Lifesteal</b> - At the cost of 2 charges, force a creature within 10 ft to make a Constitution save, taking 1d6 acid damage on a successful save, and 4d10 + casting bonus necrotic damage on a failed save, healing yourself for half the amount.
+    * <b>Bloodmute</b> - At the cost of 3 charges, force a creature within 30 ft to make a Constitution save. On a failure, it cannot heal for the next 1d3 rounds.
+    * <b>Bloodboil</b> - At the cost of 3 charges, force a creature within 30 ft to make a Constitution save, taking 4d12 + casting bonus fire damage on a failed save, and half on a success.

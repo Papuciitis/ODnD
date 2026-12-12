@@ -21,7 +21,7 @@ entries:
   types: [Abjuration, Mystic 6]
   casting: "Action"
   components: Somatic, verbal, 1 rest die.
-  duration: "Instant"
+  duration: "3d8 minutes"
   range: 15 ft
   effect: |-
     As an action, invoke a binding rune in your palm that persists for 3d8 minutes. While wielding the rune you can do the following:
@@ -42,10 +42,10 @@ entries:
   types: [Abjuration, Mystic 6]
   casting: "Action"
   components: Somatic, verbal, 1 rest die.
-  duration: "Instant"
+  duration: "Up to 1 hour"
   range: "Self"
   effect: |-
-    As an action, spend 1 rest die and become invisible for 1 hour. For the duration of the spell, detection, divination, and location sensitive magic does not perceive you (subject to the GM).
+    As an action, spend 1 rest die and become invisible for 1 hour. For the duration of the spell, detection, divination, and location sensitive magic does not perceive you (Subject to the GM.)
 
     Making an attack or casting a damaging spell ends this effect.
 - name: "Power Word: Freeze"
@@ -58,7 +58,7 @@ entries:
   duration: "Instant"
   range: 60 ft
   effect: |-
-    As an action, target takes 10d10 cold damage. Damage is halved on a successful Constitution save. On a critical failure, the target is encased in stasis in direfrost that does not melt except by means of great magical fire (subject to the GM.)
+    As an action, target takes 10d10 cold damage. Damage is halved on a successful Constitution save. On a critical failure, the target is encased in stasis in direfrost that does not melt except by means of great magical fire (Subject to the GM.)
 
     Uttering the spell itself freezes your breath, causing 1 damage to fatigue.
 - name: "Power Word: Grow"
@@ -131,7 +131,7 @@ entries:
   types: [Divination, Mystic 6]
   casting: "Action"
   components: Somatic, verbal, 1 rest die.
-  duration: "Instant"
+  duration: "1 round"
   range: "Self, allies, GM"
   effect: As an action, spend 1 rest die to gain divine sight for 1 round. Until the start of your next
     turn, you can make the GM or any ally reroll any dice once.
@@ -172,7 +172,7 @@ entries:
   group: mystic
   lvl: '6'
   types: [Conjuration, Mystic 6]
-  casting: 1 hour
+  casting: 1-hour ritual
   components: Somatic, verbal, material (3d4 HP worth of blood, 1000 silver worth of dust, 1 gold worth
     of salt)
   duration: "Special"
@@ -203,10 +203,10 @@ entries:
 
     As grovetender, you can choose one when engraving the rune:
 
-    * Beseech the roots - the tree's roots twist and grow to fortify whatever structure, ecosystem, or fortifications exist either beneath it, or around it within the enchanted zone (subject to the GM).
-    * Bless the earth - the earth, soil, and water within the enchanted area becomes purified, removing contaminants, poisons, and disease. Magical diseases are muted while within its presence.
-    * Praise the skies - The tree grows to extreme heights, reaching up to 5 times higher than its siblings would. All lightning, sun, and moon limitation spells cast in its presence are treated as being valid (as though the moon was out, the sun was visible, or that thunder and lightning was storming) and allow for the spell's casting.
-    * Ward the forest - Hostile creatures, or creatures of a type decided by the caster when marking the tree must succeed on a Wisdom save to enter the area, being barred as though by impassable force for the next day on a failure.
+    * <b>Beseech the Roots</b> - the tree's roots twist and grow to fortify whatever structure, ecosystem, or fortifications exist either beneath it, or around it within the enchanted zone (Subject to the GM.)
+    * <b>Bless the Earth</b> - the earth, soil, and water within the enchanted area becomes purified, removing contaminants, poisons, and disease. Magical diseases are muted while within its presence.
+    * <b>Praise the Skies</b> - The tree grows to extreme heights, reaching up to 5 times higher than its siblings would. All lightning, sun, and moon limitation spells cast in its presence are treated as being valid (as though the moon was out, the sun was visible, or that thunder and lightning was storming) and allow for the spell's casting.
+    * <b>Ward the Forest</b> - Hostile creatures, or creatures of a type decided by the caster when marking the tree must succeed on a Wisdom save to enter the area, being barred as though by impassable force for the next day on a failure.
 
     You may pass over the title of grovetender to another by spending 1 rest die during a rest, allowing you to cast this spell again without the need to destroy the tree created.
 - name: "Rile Dark Spirits"

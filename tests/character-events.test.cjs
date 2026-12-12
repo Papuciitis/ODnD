@@ -604,6 +604,26 @@ test('hosted inventory lazily loads all magic items before its category filter i
  storage.clear();
 });
 
+test('Read spell rules formats authored bold labels and preserves literal markup in personal spell notes',()=>{
+ storage.clear();
+ const base=boot(), fixtureCatalog=JSON.parse(JSON.stringify(catalog));
+ const spell={name:'Fixture reader spell',group:'Arcane spells',entryId:'reader-bold',source:'spells/fixture.yaml',
+   details:{level:'1',effect:'* <b>First & Second</b> - Choose. <b title="tip">Literal</b> <i>Italic</i>.'}};
+ fixtureCatalog.find(section=>section.key==='spells').entries.push(spell);
+ const seed=base.context.CharacterState.normalizeCharacter({id:'bold-reader',spells:[{
+   id:'known-bold',entryId:spell.entryId,name:spell.name,prepared:true,onBar:true,notes:'<b>Personal</b>',
+ }]});
+ storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));
+ const h=boot({catalog:fixtureCatalog}),row=h.q('#pane-spells').querySelector('.list-card');
+ assert.match(row.textContent,/<b>Personal<\/b>/);
+ assert.equal(row.querySelectorAll('b').length,0);
+ h.action('read-rule','[data-entry-id="reader-bold"]').click();
+ const body=h.q('#dialog-body');
+ assert.deepEqual(body.querySelectorAll('b').map(node=>node.textContent),['First & Second']);
+ assert.match(body.textContent,/<b title="tip">Literal<\/b> <i>Italic<\/i>/);
+ assert.equal(body.querySelectorAll('i').length,0);
+});
+
 test('spell groups agree with the reader and zero-level hexes are not labelled cantrips',()=>{
  storage.clear();const base=boot();const spells=catalog.find(section=>section.key==='spells').entries;
  const selected=[spells.find(rule=>rule.group==='Greater hexes'),spells.find(rule=>rule.group==='Arcane cantrips')];assert(selected.every(Boolean));

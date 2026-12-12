@@ -691,7 +691,8 @@
     if (value == null) return "";
     if (Array.isArray(value)) return `<ul>${value.map(item => `<li>${ruleContent(item, depth + 1)}</li>`).join("")}</ul>`;
     if (typeof value === "object") return Object.entries(value).map(([key, item]) => `<section class="detail-section"><h${Math.min(5, depth + 3)}>${escape(labelize(key))}</h${Math.min(5, depth + 3)}>${ruleContent(item, depth + 1)}</section>`).join("");
-    return `<p class="preserve-lines">${escape(value)}</p>`;
+    const text=globalThis.RulePresentation?.formatBoldLabels(value,escape,label=>`<b>${escape(label)}</b>`).join("") ?? escape(value);
+    return `<p class="preserve-lines">${text}</p>`;
   }
 
   function readRule(entryId, canAdd = false) {

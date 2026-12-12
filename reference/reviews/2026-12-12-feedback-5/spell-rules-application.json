@@ -1,0 +1,29 @@
+{
+  "baseline": "5671467b93c98854e38680031f71d147f6deb677",
+  "checks": [
+    "Adapt declares no components and keeps the original attribute and duration mechanics.",
+    "Both Cleanse traditions share the ally mechanic and three upgrade rules, with tradition-specific 3d4 fire damage.",
+    "Binding contains the exact submitted Wisdom-save language and locks the spell slot on successful binding.",
+    "Blood Spell Invocatio charges the boosted spell at its original level and retains its own DC 20 refund.",
+    "Call Order adds one of each roll's own dice at spell levels 5 and 6.",
+    "Scrolls spend rest dice on failure and survive. Wands, Animate Item, and Charm already matched their approvals.",
+    "Chaos Mutation uses the six d6 results and preserves the trait rolls and duration.",
+    "Cold Presence has the effect-derived duration, Verbal and Somatic components, and the two approved types.",
+    "Colossal Weapon enlarges by one category and keeps the existing weapon-die step and other effects.",
+    "Minor Wisp spell and linked creature agree on duration, limit, instruction timing, and command options. The profile keeps its stats and standalone DC.",
+    "Consume dispels for one round on a successful Arcana check.",
+    "Corrode fixes the stray plus sign and preserves its other upgrades. Seeking Bolts matches the baseline.",
+    "All five Darkness copies match the canonical targeting distance and retain the other printed Darkness text.",
+    "Both Adapt snapshots match the canonical spell text and component metadata.",
+    "Dwarf builder Cleanse matches the Oath spell effect with the same builder metadata.",
+    "Review card names, targets, IDs, and required question lists are preserved."
+  ],
+  "open_cleanse_questions": [
+    "Does a successful Constitution save by an unwilling ally prevent both the damage and the condition removal?",
+    "Can a foe save against or Block the damage-only option?",
+    "When can Fiery Cleanse be selected again after the 7th-level upgrade choice?"
+  ],
+  "assumptions": [
+    "The 2nd-level bonus-action zap applies to the creature the wisp has reached and is bothering, linking it to the existing Bother damage effect."
+  ]
+}

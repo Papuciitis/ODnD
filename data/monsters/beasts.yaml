@@ -1000,9 +1000,11 @@ entries:
     previous_names:
     - Wharfling Swarm
     note: Reusable encounter title; stable identity and combat statistics retained.
-- name: "Baseline Eidolon"
+- name: "Lesser Eidolon"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A19:P19
+  source_naming:
+    previous_names: [Baseline Eidolon]
   encounter_theme: Horror & hauntings
   meta: small cosmic beast
   cr: '5'
@@ -1027,6 +1029,72 @@ entries:
     description: An eidolon knows 2 cantrips of choice, though these can vary based on the instance of the eidolon.
   - name: Attack + 6
     description: 2d6 + 3, considered magical.
+  material_configuration:
+    kind: upgrades
+  material_rules: |-
+    Choose three upgrades when you first cast Behold, the Eidolon. When you gain an ability score increase or feat class ability, the spell lets you grant the eidolon another upgrade in place of its other advancement choices. Select each upgrade the eidolon has gained.
+  material_options:
+  - name: Oracle Eidolon
+    id: eidolon:oracle
+    effect: The eidolon can speak, read and understand one language the caster knows. It can spend 1 Block to increase the level of a divination or conjuration spell the summoner casts by 1.
+  - name: Trickster Eidolon
+    id: eidolon:trickster
+    effect: The eidolon has +13 to Deception and Sleight checks. It can blink 50 feet as an action.
+  - name: Collector Eidolon
+    id: eidolon:collector
+    effect: The eidolon can keep items given to it between summons, up to its normal carrying capacity.
+  - name: Critter Eidolon
+    id: eidolon:critter
+    effects:
+      size: Tiny
+      walkSpeed: 30
+      dex: 2
+      features: [Loses flight, Poison immunity]
+    effect: The eidolon becomes Tiny, loses flight, gains 30 feet of movement speed, gains +2 Dexterity and becomes immune to poison.
+  - name: Serpent Eidolon
+    id: eidolon:serpent
+    effects:
+      stealth: 9
+      features: [Loses flight, Slither, Burrow]
+    effect: The eidolon loses flight, gains slither and burrowing, and gains +9 to Stealth. Its bite has +7 to hit and deals 2d8 + its Dexterity modifier in piercing damage. Triple the bite's damage on a critical strike.
+  - name: Messenger Eidolon
+    id: eidolon:messenger
+    effect: As an action, the eidolon can blink to a place it has visited within 10,000 feet. It can speak, read, write and understand a language of the caster's choice.
+  - name: Survivalist Eidolon
+    id: eidolon:survivalist
+    effects:
+      combatBlock: 3
+    effect: Choose three damage types. The eidolon gains resistance to them and gains 3 Block at the start of combat.
+  - name: Hungry Eidolon
+    id: eidolon:hungry
+    effect: The eidolon gains keen scent, darkvision, infravision to 30 feet and tremorsense to 30 feet. It restores 1d6 HP when it consumes the remains of a foe of your oath.
+  - name: Hunter Eidolon
+    id: eidolon:hunter
+    effects:
+      extraAttacks: 1
+      walkSpeed: 10
+      attackRolls: 2
+    effect: The eidolon gains an extra attack and 10 feet of movement speed. It gains +2 to attacks and spell attacks.
+  - name: Sage Eidolon
+    id: eidolon:sage
+    effect: The eidolon can communicate understanding and intent telepathically and can cast scrolls. It can spend 1 Block and take 1 damage to fatigue to transport a creature within 20 feet to another point within 20 feet. Both locations must be solid surfaces with roughly the same slope.
+  - name: Abstract Eidolon
+    id: eidolon:abstract
+    effect: The eidolon can jump onto a surface and occupy it as a living script of runes. It can display itself or conceal its nature. An item it occupies gains a +1 bonus and regains 1 charge each rest.
+  - name: Dire Eidolon
+    id: eidolon:dire
+    effects:
+      sizeSteps: 1
+      maxHpDice: 3d12
+    effect: Increase the eidolon's size by one category and its maximum HP by 3d12. Its melee attacks and melee spell attacks deal an extra 1d6 damage. The spell also lists a separate +1 whose target is unspecified.
+  - name: Enchanted Eidolon
+    id: eidolon:enchanted
+    effect: The eidolon can see invisibility, gains aurasight to 50 feet, can communicate telepathically to 60 feet and learns an extra cantrip.
+  - name: Primal Eidolon
+    id: eidolon:primal
+    effects:
+      str: 4
+    effect: The eidolon gains +6 to Handle Animal and Command checks and +4 Strength. Its attacks gain Ram. It can spend a bonus action to add 1 damage per 5 feet moved to an attack.
   notes:
   - "The existing spell's rules and embedded creature statistics take priority where they differ."
 - name: Stirge

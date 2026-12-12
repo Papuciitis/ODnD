@@ -7,11 +7,11 @@ entries:
   lvl: '4'
   types: [Evocation, Conjuration, Arcane 4]
   casting: 1 action
-  components: verbal, somatic
+  components: Verbal, somatic, 1 rest die to stabilize (subject to the GM)
   duration: 1 minute
-  range: Object 10 ft
+  range: 10 ft (creature or object)
   effect: |-
-    As an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (subject to the GM).
+    As an action, accelerate a creature or object within range. Doing so violates various magical principles and costs 1 rest die to stabilize (Subject to the GM.)
 
     If the target is a creature, it has its movement speed increased by 10 ft, a +1 bonus to AC and block checks, and an extra attack.
 
@@ -30,7 +30,7 @@ entries:
   duration: 1 hour
   range: 10 feet
   effect: |-
-    As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.
+    As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (Subject to the GM.) It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.
 
     The animated item uses your ability scores and proficiency bonus for its rolls. It retains its normal HP and AC and has no Block. For a save, use the item's own saving throw bonus if it has one; otherwise use yours. It has a movement speed of 30 feet and can levitate up to 5 feet above the ground. It retains its own weapon damage, charges and other item rules. The GM decides how an unconventional item attacks, if it can attack at all.
   higher_levels: At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1
@@ -148,10 +148,10 @@ entries:
 
     The caster can perform the following actions while maintaining the circle:
 
-    * Syphon - Trapped targets must make a wisdom save. On a failure they take 2d6 force damage and you gain 1d4 arcane health.
-    * Transfer - You gain use of a cantrip, or spell that the target can cast. You can expend your class spell slots or points to cast it for the duration. You can only transfer one such thing at a time. For the duration, the target loses this ability.
-    * Force Dispel - Trapped targets must make a wisdom save vs their highest DC spell effects, going from highest to lowest, dispelling the effect on a success (or suppressing permanent effects) and ending the save checks.
-    * Interrogate - Trapped target must make a wisdom save. On a failure they either take 3d6 psychic damage or answer a question from the caster truthfully.
+    * <b>Syphon</b> - Trapped targets must make a wisdom save. On a failure they take 2d6 force damage and you gain 1d4 arcane health.
+    * <b>Transfer</b> - You gain use of a cantrip, or spell that the target can cast. You can expend your class spell slots or points to cast it for the duration. You can only transfer one such thing at a time. For the duration, the target loses this ability.
+    * <b>Force Dispel</b> - Trapped targets must make a wisdom save vs their highest DC spell effects, going from highest to lowest, dispelling the effect on a success (or suppressing permanent effects) and ending the save checks.
+    * <b>Interrogate</b> - Trapped target must make a wisdom save. On a failure they either take 3d6 psychic damage or answer a question from the caster truthfully.
 - name: Crush
   id: arcane_crush
   group: arcane
@@ -196,7 +196,7 @@ entries:
 
     Direfrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)
 
-    Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM).
+    Direfrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)
   higher_levels: |-
     Per level above 4th, increase the number of tiles per casting bonus by 1d4 (1d4 -> 2d4 - > 3d4)
 - name: Electrify
@@ -324,7 +324,7 @@ entries:
   casting: Full-round action
   components: verbal, somatic.
   duration: instant.
-  range: self, 400 ft.
+  range: Self, 500 ft
   effect: |-
     As a full round action, teleport to an area within the structure you are in (subject to the GM), up to a range of 500 ft. You can grab a creature or object to try and pull it with you, if it is not attached to a far larger structure.
   higher_levels: |-
@@ -339,7 +339,7 @@ entries:
   duration: special
   range: 15 ft.
   effect: |-
-    As an action, reanimate a nearby dead creature that has died within a day. Make an arcana check vs 8 + the level of the creature. On a success, a ghoul of it is raised in its stead with the deceased creature's stats, and it gains undead fortitude. It takes a -1d3 penalty to all mental attributes however. Its attacks gain a +1d6 bonus to damage. It gains 1 block at the start of combat, and must be fed every day to avoid risking it becoming disloyal. It obeys your commands while loyal but is quick to become agitated (subject to the GM).
+    As an action, reanimate a nearby dead creature that has died within a day. Make an arcana check vs 8 + the level of the creature. On a success, a ghoul of it is raised in its stead with the deceased creature's stats, and it gains undead fortitude. It takes a -1d3 penalty to all mental attributes however. Its attacks gain a +1d6 bonus to damage. It gains 1 block at the start of combat, and must be fed every day to avoid risking it becoming disloyal. It obeys your commands while loyal but is quick to become agitated (Subject to the GM.)
   higher_levels: |-
     At 5th and 6th level, grant the ghoul an extra level and feat.
 - name: Weaken

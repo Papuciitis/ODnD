@@ -41,10 +41,10 @@ entries:
   effect: |-
     As an action, cause a creature to make three Constitution saves. Depending on how many saves succeed, the spell applies additional effects:
 
-    * No failed saves - target resists the spell.
-    * 1st failed save - target takes 1d4 + casting bonus necrotic damage.
-    * 2nd failed save - target takes 1d4 + casting bonus radiant damage, and becomes weakened for 1 hour.
-    * 3rd failed save - target takes 2d4 points of damage to fatigue.
+    * <b>No Failed Saves</b> - target resists the spell.
+    * <b>1st Failed Save</b> - target takes 1d4 + casting bonus necrotic damage.
+    * <b>2nd Failed Save</b> - target takes 1d4 + casting bonus radiant damage, and becomes weakened for 1 hour.
+    * <b>3rd Failed Save</b> - target takes 2d4 points of damage to fatigue.
   higher_levels: |-
     If cast as a 2nd level spell, add another save check, and the first save has disadvantage. If the creature ends up with 4 failed saves, they fall prone and have disadvantage on saves against spells you cast until they take a long rest. All other spell effect durations are increased to last until a long rest.
 - name: "Fire Speck"
@@ -97,7 +97,7 @@ entries:
   group: occult
   lvl: '1'
   types: [transmutation, conjuration, enchantment, concentration]
-  casting: 2 full round actions.
+  casting: Action
   components: Verbal, Somatic, Material(1 drop of blood, or 1 flask of acid and 1 gold coin, as well as
     a small pile of mud or soft clay. All are consumed.)
   range: 5 feet
@@ -122,11 +122,11 @@ entries:
 
     melee weapon, sickle, 1d6 + casting bonus. Block DC is equal to 9 + proficiency + casting bonus. Properties:
 
-    * Light
-    * Versatile 1d8
+    * <b>Light</b>
+    * <b>Versatile</b> 1d8
     * Can use Strength, Dexterity, or casting attribute for attack rolls.
-    * Reach 1
-    * Trip, swap, hook, disarm, slash.
+    * <b>Reach</b> 1
+    * <b>Trip</b>, <b>Swap</b>, <b>Hook</b>, <b>Disarm</b>, <b>Slash</b>.
     * If target is not wearing heavy armor, deal 1d4 necrotic damage. This damage cannot be blocked.
     * You may expend 1 HP, temporary health, or arcane health in order to perform a maneuver without expending an extra bonus action.
     * All damage dealt is magical.
@@ -179,9 +179,9 @@ entries:
   effect: |-
     As an action, restore 1d4 + casting bonus health to a living creature and/or restore 1 point of fatigue, or reduce the duration of one of the following conditions afflicting the creature by half, rounded down:
 
-    * Shaken
-    * Exhausted
-    * Sickened
+    * <b>Shaken</b>
+    * <b>Exhausted</b>
+    * <b>Sickened</b>
   higher_levels: |-
     When cast from a 2nd level spell slot or higher, the spell can target a creature that has died within the last 1 round, instead allowing it to make another death save. On a success, it is returned to life at 0 HP, stabilized, and with 1 failed death save. A creature revived in this way permanently loses 1 max HP.
 

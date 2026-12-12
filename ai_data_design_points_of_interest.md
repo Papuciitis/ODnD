@@ -705,3 +705,14 @@ Seeking Bolts uses the existing Additional Spell Attack prerequisite, so it requ
 Cultivated Trees joins the existing selectable Firbolg trait menu. The author specified a 30-foot surface, without height, thickness or a square-foot interpretation; those dimensions remain table decisions. The new ability retains the source's tools, eight-hour work and existing living growth while allowing the requested weapons and useful structures.
 
 Enrich the Soil's new spell remains in More review. Its level, range, casting time, other components, saving throw and success result are unspecified. The summoned-plant healing scope, mechanical benefit of enhanced vegetation and measurement of the 40-foot growth area also need decisions. Its complete supplied effects remain visible in the proposal rather than becoming an active spell with invented limits.
+
+
+## 2026-12-12 — Feedback export 5 remaining questions
+
+Lesser Eidolon's Dire upgrade includes an isolated +1 with no named statistic. The combination of Critter's Tiny form and Dire's size increase has no stated precedence. Missing movement rates, attack DC and other spell-dependent values are retained as printed rules rather than supplied values. Its card clearly separates base fields from the selected adjustments; conditional healing, dice riders, languages and chosen spells remain table-managed rules.
+
+Cleanse does not say whether an unwilling ally's successful Constitution save prevents both damage and removal, or whether the damage-only enemy mode allows a save or Block. Fiery Cleanse permits repetition without spelling out its later grant schedule. These questions remain in Pending reviews with both complete revised cantrips.
+
+Polarize's explicit action resolves its casting header, but its apparent copied Ethereal Gate materials remain unexplained. Pseudolycanthropy supplies normal full-round casting but no trigger for its reaction option; its base Strength/Constitution benefit also conflicts with the sixth-level Strength/Dexterity replacement. Existing review cards retain these questions.
+
+The Minor Wisp instruction associates its later bonus-action zap with the creature it reaches and bothers, preserving the original Bother damage and standalone profile DC. Unmatched creature spell snapshots may be NPC variants; twenty-two differing source fields are reported rather than overwritten by title alone. The raw workbook and historical review evidence retain their original wording.

@@ -45,7 +45,9 @@ An upgrade can be chosen once by default, so its rule need not repeat “cannot 
 
 Component headers should include requirements already stated by the spell, including a focus, held weapon, blood or consumed material. Keep requirements specific to a mode or upgrade qualified as such. Do not turn another version's material into a new cost, or invent an item, price or consumption rule to fill an unexplained “special” field. Missing source requirements stay in Pending reviews.
 
-Explicit character-level lists support both ordinal and plain numbers with `level` or `lvl`. A printed instruction to pick one upgrade when learning the spell grants one choice while that spell is known, including when learned at a later level. This does not grant another pick at each later level. Creature-specific choice menus, such as the eidolon's forms and later improvements, stay with the spell's printed summon rules; they do not automatically change the caster's statistics.
+When a spell's effect explicitly gives its casting time, range, duration or cost, keep the corresponding header consistent with that prose. An unclear alternate mode or copied component list needs a review question. Capitalize named bullet labels and wrap just the label in `<b>...</b>`; ordinary `name` fields are already headings and need no markup. Write the GM parenthetical as `(Subject to the GM.)`.
+
+Explicit character-level lists support both ordinal and plain numbers with `level` or `lvl`. A printed instruction to pick one upgrade when learning the spell grants one choice while that spell is known, including when learned at a later level. This does not grant another pick at each later level. Creature-specific choice menus, such as the eidolon's forms and later improvements, retain their printed granting rules in the spell. Lesser Eidolon also has a checkbox preview on its canonical creature card; those choices do not change the caster's statistics.
 
 For upgrades unlocked by a skill bonus, add `meta.unlock` beside the printed introduction. Seanse of prayer uses its original rule:
 

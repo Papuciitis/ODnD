@@ -328,9 +328,7 @@ entries:
       components: verbal, somatic
       duration: 10 minutes.
       range: 30 ft
-      effect: As an action, force a creature to make an intelligence save. On a failure, choose another creature
-        within range. The target is immediately charmed to attack the target and treat it as hostile. Other creatures
-        can attempt to make them retry the save (subject to the GM).
+      effect: "As an action, force a creature to make an intelligence save. On a failure, choose another creature within range. The target is immediately charmed to attack the target and treat it as hostile. Other creatures can attempt to make them retry the save (Subject to the GM.)"
       higher_levels: At 6th level, both targets are affected by the charm and the range is doubled.
   - source_spell: heat metal
     name: Hellfire
@@ -353,8 +351,8 @@ entries:
       effect: |-
         Choose a 15-foot cone or one creature within 15 feet.
 
-        * Cone. Each creature in the cone makes a Dexterity save. On a failure, it takes 2d6 fire damage and gains Burning. Use its size to determine the ongoing damage. On a success, it takes half the initial damage.
-        * Single target. The creature makes one Constitution save per +2 of your casting bonus (minimum one save). For each failed save, it takes 1d8 + casting bonus fire damage and gains Burning. This mode sets a minimum of 1d6 ongoing fire damage. Use the higher ongoing damage if its normal Burning damage or current burn is greater. On each successful save, it takes half the initial damage.
+        * <b>Cone</b>. Each creature in the cone makes a Dexterity save. On a failure, it takes 2d6 fire damage and gains Burning. Use its size to determine the ongoing damage. On a success, it takes half the initial damage.
+        * <b>Single Target</b>. The creature makes one Constitution save per +2 of your casting bonus (minimum one save). For each failed save, it takes 1d8 + casting bonus fire damage and gains Burning. This mode sets a minimum of 1d6 ongoing fire damage. Use the higher ongoing damage if its normal Burning damage or current burn is greater. On each successful save, it takes half the initial damage.
   - source_spell: phantasmal force
     name: Enchant
     group: Arcane spells
@@ -500,7 +498,7 @@ entries:
 
         On a critical failure, the target becomes Terrified instead, and the duration increases to 10 minutes.
 
-        If the target is tackled/intercepted, they can be allowed another save vs the spell (subject to the GM).
+        If the target is tackled/intercepted, they can be allowed another save vs the spell (Subject to the GM.)
       higher_levels: At 6th level, can target creatures within a 30 ft sphere, within a range of 60 ft.
   - source_spell: contagion
     name: Bestow Affliction

@@ -482,9 +482,9 @@ entries:
   - spells
   - id
   - arcane_conjure_minor_wisp
+  review_decision: One wisp lasts 3d20 minutes. Bonus actions issue or replace ongoing instructions and can command the higher-level zap.
   review_questions:
-  - 'Protect a Creature Duration: Protect a Creature supplies no duration. How long do the wisp’s pursuit
-    and protection last?'
+  - Does the revised spell duration and command wording read as intended?
 - name: Greater Elemental
   id: question-compendium-monsters-greater-elemental
   group: Monster rule questions
@@ -660,9 +660,9 @@ entries:
   - spells
   - id
   - arcane_charm
+  review_decision: The casting calls for a Charisma save, with a permanent effect on a critical failure until the caster harms the target.
   review_questions:
-  - Review the corrected Charisma saving throw and its critical-failure outcome.
-  review_decision: Changed the target’s check to a save as requested; the decision remains unselected.
+  - Does the current Charm text match the approved revision?
 
 - name: Arcane Imp
   id: question-compendium-monsters-arcane-imp
@@ -684,12 +684,9 @@ entries:
   - spells
   - id
   - arcane_animate_item
+  review_decision: The spell already states the item-save fallback, movement, levitation, and the item-specific damage and charge rules.
   review_questions:
-  - Review the clarified item-save fallback, 30-foot movement and up-to-5-foot levitation, and the item-specific
-    damage and charge rules.
-  review_decision: Applied the author’s clarifications. An item uses an existing save when it has one and the
-    caster’s stats otherwise. The author retained item-specific damage and charges and GM judgment for unconventional
-    attacks. This card remains marked for more review.
+  - Does the current Animate Item text match the approved revision?
 - name: Siege Golem
   id: question-compendium-spells-siege-golem
   group: Spell rule questions
@@ -908,10 +905,9 @@ entries:
   - spells
   - Magic rules
   - Casting from Scrolls
+  review_decision: Casting from a scroll always spends its required rest dice. The scroll is consumed on a success and survives a failed check.
   review_questions:
-  - What happens on a failed Arcana check, including whether the scroll is consumed?
-  review_decision: The scroll itself now specifies its Arcana DC and rest-dice cost. The failed-check outcome
-    was not supplied.
+  - Does the failed-scroll-check wording read as intended?
 
 - name: Casting from Wands
   id: question-compendium-spells-casting-from-wands
@@ -921,9 +917,9 @@ entries:
   - spells
   - Magic rules
   - Casting from Wands
+  review_decision: The wand sets its own Arcana DC; a failed check fizzles without using a charge.
   review_questions:
-  - Review the item-specific Arcana DC and the default failed casting that fizzles without spending a charge.
-  review_decision: Applied both author clarifications; the decision remains unselected.
+  - Does the current wand rule match the approved revision?
 
 - name: Maneuver Design Notes
   id: question-compendium-design-notes-maneuver-design-notes
@@ -971,7 +967,8 @@ entries:
   - spells
   - id
   - oath_cleanse
+  review_decision: Both versions remove a limited number of conditions from allies. Oath and Mystic also have damage-only options against undead and aberrations respectively, and each version has three upgrades.
   review_questions:
-  - 'Constitution Save: The spell names a Constitution save in its header but gives no save resolution
-    for its unblockable fire damage and condition removal. Is a save required, and what do success and
-    failure change?'
+  - Does a successful Constitution save by an unwilling ally prevent both the damage and the condition removal?
+  - Can a foe save against or Block the damage-only option?
+  - When can Fiery Cleanse be selected again after the 7th-level upgrade choice?

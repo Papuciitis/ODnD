@@ -3539,13 +3539,13 @@ entries:
       effect: |-
         As an action, produce one of the following effects:
 
-        * Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+        * <b>Singe</b> - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
 
-        * Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+        * <b>Fire Bolt</b> - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
 
-        * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+        * <b>Spark</b> - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
 
-        * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+        * <b>Extinguish</b> - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
 
         If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
       upgrades: |-
@@ -3578,11 +3578,11 @@ entries:
       effect: |-
         As an action, perform or maintain one of the following effects:
 
-        * Lesser Image - Create an image of an object or creature within range. The image cannot occupy more than a 5-foot cube. The image cannot emit more than a dim light, and the image must remain in place, either fixed to a point, or fixed to an object. The image cannot give off sound or smell, or other such sensory effects. If a creature examines the image, it must make an intelligence save. On a success, it sees that it is an illusion.
+        * <b>Lesser Image</b> - Create an image of an object or creature within range. The image cannot occupy more than a 5-foot cube. The image cannot emit more than a dim light, and the image must remain in place, either fixed to a point, or fixed to an object. The image cannot give off sound or smell, or other such sensory effects. If a creature examines the image, it must make an intelligence save. On a success, it sees that it is an illusion.
 
-        * Phantasmal Sound - Create a sound originating anywhere within range. The sound can vary in volume from almost silent to a scream, and can be of anything of your choosing. It can be either discrete or continuous.
+        * <b>Phantasmal Sound</b> - Create a sound originating anywhere within range. The sound can vary in volume from almost silent to a scream, and can be of anything of your choosing. It can be either discrete or continuous.
 
-        * Light - Cause a small or smaller object within range to shine a light up to half the range of this spell. The brightness and color of the light are up to you, and you can cause it to alternate in a particular pattern.
+        * <b>Light</b> - Cause a small or smaller object within range to shine a light up to half the range of this spell. The brightness and color of the light are up to you, and you can cause it to alternate in a particular pattern.
       upgrades: |-
         At 5th and 9th level, increase the range of this spell by 30 feet. Also at those levels, choose an upgrade:
         * Gain a +1 bonus to the DC of your illusion spells.
@@ -3729,12 +3729,12 @@ entries:
       effect: |-
         Invoke aspects of arcane fire. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):
 
-        * Flame Aura - Enchant target creature within reach. For the next minute, creatures that enter within 5 ft of the enchanted creature or start their turn within 5 ft must make a constitution save, taking 2d6 fire damage on a failed save and half on a success. For the duration, the target reduces fire and cold damage taken by 2d4.
-        * Fireweave - As a reaction, either redirect a fire-damage-dealing effect (ray, spell attack, or projectile) targeting you or a creature within 5 ft of you by attempting to contest it with an arcana check. On a successful check, you can retarget the spell to your liking (subject to the GM. Should typically not allow more than 180 degree change in trajectory.)
-        * Chaotic Fire Wisps - Remain stationary and project flaming wisps from your palm in a 25 ft cone, blasting 1d4 + 1 chaotic fire wisps, each dealing 1d8 + casting bonus damage. Roll 1d3 for each wisp, on a 2 or 3 you can control where it lands, but on a 1 it is chaotic (Subject to the GM.) You may make a concentration check to attempt to maintain this spell, repeating it again on the next turn so long as you now do not move and maintain concentration.
-        * Pyromantic Flame - Conjure a chaotic arcane fire rune in your palm. For the next 1d4+2 rounds, you can retain the rune and while holding it, launch flame in a 15 ft ray, forcing creatures to take 2d6 + casting bonus fire damage, making a dex save to try and halve it, but taking double damage on a critical failure.
-        * Emberscar - Cause a 4d4 + casting bonus worth of 5 ft tiles to ignite in a drawn line of your choice, starting from a tile within 5 ft of you. The path cannot overlap itself. Creatures on the path take 1d6 fire when it is cast, and the surfaces become difficult terrain that deals 1 fire damage to creatures walking through it.
-        * Molten Projectile - Make a 40/80 ft spell attack vs a target creature, dealing 3d6 + casting bonus fire damage to it. On a critical strike, it explodes, splashing all creatures within 10 ft with 3d6 fire damage, and half on a successful dexterity save.
+        * <b>Flame Aura</b> - Enchant target creature within reach. For the next minute, creatures that enter within 5 ft of the enchanted creature or start their turn within 5 ft must make a constitution save, taking 2d6 fire damage on a failed save and half on a success. For the duration, the target reduces fire and cold damage taken by 2d4.
+        * <b>Fireweave</b> - As a reaction, either redirect a fire-damage-dealing effect (ray, spell attack, or projectile) targeting you or a creature within 5 ft of you by attempting to contest it with an arcana check. On a successful check, you can retarget the spell to your liking (Subject to the GM. Should typically not allow more than 180 degree change in trajectory.)
+        * <b>Chaotic Fire Wisps</b> - Remain stationary and project flaming wisps from your palm in a 25 ft cone, blasting 1d4 + 1 chaotic fire wisps, each dealing 1d8 + casting bonus damage. Roll 1d3 for each wisp, on a 2 or 3 you can control where it lands, but on a 1 it is chaotic (Subject to the GM.) You may make a concentration check to attempt to maintain this spell, repeating it again on the next turn so long as you now do not move and maintain concentration.
+        * <b>Pyromantic Flame</b> - Conjure a chaotic arcane fire rune in your palm. For the next 1d4+2 rounds, you can retain the rune and while holding it, launch flame in a 15 ft ray, forcing creatures to take 2d6 + casting bonus fire damage, making a dex save to try and halve it, but taking double damage on a critical failure.
+        * <b>Emberscar</b> - Cause a 4d4 + casting bonus worth of 5 ft tiles to ignite in a drawn line of your choice, starting from a tile within 5 ft of you. The path cannot overlap itself. Creatures on the path take 1d6 fire when it is cast, and the surfaces become difficult terrain that deals 1 fire damage to creatures walking through it.
+        * <b>Molten Projectile</b> - Make a 40/80 ft spell attack vs a target creature, dealing 3d6 + casting bonus fire damage to it. On a critical strike, it explodes, splashing all creatures within 10 ft with 3d6 fire damage, and half on a successful dexterity save.
       higher_levels: |-
         Per level above 2nd, increase all damage, amount, and duration dice by 1 die size category and increase targeting ranges by 10 ft.
 

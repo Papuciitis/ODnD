@@ -68,9 +68,9 @@ entries:
     * Speak to the soul
     * Emplace it in a container you own and have access to, leaving it there.
     * Burn the soul, restoring 1 rest die to yourself.
-    * Burn the soul, granting a creature within 5 ft a vision of an answer they seek (subject to the GM).
+    * Burn the soul, granting a creature within 5 ft a vision of an answer they seek (Subject to the GM.)
     * Burn the soul, healing an undead within 10 ft or yourself for 3d10 health.
-    * Sacrifice the soul to chaos. A sacrificed soul rolls a 1d4 if any attempt to revive it is made. On anything other than a 1, it cannot be restored (subject to the GM).
+    * Sacrifice the soul to chaos. A sacrificed soul rolls a 1d4 if any attempt to revive it is made. On anything other than a 1, it cannot be restored (Subject to the GM.)
   higher_levels: Per slot above 4th, increase the DC by 1.
 - name: "Dragon Aspect: Jaws of Death"
   id: occult_dragon_aspect_jaws_of_death
@@ -104,7 +104,7 @@ entries:
 
     Immediately after casting this spell, and at the start of every next turn, the infestation spreads by up to as many tiles as your Intelligence bonus, in any connected surface of the caster's choosing.
 
-    If a small or larger creature dies within the infested area, the infestation expands another 5 ft tile per size category above tiny on its own (subject to the GM).
+    If a small or larger creature dies within the infested area, the infestation expands another 5 ft tile per size category above tiny on its own (Subject to the GM.)
 
     After the spell's duration ends, the infested area loses one 5 ft tile per round as the infestation recedes. If an infestation has more than 1000 tiles, it breaks free from the caster's control and reduces the recession rate to one 5 ft tile per hour.
 - name: "Draconic Blood Communion Ritual"
@@ -119,12 +119,12 @@ entries:
   effect: |-
     As a full round action, sacrifice a draconic heart. Draconic hearts have 6 tiers for the purposes of this spell: Kobold, animalistic draconids, dragonborn, a drake or similar lesser dragon, a true dragon, and a greater dragon.
 
-    * Kobold - Gain 1d6 arcane health.
-    * Animalistic - Gain 1d8 arcane health. Restore 1 fatigue.
-    * Dragonborn - Gain 1d10 arcane health. Restore 1 fatigue and 1 rest die.
-    * Lesser dragon - Gain 1d12 arcane health. Restore 1 fatigue, 1 rest die, and either 1 spell point, or regain a spell slot of 3rd or lower level.
-    * True dragon - Gain 3d6 arcane health. Increase max HP by 1 (max 10.) Restore either a spell point, 2d3 levels worth of spell slots, 1d4 rest dice, or regain use of a per-rest or per-long-rest ability.
-    * Greater dragon - Gain all benefits of a true dragon heart. Gain a permanent +1 bonus to a save, skill, or use-limit for a per-rest or per-long-rest ability you have. You can have a maximum of 3 such increases from this spell.
+    * <b>Kobold</b> - Gain 1d6 arcane health.
+    * <b>Animalistic</b> - Gain 1d8 arcane health. Restore 1 fatigue.
+    * <b>Dragonborn</b> - Gain 1d10 arcane health. Restore 1 fatigue and 1 rest die.
+    * <b>Lesser Dragon</b> - Gain 1d12 arcane health. Restore 1 fatigue, 1 rest die, and either 1 spell point, or regain a spell slot of 3rd or lower level.
+    * <b>True Dragon</b> - Gain 3d6 arcane health. Increase max HP by 1 (max 10.) Restore either a spell point, 2d3 levels worth of spell slots, 1d4 rest dice, or regain use of a per-rest or per-long-rest ability.
+    * <b>Greater Dragon</b> - Gain all benefits of a true dragon heart. Gain a permanent +1 bonus to a save, skill, or use-limit for a per-rest or per-long-rest ability you have. You can have a maximum of 3 such increases from this spell.
 
     When you first consume a kobold heart, you learn kobold.
 

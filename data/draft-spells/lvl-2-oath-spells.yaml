@@ -177,9 +177,9 @@ entries:
   duration: 1 minute
   effect: |-
     As an action, produce one of the following effects:
-    * Dire Calling - In combat, grant a creature a +1d10 bonus to initiative. If this causes the target's turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.
-    * Foretell Victory - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.
-    * Promise Death - Force enemies in a 30-foot cone to make a Charisma save. On a failure, an enemy becomes Exposed. The next attack against it has advantage and ends the condition.
+    * <b>Dire Calling</b> - In combat, grant a creature a +1d10 bonus to initiative. If this causes the target's turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.
+    * <b>Foretell Victory</b> - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.
+    * <b>Promise Death</b> - Force enemies in a 30-foot cone to make a Charisma save. On a failure, an enemy becomes Exposed. The next attack against it has advantage and ends the condition.
 - name: "Lesser Curse"
   id: oath_lesser_curse
   group: oath

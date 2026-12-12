@@ -15,12 +15,12 @@ entries:
   range: 15 feet
   duration: Special
   effect: |-
-    As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target may make one will save. On a success, the binding fails. On a successful binding, the spell slot used to cast this spell is locked until the creature is dismissed or slain.
+    As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target creature can make a wisdom save. If they succeed the save, the spell fails, but if they fail the save, then they are bound, the spell slot is locked for the duration of their binding, or until they are dismissed or slain.
 
     A bound creature is under the following effects:
 
     * It cannot attack you or attempt to cause injury to you.
-    * It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (subject to the GM.)
+    * It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (Subject to the GM.)
     * The caster can cause the bound target to be still as a free action, or suffer any amount of nonlethal damage.
     * The caster can dismiss the target, in which case they resume the death that was prevented by this spell.
 - name: "Blessing of Fire"
@@ -87,7 +87,7 @@ entries:
   range: "Self"
   duration: 1 hour
   effect: |-
-    As an action, cause a rune/script based magical effect to double in effect for an hour, or cause a gateway, portal, or surface-based incantation to become invoked and stabilized for an hour (subject to the GM.)
+    As an action, cause a rune/script based magical effect to double in effect for an hour, or cause a gateway, portal, or surface-based incantation to become invoked and stabilized for an hour (Subject to the GM.)
 - name: "Favor the Gods"
   id: oath_favor_the_gods
   group: oath
@@ -100,23 +100,23 @@ entries:
   effect: |-
     Invoke the favor of a divine aspect. Upon first learning the spell, choose 3 aspect affinity upgrades which can be evoked as a bonus action:
 
-    * The Hunter - Double the range of all your ranged attacks. +2 bonus to checks made to follow tracks.
-    * The Thunderer - When learning this, pick either weapon, spell, or unarmed (includes bites, claws, and breath attacks.) When cast, when you use the chosen category to deal damage, it deals an extra 1d6 lightning damage.
-    * The Sage - Your spells have a 1d8 chance die when cast. On a 1, their spell slots are not expended.
-    * The Smith - Choose one when invoking: The next check involved in creating, enchanting, or repairing an item, structure, or construct gains a +2d3 bonus, OR double the amount of consumables or generic items being created.
-    * The Fisher - Gain a +1d6 bonus to checks made to take care of, maintain, and feed yourself and your allies during a rest.
-    * The Shepherd - For the duration, you can either restore 1 rest die to a creature as an action, or two three creatures within 20 ft as a full round action. This can be done twice. If you die while under this effect, restore 3 rest dice to all allies that witnessed your death.
-    * The Scribe - Scrolls you cast have a 1d4=1 chance die to not be consumed. Wands you carry restore 1 charge when cast.
-    * The Raven - You gain a +2 bonus to Intelligence checks, and can speak up to 4 languages of choice spoken by creatures that have encountered ravens in this plane.
-    * The Lion - Gain a +1 bonus to Strength, Dexterity, and Charisma, and gain advantage on saves vs enchantment and fear effects. Restore 1 block when casting.
-    * The Serpent - Gain a +2 bonus to Deception and Sleight of Hand checks. Creatures you meaningfully deceive (subject to the GM) while under this effect do not perceive you casting illusion and enchantment spells for the duration of this effect.
-    * The Eternal Flame - When reduced to 0 HP, stay conscious for 1 additional round. Fire damage you deal is increased by 2, and you gain resistance to fire damage.
-    * The Champion - You gain a +1 to AC, block checks, and physical saves for the duration. You can reroll a d20 roll you make on your turn, up to a number of total times equal to your casting modifier.
-    * The Owl - Gain a +2 bonus to Wisdom for the duration. Gain 100 ft of darkvision, echosight, and tremorsense for the duration.
-    * The Silent Watcher - Gain a +2 bonus to Investigation and Stealth checks. Ignore the verbal requirements of your spells.
-    * The Denier - Choose 4 schools of magic when invoking this aspect. For the duration, you gain a +1d3 bonus to saves vs spells of that school.
-    * The Saint - Healing you provide is increased by 1d6 for the duration.
-    * The Horned One - Choose up to 2 spells that you can cast directly or from a scroll and that restrict how you cast them (such as not allowing you to cast during the day, or requiring only a piercing weapon instead of a bludgeoning weapon) and choose said limitation. For the duration, you may ignore such limitations, allowing you to push them by one iteration (subject to the GM).
+    * <b>The Hunter</b> - Double the range of all your ranged attacks. +2 bonus to checks made to follow tracks.
+    * <b>The Thunderer</b> - When learning this, pick either weapon, spell, or unarmed (includes bites, claws, and breath attacks.) When cast, when you use the chosen category to deal damage, it deals an extra 1d6 lightning damage.
+    * <b>The Sage</b> - Your spells have a 1d8 chance die when cast. On a 1, their spell slots are not expended.
+    * <b>The Smith</b> - Choose one when invoking: The next check involved in creating, enchanting, or repairing an item, structure, or construct gains a +2d3 bonus, OR double the amount of consumables or generic items being created.
+    * <b>The Fisher</b> - Gain a +1d6 bonus to checks made to take care of, maintain, and feed yourself and your allies during a rest.
+    * <b>The Shepherd</b> - For the duration, you can either restore 1 rest die to a creature as an action, or two three creatures within 20 ft as a full round action. This can be done twice. If you die while under this effect, restore 3 rest dice to all allies that witnessed your death.
+    * <b>The Scribe</b> - Scrolls you cast have a 1d4=1 chance die to not be consumed. Wands you carry restore 1 charge when cast.
+    * <b>The Raven</b> - You gain a +2 bonus to Intelligence checks, and can speak up to 4 languages of choice spoken by creatures that have encountered ravens in this plane.
+    * <b>The Lion</b> - Gain a +1 bonus to Strength, Dexterity, and Charisma, and gain advantage on saves vs enchantment and fear effects. Restore 1 block when casting.
+    * <b>The Serpent</b> - Gain a +2 bonus to Deception and Sleight of Hand checks. Creatures you meaningfully deceive (subject to the GM) while under this effect do not perceive you casting illusion and enchantment spells for the duration of this effect.
+    * <b>The Eternal Flame</b> - When reduced to 0 HP, stay conscious for 1 additional round. Fire damage you deal is increased by 2, and you gain resistance to fire damage.
+    * <b>The Champion</b> - You gain a +1 to AC, block checks, and physical saves for the duration. You can reroll a d20 roll you make on your turn, up to a number of total times equal to your casting modifier.
+    * <b>The Owl</b> - Gain a +2 bonus to Wisdom for the duration. Gain 100 ft of darkvision, echosight, and tremorsense for the duration.
+    * <b>The Silent Watcher</b> - Gain a +2 bonus to Investigation and Stealth checks. Ignore the verbal requirements of your spells.
+    * <b>The Denier</b> - Choose 4 schools of magic when invoking this aspect. For the duration, you gain a +1d3 bonus to saves vs spells of that school.
+    * <b>The Saint</b> - Healing you provide is increased by 1d6 for the duration.
+    * <b>The Horned One</b> - Choose up to 2 spells that you can cast directly or from a scroll and that restrict how you cast them (such as not allowing you to cast during the day, or requiring only a piercing weapon instead of a bludgeoning weapon) and choose said limitation. For the duration, you may ignore such limitations, allowing you to push them by one iteration (Subject to the GM.)
   draft_note: The casting line specifies bonus action, but the effect specifies full round action. The
     action cost needs an author ruling.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
@@ -170,7 +170,7 @@ entries:
 
     While you have soul dice, you can release up to as many soul dice as your Wisdom bonus (min 1) as an action at a range of touch on a target to deal 1d10 radiant damage per soul die spent.
 
-    The damage type may change depending on the target's alignment (subject to the GM).
+    The damage type may change depending on the target's alignment (Subject to the GM.)
 - name: "Spirit Bombard"
   id: oath_spirit_bombard
   group: oath
@@ -196,7 +196,7 @@ entries:
   range: "Self"
   duration: 1 hour
   effect: |-
-    As an action, awaken your 6th sense, which remains active for up to 1 hour, or until concentration ends. You can perceive which creatures and items are enchanted, and see their auras as colors (subject to the GM).
+    As an action, awaken your 6th sense, which remains active for up to 1 hour, or until concentration ends. You can perceive which creatures and items are enchanted, and see their auras as colors (Subject to the GM.)
 
     While active, your Perception, Investigation, and Insight checks gain advantage, and you can perceive invisible enemies, and see through illusions of 3rd level or lower.
 

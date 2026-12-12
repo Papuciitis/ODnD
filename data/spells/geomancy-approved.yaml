@@ -50,9 +50,9 @@ entries:
   effect: |-
     Spend a spell slot and attune one stone or crystal by touching it throughout the ritual. Choose one mode permitted by the slot used. Only one object can carry your Lithoresonance at a time; completing another casting ends your previous one. An object whose mode requires it to remain in place loses its enchantment if moved.
 
-    * Whisper Pebble. Place a pebble on a solid surface. The first Small or larger creature to move across the same connected surface within 10 feet of it causes the pebble to ring for one round, audible within 60 feet, then become inert. Creatures that touched the pebble during the ritual do not trigger it. It detects movement through the surface, not thoughts, identities, flight, or creatures standing still.
-    * Noise Stone. Record one sound or spoken message of up to twenty-five words during the ritual. A creature touching the stone can use an action to tap it thrice, making it sound out the recorded sound. It comes out as crackling, deep, and with an earthy timbre (Subject to the GM.)
-    * Thunder Rock. Prepare one pebble or piece of stone ammunition. The first time it strikes a creature or solid surface after being thrown or launched, it gives off a crack audible within 300 feet and becomes inert. Creatures within 5 feet of the impact must make a Constitution save against your spell DC, becoming deafened until the start of your next turn on a failure. Resolve any weapon attack and its damage normally; this mode grants no extra impact damage.
+    * <b>Whisper Pebble</b>. Place a pebble on a solid surface. The first Small or larger creature to move across the same connected surface within 10 feet of it causes the pebble to ring for one round, audible within 60 feet, then become inert. Creatures that touched the pebble during the ritual do not trigger it. It detects movement through the surface, not thoughts, identities, flight, or creatures standing still.
+    * <b>Noise Stone</b>. Record one sound or spoken message of up to twenty-five words during the ritual. A creature touching the stone can use an action to tap it thrice, making it sound out the recorded sound. It comes out as crackling, deep, and with an earthy timbre (Subject to the GM.)
+    * <b>Thunder Rock</b>. Prepare one pebble or piece of stone ammunition. The first time it strikes a creature or solid surface after being thrown or launched, it gives off a crack audible within 300 feet and becomes inert. Creatures within 5 feet of the impact must make a Constitution save against your spell DC, becoming deafened until the start of your next turn on a failure. Resolve any weapon attack and its damage normally; this mode grants no extra impact damage.
 
     All sounds are audible warnings or signals, not mental messages. Sound-blocking effects prevent a sound from crossing their boundary. The spell cannot force a creature to notice or interpret a sound when it could not normally hear it.
   higher_levels: |-
@@ -575,7 +575,7 @@ entries:
     * You must still breathe, and as such cannot stay burrowed or underwater for longer than your constitution total in rounds.
     * You gain tremorsense and aurasight at a range of 60ft.
     * If the spell ends while you are in a solid space, you are thrown towards the nearest empty space as your form decays, treating it as though you had taken fall damage and fallen for twice the distance of forced movement.
-- name: Bloomguard
+- name: Rapid Growth
   id: mystic_bloomguard
   group: mystic
   lvl: '5'
@@ -592,7 +592,7 @@ entries:
 
     You may sacrifice one rest die to force one 5-foot cube into a static shape or function, such as stairs, supports, latches or hooks. These shapes cannot move or attack.
 
-    Each 5-foot cube is a separate Resilient Plant with its own HP, using the linked creature's Bloomguard Profile. Destroyed cubes can regrow in adjacent spaces previously occupied by the organism, reconnecting its surviving parts. The GM decides the details and timing of regrowth.
+    Each 5-foot cube is a separate Resilient Plant with its own HP, using the linked creature's Rapid Growth Profile. Destroyed cubes can regrow in adjacent spaces previously occupied by the organism, reconnecting its surviving parts. The GM decides the details and timing of regrowth.
 
     The organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating.
 

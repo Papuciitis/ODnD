@@ -81,9 +81,9 @@ entries:
 
         At 4th spell level, add your casting bonus to any amount of health restored by this spell
 
-        At 5th spell level, extra damage dice set for all benefits.
+        At 5th spell level, add one die of the same kind to each healing and damage roll (1d4 becomes 2d4, and 1d8 becomes 2d8).
 
-        At 6th spell level, extra damage dice set for all benefits.
+        At 6th spell level, add one more die of the same kind to each healing and damage roll (2d4 becomes 3d4, and 2d8 becomes 3d8).
     items: []
 - name: "Assassin's Arrow"
   id: occult_cursed_bolt
@@ -154,8 +154,8 @@ entries:
   effect: |-
     Choose a 15-foot cone or one creature within 15 feet.
 
-    * Cone. Each creature in the cone makes a Dexterity save. On a failure, it takes 2d6 fire damage and gains Burning. Use its size to determine the ongoing damage. On a success, it takes half the initial damage.
-    * Single target. The creature makes one Constitution save per +2 of your casting bonus (minimum one save). For each failed save, it takes 1d8 + casting bonus fire damage and gains Burning. This mode sets a minimum of 1d6 ongoing fire damage. Use the higher ongoing damage if its normal Burning damage or current burn is greater. On each successful save, it takes half the initial damage.
+    * <b>Cone</b>. Each creature in the cone makes a Dexterity save. On a failure, it takes 2d6 fire damage and gains Burning. Use its size to determine the ongoing damage. On a success, it takes half the initial damage.
+    * <b>Single Target</b>. The creature makes one Constitution save per +2 of your casting bonus (minimum one save). For each failed save, it takes 1d8 + casting bonus fire damage and gains Burning. This mode sets a minimum of 1d6 ongoing fire damage. Use the higher ongoing damage if its normal Burning damage or current burn is greater. On each successful save, it takes half the initial damage.
 - name: "Raise Occult Ghoul"
   id: occult_raise_occult_ghoul
   group: occult
@@ -252,11 +252,11 @@ entries:
   effect: |-
     As an action, cause a vial of liquid to spill and shape freely at your fingertips without touching you. For the next 2d4 + casting bonus rounds it follows you as a levitating orb. For the duration, depending on the nature of the flask used, you can do some of the following effects:
 
-    * Acid flask - You can make a spell attack at a range of 20 feet as a bonus action, dealing 1d10 + casting bonus acid damage that cannot be blocked.
-    * Healing potion - You can heal an ally within 20 feet or yourself for 1 HP as a bonus action, or heal yourself for 2 HP as a bonus action.
-    * Flask of water - You can make a spell attack at a range of 20 feet as a bonus action, dealing 1d8 + casting bonus bludgeoning damage, and moving the target 5 feet in a desired direction on a successful hit
-    * Flask of oil - You can make a spell attack at a range of 15 feet as a bonus action, dealing 1d6 + casting bonus bludgeoning damage. You can spend a reaction to force a moving creature within 15 feet to make a Dexterity save. On a failure, their movement is stopped and they are restrained until the start of their turn.
-    * Flask of poison - You can force a creature within 15 feet to make a Dexterity save as a bonus action. On a failure, they are blinded until the start of their turn.
+    * <b>Acid Flask</b> - You can make a spell attack at a range of 20 feet as a bonus action, dealing 1d10 + casting bonus acid damage that cannot be blocked.
+    * <b>Healing Potion</b> - You can heal an ally within 20 feet or yourself for 1 HP as a bonus action, or heal yourself for 2 HP as a bonus action.
+    * <b>Flask of Water</b> - You can make a spell attack at a range of 20 feet as a bonus action, dealing 1d8 + casting bonus bludgeoning damage, and moving the target 5 feet in a desired direction on a successful hit
+    * <b>Flask of Oil</b> - You can make a spell attack at a range of 15 feet as a bonus action, dealing 1d6 + casting bonus bludgeoning damage. You can spend a reaction to force a moving creature within 15 feet to make a Dexterity save. On a failure, their movement is stopped and they are restrained until the start of their turn.
+    * <b>Flask of Poison</b> - You can force a creature within 15 feet to make a Dexterity save as a bonus action. On a failure, they are blinded until the start of their turn.
 
     At higher levels, increase the range by 10 feet and damage dice by 1 for every level above 2nd.
 - name: Summoned Blade
@@ -318,7 +318,7 @@ entries:
 
     On a failure, you may invade the dreams of the target creature. You remain asleep for the duration of this spell and the target cannot awaken by its own means for the duration of the spell.
 
-    In all other regards, this is like another world, where you may cast spells as usual, though none of your items traverse with you, unless otherwise stated. The target's ability to control the dreamscape is subject to the GM, but the caster may expend a rest die to cause any change in the dream realm equivalent to the caster's highest possible spell level + 2 (subject to the GM).
+    In all other regards, this is like another world, where you may cast spells as usual, though none of your items traverse with you, unless otherwise stated. The target's ability to control the dreamscape is subject to the GM, but the caster may expend a rest die to cause any change in the dream realm equivalent to the caster's highest possible spell level + 2 (Subject to the GM.)
 
     The target can make a Wisdom save in the spell to recognize the caster as an outsider the first time they are encountered. If either the target or the caster is reduced to 0 HP in the dream, they remain in a nightmarish limbo for the remainder of the spell's maximum possible duration, and the other may awaken, if possible.
 - name: "Draconic Sacrifice Ritual"
@@ -331,9 +331,9 @@ entries:
   duration: "Special."
   range: "Self"
   effect: |-
-    As a full round action, sacrifice a draconic heart. Draconic hearts have 4 tiers: Animalistic draconids, dragonborn, a drake or similar lesser dragon, a true dragon. (subject to the GM). Gain benefits based on the value of the heart sacrificed:
+    As a full round action, sacrifice a draconic heart. Draconic hearts have 4 tiers: Animalistic draconids, dragonborn, a drake or similar lesser dragon, a true dragon. (Subject to the GM.) Gain benefits based on the value of the heart sacrificed:
 
-    * Animalistic - Heal yourself for 2d8 HP or grant yourself 2d8 temporary HP which lasts until rest.
-    * Dragonborn - Previous effect triggers. Gain a +2 bonus to Strength or Dexterity for 1 hour.
-    * Lesser dragon - Previous effects trigger. Gain 2 temporary rest dice. Gain a +2 bonus to Strength and Dexterity for 1 hour.
-    * True dragon - Previous effects trigger. Durations are increased to 8 hours. The next spell you cast in that time period is elevated by 1 level.
+    * <b>Animalistic</b> - Heal yourself for 2d8 HP or grant yourself 2d8 temporary HP which lasts until rest.
+    * <b>Dragonborn</b> - Previous effect triggers. Gain a +2 bonus to Strength or Dexterity for 1 hour.
+    * <b>Lesser Dragon</b> - Previous effects trigger. Gain 2 temporary rest dice. Gain a +2 bonus to Strength and Dexterity for 1 hour.
+    * <b>True Dragon</b> - Previous effects trigger. Durations are increased to 8 hours. The next spell you cast in that time period is elevated by 1 level.

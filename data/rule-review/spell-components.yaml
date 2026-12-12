@@ -8,10 +8,9 @@ entries:
   - spells
   - id
   - mystic_adapt
-  review_decision: The metadata audit preserved the current component requirements. The source does not support
-    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_decision: Adapt explicitly requires no components.
   review_questions:
-  - The current rule supplies no component field. Does it require verbal, somatic, material or focus components?
+  - Does the explicit component-free casting text match the approved exception?
 - name: Empower — Casting Components
   id: question-components-mystic_empower
   group: Spell rule questions
@@ -44,11 +43,9 @@ entries:
   - spells
   - id
   - oath_cold_presence
-  review_decision: The metadata audit preserved the current component requirements. The source does not support
-    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_decision: The header now lists Verbal and Somatic components, a duration of 1d4 minutes, and the Abjuration and Necromancy types.
   review_questions:
-  - The component field says “special” without identifying a casting requirement. Does it mean the existing
-    extinguished-fire effects, or another requirement?
+  - Does the corrected header match the approved revision?
 - name: Behold, the Eidolon — Casting Components
   id: question-components-oath_behold_the_eidolon
   group: Spell rule questions
@@ -57,10 +54,12 @@ entries:
   - spells
   - id
   - oath_behold_the_eidolon
-  review_decision: The metadata audit preserved the current component requirements. The source does not support
-    a more specific declaration, so the spell’s effects and costs are unchanged.
+  review_decision: The components are now verbal and somatic. The linked Lesser Eidolon retains its base
+    statistics and includes the spell's upgrade choices; the spell's list remains available. Only the unresolved
+    upgrade interactions below still need a ruling.
   review_questions:
-  - The source component field says “Special”, but does not name a concrete casting component. What is required?
+  - Which statistic is increased by Dire Eidolon's isolated '+1'?
+  - How do Critter Eidolon's Tiny size and Dire Eidolon's size increase combine when both are chosen?
 - name: Geomancy — Casting Components
   id: question-components-arcane_geomancy
   group: Spell rule questions

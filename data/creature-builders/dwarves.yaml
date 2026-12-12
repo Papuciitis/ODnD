@@ -495,7 +495,7 @@ entries:
       rangeFeet: 5
       flags: [condition-removal, unblockable]
       description: |-
-        As a bonus action, touch a creature. It takes 1d4 fire damage that cannot be blocked and loses Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated and Stunned conditions affecting it. This is condition removal with a damage cost; it restores no health.
+        As a bonus action, touch an ally and remove a number of conditions up to your casting modifier. You can remove Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, and Dominated. The ally takes 1d4 fire damage for each condition removed. This damage cannot be Blocked. An unwilling ally can make a Constitution save to resist the effect. As an alternative to removing conditions, you can touch an undead creature as a bonus action to deal 3d4 fire damage.
     - id: heal
       name: Heal
       roles: [priest]

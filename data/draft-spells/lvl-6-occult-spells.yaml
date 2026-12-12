@@ -24,7 +24,7 @@ entries:
   components: Verbal, Somatic, material (Corpse or remains)
   duration: "Special."
   effect: |-
-    As an action, bind a recently slain creature's soul to this plane as a wraith under your command. Grant the wraith a purpose that it must execute in order to be released from servitude (subject to the GM). The wraith can be recalled as an action.
+    As an action, bind a recently slain creature's soul to this plane as a wraith under your command. Grant the wraith a purpose that it must execute in order to be released from servitude (Subject to the GM.) The wraith can be recalled as an action.
 
     The wraith cannot willingly enter direct open sunlight unless commanded.
   summon_links:
@@ -43,7 +43,7 @@ entries:
 
     Example: If you have 3 extra damage dice, the target takes 3d6, creatures at 5 ft take 2d6, and creatures at 10 ft take 1d6, and this extra damage can be reduced by a Dexterity save.
 
-    Creatures slain by a chaos flame have their soul incinerated (subject to the GM) and leave behind null embers, which have a powerful necrotic, evocation, and transmutation affinity, and have all their items incinerated or melted ( subject to the GM. )
+    Creatures slain by a chaos flame have their soul incinerated (subject to the GM) and leave behind null embers, which have a powerful necrotic, evocation, and transmutation affinity, and have all their items incinerated or melted (Subject to the GM.)
 
     Sacrifice to the gods of chaos is the most costly
 - name: Chaos Mutation
@@ -62,14 +62,14 @@ entries:
   effect: |-
     As an action, cause a creature to violently mutate by magical means. An unwilling creature can make a Constitution or Wisdom save to resist.
 
-    On mutation, the target must roll 6d6, one die for each attribute (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma), granting a +1 bonus to that attribute for the duration. And the target gains 4 of the following traits at random (roll 1d6):
+    On mutation, the target must roll 6d6, one die for each attribute (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma). For the duration, each attribute gains a bonus equal to the result of its die. The target also gains 4 of the following traits at random (roll 1d6):
 
-    * Claws - Gain or increase claw attack damage by 2d8 damage. Claw attack damage is cursed and cannot be healed, and ignores damage resistance.
-    * Eldritch eyes - Gain 50 ft of darkvision, tremorsense. Can stare as an action, forcing an Intelligence or Dexterity save from a target within sight, taking 3d6 radiant damage on a failure.
-    * Draconic scales - Gain a +1 bonus to AC and resistance to one of: fire, cold, acid, necrotic, or lightning damage.
-    * Bioplasticity - Gain a climb, glide, and swim speed of 40 ft and gain waterbreathing. Gain a +5 bonus to movement speed.
-    * Psionic horns - Gain a psionic strike, which can deal 4d10 psychic damage to a creature within 40 ft as a bonus action, allowing for half damage with a successful Intelligence save. Gain aura-detection. If taken multiple times, for each time, increase damage by 2d10 and range by 40 ft.
-    * Fiendish fangs - Gain an unarmed proficient bite attack that scales with Constitution and gains a +3 bonus. It deals 3d12 necrotic damage and heals for 2d10 for each upgrade of fiendish fangs. If it kills a medium or larger creature, you can consume one of its feats, granting it for yourself. The feat is lost when the spell ends, and you cannot have more than one.
+    * <b>Claws</b> - Gain or increase claw attack damage by 2d8 damage. Claw attack damage is cursed and cannot be healed, and ignores damage resistance.
+    * <b>Eldritch Eyes</b> - Gain 50 ft of darkvision, tremorsense. Can stare as an action, forcing an Intelligence or Dexterity save from a target within sight, taking 3d6 radiant damage on a failure.
+    * <b>Draconic Scales</b> - Gain a +1 bonus to AC and resistance to one of: fire, cold, acid, necrotic, or lightning damage.
+    * <b>Bioplasticity</b> - Gain a climb, glide, and swim speed of 40 ft and gain waterbreathing. Gain a +5 bonus to movement speed.
+    * <b>Psionic Horns</b> - Gain a psionic strike, which can deal 4d10 psychic damage to a creature within 40 ft as a bonus action, allowing for half damage with a successful Intelligence save. Gain aura-detection. If taken multiple times, for each time, increase damage by 2d10 and range by 40 ft.
+    * <b>Fiendish Fangs</b> - Gain an unarmed proficient bite attack that scales with Constitution and gains a +3 bonus. It deals 3d12 necrotic damage and heals for 2d10 for each upgrade of fiendish fangs. If it kills a medium or larger creature, you can consume one of its feats, granting it for yourself. The feat is lost when the spell ends, and you cannot have more than one.
 
     The mutation lasts 10 minutes, at the end of which you must roll a 1d10, resetting the duration on a 6 or below. Once the effect ends, take 1d3 points of fatigue damage for each 10 minutes spent transformed.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
@@ -119,7 +119,7 @@ entries:
 
     If both saves are failures, the target and all creatures within 25 ft of it, and within 25 ft of the target when it dies, are afflicted by eldritch rot.
 
-    Eldritch rot - deals 1d4 nonlethal poison damage at start of round, all saves reduced by 1, all healing reduced by 1, death feeds nearby undead and eldritch entities (subject to the GM). Is both a curse and disease. Cannot be healed naturally. Disadvantage on dispel checks. Target cannot heal above 1/2 max HP.
+    Eldritch rot - deals 1d4 nonlethal poison damage at start of round, all saves reduced by 1, all healing reduced by 1, death feeds nearby undead and eldritch entities (Subject to the GM.) Is both a curse and disease. Cannot be healed naturally. Disadvantage on dispel checks. Target cannot heal above 1/2 max HP.
 - name: "Power Word: Undeath"
   id: occult_power_word_undeath
   group: occult

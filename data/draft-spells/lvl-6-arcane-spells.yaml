@@ -45,8 +45,8 @@ entries:
     * 4, 5 - You lose 2 max HP.
     * 6, 7 - You shift an ability score, granting a -1 penalty to one and a +1 bonus to another.
     * 8 - You permanently lose 1 death save slot. This cannot reduce you below 1 death save slot.
-    * 9 - You gain a random minor mutation (subject to the GM.)
-    * 10 - It is no longer you (subject to the GM.)
+    * 9 - You gain a random minor mutation (Subject to the GM.)
+    * 10 - It is no longer you (Subject to the GM.)
 - name: "Archstone Rune"
   id: arcane_archstone_rune
   group: arcane
@@ -93,16 +93,16 @@ entries:
 
     Depending on the state of the body, the target gets additional upgrades:
 
-    * Skeleton -> Skeletal lord - Gains a resistance to all physical damage and immunity to non-magical attacks. Gains proficiency with all armor, shields, and weapons.
-    * Destroyed remains -> Wraith lord - Gains ethereal movement, immunity to non-magical attacks, and deals an extra 2d6 psychic damage with all attacks.
-    * Rotting corpse -> Plague lord - Is healed by poison damage, deals 1d6 poison damage to adjacent creatures at the start of their turn and when entering melee range.
-    * Frozen remains -> Draugr lord - Has advantage on saves vs spells, is immune to cold damage, and deals an extra 1d6 cold damage with their attacks.
-    * Broken remains -> Ghoul knight - Gains proficiency with a weapon group of choice and all armors and shields. Gains an extra feat.
-    * Fresh corpse -> Death knight - Gains a +1d20 max HP. Gains proficiency with all weapons and armors. Gains +1 maximum rest die.
-    * Burned ash or charred corpse -> Flame wraith - Gains fire immunity and immunity to non-magical attacks. Gains a +10 bonus to movement speed and deals 1d6 fire damage extra with all its attacks. The fire damage dealt ignores resistance.
-    * Hanged corpse -> Gallows knight - Gains +3 block at the start of combat. Gains proficiency with all shields and weapons.
-    * Crucified, Skewered, staked, or speared corpse -> Penitent ghoul - Has +2 max rest dice. Can spend 1 rest die to grant it to an ally or other undead.
-    * Headless corpse -> Aspect ghoul - Choose an element. A spark of it occupies the target's head, granting it true sight at a range of 80 ft. Spells the target casts that deal the chosen kind of elemental damage, or are associated with that element have their level increased by 1.
+    * <b>Skeleton -> Skeletal Lord</b> - Gains a resistance to all physical damage and immunity to non-magical attacks. Gains proficiency with all armor, shields, and weapons.
+    * <b>Destroyed Remains -> Wraith Lord</b> - Gains ethereal movement, immunity to non-magical attacks, and deals an extra 2d6 psychic damage with all attacks.
+    * <b>Rotting Corpse -> Plague Lord</b> - Is healed by poison damage, deals 1d6 poison damage to adjacent creatures at the start of their turn and when entering melee range.
+    * <b>Frozen Remains -> Draugr Lord</b> - Has advantage on saves vs spells, is immune to cold damage, and deals an extra 1d6 cold damage with their attacks.
+    * <b>Broken Remains -> Ghoul Knight</b> - Gains proficiency with a weapon group of choice and all armors and shields. Gains an extra feat.
+    * <b>Fresh Corpse -> Death Knight</b> - Gains a +1d20 max HP. Gains proficiency with all weapons and armors. Gains +1 maximum rest die.
+    * <b>Burned Ash or Charred Corpse -> Flame Wraith</b> - Gains fire immunity and immunity to non-magical attacks. Gains a +10 bonus to movement speed and deals 1d6 fire damage extra with all its attacks. The fire damage dealt ignores resistance.
+    * <b>Hanged Corpse -> Gallows Knight</b> - Gains +3 block at the start of combat. Gains proficiency with all shields and weapons.
+    * <b>Crucified, Skewered, Staked, or Speared Corpse -> Penitent Ghoul</b> - Has +2 max rest dice. Can spend 1 rest die to grant it to an ally or other undead.
+    * <b>Headless Corpse -> Aspect Ghoul</b> - Choose an element. A spark of it occupies the target's head, granting it true sight at a range of 80 ft. Spells the target casts that deal the chosen kind of elemental damage, or are associated with that element have their level increased by 1.
 - name: Crystallize
   id: arcane_crystallize
   group: arcane
@@ -124,7 +124,7 @@ entries:
   duration: 1 minute, concentration
   range: 30 ft
   effect: |-
-    As an action, invoke the secrets of arcane divination, granting you true sight, aura sight, echolocation, and aethereal-vision for the duration, and granting you 2 rerolls per round to use for any dice roll you make. For the duration, the GM must truthfully reveal to the caster if other creatures are approaching or pursuing them, or if they are being watched (subject to the GM).
+    As an action, invoke the secrets of arcane divination, granting you true sight, aura sight, echolocation, and aethereal-vision for the duration, and granting you 2 rerolls per round to use for any dice roll you make. For the duration, the GM must truthfully reveal to the caster if other creatures are approaching or pursuing them, or if they are being watched (Subject to the GM.)
 - name: "Summon Greater Elemental"
   id: arcane_summon_greater_elemental
   group: arcane
@@ -141,13 +141,13 @@ entries:
 
     Choose an elemental type:
 
-    * Fire - Attacks ignite. +10 speed. Increases all ally evocation spells within 30 ft by 1 level.
-    * Cold - Attacks ensnare, requiring a strength save to escape as either a bonus or move action. Reduce fire and radiant damage dealt by enemies within 30 ft by 1d10.
-    * Lightning - Attacks apply shocking, has an extra attack. Can blink 60 ft as an action. Has +5 to AC. Spells cast by allies within 30 ft have their range doubled.
-    * Force - Attacks target an entire 10 ft square area, and deal 2 extra dice of damage. Can levitate and move an ally or large object up to 60 ft as an action.
-    * Poison - Immune to all physical damage. Attacks apply poisoned. Enemies within 30 ft lose regeneration, and have all healing reduced by 10.
-    * Sonic - Speed is increased by 40 ft. Immune to all physical damage. Attacks deafen for a round and cannot be blocked. Can spend a whole turn to make 4 ranged attacks in a cone.
-    * Acid - Immune to necrotic damage. Resistance to physical damage. Attacks apply sickened, poisoned, distracted, and shaken (Disadvantage on skill checks, saves, and block checks.) Creatures within 10 ft take an extra 1d8 damage from all sources.
+    * <b>Fire</b> - Attacks ignite. +10 speed. Increases all ally evocation spells within 30 ft by 1 level.
+    * <b>Cold</b> - Attacks ensnare, requiring a strength save to escape as either a bonus or move action. Reduce fire and radiant damage dealt by enemies within 30 ft by 1d10.
+    * <b>Lightning</b> - Attacks apply shocking, has an extra attack. Can blink 60 ft as an action. Has +5 to AC. Spells cast by allies within 30 ft have their range doubled.
+    * <b>Force</b> - Attacks target an entire 10 ft square area, and deal 2 extra dice of damage. Can levitate and move an ally or large object up to 60 ft as an action.
+    * <b>Poison</b> - Immune to all physical damage. Attacks apply poisoned. Enemies within 30 ft lose regeneration, and have all healing reduced by 10.
+    * <b>Sonic</b> - Speed is increased by 40 ft. Immune to all physical damage. Attacks deafen for a round and cannot be blocked. Can spend a whole turn to make 4 ranged attacks in a cone.
+    * <b>Acid</b> - Immune to necrotic damage. Resistance to physical damage. Attacks apply sickened, poisoned, distracted, and shaken (Disadvantage on skill checks, saves, and block checks.) Creatures within 10 ft take an extra 1d8 damage from all sources.
   summon_links:
   - "Greater Elemental"
   - monster: "Greater Ice Elemental"
@@ -224,7 +224,7 @@ entries:
 
     If at any time the target fails, they are subject to one of the following effects:
 
-    * The target takes 7d8 psychic damage. If this reduces a target to 0 HP, they are cursed and beset by a permanent reality illusion of your choice (subject to the GM).
+    * The target takes 7d8 psychic damage. If this reduces a target to 0 HP, they are cursed and beset by a permanent reality illusion of your choice (Subject to the GM.)
     * The target acts and behaves as you desire for the next 1d6 turns. On critical failure, this becomes minutes.
     * The target spends 6 hours in a mental realm of your making with you, in which you can choose to interact with the target as you wish (subject to the GM), and can result in applying the confused, shocked, sickened, weakened, and afraid condition for 1d4 hours afterwards. The entire experience lasts 1 turn in the real world.
 - name: Necrofex
@@ -341,21 +341,21 @@ entries:
   effect: |-
     As an action, cause the area within 100 ft per casting bonus of the caster to be overlaid and cloaked by an arcane realm invoked by the caster, altering the nature of the plane there. This process is extreme and requires a death save, losing the slot on a failure. Choose as many modifiers from the list below as your casting bonus -3 (min 1.) Once chosen, they apply to all future castings of the spell:
 
-    * Diminishment - Creatures of the caster's choosing within the zone have a -2 penalty to all d20 rolls, and have their damage dice reduced by 1 size category.
-    * Elemental Shift - Choose up to two damage types. All damage of that type is shifted to a type of the caster's choice.
-    * Hostile Terrain - The area makes an attack against any creature within it at the start of the round. The attack is +8, has a block DC of 13 + casting bonus, and deals 1d12 + casting bonus damage to the creature. The damage type is of the caster's choosing.
-    * Illusory Realm - Semi-real illusions of creatures and structures of the caster's choice can obscure the realm's true nature. The caster can manifest a new illusion or disguise or subvert an object or creature within the area as an action or bonus action.
-    * Imbue with Substance - You can choose a flask in your possession, causing the area to quickly flood and saturate with the chosen substance, consuming the item in the process, and quickly turning the place into ankle-deep swamp-like difficult terrain.
-    * Inferno - Ignite any tile of choice in the area.
-    * Labyrinthine - You can alter the terrain, causing it to weave, fold, and reform to create a maze of the caster's choosing.
-    * Obscurity - The area is obscured by a fog, smoke, or mist of the caster's choice, obscuring vision beyond 10 ft. The caster can choose to swap two creatures that are lost in the obscured area places, or to transpose a creature from one place to another( so long as they are isolated in the mist ) as an action.
-    * Overgrowth - The flora and plant life of the domain grow rapidly and crackle with light. The area becomes difficult terrain for all creatures that are not the caster's allies. The caster can spend an action or bonus action to cause all creatures within a 30 ft area of the zone to become snared, requiring a strength save as an action to break free, and taking 3d6 + casting bonus force damage if already snared within the target area.
-    * Reforming Landscape - The caster can spend a full round action to reform the layout and inanimate structure of a 50 ft area within the affected area.
-    * Rune Scape - The area is completely transfected by arcane runes that twist and weave. All conjuration, illusion, enchantment, or divination spells that are cast within the area are increased by 1 level, and creatures hostile to the caster have a -2 penalty to saves vs spells.
-    * Shielded Domain - The realm is enveloped in a bubble of force, preventing the outside world from reaching in or vice versa. This does not apply to living creatures or their attire and belongings. This can prevent cave-ins, exposure to the vacuum, flooding, or similar events.
-    * Storm - The area causes an aurora above, a storm to quickly gather, and 4d8 damage lightning bolts to strike randomly within the affected zone at the start of every round (subject to the GM), and a great wind reduces movement speed by half for all creatures within. The caster can spend an action to force a creature to be struck by a lightning bolt, taking half damage on a successful save.
-    * Unstable Domain - All teleportation and blink effects within the area automatically fail or misfire. Portals created within the area are wildly off (subject to the GM), and the area itself becomes a teleportation anchor, pulling in objects from elsewhere, depending on nearby conjuration magic peculiarities (subject to the GM). The caster can pull an object from one area to another within the area as an action. This causes no damage.
-    * Wrinkled Time - Time passes faster within the area. For every turn outside, three turns occur within.
+    * <b>Diminishment</b> - Creatures of the caster's choosing within the zone have a -2 penalty to all d20 rolls, and have their damage dice reduced by 1 size category.
+    * <b>Elemental Shift</b> - Choose up to two damage types. All damage of that type is shifted to a type of the caster's choice.
+    * <b>Hostile Terrain</b> - The area makes an attack against any creature within it at the start of the round. The attack is +8, has a block DC of 13 + casting bonus, and deals 1d12 + casting bonus damage to the creature. The damage type is of the caster's choosing.
+    * <b>Illusory Realm</b> - Semi-real illusions of creatures and structures of the caster's choice can obscure the realm's true nature. The caster can manifest a new illusion or disguise or subvert an object or creature within the area as an action or bonus action.
+    * <b>Imbue with Substance</b> - You can choose a flask in your possession, causing the area to quickly flood and saturate with the chosen substance, consuming the item in the process, and quickly turning the place into ankle-deep swamp-like difficult terrain.
+    * <b>Inferno</b> - Ignite any tile of choice in the area.
+    * <b>Labyrinthine</b> - You can alter the terrain, causing it to weave, fold, and reform to create a maze of the caster's choosing.
+    * <b>Obscurity</b> - The area is obscured by a fog, smoke, or mist of the caster's choice, obscuring vision beyond 10 ft. The caster can choose to swap two creatures that are lost in the obscured area places, or to transpose a creature from one place to another( so long as they are isolated in the mist ) as an action.
+    * <b>Overgrowth</b> - The flora and plant life of the domain grow rapidly and crackle with light. The area becomes difficult terrain for all creatures that are not the caster's allies. The caster can spend an action or bonus action to cause all creatures within a 30 ft area of the zone to become snared, requiring a strength save as an action to break free, and taking 3d6 + casting bonus force damage if already snared within the target area.
+    * <b>Reforming Landscape</b> - The caster can spend a full round action to reform the layout and inanimate structure of a 50 ft area within the affected area.
+    * <b>Rune Scape</b> - The area is completely transfected by arcane runes that twist and weave. All conjuration, illusion, enchantment, or divination spells that are cast within the area are increased by 1 level, and creatures hostile to the caster have a -2 penalty to saves vs spells.
+    * <b>Shielded Domain</b> - The realm is enveloped in a bubble of force, preventing the outside world from reaching in or vice versa. This does not apply to living creatures or their attire and belongings. This can prevent cave-ins, exposure to the vacuum, flooding, or similar events.
+    * <b>Storm</b> - The area causes an aurora above, a storm to quickly gather, and 4d8 damage lightning bolts to strike randomly within the affected zone at the start of every round (subject to the GM), and a great wind reduces movement speed by half for all creatures within. The caster can spend an action to force a creature to be struck by a lightning bolt, taking half damage on a successful save.
+    * <b>Unstable Domain</b> - All teleportation and blink effects within the area automatically fail or misfire. Portals created within the area are wildly off (subject to the GM), and the area itself becomes a teleportation anchor, pulling in objects from elsewhere, depending on nearby conjuration magic peculiarities (Subject to the GM.) The caster can pull an object from one area to another within the area as an action. This causes no damage.
+    * <b>Wrinkled Time</b> - Time passes faster within the area. For every turn outside, three turns occur within.
 - name: "Summon Cosmic Trigon"
   id: arcane_summon_cosmic_trigon
   group: arcane
@@ -366,7 +366,7 @@ entries:
   duration: 1 hour, concentration
   range: special
   effect: |-
-    As a full round action, summon a cosmic trigon in an area within range. It ignores you and your allies so long as you maintain concentration, and you can suggest to it what to attack as an action (subject to the GM). A caster may spend a full round action to dispel and banish the trigon so long as they maintain concentration.
+    As a full round action, summon a cosmic trigon in an area within range. It ignores you and your allies so long as you maintain concentration, and you can suggest to it what to attack as an action (Subject to the GM.) A caster may spend a full round action to dispel and banish the trigon so long as they maintain concentration.
 
     A cosmic trigon is an arcane elemental that can be invoked. They exist to destroy and consume magic, but can be tempted by casters to cross vast distances across the cosmos to obtain new nourishment in exchange for not attacking the caster. It is generally considered insane to seek one out.
   summon_links:
@@ -387,9 +387,9 @@ entries:
 
     You can link a teleportation circle of your creation with another teleportation circle that you create or encounter by expending either a 1 level spell slot or 1 rest die over a 10 minute ritual.
 
-    A creature within the circle can sacrifice the equivalent of a 3rd level spell slot or higher to use a teleportation circle, swapping the content of the circle with a linked circle. This may require arcana checks for creatures other than the original caster (subject to the GM).
+    A creature within the circle can sacrifice the equivalent of a 3rd level spell slot or higher to use a teleportation circle, swapping the content of the circle with a linked circle. This may require arcana checks for creatures other than the original caster (Subject to the GM.)
 
-    A caster can choose to disregard arcane intuition to misfire a teleportation circle, though this is almost never a good idea (subject to the GM).
+    A caster can choose to disregard arcane intuition to misfire a teleportation circle, though this is almost never a good idea (Subject to the GM.)
 
     A teleportation circle linked to another circle must be of the same size.
 - name: Tap the All-Mind
@@ -410,10 +410,10 @@ entries:
 
     All-mind exposure: You can choose one of three benefits listed below. At the start of every next turn, make a DC 20 wisdom check, gaining d-consciousness exposure on a failure.
 
-    * A-Wherness - You have the ability to gain a 100 ft birds-eye view, or a map layout view of any area where arcana is allowed to permeate, within a range of 1000 feet. You can choose any of the following: To see through material up to 15 feet, examine the concentration of any school or class of magic, examine the concentration of life, heat, kinds of material, or movement. When maintained, you can move the perspective by the spell's range. You can also do this at a 1000 ft view with a mile range, or a mile high view at a 10 mile range.
-    * B-Ond - You can request to speak with a representative of any group that also has access to the all-mind (subject to the GM.) or to request to know how to reach them, which the all-mind provides (subject to the GM).
-    * C-Now - You may ask a question that echoes in the vast chaos of the all-mind, and have it be answered as best as possible by another entity that has tapped it (subject to the GM), but in exchange for another answer request by that entity. Not answering properly throws you into d-consciousness exposure.
-    * N-Runes - You may perceive and read arcane notes left behind by other entities that have access to the all-mind, or you can attempt to delete a note (subject to the GM). A note can be attached to a location, creature, object, or can be timed by the author. The caster may choose to describe a magical item's properties automatically in a note when doing so, and can make any note they create have structured rules-based behavior in terms of content and appearance (subject to the GM). They cannot exceed in size more than a 2 ft square.
+    * <b>A-Wherness</b> - You have the ability to gain a 100 ft birds-eye view, or a map layout view of any area where arcana is allowed to permeate, within a range of 1000 feet. You can choose any of the following: To see through material up to 15 feet, examine the concentration of any school or class of magic, examine the concentration of life, heat, kinds of material, or movement. When maintained, you can move the perspective by the spell's range. You can also do this at a 1000 ft view with a mile range, or a mile high view at a 10 mile range.
+    * <b>B-Ond</b> - You can request to speak with a representative of any group that also has access to the all-mind (subject to the GM.) or to request to know how to reach them, which the all-mind provides (Subject to the GM.)
+    * <b>C-Now</b> - You may ask a question that echoes in the vast chaos of the all-mind, and have it be answered as best as possible by another entity that has tapped it (subject to the GM), but in exchange for another answer request by that entity. Not answering properly throws you into d-consciousness exposure.
+    * <b>N-Runes</b> - You may perceive and read arcane notes left behind by other entities that have access to the all-mind, or you can attempt to delete a note (Subject to the GM.) A note can be attached to a location, creature, object, or can be timed by the author. The caster may choose to describe a magical item's properties automatically in a note when doing so, and can make any note they create have structured rules-based behavior in terms of content and appearance (Subject to the GM.) They cannot exceed in size more than a 2 ft square.
 
     D-consciousness exposure: Lose the all-mind exposure condition, make a concentration check. Roll a d8 and gain the corresponding condition, and double its duration on a failed roll:
 

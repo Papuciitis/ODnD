@@ -568,9 +568,7 @@ entries:
   ability_score_status: reconstructed
   encounter_theme: Elemental forces
   notes: |-
-    For an unsummoned encounter only, use Block 0 pool / +0 check. Creation, target assignment, duration and higher-level effects remain governed by Conjure minor wisp.
-
-    Source review: Protect a creature has no printed duration.
+    For an unsummoned encounter only, use Block 0 pool / +0 check. Conjure Minor Wisp lasts 3d20 minutes and allows one wisp at a time. The caster gives instructions as a bonus action. An instruction lasts until replaced or the spell ends. See Conjure Minor Wisp for higher-level effects.
   traits:
   - name: Limited Actions and Target Awareness
     description: |-
@@ -578,10 +576,10 @@ entries:
   actions:
   - name: "Follow a Creature"
     description: |-
-      Follow a creature the controlling caster can see or is keenly aware of, flying 25 feet per round for 1d12 minutes.
+      Follow a creature the controlling caster can see or is keenly aware of, flying 25 feet per round.
   - name: "Bother a Creature"
     description: |-
-      Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round for 1 minute. Once reached, it makes a Dexterity save every round for the next 1d6 rounds. On a failure, it is distracted for that round and must remake any concentration check. Use the controlling caster's spell save DC; for an unsummoned encounter only, use DC 15.
+      Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round. Once the wisp reaches the creature, the creature makes a Dexterity save every round. On a failure, it is distracted for that round and must remake any concentration check. Use the controlling caster's spell save DC; for an unsummoned encounter only, use DC 15.
   - name: "Protect a Creature"
     description: |-
       Pursue a creature the controlling caster can see or is keenly aware of at 60 feet per round. Once reached, grant disadvantage to one incoming attack per turn.

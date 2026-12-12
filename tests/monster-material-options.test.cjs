@@ -21,9 +21,48 @@ function setup(){
     all(tag){return this.children.flatMap(node=>[...(node.tag===tag?[node]:[]),...node.all(tag)]);}
   }
   const body=new Node('body'),document={body,createElement:tag=>new Node(tag),querySelector:selector=>selector==='dialog.monster-editor-dialog'?body.byClass('monster-editor-dialog')[0]:null},context=vm.createContext({document});
-  for(const file of ['monster-views','monster-editor'])vm.runInContext(fs.readFileSync(path.join(root,'web',file+'.js'),'utf8'),context);
+  for(const file of ['rule-presentation','monster-views','monster-editor'])vm.runInContext(fs.readFileSync(path.join(root,'web',file+'.js'),'utf8'),context);
   return {views:context.MonsterViews,editor:context.MonsterEditor,document};
 }
+
+test('editor preview formats bold labels inside linked spell snapshots and leaves monster notes literal',()=>{
+  const {editor}=setup(),source=fixture();
+  source.details.spell_references=[{name:'Example spell',group:'Arcane spells',effect:{modes:[
+    '* <b>First & Second</b> - Choose. <b title="tip">Literal</b> <i>Italic</i>.',
+  ]}}];
+  source.details.notes=['<b>Personal</b>'];
+  const preview=editor.preview(source),reference=preview.byClass('monster-spell-references')[0];
+  assert.deepEqual(reference.all('b').map(node=>node.textContent),['First & Second']);
+  assert.match(reference.textContent,/<b title="tip">Literal<\/b> <i>Italic<\/i>/);
+  assert.equal(reference.all('i').length,0);
+  assert.match(preview.textContent,/<b>Personal<\/b>/);
+});
+
+test('creature upgrades show selection guidance, stacking bonuses and local rules without material costs or links',()=>{
+  const {views}=setup(),source=fixture();
+  source.details.abilities={str:'13',dex:'12'};
+  source.details.speed='25 ft., fly';
+  source.details.material_configuration={kind:'upgrades'};
+  source.details.material_rules='Choose two upgrades at first. Later grants can add more.';
+  source.details.material_options=[
+    {name:'Swift',id:'quick',effect:'Move faster.',effects:{walkSpeed:15,dex:2}},
+    {name:'Strong',id:'strong',effect:'Push harder.',effects:{str:4,walkSpeed:5}},
+    {name:'Precise',id:'precise',effect:'Attack more accurately.',effects:{attackRolls:2}},
+  ];
+  const saved=[],block=views.statblock(source,{link:()=>assert.fail('standalone upgrades do not have material reference pages'),onConfigurationChange:entry=>saved.push(entry)});
+  assert.match(block.textContent,/Creature Upgrades/);
+  assert.match(block.byClass('monster-infusion-intro')[0].textContent,/Choose two upgrades at first/);
+  assert.doesNotMatch(block.textContent,/infusion|material|\bgp\b|cost needs review/i);
+  for(const input of block.byClass('monster-infusion-choice')){input.checked=true;input.events.change();}
+  assert.deepEqual(plain(saved.at(-1).details.material_selection),['quick','strong','precise']);
+  const summary=block.byClass('monster-infusion-configuration')[0];
+  assert.match(summary.textContent,/Strength 17/);assert.match(summary.textContent,/Dexterity 14/);
+  assert.match(summary.textContent,/Walking speed 45 ft\./);assert.match(summary.textContent,/Attack and spell attack rolls \+2/);
+  assert.match(summary.textContent,/Attack more accurately/);
+  const first=block.byClass('monster-infusion-choice')[0];first.checked=false;first.events.change();
+  assert.match(summary.textContent,/Walking speed 30 ft\./);assert.doesNotMatch(summary.textContent,/Dexterity 14|Move faster/);
+  assert.deepEqual(source.details.abilities,{str:'13',dex:'12'});assert.equal(source.details.speed,'25 ft., fly');
+});
 const fixture=()=>({name:'Unregistered creature',group:'Local collection',source:'geomancy-review/source-61-67.yaml',details:{ac:'13',hp:'12',material_options:[
   {name:'First choice',cost_gp:300,effect:'A complete effect. Its second sentence controls the duration.'},
   {name:'Second choice',cost_gp:350,effect:'Another full effect. Its second sentence limits targets.'},
@@ -31,6 +70,49 @@ const fixture=()=>({name:'Unregistered creature',group:'Local collection',source
   {name:'Fourth choice',cost_gp:450,effect:'Fourth effect.'},
   {name:'Fifth choice',cost_gp:500,effect:'Fifth effect.'}
 ],material_configuration:{maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400},{count:4,gp:2000}]},material_rules:'Choose up to four distinct materials.'}});
+
+test('upgrade cards distinguish base values from adjusted statistics and rules after a toggle and reload',()=>{
+  const {views}=setup(),source=fixture();
+  Object.assign(source.details,{
+    speed:'20 ft.',actions:[{name:'Claw',description:'Attack +3.'}],
+    material_configuration:{kind:'upgrades'},
+    material_options:[{id:'runner',name:'Runner',effects:{walkSpeed:10},effect:'May cross loose gravel.'}],
+  });
+  let saved;
+  const card=views.statblock(source,{onConfigurationChange:entry=>{saved=entry;}});
+  const input=card.byClass('monster-infusion-choice')[0];input.checked=true;input.events.change();
+  assert.equal(saved.details.speed,'20 ft.');
+  for(const block of [card,setup().views.statblock(plain(saved))]){
+    assert.match(block.byClass('monster-overview-column')[0].textContent,/Base Statistics.*Speed 20 ft\./);
+    assert.match(block.byClass('monster-combat-column')[0].textContent,/Base Actions and Traits.*Claw.*Attack \+3/);
+    const summary=block.byClass('monster-infusion-configuration')[0];
+    assert.match(summary.textContent,/Adjusted statistics and rules.*Walking speed 30 ft\..*May cross loose gravel/);
+    assert.doesNotMatch(summary.textContent,/40 ft\./);
+  }
+  assert.doesNotMatch(views.statblock(fixture()).textContent,/Base Statistics|Base Actions and Traits|Adjusted statistics and rules/);
+});
+
+test('selected upgrades retain rolled HP, start-of-combat timing and unresolved size combinations',()=>{
+  const {views}=setup(),source=fixture();
+  Object.assign(source.details,{
+    hp:'4d8+4',meta:'Small beast',speed:'25 ft., fly',material_configuration:{kind:'upgrades'},
+    material_options:[
+      {name:'Stout',effects:{sizeSteps:1,maxHpDice:'2d8'}},
+      {name:'Steady',effects:{combatBlock:2,extraAttacks:1,stealth:3}},
+      {name:'Grounded',effects:{size:'Tiny',features:['Loses flight','Poison immunity']}},
+    ],
+  });
+  const configured=names=>views.statblock(views.configuredEntry(source,names)).byClass('monster-infusion-changes')[0].textContent;
+  const changed=views.statblock(views.configuredEntry(source,['Stout']));
+  assert.equal(changed.byClass('monster-stat-meta')[0].textContent,'Base form: Small beast');
+  assert.match(configured(['Stout']),/Size Medium/);
+  const mixed=configured(['Stout','Grounded','Steady']);
+  assert.match(mixed,/Maximum HP 4d8\+4 \+ 2d8/);assert.match(mixed,/Block at the start of combat \+2/);
+  assert.match(mixed,/Extra attacks 1/);assert.match(mixed,/Stealth \+3/);
+  assert.match(mixed,/Loses flight/);assert.match(mixed,/Poison immunity/);
+  assert.match(mixed,/Size.*Tiny.*increase.*1/i);assert.doesNotMatch(mixed,/Size Medium/);
+  assert.equal(views.statblock(source).byClass('monster-infusion-changes').length,0);
+});
 
 test('the published Geochemical Golem shows all twelve full material choices in its default statblock',()=>{
   const {views}=setup(),source=require('./helpers/catalog.cjs')().find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),before=JSON.stringify(source),block=views.statblock(source),picker=block.byClass('monster-infusion-picker')[0];

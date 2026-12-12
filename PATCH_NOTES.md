@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-12 - Review feedback 5
+
+- Skipped thirty unchanged records and applied twenty new or revised records. Eight approvals leave Pending reviews, including Animal Companion's punctuation fix confirmed in chat; other requested corrections keep their open review status.
+- Renamed Bloomguard to Rapid Growth and Baseline Eidolon to Lesser Eidolon. Added the Eidolon's fourteen checkbox upgrades with an adjusted-stat summary, retaining the spell's upgrade list and the creature's base statistics.
+- Revised both Cleanse cantrips and the specified spell costs, components, durations, targeting, commands and scroll failure rules. Remaining uncertainties stay in Pending reviews.
+- Capitalized and bolded named spell-list labels, normalized GM parentheses, and corrected twenty metadata fields where the spell prose explicitly supplies the rule. Matching creature spell snapshots follow those corrections.
+
 ## 2026-12-10 - Review feedback 4
 
 - Skipped all fourteen unchanged records from the previous export and applied sixteen new decisions.
