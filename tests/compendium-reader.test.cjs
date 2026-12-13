@@ -15,13 +15,17 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
-test('classes spells and both item collections share scoped reference styling without leaking between routes',async()=>{
+test('reference collections share scoped styling without leaking between routes',async()=>{
   const data={classes:classData,items:[entry('Paper saber','Blades',{type:'martial',damage:'1d8',properties:['versatile 1d10'],maneuvers:[{name:'Thrust',description:'Complete thrust rule.'}]})],
     'magic-items':[entry('Glass ward','Rare',{rarity:'Rare',description:'Complete ward rule.'})],
-    spells:[entry('Paper light','Arcane cantrips',{lvl:'0',effect:'Complete light rule.'})],races:[entry('Paper folk','Ancestries')],rules:[entry('Paper guide','Guides')]};
+    spells:[entry('Paper light','Arcane cantrips',{lvl:'0',effect:'Complete light rule.'})],races:[entry('Paper folk','Ancestries')],
+    feats:[entry('Paper insight','',{description:'Complete insight rule.',requirements:[{text:'Wisdom 13+'}]})],
+    backgrounds:[entry('Paper wanderer','Backgrounds',{proficiencies:'Survival',Shelter:'Complete shelter rule.'})],
+    rules:[entry('Paper guide','Guides')],conditions:[entry('Paper condition','Conditions')]};
   const before=JSON.stringify(data),h=boot(data);
-  for(const [section,kind,name]of [['spells','spell','Paper light'],['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
-    for(const suffix of ['', '&filter=paper']){
+  for(const [section,kind,name]of [['races','races','Paper folk'],['feats','feats','Paper insight'],['backgrounds','backgrounds','Paper wanderer'],['spells','spell','Paper light'],['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
+    const modes=['races','feats','backgrounds'].includes(section)?['','&filter=paper','&view=list','&view=pages']:['','&filter=paper'];
+    for(const suffix of modes){
       await h.route('#section='+section+suffix);
       assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,new RegExp('\\b'+kind+'-index\\b'));
       assert.doesNotMatch(h.reader.className,/\breference-page\b/);
@@ -34,8 +38,10 @@ test('classes spells and both item collections share scoped reference styling wi
   await h.route('#section=items&entry=Paper+saber');
   for(const text of ['1d8','versatile 1d10','Complete thrust rule.'])assert.ok(h.reader.textContent.includes(text));
   await h.route('#section=classes&entry=Battle+master');assert.match(h.reader.className,/\bclass-page\b/);
-  for(const route of ['#section=rules','#section=rules&entry=Paper+guide','#section=races&entry=Paper+folk','#']){
-    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item|spell)-(?:index|page)\b/);
+  await h.route('#section=feats&entry=Paper+insight');assert.match(h.reader.textContent,/Wisdom 13\+/);
+  await h.route('#section=backgrounds&entry=Paper+wanderer');assert.match(h.reader.textContent,/Survival.*Complete shelter rule\./s);
+  for(const route of ['#section=rules','#section=rules&entry=Paper+guide','#section=conditions&entry=Paper+condition','#']){
+    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item|spell|races|feats|backgrounds)-(?:index|page)\b/);
   }
   assert.equal(JSON.stringify(data),before);
 });

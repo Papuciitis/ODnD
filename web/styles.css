@@ -1277,3 +1277,16 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 .spell-page .spell-upgrade-option > :is(h3,h4,h5,h6) { margin: 0 0 .35rem; color: var(--green); font: 600 1rem/1.45 var(--sans); }
 .spell-page .spell-upgrade-option > :first-child { margin-top: 0; }
 .spell-page .spell-upgrade-option > :last-child { margin-bottom: 0; }
+
+/* Character options retain the same hierarchy in page and comparison views. */
+:is(.races-index,.feats-index,.backgrounds-index) .comparison-heading { color: var(--green); font: 500 1.25rem/1.35 var(--serif); overflow-wrap: anywhere; }
+:is(.races-index,.feats-index,.backgrounds-index) .comparison-heading .result-name { font-weight: 500; }
+:is(.races-index,.feats-index,.backgrounds-index) .comparison-heading .result-meta { font: 400 .85rem/1.4 var(--sans); }
+:is(.races-index,.feats-index,.backgrounds-index) .comparison-body { min-width: 0; overflow-wrap: anywhere; }
+:is(.races-index,.feats-index,.backgrounds-index) .stats > div { min-width: 0; }
+:is(.races-index,.feats-index,.backgrounds-index) .stats dt { color: var(--muted); font: 500 .78rem/1.4 var(--sans); }
+:is(.races-index,.feats-index,.backgrounds-index) .stats dd { margin-top: .2rem; color: var(--green); font: 500 1.05rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+:is(.races-page,.feats-page,.backgrounds-page,.races-index,.feats-index,.backgrounds-index) :is(.rule-paragraph,.rule-list) { max-width: 85ch; font-size: 1rem; line-height: 1.55; }
+:is(.races-page,.races-index) :is(.field,.chapter) .trait-name { color: var(--green); font: 600 1.05rem/1.45 var(--sans); }
+:is(.races-page,.races-index) .trait-child > .field > :is(h2,h3,h4,h5,h6) { color: var(--green); font: 600 1rem/1.45 var(--sans); }
+:is(.races-page,.races-index) .trait-child + .trait-child { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
