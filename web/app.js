@@ -356,6 +356,8 @@
   }
   function directory(section, params) {
     if (section.key === "monsters") reader.className = "monster-manual";
+    if (section.key === "classes") reader.classList.add("reference-index", "class-index");
+    else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-index", "item-index");
     const review = section.key === "geomancy-review";
     if (review && geomancyReview) {
       params = reviewFilters(section, params);
@@ -1202,6 +1204,8 @@
   }
   function showEntry(section, entry) {
     if (section.key === "monsters" && monsterViews) reader.classList.add("monster-page");
+    if (section.key === "classes") reader.classList.add("reference-page", "class-page");
+    else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-page", "item-page");
     const base = {section: section.key};
     const parts = [[section.title, base]];
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;

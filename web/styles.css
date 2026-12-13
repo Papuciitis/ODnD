@@ -1146,3 +1146,126 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
   .review-feedback-choice { font-size: .87rem; }
   .review-feedback-import-label { flex-basis: 100%; }
 }
+
+/* Classes and equipment share the field dossier's paper, type and green hierarchy. */
+.reference-index, .reference-page {
+  --paper: #fffefa;
+  --ink: #24392e;
+  --line: #d5ded2;
+  --muted: #596a5c;
+  --green: #19392f;
+  --teal: #295844;
+  --burgundy: #19392f;
+  --reference-tint: #eaf0e5;
+  --serif: "Literata", Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  min-width: 0;
+  color: var(--ink);
+  font: 1rem/1.55 var(--sans);
+}
+.reference-index :is(h1,h2,h3,h4,h5,h6), .reference-page :is(h1,h2,h3,h4,h5,h6) { font-family: var(--serif); font-weight: 500; color: var(--green); }
+.reference-index .index-heading h1 { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.025em; }
+.reference-index .index-intro { max-width: 68ch; }
+.reference-index .filters { border-color: var(--line); background: var(--reference-tint); padding: .8rem; }
+.reference-index :is(.filters input,.filters select,.button-link), .reference-page .button-link { border-color: #b7c5b5; background: var(--paper); }
+.reference-index .groups { gap: .75rem; }
+.reference-index .groups .panel-link { border-color: var(--line); border-radius: 5px; background: var(--paper); padding: 1rem 1.05rem; }
+.reference-index .panel-name { font: 500 1.25rem/1.3 var(--serif); }
+.reference-index .panel-count { font-size: .8rem; }
+.reference-index .panel-examples { font-size: .9rem; }
+.reference-index :is(.groups .panel-link,.result,.button-link,.related-link):hover, .reference-page :is(.button-link,.related-link):hover { background: var(--reference-tint); }
+.reference-index .results { gap: 0 1.5rem; }
+.reference-index .results li { border-color: var(--line); }
+.reference-index .result { border-radius: 3px; padding: .75rem .6rem; }
+.reference-index .result-name { font-weight: 600; }
+.reference-index .result-meta { font-size: .85rem; }
+.reference-index .related-link, .reference-page .related-link { border-color: var(--line); background: var(--reference-tint); font-weight: 500; }
+.reference-index .magic-rarity-links { gap: .5rem; margin-block: .7rem 1.4rem; }
+.reference-index .class-directory { gap: .6rem; }
+.reference-index .class-card { border-color: var(--line); border-radius: 5px; padding: .7rem 1rem; background: var(--paper); }
+.reference-index .class-name { font: 500 1.35rem/1.3 var(--serif); }
+.reference-index .class-name::before { background: var(--green); }
+.reference-index .class-blurb { font-size: .94rem; }
+.reference-index .class-card:has(.class-disclosure[open]) .class-disclosure { border-color: var(--line); }
+.reference-index .class-card:has(.class-disclosure[open]) .class-disclosure > summary { color: var(--green); }
+.reference-index .class-disclosure[open] .archetype-list { padding: .5rem .8rem; margin: 0 0 .45rem; border-radius: 4px; background: var(--reference-tint); }
+.reference-index .class-disclosure .archetype-link { font-weight: 500; }
+.reference-index .weapon-tree > .weapon-branch { border-color: var(--line); background: var(--paper); padding: .15rem .85rem; }
+.reference-index .weapon-tree > .weapon-branch > summary { font: 500 1.25rem/1.4 var(--serif); }
+.reference-index .weapon-branch[open] > summary { color: var(--green); }
+.reference-index .weapon-branch > .weapon-branch { border-color: var(--line); }
+.reference-index .weapon-list li { border-color: var(--line); }
+.reference-index .comparison-entry { border-color: var(--line); background: var(--paper); }
+.reference-index .comparison-entry[open] > .comparison-heading { border-color: var(--line); background: var(--reference-tint); }
+.article.reference-page { container: reference-page / inline-size; max-width: 1100px; border: 1px solid var(--line); border-radius: 7px; padding: clamp(1rem, 2.4%, 1.8rem); background: var(--paper); box-shadow: none; }
+.reference-page .entry-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; border-color: var(--line); padding-bottom: 1.1rem; margin-bottom: 1.3rem; }
+.reference-page .entry-heading h1 { flex-basis: 100%; margin-bottom: .35rem; font: 500 clamp(1.85rem, 4.7cqi, 2.75rem)/1.14 var(--serif); letter-spacing: -.025em; }
+.reference-page .entry-heading :is(.entry-navigation,.related,.review-request) { margin: 0; }
+.reference-page .entry-navigation { flex-wrap: wrap; gap: .5rem; }
+.reference-page .review-request { gap: .1rem .65rem; }
+.reference-page .review-request-status:empty { display: none; }
+.reference-page > .stats, .reference-index .comparison-body > .stats { grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .85rem 1.25rem; padding: 1rem 1.1rem; border: 0; border-radius: 5px; background: var(--reference-tint); }
+.reference-page .stats > div { min-width: 0; }
+.reference-page .stats dt { color: var(--muted); font: 500 .78rem/1.4 var(--sans); }
+.reference-page .stats dd { margin-top: .2rem; color: var(--green); font: 500 1.05rem/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.reference-page > .field, .reference-index .comparison-body > .field { margin: 1.35rem 0; }
+.reference-page > .chapter:not(.magic-provenance), .reference-index .comparison-body > .chapter:not(.magic-provenance) { border: 0; margin: 1.15rem 0; padding: 0; }
+.reference-page > .field > h2,
+.reference-page > .chapter:not(.magic-provenance) > summary,
+.reference-page > .class-archetypes > h2,
+.reference-page .rule-description .rule-section-heading,
+.reference-index .comparison-body > .field > h2,
+.reference-index .comparison-body > .chapter:not(.magic-provenance) > summary {
+  margin: 0 0 .85rem;
+  padding: .5rem .75rem;
+  border: 0;
+  border-left: 3px solid var(--green);
+  border-radius: 0 3px 3px 0;
+  background: var(--reference-tint);
+  color: var(--green);
+  font: 500 1.3rem/1.3 var(--serif);
+  letter-spacing: -.015em;
+  break-after: avoid;
+}
+.reference-page > .chapter:not([open]) > summary { margin-bottom: 0; }
+.reference-page .chapter > summary::marker { color: var(--green); font-size: .75em; }
+.reference-page .chapter .field { margin-block: 1rem; }
+.reference-page .field :is(h3,h4,h5,h6) { margin: 1rem 0 .4rem; font-size: 1.1rem; }
+.reference-page .class-archetypes { padding-bottom: 0; margin-bottom: 1.35rem; border: 0; }
+.reference-page .class-archetypes .archetype-list { gap: .25rem 1.25rem; padding-inline: .25rem; }
+.reference-page .rule-description { max-width: none; }
+.reference-page .rule-copy { max-width: 85ch; margin-block: .5rem .85rem; font-size: 1rem; line-height: 1.55; }
+.reference-page .rule-section { margin-block: 1.35rem; }
+.reference-page .rule-key { color: var(--green); font-weight: 600; }
+.reference-page .rule-list { max-width: 85ch; line-height: 1.55; }
+.reference-page .magic-provenance { border-color: var(--line); color: var(--muted); }
+.reference-page .magic-provenance > summary { padding: .5rem 0; color: var(--muted); font: 500 .9rem/1.4 var(--sans); }
+.reference-page .magic-provenance :is(h3,h4,h5,h6) { font: 600 .95rem/1.4 var(--sans); }
+.reference-page .skill-tree-rule[open] { border-color: #8fa58f; box-shadow: none; }
+.reference-page .skill-tree-rule[open] > summary { background: var(--reference-tint); }
+.reference-page :is(th,td) { border-color: var(--line); }
+.reference-page th { background: var(--reference-tint); }
+.reference-page tbody tr:nth-child(even) { background: #f5f8f2; }
+.reference-page .entry-footer { border-color: var(--line); margin-top: 1.5rem; }
+@container reference-page (max-width: 700px) {
+  .reference-page > .stats { grid-template-columns: repeat(auto-fit,minmax(calc((100% - 1rem)/2),1fr)); gap: .85rem 1rem; }
+}
+@media (max-width: 610px) {
+  .reference-index .class-card { padding: .65rem .8rem; }
+  .reference-index .class-name { font-size: 1.2rem; }
+  .reference-index .class-blurb { font-size: .9rem; }
+  .reference-index .groups { gap: .6rem; }
+  .reference-index .groups .panel-link { padding: .8rem; }
+  .reference-index .panel-name { font-size: 1.15rem; }
+  .reference-index .comparison-body > .stats { grid-template-columns: repeat(auto-fit,minmax(calc((100% - 1rem)/2),1fr)); gap: .85rem 1rem; }
+  .reference-page .entry-heading { gap: .5rem .75rem; }
+}
+@media print {
+  .reference-index, .reference-page { --paper: #fff; --ink: #000; --green: #000; --muted: #333; --line: #ccc; --reference-tint: #fff; color: #000; background: #fff; }
+  .article.reference-page { container: none; max-width: none; border: 0; border-radius: 0; padding: 0; margin: 0; font-size: 10pt; }
+  .reference-page .entry-heading { display: block; }
+  .reference-page .entry-navigation, .reference-page .related { display: none; }
+  .reference-page > .stats { grid-template-columns: repeat(4,minmax(0,1fr)); padding: .6rem 0; border-block: 1px solid #ccc; }
+  .reference-page > .chapter:not(.magic-provenance) { break-inside: auto; }
+  .reference-page .skill-tree-rule[open] { border-color: #ccc; }
+}

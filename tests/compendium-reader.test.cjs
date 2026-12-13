@@ -15,6 +15,31 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('classes and both item collections share scoped reference styling without leaking between routes',async()=>{
+  const data={classes:classData,items:[entry('Paper saber','Blades',{type:'martial',damage:'1d8',properties:['versatile 1d10'],maneuvers:[{name:'Thrust',description:'Complete thrust rule.'}]})],
+    'magic-items':[entry('Glass ward','Rare',{rarity:'Rare',description:'Complete ward rule.'})],
+    spells:[entry('Paper light','Arcane cantrips',{lvl:'0',effect:'Complete light rule.'})],races:[entry('Paper folk','Ancestries')]};
+  const before=JSON.stringify(data),h=boot(data);
+  for(const [section,kind,name]of [['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
+    for(const suffix of ['', '&filter=paper']){
+      await h.route('#section='+section+suffix);
+      assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,new RegExp('\\b'+kind+'-index\\b'));
+      assert.doesNotMatch(h.reader.className,/\breference-page\b/);
+    }
+    await h.route('#'+new URLSearchParams({section,entry:name}));
+    assert.match(h.reader.className,/\barticle\b/);assert.match(h.reader.className,/\breference-page\b/);
+    assert.match(h.reader.className,new RegExp('\\b'+kind+'-page\\b'));assert.doesNotMatch(h.reader.className,/\breference-index\b/);
+  }
+  assert.match(h.reader.textContent,/Complete ward rule\./);
+  await h.route('#section=items&entry=Paper+saber');
+  for(const text of ['1d8','versatile 1d10','Complete thrust rule.'])assert.ok(h.reader.textContent.includes(text));
+  await h.route('#section=classes&entry=Battle+master');assert.match(h.reader.className,/\bclass-page\b/);
+  for(const route of ['#section=spells','#section=spells&entry=Paper+light','#section=races&entry=Paper+folk','#']){
+    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item)-(?:index|page)\b/);
+  }
+  assert.equal(JSON.stringify(data),before);
+});
+
 test('named rule links find current titles regardless of capitalization', async () => {
   const h=boot({rules:[entry('Using Converted Monsters','Monsters',{description:'Current conversion instructions.'})]});
   await h.route('#section=rules&group=Monsters&entry=Using+converted+monsters');
@@ -180,7 +205,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     get firstElementChild() { return this.children.find(n => n.localName !== '#text'); }
     get firstChild() { return this.children[0]; }
     get isConnected() { return this === document || !!this.parentNode?.isConnected; }
-    get classList() { return {add: name => { this.className += ' ' + name; }}; }
+    get classList() { return {add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); }}; }
     append(...nodes) { for (let node of nodes) { if (typeof node === 'string') { const t = new Node('#text'); t._text = node; node = t; } if (node.localName === '#fragment') { this.append(...node.children); node.children = []; } else { node.parentNode = this; this.children.push(node); } } }
     replaceChildren(...nodes) { for (const child of this.children) child.parentNode = null; this.children = []; this.append(...nodes); }
     setAttribute(name, value) { this.attributes[name] = String(value); }
