@@ -246,6 +246,7 @@
     return a;
   }
   function home() {
+    reader.classList.add("reference-index", "compendium-home");
     crumbs([]);
     const header = el("header", "index-heading");
     header.append(heading("Rules compendium"));

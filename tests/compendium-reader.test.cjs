@@ -46,9 +46,11 @@ test('reference collections share scoped styling without leaking between routes'
   await h.route('#section=rules&entry=Paper+guide');assert.ok(h.reader.querySelector('.table-scroll'));assert.match(h.reader.textContent,/Keep complete timing\./);
   await h.route('#section=conditions&entry=Paper+condition');assert.match(h.reader.textContent,/Full condition rule\..*Special.*Keep the special restriction\./s);
   await h.route('#section=weapon-rules&entry=Paper+reach');assert.match(h.reader.textContent,/Complete weapon rule\./);
-  for(const route of ['#section=design-notes','#section=design-notes&entry=Paper+note','#']){
+  for(const route of ['#section=design-notes','#section=design-notes&entry=Paper+note']){
     await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item|spell|races|feats|backgrounds|rules|conditions|weapon-rules)-(?:index|page)\b/);
   }
+  await h.route('#');assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,/\bcompendium-home\b/);
+  assert.doesNotMatch(h.reader.className,/\breference-page\b/);assert.equal(h.reader.querySelectorAll('.shelf').length,3);
   assert.equal(JSON.stringify(data),before);
 });
 
