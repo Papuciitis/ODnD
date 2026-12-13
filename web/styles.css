@@ -612,9 +612,9 @@ td p + p { margin-top: .4rem !important; }
 .monster-parchment .monster-stat-meta { font-style: normal; font-size: .94rem; margin: 0; color: var(--monster-muted); }
 .monster-parchment .monster-stat-status { font-size: .84rem; color: var(--monster-muted); margin: .1rem 0 0; }
 .monster-stat-challenge { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: fit-content; margin: 0; padding: .45rem .8rem; border-radius: 5px; background: var(--monster-tint); color: var(--monster-green); font-size: .95rem; font-weight: 600; white-space: nowrap; }
-.monster-stat-body { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.8fr); gap: 1.75rem; align-items: start; }
+.monster-stat-body { display: block; }
 .monster-overview-column, .monster-combat-column { min-width: 0; }
-.monster-overview-column { padding-right: 1.6rem; border-right: 1px solid var(--monster-rule); }
+.monster-reference-band { margin-bottom: 1.35rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--monster-rule); }
 .monster-stat-lead { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; break-inside: avoid; padding: 1.05rem 1.2rem; margin: 0 0 1.65rem; border: 0; border-radius: 5px; background: var(--monster-tint); }
 .monster-stat-line { min-width: 0; margin: .1rem 0; }
 .monster-stat-line > p, .monster-rule-extra > p { display: inline; margin: 0; }
@@ -625,21 +625,27 @@ td p + p { margin-top: .4rem !important; }
 .monster-stat-metric > :not(.monster-stat-label) { display: block; min-width: 0; margin: 0; color: inherit; font: inherit; }
 .monster-stat-metric :is(ul,dl,.records) { padding-left: 0; font-size: 1rem; }
 .monster-stat-metric .field :is(h2,h3,h4,h5,h6) { font: 600 .85rem/1.4 var(--sans); }
-.monster-parchment .monster-score-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem .55rem; break-inside: avoid; border: 0; padding: 0; margin: 0 0 1.3rem; text-align: left; color: var(--monster-green); }
+.monster-parchment .monster-score-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .65rem 1rem; break-inside: avoid; border: 0; padding: 0; margin: 0 0 1rem; text-align: left; color: var(--monster-green); }
 .monster-score-grid > div { min-width: 0; }
 .monster-score-grid dt { color: var(--monster-muted); font-size: .75rem; font-weight: 500; letter-spacing: .06em; }
 .monster-score-grid dd { margin: .15rem 0 0; font-size: 1.15rem; font-weight: 500; line-height: 1.35; font-variant-numeric: tabular-nums; }
-.monster-score-status { display: block; margin: -.5rem 0 1.1rem; color: var(--monster-muted); font-size: .78rem; }
-.monster-stat-secondary { display: grid; gap: .65rem; padding: 0; margin: 0 0 1.1rem; border: 0; }
+.monster-score-status { display: block; margin: -.4rem 0 1rem; color: var(--monster-muted); font-size: .78rem; }
+.monster-stat-secondary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem 1.5rem; padding: 0; margin: 0; border: 0; }
 .monster-stat-secondary .monster-stat-label { display: block; color: var(--monster-muted); font-size: .82rem; font-weight: 500; margin-bottom: .12rem; }
 .monster-stat-section { margin: 0 0 1.15rem; break-inside: auto; }
 .monster-stat-section:last-child { margin-bottom: 0; }
-.monster-overview-column .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: .9rem; }
-.monster-combat-column > .monster-stat-section + .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: .9rem; }
+.monster-rule-sections > :is(.monster-stat-section,.monster-encounter-grid) + .monster-stat-section,
+.monster-encounter-grid > .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: 1rem; }
 .monster-parchment .monster-section-heading { margin: 0 0 .65rem; padding: 0; border: 0; color: var(--monster-green); font: 500 1.3rem/1.3 var(--monster-serif); letter-spacing: -.015em; break-after: avoid; }
-.monster-named-rule { margin: 0 0 .65rem; padding-bottom: .6rem; border-bottom: 1px solid var(--monster-rule); break-inside: avoid; }
+.monster-named-rule { display: grid; grid-template-columns: 10.5rem minmax(0,1fr); gap: .35rem 1.5rem; margin: 0 0 .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--monster-rule); break-inside: avoid; }
 .monster-named-rule:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
-.monster-rule-name { display: block; margin-bottom: .3rem; color: #24392e; font-weight: 600; line-height: 1.35; }
+.monster-rule-name { display: block; margin-bottom: .3rem; color: var(--monster-green); font-weight: 600; line-height: 1.45; }
+.monster-named-rule > .monster-rule-name { grid-column: 1; align-self: start; min-width: 0; margin: 0; }
+.monster-named-rule > .monster-rule-body { grid-column: 1 / -1; min-width: 0; }
+.monster-named-rule > .monster-rule-name + .monster-rule-body { grid-column: 2; }
+.monster-named-rule > .many-dudes-magic-category { grid-column: 1 / -1; margin: 0; }
+.monster-rule-body > :first-child { margin-top: 0; }
+.monster-rule-body > :last-child { margin-bottom: 0; }
 .monster-rule-name > em { font-style: normal; }
 .monster-rule-description { white-space: pre-line; }
 .monster-named-rule.monster-rule-with-options { break-inside: auto; }
@@ -664,10 +670,8 @@ td p + p { margin-top: .4rem !important; }
 .monster-casting-slots .monster-stat-label { display: block; color: var(--monster-muted); font-size: .78rem; font-weight: 500; }
 .monster-casting-slots > .monster-stat-label { flex-basis: 100%; }
 .monster-casting-slots > :not(.monster-stat-label) { display: block; margin: 0; }
-.monster-encounter-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.75rem 2rem; margin-top: 1.8rem; padding-top: 1.4rem; border-top: 2px solid var(--monster-green); }
-.monster-encounter-grid > .monster-stat-section { margin: 0; min-width: 0; }
-.monster-encounter-grid > .monster-stat-regional_effects { grid-column: 1 / -1; }
-.monster-encounter-grid > :only-child { grid-column: 1 / -1; }
+.monster-encounter-grid { display: block; margin: 1.15rem 0 0; }
+.monster-encounter-grid > .monster-stat-section { min-width: 0; }
 .monster-stat-notes { margin-top: 1.65rem; border-top: 1px solid var(--monster-rule); padding-top: .65rem; font-size: .88rem; color: var(--monster-muted); }
 .monster-stat-notes > details { margin-top: .2rem; }
 .monster-stat-notes summary { color: var(--monster-green); cursor: pointer; padding: .4rem 0; font: 500 .9rem/1.4 var(--sans); }
@@ -806,11 +810,9 @@ td p + p { margin-top: .4rem !important; }
   .monster-disclosure-body { padding: .5rem; }
 }
 @container monster-dossier (max-width: 760px) {
-  .monster-stat-body { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
-  .monster-overview-column { border-right: 0; border-bottom: 1px solid var(--monster-rule); padding: 0 0 1.4rem; }
-  .monster-parchment .monster-score-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
-  .monster-stat-secondary { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem 1.4rem; }
-  .monster-encounter-grid { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
+  .monster-stat-secondary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .monster-named-rule { grid-template-columns: minmax(0,1fr); }
+  .monster-named-rule > .monster-rule-name + .monster-rule-body { grid-column: 1; }
 }
 @container monster-dossier (max-width: 460px) {
   .monster-parchment .monster-stat-header { grid-template-columns: minmax(0,1fr); gap: .45rem; }
@@ -824,11 +826,12 @@ td p + p { margin-top: .4rem !important; }
   .monster-disclosure-tools, .monster-type-chips { display: none; }
   .monster-stat-lead { border-block: 1px solid #ccc; border-radius: 0; padding: .6rem 0; margin-bottom: 1rem; }
   .monster-stat-metric { font-size: 1.15rem; }
-  .monster-stat-body, .monster-encounter-grid { display: block; }
-  .monster-overview-column { border: 0; padding: 0; margin-bottom: 1.2rem; }
+  .monster-reference-band { margin-bottom: 1rem; padding-bottom: .8rem; }
   .monster-parchment .monster-score-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
-  .monster-stat-secondary { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .monster-encounter-grid > .monster-stat-section + .monster-stat-section { margin-top: 1.2rem; }
+  .monster-stat-secondary { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .monster-named-rule { display: block; break-inside: auto; }
+  .monster-named-rule > .monster-rule-name { margin-bottom: .25rem; break-after: avoid; }
+  .monster-named-rule > .many-dudes-magic-category { margin-bottom: .25rem; }
   .monster-rule-name { color: #000; }
   .monster-stat-name, .monster-section-heading, .monster-stat-challenge, .monster-score-grid, .monster-stat-lead { break-inside: avoid; }
   .monster-disclosure { break-inside: auto; }
@@ -1075,7 +1078,6 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 }
 @container many-dudes-sheet (min-width: 620px) {
   .many-dudes-preview .monster-score-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .many-dudes-sheet-long .many-dudes-sheet-panel-content { columns: 2; column-gap: 1.3rem; column-rule: 1px solid #caae7644; }
 }
 @media (max-width: 999px) { .many-dudes-preview { border-top: 1px solid var(--dude-border); padding-top: 1rem; } }
 @media (max-width: 420px) { .many-dudes-fields { grid-template-columns: 1fr; } .many-dudes-saved-row { align-items: flex-start; } }

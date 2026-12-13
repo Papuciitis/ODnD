@@ -30,7 +30,7 @@ test('dossier puts complete annotated metrics before the reference and action co
   assert.equal(JSON.stringify(source),before);
 });
 
-test('trait-heavy dossiers give long properties the wide reading column without losing rules',()=>{
+test('all dossiers put complete traits in the shared rule area',()=>{
   const {views,helpers}=setup(),description='Resolve the complete hold and escape procedure. '.repeat(30);
   const source=entry({traits:[{name:'Claw Hold',description}],actions:[{name:'Claw',description:'Attack +4; 1d4 damage.'}]}),before=JSON.stringify(source);
   const block=views.statblock(source,helpers),overview=block.byClass('monster-overview-column')[0],combat=block.byClass('monster-combat-column')[0];
@@ -42,12 +42,12 @@ test('trait-heavy dossiers give long properties the wide reading column without 
   assert.equal(JSON.stringify(source),before);
 });
 
-test('casting and action heavy dossiers retain a balanced reference rail',()=>{
+test('casting and action length never change where traits are placed',()=>{
   const {views,helpers}=setup(),traits=[{name:'Aura',description:'A protective aura. '.repeat(30)}];
   for(const extra of [{spellcasting:{rules:'Complete casting rules and limitations. '.repeat(50)}},{actions:[{name:'Rays',description:'Resolve the complete ray and its escape procedure. '.repeat(50)}]}]){
     const block=views.statblock(entry({traits,...extra}),helpers);
-    assert.equal(block.byClass('monster-overview-column')[0].byClass('monster-stat-traits').length,1);
-    assert.equal(block.byClass('monster-combat-column')[0].byClass('monster-stat-traits').length,0);
+    assert.equal(block.byClass('monster-overview-column')[0].byClass('monster-stat-traits').length,0);
+    assert.equal(block.byClass('monster-combat-column')[0].byClass('monster-stat-traits').length,1);
   }
 });
 
@@ -60,16 +60,55 @@ test('caster dossiers expose casting rules innate lists and complete slot expres
   assert.equal(JSON.stringify(source),before);
 });
 
-test('large dossiers keep every action category visible and put encounter rules below the main columns',()=>{
+test('all dossiers use one fixed rule sequence regardless of content length',()=>{
   const {views,helpers}=setup(),fields=['actions','bonus_actions','reactions','legendary_actions','mythic_actions','lair_actions','regional_effects'],details={traits:[{name:'Living armor',description:'Reduce each hit by 2.'}],custom_rule:'Repeat a save at the end of the turn.'};
   for(const key of fields)details[key]=[{name:key,description:key+' complete rule.'}];
-  const source=entry(details),before=JSON.stringify(source),block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],encounter=block.byClass('monster-encounter-grid')[0];
-  assert.ok(encounter);assert.ok(block.children.indexOf(encounter)>block.children.indexOf(body));
-  assert.equal(body.byClass('monster-overview-column')[0].byClass('monster-stat-traits').length,1);
-  for(const key of fields){const parent=['legendary_actions','mythic_actions','lair_actions','regional_effects'].includes(key)?encounter:body;assert.equal(parent.byClass('monster-stat-'+key).length,1);assert.ok(parent.textContent.includes(key+' complete rule.'));}
-  assert.ok(body.textContent.includes(details.custom_rule));
-  assert.equal(body.all('details').length,0);assert.equal(encounter.all('details').length,0);
+  details.spellcasting={rules:'Complete casting rules.'};
+  for(const repeats of [1,30,300]){
+    const source=entry({...details,traits:[{name:'Living armor',description:'Reduce each hit by 2. '.repeat(repeats)}]}),before=JSON.stringify(source),block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],combat=body.byClass('monster-combat-column')[0];
+    const names=combat.byClass('monster-stat-section').map(section=>section.className.split(' ').find(name=>name.startsWith('monster-stat-')&&name!=='monster-stat-section')||'additional');
+    assert.deepEqual(names,['monster-stat-traits','monster-stat-spellcasting',...fields.map(key=>'monster-stat-'+key),'additional']);
+    assert.equal(body.byClass('monster-overview-column')[0].byClass('monster-stat-section').length,0);
+    for(const key of fields){assert.equal(combat.byClass('monster-stat-'+key).length,1);assert.ok(combat.textContent.includes(key+' complete rule.'));}
+    assert.ok(combat.textContent.includes(details.custom_rule));
+    assert.equal(body.all('details').length,0);
+    assert.equal(JSON.stringify(source),before);
+  }
+});
+
+test('named and nameless rules keep descriptions and extra fields together in their prose body',()=>{
+  const {views,helpers}=setup(),source=entry({actions:[{name:'Long named rule',description:'Choose one:\n* First: preserve this option.\n* Second: preserve the other.',block_dc:'14'},{description:{effect:'Nameless effect.',range:'30 ft.'},cost:'one action'}]}),before=JSON.stringify(source);
+  const rows=views.statblock(source,helpers).byClass('monster-named-rule');
+  assert.equal(rows[0].children.length,2);
+  const body=rows[0].byClass('monster-rule-body')[0];assert.ok(body);
+  assert.equal(body.all('li').length,2);assert.ok(body.textContent.includes('14'));
+  assert.equal(rows[1].byClass('monster-rule-name').length,0);
+  assert.ok(rows[1].byClass('monster-rule-body')[0].textContent.includes('Nameless effect.'));
+  assert.ok(rows[1].byClass('monster-rule-body')[0].textContent.includes('one action'));
   assert.equal(JSON.stringify(source),before);
+});
+
+test('every live monster shares the same reference band and complete ordered rule flow',()=>{
+  const {views,helpers}=setup('live'),entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='monsters').entries;
+  const order=['traits','spellcasting','actions','bonus_actions','reactions','legendary_actions','mythic_actions','lair_actions','regional_effects'];
+  assert.ok(entries.length>0);
+  for(const source of entries){
+    const before=JSON.stringify(source),block=views.statblock(source,helpers),reference=block.byClass('monster-reference-band'),rules=block.byClass('monster-rule-sections');
+    assert.equal(reference.length,1,source.name);assert.equal(rules.length,1,source.name);
+    assert.equal(reference[0].byClass('monster-stat-section').length,0,source.name+' reference contains prose');
+    const sections=rules[0].byClass('monster-stat-section'),positions=sections.map(section=>{
+      const position=order.findIndex(key=>section.className.split(' ').includes('monster-stat-'+key));
+      return position<0?order.length:position;
+    });
+    assert.deepEqual(positions,[...positions].sort((a,b)=>a-b),source.name+' section order');
+    for(const key of order)assert.equal(block.byClass('monster-stat-'+key).length,rules[0].byClass('monster-stat-'+key).length,source.name+' '+key+' outside shared rule flow');
+    for(const row of block.byClass('monster-named-rule')){
+      const bodies=row.children.filter(child=>child.className==='monster-rule-body');
+      assert.equal(bodies.length,1,source.name+' rule body');
+      assert.ok(row.children.every(child=>child===bodies[0]||child.className==='monster-rule-name'),source.name+' detached rule content');
+    }
+    assert.equal(JSON.stringify(source),before,source.name+' source changed');
+  }
 });
 
 test('casting profiles retain differing printed values and standalone slot declarations',()=>{

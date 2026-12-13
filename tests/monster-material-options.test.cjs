@@ -85,12 +85,12 @@ test('upgrade cards distinguish base values from adjusted statistics and rules a
   for(const block of [card,setup().views.statblock(plain(saved))]){
     assert.match(block.byClass('monster-overview-column')[0].textContent,/Base Statistics/);
     assert.match(block.byClass('monster-stat-lead')[0].textContent,/Speed 20 ft\./);
-    assert.match(block.byClass('monster-combat-column')[0].textContent,/Base Actions.*Claw.*Attack \+3/);
+    assert.match(block.byClass('monster-combat-column')[0].textContent,/Base Rules.*Claw.*Attack \+3/);
     const summary=block.byClass('monster-infusion-configuration')[0];
     assert.match(summary.textContent,/Adjusted statistics and rules.*Walking speed 30 ft\..*May cross loose gravel/);
     assert.doesNotMatch(summary.textContent,/40 ft\./);
   }
-  assert.doesNotMatch(views.statblock(fixture()).textContent,/Base Statistics|Base Actions|Adjusted statistics and rules/);
+  assert.doesNotMatch(views.statblock(fixture()).textContent,/Base Statistics|Base Rules|Adjusted statistics and rules/);
 });
 
 test('selected upgrades retain rolled HP, start-of-combat timing and unresolved size combinations',()=>{

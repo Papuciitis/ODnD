@@ -380,14 +380,14 @@
     for(const[key,title]of actionFields){known.add(key);if(!present(d[key]))continue;
       const section=el("section","monster-stat-section monster-stat-"+key);section.append(el(heading(depth+1),"monster-section-heading",title));
       const records=Array.isArray(d[key])?d[key]:object(d[key])?Object.entries(d[key]).map(([name,description])=>({name,description})):[d[key]];
-      for(const record of records){if(!object(record)){section.append(renderValue(record,title));continue;}const row=el("div","monster-named-rule"),name=record.name??"",description=record.description??record.desc;
+      for(const record of records){if(!object(record)){section.append(renderValue(record,title));continue;}const row=el("div","monster-named-rule"),ruleBody=el("div","monster-rule-body"),name=record.name??"",description=record.description??record.desc;
         if(name)row.setAttribute("data-action-name",String(name));row.setAttribute("data-action-field",key);
         if(name){const strong=el("strong","monster-rule-name");strong.append(el("em","",String(name).replace(/\.$/,"")+". "));row.append(strong);}
         if(present(description)){
-          const text=typeof description==="string"?ruleText(description):renderValue(description,title);row.append(text);
+          const text=typeof description==="string"?ruleText(description):renderValue(description,title);ruleBody.append(text);
           if(text.className==="monster-rule-content")row.className+=" monster-rule-with-options";
         }
-        for(const[field,value]of Object.entries(record))if(!["name","description","desc"].includes(field)&&present(value))compact(row,label(field),value,"monster-rule-extra");section.append(row);
+        for(const[field,value]of Object.entries(record))if(!["name","description","desc"].includes(field)&&present(value))compact(ruleBody,label(field),value,"monster-rule-extra");row.append(ruleBody);section.append(row);
       }body.append(section);
     }
     if(Array.isArray(d.material_options)&&d.material_options.length){
@@ -463,28 +463,27 @@
     }
     if(sourceNotes.children.length>1)notes.append(sourceNotes);
     if(Array.isArray(d.spell_references)&&d.spell_references.length){const spells=el("details","monster-stat-note monster-spell-references");spells.append(el("summary","","Current spell rules"));const list=el("ul","monster-spell-list");for(const reference of d.spell_references){const row=el("li");if(helpers.link)row.append(helpers.link(reference.name,{section:"spells",entry:reference.name,group:reference.group},"monster-spell-link"));else row.append(el("strong","",reference.name));if(reference.source_spell&&normalize(reference.source_spell)!==normalize(reference.name))row.append(el("span",""," (replaces "+reference.source_spell+")"));for(const[key,value]of Object.entries(reference))if(!["name","group","source_spell"].includes(key)&&present(value))fold(row,label(key),value,"monster-stat-note",spellReferenceValue);list.append(row);}spells.append(list);notes.append(spells);}
-    const overview=el("div","monster-overview-column"),combat=el("div","monster-combat-column"),encounter=el("div","monster-encounter-grid"),configurations=[];
+    const overview=el("div","monster-overview-column monster-reference-band"),combat=el("div","monster-combat-column monster-rule-sections"),encounter=el("div","monster-encounter-grid"),configurations=[];
     if(upgrades){
       overview.append(el(heading(depth+1),"monster-section-heading","Base Statistics"));
-      combat.append(el(heading(depth+1),"monster-section-heading","Base Actions"));
+      combat.append(el(heading(depth+1),"monster-section-heading","Base Rules"));
     }
-    const children=Array.from(body.children),referenceClasses=["monster-score-grid","monster-score-status","monster-stat-secondary"],encounterClasses=["legendary_actions","mythic_actions","lair_actions","regional_effects"].map(key=>"monster-stat-"+key);
+    const children=Array.from(body.children),referenceClasses=["monster-score-grid","monster-score-status","monster-stat-secondary"],ruleClasses=["traits","spellcasting","actions","bonus_actions","reactions"].map(key=>"monster-stat-"+key),encounterClasses=["legendary_actions","mythic_actions","lair_actions","regional_effects"].map(key=>"monster-stat-"+key);
     const classesOf=child=>String(child.className).split(" "),isReference=child=>referenceClasses.some(name=>classesOf(child).includes(name));
-    const traits=children.find(child=>classesOf(child).includes("monster-stat-traits"));
-    // Keep dominant prose out of the narrow rail; casting and extra rules count
-    // toward the other column so already-balanced profiles retain their layout.
-    const combatLength=children.filter(child=>child!==traits&&!isReference(child)&&!classesOf(child).some(name=>["monster-material-infusions",...encounterClasses].includes(name))).reduce((total,child)=>total+String(child.textContent||"").length,0);
-    const wideTraits=traits&&String(traits.textContent||"").length>combatLength;
+    // Every dossier has the same reading order, independent of rule length.
     for(const child of children){
       const classes=classesOf(child);
       if(classes.includes("monster-material-infusions")){configurations.push(child);continue;}
-      if(encounterClasses.some(name=>classes.includes(name))){encounter.append(child);continue;}
-      const left=isReference(child)||(child===traits&&!wideTraits);(left?overview:combat).append(child);
+      if(isReference(child))overview.append(child);
     }
+    for(const name of ruleClasses)for(const child of children)if(classesOf(child).includes(name))combat.append(child);
+    for(const name of encounterClasses)for(const child of children)if(classesOf(child).includes(name))encounter.append(child);
+    if(encounter.children.length)combat.append(encounter);
+    for(const child of children)if(!isReference(child)&&!classesOf(child).some(name=>["monster-material-infusions",...ruleClasses,...encounterClasses].includes(name)))combat.append(child);
     // append() moves real DOM nodes; replaceChildren also supports lightweight test renderers.
     if(body.replaceChildren)body.replaceChildren(overview,combat);
     else {body.children=[];body.append(overview,combat);}
-    block.append(lead,body);if(encounter.children.length)block.append(encounter);block.append(...configurations);if(notes.children?.length||notes.childElementCount)block.append(notes);return block;
+    block.append(lead,body,...configurations);if(notes.children?.length||notes.childElementCount)block.append(notes);return block;
   }
   const expanded=new Set();
   function expandableList(rows,helpers){
