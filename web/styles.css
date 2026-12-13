@@ -197,16 +197,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 :root {
   color-scheme: light;
   --page: #f6f2e9;
-  --paper: #fffdf8;
-  --ink: #292f29;
+  --paper: #fffefa;
+  --ink: #24392e;
   --green: #19392f;
+  --green-dark: #102b22;
+  --reference-tint: #eaf0e5;
   --teal: #295844;
   --burgundy: #7a2b3b;
-  --muted: #62675c;
-  --line: #dcd5c6;
+  --muted: #596a5c;
+  --line: #d5ded2;
   --gold: #ba995a;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: "Segoe UI", system-ui, Arial, sans-serif;
+  --serif: "Literata", Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   font: 16px/1.55 var(--sans);
   color: var(--ink);
   background: var(--page);
@@ -292,7 +294,7 @@ a { color: var(--teal); }
 button, input, select { font: inherit; }
 select { cursor: pointer; }
 :where(a, input, select, button, summary, [tabindex]):focus-visible {
-  outline: 3px solid #a96414;
+  outline: 3px solid var(--green);
   outline-offset: 3px;
 }
 [hidden] { display: none !important; }
@@ -302,6 +304,7 @@ select { cursor: pointer; }
 }
 .skip-link:focus { position: fixed; top: .5rem; left: .5rem; z-index: 4; background: white; padding: .6rem; }
 .masthead { color: #fffef6; background: var(--green); border-bottom: 1px solid var(--green); }
+.masthead :focus-visible { outline-color: #dbe8d5; }
 .masthead-inner, .page { width: min(100%, 1250px); margin-inline: auto; padding-inline: clamp(1.1rem, 4.7vw, 4rem); }
 .masthead-inner {
   display: flex; align-items: center; justify-content: space-between;
@@ -721,9 +724,9 @@ td p + p { margin-top: .4rem !important; }
 .magic-actions { margin: 0; }
 .monster-manual .monster-tools { margin: -.3rem 0 .85rem; }
 .collection-actions { margin: 0; gap: .7rem; }
-.monster-primary, .button-primary { background: var(--burgundy); border: 1px solid var(--burgundy); color: #fffdf8; border-radius: 4px; font: 600 .93rem var(--sans); min-height: 44px; padding: .6rem 1rem; }
+.monster-primary, .button-primary { background: var(--green); border: 1px solid var(--green); color: var(--paper); border-radius: 4px; font: 600 .93rem var(--sans); min-height: 44px; padding: .6rem 1rem; }
 .monster-primary { background: var(--green); border-color: var(--green); }
-.button-primary:hover { background: #642333; color: #fffdf8; }
+.button-primary:hover { background: var(--green-dark); color: var(--paper); }
 .monster-primary:hover { background: var(--teal); color: #fffdf8; }
 .monster-manual :is(.collection-tools,.utility-menu)[open] > summary { color: var(--green); }
 .button-danger { color: #7a2b3b; border-color: #d2b3ba; }
@@ -1167,13 +1170,13 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 .reference-index .index-heading h1 { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.025em; }
 .reference-index .index-intro { max-width: 68ch; }
 .reference-index .filters { border-color: var(--line); background: var(--reference-tint); padding: .8rem; }
-.reference-index :is(.filters input,.filters select,.button-link), .reference-page .button-link { border-color: #b7c5b5; background: var(--paper); }
+.reference-index :is(.filters input,.filters select,.button-link:not(.button-primary)), .reference-page .button-link:not(.button-primary) { border-color: #b7c5b5; background: var(--paper); }
 .reference-index .groups { gap: .75rem; }
 .reference-index .groups .panel-link { border-color: var(--line); border-radius: 5px; background: var(--paper); padding: 1rem 1.05rem; }
 .reference-index .panel-name { font: 500 1.25rem/1.3 var(--serif); }
 .reference-index .panel-count { font-size: .8rem; }
 .reference-index .panel-examples { font-size: .9rem; }
-.reference-index :is(.groups .panel-link,.result,.button-link,.related-link):hover, .reference-page :is(.button-link,.related-link):hover { background: var(--reference-tint); }
+.reference-index :is(.groups .panel-link,.result,.button-link:not(.button-primary),.related-link):hover, .reference-page :is(.button-link:not(.button-primary),.related-link):hover { background: var(--reference-tint); }
 .reference-index .results { gap: 0 1.5rem; }
 .reference-index .results li { border-color: var(--line); }
 .reference-index .result { border-radius: 3px; padding: .75rem .6rem; }
@@ -1323,4 +1326,15 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 @media (max-width: 610px) {
   .compendium-home .shelves { grid-template-columns: minmax(0,1fr); }
   .compendium-home .shelf-heading { padding: .9rem; }
+}
+
+/* Review documents keep the same quiet surfaces and distinct major sections. */
+:is(.geomancy-review-index,.geomancy-review-page) :is(.geomancy-conversion,.geomancy-reference,.geomancy-drafting-notes,.spreadsheet-version) { background: var(--paper); border-color: var(--line); }
+:is(.geomancy-review-index,.geomancy-review-page) .geomancy-conversion { border-top-color: var(--green); }
+:is(.geomancy-review-index,.geomancy-review-page) .geomancy-conversion-stats { background: var(--reference-tint); }
+:is(.geomancy-review-index,.geomancy-review-page) .geomancy-eyebrow { color: var(--muted); }
+:is(.geomancy-review-index,.geomancy-review-page) :is(.geomancy-reference,.geomancy-review-builder,.spreadsheet-version,.geomancy-rule-context) > h2 { margin: .25rem 0 .85rem; padding: .5rem .75rem; border-left: 3px solid var(--green); border-radius: 0 3px 3px 0; background: var(--reference-tint); color: var(--green); font: 500 1.3rem/1.3 var(--serif); }
+:is(.geomancy-review-index,.geomancy-review-page) .geomancy-rule-heading:not(h2) { font: 600 1rem/1.4 var(--sans); }
+@media print {
+  :is(.geomancy-review-index,.geomancy-review-page) :is(.geomancy-reference,.geomancy-review-builder,.spreadsheet-version,.geomancy-rule-context) > h2 { background: none; border-color: #000; }
 }

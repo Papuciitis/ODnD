@@ -24,7 +24,8 @@ test('reference collections share scoped styling without leaking between routes'
     rules:[entry('Paper guide','Guides',{description:'Full rule text.',sections:[{heading:'Timing',body:{columns:['Step','Rule'],rows:[[1,'Keep complete timing.']]}}]})],
     conditions:[entry('Paper condition','Conditions',{desc:'Full condition rule.',special:'Keep the special restriction.'})],
     'weapon-rules':[entry('Paper reach','Properties','Complete weapon rule.')],
-    'design-notes':[entry('Paper note','Notes')]};
+    'design-notes':[entry('Paper note','Notes')],
+    'geomancy-review':[entry('Paper review','Cantrips',{level:0,effect:'Complete draft rule.'})]};
   const before=JSON.stringify(data),h=boot(data);
   for(const [section,kind,name]of [['rules','rules','Paper guide'],['conditions','conditions','Paper condition'],['weapon-rules','weapon-rules','Paper reach'],['races','races','Paper folk'],['feats','feats','Paper insight'],['backgrounds','backgrounds','Paper wanderer'],['spells','spell','Paper light'],['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
     const modes=['races','feats','backgrounds'].includes(section)?['','&filter=paper','&view=list','&view=pages']:['','&filter=paper'];
@@ -46,9 +47,14 @@ test('reference collections share scoped styling without leaking between routes'
   await h.route('#section=rules&entry=Paper+guide');assert.ok(h.reader.querySelector('.table-scroll'));assert.match(h.reader.textContent,/Keep complete timing\./);
   await h.route('#section=conditions&entry=Paper+condition');assert.match(h.reader.textContent,/Full condition rule\..*Special.*Keep the special restriction\./s);
   await h.route('#section=weapon-rules&entry=Paper+reach');assert.match(h.reader.textContent,/Complete weapon rule\./);
-  for(const route of ['#section=design-notes','#section=design-notes&entry=Paper+note']){
-    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item|spell|races|feats|backgrounds|rules|conditions|weapon-rules)-(?:index|page)\b/);
+  for(const [section,name]of [['design-notes','Paper note'],['geomancy-review','Paper review']]){
+    await h.route('#section='+section);assert.match(h.reader.className,/\breference-index\b/);
+    assert.doesNotMatch(h.reader.className,/\breference-page\b/);
+    await h.route('#'+new URLSearchParams({section,entry:name}));assert.match(h.reader.className,/\breference-page\b/);
+    assert.doesNotMatch(h.reader.className,/\breference-index\b/);assert.match(h.reader.textContent,new RegExp(name));
   }
+  await h.route('#q=paper');assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,/\bsearch-index\b/);
+  assert.doesNotMatch(h.reader.className,/\breference-page\b/);assert.ok(names(h).includes('Paper light'));
   await h.route('#');assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,/\bcompendium-home\b/);
   assert.doesNotMatch(h.reader.className,/\breference-page\b/);assert.equal(h.reader.querySelectorAll('.shelf').length,3);
   assert.equal(JSON.stringify(data),before);

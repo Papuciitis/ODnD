@@ -1093,6 +1093,27 @@ h1, h2, h3, h4 { font-weight: 500; }
   .builder-equipment-preview { border-left-color: var(--green); background: var(--green-tint); }
   .builder-option-preview { background: var(--sheet); }
   .builder-chip { border-color: var(--line); background: var(--green-tint); }
+  .builder-flow .builder-task-heading > button,
+  .builder-flow .builder-option-list > button:not(.builder-option-card),
+  .builder-flow .builder-option-preview .entry-actions > button {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 0; max-width: 100%; min-height: 44px; padding: .5rem .85rem;
+    border: 1px solid var(--strong-line); border-radius: 5px;
+    background: var(--sheet); color: var(--ink);
+    font: 600 .875rem/1.25 var(--sans); text-align: center;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  .builder-flow .builder-task-heading > button:hover:not(:disabled),
+  .builder-flow .builder-option-list > button:not(.builder-option-card):hover:not(:disabled),
+  .builder-flow .builder-option-preview .entry-actions > button:hover:not(:disabled) {
+    background: var(--green-tint); border-color: var(--quiet);
+  }
+  .builder-flow .builder-option-preview .entry-actions > button.primary {
+    color: #fff; background: var(--green); border-color: var(--green);
+  }
+  .builder-flow .builder-option-preview .entry-actions > button.primary:hover:not(:disabled) {
+    background: var(--green-dark); border-color: var(--green-dark);
+  }
   .detail-content > .detail-section > h3 { margin-bottom: .45rem; color: var(--green); font: 600 1rem/1.4 var(--sans); }
   .detail-table th { background: var(--green-tint); }
   .button-danger, .source-warning, .dialog-message { color: var(--red-dark); }
