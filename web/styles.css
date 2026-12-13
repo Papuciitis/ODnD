@@ -630,14 +630,14 @@ td p + p { margin-top: .4rem !important; }
 .monster-score-grid dt { color: var(--monster-muted); font-size: .75rem; font-weight: 500; letter-spacing: .06em; }
 .monster-score-grid dd { margin: .15rem 0 0; font-size: 1.15rem; font-weight: 500; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .monster-score-status { display: block; margin: -.5rem 0 1.1rem; color: var(--monster-muted); font-size: .78rem; }
-.monster-stat-secondary { display: grid; gap: .8rem; padding: 0; margin: 0 0 1.4rem; border: 0; }
+.monster-stat-secondary { display: grid; gap: .65rem; padding: 0; margin: 0 0 1.1rem; border: 0; }
 .monster-stat-secondary .monster-stat-label { display: block; color: var(--monster-muted); font-size: .82rem; font-weight: 500; margin-bottom: .12rem; }
-.monster-stat-section { margin: 0 0 1.5rem; break-inside: auto; }
+.monster-stat-section { margin: 0 0 1.15rem; break-inside: auto; }
 .monster-stat-section:last-child { margin-bottom: 0; }
-.monster-overview-column .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: 1.2rem; }
-.monster-combat-column > .monster-stat-section + .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: 1.2rem; }
-.monster-parchment .monster-section-heading { margin: 0 0 .85rem; padding: 0; border: 0; color: var(--monster-green); font: 500 1.3rem/1.3 var(--monster-serif); letter-spacing: -.015em; break-after: avoid; }
-.monster-named-rule { margin: 0 0 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--monster-rule); break-inside: avoid; }
+.monster-overview-column .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: .9rem; }
+.monster-combat-column > .monster-stat-section + .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: .9rem; }
+.monster-parchment .monster-section-heading { margin: 0 0 .65rem; padding: 0; border: 0; color: var(--monster-green); font: 500 1.3rem/1.3 var(--monster-serif); letter-spacing: -.015em; break-after: avoid; }
+.monster-named-rule { margin: 0 0 .65rem; padding-bottom: .6rem; border-bottom: 1px solid var(--monster-rule); break-inside: avoid; }
 .monster-named-rule:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 .monster-rule-name { display: block; margin-bottom: .3rem; color: #24392e; font-weight: 600; line-height: 1.35; }
 .monster-rule-name > em { font-style: normal; }

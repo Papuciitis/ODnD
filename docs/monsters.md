@@ -6,7 +6,7 @@ Each creature has one complete current definition. Original imports are referenc
 
 ## Field dossier display
 
-The shared reader puts complete HP, AC, Block and Speed values in a strip above the statblock. Abilities, defences and traits form a reference column beside wider spellcasting and actions. Legendary, mythic, lair and regional rules follow below. The same presentation serves standalone creatures, expandable lists, summons and editor previews, stacking to fit each available width and retaining print support.
+The shared reader puts complete HP, AC, Block and Speed values in a strip above the statblock. Abilities and defences form a reference column beside wider spellcasting and actions. Traits use the wider column when their text exceeds the other ordinary combat content; otherwise they remain in the reference column. Casting and additional rules count toward this comparison, so already-balanced profiles keep their arrangement. Legendary, mythic, lair and regional rules follow below. The same presentation serves standalone creatures, expandable lists, summons and editor previews, stacking to fit each available width and retaining print support.
 
 Casting instructions, slot expressions, innate spell lists and other authored casting fields remain with the spellcasting profile. Current spell links and their complete reference rules remain available. No game statistics or descriptions are abbreviated to fit the layout. Optional lore, evidence and Block explanations retain their existing disclosures. The embedded fonts also work in portable HTML without network access.
 

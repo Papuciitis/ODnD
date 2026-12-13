@@ -6,6 +6,7 @@
 - Gave spellcasting and ordinary actions a wider reading column. Legendary, mythic, lair and regional rules have their own sections below the main block, with layouts that stack on narrow screens.
 - Kept complete authored statistics, rule text, spell links, configuration controls and source notes. Caster instructions and innate spell lists now remain visible with their casting profile.
 - Bundled Literata and Source Sans 3 for the monster presentation, including portable pages, without requiring an external font request.
+- Corrected excessive scrolling on trait-heavy creatures: dominant property text uses the wider reading column, while balanced profiles retain their arrangement. Tighter rule spacing applies throughout the shared monster display.
 
 ## 2026-12-12 - Review feedback 5
 

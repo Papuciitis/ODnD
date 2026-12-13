@@ -468,11 +468,18 @@
       overview.append(el(heading(depth+1),"monster-section-heading","Base Statistics"));
       combat.append(el(heading(depth+1),"monster-section-heading","Base Actions"));
     }
-    for(const child of Array.from(body.children)){
-      const classes=String(child.className).split(" ");
+    const children=Array.from(body.children),referenceClasses=["monster-score-grid","monster-score-status","monster-stat-secondary"],encounterClasses=["legendary_actions","mythic_actions","lair_actions","regional_effects"].map(key=>"monster-stat-"+key);
+    const classesOf=child=>String(child.className).split(" "),isReference=child=>referenceClasses.some(name=>classesOf(child).includes(name));
+    const traits=children.find(child=>classesOf(child).includes("monster-stat-traits"));
+    // Keep dominant prose out of the narrow rail; casting and extra rules count
+    // toward the other column so already-balanced profiles retain their layout.
+    const combatLength=children.filter(child=>child!==traits&&!isReference(child)&&!classesOf(child).some(name=>["monster-material-infusions",...encounterClasses].includes(name))).reduce((total,child)=>total+String(child.textContent||"").length,0);
+    const wideTraits=traits&&String(traits.textContent||"").length>combatLength;
+    for(const child of children){
+      const classes=classesOf(child);
       if(classes.includes("monster-material-infusions")){configurations.push(child);continue;}
-      if(["legendary_actions","mythic_actions","lair_actions","regional_effects"].some(key=>classes.includes("monster-stat-"+key))){encounter.append(child);continue;}
-      const left=["monster-score-grid","monster-score-status","monster-stat-secondary","monster-stat-traits"].some(name=>classes.includes(name));(left?overview:combat).append(child);
+      if(encounterClasses.some(name=>classes.includes(name))){encounter.append(child);continue;}
+      const left=isReference(child)||(child===traits&&!wideTraits);(left?overview:combat).append(child);
     }
     // append() moves real DOM nodes; replaceChildren also supports lightweight test renderers.
     if(body.replaceChildren)body.replaceChildren(overview,combat);

@@ -30,6 +30,27 @@ test('dossier puts complete annotated metrics before the reference and action co
   assert.equal(JSON.stringify(source),before);
 });
 
+test('trait-heavy dossiers give long properties the wide reading column without losing rules',()=>{
+  const {views,helpers}=setup(),description='Resolve the complete hold and escape procedure. '.repeat(30);
+  const source=entry({traits:[{name:'Claw Hold',description}],actions:[{name:'Claw',description:'Attack +4; 1d4 damage.'}]}),before=JSON.stringify(source);
+  const block=views.statblock(source,helpers),overview=block.byClass('monster-overview-column')[0],combat=block.byClass('monster-combat-column')[0];
+  assert.equal(overview.byClass('monster-stat-traits').length,0);
+  assert.equal(combat.byClass('monster-stat-traits').length,1);
+  assert.equal(combat.byClass('monster-stat-traits')[0].byClass('monster-rule-description')[0].textContent,description.trim());
+  assert.ok(combat.textContent.indexOf('Claw Hold')<combat.textContent.indexOf('Actions'));
+  assert.equal(combat.all('details').length,0);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('casting and action heavy dossiers retain a balanced reference rail',()=>{
+  const {views,helpers}=setup(),traits=[{name:'Aura',description:'A protective aura. '.repeat(30)}];
+  for(const extra of [{spellcasting:{rules:'Complete casting rules and limitations. '.repeat(50)}},{actions:[{name:'Rays',description:'Resolve the complete ray and its escape procedure. '.repeat(50)}]}]){
+    const block=views.statblock(entry({traits,...extra}),helpers);
+    assert.equal(block.byClass('monster-overview-column')[0].byClass('monster-stat-traits').length,1);
+    assert.equal(block.byClass('monster-combat-column')[0].byClass('monster-stat-traits').length,0);
+  }
+});
+
 test('caster dossiers expose casting rules innate lists and complete slot expressions in the wide column',()=>{
   const {views,helpers}=setup(),source=entry({spellcasting:{level:'9',ability:'Intelligence',save_dc:'14',attack_bonus:'+6',rules:'Share slots; pay all current non-slot costs.',cantrips:['Spark'],spells:{3:['Fireball']},slots:{1:'4',3:'2 + 1 special'},innate:{at_will:['Enchant'],daily:['Ward']},focus_rule:'Keep a free hand.'}}),before=JSON.stringify(source);
   const block=views.statblock(source,helpers),combat=block.byClass('monster-combat-column')[0],overview=block.byClass('monster-overview-column')[0];
