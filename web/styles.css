@@ -1290,3 +1290,21 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 :is(.races-page,.races-index) :is(.field,.chapter) .trait-name { color: var(--green); font: 600 1.05rem/1.45 var(--sans); }
 :is(.races-page,.races-index) .trait-child > .field > :is(h2,h3,h4,h5,h6) { color: var(--green); font: 600 1rem/1.45 var(--sans); }
 :is(.races-page,.races-index) .trait-child + .trait-child { margin-top: .75rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+
+/* Reference rules share the same readable green hierarchy and quiet source notes. */
+:is(.rules-page,.conditions-page,.weapon-rules-page):not(.many-dudes-page) :is(.rule-paragraph,.rule-list) { max-width: 85ch; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+:is(.rules-page,.conditions-page,.weapon-rules-page) > :is(.field,.chapter):not(.magic-provenance) :is(h3,h4,h5,h6) { color: var(--green); font: 600 1rem/1.45 var(--sans); }
+.rules-page .many-dudes-builder { --dude-border: var(--line); }
+.rules-page :is(.many-dudes-status,.many-dudes-score-budget,.many-dudes-estimate) { background: var(--reference-tint); border-color: var(--line); color: var(--green); }
+.rules-page .many-dudes-intro .eyebrow, .rules-page .many-dudes-estimate .many-dudes-cr { color: var(--green); }
+.rules-page .many-dudes-estimate .many-dudes-cr { font-family: var(--serif); }
+.rules-page .many-dudes-field :is(input,select) { background: var(--paper); }
+.rules-page .many-dudes-builder button:not(.monster-primary):not([role="tab"]) { background: var(--paper); border-color: var(--line); color: var(--green); }
+.rules-page .many-dudes-builder button:not(.monster-primary):not([role="tab"]):hover { background: var(--reference-tint); }
+.rules-page .many-dudes-builder button.monster-primary { background: var(--green); border-color: var(--green); color: var(--paper); }
+@media screen {
+  .article.reference-page.many-dudes-page { container: none; max-width: none; padding: clamp(1rem, 1.8vw, 2rem); }
+}
+@media (max-width: 480px) {
+  :is(.rules-index,.conditions-index,.weapon-rules-index) .groups { grid-template-columns: minmax(0,1fr); }
+}

@@ -21,9 +21,12 @@ test('reference collections share scoped styling without leaking between routes'
     spells:[entry('Paper light','Arcane cantrips',{lvl:'0',effect:'Complete light rule.'})],races:[entry('Paper folk','Ancestries')],
     feats:[entry('Paper insight','',{description:'Complete insight rule.',requirements:[{text:'Wisdom 13+'}]})],
     backgrounds:[entry('Paper wanderer','Backgrounds',{proficiencies:'Survival',Shelter:'Complete shelter rule.'})],
-    rules:[entry('Paper guide','Guides')],conditions:[entry('Paper condition','Conditions')]};
+    rules:[entry('Paper guide','Guides',{description:'Full rule text.',sections:[{heading:'Timing',body:{columns:['Step','Rule'],rows:[[1,'Keep complete timing.']]}}]})],
+    conditions:[entry('Paper condition','Conditions',{desc:'Full condition rule.',special:'Keep the special restriction.'})],
+    'weapon-rules':[entry('Paper reach','Properties','Complete weapon rule.')],
+    'design-notes':[entry('Paper note','Notes')]};
   const before=JSON.stringify(data),h=boot(data);
-  for(const [section,kind,name]of [['races','races','Paper folk'],['feats','feats','Paper insight'],['backgrounds','backgrounds','Paper wanderer'],['spells','spell','Paper light'],['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
+  for(const [section,kind,name]of [['rules','rules','Paper guide'],['conditions','conditions','Paper condition'],['weapon-rules','weapon-rules','Paper reach'],['races','races','Paper folk'],['feats','feats','Paper insight'],['backgrounds','backgrounds','Paper wanderer'],['spells','spell','Paper light'],['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
     const modes=['races','feats','backgrounds'].includes(section)?['','&filter=paper','&view=list','&view=pages']:['','&filter=paper'];
     for(const suffix of modes){
       await h.route('#section='+section+suffix);
@@ -40,8 +43,11 @@ test('reference collections share scoped styling without leaking between routes'
   await h.route('#section=classes&entry=Battle+master');assert.match(h.reader.className,/\bclass-page\b/);
   await h.route('#section=feats&entry=Paper+insight');assert.match(h.reader.textContent,/Wisdom 13\+/);
   await h.route('#section=backgrounds&entry=Paper+wanderer');assert.match(h.reader.textContent,/Survival.*Complete shelter rule\./s);
-  for(const route of ['#section=rules','#section=rules&entry=Paper+guide','#section=conditions&entry=Paper+condition','#']){
-    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item|spell|races|feats|backgrounds)-(?:index|page)\b/);
+  await h.route('#section=rules&entry=Paper+guide');assert.ok(h.reader.querySelector('.table-scroll'));assert.match(h.reader.textContent,/Keep complete timing\./);
+  await h.route('#section=conditions&entry=Paper+condition');assert.match(h.reader.textContent,/Full condition rule\..*Special.*Keep the special restriction\./s);
+  await h.route('#section=weapon-rules&entry=Paper+reach');assert.match(h.reader.textContent,/Complete weapon rule\./);
+  for(const route of ['#section=design-notes','#section=design-notes&entry=Paper+note','#']){
+    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item|spell|races|feats|backgrounds|rules|conditions|weapon-rules)-(?:index|page)\b/);
   }
   assert.equal(JSON.stringify(data),before);
 });

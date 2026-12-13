@@ -359,7 +359,7 @@
     if (section.key === "classes") reader.classList.add("reference-index", "class-index");
     else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-index", "item-index");
     else if (section.key === "spells") reader.classList.add("reference-index", "spell-index");
-    else if (["races", "feats", "backgrounds"].includes(section.key)) reader.classList.add("reference-index", section.key + "-index");
+    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules"].includes(section.key)) reader.classList.add("reference-index", section.key + "-index");
     const review = section.key === "geomancy-review";
     if (review && geomancyReview) {
       params = reviewFilters(section, params);
@@ -1216,7 +1216,7 @@
     if (section.key === "classes") reader.classList.add("reference-page", "class-page");
     else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-page", "item-page");
     else if (section.key === "spells") reader.classList.add("reference-page", "spell-page");
-    else if (["races", "feats", "backgrounds"].includes(section.key)) reader.classList.add("reference-page", section.key + "-page");
+    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules"].includes(section.key)) reader.classList.add("reference-page", section.key + "-page");
     const base = {section: section.key};
     const parts = [[section.title, base]];
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
