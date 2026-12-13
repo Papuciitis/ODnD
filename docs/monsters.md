@@ -4,6 +4,12 @@ The manual keeps its creature profiles in canonical family files, including spel
 
 Each creature has one complete current definition. Original imports are reference evidence under `reference/monsters/`, outside published rules. The old shared `custom.yaml` replacement layer is retired. See [source organization](monster-organization.md) and [adding creatures](../data/monsters/README.md).
 
+## Field dossier display
+
+The shared reader puts complete HP, AC, Block and Speed values in a strip above the statblock. Abilities, defences and traits form a reference column beside wider spellcasting and actions. Legendary, mythic, lair and regional rules follow below. The same presentation serves standalone creatures, expandable lists, summons and editor previews, stacking to fit each available width and retaining print support.
+
+Casting instructions, slot expressions, innate spell lists and other authored casting fields remain with the spellcasting profile. Current spell links and their complete reference rules remain available. No game statistics or descriptions are abbreviated to fit the layout. Optional lore, evidence and Block explanations retain their existing disclosures. The embedded fonts also work in portable HTML without network access.
+
 ## Ability lists
 
 For abilities with several rays, breath types, riders or roll outcomes, keep the shared action/targeting rules first, then put each option on its own bullet line in a literal description. Use `*`, `-` or `•` followed by a space. An option's label before a colon appears in bold; indent wrapped lines by two spaces to keep them in the same option. A blank line ends the list, so shared restrictions can follow as their own paragraph. The normal monster editor and complete-family YAML export retain this formatting. Ordinary descriptions remain ordinary prose.

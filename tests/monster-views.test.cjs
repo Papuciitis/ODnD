@@ -18,6 +18,81 @@ function setup(kind='fixture'){
 }
 const entry=(details={})=>({name:'Steel wyrmling',group:'Dragons',source:'monsters/steel-dragons.yaml',details:{meta:'Medium dragon, lawful neutral',cr:'1/2',ac:'16 (natural armor)',hp:'30 (4d8 + 12)',block:'2 / +4',speed:'30 ft., fly 60 ft.',abilities:{str:'15',dex:'10',con:'16',int:'12',wis:'11',cha:'13'},...details}});
 
+test('dossier puts complete annotated metrics before the reference and action columns',()=>{
+  const {views,helpers}=setup(),source=entry({hp:'8d8 + 16 (52); optional 60',block:'3 pool / +4 check',speed:'30 ft., fly 60 ft. (hover)'}),before=JSON.stringify(source);
+  const block=views.statblock(source,helpers),lead=block.byClass('monster-stat-lead')[0],body=block.byClass('monster-stat-body')[0];
+  assert.ok(block.children.indexOf(lead)>=0);
+  assert.ok(block.children.indexOf(lead)<block.children.indexOf(body));
+  assert.equal(lead.byClass('monster-stat-metric').length,4);
+  for(const key of ['ac','hp','block','speed'])assert.ok(lead.textContent.includes(source.details[key]));
+  assert.equal(body.byClass('monster-stat-lead').length,0);
+  assert.equal(block.byClass('monster-stat-challenge')[0].textContent,'CR 1/2');
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('caster dossiers expose casting rules innate lists and complete slot expressions in the wide column',()=>{
+  const {views,helpers}=setup(),source=entry({spellcasting:{level:'9',ability:'Intelligence',save_dc:'14',attack_bonus:'+6',rules:'Share slots; pay all current non-slot costs.',cantrips:['Spark'],spells:{3:['Fireball']},slots:{1:'4',3:'2 + 1 special'},innate:{at_will:['Enchant'],daily:['Ward']},focus_rule:'Keep a free hand.'}}),before=JSON.stringify(source);
+  const block=views.statblock(source,helpers),combat=block.byClass('monster-combat-column')[0],overview=block.byClass('monster-overview-column')[0];
+  assert.equal(overview.byClass('monster-stat-spellcasting').length,0);
+  const casting=combat.byClass('monster-stat-spellcasting')[0];assert.ok(casting);
+  for(const text of ['Share slots; pay all current non-slot costs.','Intelligence','14','+6','9','Spark','Fireball','2 + 1 special','Enchant','Ward','Keep a free hand.'])assert.ok(casting.textContent.includes(text),text);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('large dossiers keep every action category visible and put encounter rules below the main columns',()=>{
+  const {views,helpers}=setup(),fields=['actions','bonus_actions','reactions','legendary_actions','mythic_actions','lair_actions','regional_effects'],details={traits:[{name:'Living armor',description:'Reduce each hit by 2.'}],custom_rule:'Repeat a save at the end of the turn.'};
+  for(const key of fields)details[key]=[{name:key,description:key+' complete rule.'}];
+  const source=entry(details),before=JSON.stringify(source),block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],encounter=block.byClass('monster-encounter-grid')[0];
+  assert.ok(encounter);assert.ok(block.children.indexOf(encounter)>block.children.indexOf(body));
+  assert.equal(body.byClass('monster-overview-column')[0].byClass('monster-stat-traits').length,1);
+  for(const key of fields){const parent=['legendary_actions','mythic_actions','lair_actions','regional_effects'].includes(key)?encounter:body;assert.equal(parent.byClass('monster-stat-'+key).length,1);assert.ok(parent.textContent.includes(key+' complete rule.'));}
+  assert.ok(body.textContent.includes(details.custom_rule));
+  assert.equal(body.all('details').length,0);assert.equal(encounter.all('details').length,0);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('casting profiles retain differing printed values and standalone slot declarations',()=>{
+  const {views,helpers}=setup();
+  const block=views.statblock(entry({spell_attack:'+8',spell_save_dc:'18',casting_ability:'CHA +5',spellcasting:{ability:'Charisma',attack_bonus:'+7',save_dc:'17'}}),helpers);
+  const casting=block.byClass('monster-stat-spellcasting')[0];
+  for(const text of ['+8','18','CHA +5','Charisma','+7','17'])assert.ok(casting.textContent.includes(text),text);
+  const slots=views.statblock(entry({spell_slots:{2:'1d4 slots'},metamagic:'Quicken twice per day.'}),helpers);
+  assert.ok(slots.byClass('monster-stat-spellcasting')[0].textContent.includes('1d4 slots'));
+  assert.ok(slots.byClass('monster-stat-spellcasting')[0].textContent.includes('Quicken twice per day.'));
+});
+
+test('casting profiles preserve distinct nested slot declarations without object coercion',()=>{
+  const {views,helpers}=setup();
+  const block=views.statblock(entry({spell_slots:{1:{uses:'1d4',recovery:'one week'},2:0},spellcasting:{slots:{3:'2 special slots'}}}),helpers);
+  const text=block.byClass('monster-stat-spellcasting')[0].textContent;
+  for(const value of ['1d4','one week','2 special slots'])assert.ok(text.includes(value),value);
+  assert.doesNotMatch(text,/\[object Object\]/);
+  const empty=views.statblock(entry({spell_slots:{2:'3 slots'},spellcasting:{slots:{}}}),helpers);
+  assert.ok(empty.byClass('monster-stat-spellcasting')[0].textContent.includes('3 slots'));
+});
+
+test('prose casting profiles show known spell links and per-use rules without duplicate aliases',()=>{
+  const {views,helpers}=setup();
+  const source=entry({spellcasting:'Uses Intelligence; the current linked spells apply.',limited_spell_uses:'Ward is available twice each day.',spell_references:[{name:'Ward',group:'Arcane spells',source_spell:'Shield'},{name:'Ward',group:'Arcane spells',source_spell:'Mage armor'},{name:'Spark',group:'Arcane cantrips'}]});
+  const block=views.statblock(source,helpers),casting=block.byClass('monster-stat-spellcasting')[0];
+  assert.ok(casting.textContent.includes(source.details.limited_spell_uses));
+  assert.deepEqual(casting.all('a').map(link=>link.textContent),['Ward','Spark']);
+  assert.ok(!block.byClass('monster-stat-notes')[0].textContent.includes(source.details.limited_spell_uses));
+});
+
+test('ordinary rule bullets survive and explicit casting runs work without spell reference metadata',()=>{
+  const {views,helpers}=setup();
+  const plain=views.statblock(entry({additional_rules:'Conditions:\n* Repeat its save each turn.'}),helpers);
+  assert.ok(plain.byClass('monster-stat-body')[0].textContent.includes('Repeat its save each turn.'));
+  assert.equal(plain.byClass('monster-stat-spellcasting').length,0);
+  const mixed=views.statblock(entry({additional_rules:'It can cast the following spells:\nAt will: Echo\n* Echo requires silence.\nConditions:\n* Repeat its save each turn.'}),helpers);
+  const casting=mixed.byClass('monster-stat-spellcasting')[0];
+  assert.ok(casting.textContent.includes('At will: Echo'));
+  assert.ok(casting.textContent.includes('Echo requires silence.'));
+  assert.ok(!casting.textContent.includes('Repeat its save each turn.'));
+  assert.ok(mixed.byClass('monster-stat-body')[0].textContent.includes('Repeat its save each turn.'));
+});
+
 test('named ability options render as real bullets with separate shared rules',()=>{
   const {views,helpers}=setup();
   const description='Action; choose two different rays.\n\n* Freeze: DC 16 Dexterity save; 22 (5d8) cold damage.\n* Ice: DC 16 Constitution save or Snared.\n  Repeat the check before acting.\n\nThese save-only rays cannot be Blocked.';

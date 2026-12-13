@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-13 - Monster field dossiers
+
+- Refreshed monster pages, expandable statblocks, summons and editor previews with the forest-green field dossier style, neutral paper, clearer headings and a prominent combat-statistics strip.
+- Gave spellcasting and ordinary actions a wider reading column. Legendary, mythic, lair and regional rules have their own sections below the main block, with layouts that stack on narrow screens.
+- Kept complete authored statistics, rule text, spell links, configuration controls and source notes. Caster instructions and innate spell lists now remain visible with their casting profile.
+- Bundled Literata and Source Sans 3 for the monster presentation, including portable pages, without requiring an external font request.
+
 ## 2026-12-12 - Review feedback 5
 
 - Skipped thirty unchanged records and applied twenty new or revised records. Eight approvals leave Pending reviews, including Animal Companion's punctuation fix confirmed in chat; other requested corrections keep their open review status.

@@ -272,19 +272,21 @@
       if(helpers.titleRoute&&helpers.link)title.append(helpers.link(helpers.titleLabel||cap(entry.name),helpers.titleRoute,"monster-page-link"));
       header.append(title);
     }
-    if(meta.summary)header.append(el("p","monster-stat-meta",(upgrades?"Base form: ":"")+meta.summary));if(d.status)header.append(el("p","monster-stat-status",d.status));block.append(header);
+    if(meta.summary)header.append(el("p","monster-stat-meta",(upgrades?"Base form: ":"")+meta.summary));if(d.status)header.append(el("p","monster-stat-status",d.status));
+    if(meta.cr)header.append(el("span","monster-stat-challenge","CR "+meta.cr));block.append(header);
     const body=el("div","monster-stat-body"),lead=el("div","monster-stat-lead");
-    for(const key of ["ac","hp","block","speed"]){known.add(key);if(present(d[key]))compact(lead,label(key),d[key]);}body.append(lead);
+    for(const key of ["hp","ac","block","speed"]){known.add(key);if(present(d[key]))compact(lead,label(key),d[key],"monster-stat-line monster-stat-metric");}
     const scores=el("dl","monster-score-grid");scores.setAttribute("aria-label","Ability scores and modifiers");
     for(const key of globalThis.RulesConfig.abilityCodes){const item=el("div","monster-score"),value=ability(entry,key);item.setAttribute("title",value.title);item.setAttribute("data-ability",key);item.append(el("dt","",key.toUpperCase()),el("dd","",value.text));scores.append(item);}if(!meta.types.includes("object")||Object.keys(d.abilities||{}).length)body.append(scores);
     if(normalize(d.ability_score_status)==="reconstructed"){const badge=el("span","monster-score-status","Reconstructed scores");badge.setAttribute("title",d.source_ability_scores?.note||"Scores reconstructed from the source modifiers. Original modifiers are preserved in source notes.");body.append(badge);}
     const secondary=el("div","monster-stat-secondary");
-    for(const key of Object.keys(fieldLabels).filter(key=>!["ac","hp","block","speed","cr"].includes(key))){known.add(key);if(present(d[key]))compact(secondary,label(key),d[key]);}
-    if(meta.cr||present(d.xp))compact(secondary,"Challenge",[meta.cr,present(d.xp)?"("+d.xp+" XP)":""].filter(Boolean).join(" "));body.append(secondary);
-    const refs=Array.isArray(d.spell_references)?d.spell_references:[],spellRows=new Map();
+    for(const key of Object.keys(fieldLabels).filter(key=>!["ac","hp","block","speed","cr"].includes(key))){known.add(key);if(present(d[key])&&!["spell_save_dc","spell_attack","casting_ability"].includes(key))compact(secondary,label(key),d[key]);}
+    if(present(d.xp))compact(secondary,"XP",d.xp);body.append(secondary);
+    const refs=Array.isArray(d.spell_references)?d.spell_references:[],spellRows=new Map(),visibleSpells=new Set();
+    const spellIdentity=ref=>JSON.stringify([normalize(ref.name),normalize(ref.group)]);
     function linked(text){
       const span=el("span","monster-rule-description"),names=[...new Set(refs.flatMap(ref=>[ref.name,ref.source_spell]).filter(Boolean))].sort((a,b)=>b.length-a.length);
-      if(!helpers.link||!names.length){span.append(el("span","",text));return span;}
+      if(!names.length){span.append(el("span","",text));return span;}
 
       // Match literal spell names; punctuation in titles has no regex meaning.
       let cursor=0;const lower=text.toLowerCase();
@@ -293,7 +295,8 @@
         if(!best){span.append(el("span","",text.slice(cursor)));break;}
         if(best.at>cursor)span.append(el("span","",text.slice(cursor,best.at)));
         const ref=refs.find(ref=>[ref.name,ref.source_spell].some(name=>normalize(name)===normalize(best.name)));
-        span.append(helpers.link(text.slice(best.at,best.at+best.name.length),{section:"spells",entry:ref.name,group:ref.group},"monster-spell-link"));cursor=best.at+best.name.length;
+        visibleSpells.add(spellIdentity(ref));
+        span.append(helpers.link?helpers.link(text.slice(best.at,best.at+best.name.length),{section:"spells",entry:ref.name,group:ref.group},"monster-spell-link"):el("span","",text.slice(best.at,best.at+best.name.length)));cursor=best.at+best.name.length;
       }return span;
     }
     function ruleText(text){
@@ -333,22 +336,44 @@
     const casting=d.spellcasting,innate=(d.traits||[]).filter(row=>/spellcasting/i.test(row.name||""));
     d.traits=(d.traits||[]).filter(row=>!/spellcasting/i.test(row.name||""));
     const innateLines=typeof d.additional_rules==="string"?d.additional_rules.split("\n"):[];
-    const castingLines=innateLines.filter(line=>/cast the following spells|^At will:|^\d+\/day|^\*/i.test(line.trim()));
-    if(castingLines.length){const remaining=innateLines.filter(line=>!castingLines.includes(line)).join("\n");if(remaining)d.additional_rules=remaining;else delete d.additional_rules;}
+    const castingLines=[],remainingLines=[];let castingRun=false;
+    for(const line of innateLines){
+      const text=line.trim(),marker=/cast the following spells|^At will:|^\d+\/day/i.test(text);
+      if(marker||(castingRun&&/^\*/.test(text))){castingLines.push(line);castingRun=true;}
+      else {remainingLines.push(line);if(text)castingRun=false;}
+    }
+    if(castingLines.length){const remaining=remainingLines.join("\n").trim();if(remaining)d.additional_rules=remaining;else delete d.additional_rules;}
 
-    if(refs.length||casting||innate.length){
+    if(refs.length||casting||innate.length||castingLines.length||[d.spell_attack,d.spell_save_dc,d.casting_ability,d.spell_slots,d.metamagic,d.limited_spell_uses].some(present)){
       const section=el("section","monster-stat-section monster-stat-spellcasting");section.append(el(heading(depth+1),"monster-section-heading","Spellcasting"));
+      const summary=el("div","monster-casting-summary");
+      for(const [title,value]of [["Caster level",object(casting)?casting.level:null],["Casting ability",d.casting_ability??(object(casting)?casting.ability:null)],["Spell attack",d.spell_attack??(object(casting)?casting.attack_bonus:null)],["Save DC",d.spell_save_dc??(object(casting)?casting.save_dc:null)]])if(present(value))compact(summary,title,value);
+      if(object(casting))for(const [title,printed,profile]of [["Profile casting ability",d.casting_ability,casting.ability],["Profile spell attack",d.spell_attack,casting.attack_bonus],["Profile save DC",d.spell_save_dc,casting.save_dc]])if(present(printed)&&present(profile)&&String(printed)!==String(profile))compact(summary,title,profile);
+      if(summary.children.length)section.append(summary);
+      if(present(d.limited_spell_uses))compact(section,"Spell use rules",d.limited_spell_uses);
+      function castingSlots(title,value){
+        if(!present(value)||(object(value)&&!Object.keys(value).length))return;
+        const simple=object(value)&&Object.values(value).every(item=>!object(item)&&!Array.isArray(item));
+        compact(section,title,simple?Object.entries(value).map(([level,count])=>`Level ${level}: ${count}`).join("; "):value,"monster-stat-line monster-casting-slots");
+      }
       for(const row of innate)section.append(linked(row.description||""));
       for(const line of castingLines){const row=el("div","monster-casting-list");row.append(linked(line));section.append(row);}
       if(object(casting)){
-        if(casting.description)section.append(linked(casting.description));
-        if(casting.ability)compact(section,"Casting ability",casting.ability);
+        for(const key of ["description","rules"])if(present(casting[key]))section.append(typeof casting[key]==="string"?ruleText(casting[key]):renderValue(casting[key],label(key)));
         if(casting.cantrips?.length)(()=>{const row=el("div","monster-casting-list");row.append(el("strong","","At will: "),linked(casting.cantrips.join(", ")));section.append(row);})();
         for(const [level,names]of Object.entries(casting.spells||{})){const row=el("div","monster-casting-list");row.append(el("strong","",`Level ${level}: `),linked(names.join(", ")));section.append(row);}
-        const slots=casting.slots||d.spell_slots;if(slots)compact(section,"Spell slots",Object.entries(slots).map(([level,count])=>`Level ${level}: ${count}`).join("; "));
+        if(present(casting.innate)){
+          if(object(casting.innate))for(const [use,names]of Object.entries(casting.innate)){const row=el("div","monster-casting-list");row.append(el("strong","","Innate "+(use==="at_will"?"at will":label(use))+": "),Array.isArray(names)?linked(names.join(", ")):renderValue(names,label(use)));section.append(row);}
+          else compact(section,"Innate spells",casting.innate);
+        }
+        const castingKeys=new Set(["level","ability","save_dc","attack_bonus","description","rules","cantrips","spells","slots","innate"]);
+        for(const [key,value]of Object.entries(casting))if(!castingKeys.has(key)&&present(value))compact(section,label(key),value);
       }else if(casting)section.append(linked(String(casting)));
+      castingSlots("Spell slots",d.spell_slots);
+      if(object(casting)&&JSON.stringify(casting.slots)!==JSON.stringify(d.spell_slots))castingSlots(present(d.spell_slots)?"Profile spell slots":"Spell slots",casting.slots);
       for(const {ref,label}of spellRows.values()){const row=el("div","monster-casting-list");if(label)row.append(el("strong","",label+": "));row.append(linked(ref.name));section.append(row);}
-      if(!casting&&!castingLines.length){const used=new Set([...spellRows.values()].map(row=>normalize(row.ref.name)));const other=[...new Map(refs.filter(ref=>!used.has(normalize(ref.name))).map(ref=>[normalize(ref.name),ref])).values()];if(other.length){const row=el("div","monster-casting-list");row.append(linked(other.map(ref=>ref.name).join(", ")));section.append(row);}}
+      const other=[...new Map(refs.filter(ref=>!visibleSpells.has(spellIdentity(ref))).map(ref=>[spellIdentity(ref),ref])).values()];
+      if(other.length){const row=el("div","monster-casting-list");row.append(el("strong","","Known spells: "));for(const [index,ref]of other.entries()){if(index)row.append(el("span","",", "));row.append(helpers.link?helpers.link(ref.name,{section:"spells",entry:ref.name,group:ref.group},"monster-spell-link"):el("span","",ref.name));}section.append(row);}
       if(d.metamagic)compact(section,"Metamagic",d.metamagic);
       body.append(section);
     }
@@ -428,7 +453,6 @@
       creation.append(list);notes.append(creation);
     }
     if(d.hp_max_variant)fold(notes,"Optional hit points",d.hp_max_variant);
-    if(d.limited_spell_uses)fold(notes,"Spell use rules",d.limited_spell_uses);
     if(present(d.notes))fold(notes,"Notes",d.notes);
     if(present(d.block_rules)){known.add("block_rules");fold(notes,"How this creature blocks",d.block_rules);}
     for(const[key,value]of Object.entries(d)){
@@ -439,16 +463,21 @@
     }
     if(sourceNotes.children.length>1)notes.append(sourceNotes);
     if(Array.isArray(d.spell_references)&&d.spell_references.length){const spells=el("details","monster-stat-note monster-spell-references");spells.append(el("summary","","Current spell rules"));const list=el("ul","monster-spell-list");for(const reference of d.spell_references){const row=el("li");if(helpers.link)row.append(helpers.link(reference.name,{section:"spells",entry:reference.name,group:reference.group},"monster-spell-link"));else row.append(el("strong","",reference.name));if(reference.source_spell&&normalize(reference.source_spell)!==normalize(reference.name))row.append(el("span",""," (replaces "+reference.source_spell+")"));for(const[key,value]of Object.entries(reference))if(!["name","group","source_spell"].includes(key)&&present(value))fold(row,label(key),value,"monster-stat-note",spellReferenceValue);list.append(row);}spells.append(list);notes.append(spells);}
-    const overview=el("div","monster-overview-column"),combat=el("div","monster-combat-column"),configurations=[];
+    const overview=el("div","monster-overview-column"),combat=el("div","monster-combat-column"),encounter=el("div","monster-encounter-grid"),configurations=[];
     if(upgrades){
       overview.append(el(heading(depth+1),"monster-section-heading","Base Statistics"));
-      combat.append(el(heading(depth+1),"monster-section-heading","Base Actions and Traits"));
+      combat.append(el(heading(depth+1),"monster-section-heading","Base Actions"));
     }
-    for(const child of Array.from(body.children)){if(String(child.className).split(" ").includes("monster-material-infusions")){configurations.push(child);continue;}const left=["monster-stat-lead","monster-score-grid","monster-score-status","monster-stat-secondary","monster-stat-spellcasting"].some(name=>String(child.className).split(" ").includes(name));(left?overview:combat).append(child);}
+    for(const child of Array.from(body.children)){
+      const classes=String(child.className).split(" ");
+      if(classes.includes("monster-material-infusions")){configurations.push(child);continue;}
+      if(["legendary_actions","mythic_actions","lair_actions","regional_effects"].some(key=>classes.includes("monster-stat-"+key))){encounter.append(child);continue;}
+      const left=["monster-score-grid","monster-score-status","monster-stat-secondary","monster-stat-traits"].some(name=>classes.includes(name));(left?overview:combat).append(child);
+    }
     // append() moves real DOM nodes; replaceChildren also supports lightweight test renderers.
     if(body.replaceChildren)body.replaceChildren(overview,combat);
     else {body.children=[];body.append(overview,combat);}
-    block.append(body,...configurations);if(notes.children?.length||notes.childElementCount)block.append(notes);return block;
+    block.append(lead,body);if(encounter.children.length)block.append(encounter);block.append(...configurations);if(notes.children?.length||notes.childElementCount)block.append(notes);return block;
   }
   const expanded=new Set();
   function expandableList(rows,helpers){

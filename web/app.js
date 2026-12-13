@@ -1213,7 +1213,10 @@
     crumbs(parts);
     const header = el("header", "entry-heading");
     header.append(heading(cap(entry.name)), entryNavigation(section, entry));
-    if (section.key === "monsters" && monsterViews) header.querySelector("h1")?.classList.add("sr-only");
+    if (section.key === "monsters" && monsterViews) {
+      header.classList.add("monster-entry-heading");
+      header.querySelector("h1")?.classList.add("sr-only");
+    }
     const links = relatedLinks(section, entry);
     if (links.childElementCount) header.append(links);
     if (globalThis.ReviewFeedback) header.append(globalThis.ReviewFeedback.renderRequest(section.key, entry, {el}));
