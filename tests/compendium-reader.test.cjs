@@ -15,12 +15,12 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
-test('classes and both item collections share scoped reference styling without leaking between routes',async()=>{
+test('classes spells and both item collections share scoped reference styling without leaking between routes',async()=>{
   const data={classes:classData,items:[entry('Paper saber','Blades',{type:'martial',damage:'1d8',properties:['versatile 1d10'],maneuvers:[{name:'Thrust',description:'Complete thrust rule.'}]})],
     'magic-items':[entry('Glass ward','Rare',{rarity:'Rare',description:'Complete ward rule.'})],
-    spells:[entry('Paper light','Arcane cantrips',{lvl:'0',effect:'Complete light rule.'})],races:[entry('Paper folk','Ancestries')]};
+    spells:[entry('Paper light','Arcane cantrips',{lvl:'0',effect:'Complete light rule.'})],races:[entry('Paper folk','Ancestries')],rules:[entry('Paper guide','Guides')]};
   const before=JSON.stringify(data),h=boot(data);
-  for(const [section,kind,name]of [['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
+  for(const [section,kind,name]of [['spells','spell','Paper light'],['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
     for(const suffix of ['', '&filter=paper']){
       await h.route('#section='+section+suffix);
       assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,new RegExp('\\b'+kind+'-index\\b'));
@@ -34,10 +34,34 @@ test('classes and both item collections share scoped reference styling without l
   await h.route('#section=items&entry=Paper+saber');
   for(const text of ['1d8','versatile 1d10','Complete thrust rule.'])assert.ok(h.reader.textContent.includes(text));
   await h.route('#section=classes&entry=Battle+master');assert.match(h.reader.className,/\bclass-page\b/);
-  for(const route of ['#section=spells','#section=spells&entry=Paper+light','#section=races&entry=Paper+folk','#']){
-    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item)-(?:index|page)\b/);
+  for(const route of ['#section=rules','#section=rules&entry=Paper+guide','#section=races&entry=Paper+folk','#']){
+    await h.route(route);assert.doesNotMatch(h.reader.className,/\breference-(?:index|page)\b|\b(?:class|item|spell)-(?:index|page)\b/);
   }
   assert.equal(JSON.stringify(data),before);
+});
+
+test('short and long spells keep effects higher levels and complete upgrade options in one open flow',async()=>{
+  for(const repeat of [1,180]){
+    const spell=entry('Paper ward','Arcane cantrips',{lvl:0,effect:'Keep the complete ward procedure. '.repeat(repeat),upgrades:'Printed upgrades.',higher_levels:'Spend the higher slot and keep its cost.'});
+    spell.spellUpgrades={meta:{id:'hidden-list',name:'Ward variations',desc:'Choose at the printed levels.'},items:[
+      {id:'hidden-option',name:'Bright echo',desc:'Preserve the complete first rule.'},
+      {id:'second-option',name:'Named opener',desc:'Named opener. Preserve the complete second rule.'}
+    ]};
+    const before=JSON.stringify(spell),h=boot({spells:[spell]});
+    await h.route('#section=spells&entry=Paper+ward');
+    const blocks=h.reader.querySelectorAll('.spell-rule-section');
+    assert.deepEqual(blocks.map(block=>block.querySelector('h2').textContent),['Effect','Ward variations','At higher levels']);
+    assert.equal(h.reader.querySelectorAll('.chapter').length,0);
+    assert.equal(h.document.getElementById('chapter-picker'),null);
+    assert.equal(blocks[0].querySelector('.rule-paragraph').textContent,spell.details.effect.trim());
+    const options=h.reader.querySelectorAll('.spell-upgrade-option');assert.equal(options.length,2);
+    assert.match(options[0].textContent,/Bright echo.*Preserve the complete first rule\./s);
+    assert.equal(options[1].querySelectorAll('h3').length,0);
+    assert.equal((options[1].textContent.match(/Named opener/g)||[]).length,1);
+    assert.match(blocks[2].textContent,/Spend the higher slot and keep its cost\./);
+    assert.doesNotMatch(h.reader.textContent,/hidden-list|hidden-option|second-option/);
+    assert.equal(JSON.stringify(spell),before);
+  }
 });
 
 test('named rule links find current titles regardless of capitalization', async () => {

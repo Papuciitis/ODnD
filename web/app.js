@@ -358,6 +358,7 @@
     if (section.key === "monsters") reader.className = "monster-manual";
     if (section.key === "classes") reader.classList.add("reference-index", "class-index");
     else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-index", "item-index");
+    else if (section.key === "spells") reader.classList.add("reference-index", "spell-index");
     const review = section.key === "geomancy-review";
     if (review && geomancyReview) {
       params = reviewFilters(section, params);
@@ -858,7 +859,10 @@
     const result=fragment();
     if(list.intro)result.append(prose(list.intro));
     for(const item of list.items){
-      result.append(item.heading?textField(item.heading,item.desc,depth,prose):prose(item.desc));
+      const option=item.heading?textField(item.heading,item.desc,depth,prose):el("div");
+      option.classList.add("spell-upgrade-option");
+      if(!item.heading)option.append(prose(item.desc));
+      result.append(option);
     }
     return result;
   }
@@ -905,7 +909,7 @@
     "range", "duration", "components", "cooldown", "target", "weight", "cost", "attribute_bonuses", "tradition", "school", "status",
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
     "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
-  function details(entry, target = reader, original = false) {
+  function details(entry, target = reader, original = false, layout = "") {
     if (!original) geomancyReview?.sourceFlags(entry, target, {el, link});
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
@@ -982,9 +986,13 @@
     }
     if (stats.childElementCount) target.append(stats);
     target.append(intro);
-    if(provenance.length) {
-      // The converted rules lead; source comparisons stay closed until requested.
-      for(const item of chapters)target.append(textField(item.heading,item.body,2,item.renderBody));
+    if(layout === "spells" || provenance.length) {
+      // Spell rules stay open at every length; source comparisons remain optional.
+      for(const item of chapters){
+        const block=textField(item.heading,item.body,2,item.renderBody);
+        if(layout === "spells")block.classList.add("spell-rule-section");
+        target.append(block);
+      }
       target.append(...provenance);return;
     }
     const long = chapters.length > 4 || (chapters.length > 1 && JSON.stringify(chapters).length > 4200);
@@ -1206,6 +1214,7 @@
     if (section.key === "monsters" && monsterViews) reader.classList.add("monster-page");
     if (section.key === "classes") reader.classList.add("reference-page", "class-page");
     else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-page", "item-page");
+    else if (section.key === "spells") reader.classList.add("reference-page", "spell-page");
     const base = {section: section.key};
     const parts = [[section.title, base]];
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
@@ -1257,7 +1266,7 @@
       }));
     }
     else if (section.key === "monsters") reader.append(monsterBlock(entry));
-    else details(entry);
+    else details(entry, reader, false, section.key);
     if (itemEditor) reader.append(itemEditor);
     const summons = hasReviewBuilder(entry) || reader.querySelector(".summon-picker") ? null : summonPicker(entry);
     if (summons) reader.append(summons);
