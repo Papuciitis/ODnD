@@ -634,9 +634,8 @@ td p + p { margin-top: .4rem !important; }
 .monster-stat-secondary .monster-stat-label { display: block; color: var(--monster-muted); font-size: .82rem; font-weight: 500; margin-bottom: .12rem; }
 .monster-stat-section { margin: 0 0 1.15rem; break-inside: auto; }
 .monster-stat-section:last-child { margin-bottom: 0; }
-.monster-rule-sections > :is(.monster-stat-section,.monster-encounter-grid) + .monster-stat-section,
-.monster-encounter-grid > .monster-stat-section { border-top: 1px solid var(--monster-rule); padding-top: 1rem; }
 .monster-parchment .monster-section-heading { margin: 0 0 .65rem; padding: 0; border: 0; color: var(--monster-green); font: 500 1.3rem/1.3 var(--monster-serif); letter-spacing: -.015em; break-after: avoid; }
+.monster-parchment .monster-stat-section > .monster-section-heading { margin-bottom: .85rem; padding: .5rem .75rem; border-left: 3px solid var(--monster-green); border-radius: 0 3px 3px 0; background: var(--monster-tint); }
 .monster-named-rule { display: grid; grid-template-columns: 10.5rem minmax(0,1fr); gap: .35rem 1.5rem; margin: 0 0 .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--monster-rule); break-inside: avoid; }
 .monster-named-rule:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 .monster-rule-name { display: block; margin-bottom: .3rem; color: var(--monster-green); font-weight: 600; line-height: 1.45; }
