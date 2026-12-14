@@ -117,6 +117,21 @@
   const fieldLabels={ac:"Armor Class",hp:"Hit Points",block:"Block",speed:"Speed",saving_throws:"Saving Throws",skills:"Skills",damage_vulnerabilities:"Damage Vulnerabilities",vulnerabilities:"Vulnerabilities",damage_resistances:"Damage Resistances",resistances:"Resistances",damage_immunities:"Damage Immunities",immunities:"Immunities",condition_immunities:"Condition Immunities",senses:"Senses",languages:"Languages",proficiency_bonus:"Proficiency Bonus",cr:"Challenge",spell_save_dc:"Spell Save DC",spell_attack:"Spell Attack",casting_ability:"Casting Ability",damage_reduction:"Damage Reduction"};
   const label=key=>fieldLabels[key]||cap(String(key).replace(/_/g," "));
   const actionFields=[["traits","Monster Properties"],["actions","Actions"],["bonus_actions","Bonus Actions"],["reactions","Reactions"],["legendary_actions","Legendary Actions"],["mythic_actions","Mythic Actions"],["lair_actions","Lair Actions"],["regional_effects","Regional Effects"]];
+  let cardSequence=0;
+  function savingThrows(details){
+    const bonuses=new Map(),notes=[],names={strength:'str',dexterity:'dex',constitution:'con',intelligence:'int',wisdom:'wis',charisma:'cha'};
+    const code=name=>names[name.toLowerCase()]||name.toLowerCase();
+    function read(raw){
+      if(Array.isArray(raw)){for(const value of raw)read(value);return;}
+      if(object(raw)){for(const [key,value]of Object.entries(raw))read(key+': '+(object(value)?JSON.stringify(value):value));return;}
+      if(!present(raw))return;
+      const text=String(raw).replace(/[−–]/g,'-'),pattern=/\b(strength|dexterity|constitution|intelligence|wisdom|charisma|str|dex|con|int|wis|cha)\s*:?\s*([+-]?\d+)(?=\s*(?:[,;|]|$))/gi;
+      const rest=text.replace(pattern,(_,name,value)=>{bonuses.set(code(name),Number(value));return '';})
+        .replace(/\b(?:and|saving throws?|saves?)\b/gi,'').replace(/[\s,;:/|.]+/g,'');
+      if(rest)notes.push(String(raw));
+    }
+    read(details.saving_throws);read(details.saves);return{bonuses,notes};
+  }
   // Normalize imported shapes for play without altering editable source records.
   function presentation(source){
     const d=JSON.parse(JSON.stringify(source||{}));
@@ -279,13 +294,26 @@
     }
     if(meta.summary)header.append(el("p","monster-stat-meta",(upgrades?"Base form: ":"")+meta.summary));if(d.status)header.append(el("p","monster-stat-status",d.status));
     if(meta.cr)header.append(el("span","monster-stat-challenge","CR "+meta.cr));block.append(header);
-    const body=el("div","monster-stat-body"),lead=el("div","monster-stat-lead");
-    for(const key of ["hp","ac","block","speed"]){known.add(key);if(present(d[key]))compact(lead,label(key),d[key],"monster-stat-line monster-stat-metric");}
-    const scores=el("dl","monster-score-grid");scores.setAttribute("aria-label","Ability scores and modifiers");
-    for(const key of globalThis.RulesConfig.abilityCodes){const item=el("div","monster-score"),value=ability(entry,key);item.setAttribute("title",value.title);item.setAttribute("data-ability",key);item.append(el("dt","",key.toUpperCase()),el("dd","",value.text));scores.append(item);}if(!meta.types.includes("object")||Object.keys(d.abilities||{}).length)body.append(scores);
+    const body=el("div","monster-stat-body monster-tabbed-body"),lead=el("div","monster-stat-lead"),saves=savingThrows(d),scoreNotes=[];
+    for(const key of ["hp","ac","block","speed","proficiency_bonus"]){known.add(key);if(present(d[key]))compact(lead,label(key),d[key],"monster-stat-line monster-stat-metric");}
+    const showScores=!meta.types.includes("object")||Object.keys(d.abilities||{}).length>0;
+    const scores=el("dl","monster-score-grid");scores.setAttribute("aria-label","Ability scores and saving throws");
+    for(const key of globalThis.RulesConfig.abilityCodes){
+      const item=el("div","monster-score"),value=ability(entry,key),annotated=String(value.score).match(/^(\d+)\s*\([+-]\d+\)$/);
+      const score=annotated?annotated[1]:value.score,numeric=/^\d+$/.test(String(score))?Number(score):null;
+      const modifier=numeric!==null?globalThis.RulesConfig.abilityModifier(numeric):/^[+-]?\d+$/.test(value.modifier)?Number(value.modifier):null;
+      let text=String(score);if(score==='—'&&modifier!==null)text+=' · mod '+value.modifier;
+      const save=saves.bonuses.get(key);if(save!==undefined&&save!==modifier)text+=' / '+(save>=0?'+':'')+save;
+      if(annotated)scoreNotes.push(key.toUpperCase()+': '+value.score);
+      item.setAttribute("title",annotated?'Printed score: '+value.score:value.title);item.setAttribute("data-ability",key);
+      item.append(el("dt","",key.toUpperCase()),el("dd","",text));scores.append(item);
+    }if(showScores)body.append(scores);
     if(normalize(d.ability_score_status)==="reconstructed"){const badge=el("span","monster-score-status","Reconstructed scores");badge.setAttribute("title",d.source_ability_scores?.note||"Scores reconstructed from the source modifiers. Original modifiers are preserved in source notes.");body.append(badge);}
     const secondary=el("div","monster-stat-secondary");
-    for(const key of Object.keys(fieldLabels).filter(key=>!["ac","hp","block","speed","cr"].includes(key))){known.add(key);if(present(d[key])&&!["spell_save_dc","spell_attack","casting_ability"].includes(key))compact(secondary,label(key),d[key]);}
+    for(const key of Object.keys(fieldLabels).filter(key=>!["ac","hp","block","speed","cr","proficiency_bonus","saving_throws"].includes(key))){known.add(key);if(present(d[key])&&!["spell_save_dc","spell_attack","casting_ability"].includes(key))compact(secondary,label(key),d[key]);}
+    known.add('saving_throws');known.add('saves');
+    if(!showScores){for(const key of ['saving_throws','saves'])if(present(d[key]))compact(secondary,'Saving Throws',d[key]);}
+    else if(saves.notes.length)compact(secondary,'Saving throw notes',saves.notes.join('; '));
     if(present(d.xp))compact(secondary,"XP",d.xp);body.append(secondary);
     const refs=Array.isArray(d.spell_references)?d.spell_references:[],spellRows=new Map(),visibleSpells=new Set();
     const spellIdentity=ref=>JSON.stringify([normalize(ref.name),normalize(ref.group)]);
@@ -462,6 +490,7 @@
       redraw();body.append(section);
     }
     const notes=el("div","monster-stat-notes"),sourceNotes=el("details","monster-provenance monster-source-notes");sourceNotes.append(el("summary","","Sources and conversion notes"));
+    if(scoreNotes.length)fold(notes,"Printed ability annotations",scoreNotes);
     if(d.description||d.desc||d.height||d.weight)fold(notes,"Description and lore",[d.description||d.desc,d.height&&"Height: "+d.height,d.weight&&"Weight: "+d.weight].filter(Boolean).join("\n\n"));
     if(Array.isArray(d.summoned_by)&&d.summoned_by.length){
       const creation=el("details","monster-stat-note monster-creation-links");creation.append(el("summary","","Creation and control"));
@@ -480,27 +509,35 @@
     }
     if(sourceNotes.children.length>1)notes.append(sourceNotes);
     if(Array.isArray(d.spell_references)&&d.spell_references.length){const spells=el("details","monster-stat-note monster-spell-references");spells.append(el("summary","","Current spell rules"));const list=el("ul","monster-spell-list");for(const reference of d.spell_references){const row=el("li");if(helpers.link)row.append(helpers.link(reference.name,{section:"spells",entry:reference.name,group:reference.group},"monster-spell-link"));else row.append(el("strong","",reference.name));if(reference.source_spell&&normalize(reference.source_spell)!==normalize(reference.name))row.append(el("span",""," (replaces "+reference.source_spell+")"));for(const[key,value]of Object.entries(reference))if(!["name","group","source_spell"].includes(key)&&present(value))fold(row,label(key),value,"monster-stat-note",spellReferenceValue);list.append(row);}spells.append(list);notes.append(spells);}
-    const overview=el("div","monster-overview-column monster-reference-band"),combat=el("div","monster-combat-column monster-rule-sections"),encounter=el("div","monster-encounter-grid"),configurations=[];
-    if(upgrades){
-      overview.append(el(heading(depth+1),"monster-section-heading","Base Statistics"));
-      combat.append(el(heading(depth+1),"monster-section-heading","Base Rules"));
-    }
-    const children=Array.from(body.children),referenceClasses=["monster-score-grid","monster-score-status","monster-stat-secondary"],ruleClasses=["traits","spellcasting","actions","bonus_actions","reactions"].map(key=>"monster-stat-"+key),encounterClasses=["legendary_actions","mythic_actions","lair_actions","regional_effects"].map(key=>"monster-stat-"+key);
-    const classesOf=child=>String(child.className).split(" "),isReference=child=>referenceClasses.some(name=>classesOf(child).includes(name));
-    // Every dossier has the same reading order, independent of rule length.
+    const core=el("div","monster-core"),configurations=[],groups=new Map(['traits','actions','magic','items','lore'].map(key=>[key,[]]));
+    core.append(header);if(upgrades)core.append(el(heading(depth+1),'monster-section-heading','Base Statistics'));core.append(lead);
+    const classesOf=child=>String(child.className).split(' '),children=Array.from(body.children);
+    const actionClasses=actionFields.filter(([key])=>key!=='traits').map(([key])=>'monster-stat-'+key);
     for(const child of children){
-      const classes=classesOf(child);
-      if(classes.includes("monster-material-infusions")){configurations.push(child);continue;}
-      if(isReference(child))overview.append(child);
+      const classes=classesOf(child),field=child.getAttribute?child.getAttribute('data-field'):child.attributes?.['data-field'];
+      if(classes.some(name=>['monster-score-grid','monster-score-status'].includes(name))){core.append(child);continue;}
+      if(classes.includes('monster-material-infusions')){const disclosure=el('details','monster-upgrades');disclosure.append(el('summary','monster-section-heading',upgrades?'Creature Upgrades':'Material Infusions'),child);configurations.push(disclosure);continue;}
+      if(!String(child.textContent||'').trim())continue;
+      const category=classes.includes('monster-stat-spellcasting')?'magic':classes.some(name=>actionClasses.includes(name))||['legendary_action_rules','unstable_table'].includes(field)?'actions':['equipment','items','inventory','gear','armor_rules','armor_reference'].includes(field)?'items':['summons','summon_label'].includes(field)?'lore':'traits';
+      groups.get(category).push(child);
     }
-    for(const name of ruleClasses)for(const child of children)if(classesOf(child).includes(name))combat.append(child);
-    for(const name of encounterClasses)for(const child of children)if(classesOf(child).includes(name))encounter.append(child);
-    if(encounter.children.length)combat.append(encounter);
-    for(const child of children)if(!isReference(child)&&!classesOf(child).some(name=>["monster-material-infusions",...ruleClasses,...encounterClasses].includes(name)))combat.append(child);
-    // append() moves real DOM nodes; replaceChildren also supports lightweight test renderers.
-    if(body.replaceChildren)body.replaceChildren(overview,combat);
-    else {body.children=[];body.append(overview,combat);}
-    block.append(lead,body,...configurations);if(notes.children?.length||notes.childElementCount)block.append(notes);return block;
+    if(notes.children.length)groups.get('lore').push(notes);
+    if(upgrades&&groups.get('actions').length)groups.get('actions').unshift(el(heading(depth+1),'monster-section-heading','Base Rules'));
+    const tabs=el('div','monster-tab-list'),panels=[],buttons=[],cardId='monster-card-'+(++cardSequence);
+    tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',entry.name+' sections');
+    function activate(index,focus=false){for(const [i,button]of buttons.entries()){const active=i===index;button.setAttribute('aria-selected',String(active));button.setAttribute('tabindex',active?'0':'-1');panels[i].hidden=!active;}if(focus)buttons[index].focus();}
+    for(const [key,nodes]of groups){
+      if(!nodes.length)continue;
+      const index=buttons.length,button=el('button','monster-tab',cap(key)),panel=el('section','monster-tab-panel');button.type='button';
+      button.id=cardId+'-tab-'+key;panel.id=cardId+'-panel-'+key;
+      button.setAttribute('role','tab');button.setAttribute('data-monster-tab',key);button.setAttribute('aria-controls',panel.id);
+      panel.setAttribute('role','tabpanel');panel.setAttribute('data-monster-tab',key);panel.setAttribute('aria-labelledby',button.id);panel.setAttribute('tabindex','0');panel.append(...nodes);
+      button.addEventListener('click',()=>activate(index));button.addEventListener('keydown',event=>{let next;if(event.key==='ArrowRight')next=(index+1)%buttons.length;else if(event.key==='ArrowLeft')next=(index+buttons.length-1)%buttons.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=buttons.length-1;else return;event.preventDefault();activate(next,true);});
+      buttons.push(button);panels.push(panel);tabs.append(button);
+    }
+    const replace=(parent,...nodes)=>{if(parent.replaceChildren)parent.replaceChildren(...nodes);else{parent.children.splice(0);parent.append(...nodes);}};
+    replace(body,...(buttons.length?[tabs,...panels]:[]));if(buttons.length)activate(0);
+    replace(block,core,body,...configurations);return block;
   }
   const expanded=new Set();
   function expandableList(rows,helpers){

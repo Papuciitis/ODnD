@@ -133,7 +133,7 @@
       const budget=el("div","many-dudes-score-budget"),balance=el("p","",points.remaining+" point"+(points.remaining===1?"":"s")+" remaining");
       budget.id="dude-score-budget";budget.setAttribute("aria-live","polite");budget.append(balance,el("span","many-dudes-hint","+1 / −1 per click · minimum "+points.minimum+" · maximum "+points.maximum));
       const reset=button("Reset scores",()=>{selection.abilityAdjustments={};update(true);});reset.id="dude-scores-reset";reset.disabled=!Object.keys(selection.abilityAdjustments).length;budget.append(reset);
-      const parent=sheet.querySelector(".monster-overview-column");parent.replaceChildren(...Array.from(parent.children).flatMap(child=>child===grid?[budget,grid]:[child]));
+      const parent=sheet.querySelector(".monster-core");parent.replaceChildren(...Array.from(parent.children).flatMap(child=>child===grid?[budget,grid]:[child]));
       grid.setAttribute("aria-describedby","dude-score-budget");
       for(const [code,name]of Object.entries(names)){
         const cell=grid.querySelector('[data-ability="'+code+'"]'),score=cell?.querySelector("dd");
@@ -171,14 +171,14 @@
       const reset=button("Reset slot tracker",()=>{spentSpellSlots={};update(false);},"many-dudes-slot-reset");reset.id="dude-slots-reset";wrap.append(reset);return wrap;
     }
     function tabbedSheet(sheet){
-      const d=result.entry.details,top=el("div","many-dudes-sheet-top"),header=sheet.querySelector(".monster-stat-header"),scores=sheet.querySelector(".monster-score-grid"),budget=sheet.querySelector(".many-dudes-score-budget");
+      const d=result.entry.details,top=el("div","many-dudes-sheet-top"),header=sheet.querySelector(".monster-stat-header"),scores=sheet.querySelector(".monster-score-grid"),budget=sheet.querySelector(".many-dudes-score-budget"),scoreStatus=sheet.querySelector(".monster-score-status");
       const tabs=el("div","many-dudes-sheet-tabs"),panels=el("div","many-dudes-sheet-panels"),views=new Map();tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Creature sheet sections");
-      const tabNames=[["traits","Traits"],["actions","Actions"],["spells","Spells"],["items","Items"]];
+      const tabNames=[["traits","Traits"],["actions","Actions"],["spells","Magic"],["items","Items"],["lore","Lore"]];let visibleTabNames=tabNames;
       for(const [key,title]of tabNames){
         const tab=button(title,()=>activate(key,true)),panel=el("section","many-dudes-sheet-panel"),content=el("div","many-dudes-sheet-panel-content");
         tab.id="dude-tab-"+key;tab.setAttribute("role","tab");tab.setAttribute("aria-controls","dude-panel-"+key);
         panel.id="dude-panel-"+key;panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",tab.id);panel.setAttribute("tabindex","0");panel.append(content);
-        tab.addEventListener("keydown",event=>{const index=tabNames.findIndex(row=>row[0]===key);let next;if(event.key==="ArrowRight")next=(index+1)%tabNames.length;else if(event.key==="ArrowLeft")next=(index+tabNames.length-1)%tabNames.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=tabNames.length-1;else return;event.preventDefault();activate(tabNames[next][0],true);});
+        tab.addEventListener("keydown",event=>{const index=visibleTabNames.findIndex(row=>row[0]===key);let next;if(event.key==="ArrowRight")next=(index+1)%visibleTabNames.length;else if(event.key==="ArrowLeft")next=(index+visibleTabNames.length-1)%visibleTabNames.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=visibleTabNames.length-1;else return;event.preventDefault();activate(visibleTabNames[next][0],true);});
         views.set(key,{tab,panel,content});tabs.append(tab);panels.append(panel);
       }
       function activate(key,focus=false){
@@ -189,30 +189,36 @@
       }
       const move=(node,target)=>{if(node){node.remove();target.append(node);}};
       const selectedSpells=globalThis.ManyDudes.options(def,selection).magic.filter(row=>selection.magic.includes(row.id)&&row.spell),spellNames=new Set(selectedSpells.map(row=>row.name));
-      const spellContent=views.get("spells").content,actionContent=views.get("actions").content,traitContent=views.get("traits").content,itemContent=views.get("items").content;
+      const spellContent=views.get("spells").content,actionContent=views.get("actions").content,traitContent=views.get("traits").content,itemContent=views.get("items").content,loreContent=views.get("lore").content;
       for(const field of ["actions","bonus_actions","reactions"]){
         const section=sheet.querySelector(".monster-stat-"+field);if(!section)continue;
         const spells=Array.from(section.querySelectorAll(".monster-named-rule")).filter(row=>spellNames.has(row.getAttribute("data-action-name")));
         for(const row of spells){const card=selectedSpells.find(card=>card.name===row.getAttribute("data-action-name")),category=spellCategory(card.spell);if(category){row.classList.add("many-dudes-magic-effect");row.setAttribute("style","--dude-magic-color: "+category.color);row.replaceChildren(categoryBadge(category),...Array.from(row.children));}}
         if(spells.length){const group=el("section","monster-stat-section");group.append(el("h3","monster-section-heading",({actions:"Spell actions",bonus_actions:"Spell bonus actions",reactions:"Spell reactions"})[field]));for(const row of spells)move(row,group);spellContent.append(group);}
-        if(section.querySelector(".monster-named-rule"))move(section,actionContent);
+        if(Array.from(section.children).some(child=>!String(child.className).split(" ").includes("monster-section-heading")))move(section,actionContent);else section.remove();
       }
+      for(const field of ["legendary_actions","mythic_actions","lair_actions","regional_effects"])move(sheet.querySelector(".monster-stat-"+field),actionContent);
       move(sheet.querySelector(".monster-stat-spellcasting"),spellContent);
       move(sheet.querySelector(".monster-spell-references"),spellContent);
       if(spellNames.size)spellContent.append(el("p","many-dudes-hint","Ticked slots are spent. The tracker records encounter use; the CR comparison uses the full spell-slot supply."));
-      else spellContent.append(el("p","many-dudes-hint","No catalog spells selected. Source powers are listed under Actions."));
+      else if(spellContent.children.length)spellContent.append(el("p","many-dudes-hint","No catalog spells selected. Source powers are listed under Actions."));
       move(sheet.querySelector(".monster-stat-secondary"),traitContent);move(sheet.querySelector(".monster-stat-traits"),traitContent);
-      for(const section of Array.from(sheet.querySelectorAll(".monster-additional-rule"))){const field=section.getAttribute("data-field");if(field==="equipment")move(section,itemContent);else if(field!=="cr_estimate")move(section,traitContent);}
-      move(sheet.querySelector(".monster-stat-notes"),traitContent);
+      for(const section of Array.from(sheet.querySelectorAll(".monster-additional-rule"))){const field=section.getAttribute("data-field");if(["equipment","armor_rules","armor_reference"].includes(field))move(section,itemContent);else if(["legendary_action_rules","unstable_table"].includes(field))move(section,actionContent);else if(field==="cr_estimate")section.remove();else move(section,traitContent);}
+      move(sheet.querySelector(".monster-stat-notes"),loreContent);
+      // Preserve remaining shared sections when the reader adds a dedicated field renderer.
+      for(const panel of Array.from(sheet.querySelectorAll(".monster-tab-panel"))){const key=panel.getAttribute("data-monster-tab"),target=views.get(key==="magic"?"spells":key)?.content;if(target)for(const child of Array.from(panel.children))move(child,target);}
       const items=el("ul");for(const name of [selection.weapon,selection.armor,selection.shield]){
         const item=catalog.items.find(row=>row.name===name);if(!item)continue;const row=el("li"),link=el("a","text-link",item.name);link.href="#"+new URLSearchParams({section:"items",entry:item.name,group:item.group});row.append(link);items.append(row);
-      }if(items.children.length)itemContent.append(items);else itemContent.append(el("p","many-dudes-hint","No equipment selected."));
+      }if(items.children.length)itemContent.append(items);
       const summary=el("div","many-dudes-sheet-summary"),left=el("div"),right=el("div");
       const fact=(target,label,value)=>{const line=el("p");line.append(el("strong","",label+": "),el("span","",String(value)));target.append(line);};
-      fact(left,"Hit Points",d.hp);fact(left,"Armor Class",d.ac);fact(left,"Block",d.block);fact(right,"Speed",d.speed);
+      fact(left,"Hit Points",d.hp);fact(left,"Armor Class",d.ac);fact(left,"Block",d.block);fact(right,"Speed",d.speed);if(d.proficiency_bonus!=null&&d.proficiency_bonus!=="")fact(right,"Proficiency Bonus",d.proficiency_bonus);
       const slots=el("div");slots.append(el("strong","","Spell slots: "),slotTracker());right.append(slots);fact(right,"Rest dice",result.breakdown.restDice.remaining+" / "+result.breakdown.restDice.maximum);summary.append(left,right);
+      const configurations=Array.from(sheet.querySelectorAll(".monster-upgrades"));
+      for(const [key,view]of views)if(!view.content.children.length){view.tab.remove();view.panel.remove();views.delete(key);}
+      visibleTabNames=tabNames.filter(([key])=>views.has(key));if(!views.has(activeSheetTab))activeSheetTab=visibleTabNames[0]?.[0]||"traits";
       for(const child of Array.from(sheet.children))child.remove();
-      top.append(header,summary,budget,scores);sheet.classList.add("many-dudes-tabbed-sheet");sheet.append(top,tabs,panels);
+      top.append(header,summary,budget,scores);if(scoreStatus)top.append(scoreStatus);sheet.classList.add("many-dudes-tabbed-sheet");sheet.append(top,tabs,panels,...configurations);
       // Initial restoration must not overwrite remembered scroll with a fresh empty panel.
       for(const [key,view]of views){const active=key===activeSheetTab;view.tab.setAttribute("aria-selected",String(active));view.tab.setAttribute("tabindex",active?"0":"-1");view.panel.hidden=!active;view.panel.scrollTop=sheetScroll[key]||0;}
       return sheet;
@@ -281,7 +287,7 @@
       const evidence=disclosure("Starting statblock & adaptations",el("p","",source.name+" · source CR "+source.cr+" (reference only) · source HP "+source.hp),link,
         el("p","","Printed scores: "+Object.entries(source.abilities).map(([code,value])=>code.toUpperCase()+" "+value).join(" · ")+"."),
         el("p","",source.ancestryNote),el("p","","Current equipment, selected traits and selected magic replace the source options. Each selected spell effect uses its current rules and the shared source slot supply; selected archetype powers retain their cited limits. Other source powers and higher-level spells are not automatically granted. Changing tiers changes the starting statblock and can lower individual scores. The resulting CR is recalculated; tiers do not mean equal threat across archetypes."));
-      evidence.classList.add("many-dudes-benchmark");const context=preview.querySelector("#dude-panel-traits .many-dudes-sheet-panel-content")||preview;context.append(evidence);
+      evidence.classList.add("many-dudes-benchmark");const context=preview.querySelector("#dude-panel-lore .many-dudes-sheet-panel-content")||preview;context.append(evidence);
       context.append(disclosure("How this sheet was calculated",textList([
         b.tier+" "+b.role+"; trait-scaling level "+b.level+", source proficiency +"+b.proficiency+".",
         "Ability points: "+b.abilityAdjustments.budget+" from this tier + "+b.abilityAdjustments.refunded+" from lowered scores − "+b.abilityAdjustments.increased+" allocated = "+b.abilityAdjustments.remaining+" remaining. Score bounds "+b.abilityAdjustments.minimum+"–"+b.abilityAdjustments.maximum+"; one point per score change.",

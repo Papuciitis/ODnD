@@ -839,6 +839,58 @@ td p + p { margin-top: .4rem !important; }
   .monster-disclosure { break-inside: auto; }
 }
 
+/* Shared monster cards keep their core statistics above a single set of tabs. */
+.monster-parchment > .monster-core { min-width: 0; margin-bottom: .85rem; }
+.monster-parchment > .monster-core .monster-stat-header { grid-template-columns: minmax(0,1fr) auto; gap: .2rem .8rem; margin-bottom: .8rem; }
+.monster-parchment > .monster-core .monster-stat-name { font-size: clamp(1.65rem, 4.5cqi, 2.35rem); }
+.monster-core .monster-stat-challenge { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin: .15rem 0 0; padding: .3rem .6rem; font-size: .86rem; }
+.monster-parchment > .monster-core .monster-stat-lead { grid-template-columns: repeat(5,minmax(0,1fr)); gap: .6rem .8rem; padding: .7rem .85rem; margin-bottom: .75rem; }
+.monster-core .monster-stat-metric { font-size: 1.2rem; }
+.monster-core .monster-stat-metric > .monster-stat-label { margin-bottom: .15rem; font-size: .7rem; }
+.monster-parchment > .monster-core .monster-score-grid { grid-template-columns: repeat(6,minmax(0,1fr)); gap: .4rem .8rem; margin-bottom: 0; }
+.monster-core .monster-score-grid dd { white-space: nowrap; font-size: 1.1rem; }
+.monster-core .monster-score-status { margin: .35rem 0 0; }
+.monster-parchment .monster-tabbed-body,
+.monster-tabbed-body > .monster-tab-panel { display: block; min-width: 0; max-width: none; height: auto; max-height: none; overflow: visible; columns: auto; column-count: 1; column-rule: 0; container: none; }
+.monster-parchment .monster-tab-list { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; margin: 0 0 1rem; padding: .2rem 0 .55rem; border-bottom: 1px solid var(--monster-rule); }
+.monster-parchment .monster-tab { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: .5rem .4rem; border: 1px solid var(--monster-rule); border-radius: 4px; color: var(--monster-green); background: var(--monster-tint); font: 600 .875rem/1.3 "Source Sans 3", var(--sans); text-align: center; white-space: nowrap; cursor: pointer; }
+.monster-parchment .monster-tab:hover { border-color: var(--monster-green); background: #dce6d6; }
+.monster-parchment .monster-tab[aria-selected="true"] { border-color: var(--monster-green); color: var(--monster-paper); background: var(--monster-green); }
+.monster-parchment :is(.monster-tab,.monster-tab-panel,.monster-upgrades > summary):focus-visible { outline: 3px solid var(--monster-green); outline-offset: 3px; }
+.monster-tabbed-body > .monster-tab-panel { padding: .1rem 0 .25rem; }
+.monster-tab-panel :is(.monster-rule-sections,.monster-encounter-grid) { display: block; columns: auto; column-count: 1; column-rule: 0; }
+.monster-tab-panel .monster-stat-section { min-width: 0; max-width: none; }
+.monster-tab-panel > :first-child { margin-top: 0; }
+.monster-tab-panel > :last-child { margin-bottom: 0; }
+.monster-parchment > .monster-upgrades { margin-top: 1.1rem; border-top: 1px solid var(--monster-rule); padding-top: .8rem; }
+.monster-parchment > .monster-upgrades > .monster-section-heading { min-height: 44px; margin: 0; padding: .6rem .75rem; border: 1px solid var(--monster-rule); border-radius: 4px; background: var(--monster-tint); font: 600 1rem/1.45 "Source Sans 3", var(--sans); list-style-position: inside; cursor: pointer; }
+.monster-parchment > .monster-upgrades > .monster-section-heading:hover { border-color: var(--monster-green); }
+.monster-parchment > .monster-upgrades > .monster-material-infusions { margin: .8rem 0 0; padding-top: 0; border-top: 0; }
+@container monster-dossier (max-width: 620px) {
+  .monster-parchment > .monster-core .monster-stat-lead { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .monster-parchment > .monster-core .monster-score-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@container monster-dossier (max-width: 360px) {
+  .monster-parchment > .monster-core .monster-stat-lead { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem .65rem; padding: .65rem .75rem; }
+}
+@container monster-dossier (max-width: 280px) {
+  .monster-parchment .monster-tab { flex-basis: 27%; }
+}
+@media print {
+  .monster-parchment > .monster-core { margin-bottom: 1rem; }
+  .monster-parchment > .monster-core .monster-stat-lead { grid-template-columns: repeat(5,minmax(0,1fr)); padding: .6rem 0; }
+  .monster-parchment > .monster-core .monster-score-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .monster-parchment .monster-tab-list { display: none; }
+  .monster-parchment .monster-tabbed-body > .monster-tab-panel,
+  .monster-parchment .monster-tabbed-body > .monster-tab-panel[hidden] { display: block !important; height: auto; max-height: none; overflow: visible; padding: 0; }
+  .monster-tabbed-body > .monster-tab-panel + .monster-tab-panel { margin-top: 1rem; }
+  .monster-parchment > .monster-upgrades { display: block; break-inside: auto; }
+  .monster-parchment > .monster-upgrades::details-content { display: block; content-visibility: visible; }
+  .monster-parchment > .monster-upgrades > :not(summary) { display: block; }
+  .monster-parchment > .monster-upgrades > .monster-section-heading { min-height: 0; padding: 0; border: 0; list-style: none; }
+  .monster-upgrades > summary::-webkit-details-marker { display: none; }
+}
+
 /* A small, consistent set of line emblems, bundled with the page. */
 .shelf[data-family="Characters"] { --emblem: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%2020%206v6c0%205-8%209-8%209S4%2017%204%2012V6Z%22%2F%3E%3Cpath%20d%3D%22M12%207v9M8%2011h8%22%2F%3E%3C%2Fsvg%3E"); }
 .shelf[data-family="Magic & equipment"] { --emblem: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m4%2020%2012-12M14%206l4%204M18%202v3M19%205h3M7%203v4M5%205h4M20%2014v4M18%2016h4%22%2F%3E%3C%2Fsvg%3E"); }
@@ -1041,8 +1093,8 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
 .many-dudes-builder .many-dudes-slot-reset { flex: 0 0 auto; align-self: flex-start; width: fit-content; max-width: 100%; min-height: 1.5rem; padding: .1rem .4rem; font-size: .75rem; line-height: 1.25; }
 .many-dudes-magic-category { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; margin-inline-end: .25rem; padding: .12rem .5rem; border: 1px solid var(--dude-magic-color, #254c3c); border-radius: 1rem; background: #fffaf0; background: color-mix(in srgb, var(--dude-magic-color, #254c3c) 12%, #fffaf0); color: var(--ink); font-size: .73rem; font-weight: 700; line-height: 1.35; }
 .many-dudes-magic-effect { border-inline-start: 3px solid var(--dude-magic-color, #254c3c); padding-inline-start: .6rem; }
-.many-dudes-sheet-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin: .25rem 0 .7rem; padding-bottom: .5rem; border-bottom: 1px solid var(--monster-rule); }
-.many-dudes-sheet-tabs [role="tab"] { min-width: 0; min-height: 2.4rem; padding: .4rem .3rem; border-radius: .25rem .25rem 0 0; background: var(--monster-tint); color: var(--monster-green); font-weight: 650; }
+.many-dudes-sheet-tabs { display: flex; flex-wrap: wrap; gap: .3rem; margin: .25rem 0 .7rem; padding-bottom: .5rem; border-bottom: 1px solid var(--monster-rule); }
+.many-dudes-sheet-tabs [role="tab"] { flex: 1 1 auto; min-width: 44px; min-height: 44px; padding: .5rem .4rem; border-radius: .25rem; background: var(--monster-tint); color: var(--monster-green); font: 600 .875rem/1.3 var(--sans); }
 .many-dudes-sheet-tabs [role="tab"][aria-selected="true"] { background: var(--monster-green); border-color: var(--monster-green); color: #fffefa; }
 .many-dudes-sheet-panels, .many-dudes-sheet-panel, .many-dudes-sheet-panel-content { min-width: 0; }
 .many-dudes-sheet-panel-content > :first-child { margin-top: 0; }

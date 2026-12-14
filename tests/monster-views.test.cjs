@@ -2,27 +2,152 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
 function setup(kind='fixture'){
+  let focused;
   class Node{
     constructor(tag,className='',text=''){this.tag=tag;this.className=className||'';this.text=String(text??'');this.children=[];this.attributes={};this.events={};this.open=false;}
     append(...nodes){this.children.push(...nodes);}
     setAttribute(key,value){this.attributes[key]=String(value);}
+    getAttribute(key){return this.attributes[key];}
     addEventListener(key,callback){this.events[key]=callback;}
+    focus(){focused=this;}
     toggle(open){this.open=open;this.events.toggle?.();}
     get textContent(){return this.text+this.children.map(node=>node.textContent).join('');}
-    all(tag){return this.children.flatMap(node=>[...(node.tag===tag?[node]:[]),...node.all(tag)]);}
-    byClass(name){return this.children.flatMap(node=>[...(node.className.split(' ').includes(name)?[node]:[]),...node.byClass(name)]);}
+    all(tag){return Array.from(this.children).flatMap(node=>[...(node.tag===tag?[node]:[]),...node.all(tag)]);}
+    byClass(name){return Array.from(this.children).flatMap(node=>[...(node.className.split(' ').includes(name)?[node]:[]),...node.byClass(name)]);}
   }
   const context=vm.createContextFor(kind,{});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-views.js'),'utf8'),context);
   const helpers={el:(tag,className,text)=>new Node(tag,className,text),link(text,params,className){const link=new Node('a',className,text);link.href='#'+new URLSearchParams(params);return link;},entryRoute:(section,entry)=>({section:section.key,entry:entry.name,group:entry.group})};
-  return{views:context.MonsterViews,helpers};
+  return{views:context.MonsterViews,helpers,focused:()=>focused};
 }
 const entry=(details={})=>({name:'Steel wyrmling',group:'Dragons',source:'monsters/steel-dragons.yaml',details:{meta:'Medium dragon, lawful neutral',cr:'1/2',ac:'16 (natural armor)',hp:'30 (4d8 + 12)',block:'2 / +4',speed:'30 ft., fly 60 ft.',abilities:{str:'15',dex:'10',con:'16',int:'12',wis:'11',cha:'13'},...details}});
+const panel=(block,key)=>block.byClass('monster-tab-panel').find(node=>node.attributes['data-monster-tab']===key);
+const attr=(node,key)=>node.attributes[key]??node[key];
+const rulesText=block=>['traits','actions','magic','items'].map(key=>panel(block,key)?.textContent||'').join('');
 
-test('dossier puts complete annotated metrics before the reference and action columns',()=>{
+test('tabbed dossiers keep the shared core above populated category panels',()=>{
+  const {views,helpers}=setup(),source=entry({traits:[{name:'Living steel',description:'Resists corrosion.'}],actions:[{name:'Claw',description:'Attack +4.'}],spellcasting:{rules:'Cast Spark.'},equipment:['Silver key'],notes:['A quiet guardian.']}),before=JSON.stringify(source);
+  const block=views.statblock(source,helpers),core=block.byClass('monster-core')[0],body=block.byClass('monster-tabbed-body')[0];
+  assert.ok(core,'shared core exists');assert.ok(body,'tabbed body exists');
+  assert.ok(block.children.indexOf(core)<block.children.indexOf(body));
+  assert.equal(core.byClass('monster-stat-header').length,1);assert.match(core.byClass('monster-stat-header')[0].textContent,/Steel wyrmling/);
+  assert.equal(core.byClass('monster-stat-lead').length,1);assert.equal(core.byClass('monster-score-grid').length,1);assert.ok(body.className.split(' ').includes('monster-stat-body'));
+  assert.deepEqual(body.byClass('monster-tab').map(tab=>tab.attributes['data-monster-tab']),['traits','actions','magic','items','lore']);
+  assert.deepEqual(body.byClass('monster-tab-panel').map(panel=>panel.attributes['data-monster-tab']),['traits','actions','magic','items','lore']);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('empty categories are omitted and the first available tab owns the visible panel',()=>{
+  const {views,helpers}=setup();
+  for(const [details,expected]of [[{actions:[{name:'Claw',description:'Attack +4.'}]},['actions']],[{spellcasting:{rules:'Cast Spark.'},notes:['A guardian.']},['magic','lore']],[{equipment:['Silver key']},['items']],[{},[]]]){
+    const block=views.statblock(entry(details),helpers),tabs=block.byClass('monster-tab'),panels=block.byClass('monster-tab-panel');
+    assert.deepEqual(tabs.map(tab=>attr(tab,'data-monster-tab')),expected);
+    assert.deepEqual(panels.map(node=>attr(node,'data-monster-tab')),expected);
+    tabs.forEach((tab,index)=>{assert.equal(attr(tab,'aria-selected'),String(index===0));assert.equal(String(attr(tab,'tabindex')??tab.tabIndex),index===0?'0':'-1');assert.equal(Boolean(panels[index].hidden),index!==0);});
+  }
+});
+
+test('tab click and keyboard navigation preserve accessible IDs and independent dossier state',()=>{
+  const {views,helpers,focused}=setup(),source=entry({traits:[{name:'Living steel',description:'Resists corrosion.'}],actions:[{name:'Claw',description:'Attack +4.'}],notes:['A guardian.']}),before=JSON.stringify(source),cards=[views.statblock(source,helpers),views.statblock(source,helpers)];
+  const allIds=[];
+  for(const card of cards){
+    const list=card.byClass('monster-tab-list')[0],tabs=card.byClass('monster-tab'),panels=card.byClass('monster-tab-panel');
+    assert.equal(attr(list,'role'),'tablist');assert.ok(attr(list,'aria-label'));
+    tabs.forEach((tab,index)=>{
+      assert.equal(tab.tag,'button');assert.equal(attr(tab,'type'),'button');assert.equal(attr(tab,'role'),'tab');assert.equal(attr(panels[index],'role'),'tabpanel');
+      const tabId=attr(tab,'id'),panelId=attr(panels[index],'id');assert.ok(tabId);assert.ok(panelId);allIds.push(tabId,panelId);
+      assert.equal(attr(tab,'aria-controls'),panelId);assert.equal(attr(panels[index],'aria-labelledby'),tabId);
+    });
+  }
+  assert.equal(new Set(allIds).size,allIds.length,'IDs cannot collide across cards for the same creature');
+  const [tabs,otherTabs]=cards.map(card=>card.byClass('monster-tab')),panels=cards[0].byClass('monster-tab-panel');
+  const selected=index=>{tabs.forEach((tab,i)=>{assert.equal(attr(tab,'aria-selected'),String(i===index));assert.equal(String(attr(tab,'tabindex')??tab.tabIndex),i===index?'0':'-1');assert.equal(Boolean(panels[i].hidden),i!==index);});assert.deepEqual(otherTabs.map(tab=>attr(tab,'aria-selected')),['true','false','false']);};
+  tabs[1].events.click();selected(1);
+  const key=(index,value)=>{let prevented=false;tabs[index].events.keydown({key:value,preventDefault(){prevented=true;}});assert.equal(prevented,true,value+' prevents scrolling');};
+  key(1,'ArrowRight');selected(2);assert.equal(focused(),tabs[2]);
+  key(2,'ArrowRight');selected(0);assert.equal(focused(),tabs[0]);
+  key(0,'ArrowLeft');selected(2);assert.equal(focused(),tabs[2]);
+  key(2,'Home');selected(0);assert.equal(focused(),tabs[0]);
+  key(0,'End');selected(2);assert.equal(focused(),tabs[2]);
+  let prevented=false;tabs[2].events.keydown({key:'Escape',preventDefault(){prevented=true;}});assert.equal(prevented,false);selected(2);
+  assert.match(panels[0].textContent,/Resists corrosion/);assert.match(panels[1].textContent,/Attack \+4/);assert.match(panels[2].textContent,/A guardian/);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('core displays authored PB and plain scores with only authored proficient save bonuses',()=>{
+  const {views,helpers}=setup(),source=entry({proficiency_bonus:'+2',saving_throws:'Dex +2, Wis +3',ability_score_status:'reconstructed'}),before=JSON.stringify(source),block=views.statblock(source,helpers),core=block.byClass('monster-core')[0];
+  assert.ok(core);assert.match(core.byClass('monster-stat-lead')[0].textContent,/Proficiency Bonus \+2/);assert.equal(core.byClass('monster-score-status')[0].textContent,'Reconstructed scores');
+  const values=core.byClass('monster-score').map(row=>[attr(row,'data-ability'),row.all('dd')[0].textContent]);
+  assert.deepEqual(values,[['str','15'],['dex','10 / +2'],['con','16'],['int','12'],['wis','11 / +3'],['cha','13']]);
+  assert.equal(block.byClass('monster-stat-secondary').some(node=>/Proficiency Bonus/.test(node.textContent)),false);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('ordinary authored saves do not add a slash when they equal the ability modifier',()=>{
+  const {views,helpers}=setup(),source=entry({saving_throws:'Strength +2, Dexterity +0, Constitution +3'}),before=JSON.stringify(source),block=views.statblock(source,helpers);
+  const values=block.byClass('monster-score').map(row=>row.all('dd')[0].textContent);
+  assert.deepEqual(values,['15','10','16','12','11','13']);
+  assert.equal(panel(block,'traits'),undefined,'fully represented saves do not create an empty Traits tab');
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('legacy saves show listed bonuses and preserve unresolved formulas in Traits',()=>{
+  const {views,helpers}=setup(),source=entry({saves:{wis:'+3',dex:'Dex modifier + PB; advantage against poison'}}),before=JSON.stringify(source),block=views.statblock(source,helpers);
+  const value=key=>block.byClass('monster-score').find(row=>attr(row,'data-ability')===key).all('dd')[0].textContent;
+  assert.equal(value('wis'),'11 / +3');assert.equal(value('dex'),'10');
+  assert.match(panel(block,'traits').textContent,/Saving throw notes/);assert.match(panel(block,'traits').textContent,/Dex modifier \+ PB; advantage against poison/);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('save formulas with numeric prefixes remain unresolved and preserve their complete rules',()=>{
+  const {views,helpers}=setup();
+  for(const formula of ['DEX +2 + PB','DEX +2d4']){
+    const source=entry({saving_throws:formula}),before=JSON.stringify(source),block=views.statblock(source,helpers);
+    const dex=block.byClass('monster-score').find(row=>attr(row,'data-ability')==='dex');
+    assert.equal(dex.all('dd')[0].textContent,'10',formula+' is not a finalized saving throw bonus');
+    assert.ok(panel(block,'traits').textContent.includes(formula),formula+' remains complete in Traits');
+    assert.equal(JSON.stringify(source),before);
+  }
+});
+
+test('unscored objects retain authored saving throws in Traits when their score grid is omitted',()=>{
+  const {views,helpers}=setup(),source=entry({meta:'Object, unaligned',type:'Object',abilities:{},saving_throws:'DEX +2'}),before=JSON.stringify(source),block=views.statblock(source,helpers);
+  assert.equal(block.byClass('monster-score-grid').length,0);
+  assert.match(panel(block,'traits')?.textContent||'',/DEX \+2/);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('parenthesized imported score annotations leave plain numbers in core and exact source text in Lore',()=>{
+  const {views,helpers}=setup(),source=entry({abilities:{str:'15 (+2)',dex:'8 (-1)',con:'10 (+0)',int:'12',wis:'11',cha:'13'},saving_throws:'Strength +4'}),before=JSON.stringify(source),block=views.statblock(source,helpers);
+  const values=block.byClass('monster-score').map(row=>row.all('dd')[0].textContent);
+  assert.deepEqual(values,['15 / +4','8','10','12','11','13']);
+  assert.doesNotMatch(block.byClass('monster-score-grid')[0].textContent,/[()]/);
+  for(const text of ['15 (+2)','8 (-1)','10 (+0)'])assert.ok(panel(block,'lore').textContent.includes(text),text);
+  assert.match(panel(block,'lore').textContent,/Printed ability annotations/);assert.equal(JSON.stringify(source),before);
+});
+
+test('sparse and unknown abilities remain truthful without fabricated numeric scores or saves',()=>{
+  const {views,helpers}=setup(),source=entry({abilities:{str:'+4 modifier (score not recorded)',dex:'12 + 1d6',wis:'?',cha:'10'},proficiency_bonus:'+2'}),before=JSON.stringify(source),block=views.statblock(source,helpers),scores=block.byClass('monster-score');
+  const value=key=>scores.find(row=>attr(row,'data-ability')===key).all('dd')[0].textContent;
+  assert.match(value('str'),/—/);assert.match(value('str'),/\+4/);assert.doesNotMatch(value('str'),/18|19/);
+  assert.match(value('dex'),/12 \+ 1d6/);assert.equal(value('con'),'—');assert.equal(value('int'),'—');assert.match(value('wis'),/[?—]/);assert.doesNotMatch(value('wis'),/\d/);assert.equal(value('cha'),'10');
+  assert.doesNotMatch(scores.map(row=>row.all('dd')[0].textContent).join(' '),/\//);assert.equal(JSON.stringify(source),before);
+});
+
+test('supporting stats and properties stay in Traits while equipment and references retain separate panels',()=>{
+  const {views,helpers}=setup(),source=entry({skills:'Perception +4',senses:'darkvision 60 ft.',languages:'Draconic',resistances:'cold',properties:'Corrosion proof: Ignores rust.',equipment:{carried:['Silver key'],armor:'Steel plates'},description:'A secret guardian.',notes:['Its maker is missing.'],source_ref:'Steel Dragons document',spell_references:[{name:'Spark',group:'Arcane cantrips',current_rule:{effect:'One small flame.'}}]}),before=JSON.stringify(source),block=views.statblock(source,helpers);
+  for(const text of ['Perception +4','darkvision 60 ft.','Draconic','cold','Ignores rust.'])assert.ok(panel(block,'traits').textContent.includes(text),text);
+  for(const text of ['Silver key','Steel plates'])assert.ok(panel(block,'items').textContent.includes(text),text);
+  for(const text of ['A secret guardian.','Its maker is missing.','Steel Dragons document','One small flame.'])assert.ok(panel(block,'lore').textContent.includes(text),text);
+  assert.doesNotMatch(panel(block,'traits').textContent,/Silver key|Its maker is missing/);
+  assert.equal(panel(block,'lore').byClass('monster-stat-notes').length,1);assert.equal(JSON.stringify(source),before);
+});
+
+test('dossier puts complete annotated metrics in the core before category tabs',()=>{
   const {views,helpers}=setup(),source=entry({hp:'8d8 + 16 (52); optional 60',block:'3 pool / +4 check',speed:'30 ft., fly 60 ft. (hover)'}),before=JSON.stringify(source);
   const block=views.statblock(source,helpers),lead=block.byClass('monster-stat-lead')[0],body=block.byClass('monster-stat-body')[0];
-  assert.ok(block.children.indexOf(lead)>=0);
-  assert.ok(block.children.indexOf(lead)<block.children.indexOf(body));
+  const core=block.byClass('monster-core')[0];assert.ok(core);
+  assert.ok(core.children.includes(lead));
+  assert.ok(block.children.indexOf(core)<block.children.indexOf(body));
   assert.equal(lead.byClass('monster-stat-metric').length,4);
   for(const key of ['ac','hp','block','speed'])assert.ok(lead.textContent.includes(source.details[key]));
   assert.equal(body.byClass('monster-stat-lead').length,0);
@@ -30,15 +155,14 @@ test('dossier puts complete annotated metrics before the reference and action co
   assert.equal(JSON.stringify(source),before);
 });
 
-test('all dossiers put complete traits in the shared rule area',()=>{
+test('all dossiers put complete traits in the Traits panel',()=>{
   const {views,helpers}=setup(),description='Resolve the complete hold and escape procedure. '.repeat(30);
   const source=entry({traits:[{name:'Claw Hold',description}],actions:[{name:'Claw',description:'Attack +4; 1d4 damage.'}]}),before=JSON.stringify(source);
-  const block=views.statblock(source,helpers),overview=block.byClass('monster-overview-column')[0],combat=block.byClass('monster-combat-column')[0];
-  assert.equal(overview.byClass('monster-stat-traits').length,0);
-  assert.equal(combat.byClass('monster-stat-traits').length,1);
-  assert.equal(combat.byClass('monster-stat-traits')[0].byClass('monster-rule-description')[0].textContent,description.trim());
-  assert.ok(combat.textContent.indexOf('Claw Hold')<combat.textContent.indexOf('Actions'));
-  assert.equal(combat.all('details').length,0);
+  const block=views.statblock(source,helpers),traits=panel(block,'traits'),actions=panel(block,'actions');
+  assert.equal(traits.byClass('monster-stat-traits').length,1);
+  assert.equal(traits.byClass('monster-stat-traits')[0].byClass('monster-rule-description')[0].textContent,description.trim());
+  assert.equal(actions.byClass('monster-stat-traits').length,0);assert.match(actions.textContent,/Claw/);
+  assert.equal(traits.all('details').length,0);
   assert.equal(JSON.stringify(source),before);
 });
 
@@ -46,31 +170,31 @@ test('casting and action length never change where traits are placed',()=>{
   const {views,helpers}=setup(),traits=[{name:'Aura',description:'A protective aura. '.repeat(30)}];
   for(const extra of [{spellcasting:{rules:'Complete casting rules and limitations. '.repeat(50)}},{actions:[{name:'Rays',description:'Resolve the complete ray and its escape procedure. '.repeat(50)}]}]){
     const block=views.statblock(entry({traits,...extra}),helpers);
-    assert.equal(block.byClass('monster-overview-column')[0].byClass('monster-stat-traits').length,0);
-    assert.equal(block.byClass('monster-combat-column')[0].byClass('monster-stat-traits').length,1);
+    assert.equal(panel(block,'traits').byClass('monster-stat-traits').length,1);
+    assert.equal(block.byClass('monster-core')[0].byClass('monster-stat-traits').length,0);
   }
 });
 
-test('caster dossiers expose casting rules innate lists and complete slot expressions in the wide column',()=>{
+test('caster dossiers expose casting rules innate lists and complete slot expressions in Magic',()=>{
   const {views,helpers}=setup(),source=entry({spellcasting:{level:'9',ability:'Intelligence',save_dc:'14',attack_bonus:'+6',rules:'Share slots; pay all current non-slot costs.',cantrips:['Spark'],spells:{3:['Fireball']},slots:{1:'4',3:'2 + 1 special'},innate:{at_will:['Enchant'],daily:['Ward']},focus_rule:'Keep a free hand.'}}),before=JSON.stringify(source);
-  const block=views.statblock(source,helpers),combat=block.byClass('monster-combat-column')[0],overview=block.byClass('monster-overview-column')[0];
-  assert.equal(overview.byClass('monster-stat-spellcasting').length,0);
-  const casting=combat.byClass('monster-stat-spellcasting')[0];assert.ok(casting);
+  const block=views.statblock(source,helpers),magic=panel(block,'magic');
+  assert.equal(block.byClass('monster-core')[0].byClass('monster-stat-spellcasting').length,0);
+  const casting=magic.byClass('monster-stat-spellcasting')[0];assert.ok(casting);
   for(const text of ['Share slots; pay all current non-slot costs.','Intelligence','14','+6','9','Spark','Fireball','2 + 1 special','Enchant','Ward','Keep a free hand.'])assert.ok(casting.textContent.includes(text),text);
   assert.equal(JSON.stringify(source),before);
 });
 
-test('all dossiers use one fixed rule sequence regardless of content length',()=>{
+test('all action types share Actions in a fixed sequence regardless of content length',()=>{
   const {views,helpers}=setup(),fields=['actions','bonus_actions','reactions','legendary_actions','mythic_actions','lair_actions','regional_effects'],details={traits:[{name:'Living armor',description:'Reduce each hit by 2.'}],custom_rule:'Repeat a save at the end of the turn.'};
   for(const key of fields)details[key]=[{name:key,description:key+' complete rule.'}];
   details.spellcasting={rules:'Complete casting rules.'};
   for(const repeats of [1,30,300]){
-    const source=entry({...details,traits:[{name:'Living armor',description:'Reduce each hit by 2. '.repeat(repeats)}]}),before=JSON.stringify(source),block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],combat=body.byClass('monster-combat-column')[0];
-    const names=combat.byClass('monster-stat-section').map(section=>section.className.split(' ').find(name=>name.startsWith('monster-stat-')&&name!=='monster-stat-section')||'additional');
-    assert.deepEqual(names,['monster-stat-traits','monster-stat-spellcasting',...fields.map(key=>'monster-stat-'+key),'additional']);
-    assert.equal(body.byClass('monster-overview-column')[0].byClass('monster-stat-section').length,0);
-    for(const key of fields){assert.equal(combat.byClass('monster-stat-'+key).length,1);assert.ok(combat.textContent.includes(key+' complete rule.'));}
-    assert.ok(combat.textContent.includes(details.custom_rule));
+    const source=entry({...details,traits:[{name:'Living armor',description:'Reduce each hit by 2. '.repeat(repeats)}]}),before=JSON.stringify(source),block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],actions=panel(block,'actions');
+    const names=actions.byClass('monster-stat-section').map(section=>section.className.split(' ').find(name=>name.startsWith('monster-stat-')&&name!=='monster-stat-section'));
+    assert.deepEqual(names,fields.map(key=>'monster-stat-'+key));
+    assert.equal(block.byClass('monster-core')[0].byClass('monster-stat-section').length,0);
+    for(const key of fields){assert.equal(actions.byClass('monster-stat-'+key).length,1);assert.ok(actions.textContent.includes(key+' complete rule.'));}
+    assert.ok(panel(block,'traits').textContent.includes(details.custom_rule));assert.match(panel(block,'magic').textContent,/Complete casting rules/);
     assert.equal(body.all('details').length,0);
     assert.equal(JSON.stringify(source),before);
   }
@@ -88,20 +212,21 @@ test('named and nameless rules keep descriptions and extra fields together in th
   assert.equal(JSON.stringify(source),before);
 });
 
-test('every live monster shares the same reference band and complete ordered rule flow',()=>{
+test('every live monster shares the same core and complete ordered category panels',()=>{
   const {views,helpers}=setup('live'),entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='monsters').entries;
-  const order=['traits','spellcasting','actions','bonus_actions','reactions','legendary_actions','mythic_actions','lair_actions','regional_effects'];
+  const order=['traits','actions','magic','items','lore'],actionFields=['actions','bonus_actions','reactions','legendary_actions','mythic_actions','lair_actions','regional_effects'];
   assert.ok(entries.length>0);
   for(const source of entries){
-    const before=JSON.stringify(source),block=views.statblock(source,helpers),reference=block.byClass('monster-reference-band'),rules=block.byClass('monster-rule-sections');
-    assert.equal(reference.length,1,source.name);assert.equal(rules.length,1,source.name);
-    assert.equal(reference[0].byClass('monster-stat-section').length,0,source.name+' reference contains prose');
-    const sections=rules[0].byClass('monster-stat-section'),positions=sections.map(section=>{
-      const position=order.findIndex(key=>section.className.split(' ').includes('monster-stat-'+key));
-      return position<0?order.length:position;
-    });
+    const before=JSON.stringify(source),block=views.statblock(source,helpers),core=block.byClass('monster-core'),panels=block.byClass('monster-tab-panel');
+    assert.equal(core.length,1,source.name);assert.equal(block.byClass('monster-tabbed-body').length,1,source.name);
+    assert.equal(core[0].byClass('monster-stat-section').length,0,source.name+' core contains prose');
+    const positions=panels.map(node=>order.indexOf(attr(node,'data-monster-tab')));
+    assert.ok(positions.every(position=>position>=0),source.name+' unknown category');
     assert.deepEqual(positions,[...positions].sort((a,b)=>a-b),source.name+' section order');
-    for(const key of order)assert.equal(block.byClass('monster-stat-'+key).length,rules[0].byClass('monster-stat-'+key).length,source.name+' '+key+' outside shared rule flow');
+    for(const key of ['traits','spellcasting',...actionFields])assert.equal(block.byClass('monster-stat-'+key).length,panel(block,key==='spellcasting'?'magic':key==='traits'?'traits':'actions')?.byClass('monster-stat-'+key).length||0,source.name+' '+key+' outside category');
+    const actionOrder=panel(block,'actions')?.byClass('monster-stat-section').map(section=>actionFields.findIndex(key=>section.className.split(' ').includes('monster-stat-'+key))).filter(position=>position>=0)||[];
+    assert.deepEqual(actionOrder,[...actionOrder].sort((a,b)=>a-b),source.name+' action section order');
+    for(const key of ['legendary_action_rules','unstable_table'])if(source.details[key])assert.equal(panel(block,'actions')?.byClass('monster-additional-rule').some(node=>attr(node,'data-field')===key),true,source.name+' '+key+' action content');
     for(const row of block.byClass('monster-named-rule')){
       const bodies=row.children.filter(child=>child.className==='monster-rule-body');
       assert.equal(bodies.length,1,source.name+' rule body');
@@ -242,8 +367,8 @@ test('completed spell creatures show one combat profile and keep printed history
     list.children[0].toggle(true);
     assert.equal(list.byClass('monster-score').length,6,name);
     const normalize=text=>text.replace(/\s+/g,'');
-    const printed=normalize(creature.details.source_original.statistics),body=list.byClass('monster-stat-body')[0];
-    assert.ok(!normalize(body.textContent).includes(printed),name+' must not repeat the archived statblock in combat');
+    const printed=normalize(creature.details.source_original.statistics);
+    assert.ok(!normalize(rulesText(list)).includes(printed),name+' must not repeat the archived statblock in combat');
     const history=list.byClass('monster-source-notes')[0];assert.ok(history,name);assert.equal(history.open,false,name);
     assert.ok(normalize(history.textContent).includes(printed),name+' must retain its exact printed history');
   }
@@ -258,7 +383,7 @@ test('older summon variants expose only live differences and fold their whole pr
     assert.ok(!creature.details.traits.some(trait=>trait.name.startsWith('Statistics when created by ')),name+' repeats the entire sheet');
     const list=views.expandableList([{section,entry:creature}],helpers);list.children[0].toggle(true);
     const printed=normalize(creature.details.source_spell_profiles[spell].description);
-    assert.ok(!normalize(list.byClass('monster-stat-body')[0].textContent).includes(printed),name+' duplicates its printed history in combat');
+    assert.ok(!normalize(rulesText(list)).includes(printed),name+' duplicates its printed history in combat');
     const history=list.byClass('monster-source-notes')[0];assert.ok(history,name);assert.equal(history.open,false,name);
     assert.ok(normalize(history.textContent).includes(printed),name+' loses its exact source profile');
   }
@@ -273,15 +398,15 @@ test('ability presentation calculates numeric scores and keeps modifier-only and
 test('statblock renders six abilities, compact named traits, defenses, every extra mechanic, and collapsed source context',()=>{
   const{views,helpers}=setup(),source=entry({traits:[{name:'Keen Senses',description:'Advantage on Perception.'}],actions:[{name:'Bite',description:'Attack +4; 1d8 piercing.',block_dc:'12'}],immunities:'poison, disease',resistances:'cold',multiattack:'Two bites.',additional_rules:{maneuver:'Push 5 ft.'},block_rules:'Spend one Block.',description:'A secret dragon.',notes:['Campaign detail'],original_5e:{ac:17},source_ref:'Steel Dragons document',ability_score_status:'reconstructed',source_ability_scores:{note:'Preserved original modifiers'}}),before=JSON.stringify(source),block=views.statblock(source,helpers);
   assert.equal(block.className,'stat-block monster-parchment');assert.equal(block.byClass('monster-score').length,6);assert.equal(block.all('em')[0].textContent,'Keen Senses. ');
-  const body=block.byClass('monster-stat-body')[0];assert.match(body.textContent,/Immunities poison, disease/);assert.match(body.textContent,/Resistances cold/);assert.match(body.textContent,/Two bites/);assert.match(body.textContent,/Push 5 ft/);assert.match(body.textContent,/Block dc 12/);
-  assert.doesNotMatch(body.textContent,/A secret dragon|Spend one Block|Preserved original modifiers/);assert.equal(body.byClass('monster-score-status')[0].textContent,'Reconstructed scores');const notes=block.byClass('monster-stat-notes')[0];assert.match(notes.textContent,/A secret dragon/);assert.match(notes.textContent,/Spend one Block/);assert.match(notes.textContent,/Preserved original modifiers/);assert.equal(notes.children.every(child=>child.tag==='details'&&!child.open),true);
+  const combat=rulesText(block);assert.match(combat,/Immunities poison, disease/);assert.match(combat,/Resistances cold/);assert.match(combat,/Two bites/);assert.match(combat,/Push 5 ft/);assert.match(combat,/Block dc 12/);
+  assert.doesNotMatch(combat,/A secret dragon|Spend one Block|Preserved original modifiers/);assert.equal(block.byClass('monster-core')[0].byClass('monster-score-status')[0].textContent,'Reconstructed scores');const notes=panel(block,'lore').byClass('monster-stat-notes')[0];assert.match(notes.textContent,/A secret dragon/);assert.match(notes.textContent,/Spend one Block/);assert.match(notes.textContent,/Preserved original modifiers/);assert.equal(notes.children.every(child=>child.tag==='details'&&!child.open),true);
   assert.equal(JSON.stringify(source),before);
 });
 
 test('spell references preserve reader routes and nested current rules without flattening them into combat text',()=>{
   const{views,helpers}=setup(),block=views.statblock(entry({spell_references:[{name:'Dragon spark',group:'Arcane spells',source_spell:'Fire bolt',current_rule:{cost:'1 mana',effect:'Current spell effect.'}}]}),helpers);
   const link=block.all('a')[0],params=new URLSearchParams(link.href.slice(1));assert.equal(params.get('entry'),'Dragon spark');assert.equal(params.get('group'),'Arcane spells');assert.match(block.textContent,/Current spell effect/);assert.match(block.textContent,/replaces Fire bolt/);
-  assert.doesNotMatch(block.byClass('monster-stat-body')[0].textContent,/Current spell effect/);
+  assert.doesNotMatch(rulesText(block),/Current spell effect/);assert.match(panel(block,'lore').textContent,/Current spell effect/);
 });
 
 test('monster directories render lazy independent disclosures with safe summaries, routes, and editing tools',()=>{
@@ -310,14 +435,14 @@ test('archived recovered profiles render complete combat blocks with source alia
   assert.ok(creator.details.summons.some(link=>link.entryId===servant.entryId));
   for(const source of entries){
     assert.ok(source.details.source_recovery,source.name);
-    const block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0],notes=block.byClass('monster-stat-notes')[0];
+    const block=views.statblock(source,helpers),body=rulesText(block),notes=panel(block,'lore').byClass('monster-stat-notes')[0];
     assert.equal(block.byClass('monster-score').length,6,source.name);
-    assert.match(body.textContent,/Block DC/,source.name);
+    assert.match(body,/Block DC/,source.name);
     assert.match(notes.textContent,/Recovered search extract/,source.name);
     assert.equal(notes.children.every(child=>child.tag==='details'&&!child.open),true,source.name);
-    assert.doesNotMatch(body.textContent,/Source recovery|Source completion|not a verbatim transcript/,source.name);
+    assert.doesNotMatch(body,/Source recovery|Source completion|not a verbatim transcript/,source.name);
     if(source.name==='Elven Hexblade Initiate'){
-      assert.doesNotMatch(body.textContent,/Hecat/);
+      assert.doesNotMatch(body,/Hecat/);
       assert.match(notes.textContent,/Hecat/);
     }
   }
@@ -332,13 +457,13 @@ test('encounter objects omit inapplicable abilities while creatures and scored o
 });
 
 test('import cleanup unifies properties, removes duplicated summary and moves lore out of combat',()=>{
-  const {views,helpers}=setup(),source=entry({properties:'Corpse eater: Restore 2d8 HP.|Chitinous: Reduce damage by 2d8.',additional_rules:'Senses darkvision 60 ft.\nLanguages Common\nChallenge 4 (1,100 XP)',height:'6 feet',weight:'500 pounds'}),before=JSON.stringify(source),block=views.statblock(source,helpers),body=block.byClass('monster-stat-body')[0];
-  assert.equal(body.byClass('monster-stat-traits').length,1);assert.match(body.textContent,/Monster PropertiesCorpse eater/);assert.match(body.textContent,/Chitinous/);assert.doesNotMatch(body.textContent,/Additional rules|500 pounds|6 feet|\|/);assert.match(block.byClass('monster-stat-notes')[0].textContent,/500 pounds/);assert.equal(JSON.stringify(source),before);
+  const {views,helpers}=setup(),source=entry({properties:'Corpse eater: Restore 2d8 HP.|Chitinous: Reduce damage by 2d8.',additional_rules:'Senses darkvision 60 ft.\nLanguages Common\nChallenge 4 (1,100 XP)',height:'6 feet',weight:'500 pounds'}),before=JSON.stringify(source),block=views.statblock(source,helpers),traits=panel(block,'traits');
+  assert.equal(traits.byClass('monster-stat-traits').length,1);assert.match(traits.textContent,/Monster PropertiesCorpse eater/);assert.match(traits.textContent,/Chitinous/);assert.doesNotMatch(traits.textContent,/Additional rules|500 pounds|6 feet|\|/);assert.match(panel(block,'lore').byClass('monster-stat-notes')[0].textContent,/500 pounds/);assert.equal(JSON.stringify(source),before);
 });
 
 test('multiattack is an action and imported spell replacements become linked compact use pools',()=>{
- const {views,helpers}=setup(),block=views.statblock(entry({multiattack:'The source permits repeated physical attacks: Claw (2x).',actions:[{name:'Claw (2x)',description:'Make two claw attacks as one Attack action, each +4 to hit.'},{name:'Burning Hands (4x)',description:'Spell: Cone of fire (Arcane spells).\n\nEnormous repeated spell text.'}],traits:[{name:'Control Flames',description:'Spell: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'},{name:'Fire Bolt',description:'Spell: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'}],spell_references:[{source_spell:'Burning Hands',name:'Cone of fire',group:'Arcane spells',level:'1'},{name:'minor pyromancy',group:'Arcane cantrips',level:'0'}]}),helpers),body=block.byClass('monster-stat-body')[0];
- assert.match(body.byClass('monster-stat-actions')[0].textContent,/ActionsMultiattack/);assert.doesNotMatch(body.textContent,/Enormous|Repeated pyromancy|Claw \(2x\)/);assert.match(body.textContent,/4 uses/);assert.equal(body.all('a').filter(node=>node.textContent==='minor pyromancy').length,1);assert.match(body.all('a').find(node=>node.textContent==='Cone of fire').href,/section=spells/);
+ const {views,helpers}=setup(),block=views.statblock(entry({multiattack:'The source permits repeated physical attacks: Claw (2x).',actions:[{name:'Claw (2x)',description:'Make two claw attacks as one Attack action, each +4 to hit.'},{name:'Burning Hands (4x)',description:'Spell: Cone of fire (Arcane spells).\n\nEnormous repeated spell text.'}],traits:[{name:'Control Flames',description:'Spell: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'},{name:'Fire Bolt',description:'Spell: minor pyromancy (Arcane cantrips).\n\nRepeated pyromancy.'}],spell_references:[{source_spell:'Burning Hands',name:'Cone of fire',group:'Arcane spells',level:'1'},{name:'minor pyromancy',group:'Arcane cantrips',level:'0'}]}),helpers),magic=panel(block,'magic');
+ assert.match(panel(block,'actions').byClass('monster-stat-actions')[0].textContent,/ActionsMultiattack/);assert.doesNotMatch(rulesText(block),/Enormous|Repeated pyromancy|Claw \(2x\)/);assert.match(magic.textContent,/4 uses/);assert.equal(magic.all('a').filter(node=>node.textContent==='minor pyromancy').length,1);assert.match(magic.all('a').find(node=>node.textContent==='Cone of fire').href,/section=spells/);
 });
 
 test('golem infusion selections cap at four, calculate costs and bonuses, and never alter source stats',()=>{

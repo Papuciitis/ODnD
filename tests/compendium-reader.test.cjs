@@ -398,19 +398,21 @@ test('score arrows stop at their floor and cap and long caster sheets are marked
   h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
   assert.ok(h.reader.querySelector('.many-dudes-sheet-long'));
   h.document.getElementById('dude-score-up-int').click();assert.equal(h.document.getElementById('dude-score-up-int').disabled,true);
-  assert.match(h.reader.querySelector('[data-ability="int"]').textContent,/20 \(\+5\)/);
+  assert.equal(h.reader.querySelector('[data-ability="int"]').querySelector('.many-dudes-score-value').textContent,'20 / +8');
 });
 
 test('builder sheet tabs preserve active view through edits and expose separate actions, spells and items',async()=>{
   const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
   const tabs=h.reader.querySelector('.many-dudes-sheet-tabs');assert.ok(tabs);
-  assert.deepEqual(tabs.querySelectorAll('button').map(node=>node.textContent),['Traits','Actions','Spells','Items']);
+  assert.deepEqual(tabs.querySelectorAll('button').map(node=>node.textContent),['Traits','Actions','Items','Lore']);
   assert.equal(h.document.getElementById('dude-panel-traits').hidden,false);assert.equal(h.document.getElementById('dude-panel-actions').hidden,true);
   h.document.getElementById('dude-tab-actions').click();h.document.getElementById('dude-score-up-str').click();
   assert.equal(h.document.getElementById('dude-panel-actions').hidden,false);
   h.document.getElementById('dude-tab-actions').dispatch('keydown',{key:'ArrowRight'});
-  assert.equal(h.document.activeElement.id,'dude-tab-spells');assert.equal(h.document.getElementById('dude-panel-spells').hidden,false);
+  assert.equal(h.document.activeElement.id,'dude-tab-items');assert.equal(h.document.getElementById('dude-panel-items').hidden,false);
   h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.equal(h.document.getElementById('dude-tab-spells').textContent,'Magic');
+  h.document.getElementById('dude-tab-spells').click();assert.equal(h.document.getElementById('dude-panel-spells').hidden,false);
   assert.match(h.document.getElementById('dude-panel-spells').textContent,/Fireball/);
   assert.doesNotMatch(h.document.getElementById('dude-panel-actions').textContent,/Fireball/);
   assert.match(h.document.getElementById('dude-panel-items').textContent,/Quarterstaff|Metal breastplate/);
@@ -461,18 +463,18 @@ test('dwarf builder shows its starting statblock and adaptations beside the live
 test('Siegebreaker example uses editable score points and a selectable stance',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   const example=h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build');assert.ok(example);example.click();
-  assert.match(h.reader.querySelector('[data-ability="str"]').textContent,/20 \(\+5\)/);
+  assert.equal(h.reader.querySelector('[data-ability="str"]').querySelector('.many-dudes-score-value').textContent,'20');
   assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,true);
-  let preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/20 \(\+5\)/);assert.match(preview.textContent,/Iron Stance/);
+  let preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/Iron Stance/);
   h.document.getElementById('dude-score-down-str').click();h.document.getElementById('dude-score-down-str').click();
-  preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/18 \(\+4\)/);
+  preview=h.reader.querySelector('.many-dudes-preview');assert.equal(preview.querySelector('[data-ability="str"]').querySelector('.many-dudes-score-value').textContent,'18');
   const stance=h.document.getElementById('dude-feature-iron-stance');stance.checked=false;stance.dispatch('change');
   assert.doesNotMatch(h.reader.querySelector('.many-dudes-preview').textContent,/Iron Stance/);
   h.reader.querySelector('[data-action="save-dude"]').click();
   const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Siegebreaker build');assert.ok(saved);assert.equal(saved.details.abilities.str,18);
   assert.deepEqual(JSON.parse(JSON.stringify(saved.details.builder_recipe.selection.abilityAdjustments)),{dex:2,con:4});
   const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
-  assert.match(fresh.reader.querySelector('[data-ability="str"]').textContent,/18 \(\+4\)/);assert.match(fresh.reader.querySelector('[data-ability="con"]').textContent,/20 \(\+5\)/);
+  assert.equal(fresh.reader.querySelector('[data-ability="str"]').querySelector('.many-dudes-score-value').textContent,'18');assert.match(fresh.reader.querySelector('[data-ability="con"]').querySelector('.many-dudes-score-value').textContent,/^20(?: \/ [+-]\d+)?$/);
   assert.equal(fresh.reader.querySelector('[data-action="save-dude"]').disabled,false);
 });
 test('dwarf builder loads its rules dependencies and offers a live bounded draft',async()=>{
@@ -751,7 +753,7 @@ test('expandable monster rows render on first open, expand independently, and re
   await h.change('entry-sort','challenge-desc');
   rows=h.reader.querySelectorAll('.monster-disclosure');assert(rows.every(row=>row.open));
   assert.equal(h.reader.querySelectorAll('.monster-parchment').length,2);
-  assert.match(h.reader.textContent,/12 \(\+1\)/);
+  assert.ok(h.reader.querySelectorAll('[data-ability="str"]').some(cell=>cell.querySelector('dd').textContent==='12'));
   assert(h.reader.querySelectorAll('a').some(link=>link.textContent==='Open monster page'));
 });
 
@@ -1372,7 +1374,7 @@ test('summon picker reads canonical monsters on demand and navigates cards', asy
   assert.match(picker.textContent, /Canonical bite rules/); assert.match(picker.textContent, /Canonical bear trait/);
   const cards = picker.querySelectorAll('.summon-card'); assert.equal(cards.length, 2);
   assert.match(cards[0].querySelector('a').href, /section=monsters.*entry=Wolf/);
-  const buttons = picker.querySelectorAll('button'); assert.equal(buttons.length, 2);
+  const buttons = picker.querySelector('.summon-controls').querySelectorAll('button'); assert.equal(buttons.length, 2);
   assert.equal(buttons[0].disabled, true); buttons[1].click(); assert.equal(buttons[1].disabled, true); assert.equal(buttons[0].disabled, false);
   assert.doesNotMatch(cards[1].textContent, /Armor class|Strength/);
   await h.route('#section=monsters&entry=Wolf&group=Beasts');

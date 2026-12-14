@@ -132,7 +132,7 @@ test('selecting an inactive saved form emits the replacement and removes its con
   assert.deepEqual(setup().views.statblock(plain(changes[0])).byClass('monster-infusion-choice').map(input=>input.checked),[false,true,false]);
 });
 
-test('upgrade cards distinguish base values from adjusted statistics and rules after a toggle and reload',()=>{
+test('upgrade cards distinguish base values from adjustments below the tab body after a toggle and reload',()=>{
   const {views}=setup(),source=fixture();
   Object.assign(source.details,{
     speed:'20 ft.',actions:[{name:'Claw',description:'Attack +3.'}],
@@ -144,14 +144,33 @@ test('upgrade cards distinguish base values from adjusted statistics and rules a
   const input=card.byClass('monster-infusion-choice')[0];input.checked=true;input.events.change();
   assert.equal(saved.details.speed,'20 ft.');
   for(const block of [card,setup().views.statblock(plain(saved))]){
-    assert.match(block.byClass('monster-overview-column')[0].textContent,/Base Statistics/);
+    assert.match(block.byClass('monster-core')[0].textContent,/Base Statistics/);
     assert.match(block.byClass('monster-stat-lead')[0].textContent,/Speed 20 ft\./);
-    assert.match(block.byClass('monster-combat-column')[0].textContent,/Base Rules.*Claw.*Attack \+3/);
+    const actions=block.byClass('monster-tab-panel').find(node=>node.getAttribute('data-monster-tab')==='actions');
+    assert.match(actions.textContent,/Base Rules.*Claw.*Attack \+3/);
     const summary=block.byClass('monster-infusion-configuration')[0];
     assert.match(summary.textContent,/Adjusted statistics and rules.*Walking speed 30 ft\..*May cross loose gravel/);
     assert.doesNotMatch(summary.textContent,/40 ft\./);
   }
   assert.doesNotMatch(views.statblock(fixture()).textContent,/Base Statistics|Base Rules|Adjusted statistics and rules/);
+});
+
+test('material and upgrade controls retain full content in a separate disclosure below the tabs',()=>{
+  for(const kind of ['materials','upgrades']){
+    const {views}=setup(),source=fixture();
+    source.details.material_configuration={...source.details.material_configuration,kind};
+    source.details.actions=[{name:'Claw',description:'Attack +3.'}];
+    const before=JSON.stringify(source),block=views.statblock(source),body=block.byClass('monster-tabbed-body')[0],upgrades=block.byClass('monster-upgrades')[0];
+    assert.ok(body);assert.ok(upgrades);assert.equal(upgrades.tag,'details');
+    assert.ok(block.children.indexOf(upgrades)>block.children.indexOf(body));
+    assert.equal(body.byClass('monster-material-infusions').length,0);
+    assert.equal(upgrades.byClass('monster-material-infusions').length,1);
+    assert.equal(upgrades.children[0].tag,'summary');assert.match(upgrades.children[0].textContent,kind==='upgrades'?/Creature Upgrades/:/Material Infusions/);
+    const effects=upgrades.byClass('monster-infusion-effect');assert.equal(effects.length,source.details.material_options.length);
+    effects.forEach((effect,index)=>assert.equal(effect.textContent,source.details.material_options[index].effect));
+    assert.equal(upgrades.byClass('monster-infusion-picker')[0].open,true);
+    assert.equal(JSON.stringify(source),before);
+  }
 });
 
 test('selected upgrades retain rolled HP, start-of-combat timing and unresolved size combinations',()=>{
