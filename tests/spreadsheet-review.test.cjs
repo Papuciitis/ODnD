@@ -26,6 +26,24 @@ function card() { return {name: 'Paper light', group: 'Spreadsheet · Arcane', d
 const link = (text, route) => { const node = el('a', '', text); node.route = route; return node; };
 const collect = root => [root, ...root.children.flatMap(collect)];
 
+test('pending spell cards show an unspecified level and native upgrade names without object coercion',()=>{
+  const api=boot(),host=el('div'),entry={name:'Fixture source',details:{review_status:'draft',review_conversion:{
+    name:'Fixture draft',magic_class:'Arcane',level:'Unspecified',casting:'Unspecified',range:'Touch',
+    duration:'Unspecified',components:'Verbal',effect:'Printed proposal.',upgrades:{
+      meta:{name:'Rune upgrades',desc:'Gain one at spell level 6.'},
+      items:[{name:'Long burning',desc:'Keep <literal> text.',type:'multi'}]
+    }
+  }}};
+  api.renderEntry(entry,host,{el,link,renderOriginal(){}});
+  const proposal=collect(host).find(node=>node.attributes['aria-label']==='Proposed spell conversion');
+  assert.ok(proposal);
+  assert.ok(proposal.textContent.includes('Arcane · Level unspecified'));
+  assert.ok(collect(proposal).some(node=>node.tag==='h4'&&node.text==='Long burning'));
+  assert.ok(proposal.textContent.includes('Gain one at spell level 6.'));
+  assert.ok(proposal.textContent.includes('Keep <literal> text.'));
+  assert.ok(!proposal.textContent.includes('[object Object]'));
+});
+
 test('author feedback uses a visible literal note in every pending review layout', () => {
   const api = boot();
   const note = 'Confirm <target> first.\n\nLeave <script>literal</script> as written.';

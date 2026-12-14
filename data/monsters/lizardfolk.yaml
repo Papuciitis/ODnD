@@ -44,15 +44,15 @@ entries:
       The saliva is not a separate persistent disease. A creature immune to Poisoned cannot acquire the linked healing restriction, though poison damage still follows its own resistance or immunity.
   actions:
   - name: Bite
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d8 + 3)
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3
       piercing damage; then the target makes a DC 13 Constitution save against Toxic Saliva. A Block prevents
       the venom save and all its effects.'
   - name: Claws
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d6 + 3)
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
       slashing damage.'
   - name: Spear
     description: 'Melee or ranged attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target; Block DC 13.
-      Disadvantage beyond 20 ft. Unblocked strike: 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) when used with
+      Disadvantage beyond 20 ft. Unblocked strike: 1d6 + 3 piercing damage, or 1d8 + 3 when used with
       two hands in melee. If coated by Lick, an unblocked strike also requires the DC 13 Constitution save against
       Toxic Saliva.'
   - name: Lick

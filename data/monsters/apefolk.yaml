@@ -42,12 +42,12 @@ entries:
   actions:
   - name: Spear
     description: 'Melee or ranged attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target; Block DC 13.
-      Disadvantage beyond 20 ft. Unblocked strike: 7 (1d8 + 3) piercing damage, or 8 (1d10 + 3) when thrown with
+      Disadvantage beyond 20 ft. Unblocked strike: 1d8 + 3 piercing damage, or 1d10 + 3 when thrown with
       two hands. The two-handed throw needs two usable gripping limbs and uses the same range and attack bonus.
       These are this hunter''s printed spear damage values.'
   - name: Shortbow
     description: 'Ranged attack: +4 to hit, range 80/320 ft., one target; Block DC 12. Disadvantage beyond 80
-      ft. Unblocked strike: 5 (1d6 + 2) piercing damage. Requires two usable gripping limbs.'
+      ft. Unblocked strike: 1d6 + 2 piercing damage. Requires two usable gripping limbs.'
   block_rules: 'Rested Block 2 = DEX modifier 2, minimum 0; check +4. Trained leather armor adds proficiency +2
     to the check once and adds no equipment Block. After a hit and before damage, spend 1 Block and make the check
     against that attack''s Block DC. Success negates blockable damage and unblocked-strike riders; critical hits
@@ -117,10 +117,10 @@ entries:
     description: Action; make one Bite attack and two Claws attacks. Resolve each attack and Block separately.
       Rend can apply only once on this turn.
   - name: Bite
-    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 4 (1d6 + 1)
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d6 + 1
       piercing damage.'
   - name: Claws
-    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 3 (1d4 + 1)
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1
       slashing damage.'
   block_rules: 'Rested Block 2 = DEX modifier 2, minimum 0; check +2. Natural armor and natural weapons add no
     equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that

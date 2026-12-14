@@ -33,16 +33,29 @@ entries:
       save, or using the creating spell’s save DC when created by a spell. On a success, the phantasm disappears
       and no longer exists for that creature. It cannot affect a creature for which it no longer exists. The creating
       spell limits which creatures can perceive or interact with it.
+  - name: Divided Reality
+    description: The phantasm perceives the rest of reality. When created by a spell, only subjects who failed
+      that spell's save can interact with it, and it can interact only with their minds as the creating spell describes.
+  - name: Phantasm Resistances
+    description: Immune to nonmagical physical damage.
   - name: Unraveled
-    description: At 0 HP, the phantasm ceases to exist.
+    description: At 0 HP, the phantasm ceases to exist. It also disappears when its creating spell ends, including
+      when the spell's duration expires.
   actions:
   - name: Psychic Touch
     description: 'Melee spell attack: +4 to hit, reach 5 ft., one creature for which the phantasm exists; Block
       DC 12. Unblocked strike: 1d6 + 2 psychic damage.'
-  block_rules: It has no rested Block. Psychic Touch is an ordinary blockable spell attack; a successful Block prevents
-    its damage.
+  - name: Nightmare Strike
+    description: As Psychic Touch, but the target must be asleep and the unblocked strike deals 5d10 psychic damage.
+      If this reduces the target to 0 HP, it must make two death saves and the phantasm then breaks free into reality,
+      becoming visible to other creatures.
+  block_rules: It has no rested Block. Psychic Touch and Nightmare Strike are ordinary blockable spell attacks;
+    a successful Block prevents their damage.
   notes: Provisional profile for author review. The author supplied the new phantasm creature type, Lesser Phantasm
     name, psychic-damaging creature concept, disbelief property and disappearance at 0 HP. Medium size, CR 1/4,
     AC 12, 14 HP, 30 ft. speed, ability scores, proficiency +2, attack +4, Block DC 12, 1d6 + 2 damage, standalone
     disbelief DC 12, senses and language are proposed playable values. They are not approved numerical rules. The
-    creating spell supplies control, initiative, duration and eligible targets.
+    creating spell supplies control, initiative, duration and eligible targets. The author supplied Nightmare Strike's
+    5d10 psychic damage, two death saves and breakout visibility, plus Phantasm Resistances, perception of reality
+    and disappearance when the creating spell ends. Whether breaking free changes eligible interactions beyond
+    making the phantasm visible remains unspecified.

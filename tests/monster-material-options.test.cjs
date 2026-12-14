@@ -71,6 +71,67 @@ const fixture=()=>({name:'Unregistered creature',group:'Local collection',source
   {name:'Fifth choice',cost_gp:500,effect:'Fifth effect.'}
 ],material_configuration:{maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400},{count:4,gp:2000}]},material_rules:'Choose up to four distinct materials.'}});
 
+const exclusiveFixture=()=>({name:'Form-changing creature',group:'Fixtures',details:{meta:'Small beast',ac:'13',hp:'4d8',abilities:{str:'10',dex:'12'},material_configuration:{kind:'upgrades',maxChoices:2},material_options:[
+  {id:'compact',name:'Compact form',exclusive_group:'body form',effects:{size:'Tiny',dex:2},effect:'Compact form rule.'},
+  {id:'expanded',name:'Expanded form',exclusive_group:'body form',effects:{sizeSteps:1,str:4,maxHpDice:'2d8'},effect:'Expanded form rule.'},
+  {id:'alert',name:'Alert',effects:{attackRolls:1},effect:'Alert rule.'},
+]}});
+
+test('exclusive upgrades keep one active form from conflicting saved choices without double effects',()=>{
+  const {views}=setup(),source=exclusiveFixture(),before=JSON.stringify(source);
+  const configured=views.configuredEntry(source,['expanded','compact','alert','removed:upgrade']);
+  const config=views.materialConfiguration(configured.details.material_options,configured.details.material_selection,configured.details.material_configuration);
+  assert.deepEqual(plain(config.chosen.map(option=>option.id)),['compact','alert']);
+  assert.deepEqual(plain(config.inactive),['expanded','removed:upgrade']);
+  assert.deepEqual(plain(configured.details.material_selection),['compact','alert','expanded','removed:upgrade']);
+  assert.equal(config.effects.dex,2);assert.equal(config.effects.str,0);assert.equal(config.effects.sizeSteps,0);assert.equal(config.effects.attackRolls,1);
+  const summary=views.statblock(configured).byClass('monster-infusion-configuration')[0];
+  assert.match(summary.textContent,/Dexterity 14/);assert.doesNotMatch(summary.textContent,/Strength 14|Maximum HP|Expanded form rule/);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('exclusive upgrade toggles replace the active form at the choice limit and clear without reactivation',()=>{
+  const {views}=setup(),source=exclusiveFixture(),changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=block.byClass('monster-infusion-choice');
+  for(const index of [0,2]){inputs[index].checked=true;inputs[index].events.change();}
+  assert.equal(inputs[1].disabled,false,'a conflicting form can replace the active form at the choice limit');
+  inputs[1].checked=true;inputs[1].events.change();
+  assert.deepEqual(plain(changes.at(-1).details.material_selection),['expanded','alert']);
+  assert.equal(inputs[0].checked,false);assert.equal(inputs[1].checked,true);
+  const summary=block.byClass('monster-infusion-configuration')[0];
+  assert.match(summary.textContent,/Strength 14/);assert.match(summary.textContent,/Maximum HP 4d8 \+ 2d8/);assert.doesNotMatch(summary.textContent,/Dexterity 14|Compact form rule/);
+  inputs[1].checked=false;inputs[1].events.change();
+  assert.deepEqual(plain(changes.at(-1).details.material_selection),['alert']);
+  const reloaded=setup().views.statblock(plain(changes.at(-1))).byClass('monster-infusion-choice');
+  assert.deepEqual(reloaded.map(input=>input.checked),[false,false,true]);
+});
+
+test('exclusive conflicts survive save and YAML reload inactive then clearing removes every stored form',()=>{
+  const {views,editor}=setup(),source=exclusiveFixture();source.details.material_selection=['expanded','compact','removed:upgrade'];
+  const section={key:'monsters',entries:[source]};editor.apply(section);
+  const saved=editor.save(section,section.entries[0],source);
+  const exported=editor.stringifyYaml({section:'monsters',entries:[{name:saved.name,group:saved.group,...saved.details}]}),raw=editor.parseYaml(exported).entries[0],{name,group,...details}=raw;
+  assert.deepEqual(plain(raw.material_selection),['compact','expanded','removed:upgrade']);
+  let cleared;const block=views.statblock({name,group,details},{onConfigurationChange:entry=>{cleared=entry;}}),inputs=block.byClass('monster-infusion-choice');
+  assert.deepEqual(inputs.map(input=>input.checked),[true,false,false]);
+  assert.match(block.byClass('monster-infusion-inactive')[0].textContent,/expanded.*removed:upgrade/);
+  inputs[0].checked=false;inputs[0].events.change();
+  assert.deepEqual(plain(cleared.details.material_selection),['removed:upgrade']);
+  const fresh=setup().views.statblock(plain(cleared));
+  assert.deepEqual(fresh.byClass('monster-infusion-choice').map(input=>input.checked),[false,false,false]);
+  assert.equal(fresh.byClass('monster-infusion-active').length,0);
+});
+
+test('selecting an inactive saved form emits the replacement and removes its conflicting token',()=>{
+  const {views}=setup(),source=exclusiveFixture();source.details.material_selection=['compact','expanded','removed:upgrade'];
+  const changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=block.byClass('monster-infusion-choice');
+  assert.deepEqual(inputs.map(input=>input.checked),[true,false,false]);
+  inputs[1].checked=true;inputs[1].events.change();
+  assert.equal(changes.length,1);
+  assert.deepEqual(plain(changes[0].details.material_selection),['expanded','removed:upgrade']);
+  assert.deepEqual(inputs.map(input=>input.checked),[false,true,false]);
+  assert.deepEqual(setup().views.statblock(plain(changes[0])).byClass('monster-infusion-choice').map(input=>input.checked),[false,true,false]);
+});
+
 test('upgrade cards distinguish base values from adjusted statistics and rules after a toggle and reload',()=>{
   const {views}=setup(),source=fixture();
   Object.assign(source.details,{

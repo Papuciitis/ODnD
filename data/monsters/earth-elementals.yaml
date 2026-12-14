@@ -1113,11 +1113,11 @@ entries:
   - name: Multiattack
     description: Make two Slam attacks. Each is a separate blockable attack.
   - name: Slam
-    description: 'Melee attack +8; reach 10 ft.; one target; Block DC 16. Unblocked strike: 14 (2d8 + 5) bludgeoning
+    description: 'Melee attack +8; reach 10 ft.; one target; Block DC 16. Unblocked strike: 2d8 + 5 bludgeoning
       damage.'
   - name: Unstoppable Force (Recharge 5-6)
     description: |-
-      Move up to 30 feet in a straight line, passing through creatures without ending in an occupied space. Each creature in the path makes a DC 16 Dexterity save, taking 28 (8d6) bludgeoning damage and falling Prone on a failure, or half damage without falling Prone on a success. Then make one Slam against a Prone creature within reach. The area save cannot be Blocked; the follow-up Slam can be Blocked normally. After use, roll a d6 at the start of each of its turns, recharging on 5-6.
+      Move up to 30 feet in a straight line, passing through creatures without ending in an occupied space. Each creature in the path makes a DC 16 Dexterity save, taking 8d6 bludgeoning damage and falling Prone on a failure, or half damage without falling Prone on a success. Then make one Slam against a Prone creature within reach. The area save cannot be Blocked; the follow-up Slam can be Blocked normally. After use, roll a d6 at the start of each of its turns, recharging on 5-6.
   block: 0 pool / -1 check
   damage_vulnerabilities: thunder
   damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
@@ -1212,7 +1212,7 @@ entries:
       damage.'
   - name: Sandstorm (Recharge 5-6)
     description: |-
-      Each other creature within 60 feet makes a DC 18 Constitution save, taking 22 (4d10) bludgeoning damage on a failure, or half on a success. The area is heavily obscured until the start of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll a d6 at the start of each of its turns, recharging on 5-6.
+      Each other creature within 60 feet makes a DC 18 Constitution save, taking 4d10 bludgeoning damage on a failure, or half on a success. The area is heavily obscured until the start of its next turn. This saving-throw-only effect cannot be Blocked. After use, roll a d6 at the start of each of its turns, recharging on 5-6.
   block: 0 pool / -1 check
   damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
   damage_immunities: poison

@@ -41,10 +41,10 @@ entries:
   - name: Multiattack
     description: Makes one Macestaff attack and one Tail attack.
   - name: Macestaff
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 13 (2d8 + 4) bludgeoning
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 4 bludgeoning
       damage.'
   - name: Tail
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) bludgeoning
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 bludgeoning
       damage.'
   block_rules: |-
     Rested Block 4 = DEX 2 + 2 armor. Check +6 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
@@ -93,7 +93,7 @@ entries:
       Advantage on Dexterity (Stealth) checks in swamps, fens, moors and similar terrain. While in fog or mist, half cover grants +2 AC against ranged attack rolls; do not stack multiple half-cover bonuses. This benefit grants no Dexterity-save bonus. It does not create fog, see through fog or remove normal sight, hiding, line-of-effect or targeting restrictions.
   actions:
   - name: Staff
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) bludgeoning
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 bludgeoning
       damage.'
   block_rules: |-
     Rested Block 3 = DEX 3; check +3 uses Dexterity only. Natural armor supplies no equipment Block or training. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only, automatic and explicitly unblockable damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
@@ -623,10 +623,10 @@ entries:
   - name: Multiattack
     description: Makes two Macestaff attacks and one Tail attack.
   - name: Macestaff
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 14 (2d8 + 5) bludgeoning
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d8 + 5 bludgeoning
       damage.'
   - name: Tail
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 9 (1d8 + 5) bludgeoning
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 5 bludgeoning
       damage.'
   block_rules: |-
     Rested Block 5 = DEX 3 + 2 armor. Check +7 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.

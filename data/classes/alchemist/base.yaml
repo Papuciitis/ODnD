@@ -256,15 +256,15 @@ entries:
       rules: |-
         The base damage of shovels you wield is increased to 1d8. The base tool bonus from shovels is +3 while you wield them. You gain a +2 bonus to nature and investigation checks made in regards to matters of earth, dirt, and stone. Your AP maximum is increased by 1, and you gain 1 more AP every rest.
   - name: "1st Archetype"
-    rules: At 4th alchemist level, choose your first Alchemist archetype from those available at your Alchemist level.
+    rules: At 4th level, choose your 1st archetype.
   - name: "2nd Archetype"
-    rules: At 7th alchemist level, choose a second Alchemist archetype available at your level that you have not already chosen.
+    rules: At 7th level, choose your 2nd archetype.
   - name: "Extra Rest Dice"
     rules: At 6th level, your rest dice maximum is increased by 2.
     bonuses:
       restDice: 2
   - name: "3rd Archetype"
-    rules: At 10th alchemist level, choose a third Alchemist archetype available at your level that you have not already chosen.
+    rules: At 10th level, choose your 3rd archetype.
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields

@@ -57,7 +57,7 @@ entries:
       desc: Apply all of the weapon's on-hit effects to each target that fails its save or Block check.
     - name: Greater Cleave
       type: multi
-      desc: Increase the spell's damage by 1d10. You may choose this upgrade more than once.
+      desc: Increase the spell's damage by 1d10. Can be taken multiple times.
     - name: Guarded Sweep
       desc: Choose one creature in the cone to be unaffected by the slice.
     - name: Driving Cut
@@ -66,3 +66,17 @@ entries:
       desc: Increase the cone's range by 5 feet.
     - name: Wind Lance Cut
       desc: Double the range and make the slice a ray instead of a cone.
+- name: Aether Collapse
+  id: occult_aether_collapse
+  group: occult
+  lvl: '4'
+  types:
+  - Evocation
+  casting: Action
+  components: Focus (required)
+  range: 90ft (88ft)
+  duration: Instantaneous
+  effect: Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on
+    that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus
+    force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied
+    space. On a success, it takes half damage and stays in place.

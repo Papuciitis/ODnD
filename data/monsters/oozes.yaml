@@ -383,7 +383,7 @@ entries:
   actions:
   - name: Pseudopod
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (3d6) acid damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 3d6 acid damage.
   - name: Brood Budding
     description: |-
       As an action, create a Broodforming Ooze Bud in an unoccupied space within 5 ft. Set its current and maximum HP to half the parent’s current hit points, rounded down, with a minimum of 1. It can have at most two active buds. Each bud lasts 1 minute, or until reduced to 0 HP or its parent dies, then becomes inert slime. Buds obey the parent as part of Shared Brood Turn and cannot create further buds. A new bud has no separate action on the round it is created. The printed bud profile uses 48 HP as the full-health-parent example.
@@ -444,7 +444,7 @@ entries:
   actions:
   - name: Pseudopod
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (3d6) acid damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 3d6 acid damage.
   ability_score_status: source scores inherited by defined offspring
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
@@ -501,7 +501,7 @@ entries:
   actions:
   - name: Pseudopod
     description: |-
-      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 13 (2d8 + 4) bludgeoning plus 7 (2d6) acid damage. If engulf capacity is free, a Medium or smaller creature makes a DC 15 Strength save or is engulfed.
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 2d8 + 4 bludgeoning plus 2d6 acid damage. If engulf capacity is free, a Medium or smaller creature makes a DC 15 Strength save or is engulfed.
   reactions:
   - name: Adaptability
     description: |-
@@ -562,7 +562,7 @@ entries:
       Makes up to four Pseudopods attacks as its action, using the lineage’s shared four-attacks-per-round limit.
   - name: Pseudopods
     description: |-
-      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 10 (3d6 + 1) necrotic damage. If this body has engulf capacity free, a Medium or smaller creature makes a DC 15 Dexterity save or is engulfed.
+      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 3d6 + 1 necrotic damage. If this body has engulf capacity free, a Medium or smaller creature makes a DC 15 Dexterity save or is engulfed.
 - name: Water Pudding
   group: Aquatic oozes
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Water Pudding
@@ -623,7 +623,7 @@ entries:
       Makes up to three Pseudopod attacks, subject to occupied pseudopods.
   - name: Pseudopod
     description: |-
-      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 10 (2d6 + 3) bludgeoning damage. A creature makes a DC 13 Strength save or is Grappled and Snared by that pseudopod.
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 bludgeoning damage. A creature makes a DC 13 Strength save or is Grappled and Snared by that pseudopod.
 - name: Jelly Walker
   group: Walking oozes
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=26 / Jelly Walker
@@ -683,7 +683,7 @@ entries:
       Makes two Pseudopod attacks.
   - name: Pseudopod
     description: |-
-      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 7 (1d10 + 2) bludgeoning plus 4 (1d8) acid damage.
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 1d10 + 2 bludgeoning plus 1d8 acid damage.
   - name: Engulf
     description: |-
       As its action, moves up to its speed in addition to ordinary movement and may enter the space of one Medium or smaller creature if engulf capacity is free. That target makes a DC 12 Dexterity save; failure engulfs it, while success leaves it outside and lets it choose an available adjacent space. This save-only action cannot be Blocked.
@@ -737,10 +737,10 @@ entries:
   actions:
   - name: Pseudopod
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 10 (2d6 + 2) bludgeoning plus 4 (1d8) lightning damage.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2d6 + 2 bludgeoning plus 1d8 lightning damage.
   - name: Static Surge (Recharge 5–6)
     description: |-
-      Each other creature within 10 ft. makes a DC 13 Dexterity save, taking 13 (3d8) lightning damage on failure or half on success. A creature wearing metal armor has disadvantage on this save. No Block. Roll recharge at the start of its turn.
+      Each other creature within 10 ft. makes a DC 13 Dexterity save, taking 3d8 lightning damage on failure or half on success. A creature wearing metal armor has disadvantage on this save. No Block. Roll recharge at the start of its turn.
 - name: Prismatic Ooze
   group: Prismatic oozes
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 41 / Prismatic Ooze
@@ -798,7 +798,7 @@ entries:
       transfer.
   - name: Pseudopod
     description: |-
-      Melee attack: +9 to hit, reach 15 ft., one creature; Block DC 17. Unblocked strike: 13 (2d8 + 4) bludgeoning plus 10 (3d6) acid damage. If it has a free pseudopod and a free captive place, a Large or smaller target is also Grappled (escape DC 16) and Snared until that hold ends. Grappled gives disadvantage on Block checks and ends if the ooze is Incapacitated or the target leaves its 15-ft. reach. The captive cannot move itself while Snared, but may use an action for a Strength or Dexterity check against DC 16 to escape both holding conditions. Another unblocked strike against the same captive causes damage but does not use a second place. A successful Block prevents the strike damage and this hold.
+      Melee attack: +9 to hit, reach 15 ft., one creature; Block DC 17. Unblocked strike: 2d8 + 4 bludgeoning plus 3d6 acid damage. If it has a free pseudopod and a free captive place, a Large or smaller target is also Grappled (escape DC 16) and Snared until that hold ends. Grappled gives disadvantage on Block checks and ends if the ooze is Incapacitated or the target leaves its 15-ft. reach. The captive cannot move itself while Snared, but may use an action for a Strength or Dexterity check against DC 16 to escape both holding conditions. Another unblocked strike against the same captive causes damage but does not use a second place. A successful Block prevents the strike damage and this hold.
   - name: Engulf
     description: |-
       Using an action, transfer every creature currently Grappled by its pseudopods into its interior, ending those outside holds and freeing the pseudopods without freeing the occupied captive places. There is no new attack roll, save, size reduction or immediate damage. All already held creatures fit because outside holds and the interior share the two-place capacity. Resolve Enclosed Prey and Airless Enclosure thereafter. It cannot engulf by walking over a creature.

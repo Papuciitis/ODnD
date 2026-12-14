@@ -68,7 +68,7 @@ entries:
         - name: "Longer Range"
           id: upgrade_6
           desc: |-
-            Range is increased by 30ft. Can be taken multiple times..
+            Range is increased by 30ft. Can be taken multiple times.
           type: multi
 
   - name: "Arcane Inscription"
@@ -124,12 +124,12 @@ entries:
         - name: "Force Damage Inscription"
           id: upgrade_7
           desc: |-
-            When inscribed on a weapon, the weapon deals 1 extra force damage. Repeatable.
+            When inscribed on a weapon, the weapon deals 1 extra force damage. Can be taken multiple times.
           type: multi
         - name: "Rune Deciphering Bonus"
           id: upgrade_8
           desc: |-
-            You gain a +1 bonus to checks made to decipher runes. Repeatable.
+            You gain a +1 bonus to checks made to decipher runes. Can be taken multiple times.
           type: multi
         - name: "Touch-Spell Floor Rune"
           id: upgrade_9
@@ -594,7 +594,7 @@ entries:
         - name: "Longer Duration"
           id: upgrade_1
           desc: |-
-            Increase duration by 1 round. May be taken multiple times.
+            Increase duration by 1 round. Can be taken multiple times.
           type: multi
         - name: "Reaction Casting"
           id: upgrade_2

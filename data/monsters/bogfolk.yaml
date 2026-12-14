@@ -40,13 +40,13 @@ entries:
   - name: Multiattack
     description: Makes one Claw attack and one Bite attack.
   - name: Claw
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) slashing damage.'
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing damage.'
   - name: Bite
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) piercing damage.'
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 piercing damage.'
   reactions:
   - name: Noxious Retribution
     description: |-
-      Immediately when a melee attack hits it, including a Blocked hit, before that strike’s damage, it may spend its reaction. The attacker takes 7 (2d4 + 4) poison damage automatically and makes a DC 13 Constitution save, becoming Poisoned for 1 minute on failure. Success prevents only the condition, not the damage. Poisoned gives disadvantage on saves and skill checks, not attacks. The incoming hit still resolves. There is no extra retaliation range limit, repeat save or additional use limit. This slime is nonmagical; its automatic damage cannot be Blocked.
+      Immediately when a melee attack hits it, including a Blocked hit, before that strike’s damage, it may spend its reaction. The attacker takes 2d4 + 4 poison damage automatically and makes a DC 13 Constitution save, becoming Poisoned for 1 minute on failure. Success prevents only the condition, not the damage. Poisoned gives disadvantage on saves and skill checks, not attacks. The incoming hit still resolves. There is no extra retaliation range limit, repeat save or additional use limit. This slime is nonmagical; its automatic damage cannot be Blocked.
   saving_throws: DEX +5, CON +4
   skills: Stealth +5, Perception +3
   block_rules: |-

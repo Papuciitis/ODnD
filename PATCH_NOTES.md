@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-14 - Review feedback 6
+
+- Applied 48 revised or new review records. Eighteen approvals include Binding's wording confirmed in chat; two rejected comparisons leave Pending reviews. Open cards retain their notes and remaining questions.
+- Published Aether Collapse, corrected Blood Spell Invocation's name, and applied the supplied spell targeting, components, inscription and protection rules. Pending rune, phantasm, Living Wraps and nature proposals remain review-only spell or item cards.
+- Clarified class, ancestry, condition, item and creature rules. Fatigue's eight consecutive penalties now match the shared calculations. Creature damage uses existing dice where supplied.
+- Made Critter and Dire Eidolon mutually exclusive. Pending spell cards support native upgrade lists and an explicit unspecified level without adding incomplete drafts to the spell list.
+
 ## 2026-12-13 - Monster field dossiers
 
 - Refreshed monster pages, expandable statblocks, summons and editor previews with the forest-green field dossier style, neutral paper, clearer headings and a prominent combat-statistics strip.

@@ -574,8 +574,8 @@ entries:
           gain a new upgrade: At lvl 1 - Learn a cantrip and lvl 1 spell of choice. At lvl 3/5/7 you learn
           an extra lvl 1/2/3 spell, accordingly. Casting these spells requires expending existing spell
           slots or spell points from classes, by spending 2 rest dice per level of the spell, or by spending
-          1 elemental magic point per level of the spell. You gain +1 max EMP at 2/4/6 lvl increase max
-          EMP by 1. You regain up to 2 EMP per rest.'
+          1 elemental magic point per level of the spell. You gain +1 max EMP at 2/4/6 character levels.
+          You regain up to 2 EMP per rest.'
         automation:
           choices:
           - key: learn-cantrip
@@ -625,7 +625,7 @@ entries:
           notes:
           - Track existing class slots or spell points, two rest dice per spell level, or one elemental magic point per spell level
             when casting.
-          - Start with one maximum elemental magic point, add one at levels 2, 4 and 6, and regain up to two per rest.
+          - Start with one maximum elemental magic point, add one at character levels 2, 4 and 6, and regain up to two per rest.
       - name: "Native Elemental Descendant"
         rules: Gain immunity to your elemental affinity type. Gain 120 ft of darkvision.
           Gain a +1 bonus to 3 saves of choice.
@@ -1077,8 +1077,12 @@ entries:
       - name: "Big Eyes"
         rules: Gain 60 feet of darkvision, and a +1 bonus to one of perception, investigation, or insight.
       - name: "Civilized"
-        rules: Gain proficiency with a tool and skill of choice. Reduce your hopeless persuasion penalty
-          to only -1.
+        rules: Gain proficiency with a tool and skill of choice. Hopeless no longer applies to your
+          Persuasion or Insight checks.
+        bonuses:
+          skillBonuses:
+            Persuasion: 1
+            Insight: 1
       - name: "Clawed"
         rules: Your unarmed attacks deal an extra 2 slashing damage.
       - name: "Punching Bag"

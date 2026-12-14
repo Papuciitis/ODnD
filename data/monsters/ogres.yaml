@@ -162,7 +162,7 @@ entries:
       Makes two Storm Maul attacks. Frightful Presence is a separate action.
   - name: Storm Maul
     description: |-
-      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 34 (5d10 + 7) bludgeoning damage. Resolve Impact Shockwave after the attack even on a miss or successful Block.
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 5d10 + 7 bludgeoning damage. Resolve Impact Shockwave after the attack even on a miss or successful Block.
   - name: Frightful Presence
     description: |-
       Each chosen creature within 60 ft. that is aware of it makes a DC 18 Wisdom save. On failure it is Afraid of this ogre for 1 minute. Repeat the save at the end of each affected turn, ending this effect on success. A success, or this effect ending by any means, grants immunity to this ogre’s Frightful Presence for 24 hours. Current Afraid rules, including repeated-fear escalation, apply. No Block.
@@ -218,7 +218,7 @@ entries:
       Makes two Mountain Maul attacks. Frightful Presence is a separate action.
   - name: Mountain Maul
     description: |-
-      Melee attack: +16 to hit, reach 15 ft., one target; Block DC 24. Unblocked strike: 55 (7d12 + 10) bludgeoning damage. Resolve Impact Shockwave after the attack even on a miss or successful Block.
+      Melee attack: +16 to hit, reach 15 ft., one target; Block DC 24. Unblocked strike: 7d12 + 10 bludgeoning damage. Resolve Impact Shockwave after the attack even on a miss or successful Block.
   - name: Frightful Presence
     description: |-
       Each chosen creature within 120 ft. that is aware of it makes a DC 21 Wisdom save. On failure it is Afraid of this ogre for 1 minute. Repeat the save at the end of each affected turn, ending this effect on success. A success, or this effect ending by any means, grants immunity to this ogre’s Frightful Presence for 24 hours. Current Afraid rules, including repeated-fear escalation, apply. No Block.
@@ -228,7 +228,7 @@ entries:
       Has 3 legendary actions. At the end of another creature’s turn, use one option, spending 1 point. Regains the pool at the start of its own turn. It cannot use these while Incapacitated; only one option is used at a given turn end.
   - name: "Sky Bolt (1 Action)"
     description: |-
-      One creature it can locate within 300 ft. makes a DC 21 Dexterity save, taking 17 (3d10) lightning damage on failure and none on success. In stormy conditions add 5 (1d10) lightning damage on failure. No Block. It may target itself but must roll the save normally; a failure then heals it through Storm Renewal.
+      One creature it can locate within 300 ft. makes a DC 21 Dexterity save, taking 3d10 lightning damage on failure and none on success. In stormy conditions add 1d10 lightning damage on failure. No Block. It may target itself but must roll the save normally; a failure then heals it through Storm Renewal.
   - name: "Shed Affliction (1 Action)"
     description: |-
       Ends one condition or one spell affecting it, without a check. It must be able to take the legendary action; this does not let it act while Incapacitated.
@@ -244,7 +244,7 @@ entries:
       Every creature within 120 ft., including the elder, makes a DC 15 Strength save or falls Prone. No Block.
   - name: Falling Lightning
     description: |-
-      Every creature within 120 ft., explicitly including the elder, makes a DC 15 Dexterity save. Failure: 5 (1d10) lightning damage and Deafened until the next initiative count 20. Success: no effect. The elder’s lightning damage becomes healing, but it can still be Deafened. No Block.
+      Every creature within 120 ft., explicitly including the elder, makes a DC 15 Dexterity save. Failure: 1d10 lightning damage and Deafened until the next initiative count 20. Success: no effect. The elder’s lightning damage becomes healing, but it can still be Deafened. No Block.
   regional_effects:
   - name: Storm Region
     description: |-
@@ -305,10 +305,10 @@ entries:
       Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
   - name: Claw
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) slashing damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d8 + 7 slashing damage.
   - name: Bite
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d4 + 7 piercing damage.
 - name: Ratborn Ogre with Crushing Gauntlets
   group: Ratborn ogres
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Doomflayer Gauntlets
@@ -355,7 +355,7 @@ entries:
       Makes two Crushing Gauntlet attacks. These replace its base Bite/Claw options.
   - name: Crushing Gauntlet
     description: |-
-      Melee attack: +13 to hit, reach 5 ft., one target; Block DC 21. Unblocked strike: 27 (4d8 + 9) bludgeoning damage.
+      Melee attack: +13 to hit, reach 5 ft., one target; Block DC 21. Unblocked strike: 4d8 + 9 bludgeoning damage.
   armor_reference: |-
     Reinforced plate harness: source AC 18; current Plated armor suit supplies the Block-2 donor.
   equipment:
@@ -408,7 +408,7 @@ entries:
       Makes two Lightning Gauntlet attacks. These replace its base Bite/Claw options.
   - name: Lightning Gauntlet
     description: |-
-      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 17 (2d8 + 8) bludgeoning plus 7 (2d6) lightning damage. Choose up to three distinct enemies within 30 ft. of the struck target, which may include that target. Each makes a DC 16 Dexterity save, taking 7 (2d6) lightning damage on failure and none on success. These arcs require this unblocked primary strike but are then save-only effects with no separate Block.
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d8 + 8 bludgeoning plus 2d6 lightning damage. Choose up to three distinct enemies within 30 ft. of the struck target, which may include that target. Each makes a DC 16 Dexterity save, taking 2d6 lightning damage on failure and none on success. These arcs require this unblocked primary strike but are then save-only effects with no separate Block.
   armor_reference: |-
     Reinforced plate harness: source AC 18; current Plated armor suit supplies the Block-2 donor.
   equipment:
@@ -461,7 +461,7 @@ entries:
       Makes two Drill Fist attacks. These replace its base Bite/Claw options.
   - name: Drill Fist
     description: |-
-      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 24 (4d8 + 6) bludgeoning plus 5 (1d8) necrotic damage.
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 4d8 + 6 bludgeoning plus 1d8 necrotic damage.
   armor_reference: |-
     Drilling plate harness: source AC 16; current Chain coat supplies the Block-1 donor.
   equipment:
@@ -515,16 +515,16 @@ entries:
       Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
   - name: Claw
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d8 + 7 bludgeoning damage.
   - name: Bite
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d4 + 7 piercing damage.
   - name: Ranged Volley
     description: |-
       Uses Rotary Cannon three times as one action, resolving each burst separately. It cannot combine this with its melee Multiattack.
   - name: Rotary Cannon
     description: |-
-      Choose a 60-ft.-long, 5-ft.-wide line originating from the ogre. Every creature in the line makes a DC 16 Dexterity save, taking 21 (6d6) magical piercing damage on failure or half on success. Each burst has its own area and save. No attack roll or Block.
+      Choose a 60-ft.-long, 5-ft.-wide line originating from the ogre. Every creature in the line makes a DC 16 Dexterity save, taking 6d6 magical piercing damage on failure or half on success. Each burst has its own area and save. No attack roll or Block.
 - name: Ratborn Ogre with Poison Launchers
   group: Ratborn ogres
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Globe Launchers
@@ -575,16 +575,16 @@ entries:
       Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
   - name: Claw
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d8 + 7 bludgeoning damage.
   - name: Bite
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d4 + 7 piercing damage.
   - name: Ranged Volley
     description: |-
       Uses Poison Launcher twice as one action, resolving each burst separately. It cannot combine this with its melee Multiattack.
   - name: Poison Launcher
     description: |-
-      Choose a point within 90 ft. Every creature in a 15-ft. radius of that point makes a DC 16 Constitution save, taking 23 (5d8) poison damage on failure or half on success. This is an instantaneous gas burst, not a lingering cloud or a Poisoned condition. No attack roll or Block.
+      Choose a point within 90 ft. Every creature in a 15-ft. radius of that point makes a DC 16 Constitution save, taking 5d8 poison damage on failure or half on success. This is an instantaneous gas burst, not a lingering cloud or a Poisoned condition. No attack roll or Block.
 - name: Ratborn Ogre with Flame Projectors
   group: Ratborn ogres
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 52 / Stormfiend with Warpfire Projectors
@@ -632,16 +632,16 @@ entries:
       Makes two Claw attacks and one Bite attack. Any ranged volley is a separate action.
   - name: Claw
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d8 + 7 bludgeoning damage.
   - name: Bite
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 12 (2d4 + 7) piercing damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d4 + 7 piercing damage.
   - name: Ranged Volley
     description: |-
       Uses Flame Projector twice as one action, resolving each cone separately. It cannot combine this with its melee Multiattack.
   - name: Flame Projector
     description: |-
-      Creatures in a 30-ft. cone make a DC 16 Dexterity save, taking 14 (4d6) fire damage plus 9 (2d8) necrotic damage on failure or half of each on success. No attack roll or Block.
+      Creatures in a 30-ft. cone make a DC 16 Dexterity save, taking 4d6 fire damage plus 2d8 necrotic damage on failure or half of each on success. No attack roll or Block.
 - name: Primeval Storm Ogre
   group: Storm ogres
   encounter_theme:
@@ -705,14 +705,13 @@ entries:
     description: Makes two World Maul attacks. Resolve each attack, Block and Earthbreaker pulse separately. Tempest Burst
       is a separate action.
   - name: World Maul
-    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 49 (6d12 + 10) bludgeoning
+    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 6d12 + 10 bludgeoning
       damage. Resolve Earthbreaker after the attack even on a miss or successful Block.'
   - name: Tail
-    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 32 (4d10 + 10) bludgeoning
+    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 4d10 + 10 bludgeoning
       damage.'
   - name: Tempest Burst (Recharge 5–6)
-    description: 'Each other creature in a 60-ft. cone makes a DC 24 Dexterity save. Failure: 63 (18d6) lightning plus 21
-      (6d6) sonic damage, then pushed up to 20 ft. directly away from the ogre into the nearest legal space along that direction,
+    description: 'Each other creature in a 60-ft. cone makes a DC 24 Dexterity save. Failure: 18d6 lightning plus 6d6 sonic damage, then pushed up to 20 ft. directly away from the ogre into the nearest legal space along that direction,
       stopping at an obstruction. Success: half of each damage component, with no push. Total cover protects. This save-only
       effect cannot be Blocked. While expended, roll 1d6 at the start of each of its turns; recharge on 5 or 6.'
   bonus_actions:
@@ -728,7 +727,7 @@ entries:
       it may use one option, paying its listed cost. It cannot use these while Incapacitated. These do not replace its ordinary
       actions, and only one option can be used at a given turn end.
   - name: "Sky Bolt (1 Point)"
-    description: One other creature the ogre can see within 120 ft. makes a DC 24 Dexterity save, taking 14 (4d6) lightning
+    description: One other creature the ogre can see within 120 ft. makes a DC 24 Dexterity save, taking 4d6 lightning
       damage on failure or half on success. Total cover protects. This save-only effect cannot be Blocked; it cannot target
       the ogre itself.
   - name: "Mountain Stride (1 Point)"
@@ -747,7 +746,7 @@ entries:
   - name: Fault Line
     description: 'Choose a ground point the ogre can see within 120 ft. A 60-ft.-long, 10-ft.-wide line extends along the
       ground from that point in a direction of its choice. Each creature touching the ground in the line makes a DC 25 Strength
-      save. Failure: 14 (4d6) bludgeoning damage and Prone. Success: half damage and no Prone. Total cover from the line''s
+      save. Failure: 4d6 bludgeoning damage and Prone. Success: half damage and no Prone. Total cover from the line''s
       ground surface protects. This save-only effect cannot be Blocked.'
   regional_effects:
   - name: Gathering Tempest

@@ -194,8 +194,9 @@ entries:
   review_kind: source-spell
   review:
     status: draft
-    decision: Rewritten as The Great Infernal Rune from the author’s new specification. The upgrade options and
-      remaining procedures are proposals for further review; no active spell is added.
+    decision: The Great Infernal Rune remains a draft. Added the larger-object Arcana check and persistent Burning
+      consequence, and formatted its three proposed upgrades as a native upgrade list. A 6th-level casting grants
+      an extra upgrade; the earlier sacrifice-based learning rule remains in the spell.
     conversion:
       name: The Great Infernal Rune
       magic_class: Occult
@@ -207,27 +208,41 @@ entries:
       effect: |-
         Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.
 
+        If the object is larger than you, make an Arcana check with DC 15, increased by 2 for each size category by which the object is larger than you. On a failure, the object's heat is centered on the rune at a range of twice your size, and you catch fire, gaining Burning. This fire can be extinguished only by dismissing the spell or by dispelling the fire against the same DC as this spell.
+
         The affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.
 
         You can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.
+
+        Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels.
       higher_levels: With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell
-        slot, it is 1 day. A level-6 casting may apply one additional upgrade to that casting beyond the upgrades
-        you have learned through the resting procedure.
-      upgrades: |-
-        Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels. The extra upgrade on a level-6 casting can bring that casting to four upgrades after all three learning procedures.
-
-        Chosen Hands. When you create the rune, choose one creature that is not harmed by its heat. You may learn this upgrade more than once; each pick lets you choose one additional creature.
-
-        Distant Brand. Increase the rune's casting range by 30 feet. You may learn this upgrade more than once.
-
-        Gentle Forge. When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose a different cap for each casting. Choose this upgrade only once.
-      design_notes: 'Proposed type: Transmutation, concentration. The author requested continuous heating, an
-        owner’s initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations and sacrifice-based upgrade
-        learning. Constitution is retained from the former draft as the proposed save ability. Chosen Hands, Distant
-        Brand and Gentle Forge are newly proposed options for the requested three-option menu. Once-per-round
-        contact timing, rounding the level-6 duration to the level-5 duration, and applying its extra upgrade
-        only to that casting are drafting choices that require confirmation; they are not established rules. The
-        former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed.'
+        slot, it is 1 day.
+      upgrades:
+        meta:
+          name: Upgrades
+          id: upgrades
+          desc: When cast at 6th level, grant it an extra upgrade.
+        items:
+        - name: Chosen Hands
+          id: chosen_hands
+          desc: When you create the rune, choose one creature that is not harmed by its heat. Each pick lets you
+            choose one additional creature. Can be taken multiple times.
+          type: multi
+        - name: Distant Brand
+          id: distant_brand
+          desc: Increase the rune's casting range by 30 feet. Can be taken multiple times.
+          type: multi
+        - name: Gentle Forge
+          id: gentle_forge
+          desc: When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose
+            a different cap for each casting.
+      design_notes: 'Proposed type: Transmutation, concentration. The author requested continuous heating, an owner’s
+        initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations, sacrifice-based upgrade learning,
+        a 6th-level extra upgrade, and the larger-object Arcana check and Burning risk. Constitution is retained
+        from the former draft as the proposed save ability. Chosen Hands, Distant Brand and Gentle Forge remain
+        proposed options for the requested three-option menu. Once-per-round contact timing, rounding the level-6
+        duration to the level-5 duration, and the meaning of twice the caster’s size as a heat range require confirmation.
+        The former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed.'
     related_spells:
     - name: 'Power Word: Rust'
       group: Mystic spells
@@ -235,13 +250,14 @@ entries:
     questions:
     - 'Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting
       creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?'
-    - Which saving throw should the owner make? The draft retains Constitution from the previous version; what
-      establishes ownership, and how is an object with multiple owners handled?
-    - Does the level-6 extra upgrade apply only to that casting, or permanently add a fourth learned upgrade?
-      Should level 6 retain the level-5 one-day duration?
-    - Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice
-      must meet any power threshold.
+    - Which saving throw should the owner make? The draft retains Constitution from the previous version; what establishes
+      ownership, and how is an object with multiple owners handled?
+    - Should level 6 retain the level-5 one-day duration?
+    - Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice must
+      meet any power threshold.
     - How is the spell level of a sacrificed wizard’s spellbook determined?
+    - How is twice the caster’s size measured as a distance for the heat centered on the rune after a failed larger-object
+      check?
   source_name: Heat Metal
 
 - name: Private Phantasm
@@ -275,13 +291,13 @@ entries:
       effect: |-
         Choose one creature you can see and one point within range for a Lesser Phantasm. The target makes an Intelligence save against your spell DC. On a failure, the phantasm exists for that creature; on a success, it does not exist for it.
 
-        You control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It can perceive, interact with and harm only the target for which this casting exists. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.
+        You control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It perceives the rest of reality, but can interact with and harm only the mind of the target for which this casting exists. Only that target can interact with it. Its statblock describes how it can become visible to other creatures. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.
 
-        At 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.
-      design_notes: 'Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell.
-        The author requested a basic psychic-damage Phantasm creature and caster control. The linked Lesser Phantasm’s
-        numerical profile is provisional for author review; the spell limits its interactions to its affected
-        target.'
+        At 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends, including when its duration expires. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.
+      design_notes: 'Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell. The
+        Lesser Phantasm perceives reality, while its interactions are limited to the failed-save target. The linked
+        creature carries its asleep-only psychic attack, breakout visibility and Phantasm Resistances. Its numerical
+        baseline remains provisional for author review.'
     related_spells:
     - name: Minor Illusion
       group: Arcane cantrips
@@ -294,8 +310,10 @@ entries:
       group: Occult spells
       notes: Existing-rule comparison requested in the author feedback.
     questions:
-    - Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attack and challenge
+    - Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attacks and challenge
       rating. Which additional Phantasm profiles should eventually be available?
+    - After the phantasm breaks free into reality, does it merely become visible, or can creatures other than the
+      failed-save target also interact with it?
   source_name: Phantasmal Force
   summon_links:
   - Lesser Phantasm

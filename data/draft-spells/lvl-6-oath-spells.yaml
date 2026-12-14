@@ -26,7 +26,9 @@ entries:
   range: "Area or structure, up to 200 ft"
   duration: 1d8 hours
   effect: |-
-    As an action, enchant the surrounding area or structure out to a range of 200 ft and consecrate it. Undead and eldritch creatures cannot enter without permission, or by succeeding on a Wisdom save at disadvantage. A valid undead or eldritch creature can only make this save once, and is expelled for the duration of the spell, taking 3d8 radiant damage from the attempt. This damage cannot be healed for the duration of the spell.
+    As an action, enchant the surrounding area or structure out to a range of 200 ft and consecrate it. An undead creature or aberration attempting to enter without permission can make a Wisdom save at disadvantage against your spell DC. It can make this save only once during this casting. On a success, it can enter. On a failure, it is magically barred from entry for the duration of the spell. Making an entry attempt deals 3d8 radiant damage, regardless of the save result. This damage cannot be healed until the damaged creature rests.
+
+    Undead creatures and aberrations cannot blink or teleport into the area. Spells or abilities that would do so simply fizzle.
 
     Allies within the area heal 1 extra HP from healing, have a +1 bonus to saves and death saves, have advantage on saves vs diseases, and revive spells cast on allies that die within the area have their time periods extended by 1 time category for the purposes of determining if a creature can be revived (rounds -> minutes -> 10 minutes -> hours -> days)
 

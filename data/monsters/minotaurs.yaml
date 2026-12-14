@@ -158,12 +158,12 @@ entries:
   - name: Multiattack
     description: Makes two Claw attacks and one Stomp attack. Rune-inscribed Rock is a separate action.
   - name: Claw
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 16 (3d6 + 6) slashing damage.'
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 3d6 + 6 slashing damage.'
   - name: "Rune-Inscribed Rock"
     description: |-
-      Magical ranged weapon attack: +9 to hit, range 40/160 ft., one target; Block DC 17. Attacks beyond 40 ft. have disadvantage. Unblocked strike: 28 (4d10 + 6) bludgeoning damage. Hit, Block or miss, the thrown rock lands in a legal space within 5 ft. of the target; if none exists, use the nearest legal space. Mark that rock. The hunter has advantage on attacks and Wisdom (Perception) checks against targets within 5 ft. of any of its marked rocks. Marker advantage does not stack; if Magesight or another rule also imposes disadvantage, resolve advantage and disadvantage normally, cancelling them rather than overriding the disadvantage. Markers have no timed expiry, remain with their physical rocks when moved, and cease when the rock or its runes are destroyed. They do not create more rocks, supply an attack or permit attacks through cover.
+      Magical ranged weapon attack: +9 to hit, range 40/160 ft., one target; Block DC 17. Attacks beyond 40 ft. have disadvantage. Unblocked strike: 4d10 + 6 bludgeoning damage. Hit, Block or miss, the thrown rock lands in a legal space within 5 ft. of the target; if none exists, use the nearest legal space. Mark that rock. The hunter has advantage on attacks and Wisdom (Perception) checks against targets within 5 ft. of any of its marked rocks. Marker advantage does not stack; if Magesight or another rule also imposes disadvantage, resolve advantage and disadvantage normally, cancelling them rather than overriding the disadvantage. Markers have no timed expiry, remain with their physical rocks when moved, and cease when the rock or its runes are destroyed. They do not create more rocks, supply an attack or permit attacks through cover.
   - name: Stomp
-    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 15 (2d8 + 6) bludgeoning
+    description: 'Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d8 + 6 bludgeoning
       damage.'
   block_rules: |-
     Rested Block 0 = max(0, DEX +0); check +0 uses Dexterity only. Natural armor and weapons supply no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the check. Automatic and save-only damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

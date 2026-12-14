@@ -1387,7 +1387,7 @@ entries:
   actions:
   - name: Detention Ray
     description: |-
-      Ranged attack: +3 to hit, range 30 ft., one target; Block DC 11. Unblocked strike: 5 (1d4 + 3) lightning damage. A creature struck makes a DC 12 Constitution save; on failure it is Paralyzed until the end of its next turn. This fixed-duration paralysis ends automatically and requires no recovery save.
+      Ranged attack: +3 to hit, range 30 ft., one target; Block DC 11. Unblocked strike: 1d4 + 3 lightning damage. A creature struck makes a DC 12 Constitution save; on failure it is Paralyzed until the end of its next turn. This fixed-duration paralysis ends automatically and requires no recovery save.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
@@ -1435,7 +1435,7 @@ entries:
   actions:
   - name: Stinger
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2 (1d4) piercing damage plus 6 (2d6) poison damage.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 piercing damage plus 2d6 poison damage.
   - name: Record
     description: |-
       As an action, begin or stop recording visible and audible events onto its memory bead. Recording stops when the bead holds 1 hour of material. A creature adjacent to an incapacitated or willing drone can remove the bead as an action; this also stops recording. A creature holding an intact bead can use an action to begin reviewing the stored sights and sounds through its own senses, freely ending playback on its turn. During playback its own vision and hearing are suppressed. Destruction of this drone erases every recording it made on its memory bead, including a bead that has already been removed. An action can erase an intact bead for reuse.
@@ -1496,10 +1496,10 @@ entries:
       Makes two Slam attacks, resolving each attack and Block separately.
   - name: Slam
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 19 (3d8 + 6) bludgeoning damage.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 3d8 + 6 bludgeoning damage.
   - name: Crystal Wave (Recharge 5–6)
     description: |-
-      Every creature within 15 ft., including the golem and its allies, makes a DC 17 Dexterity save, taking 28 (8d6) piercing damage on failure or half on success. This is a magical save-only burst, not an attack or a cast spell. Magic Resistance applies to its save; immunity to damage from nonmagical attacks does not protect against it. No Block. After use, roll 1d6 at the start of each of the golem’s turns; a 5 or 6 restores this action.
+      Every creature within 15 ft., including the golem and its allies, makes a DC 17 Dexterity save, taking 8d6 piercing damage on failure or half on success. This is a magical save-only burst, not an attack or a cast spell. Magic Resistance applies to its save; immunity to damage from nonmagical attacks does not protect against it. No Block. After use, roll 1d6 at the start of each of the golem’s turns; a 5 or 6 restores this action.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   damage_immunities: poison; psychic; bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine
@@ -1559,7 +1559,7 @@ entries:
       Makes two Slam attacks and then uses Absorb as part of the same action. It may choose different legal targets. This grants no second action or extra Absorb.
   - name: Slam
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 16 (2d10 + 5) bludgeoning damage plus 4 (1d6) necrotic damage.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d10 + 5 bludgeoning damage plus 1d6 necrotic damage.
   - name: Absorb
     description: |-
       Choose one creature it can see within 60 ft. If it has an unused spell slot of level 1 or higher, it makes a DC 15 Dexterity save. On failure, select uniformly at random one of its individual unused slots and expend it without casting a spell; the construct gains temporary HP equal to 5 times that slot’s level. Success has no effect. If no unused slot exists, this has no effect. Innate daily uses, charges and other resources are not slots. Temporary HP lasts 1 hour; it never adds to another temporary-HP pool—keep the higher current pool, with the duration of the chosen grant. This is a magical ability, not a spell, with no attack roll or Block.
@@ -1614,13 +1614,13 @@ entries:
   actions:
   - name: Thunderstaff
     description: |-
-      Melee attack: +16 to hit, reach 15 ft., one target; Block DC 24. Unblocked strike: 34 (4d12 + 8) thunder damage.
+      Melee attack: +16 to hit, reach 15 ft., one target; Block DC 24. Unblocked strike: 4d12 + 8 thunder damage.
   - name: Solar Ray
     description: |-
-      Ranged attack: +12 to hit, range 20 ft., one target; Block DC 20. Unblocked strike: 27 (4d8 + 9) radiant damage. This is a magical ranged spell attack ability, not a cast spell. After damage, an unblocked hit makes the target Exposed until the next attack roll made against that target or the end of the titan’s next turn, whichever comes first; apply the current Exposed movement/damage endpoints too. The next attack roll against that target has advantage and consumes this mark even if it misses or is Blocked.
+      Ranged attack: +12 to hit, range 20 ft., one target; Block DC 20. Unblocked strike: 4d8 + 9 radiant damage. This is a magical ranged spell attack ability, not a cast spell. After damage, an unblocked hit makes the target Exposed until the next attack roll made against that target or the end of the titan’s next turn, whichever comes first; apply the current Exposed movement/damage endpoints too. The next attack roll against that target has advantage and consumes this mark even if it misses or is Blocked.
   - name: Stomp
     description: |-
-      Melee attack: +16 to hit, reach 5 ft., one creature; Block DC 24. Unblocked strike: 21 (2d12 + 8) bludgeoning damage. A creature struck makes a DC 24 Strength save or falls Prone. The save requires an unblocked strike.
+      Melee attack: +16 to hit, reach 5 ft., one creature; Block DC 24. Unblocked strike: 2d12 + 8 bludgeoning damage. A creature struck makes a DC 24 Strength save or falls Prone. The save requires an unblocked strike.
   - name: Frightful Presence
     description: |-
       Each creature of its choice within 120 ft. that is aware of it makes a DC 21 Wisdom save or is Afraid for 1 minute. Reapplication uses current fear escalation. An affected creature repeats the save at the end of each of its turns; success ends this presence’s fear effects. A successful initial/repeat save or this effect ending by any means grants immunity to this individual construct’s Frightful Presence for 24 hours. This is a separate action unless Multiattack explicitly includes it. No Block.
@@ -1639,7 +1639,7 @@ entries:
       All creatures touching the ground within 15 ft., including this construct and its allies, make a DC 21 Strength save or fall Prone. Success has no effect; airborne creatures are unaffected. This is a physical ground shock with no attack roll or Block.
   - name: "Soul Drain (1 Point)"
     description: |-
-      One creature it can see within 120 ft. makes a DC 21 Constitution save, taking 14 (4d6) necrotic damage on failure or half on success. The titan then regains HP equal to the resolved damage the target takes after saves, resistance and immunity, including damage absorbed by temporary HP, capped at its maximum. It cannot revive a dead titan. This is a magical ability, not a cast spell, with no attack roll or Block.
+      One creature it can see within 120 ft. makes a DC 21 Constitution save, taking 4d6 necrotic damage on failure or half on success. The titan then regains HP equal to the resolved damage the target takes after saves, resistance and immunity, including damage absorbed by temporary HP, capped at its maximum. It cannot revive a dead titan. This is a magical ability, not a cast spell, with no attack roll or Block.
 - name: Scythewing Sphinx
   group: Ancient tomb statues
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 36 / Necrosphinx
@@ -1691,13 +1691,13 @@ entries:
       Uses Frightful Presence, then makes two Scytheclaw attacks and one Stomp attack as one action. It cannot replace these with Stinger or add another action. Resolve each attack and Block separately.
   - name: Scytheclaw
     description: |-
-      Melee attack: +17 to hit, reach 10 ft., one target; Block DC 25. Unblocked strike: 48 (6d12 + 9) slashing damage. Scores a critical hit on a natural 19 or 20, using current critical-hit damage and Block rules. A creature reduced to 0 HP by an unblocked critical hit of this attack dies instead of entering ordinary dying. This death rider does not apply to ordinary hits, Stomp or Stinger.
+      Melee attack: +17 to hit, reach 10 ft., one target; Block DC 25. Unblocked strike: 6d12 + 9 slashing damage. Scores a critical hit on a natural 19 or 20, using current critical-hit damage and Block rules. A creature reduced to 0 HP by an unblocked critical hit of this attack dies instead of entering ordinary dying. This death rider does not apply to ordinary hits, Stomp or Stinger.
   - name: Stinger
     description: |-
-      Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 20 (2d10 + 9) piercing damage. The creature struck makes a DC 24 Constitution save, taking 22 (4d10) poison damage on failure or half on success. The poison save/damage require an unblocked strike; this does not add a Poisoned condition.
+      Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 2d10 + 9 piercing damage. The creature struck makes a DC 24 Constitution save, taking 4d10 poison damage on failure or half on success. The poison save/damage require an unblocked strike; this does not add a Poisoned condition.
   - name: Stomp
     description: |-
-      Melee attack: +17 to hit, reach 5 ft., one creature; Block DC 25. Unblocked strike: 22 (2d12 + 9) bludgeoning damage. A creature struck makes a DC 24 Strength save or falls Prone. The save requires an unblocked strike.
+      Melee attack: +17 to hit, reach 5 ft., one creature; Block DC 25. Unblocked strike: 2d12 + 9 bludgeoning damage. A creature struck makes a DC 24 Strength save or falls Prone. The save requires an unblocked strike.
   - name: Frightful Presence
     description: |-
       Each creature of its choice within 120 ft. that is aware of it makes a DC 24 Wisdom save or is Afraid for 1 minute. Reapplication uses current fear escalation. An affected creature repeats the save at the end of each of its turns; success ends this presence’s fear effects. A successful initial/repeat save or this effect ending by any means grants immunity to this individual construct’s Frightful Presence for 24 hours. This is a separate action unless Multiattack explicitly includes it. No Block.
@@ -1768,7 +1768,7 @@ entries:
       Makes two Glaive attacks, resolving each attack and Block separately. Sandstone Gaze uses its one bonus action, not an extra action from this routine.
   - name: Glaive
     description: |-
-      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 16 (2d10 + 5) slashing damage. The glaive requires both hands.
+      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 2d10 + 5 slashing damage. The glaive requires both hands.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 4; check +4. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: DEX +7
@@ -1778,7 +1778,7 @@ entries:
   bonus_actions:
   - name: Sandstone Gaze
     description: |-
-      Choose one creature within 30 ft. that meets Gaze Exposure. It makes a DC 15 Dexterity save. Failure begins a magical petrification effect and causes Snared until the end of its next turn, when it makes one DC 15 Constitution save. Success ends the effect. Failure, or inability to make that save, deals 36 (8d8) necrotic damage and causes one Sandstone Injury. A creature reduced to 0 HP by this gaze’s damage dies. Snared from this stage ends after either Constitution outcome; limb loss remains. Only one pending Sandstone Gaze stage can affect a creature at a time; further applications neither stack damage nor postpone its original resolution. Necrotic resistance/immunity changes damage only; Snared immunity prevents that condition only. Immunity to material transformation/petrification prevents the whole gaze. This is a magical ability, not a cast spell, with no attack roll or Block.
+      Choose one creature within 30 ft. that meets Gaze Exposure. It makes a DC 15 Dexterity save. Failure begins a magical petrification effect and causes Snared until the end of its next turn, when it makes one DC 15 Constitution save. Success ends the effect. Failure, or inability to make that save, deals 8d8 necrotic damage and causes one Sandstone Injury. A creature reduced to 0 HP by this gaze’s damage dies. Snared from this stage ends after either Constitution outcome; limb loss remains. Only one pending Sandstone Gaze stage can affect a creature at a time; further applications neither stack damage nor postpone its original resolution. Necrotic resistance/immunity changes damage only; Snared immunity prevents that condition only. Immunity to material transformation/petrification prevents the whole gaze. This is a magical ability, not a cast spell, with no attack roll or Block.
 - name: Burrowing Tomb Scorpion
   group: Tomb guardians
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 70 / Tomb Scorpion
@@ -1827,10 +1827,10 @@ entries:
   actions:
   - name: Claw
     description: |-
-      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 23 (3d10 + 7) bludgeoning damage. A creature struck is also held by that claw, without an initial save, if the claw is free or already holds that target. The hold requires an unblocked strike.
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 3d10 + 7 bludgeoning damage. A creature struck is also held by that claw, without an initial save, if the claw is free or already holds that target. The hold requires an unblocked strike.
   - name: Sting
     description: |-
-      Melee attack: +12 to hit, reach 5 ft., one creature; Block DC 20. Unblocked strike: 20 (3d8 + 7) piercing damage. The creature struck makes a DC 18 Constitution save, taking 22 (4d10) poison damage on failure or half on success. The save and poison require an unblocked strike. This adds no Poisoned condition.
+      Melee attack: +12 to hit, reach 5 ft., one creature; Block DC 20. Unblocked strike: 3d8 + 7 piercing damage. The creature struck makes a DC 18 Constitution save, taking 4d10 poison damage on failure or half on success. The save and poison require an unblocked strike. This adds no Poisoned condition.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 4; check +4. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: STR +12, CON +11, INT +3, WIS +7
@@ -1891,10 +1891,10 @@ entries:
       Makes two Greatsword attacks as its two melee weapon attacks. It cannot replace either with Greatbow or add a bow shot.
   - name: Greatbow
     description: |-
-      Ranged attack: +8 to hit, range 250/500 ft., one target; Block DC 16. Unblocked strike: 17 (2d10 + 6) piercing damage. This is one attack per ordinary action. Unerring Aim removes long-range and other attack-roll disadvantage, but does not extend the 500-ft. maximum range.
+      Ranged attack: +8 to hit, range 250/500 ft., one target; Block DC 16. Unblocked strike: 2d10 + 6 piercing damage. This is one attack per ordinary action. Unerring Aim removes long-range and other attack-roll disadvantage, but does not extend the 500-ft. maximum range.
   - name: Greatsword
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 19 (2d12 + 6) slashing damage.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d12 + 6 slashing damage.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   damage_immunities: lightning; poison; psychic

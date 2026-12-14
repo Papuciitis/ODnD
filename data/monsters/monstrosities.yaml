@@ -923,7 +923,7 @@ entries:
     description: As an action, make two Hooves attacks.
   - name: Hooves
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d6 + 3) bludgeoning damage plus 7 (2d6) fire damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 bludgeoning damage plus 2d6 fire damage.
   - name: Dreadful Neigh
     description: |-
       As an action, chosen creatures within 30 ft. that can hear it make a DC 12 Charisma save. On failure a creature is Afraid of the warsteed until the end of its next turn. This save-only effect cannot be Blocked.
@@ -979,10 +979,10 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) piercing damage plus 7 (2d6) fire damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 piercing damage plus 2d6 fire damage.
   - name: Claw
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) slashing damage plus 7 (2d6) fire damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 slashing damage plus 2d6 fire damage.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
@@ -1046,10 +1046,10 @@ entries:
       Makes one Bite and one Tail attack.
   - name: Bite
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 18 (3d8 + 5) piercing damage. A Medium or smaller creature is Grappled and Snared, without an initial save, until the jaw hold ends. While holding it, the frog cannot bite another target.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 3d8 + 5 piercing damage. A Medium or smaller creature is Grappled and Snared, without an initial save, until the jaw hold ends. While holding it, the frog cannot bite another target.
   - name: Tail
     description: |-
-      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 15 (2d8 + 5) bludgeoning damage.
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 bludgeoning damage.
   - name: Regurgitate
     description: |-
       As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
@@ -1111,10 +1111,10 @@ entries:
       Makes two Pincer attacks and one Tentacle attack, subject to occupied appendages.
   - name: Pincer
     description: |-
-      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by that pincer.
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 2d6 + 4 bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by that pincer.
   - name: Tentacle
     description: |-
-      Melee attack: +6 to hit, reach 15 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by the tentacles.
+      Melee attack: +6 to hit, reach 15 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 bludgeoning damage. A Large or smaller creature makes a DC 14 Dexterity save or is Grappled by the tentacles.
   - name: Ink Cloud (Recharge 5–6)
     description: |-
       While underwater, releases a stationary 20-ft.-radius sphere of ink centered on its current position. It lasts 1 minute or until a strong current disperses it. Sight through, into or out of the ink is blocked; nonvisual senses work normally. After releasing it, the crab may take Dash as its bonus action on that same turn. Roll recharge at the start of its turn.
@@ -1161,10 +1161,10 @@ entries:
       Makes one Bite and two Claws attacks.
   - name: Bite
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 9 (1d10 + 4) piercing damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d10 + 4 piercing damage.
   - name: Claws
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) slashing damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 slashing damage.
   - name: Howl of Terror (Recharge 5–6)
     description: |-
       Each creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the ravager for 1 minute. Repeat the save at the end of each affected turn, with disadvantage if the ravager is in the target’s line of sight; success ends this howl’s effect. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of the ravager’s turn. No Block.
@@ -1264,7 +1264,7 @@ entries:
       Makes three Tentacles attacks, subject to occupied tentacles.
   - name: Tentacles
     description: |-
-      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 10 (2d6 + 4) bludgeoning damage. A Medium or smaller creature is Grappled, without an initial save, while the tentacle holds it.
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 2d6 + 4 bludgeoning damage. A Medium or smaller creature is Grappled, without an initial save, while the tentacle holds it.
 - name: Hawk-Winged Tiger
   group: Winged hybrids
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Tigerhawk
@@ -1316,10 +1316,10 @@ entries:
       Makes one Beak and two Claw attacks, subject to occupied claws.
   - name: Beak
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 12 (2d6 + 5) piercing damage.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d6 + 5 piercing damage.
   - name: Claw
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 10 (2d4 + 5) slashing damage.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d4 + 5 slashing damage.
 - name: Ice-Burrowing Worm
   group: Arctic burrowers
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Vyrmix
@@ -1373,13 +1373,13 @@ entries:
       Makes one Bite and one Tail attack.
   - name: Bite
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 15 (2d8 + 4) piercing plus 5 (1d10) cold damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 4 piercing plus 1d10 cold damage.
   - name: Tail
     description: |-
-      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 12 (2d6 + 4) bludgeoning plus 5 (1d10) cold damage. The target makes a DC 13 Strength save or falls Prone.
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 2d6 + 4 bludgeoning plus 1d10 cold damage. The target makes a DC 13 Strength save or falls Prone.
   - name: Frost Spit (Recharge 5–6)
     description: |-
-      Choose one creature within 60 ft. and measure distance from the worm. Within 10 ft., the target must be Medium or smaller: it makes a DC 13 Dexterity save, becoming encased by Ice Encasement on failure. Beyond 10 ft., any size target makes a DC 13 Dexterity save, taking 25 (6d6) bludgeoning damage and falling Prone on failure. Either success has no effect. This is a save-only attack; no Block. Roll recharge at the start of the worm’s turn.
+      Choose one creature within 60 ft. and measure distance from the worm. Within 10 ft., the target must be Medium or smaller: it makes a DC 13 Dexterity save, becoming encased by Ice Encasement on failure. Beyond 10 ft., any size target makes a DC 13 Dexterity save, taking 6d6 bludgeoning damage and falling Prone on failure. Either success has no effect. This is a save-only attack; no Block. Roll recharge at the start of the worm’s turn.
 - name: Wolf-Rabbit Pouncer
   group: Predatory hybrids
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Wabbit
@@ -1425,10 +1425,10 @@ entries:
       Makes one Bite and one Claws attack.
   - name: Bite
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) piercing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 piercing damage.
   - name: Claws
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) slashing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 slashing damage.
   - name: Terrifying Howl (Recharge 5–6)
     description: |-
       Each creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the pouncer for 1 minute. Repeat the save at the end of each affected turn, ending this howl’s effect on success. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of its turn. No Block.
@@ -1492,10 +1492,10 @@ entries:
       Makes one Bite and one Tongue Lash attack, subject to the occupied tongue.
   - name: Bite
     description: |-
-      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 19 (2d10 + 5) piercing damage.
+      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 2d10 + 5 piercing damage.
   - name: Tongue Lash
     description: |-
-      Melee attack: +7 to hit, reach 30 ft., one target; Block DC 15. Unblocked strike: 14 (2d8 + 5) bludgeoning damage. The target is held and pulled by Sticky Tongue, without an initial save.
+      Melee attack: +7 to hit, reach 30 ft., one target; Block DC 15. Unblocked strike: 2d8 + 5 bludgeoning damage. The target is held and pulled by Sticky Tongue, without an initial save.
   - name: Swallow (Recharge 5–6)
     description: |-
       If its stomach is empty, makes one Bite attack against a Large or smaller creature held by Sticky Tongue within the Bite’s 10-ft. reach. An unblocked strike deals Bite damage and swallows the target; the outside tongue hold ends and the tongue becomes free. A blocked strike does not swallow or end that hold. This is a separate action, not part of Multiattack. Roll recharge at the start of the frog’s turn.
@@ -1506,7 +1506,7 @@ entries:
   reactions:
   - name: Convulsive Clamp
     description: |-
-      When a creature attempts to escape its Sticky Tongue hold, the frog can spend its reaction to deal 10 (3d6) bludgeoning damage to that creature after the attempt resolves, whether it succeeds or fails. This is automatic damage; no Block. This reaction does not trigger on escape from inside the stomach.
+      When a creature attempts to escape its Sticky Tongue hold, the frog can spend its reaction to deal 3d6 bludgeoning damage to that creature after the attempt resolves, whether it succeeds or fails. This is automatic damage; no Block. This reaction does not trigger on escape from inside the stomach.
 - name: Boulder Ambusher
   group: Stone mimics
   reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=28 / Krag-Jaw
@@ -1555,13 +1555,13 @@ entries:
       Makes one Bite attack. If it lands unblocked on a Large or smaller creature within 10 ft. on this turn, it may then use Swallow against that same creature as part of this action, if its stomach is empty.
   - name: Bite
     description: |-
-      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 21 (3d10 + 6) piercing damage.
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 3d10 + 6 piercing damage.
   - name: Swallow
     description: |-
       If its stomach is empty, one Large or smaller creature within 10 ft. makes a DC 17 Strength save. On failure it is swallowed; success has no effect. Used as its own action, this needs no earlier Bite or grapple. Used during Multiattack, it requires that action’s qualifying unblocked Bite. This save-only effect cannot be Blocked.
   - name: Tongue Slam (Recharge 5–6)
     description: |-
-      Choose a point on the ground up to 15 ft. in front of it. Each creature within a separate 15-ft. radius of that point makes a DC 18 Dexterity save, taking 18 (4d8) force damage and falling Prone on failure; success has no effect. No ally or self exemption is granted if they are in the area. No Block. Roll recharge at the start of its turn.
+      Choose a point on the ground up to 15 ft. in front of it. Each creature within a separate 15-ft. radius of that point makes a DC 18 Dexterity save, taking 4d8 force damage and falling Prone on failure; success has no effect. No ally or self exemption is granted if they are in the area. No Block. Roll recharge at the start of its turn.
   - name: Regurgitate
     description: |-
       As an action, expels its current swallowed creature or remains into an unoccupied space within 10 ft., leaving it Prone. This clears stomach capacity and ends this creature’s swallowing effects. It restores no HP and does not change whether the expelled creature is alive, dead or dying.
@@ -1616,10 +1616,10 @@ entries:
       Makes one Claws and one Bite attack.
   - name: Claws
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 9 (1d10 + 3) slashing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 slashing damage.
   - name: Bite
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 11 (2d6 + 3) piercing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 piercing damage.
   - name: Piercing Screech (Recharge 5–6)
     description: |-
       Each chosen creature within 30 ft. that can hear it makes a DC 13 Wisdom save. On failure it is Afraid of the ape for 1 minute; repeat the save at the end of each affected turn, ending this screech’s effect on success. Repeated fear follows the current Afraid rules, including escalation. Roll recharge at the start of the ape’s turn. No Block.
@@ -1675,10 +1675,10 @@ entries:
       Makes two Tendril Whip attacks, or one Tendril Whip and one Bite, subject to occupied tendrils.
   - name: Tendril Whip
     description: |-
-      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 6 (1d6 + 2) piercing damage. The target makes a DC 12 Strength save or is held by a tendril.
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing damage. The target makes a DC 12 Strength save or is held by a tendril.
   - name: Bite
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d8 + 2) piercing damage.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d8 + 2 piercing damage.
   - name: Reel
     description: |-
       As its action, pulls one creature held by Tendril Whip up to 10 ft. toward it, stopping at an obstacle or the nearest unoccupied space. If that target is then within 5 ft., makes one normal Bite attack against that same target. The pull has no save or Block; the Bite is blockable. Reel is separate from Multiattack and grants no bonus action.
@@ -1735,16 +1735,16 @@ entries:
       Makes one Bite and one Claws attack.
   - name: Bite
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 10 (2d6 + 3) piercing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 piercing damage.
   - name: Claws
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (2d4 + 3) slashing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d4 + 3 slashing damage.
   - name: Wing Buffet (Recharge 5–6)
     description: |-
       Each creature within 10 ft. makes a DC 13 Strength save or falls Prone; success has no effect. Regardless of those saves, the hound may then fly up to half its current flying speed without provoking opportunity attacks. This bounded flight is part of the action in addition to ordinary movement. No Block. Roll this action’s recharge at the start of its turn, separately from Ember Breath.
   - name: Ember Breath (Recharge 5–6)
     description: |-
-      Creatures in a 15-ft. cone make a DC 13 Dexterity save, taking 14 (4d6) fire damage on failure or half on success. Unattended flammable objects in the cone ignite. This grants no additional damage-over-time effect against creatures. No Block. Roll this action’s recharge at the start of its turn, separately from Wing Buffet.
+      Creatures in a 15-ft. cone make a DC 13 Dexterity save, taking 4d6 fire damage on failure or half on success. Unattended flammable objects in the cone ignite. This grants no additional damage-over-time effect against creatures. No Block. Roll this action’s recharge at the start of its turn, separately from Wing Buffet.
 - name: Mutant War Rat
   group: Warped rat beasts
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 7 / Brood Horror
@@ -1795,13 +1795,13 @@ entries:
       Makes two Claw attacks, one Bite attack and one Tail attack, resolving every attack and Block separately.
   - name: Bite
     description: |-
-      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 14 (2d6 + 7) piercing damage.
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d6 + 7 piercing damage.
   - name: Claw
     description: |-
-      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 18 (2d10 + 7) slashing damage.
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d10 + 7 slashing damage.
   - name: Tail
     description: |-
-      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 16 (2d8 + 7) bludgeoning damage.
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d8 + 7 bludgeoning damage.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: DEX +6, CON +12
@@ -1842,7 +1842,7 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 1 (1d4 - 1) piercing damage, minimum 0.
+      Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 1d4 - 1 piercing damage, minimum 0.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -2. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
 - name: Poison Spore Beetle
@@ -1882,7 +1882,7 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 1 (1d4 - 1) piercing damage, minimum 0.
+      Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 1d4 - 1 piercing damage, minimum 0.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -2. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
 - name: Barb-Spitting Lizard
@@ -1923,10 +1923,10 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 7 (1d10 + 2) piercing damage.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d10 + 2 piercing damage.
   - name: Barb Hail
     description: |-
-      One creature within 40 ft. makes a DC 14 Dexterity save, taking 32 (9d6) piercing damage on failure or half on success. This is a single-target action, not an area volley or an attack roll. Normal cover applies. No Block.
+      One creature within 40 ft. makes a DC 14 Dexterity save, taking 9d6 piercing damage on failure or half on success. This is a single-target action, not an area volley or an attack roll. Normal cover applies. No Block.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check +0. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Perception +2
@@ -1972,7 +1972,7 @@ entries:
   actions:
   - name: Mouthgrab
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 16 (4d6 + 2) piercing damage, and a creature struck is held by Mouth Hold without an initial save. A Block prevents both damage and the hold.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4d6 + 2 piercing damage, and a creature struck is held by Mouth Hold without an initial save. A Block prevents both damage and the hold.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Stealth +3
@@ -2027,7 +2027,7 @@ entries:
       Make one Bite attack per currently living head; five with all heads intact. Check the surviving head count when this action begins, and resolve each attack and Block separately. If a head dies during the routine, reduce the number of attacks remaining so that the total does not exceed the living head count. This grants no extra turns or actions.
   - name: Bite
     description: |-
-      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 13 (2d6 + 6) piercing damage. Apply Poison Coated’s existing-poison bonus before resolving its new poisoning save.
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d6 + 6 piercing damage. Apply Poison Coated’s existing-poison bonus before resolving its new poisoning save.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   damage_resistances: cold
@@ -2075,10 +2075,10 @@ entries:
       Make one Bite and one Shell Slash, in either order. Resolve each attack and Block separately. A newly established Shell Clamp takes away actions only on subsequent turns, so the remaining attack of this routine can still be made. While a clamp from an earlier turn persists, this action cannot be used.
   - name: Shell Slash
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (1d12 + 4) slashing damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d12 + 4 slashing damage.
   - name: Bite
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 9 (1d10 + 4) bludgeoning damage. A Medium or smaller creature struck makes a DC 13 Dexterity save; failure establishes Shell Clamp if no other creature is clamped, and success prevents clamping. The damage and clamp require an unblocked strike. Larger targets take damage without clamping.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d10 + 4 bludgeoning damage. A Medium or smaller creature struck makes a DC 13 Dexterity save; failure establishes Shell Clamp if no other creature is clamped, and success prevents clamping. The damage and clamp require an unblocked strike. Larger targets take damage without clamping.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
 - name: Sea Wyrm
@@ -2128,16 +2128,16 @@ entries:
       Make one Bite, two Claw attacks and one Tail attack. Resolve each attack and Block separately. Cold Breath is a separate action and cannot replace or join this routine.
   - name: Bite
     description: |-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 13 (2d8 + 4) piercing damage. It then regains HP equal to half the total damage actually taken from this Bite, rounded down, after resistance and immunity and including damage absorbed by temporary HP, up to its HP maximum. A Block or 0 damage grants no healing. It cannot return from death. This healing belongs only to Bite.
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d8 + 4 piercing damage. It then regains HP equal to half the total damage actually taken from this Bite, rounded down, after resistance and immunity and including damage absorbed by temporary HP, up to its HP maximum. A Block or 0 damage grants no healing. It cannot return from death. This healing belongs only to Bite.
   - name: Claw
     description: |-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 8 (1d8 + 4) slashing damage.
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 4 slashing damage.
   - name: Tail
     description: |-
-      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 9 (1d10 + 4) bludgeoning damage.
+      Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 1d10 + 4 bludgeoning damage.
   - name: Cold Breath (Recharge 6)
     description: |-
-      Exhale a 25-ft. cone. Every creature in it makes a DC 15 Constitution save, taking 27 (6d8) cold damage on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge only on 6.
+      Exhale a 25-ft. cone. Every creature in it makes a DC 15 Constitution save, taking 6d8 cold damage on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge only on 6.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: CON +7, WIS +4
@@ -2192,19 +2192,19 @@ entries:
       May use Frightful Presence, then makes one Bite and two Claw attacks. Resolve each attack and Block separately. Tail, Tongue and Acid Breath cannot replace or join this routine.
   - name: Bite
     description: |-
-      Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 24 (3d10 + 8) piercing damage.
+      Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 3d10 + 8 piercing damage.
   - name: Claw
     description: |-
-      Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 15 (2d6 + 8) slashing damage.
+      Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d6 + 8 slashing damage.
   - name: Tail
     description: |-
-      Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 19 (2d8 + 10) bludgeoning damage.
+      Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 2d8 + 10 bludgeoning damage.
   - name: Tongue
     description: |-
-      Melee attack: +14 to hit, reach 30 ft., one target; Block DC 22. Unblocked strike: 12 (1d8 + 8) bludgeoning plus 7 (2d6) acid damage. On a hit, a creature struck is Weakened until the end of its next turn, with disadvantage on all attack rolls. This hit-triggered rider applies even if the damage is Blocked or prevented. Reapplication refreshes this duration without stacking. It does not grapple or pull the target.
+      Melee attack: +14 to hit, reach 30 ft., one target; Block DC 22. Unblocked strike: 1d8 + 8 bludgeoning plus 2d6 acid damage. On a hit, a creature struck is Weakened until the end of its next turn, with disadvantage on all attack rolls. This hit-triggered rider applies even if the damage is Blocked or prevented. Reapplication refreshes this duration without stacking. It does not grapple or pull the target.
   - name: Acid Breath (Recharge 5–6)
     description: |-
-      Exhale a 60-ft. cone of acid. Every creature in it makes a DC 20 Dexterity save, taking 70 (20d6) acid damage on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.
+      Exhale a 60-ft. cone of acid. Every creature in it makes a DC 20 Dexterity save, taking 20d6 acid damage on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.
   - name: Frightful Presence
     description: |-
       Each creature of its choice within 120 ft. that is aware of it makes a DC 19 Wisdom save. Failure: Afraid of this behemoth for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or the effect ending for any reason, grants immunity to this individual’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
@@ -2267,13 +2267,13 @@ entries:
       Make one Venomspit, one Bite and one Tail attack, in any order. Bite and Tail must have different targets. If a legal different target is unavailable, omit one of those melee attacks; it cannot redirect both into the same creature. Resolve each attack and Block separately. A new spit mark can grant advantage to the following melee strike.
   - name: Bite
     description: |-
-      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 27 (4d10 + 5) piercing damage. A creature struck makes a DC 16 Constitution save; failure: Poisoned for 1 minute, and success: no new poisoning. The target repeats the save at the end of each of its turns, ending this lizard’s poisoning on success. A failed save against a new Bite refreshes this individual’s one-minute poisoning without stacking. A failed end-turn recovery save leaves the existing duration running and never refreshes it. A successful save against a new Bite prevents that new application without ending an earlier one. The damage and poison save require an unblocked strike. This poison is nonmagical.
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 4d10 + 5 piercing damage. A creature struck makes a DC 16 Constitution save; failure: Poisoned for 1 minute, and success: no new poisoning. The target repeats the save at the end of each of its turns, ending this lizard’s poisoning on success. A failed save against a new Bite refreshes this individual’s one-minute poisoning without stacking. A failed end-turn recovery save leaves the existing duration running and never refreshes it. A successful save against a new Bite prevents that new application without ending an earlier one. The damage and poison save require an unblocked strike. This poison is nonmagical.
   - name: Tail
     description: |-
-      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 14 (2d8 + 5) bludgeoning damage.
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 bludgeoning damage.
   - name: Venomspit
     description: |-
-      Ranged attack: +4 to hit, range 60/120 ft., one target; Block DC 12. On a hit against a creature, apply Sizzling Venom’s tracking mark before resolving Block. Unblocked strike: 11 (3d6 + 1) acid damage. A miss creates no mark. Long-range attacks have disadvantage normally; this attack deals acid, not poison, and applies no Poisoned condition.
+      Ranged attack: +4 to hit, range 60/120 ft., one target; Block DC 12. On a hit against a creature, apply Sizzling Venom’s tracking mark before resolving Block. Unblocked strike: 3d6 + 1 acid damage. A miss creates no mark. Long-range attacks have disadvantage normally; this attack deals acid, not poison, and applies no Poisoned condition.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Perception +5
@@ -2329,10 +2329,10 @@ entries:
       May use Frightful Presence, then makes two Bite attacks and one Trample attack. Resolve each attack and Block separately. Crystalline Passage cannot replace or join this routine.
   - name: Bite
     description: |-
-      Melee attack: +17 to hit, reach 15 ft., one target; Block DC 25. Unblocked strike: 49 (6d12 + 10) piercing damage.
+      Melee attack: +17 to hit, reach 15 ft., one target; Block DC 25. Unblocked strike: 6d12 + 10 piercing damage.
   - name: Trample
     description: |-
-      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 20 (3d6 + 10) bludgeoning damage.
+      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 3d6 + 10 bludgeoning damage.
   - name: Frightful Presence
     description: |-
       Each creature of its choice within 120 ft. that is aware of it makes a DC 17 Wisdom save. Failure: Afraid of this titan for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or the effect ending for any reason, grants immunity to this individual’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
@@ -2344,7 +2344,7 @@ entries:
   legendary_actions:
   - name: "Flame Mantle (1 Point)"
     description: |-
-      Until the end of the titan’s next turn, the next attack it makes that hits a creature adds 28 (8d6) fire damage to that strike. Consume this grant on that hit even if the strike is Blocked or the creature is immune to fire. The fire is part of the strike’s blockable damage. A miss or an attack hitting only an object does not consume it. Reapplying before consumption refreshes the expiry and never adds another fire grant.
+      Until the end of the titan’s next turn, the next attack it makes that hits a creature adds 8d6 fire damage to that strike. Consume this grant on that hit even if the strike is Blocked or the creature is immune to fire. The fire is part of the strike’s blockable damage. A miss or an attack hitting only an object does not consume it. Reapplying before consumption refreshes the expiry and never adds another fire grant.
   - name: "Golden Shroud (1 Point)"
     description: |-
       Every creature within 30 ft., including the titan and its allies, makes a DC 17 Wisdom save. Failure for 1 minute: Maimed and Shocked, all movement speeds halved, and at most one attack may be made on each of its own turns. Apply current Shocked’s low-Constitution special rule normally. Affected creatures repeat the save at the end of each of their turns, ending this titan’s shroud on success. Failure against a fresh activation refreshes this titan’s shroud to 1 minute. Success against a fresh activation prevents that new application without ending an earlier one. A failed end-turn recovery save leaves the existing duration running and never refreshes it. Repeated applications from this titan do not stack its halving or action limits. Its halving can combine with Stoneheart Ward’s distinct halving. The attack limit does not give an attack to a creature that otherwise cannot attack. This saving-throw-only effect cannot be Blocked.
@@ -2353,7 +2353,7 @@ entries:
       Until the end of the titan’s next turn, replace its listed natural AC 23 with AC 25 and halve its movement speeds. Other independent AC modifiers apply normally. Reapplication refreshes the duration without stacking AC or another halving from this ward. This grants no extra Block or armor training.
   - name: "Tail Sweep (2 Points)"
     description: |-
-      Make one Trample attack using its printed +17 attack, 5-ft. reach, Block DC 25 and 20 (3d6 + 10) bludgeoning damage. This is the complete profile for the relic’s sweep, not an additional attack on top of Trample.
+      Make one Trample attack using its printed +17 attack, 5-ft. reach, Block DC 25 and 3d6 + 10 bludgeoning damage. This is the complete profile for the relic’s sweep, not an additional attack on top of Trample.
   saving_throws: DEX +9, CON +16
   skills: Athletics +17, Intimidation +17, Perception +8, Stealth +9
   damage_resistances: bludgeoning, piercing and slashing damage from nonmagical weapons
@@ -2408,13 +2408,13 @@ entries:
       Make two Claw attacks and two Grab attacks, in any order. Resolve each hit, Block and free grapple attempt separately. Bite cannot replace a listed attack in this routine.
   - name: Claw
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 16 (3d6 + 6) slashing damage.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 3d6 + 6 slashing damage.
   - name: Grab
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 8 (1d4 + 6) bludgeoning damage. On a hit, it may attempt one free grapple using Grasping Arms, even if the damage is Blocked.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d4 + 6 bludgeoning damage. On a hit, it may attempt one free grapple using Grasping Arms, even if the damage is Blocked.
   - name: Bite
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 24 (4d8 + 6) slashing damage. Apply Feeding’s on-hit healing and death-on-reduction rider. This is available as an ordinary action against any legal target; its bonus-action version needs a Grappled target.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 4d8 + 6 slashing damage. Apply Feeding’s on-hit healing and death-on-reduction rider. This is available as an ordinary action against any legal target; its bonus-action version needs a Grappled target.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   bonus_actions:
@@ -2477,13 +2477,13 @@ entries:
       Make two Hooves attacks. Resolve each attack and Block separately. Gore and Fire Breath cannot replace or join this routine.
   - name: Gore
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 12 (1d12 + 6) piercing plus 7 (1d12) fire damage.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d12 + 6 piercing plus 1d12 fire damage.
   - name: Hooves
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 11 (1d10 + 6) bludgeoning plus 6 (1d10) fire damage.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d10 + 6 bludgeoning plus 1d10 fire damage.
   - name: Fire Breath (Recharge 6)
     description: |-
-      Exhale a 30-ft. cone. Each creature in it makes a DC 16 Dexterity save, taking 27 (6d8) fire damage on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge only on 6.
+      Exhale a 30-ft. cone. Each creature in it makes a DC 16 Dexterity save, taking 6d8 fire damage on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge only on 6.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: STR +9, CON +7
@@ -2540,13 +2540,13 @@ entries:
       Make two Claw attacks and one Bite or Gore attack, in any order. Resolve each attack and Block separately. Endless Malice cannot replace or join this routine.
   - name: Bite
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 16 (2d10 + 5) piercing damage.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d10 + 5 piercing damage.
   - name: Claw
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 12 (2d6 + 5) slashing damage.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d6 + 5 slashing damage.
   - name: Gore
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 14 (2d8 + 5) piercing damage.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 piercing damage.
   - name: Endless Malice
     description: |-
       Spend an action to kill one not-already-dead creature at 0 HP within 5 ft., without an attack roll or save. Ordinary effects that prevent death still apply. If the victim actually dies, every creature within 60 ft. of the chimera that can see the slain creature, including allies, makes a DC 15 Wisdom save. Failure: Afraid of the chimera until the end of that target’s next turn. During that duration it must use available movement to get as far from the chimera as possible by a legal route, spending its action to Dash if able to increase that escape movement; it cannot choose to forfeit movement instead. It need not make an obviously deadly jump. Success has no fear effect. There is no repeated save or granted immunity. Reapplication refreshes this short fear without escalating it. Execution and the saving-throw-only pulse cannot be Blocked.
@@ -2599,10 +2599,10 @@ entries:
   actions:
   - name: Gore
     description: |-
-      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 23 (3d10 + 7) piercing damage. A creature struck makes a DC 17 Strength save; failure knocks it Prone. The damage and knockdown require an unblocked strike.
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 3d10 + 7 piercing damage. A creature struck makes a DC 17 Strength save; failure knocks it Prone. The damage and knockdown require an unblocked strike.
   - name: Stomp
     description: |-
-      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 26 (3d12 + 7) bludgeoning damage.
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 3d12 + 7 bludgeoning damage.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   bonus_actions:
@@ -2661,13 +2661,13 @@ entries:
   actions:
   - name: Gore
     description: |-
-      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 29 (4d10 + 7) piercing damage. A qualifying charge may apply Trampling Charge.
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 4d10 + 7 piercing damage. A qualifying charge may apply Trampling Charge.
   - name: Stomp
     description: |-
-      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 33 (4d12 + 7) bludgeoning damage. A creature struck makes a DC 14 Dexterity save; failure knocks it Prone. The damage and knockdown require an unblocked strike.
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 4d12 + 7 bludgeoning damage. A creature struck makes a DC 14 Dexterity save; failure knocks it Prone. The damage and knockdown require an unblocked strike.
   - name: Frozen Orb (Recharge 5–6)
     description: |-
-      Ranged attack: +11 to hit, range 60/120 ft., one target; Block DC 19. Unblocked strike: 23 (3d10 + 7) bludgeoning damage. Declare the target’s current space as the explosion point when making the attack. Hit, miss or Block, the original target and every creature within 20 ft. of that point then make a DC 18 Dexterity save, taking 21 (6d6) cold damage on failure or half on success. Resolve each creature once, even if it is both the original target and in the area. The area may include the mammoth and allies; its cold immunity applies normally. Blocking the direct impact prevents neither the explosion nor its saving-throw-only damage. Normal long-range disadvantage applies to the attack only. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.
+      Ranged attack: +11 to hit, range 60/120 ft., one target; Block DC 19. Unblocked strike: 3d10 + 7 bludgeoning damage. Declare the target’s current space as the explosion point when making the attack. Hit, miss or Block, the original target and every creature within 20 ft. of that point then make a DC 18 Dexterity save, taking 6d6 cold damage on failure or half on success. Resolve each creature once, even if it is both the original target and in the area. The area may include the mammoth and allies; its cold immunity applies normally. Blocking the direct impact prevents neither the explosion nor its saving-throw-only damage. Normal long-range disadvantage applies to the attack only. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -1. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   bonus_actions:
@@ -2733,13 +2733,13 @@ entries:
       Make two Claw attacks, one Sly Tongue attack and one Tail attack, in any order. Resolve each attack and Block separately.
   - name: Claw
     description: |-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 11 (2d6 + 4) slashing damage. A creature struck makes a DC 14 Constitution save; failure: Poisoned until the end of that target’s next turn; success: no new poisoning. The poison requires an unblocked strike. A new failed-hit save refreshes that short duration without stacking; there is no extra recovery save.
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 4 slashing damage. A creature struck makes a DC 14 Constitution save; failure: Poisoned until the end of that target’s next turn; success: no new poisoning. The poison requires an unblocked strike. A new failed-hit save refreshes that short duration without stacking; there is no extra recovery save.
   - name: Sly Tongue
     description: |-
-      Melee or ranged attack: +7 to hit, reach 5 ft. or range 30 ft., one target; Block DC 15. Unblocked strike: 11 (2d10) acid damage, and a creature struck is Grappled by Sly Tongue Hold without an initial save, if the tongue is free or already holds that target. If it is already within 5 ft. in a legal space, keep it in that space. Otherwise immediately pull it along a clear path to the nearest unoccupied space within 5 ft. of the chimera, up to 30 ft. Stop at an obstruction; if it cannot be brought within the hold’s 5-ft. reach, the hold ends at its last legal position. This has no longer range band. Damage, hold and pull require an unblocked strike.
+      Melee or ranged attack: +7 to hit, reach 5 ft. or range 30 ft., one target; Block DC 15. Unblocked strike: 2d10 acid damage, and a creature struck is Grappled by Sly Tongue Hold without an initial save, if the tongue is free or already holds that target. If it is already within 5 ft. in a legal space, keep it in that space. Otherwise immediately pull it along a clear path to the nearest unoccupied space within 5 ft. of the chimera, up to 30 ft. Stop at an obstruction; if it cannot be brought within the hold’s 5-ft. reach, the hold ends at its last legal position. This has no longer range band. Damage, hold and pull require an unblocked strike.
   - name: Tail
     description: |-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 9 (1d10 + 4) bludgeoning damage.
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d10 + 4 bludgeoning damage.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check -2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
 - name: Pike Slime
@@ -2790,7 +2790,7 @@ entries:
       Make two melee Pike attacks. It cannot replace either with a ranged throw. A pike must be ready for each attack.
   - name: Pike
     description: |-
-      Melee or ranged attack: +5 to hit, reach 10 ft. or range 20/40 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) piercing damage. A ranged attack throws its ready pike, leaving it without that pike until it is retrieved or replaced by Regenerating Weapon. Normal long-range disadvantage applies.
+      Melee or ranged attack: +5 to hit, reach 10 ft. or range 20/40 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 piercing damage. A ranged attack throws its ready pike, leaving it without that pike until it is retrieved or replaced by Regenerating Weapon. Normal long-range disadvantage applies.
   block_rules: "Rested Block is max(0, DEX−3) +1 from its trained heavy Kite shield =1. Check uses STR+3 and PB+2 once =+5 while wielding that shield. Without it, rested Block 0/check−3 and listed AC falls to 14. Natural armor grants no further Block or training. Shieldwall modifies AC and Dexterity saves only. Spend 1 Block after an attack hits and before damage; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage. Automatic/save-only effects cannot be Blocked. Temporary Block is spent first and never stacks; keep the higher grant. Spent Block returns after a rest."
   reactions:
   - name: Bulwark
@@ -2857,8 +2857,8 @@ entries:
   - name: Multiattack
     description: Makes two Bite attacks. Resolve each attack, Block and Pox Fever save separately.
   - name: Bite
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) piercing damage
-      plus 3 (1d6) poison damage. A creature struck unblocked makes the Constitution save described in Pox Fever; blocking
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 4 piercing damage
+      plus 1d6 poison damage. A creature struck unblocked makes the Constitution save described in Pox Fever; blocking
       the strike prevents both damage components and that exposure.'
   block_rules: Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor grants no equipment Block or armor
     training. After a hit and before damage, spend 1 Block and make the check against the attack's Block DC; success negates
@@ -2929,13 +2929,13 @@ entries:
     description: Makes two Hooves attacks. Resolve each attack and Block separately. Gore, Furnace Bellow and Fire Breath
       are separate actions and cannot replace or join this routine.
   - name: Gore
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 20 (2d12 + 7) piercing
-      plus 9 (2d8) fire damage.'
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d12 + 7 piercing
+      plus 2d8 fire damage.'
   - name: Hooves
-    description: 'Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 18 (2d10 + 7) bludgeoning
-      plus 7 (2d6) fire damage.'
+    description: 'Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 2d10 + 7 bludgeoning
+      plus 2d6 fire damage.'
   - name: Fire Breath (Recharge 5–6)
-    description: Each other creature in a 45-ft. cone makes a DC 19 Dexterity save, taking 45 (10d8) fire damage on failure
+    description: Each other creature in a 45-ft. cone makes a DC 19 Dexterity save, taking 10d8 fire damage on failure
       or half on success. Total cover protects. This save-only effect cannot be Blocked. While expended, roll 1d6 at the start
       of each of its turns; recharge on 5 or 6.
   - name: "Furnace Bellow (1/24 Hours)"
@@ -2979,17 +2979,17 @@ entries:
     description: Make one Bite, two Claw attacks and one Tail attack. Resolve each attack and Block separately. Cold Breath
       is a separate action and cannot replace or join this routine.
   - name: Bite
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 13 (2d8 + 4) piercing damage.
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d8 + 4 piercing damage.
       It then regains HP equal to half the total damage actually taken from this Bite, rounded down, after resistance and
       immunity and including damage absorbed by temporary HP, up to its HP maximum. A Block or 0 damage grants no healing.
       It cannot return from death. This healing belongs only to Bite.'
   - name: Claw
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 8 (1d8 + 4) slashing damage.'
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 4 slashing damage.'
   - name: Tail
-    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 9 (1d10 + 4) bludgeoning
+    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 1d10 + 4 bludgeoning
       damage.'
   - name: Cold Breath (Recharge 6)
-    description: Exhale a 25-ft. cone. Every creature in it makes a DC 15 Constitution save, taking 27 (6d8) cold damage on
+    description: Exhale a 25-ft. cone. Every creature in it makes a DC 15 Constitution save, taking 6d8 cold damage on
       failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns
       while expended; recharge only on 6.
   block_rules: Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor alone grants no equipment Block
@@ -3056,17 +3056,17 @@ entries:
     description: Make one Bite, two Claw attacks and one Tail attack. Resolve each attack and Block separately. Cold Breath
       is a separate action and cannot replace or join this routine.
   - name: Bite
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 13 (2d8 + 4) piercing damage.
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d8 + 4 piercing damage.
       It then regains HP equal to half the total damage actually taken from this Bite, rounded down, after resistance and
       immunity and including damage absorbed by temporary HP, up to its HP maximum. A Block or 0 damage grants no healing.
       It cannot return from death. This healing belongs only to Bite.'
   - name: Claw
-    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 8 (1d8 + 4) slashing damage.'
+    description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 4 slashing damage.'
   - name: Tail
-    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 9 (1d10 + 4) bludgeoning
+    description: 'Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 1d10 + 4 bludgeoning
       damage.'
   - name: Cold Breath (Recharge 6)
-    description: Exhale a 25-ft. cone. Every creature in it makes a DC 15 Constitution save, taking 27 (6d8) cold damage on
+    description: Exhale a 25-ft. cone. Every creature in it makes a DC 15 Constitution save, taking 6d8 cold damage on
       failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its turns
       while expended; recharge only on 6.
   block_rules: Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor alone grants no equipment Block
@@ -3187,17 +3187,17 @@ entries:
     description: May use Frightful Presence, then makes one Bite and two Claw attacks. Resolve each attack and Block separately.
       Tail, Tongue and Acid Breath cannot replace or join this routine.
   - name: Bite
-    description: 'Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 24 (3d10 + 8) piercing
+    description: 'Melee attack: +14 to hit, reach 15 ft., one target; Block DC 22. Unblocked strike: 3d10 + 8 piercing
       damage.'
   - name: Claw
-    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 15 (2d6 + 8) slashing
+    description: 'Melee attack: +14 to hit, reach 10 ft., one target; Block DC 22. Unblocked strike: 2d6 + 8 slashing
       damage.'
   - name: Tail
-    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 19 (2d8 + 10) bludgeoning
+    description: 'Melee attack: +17 to hit, reach 20 ft., one target; Block DC 25. Unblocked strike: 2d8 + 10 bludgeoning
       damage.'
   - name: Tongue
-    description: 'Melee attack: +14 to hit, reach 30 ft., one target; Block DC 22. Unblocked strike: 12 (1d8 + 8) bludgeoning
-      plus 7 (2d6) acid damage. On a hit, a creature struck is Weakened until the end of its next turn; this hit-triggered
+    description: 'Melee attack: +14 to hit, reach 30 ft., one target; Block DC 22. Unblocked strike: 1d8 + 8 bludgeoning
+      plus 2d6 acid damage. On a hit, a creature struck is Weakened until the end of its next turn; this hit-triggered
       rider applies even if the damage is Blocked or prevented, and reapplication refreshes this duration without stacking.
       In addition, after an unblocked strike a Large or smaller creature makes a DC 22 Strength save; failure: it is held
       under Tongue Hold and the behemoth may pull it up to 20 ft. straight toward itself. Success: no hold or pull. The pull
@@ -3206,7 +3206,7 @@ entries:
       obstruction; if no legal closer space is available, no pull occurs but the hold still applies while within reach. A
       successful Block prevents damage and the hold/pull save, but not the hit-triggered Weakened.'
   - name: Acid Breath (Recharge 5–6)
-    description: Exhale a 60-ft. cone of acid. Every creature in it makes a DC 20 Dexterity save, taking 70 (20d6) acid damage
+    description: Exhale a 60-ft. cone of acid. Every creature in it makes a DC 20 Dexterity save, taking 20d6 acid damage
       on failure or half on success. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of its
       turns while expended; recharge on 5 or 6.
   - name: Frightful Presence
@@ -3291,7 +3291,7 @@ entries:
       * Destroyed equipment must be replaced or restored by an existing effect explicitly capable of restoring that item; this power supplies no automatic magic-item restoration.
   actions:
   - name: Destructive Claws
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d8 + 2) slashing damage.
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d8 + 2 slashing damage.
       Positive damage to an eligible wearer or shield wielder triggers Armor Feeding. A successful Block prevents both damage
       and that feeding save. Only one Claws attack is made with this action.'
   block_rules: 'Rested Block is max(0, Dexterity modifier), here 1; check +1 using Dexterity only. Borrowed Hide and absorbed
@@ -3412,10 +3412,10 @@ entries:
     description: As one action, make two Claw attacks.
   - name: Claw
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (2d6 + 3) slashing damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 slashing damage.
   - name: Sorcerous Breath (Recharge 6)
     description: As an action, exhale a 30 ft. cone. Each creature in the cone makes a DC 16 CON save, taking
-      22 (5d8) force damage on failure or half on success. This saving-throw-only damage cannot be Blocked.
+      5d8 force damage on failure or half on success. This saving-throw-only damage cannot be Blocked.
   - name: Cast a Prepared Spell
     description: Use the current spell's actual casting time and the finite shared slot reserve below. Caster
       level 7 grants no optional cantrip or class upgrades. A spell is not part of Multiattack; each action, bonus
@@ -3927,10 +3927,10 @@ entries:
   - name: Multiattack
     description: Action; make one Bite attack and one Talons attack. Resolve each attack and Block separately.
   - name: Bite
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 9 (2d6 + 2)
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2d6 + 2
       piercing damage.'
   - name: Talons
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2)
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2
       slashing damage.'
   block_rules: 'Rested Block 0 = DEX modifier 0, minimum 0; check +0. Natural armor and natural weapons add no
     equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that
@@ -3974,11 +3974,11 @@ entries:
       still use their senses and normal hiding rules.
   actions:
   - name: Claws
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d6 + 3)
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
       slashing damage.'
   - name: Venomous Digit
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 4 (1d4 + 2) piercing damage. The target then makes a DC 12 Constitution save. On failure it is Poisoned for 1 minute and its hallucinations also make it Weakened for that same duration. Poisoned gives disadvantage on saves and skill checks, including Perception; Weakened gives disadvantage on attack rolls. Both conditions from this venom end when the poison ends, including when another rule removes it. Repeated exposure from this stalker does not stack these conditions; another failed save refreshes the one-minute duration.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 2 piercing damage. The target then makes a DC 12 Constitution save. On failure it is Poisoned for 1 minute and its hallucinations also make it Weakened for that same duration. Poisoned gives disadvantage on saves and skill checks, including Perception; Weakened gives disadvantage on attack rolls. Both conditions from this venom end when the poison ends, including when another rule removes it. Repeated exposure from this stalker does not stack these conditions; another failed save refreshes the one-minute duration.
 
       On a successful initial save it acquires neither condition and is immune to this particular stalker's Venomous Digit poison and hallucinations for 24 hours; piercing damage is unaffected by that immunity. A Block prevents the venom save and all its riders. This attack adds no paralysis or damage-over-time effect.
   block_rules: 'Rested Block 3 = DEX modifier 3, minimum 0; check +3. Natural armor and natural weapons add no
@@ -4029,10 +4029,10 @@ entries:
   - name: Multiattack
     description: Action; make one Bite attack and one Ram attack. Resolve each attack and Block separately.
   - name: Bite
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 11 (2d6 + 3)
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3
       piercing damage.'
   - name: Ram
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 13 (2d8 + 3)
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d8 + 3
       bludgeoning damage. Charge can add its printed damage and save when its movement requirement is met.'
   block_rules: 'Rested Block 2 = DEX modifier 2, minimum 0; check +2. Natural armor and natural weapons add no
     equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that

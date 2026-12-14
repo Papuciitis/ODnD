@@ -31,13 +31,21 @@ entries:
       Constitution save, Medicine check and healing-die trade that can remove a stack.
   review:
     status: needs-design
-    author_response: Rebuild it as a piercing magic fist weapon modeled after Metal Knuckles, with a unique Bleeding interaction.
+    author_response: Rebuild Living Wraps as a Metal Knuckles remake with a maneuver that uses reach 1, conserving
+      at least one original maneuver.
     decision: |-
-      Living Wraps. A martial magic fist weapon with the glove and light properties and the Metal Knuckles maneuvers. Its strikes deal piercing damage.
+      Living Wraps. A martial magic fist weapon modeled after Metal Knuckles, using their 1d3 base damage die as piercing damage and retaining the glove and light properties.
+
+      Maneuvers:
+
+      * <b>Quick Punches</b>: Attack > Attack. If twinned > Attack > Attack. To all > no critical.
+      * <b>Uppercut Punch</b>: Attack with unwieldy > If crit > If CON save > apply stun.
+      * <b>Thorn Reach</b>: Attack with reach 1.
 
       Proposed thorn effect. Once per round when you deal piercing damage with an unblocked Living Wraps strike against a creature that was already Bleeding before the strike, roll one Bleeding damage die for its size and deal the result as extra piercing damage. The creature keeps its existing Bleeding stacks and uses the ordinary timing and removal rules.
     questions:
-    - Should the base damage use the same 1d3 die as Metal Knuckles?
+    - Confirm the inherited 1d3 base damage die, the retained Quick Punches and Uppercut Punch maneuvers, and the
+      proposed Thorn Reach replacement for Rapid Punch.
     - Is one extra Bleeding die per round the right benefit against a target that is already Bleeding?
     - What rarity and price should the weapon have, and should it require attunement or have an enchantment bonus?
 - name: Branchgold Quarterstaff
@@ -335,25 +343,6 @@ entries:
     damage.
   proposed_destination: Rejected
   findings: V. explicitly marked the combined claws and leap entry no.
-  review:
-    status: rejected
-    author_response: 'no'
-    decision: Do not carry this concept into the reuse shortlist.
-    questions:
-    - None; retain the rejected source for traceability.
-- name: Clay-Touched Adaptation
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Clay-Touched Adaptation
-  source_creatures:
-  - Alluvium Elf Slinker
-  description: The slinker resists acid damage and can squeeze without the usual penalty through a passage
-    usable by a Small creature. Its softened bones allow only such spaces, with equipment also needing
-    to fit. It cannot pass through cracks, sealed barriers, occupied spaces or solid material; the printed
-    acid resistance repeats this same defense.
-  proposed_destination: Rejected
-  findings: V. explicitly rejected the acid resistance and squeezing package.
   review:
     status: rejected
     author_response: 'no'
@@ -1457,19 +1446,36 @@ entries:
   source_creatures:
   - Woodland Elf Nurturer
   description: Choose a willing, visible beast or plant ally within 30 ft. that hears the request or understands
-    a simple gesture. It may spend its own reaction to move half speed and make one listed melee attack,
-    provoking normally. No extra reaction, Multiattack, spell, summon or command is granted. A companion
-    requiring controller commands—including saplings, grove trees and trained riding owls—is eligible
-    only after its controller paid that round’s command requirement. May replace one Bramble Fists attack
-    in Multiattack.
-  proposed_destination: Druid ability / spell proposal
+    a simple gesture. It may spend its own reaction to move half speed and make one listed melee attack, provoking
+    normally. No extra reaction, Multiattack, spell, summon or command is granted. A companion requiring controller
+    commands—including saplings, grove trees and trained riding owls—is eligible only after its controller paid
+    that round’s command requirement.
+  proposed_destination: Mystic cantrip proposal
   findings: The source does not waive companion command costs and cannot grant Multiattack or extra reactions.
   review:
-    status: needs-design
-    author_response: druid ability or spell
-    decision: Review a command that lets an allied beast or plant react with movement and one attack.
+    status: draft
+    author_response: Build this as a basic Mystic cantrip for animal companions or friendly beasts.
+    decision: Review the Mystic cantrip below. Its command procedure retains the source’s reaction cost, movement
+      and single attack.
     questions:
-    - How should this fit existing companion action economy?
+    - Which school and components should this cantrip use?
+    - Should the cantrip have upgrades, and if so, which options and granting schedule?
+    conversion:
+      name: Entreat Nature
+      magic_class: Mystic
+      level: '0'
+      casting: Action
+      components: Unspecified
+      range: 30 feet, one visible animal companion or friendly beast
+      duration: Immediate movement and one attack
+      effect: Choose one willing animal companion or friendly beast you can see within range that can hear your
+        request or understand a simple gesture. It may spend its own reaction to move up to half its speed and make
+        one of its listed melee attacks, provoking normally. This grants no extra reaction, Multiattack, spell,
+        summon or command. If the companion requires its controller to command it, it is eligible only after its
+        controller has paid that round’s command requirement.
+      design_notes: The proposal uses the source’s action, 30-foot range, willing recipient, reaction cost, half-speed
+        movement and one melee attack. The author specified Mystic cantrip and animal companions or friendly beasts.
+        School, components and upgrades are unspecified.
 - name: Green Tongue
   group: Elf ability reuse
   kind: ability-proposal
@@ -2016,19 +2022,29 @@ entries:
   findings: The source requires actual HP loss for the plant advantage and creates neither plants nor
     healing.
   review:
-    status: needs-design
-    author_response: Mystic spell with a required focus, conditional bonus damage, and plant effects on a kill.
-    decision: |-
-      Enrich the Soil is a Mystic spell that requires a focus as an additional component.
-
-      Deal 5d10 + your casting bonus necrotic damage to the target. Deal an extra 3d10 necrotic damage if the target is Prone and adjacent to vegetation or difficult terrain that you enchanted or enhanced within the past hour.
-
-      If this spell kills the target, the earth consumes its remains and vegetation within 20 feet of the place of death is enhanced. All summoned plant creatures regain 3d10 HP. For the next 8 hours, you can direct the flow and growth of life in the 40-foot area around the place of death, using an action to guide and accelerate plant growth.
+    status: draft
+    author_response: Present the proposed Mystic spell as a spell card.
+    decision: Review the Mystic spell card below. The author’s damage, conditional increase and plant effects are
+      preserved; unspecified spell fields remain open.
     questions:
-    - What spell level, range, casting time, and other components does the spell use?
-    - Does the target make a save, and what happens on success or failure?
+    - What spell level, school, range, casting time, and other components does the spell use?
+    - Does the target make a save or face an attack, and what happens on success or failure?
     - Which summoned plants does the healing reach, and is it limited by distance or who summoned them?
-    - What does enhanced vegetation do, and how is the 40-foot growth area measured?
+    - What does enhanced vegetation do, how long does it last, and how is the 40-foot growth area measured?
+    conversion:
+      name: Enrich the Soil
+      magic_class: Mystic
+      level: Unspecified
+      casting: Unspecified
+      components: Focus (required); other components unspecified
+      range: Unspecified
+      duration: Unspecified; growth control lasts 8 hours after a kill
+      effect: |-
+        Deal 5d10 + your casting bonus necrotic damage to the target. Deal an extra 3d10 necrotic damage if the target is Prone and adjacent to vegetation or difficult terrain that you enchanted or enhanced within the past hour.
+
+        If this spell kills the target, the earth consumes its remains and vegetation within 20 feet of the place of death is enhanced. All summoned plant creatures regain 3d10 HP. For the next 8 hours, you can direct the flow and growth of life in the 40-foot area around the place of death, using an action to guide and accelerate plant growth.
+      design_notes: School, spell level, casting time, range, other components, and save or attack procedure were
+        not supplied. The duration of growth control is supplied; the duration of enhanced vegetation is unspecified.
 - name: Intercessor’s Word
   group: Elf ability reuse
   kind: ability-proposal
@@ -2242,7 +2258,8 @@ entries:
   - section: spells
     name: Force Invocation
     group: Mystic spells
-    notes: Mystic 3. The effect gives a 50-foot cone, while the range field says 20 feet. It deals 3d6 force. A successful Strength save halves damage and prevents a push of 10 tiles. Collisions add 1d6 damage.
+    notes: Mystic 3. Its range and effect give a 50-foot cone. It deals 3d6 force. A successful Strength save halves
+      damage and prevents a push of 10 tiles. Collisions add 1d6 damage.
   - section: spells
     name: Rune of Power
     group: Mystic spells
@@ -2301,7 +2318,8 @@ entries:
     status: draft
     author_response: Draft an Occult 4 Evocation blast cast as an action with a focus, using 8d8 plus casting bonus
       damage and keeping the 10-foot push.
-    decision: Review the Occult 4 spell conversion below.
+    decision: Approved and published as the Occult 4 spell Aether Collapse, with the unnecessary cannot-Block clause
+      removed.
     conversion:
       name: Aether Collapse
       magic_class: Occult
@@ -2310,12 +2328,12 @@ entries:
       components: Focus (required)
       range: "90ft (88ft)"
       duration: Instantaneous
-      effect: |-
-        Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied space. On a success, it takes half damage and stays in place. This area effect cannot be Blocked.
-      design_notes: |-
-        Type: Evocation only. The draft keeps the source’s Constitution save, force damage, push and Block restriction. The spell uses the caster’s spell DC and ordinary slot rules.
-    questions:
-    - Does the spell also require verbal or somatic components?
+      effect: Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered
+        on that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting
+        bonus force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle
+        or occupied space. On a success, it takes half damage and stays in place.
+      design_notes: 'Type: Evocation only. The approved spell keeps the source’s Constitution save, force damage
+        and push, using the caster’s spell DC and ordinary slot rules.'
 - name: Bloodfeeder Transformation
   group: Elf ability reuse
   kind: ability-proposal

@@ -274,7 +274,7 @@ entries:
               You may spend 1 rest dice during a rest (requires access to smiths' and leatherworkers' tools), further reducing the Bulk an armor set grants you by 1.
         - name: Armor brace
           rules: |-
-            You may choose to reduce an incoming critical attack's damage by half while wearing medium or heavy armor, but this incurs a -1 penalty to it. This can be repaired with smith's tools.
+            You may choose to reduce an incoming critical attack's damage by half while wearing medium or heavy armor, but the armor gains a -1 item penalty, reducing its AC and the Block it grants at the start of combat by 1. This can be repaired with smith's tools.
       - name: Agile armor training
         rules: |-
           While wearing light armor, attacks of opportunity against you incur disadvantage.
@@ -320,7 +320,7 @@ entries:
             Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.
         - name: Concussive throw
           rules: |-
-            You can opt to make a <strong>Concussive throw</strong> when making a thrown weapon attack which deals bludgeoning or piercing damage. The attack stuns the target for 1 round instead of critically striking. This only applies to direct attacks, and not splash or AoE effects.
+            When a direct thrown weapon attack that deals bludgeoning or piercing damage critically hits, you may make a <strong>Concussive throw</strong>, stunning the target for 1 round instead of dealing critical damage. This does not apply to splash or AoE effects.
       - name: Conditioning
         rules: |-
           Gain a +1 bonus to physical saves.
@@ -494,7 +494,7 @@ entries:
         children:
         - name: Expose enemy flank
           rules: |-
-            When critically striking an enemy, you may spend a bonus reaction or move action to make them <strong>exposed</strong>, granting the next attack against them advantage. This applies to all weapons you wield.
+            When critically striking an enemy on your turn, you may spend a bonus action or move action to make them <strong>exposed</strong>, granting the next attack against them advantage. This applies to all weapons you wield.
         - name: Team takedown
           rules: |-
             When you and an ally are both adjacent to a creature which the ally wishes to use a rest dice costing and damage dealing ability on, you may spend a reaction and 1 rest dice to pay for 1 rest dice worth of the ally's ability cost.

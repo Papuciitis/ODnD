@@ -60,7 +60,7 @@ entries:
     items:
     - name: Greater Radiance and Duration
       id: radiance_and_duration
-      desc: Increase the radiant die one size and the duration by 1 minute. You can choose this upgrade more than once.
+      desc: Increase the radiant die one size and the duration by 1 minute. Can be taken multiple times.
       type: multi
     - name: Melee Spell Attack
       id: melee_spell_attack
@@ -243,7 +243,7 @@ entries:
       type: multi-2
     - name: Longer Range
       id: longer_range
-      desc: Extend the cone by 5 feet. You can choose this upgrade more than once.
+      desc: Extend the cone by 5 feet. Can be taken multiple times.
       type: multi
     - name: Reverse Invocation
       id: reverse_invocation
@@ -294,16 +294,15 @@ entries:
     items:
     - name: Longer Duration
       id: longer_duration
-      desc: Increase the duration by 1 round. You can choose this upgrade more than once.
+      desc: Increase the duration by 1 round. Can be taken multiple times.
       type: multi
     - name: Greater Maximum HP Gain
       id: greater_maximum_hp_gain
-      desc: Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more
-        than once.
+      desc: Increase the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.
       type: multi
     - name: Permanent Darkvision
       id: permanent_darkvision
-      desc: Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.
+      desc: Gain permanent darkvision to 60 feet. Can be taken multiple times.
       type: multi
 - name: Lifesight
   id: occult_lifesight
@@ -327,16 +326,15 @@ entries:
     items:
     - name: Longer Duration
       id: longer_duration
-      desc: Increase the duration by 1 round. You can choose this upgrade more than once.
+      desc: Increase the duration by 1 round. Can be taken multiple times.
       type: multi
     - name: Greater Maximum HP Gain
       id: greater_maximum_hp_gain
-      desc: Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more
-        than once.
+      desc: Increase the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.
       type: multi
     - name: Permanent Darkvision
       id: permanent_darkvision
-      desc: Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.
+      desc: Gain permanent darkvision to 60 feet. Can be taken multiple times.
       type: multi
 - name: Rune of Yjs
   id: oath_rune_of_yjs

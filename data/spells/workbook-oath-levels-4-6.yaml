@@ -37,12 +37,12 @@ entries:
 
       An eidolon is initially friendly and allied towards its summoner, but this relationship can be strained.
 
-      When first casting this spell, choose 3 upgrades for the eidolon.
+      When first casting this spell, choose 3 upgrades for the eidolon. Critter Eidolon and Dire Eidolon are mutually exclusive.
 
       * <b>Oracle Eidolon</b> - It can speak, read, and understand a language that the caster can, and can spend 1 block to increase a divination or conjuration spell the summoner casts by 1 level.
       * <b>Trickster Eidolon</b> - Has a +13 to Deception and sleight checks, can blink 50 ft as an action.
       * <b>Collector Eidolon</b> - The eidolon can be given items which it can hold onto in between being desummoned, up to a maximum that it could normally carry.
-      * <b>Critter Eidolon</b> - Loses flight, gains +30 movement speed, becomes tiny, gains +2 to dex and poison immunity.
+      * <b>Critter Eidolon</b> - Loses flight, gains +30 movement speed, becomes tiny, gains +2 to dex and poison immunity. Cannot be chosen with Dire Eidolon.
       * <b>Serpent Eidolon</b> - Loses flight, gains slither, gains burrowing, gains a +9 to Stealth, gains a +7 bite attack which deals 2d8+dex piercing damage and triples the damage on a critical strike.
       * <b>Messenger Eidolon</b> - Can blink between far distances as an action, so long as it has visited them before, up to 10000 feet away. Can speak, read, write, and understand a language of the caster's choice.
       * <b>Survivalist Eidolon</b> - Gain resistance to three damage types of choice. Gain 3 block at the start of combat.
@@ -50,7 +50,7 @@ entries:
       * <b>Hunter Eidolon</b> - Has an extra attack, +10ft to movement speed, attacks and spell attacks gain a +2 bonus.
       * <b>Sage Eidolon</b> - Can speak understanding and intent telepathically, can cast scrolls, can spend 1 block and take 1 damage to fatigue to transport a creature within 20ft up to another point within 20ft. Both locations must be solid surfaces with roughly the same slope.
       * <b>Abstract Eidolon</b> - The creature can jump onto a surface and occupy it as a living script of runes, either actively displaying itself or concealing this nature. When it resides in an item in this way, the item gains a +1 bonus and restores 1 charge every rest.
-      * <b>Dire Eidolon</b> - Increase size by 1 category, grant +3d12 max HP. +1. Grant +1d6 to melee attacks and melee spell attack damage.
+      * <b>Dire Eidolon</b> - Increase size by 1 category, grant +3d12 max HP. +1. Grant +1d6 to melee attacks and melee spell attack damage. Cannot be chosen with Critter Eidolon.
       * <b>Enchanted Eidolon</b> - Can see invisibility and has aurasight at range 50ft, can communicate telepathically at a range of 60ft, Learns an extra cantrip.
       * <b>Primal Eidolon</b> - Gains a +6 bonus to handle animal and command checks and a +4 bonus to Strength. Attacks have ram(can spend bonus action to apply 1 damage per 5ft moved to attack.)
     passive: |-

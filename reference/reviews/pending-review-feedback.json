@@ -965,8 +965,8 @@
       "source": "spell-review/creature-source-spells.yaml",
       "group": "Creature-source spells",
       "name": "Heat Clamp",
-      "decision": "more-review",
-      "notes": "No, lets change the spell. It should make the metal object be hot for a time. there should be no pulses or bonus actions, but concentraion can stay. the 1d6 up to 3d6 is good to prevent total warcrimes and give creatures a bit of a shot.\n\nThere should be a clause, that if the object is worn or held and owned by a creature, their will allows them to make a save vs the spell to negate it. On a failure, the metal object is affected as normal.\n\nYou should alslo be limited to one rune at a time.\n\nIt should last 8 hours at 4th level, and 1 day at 5th. At 6th level, the rune may grant an extra upgrade.\n\nOh yes and the rune should have 3 upgrades. I will discuss these with N but for now create some please, and the upgrades should not be given per level. They should become available for when you sacrifice an elementals core, heart, or essence(Or a lvl 2,3, or 4(spell lvl, not class) wizards spell book) by spending 1 rest dice during a rest, up to 3 times. So like realistically at lvl 6 you have 4 upgrades total if you did all the rest work.\n\nand change name to \"The great infernal rune\".\n\npls and thank you."
+      "decision": "",
+      "notes": "If something that is an upgrade can be taken multiple times, it can be said with a simple \"Can be taken multiple times.\" Otherwise there is no need to state that an upgrade can be taken only once. this applies to all spells.\n\nThe upgrade description text(the one that explains that its sacrifice and rest action related) needs to be fixed. Just state that when cast at 6th level, grant it an extra upgrade.\n\nAnd there needs to be one last clause where, if the object is larger than the caster, the caster must make a DC arcana check, where the DC is 15 and is increased by 2 per size difference. On a failure, the objects heat is centered on a rune at a range of 2x the casters size, but the caster catches fire(same as burning condition) which cannot be extinguished except by dismissing the spell, or by dispelling the fire, which has the same DC as the spell.\n\nand upgrades should be properly syntaxed. Otherwise its coming along quite well. We have turned a warcrime into a train engine generator. The real power of this spell will show up when heat generation for multiple hours is necessary."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C360",
@@ -1049,8 +1049,8 @@
       "source": "spell-review/creature-source-spells.yaml",
       "group": "Creature-source spells",
       "name": "Private Phantasm",
-      "decision": "more-review",
-      "notes": "the caster presumably controls the phantasm, or the phantasm has its own logic or stat blocks. it doesnt matter. and when its gone its gone. when it reaches 0 presumably it dies, or it stops existing for you. The point is that there is a spell mechanic that lets you create something complex like a separate stat blocked creature that can interact with a target in this way, without overloading the spells core concept. A Phantasm is basically anything from manifesting someones lack of faith, or doubt, or conjuring the psychic imprint of dead relatives or nightmares, or just at the most severe end literally bridging the psychic or dream worlds and allowing a non-creature into the corporeal ralm. The point is that its a way to say \"im gonna cast this, its gonna make a stat block which only can deal with what the spell says it deals with. in this case thats you, dude. Otherwise its like a condition that you can get rid of\".\n\nWhen you think about it, someone remembering the power of love and banishing evil, or someone overcoming some nightmare or fear feeding monster and dispelling its power, etc. These are all forms of a character making that \"disbelieve\" save and banishing them. Ive been playing around with this concept for a while.\n\nSo yes, make a phantasm, this is a new kind of creaature as opposed to aberrations and monstrocities and undead or demons. make it a basic psychic damage guy that can harm foes, and just attach it so I can discussi it further with N. Name it \"Lesser Phantasm\" and make it so the spell \"summons\" it. The spell should not become a conjuration type though. We wanna leave i as an enchantment and illusion combo spell."
+      "decision": "",
+      "notes": "Slight correction, the phantasm perceives the rest of reality, its just that only the subjects who failed the spell can interact with it. Its like its reality is semi-split. Its a hallucination/illusion that is semi-real. So with that in mind, the illusion can see and perceive the rest of reality, it just can only interact with peoples minds.\n\nthe statblock is good, though it should also have a big attack thats only valid if the target becomes asleep. Like 5d10 psychic damage if the target is asleep, and if that reduces the target to 0, the phantasm also forces it to make 2 death saves, and then the phantasm breaks free into reality, becoming visible to other creatures.\n\nIt also needs ethereal resistances, or perhaps something called \"Phantasm resistances\", which means it is immune to non-magical physical damage.\n\nAnd as a final thing, the phantasm obviously disappears once the spell duration ends."
     },
     {
       "source": "../reference/spells/workbook/spells.json#spells!C42",
@@ -2141,8 +2141,8 @@
       "source": "ability-review/elves.yaml",
       "group": "Elf ability reuse",
       "name": "Aether Collapse",
-      "decision": "",
-      "notes": "I think it should be an occult blast spell. We can keep the 8d8 + casting bonus damage and set it as a lvl 4. Keep the push effect, require a focus as a component. Change range to \"90ft (88ft)\", and change radius to \"25ft (8m)\" (this is a joke. 8ther blast. just leave it in its fine.) and keep the 10ft push. and make it an action. types are pure evocation. It would be an occult 4 spell. "
+      "decision": "approved",
+      "notes": "There is no need to say \"this effect cannot be blocked\" It is only relevant for abilities that either have an attack roll component(require you to roll something vs a targets AC) which explicitly dont have a block check, or for abilities that you KNOW are so bad that even some fighter with shield blocking abilities vs rays and dex save spells wouldnt block it. In this case, the \"cannot be blocked\" is unnecessary. Otherwise it is approved."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2197,8 +2197,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Class rule questions",
       "name": "Alchemist",
-      "decision": "",
-      "notes": "those are old and dont exist anymore. leave reference only to content that exists. the intent is to have the 1st archetype at lvl 4, then 2nd at lvl 7th, and  3rd at 10th."
+      "decision": "more-review",
+      "notes": "The overall look is correct. And the levels for those menus should be correct. Change the wording to just \"At 4th level, choose your 1st archetype.\" etc. The archetype mechanics imply that you can only pick one and only of the valid kinds. \n\nAnd one more thing, can you please capitalize the various upgrade list item names? like the essence names(caustic essence, etc) and the alchemy methods lists."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2491,8 +2491,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Binding",
-      "decision": "more-review",
-      "notes": "it is meant to be wisdom save.\nJust use this wording instead:\n\"The target creature can make a wisdom save. If they succeed the save, the spell fails, but if they fail the save, then they are bound, the spell slot is locked for the duration of their binding, or until they are dismissed or slain.\""
+      "decision": "approved",
+      "notes": "It should state \"It cannot attack you or cause damage to you directly.\" Otherwise it is approved."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2519,15 +2519,15 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Condition rule questions",
       "name": "Bleeding",
-      "decision": "",
-      "notes": "yes its meant to be a medicine check, require an action, and require something like cloth, bandages, or yknow a turneit or something. "
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Blood Spell Invocatio",
-      "decision": "more-review",
-      "notes": "change wording to better reflect that the second spell, the upgraded and boosted spell, is the one whose level cost is used to calculate HP.\n\nSo like this \"When the next spell until the end of your next round is cast, it gains an extra 1d4 HP component per level amount, calculated and paid before increasing its level by 1.\""
+      "decision": "approved",
+      "notes": "its blood spell \"invocation\" so just fix that, and it should be approved then."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2547,8 +2547,8 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Spell rule questions",
       "name": "Casting from Scrolls",
-      "decision": "more-review",
-      "notes": "the scroll is not destroyed on a failed check, but the rest dice are consumed."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -2561,15 +2561,15 @@
       "source": "rule-review/compendium-questions.yaml",
       "group": "Equipment rule questions",
       "name": "Chalk Dust",
-      "decision": "",
-      "notes": "DC 10, save negates."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Chaos Mutation",
-      "decision": "",
-      "notes": "the bonus is meant to be the dice roll result. so like 6d6 rolling into [1,2,3,4,5,6] means 1 to strength, 2 to dex, 3 to con, etc etc. the +1 wording is wrong."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/compendium-questions.yaml",
@@ -2589,8 +2589,8 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Essence Leech",
-      "decision": "",
-      "notes": "its meant to be 30ft"
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "draft-spells/spells.yaml",
@@ -2618,13 +2618,13 @@
       "group": "Elf ability reuse",
       "name": "Bramble Fists / Living Wraps",
       "decision": "more-review",
-      "notes": "rebuild it as a magic item which is a fist weapon modeled after metal knuckles but uses piercing damage and has some unique bleed interaction."
+      "notes": "rebuild as a metal knuckle remake which has a maneuver that uses \"reach 1.\" magic weapons should be based off of the original weapon type, conserving at least one of the original maneuvers of the base weapon."
     },
     {
       "source": "ability-review/elves.yaml",
       "group": "Elf ability reuse",
       "name": "Branchgold Quarterstaff",
-      "decision": "",
+      "decision": "rejected",
       "notes": ""
     },
     {
@@ -2758,14 +2758,14 @@
       "group": "Elf ability reuse",
       "name": "Enrich the Soil",
       "decision": "more-review",
-      "notes": "a mstic spell that requires a focus as an extra component. Deal 5d10 + casting bonus necrotic damage. If it is adjacent to vegetation or difficult terrain that you have enchanted or enhanced in the past hour and is prone, the damage is increased by 3d10.\n\nIf this kills the target, its remains are consumed by the earth, vegetation in a 20ft radius is enhanced, all summoned plant creatures are healed for 3d10 HP, and you may dictate the flow and growth of life in the 40ft area around the place of death for the next 8 hours, being able to guide plant growth at an accelerated pace as an action. "
+      "notes": "yes but like make it a spell card please."
     },
     {
       "source": "ability-review/elves.yaml",
       "group": "Elf ability reuse",
       "name": "Entreat Nature",
-      "decision": "",
-      "notes": ""
+      "decision": "more-review",
+      "notes": "actually, this might have to be a mystic cantrip. Please build it as a basic mystic cantrip for animal companions or friendly beasts. And remove any bramble references."
     },
     {
       "source": "ability-review/elves.yaml",
@@ -2800,21 +2800,21 @@
       "group": "Spell rule questions",
       "name": "Behold, the Eidolon — Casting Components",
       "decision": "more-review",
-      "notes": "ah right, this is a mistake. The component field should be verbal and somatic. Would you be able to construct a geochemical golem (the spell that has upgrade checkboxes) style monster card for the eidolon(it has one, but to better reflect the upgrades.) which has the spells upgrades as part of the monster card instead of the spell. Retain the spells list text for now though.\n\n Also, the name should be just \"Lesser Eidolon\" instead of \"baseline eidolon\"."
+      "notes": "tiny and large should be mutually exclusive. Otherwise its good."
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Call Order",
-      "decision": "more-review",
-      "notes": "Its meant to simply mean that all dice effects gain an extra dice of their kind."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/compendium-questions.yaml",
       "group": "Spell rule questions",
       "name": "Cleanse",
-      "decision": "more-review",
-      "notes": "thats probably a mistake then. Also fiery cleanse makes no sense. And the way it works is wrong because its meant to be both an oath and a mystic spell. Cus now its just a 3d4 to undead for oath spells.\n\nits meant to be the following: You can burn an ally to automatically remove conditions. the amount shouldnt be all and the ally may make a constitution save if they are unwilling. The max amount of conditions you can remove is equal to your casting modifier. \n\nsince its meant to be an oath or mystic cantrip(two classes of magic) it has two ways you can learn it, as the oath or as the mystic cantrip, so both have to give a benefit. The oath version should ALSO let you burn undead for 3d4, but it shouldnt negate the base effect. Then for the mystic counterpart, if you learn it as a mystic cantrip, you can do the same but to aberrations instead.\n\nthen the upgrades need to be changed too, because fiery cleanse makes no sense now. Merciful should just reduce the damage to just 1d4, not 1d4 per condition for allies, no healing involved. Then fiery cleanse should increase the damage part to undead or aberrations(so it works for both) by an extra 1d4, allowing you to take it multiple times.\n\nAnd then a third, where you can cleanse stunned, shaken, or dazed conditions, called \"cleanse doubt\""
+      "decision": "",
+      "notes": "Ok, replace the \"As an alternative...\" end of the effect text with this:\n\n\"This spell has an alternate effect, depending on if it was learned as an Oath or Mystic cantrip. As an oath cantrip, it may instead be used to touch an undead creature and deal 3d4 fire damage to it. As a mystic cantrip, it may instead be used to touch an aberration and deal 3d4 fire damage to it.\""
     },
     {
       "source": "rule-review/spell-components.yaml",
@@ -2827,29 +2827,29 @@
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Colossal Weapon",
-      "decision": "more-review",
-      "notes": "It is meant to be enlarged by 1 size category. so a small weapon becomes medium, medium becomes large, etc. This means the weapon dice get bigger. "
+      "decision": "approved",
+      "notes": "Add the extra text at the end \"The caster may inscribe the runes for this spell on the hands of another willing creature by spending 1 minute.\""
     },
     {
       "source": "rule-review/compendium-questions.yaml",
       "group": "Spell rule questions",
       "name": "Conjure Minor Wisp",
-      "decision": "more-review",
-      "notes": "duration should be 3d20 minutes. Lasts until the wisp ends. the command should be a bonus action, so that if its an active effect it can be invoked as a bonus action, such as the zap command later on. The other commands are done on command. So like if I tell the wisp to go help an ally and grant them a save advantage, the wisp will do it that way only until i either give it another instruction, or the spell ends.\n\nYoure also meant to be limited to just one wisp at a time."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Consume",
-      "decision": "",
-      "notes": "just remove the \"on a failure\" text. Obviously the successful arcana check dispells it for 1 round."
+      "decision": "approved",
+      "notes": "the consumable within range must be visible"
     },
     {
       "source": "rule-review/spell-questions.yaml",
       "group": "Spell rule questions",
       "name": "Corrode",
-      "decision": "more-review",
-      "notes": "its not meant to have that + there. thats a mistake."
+      "decision": "approved",
+      "notes": ""
     },
     {
       "source": "rule-review/spell-questions.yaml",
@@ -2857,6 +2857,188 @@
       "name": "Darkness",
       "decision": "",
       "notes": "use text as guide. modify the metadata to reflect text when the two disagree. Often times, the metadata parts(the casting, components, etc) have undergony copy errors, where they are taken from some other spell and we forgot to modify them. This may apply to several spells, and when such conflicts arise, if the spells text provides the proper data, the metadata should reflect that."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Artificer",
+      "decision": "",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Bound Wraith",
+      "decision": "more-review",
+      "notes": "suppress has a range of 30 and DC same as standalone. Seek is whatever range so long as its on the same plane. Sunlight damage should be 2d10. Basically beyond that the standalone data is accurate."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Equipment rule questions",
+      "name": "Brass Door Knob",
+      "decision": "approved",
+      "notes": ""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Brewer",
+      "decision": "",
+      "notes": "that last part is broken text and is a mistake. Just remove the +2 to damaged creature bit."
+    },
+    {
+      "source": "ability-review/elves.yaml",
+      "group": "Elf ability reuse",
+      "name": "Clay-Touched Adaptation",
+      "decision": "rejected",
+      "notes": "when it comes to rejected creature abilities, its fine to remove them. Since they are not primary content, we dont need to conserve them. Only things from the spreadsheet or the original google site need this level of care and attention. can be removed for now."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Condition rule questions",
+      "name": "Compulsion",
+      "decision": "",
+      "notes": "make it DC 20. On a success this time. Its meant to be that you are resisting the effect, becoming stunned when compelled."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Consecrate",
+      "decision": "more-review",
+      "notes": "It is meant to be that there is 1 save to overcome the field, which the enemy can make once. If it succeeds, it can enter. If not, it is magically barred from entry. Making the attempt itself deals 3d8 radiant damage. The damage cannot be healed until rest. Creatures cannot blink or teleport into the area if they are undead or aberrations, the spells or abilities simply fizzle.\n\n"
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Corridor Crawler",
+      "decision": "approved",
+      "notes": "probably all effects."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Cosmic Trigon",
+      "decision": "",
+      "notes": "a -1 penalty is a magical penalty. When an item has a flat \"+x\" or \"-x\" it means thats is magical bonus or penalty. a +1 sword has that bonus to all valid stats: attack rolls and DC and damage from weapons, AC and block for armor, AC and block bonus from shields. Other items are either basic, or just damaged. An item is destroyed once it reaches a -4 penalty in most cases, except for magical damaged items. A magical item that is damaged lists its damage penalty. So for example, a +3 sword that has taken -6 damage is a \"Longsword +3(-6)\" this means that once it hits its -7, it is destroyed.\n\nresonance is meant to be 8d8 force damage."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Decentralize Karma",
+      "decision": "more-review",
+      "notes": "its meant to be a range of \"self, 40ft area\""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Equipment rule questions",
+      "name": "Dragonite",
+      "decision": "approved",
+      "notes": "I think it is supposed to be one extra dice. Like a 1d12 becomes a 2d12, whereas a 3d4 becomes a 4d4"
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Dread Willow",
+      "decision": "",
+      "notes": "lets avoid fixed damage unless something just deals a specific amount. Fixed damage is for babies who dont like rolling dice. This should apply to most monsters/creatures"
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Empath",
+      "decision": "approved",
+      "notes": "It is meant to be for initiative."
+    },
+    {
+      "source": "rule-review/spell-components.yaml",
+      "group": "Spell rule questions",
+      "name": "Empower — Casting Components",
+      "decision": "approved",
+      "notes": "it should be only verbal."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Evoker",
+      "decision": "",
+      "notes": "it is not meant to be that. thats a mistake. ITs meant to be the target. Change that and it should be fine."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Condition rule questions",
+      "name": "Fatigue",
+      "decision": "",
+      "notes": "thats a mistake. it should be 1 to 8"
+    },
+    {
+      "source": "rule-review/fighter-remake.yaml",
+      "group": "Class rule questions",
+      "name": "Fighter — Fighting Skills Remake",
+      "decision": "",
+      "notes": "a -1 is a -1. items have \"innate\" upgrade values which affect them all differently. For armor, a -1 affects AC and block gained at the start of combat. This is not the same as a \"-1 to block checks\" its \"The -1\" to the item. its like the opposite of an enchantment or magical bonus.\n\nconcussive throw is meant to only replace criticals. This means you have an alternative to crit damage for thrown weapons.\n\nExpose enemy flank is on your turn only, and requires expending a lesser action(like bonus or move)\n\nignore pack tactics."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Force Invocation",
+      "decision": "",
+      "notes": "text effect takes primacy. This is for many spells where the two differ, usually the effect text is the correct one and the other is a mistake."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Condition rule questions",
+      "name": "Frostbite",
+      "decision": "",
+      "notes": "Rewrite it to permit the GM to use hourly rolls for frostbite instead of minutes at the end. It basically means if we use minutes, we do it one per  save. If we use hours, we do 1d6 per save. and it shouldnt be nat 20, it should just be on a success."
+    },
+    {
+      "source": "rule-review/spell-questions.yaml",
+      "group": "Spell rule questions",
+      "name": "Geomancy",
+      "decision": "",
+      "notes": "its meant to be either a dex save or a block check."
+    },
+    {
+      "source": "rule-review/spell-components.yaml",
+      "group": "Spell rule questions",
+      "name": "Geomancy — Casting Components",
+      "decision": "",
+      "notes": "its meant to just be verbal and somatic."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Race rule questions",
+      "name": "Ginasi",
+      "decision": "",
+      "notes": "Its just meant to be \"You gain +1 max EMP at 2/4/6 character level.\""
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Race rule questions",
+      "name": "Goblin",
+      "decision": "",
+      "notes": "it should instead make it so hopeless doesnt apply to persuasion checks and insight checks."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Class rule questions",
+      "name": "Graymage",
+      "decision": "more-review",
+      "notes": "no no, it needs better wording. if somewhere you get a penalty for something, this lets you upgrade or improve that trait. Like the sorcerer downside can be made better. the goblin hopeless can be removed entirely. Im unsure how useful this is but its meant to help let you make a downside-heavy character and then fix it later."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Greater Ice Elemental",
+      "decision": "",
+      "notes": "the DC should be 19. The subject usually chooses what save they use. If there is ever a choice for what to do, the subject is given the choice, unless specifically worded so that it says that the caster chooses."
+    },
+    {
+      "source": "rule-review/compendium-questions.yaml",
+      "group": "Monster rule questions",
+      "name": "Greater Lightning Elemental",
+      "decision": "",
+      "notes": "its meant to be a single lightning strike."
     }
   ]
 }

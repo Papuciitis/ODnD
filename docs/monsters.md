@@ -4,6 +4,8 @@ The manual keeps its creature profiles in canonical family files, including spel
 
 Each creature has one complete current definition. Original imports are reference evidence under `reference/monsters/`, outside published rules. The old shared `custom.yaml` replacement layer is retired. See [source organization](monster-organization.md) and [adding creatures](../data/monsters/README.md).
 
+Write ordinary attack damage as dice when the source supplies them, without a redundant fixed average: use `3d4 + 6 necrotic damage`. Keep effects that explicitly deal a fixed amount, flat modifiers, healing, damage reduction and original source evidence as written. Do not invent a damage die for an incomplete rule.
+
 ## Field dossier display
 
 The shared reader puts complete HP, AC, Block and Speed values in a strip above the statblock. Abilities and defences form a reference column beside wider spellcasting and actions. Traits use the wider column when their text exceeds the other ordinary combat content; otherwise they remain in the reference column. Casting and additional rules count toward this comparison, so already-balanced profiles keep their arrangement. Legendary, mythic, lair and regional rules follow below. The same presentation serves standalone creatures, expandable lists, summons and editor previews, stacking to fit each available width and retaining print support.

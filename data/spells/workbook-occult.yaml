@@ -37,7 +37,7 @@ entries:
         - name: Damage
           id: damage
           desc: |-
-            Increase damage by 1 die. Repeatable.
+            Increase damage by 1 die. Can be taken multiple times.
           type: multi
         - name: "Minute Duration"
           id: minute_duration
@@ -64,7 +64,7 @@ entries:
     effect: |-
       As an action, do one of the following:
 
-      * Consume a consumable within range, gaining its effects.
+      * Consume a visible consumable within range, gaining its effects.
       * Extinguish a fire or flame within range, gaining 1d8 temporary health
       * Make an Arcana check against a spell effect within range. On a success, the spell effect flickers and is dispelled for 1 round.
       * Cause up to a 1ft cube of food, or a small corpse to dematerialize, and gain the energy equivalent of a light meal.
@@ -115,7 +115,7 @@ entries:
 
       * Can be cast as a bonus action.
       * Extend range by 20ft
-      * Increase damage by 1 die. Repeatable.
+      * Increase damage by 1 die. Can be taken multiple times.
       * Increase effective Strength score of hands by 2, applying to damage and ability to lift or grapple(Arcana checks.)
       * Can command all hands to grapple a target within range, forcing them to make a Dexterity or Strength save vs the spells DC and increasing the DC by 2 per hand. Occupies all spectral hands.
       * Attempt to crush a target, requiring a Dexterity or Strength save, taking 1d6 force damage per hand and per spell slot level above 1st. Occupies all hands.
@@ -164,7 +164,7 @@ entries:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
       row: '335'
-  - name: Blood Spell Invocatio
+  - name: Blood Spell Invocation
     id: occult_blood_spell_invocatio
     group: occult
     lvl: 1
@@ -178,7 +178,7 @@ entries:
     effect: |-
       As an action and bonus action, grant yourself an enchantment. The next spell you cast by the end of your next round gains a component costing 1d4 HP per level of that spell. Calculate and pay the cost before increasing the next spell's level by 1. Sacrifice phials of blood worth the required HP, or lose that much HP yourself.
 
-      When casting Blood Spell Invocatio, make a DC 20 Arcana check. On a success, refund the spell slot or points spent to cast Blood Spell Invocatio.
+      When casting Blood Spell Invocation, make a DC 20 Arcana check. On a success, refund the spell slot or points spent to cast Blood Spell Invocation.
     higher_levels: If cast using a 2nd level slot, you may change the enchantment to upgrade a cantrip the caster
       can cast for 1 hour.
     source_workbook:

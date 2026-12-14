@@ -40,9 +40,9 @@ entries:
       Action; touch one creature to restore 5 (1d8 + 1) HP, up to its maximum. It has two uses from its printed Wisdom modifier; each use returns 24 hours after expenditure. This is magical healing, not a spell, and spends no rest die. It does not restore a dead creature or bypass an effect preventing healing.
   - name: Shortbow
     description: |-
-      Ranged attack: +4 to hit, range 80/320 ft., one target; Block DC 12. Disadvantage beyond 80 ft. Unblocked strike: 5 (1d6 + 2) piercing damage.
+      Ranged attack: +4 to hit, range 80/320 ft., one target; Block DC 12. Disadvantage beyond 80 ft. Unblocked strike: 1d6 + 2 piercing damage.
   - name: Dagger
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2) piercing damage.'
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage.'
   reactions:
   - name: Protective Instinct
     description: |-

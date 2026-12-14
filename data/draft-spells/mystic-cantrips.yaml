@@ -13,7 +13,7 @@ entries:
   effect: |-
     As a bonus action, touch an ally and remove a number of conditions up to your casting modifier. You can remove Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, and Dominated. The ally takes 1d4 fire damage for each condition removed. This damage cannot be Blocked. An unwilling ally can make a Constitution save to resist the effect.
 
-    As an alternative to removing conditions, you can touch an aberration as a bonus action to deal 3d4 fire damage.
+    This spell has an alternate effect, depending on if it was learned as an Oath or Mystic cantrip. As an oath cantrip, it may instead be used to touch an undead creature and deal 3d4 fire damage to it. As a mystic cantrip, it may instead be used to touch an aberration and deal 3d4 fire damage to it.
   upgrades:
     meta:
       name: Upgrades
@@ -48,6 +48,7 @@ entries:
   types: [mystic, transmutation]
   range: "Self"
   casting: "Bonus action"
+  components: Verbal
   effect: |-
     As a bonus action, gain an extra 1d4 damage on your next attack, damaging ability, or healing for your next healing ability or spell until the start of your next turn. At the start of your next turn, gain 1 fatigue.
 

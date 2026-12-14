@@ -154,6 +154,7 @@
   const materialEffectFields=Object.freeze(['ac','meleeAttack','meleeBlockDC','meleeDamage']);
   const upgradeEffectFields=Object.freeze(['str','dex','walkSpeed','attackRolls','sizeSteps','combatBlock','extraAttacks','stealth']);
   const materialId=option=>typeof option.id==='string'&&option.id.trim()?option.id:String(option.name||'').trim();
+  const materialExclusiveGroup=option=>typeof option.exclusive_group==='string'?option.exclusive_group.trim():'';
   function materialPolicyNumber(raw){
     const number=typeof raw==='number'?raw:typeof raw==='string'&&/^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(raw.trim())?Number(raw.trim()):NaN;
     return Number.isFinite(number)&&number>=0?number:NaN;
@@ -177,8 +178,12 @@
       const option=identities.get(exact)||aliases.get(key),value=option?materialId(option):exact;
       if(seen.has(value))continue;seen.add(value);canonical.push(value);
     }
-    const maximum=materialPolicyNumber(policy?.maxChoices),maxChoices=Number.isSafeInteger(maximum)?maximum:null,wanted=new Set(canonical),chosen=[],chosenIds=new Set();
-    for(const option of available){const key=materialId(option);if(!wanted.has(key)||chosenIds.has(key)||chosen.length>=(maxChoices??Infinity))continue;chosen.push(option);chosenIds.add(key);}
+    const maximum=materialPolicyNumber(policy?.maxChoices),maxChoices=Number.isSafeInteger(maximum)?maximum:null,wanted=new Set(canonical),chosen=[],chosenIds=new Set(),exclusiveGroups=new Set();
+    for(const option of available){
+      const key=materialId(option),group=materialExclusiveGroup(option);
+      if(!wanted.has(key)||chosenIds.has(key)||chosen.length>=(maxChoices??Infinity)||group&&exclusiveGroups.has(group))continue;
+      chosen.push(option);chosenIds.add(key);if(group)exclusiveGroups.add(group);
+    }
     const inactive=canonical.filter(token=>!chosenIds.has(token)),selection=[...chosen.map(materialId),...inactive];
     const costs=chosen.map(materialCost);
     const knownCosts=costs.every(cost=>Number.isFinite(cost)&&cost>=0);
@@ -426,12 +431,24 @@
         if(config.inactive.length)content.push(el("p","monster-infusion-inactive",(upgrades?"Saved upgrades not applied: ":"Saved material choices not applied: ")+config.inactive.join(', ')+'.'));
         replace(summary,...content);
         const active=new Set(config.chosen.map(materialId));
-        for(const {input,key}of controls){input.checked=active.has(key);input.disabled=config.chosen.length>=(config.maxChoices??Infinity)&&!input.checked;}
+        for(const {input,key,option}of controls){
+          const group=materialExclusiveGroup(option),replaces=group&&config.chosen.some(chosen=>materialExclusiveGroup(chosen)===group);
+          input.checked=active.has(key);input.disabled=config.chosen.length>=(config.maxChoices??Infinity)&&!input.checked&&!replaces;
+        }
       }
       for(const option of options){
         const row=el("div","monster-infusion-option"),top=el("div","monster-infusion-option-heading"),input=el("input","monster-infusion-choice"),key=materialId(option);
         input.type="checkbox";input.setAttribute("aria-label","Add "+option.name+(upgrades?" upgrade":" infusion"));
-        controls.push({input,key});input.addEventListener("change",()=>{const wasSelected=selected.has(key),config=materialConfiguration(options,selected,policy);if(input.checked){if(config.chosen.length<(config.maxChoices??Infinity))selected.add(key);else input.checked=false;}else selected.delete(key);redraw();if(wasSelected!==selected.has(key))helpers.onConfigurationChange?.(configuredEntry(entry,selected));});
+        controls.push({input,key,option});input.addEventListener("change",()=>{
+          const config=materialConfiguration(options,selected,policy),group=materialExclusiveGroup(option),replaces=group&&config.chosen.some(chosen=>materialExclusiveGroup(chosen)===group);
+          if(!input.checked||config.chosen.length<(config.maxChoices??Infinity)||replaces){
+            // An explicit choice also removes inactive conflicts, so clearing cannot revive one.
+            if(group)for(const other of options)if(materialExclusiveGroup(other)===group)selected.delete(materialId(other));
+            if(input.checked)selected.add(key);else selected.delete(key);
+          }else input.checked=false;
+          redraw();
+          if(JSON.stringify(config.selection)!==JSON.stringify(materialConfiguration(options,selected,policy).selection))helpers.onConfigurationChange?.(configuredEntry(entry,selected));
+        });
         const name=helpers.link&&!upgrades?helpers.link(option.name,{section:"rules",entry:option.name,group:option.group||"Tarta Homebrewery - Materials"},"monster-material-link"):el("strong","",option.name);
         const toggle=el("label","monster-infusion-toggle");toggle.append(input);top.append(toggle,name);
         if(!upgrades){

@@ -51,10 +51,10 @@ entries:
       Makes two weapon attacks, each chosen from Throwing Star or Venomblade. Resolve each attack and Block separately.
   - name: Throwing Star
     description: |-
-      Ranged attack: +11 to hit, range 40/120 ft., one target; Block DC 19. Unblocked strike: 9 (1d4 + 7) piercing damage plus 5 (1d8) poison damage.
+      Ranged attack: +11 to hit, range 40/120 ft., one target; Block DC 19. Unblocked strike: 1d4 + 7 piercing damage plus 1d8 poison damage.
   - name: Venomblade
     description: |-
-      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 11 (1d8 + 7) piercing damage. The target makes a DC 16 Constitution save, taking 18 (4d8) poison damage on failure or half on success. Failure also causes Poisoned until the end of its next turn, unless Deep Venom replaces that result. Both the save and its damage require an unblocked strike. This weapon’s attacks are magical.
+      Melee attack: +11 to hit, reach 5 ft., one target; Block DC 19. Unblocked strike: 1d8 + 7 piercing damage. The target makes a DC 16 Constitution save, taking 4d8 poison damage on failure or half on success. Failure also causes Poisoned until the end of its next turn, unless Deep Venom replaces that result. Both the save and its damage require an unblocked strike. This weapon’s attacks are magical.
   - name: Smoke Bomb
     description: |-
       Spends its action to create a fixed 15-ft.-radius cloud centered at its feet. The cloud heavily obscures sight for 1 minute or until a strong wind disperses it; it does not follow the assassin. The assassin provokes no opportunity attacks for the rest of the turn in which it uses this action. The cloud grants no automatic Hide or special smoke vision, and it obscures the assassin’s sight as well. Using it again creates another cloud with its own duration; no extra attacks are included.
@@ -110,7 +110,7 @@ entries:
   actions:
   - name: Dagger
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 6 (1d4 + 4) slashing damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 slashing damage.
   block_rules: |-
     Rested Block 4 = DEX 4. Check +6 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Stealth +6, Acrobatics +6
@@ -167,7 +167,7 @@ entries:
   actions:
   - name: Hookblade
     description: |-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 8 (1d6 + 5) slashing damage.
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 slashing damage.
   block_rules: |-
     Rested Block 5 = DEX 5. Check +7 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   skills: Stealth +9, Acrobatics +9
@@ -221,10 +221,10 @@ entries:
   actions:
   - name: Dagger
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) slashing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 slashing damage.
   - name: Longrifle
     description: |-
-      Ranged attack: +5 to hit, range 300/900 ft., one target; Block DC 13. Unblocked strike: 9 (1d12 + 3) piercing damage plus 7 (2d6) necrotic damage. This weapon’s attacks are magical. With Shield Stand deployed the attack is +8 to hit and Block DC 16; damage and range do not change.
+      Ranged attack: +5 to hit, range 300/900 ft., one target; Block DC 13. Unblocked strike: 1d12 + 3 piercing damage plus 2d6 necrotic damage. This weapon’s attacks are magical. With Shield Stand deployed the attack is +8 to hit and Block DC 16; damage and range do not change.
   block_rules: |-
     Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
@@ -283,10 +283,10 @@ entries:
       Makes two Shortsword attacks. Poison Globe is a separate action and cannot replace either attack.
   - name: Shortsword
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) slashing damage.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing damage.
   - name: Poison Globe
     description: |-
-      Choose a point within 60 ft. Every creature in a 10-ft. radius of that point makes a DC 16 Constitution save, taking 18 (4d8) poison damage on failure or half on success. This is an instantaneous gas burst, not a lingering cloud or a Poisoned condition. It includes allies and the thrower if in the area, subject to Gas Mask. No attack roll or Block.
+      Choose a point within 60 ft. Every creature in a 10-ft. radius of that point makes a DC 16 Constitution save, taking 4d8 poison damage on failure or half on success. This is an instantaneous gas burst, not a lingering cloud or a Poisoned condition. It includes allies and the thrower if in the area, subject to Gas Mask. No attack roll or Block.
   block_rules: |-
     Rested Block 3 = DEX 2 + 1 armor. Check +4 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
@@ -341,7 +341,7 @@ entries:
       Makes two Glaive attacks, resolving each attack and Block separately.
   - name: Glaive
     description: |-
-      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) slashing damage. This is a two-handed weapon.
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 slashing damage. This is a two-handed weapon.
   block_rules: |-
     Rested Block 4 = DEX 3 + 1 armor. Check +5 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
@@ -399,13 +399,13 @@ entries:
       Makes three melee attacks, each chosen from Tail or Shortglaive. It cannot include Pistol or a Command and resolves each attack and Block separately.
   - name: Tail
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 7 (1d4 + 5) slashing damage plus 7 (2d6) poison damage. The target makes a DC 14 Constitution save or is Poisoned until the end of its next turn. The poison damage occurs before and independently of that save, but both damage and the save require an unblocked strike.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 1d4 + 5 slashing damage plus 2d6 poison damage. The target makes a DC 14 Constitution save or is Poisoned until the end of its next turn. The poison damage occurs before and independently of that save, but both damage and the save require an unblocked strike.
   - name: Shortglaive
     description: |-
-      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 11 (1d10 + 6) slashing damage plus 7 (2d6) necrotic damage. This weapon’s attacks are magical.
+      Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 1d10 + 6 slashing damage plus 2d6 necrotic damage. This weapon’s attacks are magical.
   - name: Pistol
     description: |-
-      Ranged attack: +10 to hit, range 40/80 ft., one target; Block DC 18. Unblocked strike: 5 (1d10) piercing damage. This weapon’s attacks are magical.
+      Ranged attack: +10 to hit, range 40/80 ft., one target; Block DC 18. Unblocked strike: 1d10 piercing damage. This weapon’s attacks are magical.
   block_rules: |-
     Rested Block 7 = DEX 5 + 1 armor + 1 shield. Check +10 includes proficiency +5 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest. Without the shield, AC is 17, rested Block 6 and the trained Block check remains +10.
   skills: Deception +8, Insight +8, Perception +8
@@ -475,7 +475,7 @@ entries:
       Makes two Shortsword attacks, resolving each attack and Block separately.
   - name: Shortsword
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) slashing damage.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing damage.
   block_rules: |-
     Rested Block 3 = DEX 2 + 1 shield. Check +4 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest. Without the shield, AC is 13, rested Block 2 and the trained Block check remains +4.
   equipment:
@@ -530,7 +530,7 @@ entries:
       Makes two Dagger attacks, resolving each attack and Block separately.
   - name: Dagger
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2) slashing damage.
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 slashing damage.
   block_rules: |-
     Rested Block 2 = DEX 2. Check +2 uses DEX only; natural armor gives no Block or training. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
 - name: Ratfolk Hellfire Crew
@@ -575,10 +575,10 @@ entries:
   actions:
   - name: Dagger
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) slashing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 slashing damage.
   - name: Hellfire Projector
     description: |-
-      Creatures in a 45-ft. cone make a DC 16 Dexterity save, taking 21 (6d6) fire damage plus 9 (2d8) necrotic damage on failure or half of each on success. This weapon’s damage is magical. Uses its action; no attack roll or Block.
+      Creatures in a 45-ft. cone make a DC 16 Dexterity save, taking 6d6 fire damage plus 2d8 necrotic damage on failure or half of each on success. This weapon’s damage is magical. Uses its action; no attack roll or Block.
   block_rules: |-
     Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
@@ -627,10 +627,10 @@ entries:
   actions:
   - name: Dagger
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) piercing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 piercing damage.
   - name: Rotary Gun
     description: |-
-      Creatures in a 90-ft.-long, 5-ft.-wide line make a DC 16 Dexterity save, taking 23 (5d8) piercing damage plus 7 (2d6) necrotic damage on failure or half of each on success. This weapon’s damage is magical. Uses its action; no attack roll or Block.
+      Creatures in a 90-ft.-long, 5-ft.-wide line make a DC 16 Dexterity save, taking 5d8 piercing damage plus 2d6 necrotic damage on failure or half of each on success. This weapon’s damage is magical. Uses its action; no attack roll or Block.
   block_rules: |-
     Rested Block 3 = DEX 3. Check +5 includes proficiency +2 once for trained equipment. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:
@@ -682,10 +682,10 @@ entries:
   actions:
   - name: Dagger
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) piercing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 piercing damage.
   - name: Poison Mortar
     description: |-
-      Choose a point within 200 ft. Every creature in a 20-ft. radius makes a DC 16 Constitution save, taking 27 (6d8) poison damage on failure or half on success. This is an instantaneous gas burst, including allies and the crew if in range subject to Gas Mask, with no lingering cloud or Poisoned condition. Uses its action; no attack roll or Block. Normal line-of-effect and cover rules apply; this profile grants no special indirect-fire or shoot-through-cover ability.
+      Choose a point within 200 ft. Every creature in a 20-ft. radius makes a DC 16 Constitution save, taking 6d8 poison damage on failure or half on success. This is an instantaneous gas burst, including allies and the crew if in range subject to Gas Mask, with no lingering cloud or Poisoned condition. Uses its action; no attack roll or Block. Normal line-of-effect and cover rules apply; this profile grants no special indirect-fire or shoot-through-cover ability.
   block_rules: |-
     Rested Block 3 = DEX 2 + 1 armor. Check +4 includes proficiency +2 once for trained equipment. At initiative with this armor, raise remaining Block to 1 if lower and spend that minimum last. Spend 1 Block after an attack hits and before damage. Success negates blockable damage and attached unblocked-strike riders; save-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   equipment:

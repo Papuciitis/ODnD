@@ -38,10 +38,10 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (2d4 + 3) piercing damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d4 + 3 piercing damage.
   - name: Spit
     description: |-
-      Ranged attack: +5 to hit, range 15/30 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) acid damage.
+      Ranged attack: +5 to hit, range 15/30 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 acid damage.
   - name: Triple Rush
     description: |-
       Available only on a turn whose Erratic Bounds roll is a triple. Spend its one action to make two Bite attacks against the same creature. Each uses its normal attack roll, Block and damage; this replaces a normal Bite or Spit action.
@@ -85,10 +85,10 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 13 (2d8 + 4) piercing damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 4 piercing damage.
   - name: Spit
     description: |-
-      Ranged attack: +6 to hit, range 15/30 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) acid damage.
+      Ranged attack: +6 to hit, range 15/30 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 acid damage.
   - name: Triple Rush
     description: |-
       Available only on a turn whose Erratic Bounds roll is a triple. Spend its one action to make two Bite attacks against the same creature. Each uses its normal attack roll, Block and damage; this replaces a normal Bite or Spit action.
@@ -144,10 +144,10 @@ entries:
   actions:
   - name: Bite
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 45 (6d12 + 6) piercing damage. A creature is also held by Jaw Hold, without an initial save, if the jaws are free or already hold that creature.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 6d12 + 6 piercing damage. A creature is also held by Jaw Hold, without an initial save, if the jaws are free or already hold that creature.
   - name: Spit
     description: |-
-      Ranged attack: +9 to hit, range 20/40 ft., one target; Block DC 17. Unblocked strike: 27 (6d6 + 6) acid damage.
+      Ranged attack: +9 to hit, range 20/40 ft., one target; Block DC 17. Unblocked strike: 6d6 + 6 acid damage.
   - name: Swallow
     description: |-
       If its stomach is empty, make one Bite attack against a Medium or smaller creature held in its jaws within 5 ft. An unblocked strike deals the Bite damage and swallows the victim instead of applying another jaw hold. The outside grapple ends. A blocked strike deals no damage, does not swallow and leaves the existing hold intact.

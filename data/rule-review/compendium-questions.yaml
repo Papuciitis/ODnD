@@ -10,10 +10,9 @@ entries:
   - Base class
   - Alchemist
   review_questions:
-  - Review the current archetype menus at levels 4, 7 and 10; the obsolete static lists and outdated draft note
-    have been removed.
-  review_decision: Kept archetype choices at Alchemist levels 4, 7 and 10 and linked each to the existing Alchemist
-    archetype group with its native eligibility rules.
+  - Review the simplified archetype instructions and existing capitalized option names.
+  review_decision: Simplified the first, second and third archetype instructions at levels 4, 7 and 10.
+    Existing essence and method names are already capitalized.
 - name: Brewer
   id: question-compendium-classes-brewer
   group: Class rule questions
@@ -23,8 +22,8 @@ entries:
   - Alchemist archetypes
   - Brewer
   review_questions:
-  - 'Mana Potion: The mana potion can “gain a +2 bonus to damaged creatures.” What roll, statistic, or
-    effect receives this bonus?'
+  - Review Mana Potion after removal of the erroneous +2 clause.
+  review_decision: Removed the broken Mana Potion +2 damaged-creature clause.
 - name: Mycologist
   id: question-compendium-classes-mycologist
   group: Class rule questions
@@ -70,8 +69,8 @@ entries:
   - Bard archetypes
   - Empath
   review_questions:
-  - 'Premonition: Premonition grants “a +1 bonus” per unexhausted memory mark. To which roll or statistic
-    does it apply?'
+  - Review the initiative bonus per unexhausted memory mark.
+  review_decision: Premonition adds its bonus to initiative.
 - name: Muse Caller
   id: question-compendium-classes-muse-caller
   group: Class rule questions
@@ -222,8 +221,8 @@ entries:
   - Sorcerer archetypes
   - Evoker
   review_questions:
-  - 'Power Mastery: Power mastery triggers when a save is critically failed “by the caster”. Is the caster
-    intended, rather than a target?'
+  - Review the corrected target wording.
+  review_decision: Corrected Evoker's critical-save benefit to refer to the target.
 - name: Graymage
   id: question-compendium-classes-graymage
   group: Class rule questions
@@ -233,8 +232,9 @@ entries:
   - Sorcerer archetypes
   - Graymage
   review_questions:
-  - 'Mend Trait: Mend trait contains “if you have 1 racial trait, gain a +1 background, class or archetype
-    feature, or feat induced penalty”. What qualifies for removal, and what does “gain a +1” mean?'
+  - Does the clarified downside-improvement feature provide an appropriate benefit for Graymage?
+  review_decision: Mend Trait improves or removes one existing penalty from the named character options,
+    with the printed limits and examples retained.
 - name: Wildmage
   id: question-compendium-classes-wildmage
   group: Class rule questions
@@ -302,8 +302,8 @@ entries:
   - ''
   - Ginasi
   review_questions:
-  - 'Enchanted Birth: Enchanted birth repeats its +1 maximum EMP grant at levels 2/4/6 (“You gain +1 max
-    EMP at 2/4/6 lvl increase max EMP by 1”). Is this a single increase at each listed level?'
+  - Review the clarified EMP progression.
+  review_decision: The printed EMP progression is +1 maximum EMP at character levels 2, 4 and 6.
 - name: Goblin
   id: question-compendium-races-goblin
   group: Race rule questions
@@ -313,8 +313,8 @@ entries:
   - ''
   - Goblin
   review_questions:
-  - 'Civilized: Civilized says to reduce the Hopeless Persuasion penalty to −1, but Hopeless already gives
-    −1. What reduction is intended?'
+  - Review Civilized and its Persuasion/Insight exemption.
+  review_decision: Civilized exempts Persuasion and Insight from Hopeless while retaining its other penalties.
 - name: Save
   id: question-compendium-weapon-rules-save
   group: Equipment rule questions
@@ -336,8 +336,8 @@ entries:
   - Special metals and alloys
   - Dragonite
   review_questions:
-  - 'Material damage increase: Does "damage dice increased by 1" increase the number of dice or their
-    size category?'
+  - The clarified additional-die rule is approved.
+  review_decision: A Dragonite weapon gains one damage die of the same kind; its extra Bulk remains.
 - name: Blade Oil
   id: question-compendium-items-blade-oil
   group: Equipment rule questions
@@ -358,9 +358,8 @@ entries:
   - Traps and components
   - Chalk Dust
   review_questions:
-  - Review the DC 10 Dexterity save, which prevents the blinding effect on a success.
-  review_decision: Applied the supplied DC and successful-save outcome; the decision remains unselected.
-
+  - The current Dexterity save procedure is approved.
+  review_decision: The author approved DC 10 Dexterity with a successful save preventing blindness.
 - name: Brass Door Knob
   id: question-compendium-magic-items-brass-door-knob
   group: Equipment rule questions
@@ -370,8 +369,9 @@ entries:
   - ''
   - mi-298293a47cc1b03d6db0
   review_questions:
-  - 'Breathable air: The air supply is written as "10 divided by the number of breathing creatures inside",
-    without a unit on 10, before the minimum of 1 minute. Is the base supply 10 minutes?'
+  - The clarified 10-minute base supply is approved.
+  review_decision: The approved base breathable-air supply is 10 minutes divided by the number of breathing
+    creatures.
 - name: Abyssal Harpoon (Spear)
   id: question-compendium-magic-items-abyssal-harpoon-spear
   group: Equipment rule questions
@@ -415,8 +415,8 @@ entries:
   - id
   - mon-68b4fe417a387c7e57dd
   review_questions:
-  - 'Frost Breath: What is the saving-throw DC, who chooses Constitution or Dexterity, and what happens
-    on a successful save?'
+  - What happens on a successful Frost Breath save?
+  review_decision: Frost Breath uses DC 19, and the subject chooses Constitution or Dexterity.
 - name: Greater Lightning Elemental
   id: question-compendium-monsters-greater-lightning-elemental
   group: Monster rule questions
@@ -426,8 +426,9 @@ entries:
   - id
   - mon-c6ed399982c7453e62b1
   review_questions:
-  - 'Lightning Leap: What saving-throw DC applies, and which attack/damage procedure is meant by striking
-    the creature before blinking beside it?'
+  - What DC applies to Lightning Leap's separately printed save?
+  review_decision: Lightning Leap uses one Lightning Strike attack; the ordinary multi-strike action remains
+    separate.
 - name: Cosmic Trigon
   id: question-compendium-monsters-cosmic-trigon
   group: Monster rule questions
@@ -437,10 +438,10 @@ entries:
   - id
   - mon-5b597e75937e18bcbf64
   review_questions:
-  - 'Drain Magic: Which statistic receives the magical object or item’s -1 penalty, and how long does
-    that penalty last?'
-  - 'Overloading Resonance: Overloading Resonance uses “8dforce sonic” without defining damage dice or
-    a save. What damage and save procedure is intended?'
+  - How long does Drain Magic's item penalty last, and how can it be removed?
+  - Does Overloading Resonance allow a save, and what is its save procedure?
+  review_decision: Clarified the -1 magical item penalty and corrected Overloading Resonance to 8d8 force
+    damage.
 - name: Half-Orc Spellbinder
   id: question-compendium-monsters-half-orc-spellbinder
   group: Monster rule questions
@@ -482,9 +483,9 @@ entries:
   - spells
   - id
   - arcane_conjure_minor_wisp
-  review_decision: One wisp lasts 3d20 minutes. Bonus actions issue or replace ongoing instructions and can command the higher-level zap.
+  review_decision: The author approved its duration, summon limit and command rules.
   review_questions:
-  - Does the revised spell duration and command wording read as intended?
+  - The current Minor Wisp procedure is approved.
 - name: Greater Elemental
   id: question-compendium-monsters-greater-elemental
   group: Monster rule questions
@@ -650,8 +651,9 @@ entries:
   - id
   - mon-622d3577b4b11aac4a80
   review_questions:
-  - 'Creating-Spell Questions: What Suppress range/DC, Seek selection/range, sunlight damage/DC and regeneration
-    timing apply to the spell-created creature, beyond its separate standalone defaults?'
+  - Review the shared profile after the supplied range, timing and sunlight corrections.
+  review_decision: The creating-spell profile uses the confirmed standalone defaults, with Suppress at
+    30 feet, same-plane Seek and 2d10 sunlight damage.
 - name: Charm
   id: question-compendium-spells-charm
   group: Spell rule questions
@@ -708,8 +710,8 @@ entries:
   - id
   - mon-fd92a8fe84e6c1b9307a
   review_questions:
-  - 'Consume Animal: Consume Animal says a Large creature gives “double rewards”. Which rewards are doubled:
-    healing, temporary HP, mutation/feat benefits, or another benefit?'
+  - The doubled Consume Animal rewards are approved.
+  review_decision: All Consume Animal rewards are doubled for a Large creature.
 - name: Coalescent Ooze
   id: question-compendium-monsters-coalescent-ooze
   group: Monster rule questions
@@ -757,8 +759,8 @@ entries:
   - id
   - mon-687c5acedc6c375a4e0e
   review_questions:
-  - 'Bite damage: The fixed Bite damage is 10 while its dice are 3d4 + 6 (average 13.5). Is the fixed
-    value an intentional creature exception, or which damage expression should a future revision use?'
+  - Review the existing Bite dice without the incorrect fixed damage value.
+  review_decision: Bite uses its existing 3d4 + 6 damage dice rather than the inconsistent fixed 10.
 - name: Fungal Creeper
   id: question-compendium-monsters-fungal-creeper
   group: Monster rule questions
@@ -802,9 +804,10 @@ entries:
   - other conditions
   - Fatigue
   review_questions:
-  - 'Fatigue levels and overflow: The penalty list jumps from level 5 to level 8, leaving levels 6 and
-    7 undefined. Does the DC 10 Constitution save/death-save rule apply only after reaching level 10,
-    or whenever more fatigue is gained?'
+  - Does the DC 10 Constitution save and failed death save apply only when gaining fatigue beyond level
+    8, or whenever further fatigue is gained?
+  review_decision: Corrected the maximum to 8 and made the eight existing roll penalties consecutive;
+    the shared calculation configuration matches.
 - name: Frostbite
   id: question-compendium-conditions-frostbite
   group: Condition rule questions
@@ -814,8 +817,9 @@ entries:
   - other conditions
   - Frostbite
   review_questions:
-  - 'Hourly resolution: The text says that if hours are used, increase it to 1d6 per stack. Which damage/save
-    interval changes, and how should hourly damage and critical-failure fatigue be resolved?'
+  - Review the optional hourly resolution and unchanged critical-failure fatigue.
+  review_decision: A successful save removes one stack. The GM may use one hourly save with 1d6 cold damage
+    on failure instead of minute saves with 1 cold damage.
 - name: Bleeding
   id: question-compendium-conditions-bleeding
   group: Condition rule questions
@@ -825,10 +829,8 @@ entries:
   - other conditions
   - Bleeding
   review_questions:
-  - Review the clarified action, DC 15 Medicine check and cloth, bandages, tourniquet or similar supplies needed
-    to remove a stack.
-  review_decision: Applied the named skill, action and supply requirements; the decision remains unselected.
-
+  - The current Medicine-check procedure is approved.
+  review_decision: The author approved the clarified action, DC 15 Medicine check and supplies.
 - name: Shocked
   id: question-compendium-conditions-shocked
   group: Condition rule questions
@@ -883,8 +885,9 @@ entries:
   - enchantment effect conditions
   - Compulsion
   review_questions:
-  - 'Wisdom save alternative: The optional Wisdom save has no DC or success/failure outcome before becoming
-    Stunned for 1 round. Which result grants the alternative and what is its DC?'
+  - Review the successful-save alternative to compelled actions.
+  review_decision: A creature above 18 Wisdom may make a DC 20 Wisdom save at the start of its turn; success
+    replaces compelled actions with one round of Stunned.
 - name: Psychosis
   id: question-compendium-conditions-psychosis
   group: Condition rule questions
@@ -905,10 +908,9 @@ entries:
   - spells
   - Magic rules
   - Casting from Scrolls
-  review_decision: Casting from a scroll always spends its required rest dice. The scroll is consumed on a success and survives a failed check.
+  review_decision: The author approved failure consuming the rest dice without destroying the scroll.
   review_questions:
-  - Does the failed-scroll-check wording read as intended?
-
+  - The current scroll failure procedure is approved.
 - name: Casting from Wands
   id: question-compendium-spells-casting-from-wands
   group: Spell rule questions
@@ -967,8 +969,8 @@ entries:
   - spells
   - id
   - oath_cleanse
-  review_decision: Both versions remove a limited number of conditions from allies. Oath and Mystic also have damage-only options against undead and aberrations respectively, and each version has three upgrades.
+  review_decision: Both cantrips now print the supplied shared Oath/Mystic alternate-effect paragraph.
   review_questions:
-  - Does a successful Constitution save by an unwilling ally prevent both the damage and the condition removal?
-  - Can a foe save against or Block the damage-only option?
+  - Does an unwilling ally's successful Constitution save prevent both the damage and condition removal?
+  - Can the damage-only enemy effect be saved against or Blocked?
   - When can Fiery Cleanse be selected again after the 7th-level upgrade choice?

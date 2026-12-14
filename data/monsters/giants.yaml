@@ -475,7 +475,7 @@ entries:
   - name: Multiattack
     description: Makes two Greatclub attacks.
   - name: Greatclub
-    description: 'Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 18 (3d8 + 5) bludgeoning
+    description: 'Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 3d8 + 5 bludgeoning
       damage.'
   block_rules: |-
     Rested Block 0, check -1. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

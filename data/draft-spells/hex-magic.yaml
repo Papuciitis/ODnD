@@ -18,7 +18,7 @@ entries:
     check. Alternatively, make an Arcana check vs an ongoing tile, creature, or object affecting spells DC.
     On a success, it is dissipated for 1 round, after which it returns to full effect.
   upgrades: |-
-    * Double range, geometrically. Repeatable.
+    * Double range, geometrically. Can be taken multiple times.
     * Increase dissipation duration by 1 round.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
@@ -116,7 +116,7 @@ entries:
     As a bonus action force a creature within range to make a Wisdom save. On a failure, it is hexed for 1 hour to take a 1d3 penalty to attacks and skill checks.
 
     A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
-  upgrades: '* Double range, geometrically. Repeatable.'
+  upgrades: '* Double range, geometrically. Can be taken multiple times.'
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -163,7 +163,7 @@ entries:
     As a bonus action, force a creature within range to make a Wisdom save. On a failure, it is hexed for 1d10 minutes and has a -1d3 penalty to saves vs spells for the duration.
 
     A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
-  upgrades: '* Increase limit of creatures that can be doomed by 1. Repeatable.'
+  upgrades: '* Increase limit of creatures that can be doomed by 1. Can be taken multiple times.'
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -260,7 +260,7 @@ entries:
     manner in your palm, allowing you to ignite an object at will.
   upgrades: |-
     * Increase damage dice by 1 size category. Can be taken twice.
-    * Increase range by 5 ft. Repeatable.
+    * Increase range by 5 ft. Can be taken multiple times.
     * Allow invoking the hex in reverse: either extinguishing a target tile where you would ignite instead, or dealing cold damage when you would deal fire damage with the spell. Doing so deals double damage to fire elementals.
     * Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other fire or ignite spells or abilities you cast.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -284,7 +284,7 @@ entries:
 
         Larger Damage Die increases the damage die by one size. You can choose this upgrade twice.
 
-        Longer Range extends the cone by 5 feet. You can choose this upgrade more than once.
+        Longer Range extends the cone by 5 feet. Can be taken multiple times.
 
         With Reverse Invocation, you can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.
 
@@ -312,7 +312,7 @@ entries:
   effect: As a bonus action, empower your next melee or thrown attack to deal 1d10 extra lightning damage. The
     bonus is lost if you do not attack by the end of your turn, and you suffer 1d4 lightning damage instead.
   upgrades: '* You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1 size
-    category. Repeatable, up to a maximum cooldown dice of 1d12.'
+    category. Can be taken multiple times. The maximum cooldown die is 1d12.'
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -359,7 +359,7 @@ entries:
   effect: As a bonus action, imbue an object with light for 1 minute. It sheds a light of choice in a 30 ft
     radius for the duration. If cast on a projectile, it deals +1d3 radiant damage.
   upgrades: |-
-    * Increase radiant damage dealt by 1 die size category and increase duration by 1 minute. Repeatable.
+    * Increase radiant damage dealt by 1 die size category and increase duration by 1 minute. Can be taken multiple times.
     * You can instead make a melee spell attack, dealing 1d3 radiant damage. The damage cannot be blocked.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
@@ -379,9 +379,11 @@ entries:
       effect: Touch an object and make it shed light of a color you choose in a 30-foot radius for the duration.
         If the object is a projectile, its next hit before the spell ends deals an extra 1d3 radiant damage, then
         the light ends. Only one object can carry your Runelight at a time.
-      upgrades: 'At character levels 3, 7 and 11, choose one upgrade: increase the radiant die one size and the
-        duration by 1 minute (repeatable); or gain the option to cast as a melee spell attack dealing 1d3 radiant
-        damage that cannot be Blocked.'
+      upgrades: |-
+        At character levels 3, 7 and 11, choose one upgrade:
+
+        * Increase the radiant die one size and the duration by 1 minute. Can be taken multiple times.
+        * Gain the option to cast as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.
       design_notes: Renamed to distinguish it from existing light spells. The one-object limit and one-hit projectile
         discharge are proposed safeguards against stockpiling unlimited empowered ammunition. All classification,
         costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and
@@ -446,7 +448,7 @@ entries:
   effect: As a bonus action, invoke a rune of shielding, granting you a +1d4 bonus to your next block checks
     until the start of your next turn.
   upgrades: |-
-    * Increase Strength bonus dice by 1 size category. Repeatable (1d8 max.)
+    * Increase Strength bonus dice by 1 size category. Can be taken multiple times. Maximum 1d8.
     * Can be cast while raising a shield for temporary block, combining the actions as one bonus action. This makes raising the block a hex.
     * Increase duration to 2 rounds instead.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -535,7 +537,7 @@ entries:
     As a bonus action, shroud yourself and become invisible for 1d3 rounds. Attacking, casting other spells, or using objects from your person or inventory (such as potions, wands, scrolls, or similar) will end the effect. Disturbing objects, smells, noise, and leaving tracks may still attract attention (subject to the GM).
 
     Repeating the hex still briefly makes you visible.
-  upgrades: '* +1 rounds to duration. Repeatable.'
+  upgrades: '* +1 rounds to duration. Can be taken multiple times.'
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -585,8 +587,8 @@ entries:
 
     Only the last target of this spell is hexed, dispelling previous targets.
   upgrades: |-
-    * Increase damage by 1d6. Repeatable.
-    * Increase range by 30 ft. Repeatable.
+    * Increase damage by 1d6. Can be taken multiple times.
+    * Increase range by 30 ft. Can be taken multiple times.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -635,7 +637,7 @@ entries:
 
     Creatures that collide take 1d4 force damage. Can be cast in such a way as to put out mundane fires.
   upgrades: |-
-    * Increase range by 10 ft. Repeatable.
+    * Increase range by 10 ft. Can be taken multiple times.
     * Range can be increased from cone to wide cone (half circle)
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
@@ -686,9 +688,9 @@ entries:
 
     If you slay a creature while under this effect, you gain a permanent +1 bonus to max HP, up to a total maximum of +2.
   upgrades: |-
-    * Increase duration by 1 round (till the end of your next turn.) Repeatable.
-    * Increase total max HP that can be gained by 3. Repeatable.
-    * Gain permanent darkvision at 60 ft, repeatable.
+    * Increase duration by 1 round (till the end of your next turn.) Can be taken multiple times.
+    * Increase total max HP that can be gained by 3. Can be taken multiple times.
+    * Gain permanent darkvision at 60 ft. Can be taken multiple times.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -712,11 +714,11 @@ entries:
       upgrades: |-
         At character levels 4 and 8, choose one of the following upgrades.
 
-        Longer Duration increases the duration by 1 round. You can choose this upgrade more than once.
+        Longer Duration increases the duration by 1 round. Can be taken multiple times.
 
-        Greater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.
+        Greater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.
 
-        Permanent Darkvision grants permanent darkvision to 60 feet. You can choose this upgrade more than once.
+        Permanent Darkvision grants permanent darkvision to 60 feet. Can be taken multiple times.
       design_notes: Divination cantrip proposed for both Mystic and Occult. The original three upgrades are
         restored for review.
     questions:
@@ -742,7 +744,7 @@ entries:
 
     On a critical strike, it deals an extra 2d6 damage of the caster's choice from either: fire, force, lightning, sonic, piercing, bludgeoning, or radiant.
   upgrades: |-
-    * Increase extra critical damage by 1d6 and block DC bonus by 1 die size category. Repeatable.
+    * Increase extra critical damage by 1d6 and block DC bonus by 1 die size category. Can be taken multiple times.
     * If you have another windup/aim/mark bonus action effect, you can merge this hex into it, applying its bonuses, and using the longer duration of the two (permitting for the turns extended by standing still by 1)
     * Make the damage dealt by the attack cursed, meaning it cannot be healed until the creature passes a rest.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -856,8 +858,8 @@ entries:
 
     Only one rune can be placed at a time.
   upgrades: |-
-    * Increase both instances of damage by 1 die. Repeatable
-    * Increase cast range by 15 ft and max rune area size by 5 ft. Repeatable.
+    * Increase both instances of damage by 1 die. Can be taken multiple times.
+    * Increase cast range by 15 ft and max rune area size by 5 ft. Can be taken multiple times.
     * Increase number of runes/areas you can mark to 2.
     * Allows you to split the rune into smaller 5 ft tiles within range, equivalent to the area covered, but doing so reduces the damage dice used by 1 size category.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -911,10 +913,10 @@ entries:
     You are alerted when a creature enters a runed area.
   upgrades: |-
     * Increase area that a rune can cover to become a 2x2 tile area. Can be taken again to make it be 3x3.
-    * Increase number of simultaneous runes you can create by 1. Repeatable.
+    * Increase number of simultaneous runes you can create by 1. Can be taken multiple times.
     * Increase range at which you can create a rune to 30 ft.
     * Cause enemies that fail the save to become blinded for 1d4 rounds.
-    * Cause enemies that fail the save to take 1d10 poison damage. Can be taken multiple times to increase poison damage by 1d10.
+    * Cause enemies that fail the save to take 1d10 poison damage. Can be taken multiple times. Each additional pick increases poison damage by 1d10.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -968,8 +970,8 @@ entries:
   effect: As a bonus action, grant yourself 1d8 temporary health which lasts 1d10 rounds, and grant yourself
     a +1 bonus vs necromancy spells and spells cast by undead or eldritch creatures.
   upgrades: |-
-    * Increase temporary health by 1d8. Repeatable.
-    * Increase the bonus by 1. Repeatable.
+    * Increase temporary health by 1d8. Can be taken multiple times.
+    * Increase the bonus by 1. Can be taken multiple times.
     * Increase duration by 1d10 rounds
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
@@ -1013,7 +1015,7 @@ entries:
 
     Ethereal creatures lose physical damage immunity or resistance and lose cold, acid, and lightning resistances while in the area.
   upgrades: |-
-    * Increase diameter by 5 ft, repeatable.
+    * Increase diameter by 5 ft. Can be taken multiple times.
     * Undead creatures within the circle lose poison and acid resistances or immunities.
     * Eldritch creatures within the circle either have their psychic immunity downgraded to a resistance, or lose resistance.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -1063,7 +1065,7 @@ entries:
   range: 30 ft
   effect: As a bonus action, blink to a target area within range that you can see.
   upgrades: |-
-    * Increase range by 20 ft. Repeatable.
+    * Increase range by 20 ft. Can be taken multiple times.
     * Either increase cooldown chance dice by 1 size category or reduce success requirement by 2.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
@@ -1108,9 +1110,9 @@ entries:
     you have a +1 bonus to block and Perception checks while wielding it. The next attack you make with it ends
     the effect and has the following benefits: +2d8 force damage, +2 block DC, and +1 to crit range.'
   upgrades: |-
-    * Increase duration by 2d3 rounds. Repeatable.
-    * Increase bonus damage by 1d8 and block DC by 1. Repeatable.
-    * Applies to an extra attack for the duration. Repeatable.
+    * Increase duration by 2d3 rounds. Can be taken multiple times.
+    * Increase bonus damage by 1d8 and block DC by 1. Can be taken multiple times.
+    * Applies to an extra attack for the duration. Can be taken multiple times.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -1159,9 +1161,9 @@ entries:
     that are higher than lvl 2, has 0 rest dice, takes x3 damage, and behaves as you choose on your turn, but
     does not share vision or Perception with you.
   upgrades: |-
-    * Grant the decoy +20 max HP. Repeatable.
-    * Increase duration by 2d6 rounds. Repeatable.
-    * The decoy shares vision and Perception, and has 1 rest die. Repeatable to grant an extra rest die.
+    * Grant the decoy +20 max HP. Can be taken multiple times.
+    * Increase duration by 2d6 rounds. Can be taken multiple times.
+    * The decoy shares vision and Perception, and has 1 rest die. Can be taken multiple times. Each additional pick grants an extra rest die.
   draft_note: The casting line specifies bonus action and action, but the effect specifies bonus action. The
     action cost needs an author ruling.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -1214,8 +1216,8 @@ entries:
     On a failure, they take 1d10 poison damage and 1d10 necrotic damage. On a critical failure, they must make
     a death save and take 1 damage to fatigue.
   upgrades: |-
-    * Increase poison and necrotic damage by 1d6. Repeatable.
-    * Increase range by 15 ft. Repeatable.
+    * Increase poison and necrotic damage by 1d6. Can be taken multiple times.
+    * Increase range by 15 ft. Can be taken multiple times.
     * Increase fatigue damage to 1d3.
     * Creatures slain by this hex immediately refresh its cooldown.
     * All poison and necrotic damage you deal is increased by 1.
@@ -1271,7 +1273,7 @@ entries:
     range. Creatures within the area that died within 1 round are revived to 0hp. All creatures within the area
     are healed for 2d10 health and are allowed to remake another save vs an ongoing effect.
   upgrades: '* Increase healing by 1d10, and increase duration within which a target can be revived by 1 turn.
-    Repeatable.'
+    Can be taken multiple times.'
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -1319,9 +1321,9 @@ entries:
     square area within range. Creatures within the area must make a Dexterity save, taking a full 4d10 + casting
     bonus lightning damage on a failure and half on a success.
   upgrades: |-
-    * Increase damage by 1d10. Repeatable.
+    * Increase damage by 1d10. Can be taken multiple times.
     * Critical failure doubles damage.
-    * Increase range by 30 ft and affected square area by 5 ft. Repeatable.
+    * Increase range by 30 ft and affected square area by 5 ft. Can be taken multiple times.
     * You can invoke the rune when casting a lightning damage dealing spell, adding its damage to it instead of manifesting the effect.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
@@ -1371,7 +1373,7 @@ entries:
     tiles of choice within range, roll a 1d10 chance die. On a 7 or higher, deal 1d8 radiant and 1d8 necrotic
     damage to creatures and objects on the chosen tile. Repeat the chance die effect for every tile.
   upgrades: |-
-    * Increase range by 25 ft. Repeatable.
+    * Increase range by 25 ft. Can be taken multiple times.
     * Add 1d8 fire damage to the damage dealt.
     * Add 1d8 psychic damage to the damage dealt.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -1470,7 +1472,7 @@ entries:
     Every time you use the power dice, you lose one. When you use them, you roll them all and add the total.
 
     You can use power dice to add them as damage to a melee or thrown weapon attack, damage of a spell, duration of a spell, or affected areas or range of a spell or ability, or an Athletics check.
-  upgrades: '* Add 1 die. Repeatable.'
+  upgrades: '* Add 1 die. Can be taken multiple times.'
   draft_note: The casting line specifies bonus action and action, but the effect specifies bonus action. The
     action cost needs an author ruling.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
@@ -1522,7 +1524,7 @@ entries:
   effect: Spend a rest die. The next time you would take damage within 2d4 rounds, you can block it automatically
     without spending block.
   upgrades: |-
-    * Lower the cooldown threshold by 2 and extend the duration by 1d4 rounds. You can choose this upgrade multiple times.
+    * Lower the cooldown threshold by 2 and extend the duration by 1d4 rounds. Can be taken multiple times.
     * While the ward lasts, you may use a reaction to block projectiles without spending block. You also gain +1 on saves against spells.
   draft_note: The casting line specifies bonus action and action, but the effect specifies bonus action. The
     action cost needs an author ruling.

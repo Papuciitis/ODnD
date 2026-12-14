@@ -39,7 +39,7 @@ entries:
   casting: "Action."
   components: Somatic, verbal, material (polearm)
   duration: "Concentration"
-  range: "Creatures within 20 feet."
+  range: Self, 50-foot cone
   effect: |-
     As an action, cast a wave of force with a staff or similar polearm. The wave emanates in a 50 ft cone from the caster. All creatures take 3d6 force damage and must make a Strength save to avoid being pushed back 10 tiles and reduce damage to half. Creatures that collide take an additional 1d6 damage.
   higher_levels: For each spell level above 3rd, increase all damage by 1d6 and range by 10 ft.

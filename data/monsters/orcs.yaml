@@ -16,10 +16,10 @@ entries:
     cha: '10'
   actions:
   - name: Greatclub
-    description: 'Block DC 14. +6 to hit; reach 5 ft.; one target. Unblocked strike: 13 (2d8 + 4) bludgeoning damage.'
+    description: 'Block DC 14. +6 to hit; reach 5 ft.; one target. Unblocked strike: 2d8 + 4 bludgeoning damage.'
   - name: Javelin
     description: |-
-      Block DC 14. +6 to hit; reach 5 ft. or range 30/120 ft.; one target. Unblocked strike: 11 (2d6 + 4) piercing damage.
+      Block DC 14. +6 to hit; reach 5 ft. or range 30/120 ft.; one target. Unblocked strike: 2d6 + 4 piercing damage.
   additional_rules: 'Languages: Common, Orc, Giant'
   languages: Common, Orc, Giant
   height: 8 feet 1 inches
@@ -408,10 +408,10 @@ entries:
     cha: '10'
   actions:
   - name: Greataxe
-    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 9 (1d12 + 3) slashing damage.'
+    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 1d12 + 3 slashing damage.'
   - name: Javelin
     description: |-
-      Block DC 13. +5 to hit; reach 5 ft. or range 30/120 ft.; one target. Unblocked strike: 6 (1d6 + 3) piercing damage.
+      Block DC 13. +5 to hit; reach 5 ft. or range 30/120 ft.; one target. Unblocked strike: 1d6 + 3 piercing damage.
   cr: 1/2
   senses: darkvision 60 ft., passive Perception 10
   languages: Common, Orc
@@ -884,10 +884,10 @@ entries:
     description: Make two attacks, choosing Meat Cleaver or Shield Slam each time.
   - name: Meat Cleaver — Stab
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d6 + 3) slashing damage. The target makes its Block check against this attack with disadvantage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 slashing damage. The target makes its Block check against this attack with disadvantage.
   - name: Shield Slam
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d4 + 3) bludgeoning damage. An unblocked strike prevents the target from taking reactions until the start of its next turn.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 bludgeoning damage. An unblocked strike prevents the target from taking reactions until the start of its next turn.
 - name: Orc Butcher
   group: Orc close-combat leaders
   reference: Elven resource batch / 2026-12-03 / Orc Butcher

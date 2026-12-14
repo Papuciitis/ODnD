@@ -41,8 +41,8 @@ entries:
   - id
   - arcane_geomancy
   review_questions:
-  - Earthshatter calls first for a Dexterity save and then permits either a save or Block vs spell DC; damage type
-    is unspecified. Preserved these mechanics. Corrected clear sublist indentation only.
+  - What damage type does Earthshatter deal?
+  review_decision: Earthshatter allows a Dexterity save or a Block check against the spell DC.
 - name: Wither
   id: question-arcane_wither
   group: Spell rule questions
@@ -132,7 +132,8 @@ entries:
   - id
   - arcane_decentralize_karma
   review_questions:
-  - Range header says touch while the effect distributes damage to random creatures within 40 ft. Preserved.
+  - Review the corrected self-centered area.
+  review_decision: The range is Self, 40-foot area.
 - name: Greater Windbinding
   id: question-arcane_greater_windbinding
   group: Spell rule questions
@@ -364,9 +365,9 @@ entries:
   - spells
   - id
   - occult_consume
-  review_decision: A successful Arcana check temporarily dispels the spell effect for 1 round.
+  review_decision: The targeted consumable must be visible within range.
   review_questions:
-  - Does the corrected Arcana option read as intended?
+  - The visible-target correction is approved.
 - name: Blood Spell Invocatio
   id: question-occult_blood_spell_invocatio
   group: Spell rule questions
@@ -375,10 +376,10 @@ entries:
   - spells
   - id
   - occult_blood_spell_invocatio
-  review_decision: The boosted spell costs 1d4 HP per original level, paid before it gains a level. The successful DC 20 Arcana check still refunds the invocation.
+  review_decision: Corrected the current spell name to Blood Spell Invocation; the original review identity
+    is retained for its approval.
   review_questions:
-  - Does the revised blood cost and refund wording read as intended?
-
+  - The corrected spell name and current pre-boost HP cost are approved.
 - name: Moon Presence
   id: question-occult_moon_presence
   group: Spell rule questions
@@ -454,7 +455,8 @@ entries:
   - id
   - mystic_force_invocation
   review_questions:
-  - The range field says creatures within 20 feet while the effect emanates in a 50 ft cone. Which area applies?
+  - Review the effect-derived range header.
+  review_decision: The range header follows the effect's explicit Self, 50-foot cone. The existing concentration duration remains.
 - name: Strike True
   id: question-oath_strike_true
   group: Spell rule questions
@@ -560,10 +562,10 @@ entries:
   - spells
   - id
   - oath_binding
-  review_decision: The target makes a Wisdom save to resist binding. The slot is locked only if the save fails and the target is bound.
+  review_decision: Added the requested restriction against attacking or directly damaging the caster;
+    the user confirmed approval in chat.
   review_questions:
-  - Does the revised binding language read as intended?
-
+  - The corrected Binding wording is approved.
 - name: Colossal Weapon
   id: question-oath_colossal_weapon
   group: Spell rule questions
@@ -572,9 +574,9 @@ entries:
   - spells
   - id
   - oath_colossal_weapon
-  review_decision: The spell increases the weapon by one size category and its damage dice by one size category.
+  review_decision: Added the approved one-minute inscription on another willing creature's hands.
   review_questions:
-  - Does the clarified weapon enlargement read as intended?
+  - The inscription option and one-category enlargement are approved.
 - name: Major Curse
   id: question-oath_major_curse
   group: Spell rule questions
@@ -626,8 +628,9 @@ entries:
   - id
   - oath_consecrate
   review_questions:
-  - The entry condition and expulsion text do not clearly assign the one-time Wisdom save outcomes. The rule is
-    retained rather than deciding whether a success permits entry.
+  - Review the once-only entry save and barred-creature teleportation rule.
+  review_decision: Each barred creature gets one entry save; an attempt deals 3d8 radiant damage that
+    cannot be healed until rest. Forbidden teleportation fizzles.
 - name: 'Power Word: Audience'
   id: question-oath_power_word_audience
   group: Spell rule questions

@@ -129,7 +129,7 @@ entries:
   lvl: '2'
   types: [Transmutation, Conjuration, Arcane 2]
   casting: special
-  components: verbal, somatic, special
+  components: Verbal, somatic
   range: special
   duration: special
   effect: |-
@@ -143,7 +143,7 @@ entries:
       * Castings of the minor geomancy cantrip gain 1 extra upgrade for the duration of the crystal hum.
       * Allies gain a +1 bonus to AC, physical saves, and a +1 bonus to arcana checks.
       * Allies within the aura are undetectable by echosight, aurasight (ability to see the auras and the forms of magical creatures), or darksight (ability to see anything in darkness within range.)
-    * <b>Earthshatter</b> - Cause the ground in a narrow 40 ft cone to become difficult terrain and launch it forwards, up to 40 ft further. All creatures in the combined 80 ft narrow cone must make a dexterity save, taking 1d8 + casting bonus damage. Creatures can attempt to either make a save or block check vs the spell's DC, taking half damage instead. The last 40 ft of the narrow 80 ft cone become covered in a dust cloud for 1d4 rounds, obscuring vision.
+    * <b>Earthshatter</b> - Cause the ground in a narrow 40 ft cone to become difficult terrain and launch it forwards, up to 40 ft further. All creatures in the combined 80 ft narrow cone take 1d8 + casting bonus damage. Each creature can attempt either a Dexterity save or a Block check against your spell DC, taking half damage on a success. The last 40 ft of the narrow 80 ft cone become covered in a dust cloud for 1d4 rounds, obscuring vision.
     * <b>Geomantic Shaping</b> - As a full round action, hum, concentrate, and charge the ground in a 60 ft cone. At the start of your next turn, finish the hum and cause up to 4d8 + casting bonus tiles of 5 ft surface to become altered in any of the following ways:
       * Move it or elevate it 5 ft. Allows extending a 5 ft pillar further. Cannot push higher than 5 ft per your casting bonus.
       * Harden or soften it by 1 tier.

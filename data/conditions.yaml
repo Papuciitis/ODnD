@@ -18,7 +18,7 @@ entries:
   - name: Fatigue
     group: "other conditions"
     desc: |-
-      When an ability makes a character gain fatigue, record the damage as a condition with levels from 1 to 10, with 10 the highest. Each level of fatigue applies an increasing penalty to rolls. 1: -1 penalty. 2: -1d2 penalty. 3: -1d3 penalty. 4: -1d4 penalty. 5: -1d6 penalty. 8: -1d8 penalty. 9: -1d10 penalty. 10: -1d12 penalty. When gaining more fatigue, instead make a DC 10 Constitution save, and automatically fail a death save on a failure.
+      When an ability makes a character gain fatigue, record the damage as a condition with levels from 1 to 8, with 8 the highest. Each level of fatigue applies an increasing penalty to rolls. 1: -1 penalty. 2: -1d2 penalty. 3: -1d3 penalty. 4: -1d4 penalty. 5: -1d6 penalty. 6: -1d8 penalty. 7: -1d10 penalty. 8: -1d12 penalty. When gaining more fatigue, instead make a DC 10 Constitution save, and automatically fail a death save on a failure.
 
       Fatigue is fully restored during a long rest. After a short rest, a number of levels of fatigue are lost equal to your con modifier (min 1). During a short rest, you can choose to spend 1 rest die to remove one level of fatigue.
   - name: Grappled
@@ -36,7 +36,9 @@ entries:
   - name: Frostbite
     group: "other conditions"
     desc: |-
-      Frostbite may stack. A frostbitten character must make a DC 17 Constitution save every minute, taking 1 cold damage on a failure, and gaining 1 fatigue on a critical failure. On a nat 20, remove 1 stack. The DC is increased by 1 per stack of frostbite beyond the first. If hours are used, increase it to 1d6 per stack. If magic or alchemy heals you with an effect that restores health and involves dice ("restore 2d6+2 HP" instead of "Restore 2 HP") you may forgo two dice and remove one instance of frostbite instead.
+      Frostbite may stack. A frostbitten character must make a DC 17 Constitution save every minute, taking 1 cold damage on a failure, and gaining 1 fatigue on a critical failure. On a successful save, remove 1 stack. The DC is increased by 1 per stack of frostbite beyond the first. If magic or alchemy heals you with an effect that restores health and involves dice ("restore 2d6+2 HP" instead of "Restore 2 HP") you may forgo two dice and remove one instance of frostbite instead.
+
+      The GM may resolve Frostbite hourly instead of every minute. Make one save per hour; a failed save deals 1d6 cold damage instead of 1 cold damage. The other save outcomes remain the same.
   - name: Soaked
     group: "other conditions"
     desc: |-
@@ -338,7 +340,7 @@ entries:
     group: "enchantment effect conditions"
     desc: |-
       A compelled character must spend actions in accordance with its source of compulsion.
-    spec: "If above 18 Wisdom, may make a Wisdom save at the start of the turn to become stunned for 1 round."
+    spec: "If above 18 Wisdom, you may make a DC 20 Wisdom save at the start of your turn. On a success, you resist the compulsion by becoming Stunned for 1 round instead of performing the compelled actions."
 
   - name: "Madness"
     group: "enchantment effect conditions"

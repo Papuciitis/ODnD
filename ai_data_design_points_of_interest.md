@@ -716,3 +716,12 @@ Cleanse does not say whether an unwilling ally's successful Constitution save pr
 Polarize's explicit action resolves its casting header, but its apparent copied Ethereal Gate materials remain unexplained. Pseudolycanthropy supplies normal full-round casting but no trigger for its reaction option; its base Strength/Constitution benefit also conflicts with the sixth-level Strength/Dexterity replacement. Existing review cards retain these questions.
 
 The Minor Wisp instruction associates its later bonus-action zap with the creature it reaches and bothers, preserving the original Bother damage and standalone profile DC. Unmatched creature spell snapshots may be NPC variants; twenty-two differing source fields are reported rather than overwritten by title alone. The raw workbook and historical review evidence retain their original wording.
+
+
+## 2026-12-14 — Feedback export 6 remaining questions
+
+Enrich the Soil still needs its level and casting/targeting details. The rune's heat timing, subject save, sacrifice qualifications and twice-the-caster's-size distance remain draft questions; no new units or save were invented. Entreat Nature's missing school/components and Living Wraps' missing item specifications remain visible in their pending cards.
+
+Lesser Phantasm's sleep-only 5d10 psychic attack, two death-save rolls on reducing the target to 0, nonmagical physical immunity, visibility after breakout and spell-end disappearance follow the supplied note. Its interactions with creatures other than failed-save subjects after breaking free remain unspecified. Greater Ice Elemental's successful-save result and Greater Lightning Elemental's separate Leap save DC are still unknown. Cosmic Trigon's penalty duration/recovery and Resonance save procedure remain open. Corridor Crawler doubles consumption rewards while retaining its existing one-feat-at-a-time limit, whose interaction with doubled mutation rewards still needs adjudication.
+
+Dire Eidolon's isolated +1 still lacks a named statistic. The size-form conflict is resolved through mutual exclusion. Fatigue's overflow/death-save trigger was not answered by the eight-level correction, so that question remains. Graymage's downside-removal utility remains a balance review; no universal automatic penalty-removal engine is introduced. Item damage penalties and exceptional conditional creature/character effects remain table-managed rules.

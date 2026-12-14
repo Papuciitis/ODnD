@@ -21,7 +21,7 @@ entries:
       At the start of its turn, it may gain advantage on all melee weapon attack rolls that turn. Attack rolls against it then have advantage until its next turn begins.
   actions:
   - name: Greataxe
-    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 9 (1d12 + 3) slashing damage.'
+    description: 'Block DC 13. +5 to hit; reach 5 ft.; one target. Unblocked strike: 1d12 + 3 slashing damage.'
   height: 6 feet 5 inches
   weight: 250 pounds
   cr: '2'
@@ -63,9 +63,9 @@ entries:
   - name: Multiattack
     description: Make two melee attacks or two ranged attacks.
   - name: Shortsword
-    description: 'Block DC 12. +4 to hit; reach 5 ft.; one target. Unblocked strike: 5 (1d6 + 2) piercing damage.'
+    description: 'Block DC 12. +4 to hit; reach 5 ft.; one target. Unblocked strike: 1d6 + 2 piercing damage.'
   - name: Longbow
-    description: 'Block DC 12. +4 to hit; range 150/600 ft.; one target. Unblocked strike: 6 (1d8 + 2) piercing
+    description: 'Block DC 12. +4 to hit; range 150/600 ft.; one target. Unblocked strike: 1d8 + 2 piercing
       damage.'
   height: 3 feet 10 inches
   weight: 74 pounds

@@ -2457,33 +2457,33 @@ entries:
   notes: |-
     Provisional CR 5. Reference inputs (standalone only): casting attribute total 16; 48 HP from the rounded-down mean of 5d12 +16; reconstructed abilities. Printed physical and mental saves remain unchanged. Bind wraith retains creation, purpose, servitude and recall. The ethereal type label adds no unprinted immunity or movement power.
 
-    Source questions: Suppress omits distance and save DC; Seek omits target selection and range; sunlight says the wraith 'burns' without damage or a save DC; regeneration omits timing. Defaults beside the named abilities apply only to standalone encounters and leave those spell-source omissions unresolved.
+    Suppress has a 30-ft. range and DC 15. Seek works at any range on the same plane. Sunlight Burning deals 2d10 damage. The action procedures, sunlight save and regeneration timing below also apply when the wraith is created by Bind wraith.
   traits:
   - name: Regeneration
     description: |-
-      Regeneration 10. Standalone only: restore 10 HP at the start of its turn while it has at least 1 HP.
+      Restore 10 HP at the start of its turn while it has at least 1 HP.
   - name: Reconstitute
     description: |-
       When reduced to 0 health, roll 1d4. On a 1, the creature is recorporated at 1/2 HP and regains 1 block.
   - name: "Hated by the Light"
     description: |-
-      When exposed to direct open sunlight, make a Constitution save. On a failure, the wraith burns. It cannot willingly enter the light unless commanded. Standalone only: use DC 15 and the current On-fire/Burning condition; its Medium-size damage is 1d6 at the start of each turn, with the condition's normal ending rules.
+      When exposed to direct open sunlight, make a DC 15 Constitution save. On a failure, the wraith burns, taking 2d10 fire damage at the start of each turn until the Burning condition ends normally. It cannot willingly enter the light unless commanded.
   actions:
   - name: "Wraith Touch"
     description: |-
-      Attack +8; unblockable; 3d8 cold damage. Paralyze for 1d3 rounds on crit. Standalone only: uses one action and 5-ft. reach.
+      Attack +8; unblockable; 3d8 cold damage. Paralyze for 1d3 rounds on crit. Uses one action and 5-ft. reach.
   - name: Suppress
     description: |-
-      A target in range makes a Wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds. Standalone only: uses one action, 30-ft. range and DC 15.
+      As an action, a target within 30 ft. makes a DC 15 Wisdom save. On failure they have disadvantage on d20 rolls for 1d4 rounds.
   - name: Seek
     description: |-
-      Immediately know the path to your target. Standalone only: uses one action and the target already designated for the encounter; the source supplies no range.
+      As an action, immediately know the path to your designated target at any range on the same plane.
   - name: Fade
     description: |-
-      Become invisible until dispelled or making an attack. Standalone only: uses one action.
+      As an action, become invisible until dispelled or making an attack.
   - name: Apparate
     description: |-
-      Teleport 100 ft. Increases to 300 ft when invisible. Standalone only: uses one action.
+      As an action, teleport 100 ft. Increases to 300 ft when invisible.
 - name: Necroplague Rat
   group: Plague undead
   reference: Sewers Combat.docx / Necroplague Rat (CR 1/2)
@@ -2742,10 +2742,10 @@ entries:
     description: As an action, make one Bite and one Claws attack.
   - name: Bite
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d8 + 2) piercing damage plus 12 (4d6) necrotic damage.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 2 piercing damage plus 4d6 necrotic damage.
   - name: Claws
     description: |-
-      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d8 + 2) slashing damage. A creature struck makes a DC 14 Constitution save; on failure it is Stunned for up to 1 minute. It repeats the Constitution save at the end of each of its turns, ending the effect on success.
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 2 slashing damage. A creature struck makes a DC 14 Constitution save; on failure it is Stunned for up to 1 minute. It repeats the Constitution save at the end of each of its turns, ending the effect on success.
   - name: "Hunting Dread (3/Day)"
     description: |-
       As an action, choose one creature within 30 ft. that can see it. The target makes a DC 13 Intelligence save. On failure it is Afraid of the blooddrinker for up to 1 minute, following the current fear movement rules. It repeats this save at the end of each of its turns, ending the effect on success. This save-only effect cannot be Blocked.
@@ -2808,7 +2808,7 @@ entries:
     description: |-
       Spend an action after moving at least 15 ft. straight toward a creature and ending adjacent to it. That creature chooses one saving throw for the entire contact: DC 15 Dexterity or DC 18 Strength.
 
-      * Failure deals 5 (2d4) bludgeoning damage, then the creature immediately repeats the same chosen save; each further failure deals 5 (2d4) slashing damage. Repeat until it succeeds or reaches 0 HP.
+      * Failure deals 2d4 bludgeoning damage, then the creature immediately repeats the same chosen save; each further failure deals 2d4 slashing damage. Repeat until it succeeds or reaches 0 HP.
       * A Strength success stops the wheel.
       * A Dexterity success or the target reaching 0 HP sends the wheel onward in the same straight direction, using only movement remaining from its current move action; no new movement is granted. Stop at an impassable obstacle or when that movement runs out.
       * If that path reaches another creature, resolve this procedure against it without another 15-ft. run-up. The wheel cannot voluntarily turn during this action or pass through an occupied space before resolving contact.
@@ -2817,7 +2817,7 @@ entries:
       This is one action and uses the same movement budget throughout; the repeated saves grant no extra turns or actions. It uses no attack roll and cannot be Blocked.
   - name: Unarmed Strike
     description: |-
-      Melee attack: +0 to hit, reach 5 ft., one creature; Block DC 8. Unblocked strike: 1 (1d4 - 1) bludgeoning damage, minimum 0.
+      Melee attack: +0 to hit, reach 5 ft., one creature; Block DC 8. Unblocked strike: 1d4 - 1 bludgeoning damage, minimum 0.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   damage_vulnerabilities: bludgeoning
@@ -2873,7 +2873,7 @@ entries:
   actions:
   - name: Reaping Scythe
     description: |-
-      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 15 (4d6 + 1) psychic damage.
+      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 4d6 + 1 psychic damage.
   - name: Etherealness
     description: |-
       Spend an action to gain or end the current Ethereal condition; this changes its state, not its plane or position. While Ethereal it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and fear actions cannot be used against material creatures while Ethereal. Other damage and effects follow their own rules; this state does not grant blanket immunity to magic.
@@ -2941,7 +2941,7 @@ entries:
       Use Horrifying Visage, then make two Spirit Scythe attacks. Resolve each attack and Block separately. Etherealness cannot replace a scythe in this routine.
   - name: Spirit Scythe
     description: |-
-      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 23 (6d6 + 2) psychic damage. A creature struck makes a DC 15 Wisdom save; failure: Afraid of the rider until the end of the target’s next turn; success: no fear. This strike fear has no repeated save and is separate from Horrifying Visage: Visage immunity does not prevent it, and it grants no Visage immunity. Reapplication refreshes this duration without escalating fear.
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 6d6 + 2 psychic damage. A creature struck makes a DC 15 Wisdom save; failure: Afraid of the rider until the end of the target’s next turn; success: no fear. This strike fear has no repeated save and is separate from Horrifying Visage: Visage immunity does not prevent it, and it grants no Visage immunity. Reapplication refreshes this duration without escalating fear.
   - name: Etherealness
     description: |-
       Spend an action to gain or end the current Ethereal condition; this changes its state, not its plane or position. While Ethereal it is immune to physical damage, remains visible as a ghostly image, cannot attack or meaningfully affect the Material world, and has perfect darkvision. It can pass through solids at its fly speed and walk on solid surfaces. Ending this state inside a solid shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and fear actions cannot be used against material creatures while Ethereal. Other damage and effects follow their own rules; this state does not grant blanket immunity to magic.
@@ -3014,13 +3014,13 @@ entries:
       Use Frightful Presence, then make eight Spirit Host attacks and one Whip attack, in that order. Resolve each attack and Block separately. Banshee Swarm Wail is a separate action and cannot replace or join this routine.
   - name: Spirit Host
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 3 (1d4 + 1) psychic damage.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 1 psychic damage.
   - name: Whip
     description: |-
-      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 4 (1d6 + 1) slashing damage.
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 1d6 + 1 slashing damage.
   - name: "Banshee Swarm Wail (1/Day)"
     description: |-
-      Can be used only outside actual sunlight. Every creature within 30 ft. that can hear it, except constructs and undead, makes a DC 16 Constitution save. Failure: loses current HP equal to half its HP maximum, rounded down, to a minimum 0 current HP. This is HP loss, not typed damage or a reduction of maximum HP. Success: takes 10 (3d6) psychic damage instead. Reaching 0 HP follows the target’s ordinary dying rules; this adds no instant death. Neither outcome can be Blocked.
+      Can be used only outside actual sunlight. Every creature within 30 ft. that can hear it, except constructs and undead, makes a DC 16 Constitution save. Failure: loses current HP equal to half its HP maximum, rounded down, to a minimum 0 current HP. This is HP loss, not typed damage or a reduction of maximum HP. Success: takes 3d6 psychic damage instead. Reaching 0 HP follows the target’s ordinary dying rules; this adds no instant death. Neither outcome can be Blocked.
   - name: Frightful Presence
     description: |-
       Each creature of its choice within 120 ft. that is aware of it makes a DC 16 Wisdom save. Failure: Afraid of the reliquary for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or this effect ending for any reason, grants immunity to this individual reliquary’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
@@ -3092,7 +3092,7 @@ entries:
       Make three Claw attacks. Resolve each attack and any extra Claw it generates before the next base attack, with a separate attack roll and Block for every strike.
   - name: Claw
     description: |-
-      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 11 (2d6 + 4) slashing plus 4 (1d6) cold damage. If at least one of the damage dice actually rolled for this unblocked strike shows 6, it may immediately make one additional Claw attack against a legal target in reach. Each such additional attack can generate one further Claw by the same rule. Several sixes on one strike still generate only one extra attack. Resolve this chain within the same action, without gaining movement, another turn or a new action; stop when no extra attack is generated, no legal target remains or the specter declines. A miss or Block generates none. Using fixed average damage or a maximized value without rolling dice does not count as rolling a six. Carnophage resolves on each damaging unblocked strike.
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 2d6 + 4 slashing plus 1d6 cold damage. If at least one of the damage dice actually rolled for this unblocked strike shows 6, it may immediately make one additional Claw attack against a legal target in reach. Each such additional attack can generate one further Claw by the same rule. Several sixes on one strike still generate only one extra attack. Resolve this chain within the same action, without gaining movement, another turn or a new action; stop when no extra attack is generated, no legal target remains or the specter declines. A miss or Block generates none. Using fixed average damage or a maximized value without rolling dice does not count as rolling a six. Carnophage resolves on each damaging unblocked strike.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 3; check +3. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: DEX +8, CON +8
@@ -3145,13 +3145,13 @@ entries:
       Make one Bite and one Claws attack, then use Death Shriek if available. Resolve each strike and Block separately, then the shriek’s saves. This is one action and expends the shriek’s recharge normally.
   - name: Bite
     description: |-
-      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 25 (4d8 + 7) piercing damage.
+      Melee attack: +12 to hit, reach 10 ft., one target; Block DC 20. Unblocked strike: 4d8 + 7 piercing damage.
   - name: Claws
     description: |-
-      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 21 (4d6 + 7) slashing damage. A creature struck is also held by Claw Hold without an initial save, if the claws are free or already hold that target. The hold requires an unblocked strike.
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 4d6 + 7 slashing damage. A creature struck is also held by Claw Hold without an initial save, if the claws are free or already hold that target. The hold requires an unblocked strike.
   - name: Death Shriek (Recharge 5–6)
     description: |-
-      Every non-undead creature within 60 ft., including constructs, makes a DC 18 Constitution save. Failure: takes 21 (6d6) thunder plus 21 (6d6) psychic damage and is Stunned for 1d3 rounds. Roll the duration separately for each failed target; Stunned ends at the end of that target’s Nth following turn, where N is the roll. There is no repeated save. Success: takes half each damage component, rounded down separately, and is not Stunned. No hearing or sight requirement is added; being Deafened alone does not prevent this effect. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of the bat’s turns while expended; recharge on 5 or 6.
+      Every non-undead creature within 60 ft., including constructs, makes a DC 18 Constitution save. Failure: takes 6d6 thunder plus 6d6 psychic damage and is Stunned for 1d3 rounds. Roll the duration separately for each failed target; Stunned ends at the end of that target’s Nth following turn, where N is the roll. There is no repeated save. Success: takes half each damage component, rounded down separately, and is not Stunned. No hearing or sight requirement is added; being Deafened alone does not prevent this effect. This saving-throw-only effect cannot be Blocked. Roll 1d6 at the start of each of the bat’s turns while expended; recharge on 5 or 6.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 0; check +0. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: DEX +5, INT +2, WIS +5, CHA +3
@@ -3200,10 +3200,10 @@ entries:
       Make one Bite and two Claws attacks. Resolve each strike and Block separately.
   - name: Bite
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 11 (2d6 + 4) piercing damage. Reduce the target’s HP maximum by the piercing damage it actually takes from this strike after Block, resistance and immunity, including damage absorbed by temporary HP. Clamp its current HP to the reduced maximum. Each reduction lasts until that target finishes a long rest (one week); restoring the maximum does not itself heal current HP. A creature dies if its HP maximum reaches 0. A Block prevents both damage and this reduction. This bite grants no healing to the vampire.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 4 piercing damage. Reduce the target’s HP maximum by the piercing damage it actually takes from this strike after Block, resistance and immunity, including damage absorbed by temporary HP. Clamp its current HP to the reduced maximum. Each reduction lasts until that target finishes a long rest (one week); restoring the maximum does not itself heal current HP. A creature dies if its HP maximum reaches 0. A Block prevents both damage and this reduction. This bite grants no healing to the vampire.
   - name: Claws
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked strike: 9 (2d4 + 4) slashing damage.
+      Melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked strike: 2d4 + 4 slashing damage.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 1; check +1. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: DEX +3, WIS +3
@@ -3259,10 +3259,10 @@ entries:
       Make one Bite and two Claws attacks. Resolve each strike and Block separately.
   - name: Bite
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 19 (3d8 + 6) piercing damage. Reduce the target’s HP maximum by the piercing damage it actually takes from this strike after Block, resistance and immunity, including damage absorbed by temporary HP. Clamp its current HP to the reduced maximum. Each reduction lasts until that target finishes a long rest (one week); restoring the maximum does not itself heal current HP. A creature dies if its HP maximum reaches 0. A Block prevents both damage and this reduction. This bite grants no healing to the vampire.
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 3d8 + 6 piercing damage. Reduce the target’s HP maximum by the piercing damage it actually takes from this strike after Block, resistance and immunity, including damage absorbed by temporary HP. Clamp its current HP to the reduced maximum. Each reduction lasts until that target finishes a long rest (one week); restoring the maximum does not itself heal current HP. A creature dies if its HP maximum reaches 0. A Block prevents both damage and this reduction. This bite grants no healing to the vampire.
   - name: Claws
     description: |-
-      Melee attack: +9 to hit, reach 5 ft., one creature; Block DC 17. Unblocked strike: choose either 15 (2d8 + 6) slashing damage or hold the target with that claw using Two Claws, dealing no damage. The choice is made on an unblocked strike. It cannot both damage and seize with the same strike, and a Block prevents either outcome.
+      Melee attack: +9 to hit, reach 5 ft., one creature; Block DC 17. Unblocked strike: choose either 2d8 + 6 slashing damage or hold the target with that claw using Two Claws, dealing no damage. The choice is made on an unblocked strike. It cannot both damage and seize with the same strike, and a Block prevents either outcome.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor, armor scraps without a current equipment equivalent and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. A critical hit imposes disadvantage on the check. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   saving_throws: DEX +5, WIS +2
@@ -3318,7 +3318,7 @@ entries:
     description: Makes two Ghostly Axe attacks.
   - name: Ghostly Axe
     description: |-
-      Magical melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 17 (2d10 + 4) slashing plus 9 (2d8) necrotic damage.
+      Magical melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d10 + 4 slashing plus 2d8 necrotic damage.
   - name: Root Snare (Recharge 5–6)
     description: |-
       Action; choose a visible ground point within 60 ft. Each creature in a 20-ft.-radius sphere centered there makes a DC 15 Strength save, becoming Snared on failure. Snared prevents movement. An affected creature can spend an action for a DC 15 Strength check to free itself or another creature held by these roots within 5 ft. Roots end when this revenant uses Root Snare again or dies; Incapacitation alone does not end them. Only initially present creatures save; no entry damage, new entry saves or difficult terrain is added. No concentration, attack or Block. Initially available; roll recharge at turn start while unavailable.
@@ -3430,7 +3430,7 @@ entries:
       the original death is never reset.
   actions:
   - name: Buffet
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) bludgeoning
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 bludgeoning
       damage. Cannot be used while wrapping a victim or merging.'
   - name: Wrap
     description: 'Melee attack: +4 to hit, reach 5 ft., one Small or Medium creature; Block DC 12. An unblocked strike deals
@@ -3512,13 +3512,13 @@ entries:
     description: Makes one Claws attack and one Bite attack. Acid Jet is a separate action and cannot replace either attack
       in this routine.
   - name: Claws
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2) slashing damage.
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 slashing damage.
       This attack causes no paralysis or ghoul infection.'
   - name: Bite
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 5 (1d6 + 2) piercing damage.
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing damage.
       This attack creates no undead.'
   - name: Acid Jet (Recharge 5–6)
-    description: 'One creature it can see within 10 ft. makes a DC 12 Dexterity save, taking 9 (2d6 + 2) acid damage on failure
+    description: 'One creature it can see within 10 ft. makes a DC 12 Dexterity save, taking 2d6 + 2 acid damage on failure
       or half on success. This is immediate damage only: no Melting, ongoing coating, equipment penalty, item destruction
       or damage to a second target. This save-only effect cannot be Blocked. Roll recharge at the start of its turn.'
   block_rules: 'Rested Block is max(0, Dexterity modifier), here 2; check +2 using Dexterity only. Shroud scraps, claws and
@@ -3595,13 +3595,13 @@ entries:
   actions:
   - name: Withering Bite
     description: 'Action; Dexterity-based magical melee attack: +5 to hit, reach 5 ft., one creature; Block DC 13. Unblocked
-      strike: 12 (3d6 + 2) necrotic damage.'
+      strike: 3d6 + 2 necrotic damage.'
   - name: Eye Ray
     description: |-
       Action; spend one ray use and choose one visible creature within 60 ft.
 
-      * Chill of the Grave: DC 15 Constitution save; failure takes 9 (2d8) cold plus 9 (2d8) necrotic damage and has all speeds halved until the end of its next turn; success takes half of each damage component without the speed change.
-      * Killing Thought: DC 15 Wisdom save; failure takes 13 (3d8) psychic damage and, if its reaction is available, must spend it to make one ordinary melee weapon attack against another creature the eye chooses within its reach. The target chooses which currently held melee weapon to use, or an unarmed strike if it holds none; it draws no weapon, gains no movement and spends no spell, charge or limited resource. The ordinary attack roll and target's Block apply. Success takes half psychic damage without the compelled attack.
+      * Chill of the Grave: DC 15 Constitution save; failure takes 2d8 cold plus 2d8 necrotic damage and has all speeds halved until the end of its next turn; success takes half of each damage component without the speed change.
+      * Killing Thought: DC 15 Wisdom save; failure takes 3d8 psychic damage and, if its reaction is available, must spend it to make one ordinary melee weapon attack against another creature the eye chooses within its reach. The target chooses which currently held melee weapon to use, or an unarmed strike if it holds none; it draws no weapon, gains no movement and spends no spell, charge or limited resource. The ordinary attack roll and target's Block apply. Success takes half psychic damage without the compelled attack.
 
       The ray itself is save-only and cannot be Blocked.
   - name: "Ghostly Possession (1/24 Hours)"
@@ -3705,20 +3705,20 @@ entries:
   actions:
   - name: Chilling Maw
     description: 'Action; Dexterity-based magical melee attack: +6 to hit, reach 5 ft., one creature; Block DC 14. Unblocked
-      strike: 15 (3d8 + 2) necrotic damage. A living target also makes a DC 17 Constitution save, becoming Weakened until
+      strike: 3d8 + 2 necrotic damage. A living target also makes a DC 17 Constitution save, becoming Weakened until
       the end of its next turn on failure. A successful Block prevents damage and the attached save.'
   - name: Eye Rays
     description: |-
       Action; choose up to three different rays below, each once, and assign each to one visible creature within 120 ft. A creature may be targeted by at most two rays from this action. Resolve rays separately in the chosen order, checking sight, range and antimagic for each. All ray effects are saving-throw-only and cannot be Blocked.
 
-      * Vitality Chill: a living creature makes a DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success; undead and constructs are ineligible.
-      * Withering: DC 17 Constitution save; failure takes 13 (3d8) necrotic damage and is Weakened until the end of its next turn; success takes half without Weakened.
-      * Boneshatter: a creature with bones or an external rigid shell makes a DC 17 Constitution save; failure takes 18 (4d8) force damage and has all speeds halved until the end of its next turn; success takes half without slowing. Gaseous or Ethereal creatures and creatures without bones or a rigid shell are ineligible.
-      * Flesh Sear: DC 17 Dexterity save, taking 18 (4d8) acid damage on failure or half on success.
-      * Undeath Assault: DC 17 Strength save; failure takes 13 (3d8) force damage, is pushed up to 10 ft. directly away along a legal path and falls Prone; success takes half without movement or Prone.
+      * Vitality Chill: a living creature makes a DC 17 Constitution save, taking 4d8 necrotic damage on failure or half on success; undead and constructs are ineligible.
+      * Withering: DC 17 Constitution save; failure takes 3d8 necrotic damage and is Weakened until the end of its next turn; success takes half without Weakened.
+      * Boneshatter: a creature with bones or an external rigid shell makes a DC 17 Constitution save; failure takes 4d8 force damage and has all speeds halved until the end of its next turn; success takes half without slowing. Gaseous or Ethereal creatures and creatures without bones or a rigid shell are ineligible.
+      * Flesh Sear: DC 17 Dexterity save, taking 4d8 acid damage on failure or half on success.
+      * Undeath Assault: DC 17 Strength save; failure takes 3d8 force damage, is pushed up to 10 ft. directly away along a legal path and falls Prone; success takes half without movement or Prone.
       * Fear: DC 17 Wisdom save or Afraid of the sphere for up to 1 minute; repeat the save at the end of each affected turn to end it. Any successful fear save or that fear ending grants immunity to this sphere's Fear ray for 24 hours; reapplication never escalates fear.
       * Hold Being: DC 17 Wisdom save or Paralyzed until the end of that target's next turn; success has no effect. This duration ends automatically with no repeat-save requirement.
-      * Enervation: DC 17 Constitution save, taking 18 (4d8) necrotic damage on failure or half on success; on failure also reduce HP maximum by the necrotic damage actually taken after resistance/immunity, including damage absorbed by temporary HP. Clamp current HP to the new maximum. This reduction lasts until the target finishes a short or long rest and does not itself heal when removed; reductions from this sphere do not stack, retaining only the largest. A creature dies if its HP maximum reaches 0.
+      * Enervation: DC 17 Constitution save, taking 4d8 necrotic damage on failure or half on success; on failure also reduce HP maximum by the necrotic damage actually taken after resistance/immunity, including damage absorbed by temporary HP. Clamp current HP to the new maximum. This reduction lasts until the target finishes a short or long rest and does not itself heal when removed; reductions from this sphere do not stack, retaining only the largest. A creature dies if its HP maximum reaches 0.
 
       No ray creates undead or casts a player spell.
   - name: Etherealness
@@ -3783,15 +3783,15 @@ entries:
       A living creature infected by its Bite is Diseased for 7 days, until cured, or until it recovers by the current disease rules. Healing received is halved, rounded down, and sight-based Perception checks have disadvantage. The disease causes no automatic blindness, death, ability-score loss or transformation. During a short rest of one day in which the patient spends no rest dice, it can make a DC 15 Constitution save to end this disease. A long rest of one week in good conditions also ends it. A current effect that removes a mundane disease ends it immediately. New infections do not stack or restart the 7-day duration, and this disease does not spread onward from its victims.
   actions:
   - name: Bite
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (2d6 + 3) piercing plus
-      3 (1d6) necrotic damage. A living creature other than a construct makes a DC 15 Constitution save or contracts Blinding
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 piercing plus
+      1d6 necrotic damage. A living creature other than a construct makes a DC 15 Constitution save or contracts Blinding
       Rot. A successful Block prevents both damage and the disease save.'
   - name: Deathcharm Gaze
     description: Action; one visible creature within 60 ft. The central eye uses one of two effects according to the target's
       defenses, never both. If the target can be Charmed, it makes a DC 15 Wisdom save or is Charmed by the Plague-Rotted
       Eye for up to 1 minute. It repeats that save at each affected turn's end and whenever it takes damage, ending on success.
       This gives no orders, loyalty or control, and ends if the Plague-Rotted Eye is Incapacitated or dies. If the target
-      is immune to Charmed, it instead makes a DC 15 Constitution save, taking 27 (6d8) necrotic damage on failure or half
+      is immune to Charmed, it instead makes a DC 15 Constitution save, taking 6d8 necrotic damage on failure or half
       on success. Immunity does not remove that save, and reaching 0 HP follows normal dying rules. A successful initial or
       repeat Wisdom save grants immunity to this creature's charm gaze for 24 hours. The eye is a magical creature power,
       not an antimagic cone; both branches are save-only and cannot be Blocked.

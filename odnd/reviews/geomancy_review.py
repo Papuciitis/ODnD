@@ -270,6 +270,12 @@ def validate_conversion(conversion, source_name):
     for key, value in conversion.items():
         if key == "magic_class" and isinstance(value, list):
             continue
+        if key == "upgrades" and isinstance(value, dict):
+            from odnd.sources.spell_source import normalize_upgrades
+            preview = {"name": conversion["name"], "group": "Pending spell drafts",
+                       "source": source_name, "details": {}}
+            normalize_upgrades(preview, value)
+            continue
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"proposed {key} must be nonempty text for {source_name!r}")
     traditions = conversion["magic_class"]
@@ -279,5 +285,5 @@ def validate_conversion(conversion, source_name):
     if (not traditions or any(not isinstance(value, str) or value not in known for value in traditions)
             or len(set(traditions)) != len(traditions)):
         raise ValueError(f"proposed magic class must specify distinct known traditions for {source_name!r}")
-    if conversion["level"] not in {str(level) for level in range(7)}:
-        raise ValueError(f"proposed spell level must be 0-6 for {source_name!r}")
+    if conversion["level"] not in {"Unspecified", *(str(level) for level in range(7))}:
+        raise ValueError(f"proposed spell level must be 0-6 or explicitly Unspecified for {source_name!r}")

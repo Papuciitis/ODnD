@@ -23,7 +23,7 @@
   const selectedKind = params => ["spells", "abilities", "questions"].includes(params.kind) ? params.kind : "all";
   const abilityLabel = entry => [entry.details?.category, entry.details?.proposed_destination].filter(Boolean).join(" · ");
   const isReview = entry => Object.hasOwn(entry.details || {}, "review_status");
-  const levelText = value => String(value) === "0" ? "Cantrip" : "Level " + value;
+  const levelText = value => value === "Unspecified" ? "Level unspecified" : String(value) === "0" ? "Cantrip" : "Level " + value;
   function selectedStatus(entries, params) {
     return entries.some(entry => status(entry) === params.review) ? params.review : "all";
   }
@@ -178,8 +178,15 @@
     appendCopy(proposal, draft.effect, el);
     for (const [key, label] of [["higher_levels", "At higher spell levels"], ["upgrades", "Upgrades"]]) {
       if (draft[key]) {
-        proposal.append(el("h3", "geomancy-rule-heading", label));
-        appendCopy(proposal, draft[key], el);
+        const list=key==="upgrades"&&typeof draft[key]==="object"&&!Array.isArray(draft[key])?draft[key]:null;
+        proposal.append(el("h3", "geomancy-rule-heading", list?.meta?.name||label));
+        if(list){
+          appendCopy(proposal,list.meta?.desc,el);
+          for(const item of list.items||[]){
+            proposal.append(el("h4","geomancy-rule-heading",item.name));
+            appendCopy(proposal,item.desc,el);
+          }
+        }else appendCopy(proposal, draft[key], el);
       }
     }
     if (draft.design_notes) {

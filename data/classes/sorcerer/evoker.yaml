@@ -65,7 +65,7 @@ entries:
         Increase your evoker dice size by 1 size category. Your evoker dice maximum is also increased by 1. Can be taken twice.
     - name: "Power Mastery"
       rules: |-
-        Spells that deal your power of choice damage gain an extra benefit that triggers if the spell has an attack component which critically hits, or a save component that is critically failed by the caster. This effect is on top of any other critical hit or failure effects the spell might have:
+        Spells that deal your power of choice damage gain an extra benefit that triggers if the spell has an attack component which critically hits, or a save component that is critically failed by the target. This effect is on top of any other critical hit or failure effects the spell might have:
           * Fire - Targets are ignited, becoming on fire.
           * Cold - Targets are winded for 1 round and take 1 damage to fatigue.
           * Lightning - Targets are stunned for 1 round.

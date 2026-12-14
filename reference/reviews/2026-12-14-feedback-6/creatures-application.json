@@ -1,0 +1,159 @@
+{
+  "task": "Feedback export 6 canonical creatures and local Eidolon option conflicts",
+  "baseline": "9aa26ad6adc0ebc38fd7a7d72e5148404524e945",
+  "status": "implemented and focused verification complete",
+  "released_for_parent_integration": true,
+  "named_changes": [
+    {
+      "name": "Bound Wraith",
+      "source": "data/monsters/undead.yaml",
+      "changes": [
+        "Suppress uses one action, 30-ft. range and DC 15 Wisdom save.",
+        "Seek uses one action and works at any range on the same plane for its designated target.",
+        "Sunlight uses the confirmed DC 15 Constitution save and Burning ending rules, with 2d10 fire damage at the start of each turn.",
+        "The existing standalone action timings/ranges, sunlight save and regeneration timing now also apply to spell-created wraiths.",
+        "Base numeric fields, reconstructed abilities, source evidence and the standalone HP reference remain unchanged."
+      ]
+    },
+    {
+      "name": "Dread Willow",
+      "source": "data/monsters/plants.yaml",
+      "changes": [
+        "Bite uses its existing 3d4 + 6 piercing damage dice, removing the conflicting fixed 10."
+      ]
+    },
+    {
+      "name": "Greater Ice Elemental",
+      "source": "data/monsters/elementals.yaml",
+      "changes": [
+        "Frost Breath uses DC 19; each subject chooses Constitution or Dexterity."
+      ]
+    },
+    {
+      "name": "Greater Lightning Elemental",
+      "source": "data/monsters/elementals.yaml",
+      "changes": [
+        "Lightning Leap explicitly makes one Lightning Strike attack before blinking beside the target.",
+        "The ordinary 3x Lightning Strike action allowance, strike numbers and Leap action-plus-bonus-action cost remain unchanged, as confirmed by the coordinator."
+      ]
+    },
+    {
+      "name": "Cosmic Trigon",
+      "source": "data/monsters/elementals.yaml",
+      "changes": [
+        "Overloading Resonance deals 8d8 force damage in both the current action and printed summoned-profile differences.",
+        "Drain Magic applies its stated -1 as a magical item penalty: weapon attack rolls, attack DCs and damage; armor AC and Block; shield AC and Block bonus. Its item damage remains 2d8 radiant.",
+        "The author wording Block is preserved; no extra wielder Block-check penalty or item-stat engine change is invented."
+      ]
+    },
+    {
+      "name": "Corridor Crawler",
+      "source": "data/monsters/aberrations.yaml",
+      "changes": [
+        "Consuming a Large creature doubles all consumption rewards, including healing, temporary HP and mutation/feat benefits.",
+        "The four-full-round cost, one-category permanent growth, all printed immunities/resistances and Rapid Mutation's one-feat-at-a-time limit remain unchanged.",
+        "The coordinator confirmed that the exact review question concerns consumption rewards, not resistance or immunity behavior."
+      ]
+    },
+    {
+      "name": "Lesser Phantasm",
+      "source": "data/monsters/phantasms.yaml",
+      "changes": [
+        "Divided Reality allows perception of the rest of reality while retaining interaction only with subjects who failed the creating spell's save and their minds.",
+        "Phantasm Resistances grants immunity to nonmagical physical damage.",
+        "Nightmare Strike uses the existing Psychic Touch attack procedure against an asleep target, dealing 5d10 psychic damage instead.",
+        "Only if Nightmare Strike reduces its target to 0 HP, the target makes two death saves and the phantasm breaks free into reality, becoming visible to other creatures.",
+        "The phantasm also disappears when its creating spell ends, including duration expiration.",
+        "Existing provisional size, CR, AC, HP, speed, abilities, attack bonus, reach, Block DC, Psychic Touch damage and disbelief values remain unchanged. No post-breakout targeting eligibility is invented."
+      ]
+    },
+    {
+      "name": "Lesser Eidolon",
+      "source": "data/monsters/beasts.yaml",
+      "changes": [
+        "Critter Eidolon and Dire Eidolon both declare exclusive_group: eidolon:size; their mutual exclusion is printed in the local selection rules.",
+        "Base profile, all fourteen option IDs, option prose and mechanical effects remain unchanged. Dire retains its existing one-category size increase."
+      ]
+    }
+  ],
+  "option_implementation": {
+    "source": "web/monster-views.js",
+    "metadata": "A generic nonempty exclusive_group string beside a local option; no creature-name checks or registry.",
+    "load": "The first eligible option in authored option order is active; a conflicting saved option is retained visibly as inactive and contributes no effects.",
+    "replace": "An explicit selection replaces all tokens from the same exclusive group, including stale inactive tokens; replacement remains possible at a maximum-choice limit.",
+    "clear": "Clearing an active group option removes its inactive conflicts too, preventing hidden reactivation after redraw, save or reload.",
+    "callbacks": "Configuration callbacks compare effective serialized selections, so selecting an already-stored inactive option still emits the replacement.",
+    "ordinary_materials": "No exclusive_group is authored on ordinary golem materials. Existing caps, pricing, unknown inactive IDs and effects retain their behavior.",
+    "styling": "No CSS or existing statblock layout classes changed."
+  },
+  "global_dice_style": {
+    "additional_expressions": 507,
+    "additional_description_fields": 418,
+    "additional_creatures": 206,
+    "additional_paths": 33,
+    "total_expressions_including_dread_willow": 508,
+    "scope": "Only active canonical creature offensive action description fields, including ordinary, bonus, reaction, legendary, mythic and lair actions. Remove redundant average plus parentheses while retaining the exact existing dice.",
+    "preserved": "All HP and other non-action fields, source/provenance notes, fixed-only effects and triggers, conditional flat bonuses, and the two healing/one damage-reduction expressions.",
+    "per_path_counts_and_exact_conversions": ".task-tools/feedback-6-2026-12-14/creature-dice-application.json",
+    "pre_style_source_snapshots": ".task-tools/feedback-6-2026-12-14/pre-dice-monsters/",
+    "final_audit": ".task-tools/feedback-6-2026-12-14/creature-dice-verification.json",
+    "parsed_current_family_files": 52,
+    "remaining_offensive_average_plus_dice_expressions": 0,
+    "unsupported_average_plus_dice_syntax": 0,
+    "examples": [
+      "Dread Willow Bite: 10 (3d4 + 6) piercing damage -> 3d4 + 6 piercing damage.",
+      "Apefolk Spear Hunter Spear: 7 (1d8 + 3) piercing damage, or 8 (1d10 + 3) when thrown with two hands -> 1d8 + 3 piercing damage, or 1d10 + 3 when thrown with two hands.",
+      "Primeval Storm Ogre Tempest Burst: 63 (18d6) lightning plus 21 (6d6) sonic damage -> 18d6 lightning plus 6d6 sonic damage, preserving both exact dice expressions."
+    ]
+  },
+  "verification": [
+    {
+      "command": "node --test --test-name-pattern='exclusive upgrade|exclusive conflicts' tests/monster-material-options.test.cjs",
+      "result": "RED: three intended assertion failures before implementation: conflicting effects both active, replacement disabled at the limit, and both saved forms checked.",
+      "log": ".task-tools/feedback-6-2026-12-14/creature-option-red.log"
+    },
+    {
+      "command": "node --test --test-name-pattern='selecting an inactive saved form' tests/monster-material-options.test.cjs",
+      "result": "RED: restoring the prior membership-only callback guard reproduced the missing save callback (0 emitted instead of 1); the effective-selection comparison was then restored.",
+      "log": ".task-tools/feedback-6-2026-12-14/creature-option-callback-red.log"
+    },
+    {
+      "command": "node --test --test-name-pattern='exclusive upgrade|exclusive conflicts|selecting an inactive saved form' tests/monster-material-options.test.cjs",
+      "result": "GREEN: all four synthetic exclusivity tests pass.",
+      "log": ".task-tools/feedback-6-2026-12-14/creature-option-green.log"
+    },
+    {
+      "command": "node --test tests/monster-material-options.test.cjs",
+      "result": "PASS: 24 tests, 0 failures; includes the existing ordinary golem/material, editor, save, backup and YAML export behavior.",
+      "log": ".task-tools/feedback-6-2026-12-14/creature-material-tests.log"
+    },
+    {
+      "command": ".venv/Scripts/python.exe .task-tools/feedback-6-2026-12-14/audit-creatures.py",
+      "result": "PASS: all eight named creatures retain base/source fields and family inventories; 111 peers are unchanged and 55 differ only by approved offensive damage dice style. All fourteen Eidolon options and original Lightning 3x base attack remain intact.",
+      "report": ".task-tools/feedback-6-2026-12-14/creature-source-audit.json"
+    },
+    {
+      "command": ".venv/Scripts/python.exe .task-tools/feedback-6-2026-12-14/verify-creature-damage-dice.py",
+      "result": "PASS: all 52 canonical family YAML files parse, all 33 modified style files still match the semantic audit's hashes, and the broad action-description scan leaves only the three intended non-offensive expressions.",
+      "report": ".task-tools/feedback-6-2026-12-14/creature-dice-verification.json"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check -- data/monsters web/monster-views.js tests/monster-material-options.test.cjs",
+      "result": "PASS: no whitespace errors."
+    }
+  ],
+  "uncertainties_for_parent_review_cards_and_author_notes": [
+    "Greater Ice Elemental: the author supplied DC and chooser but did not separately answer Frost Breath's successful-save procedure; preserve its printed damage-on-failure wording.",
+    "Greater Lightning Elemental: Lightning Leap's Constitution save DC remains unspecified. Its attack procedure is resolved as one Lightning Strike, while its ordinary 3x attack remains unchanged.",
+    "Cosmic Trigon: Drain Magic's penalty duration and recovery procedure, and Overloading Resonance's saving-throw procedure remain unspecified. Preserve the author's Block wording without inferring an extra Block-check penalty.",
+    "Corridor Crawler: doubling mutation/feat benefits is supplied, but how that interacts with the retained one-feat-at-a-time limit remains unspecified.",
+    "Lesser Phantasm: breaking free explicitly makes it visible; whether it changes eligible interactions or targets is unanswered. Keep the existing spell restrictions pending that ruling. Existing provisional numerical profile remains unapproved.",
+    "Lesser Eidolon: Dire's existing separate +1 target remains unspecified and unchanged; the approved size exclusivity does not authorize changing its base size or numeric upgrade effects."
+  ],
+  "coordinator_follow_through": [
+    "Append these authorized data edits to data_tweaks_report.md and unresolved author mechanics to ai_data_design_points_of_interest.md, preserving earlier entries, as required by FOR_AI.md. This worker did not edit coordinator-owned root notes.",
+    "Synchronize spell/review snapshots and Blood Spell Invocation references after this release; the spell worker owns Behold, the Eidolon's list text and the Private Phantasm spell.",
+    "Document the requested future creature authoring preference for supplied dice without redundant averages in the monster guide.",
+    "No full build, compiler, frozen fixture refresh, full suite, commit, push or live browser inspection was run by this worker; the coordinator owns those steps."
+  ]
+}

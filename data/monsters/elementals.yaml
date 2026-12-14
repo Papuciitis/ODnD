@@ -362,7 +362,7 @@ entries:
     description: 2d6 +5 cold damage, DC 15, spike
   - name: "Frost Breath"
     description: |-
-      As an action, bellow frost in a 20 ft cone, creating difficult snowy terrain, freezing small items in place, and dealing 3d8 cold damage to creatures that fail a constitution or dexterity save.
+      As an action, bellow frost in a 20 ft cone, creating difficult snowy terrain, freezing small items in place, and dealing 3d8 cold damage to creatures that fail a DC 19 Constitution or Dexterity save. Each subject chooses which save to use.
   - name: "Ice Rune"
     description: |-
       Enchant an allied creature with a rune of ice for 10 minutes. The target becomes immune to cold damage.
@@ -469,7 +469,7 @@ entries:
       10 times per rest, can restore 1 charge to a magical item or spell effect within 10 ft.
   - name: "Lightning Leap"
     description: |-
-      As an action and bonus action, strike at a creature within 40 ft and blink next to them. The target must also make a constitution save, becoming stunned for a round on a failure.
+      As an action and bonus action, make one Lightning Strike attack against a creature within 40 ft and blink next to them. The target must also make a Constitution save, becoming stunned for a round on a failure.
   notes:
   - "The existing spell's rules and embedded creature statistics take priority where they differ."
 - name: "Greater Crystal Elemental"
@@ -526,7 +526,7 @@ entries:
       elemental immunities, resistance to non-enchanted physical damage, resistance to spell damage, true-sight 200 ft, Immune to psychic, immune to necrotic, immune to fire
   - name: "Summon Cosmic Trigon Differences"
     description: |-
-      When created by Summon cosmic trigon: size Large; HP 88; BLOCK +8, 8 block; all saves +8; fly speed 80 ft. and levitates; does not make skill checks. Overloading resonance deals 8d8 sonic damage. Drain magic also heals 4d10 health.
+      When created by Summon cosmic trigon: size Large; HP 88; BLOCK +8, 8 block; all saves +8; fly speed 80 ft. and levitates; does not make skill checks. Overloading resonance deals 8d8 force damage. Drain magic also heals 4d10 health.
   properties: "Mage-eater: When a cosmic trigon slays a spellcaster, it can break one rule of choice of one of their ongoing spells.|Arcanoentropovore: When a spell is broken or distorted within 20 ft of the cosmic trigon, it restores 1d10 HP."
   actions:
   - name: "Energy Beam"
@@ -534,20 +534,20 @@ entries:
       As an action, deal 8d8 radiant damage in a 100 ft line.
   - name: "Overloading Resonance"
     description: |-
-      As an action, cause a 20 ft sphere area within 200 ft to detonate, dealing 8dforce sonic damage to all creatures within range.
+      As an action, cause a 20 ft sphere area within 200 ft to detonate, dealing 8d8 force damage to all creatures within range.
   - name: Stasis
     description: |-
       Cause all moving small or large objects to stop in a 20 ft area around the cosmic trigon as a reaction, creatures' movements are interrupted, ranged attacks are interrupted, and collapsing structures are dampened. Deals 2d8 cold damage to creatures caught in the effect.
   - name: "Drain Magic"
     description: |-
-      Cause a magical object or item within 80 ft to acquire a -1 penalty as an action and take 2d8 radiant damage.
+      As an action, cause a magical object or item within 80 ft to acquire a -1 magical item penalty and take 2d8 radiant damage. Apply the penalty to all valid item statistics: attack rolls, attack DCs and damage for weapons; AC and Block for armor; AC and Block bonus for shields.
   - name: "Self-Reconstruct"
     description: |-
       As an action, heal 5d10 health.
   notes:
   - "The existing spell's rules and embedded creature statistics take priority where they differ."
   - |-
-    Source review: Overloading resonance has malformed damage notation '8dforce sonic'; its dice and save are unresolved.
+    Source review: Drain Magic does not state the penalty's duration or recovery procedure. Overloading Resonance does not specify a saving-throw procedure.
 - name: "Minor Wisp"
   group: Spell creature profiles
   reference: data/draft-spells/lvl-1-arcane-spells.yaml / Conjure minor wisp
