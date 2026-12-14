@@ -1,6 +1,4 @@
 # Editorial proposals for V., 2026-12-05. These do not grant any playable rule.
-# 109 annotated selections plus the unresolved Net: 7 explicit rejects, 2 merge candidates,
-# and 101 pending decisions. Existing creature descriptions and authored numeric values stay unchanged.
 # Author responses are the supplied destination notes; decision/findings/questions are proposals for review.
 section: geomancy-review
 entries:
@@ -48,73 +46,6 @@ entries:
       proposed Thorn Reach replacement for Rapid Punch.
     - Is one extra Bleeding die per round the right benefit against a target that is already Bleeding?
     - What rarity and price should the weapon have, and should it require attunement or have an enchantment bonus?
-- name: Branchgold Quarterstaff
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Weapon
-  source_ability: Branchgold Quarterstaff
-  source_creatures:
-  - Sun Elf Loremaster
-  description: A two-handed melee spell attack at +7, reach 5 ft., Block DC 16 deals 1d3 +4 bludgeoning
-    plus 2d8 radiant on an unblocked strike, using Intelligence through personal enchantment. Then DC
-    16 Wisdom save or teleport up to 10 ft. to a visible, unoccupied supporting surface with clear line
-    of effect. Cannot pass through solids or place the target in intrinsically damaging space. A Block
-    prevents damage, save and teleport; no shield.
-  proposed_destination: Magic items — weapon
-  findings: The source requires two hands and Intelligence-based personal enchantment; a Block stops the
-    whole rider.
-  review:
-    status: needs-design
-    author_response: weapons
-    decision: Draft a radiant quarterstaff with a short, controlled displacement rider.
-    questions:
-    - How should the wielder determine the attack, save DC and limited teleport effect?
-- name: Brute Short Sword
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Weapon
-  source_ability: Brute Short Sword
-  source_creatures:
-  - Elven Spellblade Master
-  description: The master’s personal Brute technique adds one weapon die to Short sword strikes, already
-    included as 2d6 + 3 piercing, or 2d8 + 3 with both hands. The attack is +7, reach 5 ft., Block DC
-    15. Blade Song adds +5 damage once per strike, while using a two-handed attack ends the song.
-  proposed_destination: Magic items — weapon
-  findings: The source explains Brute as the wielder's technique, and Blade Song is a separate damage
-    benefit.
-  review:
-    status: needs-design
-    author_response: weapons
-    decision: Consider a short sword enhancement inspired by the extra weapon die.
-    questions:
-    - Should the extra die become an enchantment or remain a training benefit?
-- name: Charmwright’s Chime
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Equipment
-  source_ability: Charmwright’s Chime (3/day)
-  source_creatures:
-  - Swamp Elf Charmwright
-  description: 'Action: touch the Reed Chime and choose one willing creature within 30 ft. For 1 minute
-    it holds one 1d4 warning die, added after rolling a Dexterity save or Perception check but before
-    the outcome; spending it ends the charm. Only one active charm and one die per creature; replacement
-    ends the previous charm. No attack or general magic-save bonus. Losing the chime prevents use; rebuilding
-    takes 1 hour with mundane reeds and tinker’s tools, restoring neither uses nor additional active charms.
-    Uses recover after 24 hours.'
-  proposed_destination: Magic items — equipment
-  findings: The source permits one active charm, requires the chime and does not restore uses when it
-    is rebuilt.
-  current_rules:
-  - section: classes
-    name: Bard
-    feature: Bardic Inspiration
-    notes: Existing ally check die; duration, eligible rolls and recovery differ.
-  review:
-    status: needs-design
-    author_response: item
-    decision: Draft a reusable warning chime that lends one short-lived check or save die.
-    questions:
-    - Choose the item recovery schedule and whether its warning covers both listed roll types.
 - name: Great-bow / High-ground Training
   group: Elf ability reuse
   kind: ability-proposal
@@ -213,26 +144,6 @@ entries:
     decision: Review a necrotic dagger enchantment against existing magical daggers.
     questions:
     - Reuse an existing item or propose a distinct smaller enhancement?
-- name: Ancestral Counsel
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Ancestral Counsel
-  source_creatures:
-  - Blood Elf Ancestorcaller
-  description: Once per long rest, perform a ten-minute rite and ask one question about a recorded event
-    involving the caller’s household or tradition. The GM offers a brief historical perspective that may
-    be incomplete or mistaken. Before the next long rest, the caller or one listener may add 1d4 to one
-    History or Insight check concerning that event.
-  proposed_destination: Background feature
-  findings: The source rite concerns recorded history and can be incomplete or mistaken; it is not divination
-    of any fact.
-  review:
-    status: needs-design
-    author_response: background
-    decision: Offer household or cultural historical consultation as a background option.
-    questions:
-    - Keep the historical consultation, the check bonus, or both?
 - name: Animal Cant
   group: Elf ability reuse
   kind: ability-proposal
@@ -292,63 +203,6 @@ entries:
     decision: Review a narrow fear-resistance training option in the future Fighter tree.
     questions:
     - Does existing fear resistance already cover the intended training niche?
-- name: Canine Speech
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Canine Speech
-  source_creatures:
-  - Moonwolf Elf Scout
-  description: Exchange simple thoughts and emotions with canines in either humanoid or wolf form. The
-    communication does not provide complex reasoning, compel obedience, or create a shared humanoid language.
-    It remains available across the scout’s transformation, subject to those simple-content limits.
-  proposed_destination: Rejected
-  findings: V. explicitly marked this entry no; the current creature remains unchanged.
-  review:
-    status: rejected
-    author_response: 'no'
-    decision: Do not carry this concept into the reuse shortlist.
-    questions:
-    - None; retain the rejected source for traceability.
-- name: Canopy and Ruin Training
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Canopy and Ruin Training
-  source_creatures:
-  - Jungle Elf Ruinkeeper
-  description: Climbs 25 ft. while its hands are free, and nonmagical roots, vines and branches do not
-    slow its walking movement. This bypasses neither traps, magical terrain, unstable masonry nor solid
-    obstructions. History expertise is already included in its +6 skill total. Its ordinary walking speed
-    is 35 ft.
-  proposed_destination: Background feature
-  findings: The source bundles a climb speed, vegetation movement and History expertise; it does not bypass
-    hazardous checks.
-  review:
-    status: needs-design
-    author_response: background
-    decision: Separate ruin knowledge and practiced woodland climbing into a background candidate.
-    questions:
-    - Which parts are suitable background benefits rather than a full combat package?
-- name: Claws and Wild Leap
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Claws and Wild Leap
-  source_creatures:
-  - Wild Elf Hunter
-  description: Regional physiology grants nonmagical piercing claws and adds 5 ft. to a running jump,
-    within available movement and with the usual running start. The hunter can make two Claw attacks,
-    or one Spear attack, through its listed attack routine. An unblocked Claw strike deals 1d4 + 2 piercing
-    damage.
-  proposed_destination: Rejected
-  findings: V. explicitly marked the combined claws and leap entry no.
-  review:
-    status: rejected
-    author_response: 'no'
-    decision: Do not carry this concept into the reuse shortlist.
-    questions:
-    - None; retain the rejected source for traceability.
 - name: Cloudvision
   group: Elf ability reuse
   kind: ability-proposal
@@ -391,31 +245,6 @@ entries:
     status: needs-design
     author_response: Approved as Seeking Bolts to replace Cumulative Attack Bonus.
     decision: Added Seeking Bolts to Eldritch Blast with a two-attack prerequisite.
-- name: Court Access
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Court Access
-  source_creatures:
-  - Elven Chamberlain
-  description: Knows its employer’s current audience procedures, official seals and household personnel.
-    This supplies factual familiarity for navigating that institution. It provides no magical command,
-    automatic persuasion or authority beyond that particular household or council; the benefit depends
-    on which institution employs the chamberlain.
-  proposed_destination: Background feature
-  findings: The source grants knowledge of one employer's procedures; it does not grant automatic persuasion
-    or legal authority.
-  current_rules:
-  - section: backgrounds
-    name: Courtier
-    notes: 'Not an exact match: social bonuses and a Charisma reroll do not establish institutional procedures
-      or legal familiarity.'
-  review:
-    status: needs-design
-    author_response: background, where you have advantage to do shit with legal stuff/instutions
-    decision: Develop institutional familiarity or legal-procedure expertise as a background option.
-    questions:
-    - Keep factual access, add a narrowly defined check benefit, or use an existing background?
 - name: Cultivated Trees
   group: Elf ability reuse
   kind: ability-proposal
@@ -456,25 +285,6 @@ entries:
     decision: Review harvesting suitable remains into basic field equipment.
     questions:
     - Which materials, equipment and existing crafting rules should govern the feature?
-- name: Destined Warrior
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Destined Warrior
-  source_creatures:
-  - Bladesworn Elf Duelist
-  description: Once per rest, after an unblocked Rapier strike, the duelist may spend 1 rest die, add
-    its roll as piercing damage and force a DC 13 Strength save. Failure knocks the target Prone; it may
-    stand using a bonus action. The die is spent even if the save succeeds. This is a learned maneuver
-    rather than another ancestry trait.
-  proposed_destination: Fighter maneuver
-  findings: The die is spent after an unblocked Rapier strike even if the target succeeds on its save.
-  review:
-    status: needs-design
-    author_response: fighter move
-    decision: Review a rest-die strike that combines extra damage with a prone attempt.
-    questions:
-    - Use an existing maneuver or reserve this for V.'s Fighter tree?
 - name: Diving Thrust
   group: Elf ability reuse
   kind: ability-proposal
@@ -496,120 +306,6 @@ entries:
     status: needs-design
     author_response: Approved as a Fighter fighting skill beside Power attack.
     decision: Added the fighting skill as Combat Momentum.
-- name: Dryland Navigation
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Dryland Navigation
-  source_creatures:
-  - Silt Elf Wayfarer
-  description: The wayfarer is proficient with navigator’s tools and carries a route map, tally cord and
-    water markers. It has advantage on Survival checks to find an existing water source or follow a route
-    in desert or dry badlands. This cannot create water or ensure that a mapped well is usable.
-  proposed_destination: Background feature
-  findings: The source improves navigation and searching; it creates no water and guarantees no usable
-    well.
-  review:
-    status: needs-design
-    author_response: background
-    decision: Review desert route-finding and water-source knowledge as a background option.
-    questions:
-    - Which existing exploration background should receive this concept?
-- name: Ember Adaptation / Heated Blade
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Ember Adaptation and heated blade
-  source_creatures:
-  - Ember Elf Warden
-  description: 'Resists fire damage and is vulnerable to cold. Its heated melee weapon adds 1 fire damage
-    on an unblocked strike: the Short sword deals 1d6 +3 piercing plus 1 fire, or 1d8 +3 plus 1 fire two-handed.
-    Swift requires two hands and its single bonus action, preventing shield benefits or shield bash during
-    that grip. Grants no Burning, Poisoned or sleep immunity.'
-  proposed_destination: Rejected
-  findings: V. explicitly marked the resistance, vulnerability and heated-blade package no.
-  review:
-    status: rejected
-    author_response: 'no'
-    decision: Do not carry this combined concept into the reuse shortlist.
-    questions:
-    - None; retain the rejected source for traceability.
-- name: Feathered Flight and Bird Speech
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Feathered Flight and Bird Speech
-  source_creatures:
-  - Winged Elf Skirmisher
-  description: Fly 30 ft. using spread, functioning wings, without medium/heavy armor, encumbrance, or
-    a load beyond normal carrying capacity. Cannot hover. Exchange simple thoughts with birds, without
-    granting them complex reasoning or control. These are local flight and communication benefits with
-    their printed load restrictions.
-  proposed_destination: Griphir ancestry proposal — bird speech only
-  findings: V.'s note selects communication; it does not approve the source elf's flight. Current Griphir
-    are wingless and have no bird-speech trait.
-  current_rules:
-  - section: classes
-    name: Wanderer
-    group: Ranger archetypes
-    feature: Rune-bearer / Rune of the raven; Experience / Animal soul
-    notes: Existing corvid speech and conditional animal conversation; neither grants personal flight.
-  - section: races
-    name: Griphir
-    notes: Current wingless birdlike ancestry does not grant bird speech or flight.
-  review:
-    status: needs-design
-    author_response: bird communication maybe some griphir ability
-    decision: Review bird communication as a possible Griphir option.
-    questions:
-    - Is communication better served by an existing raven or animal-speech option?
-- name: Fey Leisure
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Fey Leisure
-  source_creatures:
-  - Beach Elf Mariner
-  description: Once per long rest, recover an additional six missing HP at the end of a short rest. This
-    fixed NPC benefit cannot exceed maximum HP and cannot be used for combat healing. It supplements ordinary
-    recovery without implying a character-level formula.
-  proposed_destination: Feat proposal / existing rest-healing comparison
-  findings: The source is fixed extra healing once per long rest, rather than a general improvement to
-    all recovery.
-  current_rules:
-  - section: feats
-    name: "High Metabolism"
-    notes: Existing extra healing per rest, with a different amount and additional potion benefit.
-  review:
-    status: needs-design
-    author_response: feat
-    decision: Compare the rest-healing idea with existing recovery feats before drafting anything new.
-    questions:
-    - Does High metabolism already serve the intended feat role?
-- name: Flurry
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Flurry
-  source_creatures:
-  - Elven Hexblade Initiate
-  description: Once per turn, before or after its Attack action, the initiate can spend 1 rest die as
-    a free action for one extra Hex Dagger attack. An attack that does not miss refunds the die. Its reserve
-    is three d6, restored after a long rest.
-  proposed_destination: Existing Monk ability — reuse
-  findings: The extra-attack rest-die cost, once-per-turn limit and non-miss refund already match Monk
-    Flurry.
-  current_rules:
-  - section: classes
-    name: Monk
-    feature: Flurry
-    notes: Same once-per-turn rest-die extra attack and refund on a non-miss.
-  review:
-    status: merge
-    author_response: monk ability
-    decision: Reuse or reference current Monk Flurry rather than create another class feature.
-    questions:
-    - Only decide how a future NPC builder selects the existing ability.
 - name: Forest Runner
   group: Elf ability reuse
   kind: ability-proposal
@@ -682,25 +378,6 @@ entries:
     decision: Review curse and blindness resistance as a narrow defensive option.
     questions:
     - Keep one defense or review the combined package?
-- name: Giant-Owl Bond
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Giant-Owl Bond
-  source_creatures:
-  - Elven Grove Sage
-  description: 'May begin an encounter with one separately provided willing Giant Riding Owl using its
-    own profile: HP 38, walk 10 ft., fly 60 ft. It acts immediately after the sage; the sage must spend
-    a bonus action to command Talons, otherwise it Dodges. Bonding neither conjures or replaces an owl
-    nor restores its HP, and grants the sage no personal flight or extra initiative turn.'
-  proposed_destination: Rejected
-  findings: V. explicitly rejected this companion package; no owl or creature is removed.
-  review:
-    status: rejected
-    author_response: 'no'
-    decision: Do not carry this concept into the reuse shortlist.
-    questions:
-    - None; retain the rejected source for traceability.
 - name: Gills
   group: Elf ability reuse
   kind: ability-proposal
@@ -1001,44 +678,6 @@ entries:
     decision: Keep attack-linked disengagement as a class-tree proposal.
     questions:
     - Compare with current movement and opportunity-attack options before adding a feature.
-- name: Mounted Training
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Mounted Training
-  source_creatures:
-  - Desert Elf Rider
-  description: If separately supplied with a willing trained mount using its own profile, the rider may
-    guide it with Animal Handling +4. Rider and mount retain their own HP, actions and resource limits.
-    This training neither supplies a mount nor grants the rider a free attack or independent extra turn.
-  proposed_destination: Rejected
-  findings: V. explicitly marked this entry no; it does not remove existing riding rules.
-  review:
-    status: rejected
-    author_response: 'no'
-    decision: Do not carry this concept into the reuse shortlist.
-    questions:
-    - None; retain the rejected source for traceability.
-- name: 'Natural Armor: Bone or Scales'
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Natural Armor (Bone or Scales)
-  source_creatures:
-  - Bone Elf Carver
-  - Wyrmscale Elf Skirmisher
-  description: Localized bone growth or a magical scale transformation supplies natural AC 13 + Dexterity,
-    already reflected in each profile. It grants no armor proficiency, Protection, or equipment Block.
-    Scales provide no damage resistance, breath weapon, or dragon type; the carver’s shield has separate
-    wielding requirements.
-  proposed_destination: Rejected
-  findings: V. explicitly rejected this natural-armor package; no ancestry or creature is altered.
-  review:
-    status: rejected
-    author_response: 'no'
-    decision: Do not carry this combined concept into the reuse shortlist.
-    questions:
-    - None; retain the rejected source for traceability.
 - name: Omen Study
   group: Elf ability reuse
   kind: ability-proposal
@@ -1309,28 +948,6 @@ entries:
     decision: Keep a magic-resistant, noncasting trade-off for Barbarian review.
     questions:
     - Would V. retain both prohibitions, or use an existing anti-magic option?
-- name: Ancestral Echoes
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Ancestral Echoes (1/day)
-  source_creatures:
-  - Sun Elf Loremaster
-  description: Action, verbal/somatic; concentration up to 1 minute. Summon up to five spectral Sun Elf
-    Outriders in visible unoccupied spaces within 30 ft., maximum five active. Each uses the full profile
-    with 23 HP, has no mount, and acts immediately after the loremaster. One bonus action commands all
-    each round; otherwise they only Dodge/defend and avoid immediate hazards. They vanish at 0 HP, concentration
-    loss, expiry or loremaster death; no further summons, usable dropped equipment or resource restoration.
-    Recovers after 24 hours; other concentration ends it.
-  proposed_destination: Mystic spell proposal
-  findings: The source includes concentration, a shared command cost, a maximum active count and no usable
-    dropped gear.
-  review:
-    status: needs-design
-    author_response: mystic spell
-    decision: Consider a controlled ancestral-echo summoning spell.
-    questions:
-    - Which existing summon framework and canonical creature should the spell reference?
 - name: Arcane Sweep
   group: Elf ability reuse
   kind: ability-proposal
@@ -1361,45 +978,6 @@ entries:
     - Does weapon damage mean the weapon’s base damage dice or its full attack damage with bonuses?
     - When do upgrade picks change after gaining or losing a qualifying weapon-group proficiency?
     - How do Wind Lance Cut, Long Arc, Wider Sweep and Guarded Sweep combine?
-- name: Biting Charm
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Biting Charm (Recharge 5–6)
-  source_creatures:
-  - Swamp Elf Charmwright
-  description: A somatic action using the Reed Chime makes a ranged spell attack at +5 to hit, range 30
-    ft., Block DC 13. An unblocked strike deals 3d6 +3 psychic damage. This is one NPC charm rather than
-    an ancestry cantrip or player hex. While spent, roll d6 at the start of its turn; 5–6 restores it.
-  proposed_destination: Mystic / Occult spell proposal
-  findings: The source is one NPC power with recharge and a required chime, not an existing ancestry cantrip.
-  review:
-    status: needs-design
-    author_response: mystic/occult spell
-    decision: Consider a chime-mediated psychic attack for spell review.
-    questions:
-    - Should it become a spell, an item power, or remain creature-specific?
-- name: Canopy’s Shroud
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Canopy’s Shroud (Recharge 5–6)
-  source_creatures:
-  - Woodland Elf Owlbound
-  description: As an action, or replacing one of Multiattack’s three Longsword attacks, up to four visible
-    willing allies within 30 ft. may each spend their own reaction to move half speed and attempt Hide.
-    Each must end with ordinary concealment; no Invisibility or automatic success. Opportunity attacks
-    provoked by this movement have disadvantage. While spent, roll d6 at the start of the owlbound’s turn;
-    5–6 restores it.
-  proposed_destination: Paladin ability
-  findings: Allies spend their own reactions and still need ordinary concealment; the source grants no
-    invisibility.
-  review:
-    status: needs-design
-    author_response: paladin ability
-    decision: Review a group reposition-and-hide command as a support feature.
-    questions:
-    - How should it interact with existing support actions and reaction limits?
 - name: Dawn Flare
   group: Elf ability reuse
   kind: ability-proposal
@@ -1419,25 +997,6 @@ entries:
     decision: Consider a nearby radiant flash with temporary blindness.
     questions:
     - Choose tradition and whether damage and blindness should remain combined.
-- name: Distant Audience
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Distant Audience (1/day)
-  source_creatures:
-  - Elven Chamberlain
-  description: Spend 10 minutes with a named willing creature’s token to request a two-way spoken conversation
-    lasting 1 minute. The creature must be within 1 mile on the same plane and choose to accept. No response
-    comes from an unavailable or unwilling recipient. It transmits neither images nor senses and cannot
-    reveal a hidden location. Recovers after 24 hours.
-  proposed_destination: Bard ability
-  findings: The source requires a recipient token and acceptance, and transmits no senses or location.
-  review:
-    status: needs-design
-    author_response: bard ability
-    decision: Review a consenting remote conversation or audience ritual.
-    questions:
-    - Would an existing communication spell or Bard talent already cover this?
 - name: Entreat Nature
   group: Elf ability reuse
   kind: ability-proposal
@@ -1831,32 +1390,6 @@ entries:
     decision: Review the damage-free spacing technique against existing kicks and maneuvers.
     questions:
     - Should this be a standard maneuver or an option in V.'s Fighter tree?
-- name: Threshold Chime
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Threshold Chime
-  source_creatures:
-  - Veiled Star Elf Warden
-  description: Once per day, spend one minute touching a doorway or 10-ft. square. For eight hours, the
-    warden hears a mental chime when a Small or larger creature crosses it, provided the warden is within
-    300 ft. Only one ward; dismiss at will. It neither identifies nor harms intruders. Recover after 24
-    hours.
-  proposed_destination: Mystic spell proposal
-  findings: The source reports crossing only, not identity or harm, and requires the caster to remain
-    in range.
-  current_rules:
-  - section: spells
-    name: Lithoresonance
-    feature: Whisper pebble
-    notes: Existing crossing alarm; audible, grounded, short-range and discharging, unlike the repeated
-      mental doorway warning.
-  review:
-    status: needs-design
-    author_response: mystic spell
-    decision: Review a simple boundary-crossing alarm ritual.
-    questions:
-    - Should an existing detection rune or alarm effect cover it?
 - name: Threshold Circle
   group: Elf ability reuse
   kind: ability-proposal
@@ -1878,61 +1411,6 @@ entries:
     decision: Review a limited ward against undead and fiends entering an area.
     questions:
     - Which existing ward can provide the baseline without inventing a total barrier?
-- name: Threshold Climb
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Threshold Climb
-  source_creatures:
-  - Planewalker Elf Envoy
-  description: Once per long rest, an action grants climb speed 35 ft. for 10 minutes while concentrating,
-    allowing hands-free travel along walls and ceilings. The envoy cannot stand in empty air or pass through
-    barriers. When the effect ends it falls if unsupported; the use returns after a long rest.
-  proposed_destination: Occult spell proposal
-  findings: 'Similar current spells exist: Aspect of the Weaver supplies wall/ceiling movement through its Wall-crawler
-    option, and Lesser Gift of the Spider Queen also grants wall-walking within a broader buff. Neither is identical
-    to the standalone hands-free 35-foot climb for 10 minutes. The author rejected this separate proposal; the
-    existing spells and source creature ability remain unchanged.'
-  current_rules:
-  - section: spells
-    name: "Aspect of the Weaver"
-    feature: Wall-crawler
-    notes: Existing wall/ceiling movement within a larger spider transformation.
-  - section: spells
-    name: "Lesser Gift of the Spider Queen"
-    notes: Existing wall-walking within a broader buff; compare duration, movement and extra benefits.
-  review:
-    status: needs-design
-    author_response: occult spell
-    decision: Review hands-free wall and ceiling movement against existing spider-aspect magic.
-    questions:
-    - Is a standalone movement spell needed, or can an existing option be reused?
-- name: Wolf Bite and Pack Tactics
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Wolf Bite and Pack Tactics
-  source_creatures:
-  - Moonwolf Elf Scout
-  description: In wolf form, Bite attacks at +4 to hit, reach 5 ft., Block DC 12, dealing 2d4 + 2 piercing
-    on an unblocked strike. The target then makes a DC 12 Strength save or becomes Prone until spending
-    a bonus action to stand. Gain attack advantage if a conscious ally is within 5 ft. of the target;
-    no disease transmission.
-  proposed_destination: Fighter / Ranger ability — Pack Tactics component
-  findings: The source combines wolf-form damage, a prone rider and ally-based advantage; V.'s note selects
-    the tactics component.
-  current_rules:
-  - section: monsters
-    name: Thug
-    feature: "Pack Tactics"
-    notes: Same ally-adjacent attack advantage already exists on ordinary monsters; it is not a player
-      class unlock.
-  review:
-    status: needs-design
-    author_response: pack tactics for fighter or ranger
-    decision: Extract Pack Tactics as one shared class-review candidate, separate from the wolf bite.
-    questions:
-    - Keep one tactics proposal shared with the bloodfeeder entry; should any class gain it?
 - name: Keeper’s Guidance
   group: Elf ability reuse
   kind: ability-proposal
@@ -1988,24 +1466,6 @@ entries:
     decision: Review an intentional short leap using available movement.
     questions:
     - Which existing jump option should be reused before making another ability?
-- name: Brace the Pass
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Reaction
-  source_ability: Brace the Pass
-  source_creatures:
-  - Mountain Elf Axeguard
-  description: Twice per long rest, when a creature the axeguard can see within 5 ft. is pushed or pulled,
-    it can reduce that forced movement by up to 10 ft. The axeguard must stand on a solid surface. This
-    reaction does not prevent teleportation; both uses return after a long rest.
-  proposed_destination: Fighter ability
-  findings: The source is a limited reaction, requires solid footing and does not stop teleportation.
-  review:
-    status: needs-design
-    author_response: fighter ability
-    decision: Review a grounded intervention that reduces another creature's forced movement.
-    questions:
-    - Should this join an existing protective maneuver or a new Fighter branch proposed by V.?
 - name: Enrich the Soil
   group: Elf ability reuse
   kind: ability-proposal
@@ -2334,61 +1794,6 @@ entries:
         or occupied space. On a success, it takes half damage and stays in place.
       design_notes: 'Type: Evocation only. The approved spell keeps the source’s Constitution save, force damage
         and push, using the caster’s spell DC and ordinary slot rules.'
-- name: Bloodfeeder Transformation
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Bloodfeeder Transformation
-  source_creatures:
-  - Pale Elf Bloodfeeder
-  description: Its claws and bite count as magical. The transformed body resists cold and necrotic damage,
-    and bludgeoning, piercing and slashing damage from nonmagical attacks. It is immune to Afraid and
-    Terrified. These are individual transformation powers, not ordinary elven ancestry benefits.
-  proposed_destination: Spell proposal — fear immunity component only
-  findings: V.'s note does not approve the source's magical natural weapons or multiple damage resistances.
-  review:
-    status: needs-design
-    author_response: immunity to afraid and terrified should be a spell
-    decision: Extract temporary protection from Afraid and Terrified for spell review.
-    questions:
-    - Should an existing fear-protection spell be reused rather than importing the whole transformation?
-- name: Deathless Fortitude
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Trait
-  source_ability: Deathless Fortitude
-  source_creatures:
-  - Pale Elf Bloodfeeder
-  description: Once per turn when damage would reduce it from at least 1 HP to 0 HP, may make a Constitution
-    save against DC 5 + that damage; success leaves it at 1 HP. It cannot use this against radiant damage,
-    a critical hit or while unable to make saves.
-  proposed_destination: Ability proposal — owner undecided
-  findings: Half-orc Fighting spirit, Deathlessness and Black-priest options already occupy related space
-    with different costs and outcomes.
-  current_rules:
-  - section: spells
-    name: Deathlessness
-    notes: Existing reaction to reaching 0 HP, with rest-die and death-save-slot costs.
-  - section: races
-    name: "Half-Orc"
-    feature: "Fighting Spirit"
-    notes: Existing once-per-long-rest rest-die survival at 1 HP, without the NPC's saving throw.
-  - section: classes
-    name: "Black Priest"
-    group: Cleric archetypes
-    feature: Knowledge of the spheres / The mad myth
-    notes: Existing rest-die Constitution-save survival option; threshold and remaining HP differ.
-  - section: classes
-    name: Barbarian
-    feature: "Rage Against Death"
-    notes: Same Constitution-save DC of 5 plus damage; requires rage, costs rage duration and leaves different
-      HP.
-  review:
-    status: needs-design
-    author_response: some sort of ability
-    decision: Review a last-stand survival ability against current death-prevention rules.
-    questions:
-    - Which existing version should remain the baseline?
 - name: Gloam Projection
   group: Elf ability reuse
   kind: ability-proposal
@@ -2539,35 +1944,6 @@ entries:
     decision: Review initiative advantage separately from protection against surprise.
     questions:
     - Which parts belong to a feat or Monk option?
-- name: Workshop Repair
-  group: Elf ability reuse
-  kind: ability-proposal
-  category: Action
-  source_ability: Workshop Repair
-  source_creatures:
-  - Bronze Elf Artisan
-  description: Once per long rest, spend an uninterrupted minute with smith’s tools, spare metal and oil
-    to restore 2d8 + 3 HP to itself or an adjacent willing construct. Interruption still consumes the
-    use. It cannot restore a destroyed creature, repair a magic item or exceed maximum HP.
-  proposed_destination: Relic ancestry proposal / existing repair comparison
-  findings: Self-modification already has self-repair but requires remnant and 17 Intelligence; the NPC
-    can also repair another construct over a minute.
-  current_rules:
-  - section: feats
-    name: "Self-Modification"
-    feature: self-repair
-    notes: Existing self-repair during a rest; requirements are remnant and 17 Intelligence, not an automatic
-      Relic grant.
-  - section: races
-    name: Relic
-    feature: Relic aspect / Runic failsafes; Alchemical engine
-    notes: Existing limited recovery choices; neither is the NPC's general workshop repair.
-  review:
-    status: needs-design
-    author_response: for relic race an ability
-    decision: Review construct repair against Self-modification and existing Relic recovery options.
-    questions:
-    - Resolve intended eligibility and self-versus-other repair before adding a Relic feature.
 - name: Net
   group: Elf ability reuse
   kind: ability-proposal

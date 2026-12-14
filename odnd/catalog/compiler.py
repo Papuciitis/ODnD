@@ -354,8 +354,9 @@ def _compile_data(data_dir: Path) -> list[dict]:
         apply_spreadsheet_review(sections, *workbook)
     from odnd.reviews.review_feedback import apply_feedback, load_feedback
     feedback = load_feedback(data_dir.parent)
-    if feedback is not None:
-        apply_feedback(sections, feedback)
+    if feedback is not None or any(card['details'].get('review_status') == 'rejected'
+                                   for card in sections['geomancy-review']['entries']):
+        apply_feedback(sections, feedback or {})
     apply_monster_reference_names(sections)
     resolve_summon_references(sections)
     from odnd.reviews.rule_questions import resolve_rule_questions

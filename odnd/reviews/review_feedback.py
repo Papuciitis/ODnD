@@ -79,6 +79,11 @@ def apply_feedback(sections, feedback):
                 resolved[identity] = decision
                 continue
             card['details']['author_feedback'] = response.copy()
+            if decision == 'more-review' and card['details'].get('review_status') == 'rejected':
+                card['details']['review_status'] = 'needs-design'
+        if card['details'].get('review_status') == 'rejected':
+            resolved[identity] = 'rejected'
+            continue
         remaining.append(card)
     review_section['entries'] = remaining
     review_section['author_feedback'] = {

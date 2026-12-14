@@ -395,17 +395,6 @@ entries:
   - 'Osmosis: At 380 gained hit points, how many extra damage dice are granted, and of what type? Do the
     380/760 thresholds count cumulative healing or current/maximum HP, and what quantity does the 900-hit-point
     healing cap limit?'
-- name: Armored Lancer
-  id: question-compendium-monsters-armored-lancer
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-11e588bfc9d03e4a6fc2
-  review_questions:
-  - 'Evasive Footwork: The trait spends superiority dice, but this statblock gives no pool size, die size
-    or recovery rule. What superiority dice can this creature spend?'
 - name: Greater Ice Elemental
   id: question-compendium-monsters-greater-ice-elemental
   group: Monster rule questions
@@ -939,28 +928,6 @@ entries:
     calculation are intended?'
   - 'Proposed maneuvers — unfinished clause: The final line CON vs DMG > Or if fail > is incomplete. Which
     effect or alternative was intended?'
-- name: Rune of Dispelling
-  id: question-compendium-spells-rune-of-dispelling
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - hex_rune_of_dispelling
-  review_questions:
-  - 'Movement upgrade: The base rule requires remaining in place, while an upgrade says the caster is
-    no longer required to move to maintain it. Should that upgrade remove the restriction against moving?'
-- name: Shielding Rune
-  id: question-compendium-spells-shielding-rune
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - hex_shielding_rune
-  review_questions:
-  - 'Upgrade bonus statistic: The effect boosts Block checks, but its upgrade refers to a Strength bonus
-    die. Which bonus should that upgrade increase?'
 - name: Cleanse
   id: question-compendium-spells-cleanse
   group: Spell rule questions

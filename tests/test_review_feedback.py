@@ -61,6 +61,43 @@ class ReviewFeedbackTests(unittest.TestCase):
     def compile(self):
         return {section['key']: section for section in compile_data(self.data)}
 
+    def write_native_rejection(self):
+        document = {'section': 'geomancy-review', 'entries': [{
+            'name': 'Declined fixture', 'group': 'Proposed abilities', 'description': 'Original ability.',
+            'review': {'status': 'rejected', 'decision': 'Do not publish this proposal.', 'author_response': 'No.'},
+        }]}
+        (self.data / 'declined.yaml').write_text(yaml.safe_dump(document), encoding='utf-8')
+
+    def test_source_rejections_are_removed_without_an_export_and_prune_related_links(self):
+        before = self.compile()['spells']
+        self.write_native_rejection()
+        path = self.data / 'rules.yaml'
+        documents = yaml.safe_load(path.read_text(encoding='utf-8'))
+        draft = next(doc for doc in documents if doc['section'] == 'geomancy-review')['entries'][0]
+        draft['review_related_reviews'].append({'name': 'Declined fixture', 'group': 'Proposed abilities'})
+        path.write_text(yaml.safe_dump(documents), encoding='utf-8')
+        after = self.compile()
+        reviews = after['geomancy-review']['entries']
+        self.assertNotIn('Declined fixture', [row['name'] for row in reviews])
+        kept = next(row for row in reviews if row['name'] == 'Paper Flower draft')
+        self.assertTrue(all(link['name'] != 'Declined fixture' for link in kept['details']['review_related_reviews']))
+        self.assertEqual(after['spells'], before)
+
+    def test_empty_export_still_removes_source_rejections(self):
+        self.write_native_rejection()
+        self.write_feedback([])
+        queue = self.compile()['geomancy-review']
+        self.assertNotIn('Declined fixture', [row['name'] for row in queue['entries']])
+        self.assertEqual(queue['author_feedback']['unmatched'], 0)
+
+    def test_explicit_more_review_reopens_a_source_rejection_as_needs_design(self):
+        self.write_native_rejection()
+        self.write_feedback([record('declined.yaml', 'Proposed abilities', 'Declined fixture', 'more-review',
+                                    'Please reconsider this proposal.')])
+        card = next(row for row in self.compile()['geomancy-review']['entries'] if row['name'] == 'Declined fixture')
+        self.assertEqual(card['details']['review_status'], 'needs-design')
+        self.assertEqual(card['details']['author_feedback']['decision'], 'more-review')
+
     def test_build_suppresses_resolved_reviews_and_prunes_links_but_keeps_current_rules(self):
         before = self.compile()
         self.write_feedback([

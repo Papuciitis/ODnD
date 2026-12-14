@@ -47,6 +47,10 @@ def declared_inventory(data_root):
                     response = feedback.get(identity) or (candidates[0] if len(candidates) == 1 else {})
                     if response.get('decision') in {'approved', 'rejected'}:
                         continue  # Explicitly resolved reviews remain source evidence.
+                    review = entry.get('review')
+                    if (isinstance(review, dict) and review.get('status') == 'rejected'
+                            and response.get('decision') != 'more-review'):
+                        continue
                 result[document['section'], path.relative_to(data_root).as_posix(), entry['name'].strip()] += 1
                 for name in embedded(entry):
                     result['monsters', path.relative_to(data_root).as_posix(), name] += 1
@@ -62,6 +66,22 @@ def compiled_inventory(sections):
 
 
 class DeclaredInventoryTests(unittest.TestCase):
+    def test_native_rejections_are_excluded_unless_explicitly_reopened(self):
+        with tempfile.TemporaryDirectory() as directory:
+            project = Path(directory)
+            data = project / 'data'
+            data.mkdir()
+            document = {'section': 'geomancy-review', 'entries': [{'name': 'Declined review', 'group': 'Examples',
+                         'review': {'status': 'rejected', 'decision': 'Do not publish.', 'author_response': 'No.'}}]}
+            (data / 'declined.yaml').write_text(yaml.safe_dump(document), encoding='utf-8')
+            self.assertEqual(declared_inventory(data), Counter())
+            path = project / 'reference/reviews/pending-review-feedback.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({'kind': 'vara.pending-review-feedback', 'version': 1, 'records': [
+                {'source': 'declined.yaml', 'group': 'Examples', 'name': 'Declined review',
+                 'decision': 'more-review', 'notes': 'Reconsider.'}]}), encoding='utf-8')
+            self.assertEqual(declared_inventory(data), Counter({('geomancy-review', 'declined.yaml', 'Declined review'): 1}))
+
     def test_author_decisions_exclude_only_their_review_card_from_expected_inventory(self):
         with tempfile.TemporaryDirectory() as directory:
             project = Path(directory)

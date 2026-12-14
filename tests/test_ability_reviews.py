@@ -82,7 +82,9 @@ class AbilityReviewTests(FixtureTestCase):
     def test_proposals_stay_in_review_and_do_not_change_character_grants(self):
         published = [entry for entry in self.catalog['geomancy-review']['entries']
                      if entry['source'] == 'ability-review/elves.yaml']
-        self.assertEqual(len(published), 110)
+        expected = {row['name'] for row in self.records if row['review']['status'] != 'rejected'}
+        self.assertEqual({row['name'] for row in published}, expected)
+        self.assertTrue(all(row['details']['review_status'] != 'rejected' for row in published))
         for section in self.sections:
             if section['key'] != 'geomancy-review':
                 self.assertFalse(any(entry['source'] == 'ability-review/elves.yaml' for entry in section['entries']))

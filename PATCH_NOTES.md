@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-14 - Remove rejected proposals
+
+- Removed 45 rejected proposal records from the active review YAML and two questions tied to rejected hex drafts.
+- Fixed Pending reviews to exclude source-marked rejections even without a feedback export. An explicit More review decision reopens a source-marked rejection as a question for further design.
+- Removed the three remaining visible rejected cards: Giant-Owl Bond, Mounted Training, and Natural Armor: Bone or Scales.
+
 ## 2026-12-14 - Review feedback 6
 
 - Applied 48 revised or new review records. Eighteen approvals include Binding's wording confirmed in chat; two rejected comparisons leave Pending reviews. Open cards retain their notes and remaining questions.
