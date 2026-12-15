@@ -16,7 +16,7 @@
   const sectionByKey = new Map();
   const loadedSections = new Set();
   const sectionRequests = new Map();
-  const resultPageSizes = ["24", "48", "96", "all"];
+  const resultPageSizes = ["24", "50", "100", "all"];
   const order = globalThis.EntryOrder;
   const itemViews = globalThis.ItemViews;
   const magicCategories = globalThis.MagicCategories;
