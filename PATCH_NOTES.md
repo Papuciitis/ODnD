@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-15 - Browser regression fixtures
+
+- Updated creature-choice checks to find options by name after alphabetical sorting, while retaining effect, exclusivity, save and export checks.
+- Completed missing attribute reads in three browser test fixtures. Result-list checks now use the menu's offered sizes, including the updated 50 and 100 choices.
+
 ## 2026-12-15 - Longer searchable lists
 
 - Added Results per page choices of 24, 48, 96 and All to paginated compendium lists and global search.

@@ -25,6 +25,18 @@ function setup(){
   return {views:context.MonsterViews,editor:context.MonsterEditor,document};
 }
 
+function optionRow(block,name){
+  const labels=['Add '+name+' infusion','Add '+name+' upgrade'];
+  const row=block.byClass('monster-infusion-option').find(row=>labels.includes(row.byClass('monster-infusion-choice')[0]?.getAttribute('aria-label')));
+  assert.ok(row,'Missing material or upgrade choice: '+name);
+  return row;
+}
+const optionInput=(block,name)=>optionRow(block,name).byClass('monster-infusion-choice')[0];
+function optionInputs(block,options){
+  assert.equal(block.byClass('monster-infusion-choice').length,options.length);
+  return options.map(option=>optionInput(block,option.name));
+}
+
 test('editor preview formats bold labels inside linked spell snapshots and leaves monster notes literal',()=>{
   const {editor}=setup(),source=fixture();
   source.details.spell_references=[{name:'Example spell',group:'Arcane spells',effect:{modes:[
@@ -59,7 +71,7 @@ test('creature upgrades show selection guidance, stacking bonuses and local rule
   assert.match(summary.textContent,/Strength 17/);assert.match(summary.textContent,/Dexterity 14/);
   assert.match(summary.textContent,/Walking speed 45 ft\./);assert.match(summary.textContent,/Attack and spell attack rolls \+2/);
   assert.match(summary.textContent,/Attack more accurately/);
-  const first=block.byClass('monster-infusion-choice')[0];first.checked=false;first.events.change();
+  const swift=optionInput(block,'Swift');swift.checked=false;swift.events.change();
   assert.match(summary.textContent,/Walking speed 30 ft\./);assert.doesNotMatch(summary.textContent,/Dexterity 14|Move faster/);
   assert.deepEqual(source.details.abilities,{str:'13',dex:'12'});assert.equal(source.details.speed,'25 ft., fly');
 });
@@ -91,7 +103,7 @@ test('exclusive upgrades keep one active form from conflicting saved choices wit
 });
 
 test('exclusive upgrade toggles replace the active form at the choice limit and clear without reactivation',()=>{
-  const {views}=setup(),source=exclusiveFixture(),changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=block.byClass('monster-infusion-choice');
+  const {views}=setup(),source=exclusiveFixture(),changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=optionInputs(block,source.details.material_options);
   for(const index of [0,2]){inputs[index].checked=true;inputs[index].events.change();}
   assert.equal(inputs[1].disabled,false,'a conflicting form can replace the active form at the choice limit');
   inputs[1].checked=true;inputs[1].events.change();
@@ -101,7 +113,7 @@ test('exclusive upgrade toggles replace the active form at the choice limit and 
   assert.match(summary.textContent,/Strength 14/);assert.match(summary.textContent,/Maximum HP 4d8 \+ 2d8/);assert.doesNotMatch(summary.textContent,/Dexterity 14|Compact form rule/);
   inputs[1].checked=false;inputs[1].events.change();
   assert.deepEqual(plain(changes.at(-1).details.material_selection),['alert']);
-  const reloaded=setup().views.statblock(plain(changes.at(-1))).byClass('monster-infusion-choice');
+  const reloaded=optionInputs(setup().views.statblock(plain(changes.at(-1))),source.details.material_options);
   assert.deepEqual(reloaded.map(input=>input.checked),[false,false,true]);
 });
 
@@ -111,25 +123,25 @@ test('exclusive conflicts survive save and YAML reload inactive then clearing re
   const saved=editor.save(section,section.entries[0],source);
   const exported=editor.stringifyYaml({section:'monsters',entries:[{name:saved.name,group:saved.group,...saved.details}]}),raw=editor.parseYaml(exported).entries[0],{name,group,...details}=raw;
   assert.deepEqual(plain(raw.material_selection),['compact','expanded','removed:upgrade']);
-  let cleared;const block=views.statblock({name,group,details},{onConfigurationChange:entry=>{cleared=entry;}}),inputs=block.byClass('monster-infusion-choice');
+  let cleared;const block=views.statblock({name,group,details},{onConfigurationChange:entry=>{cleared=entry;}}),inputs=optionInputs(block,source.details.material_options);
   assert.deepEqual(inputs.map(input=>input.checked),[true,false,false]);
   assert.match(block.byClass('monster-infusion-inactive')[0].textContent,/expanded.*removed:upgrade/);
   inputs[0].checked=false;inputs[0].events.change();
   assert.deepEqual(plain(cleared.details.material_selection),['removed:upgrade']);
   const fresh=setup().views.statblock(plain(cleared));
-  assert.deepEqual(fresh.byClass('monster-infusion-choice').map(input=>input.checked),[false,false,false]);
+  assert.deepEqual(optionInputs(fresh,source.details.material_options).map(input=>input.checked),[false,false,false]);
   assert.equal(fresh.byClass('monster-infusion-active').length,0);
 });
 
 test('selecting an inactive saved form emits the replacement and removes its conflicting token',()=>{
   const {views}=setup(),source=exclusiveFixture();source.details.material_selection=['compact','expanded','removed:upgrade'];
-  const changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=block.byClass('monster-infusion-choice');
+  const changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=optionInputs(block,source.details.material_options);
   assert.deepEqual(inputs.map(input=>input.checked),[true,false,false]);
   inputs[1].checked=true;inputs[1].events.change();
   assert.equal(changes.length,1);
   assert.deepEqual(plain(changes[0].details.material_selection),['expanded','removed:upgrade']);
   assert.deepEqual(inputs.map(input=>input.checked),[false,true,false]);
-  assert.deepEqual(setup().views.statblock(plain(changes[0])).byClass('monster-infusion-choice').map(input=>input.checked),[false,true,false]);
+  assert.deepEqual(optionInputs(setup().views.statblock(plain(changes[0])),source.details.material_options).map(input=>input.checked),[false,true,false]);
 });
 
 test('upgrade cards distinguish base values from adjustments below the tab body after a toggle and reload',()=>{
@@ -167,7 +179,7 @@ test('material and upgrade controls retain full content in a separate disclosure
     assert.equal(upgrades.byClass('monster-material-infusions').length,1);
     assert.equal(upgrades.children[0].tag,'summary');assert.match(upgrades.children[0].textContent,kind==='upgrades'?/Creature Upgrades/:/Material Infusions/);
     const effects=upgrades.byClass('monster-infusion-effect');assert.equal(effects.length,source.details.material_options.length);
-    effects.forEach((effect,index)=>assert.equal(effect.textContent,source.details.material_options[index].effect));
+    for(const option of source.details.material_options)assert.equal(optionRow(upgrades,option.name).byClass('monster-infusion-effect')[0].textContent,option.effect);
     assert.equal(upgrades.byClass('monster-infusion-picker')[0].open,true);
     assert.equal(JSON.stringify(source),before);
   }
@@ -199,7 +211,8 @@ test('the published Geochemical Golem shows all twelve full material choices in 
   const {views}=setup(),source=require('./helpers/catalog.cjs')().find(row=>row.key==='monsters').entries.find(row=>row.name==='Geochemical Golem'),before=JSON.stringify(source),block=views.statblock(source),picker=block.byClass('monster-infusion-picker')[0];
   assert.equal(source.details.material_options.length,12);assert.ok(picker);assert.equal(picker.open,true,'actual monster page must show the available choices immediately');
   const effects=picker.byClass('monster-infusion-effect');assert.equal(effects.length,source.details.material_options.length);
-  effects.forEach((effect,index)=>assert.equal(effect.textContent,source.details.material_options[index].effect));assert.equal(JSON.stringify(source),before);
+  for(const option of source.details.material_options)assert.equal(optionRow(picker,option.name).byClass('monster-infusion-effect')[0].textContent,option.effect);
+  assert.equal(JSON.stringify(source),before);
 });
 
 test('unregistered creatures expose full option definitions without treating unselected effects as active',()=>{
@@ -217,7 +230,7 @@ test('generic configured variants keep canonical distinct choices through YAML e
 });
 
 test('material checkbox changes emit a configured copy and respect the four-choice limit',()=>{
-  const {views}=setup(),source=fixture(),before=JSON.stringify(source),changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=block.all('input');
+  const {views}=setup(),source=fixture(),before=JSON.stringify(source),changes=[],block=views.statblock(source,{onConfigurationChange:entry=>changes.push(entry)}),inputs=optionInputs(block,source.details.material_options);
   for(const input of inputs){input.checked=true;input.events.change();}
   assert.equal(changes.length,4);assert.deepEqual(plain(changes.at(-1).details.material_selection),['First choice','Second choice','Third choice','Fourth choice']);assert.equal(inputs[4].checked,false);assert.equal(JSON.stringify(source),before);
   inputs[1].checked=false;inputs[1].events.change();assert.deepEqual(plain(changes.at(-1).details.material_selection),['First choice','Third choice','Fourth choice']);
@@ -238,7 +251,7 @@ test('published material metadata matches canonical references and retains the e
 
 test('editor material checkboxes change only the draft until Save and survive the normal backup path',()=>{
   const {editor,document}=setup(),source=fixture(),section={key:'monsters',entries:[source]},before=JSON.stringify(source);editor.apply(section);let saved;
-  editor.open(section,section.entries[0],entry=>{saved=entry;});const dialog=document.body.byClass('monster-editor-dialog')[0],preview=dialog.byClass('monster-editor-preview-host')[0],input=preview.byClass('monster-infusion-choice')[1];
+  editor.open(section,section.entries[0],entry=>{saved=entry;});const dialog=document.body.byClass('monster-editor-dialog')[0],preview=dialog.byClass('monster-editor-preview-host')[0],input=optionInput(preview,'Second choice');
   input.checked=true;input.events.change();assert.equal(JSON.stringify(source),before);assert.equal(section.entries[0].details.material_selection,undefined);
   dialog.all('form')[0].events.submit({preventDefault(){}});assert.ok(saved);assert.deepEqual(plain(saved.details.material_selection),['Second choice']);
   const fragment=editor.parseYaml(editor.inlineFragment(saved));assert.deepEqual(plain(fragment.material_selection),['Second choice']);
@@ -257,7 +270,7 @@ test('stable material IDs deduplicate legacy names and survive option renames an
 
 test('checkbox changes preserve inactive saved IDs through the editor backup path',()=>{
   const {views,editor}=setup(),source=fixture();source.details.material_options.forEach((option,index)=>{option.id='fixture:'+index;option.aliases=[option.name];});source.details.material_selection=['fixture:0','removed:material'];let configured;
-  const block=views.statblock(source,{onConfigurationChange:entry=>{configured=entry;}}),input=block.byClass('monster-infusion-choice')[1];input.checked=true;input.events.change();
+  const block=views.statblock(source,{onConfigurationChange:entry=>{configured=entry;}}),input=optionInput(block,'Second choice');input.checked=true;input.events.change();
   assert.deepEqual(plain(configured.details.material_selection),['fixture:0','fixture:1','removed:material']);const raw=editor.parseYaml(editor.stringifyYaml({section:'monsters',entries:[{name:configured.name,group:configured.group,...configured.details}]})).entries[0];assert.deepEqual(plain(raw.material_selection),['fixture:0','fixture:1','removed:material']);
   assert.match(block.byClass('monster-infusion-inactive')[0].textContent,/removed:material/);assert.equal(views.materialConfiguration(configured.details.material_options,configured.details.material_selection,configured.details.material_configuration).chosen.length,2);
 });

@@ -5,6 +5,7 @@ class Node{
  constructor(tag,className='',text=''){this.tag=tag;this.className=className;this.text=String(text??'');this.children=[];this.attributes={};}
  append(...nodes){this.children.push(...nodes);}
  setAttribute(key,value){this.attributes[key]=String(value);}
+ getAttribute(key){return this.attributes[key]??null;}
  addEventListener(){}
  get textContent(){return this.text+this.children.map(n=>n.textContent).join('');}
  all(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.all(tag)]);}

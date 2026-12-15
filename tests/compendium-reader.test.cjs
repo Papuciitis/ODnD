@@ -1265,27 +1265,39 @@ test('browse and result-page links use plain labels', async () => {
   await h.route('#section=spells&page=2'); assert(h.link('Previous'));
 });
 
-test('searchable directories can show 48, 96 or all results while preserving filters and page ranges',async()=>{
+async function resultSizeChoices(){
+  const h=boot({backgrounds:[entry('Example background')]});await h.route('#section=backgrounds');
+  const select=h.document.getElementById('result-page-size'),values=select.children.map(option=>option.value);
+  const defaultSize=Number(select.value),larger=values.filter(value=>value!=='all'&&Number(value)>defaultSize);
+  assert.ok(Number.isInteger(defaultSize)&&defaultSize>0);assert.ok(larger.length);assert.ok(values.includes('all'));
+  return {defaultSize,larger,maximum:Math.max(...values.filter(value=>value!=='all').map(Number))};
+}
+
+test('searchable directories can show larger or all results while preserving filters and page ranges',async()=>{
+  const {defaultSize,larger}=await resultSizeChoices(),size=Number(larger[0]),total=Math.max(defaultSize*2+17,size+17);
   for(const key of ['backgrounds','feats','monsters']){
-    const records=Array.from({length:65},(_,index)=>entry('Match '+index,'Fixtures',{meta:'Medium beast',cr:1}));
+    const records=Array.from({length:total},(_,index)=>entry('Match '+index,'Fixtures',{meta:'Medium beast',cr:1}));
     const h=boot({[key]:records});
     await h.route('#section='+key+'&view=pages&filter=Match&sort=name&page=2');
-    assert.equal(names(h).length,24);
-    await h.change('result-page-size','48');
+    assert.equal(names(h).length,defaultSize);
+    await h.change('result-page-size',larger[0]);
     let state=new URLSearchParams(h.hash.slice(1));
-    assert.equal(state.get('limit'),'48');assert.equal(state.has('page'),false);
+    assert.equal(state.get('limit'),larger[0]);assert.equal(state.has('page'),false);
     assert.equal(state.get('filter'),'Match');assert.equal(state.get('sort'),'name');assert.equal(state.get('view'),'pages');
-    assert.equal(names(h).length,48);
-    assert.match(h.reader.querySelector('.result-count').textContent,/1–48 of 65 entries/);
+    assert.equal(names(h).length,size);
+    assert.equal(h.reader.querySelector('.result-count').textContent,'1–'+size+' of '+total+' entries');
     await h.route(h.link('Next').href);
-    assert.equal(new URLSearchParams(h.hash.slice(1)).get('limit'),'48');
-    assert.equal(names(h).length,17);assert.match(h.reader.querySelector('.result-count').textContent,/49–65 of 65 entries/);
-    await h.change('result-page-size','96');
-    assert.equal(names(h).length,65);assert.equal(h.link('Next'),undefined);
+    assert.equal(new URLSearchParams(h.hash.slice(1)).get('limit'),larger[0]);
+    assert.equal(names(h).length,Math.min(size,total-size));
+    assert.equal(h.reader.querySelector('.result-count').textContent,(size+1)+'–'+Math.min(size*2,total)+' of '+total+' entries');
+    for(const value of larger){
+      await h.change('result-page-size',value);
+      assert.equal(names(h).length,Math.min(Number(value),total));assert.equal(Boolean(h.link('Next')),total>Number(value));
+    }
     await h.change('result-page-size','all');
-    assert.equal(names(h).length,65);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
+    assert.equal(names(h).length,total);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
     await h.route('#section='+key+'&view=pages&filter=Match&sort=name&limit=all&page=999');
-    assert.equal(names(h).length,65);assert.equal(h.document.getElementById('result-page-size').value,'all');
+    assert.equal(names(h).length,total);assert.equal(h.document.getElementById('result-page-size').value,'all');
     const input=h.document.getElementById('section-search');input.value='Missing';input.dispatch('input');await settle();
     assert.equal(names(h).length,0);assert.equal(h.document.getElementById('result-page-size').value,'all');
     assert.match(h.reader.textContent,/No matching entries/);
@@ -1293,31 +1305,33 @@ test('searchable directories can show 48, 96 or all results while preserving fil
 });
 
 test('global search retains larger result lists through typing, sorting and scope changes',async()=>{
-  const records=Array.from({length:105},(_,index)=>entry('Match '+index,'Fixtures'));
+  const {larger}=await resultSizeChoices(),size=Number(larger[0]),total=size*2+5;
+  const records=Array.from({length:total},(_,index)=>entry('Match '+index,'Fixtures'));
   const h=boot({backgrounds:records,feats:[entry('Match feat','Feats')]});
-  await h.route('#q=Match&scope=backgrounds&limit=48&page=2');
-  assert.equal(names(h).length,48);assert.match(h.reader.querySelector('.result-count').textContent,/49–96 of 105 entries/);
+  await h.route('#q=Match&scope=backgrounds&limit='+larger[0]+'&page=2');
+  assert.equal(names(h).length,size);assert.equal(h.reader.querySelector('.result-count').textContent,(size+1)+'–'+(size*2)+' of '+total+' entries');
   await h.change('result-page-size','all');
-  assert.equal(names(h).length,105);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
+  assert.equal(names(h).length,total);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
   await h.change('entry-sort','name');
-  const input=h.document.getElementById('search');input.value='Match 10';input.dispatch('input');await settle();
+  const input=h.document.getElementById('search');input.value='10';input.dispatch('input');await settle();
   let state=new URLSearchParams(h.hash.slice(1));
-  assert.equal(state.get('limit'),'all');assert.equal(state.get('scope'),'backgrounds');assert.equal(state.get('sort'),'name');
-  assert.equal(names(h).length,6);
+  assert.equal(state.get('q'),'10');assert.equal(state.get('limit'),'all');assert.equal(state.get('scope'),'backgrounds');assert.equal(state.get('sort'),'name');
+  assert.equal(names(h).length,records.filter(record=>record.name.includes('10')).length);
   await h.change('search-scope','feats');
   state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('limit'),'all');assert.equal(state.get('scope'),'feats');
   assert.equal(names(h).length,0);
 });
 
 test('grouped general entries honor the result limit and malformed limits keep the default',async()=>{
-  const general=Array.from({length:65},(_,index)=>entry('General '+index));
+  const {defaultSize,larger,maximum}=await resultSizeChoices(),size=Number(larger[0]);
+  const general=Array.from({length:size+17},(_,index)=>entry('General '+index));
   const h=boot({rules:[...general,entry('Grouped A','First group'),entry('Grouped B','Second group')]});
-  await h.route('#section=rules&limit=48');
-  assert.equal(names(h).length,48);assert.equal(h.document.getElementById('result-page-size').value,'48');
+  await h.route('#section=rules&limit='+larger[0]);
+  assert.equal(names(h).length,size);assert.equal(h.document.getElementById('result-page-size').value,larger[0]);
   await h.route(h.link('Next').href);assert.equal(names(h).length,17);
-  for(const limit of ['0','-1','48oops','5000']){
+  for(const limit of ['0','-1',size+'oops',String(maximum+1)]){
     await h.route('#section=rules&browse=all&limit='+limit);
-    assert.equal(names(h).length,24);assert.equal(h.document.getElementById('result-page-size').value,'24');
+    assert.equal(names(h).length,defaultSize);assert.equal(h.document.getElementById('result-page-size').value,String(defaultSize));
   }
 });
 

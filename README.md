@@ -130,7 +130,7 @@ Automatic damage passes through **Arcane Health → Temp HP → HP**; manual poo
 
 The compendium index groups sections by use. Choose a section or use **Search all rules** to find a name or phrase. The class overview links each base class and expands its archetypes. Races start as an expandable list for comparison; races, feats and backgrounds can switch between **Pages** and **Expandable list**. Entry pages offer **Previous** and **Next** within their own group and item category.
 
-Use **Results per page** to show 24, 48, 96 or **All** matches in paginated lists and global search. Bookmarks retain the selected list size along with filters and sorting.
+Use **Results per page** to show 24, 50, 100 or **All** matches in paginated lists and global search. Bookmarks retain the selected list size along with filters and sorting.
 
 Items are organized into Weapons, Armor & shields, Items, Consumables, Materials, and Special plants & fungi. The Weapons view can expand training type, melee/ranged use, and weapon family, or switch to ordinary pages. These are display categories; source groups and saved item references stay unchanged.
 
