@@ -240,9 +240,9 @@ test('ancestry choice instructions stay before their options after name-first co
 
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
-  const downloads=[],objectUrls=new Map();
+  const downloads=[],objectUrls=new Map(),openedTabs=[];
   class Node {
-    constructor(tag = '') { this.localName = tag; this.children = []; this.parentNode = null; this.listeners = {}; this.attributes = {}; this.className = ''; this.value = ''; this._text = ''; this.scrollLeft = 0; this.clientWidth = 500; }
+    constructor(tag = '') { this.localName = tag; this.children = []; this.parentNode = null; this.listeners = {}; this.attributes = {}; this.className = ''; this.value = ''; this._text = ''; this.scrollLeft = 0; this.clientWidth = 500; if(tag==='dialog'&&options.modalUnavailable)this.showModal=undefined; }
     get textContent() { return this._text + this.children.map(node => node.textContent).join(''); }
     set textContent(value) { this._text = String(value); this.replaceChildren(); }
     get childElementCount() { return this.children.filter(n => !['#text', '#fragment'].includes(n.localName)).length; }
@@ -250,18 +250,27 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     get firstChild() { return this.children[0]; }
     get isConnected() { return this === document || !!this.parentNode?.isConnected; }
     get classList() { return {add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); }}; }
-    append(...nodes) { for (let node of nodes) { if (typeof node === 'string') { const t = new Node('#text'); t._text = node; node = t; } if (node.localName === '#fragment') { this.append(...node.children); node.children = []; } else { node.parentNode = this; this.children.push(node); } } }
+    append(...nodes) { for (let node of nodes) { if (typeof node === 'string') { const t = new Node('#text'); t._text = node; node = t; } if (node.localName === '#fragment') { this.append(...node.children); node.children = []; } else { node.remove(); node.parentNode = this; this.children.push(node); } } }
     replaceChildren(...nodes) { for (const child of this.children) child.parentNode = null; this.children = []; this.append(...nodes); }
     setAttribute(name, value) { this.attributes[name] = String(value); }
     getAttribute(name) { return this.attributes[name] ?? null; }
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
-    dispatch(type, extra = {}) { for (const listener of this.listeners[type] || []) listener({target: this, preventDefault() {}, ...extra}); }
-    click() {
+    dispatch(type, extra = {}) {
+      const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...extra};
+      for(let node=this;node;node=type==='click'?node.parentNode:null)for(const listener of node.listeners[type]||[])listener(event);
+      if(type==='cancel'&&this.localName==='dialog'&&!event.defaultPrevented)this.close();
+      return event;
+    }
+    click(extra = {}) {
       if (this.disabled) return;
       const checkbox=this.localName==='input'&&this.type==='checkbox';
       if(checkbox)this.checked=!this.checked;
       if(this.localName==='a'&&this.download)downloads.push({name:this.download,blob:objectUrls.get(this.href)});
-      this.dispatch('click');
+      const event=this.dispatch('click',extra);
+      if(this.localName==='a'&&!this.download&&!event.defaultPrevented&&this.href){
+        if(this.target==='_blank'||event.ctrlKey||event.metaKey||event.shiftKey||event.button===1)openedTabs.push(this.href);
+        else if(this.href.startsWith('#')){location.hash=this.href;window.dispatch('hashchange');}
+      }
       if(checkbox){this.dispatch('input');this.dispatch('change');}
       if(this.localName==='summary'&&this.parentNode?.localName==='details'){
         this.parentNode.open=!this.parentNode.open;this.parentNode.dispatch('toggle');
@@ -328,7 +337,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   for(const name of ['creature-cr','creature-abilities','many-dudes','many-dudes-ui'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/'+name+'.js'),'utf8'),context,{filename:name+'.js'});
   vm.runInContext(source, context, {filename: 'app.js'});
   const reader = document.getElementById('reader');
-  return {context, document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
+  return {context, document, reader, calls, sections, downloads, openedTabs, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
@@ -373,7 +382,7 @@ test('inline score arrows spend and refund points, preserve focus and save their
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   assert.equal(h.document.getElementById('dude-boost-0'),null);
   assert.match(h.document.getElementById('dude-score-budget').textContent,/2 points? (?:available|remaining)/i);
-  h.document.getElementById('dude-panel-traits').scrollTop=120;
+  h.document.getElementById('dude-tab-traits').click();h.document.getElementById('dude-panel-traits').scrollTop=120;
   let down=h.document.getElementById('dude-score-down-cha');assert.ok(down);down.focus();down.click();
   assert.match(h.document.getElementById('dude-score-budget').textContent,/3 points? (?:available|remaining)/i);
   assert.equal(h.document.activeElement.id,'dude-score-down-cha');assert.equal(h.document.getElementById('dude-panel-traits').scrollTop,120);
@@ -405,7 +414,8 @@ test('builder sheet tabs preserve active view through edits and expose separate 
   const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
   const tabs=h.reader.querySelector('.many-dudes-sheet-tabs');assert.ok(tabs);
   assert.deepEqual(tabs.querySelectorAll('button').map(node=>node.textContent),['Traits','Actions','Items','Lore']);
-  assert.equal(h.document.getElementById('dude-panel-traits').hidden,false);assert.equal(h.document.getElementById('dude-panel-actions').hidden,true);
+  assert.equal(h.document.getElementById('dude-panel-traits').hidden,true);assert.equal(h.document.getElementById('dude-panel-actions').hidden,false);
+  assert.equal(h.document.getElementById('dude-tab-actions').getAttribute('aria-selected'),'true');
   h.document.getElementById('dude-tab-actions').click();h.document.getElementById('dude-score-up-str').click();
   assert.equal(h.document.getElementById('dude-panel-actions').hidden,false);
   h.document.getElementById('dude-tab-actions').dispatch('keydown',{key:'ArrowRight'});
@@ -755,6 +765,74 @@ test('expandable monster rows render on first open, expand independently, and re
   assert.equal(h.reader.querySelectorAll('.monster-parchment').length,2);
   assert.ok(h.reader.querySelectorAll('[data-ability="str"]').some(cell=>cell.querySelector('dd').textContent==='12'));
   assert(h.reader.querySelectorAll('a').some(link=>link.textContent==='Open monster page'));
+});
+
+test('monster spell popups keep the monster route and selected tab while showing complete current rules',async()=>{
+  const spell=entry('Paper ward','Arcane spells',{lvl:2,casting:'One full action',range:'Touch one willing creature',duration:'Until the next sunrise',components:['Voice','A silver feather'],effect:'Keep every step. <img src=x onerror=alert(1)> '.repeat(40),upgrades:'Printed upgrades.',higher_levels:'Spend the higher slot and keep its complete cost.',summons:[{monster:'Paper familiar',notes:'Keep its control rules.'}]});
+  spell.spellUpgrades={meta:{name:'Ward variations',desc:'Choose at the printed levels.'},items:[{name:'Wide ward',desc:'Guard every named ally.',level:4},{name:'Lasting ward',desc:'Keep the original duration limit.',level:6}]};
+  spell.relatedEntries=[{section:'rules',name:'Paper guide',group:'Reference'}];spell.source='spells/paper.yaml';
+  const monster=entry('Paper mage','Wizards',{hp:22,spellcasting:'The mage can cast Paper ward.',spell_references:[{name:spell.name,group:spell.group}]}),before=JSON.stringify(spell);
+  const h=boot({monsters:[monster,entry('Paper familiar','Wizards',{hp:3})],spells:[spell],rules:[entry('Paper guide','Reference')]});
+  const hash='#section=monsters&entry=Paper+mage&group=Wizards';await h.route(hash);
+  const card=h.reader.querySelector('.monster-parchment'),magic=card.querySelector('button[data-monster-tab="magic"]');magic.click();
+  const opener=card.querySelector('.monster-spell-link');opener.focus();opener.click();
+  const popup=h.document.querySelector('dialog.monster-spell-dialog');assert.ok(popup,'a spell opens in a native dialog');assert.equal(popup.open,true);
+  const scrollBody=popup.querySelector('.monster-spell-body');assert.equal(scrollBody.getAttribute('tabindex'),'0');assert.equal(scrollBody.getAttribute('role'),'region');assert.equal(scrollBody.getAttribute('aria-label'),'Spell rules');
+  assert.equal(h.hash,hash);assert.equal(magic.getAttribute('aria-selected'),'true');assert.equal(h.reader.querySelector('.monster-parchment'),card);
+  await settle();assert.ok(h.calls.includes('spells'),'spells load lazily without redrawing the monster');
+  assert.equal(popup.querySelector('h2').textContent,spell.name);
+  for(const text of ['Arcane spells','One full action','Touch one willing creature','Until the next sunrise','Voice, A silver feather',spell.details.effect.trim(),'Spend the higher slot and keep its complete cost.','Guard every named ally.','Keep the original duration limit.','Paper guide','Paper familiar','Keep its control rules.','data/spells/paper.yaml'])assert.ok(popup.textContent.includes(text),text);
+  assert.equal(popup.querySelectorAll('.spell-upgrade-option').length,2);assert.equal(popup.querySelector('img'),null);
+  assert.equal(popup.querySelectorAll('details').filter(node=>node.className.includes('chapter')).length,0,'current spell rules stay open');
+  const full=popup.querySelectorAll('a').find(node=>node.textContent==='Open full spell in new tab');assert.ok(full);
+  for(const anchor of popup.querySelectorAll('a')){assert.equal(anchor.target,'_blank');assert.equal(anchor.rel,'noopener');}
+  full.click();assert.deepEqual(h.openedTabs,[full.href]);assert.equal(h.hash,hash);
+  popup.querySelector('button').click();assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null);assert.equal(h.document.activeElement,opener);
+  assert.equal(JSON.stringify(spell),before);assert.equal(magic.getAttribute('aria-selected'),'true');
+});
+
+test('monster spell popup loading keeps only the latest request and cannot reopen after closing or navigation',async()=>{
+  const gate=deferred(),monster=entry('Paper mage','Wizards',{hp:22,spell_references:[{name:'First',group:'Arcane spells'},{name:'Second',group:'Arcane spells'}]});
+  const h=boot({monsters:[monster],spells:[entry('First','Arcane spells',{effect:'First complete effect.'}),entry('Second','Arcane spells',{effect:'Second complete effect.'})]},'',{load:key=>key==='spells'?gate.promise:Promise.resolve()});
+  await h.route('#section=monsters&entry=Paper+mage');const [first,second]=h.reader.querySelectorAll('.monster-spell-link');
+  first.click();second.click();assert.equal(h.document.querySelectorAll('dialog.monster-spell-dialog').length,1);assert.equal(h.document.querySelector('dialog.monster-spell-dialog').querySelector('h2').textContent,'Second');
+  gate.resolve();await settle();const popup=h.document.querySelector('dialog.monster-spell-dialog');assert.match(popup.textContent,/Second complete effect/);assert.doesNotMatch(popup.textContent,/First complete effect/);
+  assert.equal(h.calls.filter(key=>key==='spells').length,1);popup.dispatch('cancel');assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null);
+  assert.equal(h.document.activeElement,first,'Esc returns to the original monster link');
+  const slow=deferred(),pending=boot({monsters:[monster],spells:[entry('First','Arcane spells')]},'',{load:key=>key==='spells'?slow.promise:Promise.resolve()});
+  await pending.route('#section=monsters&entry=Paper+mage');pending.reader.querySelector('.monster-spell-link').click();pending.document.querySelector('dialog.monster-spell-dialog').dispatch('cancel');
+  slow.resolve();await settle();assert.equal(pending.document.querySelector('dialog.monster-spell-dialog'),null);
+  first.click();await h.route('#section=monsters');assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null,'navigation closes the old spell');
+});
+
+test('missing ambiguous or unavailable monster spells keep a useful new-tab fallback',async()=>{
+  const monster=entry('Paper mage','Wizards',{spell_references:[{name:'Missing',group:'Arcane spells'},{name:'Twin'}]}),hash='#section=monsters&entry=Paper+mage';
+  const h=boot({monsters:[monster],spells:[entry('Twin','Arcane spells',{effect:'Arcane twin.'}),entry('Twin','Mystic spells',{effect:'Mystic twin.'})]});await h.route(hash);
+  const [missing,twin]=h.reader.querySelectorAll('.monster-spell-link');missing.click();await settle();let popup=h.document.querySelector('dialog.monster-spell-dialog');
+  assert.match(popup.textContent,/not available/i);assert.equal(h.hash,hash);const full=popup.querySelector('a');assert.equal(full.target,'_blank');assert.equal(full.rel,'noopener');assert.ok(full.href.includes('entry=Missing'));
+  twin.click();await settle();popup=h.document.querySelector('dialog.monster-spell-dialog');assert.match(popup.textContent,/more than one/i);assert.doesNotMatch(popup.textContent,/Arcane twin\.|Mystic twin\./);assert.equal(h.hash,hash);
+  const fallback=boot({monsters:[monster],spells:[]},'',{modalUnavailable:true});await fallback.route(hash);const anchor=fallback.reader.querySelector('.monster-spell-link');anchor.click();
+  assert.equal(fallback.document.querySelector('dialog.monster-spell-dialog'),null);assert.deepEqual(fallback.openedTabs,[anchor.href]);assert.equal(fallback.hash,hash);assert.equal(anchor.rel,'noopener');
+  const failed=boot({monsters:[monster],spells:[entry('Missing','Arcane spells')]},'',{load:key=>key==='spells'?Promise.reject(new Error('Offline')):Promise.resolve()});await failed.route(hash);failed.reader.querySelector('.monster-spell-link').click();await settle();
+  assert.match(failed.document.querySelector('dialog.monster-spell-dialog').textContent,/could not load/i);assert.equal(failed.hash,hash);
+});
+
+test('monster spell popup delegation works from a nested editor dialog and preserves modified clicks',async()=>{
+  const h=boot({monsters:[entry('Paper mage','Wizards',{spell_references:[{name:'Paper light',group:'Arcane cantrips'}]})],spells:[entry('Paper light','Arcane cantrips',{effect:'Every current light rule.'})]});
+  await h.route('#section=monsters&entry=Paper+mage');const hash=h.hash,anchor=h.reader.querySelector('.monster-spell-link');
+  for(const extra of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{button:1}])anchor.click(extra);
+  assert.equal(h.openedTabs.length,4);assert.equal(h.hash,hash);assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null);assert.ok(!h.calls.includes('spells'));
+  const editor=h.document.createElement('dialog'),preview=h.document.createElement('a');preview.className='monster-spell-link';preview.href=anchor.href;preview.textContent=anchor.textContent;editor.append(preview);h.document.body.append(editor);editor.showModal();preview.focus();preview.click();await settle();
+  const popup=h.document.querySelector('dialog.monster-spell-dialog');assert.match(popup.textContent,/Every current light rule/);assert.equal(editor.open,true);popup.dispatch('cancel');assert.equal(h.document.activeElement,preview);assert.equal(editor.open,true);assert.equal(h.hash,hash);
+});
+
+test('following a summoned monster spell inside the popup reuses the dialog and returns to the original monster',async()=>{
+  const first=entry('Call paper','Arcane spells',{effect:'Complete calling instructions.',summons:[{monster:'Paper familiar'}]}),second=entry('Paper light','Arcane cantrips',{effect:'Complete familiar light instructions.'});
+  const h=boot({monsters:[entry('Paper mage','Wizards',{spell_references:[{name:first.name,group:first.group}]}),entry('Paper familiar','Wizards',{spell_references:[{name:second.name,group:second.group}]})],spells:[first,second]});
+  await h.route('#section=monsters&entry=Paper+mage');const hash=h.hash,opener=h.reader.querySelector('.monster-spell-link');opener.focus();opener.click();await settle();
+  const popup=h.document.querySelector('dialog.monster-spell-dialog'),nested=popup.querySelector('.monster-spell-link');assert.ok(nested);nested.click();await settle();
+  assert.equal(h.document.querySelectorAll('dialog.monster-spell-dialog').length,1);assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),popup);assert.match(popup.textContent,/Complete familiar light instructions/);assert.doesNotMatch(popup.textContent,/Complete calling instructions/);
+  popup.dispatch('cancel');assert.equal(h.document.activeElement,opener);assert.equal(h.hash,hash);
 });
 
 test('monster browse keeps active filters visible and removes one without resetting the others', async () => {

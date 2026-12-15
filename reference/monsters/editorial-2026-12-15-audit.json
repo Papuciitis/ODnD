@@ -1,0 +1,820 @@
+{
+  "date": "2026-12-15",
+  "base_commit": "fe6cc57b7176413c838f01de6aa5e45cebe7f9f6",
+  "audited_family_files": 51,
+  "audited_monsters": 586,
+  "changed_files": 24,
+  "changed_monsters": 85,
+  "field_edits": 101,
+  "changes": [
+    {
+      "file": "data/monsters/elementals.yaml",
+      "monster": "Cosmic Trigon",
+      "field": "meta",
+      "before": "lage elemental, eldritch",
+      "after": "Large elemental, eldritch",
+      "reason": "Correct the clear misspelling lage to Large in the creature size description."
+    },
+    {
+      "file": "data/monsters/mistfolk.yaml",
+      "monster": "Mistfolk Cursecaster",
+      "field": "spell_references.4.current_rule.effect",
+      "before": "As an action, push your open palm and conjure a pushing force, doing one of the following:\n\n* Create a ray of force up to a range of 30ft. Creatures hit by the ray must make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.\n* Create a 20ft cone of force. Creatures hit by the cone must make a dexterity save, taking 3d4 bludgeoninng damage on a failure and half as much on a success.\n\nOr as a reaction to an enemy entering 15 of you, you may force them to make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.\n\nCreatures that critically fail their dexterity save are knocked prone.",
+      "after": "As an action, push your open palm and conjure a pushing force, doing one of the following:\n\n* Create a ray of force up to a range of 30ft. Creatures hit by the ray must make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.\n* Create a 20ft cone of force. Creatures hit by the cone must make a dexterity save, taking 3d4 bludgeoning damage on a failure and half as much on a success.\n\nOr as a reaction to an enemy entering 15 of you, you may force them to make a dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.\n\nCreatures that critically fail their dexterity save are knocked prone.",
+      "reason": "Correct the misspelled damage type in the copied Palm of Force rule."
+    },
+    {
+      "file": "data/monsters/constructs.yaml",
+      "monster": "Scrapwork Elf",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Celestial Storm Dragon",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/elementals.yaml",
+      "monster": "Storm Elemental",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/fiends.yaml",
+      "monster": "Emberhorn Satyr",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/humanoid-horrors.yaml",
+      "monster": "Pale Elf Bloodfeeder",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/monstrosities.yaml",
+      "monster": "Stormcrowned Sky Titan",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/monstrosities.yaml",
+      "monster": "Thornback Land Titan",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/monstrosities.yaml",
+      "monster": "Horror Hare",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove a pure no-equipment placeholder and its redundant bookkeeping sentence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Aetherium Alloy Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Aetherium Alloy Dragon Sovereign",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Cerithal Stone Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Dyspraxium Salt Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Erbion Essence Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Euralite Gem Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Holmara Rock Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Lanthara Crystal Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Neodrakite Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Samarkium Ore Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Terbithal Resin Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Thulmara Dust Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Adult Ytriun Metal Dragon",
+      "field": "status",
+      "before": "Converted homebrew",
+      "after": null,
+      "reason": "Remove the active conversion-origin label; preserve its text in reference evidence."
+    },
+    {
+      "file": "data/monsters/aberrations.yaml",
+      "monster": "Memory Devourer",
+      "field": "status",
+      "before": "Converted with an existing Aboleth action profile; encounter difficulty unassessed",
+      "after": "Encounter difficulty unassessed",
+      "reason": "Remove the conversion aside while retaining the meaningful encounter-difficulty warning."
+    },
+    {
+      "file": "data/monsters/beasts.yaml",
+      "monster": "Mindleech Mole",
+      "field": "actions.2.description",
+      "before": "Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner or exact location. This is a creature sense, not a new player spell.",
+      "after": "Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner or exact location. This is a creature sense.",
+      "reason": "Remove the player-spell publication aside while retaining the creature-sense classification."
+    },
+    {
+      "file": "data/monsters/dragons.yaml",
+      "monster": "Young Cave Dragon",
+      "field": "actions.5.description",
+      "before": "Creates a 10-ft.-radius sphere of magical darkness centered on itself for up to 1 minute, requiring concentration. A bonus action can increase the radius by 5 ft., to a maximum 20 ft. The sphere ends if the dragon leaves its area. Ordinary darkvision cannot see through it, but its blindsight works. Does not create a new player spell.",
+      "after": "Creates a 10-ft.-radius sphere of magical darkness centered on itself for up to 1 minute, requiring concentration. A bonus action can increase the radius by 5 ft., to a maximum 20 ft. The sphere ends if the dragon leaves its area. Ordinary darkvision cannot see through it, but its blindsight works.",
+      "reason": "Remove a publication aside that adds no creature rule."
+    },
+    {
+      "file": "data/monsters/elementals.yaml",
+      "monster": "Boulder Hermit",
+      "field": "actions.4.description",
+      "before": "Animates up to two adjacent boulders using the existing Boulder Guardian monster profile for 1 minute, requiring concentration. They act after the boulder hermit and take only a move plus Dodge unless it spends a bonus action commanding one shared target; then each may use its normal action. They have no reactions and cannot spawn or summon. They return to ordinary stone when the effect ends. Two active boulders maximum; this is a creature power, not a new player spell.",
+      "after": "Animates up to two adjacent boulders using the existing Boulder Guardian monster profile for 1 minute, requiring concentration. They act after the boulder hermit and take only a move plus Dodge unless it spends a bonus action commanding one shared target; then each may use its normal action. They have no reactions and cannot spawn or summon. They return to ordinary stone when the effect ends. Two active boulders maximum; this is a creature power.",
+      "reason": "Remove the player-spell publication aside while retaining the creature-power classification."
+    },
+    {
+      "file": "data/monsters/elementals.yaml",
+      "monster": "Djinn Enchanter",
+      "field": "traits.0.description",
+      "before": "The listed magical actions are self-contained creature powers. They require no material components or spell slots and grant no player spells. Unless an action states otherwise, activation costs one action. The djinn can concentrate on only one power at a time, using the current concentration rules. A use marked /24h becomes available again 24 hours after it is spent. Recharge rolls 1d6 at the start of the djinn's turn while the power is expended.",
+      "after": "The listed magical actions are self-contained creature powers. They require no material components or spell slots. Unless an action states otherwise, activation costs one action. The djinn can concentrate on only one power at a time, using the current concentration rules. A use marked /24h becomes available again 24 hours after it is spent. Recharge rolls 1d6 at the start of the djinn's turn while the power is expended.",
+      "reason": "Remove the player-spell publication aside; component and spell-slot exemptions remain."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Woodland Elf Nurturer",
+      "field": "actions.4.description",
+      "before": "Action; touch an actual humanoid corpse within 5 ft. At most two Thornbound Saplings may be active from this nurturer, including planted seeds; at the limit the action fails without consuming a corpse. The corpse is consumed once when planted and is unavailable for another seed; cannot target a living creature or a corpse already consumed/used for this feature. If the planted remains take fire damage before the start of the nurturer’s next turn, the seed is destroyed. Otherwise one Thornbound Sapling emerges then in the remains’ space or nearest unoccupied space within 5 ft. It lasts at most one day, acts immediately after the nurturer on the same initiative, and disappears at 0 HP, duration expiry or the nurturer’s death. One bonus action commands all its saplings for that round; without a command they only Dodge/defend, moving at most to avoid an immediate hazard. They cannot plant seeds, reproduce, resurrect a corpse or provide permanent equipment. Uses the complete Thornbound Sapling profile; this is NPC growth magic, not a player summon spell.",
+      "after": "Action; touch an actual humanoid corpse within 5 ft. At most two Thornbound Saplings may be active from this nurturer, including planted seeds; at the limit the action fails without consuming a corpse. The corpse is consumed once when planted and is unavailable for another seed; cannot target a living creature or a corpse already consumed/used for this feature. If the planted remains take fire damage before the start of the nurturer’s next turn, the seed is destroyed. Otherwise one Thornbound Sapling emerges then in the remains’ space or nearest unoccupied space within 5 ft. It lasts at most one day, acts immediately after the nurturer on the same initiative, and disappears at 0 HP, duration expiry or the nurturer’s death. One bonus action commands all its saplings for that round; without a command they only Dodge/defend, moving at most to avoid an immediate hazard. They cannot plant seeds, reproduce, resurrect a corpse or provide permanent equipment. Uses the complete Thornbound Sapling profile; this is NPC growth magic.",
+      "reason": "Remove the player-spell publication aside while retaining the NPC growth-magic classification."
+    },
+    {
+      "file": "data/monsters/monstrosities.yaml",
+      "monster": "Temple Saurian Titan",
+      "field": "actions.4.description",
+      "before": "As an action with verbal and somatic components, cast a self-only innate spell without a slot or material component. Gain the current Ethereal condition for up to 8 hours, without concentration; it may end the spell early with an action. One use, regained after 24 hours. While Ethereal it is visible as a ghostly image, immune to physical damage, unable to attack or meaningfully affect the Material world, and has perfect darkvision. It may walk on solid surfaces and pass through solids at its fastest climb, swim or fly speed, here swim 30 ft. This grants no independent flying speed. Ending the state inside solid matter shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and slowing powers cannot affect material creatures while it is Ethereal. Other damage/effects follow their normal rules; this state changes its condition rather than transporting it to another plane. This spell uses the referenced seventh-level Etherealness timing/components with the current Ethereal rules, and adds no player spell.",
+      "after": "As an action with verbal and somatic components, cast a self-only innate spell without a slot or material component. Gain the current Ethereal condition for up to 8 hours, without concentration; it may end the spell early with an action. One use, regained after 24 hours. While Ethereal it is visible as a ghostly image, immune to physical damage, unable to attack or meaningfully affect the Material world, and has perfect darkvision. It may walk on solid surfaces and pass through solids at its fastest climb, swim or fly speed, here swim 30 ft. This grants no independent flying speed. Ending the state inside solid matter shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and slowing powers cannot affect material creatures while it is Ethereal. Other damage/effects follow their normal rules; this state changes its condition rather than transporting it to another plane. This spell uses the referenced seventh-level Etherealness timing/components with the current Ethereal rules.",
+      "reason": "Remove the player-spell publication aside; the specified Etherealness timing and components remain."
+    },
+    {
+      "file": "data/monsters/aberrations.yaml",
+      "monster": "Aether-Warped Elf Elder",
+      "field": "description",
+      "before": "A rare magical transformation has turned this individual into a massive, slow body borne by tentacles. Its altered mind and anatomy do not describe the natural fate of elderly elves.",
+      "after": "A rare magical transformation has turned this individual into a massive, slow body borne by tentacles.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Radiant Elf Healer",
+      "field": "description",
+      "before": "Radiant healers carry shaded lamps and clean bandages to places where old curses have left people afraid to touch one another. Their luminous blood is a local magical adaptation; neither age nor elven ancestry inevitably leads to this condition.",
+      "after": "Radiant healers carry shaded lamps and clean bandages to places where old curses have left people afraid to touch one another. Their luminous blood is a local magical adaptation.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Elven Evoker",
+      "field": "description",
+      "before": "A mobile battle mage trained to clear routes for defenders. Its destructive magic is personal schooling, independent of ancestry.",
+      "after": "A mobile battle mage trained to clear routes for defenders. Its destructive magic is personal schooling.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Winged Elf Skirmisher",
+      "field": "description",
+      "before": "A feather-winged border guard who trades altitude for light equipment. Wings are a particular inherited magical adaptation, not part of ordinary elf anatomy.",
+      "after": "A feather-winged border guard who trades altitude for light equipment. Wings are a particular inherited magical adaptation.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Bright Elf Lightbearer",
+      "field": "description",
+      "before": "A light-infused shrine guardian. This particular elf has undergone a celestial transformation; it is not evidence that all bright lineages are celestial.",
+      "after": "A light-infused shrine guardian. This particular elf has undergone a celestial transformation.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Woodshaper Elf Militia",
+      "field": "description",
+      "before": "A village defender familiar with cultivated tree dwellings and narrow woodland paths. Settled forestry is a local practice rather than a universal elven creed.",
+      "after": "A village defender familiar with cultivated tree dwellings and narrow woodland paths.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Woodland Elf Nurturer",
+      "field": "description",
+      "before": "A horticultural guardian whose bramble wraps protect living groves. Corpse-seed magic is a particular druidic practice and is never an automatic destiny for dead elves.",
+      "after": "A horticultural guardian whose bramble wraps protect living groves. Corpse-seed magic is a particular druidic practice.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Elven Grove Sage",
+      "field": "description",
+      "before": "A senior woodland adviser who reads soil, tends difficult paths and sometimes bonds with a giant owl. Knowledge is shared through trust rather than a fixed named forest or patron.",
+      "after": "A senior woodland adviser who reads soil, tends difficult paths and sometimes bonds with a giant owl. Knowledge is shared through trust.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Sun Elf Loremaster",
+      "field": "description",
+      "before": "A keeper of memory who calls temporary ancestral echoes and displaces foes with a gilded staff. Its traditions need no universal elven patron or hostility toward outsiders.",
+      "after": "A keeper of memory who calls temporary ancestral echoes and displaces foes with a gilded staff.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Blue Elf Spellcatcher",
+      "field": "description",
+      "before": "A rare magical attractor trained to catch and redirect hostile workings. Individual instruction determines its use; no royal academy or named ruler is required.",
+      "after": "A rare magical attractor trained to catch and redirect hostile workings. Individual instruction determines its use.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/fiends.yaml",
+      "monster": "Emberhorn Satyr",
+      "field": "description",
+      "before": "A horned pact-fiend wields heat through claw and gesture. Some were transformed horned elves; this origin is optional and says nothing about ordinary satyrs or elven houses.",
+      "after": "A horned pact-fiend wields heat through claw and gesture. Some were transformed horned elves.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/fiends.yaml",
+      "monster": "Gloamknife Satyr",
+      "field": "description",
+      "before": "A transformed horned infiltrator shapes a dark blade and uses broken light to disappear. Its corruption is an individual history, not a universal ancestral alignment.",
+      "after": "A transformed horned infiltrator shapes a dark blade and uses broken light to disappear.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/humanoid-horrors.yaml",
+      "monster": "Pale Elf Bloodfeeder",
+      "field": "description",
+      "before": "Pallid transformed predators hunt in packs, feeding to mend their wounds. This altered body is neither an ordinary elf lineage nor the inevitable result of elven age.",
+      "after": "Pallid transformed predators hunt in packs, feeding to mend their wounds.",
+      "reason": "Remove an editorial ancestry or setting caveat without changing the creature description or rules."
+    },
+    {
+      "file": "data/monsters/elementals.yaml",
+      "monster": "Boulder Hermit",
+      "field": "actions.3.description",
+      "before": "Raises up to three contiguous 5-ft. stone panels within 30 ft., each AC 17 and HP 20, for 1 minute. Requires concentration; only one wall can be active. The wall cannot form through creatures, and creatures in its path choose either side. Alternatively makes a 10-ft. square of stone muddy difficult terrain for the duration. This is a monster power, not a new Geomancy spell.",
+      "after": "Raises up to three contiguous 5-ft. stone panels within 30 ft., each AC 17 and HP 20, for 1 minute. Requires concentration; only one wall can be active. The wall cannot form through creatures, and creatures in its path choose either side. Alternatively makes a 10-ft. square of stone muddy difficult terrain for the duration. This is a monster power.",
+      "reason": "Remove the new-spell publication aside while retaining the monster-power classification."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Corrupted Elf Avenger",
+      "field": "traits.2.description",
+      "before": "Advantage on Intimidation checks against elves and fae who can understand it; this reflects its practiced accusations, not a universal elven feud.",
+      "after": "Advantage on Intimidation checks against elves and fae who can understand it; this reflects its practiced accusations.",
+      "reason": "Remove an editorial ancestry caveat; the exact Intimidation benefit and its practiced-accusation description remain."
+    },
+    {
+      "file": "data/monsters/elves.yaml",
+      "monster": "Elven Evoker",
+      "field": "actions.1.description",
+      "before": "Ranged spell attack: +5 to hit, range 90 ft., one target; Block DC 13. Unblocked strike: 4d6 + 3 force damage. Action, verbal and somatic; this is a trained NPC evocation, not a player cantrip.",
+      "after": "Ranged spell attack: +5 to hit, range 90 ft., one target; Block DC 13. Unblocked strike: 4d6 + 3 force damage. Action, verbal and somatic; this is a trained NPC evocation.",
+      "reason": "Remove the player-cantrip publication aside while retaining the trained NPC evocation classification."
+    },
+    {
+      "file": "data/monsters/objects.yaml",
+      "monster": "Infernal Portal",
+      "field": "unstable_table.rows[2][1]",
+      "before": "Summon3d4 Infernal Hounds.",
+      "after": "Summon 3d4 Infernal Hounds.",
+      "reason": "Restore missing spaces without changing dice or HP."
+    },
+    {
+      "file": "data/monsters/objects.yaml",
+      "monster": "Infernal Portal",
+      "field": "unstable_table.rows[3][1]",
+      "before": "Summon1d4 Infernal Saboteurs.",
+      "after": "Summon 1d4 Infernal Saboteurs.",
+      "reason": "Restore missing spaces without changing dice or HP."
+    },
+    {
+      "file": "data/monsters/objects.yaml",
+      "monster": "Infernal Portal",
+      "field": "unstable_table.rows[4][1]",
+      "before": "Summon1d2 Infernal Behemoths.",
+      "after": "Summon 1d2 Infernal Behemoths.",
+      "reason": "Restore missing spaces without changing dice or HP."
+    },
+    {
+      "file": "data/monsters/objects.yaml",
+      "monster": "Infernal Portal",
+      "field": "unstable_table.rows[5][1]",
+      "before": "Regain6d10 +30 HP, up to200.",
+      "after": "Regain 6d10 + 30 HP, up to 200.",
+      "reason": "Restore missing spaces without changing dice or HP."
+    },
+    {
+      "file": "data/monsters/oozes.yaml",
+      "monster": "Coalescent Ooze",
+      "field": "multiattack",
+      "before": "The source permits repeated physical attacks: Pseudopod (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.",
+      "after": "Repeated physical attacks are permitted: Pseudopod (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.",
+      "reason": "State the repeated-attack rule directly without source attribution."
+    },
+    {
+      "file": "data/monsters/oozes.yaml",
+      "monster": "Id Ooze",
+      "field": "actions[2].description",
+      "before": "One creature with a mind within 30 ft. makes a DC 21 WIS save. Failure: Confused until the end of its next turn; success: unaffected. This is a monster-specific CON-based psionic power, with no new player spell.",
+      "after": "One creature with a mind within 30 ft. makes a DC 21 WIS save. Failure: Confused until the end of its next turn; success: unaffected. This is a monster-specific CON-based psionic power.",
+      "reason": "Remove redundant bookkeeping about a new player spell while preserving the CON-based psionic power."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "Orc-Ogre Club Brute",
+      "field": "height",
+      "before": "8 feet 1 inches",
+      "after": "8 feet 1 inch",
+      "reason": "Correct singular inch after 1; height is unchanged."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "Half-Orc Spellbinder",
+      "field": "actions[2].description",
+      "before": "Spell: Acid bolt (Arcane spells).\n\nCasting: 1 action.\n\nRange: ranged 40/80 foot spell attack.\n\nComponents: verbal, somatic, material(1 phial of salt worth 1 gold).\n\nAs an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.\n\nMonster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.",
+      "after": "Spell: Acid bolt (Arcane spells).\n\nCasting: 1 action.\n\nRange: ranged 40/80 foot spell attack.\n\nComponents: verbal, somatic, material (1 phial of salt worth 1 gold).\n\nAs an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.\n\nMonster spell attack +4; ordinary Block DC 12. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.",
+      "reason": "Restore the missing space before the material-component parenthesis."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "Half-Orc Spellbinder",
+      "field": "spell_references[0].current_rule",
+      "before": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: Instant.\n\nComponents: verbal, somatic, material (8 daggers.\n\nAs an action, cause 8 daggers to levitate around you, granting them a +1 bonus and making them scale with your casting bonus. You can order the daggers to either attack or surround a target within range. When attacking, make a ranged spell attack for each dagger. A dagger that hits the target is dispelled.\nWhen ordered to surround, the target can make a dexterity save to try and avoid being encircled.\nThe daggers have advantage to hit against an encircled target, and an encircled target cannot move.",
+      "after": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: Instant.\n\nComponents: verbal, somatic, material (8 daggers).\n\nAs an action, cause 8 daggers to levitate around you, granting them a +1 bonus and making them scale with your casting bonus. You can order the daggers to either attack or surround a target within range. When attacking, make a ranged spell attack for each dagger. A dagger that hits the target is dispelled.\nWhen ordered to surround, the target can make a dexterity save to try and avoid being encircled.\nThe daggers have advantage to hit against an encircled target, and an encircled target cannot move.",
+      "reason": "Close the material-component parenthesis; the eight-dagger requirement is unchanged."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "Half-Orc Spellbinder",
+      "field": "spell_references[2].current_rule",
+      "before": "Casting: 1 action.\n\nRange: ranged 40/80 foot spell attack.\n\nComponents: verbal, somatic, material(1 phial of salt worth 1 gold).\n\nAs an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.",
+      "after": "Casting: 1 action.\n\nRange: ranged 40/80 foot spell attack.\n\nComponents: verbal, somatic, material (1 phial of salt worth 1 gold).\n\nAs an action, launch a bolt of acid at a target within range as a spell attack, dealing 2d8 + casting bonus acid damage. A hit creature continues to take 1d4 acid damage at the start of their turn for the next 1d4 turns even if they block the attack.",
+      "reason": "Restore the missing space before the material-component parenthesis."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "High Forest Orc",
+      "field": "actions[0].description",
+      "before": "Make two Raiders Axe attacks, or two Longbow shots if it can pay the intervening Reload I cost. Resolve each attack and Block separately.",
+      "after": "Make two Raider's Axe attacks, or two Longbow shots if it can pay the intervening Reload I cost. Resolve each attack and Block separately.",
+      "reason": "Correct the possessive spelling to the existing equipment name Raider's Axe."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "High Forest Orc",
+      "field": "actions[1].name",
+      "before": "Raiders Axe",
+      "after": "Raider's Axe",
+      "reason": "Correct the possessive spelling to the existing equipment name Raider's Axe."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "High Forest Orc",
+      "field": "actions[3].description",
+      "before": "Spend its bonus action or move action while taking its Attack action (including its listed Multiattack), replacing one weapon attack. Make a Raiders Axe attack; the target has disadvantage on its Block check (current Raiders axe Chop).",
+      "after": "Spend its bonus action or move action while taking its Attack action (including its listed Multiattack), replacing one weapon attack. Make a Raider's Axe attack; the target has disadvantage on its Block check (current Raider's Axe Chop).",
+      "reason": "Correct the possessive spelling to the existing equipment name Raider's Axe."
+    },
+    {
+      "file": "data/monsters/phantasms.yaml",
+      "monster": "Lesser Phantasm",
+      "field": "notes",
+      "before": "Provisional profile for author review. The author supplied the new phantasm creature type, Lesser Phantasm name, psychic-damaging creature concept, disbelief property and disappearance at 0 HP. Medium size, CR 1/4, AC 12, 14 HP, 30 ft. speed, ability scores, proficiency +2, attack +4, Block DC 12, 1d6 + 2 damage, standalone disbelief DC 12, senses and language are proposed playable values. They are not approved numerical rules. The creating spell supplies control, initiative, duration and eligible targets. The author supplied Nightmare Strike's 5d10 psychic damage, two death saves and breakout visibility, plus Phantasm Resistances, perception of reality and disappearance when the creating spell ends. Whether breaking free changes eligible interactions beyond making the phantasm visible remains unspecified.",
+      "after": "Statistics are provisional and not approved numerical rules. The creating spell supplies control, initiative, duration and eligible targets. Whether breaking free changes eligible interactions beyond making the phantasm visible remains unspecified.",
+      "reason": "Remove author/conversion bookkeeping while retaining the provisional warning, creating-spell scope and unresolved breakout qualifier; exact original notes archived."
+    },
+    {
+      "file": "data/monsters/plants.yaml",
+      "monster": "Elder Grove Shepherd",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove empty-equipment boilerplate; natural attacks and innate defenses remain in their rules fields."
+    },
+    {
+      "file": "data/monsters/plants.yaml",
+      "monster": "Spellward Grove Sentinel",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove empty-equipment boilerplate; natural attacks and innate defenses remain in their rules fields."
+    },
+    {
+      "file": "data/monsters/plants.yaml",
+      "monster": "Thornbound Sapling",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove empty-equipment boilerplate; natural attacks and innate defenses remain in their rules fields."
+    },
+    {
+      "file": "data/monsters/plants.yaml",
+      "monster": "Awakened Grove Tree",
+      "field": "equipment",
+      "before": "None. Natural attacks and innate defenses are not worn equipment.",
+      "after": null,
+      "reason": "Remove empty-equipment boilerplate; natural attacks and innate defenses remain in their rules fields."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Assassin",
+      "field": "equipment[0].description",
+      "before": "Trained light armor; current Block donor only, with no equipment Block. Printed AC 18 and speed remain fixed; no current armor AC replacement is applied.",
+      "after": "Trained light armor; no equipment Block. Printed AC 18 and speed remain fixed; no current armor AC replacement is applied.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Night Scout",
+      "field": "equipment[0].description",
+      "before": "Trained light armor; current Block donor only, with no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.",
+      "after": "Trained light armor; no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Infiltrator",
+      "field": "equipment[0].description",
+      "before": "Trained light armor; current Block donor only, with no equipment Block. Printed AC 16 and speed remain fixed; no current armor AC replacement is applied.",
+      "after": "Trained light armor; no equipment Block. Printed AC 16 and speed remain fixed; no current armor AC replacement is applied.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Longrifle Sharpshooter",
+      "field": "equipment[0].description",
+      "before": "Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.",
+      "after": "Trained light armor; no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Poison Grenadier",
+      "field": "equipment[0].description",
+      "before": "Trained medium armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "after": "Trained medium armor supplies 1 armor Block and an initiative floor of 1. Printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Heavy Infantry",
+      "field": "equipment[0].description",
+      "before": "Trained heavy armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "after": "Trained heavy armor supplies 1 armor Block and an initiative floor of 1. Printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Warlord",
+      "field": "equipment[0].description",
+      "before": "Trained heavy armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "after": "Trained heavy armor supplies 1 armor Block and an initiative floor of 1. Printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Foot Soldier",
+      "field": "equipment[0].description",
+      "before": "Trained light armor; current Block donor only, with no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.",
+      "after": "Trained light armor; no equipment Block. Printed AC 15 and speed remain fixed; no current armor AC replacement is applied.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Foot Soldier",
+      "field": "equipment[1].description",
+      "before": "Trained heavy shield supplies the source’s +2 AC and 1 rested Block. Shield-dependent benefits require it to be wielded. The profile uses only its declared AC/Block benefits, not extra unlisted attacks or maneuvers.",
+      "after": "Trained heavy shield supplies +2 AC and 1 rested Block. Shield-dependent benefits require it to be wielded. The profile uses only its declared AC/Block benefits, not extra unlisted attacks or maneuvers.",
+      "reason": "Remove unnecessary source attribution while preserving shield AC and Block rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Hellfire Crew",
+      "field": "equipment[0].description",
+      "before": "Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.",
+      "after": "Trained light armor; no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Rotary Gun Crew",
+      "field": "equipment[0].description",
+      "before": "Trained light armor; current Block donor only, with no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.",
+      "after": "Trained light armor; no equipment Block. Printed AC 14 and speed remain fixed; no current armor AC replacement is applied.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/ratfolk.yaml",
+      "monster": "Ratfolk Poison Mortar Crew",
+      "field": "equipment[0].description",
+      "before": "Trained medium armor supplies 1 armor Block and an initiative floor of 1. This is a Block/training donor; printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "after": "Trained medium armor supplies 1 armor Block and an initiative floor of 1. Printed AC/speed remain fixed and no additional equipment reduction is added.",
+      "reason": "Remove conversion-donor jargon while preserving training, Block, fixed AC/speed and equipment reduction rules."
+    },
+    {
+      "file": "data/monsters/scorpions.yaml",
+      "monster": "Giant Scorpion",
+      "field": "traits[0].description",
+      "before": "Perceives its surroundings within the printed radius without relying on sight (existing SRD blindsight sense).",
+      "after": "Perceives its surroundings within the printed radius without relying on sight.",
+      "reason": "Remove redundant source bookkeeping from the active blindsight description."
+    },
+    {
+      "file": "data/monsters/scorpions.yaml",
+      "monster": "Girtablilu",
+      "field": "additional_rules",
+      "before": "Senses passive Perception 15\nLanguages Sylvian, Girtablilu\nChallenge 5 (1,800 XP)",
+      "after": "Senses passive Perception 15\nLanguages Sylvan, Girtablilu\nChallenge 5 (1,800 XP)",
+      "reason": "Correct the language name to canonical Sylvan."
+    },
+    {
+      "file": "data/monsters/scorpions.yaml",
+      "monster": "Girtablilu",
+      "field": "languages",
+      "before": "Sylvian, Girtablilu",
+      "after": "Sylvan, Girtablilu",
+      "reason": "Correct the language name to canonical Sylvan."
+    },
+    {
+      "file": "data/monsters/spellcasters.yaml",
+      "monster": "Hellborn Battle Mage",
+      "field": "spell_references[4].current_rule",
+      "before": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)",
+      "after": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)",
+      "reason": "Restore the missing space before the material-component parenthesis."
+    },
+    {
+      "file": "data/monsters/spellcasters.yaml",
+      "monster": "Hellborn Battle Mage",
+      "field": "spell_references[11].current_rule",
+      "before": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)",
+      "after": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)",
+      "reason": "Restore the missing space before the material-component parenthesis."
+    },
+    {
+      "file": "data/monsters/spellcasters.yaml",
+      "monster": "Wasteland Magister",
+      "field": "actions[2].description",
+      "before": "Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.",
+      "after": "Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted.",
+      "reason": "Remove redundant bookkeeping about character spell grants; casting costs, spells, uses and limits remain unchanged."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Graveworm Colossus",
+      "field": "spell_references[5].current_rule",
+      "before": "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: semantic.\n\nAs an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.",
+      "after": "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: somatic.\n\nAs an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.",
+      "reason": "Correct semantic to somatic, matching current Minor Invisibility components."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Unborn Death Colossus",
+      "field": "spell_references[0].current_rule",
+      "before": "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: semantic.\n\nAs an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.",
+      "after": "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: somatic.\n\nAs an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.",
+      "reason": "Correct semantic to somatic, matching current Minor Invisibility components."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Ghoul Necromancer",
+      "field": "actions[5].description",
+      "before": "Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.",
+      "after": "Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No Mana or fast-casting action is granted.",
+      "reason": "Remove redundant bookkeeping about character spell grants; casting costs, spells, uses and limits remain unchanged."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Animated Skull",
+      "field": "notes[1]",
+      "before": "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.",
+      "after": null,
+      "reason": "Move spreadsheet-import bookkeeping out of active notes; exact evidence archived."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Animated Skeleton",
+      "field": "notes[1]",
+      "before": "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.",
+      "after": null,
+      "reason": "Move spreadsheet-import bookkeeping out of active notes; exact evidence archived."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Undead Warrior",
+      "field": "speed",
+      "before": "30ft",
+      "after": "30 ft.",
+      "reason": "Restore the missing space in the movement unit; speed is unchanged."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Skeleton Servant",
+      "field": "speed",
+      "before": "30ft",
+      "after": "30 ft.",
+      "reason": "Restore the missing space in the movement unit; speed is unchanged."
+    },
+    {
+      "file": "data/monsters/guards-and-knights.yaml",
+      "monster": "Armored Greatsword Knight",
+      "field": "armor_reference",
+      "before": "Existing Plated armor suit; armor Block 2, Protection 3. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.",
+      "after": "Plated armor suit; armor Block 2, Protection 3. Trained with this armor. Use the listed creature AC and speed.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/insectfolk.yaml",
+      "monster": "Formicid Spear Guard",
+      "field": "armor_reference",
+      "before": "Existing Chain shirt; armor Block 1, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.",
+      "after": "Chain shirt; armor Block 1, Protection 0. Trained with this armor. Use the listed creature AC and speed.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/lionfolk.yaml",
+      "monster": "Lionfolk Greataxe Captain",
+      "field": "armor_rules",
+      "before": "Plated armor suit. Block 2, Protection 3, Physical reduction 2, Bulk 9, Slow 4. Fixed creature AC 18 and speed 35 ft. are retained as printed monster statistics, rather than recalculated as a player build.",
+      "after": "Plated armor suit. Block 2, Protection 3, Physical reduction 2, Bulk 9, Slow 4. Use the listed creature AC 18 and speed 35 ft.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/ogres.yaml",
+      "monster": "Ratborn Ogre with Crushing Gauntlets",
+      "field": "armor_reference",
+      "before": "Reinforced plate harness: source AC 18; current Plated armor suit supplies the Block-2 donor.",
+      "after": "Reinforced plate harness: AC 18; Plated armor suit with Block 2.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/ogres.yaml",
+      "monster": "Ratborn Ogre with Lightning Gauntlets",
+      "field": "armor_reference",
+      "before": "Reinforced plate harness: source AC 18; current Plated armor suit supplies the Block-2 donor.",
+      "after": "Reinforced plate harness: AC 18; Plated armor suit with Block 2.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/ogres.yaml",
+      "monster": "Ratborn Ogre with Drill Fists",
+      "field": "armor_reference",
+      "before": "Drilling plate harness: source AC 16; current Chain coat supplies the Block-1 donor.",
+      "after": "Drilling plate harness: AC 16; Chain coat with Block 1.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/orcs.yaml",
+      "monster": "Gray Orc Raider",
+      "field": "armor_reference",
+      "before": "Existing Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.",
+      "after": "Leather armor; armor Block 0, Protection 0. Trained with this armor. Use the listed creature AC and speed.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/spellcasters.yaml",
+      "monster": "Storm Ginasi Druid",
+      "field": "traits.2.description",
+      "before": "Its 30-ft. hover flight is a druidic power, not a universal Ginasi lineage effect. It can hover while conscious and not Incapacitated; losing this ability while aloft makes it fall.",
+      "after": "Its 30-ft. hover flight is a druidic power. It can hover while conscious and not Incapacitated; losing this ability while aloft makes it fall.",
+      "reason": "Remove an editorial aside, preserving creature-power classification and all rules."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Ghoul Necromancer",
+      "field": "actions.8.description",
+      "before": "Touches one dead Small/Medium non-unique humanoid body, raising it as the existing Zombie profile for 1 minute with concentration. It acts immediately after the ghoul, using one move and Dodge unless the ghoul commands it with a bonus action; then it can use the Zombie's normal attack. One active raised creature, no spawning or borrowed character features; the corpse falls when the effect ends. This is a monster power, not a new summon spell.",
+      "after": "Touches one dead Small/Medium non-unique humanoid body, raising it as the existing Zombie profile for 1 minute with concentration. It acts immediately after the ghoul, using one move and Dodge unless the ghoul commands it with a bonus action; then it can use the Zombie's normal attack. One active raised creature, no spawning or borrowed character features; the corpse falls when the effect ends. This is a monster power.",
+      "reason": "Remove an editorial aside, preserving creature-power classification and all rules."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Dream Vestige",
+      "field": "actions.5.description",
+      "before": "As an action with verbal and somatic components, create an opaque 20-ft.-radius sphere of fog centered on a point within 120 ft. The fog spreads around corners and lasts up to 1 hour with concentration. Vision through, into or out of the fog is blocked; a creature relying only on sight is Blinded for purposes of seeing targets obscured by it, while blindsight and other nonvisual senses work normally. A strong wind disperses it. Only one cloud from this vestige can exist at once; creating another ends the first. This is a complete creature power, not a new player spell.",
+      "after": "As an action with verbal and somatic components, create an opaque 20-ft.-radius sphere of fog centered on a point within 120 ft. The fog spreads around corners and lasts up to 1 hour with concentration. Vision through, into or out of the fog is blocked; a creature relying only on sight is Blinded for purposes of seeing targets obscured by it, while blindsight and other nonvisual senses work normally. A strong wind disperses it. Only one cloud from this vestige can exist at once; creating another ends the first. This is a complete creature power.",
+      "reason": "Remove an editorial aside, preserving creature-power classification and all rules."
+    },
+    {
+      "file": "data/monsters/warriors.yaml",
+      "monster": "Wilderness Berserker",
+      "field": "armor_reference",
+      "before": "Existing Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.",
+      "after": "Leather armor; armor Block 0, Protection 0. Trained with this armor. Use the listed creature AC and speed.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    },
+    {
+      "file": "data/monsters/warriors.yaml",
+      "monster": "Sand Shifter Scout",
+      "field": "armor_reference",
+      "before": "Existing Leather armor; armor Block 0, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.",
+      "after": "Leather armor; armor Block 0, Protection 0. Trained with this armor. Use the listed creature AC and speed.",
+      "reason": "State armor training and fixed statistics directly; omit conversion-donor bookkeeping."
+    }
+  ],
+  "preservation": "Creature inventory/order, IDs, names, group identities, core numeric stats, ability scores, authored saves, damage defenses, upgrades/material rules and whitespace/terminal-punctuation-normalized speed compare equal. Per-audit numeric/dice checks additionally cover changed rule text."
+}

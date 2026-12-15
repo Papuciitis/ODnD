@@ -559,7 +559,7 @@ entries:
       One creature with a mind within 30 ft. makes a DC 12 WIS save. Failure: 1d6 psychic damage and Distracted until the end of its next turn; success: no effect.
   - name: Detect Active Magic
     description: |-
-      Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner or exact location. This is a creature sense, not a new player spell.
+      Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner or exact location. This is a creature sense.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.

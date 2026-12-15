@@ -48,7 +48,7 @@ entries:
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   multiattack: |-
-    The source permits repeated physical attacks: Pseudopod (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+    Repeated physical attacks are permitted: Pseudopod (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
   size: Medium
   type: ooze
   encounter_theme: Dungeons & lairs
@@ -190,7 +190,7 @@ entries:
       none.'
   - name: Mental Pulse (Recharge 5–6)
     description: |-
-      One creature with a mind within 30 ft. makes a DC 21 WIS save. Failure: Confused until the end of its next turn; success: unaffected. This is a monster-specific CON-based psionic power, with no new player spell.
+      One creature with a mind within 30 ft. makes a DC 21 WIS save. Failure: Confused until the end of its next turn; success: unaffected. This is a monster-specific CON-based psionic power.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.

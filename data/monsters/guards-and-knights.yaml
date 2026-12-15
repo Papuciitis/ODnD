@@ -188,8 +188,7 @@ entries:
       Add 2 to AC against one melee attack that would hit. The knight must see the attacker and wield a melee weapon.
   ability_score_status: sourced
   block: 2 pool / +8 check; armor floor 2
-  armor_reference: |-
-    Existing Plated armor suit; armor Block 2, Protection 3. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+  armor_reference: "Plated armor suit; armor Block 2, Protection 3. Trained with this armor. Use the listed creature AC and speed."
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium

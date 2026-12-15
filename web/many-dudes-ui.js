@@ -18,7 +18,7 @@
     const ruleLink=el("a","text-link","Read dwarf ancestry");ruleLink.href="#"+new URLSearchParams({section:"races",entry:def.race});intro.append(ruleLink);
     host.append(intro);
     const status=el("p","many-dudes-status","Loading dwarf rules and equipment…");status.setAttribute("role","status");host.append(status);
-    let catalog,selection,result,original,loadMessage="",manualConflict=false,draftStorageError="",activeSheetTab="traits",spentSpellSlots={};
+    let catalog,selection,result,original,loadMessage="",manualConflict=false,draftStorageError="",activeSheetTab="actions",spentSpellSlots={};
     const sheetScroll={};
     const controls=el("div","many-dudes-controls"),preview=el("section","many-dudes-preview"),layout=el("div","many-dudes-layout");
     preview.setAttribute("aria-label","Live creature sheet");preview.setAttribute("tabindex","0");layout.append(controls,preview);host.append(layout);

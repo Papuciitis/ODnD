@@ -24,6 +24,35 @@ const panel=(block,key)=>block.byClass('monster-tab-panel').find(node=>node.attr
 const attr=(node,key)=>node.attributes[key]??node[key];
 const rulesText=block=>['traits','actions','magic','items'].map(key=>panel(block,key)?.textContent||'').join('');
 
+test('Actions opens first when present and Traits is the next default',()=>{
+  const {views,helpers}=setup();
+  for(const [details,expected]of [[{traits:[{name:'Guard',description:'Protects its ground.'}],actions:[{name:'Claw',description:'Attack +4.'}]},'actions'],[{traits:[{name:'Guard',description:'Protects its ground.'}],spellcasting:{rules:'Cast Spark.'}},'traits'],[{spellcasting:{rules:'Cast Spark.'}},'magic']]){
+    const block=views.statblock(entry(details),helpers),tabs=block.byClass('monster-tab');
+    assert.equal(tabs.find(tab=>attr(tab,'aria-selected')==='true').textContent,expected[0].toUpperCase()+expected.slice(1));
+    assert.equal(block.byClass('monster-tab-panel').filter(p=>!p.hidden).length,1);
+  }
+});
+
+test('named rules omit terminal dots and action numbers are emphasized without changing text',()=>{
+  const {views,helpers}=setup(),description='Attack +6; reach 5 ft.; DC 14. Deal 2d6 + 3 damage, once per 2 rounds. Roll d20.\n\n* Burst: 10-foot radius; 1d4 damage.';
+  const source=entry({traits:[{name:'Keen Senses.',description:'See 60 ft.'}],actions:[{name:'Claw...',description,block_dc:'14'}],reactions:[{name:'Parry.',description:'Add +2 AC.'}]}),before=JSON.stringify(source),block=views.statblock(source,helpers);
+  assert.deepEqual(block.byClass('monster-rule-name').map(n=>n.textContent),['Keen Senses','Claw','Parry']);
+  assert.equal(panel(block,'traits').byClass('monster-action-number').length,0);
+  const numbers=panel(block,'actions').byClass('monster-action-number');
+  for(const number of ['+6','5','14','2d6 + 3','2','d20','10','1d4','+2'])assert.ok(numbers.some(n=>n.textContent===number),number);
+  assert.ok(numbers.every(n=>n.tag==='strong'));assert.match(panel(block,'actions').textContent,/reach 5 ft\.; DC 14/);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('empty equipment placeholders never create Items while real equipment remains',()=>{
+  const {views,helpers}=setup();
+  for(const equipment of ['None','None. Natural attacks and innate defenses are not worn equipment.','No equipment.','This monster has no items.','No manufactured equipment.',[{name:'Equipment',description:'This creature does not carry any items.'}]]){
+    assert.equal(panel(views.statblock(entry({equipment}),helpers),'items'),undefined,JSON.stringify(equipment));
+  }
+  const block=views.statblock(entry({equipment:[{name:'Equipment',description:'None.'},{name:'Dagger',description:'1d4 piercing.'}]}),helpers);
+  assert.match(panel(block,'items').textContent,/Dagger.*1d4 piercing/s);assert.doesNotMatch(panel(block,'items').textContent,/None/);
+});
+
 test('tabbed dossiers keep the shared core above populated category panels',()=>{
   const {views,helpers}=setup(),source=entry({traits:[{name:'Living steel',description:'Resists corrosion.'}],actions:[{name:'Claw',description:'Attack +4.'}],spellcasting:{rules:'Cast Spark.'},equipment:['Silver key'],notes:['A quiet guardian.']}),before=JSON.stringify(source);
   const block=views.statblock(source,helpers),core=block.byClass('monster-core')[0],body=block.byClass('monster-tabbed-body')[0];
@@ -60,7 +89,7 @@ test('tab click and keyboard navigation preserve accessible IDs and independent 
   }
   assert.equal(new Set(allIds).size,allIds.length,'IDs cannot collide across cards for the same creature');
   const [tabs,otherTabs]=cards.map(card=>card.byClass('monster-tab')),panels=cards[0].byClass('monster-tab-panel');
-  const selected=index=>{tabs.forEach((tab,i)=>{assert.equal(attr(tab,'aria-selected'),String(i===index));assert.equal(String(attr(tab,'tabindex')??tab.tabIndex),i===index?'0':'-1');assert.equal(Boolean(panels[i].hidden),i!==index);});assert.deepEqual(otherTabs.map(tab=>attr(tab,'aria-selected')),['true','false','false']);};
+  const selected=index=>{tabs.forEach((tab,i)=>{assert.equal(attr(tab,'aria-selected'),String(i===index));assert.equal(String(attr(tab,'tabindex')??tab.tabIndex),i===index?'0':'-1');assert.equal(Boolean(panels[i].hidden),i!==index);});assert.deepEqual(otherTabs.map(tab=>attr(tab,'aria-selected')),['false','true','false']);};
   tabs[1].events.click();selected(1);
   const key=(index,value)=>{let prevented=false;tabs[index].events.keydown({key:value,preventDefault(){prevented=true;}});assert.equal(prevented,true,value+' prevents scrolling');};
   key(1,'ArrowRight');selected(2);assert.equal(focused(),tabs[2]);
@@ -397,7 +426,7 @@ test('ability presentation calculates numeric scores and keeps modifier-only and
 
 test('statblock renders six abilities, compact named traits, defenses, every extra mechanic, and collapsed source context',()=>{
   const{views,helpers}=setup(),source=entry({traits:[{name:'Keen Senses',description:'Advantage on Perception.'}],actions:[{name:'Bite',description:'Attack +4; 1d8 piercing.',block_dc:'12'}],immunities:'poison, disease',resistances:'cold',multiattack:'Two bites.',additional_rules:{maneuver:'Push 5 ft.'},block_rules:'Spend one Block.',description:'A secret dragon.',notes:['Campaign detail'],original_5e:{ac:17},source_ref:'Steel Dragons document',ability_score_status:'reconstructed',source_ability_scores:{note:'Preserved original modifiers'}}),before=JSON.stringify(source),block=views.statblock(source,helpers);
-  assert.equal(block.className,'stat-block monster-parchment');assert.equal(block.byClass('monster-score').length,6);assert.equal(block.all('em')[0].textContent,'Keen Senses. ');
+  assert.equal(block.className,'stat-block monster-parchment');assert.equal(block.byClass('monster-score').length,6);assert.equal(block.all('em')[0].textContent,'Keen Senses');
   const combat=rulesText(block);assert.match(combat,/Immunities poison, disease/);assert.match(combat,/Resistances cold/);assert.match(combat,/Two bites/);assert.match(combat,/Push 5 ft/);assert.match(combat,/Block dc 12/);
   assert.doesNotMatch(combat,/A secret dragon|Spend one Block|Preserved original modifiers/);assert.equal(block.byClass('monster-core')[0].byClass('monster-score-status')[0].textContent,'Reconstructed scores');const notes=panel(block,'lore').byClass('monster-stat-notes')[0];assert.match(notes.textContent,/A secret dragon/);assert.match(notes.textContent,/Spend one Block/);assert.match(notes.textContent,/Preserved original modifiers/);assert.equal(notes.children.every(child=>child.tag==='details'&&!child.open),true);
   assert.equal(JSON.stringify(source),before);

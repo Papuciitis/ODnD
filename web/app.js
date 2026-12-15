@@ -83,7 +83,13 @@
   function link(text, params, className) {
     const a = el("a", className, text);
     a.href = href(params);
+    if (className?.split(/\s+/).includes("monster-spell-link")) inNewTab(a);
     return a;
+  }
+  function inNewTab(anchor) {
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
+    return anchor;
   }
   function href(params = {}) {
     const query = new URLSearchParams();
@@ -1282,6 +1288,121 @@
     }
     if (footer.childElementCount) reader.append(footer);
   }
+  let monsterSpellPopup = null;
+  let monsterSpellRequest = 0;
+  function closeMonsterSpellPopup() {
+    monsterSpellPopup?.dialog.close();
+  }
+  function spellPopup(opener) {
+    if (monsterSpellPopup?.dialog.open) return monsterSpellPopup;
+    const dialog = el("dialog", "monster-spell-dialog");
+    if (typeof dialog.showModal !== "function") return null;
+    const header = el("header", "monster-spell-heading");
+    const title = el("h2");
+    title.id = "monster-spell-title";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const close = el("button", "button-link monster-spell-close", "Close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close spell");
+    close.addEventListener("click", () => dialog.close());
+    const group = el("p", "monster-spell-group");
+    const full = inNewTab(el("a", "text-link", "Open full spell in new tab"));
+    const body = el("div", "monster-spell-body reference-page spell-page");
+    body.setAttribute("role", "region");
+    body.setAttribute("aria-label", "Spell rules");
+    body.setAttribute("tabindex", "0");
+    header.append(title, close, group, full);
+    dialog.append(header, body);
+    const popup = {dialog, title, group, full, body};
+    dialog.addEventListener("close", () => {
+      if (monsterSpellPopup === popup) {
+        monsterSpellPopup = null;
+        ++monsterSpellRequest;
+      }
+      dialog.remove();
+      if (opener.isConnected) opener.focus({preventScroll:true});
+    });
+    document.body.append(dialog);
+    try { dialog.showModal(); }
+    catch (_error) { dialog.remove(); return null; }
+    monsterSpellPopup = popup;
+    close.focus({preventScroll:true});
+    return popup;
+  }
+  async function showMonsterSpell(popup, params, route) {
+    const request = ++monsterSpellRequest;
+    const hash = location.hash;
+    const current = () => monsterSpellPopup === popup && popup.dialog.open && popup.dialog.isConnected
+      && request === monsterSpellRequest && location.hash === hash;
+    popup.title.textContent = params.entry || "Spell rules";
+    popup.group.textContent = params.group || "Current spell rules";
+    popup.full.href = route;
+    popup.body.replaceChildren(el("p", "state-message", "Loading spell rules…"));
+    popup.body.setAttribute("aria-busy", "true");
+    function unavailable(message) {
+      const browse = inNewTab(link("Browse current spells in new tab", {section:"spells", filter:params.entry}, "text-link"));
+      popup.body.replaceChildren(el("p", "state-message", message), browse);
+    }
+    try {
+      await initialize();
+      if (!current()) return;
+      let section = sectionByKey.get("spells");
+      if (!section) { unavailable("This spell's current rules are not available."); return; }
+      section = await loadSection("spells");
+      if (!current()) return;
+      const matches = section.entries.filter(entry => params.entryId
+        ? globalThis.RuleIdentity.entryId("spells", entry) === params.entryId
+        : entry.name.toLocaleLowerCase() === params.entry?.toLocaleLowerCase() && (!params.group || entry.group === params.group));
+      const unique = new Map(matches.map(entry => [globalThis.RuleIdentity.entryId("spells", entry), entry]));
+      if (unique.size !== 1) {
+        unavailable(unique.size ? "More than one current spell has this name. Choose its collection in the spell directory."
+          : "This spell's current rules are not available.");
+        return;
+      }
+      const entry = [...unique.values()][0];
+      if (entry.details?.summons?.length && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
+        // A missing creature catalog should not hide the spell's own complete rules.
+        try { await loadSection("monsters"); } catch (_error) {}
+        if (!current()) return;
+      }
+      popup.title.textContent = cap(entry.name);
+      popup.group.textContent = entry.group || "Current spell rules";
+      popup.full.href = href(entryRoute(section, entry));
+      popup.body.replaceChildren();
+      const related = relatedLinks(section, entry);
+      if (related.childElementCount) popup.body.append(related);
+      details(entry, popup.body, false, "spells");
+      const summons = summonPicker(entry);
+      if (summons) popup.body.append(summons);
+      if (entry.source) {
+        const footer = el("footer", "entry-footer");
+        const source = el("p", "source-file", "Source file ");
+        source.append(el("code", "", "data/" + entry.source));
+        footer.append(source);
+        popup.body.append(footer);
+      }
+      for (const anchor of popup.body.querySelectorAll("a")) inNewTab(anchor);
+    } catch (_error) {
+      if (current()) unavailable("We could not load this spell's current rules. Try the full spell in a new tab.");
+    } finally {
+      if (current()) popup.body.setAttribute("aria-busy", "false");
+    }
+  }
+  document.addEventListener("click", event => {
+    const anchor = event.target.closest?.("a.monster-spell-link");
+    if (!anchor) return;
+    inNewTab(anchor);
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+      || event.button != null && event.button !== 0) return;
+    const hash = anchor.href.indexOf("#");
+    if (hash < 0) return;
+    const params = Object.fromEntries(new URLSearchParams(anchor.href.slice(hash + 1)));
+    if (params.section !== "spells") return;
+    const popup = spellPopup(anchor);
+    if (!popup) return;
+    event.preventDefault();
+    void showMonsterSpell(popup, params, anchor.href);
+  });
   let drawVersion = 0;
   function loading(title) {
     reader.replaceChildren();
@@ -1310,6 +1431,7 @@
     }
   }
   async function draw() {
+    closeMonsterSpellPopup();
     const version = ++drawVersion;
     const oldInput = document.activeElement?.id;
     const selection = oldInput === "section-search" ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;

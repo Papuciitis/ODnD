@@ -83,7 +83,7 @@ entries:
       Creatures within 25 ft. that can hear it make a DC 18 CON save. Failure: 2d6 + 3 sonic damage and Dazed until the end of their next turn. Success: 1d6 + 3 sonic damage, no Dazed.
   - name: "Growing Darkness (1/Day)"
     description: |-
-      Creates a 10-ft.-radius sphere of magical darkness centered on itself for up to 1 minute, requiring concentration. A bonus action can increase the radius by 5 ft., to a maximum 20 ft. The sphere ends if the dragon leaves its area. Ordinary darkvision cannot see through it, but its blindsight works. Does not create a new player spell.
+      Creates a 10-ft.-radius sphere of magical darkness centered on itself for up to 1 minute, requiring concentration. A bonus action can increase the radius by 5 ft., to a maximum 20 ft. The sphere ends if the dragon leaves its area. Ordinary darkvision cannot see through it, but its blindsight works.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -501,7 +501,6 @@ entries:
     int: '19'
     wis: '21'
     cha: '24'
-  status: Converted homebrew
   description: |-
     In combat, they use their Aether Breath and Radiation Aura to devastating effect, controlling the battlefield with their magical prowess. They prefer to use their intellect and magical abilities over brute force, often outmaneuvering their opponents with strategic planning.
   xp: 62,000
@@ -574,7 +573,6 @@ entries:
     int: '26'
     wis: '26'
     cha: '28'
-  status: Converted homebrew
   description: |-
     In battle, Aetherium Alloy Dragon Sovereign is a force of nature, wielding the powers of Aetherium Alloy to manipulate magical energies. The dragon rarely engages in physical combat, preferring to use its mastery over magic to outwit and overpower adversaries.
   xp: 203,000
@@ -651,7 +649,6 @@ entries:
     int: '14'
     wis: '17'
     cha: '18'
-  status: Converted homebrew
   description: |-
     In combat, a Cerithal Stone Dragon uses its mastery over stone to control the battlefield. It can create barriers, pitfalls, and spires of rock to challenge and confound its enemies. Its rocky breath weapon is a devastating force, capable of decimating entire areas.
   xp: 18,000
@@ -720,7 +717,6 @@ entries:
     int: '16'
     wis: '15'
     cha: '18'
-  status: Converted homebrew
   description: |-
     In combat, they make use of their phasing abilities to disorient and confuse opponents. Their phasing breath adds an element of unpredictability, affecting both the physical and ethereal planes. They are adept at striking from unexpected angles, using their incorporeal movement to their advantage.
   xp: 18,000
@@ -788,7 +784,6 @@ entries:
     int: '17'
     wis: '18'
     cha: '22'
-  status: Converted homebrew
   description: |-
     In battle, Erbion Essence Dragons focus on protecting their allies and restoring balance. They use their healing breath and aura to support allies while using their physical prowess to defend against threats, especially those that harm the natural world.
   xp: 15,000
@@ -855,7 +850,6 @@ entries:
     int: '18'
     wis: '15'
     cha: '20'
-  status: Converted homebrew
   description: |-
     In combat, they utilize their radiant breath and light burst abilities to disorient and subdue foes, preferring to incapacitate rather than kill. They are strategic, using their illuminating presence to create advantages on the battlefield.
   xp: 15,000
@@ -924,7 +918,6 @@ entries:
     int: '14'
     wis: '17'
     cha: '16'
-  status: Converted homebrew
   description: |-
     In combat, they use their strength and resilience to their advantage, withstanding significant damage while dealing powerful blows. Their earthquake breath can reshape the battlefield, creating difficult terrain and disorienting foes.
   xp: 20,000
@@ -991,7 +984,6 @@ entries:
     int: '17'
     wis: '14'
     cha: '16'
-  status: Converted homebrew
   description: |-
     In combat, these dragons use their radiant breath and reflective scales to dazzling and disorientating effect. They are strategic and prefer to disable or neutralize opponents rather than cause unnecessary harm.
   xp: 11,500
@@ -1061,7 +1053,6 @@ entries:
     int: '16'
     wis: '15'
     cha: '19'
-  status: Converted homebrew
   description: |-
     In battle, Neodrakite Dragons are strategic and calculated. They use their magnetic pull to disarm foes and control the battlefield, creating zones of intense magnetic force. Their breath weapon, a concentrated burst of magnetic energy, can both damage and disorient opponents.
   xp: 13,000
@@ -1128,7 +1119,6 @@ entries:
     int: '15'
     wis: '13'
     cha: '18'
-  status: Converted homebrew
   description: |-
     In combat, these dragons rely heavily on their ability to manipulate toxic gases. They use their poisonous breath and noxious clouds to disorient and weaken foes before engaging in physical combat with their powerful tails and claws.
   xp: 10,000
@@ -1197,7 +1187,6 @@ entries:
     int: '18'
     wis: '16'
     cha: '20'
-  status: Converted homebrew
   description: |-
     In combat, they use their blinding breath to disorient and neutralize threats rather than to harm. They are strategic, using their abilities to protect the forest and its denizens, and only engage in direct combat as a last resort.
   xp: 22,000
@@ -1267,7 +1256,6 @@ entries:
     int: '15'
     wis: '13'
     cha: '17'
-  status: Converted homebrew
   description: |-
     In battle, they use their chilling aura and frost breath to dominate the battlefield, creating zones of extreme cold. They are adept at using the icy terrain to their advantage, striking swiftly and then fading back into the blizzard.
   xp: 15,000
@@ -1336,7 +1324,6 @@ entries:
     int: '16'
     wis: '14'
     cha: '19'
-  status: Converted homebrew
   description: |-
     In combat, Ytriun Metal Dragons use their heat aura and fire breath to control the battlefield, creating zones of searing heat. They are formidable in close combat, using their strength and the intense heat they radiate to overpower enemies.
   xp: 18,000
@@ -1505,7 +1492,6 @@ entries:
     before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
     Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
     cannot be Blocked.
-  equipment: None. Natural attacks and innate defenses are not worn equipment.
   ability_score_status: sourced
   saving_throws: Wis +9, Cha +10
   skills: Perception +14, Stealth +7

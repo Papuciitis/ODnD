@@ -725,3 +725,8 @@ Enrich the Soil still needs its level and casting/targeting details. The rune's 
 Lesser Phantasm's sleep-only 5d10 psychic attack, two death-save rolls on reducing the target to 0, nonmagical physical immunity, visibility after breakout and spell-end disappearance follow the supplied note. Its interactions with creatures other than failed-save subjects after breaking free remain unspecified. Greater Ice Elemental's successful-save result and Greater Lightning Elemental's separate Leap save DC are still unknown. Cosmic Trigon's penalty duration/recovery and Resonance save procedure remain open. Corridor Crawler doubles consumption rewards while retaining its existing one-feat-at-a-time limit, whose interaction with doubled mutation rewards still needs adjudication.
 
 Dire Eidolon's isolated +1 still lacks a named statistic. The size-form conflict is resolved through mutual exclusion. Fatigue's overflow/death-save trigger was not answered by the eight-level correction, so that question remains. Graymage's downside-removal utility remains a balance review; no universal automatic penalty-removal engine is introduced. Item damage penalties and exceptional conditional creature/character effects remain table-managed rules.
+
+
+## 2026-12-15 — Monster copy audit
+
+Mistfolk Cursecaster's copied Palm of Force rule says a creature is "entering 15 of you" without a distance unit. The spelling correction to bludgeoning does not supply a unit or change the effect. Confirm the intended distance before revising this clause. Previously recorded Crystal Ooze, Raised Undead and Spellshroud Lammasu questions remain unchanged.

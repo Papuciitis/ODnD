@@ -174,7 +174,7 @@ entries:
       spell or ability. This is a bonus to the save, not advantage or damage resistance.
   - name: Scorned by the Courts
     description: Advantage on Intimidation checks against elves and fae who can understand it; this reflects its
-      practiced accusations, not a universal elven feud.
+      practiced accusations.
   - name: "Frenzied Spirit (1/Rest)"
     description: When an ally it can see within 30 ft. falls to 0 HP, it may enter a frenzy as a free action. Until
       the end of its next turn, its unblocked weapon strikes deal +2 damage. One use returns after a short or long
@@ -1440,8 +1440,7 @@ entries:
   reference: Elven resource batch / 2026-12-03 / Radiant Elf Healer
   encounter_theme: Settlements & roads
   description: Radiant healers carry shaded lamps and clean bandages to places where old curses have left people
-    afraid to touch one another. Their luminous blood is a local magical adaptation; neither age nor elven ancestry
-    inevitably leads to this condition.
+    afraid to touch one another. Their luminous blood is a local magical adaptation.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)
@@ -1823,8 +1822,7 @@ entries:
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Elven Evoker
   encounter_theme: Settlements & roads
-  description: A mobile battle mage trained to clear routes for defenders. Its destructive magic is personal schooling,
-    independent of ancestry.
+  description: A mobile battle mage trained to clear routes for defenders. Its destructive magic is personal schooling.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)
@@ -1863,7 +1861,7 @@ entries:
       a time; it ends with concentration or replacement.'
   - name: Force Lance
     description: 'Ranged spell attack: +5 to hit, range 90 ft., one target; Block DC 13. Unblocked strike: 4d6 +
-      3 force damage. Action, verbal and somatic; this is a trained NPC evocation, not a player cantrip.'
+      3 force damage. Action, verbal and somatic; this is a trained NPC evocation.'
   - name: "Ember Burst (3/Day)"
     description: Action, verbal and somatic. Choose a visible point within 90 ft.; creatures in a 15-ft.-radius
       sphere make a DC 13 Dexterity save, taking 6d6 fire damage on failure or half on success. Area effect cannot
@@ -2033,7 +2031,7 @@ entries:
   reference: Elven resource batch / 2026-12-03 / Winged Elf Skirmisher
   encounter_theme: [Forests, Mountains & highlands]
   description: A feather-winged border guard who trades altitude for light equipment. Wings are a particular inherited
-    magical adaptation, not part of ordinary elf anatomy.
+    magical adaptation.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)
@@ -2116,8 +2114,7 @@ entries:
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Bright Elf Lightbearer
   encounter_theme: Magic & artifice
-  description: A light-infused shrine guardian. This particular elf has undergone a celestial transformation; it
-    is not evidence that all bright lineages are celestial.
+  description: A light-infused shrine guardian. This particular elf has undergone a celestial transformation.
   meta: Medium humanoid fae celestial (elf), any alignment
   size: Medium
   type: humanoid fae celestial (elf)
@@ -2184,8 +2181,7 @@ entries:
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Woodshaper Elf Militia
   encounter_theme: Forests
-  description: A village defender familiar with cultivated tree dwellings and narrow woodland paths. Settled forestry
-    is a local practice rather than a universal elven creed.
+  description: A village defender familiar with cultivated tree dwellings and narrow woodland paths.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)
@@ -2886,7 +2882,7 @@ entries:
   reference: Elven resource batch / 2026-12-03 / Woodland Elf Nurturer
   encounter_theme: Forests
   description: A horticultural guardian whose bramble wraps protect living groves. Corpse-seed magic is a particular
-    druidic practice and is never an automatic destiny for dead elves.
+    druidic practice.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)
@@ -2948,7 +2944,7 @@ entries:
       on the same initiative, and disappears at 0 HP, duration expiry or the nurturer’s death. One bonus action
       commands all its saplings for that round; without a command they only Dodge/defend, moving at most to avoid
       an immediate hazard. They cannot plant seeds, reproduce, resurrect a corpse or provide permanent equipment.
-      Uses the complete Thornbound Sapling profile; this is NPC growth magic, not a player summon spell.
+      Uses the complete Thornbound Sapling profile; this is NPC growth magic.
   ability_score_status: sourced
   block_rules: 'Rested Block maximum 3: Dexterity 3 + equipment 0. Block check +3 (Dexterity +3, no armor/shield
     training bonus). After an attack hits, spend one Block as a free action before damage and check against its
@@ -2982,7 +2978,7 @@ entries:
   reference: Elven resource batch / 2026-12-03 / Elven Grove Sage
   encounter_theme: Forests
   description: A senior woodland adviser who reads soil, tends difficult paths and sometimes bonds with a giant
-    owl. Knowledge is shared through trust rather than a fixed named forest or patron.
+    owl. Knowledge is shared through trust.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)
@@ -3316,8 +3312,7 @@ entries:
   group: Elven specialists
   reference: Elven resource batch / 2026-12-03 / Sun Elf Loremaster
   encounter_theme: Magic & artifice
-  description: A keeper of memory who calls temporary ancestral echoes and displaces foes with a gilded staff. Its
-    traditions need no universal elven patron or hostility toward outsiders.
+  description: A keeper of memory who calls temporary ancestral echoes and displaces foes with a gilded staff.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)
@@ -3407,7 +3402,7 @@ entries:
   reference: Elven resource batch / 2026-12-03 / Blue Elf Spellcatcher
   encounter_theme: Magic & artifice
   description: A rare magical attractor trained to catch and redirect hostile workings. Individual instruction determines
-    its use; no royal academy or named ruler is required.
+    its use.
   meta: Medium humanoid fae (elf), any alignment
   size: Medium
   type: humanoid fae (elf)

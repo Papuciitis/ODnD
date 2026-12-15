@@ -174,7 +174,7 @@ entries:
 
       Duration: 2d4 rounds.
 
-      Components: semantic.
+      Components: somatic.
 
       As an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
   - source_spell: cone of cold
@@ -760,7 +760,7 @@ entries:
 
       Duration: 2d4 rounds.
 
-      Components: semantic.
+      Components: somatic.
 
       As an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location.
   - source_spell: speak with dead
@@ -1950,7 +1950,7 @@ entries:
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 4 bludgeoning damage. Two-handed, Balanced; fixed +4 damage.
   - name: "Innate Spellcasting (3/Day Total)"
     description: |-
-      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No Mana or fast-casting action is granted.
   - name: Blood Boon
     description: |-
       Feeds on a recently dead corpse within reach (once per corpse, within 1 minute of death) and regains 2d6 + 3 HP. Cannot automatically kill a dying creature. If the corpse was a spellcaster, may instead gain +2 spell attacks/DC for 1 minute; this does not stack and uses the same corpse's one boon.
@@ -1958,8 +1958,7 @@ entries:
     description: |-
       One creature currently Stunned by its Grave Bite within 30 ft. makes a DC 17 CON save. Failure: until the end of its next turn the ghoul may choose one move up to half its speed and one basic weapon attack against another creature; the target gains no additional actions and cannot cast, spend limited resources or harm itself. It can make these only on its normal turn, replacing its usual incapacitation restriction for those acts. Success, damage, recovery from the bite's stun or leaving range ends control.
   - name: "Reanimate the Fallen (1/Day)"
-    description: |-
-      Touches one dead Small/Medium non-unique humanoid body, raising it as the existing Zombie profile for 1 minute with concentration. It acts immediately after the ghoul, using one move and Dodge unless the ghoul commands it with a bonus action; then it can use the Zombie's normal attack. One active raised creature, no spawning or borrowed character features; the corpse falls when the effect ends. This is a monster power, not a new summon spell.
+    description: "Touches one dead Small/Medium non-unique humanoid body, raising it as the existing Zombie profile for 1 minute with concentration. It acts immediately after the ghoul, using one move and Dodge unless the ghoul commands it with a bonus action; then it can use the Zombie's normal attack. One active raised creature, no spawning or borrowed character features; the corpse falls when the effect ends. This is a monster power."
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -2062,7 +2061,6 @@ entries:
     description: 1d4+3 p, DC 12
   notes:
   - "The existing spell's rules and embedded creature statistics take priority where they differ."
-  - "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial."
 - name: "Animated Skeleton"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A3:P3
@@ -2090,7 +2088,6 @@ entries:
     description: 1d4 +3s, DC 13
   notes:
   - "The existing spell's rules and embedded creature statistics take priority where they differ."
-  - CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.
 - name: "Raised Undead"
   group: Workbook reference creatures
   reference: dnd spreadsheet.xlsx / creatures!A4:P4
@@ -2132,7 +2129,7 @@ entries:
   cr: '4'
   block: 3 / +5
   hp: 4d8 + 12
-  speed: 30ft
+  speed: 30 ft.
   abilities:
     str: '16'
     dex: '16'
@@ -2196,7 +2193,7 @@ entries:
   ac: '16'
   block: 2 / +5
   hp: 4d8 + 8
-  speed: 30ft
+  speed: 30 ft.
   abilities:
     str: '14'
     dex: '14'
@@ -2673,8 +2670,7 @@ entries:
     description: |-
       A founding vestige with growth 209 spends its action and consumes its growth and original body to create exactly two Dream Vestiges, each with 209 current and maximum HP, 0 temporary HP, 0 growth and the normal rested Block 5. Place them in the original space and an accessible unoccupied space within 15 ft. If both bodies cannot fit, no split occurs and neither action nor reserve is spent. Each resulting body is permanently sterile for Self Spawn and cannot store growth or use Split. Divide the original's remaining 24-hour innate uses between them in any allocation; splitting does not refresh expended uses. They are independent hostile undead with no newly granted controller, copied equipment or extra arrival actions. Both use the original initiative count; neither acts again on the split turn, and their first turns occur on that count in the following round. The original no longer exists as a third creature. Existing target fear immunities remain effective against both.
   - name: "Fog Cloud (At Will)"
-    description: |-
-      As an action with verbal and somatic components, create an opaque 20-ft.-radius sphere of fog centered on a point within 120 ft. The fog spreads around corners and lasts up to 1 hour with concentration. Vision through, into or out of the fog is blocked; a creature relying only on sight is Blinded for purposes of seeing targets obscured by it, while blindsight and other nonvisual senses work normally. A strong wind disperses it. Only one cloud from this vestige can exist at once; creating another ends the first. This is a complete creature power, not a new player spell.
+    description: "As an action with verbal and somatic components, create an opaque 20-ft.-radius sphere of fog centered on a point within 120 ft. The fog spreads around corners and lasts up to 1 hour with concentration. Vision through, into or out of the fog is blocked; a creature relying only on sight is Blinded for purposes of seeing targets obscured by it, while blindsight and other nonvisual senses work normally. A strong wind disperses it. Only one cloud from this vestige can exist at once; creating another ends the first. This is a complete creature power."
   - name: "Dream Invasion (3/Day; Current Dream Warp)"
     description: |-
       Cast the current Dream warp using Charisma, DC 18, verbal and somatic components, its printed action, 25-ft. range and concentration for up to 8 hours; no material component or spell slot is spent. The target must already be asleep and chooses a Charisma or Wisdom save. No sleeping potion is assumed. The vestige enters the spell's sleep/trance and follows its dreamscape, rest-die, outsider-recognition and limbo rules; it cannot simultaneously act in the waking world.

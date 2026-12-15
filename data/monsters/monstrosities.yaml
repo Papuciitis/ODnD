@@ -732,7 +732,6 @@ entries:
     before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
     Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
     cannot be Blocked.
-  equipment: None. Natural attacks and innate defenses are not worn equipment.
   ability_score_status: sourced
   saving_throws: Dex +19, Con +16, Wis +14
   damage_resistances: bludgeoning, piercing
@@ -805,7 +804,6 @@ entries:
     before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
     Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
     cannot be Blocked.
-  equipment: None. Natural attacks and innate defenses are not worn equipment.
   ability_score_status: sourced
   saving_throws: Dex +4, Con +11, Int +2, Wis +8
   skills: Athletics +12, Perception +8, Intimidation +5
@@ -873,7 +871,6 @@ entries:
     before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
     Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
     cannot be Blocked.
-  equipment: None. Natural attacks and innate defenses are not worn equipment.
   ability_score_status: sourced
   saving_throws: Dex +6
   skills: Acrobatics +6, Perception +3, Stealth +6
@@ -2338,7 +2335,7 @@ entries:
       Each creature of its choice within 120 ft. that is aware of it makes a DC 17 Wisdom save. Failure: Afraid of this titan for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending the effect on success. A successful save, or the effect ending for any reason, grants immunity to this individual’s Frightful Presence for 24 hours. Reapplication does not escalate fear. This saving-throw-only effect cannot be Blocked.
   - name: "Crystalline Passage (1/Day; Innate Spell)"
     description: |-
-      As an action with verbal and somatic components, cast a self-only innate spell without a slot or material component. Gain the current Ethereal condition for up to 8 hours, without concentration; it may end the spell early with an action. One use, regained after 24 hours. While Ethereal it is visible as a ghostly image, immune to physical damage, unable to attack or meaningfully affect the Material world, and has perfect darkvision. It may walk on solid surfaces and pass through solids at its fastest climb, swim or fly speed, here swim 30 ft. This grants no independent flying speed. Ending the state inside solid matter shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and slowing powers cannot affect material creatures while it is Ethereal. Other damage/effects follow their normal rules; this state changes its condition rather than transporting it to another plane. This spell uses the referenced seventh-level Etherealness timing/components with the current Ethereal rules, and adds no player spell.
+      As an action with verbal and somatic components, cast a self-only innate spell without a slot or material component. Gain the current Ethereal condition for up to 8 hours, without concentration; it may end the spell early with an action. One use, regained after 24 hours. While Ethereal it is visible as a ghostly image, immune to physical damage, unable to attack or meaningfully affect the Material world, and has perfect darkvision. It may walk on solid surfaces and pass through solids at its fastest climb, swim or fly speed, here swim 30 ft. This grants no independent flying speed. Ending the state inside solid matter shunts it to the nearest free physical space, taking falling damage for twice the distance moved. Its damaging and slowing powers cannot affect material creatures while it is Ethereal. Other damage/effects follow their normal rules; this state changes its condition rather than transporting it to another plane. This spell uses the referenced seventh-level Etherealness timing/components with the current Ethereal rules.
   block_rules: |-
     Rested Block is max(0, Dexterity modifier), here 2; check +2. Natural armor and wielded weapons alone grant no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. An explicitly hit-triggered effect still applies on a blocked hit. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
   legendary_actions:

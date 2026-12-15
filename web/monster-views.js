@@ -117,6 +117,18 @@
   const fieldLabels={ac:"Armor Class",hp:"Hit Points",block:"Block",speed:"Speed",saving_throws:"Saving Throws",skills:"Skills",damage_vulnerabilities:"Damage Vulnerabilities",vulnerabilities:"Vulnerabilities",damage_resistances:"Damage Resistances",resistances:"Resistances",damage_immunities:"Damage Immunities",immunities:"Immunities",condition_immunities:"Condition Immunities",senses:"Senses",languages:"Languages",proficiency_bonus:"Proficiency Bonus",cr:"Challenge",spell_save_dc:"Spell Save DC",spell_attack:"Spell Attack",casting_ability:"Casting Ability",damage_reduction:"Damage Reduction"};
   const label=key=>fieldLabels[key]||cap(String(key).replace(/_/g," "));
   const actionFields=[["traits","Monster Properties"],["actions","Actions"],["bonus_actions","Bonus Actions"],["reactions","Reactions"],["legendary_actions","Legendary Actions"],["mythic_actions","Mythic Actions"],["lair_actions","Lair Actions"],["regional_effects","Regional Effects"]];
+  const itemFields=['equipment','items','inventory','gear','armor_rules','armor_reference'];
+  const emptyEquipmentText=value=>/^(?:none|n\/a|—|-|no (?:(?:manufactured|carried|additional|notable|listed|personal|mundane|special|worn) )*(?:items?|equipment|gear|weapons?|armor)(?: (?:recorded|listed|carried|noted))?|(?:this (?:monster|creature)|it) (?:(?:has|carries) no|does not (?:have|carry) any|doesn't (?:have|carry) any) (?:items?|equipment|gear|weapons?))\.?$/i.test(String(value??'').trim().replace(/\s+Natural attacks and innate defenses are not worn equipment\.\s*$/i,''));
+  function equipmentContent(value){
+    if(typeof value==='string')return emptyEquipmentText(value)?undefined:value;
+    if(Array.isArray(value)){const items=value.map(equipmentContent).filter(present);return items.length?items:undefined;}
+    if(object(value)){
+      const description=value.description??value.desc;
+      if(present(description)&&emptyEquipmentText(description)&&(!value.name||/^(?:equipment|items?|gear|none)\.?$/i.test(value.name)))return undefined;
+      const result=Object.fromEntries(Object.entries(value).map(([key,item])=>[key,equipmentContent(item)]).filter(([,item])=>present(item)));
+      return Object.keys(result).length?result:undefined;
+    }return value;
+  }
   let cardSequence=0;
   function savingThrows(details){
     const bonuses=new Map(),notes=[],names={strength:'str',dexterity:'dex',constitution:'con',intelligence:'int',wisdom:'wis',charisma:'cha'};
@@ -135,6 +147,7 @@
   // Normalize imported shapes for play without altering editable source records.
   function presentation(source){
     const d=JSON.parse(JSON.stringify(source||{}));
+    for(const key of itemFields)if(Object.hasOwn(d,key)){const value=equipmentContent(d[key]);if(present(value))d[key]=value;else delete d[key];}
     const records=value=>Array.isArray(value)?value:object(value)?Object.entries(value).map(([name,description])=>({name,description})):present(value)?String(value).split(/\|+/).map(text=>{const match=text.trim().match(/^([^:.]{1,90})[:.]\s+([\s\S]+)$/);return match?{name:match[1],description:match[2]}:{name:"",description:text.trim()};}):[];
     d.traits=[...records(d.traits),...records(d.properties)];delete d.properties;
     d.actions=records(d.actions);
@@ -277,8 +290,8 @@
         return span;
       });
     }
-    function compact(parent,title,value,className="monster-stat-line"){
-      const row=el("div",className);row.append(el("strong","monster-stat-label",title+" "),renderValue(value,title));parent.append(row);return row;
+    function compact(parent,title,value,className="monster-stat-line",render=renderValue){
+      const row=el("div",className);row.append(el("strong","monster-stat-label",title+" "),render(value,title));parent.append(row);return row;
     }
     function fold(parent,title,value,className="monster-stat-note",render=renderValue){
       if(!present(value))return;const disclosure=el("details",className);disclosure.append(el("summary","",title),render(value,title));parent.append(disclosure);
@@ -317,31 +330,43 @@
     if(present(d.xp))compact(secondary,"XP",d.xp);body.append(secondary);
     const refs=Array.isArray(d.spell_references)?d.spell_references:[],spellRows=new Map(),visibleSpells=new Set();
     const spellIdentity=ref=>JSON.stringify([normalize(ref.name),normalize(ref.group)]);
-    function linked(text){
+    function spellLink(text,ref){
+      const route={section:'spells',entry:ref.name,group:ref.group};
+      const anchor=helpers.link?helpers.link(text,route,'monster-spell-link'):el('a','monster-spell-link',text);
+      if(!helpers.link)anchor.setAttribute('href','index.html#section=spells&entry='+encodeURIComponent(ref.name)+(ref.group?'&group='+encodeURIComponent(ref.group):''));
+      anchor.setAttribute('target','_blank');anchor.setAttribute('rel','noopener');return anchor;
+    }
+    function actionNumbers(text){
+      const span=el('span'),pattern=/[+-]?\b(?:\d+(?:d\d+)?|d\d+)(?:\s*[+-]\s*\d+(?:d\d+)?)?(?:[–-]\d+)?(?:\/\d+)?%?/gi;
+      let cursor=0;for(const match of String(text).matchAll(pattern)){if(match.index>cursor)span.append(el('span','',text.slice(cursor,match.index)));span.append(el('strong','monster-action-number',match[0]));cursor=match.index+match[0].length;}
+      if(cursor<text.length)span.append(el('span','',text.slice(cursor)));return span;
+    }
+    function linked(text,emphasize=false){
       const span=el("span","monster-rule-description"),names=[...new Set(refs.flatMap(ref=>[ref.name,ref.source_spell]).filter(Boolean))].sort((a,b)=>b.length-a.length);
-      if(!names.length){span.append(el("span","",text));return span;}
+      const plain=text=>emphasize?actionNumbers(text):el('span','',text);
+      if(!names.length){span.append(plain(text));return span;}
 
       // Match literal spell names; punctuation in titles has no regex meaning.
       let cursor=0;const lower=text.toLowerCase();
       while(cursor<text.length){let best=null;
         for(const name of names){let at=lower.indexOf(name.toLowerCase(),cursor);while(at>=0&&((at>0&&/[a-z]/i.test(text[at-1]))||/[a-z]/i.test(text[at+name.length]||"")))at=lower.indexOf(name.toLowerCase(),at+1);if(at>=0&&(!best||at<best.at))best={at,name};}
-        if(!best){span.append(el("span","",text.slice(cursor)));break;}
-        if(best.at>cursor)span.append(el("span","",text.slice(cursor,best.at)));
+        if(!best){span.append(plain(text.slice(cursor)));break;}
+        if(best.at>cursor)span.append(plain(text.slice(cursor,best.at)));
         const ref=refs.find(ref=>[ref.name,ref.source_spell].some(name=>normalize(name)===normalize(best.name)));
         visibleSpells.add(spellIdentity(ref));
-        span.append(helpers.link?helpers.link(text.slice(best.at,best.at+best.name.length),{section:"spells",entry:ref.name,group:ref.group},"monster-spell-link"):el("span","",text.slice(best.at,best.at+best.name.length)));cursor=best.at+best.name.length;
+        span.append(spellLink(text.slice(best.at,best.at+best.name.length),ref));cursor=best.at+best.name.length;
       }return span;
     }
-    function ruleText(text){
+    function ruleText(text,emphasize=false){
       // Only explicit author-written list lines change layout; never guess options from rule prose.
-      if(!/^[\t ]*[-*•]\s+\S/m.test(text))return linked(text);
+      if(!/^[\t ]*[-*•]\s+\S/m.test(text))return linked(text,emphasize);
       const content=el("div","monster-rule-content");let list=null,optionLines=[],lines=[];
-      function paragraph(){if(lines.length){const p=el("p");p.append(linked(lines.join(" ")));content.append(p);lines=[];}}
+      function paragraph(){if(lines.length){const p=el("p");p.append(linked(lines.join(" "),emphasize));content.append(p);lines=[];}}
       function option(){
         if(!optionLines.length)return;
         const text=optionLines.join(" "),item=el("li"),label=text.match(/^([^:]{1,120}:)\s*(.*)$/);
-        if(label){const title=el("strong","monster-option-name");title.append(linked(label[1]+" "));item.append(title,linked(label[2]));}
-        else item.append(linked(text));
+        if(label){const title=el("strong","monster-option-name");title.append(linked(label[1]+" ",emphasize));item.append(title,linked(label[2],emphasize));}
+        else item.append(linked(text,emphasize));
         list.append(item);optionLines=[];
       }
       for(const line of text.split(/\r?\n/)){
@@ -406,21 +431,22 @@
       if(object(casting)&&JSON.stringify(casting.slots)!==JSON.stringify(d.spell_slots))castingSlots(present(d.spell_slots)?"Profile spell slots":"Spell slots",casting.slots);
       for(const {ref,label}of spellRows.values()){const row=el("div","monster-casting-list");if(label)row.append(el("strong","",label+": "));row.append(linked(ref.name));section.append(row);}
       const other=[...new Map(refs.filter(ref=>!visibleSpells.has(spellIdentity(ref))).map(ref=>[spellIdentity(ref),ref])).values()];
-      if(other.length){const row=el("div","monster-casting-list");row.append(el("strong","","Known spells: "));for(const [index,ref]of other.entries()){if(index)row.append(el("span","",", "));row.append(helpers.link?helpers.link(ref.name,{section:"spells",entry:ref.name,group:ref.group},"monster-spell-link"):el("span","",ref.name));}section.append(row);}
+      if(other.length){const row=el("div","monster-casting-list");row.append(el("strong","","Known spells: "));for(const [index,ref]of other.entries()){if(index)row.append(el("span","",", "));row.append(spellLink(ref.name,ref));}section.append(row);}
       if(d.metamagic)compact(section,"Metamagic",d.metamagic);
       body.append(section);
     }
     for(const[key,title]of actionFields){known.add(key);if(!present(d[key]))continue;
       const section=el("section","monster-stat-section monster-stat-"+key);section.append(el(heading(depth+1),"monster-section-heading",title));
       const records=Array.isArray(d[key])?d[key]:object(d[key])?Object.entries(d[key]).map(([name,description])=>({name,description})):[d[key]];
-      for(const record of records){if(!object(record)){section.append(renderValue(record,title));continue;}const row=el("div","monster-named-rule"),ruleBody=el("div","monster-rule-body"),name=record.name??"",description=record.description??record.desc;
+      const action=key!=='traits',renderRule=value=>typeof value==='string'?ruleText(value,action):typeof value==='number'&&action?actionNumbers(String(value)):renderValue(value,title);
+      for(const record of records){if(!object(record)){section.append(renderRule(record));continue;}const row=el("div","monster-named-rule"),ruleBody=el("div","monster-rule-body"),name=record.name??"",description=record.description??record.desc;
         if(name)row.setAttribute("data-action-name",String(name));row.setAttribute("data-action-field",key);
-        if(name){const strong=el("strong","monster-rule-name");strong.append(el("em","",String(name).replace(/\.$/,"")+". "));row.append(strong);}
+        if(name){const strong=el("strong","monster-rule-name");strong.append(el("em","",String(name).replace(/[.\s]+$/,"").trim()));row.append(strong);}
         if(present(description)){
-          const text=typeof description==="string"?ruleText(description):renderValue(description,title);ruleBody.append(text);
+          const text=renderRule(description);ruleBody.append(text);
           if(text.className==="monster-rule-content")row.className+=" monster-rule-with-options";
         }
-        for(const[field,value]of Object.entries(record))if(!["name","description","desc"].includes(field)&&present(value))compact(ruleBody,label(field),value,"monster-rule-extra");row.append(ruleBody);section.append(row);
+        for(const[field,value]of Object.entries(record))if(!["name","description","desc"].includes(field)&&present(value))compact(ruleBody,label(field),value,"monster-rule-extra",renderRule);row.append(ruleBody);section.append(row);
       }body.append(section);
     }
     if(Array.isArray(d.material_options)&&d.material_options.length){
@@ -536,7 +562,7 @@
       buttons.push(button);panels.push(panel);tabs.append(button);
     }
     const replace=(parent,...nodes)=>{if(parent.replaceChildren)parent.replaceChildren(...nodes);else{parent.children.splice(0);parent.append(...nodes);}};
-    replace(body,...(buttons.length?[tabs,...panels]:[]));if(buttons.length)activate(0);
+    replace(body,...(buttons.length?[tabs,...panels]:[]));if(buttons.length){const action=buttons.findIndex(button=>button.getAttribute('data-monster-tab')==='actions'),traits=buttons.findIndex(button=>button.getAttribute('data-monster-tab')==='traits');activate(action>=0?action:traits>=0?traits:0);}
     replace(block,core,body,...configurations);return block;
   }
   const expanded=new Set();

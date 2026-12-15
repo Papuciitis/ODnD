@@ -241,7 +241,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)"
+    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)"
   - source_spell: counterspell
     name: "Counteract"
     group: Arcane cantrips
@@ -306,7 +306,7 @@ entries:
     rule: |-
       Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
     level: '4'
-    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)"
+    current_rule: "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material (1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (Subject to the GM.)"
   - source_spell: fireball
     name: Fireball
     group: Arcane spells
@@ -599,7 +599,7 @@ entries:
       Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d3 + 4 bludgeoning damage. Two-handed, Balanced.
   - name: "Innate Spellcasting (4/Day Total)"
     description: |-
-      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted.
   - name: "Binding Brand (1/Day)"
     description: |-
       A willing or Incapacitated creature within touch makes a DC 20 WIS save; on success no brand. On failure, gains a visible brand for 24 hours. Once during that period, while within 120 ft., the magister may use an action to make the target take 2d6 psychic damage, with a new WIS save halving it. The brand grants no command control and can be ended by affliction-removal magic.
@@ -1059,8 +1059,7 @@ entries:
       ancestry. It has humanoid and elemental types, a 30-ft. base walk, Perception proficiency and Primordial language
       proficiency.
   - name: Storm Mantle
-    description: |-
-      Its 30-ft. hover flight is a druidic power, not a universal Ginasi lineage effect. It can hover while conscious and not Incapacitated; losing this ability while aloft makes it fall.
+    description: "Its 30-ft. hover flight is a druidic power. It can hover while conscious and not Incapacitated; losing this ability while aloft makes it fall."
   - name: "Storm-Imbued Sickle"
     description: A creature-specific enchanted Sickle uses 1d8 slashing instead of the ordinary 1d4, plus the listed
       lightning rider. It is Agile and Light; its Tool property adds +1 to appropriate noncombat cutting/harvesting

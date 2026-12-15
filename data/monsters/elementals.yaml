@@ -97,10 +97,10 @@ entries:
       Touches nonmagical, unworked earth or stone within 10 ft., reshaping up to a 5-ft. cube. Cannot move creatures, create treasure, crush an occupied space or compromise an occupied structure. A stone passage opens only if enough material is moved; this is not teleportation.
   - name: "Stone Wall (1/Day)"
     description: |-
-      Raises up to three contiguous 5-ft. stone panels within 30 ft., each AC 17 and HP 20, for 1 minute. Requires concentration; only one wall can be active. The wall cannot form through creatures, and creatures in its path choose either side. Alternatively makes a 10-ft. square of stone muddy difficult terrain for the duration. This is a monster power, not a new Geomancy spell.
+      Raises up to three contiguous 5-ft. stone panels within 30 ft., each AC 17 and HP 20, for 1 minute. Requires concentration; only one wall can be active. The wall cannot form through creatures, and creatures in its path choose either side. Alternatively makes a 10-ft. square of stone muddy difficult terrain for the duration. This is a monster power.
   - name: "Animate Boulders (1/Day)"
     description: |-
-      Animates up to two adjacent boulders using the existing Boulder Guardian monster profile for 1 minute, requiring concentration. They act after the boulder hermit and take only a move plus Dodge unless it spends a bonus action commanding one shared target; then each may use its normal action. They have no reactions and cannot spawn or summon. They return to ordinary stone when the effect ends. Two active boulders maximum; this is a creature power, not a new player spell.
+      Animates up to two adjacent boulders using the existing Boulder Guardian monster profile for 1 minute, requiring concentration. They act after the boulder hermit and take only a move plus Dodge unless it spends a bonus action commanding one shared target; then each may use its normal action. They have no reactions and cannot spawn or summon. They return to ordinary stone when the effect ends. Two active boulders maximum; this is a creature power.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
@@ -507,7 +507,7 @@ entries:
   encounter_theme:
   - Horror & hauntings
   - Elemental forces
-  meta: lage elemental, eldritch
+  meta: Large elemental, eldritch
   cr: '8'
   ac: '18'
   block: '-'
@@ -660,7 +660,7 @@ entries:
   traits:
   - name: Innate Magic
     description: |-
-      The listed magical actions are self-contained creature powers. They require no material components or spell slots and grant no player spells. Unless an action states otherwise, activation costs one action. The djinn can concentrate on only one power at a time, using the current concentration rules. A use marked /24h becomes available again 24 hours after it is spent. Recharge rolls 1d6 at the start of the djinn's turn while the power is expended.
+      The listed magical actions are self-contained creature powers. They require no material components or spell slots. Unless an action states otherwise, activation costs one action. The djinn can concentrate on only one power at a time, using the current concentration rules. A use marked /24h becomes available again 24 hours after it is spent. Recharge rolls 1d6 at the start of the djinn's turn while the power is expended.
   - name: Legendary Resistance (3/24h)
     description: After failing a saving throw, the djinn can expend one use to succeed instead.
   actions:
@@ -796,7 +796,6 @@ entries:
     before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
     Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
     cannot be Blocked.
-  equipment: None. Natural attacks and innate defenses are not worn equipment.
   ability_score_status: sourced
   saving_throws: Dex +9, Con +7
   damage_resistances: fire, acid; bludgeoning, piercing and slashing from nonmagical attacks
