@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-15 - Resilient test inputs
+
+- Removed remaining pagination assumptions from comparison tests and shared the creature-rendering browser fixture across related checks.
+- Isolated synthetic rule examples from live configuration changes while keeping live inventory and reference validation tied to current sources.
+
 ## 2026-12-15 - Browser regression fixtures
 
 - Updated creature-choice checks to find options by name after alphabetical sorting, while retaining effect, exclusivity, save and export checks.

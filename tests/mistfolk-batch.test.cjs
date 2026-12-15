@@ -1,16 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const catalog=require('./helpers/catalog.cjs');
-class Node{
- constructor(tag,className='',text=''){this.tag=tag;this.className=className;this.text=String(text??'');this.children=[];this.attributes={};}
- append(...nodes){this.children.push(...nodes);}
- setAttribute(key,value){this.attributes[key]=String(value);}
- getAttribute(key){return this.attributes[key]??null;}
- addEventListener(){}
- get textContent(){return this.text+this.children.map(n=>n.textContent).join('');}
- all(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.all(tag)]);}
- byClass(name){return this.children.flatMap(n=>[...(n.className.split(' ').includes(name)?[n]:[]),...n.byClass(name)]);}
-}
+const {Node}=require('./helpers/render-dom.cjs')();
 test('Cursecaster uses existing compendium spells and exposes shared casting costs',()=>{
  const sections=catalog(),entry=sections.find(s=>s.key==='monsters').entries.find(e=>e.name==='Mistfolk Cursecaster');assert(entry);
  const context=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context);

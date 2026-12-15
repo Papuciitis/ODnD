@@ -221,6 +221,8 @@ The JavaScript checks use Node 24. Build the actual site and prepare the separat
 
 Use controlled catalogs for picker ordering, filtering, pagination and calculation tests. Keep fixed expected results against those fixtures; do not make a test silently skip when live content is absent. Live-catalog checks must derive membership from current source declarations and allow additions, removals and renames. Do not copy deleted abilities back into `data/` or refresh the fixed corpus merely to make author edits pass. Documentation counts describe the current snapshot and are not a test contract.
 
+Synthetic rule tests also isolate their configuration with `FixtureTestCase` and `compile_fixture_data`. Browser behavior checks find named choices by identity and read selectable page sizes from the controls. Simple creature render checks share a browser-element fixture so those mocks stay consistent. Keep explicit numerical answers for controlled calculation examples; the [fixture policy](tests/fixtures/README.md) explains these boundaries.
+
 Add the specific source files you changed with `git add`, commit them with `git commit -m "Describe the change"`, and publish your branch with `git push -u origin HEAD`. Open a pull request for review. Generated `site/` and character backups do not belong in commits.
 
 ## GitHub Pages

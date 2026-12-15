@@ -2,16 +2,7 @@
 // These named rendering examples use the fixed source corpus, not the live rules.
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const sections=require('./helpers/catalog.cjs')();
-class Node{
- constructor(tag,className='',text=''){this.tag=tag;this.className=className;this.text=String(text??'');this.children=[];this.attributes={};}
- append(...nodes){this.children.push(...nodes);}
- setAttribute(k,v){this.attributes[k]=String(v);}
- getAttribute(k){return this.attributes[k]??null;}
- addEventListener(){}
- get textContent(){return this.text+this.children.map(n=>n.textContent).join('');}
- byClass(name){return this.children.flatMap(n=>[...(n.className.split(' ').includes(name)?[n]:[]),...n.byClass(name)]);}
- all(tag){return this.children.flatMap(n=>[...(n.tag===tag?[n]:[]),...n.all(tag)]);}
-}
+const {Node}=require('./helpers/render-dom.cjs')();
 test('all twenty-four researched ocular creatures render source limits and current spell links',()=>{
  const batch=sections.find(s=>s.key==='monsters').entries.filter(e=>e.details.source_addition_batch?.id==='2026-12-06-contents-creatures');
  assert.equal(batch.length,24);assert.equal(new Set(batch.map(e=>e.name)).size,24);

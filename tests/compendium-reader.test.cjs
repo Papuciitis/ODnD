@@ -1259,7 +1259,8 @@ test('spell class filter has four combined classes while hexes and references st
 });
 
 test('browse and result-page links use plain labels', async () => {
-  const h = boot({classes:classData,spells:Array.from({length:26},(_,index)=>entry('Spell '+index,'Arcane spells',{lvl:'1'}))});
+  const {defaultSize}=await resultSizeChoices();
+  const h = boot({classes:classData,spells:Array.from({length:defaultSize+2},(_,index)=>entry('Spell '+index,'Arcane spells',{lvl:'1'}))});
   await h.route('#section=classes'); assert(h.link('Browse all class entries'));
   await h.route('#section=spells'); assert(h.link('Next'));
   await h.route('#section=spells&page=2'); assert(h.link('Previous'));
@@ -1694,32 +1695,34 @@ test('entry navigation stays in its original group and item category, including 
 });
 
 test('race comparison defaults to every entry with independent bodies and no duplicate feature picker IDs', async () => {
-  const races=Array.from({length:30},(_,index)=>entry('Race '+index,'Ancestries',{
+  const {defaultSize}=await resultSizeChoices(),total=Math.max(30,defaultSize+6);
+  const races=Array.from({length:total},(_,index)=>entry('Race '+index,'Ancestries',{
     description:'Race '+index+' rules',
     sections:Array.from({length:6},(_,n)=>({heading:'Feature '+n,body:'Feature text '+n}))
   }));
   const h=boot({races});await h.route('#section=races');
   assert.equal(h.document.getElementById('entry-view').value,'list');
-  assert.equal(h.reader.querySelectorAll('.comparison-entry').length,30);
+  assert.equal(h.reader.querySelectorAll('.comparison-entry').length,total);
   assert.equal(h.reader.querySelectorAll('#chapter-picker').length,0);
   assert.equal(h.reader.querySelectorAll('.pagination').length,0);
   const cards=h.reader.querySelectorAll('.comparison-entry');cards[0].open=true;cards[1].open=true;
   assert.equal(cards[0].open,true);assert.equal(cards[1].open,true);
-  assert.match(cards[29].querySelector('.comparison-body').textContent,/Feature text 5/);
+  assert.match(cards.at(-1).querySelector('.comparison-body').textContent,/Feature text 5/);
   await h.change('entry-view','pages');
-  assert.equal(names(h).length,24);assert(h.link('Next'));
+  assert.equal(names(h).length,defaultSize);assert(h.link('Next'));
 });
 
 test('feats and backgrounds offer a complete comparison list while retaining group and text filters', async () => {
+  const {defaultSize}=await resultSizeChoices(),commonCount=Math.max(27,defaultSize+3),filteredName='Choice '+(commonCount-1);
   for(const key of ['feats','backgrounds']){
-    const records=Array.from({length:29},(_,index)=>entry('Choice '+index,index<27?'Common':'Other'));
+    const records=Array.from({length:commonCount+2},(_,index)=>entry('Choice '+index,index<commonCount?'Common':'Other'));
     const h=boot({[key]:records});await h.route('#section='+key+'&group=Common');
-    assert.equal(names(h).length,24);
+    assert.equal(names(h).length,defaultSize);
     await h.change('entry-view','list');
-    assert.equal(names(h).length,27);
+    assert.equal(names(h).length,commonCount);
     assert.equal(new URLSearchParams(h.hash.slice(1)).get('group'),'Common');
-    const input=h.document.getElementById('section-search');input.value='Choice 26';input.dispatch('input');await settle();
-    assert.deepEqual(names(h),['Choice 26']);
+    const input=h.document.getElementById('section-search');input.value=filteredName;input.dispatch('input');await settle();
+    assert.deepEqual(names(h),[filteredName]);
     assert.equal(h.document.getElementById('entry-view').value,'list');
   }
 });

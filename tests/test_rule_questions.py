@@ -5,11 +5,11 @@ import tempfile
 import unittest
 import yaml
 
-from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 
 
-class RuleQuestionTests(unittest.TestCase):
+class RuleQuestionTests(FixtureTestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

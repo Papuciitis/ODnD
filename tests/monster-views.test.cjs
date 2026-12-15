@@ -1,23 +1,12 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
+const createRenderDom=require('./helpers/render-dom.cjs');
 const copy=value=>JSON.parse(JSON.stringify(value));
 function setup(kind='fixture'){
-  let focused;
-  class Node{
-    constructor(tag,className='',text=''){this.tag=tag;this.className=className||'';this.text=String(text??'');this.children=[];this.attributes={};this.events={};this.open=false;}
-    append(...nodes){this.children.push(...nodes);}
-    setAttribute(key,value){this.attributes[key]=String(value);}
-    getAttribute(key){return this.attributes[key];}
-    addEventListener(key,callback){this.events[key]=callback;}
-    focus(){focused=this;}
-    toggle(open){this.open=open;this.events.toggle?.();}
-    get textContent(){return this.text+this.children.map(node=>node.textContent).join('');}
-    all(tag){return Array.from(this.children).flatMap(node=>[...(node.tag===tag?[node]:[]),...node.all(tag)]);}
-    byClass(name){return Array.from(this.children).flatMap(node=>[...(node.className.split(' ').includes(name)?[node]:[]),...node.byClass(name)]);}
-  }
+  const {Node,focused}=createRenderDom();
   const context=vm.createContextFor(kind,{});vm.runInContext(fs.readFileSync(path.join(__dirname,'..','web','monster-views.js'),'utf8'),context);
   const helpers={el:(tag,className,text)=>new Node(tag,className,text),link(text,params,className){const link=new Node('a',className,text);link.href='#'+new URLSearchParams(params);return link;},entryRoute:(section,entry)=>({section:section.key,entry:entry.name,group:entry.group})};
-  return{views:context.MonsterViews,helpers,focused:()=>focused};
+  return{views:context.MonsterViews,helpers,focused};
 }
 const entry=(details={})=>({name:'Steel wyrmling',group:'Dragons',source:'monsters/steel-dragons.yaml',details:{meta:'Medium dragon, lawful neutral',cr:'1/2',ac:'16 (natural armor)',hp:'30 (4d8 + 12)',block:'2 / +4',speed:'30 ft., fly 60 ft.',abilities:{str:'15',dex:'10',con:'16',int:'12',wis:'11',cha:'13'},...details}});
 const panel=(block,key)=>block.byClass('monster-tab-panel').find(node=>node.attributes['data-monster-tab']===key);

@@ -7,7 +7,7 @@ import unittest
 
 import yaml
 
-from odnd.catalog.compiler import compile_data
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 
 
 FEEDBACK_PATH = Path('reference/reviews/pending-review-feedback.json')
@@ -17,7 +17,7 @@ def record(source, group, name, decision, notes=''):
     return {'source': source, 'group': group, 'name': name, 'decision': decision, 'notes': notes}
 
 
-class ReviewFeedbackTests(unittest.TestCase):
+class ReviewFeedbackTests(FixtureTestCase):
     def setUp(self):
         project = tempfile.TemporaryDirectory()
         self.addCleanup(project.cleanup)

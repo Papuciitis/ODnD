@@ -287,6 +287,9 @@ class RealWriterValidationTests(unittest.TestCase):
             project = Path(directory)
             (project / 'data').mkdir()
             shutil.copyfile(repository / 'data/rules-config.yaml', project / 'data/rules-config.yaml')
+            configuration = yaml.safe_load((project / 'data/rules-config.yaml').read_text(encoding='utf-8'))
+            tradition = configuration['magicTraditions'][0]
+            spell_group = tradition['name'] + ' cantrips'
             shutil.copytree(repository / 'web', project / 'web')
             (project / 'PATCH_NOTES.md').write_text('# Tiny test history\n\n- Build proof.\n', encoding='utf-8')
             documents = [
@@ -295,7 +298,7 @@ class RealWriterValidationTests(unittest.TestCase):
                     {'name': 'Practice path', 'group': 'Practice keeper archetypes',
                      'sections': [{'name': 'Path feature', 'rules': 'At 4th level, gain a feature.'}]}]},
                 {'section': 'races', 'entries': [{'name': 'Paper folk', 'description': 'A test ancestry.'}]},
-                {'section': 'spells', 'entries': [{'name': 'Lantern spark', 'group': 'arcane', 'lvl': '0',
+                {'section': 'spells', 'entries': [{'name': 'Lantern spark', 'group': tradition['id'], 'lvl': '0',
                     'types': ['evocation', 'cantrip'], 'casting': '1 action', 'components': 'verbal',
                     'range': 'Self', 'duration': 'Instantaneous', 'effect': 'A test light.'}]},
             ]
@@ -303,7 +306,7 @@ class RealWriterValidationTests(unittest.TestCase):
             aliases = project / 'reference/spells/workbook/matches.yaml'
             aliases.parent.mkdir(parents=True)
             aliases.write_text(yaml.safe_dump({'matches': [{'row': 1, 'targets': [
-                {'group': 'Arcane cantrips', 'name': 'Lantern spark'}]}]}), encoding='utf-8')
+                {'group': spell_group, 'name': 'Lantern spark'}]}]}), encoding='utf-8')
             with patch.object(builder, 'ROOT', project):
                 builder.build(project / 'site')
             counts = checker.check_site(project / 'site', project)

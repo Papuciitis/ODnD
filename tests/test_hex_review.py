@@ -11,6 +11,7 @@ import yaml
 from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
 from odnd.reviews.hex_review import apply_hex_review
+from tests.fixture_data import FixtureTestCase, compile_fixture_data
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -70,7 +71,7 @@ def hex_review_labels(value):
             yield from hex_review_labels(child)
 
 
-class HexReviewMechanismTests(unittest.TestCase):
+class HexReviewMechanismTests(FixtureTestCase):
     """These small, fixed examples specify behavior, not catalogue membership."""
 
     def test_independent_cantrips_resources_and_names_are_not_legacy_hex_dependencies(self):
@@ -187,7 +188,7 @@ class HexReviewMechanismTests(unittest.TestCase):
 
             def recompile():
                 source.write_text(yaml.safe_dump(document, sort_keys=False), encoding='utf-8')
-                catalog = {section['key']: section for section in compile_data(Path(temporary))}
+                catalog = {section['key']: section for section in compile_fixture_data(Path(temporary))}
                 cards = catalog['geomancy-review']['entries']
                 self.assertEqual({card['details']['review_kind'] for card in cards},
                                  {'hex-dependency'} if cards else set())

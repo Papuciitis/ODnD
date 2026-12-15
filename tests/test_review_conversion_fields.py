@@ -4,6 +4,7 @@ from copy import deepcopy
 import unittest
 
 from odnd.reviews.geomancy_review import apply_geomancy_review, validate_conversion
+from tests.fixture_data import FixtureTestCase
 
 
 def conversion(**updates):
@@ -12,7 +13,7 @@ def conversion(**updates):
             'duration': 'Instantaneous', 'effect': 'Printed fixture rule.', **updates}
 
 
-class ReviewConversionFieldTests(unittest.TestCase):
+class ReviewConversionFieldTests(FixtureTestCase):
     def test_explicit_unspecified_level_stays_on_review_card_without_spell_grants(self):
         sections = {'geomancy-review': {'entries': [{'name': 'Fixture source', 'group': 'Proposals',
                      'source': 'fixture.yaml', 'details': {'description': 'Original.', 'review': {

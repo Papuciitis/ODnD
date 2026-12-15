@@ -20,10 +20,18 @@ class Assets(HTMLParser):
         self.links = []
         self.images = []
         self.icons = []
+        self.headings = []
+        self._heading = None
+        self.list_items = []
+        self._list_item = None
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == 'h2':
+            self._heading = []
+        if tag == 'li':
+            self._list_item = []
         if tag == "script" and attrs.get("src"):
             self.external.append(attrs["src"])
         if tag == "link" and attrs.get("rel") == "stylesheet":
@@ -38,6 +46,20 @@ class Assets(HTMLParser):
                 self.external.append(attrs.get("href"))
         if tag == "a":
             self.links.append(attrs.get("href", ""))
+
+    def handle_data(self, text):
+        if self._heading is not None:
+            self._heading.append(text)
+        if self._list_item is not None:
+            self._list_item.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == 'h2' and self._heading is not None:
+            self.headings.append(''.join(self._heading))
+            self._heading = None
+        if tag == 'li' and self._list_item is not None:
+            self.list_items.append(''.join(self._list_item))
+            self._list_item = None
 
 
 class ImageAssetTests(unittest.TestCase):
@@ -154,14 +176,19 @@ class BuildTests(unittest.TestCase):
 
     def test_patch_notes_are_generated_from_the_shared_history_and_linked_on_both_pages(self):
         notes = (self.output / "patch-notes.html").read_text(encoding="utf-8")
-        self.assertIn("Character creation and spellcasting", notes)
-        self.assertIn("Cast spell", notes)
+        history = (builder.ROOT / 'PATCH_NOTES.md').read_text(encoding='utf-8').splitlines()
+        headings = [line[3:] for line in history if line.startswith('## ')]
+        bullets = [line[2:] for line in history if line.startswith('- ')]
+        self.assertTrue(headings, 'The shared history must contain release headings')
         self.assertNotIn("PATCH_NOTES_CONTENT", notes)
         for page in ("index.html", "character.html"):
             self.assertIn("patch-notes.html", Assets((self.output / page).read_text(encoding="utf-8")).links)
         portable = (self.output / "offline/patch-notes.html").read_text(encoding="utf-8")
         self.assertEqual(Assets(portable).external, [])
-        self.assertIn("Character creation and spellcasting", portable)
+        self.assertEqual(Assets(notes).headings, headings)
+        self.assertEqual(Assets(portable).headings, headings)
+        self.assertEqual(Assets(notes).list_items, bullets)
+        self.assertEqual(Assets(portable).list_items, bullets)
 
     def test_retired_elven_pages_redirect_to_the_one_pending_reviews_page(self):
         target = 'index.html#section=geomancy-review'
