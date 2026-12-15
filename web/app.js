@@ -16,7 +16,7 @@
   const sectionByKey = new Map();
   const loadedSections = new Set();
   const sectionRequests = new Map();
-  const perPage = 24;
+  const resultPageSizes = ["24", "48", "96", "all"];
   const order = globalThis.EntryOrder;
   const itemViews = globalThis.ItemViews;
   const magicCategories = globalThis.MagicCategories;
@@ -288,6 +288,8 @@
   }
   function resultList(rows, params) {
     const wrap = el("div", "result-set");
+    const limit = resultPageSizes.includes(params.limit) ? params.limit : "24";
+    const perPage = limit === "all" ? Math.max(1, rows.length) : Number(limit);
     const nPages = Math.max(1, Math.ceil(rows.length / perPage));
     const page = Math.max(1, Math.min(nPages, parseInt(params.page, 10) || 1));
     const first = (page - 1) * perPage;
@@ -295,7 +297,14 @@
       ? (first + 1).toLocaleString("en") + "–" + Math.min(first + perPage, rows.length).toLocaleString("en") + " of " + countText(rows.length)
       : countText(rows.length);
     byId("announcement").textContent = count;
-    wrap.append(el("p", "result-count", count));
+    const toolbar = el("div", "result-toolbar");
+    const [field, select] = labelledSelect("Results per page", "result-page-size");
+    field.classList.add("result-size");
+    for (const value of resultPageSizes) select.append(new Option(value === "all" ? "All" : value, value));
+    select.value = limit;
+    select.addEventListener("change", () => openFilters({...params, limit: select.value, page: ""}));
+    toolbar.append(el("p", "result-count", count), field);
+    wrap.append(toolbar);
     if (!rows.length) {
       wrap.append(el("h2", "empty-title", "No matching entries"));
       const reset = params.q ? {} : {section: params.section};
@@ -373,7 +382,7 @@
     }
     const reviewEntries = review && geomancyReview ? section.entries.filter(entry =>
       params.kind === "all" || geomancyReview.kind(entry) === params.kind) : [];
-    const base = {section: section.key};
+    const base = {section: section.key, limit: params.limit};
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
     const category = categoryViews?.categories.find(item => item.key === params.category);
     const itemGroups = section.key === "items" && category ? new Set(section.entries.filter(entry => itemViews.category(entry) === category.key).map(entry => entry.group)) : null;
@@ -1591,7 +1600,7 @@
     const query = search.value.trim();
     const current = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     if (!query && !current.q) return;
-    openFilters(query ? {q: query, scope: current.scope, sort: current.sort} : {}, Object.hasOwn(current, "q"));
+    openFilters(query ? {q: query, scope: current.scope, sort: current.sort, limit: current.limit} : {}, Object.hasOwn(current, "q"));
   }
   search.addEventListener("input", searchAll);
   byId("search-form").addEventListener("submit", e => { e.preventDefault(); searchAll(); });

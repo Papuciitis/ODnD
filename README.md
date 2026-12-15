@@ -130,6 +130,8 @@ Automatic damage passes through **Arcane Health → Temp HP → HP**; manual poo
 
 The compendium index groups sections by use. Choose a section or use **Search all rules** to find a name or phrase. The class overview links each base class and expands its archetypes. Races start as an expandable list for comparison; races, feats and backgrounds can switch between **Pages** and **Expandable list**. Entry pages offer **Previous** and **Next** within their own group and item category.
 
+Use **Results per page** to show 24, 48, 96 or **All** matches in paginated lists and global search. Bookmarks retain the selected list size along with filters and sorting.
+
 Items are organized into Weapons, Armor & shields, Items, Consumables, Materials, and Special plants & fungi. The Weapons view can expand training type, melee/ranged use, and weapon family, or switch to ordinary pages. These are display categories; source groups and saved item references stay unchanged.
 
 The reader's spell filter offers four classes of magic: Arcane, Oath, Occult and Mystic, each including spells and cantrips. Select level 0 for cantrips. Hexes and magic references remain accessible through separate links. Default reader order is class of magic, numeric level, then name; explicit level and alphabetical orders remain available. The sheet's spell picker and saved spell list retain numeric level order, and saved spells can be filtered by level. Named catalogs, feature choices and upgrade lists use alphabetical order within their groups. Subclasses sort by level, then A–Z within each level. Feature progression stays in level order; monsters default to Challenge order. Search defaults to relevance. Display changes preserve preparations and rule links.

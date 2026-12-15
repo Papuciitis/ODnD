@@ -1265,6 +1265,62 @@ test('browse and result-page links use plain labels', async () => {
   await h.route('#section=spells&page=2'); assert(h.link('Previous'));
 });
 
+test('searchable directories can show 48, 96 or all results while preserving filters and page ranges',async()=>{
+  for(const key of ['backgrounds','feats','monsters']){
+    const records=Array.from({length:65},(_,index)=>entry('Match '+index,'Fixtures',{meta:'Medium beast',cr:1}));
+    const h=boot({[key]:records});
+    await h.route('#section='+key+'&view=pages&filter=Match&sort=name&page=2');
+    assert.equal(names(h).length,24);
+    await h.change('result-page-size','48');
+    let state=new URLSearchParams(h.hash.slice(1));
+    assert.equal(state.get('limit'),'48');assert.equal(state.has('page'),false);
+    assert.equal(state.get('filter'),'Match');assert.equal(state.get('sort'),'name');assert.equal(state.get('view'),'pages');
+    assert.equal(names(h).length,48);
+    assert.match(h.reader.querySelector('.result-count').textContent,/1–48 of 65 entries/);
+    await h.route(h.link('Next').href);
+    assert.equal(new URLSearchParams(h.hash.slice(1)).get('limit'),'48');
+    assert.equal(names(h).length,17);assert.match(h.reader.querySelector('.result-count').textContent,/49–65 of 65 entries/);
+    await h.change('result-page-size','96');
+    assert.equal(names(h).length,65);assert.equal(h.link('Next'),undefined);
+    await h.change('result-page-size','all');
+    assert.equal(names(h).length,65);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
+    await h.route('#section='+key+'&view=pages&filter=Match&sort=name&limit=all&page=999');
+    assert.equal(names(h).length,65);assert.equal(h.document.getElementById('result-page-size').value,'all');
+    const input=h.document.getElementById('section-search');input.value='Missing';input.dispatch('input');await settle();
+    assert.equal(names(h).length,0);assert.equal(h.document.getElementById('result-page-size').value,'all');
+    assert.match(h.reader.textContent,/No matching entries/);
+  }
+});
+
+test('global search retains larger result lists through typing, sorting and scope changes',async()=>{
+  const records=Array.from({length:105},(_,index)=>entry('Match '+index,'Fixtures'));
+  const h=boot({backgrounds:records,feats:[entry('Match feat','Feats')]});
+  await h.route('#q=Match&scope=backgrounds&limit=48&page=2');
+  assert.equal(names(h).length,48);assert.match(h.reader.querySelector('.result-count').textContent,/49–96 of 105 entries/);
+  await h.change('result-page-size','all');
+  assert.equal(names(h).length,105);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
+  await h.change('entry-sort','name');
+  const input=h.document.getElementById('search');input.value='Match 10';input.dispatch('input');await settle();
+  let state=new URLSearchParams(h.hash.slice(1));
+  assert.equal(state.get('limit'),'all');assert.equal(state.get('scope'),'backgrounds');assert.equal(state.get('sort'),'name');
+  assert.equal(names(h).length,6);
+  await h.change('search-scope','feats');
+  state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('limit'),'all');assert.equal(state.get('scope'),'feats');
+  assert.equal(names(h).length,0);
+});
+
+test('grouped general entries honor the result limit and malformed limits keep the default',async()=>{
+  const general=Array.from({length:65},(_,index)=>entry('General '+index));
+  const h=boot({rules:[...general,entry('Grouped A','First group'),entry('Grouped B','Second group')]});
+  await h.route('#section=rules&limit=48');
+  assert.equal(names(h).length,48);assert.equal(h.document.getElementById('result-page-size').value,'48');
+  await h.route(h.link('Next').href);assert.equal(names(h).length,17);
+  for(const limit of ['0','-1','48oops','5000']){
+    await h.route('#section=rules&browse=all&limit='+limit);
+    assert.equal(names(h).length,24);assert.equal(h.document.getElementById('result-page-size').value,'24');
+  }
+});
+
 test('spell directory defaults to class of magic then level and name, with explicit numeric orders available', async () => {
   const h = boot({spells:leveledSpells}); await h.route('#section=spells');
   assert.deepEqual(names(h), ['Zing','Élan first','Zeta first','Alpha third','A missing','Beta second']);

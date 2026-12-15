@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-15 - Longer searchable lists
+
+- Added Results per page choices of 24, 48, 96 and All to paginated compendium lists and global search.
+- Larger lists retain their filters, sorting and layout, and the selected size is included in bookmarks and pagination links.
+
 ## 2026-12-15 - Alphabetical lists
 
 - Alphabetized named source lists, including class options, skill-tree siblings and spell upgrades, keeping each entry's complete rules and nested choices together.
