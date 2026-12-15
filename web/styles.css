@@ -1391,20 +1391,24 @@ input.many-dudes-slot-check { flex: 0 0 auto; width: .9rem; min-width: .9rem; he
   :is(.geomancy-review-index,.geomancy-review-page) :is(.geomancy-reference,.geomancy-review-builder,.spreadsheet-version,.geomancy-rule-context) > h2 { background: none; border-color: #000; }
 }
 
-/* Monster spell references open above the current statblock without moving it. */
-.monster-spell-dialog { width: min(940px,calc(100vw - 2rem)); max-width: none; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); box-shadow: 0 16px 70px #10251c55; }
-.monster-spell-dialog[open] { display: flex; flex-direction: column; }
-.monster-spell-dialog::backdrop { background: #10251c88; backdrop-filter: blur(2px); }
-.monster-spell-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .3rem 1rem; flex: 0 0 auto; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--line); background: var(--reference-tint); }
-.monster-spell-heading h2 { grid-column: 1; margin: 0; overflow-wrap: anywhere; font: 500 clamp(1.6rem,4vw,2.1rem)/1.2 var(--serif); }
-.monster-spell-close { grid-column: 2; grid-row: 1 / span 3; align-self: start; min-width: 44px; min-height: 44px; }
-.monster-spell-group { grid-column: 1; margin: 0; color: var(--muted); font-size: .9rem; }
-.monster-spell-heading > a { grid-column: 1; justify-self: start; padding-block: .3rem; }
-.monster-spell-body { container: reference-page / inline-size; min-height: 0; padding: .4rem 1.4rem 1.2rem; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
-.monster-spell-body > .related { margin-top: 1rem; }
-.monster-spell-dialog :is(a,button):focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+/* Entry previews keep the current page in place and the reading controls in reach. */
+body:has(.entry-preview-dialog[open]) { overflow: hidden; }
+.entry-preview-dialog { width: min(940px,calc(100vw - 2rem)); max-width: none; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--paper); box-shadow: 0 16px 70px #10251c55; }
+.entry-preview-dialog[open] { display: flex; flex-direction: column; }
+.entry-preview-dialog::backdrop { background: #10251c88; backdrop-filter: blur(2px); }
+.entry-preview-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .3rem 1rem; flex: 0 0 auto; max-height: 50vh; max-height: 50dvh; padding: 1.1rem 1.4rem; overflow: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); background: var(--reference-tint); }
+.entry-preview-heading > h2 { grid-column: 1; grid-row: 1; min-width: 0; margin: 0; color: var(--green); overflow-wrap: anywhere; font: 500 clamp(1.6rem,4vw,2.1rem)/1.2 var(--serif); }
+.entry-preview-heading :is(.entry-preview-close,.entry-preview-back) { min-width: 44px; min-height: 44px; color: var(--green); cursor: pointer; }
+.entry-preview-close { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.entry-preview-group { grid-column: 1; grid-row: 2; min-width: 0; margin: 0; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.entry-preview-heading > a { grid-column: 1; grid-row: 3; display: inline-flex; align-items: center; justify-self: start; min-width: 0; min-height: 44px; padding-block: .3rem; overflow-wrap: anywhere; }
+.entry-preview-back { grid-column: 2; grid-row: 3; align-self: center; justify-self: end; }
+.entry-preview-body { container: reference-page / inline-size; flex: 1 1 auto; min-width: 0; min-height: 0; padding: .4rem 1.4rem 1.2rem; overflow: auto; overscroll-behavior: contain; scroll-padding-block: 1rem; overflow-wrap: anywhere; }
+.entry-preview-body > .related { margin-top: 1rem; }
+.entry-preview-body > .monster-parchment { margin-block: 1rem 0; }
+.entry-preview-dialog :is(a,button,[tabindex]):focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 @media (max-width: 610px) {
-  .monster-spell-dialog { width: calc(100vw - .75rem); max-height: calc(100vh - .75rem); max-height: calc(100dvh - .75rem); }
-  .monster-spell-heading { gap: .3rem .6rem; padding: .85rem; }
-  .monster-spell-body { padding: .2rem .85rem 1rem; }
+  .entry-preview-dialog { width: calc(100vw - .75rem); max-height: calc(100vh - .75rem); max-height: calc(100dvh - .75rem); }
+  .entry-preview-heading { gap: .3rem .6rem; padding: .85rem; }
+  .entry-preview-body { padding: .2rem .85rem 1rem; }
 }

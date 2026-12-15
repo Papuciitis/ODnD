@@ -310,7 +310,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   document.activeElement = document;
   document.body = document;
   const window = new Node('window'); window.scrollTo = () => {};
-  const location = {hash: initial,reloads:0,reload(){this.reloads++;}};
+  const location = {hash: initial,href:options.url || 'https://example.test/ODnD/index.html',reloads:0,reload(){this.reloads++;}};
   const sections = Object.entries(data).map(([key, entries]) => ({key, title: key[0].toUpperCase() + key.slice(1), count: entries.length, entries: []}));
   const calls = [];
   const loaded = new Set();
@@ -322,7 +322,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   };
   const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, DndCatalog: loader,DND_RULES_CONFIG:options.configuration,
     showSaveFilePicker: options.showSaveFilePicker,
-    Blob,setTimeout:fn=>fn(),URL:{createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;},revokeObjectURL(url){objectUrls.delete(url);}},
+    Blob,setTimeout:fn=>fn(),URL:class extends URL {static createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;}static revokeObjectURL(url){objectUrls.delete(url);}},
     localStorage: {getItem:key=>options.storage?.get(key) || null,setItem:(key,value)=>{if(options.storageFailure)throw new Error('Storage unavailable');if(options.storage)options.storage.set(key,value);}},
     history: {replaceState(_state, _title, hash) { location.hash = hash; }},
     Option: function Option(name, value) { const node = new Node('option'); node.textContent = name; node.value = value; return node; }
@@ -776,8 +776,8 @@ test('monster spell popups keep the monster route and selected tab while showing
   const hash='#section=monsters&entry=Paper+mage&group=Wizards';await h.route(hash);
   const card=h.reader.querySelector('.monster-parchment'),magic=card.querySelector('button[data-monster-tab="magic"]');magic.click();
   const opener=card.querySelector('.monster-spell-link');opener.focus();opener.click();
-  const popup=h.document.querySelector('dialog.monster-spell-dialog');assert.ok(popup,'a spell opens in a native dialog');assert.equal(popup.open,true);
-  const scrollBody=popup.querySelector('.monster-spell-body');assert.equal(scrollBody.getAttribute('tabindex'),'0');assert.equal(scrollBody.getAttribute('role'),'region');assert.equal(scrollBody.getAttribute('aria-label'),'Spell rules');
+  const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.ok(popup,'a spell opens in a native dialog');assert.equal(popup.open,true);
+  const scrollBody=popup.querySelector('.entry-preview-body');assert.equal(scrollBody.getAttribute('tabindex'),'0');assert.equal(scrollBody.getAttribute('role'),'region');assert.equal(scrollBody.getAttribute('aria-label'),'Spell rules');
   assert.equal(h.hash,hash);assert.equal(magic.getAttribute('aria-selected'),'true');assert.equal(h.reader.querySelector('.monster-parchment'),card);
   await settle();assert.ok(h.calls.includes('spells'),'spells load lazily without redrawing the monster');
   assert.equal(popup.querySelector('h2').textContent,spell.name);
@@ -787,7 +787,7 @@ test('monster spell popups keep the monster route and selected tab while showing
   const full=popup.querySelectorAll('a').find(node=>node.textContent==='Open full spell in new tab');assert.ok(full);
   for(const anchor of popup.querySelectorAll('a')){assert.equal(anchor.target,'_blank');assert.equal(anchor.rel,'noopener');}
   full.click();assert.deepEqual(h.openedTabs,[full.href]);assert.equal(h.hash,hash);
-  popup.querySelector('button').click();assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null);assert.equal(h.document.activeElement,opener);
+  popup.querySelector('.entry-preview-close').click();assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null);assert.equal(h.document.activeElement,opener);
   assert.equal(JSON.stringify(spell),before);assert.equal(magic.getAttribute('aria-selected'),'true');
 });
 
@@ -795,44 +795,119 @@ test('monster spell popup loading keeps only the latest request and cannot reope
   const gate=deferred(),monster=entry('Paper mage','Wizards',{hp:22,spell_references:[{name:'First',group:'Arcane spells'},{name:'Second',group:'Arcane spells'}]});
   const h=boot({monsters:[monster],spells:[entry('First','Arcane spells',{effect:'First complete effect.'}),entry('Second','Arcane spells',{effect:'Second complete effect.'})]},'',{load:key=>key==='spells'?gate.promise:Promise.resolve()});
   await h.route('#section=monsters&entry=Paper+mage');const [first,second]=h.reader.querySelectorAll('.monster-spell-link');
-  first.click();second.click();assert.equal(h.document.querySelectorAll('dialog.monster-spell-dialog').length,1);assert.equal(h.document.querySelector('dialog.monster-spell-dialog').querySelector('h2').textContent,'Second');
-  gate.resolve();await settle();const popup=h.document.querySelector('dialog.monster-spell-dialog');assert.match(popup.textContent,/Second complete effect/);assert.doesNotMatch(popup.textContent,/First complete effect/);
-  assert.equal(h.calls.filter(key=>key==='spells').length,1);popup.dispatch('cancel');assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null);
+  first.click();second.click();assert.equal(h.document.querySelectorAll('dialog.entry-preview-dialog').length,1);assert.equal(h.document.querySelector('dialog.entry-preview-dialog').querySelector('h2').textContent,'Second');
+  gate.resolve();await settle();const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.match(popup.textContent,/Second complete effect/);assert.doesNotMatch(popup.textContent,/First complete effect/);
+  assert.equal(h.calls.filter(key=>key==='spells').length,1);popup.dispatch('cancel');assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null);
   assert.equal(h.document.activeElement,first,'Esc returns to the original monster link');
   const slow=deferred(),pending=boot({monsters:[monster],spells:[entry('First','Arcane spells')]},'',{load:key=>key==='spells'?slow.promise:Promise.resolve()});
-  await pending.route('#section=monsters&entry=Paper+mage');pending.reader.querySelector('.monster-spell-link').click();pending.document.querySelector('dialog.monster-spell-dialog').dispatch('cancel');
-  slow.resolve();await settle();assert.equal(pending.document.querySelector('dialog.monster-spell-dialog'),null);
-  first.click();await h.route('#section=monsters');assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null,'navigation closes the old spell');
+  await pending.route('#section=monsters&entry=Paper+mage');pending.reader.querySelector('.monster-spell-link').click();pending.document.querySelector('dialog.entry-preview-dialog').dispatch('cancel');
+  slow.resolve();await settle();assert.equal(pending.document.querySelector('dialog.entry-preview-dialog'),null);
+  first.click();await h.route('#section=monsters');assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null,'navigation closes the old spell');
 });
 
 test('missing ambiguous or unavailable monster spells keep a useful new-tab fallback',async()=>{
   const monster=entry('Paper mage','Wizards',{spell_references:[{name:'Missing',group:'Arcane spells'},{name:'Twin'}]}),hash='#section=monsters&entry=Paper+mage';
   const h=boot({monsters:[monster],spells:[entry('Twin','Arcane spells',{effect:'Arcane twin.'}),entry('Twin','Mystic spells',{effect:'Mystic twin.'})]});await h.route(hash);
-  const [missing,twin]=h.reader.querySelectorAll('.monster-spell-link');missing.click();await settle();let popup=h.document.querySelector('dialog.monster-spell-dialog');
+  const [missing,twin]=h.reader.querySelectorAll('.monster-spell-link');missing.click();await settle();let popup=h.document.querySelector('dialog.entry-preview-dialog');
   assert.match(popup.textContent,/not available/i);assert.equal(h.hash,hash);const full=popup.querySelector('a');assert.equal(full.target,'_blank');assert.equal(full.rel,'noopener');assert.ok(full.href.includes('entry=Missing'));
-  twin.click();await settle();popup=h.document.querySelector('dialog.monster-spell-dialog');assert.match(popup.textContent,/more than one/i);assert.doesNotMatch(popup.textContent,/Arcane twin\.|Mystic twin\./);assert.equal(h.hash,hash);
+  twin.click();await settle();popup=h.document.querySelector('dialog.entry-preview-dialog');assert.match(popup.textContent,/more than one/i);assert.doesNotMatch(popup.textContent,/Arcane twin\.|Mystic twin\./);assert.equal(h.hash,hash);
   const fallback=boot({monsters:[monster],spells:[]},'',{modalUnavailable:true});await fallback.route(hash);const anchor=fallback.reader.querySelector('.monster-spell-link');anchor.click();
-  assert.equal(fallback.document.querySelector('dialog.monster-spell-dialog'),null);assert.deepEqual(fallback.openedTabs,[anchor.href]);assert.equal(fallback.hash,hash);assert.equal(anchor.rel,'noopener');
+  assert.equal(fallback.document.querySelector('dialog.entry-preview-dialog'),null);assert.deepEqual(fallback.openedTabs,[anchor.href]);assert.equal(fallback.hash,hash);assert.equal(anchor.rel,'noopener');
   const failed=boot({monsters:[monster],spells:[entry('Missing','Arcane spells')]},'',{load:key=>key==='spells'?Promise.reject(new Error('Offline')):Promise.resolve()});await failed.route(hash);failed.reader.querySelector('.monster-spell-link').click();await settle();
-  assert.match(failed.document.querySelector('dialog.monster-spell-dialog').textContent,/could not load/i);assert.equal(failed.hash,hash);
+  assert.match(failed.document.querySelector('dialog.entry-preview-dialog').textContent,/could not load/i);assert.equal(failed.hash,hash);
 });
 
 test('monster spell popup delegation works from a nested editor dialog and preserves modified clicks',async()=>{
   const h=boot({monsters:[entry('Paper mage','Wizards',{spell_references:[{name:'Paper light',group:'Arcane cantrips'}]})],spells:[entry('Paper light','Arcane cantrips',{effect:'Every current light rule.'})]});
   await h.route('#section=monsters&entry=Paper+mage');const hash=h.hash,anchor=h.reader.querySelector('.monster-spell-link');
   for(const extra of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{button:1}])anchor.click(extra);
-  assert.equal(h.openedTabs.length,4);assert.equal(h.hash,hash);assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),null);assert.ok(!h.calls.includes('spells'));
+  assert.equal(h.openedTabs.length,4);assert.equal(h.hash,hash);assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null);assert.ok(!h.calls.includes('spells'));
   const editor=h.document.createElement('dialog'),preview=h.document.createElement('a');preview.className='monster-spell-link';preview.href=anchor.href;preview.textContent=anchor.textContent;editor.append(preview);h.document.body.append(editor);editor.showModal();preview.focus();preview.click();await settle();
-  const popup=h.document.querySelector('dialog.monster-spell-dialog');assert.match(popup.textContent,/Every current light rule/);assert.equal(editor.open,true);popup.dispatch('cancel');assert.equal(h.document.activeElement,preview);assert.equal(editor.open,true);assert.equal(h.hash,hash);
+  const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.match(popup.textContent,/Every current light rule/);assert.equal(editor.open,true);popup.dispatch('cancel');assert.equal(h.document.activeElement,preview);assert.equal(editor.open,true);assert.equal(h.hash,hash);
 });
 
 test('following a summoned monster spell inside the popup reuses the dialog and returns to the original monster',async()=>{
   const first=entry('Call paper','Arcane spells',{effect:'Complete calling instructions.',summons:[{monster:'Paper familiar'}]}),second=entry('Paper light','Arcane cantrips',{effect:'Complete familiar light instructions.'});
   const h=boot({monsters:[entry('Paper mage','Wizards',{spell_references:[{name:first.name,group:first.group}]}),entry('Paper familiar','Wizards',{spell_references:[{name:second.name,group:second.group}]})],spells:[first,second]});
   await h.route('#section=monsters&entry=Paper+mage');const hash=h.hash,opener=h.reader.querySelector('.monster-spell-link');opener.focus();opener.click();await settle();
-  const popup=h.document.querySelector('dialog.monster-spell-dialog'),nested=popup.querySelector('.monster-spell-link');assert.ok(nested);nested.click();await settle();
-  assert.equal(h.document.querySelectorAll('dialog.monster-spell-dialog').length,1);assert.equal(h.document.querySelector('dialog.monster-spell-dialog'),popup);assert.match(popup.textContent,/Complete familiar light instructions/);assert.doesNotMatch(popup.textContent,/Complete calling instructions/);
+  const popup=h.document.querySelector('dialog.entry-preview-dialog'),nested=popup.querySelector('.monster-spell-link');assert.ok(nested);nested.click();await settle();
+  assert.equal(h.document.querySelectorAll('dialog.entry-preview-dialog').length,1);assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),popup);assert.match(popup.querySelector('.entry-preview-body').textContent,/Complete familiar light instructions/);assert.doesNotMatch(popup.querySelector('.entry-preview-body').textContent,/Complete calling instructions/);
   popup.dispatch('cancel');assert.equal(h.document.activeElement,opener);assert.equal(h.hash,hash);
+});
+
+test('individual directory and search results preview full entries across all reference collections',async()=>{
+  const data={classes:classData,items:[entry('Paper saber','Blades',{damage:'1d8',description:'Complete saber rules.'})],
+    'magic-items':[entry('Glass ward','Rare',{description:'Complete ward rules.'})],spells:[entry('Paper light','Arcane cantrips',{effect:'Complete light rules.'})],
+    races:[entry('Paper folk','Ancestries')],feats:[entry('Paper insight','Feats')],backgrounds:[entry('Paper wanderer','Backgrounds')],
+    rules:[entry('Paper guide','Reference')],conditions:[entry('Paper condition','Conditions')],'weapon-rules':[entry('Paper reach','Properties','Complete reach rules.')],
+    monsters:[entry('Paper guardian','Constructs',{hp:22,traits:[{name:'Ward',description:'Complete ward trait.'}],actions:[{name:'Strike',description:'Complete strike rule.'}]})]};
+  const h=boot(data),before=JSON.stringify(data);
+  for(const [section,name,kind]of [['classes','Fighter','class'],['items','Paper saber','item'],['magic-items','Glass ward','item'],['spells','Paper light','spell'],['races','Paper folk','races'],['feats','Paper insight','feats'],['backgrounds','Paper wanderer','backgrounds'],['rules','Paper guide','rules'],['conditions','Paper condition','conditions'],['weapon-rules','Paper reach','weapon-rules'],['monsters','Paper guardian','monster']]){
+    const hash='#section='+section+'&view=pages&filter='+encodeURIComponent(name);await h.route(hash);
+    const result=h.reader.querySelectorAll('a').find(a=>new URLSearchParams(a.href?.split('#')[1]).get('entry')===name);assert.ok(result,name);
+    const oldChildren=[...h.reader.children];result.focus();result.click();await settle();
+    const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.ok(popup,section);assert.equal(popup.open,true);assert.equal(h.hash,hash);assert.deepEqual(h.reader.children,oldChildren);
+    const body=popup.querySelector('.entry-preview-body');assert.match(body.className,new RegExp('\\b'+kind+'-page\\b'));
+    assert.equal(popup.querySelector('h2').textContent,name);assert.equal(body.getAttribute('aria-busy'),'false');
+    if(section==='classes')assert.match(body.textContent,/Fighter archetypes.*Battle master.*Champion/s);
+    if(section==='monsters'){assert.ok(body.querySelector('.monster-parchment'));assert.match(body.textContent,/Complete strike rule/);assert.equal(body.querySelector('.monster-editor'),null);}
+    if(section==='items')assert.match(body.textContent,/1d8.*Complete saber rules/s);
+    const full=popup.querySelector('.entry-preview-full');full.click();assert.equal(h.openedTabs.at(-1),full.href);assert.equal(h.hash,hash);
+    popup.dispatch('cancel');assert.equal(h.document.activeElement,result);
+  }
+  await h.route('#q=Paper+light');const result=h.reader.querySelector('.result');result.click();await settle();
+  assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light rules/);assert.equal(h.hash,'#q=Paper+light');assert.equal(JSON.stringify(data),before);
+});
+
+test('nested reference previews restore the previous body tab scroll and focus',async()=>{
+  const monster=entry('Paper mage','Wizards',{traits:[{name:'Ward',description:'Complete trait.'}],actions:[{name:'Strike',description:'Complete strike.'}]});
+  monster.relatedEntries=[{section:'spells',name:'Paper light',group:'Arcane cantrips'}];
+  const h=boot({monsters:[monster],spells:[entry('Paper light','Arcane cantrips',{effect:'Complete nested spell.'})]});await h.route('#q=Paper+mage&scope=monsters');
+  h.reader.querySelector('.result').click();await settle();const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.ok(popup);
+  const body=popup.querySelector('.entry-preview-body'),traits=body.querySelector('[data-monster-tab="traits"]');traits.click();body.scrollTop=180;
+  const nested=body.querySelector('.related').querySelector('a');nested.focus();nested.click();await settle();
+  assert.equal(h.document.querySelectorAll('.entry-preview-dialog').length,1);assert.match(popup.textContent,/Complete nested spell/);
+  assert.equal(body.hidden,true);assert.equal(body.isConnected,true);
+  popup.querySelector('.entry-preview-back').click();assert.equal(popup.querySelector('.entry-preview-body'),body);assert.equal(body.scrollTop,180);assert.equal(traits.getAttribute('aria-selected'),'true');assert.equal(h.document.activeElement,nested);
+  assert.equal(popup.querySelector('.entry-preview-back').hidden,true);
+});
+
+test('lazy cross-collection previews resolve exact identities and load review context without losing editor drafts',async()=>{
+  const first=entry('Twin','First',{description:'First complete rule.'}),second=entry('Twin','Second',{description:'Second complete rule.'});
+  second.entryId=JSON.stringify(['items','id','second']);
+  const question=entry('Paper question','Questions',{review_kind:'rule-question',review_status:'needs-design',review_origin:{section:'items',entry:'Twin',group:'Second',entryId:second.entryId},review_questions:['Keep the full question.']});
+  const home=entry('Paper guide','Reference');home.relatedEntries=[{section:'items',name:'Twin',group:'Second',entryId:second.entryId},{section:'geomancy-review',name:question.name,group:question.group}];
+  const h=boot({rules:[home],items:[first,second],'geomancy-review':[question],spells:[entry('Paper light','Arcane cantrips')]},'',{storage:new Map()});await h.route('#section=rules&entry=Paper+guide');
+  const form=h.document.createElement('form'),draft=h.document.createElement('textarea');draft.value='Unsaved text';form.append(draft);h.reader.append(form);
+  const links=h.reader.querySelector('.related').querySelectorAll('a');assert.ok(!h.calls.includes('items'));links[0].click();await settle();
+  let popup=h.document.querySelector('.entry-preview-dialog');assert.match(popup.querySelector('.entry-preview-body').textContent,/Second complete rule/);assert.doesNotMatch(popup.querySelector('.entry-preview-body').textContent,/First complete rule/);
+  popup.dispatch('cancel');links[1].click();await settle();popup=h.document.querySelector('.entry-preview-dialog');
+  assert.ok(h.calls.includes('spells'));assert.match(popup.querySelector('.entry-preview-body').textContent,/Second complete rule/);assert.match(popup.querySelector('.entry-preview-body').textContent,/Keep the full question/);
+  assert.equal(draft.value,'Unsaved text');assert.equal(draft.isConnected,true);assert.equal(h.hash,'#section=rules&entry=Paper+guide');
+  popup.dispatch('cancel');const ambiguous=h.document.createElement('a');ambiguous.href='#section=items&entry=Twin';h.reader.append(ambiguous);ambiguous.click();await settle();
+  assert.match(h.document.querySelector('.entry-preview-body').textContent,/More than one/);assert.doesNotMatch(h.document.querySelector('.entry-preview-body').textContent,/First complete rule|Second complete rule/);
+});
+
+test('portable references use the same popup and dedicated builder links keep their workspace',async()=>{
+  const tool=entry('Paper builder','Tools',{builder:{kind:'many-dudes'}}),spell=entry('Paper light','Arcane cantrips',{effect:'Complete portable effect.'});
+  const h=boot({rules:[tool],spells:[spell]},'',{portable:true,url:'file:///C:/Rules/offline/index.html'});await h.route('#section=spells');h.reader.querySelector('.result').click();await settle();
+  assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete portable effect/);h.document.querySelector('.entry-preview-dialog').dispatch('cancel');
+  await h.route('#section=rules&filter=Paper+builder');const link=h.reader.querySelector('.result');assert.ok(link);const event=link.dispatch('click');assert.equal(event.defaultPrevented,false);assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+});
+
+test('preview routing preserves navigation escapes and rejects external or unrelated document routes',async()=>{
+  const h=boot({spells:[entry('Paper light','Arcane cantrips',{effect:'Complete light.'}),entry('Paper ward','Arcane cantrips')],rules:[entry('Paper guide','Reference')]});
+  await h.route('#section=spells&entry=Paper+light');const next=h.reader.querySelector('.entry-navigation').querySelectorAll('a')[0];next.click();await settle();assert.ok(h.hash.includes('Paper+ward'));assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+  const hash=h.hash;
+  for(const route of ['https://elsewhere.test/ODnD/index.html#section=spells&entry=Paper+light','https://example.test/ODnD/character.html#section=spells&entry=Paper+light','#section=spells','#section=unknown&entry=Paper+light']){
+    const a=h.document.createElement('a');a.href=route;h.document.body.append(a);const event=a.dispatch('click');await settle();assert.equal(event.defaultPrevented,false,route);assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+  }
+  for(const route of ['#section=spells&entry=Paper+light','index.html#section=spells&entry=Paper+light','https://example.test/ODnD/index.html#section=spells&entry=Paper+light']){
+    const a=h.document.createElement('a');a.href=route;h.document.body.append(a);a.click({ctrlKey:true});assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+    a.click();await settle();assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light/);assert.equal(h.hash,hash);h.document.querySelector('.entry-preview-dialog').dispatch('cancel');
+  }
+  const directory=boot({spells:[entry('Paper light','Arcane cantrips')]},'',{url:'https://example.test/ODnD/'});await directory.route('#section=spells');
+  const a=directory.document.createElement('a');a.href='index.html#section=spells&entry=Paper+light';directory.document.body.append(a);a.click();await settle();assert.ok(directory.document.querySelector('.entry-preview-dialog'));
 });
 
 test('monster browse keeps active filters visible and removes one without resetting the others', async () => {

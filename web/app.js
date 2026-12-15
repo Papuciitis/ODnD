@@ -83,7 +83,7 @@
   function link(text, params, className) {
     const a = el("a", className, text);
     a.href = href(params);
-    if (className?.split(/\s+/).includes("monster-spell-link")) inNewTab(a);
+    if (params.section && (params.entry || params.entryId)) inNewTab(a);
     return a;
   }
   function inNewTab(anchor) {
@@ -1212,6 +1212,7 @@
       const sibling = siblings[index + offset];
       const control = sibling ? link(text, entryRoute(section, sibling), "button-link") : el("span", "button-link is-disabled", text);
       if (sibling) {
+        control.target = "_self";
         control.setAttribute("aria-label", text + " entry: " + cap(sibling.name));
         control.title = cap(sibling.name);
       } else control.setAttribute("aria-disabled", "true");
@@ -1288,36 +1289,66 @@
     }
     if (footer.childElementCount) reader.append(footer);
   }
-  let monsterSpellPopup = null;
-  let monsterSpellRequest = 0;
-  function closeMonsterSpellPopup() {
-    monsterSpellPopup?.dialog.close();
+  let entryPreview = null;
+  let previewRequest = 0;
+  function closeEntryPreview() {
+    entryPreview?.dialog.close();
   }
-  function spellPopup(opener) {
-    if (monsterSpellPopup?.dialog.open) return monsterSpellPopup;
-    const dialog = el("dialog", "monster-spell-dialog");
-    if (typeof dialog.showModal !== "function") return null;
-    const header = el("header", "monster-spell-heading");
-    const title = el("h2");
-    title.id = "monster-spell-title";
-    dialog.setAttribute("aria-labelledby", title.id);
-    const close = el("button", "button-link monster-spell-close", "Close");
-    close.type = "button";
-    close.setAttribute("aria-label", "Close spell");
-    close.addEventListener("click", () => dialog.close());
-    const group = el("p", "monster-spell-group");
-    const full = inNewTab(el("a", "text-link", "Open full spell in new tab"));
-    const body = el("div", "monster-spell-body reference-page spell-page");
+  function previewBody() {
+    const body = el("div", "entry-preview-body");
     body.setAttribute("role", "region");
-    body.setAttribute("aria-label", "Spell rules");
+    body.setAttribute("aria-label", "Entry rules");
     body.setAttribute("tabindex", "0");
-    header.append(title, close, group, full);
+    return body;
+  }
+  function mountPreviewBody(popup, body) {
+    body.hidden = false;
+    for (const previous of popup.history) previous.body.hidden = true;
+    // Keep earlier views connected: class tree observers and open controls retain
+    // their state while hidden, and the active reading region stays first.
+    popup.dialog.replaceChildren(popup.header, body, ...popup.history.map(previous => previous.body));
+    popup.body = body;
+  }
+  function previewDialog(opener) {
+    if (entryPreview?.dialog.open) return entryPreview;
+    const dialog = el("dialog", "entry-preview-dialog");
+    if (typeof dialog.showModal !== "function") return null;
+    const header = el("header", "entry-preview-heading");
+    const title = el("h2");
+    title.id = "entry-preview-title";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const close = el("button", "button-link entry-preview-close", "Close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close preview");
+    close.addEventListener("click", () => dialog.close());
+    const group = el("p", "entry-preview-group");
+    const full = inNewTab(el("a", "text-link entry-preview-full", "Open full page in new tab"));
+    full.setAttribute("data-preview", "off");
+    const back = el("button", "button-link entry-preview-back", "Back");
+    back.type = "button";
+    back.hidden = true;
+    const body = previewBody();
+    header.append(title, close, group, full, back);
     dialog.append(header, body);
-    const popup = {dialog, title, group, full, body};
+    const popup = {dialog, header, title, group, full, back, close, body, history:[]};
+    back.addEventListener("click", () => {
+      const previous = popup.history.pop();
+      if (!previous) return;
+      ++previewRequest;
+      mountPreviewBody(popup, previous.body);
+      title.textContent = previous.title;
+      group.textContent = previous.group;
+      full.href = previous.route;
+      full.textContent = previous.fullLabel;
+      back.hidden = !popup.history.length;
+      popup.body.scrollTop = previous.scrollTop;
+      if (previous.focus.isConnected) previous.focus.focus({preventScroll:true});
+      else popup.body.focus({preventScroll:true});
+    });
     dialog.addEventListener("close", () => {
-      if (monsterSpellPopup === popup) {
-        monsterSpellPopup = null;
-        ++monsterSpellRequest;
+      if (entryPreview === popup) {
+        entryPreview = null;
+        ++previewRequest;
       }
       dialog.remove();
       if (opener.isConnected) opener.focus({preventScroll:true});
@@ -1325,54 +1356,82 @@
     document.body.append(dialog);
     try { dialog.showModal(); }
     catch (_error) { dialog.remove(); return null; }
-    monsterSpellPopup = popup;
+    entryPreview = popup;
     close.focus({preventScroll:true});
     return popup;
   }
-  async function showMonsterSpell(popup, params, route) {
-    const request = ++monsterSpellRequest;
+  async function showEntryPreview(popup, params, route, opener) {
+    const nested = opener.closest(".entry-preview-body") === popup.body;
+    if (nested) popup.history.push({body:popup.body, title:popup.title.textContent, group:popup.group.textContent,
+      route:popup.full.href, fullLabel:popup.full.textContent, scrollTop:popup.body.scrollTop, focus:opener});
+    else popup.history.length = 0;
+    mountPreviewBody(popup, previewBody());
+    popup.back.hidden = !popup.history.length;
+    (nested ? popup.back : popup.close).focus({preventScroll:true});
+    const request = ++previewRequest;
     const hash = location.hash;
-    const current = () => monsterSpellPopup === popup && popup.dialog.open && popup.dialog.isConnected
-      && request === monsterSpellRequest && location.hash === hash;
-    popup.title.textContent = params.entry || "Spell rules";
-    popup.group.textContent = params.group || "Current spell rules";
+    const current = () => entryPreview === popup && popup.dialog.open && popup.dialog.isConnected
+      && request === previewRequest && location.hash === hash;
+    const spell = params.section === "spells";
+    popup.body.setAttribute("aria-label", spell ? "Spell rules" : "Entry rules");
+    popup.title.textContent = params.entry || "Entry rules";
+    popup.group.textContent = params.group || sectionByKey.get(params.section)?.title || "Current rules";
     popup.full.href = route;
-    popup.body.replaceChildren(el("p", "state-message", "Loading spell rules…"));
+    popup.full.textContent = spell ? "Open full spell in new tab" : "Open full page in new tab";
+    popup.body.replaceChildren(el("p", "state-message", "Loading rules…"));
     popup.body.setAttribute("aria-busy", "true");
     function unavailable(message) {
-      const browse = inNewTab(link("Browse current spells in new tab", {section:"spells", filter:params.entry}, "text-link"));
+      const browse = inNewTab(link("Browse " + (spell ? "current spells" : "this collection") + " in new tab", {section:params.section, filter:params.entry}, "text-link"));
       popup.body.replaceChildren(el("p", "state-message", message), browse);
     }
     try {
       await initialize();
       if (!current()) return;
-      let section = sectionByKey.get("spells");
-      if (!section) { unavailable("This spell's current rules are not available."); return; }
-      section = await loadSection("spells");
+      let section = sectionByKey.get(params.section);
+      if (!section) { unavailable("This entry's current rules are not available."); return; }
+      section = await loadSection(params.section);
       if (!current()) return;
       const matches = section.entries.filter(entry => params.entryId
-        ? globalThis.RuleIdentity.entryId("spells", entry) === params.entryId
+        ? globalThis.RuleIdentity.entryId(section.key, entry) === params.entryId
         : entry.name.toLocaleLowerCase() === params.entry?.toLocaleLowerCase() && (!params.group || entry.group === params.group));
-      const unique = new Map(matches.map(entry => [globalThis.RuleIdentity.entryId("spells", entry), entry]));
+      const unique = new Map(matches.map(entry => [globalThis.RuleIdentity.entryId(section.key, entry), entry]));
       if (unique.size !== 1) {
-        unavailable(unique.size ? "More than one current spell has this name. Choose its collection in the spell directory."
-          : "This spell's current rules are not available.");
+        unavailable(unique.size ? "More than one entry has this name. Choose its group in the collection."
+          : "This entry's current rules are not available.");
         return;
       }
       const entry = [...unique.values()][0];
-      if (entry.details?.summons?.length && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
-        // A missing creature catalog should not hide the spell's own complete rules.
-        try { await loadSection("monsters"); } catch (_error) {}
-        if (!current()) return;
+      // Tools need their own workspace; previews keep reading separate from editing.
+      if (entry.details?.builder?.kind === "many-dudes") {
+        location.hash = href(entryRoute(section, entry));
+        closeEntryPreview();
+        return;
       }
+      const required = new Set();
+      if (section.key === "geomancy-review") {
+        required.add("spells");
+        if (entry.details?.review_kind === "rule-question") required.add(entry.details.review_origin?.section);
+      }
+      if (entry.details?.summons?.length && !hasReviewBuilder(entry)) required.add("monsters");
+      // An unavailable linked catalog must not hide this entry's own rules.
+      await Promise.all([...required].filter(key => sectionByKey.has(key)).map(key => loadSection(key).catch(() => null)));
+      if (!current()) return;
       popup.title.textContent = cap(entry.name);
-      popup.group.textContent = entry.group || "Current spell rules";
+      popup.group.textContent = [section.title, entry.group].filter(Boolean).join(" · ");
       popup.full.href = href(entryRoute(section, entry));
       popup.body.replaceChildren();
+      const kind = {classes:"class",items:"item","magic-items":"item",spells:"spell",monsters:"monster"}[section.key] || section.key;
+      popup.body.classList.add("reference-page", kind + "-page");
+      popup.body.setAttribute("aria-label", spell ? "Spell rules" : "Entry rules");
       const related = relatedLinks(section, entry);
       if (related.childElementCount) popup.body.append(related);
-      details(entry, popup.body, false, "spells");
-      const summons = summonPicker(entry);
+      if (section.key === "classes") {
+        const archetypes = classArchetypes(section, entry);
+        if (archetypes) popup.body.append(archetypes);
+      }
+      if (section.key === "monsters") popup.body.append(monsterBlock(entry));
+      else details(entry, popup.body, false, section.key);
+      const summons = hasReviewBuilder(entry) || popup.body.querySelector(".summon-picker") ? null : summonPicker(entry);
       if (summons) popup.body.append(summons);
       if (entry.source) {
         const footer = el("footer", "entry-footer");
@@ -1383,25 +1442,39 @@
       }
       for (const anchor of popup.body.querySelectorAll("a")) inNewTab(anchor);
     } catch (_error) {
-      if (current()) unavailable("We could not load this spell's current rules. Try the full spell in a new tab.");
+      if (current()) unavailable("We could not load these rules. Try the full page in a new tab.");
     } finally {
       if (current()) popup.body.setAttribute("aria-busy", "false");
     }
   }
+  function previewRoute(anchor) {
+    if (!anchor.href) return null;
+    if (anchor.closest('[data-preview="off"], .entry-navigation, .comparison-open, .monster-disclosure-tools') || anchor.hasAttribute?.("download")) return null;
+    let target, current;
+    try { target = new URL(anchor.href, location.href); current = new URL(location.href); }
+    catch (_error) { return null; }
+    const documentPath = path => path.endsWith("/") ? path + "index.html" : path;
+    if (target.origin !== current.origin || documentPath(target.pathname) !== documentPath(current.pathname) || target.search !== current.search) return null;
+    const params = Object.fromEntries(new URLSearchParams(target.hash.slice(1)));
+    if (!sectionByKey.has(params.section) || !(params.entry || params.entryId) || params.q) return null;
+    const section = sectionByKey.get(params.section);
+    if (section.entries.some(entry => entry.details?.builder?.kind === "many-dudes" && (params.entryId
+      ? globalThis.RuleIdentity.entryId(section.key, entry) === params.entryId
+      : entry.name === params.entry && (!params.group || entry.group === params.group)))) return null;
+    return params;
+  }
   document.addEventListener("click", event => {
-    const anchor = event.target.closest?.("a.monster-spell-link");
+    const anchor = event.target.closest?.("a");
     if (!anchor) return;
-    inNewTab(anchor);
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
       || event.button != null && event.button !== 0) return;
-    const hash = anchor.href.indexOf("#");
-    if (hash < 0) return;
-    const params = Object.fromEntries(new URLSearchParams(anchor.href.slice(hash + 1)));
-    if (params.section !== "spells") return;
-    const popup = spellPopup(anchor);
+    const params = previewRoute(anchor);
+    if (!params) return;
+    inNewTab(anchor);
+    const popup = previewDialog(anchor);
     if (!popup) return;
     event.preventDefault();
-    void showMonsterSpell(popup, params, anchor.href);
+    void showEntryPreview(popup, params, anchor.href, anchor);
   });
   let drawVersion = 0;
   function loading(title) {
@@ -1431,7 +1504,7 @@
     }
   }
   async function draw() {
-    closeMonsterSpellPopup();
+    closeEntryPreview();
     const version = ++drawVersion;
     const oldInput = document.activeElement?.id;
     const selection = oldInput === "section-search" ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
