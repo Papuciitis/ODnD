@@ -40,6 +40,23 @@ entries:
     * You must make concentration checks when casting spells with verbal components.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
+- name: "Assassin's Arrow"
+  id: occult_cursed_bolt
+  group: occult
+  lvl: '2'
+  types: [enchantment, abjuration]
+  casting: 1 action
+  components: Verbal, Somatic
+  duration: "Concentration"
+  range: 40 feet
+  effect: |-
+    Enchant one piece of ammunition to gain the following effects:
+
+    * Advantage on attack.
+    * Deal 1d10 + casting bonus extra damage of its base type.
+    * If the target is slain with the ammunition, it is returned to the caster.
+  higher_levels: If cast at 4th level, the damage increases by 1d6 for every enemy slain with it, up to
+    a maximum of 7d6.
 - name: "Bestow Insight"
   id: occult_bestow_insight
   group: occult
@@ -85,23 +102,6 @@ entries:
 
         At 6th spell level, add one more die of the same kind to each healing and damage roll (2d4 becomes 3d4, and 2d8 becomes 3d8).
     items: []
-- name: "Assassin's Arrow"
-  id: occult_cursed_bolt
-  group: occult
-  lvl: '2'
-  types: [enchantment, abjuration]
-  casting: 1 action
-  components: Verbal, Somatic
-  duration: "Concentration"
-  range: 40 feet
-  effect: |-
-    Enchant one piece of ammunition to gain the following effects:
-
-    * Advantage on attack.
-    * Deal 1d10 + casting bonus extra damage of its base type.
-    * If the target is slain with the ammunition, it is returned to the caster.
-  higher_levels: If cast at 4th level, the damage increases by 1d6 for every enemy slain with it, up to
-    a maximum of 7d6.
 - name: "Disrupt Magic"
   id: occult_disrupt_magic
   group: occult
@@ -115,6 +115,39 @@ entries:
     As an action, attempt an Arcana check against a spell or arcane effect's DC. On a success, you can alter the spell's duration, diminish its harmful effects (subject to the GM), cause it to be negated for a duration up to 1 day, or cause it to improperly trigger, as though some condition had been met.
 
     On a critical success, you can dispel it entirely.
+- name: "Draconic Sacrifice Ritual"
+  id: occult_draconic_sacrifice_ritual
+  group: occult
+  lvl: '2'
+  types: [transmutation, necromancy, occult 2]
+  casting: "Full round action"
+  components: Somatic, Verbal, item (Draconic heart, which is consumed)
+  duration: "Special."
+  range: "Self"
+  effect: |-
+    As a full round action, sacrifice a draconic heart. Draconic hearts have 4 tiers: Animalistic draconids, dragonborn, a drake or similar lesser dragon, a true dragon. (Subject to the GM.) Gain benefits based on the value of the heart sacrificed:
+
+    * <b>Animalistic</b> - Heal yourself for 2d8 HP or grant yourself 2d8 temporary HP which lasts until rest.
+    * <b>Dragonborn</b> - Previous effect triggers. Gain a +2 bonus to Strength or Dexterity for 1 hour.
+    * <b>Lesser Dragon</b> - Previous effects trigger. Gain 2 temporary rest dice. Gain a +2 bonus to Strength and Dexterity for 1 hour.
+    * <b>True Dragon</b> - Previous effects trigger. Durations are increased to 8 hours. The next spell you cast in that time period is elevated by 1 level.
+- name: "Dream Warp"
+  id: occult_dream_warp
+  group: occult
+  lvl: '2'
+  types: [illusion, enchantment, concentration]
+  casting: 1 action
+  components: "Somatic, Verbal; optionally consume a sleeping potion when casting"
+  duration: "Up to 8 hours. Conditionally dispellable"
+  range: 25 feet
+  effect: |-
+    As an action, attempt to intrude into the dreams of a nearby sleeping creature within range. The creature must make a Charisma or Wisdom save. If you yourself consume a sleeping potion as part of casting this spell, the target has disadvantage.
+
+    On a failure, you may invade the dreams of the target creature. You remain asleep for the duration of this spell and the target cannot awaken by its own means for the duration of the spell.
+
+    In all other regards, this is like another world, where you may cast spells as usual, though none of your items traverse with you, unless otherwise stated. The target's ability to control the dreamscape is subject to the GM, but the caster may expend a rest die to cause any change in the dream realm equivalent to the caster's highest possible spell level + 2 (Subject to the GM.)
+
+    The target can make a Wisdom save in the spell to recognize the caster as an outsider the first time they are encountered. If either the target or the caster is reduced to 0 HP in the dream, they remain in a nightmarish limbo for the remainder of the spell's maximum possible duration, and the other may awaken, if possible.
 - name: Essence Leech
   id: occult_essence_leech
   group: occult
@@ -229,6 +262,51 @@ entries:
     While concentration lasts, at the start of each of your rounds, you must make an opposed concentration check vs the target's Strength save. On a failure, the spell's concentration and effect end. On a success, the target takes 1 point of fatigue damage and takes 1d6 + casting bonus necrotic damage and is winded and mute for 1 more round.
 
     At higher levels, gain a +1 bonus to concentration checks on this spell for every spell level above 2nd.
+- name: Summoned Blade
+  id: occult_ritual_blade
+  group: occult
+  lvl: '2'
+  types: [Conjuration, Abjuration, Divination]
+  casting: Action and bonus action
+  components: Somatic
+  duration: 10 minutes
+  range: Touch
+  effect: |-
+    Spend an action and a bonus action to conjure a spectral melee slashing weapon you are proficient with. The weapon is magical and deals an extra 1d4 force damage. It disappears when the spell ends or you are disarmed.
+
+    While the weapon persists, you can spend 1 rest die to refresh the duration and increase it to the next unit: 10 minutes, 1 hour, 8 hours, 1 day, then 1 week.
+
+    If you make a scroll of this spell, choose the weapon when making the scroll.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At 4th level, choose one upgrade for this spell.
+    items:
+      - name: Bound Blade
+        id: bound_blade
+        desc: The weapon stays summoned when you are disarmed. You can recall it to your hand as a bonus action or reaction. Its thrown attacks gain the Returning property.
+      - name: Hungering Blade
+        id: hungering_blade
+        desc: When a Medium or smaller creature is slain with this weapon, its caster regains 1 HP.
+      - name: Infernal Blade
+        id: infernal_blade
+        desc: The weapon deals an extra 1d4 fire damage. Multiply this extra damage on a critical hit.
+      - name: Mageslayer's Blade
+        id: mageslayers_blade
+        desc: Once while the blade is summoned, its wielder can spend 2 rest dice as an action to slash the threads of a spell if both its effect and its source are visible. Make a spell attack against the spell's DC, dispelling it on a success.
+      - name: Sage Weapon
+        id: sage_weapon
+        desc: You can use the weapon as a spellcasting focus and can summon any polearm with this spell.
+      - name: Spirit Weapon
+        id: spirit_weapon
+        desc: You can summon any weapon with reach. A reach weapon summoned by this spell has 5 feet of additional reach.
+      - name: Void Blade
+        id: void_blade
+        desc: The weapon deals an extra 1d4 void damage. Summoning it costs 1 HP.
+      - name: Vorpal Edge
+        id: vorpal_edge
+        desc: The weapon's critical range increases by 1.
 - name: "Twisted Charm"
   id: occult_twisted_charm
   group: occult
@@ -259,81 +337,3 @@ entries:
     * <b>Flask of Poison</b> - You can force a creature within 15 feet to make a Dexterity save as a bonus action. On a failure, they are blinded until the start of their turn.
 
     At higher levels, increase the range by 10 feet and damage dice by 1 for every level above 2nd.
-- name: Summoned Blade
-  id: occult_ritual_blade
-  group: occult
-  lvl: '2'
-  types: [Conjuration, Abjuration, Divination]
-  casting: Action and bonus action
-  components: Somatic
-  duration: 10 minutes
-  range: Touch
-  effect: |-
-    Spend an action and a bonus action to conjure a spectral melee slashing weapon you are proficient with. The weapon is magical and deals an extra 1d4 force damage. It disappears when the spell ends or you are disarmed.
-
-    While the weapon persists, you can spend 1 rest die to refresh the duration and increase it to the next unit: 10 minutes, 1 hour, 8 hours, 1 day, then 1 week.
-
-    If you make a scroll of this spell, choose the weapon when making the scroll.
-  upgrades:
-    meta:
-      name: Upgrades
-      id: upgrades
-      desc: At 4th level, choose one upgrade for this spell.
-    items:
-      - name: Sage Weapon
-        id: sage_weapon
-        desc: You can use the weapon as a spellcasting focus and can summon any polearm with this spell.
-      - name: Infernal Blade
-        id: infernal_blade
-        desc: The weapon deals an extra 1d4 fire damage. Multiply this extra damage on a critical hit.
-      - name: Spirit Weapon
-        id: spirit_weapon
-        desc: You can summon any weapon with reach. A reach weapon summoned by this spell has 5 feet of additional reach.
-      - name: Hungering Blade
-        id: hungering_blade
-        desc: When a Medium or smaller creature is slain with this weapon, its caster regains 1 HP.
-      - name: Bound Blade
-        id: bound_blade
-        desc: The weapon stays summoned when you are disarmed. You can recall it to your hand as a bonus action or reaction. Its thrown attacks gain the Returning property.
-      - name: Vorpal Edge
-        id: vorpal_edge
-        desc: The weapon's critical range increases by 1.
-      - name: Void Blade
-        id: void_blade
-        desc: The weapon deals an extra 1d4 void damage. Summoning it costs 1 HP.
-      - name: Mageslayer's Blade
-        id: mageslayers_blade
-        desc: Once while the blade is summoned, its wielder can spend 2 rest dice as an action to slash the threads of a spell if both its effect and its source are visible. Make a spell attack against the spell's DC, dispelling it on a success.
-- name: "Dream Warp"
-  id: occult_dream_warp
-  group: occult
-  lvl: '2'
-  types: [illusion, enchantment, concentration]
-  casting: 1 action
-  components: "Somatic, Verbal; optionally consume a sleeping potion when casting"
-  duration: "Up to 8 hours. Conditionally dispellable"
-  range: 25 feet
-  effect: |-
-    As an action, attempt to intrude into the dreams of a nearby sleeping creature within range. The creature must make a Charisma or Wisdom save. If you yourself consume a sleeping potion as part of casting this spell, the target has disadvantage.
-
-    On a failure, you may invade the dreams of the target creature. You remain asleep for the duration of this spell and the target cannot awaken by its own means for the duration of the spell.
-
-    In all other regards, this is like another world, where you may cast spells as usual, though none of your items traverse with you, unless otherwise stated. The target's ability to control the dreamscape is subject to the GM, but the caster may expend a rest die to cause any change in the dream realm equivalent to the caster's highest possible spell level + 2 (Subject to the GM.)
-
-    The target can make a Wisdom save in the spell to recognize the caster as an outsider the first time they are encountered. If either the target or the caster is reduced to 0 HP in the dream, they remain in a nightmarish limbo for the remainder of the spell's maximum possible duration, and the other may awaken, if possible.
-- name: "Draconic Sacrifice Ritual"
-  id: occult_draconic_sacrifice_ritual
-  group: occult
-  lvl: '2'
-  types: [transmutation, necromancy, occult 2]
-  casting: "Full round action"
-  components: Somatic, Verbal, item (Draconic heart, which is consumed)
-  duration: "Special."
-  range: "Self"
-  effect: |-
-    As a full round action, sacrifice a draconic heart. Draconic hearts have 4 tiers: Animalistic draconids, dragonborn, a drake or similar lesser dragon, a true dragon. (Subject to the GM.) Gain benefits based on the value of the heart sacrificed:
-
-    * <b>Animalistic</b> - Heal yourself for 2d8 HP or grant yourself 2d8 temporary HP which lasts until rest.
-    * <b>Dragonborn</b> - Previous effect triggers. Gain a +2 bonus to Strength or Dexterity for 1 hour.
-    * <b>Lesser Dragon</b> - Previous effects trigger. Gain 2 temporary rest dice. Gain a +2 bonus to Strength and Dexterity for 1 hour.
-    * <b>True Dragon</b> - Previous effects trigger. Durations are increased to 8 hours. The next spell you cast in that time period is elevated by 1 level.

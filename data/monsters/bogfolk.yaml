@@ -37,12 +37,12 @@ entries:
   - name: Swamp Camouflage
     description: Advantage on Dexterity (Stealth) checks to hide in swampy or marshy terrain.
   actions:
-  - name: Multiattack
-    description: Makes one Claw attack and one Bite attack.
-  - name: Claw
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing damage.'
   - name: Bite
     description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 piercing damage.'
+  - name: Claw
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing damage.'
+  - name: Multiattack
+    description: Makes one Claw attack and one Bite attack.
   reactions:
   - name: Noxious Retribution
     description: |-

@@ -1,6 +1,21 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells/oath-magic/lvl-3-oath-spells
 section: spells
 entries:
+- name: "6th Sense Invocation"
+  id: oath_6th_sense_invocation
+  group: oath
+  lvl: '3'
+  types: [oath 3, abjuration, evocation]
+  casting: "Action"
+  components: "Verbal, somatic, concentration"
+  range: "Self"
+  duration: 1 hour
+  effect: |-
+    As an action, awaken your 6th sense, which remains active for up to 1 hour, or until concentration ends. You can perceive which creatures and items are enchanted, and see their auras as colors (Subject to the GM.)
+
+    While active, your Perception, Investigation, and Insight checks gain advantage, and you can perceive invisible enemies, and see through illusions of 3rd level or lower.
+
+    While active, your Wisdom saves gain advantage.
 - name: Binding
   id: oath_binding
   group: oath
@@ -66,28 +81,6 @@ entries:
     For the duration of the spell, you can expend 1 block, 1 fatigue, or 1 rest die to gain advantage on a Strength- or Dexterity-based skill, save, or block check.
 
     If you cast this spell while at 15 health or less, you also heal 2d8 health.
-- name: "I Forsake You"
-  id: oath_i_forsake_you
-  group: oath
-  lvl: '3'
-  types: [oath 3, necromancy]
-  casting: "Full round action"
-  components: "Somatic, verbal, concentration."
-  range: 30 feet.
-  duration: "Instant."
-  effect: |-
-    As a full-round action, force a target to take an extra 1d12 damage from all your attacks. This lasts so long as you maintain concentration. You have advantage on concentration checks for this spell.
-- name: "Invoke Elder Magic"
-  id: oath_invoke_elder_magic
-  group: oath
-  lvl: '3'
-  types: [oath 3, evocation, transmutation, abjuration, divination, teleportation]
-  casting: "Action"
-  components: "Verbal, somatic"
-  range: "Self"
-  duration: 1 hour
-  effect: |-
-    As an action, cause a rune/script based magical effect to double in effect for an hour, or cause a gateway, portal, or surface-based incantation to become invoked and stabilized for an hour (Subject to the GM.)
 - name: "Favor the Gods"
   id: oath_favor_the_gods
   group: oath
@@ -121,6 +114,28 @@ entries:
     action cost needs an author ruling.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
+- name: "I Forsake You"
+  id: oath_i_forsake_you
+  group: oath
+  lvl: '3'
+  types: [oath 3, necromancy]
+  casting: "Full round action"
+  components: "Somatic, verbal, concentration."
+  range: 30 feet.
+  duration: "Instant."
+  effect: |-
+    As a full-round action, force a target to take an extra 1d12 damage from all your attacks. This lasts so long as you maintain concentration. You have advantage on concentration checks for this spell.
+- name: "Invoke Elder Magic"
+  id: oath_invoke_elder_magic
+  group: oath
+  lvl: '3'
+  types: [oath 3, evocation, transmutation, abjuration, divination, teleportation]
+  casting: "Action"
+  components: "Verbal, somatic"
+  range: "Self"
+  duration: 1 hour
+  effect: |-
+    As an action, cause a rune/script based magical effect to double in effect for an hour, or cause a gateway, portal, or surface-based incantation to become invoked and stabilized for an hour (Subject to the GM.)
 - name: "Ritual of Healing"
   id: oath_ritual_of_healing
   group: oath
@@ -186,21 +201,6 @@ entries:
     The cannon can be used to launch a projectile of amber light at a target point within range. All creatures within 20 ft of the target point must make a Dexterity save, taking 3d10 force damage and 3d10 fire damage on a failure, and half on a successful save.
   higher_levels: |-
     Per spell level above 3rd, increase both force and fire damage by 1d10. If cast at 5th, allows the creation of a great spirit bombard instead, which deals the damage in a 60 ft narrow cone instead.
-- name: "6th Sense Invocation"
-  id: oath_6th_sense_invocation
-  group: oath
-  lvl: '3'
-  types: [oath 3, abjuration, evocation]
-  casting: "Action"
-  components: "Verbal, somatic, concentration"
-  range: "Self"
-  duration: 1 hour
-  effect: |-
-    As an action, awaken your 6th sense, which remains active for up to 1 hour, or until concentration ends. You can perceive which creatures and items are enchanted, and see their auras as colors (Subject to the GM.)
-
-    While active, your Perception, Investigation, and Insight checks gain advantage, and you can perceive invisible enemies, and see through illusions of 3rd level or lower.
-
-    While active, your Wisdom saves gain advantage.
 - name: "Warding Rune"
   id: oath_warding_rune
   group: oath

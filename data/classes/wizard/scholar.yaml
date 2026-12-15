@@ -102,8 +102,8 @@ entries:
       Starting at 4th wizard level, choose an upgrade based on your chosen arcane school:
 
       * ( Abjuration )
-        * Armor Casting - Gain light armor proficiency. If already proficient with light armor, gain medium armor proficiency. If already proficient with medium armor, gain heavy armor proficiency. If already proficient with heavy armor, gain another Arcane scholar trait upgrade.
         * Arcane Reinforcement - The amount of block granted by your spells is increased by 1.
+        * Armor Casting - Gain light armor proficiency. If already proficient with light armor, gain medium armor proficiency. If already proficient with medium armor, gain heavy armor proficiency. If already proficient with heavy armor, gain another Arcane scholar trait upgrade.
         * Attune to Vitality - The amount of temporary health and arcane health granted by your spells is increased by 1d6 and 1d2 respectively.
         * Minor Counterspell - You can spend 2 rest dice to make an arcana check vs the DC of a scroll, spell or cantrip being cast within a 50 ft radius. On a success, the spell is negated.
       * ( Conjuration )
@@ -123,24 +123,24 @@ entries:
         * Telepathy - You can speak with creatures telepathically up to 500 feet away, so long as you are aware of them. You gain resistance to psychic damage.
       * ( Evocation )
         * Autoauraphagy - You can choose to spend 1 rest die and take 1d4 damage to fatigue to cast a 3rd level or lower spell without expending a spell slot. The spell is cast at its lowest possible level. If it is an evocation spell, the fatigue damage is reduced to 1d2.
-        * Energy Manipulation - Choose a damage type: fire, cold, acid, lightning, or force. When dealing spell or cantrip damage of that type, increase it by 1d4.
         * Energy Infusion - Choose a damage type: fire, cold, lightning, force, or sonic. Weapons you wield can deal an additional 1d6 damage of that kind, and ammunition you fire can deal 1d4 extra damage of that kind.
+        * Energy Manipulation - Choose a damage type: fire, cold, acid, lightning, or force. When dealing spell or cantrip damage of that type, increase it by 1d4.
         * Power Projection - You can spend 1 rest die to increase your casting attributes by +2 for 1 hour.
       * ( Illusion )
+        * Arcane Blindness - You can spend 1 rest die as an action to force a creature within 60 ft to make a wisdom save. On a failure, they are blinded for 1d4 rounds. On a critical failure, the creature can instead be made to see an entirely false version of events or reality.
         * Juxtapose - You can swap places with illusions of yourself within a range of 500 ft.
         * Many Faces - As an action, you can change your appearance at will. You will still remain your base shape (humanoid, normally. Quadruped when polymorphed into a cat, for example) and approximate size, but your attire, grimace, face, gender, and apparent race (within limits) can be made to appear different as a bonus action.
         * Permanent Distortion - When you move more than 20 feet in a single turn, you gain a +1d4 bonus to dexterity saves, and attackers have a -1d4 penalty to attacks made against you.
-        * Arcane Blindness - You can spend 1 rest die as an action to force a creature within 60 ft to make a wisdom save. On a failure, they are blinded for 1d4 rounds. On a critical failure, the creature can instead be made to see an entirely false version of events or reality.
       * ( Necromancy )
         * Arcane Fortitude - you use intelligence to calculate your health from wizard levels. Your health from wizard levels is now 1d4 + your intelligence modifier.
-        * Fortified Necromancy - Your necromancy created creatures have their maximum health increased by 1d8, have a +2 to a stat of your choice, and have 1 extra block during encounters.
-        * Essence Manipulation - When a small or larger, or sapient, or magically infused creature dies within 30 feet, you gain 1d4 arcane health. You can consume 1d12 arcane health as an action to gain 1 rest die. If the cost exceeds your arcane health amount, you pay the rest with health. You must have at least 1 point of arcane health to use this ability.
         * Arcane Sustenance - You can spend 1 rest die when an undead dies within 20 ft to regain a level 1d3 spell slot. Gain a +1 bonus to checks made to interact with undead.
+        * Essence Manipulation - When a small or larger, or sapient, or magically infused creature dies within 30 feet, you gain 1d4 arcane health. You can consume 1d12 arcane health as an action to gain 1 rest die. If the cost exceeds your arcane health amount, you pay the rest with health. You must have at least 1 point of arcane health to use this ability.
+        * Fortified Necromancy - Your necromancy created creatures have their maximum health increased by 1d8, have a +2 to a stat of your choice, and have 1 extra block during encounters.
       * ( Transmutation )
         * Armor Enforcing - You gain light armor proficiency, or if you already had it, gain medium armor proficiency instead. You can spend 1 rest die during a rest to cause a piece of armor or a shield to gain a +1 bonus to AC. This effect is permanent and lasts until either the armor is destroyed or a new set of armor becomes enchanted.
+        * Mana Extraction - You gain a +1 bonus to checks made to interact with arcane and alchemical substances. During a rest you can spend 1 arcane recovery point (wizard 1)
         * Neutralize Elements - You can spend a reaction to attempt to suppress an instance of fire, cold, lightning, or acid damage on yourself or an ally as a reaction. Doing so reduces the damage by 1d8. You can also do so as a bonus action on an item being consumed by said elements, granting it advantage on any save for a round.
         * Self-Modification - You can choose to gain a +1 bonus to 3 non-intelligence skills of your choice, a +1 bonus to a non-intelligence attribute of your choice, and 90 feet of darkvision.
-        * Mana Extraction - You gain a +1 bonus to checks made to interact with arcane and alchemical substances. During a rest you can spend 1 arcane recovery point (wizard 1)
     choice_layout:
       groups:
       - label: "Choose features"
@@ -153,15 +153,6 @@ entries:
       At 5th wizard level, choose an ability:
 
     options:
-    - name: "Further Study"
-      rules: |
-        Gain an extra arcane scholar trait.
-    - name: "More Insights"
-      rules: |
-        Gain an extra arcane school secret.
-    - name: "Signature Casting"
-      rules: |
-        Also gain a signature spell at 2nd and 3rd spell level.
     - name: "Fundamentals Mastery"
       rules: |
         Upgrade up to two cantrips you know once, if applicable.
@@ -177,14 +168,23 @@ entries:
         grants:
         - from: spell-upgrade-target
           count: 1
+    - name: "Further Study"
+      rules: |
+        Gain an extra arcane scholar trait.
+    - name: "More Insights"
+      rules: |
+        Gain an extra arcane school secret.
+    - name: "Protective Runes"
+      rules: |-
+        You gain a +1 bonus on checks made to decipher magical, cosmic, or eldritch runes. Your max block is increased by 1.
     - name: "Self-Sustaining Magic"
       rules: |
         Your enchantment spells persist after you die, if their duration is "until cast again" or "until dispelled". Your rest dice maximum is increased by 1. Gain 1 extra spell recovery point during a rest.
       bonuses:
         restDice: 1
-    - name: "Protective Runes"
-      rules: |-
-        You gain a +1 bonus on checks made to decipher magical, cosmic, or eldritch runes. Your max block is increased by 1.
+    - name: "Signature Casting"
+      rules: |
+        Also gain a signature spell at 2nd and 3rd spell level.
   - name: "Master the Subject"
     rules: |-
       At 6th wizard level, gain an ability based on your chosen arcane school:

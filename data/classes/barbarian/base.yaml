@@ -196,9 +196,9 @@ entries:
       - label: "Physical ability bonus"
         count: 1
         options:
-        - name: "+1 Strength"
+        - name: "+1 Constitution"
           cappedAbility:
-            ability: str
+            ability: con
             amount: 1
             maximum: 24
         - name: "+1 Dexterity"
@@ -206,9 +206,9 @@ entries:
             ability: dex
             amount: 1
             maximum: 24
-        - name: "+1 Constitution"
+        - name: "+1 Strength"
           cappedAbility:
-            ability: con
+            ability: str
             amount: 1
             maximum: 24
   - name: "Battle Dice"
@@ -234,8 +234,8 @@ entries:
     rules: |-
       At 9th level, choose your 2nd archetype:
 
-      * Warlord
       * Fury
+      * Warlord
   class_mechanics:
     multiclassTraining:
       armor: shields

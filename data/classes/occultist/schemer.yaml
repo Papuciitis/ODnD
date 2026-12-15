@@ -80,10 +80,10 @@ entries:
     rules: |-
       At 6th occultist level, dark ritual is upgraded to have the following extra options:
 
-      * Lightning Wand - Gain a wand with 1d4+1 charges, can be used as a bonus action for a 30/60 ft spell attack that deals 1d12 + int bonus lightning damage and cannot be blocked.
       * Artificer’s Wand - Gain a wand with 1d4+1 charges, can be used as a bonus action to heal an undead, elemental, or construct for 1d12 + int bonus health.
-      * Warping Stone - Gain a warping stone that can be consumed as a reaction to retarget a spell that is targeting you to a creature within 10 ft.
       * Invisibility Dust - Gain a pouch of invisibility dust that can be sprinkled on yourself or a nearby creature to grant them invisibility. Lasts for up to 1d8 turns, and does not reduce in duration if the target does not move or perform an action.
+      * Lightning Wand - Gain a wand with 1d4+1 charges, can be used as a bonus action for a 30/60 ft spell attack that deals 1d12 + int bonus lightning damage and cannot be blocked.
+      * Warping Stone - Gain a warping stone that can be consumed as a reaction to retarget a spell that is targeting you to a creature within 10 ft.
 
       All such items expire upon long rest.
   - name: "Somewhat Unhinged"
@@ -93,18 +93,18 @@ entries:
       At 8th occultist level, choose an ability from the list below:
 
     options:
+    - name: Communion
+      rules: |-
+        Your max HP is increased by 1 per follower, charmed creature, or subject that you have (max 20.)
     - name: "Many Schemes"
       rules: |
         Learn an extra dark scheme. Gain an extra feat.
-    - name: "Weave Lies"
-      rules: |
-        You can spend 2 rest dice when making a lie. On a success, the target is charmed to believe you as best as possible. Targets are dispelled of their charm upon realizing a clear contradiction or absurdity. Gain a +1 bonus on deception and persuasion checks.
     - name: "Mind-Reap"
       rules: |
         You can spend 4 rest dice to deal 8d8 + int bonus psychic damage to a creature under the effect of your charm spells or cantrips.
     - name: "Syphon Magic"
       rules: |
         You can spend 1 rest die when a magical creature or spellcaster dies within 20 ft to regain 1d10 HP, and restore 1 block. The number of occult slots restored is pending.
-    - name: Communion
-      rules: |-
-        Your max HP is increased by 1 per follower, charmed creature, or subject that you have (max 20.)
+    - name: "Weave Lies"
+      rules: |
+        You can spend 2 rest dice when making a lie. On a success, the target is charmed to believe you as best as possible. Targets are dispelled of their charm upon realizing a clear contradiction or absurdity. Gain a +1 bonus on deception and persuasion checks.

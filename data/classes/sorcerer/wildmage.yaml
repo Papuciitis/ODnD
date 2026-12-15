@@ -131,35 +131,35 @@ entries:
     intro: |-
       At 5th sorcerer level, choose 1 upgrade from the list below:
     options:
-    - name: "Wildmana Infection"
-      rules: |
-        You must always attempt saves when targeted by friendly abjuration spells. Reduce all arcane spell damage received by 1.
-    - name: "Spatial Anomaly"
-      rules: |
-        You must always attempt saves when targeted by friendly conjuration spells. You are treated as 5 ft further for the purposes of all ranged spells and attacks. Your teleportation and blink abilities can reach up to half as far.
-    - name: "Discordant Soul"
-      rules: |-
-        You may attempt to suppress a wild magic effect by making an arcana check (DC equal to the spell’s DC.) Temporary health that you gain is reduced by 2. You gain resistance to necrotic damage from spells.
-    - name: "Wild Soul"
-      rules: |
-        Your max HP is increased by 6. When the wild-magic d100 roll results in 100, you automatically regain 3 rest dice.
     - name: "Binding Beads"
       rules: |
         You learn to create 3d4 binding beads during a rest. The previous set crumbles once a new one is created. You can cause a worn binding bead to break and crumble in order to suppress a wild magic effect.
     - name: "Chaos Magic"
       rules: |
         You may sacrifice 1d4 HP to trigger an additional wild-magic effect when casting a spell. You have resistance to damage dealt by wild magic effects.
+    - name: "Discordant Soul"
+      rules: |-
+        You may attempt to suppress a wild magic effect by making an arcana check (DC equal to the spell’s DC.) Temporary health that you gain is reduced by 2. You gain resistance to necrotic damage from spells.
+    - name: "Elemental Soul"
+      rules: |-
+        You are treated as an elemental for the purposes of spells and wild magic effects. You gain a +2 bonus to checks made to interact with elementals. You can spend rest dice as a reaction to try and counter any kind of geomancy, pyromancy, cryomancy, or aethermancy spells (Subject to GM.) The rest dice cost is equal to the level of the spell, and the arcana check DC required is equal to the spell’s DC + 1.
     - name: Overloaded
       rules: |
         Your rest dice maximum is increased by 1. Your touch and melee attack spells now deal an additional 1d4 lightning damage.
       bonuses:
         restDice: 1
+    - name: "Spatial Anomaly"
+      rules: |
+        You must always attempt saves when targeted by friendly conjuration spells. You are treated as 5 ft further for the purposes of all ranged spells and attacks. Your teleportation and blink abilities can reach up to half as far.
+    - name: "Wild Soul"
+      rules: |
+        Your max HP is increased by 6. When the wild-magic d100 roll results in 100, you automatically regain 3 rest dice.
     - name: "Wildmagic Battery"
       rules: |
         You regain 1 MP whenever you trigger a wild magic effect.
-    - name: "Elemental Soul"
-      rules: |-
-        You are treated as an elemental for the purposes of spells and wild magic effects. You gain a +2 bonus to checks made to interact with elementals. You can spend rest dice as a reaction to try and counter any kind of geomancy, pyromancy, cryomancy, or aethermancy spells (Subject to GM.) The rest dice cost is equal to the level of the spell, and the arcana check DC required is equal to the spell’s DC + 1.
+    - name: "Wildmana Infection"
+      rules: |
+        You must always attempt saves when targeted by friendly abjuration spells. Reduce all arcane spell damage received by 1.
   - name: "Raw Power II"
     rules: At 6th sorcerer level, your number of spells known is increased by 1. You gain an extra level 2 spell slot.
   - name: "Wild Traits II"
@@ -211,15 +211,15 @@ entries:
       For the duration, at the start of each of your turns, roll 2d4, and choose one of them to determine which outcome you can activate immediately:
 
     options:
-    - name: "Heal"
-      rules: |
-        Grant yourself or a creature within 20 ft 1d6+1 Arcane Health.
-    - name: "Harm"
-      rules: |
-        Deal 1d8 damage to an enemy creature within 30 ft.
     - name: "Blink"
       rules: |
         Blink to a stable location of choice within 40 ft.
     - name: "Bolt"
       rules: |-
         Cause a lightning bolt to arc from you to a target creature within 60 ft, forcing them to make a (DC 12 + prof + your charisma bonus) dex save, taking 6d6 lightning damage on a failure, and half on a success, while also being stunned for one round on a critical failure.
+    - name: "Harm"
+      rules: |
+        Deal 1d8 damage to an enemy creature within 30 ft.
+    - name: "Heal"
+      rules: |
+        Grant yourself or a creature within 20 ft 1d6+1 Arcane Health.

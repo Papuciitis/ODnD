@@ -497,6 +497,30 @@ test('owned catalog equipment shares compendium categories including Vial of mos
  storage.clear();
 });
 
+test('sheet lists alphabetize names while inventory edits keep their saved indexes',()=>{
+ storage.clear();const seed=boot(),State=seed.context.CharacterState;
+ const c=State.normalizeCharacter({id:'sorted-sheet',inventory:[{id:'z',name:'Z rope',quantity:1},{id:'a',name:'A rope',quantity:1}],features:[{id:'fz',name:'Z feature'},{id:'fa',name:'A feature'}]});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const fixtureCatalog=[
+  {key:'races',entries:[{name:'Z ancestry',group:'Races',details:{}},{name:'A ancestry',group:'Races',details:{}}]},
+  {key:'classes',entries:[{name:'Z class',group:'Base class',details:{}},{name:'A class',group:'Base class',details:{}}]},
+  {key:'backgrounds',entries:[{name:'Z background',group:'Backgrounds',details:{}},{name:'A background',group:'Backgrounds',details:{}}]},
+  {key:'conditions',entries:[{name:'Z condition',group:'Conditions',details:{}},{name:'A condition',group:'Conditions',details:{}}]}
+ ];
+ const h=boot({catalog:fixtureCatalog});
+ assert.deepEqual(h.q('#owned-gear-groups').querySelectorAll('.list-card-title').map(node=>node.textContent),['A rope','Z rope']);
+ assert.deepEqual(h.q('#print-inventory').querySelectorAll('.gear-print-name').map(node=>node.textContent),['A rope','Z rope']);
+ assert.deepEqual(h.q('#pane-features').querySelectorAll('.list-card-title').map(node=>node.textContent),['A feature','Z feature']);
+ const first=h.q('#owned-gear-groups').querySelector('.gear-item');assert.equal(first.querySelector('[data-path="inventory.1.quantity"]').value,'1');
+ h.set(first.querySelector('[data-path="inventory.1.quantity"]'),'3');h.flush();
+ assert.deepEqual(saved().characters[0].inventory.map(row=>[row.id,row.quantity]),[['z',1],['a',3]]);
+ h.action('identity').click();
+ for(const [id,expected] of [['ancestry-options',['A ancestry','Z ancestry']],['class-options',['A class','Z class']],['background-options',['A background','Z background']]])assert.deepEqual(h.q('#'+id).querySelectorAll('option').map(node=>node.value),expected);
+ h.action('done').click();h.action('condition').click();
+ assert.deepEqual(h.q('#condition-options').querySelectorAll('option').map(node=>node.value),['A condition','Z condition']);
+ storage.clear();
+});
+
 test('spell picker defaults to level order and supports level filters and A-Z',()=>{
  const spells=[
   {name:'Alpha seal',group:'Arcane spells',details:{lvl:'2',effect:'Seal the gate.'}},

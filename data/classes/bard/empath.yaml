@@ -60,70 +60,70 @@ entries:
     rules: |-
       Starting at 8th level, you may exhaust and remove a memory mark to cast a spell that you know, taking 1d2 points of fatigue in the process. The kind of spells you can cast must have at least one of the schools corresponding to the expended memory mark. If the spell contains both schools, the fatigue cost is reduced to 1. The level of the spell cast is equal to the highest level of spell you can cast:
 
-      * Fracture - cast an illusion or charm spell without spending spell slots.
-      * Tension - cast a transmutation or necromancy spell without spending spell slots.
       * Clarity - cast a divination or conjuration spell without spending spell slots.
+      * Fracture - cast an illusion or charm spell without spending spell slots.
       * Resistance - cast an evocation or abjuration spell without spending spell slots.
+      * Tension - cast a transmutation or necromancy spell without spending spell slots.
   - name: "Empath Traits"
     intro: |-
       8th level, choose 2 upgrades from the list below:
     options:
-    - name: "Mirror Behavior"
+    - name: Contemplate
       rules: |
-        When you notice a creature that succeeds a perception, performance, insight, persuasion, intimidation, or deception check, you may automatically gain a special memory mark which grants you a +3 bonus. The mark can have an impression of your choice. It does not count towards your maximum number of marks, but is lost upon entering a rest.
-    - name: "Psychic Bracing"
-      rules: |-
-        When you would gain fatigue from empathic magic, reduce the amount of fatigue by 1.
-    - name: "Mental Backlog"
-      rules: |-
-        You gain a bonus for every unique type of unexhausted memory mark that you have:
-          * Fracture - gain a +1 to mental saves and a +1 to deception checks.
-          * Tension - gain a +1 to block checks and a +1 to investigation checks.
-          * Clarity - gain a +1 to initiative checks and a +1 to insight checks.
-          * Resistance - gain a +1 to attack rolls and a +1 to intimidation checks.
-    - name: "Emotional Lock-In"
-      rules: |
-        Once per rest, upon gaining a memory mark, you may use it until the end of your next turn as a free action. This mark is immediately consumed once exhausted, and does not count towards your memory mark maximum.
-    - name: "Suppress Emotional Forces"
-      rules: |-
-        You can exhaust memory marks to remove a condition affecting you depending on the kind of impression the mark has:
-          * Fracture - fear or terror
-          * Tension - charmed
-          * Clarity - distraction or confusion
-          * Resistance - blindness or deafness
+        You can process an additional memory mark during a rest.
     - name: "Emotional Depth"
       rules: |
         Your maximum number of marks is increased by 1.
-    - name: "Psychological Warfare"
+    - name: "Emotional Lock-In"
       rules: |
-        Per unexhausted fracture impression, gain a +1 bonus to intimidation.
+        Once per rest, upon gaining a memory mark, you may use it until the end of your next turn as a free action. This mark is immediately consumed once exhausted, and does not count towards your memory mark maximum.
     - name: "Empathic Alertness"
       rules: |
         Per unexhausted tension impression, gain a +1 bonus to perception checks.
     - name: "Empathic Awareness"
       rules: |
         Per unexhausted clarity impression, gain a +1 bonus to insight checks.
-    - name: "Psychological Defenses"
-      rules: |
-        Per unexhausted resistance impression, gain a +1 bonus to wisdom saves.
-    - name: Premonition
-      rules: |
-        Per unexhausted memory mark, gain a +1 bonus to initiative checks.
     - name: "Empathic Communion"
       rules: |
         You may exhaust two memory marks to communicate to a creature that cannot understand you otherwise. This can be with animals, spirits, creatures that speak foreign languages, and elementals.
-    - name: Contemplate
-      rules: |
-        You can process an additional memory mark during a rest.
+    - name: "Mental Backlog"
+      rules: |-
+        You gain a bonus for every unique type of unexhausted memory mark that you have:
+          * Clarity - gain a +1 to initiative checks and a +1 to insight checks.
+          * Fracture - gain a +1 to mental saves and a +1 to deception checks.
+          * Resistance - gain a +1 to attack rolls and a +1 to intimidation checks.
+          * Tension - gain a +1 to block checks and a +1 to investigation checks.
     - name: "Mind Cabinet"
       rules: |
         When processing memory marks, the bonus is increased to +2 if exhausted, and a +3 bonus if not exhausted.
+    - name: "Mirror Behavior"
+      rules: |
+        When you notice a creature that succeeds a perception, performance, insight, persuasion, intimidation, or deception check, you may automatically gain a special memory mark which grants you a +3 bonus. The mark can have an impression of your choice. It does not count towards your maximum number of marks, but is lost upon entering a rest.
+    - name: Premonition
+      rules: |
+        Per unexhausted memory mark, gain a +1 bonus to initiative checks.
     - name: "Psi Overload"
       rules: |
         You may exhaust a memory mark to deal 2d8 psychic damage to any creature reading your mind or psychically communicating with you. You may choose to remove the memory mark instead of exhausting it to increase the damage to 2d12 + your charisma modifier, and to force the target to make a DC 20 charisma save, applying one of the following conditions on a failure: confused, disoriented, or distracted.
+    - name: "Psychic Bracing"
+      rules: |-
+        When you would gain fatigue from empathic magic, reduce the amount of fatigue by 1.
     - name: Psychogenesis
       rules: |-
         When casting a spell using empathic magic, you can exhaust a memory mark to grant it an additional spell level.
+    - name: "Psychological Defenses"
+      rules: |
+        Per unexhausted resistance impression, gain a +1 bonus to wisdom saves.
+    - name: "Psychological Warfare"
+      rules: |
+        Per unexhausted fracture impression, gain a +1 bonus to intimidation.
+    - name: "Suppress Emotional Forces"
+      rules: |-
+        You can exhaust memory marks to remove a condition affecting you depending on the kind of impression the mark has:
+          * Clarity - distraction or confusion
+          * Fracture - fear or terror
+          * Resistance - blindness or deafness
+          * Tension - charmed
   - name: "Extra Empath Trait"
     rules: At 9th bard level, choose an extra empath traits upgrade.
     automation:

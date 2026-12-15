@@ -1,6 +1,18 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells
 section: spells
 entries:
+- name: "Casting from Scrolls"
+  group: Magic rules
+  description: A scroll contains a spell. Casting it requires an Arcana check and rest dice; the check DC and
+    rest-dice cost are specified by that scroll. Spend the rest dice whether the check succeeds or fails.
+    On a success, the spell is cast and the scroll is consumed, usually burning up harmlessly. On a failure,
+    the spell fails and the scroll remains intact.
+- name: "Casting from Wands"
+  group: Magic rules
+  description: A wand specifies the spell it casts, its number of charges and its Arcana check DC. A wielder without
+    proficiency in magical items and implements must make that Arcana check to use it. On a failed check, the
+    casting fizzles without expending a charge. A successful casting consumes 1 charge. At 0 charges, the wand
+    is expended.
 - name: "Traditions of Magic"
   group: Magic rules
   description: |-
@@ -20,15 +32,3 @@ entries:
     A temporary spell enchantment that adds an AC bonus to an existing creature, or to a wearer through an item,
     remains a spell bonus. Only a spell that explicitly states otherwise can stack its numerical AC bonus with another
     spell.
-- name: "Casting from Scrolls"
-  group: Magic rules
-  description: A scroll contains a spell. Casting it requires an Arcana check and rest dice; the check DC and
-    rest-dice cost are specified by that scroll. Spend the rest dice whether the check succeeds or fails.
-    On a success, the spell is cast and the scroll is consumed, usually burning up harmlessly. On a failure,
-    the spell fails and the scroll remains intact.
-- name: "Casting from Wands"
-  group: Magic rules
-  description: A wand specifies the spell it casts, its number of charges and its Arcana check DC. A wielder without
-    proficiency in magical items and implements must make that Arcana check to use it. On a failed check, the
-    casting fizzles without expending a charge. A successful casting consumes 1 charge. At 0 charges, the wand
-    is expended.

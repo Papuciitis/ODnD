@@ -74,6 +74,21 @@ entries:
     The mutation lasts 10 minutes, at the end of which you must roll a 1d10, resetting the duration on a 6 or below. Once the effect ends, take 1d3 points of fatigue damage for each 10 minutes spent transformed.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
+- name: "Power Word: Charm"
+  id: occult_power_word_charm
+  group: occult
+  lvl: '6'
+  types: [Enchantment, Occult 6]
+  casting: "Action"
+  components: Verbal, Somatic
+  duration: 1d12 minutes.
+  range: "Self"
+  effect: |-
+    As an action, grant yourself a +6 bonus to Charisma for 1d12 minutes.
+
+    For the duration of the spell, you can reroll any social check you make up to 3 times, and magic that would determine if you are telling the truth will detect you as truthful.
+
+    Casting a damage dealing spell will end this effect.
 - name: "Power Word: Nightmare"
   id: occult_power_word_nightmare
   group: occult
@@ -139,21 +154,6 @@ entries:
     It has undead fortitude 5, making a Constitution save vs 5 + the damage taken in order to be reduced to 5 HP instead of 0.
 
     A true undead cannot be raised by other means than another power word: undeath spell, and their soul is permanently lost if they are completely destroyed (disintegrated, ground to dust, incinerated, discorporated, shattered into a million pieces, etc.)
-- name: "Power Word: Charm"
-  id: occult_power_word_charm
-  group: occult
-  lvl: '6'
-  types: [Enchantment, Occult 6]
-  casting: "Action"
-  components: Verbal, Somatic
-  duration: 1d12 minutes.
-  range: "Self"
-  effect: |-
-    As an action, grant yourself a +6 bonus to Charisma for 1d12 minutes.
-
-    For the duration of the spell, you can reroll any social check you make up to 3 times, and magic that would determine if you are telling the truth will detect you as truthful.
-
-    Casting a damage dealing spell will end this effect.
 - name: "Remember Me When You Ascend"
   id: occult_remember_me_when_you_ascend
   group: occult

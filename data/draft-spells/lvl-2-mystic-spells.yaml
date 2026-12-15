@@ -39,6 +39,24 @@ entries:
     * <b>Gust</b> - Disperse cloud effects in a 5 ft radius of yourself.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
+- name: "Aspect of the Owl"
+  id: mystic_aspect_of_the_owl
+  group: mystic
+  lvl: '2'
+  types: [Enchantment, Transmutation, Mystic 2]
+  casting: "Bonus action or reaction"
+  components: "None"
+  duration: "Special"
+  range: "Reach"
+  effect: |-
+    As a bonus action or reaction, cause one of the following effects:
+
+    * <b>Midnight Insight</b> - Upgrade a cantrip you know once for the next 1d3 rounds. Cannot be cast during the day.
+    * <b>Keen Mind</b> - Gain a +2 bonus to a Wisdom save or to a save vs a sleep effect.
+    * <b>Touch of Wisdom</b> - Restore 1d2 charges to a wand or staff.
+    * <b>Winged Dash</b> - Immediately dash 20 ft in a straight line without provoking an attack of opportunity. Can be done again as a move action, and can be done again as a free action before the end of your turn.
+
+    When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
 - name: "Aspect of the Ox"
   id: mystic_aspect_of_the_ox
   group: mystic
@@ -55,24 +73,6 @@ entries:
     * <b>Brawn</b> - Grant yourself a +4 bonus to a block check, Strength save, or an Athletics check.
     * <b>Withstand</b> - Grant yourself 1 temporary block for the duration of combat.
     * <b>Dig In</b> - Ignore up to 10 ft of forced movement until the start of your next turn.
-
-    When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
-- name: "Aspect of the Wolf"
-  id: mystic_aspect_of_the_wolf
-  group: mystic
-  lvl: '2'
-  types: [Evocation, Transmutation, Mystic 2]
-  casting: "Bonus action or reaction"
-  components: "None"
-  duration: "Special"
-  range: "Reach"
-  effect: |-
-    As a bonus action or reaction, cause one of the following effects:
-
-    * <b>Onslaught</b> - Grant yourself an extra attack until the start of your next turn.
-    * <b>Howl</b> - Force creatures within range to make a Constitution save, taking 2d8 sonic damage on a failure, and a Wisdom save, being shaken for 1d4 rounds on a failure.
-    * <b>Hunter's Instincts</b> - Grant a Survival check made to track a creature a +1d4 bonus.
-    * <b>Bloodthirst</b> - When inflicting or receiving the bleed condition, gain a +2 bonus to d20 rolls for 1d4 rounds.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
 - name: "Aspect of the Serpent"
@@ -93,11 +93,11 @@ entries:
     * <b>Venomancy</b> - Cause a poison or toxic damage dealing spell, item, or effect you are using/inflicting to have its poison and toxic damage increased by 1 die.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
-- name: "Aspect of the Owl"
-  id: mystic_aspect_of_the_owl
+- name: "Aspect of the Wolf"
+  id: mystic_aspect_of_the_wolf
   group: mystic
   lvl: '2'
-  types: [Enchantment, Transmutation, Mystic 2]
+  types: [Evocation, Transmutation, Mystic 2]
   casting: "Bonus action or reaction"
   components: "None"
   duration: "Special"
@@ -105,12 +105,23 @@ entries:
   effect: |-
     As a bonus action or reaction, cause one of the following effects:
 
-    * <b>Midnight Insight</b> - Upgrade a cantrip you know once for the next 1d3 rounds. Cannot be cast during the day.
-    * <b>Keen Mind</b> - Gain a +2 bonus to a Wisdom save or to a save vs a sleep effect.
-    * <b>Touch of Wisdom</b> - Restore 1d2 charges to a wand or staff.
-    * <b>Winged Dash</b> - Immediately dash 20 ft in a straight line without provoking an attack of opportunity. Can be done again as a move action, and can be done again as a free action before the end of your turn.
+    * <b>Onslaught</b> - Grant yourself an extra attack until the start of your next turn.
+    * <b>Howl</b> - Force creatures within range to make a Constitution save, taking 2d8 sonic damage on a failure, and a Wisdom save, being shaken for 1d4 rounds on a failure.
+    * <b>Hunter's Instincts</b> - Grant a Survival check made to track a creature a +1d4 bonus.
+    * <b>Bloodthirst</b> - When inflicting or receiving the bleed condition, gain a +2 bonus to d20 rolls for 1d4 rounds.
 
     When casting this spell, roll a 1d4 chance die. The spell slot is not expended on a 3 or higher.
+- name: "Commune with Nature"
+  id: mystic_commune_with_nature
+  group: mystic
+  lvl: '2'
+  types: [Divination, Enchantment]
+  casting: 1 action
+  components: Somatic
+  duration: "Special"
+  range: "Reach"
+  effect: |-
+    As an action, make yourself known to a creature. You can understand its intent, recent past, and nature, and charm it, asking of it one task in return for it making one request. If the creature is unwilling, it must make a Charisma save to resist. If you do not complete the request, the spell is dispelled.
 - name: "Communion of Violence"
   id: mystic_communion_of_violence
   group: mystic
@@ -146,17 +157,27 @@ entries:
 
     The druid's staff restores all charges at rest.
   higher_levels: Per level above 2nd, grant the staff an extra 2 max charges.
-- name: "Commune with Nature"
-  id: mystic_commune_with_nature
+- name: "Earth-Claw"
+  id: mystic_earth_claw
   group: mystic
   lvl: '2'
-  types: [Divination, Enchantment]
-  casting: 1 action
-  components: Somatic
-  duration: "Special"
-  range: "Reach"
+  types: [Transmutation, Evocation, Mystic 2]
+  casting: "Action"
+  components: "Somatic, focus(staff, wand, or weapon focus)"
+  duration: "Instant"
+  range: 50ft
   effect: |-
-    As an action, make yourself known to a creature. You can understand its intent, recent past, and nature, and charm it, asking of it one task in return for it making one request. If the creature is unwilling, it must make a Charisma save to resist. If you do not complete the request, the spell is dispelled.
+    As an action, point your focus at a point of non-worked stone, causing a 10ft radius area centered on the point to move 20ft in a direction of choice. The movement is the earth itself being shifted as claw-like structures quickly emerge and dissolve after moving. Creatures caught in the area must make a Dexterity save vs the spell, being moved the full distance on a failure, and only half on a success.
+
+    Creatures that critically fail the save are dropped prone.
+
+    You may choose to make the moved area difficult terrain to your liking after casting the spell.
+
+    Creatures that are forced to move or collide with a solid wall, object, or other creatures, must make a Constitution save, taking 3d10 bludgeoning damage on a failure, and half as much on a success.
+
+    This movement can only be along solid ground, but it can push creatures over ledges or into pits.
+  higher_levels: |-
+    When cast using a 3rd level or higher spell slot, the range is increased by 10ft, the distance moved by 5ft, and the collision damage by 1d10 per slot lvl above 2nd. When cast using a 4th level or higher spell slot, the spell can target stone and worked stone.
 - name: "Elder Runes"
   id: mystic_elder_runes
   group: mystic
@@ -212,25 +233,6 @@ entries:
     The caster and the target must have eyes, line of sight to one another, and unimpaired vision in order for the spell to work.
   higher_levels: |-
     Per level above 2nd, the caster can choose an additional effect. If cast at 6th level, the caster can choose to telepathically communicate with the target in compressed time, allowing for a short exchange in the span of a single turn (Subject to the GM.)
-- name: "Wild Hair"
-  id: mystic_wild_hair
-  group: mystic
-  lvl: '2'
-  types: [Transmutation, Mystic 2]
-  casting: 1 action
-  components: Verbal, Material
-  duration: "Instant"
-  range: 10 ft
-  effect: |-
-    As an action, cause target creature's hair to magically grow longer. Bald characters gain a long mane of hair, and characters with long hair have it become very long. Characters with very long hair gain dangerously long hair.
-
-    The enchanted hair can then be used to gain the following properties:
-
-    Long hair: can be used to either hold objects, manipulate small objects around the caster, or grapple 1 target within 5 ft of the caster, using the caster's casting bonus as the Athletics check.
-
-    Very long hair: like long hair, but can grapple up to 2 targets and the grapple range is 5 ft. The target also gains a climb speed of 30 ft with their hair, and can stand up to 5 ft off the ground with their hair.
-
-    Dangerously long hair: Same as very long hair, but can grapple up to 3 targets, and extend range by 5 ft per time the spell is cast to make the hair longer past the initial very long hair. Treat all tiles the target walks on and leaves their hair in as dangerous terrain for the target.
 - name: "Inner Fire"
   id: mystic_inner_fire
   group: mystic
@@ -308,24 +310,22 @@ entries:
   higher_levels: |-
     At 3rd, also deal 1d6 fire damage. At 4th, also deal 1d6 lightning damage. At 5th, also deal 1d6 psychic damage. At 6th, also deal 1d6 radiant damage.
 
-- name: "Earth-Claw"
-  id: mystic_earth_claw
+- name: "Wild Hair"
+  id: mystic_wild_hair
   group: mystic
   lvl: '2'
-  types: [Transmutation, Evocation, Mystic 2]
-  casting: "Action"
-  components: "Somatic, focus(staff, wand, or weapon focus)"
+  types: [Transmutation, Mystic 2]
+  casting: 1 action
+  components: Verbal, Material
   duration: "Instant"
-  range: 50ft
+  range: 10 ft
   effect: |-
-    As an action, point your focus at a point of non-worked stone, causing a 10ft radius area centered on the point to move 20ft in a direction of choice. The movement is the earth itself being shifted as claw-like structures quickly emerge and dissolve after moving. Creatures caught in the area must make a Dexterity save vs the spell, being moved the full distance on a failure, and only half on a success.
+    As an action, cause target creature's hair to magically grow longer. Bald characters gain a long mane of hair, and characters with long hair have it become very long. Characters with very long hair gain dangerously long hair.
 
-    Creatures that critically fail the save are dropped prone.
+    The enchanted hair can then be used to gain the following properties:
 
-    You may choose to make the moved area difficult terrain to your liking after casting the spell.
+    Long hair: can be used to either hold objects, manipulate small objects around the caster, or grapple 1 target within 5 ft of the caster, using the caster's casting bonus as the Athletics check.
 
-    Creatures that are forced to move or collide with a solid wall, object, or other creatures, must make a Constitution save, taking 3d10 bludgeoning damage on a failure, and half as much on a success.
+    Very long hair: like long hair, but can grapple up to 2 targets and the grapple range is 5 ft. The target also gains a climb speed of 30 ft with their hair, and can stand up to 5 ft off the ground with their hair.
 
-    This movement can only be along solid ground, but it can push creatures over ledges or into pits.
-  higher_levels: |-
-    When cast using a 3rd level or higher spell slot, the range is increased by 10ft, the distance moved by 5ft, and the collision damage by 1d10 per slot lvl above 2nd. When cast using a 4th level or higher spell slot, the spell can target stone and worked stone.
+    Dangerously long hair: Same as very long hair, but can grapple up to 3 targets, and extend range by 5 ft per time the spell is cast to make the hair longer past the initial very long hair. Treat all tiles the target walks on and leaves their hair in as dangerous terrain for the target.

@@ -125,37 +125,6 @@ entries:
   range: 30 ft
   effect: |-
     As an action, invoke the secrets of arcane divination, granting you true sight, aura sight, echolocation, and aethereal-vision for the duration, and granting you 2 rerolls per round to use for any dice roll you make. For the duration, the GM must truthfully reveal to the caster if other creatures are approaching or pursuing them, or if they are being watched (Subject to the GM.)
-- name: "Summon Greater Elemental"
-  id: arcane_summon_greater_elemental
-  group: arcane
-  lvl: '6'
-  types: [Divination, Arcane 6]
-  casting: 1 full round action
-  components: verbal, somatic, 1 rest die lock
-  duration: special
-  range: 30 ft
-  effect: |-
-    As a full round action, conjure a greater elemental. Upon conjuration, make an arcana check vs its AC. On a success, it is your ally and recognizes you as having given it the gift of life. On a failure, it is impulsive, but will still take your orders for the next 3d4 turns.
-
-    Doing so requires you to lock a rest die, preventing it from further use. The rest die is restored once the elemental is dispelled or destroyed.
-
-    Choose an elemental type:
-
-    * <b>Fire</b> - Attacks ignite. +10 speed. Increases all ally evocation spells within 30 ft by 1 level.
-    * <b>Cold</b> - Attacks ensnare, requiring a strength save to escape as either a bonus or move action. Reduce fire and radiant damage dealt by enemies within 30 ft by 1d10.
-    * <b>Lightning</b> - Attacks apply shocking, has an extra attack. Can blink 60 ft as an action. Has +5 to AC. Spells cast by allies within 30 ft have their range doubled.
-    * <b>Force</b> - Attacks target an entire 10 ft square area, and deal 2 extra dice of damage. Can levitate and move an ally or large object up to 60 ft as an action.
-    * <b>Poison</b> - Immune to all physical damage. Attacks apply poisoned. Enemies within 30 ft lose regeneration, and have all healing reduced by 10.
-    * <b>Sonic</b> - Speed is increased by 40 ft. Immune to all physical damage. Attacks deafen for a round and cannot be blocked. Can spend a whole turn to make 4 ranged attacks in a cone.
-    * <b>Acid</b> - Immune to necrotic damage. Resistance to physical damage. Attacks apply sickened, poisoned, distracted, and shaken (Disadvantage on skill checks, saves, and block checks.) Creatures within 10 ft take an extra 1d8 damage from all sources.
-  summon_links:
-  - "Greater Elemental"
-  - monster: "Greater Ice Elemental"
-  - monster: "Greater Fire Elemental"
-  - monster: "Greater Wind Elemental"
-  - monster: "Greater Lightning Elemental"
-  - monster: "Greater Crystal Elemental"
-  summon_source: dnd spreadsheet.xlsx / spells!M126
 - name: "Illusory Realm"
   id: arcane_illusory_realm
   group: arcane
@@ -372,26 +341,37 @@ entries:
   summon_links:
   - monster: "Cosmic Trigon"
   summon_source: dnd spreadsheet.xlsx / spells!M139
-- name: "Teleportation Circle"
-  id: arcane_teleportation_circle
+- name: "Summon Greater Elemental"
+  id: arcane_summon_greater_elemental
   group: arcane
   lvl: '6'
-  types: [Abjuration, Arcane 6]
-  casting: 6 full round actions
-  components: verbal, somatic, 1 rest die, arcane marking material (chalk, crystal dust, arcane chisel,
-    etc. subject to the GM.)
-  duration: Permanent
-  range: 15 ft
+  types: [Divination, Arcane 6]
+  casting: 1 full round action
+  components: verbal, somatic, 1 rest die lock
+  duration: special
+  range: 30 ft
   effect: |-
-    Create a teleportation circle, up to 15 ft in diameter.
+    As a full round action, conjure a greater elemental. Upon conjuration, make an arcana check vs its AC. On a success, it is your ally and recognizes you as having given it the gift of life. On a failure, it is impulsive, but will still take your orders for the next 3d4 turns.
 
-    You can link a teleportation circle of your creation with another teleportation circle that you create or encounter by expending either a 1 level spell slot or 1 rest die over a 10 minute ritual.
+    Doing so requires you to lock a rest die, preventing it from further use. The rest die is restored once the elemental is dispelled or destroyed.
 
-    A creature within the circle can sacrifice the equivalent of a 3rd level spell slot or higher to use a teleportation circle, swapping the content of the circle with a linked circle. This may require arcana checks for creatures other than the original caster (Subject to the GM.)
+    Choose an elemental type:
 
-    A caster can choose to disregard arcane intuition to misfire a teleportation circle, though this is almost never a good idea (Subject to the GM.)
-
-    A teleportation circle linked to another circle must be of the same size.
+    * <b>Fire</b> - Attacks ignite. +10 speed. Increases all ally evocation spells within 30 ft by 1 level.
+    * <b>Cold</b> - Attacks ensnare, requiring a strength save to escape as either a bonus or move action. Reduce fire and radiant damage dealt by enemies within 30 ft by 1d10.
+    * <b>Lightning</b> - Attacks apply shocking, has an extra attack. Can blink 60 ft as an action. Has +5 to AC. Spells cast by allies within 30 ft have their range doubled.
+    * <b>Force</b> - Attacks target an entire 10 ft square area, and deal 2 extra dice of damage. Can levitate and move an ally or large object up to 60 ft as an action.
+    * <b>Poison</b> - Immune to all physical damage. Attacks apply poisoned. Enemies within 30 ft lose regeneration, and have all healing reduced by 10.
+    * <b>Sonic</b> - Speed is increased by 40 ft. Immune to all physical damage. Attacks deafen for a round and cannot be blocked. Can spend a whole turn to make 4 ranged attacks in a cone.
+    * <b>Acid</b> - Immune to necrotic damage. Resistance to physical damage. Attacks apply sickened, poisoned, distracted, and shaken (Disadvantage on skill checks, saves, and block checks.) Creatures within 10 ft take an extra 1d8 damage from all sources.
+  summon_links:
+  - "Greater Elemental"
+  - monster: "Greater Ice Elemental"
+  - monster: "Greater Fire Elemental"
+  - monster: "Greater Wind Elemental"
+  - monster: "Greater Lightning Elemental"
+  - monster: "Greater Crystal Elemental"
+  summon_source: dnd spreadsheet.xlsx / spells!M126
 - name: Tap the All-Mind
   id: arcane_tap_the_all_mind
   group: arcane
@@ -432,6 +412,26 @@ entries:
     7. Stunned for 1d3 rounds.
 
     8. Fatigued for 1 round, but lose d-consciousness exposure and regain all-mind exposure condition.
+- name: "Teleportation Circle"
+  id: arcane_teleportation_circle
+  group: arcane
+  lvl: '6'
+  types: [Abjuration, Arcane 6]
+  casting: 6 full round actions
+  components: verbal, somatic, 1 rest die, arcane marking material (chalk, crystal dust, arcane chisel,
+    etc. subject to the GM.)
+  duration: Permanent
+  range: 15 ft
+  effect: |-
+    Create a teleportation circle, up to 15 ft in diameter.
+
+    You can link a teleportation circle of your creation with another teleportation circle that you create or encounter by expending either a 1 level spell slot or 1 rest die over a 10 minute ritual.
+
+    A creature within the circle can sacrifice the equivalent of a 3rd level spell slot or higher to use a teleportation circle, swapping the content of the circle with a linked circle. This may require arcana checks for creatures other than the original caster (Subject to the GM.)
+
+    A caster can choose to disregard arcane intuition to misfire a teleportation circle, though this is almost never a good idea (Subject to the GM.)
+
+    A teleportation circle linked to another circle must be of the same size.
 - name: "True Blink"
   id: arcane_true_blink
   group: arcane

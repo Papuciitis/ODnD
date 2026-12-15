@@ -3,12 +3,35 @@ entries:
   - name: Spellblade
     group: Occultist archetype
     lvl 5:
+
+      - name: "Attunement Ritual"
+        rules:
+          At 5th occultist level, your spell-blade art attuned weapons add your charisma bonus to their damage roll, and calculate the block DC using charisma.
       - name: "Spell-Blade Art"
         rules:
           desc: >-
             At 5th occultist level, choose a spell-blade art, which grants proficiency with a weapon group, gives you special abilities with weapons of that group, as well as
             potentially other abilities.
           arts:
+
+            - name: "Hex Hand"
+              rules:
+              - Gain proficiency with fist weapons.
+              - "You may spend a rest die during a rest to attune to a weapon of this group, granting it a +1 bonus only while you wield it (this is an attunement bonus.)
+                You may only attune to two such weapons at a time."
+              - You can spend one rest die to project your grasp with an attuned fist weapon, up to a range of 5 ft per charisma, intelligence, or dexterity bonus (whichever is higher)
+                granting it either that much magical reach, or gaining effective telekinesis at that range for objects you could otherwise lift, push, or interact with.
+
+            - name: "Impact Catalyst"
+              rules:
+              - Gain proficiency with hammers & cudgels.
+              - "You may spend a rest die during a rest to attune to a weapon of this group, granting it a +1 bonus only while you wield it (this is an attunement bonus.)
+                You may only attune to one such weapon at a time."
+              - "You may spend a rest die from the attuned weapon (if it has any) to perform an enchanted strike as an action. Attack in a 15-ft cone (weapon reach is added to
+                the cone). Make one spell attack roll against the AC of all creatures in the area. Creatures you hit must make a Dexterity save vs the weapon's DC. On a failure
+                they take full weapon damage + 3d6 force; on a success they take half the force damage only."
+              - "The attuned weapon has the following maneuver:
+                  Resonant strike - Attack with block- and +1d6 force damage."
             - name: "Power Staff"
               rules:
               - "Gain proficiency with a polearm weapon group."
@@ -28,6 +51,15 @@ entries:
               - While wielding the attuned weapon, you may spend an action to suppress a fire, leak, crack, or spark within a tile within 15 ft for 1d8 rounds.
               - While wielding the attuned weapon, you may spend an action to lock or unlock a simple lock, open or close a locked portal, or arrange small objects within 15 ft.
 
+            - name: "Reaver Magic"
+              rules:
+              - "Gain proficiency with axes."
+              - "You may spend a rest die during a rest to attune to a weapon of this group, granting it a +1 bonus only while you wield it (this is an attunement bonus.)
+                You may only attune to one such weapon at a time."
+              - When you slay a small or larger sentient creature with an attuned axe, roll a 1d6 chance die. On a 6 or higher, restore either 1 occult slot or 1 rest die.
+              - You may spend 1 occult slot when making an attack with the attuned weapon, increasing the attack's crit range and DC by the slot's level. The slot is spent if
+                the attack lands. You may choose to instead spend a single rest die, but doing so only extends the crit range by 1.
+
             - name: "Runed Blade"
               rules:
               - "Gain proficiency with a martial blade weapon group of choice."
@@ -40,68 +72,7 @@ entries:
               - "While wielding your attuned blade, you may spend an action to channel power through it, spending 1 rest die or 5 charges from it (if it has charges) and
                 increasing its attunement bonus by 1 for 1d10 minutes."
 
-            - name: "Impact Catalyst"
-              rules:
-              - Gain proficiency with hammers & cudgels.
-              - "You may spend a rest die during a rest to attune to a weapon of this group, granting it a +1 bonus only while you wield it (this is an attunement bonus.)
-                You may only attune to one such weapon at a time."
-              - "You may spend a rest die from the attuned weapon (if it has any) to perform an enchanted strike as an action. Attack in a 15-ft cone (weapon reach is added to
-                the cone). Make one spell attack roll against the AC of all creatures in the area. Creatures you hit must make a Dexterity save vs the weapon's DC. On a failure
-                they take full weapon damage + 3d6 force; on a success they take half the force damage only."
-              - "The attuned weapon has the following maneuver:
-                  Resonant strike - Attack with block- and +1d6 force damage."
-
-            - name: "Reaver Magic"
-              rules:
-              - "Gain proficiency with axes."
-              - "You may spend a rest die during a rest to attune to a weapon of this group, granting it a +1 bonus only while you wield it (this is an attunement bonus.)
-                You may only attune to one such weapon at a time."
-              - When you slay a small or larger sentient creature with an attuned axe, roll a 1d6 chance die. On a 6 or higher, restore either 1 occult slot or 1 rest die.
-              - You may spend 1 occult slot when making an attack with the attuned weapon, increasing the attack's crit range and DC by the slot's level. The slot is spent if
-                the attack lands. You may choose to instead spend a single rest die, but doing so only extends the crit range by 1.
-
-            - name: "Hex Hand"
-              rules:
-              - Gain proficiency with fist weapons.
-              - "You may spend a rest die during a rest to attune to a weapon of this group, granting it a +1 bonus only while you wield it (this is an attunement bonus.)
-                You may only attune to two such weapons at a time."
-              - You can spend one rest die to project your grasp with an attuned fist weapon, up to a range of 5 ft per charisma, intelligence, or dexterity bonus (whichever is higher)
-                granting it either that much magical reach, or gaining effective telekinesis at that range for objects you could otherwise lift, push, or interact with.
-
-      - name: "Attunement Ritual"
-        rules:
-          At 5th occultist level, your spell-blade art attuned weapons add your charisma bonus to their damage roll, and calculate the block DC using charisma.
-
     lvl 6:
-      - name: "Spell-Blade Exploit"
-        rules:
-          desc: "At 6th occultist level, choose one spell-blade exploit upgrade from the list below."
-          upgrades:
-            entries:
-              - name: "Lifedrinker"
-                rules: When you slay a creature with a weapon, you can ignore the health component cost of the next spell you cast until the end of your next turn.
-              - name: "Warp Strike"
-                rules: You can perform a 'warpstrike' attack as an action with your attuned weapons by spending 1 rest die or 1 occult slot, allowing you to attack with +30 ft of reach.
-                  If the attack hits, you blink to the closest adjacent tile to the target. If an occult slot was used, increase range by 10 ft per slot level.
-              - name: "Mage-Slayer"
-                rules: When you attack a creature that can cast spells, the attack gains a +1 bonus to damage and DC. Your attuned spell-blade weapon grants you a +1 bonus to saves vs spells.
-              - name: "Soul-Weapon"
-                rules: Your attuned spell-blade weapons can be summoned to your hands as a bonus action.
-              - name: "Strike-Casting"
-                rules: If your attuned spell-blade weapon strikes a creature (hits, no block) then you may spend a bonus action to quickly cast a spell on the target after the attack. The
-                  spell must have a casting time of only up to 1 action or bonus action. The spell must target the same creature as the attack. The creature has disadvantage on their saves vs
-                  the spell. If the spell has a casting time of 1 action, you must make a DC 14 dexterity save, becoming winded for 2 rounds on a failure.
-              # winded is a defined condition. it is in under the condition.yaml.
-              - name: "Death-Casting"
-                rules: If you slay a small or larger living creature with your attuned weapon, you may spend a bonus action to quickly cast a spell. If the spell is a cantrip, it
-                  gains an extra upgrade just for this cast. The spell must have a casting time of up to 1 action or bonus action. If the spell costs 1 action to cast, you must make a
-                  DC 14 dexterity save, becoming winded on a failure.
-              - name: "Counter-Hex"
-                rules: If you block an attack while wielding an attuned spell-blade weapon, you may spend 1 rest die as a reaction to cast a spell, targeting the attacker. The spell
-                  must have a casting time of up to 1 action or bonus action. When doing so, make a DC 16 dexterity save. On a failure, you become winded for 1 round.
-              - name: "Extra Attunement"
-                rules: You may have one additional attuned spell-blade weapon. It must be of the same weapon group as your spell-blade art.
-              # hex hand is permitted with this, since you can now have three hand weapons to swap between. Since they sorta store cantrips it means you have 3 cantrip gloves, potentially.
 
       - name: "Soul Gem Artifice"
         rules:
@@ -140,22 +111,58 @@ entries:
             When doing so, roll the soul gem's dice and make it mute. For each die that rolls a 1, remove that die, and if all dice are removed, destroy the soul gem.
 
           Spell-blade enchanting: "During a rest, when you perform a dark ritual, you may attempt to enchant your attuned spell-blade weapon by sacrificing a charged soul gem. You may grant the weapon one permanent soul gem enchantment. When doing so, you may pick one way in which to transmute a spell you can cast into the weapon, as an enchantment:\n  * Per damage type that the spell would deal, grant it a +1 bonus to damage.\n  * Take a negative property or state that the spell would bestow to a creature, and grant the weapon a maneuver that lets you apply it on a crit and failed save.\n    (ex: \"hex maneuver - On crit > wisdom save > apply burning\" from a spell which may set targets on fire, or similar. Subject to GM. The applied condition or state lasts 3 rounds.)\n  * Take a beneficial condition or property that the spell would bestow to a creature, and allow the wielder to harness it for 1 round as a free action.\n\nWhen performing such an enchantment, make an arcana check. The weapon is granted an amount of charge equal to the arcana check + the roll result of the soul gem's total dice value (1d3 lesser to 3d12 pristine.) Whenever the wielder chooses to benefit from the enchantment for 1 round, they may consume 1 charge as a free action.\nA weapon cannot have more than 1 spell enchantment, and this enchantment is lost if the weapon ceases to be your attuned spell-blade weapon.\nYou may use a soul gem to restore charge to such an enchanted weapon as an action, rolling the soul gem dice value and restoring that much +1 charge to the weapon. When doing so, remove 1 die from the soul gem. If it has only one die, roll it and make the gem mute. If the result is a 1, the die is destroyed."
+      - name: "Spell-Blade Exploit"
+        rules:
+          desc: "At 6th occultist level, choose one spell-blade exploit upgrade from the list below."
+          upgrades:
+            entries:
+              - name: "Counter-Hex"
+                rules: If you block an attack while wielding an attuned spell-blade weapon, you may spend 1 rest die as a reaction to cast a spell, targeting the attacker. The spell
+                  must have a casting time of up to 1 action or bonus action. When doing so, make a DC 16 dexterity save. On a failure, you become winded for 1 round.
+              # winded is a defined condition. it is in under the condition.yaml.
+              - name: "Death-Casting"
+                rules: If you slay a small or larger living creature with your attuned weapon, you may spend a bonus action to quickly cast a spell. If the spell is a cantrip, it
+                  gains an extra upgrade just for this cast. The spell must have a casting time of up to 1 action or bonus action. If the spell costs 1 action to cast, you must make a
+                  DC 14 dexterity save, becoming winded on a failure.
+              - name: "Extra Attunement"
+                rules: You may have one additional attuned spell-blade weapon. It must be of the same weapon group as your spell-blade art.
+              - name: "Lifedrinker"
+                rules: When you slay a creature with a weapon, you can ignore the health component cost of the next spell you cast until the end of your next turn.
+              - name: "Mage-Slayer"
+                rules: When you attack a creature that can cast spells, the attack gains a +1 bonus to damage and DC. Your attuned spell-blade weapon grants you a +1 bonus to saves vs spells.
+              - name: "Soul-Weapon"
+                rules: Your attuned spell-blade weapons can be summoned to your hands as a bonus action.
+              - name: "Strike-Casting"
+                rules: If your attuned spell-blade weapon strikes a creature (hits, no block) then you may spend a bonus action to quickly cast a spell on the target after the attack. The
+                  spell must have a casting time of only up to 1 action or bonus action. The spell must target the same creature as the attack. The creature has disadvantage on their saves vs
+                  the spell. If the spell has a casting time of 1 action, you must make a DC 14 dexterity save, becoming winded for 2 rounds on a failure.
+              - name: "Warp Strike"
+                rules: You can perform a 'warpstrike' attack as an action with your attuned weapons by spending 1 rest die or 1 occult slot, allowing you to attack with +30 ft of reach.
+                  If the attack hits, you blink to the closest adjacent tile to the target. If an occult slot was used, increase range by 10 ft per slot level.
+              # hex hand is permitted with this, since you can now have three hand weapons to swap between. Since they sorta store cantrips it means you have 3 cantrip gloves, potentially.
     lvl 7:
       - name: "Greater Spell-Blade Exploit"
         rules:
           desc: At 7th occultist level, pick a greater spell-blade exploit upgrade from the list below
           greater exploits:
             entries:
-              - name: "Soul Gem Battery"
+              - name: "Shifting Spell-Blade Ritual"
                 rules: >-
-                  You may destroy a soul gem by crushing it as a bonus action to infuse your spell-blade, rolling the crushed soul gem dice value and restoring that much charge to the
-                  weapon, and enchanting the weapon to deal extra lightning or fire damage equal to the soul gem's dice value. Whenever the extra damage is rolled, if any dice roll
-                  a nat 1, remove them.
+                  When successfully performing a dark ritual during a rest, you may choose to enhance your attuned weapon as one of the outcomes, granting it the ability to turn into
+                  one of 2 other weapons of its group as a bonus action. You may consume one charge, if the weapon has charge, to transform as a free action.
+
+                  This means you have three versions of your weapon, which you can swap between.
 
               - name: "Soul Collector"
                 rules: >-
                   When you slay a creature with your spell-blade weapon, you may spend 1 rest die as a free action to charge a soul gem in your possession, making it charged and
                   granting it +1 die if it is already charged.
+
+              - name: "Soul Gem Battery"
+                rules: >-
+                  You may destroy a soul gem by crushing it as a bonus action to infuse your spell-blade, rolling the crushed soul gem dice value and restoring that much charge to the
+                  weapon, and enchanting the weapon to deal extra lightning or fire damage equal to the soul gem's dice value. Whenever the extra damage is rolled, if any dice roll
+                  a nat 1, remove them.
 
               - name: "Soul Gem Casting Mastery"
                 rules: >-
@@ -184,13 +191,6 @@ entries:
                 rules: >-
                   You gain a +1 bonus to AC and saves so long as you wield your attuned spell-blade weapon.
 
-              - name: "Shifting Spell-Blade Ritual"
-                rules: >-
-                  When successfully performing a dark ritual during a rest, you may choose to enhance your attuned weapon as one of the outcomes, granting it the ability to turn into
-                  one of 2 other weapons of its group as a bonus action. You may consume one charge, if the weapon has charge, to transform as a free action.
-
-                  This means you have three versions of your weapon, which you can swap between.
-
               - name: "Spell-Blade Utilities"
                 rules: >-
                   You can recharge wands with soul gems, same as how you would recharge a soul gem enchantment weapon. If the rolled charge amount exceeds the wand's capacity by 10,
@@ -211,19 +211,19 @@ entries:
           - label: "Upgrade list"
             count: 1
             options:
-            - name: "1 Extra: Spell-Blade Exploit"
-              automation:
-                baseGrants:
-                - target:
-                    feature: "Spell-Blade Exploit"
-                    group: upgrades
-                  count: 1
             - name: "1 Extra: Greater Spell-Blade Exploit"
               automation:
                 baseGrants:
                 - target:
                     feature: "Greater Spell-Blade Exploit"
                     group: greater exploits
+                  count: 1
+            - name: "1 Extra: Spell-Blade Exploit"
+              automation:
+                baseGrants:
+                - target:
+                    feature: "Spell-Blade Exploit"
+                    group: upgrades
                   count: 1
       - name: "Master Spell-Blade Attunement"
         rules: >-

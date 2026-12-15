@@ -94,13 +94,13 @@ entries:
     rules: |-
       At 2nd level, during a short rest you can spend 1 rest die to use one of the following abilities:
 
-      * Ready Arms — With appropriate supplies approved by the GM, choose from the following options 1d3 times.
-        * Prepare Ammunition — Prepare 2d3 pieces of ammunition against one GM-approved target type, such as armored creatures, undead, goblinoids, or beasts. Against the chosen type, attacks deal an extra 1d12 damage of an appropriate type and gain crit range+.
-        * Prepare Weapon — Choose one weapon and one target type as for Prepare ammunition. Until your next rest, the weapon deals an extra 1d4 damage to that type. Choose one of its maneuvers to perform without spending an extra bonus action. A weapon can have only one such modification at a time.
       * Plan - Gain a +1d4 bonus to a skill you are proficient with until your next rest. Can only plan one skill at a time.
       * Ranger Alchemy - if you have access to adequate materials and either a set of alchemist’s tools, herbalist’s tools, or brewer’s tools (same reasoning as the "prepare ammunition" option.) you gain 1d3 alchemy points (AP), which can be used to make one of the following:
         * Healing elixir(2AP) - Can be consumed to heal 1d10 + wisdom bonus points of health and when administered to a dying creature, it heals 1 failed death save.
         * Venom extraction(1 AP) - Extract a venomous or poisonous substance from an item in your possession into a flask, allowing you to apply it as an action to a weapon, lasting for 1d4 attacks, or to apply it to 1d4 pieces of ammunition. The extracted flask deals 1d3 to 1d12 poison (or acid) damage based on the potency of its source, but may also apply additional conditions based on what kind of toxin is being extracted (Subject to GM.)
+      * Ready Arms — With appropriate supplies approved by the GM, choose from the following options 1d3 times.
+        * Prepare Ammunition — Prepare 2d3 pieces of ammunition against one GM-approved target type, such as armored creatures, undead, goblinoids, or beasts. Against the chosen type, attacks deal an extra 1d12 damage of an appropriate type and gain crit range+.
+        * Prepare Weapon — Choose one weapon and one target type as for Prepare ammunition. Until your next rest, the weapon deals an extra 1d4 damage to that type. Choose one of its maneuvers to perform without spending an extra bonus action. A weapon can have only one such modification at a time.
   - name: "Ranger Training"
     intro: |+
       At 3rd level, choose 3 upgrades from the list below:
@@ -174,9 +174,9 @@ entries:
     rules: |-
       At 4th level, choose your 1st ranger archetype:
 
+      * Bounty Hunter
       * Huntsman
       * Wanderer
-      * Bounty Hunter
   - name: "2nd Ranger Archetype"
     rules: At 7th level, choose your 2nd ranger archetype
   - name: "3rd Ranger Archetype"

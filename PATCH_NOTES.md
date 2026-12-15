@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-15 - Alphabetical lists
+
+- Alphabetized named source lists, including class options, skill-tree siblings and spell upgrades, keeping each entry's complete rules and nested choices together.
+- Made class, feature and equipment menus use A–Z order, including choices inside large subsections. Subclasses sort by level, then A–Z within each level. Spell levels, feature progression, prerequisites and numbered steps retain their sequence.
+- Kept general list instructions after the full option list when sorting its entries.
+
 ## 2026-12-14 - Remove rejected proposals
 
 - Removed 45 rejected proposal records from the active review YAML and two questions tied to rejected hex drafts.

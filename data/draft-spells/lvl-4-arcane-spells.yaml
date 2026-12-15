@@ -218,6 +218,19 @@ entries:
     Targets that critically fail the save are stunned for 1 round.
   higher_levels: |-
     Per level above 4th, increase damage by 1d6.
+- name: Fascination
+  id: arcane_fascination
+  group: arcane
+  lvl: '4'
+  types: [Enchantment, Arcane 4]
+  casting: 1 action
+  components: somatic
+  duration: 2d4 rounds
+  range: 30 ft
+  effect: |-
+    As an action, force a creature within 30 ft to make a Wisdom save. On a failure, they are in awe of some attribute of yours for 2d4 rounds and become charmed for the duration. While charmed, they cannot attack or cast harmful effects against you, or target creatures or objects you wish to include into the spell, and must use their reaction to defend you (if able) if you’re attacked.
+
+    Alternatively, cast this spell on an object or artifact within range, forcing other non-ally creatures that notice it to become fascinated by it for the duration of the spell if they fail a wisdom check when first seeing it.
 - name: Levitate
   id: arcane_levitate
   group: arcane
@@ -248,19 +261,6 @@ entries:
     If the target is lulled for the full duration, it forgets the last 1d4 minutes it experienced before being targeted by the spell.
   higher_levels: |-
     At 5th level, the max duration is increased to 10 minutes. At 6th level, can instead target creatures in a cone.
-- name: Fascination
-  id: arcane_fascination
-  group: arcane
-  lvl: '4'
-  types: [Enchantment, Arcane 4]
-  casting: 1 action
-  components: somatic
-  duration: 2d4 rounds
-  range: 30 ft
-  effect: |-
-    As an action, force a creature within 30 ft to make a Wisdom save. On a failure, they are in awe of some attribute of yours for 2d4 rounds and become charmed for the duration. While charmed, they cannot attack or cast harmful effects against you, or target creatures or objects you wish to include into the spell, and must use their reaction to defend you (if able) if you’re attacked.
-
-    Alternatively, cast this spell on an object or artifact within range, forcing other non-ally creatures that notice it to become fascinated by it for the duration of the spell if they fail a wisdom check when first seeing it.
 - name: "Necrotic Pulse"
   id: arcane_necrotic_pulse
   group: arcane
@@ -274,6 +274,26 @@ entries:
     As an action, project a wave of energy out up to 50 ft around the caster. Enemy creatures struck take 1d6 + casting bonus necrotic damage and the caster gains 1d3 arcane health per creature hit. The effect restores 1d20 health to the caster if it slays at least a small or larger creature, and that creature's remains are considered as touch range of the caster for the purposes of spells and abilities until the end of their next round.
   higher_levels: |-
     Per level above 4th, increase dice by 1 size category and range by 15 ft.
+- name: "Raise Zombies"
+  id: arcane_raise_zombies
+  group: arcane
+  lvl: '4'
+  types: [Necromancy, Transmutation, Enchantment, Arcane 4]
+  casting: 1 full round action.
+  components: verbal, somatic, material (corpses, 2d4 HP worth of blood)
+  duration: 1d8 days
+  range: 60 ft.
+  effect: |-
+    As a full-round action, raise corpses in a 15 ft radius as shambling undead, which decay in 1d8 days.
+
+    You can choose to lose 1d4 health to upgrade the range and radius by 5 ft. You can do so a number of times up to your casting bonus.
+
+    The shambling undead are commanded upon creation, and those that know this spell can command shambling undead as an action. The caster takes precedence.
+
+    Eating a corpse extends the shambling undead's lifetime by 1 day.
+  summon_links:
+  - monster: "Shambling Undead"
+  summon_source: dnd spreadsheet.xlsx / spells!M98
 - name: "Shielding Rune"
   id: arcane_shielding_rune
   group: arcane
@@ -355,23 +375,3 @@ entries:
     As an action, curse a creature within range. Choose three ability scores. The target must make a save for each ability score. On a failure, the target has a -1d3 penalty to the affected ability score for 1 hour.
   higher_levels: |-
     At 5th and 6th level, choose an extra ability score.
-- name: "Raise Zombies"
-  id: arcane_raise_zombies
-  group: arcane
-  lvl: '4'
-  types: [Necromancy, Transmutation, Enchantment, Arcane 4]
-  casting: 1 full round action.
-  components: verbal, somatic, material (corpses, 2d4 HP worth of blood)
-  duration: 1d8 days
-  range: 60 ft.
-  effect: |-
-    As a full-round action, raise corpses in a 15 ft radius as shambling undead, which decay in 1d8 days.
-
-    You can choose to lose 1d4 health to upgrade the range and radius by 5 ft. You can do so a number of times up to your casting bonus.
-
-    The shambling undead are commanded upon creation, and those that know this spell can command shambling undead as an action. The caster takes precedence.
-
-    Eating a corpse extends the shambling undead's lifetime by 1 day.
-  summon_links:
-  - monster: "Shambling Undead"
-  summon_source: dnd spreadsheet.xlsx / spells!M98

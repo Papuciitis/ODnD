@@ -1,6 +1,17 @@
 # Review annotations only. Current rules remain in their owning source files.
 section: geomancy-review
 entries:
+- name: Abyssal Harpoon (Spear)
+  id: question-compendium-magic-items-abyssal-harpoon-spear
+  group: Equipment rule questions
+  review_kind: rule-question
+  review_target:
+  - magic-items
+  - ''
+  - mi-31379466f56591c2c4bc
+  review_questions:
+  - 'Throw range: The item says to use the Spear''s printed Throw range, but the current Spear profile
+    has no Throw property; its Spear throw maneuver specifies 30/60. Which range should this item use?'
 - name: Alchemist
   id: question-compendium-classes-alchemist
   group: Class rule questions
@@ -13,74 +24,65 @@ entries:
   - Review the simplified archetype instructions and existing capitalized option names.
   review_decision: Simplified the first, second and third archetype instructions at levels 4, 7 and 10.
     Existing essence and method names are already capitalized.
-- name: Brewer
-  id: question-compendium-classes-brewer
+
+- name: Animate Item
+  id: question-compendium-spells-animate-item
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - arcane_animate_item
+  review_decision: The spell already states the item-save fallback, movement, levitation, and the item-specific damage and charge rules.
+  review_questions:
+  - Does the current Animate Item text match the approved revision?
+
+- name: Arcane Imp
+  id: question-compendium-monsters-arcane-imp
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-0a191f0ff80ebff5137b
+  review_questions:
+  - Review the explicit 30-foot flying speed.
+  review_decision: Set flying speed to 30 feet, matching the Arcane Imp’s basic movement.
+
+- name: Artificer
+  id: question-compendium-classes-artificer
   group: Class rule questions
   review_kind: rule-question
   review_target:
   - classes
-  - Alchemist archetypes
-  - Brewer
+  - Wizard archetypes
+  - Artificer
   review_questions:
-  - Review Mana Potion after removal of the erroneous +2 clause.
-  review_decision: Removed the broken Mana Potion +2 damaged-creature clause.
-- name: Mycologist
-  id: question-compendium-classes-mycologist
-  group: Class rule questions
+  - 'Artificer: Artificer has no supplied feature rules. What should the archetype provide?'
+- name: Bark Lizard
+  id: question-compendium-monsters-bark-lizard
+  group: Monster rule questions
   review_kind: rule-question
   review_target:
-  - classes
-  - Alchemist archetypes
-  - Mycologist
+  - monsters
+  - id
+  - mon-b212ca6dbcd25b2b3c1a
   review_questions:
-  - 'Fungal Essence — Sticky Contact: When must the DC 14 Strength check in the Sticky contact effect
-    be made (“requires when making moving”)?'
-  - 'Extra Fungal Methods: Does “At 6th alchemist method” mean 6th alchemist level?'
-- name: Powder-Keeper
-  id: question-compendium-classes-powder-keeper
-  group: Class rule questions
+  - 'Osmosis: At 380 gained hit points, how many extra damage dice are granted, and of what type? Do the
+    380/760 thresholds count cumulative healing or current/maximum HP, and what quantity does the 900-hit-point
+    healing cap limit?'
+- name: Bestow Affliction
+  id: question-compendium-spells-bestow-affliction
+  group: Spell rule questions
   review_kind: rule-question
   review_target:
-  - classes
-  - Alchemist archetypes
-  - Powder-Keeper
+  - spells
+  - id
+  - occult_bestow_affliction
   review_questions:
-  - 'Explosion Sigil: Does “You may spend carve or inscribe a sigil” simply allow carving/inscribing,
-    or is a cost missing after “spend”?'
-- name: Soulstone Alchemist
-  id: question-compendium-classes-soulstone-alchemist
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Alchemist archetypes
-  - Soulstone Alchemist
-  review_questions:
-  - 'Black Soulgem Creation: The Black soulgem creation introduction ends “by sacrificing :”. What sacrifice
-    is required beyond the listed 5 AP?'
-  - 'Black Soulgem Creation: Black soulgem creation allows a “legendary monster of mythical great beast”.
-    Does “of” mean “or”, or is a more specific target category intended?'
-- name: Empath
-  id: question-compendium-classes-empath
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Bard archetypes
-  - Empath
-  review_questions:
-  - Review the initiative bonus per unexhausted memory mark.
-  review_decision: Premonition adds its bonus to initiative.
-- name: Muse Caller
-  id: question-compendium-classes-muse-caller
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Bard archetypes
-  - Muse Caller
-  review_questions:
-  - 'True Expression: True expression has a heading but no playable rules. What should the feature provide?'
+  - Review the touch-range header together with the existing affliction rules.
+  review_decision: Changed Bestow Affliction’s range to touch, matching the author’s instruction and existing
+    opening effect.
 - name: Black Priest
   id: question-compendium-classes-black-priest
   group: Class rule questions
@@ -98,246 +100,6 @@ entries:
     (min 1.)”. What operation joins the Wisdom bonus and 5?'
   review_decision: Applied the Cosmic weight instruction. The unrelated incomplete Undeath, Celestial curses and
     Gaze Into the Abyss wording remains for review.
-
-- name: Seer
-  id: question-compendium-classes-seer
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Druid archetypes
-  - Seer
-  review_questions:
-  - 'Seer’s Curse/Blessing: A creature “cannot have more than seer curse or blessing at a time.” Is one
-    the intended limit, and does it apply to both together?'
-- name: Wildshaper
-  id: question-compendium-classes-wildshaper
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Druid archetypes
-  - Wildshaper
-  review_questions:
-  - 'Wildshape Trait List: Poison bite ends an incomplete condition (“If your bite attack deals an extra
-    1d8 poison damage.”). Is the extra damage unconditional for the eligible bite attack?'
-  - 'Wildshape Trait List: Slime coating says “You start each with 4 points”. At the start of each transformation,
-    encounter, rest, or another interval?'
-- name: Marksman
-  id: question-compendium-classes-marksman
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Fighter archetypes
-  - Marksman
-  review_questions:
-  - 'Advanced Combat Style: Advanced combat style says “Once selected, the choice cannot be made.” Does
-    this mean the choice cannot be changed?'
-- name: Guardian
-  id: question-compendium-classes-guardian
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Fighter archetypes
-  - Guardian
-  review_questions:
-  - 'Band of Heroes: Band of heroes gives “a +1 bonus to persuasion and checks.” Is another check type
-    missing after “and”?'
-- name: Monk
-  id: question-compendium-classes-monk
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Base class
-  - Monk
-  review_questions:
-  - 'Blind Oracle: Blind oracle says its ranges increase by 5 ft and 20 ft respectively, but supplies
-    no progression interval. When do they increase?'
-- name: Shadow Mage
-  id: question-compendium-classes-shadow-mage
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Occultist archetypes
-  - Shadow Mage
-  review_questions:
-  - 'Consume Light: Consume light contains only “You”. What are its rules?'
-- name: Soulsealer
-  id: question-compendium-classes-soulsealer
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Occultist archetypes
-  - Soulsealer
-  review_questions:
-  - 'Soulsealer: Soulsealer lists Soul gem creation without rules. What is the intended feature?'
-- name: Huntsman
-  id: question-compendium-classes-huntsman
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Ranger archetypes
-  - Huntsman
-  review_questions:
-  - 'Prepare for the Hunt: Silver blade dust says “for ap” without an amount. What AP cost is intended?'
-- name: Seeker
-  id: question-compendium-classes-seeker
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Ranger archetypes
-  - Seeker
-  review_questions:
-  - 'Mana-Tincture: Mana-tincture gives maximum AP equal to half “your spell level”. Which spell level/statistic
-    is meant?'
-  - 'Secret Art: Secret art refers to 9th nomad level and wandering art/mastery, which are absent from
-    this Seeker source. What class level and prior choice should govern it?'
-- name: Wanderer
-  id: question-compendium-classes-wanderer
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Ranger archetypes
-  - Wanderer
-  review_questions:
-  - Review the Wanderer after removal of Bearing Runes and the separately requested Hex Training option.
-  review_decision: Removed the obsolete Bearing Runes feature as requested; the remaining Wanderer features are
-    preserved.
-
-- name: Evoker
-  id: question-compendium-classes-evoker
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Sorcerer archetypes
-  - Evoker
-  review_questions:
-  - Review the corrected target wording.
-  review_decision: Corrected Evoker's critical-save benefit to refer to the target.
-- name: Graymage
-  id: question-compendium-classes-graymage
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Sorcerer archetypes
-  - Graymage
-  review_questions:
-  - Does the clarified downside-improvement feature provide an appropriate benefit for Graymage?
-  review_decision: Mend Trait improves or removes one existing penalty from the named character options,
-    with the printed limits and examples retained.
-- name: Wildmage
-  id: question-compendium-classes-wildmage
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Sorcerer archetypes
-  - Wildmage
-  review_questions:
-  - Review the STASIS 1d3 duration-type roll and GATHERING wording, which now applies Sylvan speech to all selected
-    creatures.
-  review_decision: Applied the author’s duration-selection and affected-creature clarifications; the updated Wildmage
-    rules remain available for final review.
-
-- name: Artificer
-  id: question-compendium-classes-artificer
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Wizard archetypes
-  - Artificer
-  review_questions:
-  - 'Artificer: Artificer has no supplied feature rules. What should the archetype provide?'
-- name: Scholar
-  id: question-compendium-classes-scholar
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Wizard archetypes
-  - Scholar
-  review_questions:
-  - 'Mana Extraction: Mana extraction ends after “spend 1 arcane recovery point (wizard 1)” without giving
-    an outcome. What effect does spending it produce?'
-  - 'Arcane School Secret: Many faces says appearance changes take both an action and a bonus action.
-    Which timing applies, or do these clauses describe different changes?'
-- name: Scribe
-  id: question-compendium-classes-scribe
-  group: Class rule questions
-  review_kind: rule-question
-  review_target:
-  - classes
-  - Wizard archetypes
-  - Scribe
-  review_questions:
-  - 'Improved Invocations: Improved invocations ends with “and requires the in.” What requirement is missing?'
-- name: Occult Gnosis
-  id: question-compendium-feats-occult-gnosis
-  group: Feat rule questions
-  review_kind: rule-question
-  review_target:
-  - feats
-  - ''
-  - Occult Gnosis
-  review_questions:
-  - 'Occult Gnosis: Occult gnosis does not state the casting attribute for its granted oath or arcane
-    spell. Which attribute applies?'
-- name: Ginasi
-  id: question-compendium-races-ginasi
-  group: Race rule questions
-  review_kind: rule-question
-  review_target:
-  - races
-  - ''
-  - Ginasi
-  review_questions:
-  - Review the clarified EMP progression.
-  review_decision: The printed EMP progression is +1 maximum EMP at character levels 2, 4 and 6.
-- name: Goblin
-  id: question-compendium-races-goblin
-  group: Race rule questions
-  review_kind: rule-question
-  review_target:
-  - races
-  - ''
-  - Goblin
-  review_questions:
-  - Review Civilized and its Persuasion/Insight exemption.
-  review_decision: Civilized exempts Persuasion and Insight from Hopeless while retaining its other penalties.
-- name: Save
-  id: question-compendium-weapon-rules-save
-  group: Equipment rule questions
-  review_kind: rule-question
-  review_target:
-  - weapon-rules
-  - Conditionals
-  - Save
-  review_questions:
-  - 'Save conditional: The definition says the associated save is given after the keyword (example "save
-    DEX"), then says it precedes the save; weapon examples normally use "DEX save". Which ordering is
-    intended?'
-- name: Dragonite
-  id: question-compendium-items-dragonite
-  group: Equipment rule questions
-  review_kind: rule-question
-  review_target:
-  - items
-  - Special metals and alloys
-  - Dragonite
-  review_questions:
-  - The clarified additional-die rule is approved.
-  review_decision: A Dragonite weapon gains one damage die of the same kind; its extra Bulk remains.
 - name: Blade Oil
   id: question-compendium-items-blade-oil
   group: Equipment rule questions
@@ -349,17 +111,29 @@ entries:
   review_questions:
   - 'Weapon bonus: Which weapon statistics receive the +1 bonus: attack rolls, damage, Block DC, or another
     set?'
-- name: Chalk Dust
-  id: question-compendium-items-chalk-dust
-  group: Equipment rule questions
+- name: Bleeding
+  id: question-compendium-conditions-bleeding
+  group: Condition rule questions
   review_kind: rule-question
   review_target:
-  - items
-  - Traps and components
-  - Chalk Dust
+  - conditions
+  - other conditions
+  - Bleeding
   review_questions:
-  - The current Dexterity save procedure is approved.
-  review_decision: The author approved DC 10 Dexterity with a successful save preventing blindness.
+  - The current Medicine-check procedure is approved.
+  review_decision: The author approved the clarified action, DC 15 Medicine check and supplies.
+- name: Bound Wraith
+  id: question-compendium-monsters-bound-wraith
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-622d3577b4b11aac4a80
+  review_questions:
+  - Review the shared profile after the supplied range, timing and sunlight corrections.
+  review_decision: The creating-spell profile uses the confirmed standalone defaults, with Suppress at
+    30 feet, same-plane Seek and 2d10 sunlight damage.
 - name: Brass Door Knob
   id: question-compendium-magic-items-brass-door-knob
   group: Equipment rule questions
@@ -372,52 +146,119 @@ entries:
   - The clarified 10-minute base supply is approved.
   review_decision: The approved base breathable-air supply is 10 minutes divided by the number of breathing
     creatures.
-- name: Abyssal Harpoon (Spear)
-  id: question-compendium-magic-items-abyssal-harpoon-spear
+- name: Brewer
+  id: question-compendium-classes-brewer
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Alchemist archetypes
+  - Brewer
+  review_questions:
+  - Review Mana Potion after removal of the erroneous +2 clause.
+  review_decision: Removed the broken Mana Potion +2 damaged-creature clause.
+- name: Casting from Scrolls
+  id: question-compendium-spells-casting-from-scrolls
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - Magic rules
+  - Casting from Scrolls
+  review_decision: The author approved failure consuming the rest dice without destroying the scroll.
+  review_questions:
+  - The current scroll failure procedure is approved.
+- name: Casting from Wands
+  id: question-compendium-spells-casting-from-wands
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - Magic rules
+  - Casting from Wands
+  review_decision: The wand sets its own Arcana DC; a failed check fizzles without using a charge.
+  review_questions:
+  - Does the current wand rule match the approved revision?
+- name: Chalk Dust
+  id: question-compendium-items-chalk-dust
   group: Equipment rule questions
   review_kind: rule-question
   review_target:
-  - magic-items
-  - ''
-  - mi-31379466f56591c2c4bc
+  - items
+  - Traps and components
+  - Chalk Dust
   review_questions:
-  - 'Throw range: The item says to use the Spear''s printed Throw range, but the current Spear profile
-    has no Throw property; its Spear throw maneuver specifies 30/60. Which range should this item use?'
-- name: Bark Lizard
-  id: question-compendium-monsters-bark-lizard
+  - The current Dexterity save procedure is approved.
+  review_decision: The author approved DC 10 Dexterity with a successful save preventing blindness.
+- name: Charm
+  id: question-compendium-spells-charm
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - arcane_charm
+  review_decision: The casting calls for a Charisma save, with a permanent effect on a critical failure until the caster harms the target.
+  review_questions:
+  - Does the current Charm text match the approved revision?
+- name: Cleanse
+  id: question-compendium-spells-cleanse
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - oath_cleanse
+  review_decision: Both cantrips now print the supplied shared Oath/Mystic alternate-effect paragraph.
+  review_questions:
+  - Does an unwilling ally's successful Constitution save prevent both the damage and condition removal?
+  - Can the damage-only enemy effect be saved against or Blocked?
+  - When can Fiery Cleanse be selected again after the 7th-level upgrade choice?
+- name: Coalescent Ooze
+  id: question-compendium-monsters-coalescent-ooze
   group: Monster rule questions
   review_kind: rule-question
   review_target:
   - monsters
   - id
-  - mon-b212ca6dbcd25b2b3c1a
+  - mon-9730fc4b8ce5323c7456
   review_questions:
-  - 'Osmosis: At 380 gained hit points, how many extra damage dice are granted, and of what type? Do the
-    380/760 thresholds count cumulative healing or current/maximum HP, and what quantity does the 900-hit-point
-    healing cap limit?'
-- name: Greater Ice Elemental
-  id: question-compendium-monsters-greater-ice-elemental
+  - 'Engulf action cost: Engulf is written as a trait that moves up to its speed, without an action or
+    movement cost. Which action/resource does this use, and can it combine with the two Pseudopod attacks?'
+- name: Compulsion
+  id: question-compendium-conditions-compulsion
+  group: Condition rule questions
+  review_kind: rule-question
+  review_target:
+  - conditions
+  - enchantment effect conditions
+  - Compulsion
+  review_questions:
+  - Review the successful-save alternative to compelled actions.
+  review_decision: A creature above 18 Wisdom may make a DC 20 Wisdom save at the start of its turn; success
+    replaces compelled actions with one round of Stunned.
+- name: Conjure Minor Wisp
+  id: question-compendium-spells-conjure-minor-wisp
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - arcane_conjure_minor_wisp
+  review_decision: The author approved its duration, summon limit and command rules.
+  review_questions:
+  - The current Minor Wisp procedure is approved.
+- name: Corridor Crawler
+  id: question-compendium-monsters-corridor-crawler
   group: Monster rule questions
   review_kind: rule-question
   review_target:
   - monsters
   - id
-  - mon-68b4fe417a387c7e57dd
+  - mon-fd92a8fe84e6c1b9307a
   review_questions:
-  - What happens on a successful Frost Breath save?
-  review_decision: Frost Breath uses DC 19, and the subject chooses Constitution or Dexterity.
-- name: Greater Lightning Elemental
-  id: question-compendium-monsters-greater-lightning-elemental
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-c6ed399982c7453e62b1
-  review_questions:
-  - What DC applies to Lightning Leap's separately printed save?
-  review_decision: Lightning Leap uses one Lightning Strike attack; the ordinary multi-strike action remains
-    separate.
+  - The doubled Consume Animal rewards are approved.
+  review_decision: All Consume Animal rewards are doubled for a Large creature.
 - name: Cosmic Trigon
   id: question-compendium-monsters-cosmic-trigon
   group: Monster rule questions
@@ -431,287 +272,6 @@ entries:
   - Does Overloading Resonance allow a save, and what is its save procedure?
   review_decision: Clarified the -1 magical item penalty and corrected Overloading Resonance to 8d8 force
     damage.
-- name: Half-Orc Spellbinder
-  id: question-compendium-monsters-half-orc-spellbinder
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-7cae9a004954dabe6be3
-  review_questions:
-  - 'Twinned Spell: This trait spends sorcery points, but the statblock does not define a point pool or
-    its recovery. What resources are available for this use?'
-- name: Poisoned Spiderling
-  id: question-compendium-monsters-poisoned-spiderling
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-f38e92fcfcbb11a9acdd
-  review_questions:
-  - 'Bite: The printed attack starts “+1 1d3 piercing damage bite attack”. Is +1 its attack bonus, while
-    1d3 is its damage?'
-- name: Greater Crystal Elemental
-  id: question-compendium-monsters-greater-crystal-elemental
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-58c809cc4384db937798
-  review_questions:
-  - 'Crystal Heart: Crystal Heart refers to a lightning elemental instead of this crystal elemental. Which
-    creature is intended?'
-- name: Conjure Minor Wisp
-  id: question-compendium-spells-conjure-minor-wisp
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_conjure_minor_wisp
-  review_decision: The author approved its duration, summon limit and command rules.
-  review_questions:
-  - The current Minor Wisp procedure is approved.
-- name: Greater Elemental
-  id: question-compendium-monsters-greater-elemental
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-16e31e7ffc06ad0f41e1
-  review_questions:
-  - 'Slam / Elemental Healing / Regeneration: Spell-created attack reach/Block DC and regeneration/own-element
-    healing timing and amount remain unspecified. What procedures apply to the spell-created creature,
-    beyond its separate standalone defaults?'
-- name: Graveworm Colossus
-  id: question-compendium-monsters-graveworm-colossus
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-669886a789e1e4769324
-  review_questions:
-  - 'Bite / Additional Rules: A humanoid raised inside the stomach is said to rise on its own initiative
-    in Bite, but to retain its place in the initiative order in Additional Rules. Which initiative procedure
-    applies?'
-  - 'Minor Invisibility — Components: The embedded Minor Invisibility rule lists “semantic” as its component,
-    while the canonical spell lists “somatic”. Is “semantic” a creature-specific component or should the
-    copied rule match “somatic”?'
-- name: Bestow Affliction
-  id: question-compendium-spells-bestow-affliction
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - occult_bestow_affliction
-  review_questions:
-  - Review the touch-range header together with the existing affliction rules.
-  review_decision: Changed Bestow Affliction’s range to touch, matching the author’s instruction and existing
-    opening effect.
-
-- name: 'Power Word: Perish'
-  id: question-compendium-spells-power-word-perish
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - oath_power_word_perish
-  review_questions:
-  - 'Duration: The duration is “1 hour or combat, special”, but the effect describes immediate soul damage,
-    a spell-slot refund and permanent lifespan extension. What ongoing effect uses that duration?'
-- name: Unborn Death Colossus
-  id: question-compendium-monsters-unborn-death-colossus
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-2036e35270510f64d179
-  review_questions:
-  - Review the current Unborn Death Colossus without Arcane Enervation; its other abilities remain.
-  review_decision: Removed Arcane Enervation from the creature’s current casting rules and copied references as
-    requested.
-
-- name: Waypoint
-  id: question-compendium-spells-waypoint
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_waypoint
-  review_questions:
-  - Review the corrected one-hour duration and the existing reaction procedure.
-  review_decision: Changed the Waypoint duration header to 1 hour, matching its existing marked-waypoint description.
-
-- name: 'Power Word: Nightmare'
-  id: question-compendium-spells-power-word-nightmare
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - occult_power_word_nightmare
-  review_questions:
-  - 'Reaction Trigger and Area: The casting field allows action or reaction, but no reaction trigger is
-    defined and the effect starts “As an action”. When can the reaction be used? The 50 ft area also lacks
-    a shape; what area is intended?'
-- name: Smiling Mourner
-  id: question-compendium-monsters-smiling-mourner
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-b5c60059b5b9ab08770a
-  review_questions:
-  - 'Grin of Madness: The action applies “Madness” for 1 minute without defining its effect, and data/conditions.yaml
-    has no Madness entry. Which actual condition or procedure is intended?'
-- name: Frostblade Sovereign
-  id: question-compendium-monsters-frostblade-sovereign
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-a47c8485ea6b741bfd56
-  review_questions:
-  - 'Howling Storm: Howling Storm applies “Chilled”, but the condition has no defined current procedure.
-    Which condition or effect is intended?'
-- name: Raised Undead
-  id: question-compendium-monsters-raised-undead
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-d199fe1e9266c9843316
-  review_questions:
-  - 'Proficient Minion: “Proficient minion: if a raised undead retains 1 random proficiency from its past
-    life, and the caster can grant it proficiency…” begins an if-clause with no result. Is “if” stray,
-    or is a condition/consequence missing?'
-- name: Necrofungus
-  id: question-compendium-spells-necrofungus
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - mystic_necrofungus
-  review_questions:
-  - 'Limited Lifespan: Limited Lifespan calls for an hourly 1d6 roll but does not state what the result
-    changes. What does that roll determine?'
-- name: Shadow Apparition
-  id: question-compendium-monsters-shadow-apparition
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-fe58160cf70b28f2dc74
-  review_questions:
-  - 'Creating-Spell Questions: What Haunt save choice, Feed duration, Consume Light/Possess ranges, Curse
-    duration and activation/DC procedures apply to the spell-created creature, beyond its separate standalone
-    defaults?'
-- name: Dark Spirit
-  id: question-compendium-monsters-dark-spirit
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-c6c16a4b8a6e16f6bf83
-  review_questions:
-  - 'Creating-Spell Questions: What Ethereal Walk procedure, Haunt range and sunlight-save DC apply to
-    the spell-created creature, beyond its separate standalone defaults?'
-- name: Bound Wraith
-  id: question-compendium-monsters-bound-wraith
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-622d3577b4b11aac4a80
-  review_questions:
-  - Review the shared profile after the supplied range, timing and sunlight corrections.
-  review_decision: The creating-spell profile uses the confirmed standalone defaults, with Suppress at
-    30 feet, same-plane Seek and 2d10 sunlight damage.
-- name: Charm
-  id: question-compendium-spells-charm
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_charm
-  review_decision: The casting calls for a Charisma save, with a permanent effect on a critical failure until the caster harms the target.
-  review_questions:
-  - Does the current Charm text match the approved revision?
-
-- name: Arcane Imp
-  id: question-compendium-monsters-arcane-imp
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-0a191f0ff80ebff5137b
-  review_questions:
-  - Review the explicit 30-foot flying speed.
-  review_decision: Set flying speed to 30 feet, matching the Arcane Imp’s basic movement.
-
-- name: Animate Item
-  id: question-compendium-spells-animate-item
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_animate_item
-  review_decision: The spell already states the item-save fallback, movement, levitation, and the item-specific damage and charge rules.
-  review_questions:
-  - Does the current Animate Item text match the approved revision?
-- name: Siege Golem
-  id: question-compendium-spells-siege-golem
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_siege_golem
-  review_questions:
-  - 'Creating-Spell Procedures: The creating rules leave construct immunities and the owner of the Arcana
-    bonus undefined, and give conflicting casting times (three full-round actions versus one). What are
-    the intended procedures?'
-- name: Corridor Crawler
-  id: question-compendium-monsters-corridor-crawler
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-fd92a8fe84e6c1b9307a
-  review_questions:
-  - The doubled Consume Animal rewards are approved.
-  review_decision: All Consume Animal rewards are doubled for a Large creature.
-- name: Coalescent Ooze
-  id: question-compendium-monsters-coalescent-ooze
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-9730fc4b8ce5323c7456
-  review_questions:
-  - 'Engulf action cost: Engulf is written as a trait that moves up to its speed, without an action or
-    movement cost. Which action/resource does this use, and can it combine with the two Pseudopod attacks?'
 - name: Crystal Ooze
   id: question-compendium-monsters-crystal-ooze
   group: Monster rule questions
@@ -724,20 +284,28 @@ entries:
   - 'Slam condition and immunity: The Slam applies Stunned, then calls the outcome paralysis and grants
     immunity after recovering from paralysis. Should the condition and immunity trigger use Stunned or
     Paralyzed?'
-- name: Worldshell Ooze Guardian
-  id: question-compendium-monsters-worldshell-ooze-guardian
+- name: Dark Spirit
+  id: question-compendium-monsters-dark-spirit
   group: Monster rule questions
   review_kind: rule-question
   review_target:
   - monsters
   - id
-  - mon-52f1036fe3d22c7a47d3
+  - mon-c6c16a4b8a6e16f6bf83
   review_questions:
-  - 'Confirm the clarified Contain rule: a captive takes 2d6 acid damage at the start of the captive''s turn.
-    The original source pointed to the contained creature''s turn, while the latest note did not explicitly name
-    its owner.'
-  review_decision: Applied the requested acid timing and restored the normal current-creature statblock display.
-    This card remains open for review.
+  - 'Creating-Spell Questions: What Ethereal Walk procedure, Haunt range and sunlight-save DC apply to
+    the spell-created creature, beyond its separate standalone defaults?'
+- name: Dragonite
+  id: question-compendium-items-dragonite
+  group: Equipment rule questions
+  review_kind: rule-question
+  review_target:
+  - items
+  - Special metals and alloys
+  - Dragonite
+  review_questions:
+  - The clarified additional-die rule is approved.
+  review_decision: A Dragonite weapon gains one damage die of the same kind; its extra Bulk remains.
 
 - name: Dread Willow
   id: question-compendium-monsters-dread-willow
@@ -750,40 +318,29 @@ entries:
   review_questions:
   - Review the existing Bite dice without the incorrect fixed damage value.
   review_decision: Bite uses its existing 3d4 + 6 damage dice rather than the inconsistent fixed 10.
-- name: Fungal Creeper
-  id: question-compendium-monsters-fungal-creeper
-  group: Monster rule questions
+- name: Empath
+  id: question-compendium-classes-empath
+  group: Class rule questions
   review_kind: rule-question
   review_target:
-  - monsters
-  - id
-  - mon-2311e8be44d50264228c
+  - classes
+  - Bard archetypes
+  - Empath
   review_questions:
-  - 'Proboscis damage: The fixed Proboscis damage is 7 while its dice are 1d4 + 2 (average 4.5). Is the
-    fixed value intentional, or is the dice/modifier line incomplete?'
-- name: Woodland Grove Druid
-  id: question-compendium-monsters-woodland-grove-druid
-  group: Monster rule questions
+  - Review the initiative bonus per unexhausted memory mark.
+  review_decision: Premonition adds its bonus to initiative.
+
+- name: Evoker
+  id: question-compendium-classes-evoker
+  group: Class rule questions
   review_kind: rule-question
   review_target:
-  - monsters
-  - id
-  - mon-275f627942cde8381755
+  - classes
+  - Sorcerer archetypes
+  - Evoker
   review_questions:
-  - 'Conditional AC and Quarterstaff: AC 16 with barkskin and the Quarterstaff''s shillelagh bonuses remain,
-    but those effects are not in its current linked casting list. Current Barkskin grants only +1 AC.
-    Which current effects or explicit creature exceptions supply those conditional statistics?'
-- name: Hellborn Battle Mage
-  id: question-compendium-monsters-hellborn-battle-mage
-  group: Monster rule questions
-  review_kind: rule-question
-  review_target:
-  - monsters
-  - id
-  - mon-cc1bec790ae9e079bd11
-  review_questions:
-  - 'Conditional AC: The AC line says 15 with mage armor, but Mage Armor is not in its current linked
-    spells. Which current rule or explicit creature exception grants that conditional AC?'
+  - Review the corrected target wording.
+  review_decision: Corrected Evoker's critical-save benefit to refer to the target.
 - name: Fatigue
   id: question-compendium-conditions-fatigue
   group: Condition rule questions
@@ -809,108 +366,166 @@ entries:
   - Review the optional hourly resolution and unchanged critical-failure fatigue.
   review_decision: A successful save removes one stack. The GM may use one hourly save with 1d6 cold damage
     on failure instead of minute saves with 1 cold damage.
-- name: Bleeding
-  id: question-compendium-conditions-bleeding
-  group: Condition rule questions
+- name: Frostblade Sovereign
+  id: question-compendium-monsters-frostblade-sovereign
+  group: Monster rule questions
   review_kind: rule-question
   review_target:
-  - conditions
-  - other conditions
-  - Bleeding
+  - monsters
+  - id
+  - mon-a47c8485ea6b741bfd56
   review_questions:
-  - The current Medicine-check procedure is approved.
-  review_decision: The author approved the clarified action, DC 15 Medicine check and supplies.
-- name: Shocked
-  id: question-compendium-conditions-shocked
-  group: Condition rule questions
+  - 'Howling Storm: Howling Storm applies “Chilled”, but the condition has no defined current procedure.
+    Which condition or effect is intended?'
+- name: Fungal Creeper
+  id: question-compendium-monsters-fungal-creeper
+  group: Monster rule questions
   review_kind: rule-question
   review_target:
-  - conditions
-  - loss of function conditions
-  - Shocked
+  - monsters
+  - id
+  - mon-2311e8be44d50264228c
   review_questions:
-  - 'Fainting: A failed Wisdom save can cause fainting, but no condition or duration is defined. Which
-    condition applies and how does the creature recover?'
-- name: Stunned
-  id: question-compendium-conditions-stunned
-  group: Condition rule questions
+  - 'Proboscis damage: The fixed Proboscis damage is 7 while its dice are 1d4 + 2 (average 4.5). Is the
+    fixed value intentional, or is the dice/modifier line incomplete?'
+- name: Ginasi
+  id: question-compendium-races-ginasi
+  group: Race rule questions
   review_kind: rule-question
   review_target:
-  - conditions
-  - loss of function conditions
-  - Stunned
+  - races
+  - ''
+  - Ginasi
   review_questions:
-  - 'Incapacitated and Block checks: Stunned grants Incapacitated, which forbids any action or reaction,
-    yet Stunned also gives disadvantage on Block checks. Can an incapacitated/stunned creature spend the
-    free action needed to Block?'
-- name: Paralyzed
-  id: question-compendium-conditions-paralyzed
-  group: Condition rule questions
+  - Review the clarified EMP progression.
+  review_decision: The printed EMP progression is +1 maximum EMP at character levels 2, 4 and 6.
+- name: Goblin
+  id: question-compendium-races-goblin
+  group: Race rule questions
   review_kind: rule-question
   review_target:
-  - conditions
-  - loss of function conditions
-  - Paralyzed
+  - races
+  - ''
+  - Goblin
   review_questions:
-  - 'Saving throws: The condition says the creature cannot make saves, then explicitly automatically fails
-    only Strength, Dexterity, Intelligence and Wisdom saves. How are Constitution and Charisma saves resolved?'
-- name: Shaken
-  id: question-compendium-conditions-shaken
-  group: Condition rule questions
+  - Review Civilized and its Persuasion/Insight exemption.
+  review_decision: Civilized exempts Persuasion and Insight from Hopeless while retaining its other penalties.
+- name: Graveworm Colossus
+  id: question-compendium-monsters-graveworm-colossus
+  group: Monster rule questions
   review_kind: rule-question
   review_target:
-  - conditions
-  - fear effect conditions
-  - Shaken
+  - monsters
+  - id
+  - mon-669886a789e1e4769324
   review_questions:
-  - 'Repeated application: The repeated-application rule refers to becoming demoralized again, while the
-    named condition is Shaken. Is demoralized an old name for Shaken or a separate trigger?'
-- name: Compulsion
-  id: question-compendium-conditions-compulsion
-  group: Condition rule questions
+  - 'Bite / Additional Rules: A humanoid raised inside the stomach is said to rise on its own initiative
+    in Bite, but to retain its place in the initiative order in Additional Rules. Which initiative procedure
+    applies?'
+  - 'Minor Invisibility — Components: The embedded Minor Invisibility rule lists “semantic” as its component,
+    while the canonical spell lists “somatic”. Is “semantic” a creature-specific component or should the
+    copied rule match “somatic”?'
+- name: Graymage
+  id: question-compendium-classes-graymage
+  group: Class rule questions
   review_kind: rule-question
   review_target:
-  - conditions
-  - enchantment effect conditions
-  - Compulsion
+  - classes
+  - Sorcerer archetypes
+  - Graymage
   review_questions:
-  - Review the successful-save alternative to compelled actions.
-  review_decision: A creature above 18 Wisdom may make a DC 20 Wisdom save at the start of its turn; success
-    replaces compelled actions with one round of Stunned.
-- name: Psychosis
-  id: question-compendium-conditions-psychosis
-  group: Condition rule questions
+  - Does the clarified downside-improvement feature provide an appropriate benefit for Graymage?
+  review_decision: Mend Trait improves or removes one existing penalty from the named character options,
+    with the printed limits and examples retained.
+- name: Greater Crystal Elemental
+  id: question-compendium-monsters-greater-crystal-elemental
+  group: Monster rule questions
   review_kind: rule-question
   review_target:
-  - conditions
-  - Madness effects
-  - Psychosis
+  - monsters
+  - id
+  - mon-58c809cc4384db937798
   review_questions:
-  - 'Chance die and death save: The d3 chance die is described as succeeding without naming a successful
-    face or threshold. Which result skips the turn, and is the low-attribute death save required on every
-    turn or only on that result?'
-- name: Casting from Scrolls
-  id: question-compendium-spells-casting-from-scrolls
-  group: Spell rule questions
+  - 'Crystal Heart: Crystal Heart refers to a lightning elemental instead of this crystal elemental. Which
+    creature is intended?'
+- name: Greater Elemental
+  id: question-compendium-monsters-greater-elemental
+  group: Monster rule questions
   review_kind: rule-question
   review_target:
-  - spells
-  - Magic rules
-  - Casting from Scrolls
-  review_decision: The author approved failure consuming the rest dice without destroying the scroll.
+  - monsters
+  - id
+  - mon-16e31e7ffc06ad0f41e1
   review_questions:
-  - The current scroll failure procedure is approved.
-- name: Casting from Wands
-  id: question-compendium-spells-casting-from-wands
-  group: Spell rule questions
+  - 'Slam / Elemental Healing / Regeneration: Spell-created attack reach/Block DC and regeneration/own-element
+    healing timing and amount remain unspecified. What procedures apply to the spell-created creature,
+    beyond its separate standalone defaults?'
+- name: Greater Ice Elemental
+  id: question-compendium-monsters-greater-ice-elemental
+  group: Monster rule questions
   review_kind: rule-question
   review_target:
-  - spells
-  - Magic rules
-  - Casting from Wands
-  review_decision: The wand sets its own Arcana DC; a failed check fizzles without using a charge.
+  - monsters
+  - id
+  - mon-68b4fe417a387c7e57dd
   review_questions:
-  - Does the current wand rule match the approved revision?
+  - What happens on a successful Frost Breath save?
+  review_decision: Frost Breath uses DC 19, and the subject chooses Constitution or Dexterity.
+- name: Greater Lightning Elemental
+  id: question-compendium-monsters-greater-lightning-elemental
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-c6ed399982c7453e62b1
+  review_questions:
+  - What DC applies to Lightning Leap's separately printed save?
+  review_decision: Lightning Leap uses one Lightning Strike attack; the ordinary multi-strike action remains
+    separate.
+- name: Guardian
+  id: question-compendium-classes-guardian
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Fighter archetypes
+  - Guardian
+  review_questions:
+  - 'Band of Heroes: Band of heroes gives “a +1 bonus to persuasion and checks.” Is another check type
+    missing after “and”?'
+- name: Half-Orc Spellbinder
+  id: question-compendium-monsters-half-orc-spellbinder
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-7cae9a004954dabe6be3
+  review_questions:
+  - 'Twinned Spell: This trait spends sorcery points, but the statblock does not define a point pool or
+    its recovery. What resources are available for this use?'
+- name: Hellborn Battle Mage
+  id: question-compendium-monsters-hellborn-battle-mage
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-cc1bec790ae9e079bd11
+  review_questions:
+  - 'Conditional AC: The AC line says 15 with mage armor, but Mage Armor is not in its current linked
+    spells. Which current rule or explicit creature exception grants that conditional AC?'
+- name: Huntsman
+  id: question-compendium-classes-huntsman
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Ranger archetypes
+  - Huntsman
+  review_questions:
+  - 'Prepare for the Hunt: Silver blade dust says “for ap” without an amount. What AP cost is intended?'
 
 - name: Maneuver Design Notes
   id: question-compendium-design-notes-maneuver-design-notes
@@ -928,16 +543,401 @@ entries:
     calculation are intended?'
   - 'Proposed maneuvers — unfinished clause: The final line CON vs DMG > Or if fail > is incomplete. Which
     effect or alternative was intended?'
-- name: Cleanse
-  id: question-compendium-spells-cleanse
+- name: Marksman
+  id: question-compendium-classes-marksman
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Fighter archetypes
+  - Marksman
+  review_questions:
+  - 'Advanced Combat Style: Advanced combat style says “Once selected, the choice cannot be made.” Does
+    this mean the choice cannot be changed?'
+- name: Monk
+  id: question-compendium-classes-monk
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Base class
+  - Monk
+  review_questions:
+  - 'Blind Oracle: Blind oracle says its ranges increase by 5 ft and 20 ft respectively, but supplies
+    no progression interval. When do they increase?'
+- name: Muse Caller
+  id: question-compendium-classes-muse-caller
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Bard archetypes
+  - Muse Caller
+  review_questions:
+  - 'True Expression: True expression has a heading but no playable rules. What should the feature provide?'
+- name: Mycologist
+  id: question-compendium-classes-mycologist
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Alchemist archetypes
+  - Mycologist
+  review_questions:
+  - 'Fungal Essence — Sticky Contact: When must the DC 14 Strength check in the Sticky contact effect
+    be made (“requires when making moving”)?'
+  - 'Extra Fungal Methods: Does “At 6th alchemist method” mean 6th alchemist level?'
+- name: Necrofungus
+  id: question-compendium-spells-necrofungus
   group: Spell rule questions
   review_kind: rule-question
   review_target:
   - spells
   - id
-  - oath_cleanse
-  review_decision: Both cantrips now print the supplied shared Oath/Mystic alternate-effect paragraph.
+  - mystic_necrofungus
   review_questions:
-  - Does an unwilling ally's successful Constitution save prevent both the damage and condition removal?
-  - Can the damage-only enemy effect be saved against or Blocked?
-  - When can Fiery Cleanse be selected again after the 7th-level upgrade choice?
+  - 'Limited Lifespan: Limited Lifespan calls for an hourly 1d6 roll but does not state what the result
+    changes. What does that roll determine?'
+- name: Occult Gnosis
+  id: question-compendium-feats-occult-gnosis
+  group: Feat rule questions
+  review_kind: rule-question
+  review_target:
+  - feats
+  - ''
+  - Occult Gnosis
+  review_questions:
+  - 'Occult Gnosis: Occult gnosis does not state the casting attribute for its granted oath or arcane
+    spell. Which attribute applies?'
+- name: Paralyzed
+  id: question-compendium-conditions-paralyzed
+  group: Condition rule questions
+  review_kind: rule-question
+  review_target:
+  - conditions
+  - loss of function conditions
+  - Paralyzed
+  review_questions:
+  - 'Saving throws: The condition says the creature cannot make saves, then explicitly automatically fails
+    only Strength, Dexterity, Intelligence and Wisdom saves. How are Constitution and Charisma saves resolved?'
+- name: Poisoned Spiderling
+  id: question-compendium-monsters-poisoned-spiderling
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-f38e92fcfcbb11a9acdd
+  review_questions:
+  - 'Bite: The printed attack starts “+1 1d3 piercing damage bite attack”. Is +1 its attack bonus, while
+    1d3 is its damage?'
+- name: Powder-Keeper
+  id: question-compendium-classes-powder-keeper
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Alchemist archetypes
+  - Powder-Keeper
+  review_questions:
+  - 'Explosion Sigil: Does “You may spend carve or inscribe a sigil” simply allow carving/inscribing,
+    or is a cost missing after “spend”?'
+
+- name: 'Power Word: Nightmare'
+  id: question-compendium-spells-power-word-nightmare
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - occult_power_word_nightmare
+  review_questions:
+  - 'Reaction Trigger and Area: The casting field allows action or reaction, but no reaction trigger is
+    defined and the effect starts “As an action”. When can the reaction be used? The 50 ft area also lacks
+    a shape; what area is intended?'
+
+- name: 'Power Word: Perish'
+  id: question-compendium-spells-power-word-perish
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - oath_power_word_perish
+  review_questions:
+  - 'Duration: The duration is “1 hour or combat, special”, but the effect describes immediate soul damage,
+    a spell-slot refund and permanent lifespan extension. What ongoing effect uses that duration?'
+- name: Psychosis
+  id: question-compendium-conditions-psychosis
+  group: Condition rule questions
+  review_kind: rule-question
+  review_target:
+  - conditions
+  - Madness effects
+  - Psychosis
+  review_questions:
+  - 'Chance die and death save: The d3 chance die is described as succeeding without naming a successful
+    face or threshold. Which result skips the turn, and is the low-attribute death save required on every
+    turn or only on that result?'
+- name: Raised Undead
+  id: question-compendium-monsters-raised-undead
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-d199fe1e9266c9843316
+  review_questions:
+  - 'Proficient Minion: “Proficient minion: if a raised undead retains 1 random proficiency from its past
+    life, and the caster can grant it proficiency…” begins an if-clause with no result. Is “if” stray,
+    or is a condition/consequence missing?'
+- name: Save
+  id: question-compendium-weapon-rules-save
+  group: Equipment rule questions
+  review_kind: rule-question
+  review_target:
+  - weapon-rules
+  - Conditionals
+  - Save
+  review_questions:
+  - 'Save conditional: The definition says the associated save is given after the keyword (example "save
+    DEX"), then says it precedes the save; weapon examples normally use "DEX save". Which ordering is
+    intended?'
+- name: Scholar
+  id: question-compendium-classes-scholar
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Wizard archetypes
+  - Scholar
+  review_questions:
+  - 'Mana Extraction: Mana extraction ends after “spend 1 arcane recovery point (wizard 1)” without giving
+    an outcome. What effect does spending it produce?'
+  - 'Arcane School Secret: Many faces says appearance changes take both an action and a bonus action.
+    Which timing applies, or do these clauses describe different changes?'
+- name: Scribe
+  id: question-compendium-classes-scribe
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Wizard archetypes
+  - Scribe
+  review_questions:
+  - 'Improved Invocations: Improved invocations ends with “and requires the in.” What requirement is missing?'
+- name: Seeker
+  id: question-compendium-classes-seeker
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Ranger archetypes
+  - Seeker
+  review_questions:
+  - 'Mana-Tincture: Mana-tincture gives maximum AP equal to half “your spell level”. Which spell level/statistic
+    is meant?'
+  - 'Secret Art: Secret art refers to 9th nomad level and wandering art/mastery, which are absent from
+    this Seeker source. What class level and prior choice should govern it?'
+
+- name: Seer
+  id: question-compendium-classes-seer
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Druid archetypes
+  - Seer
+  review_questions:
+  - 'Seer’s Curse/Blessing: A creature “cannot have more than seer curse or blessing at a time.” Is one
+    the intended limit, and does it apply to both together?'
+- name: Shadow Apparition
+  id: question-compendium-monsters-shadow-apparition
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-fe58160cf70b28f2dc74
+  review_questions:
+  - 'Creating-Spell Questions: What Haunt save choice, Feed duration, Consume Light/Possess ranges, Curse
+    duration and activation/DC procedures apply to the spell-created creature, beyond its separate standalone
+    defaults?'
+- name: Shadow Mage
+  id: question-compendium-classes-shadow-mage
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Occultist archetypes
+  - Shadow Mage
+  review_questions:
+  - 'Consume Light: Consume light contains only “You”. What are its rules?'
+- name: Shaken
+  id: question-compendium-conditions-shaken
+  group: Condition rule questions
+  review_kind: rule-question
+  review_target:
+  - conditions
+  - fear effect conditions
+  - Shaken
+  review_questions:
+  - 'Repeated application: The repeated-application rule refers to becoming demoralized again, while the
+    named condition is Shaken. Is demoralized an old name for Shaken or a separate trigger?'
+- name: Shocked
+  id: question-compendium-conditions-shocked
+  group: Condition rule questions
+  review_kind: rule-question
+  review_target:
+  - conditions
+  - loss of function conditions
+  - Shocked
+  review_questions:
+  - 'Fainting: A failed Wisdom save can cause fainting, but no condition or duration is defined. Which
+    condition applies and how does the creature recover?'
+- name: Siege Golem
+  id: question-compendium-spells-siege-golem
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - arcane_siege_golem
+  review_questions:
+  - 'Creating-Spell Procedures: The creating rules leave construct immunities and the owner of the Arcana
+    bonus undefined, and give conflicting casting times (three full-round actions versus one). What are
+    the intended procedures?'
+- name: Smiling Mourner
+  id: question-compendium-monsters-smiling-mourner
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-b5c60059b5b9ab08770a
+  review_questions:
+  - 'Grin of Madness: The action applies “Madness” for 1 minute without defining its effect, and data/conditions.yaml
+    has no Madness entry. Which actual condition or procedure is intended?'
+- name: Soulsealer
+  id: question-compendium-classes-soulsealer
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Occultist archetypes
+  - Soulsealer
+  review_questions:
+  - 'Soulsealer: Soulsealer lists Soul gem creation without rules. What is the intended feature?'
+- name: Soulstone Alchemist
+  id: question-compendium-classes-soulstone-alchemist
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Alchemist archetypes
+  - Soulstone Alchemist
+  review_questions:
+  - 'Black Soulgem Creation: The Black soulgem creation introduction ends “by sacrificing :”. What sacrifice
+    is required beyond the listed 5 AP?'
+  - 'Black Soulgem Creation: Black soulgem creation allows a “legendary monster of mythical great beast”.
+    Does “of” mean “or”, or is a more specific target category intended?'
+- name: Stunned
+  id: question-compendium-conditions-stunned
+  group: Condition rule questions
+  review_kind: rule-question
+  review_target:
+  - conditions
+  - loss of function conditions
+  - Stunned
+  review_questions:
+  - 'Incapacitated and Block checks: Stunned grants Incapacitated, which forbids any action or reaction,
+    yet Stunned also gives disadvantage on Block checks. Can an incapacitated/stunned creature spend the
+    free action needed to Block?'
+- name: Unborn Death Colossus
+  id: question-compendium-monsters-unborn-death-colossus
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-2036e35270510f64d179
+  review_questions:
+  - Review the current Unborn Death Colossus without Arcane Enervation; its other abilities remain.
+  review_decision: Removed Arcane Enervation from the creature’s current casting rules and copied references as
+    requested.
+- name: Wanderer
+  id: question-compendium-classes-wanderer
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Ranger archetypes
+  - Wanderer
+  review_questions:
+  - Review the Wanderer after removal of Bearing Runes and the separately requested Hex Training option.
+  review_decision: Removed the obsolete Bearing Runes feature as requested; the remaining Wanderer features are
+    preserved.
+
+- name: Waypoint
+  id: question-compendium-spells-waypoint
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - arcane_waypoint
+  review_questions:
+  - Review the corrected one-hour duration and the existing reaction procedure.
+  review_decision: Changed the Waypoint duration header to 1 hour, matching its existing marked-waypoint description.
+- name: Wildmage
+  id: question-compendium-classes-wildmage
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Sorcerer archetypes
+  - Wildmage
+  review_questions:
+  - Review the STASIS 1d3 duration-type roll and GATHERING wording, which now applies Sylvan speech to all selected
+    creatures.
+  review_decision: Applied the author’s duration-selection and affected-creature clarifications; the updated Wildmage
+    rules remain available for final review.
+- name: Wildshaper
+  id: question-compendium-classes-wildshaper
+  group: Class rule questions
+  review_kind: rule-question
+  review_target:
+  - classes
+  - Druid archetypes
+  - Wildshaper
+  review_questions:
+  - 'Wildshape Trait List: Poison bite ends an incomplete condition (“If your bite attack deals an extra
+    1d8 poison damage.”). Is the extra damage unconditional for the eligible bite attack?'
+  - 'Wildshape Trait List: Slime coating says “You start each with 4 points”. At the start of each transformation,
+    encounter, rest, or another interval?'
+- name: Woodland Grove Druid
+  id: question-compendium-monsters-woodland-grove-druid
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-275f627942cde8381755
+  review_questions:
+  - 'Conditional AC and Quarterstaff: AC 16 with barkskin and the Quarterstaff''s shillelagh bonuses remain,
+    but those effects are not in its current linked casting list. Current Barkskin grants only +1 AC.
+    Which current effects or explicit creature exceptions supply those conditional statistics?'
+- name: Worldshell Ooze Guardian
+  id: question-compendium-monsters-worldshell-ooze-guardian
+  group: Monster rule questions
+  review_kind: rule-question
+  review_target:
+  - monsters
+  - id
+  - mon-52f1036fe3d22c7a47d3
+  review_questions:
+  - 'Confirm the clarified Contain rule: a captive takes 2d6 acid damage at the start of the captive''s turn.
+    The original source pointed to the contained creature''s turn, while the latest note did not explicitly name
+    its owner.'
+  review_decision: Applied the requested acid timing and restored the normal current-creature statblock display.
+    This card remains open for review.

@@ -18,12 +18,12 @@ entries:
     rules: |-
       At 4th alchemist level, you learn to create the following new alchemical items:
 
-        * Magebloom elixir (1 AP) - potion. Requires sacrificing 1 fungal essence. On consumption, grants darkvision and aurasight at 90 ft and regeneration 1 (heal 1 hp at the start of your turn) for 1 minute.
-        * Puffballs (1 AP) - Requires sacrificing 1 fungal essence and 1 vital essence, granting the puffballs 1 effect from the sacrificed vital essence. Creates 1d4 + int bonus puffballs. A puffball can be thrown as a 25/50 thrown weapon, dealing 1d6 poison damage to creatures hit that do not block. On a critical strike, the target becomes poisoned for 1 minute.
-        * Elderlychen salve flask (1 AP) - Requires sacrificing 1 fungal essence and 1 arcane, warping, or volatile essence. Creates an elderlychen salve flask, which has 3 doses, and when applied to a creature as an action or consumed as an action, provides the creature with 2d6 rounds of regeneration. You may spend 1 additional AP to grant the salve 1 effect from the sacrificed non-fungal essence.
         * Activated tunnel-sponge flask (1 AP) - flask. Requires sacrificing 1 fungal essence and 1 necrotic essence. Creates a flask of tunnel-sponge flask, which can be spilled on up to 4 + your int bonus tiles, or thrown at a point within 40 ft, spilling on all adjacent tiles/surfaces. When a tile is covered in tunnel-sponge spores, the slush rapidly grows and absorbs moisture and detritus, filling up each affected tile with tunnel sponge in 1 minute, which is a material that rapidly hardens and ends up forming a solid obstacle which requires a DC 20 strength check to break. Creatures submerged in the fungus have disadvantage on the strength save.
-        * Redcap extract potion (2 AP) - Requires sacrificing 1 fungal essence, creating a redcap extract potion. On consumption, deals 1d3 psychic damage, removes cursed damage (unhealable damage effects) removes charm conditions, and for the next 3d10 minutes you are immune to fear and reduce fatigue damage taken by 1. Afterwards take 1d3 damage to fatigue.
+        * Elderlychen salve flask (1 AP) - Requires sacrificing 1 fungal essence and 1 arcane, warping, or volatile essence. Creates an elderlychen salve flask, which has 3 doses, and when applied to a creature as an action or consumed as an action, provides the creature with 2d6 rounds of regeneration. You may spend 1 additional AP to grant the salve 1 effect from the sacrificed non-fungal essence.
+        * Magebloom elixir (1 AP) - potion. Requires sacrificing 1 fungal essence. On consumption, grants darkvision and aurasight at 90 ft and regeneration 1 (heal 1 hp at the start of your turn) for 1 minute.
         * Moonfern extract (1 AP) - Requires sacrificing 1 fungal essence and 1 vital essence. On consumption, grants a +2 bonus to wisdom and intelligence for 10 minutes, and reduces damage taken by 1 for the duration.
+        * Puffballs (1 AP) - Requires sacrificing 1 fungal essence and 1 vital essence, granting the puffballs 1 effect from the sacrificed vital essence. Creates 1d4 + int bonus puffballs. A puffball can be thrown as a 25/50 thrown weapon, dealing 1d6 poison damage to creatures hit that do not block. On a critical strike, the target becomes poisoned for 1 minute.
+        * Redcap extract potion (2 AP) - Requires sacrificing 1 fungal essence, creating a redcap extract potion. On consumption, deals 1d3 psychic damage, removes cursed damage (unhealable damage effects) removes charm conditions, and for the next 3d10 minutes you are immune to fear and reduce fatigue damage taken by 1. Afterwards take 1d3 damage to fatigue.
         * web-bloom flask (1 AP) - Requires sacrificing 1 fungal essence and 1 necrotic or vital essence, granting it 1 effect from the necrotic/vital essence. Can be poured on up to 3d4 + int bonus tiles, or sprayed in a 20 ft cone, or thrown as a 30/60 thrown weapon affecting all tiles within 10 ft of the target. Every affected tile becomes difficult terrain, slowing movement by 5 ft per tile. Creatures affected can make a dexterity save, becoming snared for 1 round on a failure. Additional essence effects can affect the difficult terrain created, or creatures hit when sprayed/thrown on and failing the save.
   - name: "Mycologist’s Kit"
     rules: |-
@@ -38,18 +38,18 @@ entries:
       At 5th alchemist level, choose 2 upgrades:
 
     options:
-    - name: "Improved Mycologist’s Kit"
-      rules: |-
-        Your mycologist’s kit provides 1 extra AP and 1 extra fungal essence per rest.
-    - name: "Improved Fungal Medicine"
-      rules: |
-        May sacrifice an additional essence when creating Magebloom elixir, Elderlychen salve flask, or redcap extract potion. When doing so, create an extra instance of the alchemical item and grant it an additional effect from the essence.
-    - name: "Improved Fungal Growth"
-      rules: |-
-        Your activated tunnel-sponge flask’s tiles fully grow in 3 rounds. Web-bloom flasks cover an additional 1d4 tiles, 5 ft of area when sprayed or thrown, and 1 extra round of being snared. Your mycologist’s kit grants 1 extra fungal essence per rest.
     - name: "Improved Extract Creation"
       rules: |
         Your magebloom elixir, redcap extract, and moonfern extract last 1d4 minutes longer. Each grants an extra bonus: Magebloom elixir grants a +2 bonus to saves vs spells. Moonfern extract grants further +1 bonus to int and wis. Redcap extract grants a +2 bonus to strength.
+    - name: "Improved Fungal Growth"
+      rules: |-
+        Your activated tunnel-sponge flask’s tiles fully grow in 3 rounds. Web-bloom flasks cover an additional 1d4 tiles, 5 ft of area when sprayed or thrown, and 1 extra round of being snared. Your mycologist’s kit grants 1 extra fungal essence per rest.
+    - name: "Improved Fungal Medicine"
+      rules: |
+        May sacrifice an additional essence when creating Magebloom elixir, Elderlychen salve flask, or redcap extract potion. When doing so, create an extra instance of the alchemical item and grant it an additional effect from the essence.
+    - name: "Improved Mycologist’s Kit"
+      rules: |-
+        Your mycologist’s kit provides 1 extra AP and 1 extra fungal essence per rest.
     - name: "Panacea-Spores"
       rules: |-
         You may spend 1 AP and 1 fungal essence during a long rest to cure a creature of a non-curse disease.
@@ -67,12 +67,15 @@ entries:
     - name: "Fungal Poisons"
       rules: |
         Whenever you create an alchemical creation that deals poison damage, you may allow it to deal an extra 1d4 psychic damage as well.
-    - name: "Lurkbloom Selection"
+    - name: "Healing Moss Salve"
       rules: |-
-        When lurkbloom flask’s growing grass consumes a creature’s remains, it sprouts a lurkbloom, which can be harvested by you and reprocessed into 1 AP during rest.
+        You can create a new fungal alchemy item, a healing moss salve - Liquid 10/3. Potion. If consumed, grants regeneration for 3d10 rounds. On exposure, heals for 1d4+int bonus health and grants 1d12 temporary health. Surfaces covered in healing moss salve rapidly green and bloom, reducing grow times of plants and fungus by 1 duration size category (years > days > hours > minutes > rounds)
     - name: "Long-Term Exposure"
       rules: |
         You gain resistance to poison and psychic damage. -1 Max HP.
+    - name: "Lurkbloom Selection"
+      rules: |-
+        When lurkbloom flask’s growing grass consumes a creature’s remains, it sprouts a lurkbloom, which can be harvested by you and reprocessed into 1 AP during rest.
     - name: "Magestool Brew"
       rules: |
         You can create a new fungal alchemy item, a magestool brew - Potion. Grants blindness, deafness, distraction, but also ethereal sight and aurasight which ignore the blindness and deafness for 1 hour. Grants a +1 bonus to religion and arcana checks for the duration.
@@ -91,9 +94,6 @@ entries:
     - name: "Refined Gluespore Culture"
       rules: |-
         Your gluespore flask liquid property is increased by +5/+3. You can now use a dose of gluespore flask to repair a simple structure for 1d4 points of damage.
-    - name: "Healing Moss Salve"
-      rules: |-
-        You can create a new fungal alchemy item, a healing moss salve - Liquid 10/3. Potion. If consumed, grants regeneration for 3d10 rounds. On exposure, heals for 1d4+int bonus health and grants 1d12 temporary health. Surfaces covered in healing moss salve rapidly green and bloom, reducing grow times of plants and fungus by 1 duration size category (years > days > hours > minutes > rounds)
   - name: "Extra Fungal Methods"
     level: 6
     rules: At 6th alchemist method, choose another fungal methods upgrade.

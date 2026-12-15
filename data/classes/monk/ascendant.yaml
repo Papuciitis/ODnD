@@ -29,14 +29,14 @@ entries:
     - name: "Awakened to Magic"
       rules: |-
         Learn a total of up to 7 spell levels worth of spells, up to a max level of 4 per spell, which can be cast by spending a number of rest dice equal to the level at which you wish to cast the spell (max 1/2 your character level, rounded up.) Use wisdom as the casting modifier.
-    - name: "Mastered Flow"
-      rules: |
-        The amount of block granted by flow is increased by 1, and it applies when wearing light armor, or heavy armor if already applicable, or heavy armor if already applicable. Flow now grants a +2 bonus to AC when in appropriate armor.
     - name: "Immense Soul"
       rules: |
         You gain a -1 penalty to saves vs detection and divination magic. You gain an extra death save slot, +2 maximum rest dice, and all healing and temporary health you grant and receive is increased by 1d3, and all attacks and damaging abilities deal an extra 1d4 force damage.
       bonuses:
         restDice: 2
+    - name: "Mastered Flow"
+      rules: |
+        The amount of block granted by flow is increased by 1, and it applies when wearing light armor, or heavy armor if already applicable, or heavy armor if already applicable. Flow now grants a +2 bonus to AC when in appropriate armor.
     - name: "Psychic Aura"
       rules: |-
         You gain the ability to manipulate the world at a range of 25 ft as though you were present and directly manipulating them, using your strength or dexterity score as the modifier. Situations where you are overpowered result in you taking 1d4 psychic damage.
@@ -52,6 +52,9 @@ entries:
       At 9th monk level, you can choose one ability from the list below:
 
     options:
+    - name: "Chosen Element"
+      rules: |-
+        Choose either fire, lightning, cold, acid, or sonic. Your attacks and magic you cast or manifest becomes entwined with it, either manifesting it in harmless ways, dealing an extra 1d8 damage of the chosen element if applicable, and granting you immunity to that form of damage yourself.
     - name: "Chosen Magic"
       rules: |
         Learn a total of 5 spell levels worth of spells, which must be either oath, occult, or mystic, and must be at least level 2, and at most 5th. You can use rest dice to cast them, spending a number of rest dice equal to the level at which you wish to cast the spell -1 (min 1.) Increase your rest dice maximum by 1. Must be either oath, occult, or mystic
@@ -60,9 +63,6 @@ entries:
     - name: "Chosen Weapon"
       rules: |
         Choose a weapon group. When using flurry while wielding chosen weapon group, flurry grants 2 extra attacks at the end of it. Only the initial flurry attack determines the refund. Weapons of the chosen weapon group you wield have their block, poison, and ability DCs increased by 2. You can make one maneuver with the chosen weapon per turn without spending a bonus action.
-    - name: "Chosen Element"
-      rules: |-
-        Choose either fire, lightning, cold, acid, or sonic. Your attacks and magic you cast or manifest becomes entwined with it, either manifesting it in harmless ways, dealing an extra 1d8 damage of the chosen element if applicable, and granting you immunity to that form of damage yourself.
   - name: "Finished Path"
     intro: |+
       At 10th monk level, gain an upgrade based on the higher path chosen:
@@ -79,12 +79,12 @@ entries:
         Learn a total of up to 6 spell levels worth of spells, up to a max level of 4 per spell, which can be cast by spending a number of rest dice equal to the level at which you wish to cast the spell (max 1/2 your character level, rounded up.) and also learn a cantrip. Use wisdom as the casting modifier. Increase your rest dice maximum by 1. Spells and cantrip must be either oath, occult, or mystic.
       bonuses:
         restDice: 1
-    - name: "Mastered Flow -> Perfected Flow"
-      rules: |
-        The amount of block granted by flow is further increased by 2, and it applies when wearing light armor, or heavy armor if already applicable, or if already applicable at heavy, the bonus is further increased by 1. Gain a +3 bonus to block checks.
     - name: "Immense Soul -> Greater Soul"
       rules: |
         The penalty to detection spells is increased to -2, but the healing and temporary health bonus is increased to 1d6, and the damage bonus is increased to 1d8.
+    - name: "Mastered Flow -> Perfected Flow"
+      rules: |
+        The amount of block granted by flow is further increased by 2, and it applies when wearing light armor, or heavy armor if already applicable, or if already applicable at heavy, the bonus is further increased by 1. Gain a +3 bonus to block checks.
     - name: "Psychic Aura -> Psychic Domain"
       rules: |-
         Your psychic aura range is doubled, you gain a +2 bonus to wisdom, and you gain telepathy and awareness of presences at a range of 300 ft.

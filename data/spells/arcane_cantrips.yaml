@@ -1,5 +1,47 @@
 section: spells
 entries:
+
+  - name: "Arcane Dart"
+    id: arcane_dart
+    group: arcane
+    lvl: 0
+    types: [arcane, conjuration]
+    components:
+      - verbal
+      - somatic
+      - arcane focus
+    duration: 3 rounds
+    range: 40/80 ft
+    casting: action
+    effect: |-
+      As an action, conjure a glowing spark in your palm, which levitates in it and remains for 3 rounds, turning to spectral dust afterwards. For the duration, you may spend an action to launch it at a target creature within range by making a ranged spell attack against it. The spark deals 1d10 + casting mod force damage. The attack has disadvantage in the second range increment. The target may attempt to block to negate damage, but the attack is treated as a critical hit, if the target critically fails the block check.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 4th, 8th, and 12th level, choose an upgrade:
+      items:
+        - name: "Bonus Action Dart"
+          id: upgrade_3
+          desc: |-
+            You may fire the arcane dart as a bonus action.
+          type: solo
+        - name: "Critical and Block Fumble Range"
+          id: upgrade_4
+          desc: |-
+            Increase crit range by 1, and increase the enemy's block fumble range by 1 (they critically fail a check on a nat 2.)
+          type: solo
+        - name: "Longer Range"
+          id: upgrade_2
+          desc: |-
+            Increase range by 40/80.
+          type: solo
+        - name: "More Damage"
+          id: upgrade_1
+          desc: |-
+            Increase damage by 1d10.
+          type: solo
   - name: "Arcane Eye"
     id: arcane_eye
     group: arcane
@@ -40,36 +82,36 @@ entries:
         desc: |-
           At 3rd, 7th, and 11th level, choose an upgrade:
       items:
-        - name: "Greater Spell Attack and DC Bonus"
-          id: upgrade_1
-          desc: |-
-            The bonus for spell attacks and DCs is increased by 1. Can be taken multiple times.
-          type: multi
         - name: "Advantage or Save Disadvantage"
           id: upgrade_2
           desc: |-
             The next spell attack you make against the target has advantage, or the next save the target makes against your spells incurs disadvantage, whichever comes first.
-          type: solo
-        - name: "Transmutation Bonus"
-          id: upgrade_3
-          desc: |-
-            The bonus is increased by 2 for transmutation spells you cast.
           type: solo
         - name: "Evocation Bonus"
           id: upgrade_4
           desc: |-
             The bonus is increased by 2 for evocation spells you cast.
           type: solo
-        - name: "Necromancy Bonus"
-          id: upgrade_5
+        - name: "Greater Spell Attack and DC Bonus"
+          id: upgrade_1
           desc: |-
-            The bonus is increased by 2 for necromancy spells you cast.
-          type: solo
+            The bonus for spell attacks and DCs is increased by 1. Can be taken multiple times.
+          type: multi
         - name: "Longer Range"
           id: upgrade_6
           desc: |-
             Range is increased by 30ft. Can be taken multiple times.
           type: multi
+        - name: "Necromancy Bonus"
+          id: upgrade_5
+          desc: |-
+            The bonus is increased by 2 for necromancy spells you cast.
+          type: solo
+        - name: "Transmutation Bonus"
+          id: upgrade_3
+          desc: |-
+            The bonus is increased by 2 for transmutation spells you cast.
+          type: solo
 
   - name: "Arcane Inscription"
     id: arcane_inscription
@@ -91,10 +133,20 @@ entries:
         desc: |-
           At 1st, 4th, 7th, and 10th level, choose an upgrade:
       items:
-        - name: "Sense Rune Direction"
-          id: upgrade_1
+        - name: "Additional Active Rune"
+          id: upgrade_6
           desc: |-
-            You always know the direction towards a rune, so long as there is a possible path.
+            You can have an extra rune active. Can be taken multiple times.
+          type: multi
+        - name: "Force Damage Inscription"
+          id: upgrade_7
+          desc: |-
+            When inscribed on a weapon, the weapon deals 1 extra force damage. Can be taken multiple times.
+          type: multi
+        - name: "Intelligence Save Inscription"
+          id: upgrade_5
+          desc: |-
+            Can be inscribed on a willing creature, granting it a +1 bonus to intelligence saves.
           type: solo
         - name: "Larger Inscription"
           id: upgrade_2
@@ -111,30 +163,212 @@ entries:
           desc: |-
             The maximum number of symbols is increased by 25 and it can be visible to targets of choice with regular sight.
           type: solo
-        - name: "Intelligence Save Inscription"
-          id: upgrade_5
-          desc: |-
-            Can be inscribed on a willing creature, granting it a +1 bonus to intelligence saves.
-          type: solo
-        - name: "Additional Active Rune"
-          id: upgrade_6
-          desc: |-
-            You can have an extra rune active. Can be taken multiple times.
-          type: multi
-        - name: "Force Damage Inscription"
-          id: upgrade_7
-          desc: |-
-            When inscribed on a weapon, the weapon deals 1 extra force damage. Can be taken multiple times.
-          type: multi
         - name: "Rune Deciphering Bonus"
           id: upgrade_8
           desc: |-
             You gain a +1 bonus to checks made to decipher runes. Can be taken multiple times.
           type: multi
+        - name: "Sense Rune Direction"
+          id: upgrade_1
+          desc: |-
+            You always know the direction towards a rune, so long as there is a possible path.
+          type: solo
         - name: "Touch-Spell Floor Rune"
           id: upgrade_9
           desc: |-
             When inscribed on a floor, allows you to place a touch spell in it, sacrificing a spell slot in the process, and casting it on the next enemy creature that steps on it.
+          type: solo
+
+  - name: "Counteract"
+    id: arcane_counteract
+    group: arcane
+    lvl: 0
+    types: [arcane, abjuration]
+    components:
+      - verbal
+      - somatic
+      - arcane focus
+    duration: 2 rounds
+    range: self
+    casting: 1 action
+    effect: |-
+      As an action, grant yourself a +1d4 bonus to a save of choice for 2 rounds.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 4th, 8th, and 12th level, choose an upgrade:
+      items:
+        - name: "Cast on an Ally"
+          id: upgrade_3
+          desc: |-
+            May be cast on an ally within 20 ft.
+          type: solo
+        - name: "Longer Duration"
+          id: upgrade_1
+          desc: |-
+            Increase duration by 1 round. Can be taken multiple times.
+          type: multi
+        - name: "Reaction Casting"
+          id: upgrade_2
+          desc: |-
+            May be cast as a reaction instead, but doing so grants the caster 1 point of fatigue.
+          type: solo
+        - name: "Remake Ongoing Saves"
+          id: upgrade_4
+          desc: |-
+            When cast, the spell target must immediately remake saves VS ongoing effects which offer a save that the target may make.
+          type: solo
+    
+  - name: "Lesser Cryomancy"
+    id: arcane_lesser_cryomancy
+    group: arcane
+    lvl: "0"
+    types: [arcane, evocation]
+    components:
+      - somatic
+      - verbal
+    range: 20 ft
+    duration: per effect
+    effect: |-
+      As an action, invoke a minor cryomancy effect:
+
+      * <b>Ice Spike</b> - Make a ranged spell attack, dealing 1d4 + casting bonus cold damage if the target does not block it. The critical multiplier of ice spike is x3.
+
+      * <b>Ice Barrier</b> - Conjure an ice barrier up to 5 ft in area. Requires nearby available water. It has 1d10 + casting bonus HP, and otherwise functions as regular ice.
+
+      * <b>Freeze</b> - Cause exposed liquids in a 5 ft cube to freeze, or a 5 ft surface to become difficult terrain. Creatures can become encased by this, requiring a strength check as an action to break free.
+
+      * <b>Dispel Fire</b> - Cause a medium fire to go out, a creature to lose 1d6 instances of the burning condition, or a fire elemental to take twice the ice spike damage on a failed constitution save.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 2nd, 5th, 8th, and 11th level, choose an upgrade:
+      items:
+        - name: "Double Range"
+          id: upgrade_1
+          desc: |-
+            Double the range. Can be taken multiple times.
+          type: multi
+        - name: "Larger, Sturdier Ice Barrier"
+          id: upgrade_3
+          desc: |-
+            Ice barrier may have double the area, and double the HP. Can be taken multiple times.
+          type: multi
+        - name: "More Ice Spike Damage"
+          id: upgrade_2
+          desc: |-
+            Increase ice spike damage dealt by 1d4. Can be taken multiple times.
+          type: multi
+
+  - name: "Lesser Ethurgy"
+    id: arcane_lesser_ethurgy
+    group: arcane
+    lvl: 0
+    types: [arcane, evocation]
+    components:
+      - somatic
+      - verbal
+    range: per effect
+    duration: per effect
+    casting: action
+    effect: |-
+      As an action, produce one of the following effects:
+
+      * <b>Zap</b>: Force a creature within 20 ft to make a constitution save, taking 1d6 + casting bonus lightning damage, or half the amount if they succeed on the save.
+
+      * <b>Bubble</b>: Create a small persistent bubble around the head of a creature within 10 ft, or a 5 ft bubble around a specific location or point underwater within 10 ft. The bubble repels liquids, contains fresh air, and lasts 5 minutes. You cannot have more bubbles active than your casting bonus - 2 (min 1.)
+
+      * <b>Wind Jump</b>: Jump 10 ft in a direction of your choice. Distance is increased by 5 ft per casting bonus.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 2nd, 5th, 8th, and 10th level, increase the range and distance (but not area) of all this cantrip's effects by 5 feet. Also at those levels, choose an upgrade:
+      items:
+        - name: "Dry Bubble Enclosure"
+          id: upgrade_5
+          desc: |-
+            Bubble may be cast to magically encase a target creature, allowing the entire creature to remain dry while submerged.
+          type: solo
+        - name: "Fall Damage Resistance"
+          id: upgrade_1
+          desc: |-
+            You have resistance to fall damage while conscious.
+          type: solo
+        - name: "Greater Range and Distance"
+          id: upgrade_6
+          desc: |-
+            Further increase the range and distance of all effects by 5 feet. Can be taken multiple times.
+          type: multi
+        - name: "Larger Zap Damage Dice"
+          id: upgrade_3
+          desc: |-
+            Increase the damage of zap by 1 die size category (1d6 > 1d8 > 1d10 > 1d12.) May be taken up to 3 times.
+          type: multi-3
+        - name: "Longer-Lasting Bubbles"
+          id: upgrade_4
+          desc: |-
+            Increase the duration of bubbles to 15 minutes. May be taken twice to increase it to 1 hour.
+          type: multi-2
+        - name: "More Active Bubbles"
+          id: upgrade_2
+          desc: |-
+            Increase the number of bubbles that can remain active at once by 4.
+          type: solo
+        - name: "Ranged Attack Bonus"
+          id: upgrade_7
+          desc: |-
+            Your ranged attacks and ranged spell attacks gain a +1 bonus to hit.
+          type: solo
+        - name: "Ranged Weapon Range Bonus"
+          id: upgrade_8
+          desc: |-
+            Your ranged weapon attacks gain a 20/40 ft bonus to range. Can be taken multiple times.
+          type: multi
+    
+  - name: "Minor Geomancy"
+    id: arcane_minor_geomancy
+    group: arcane
+    lvl: 0
+    types: [arcane, transmutation]
+    components:
+      - somatic
+      - verbal
+    range: 10 ft
+    duration: instant
+    casting: action
+    effect: |-
+      Invoke one of the following effects:
+
+      * <b>Move Earth</b> - As an action, cause up to a 5 ft cube of soil or dirt within 30 feet to move and shift up to 5 feet. If this would encase a creature, it must make a strength save if its strength is below 14 when attempting to move. On a failure, the move attempt is wasted.
+
+      * <b>Erosion</b> - As an action, turn a 5 ft area of hard rocky surfaces into soil or brittle earth, or erode a 5 ft cube area of soil, effectively granting you a tunneling speed of 5 feet in brittle earth or soil, and 5 feet per two rounds, in hard rocky earth.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 5th level, this spell can affect even hard stone or clay masonry. At 9th level, this spell can affect solid stone. Also at 5th and 9th level, choose an upgrade, which grants a new option to pick for the spell effect:
+      items:
+        - name: Crush
+          id: upgrade_3
+          desc: |-
+            Crush: As an action, cause a medium or smaller creature inside a pit, partially buried, or encased in dirt to take 2d10 + casting bonus bludgeoning damage as they are crushed. The creature may make a constitution save to halve the damage, but on a critical failure they gain 1 level of fatigue.
+          type: solo
+        - name: Earthbind
+          id: upgrade_1
+          desc: |-
+            Earthbind: As an action, cause a creature within 30 feet to make a dexterity save. On a failure, they are entangled for 1d6 rounds, and can attempt a strength save as an action to escape.
+          type: solo
+        - name: Rust
+          id: upgrade_2
+          desc: |-
+            Rust: As an action, cause a metal object within 10 feet to rapidly corrode, dealing 1d8 damage to the item.
           type: solo
 
   - name: "Minor Illusion"
@@ -162,25 +396,25 @@ entries:
         desc: |-
           At 5th and 9th level, increase the range of this spell by 30 feet. Also at those levels, choose an upgrade:
       items:
-        - name: "Illusion DC Bonus"
-          id: upgrade_1
+        - name: "Blinding Light"
+          id: upgrade_4
           desc: |-
-            Gain a +1 bonus to the DC of your illusion spells.
+            Light can be momentarily cast in the eyes of a creature within range. The creature must make a constitution save. On a failure, they are blinded for 1 turn.
           type: solo
         - name: "Damaging Phantasmal Sound"
           id: upgrade_2
           desc: |-
             You can choose phantasmal sound to originate in the ears of a creature within range, dealing 1d4 nonlethal sonic damage, if it can hear.
           type: solo
+        - name: "Illusion DC Bonus"
+          id: upgrade_1
+          desc: |-
+            Gain a +1 bonus to the DC of your illusion spells.
+          type: solo
         - name: "Moving Image with Sound"
           id: upgrade_3
           desc: |-
             Lesser image can be moved up to 30 feet per turn, and can emit low volume, simple sounds.
-          type: solo
-        - name: "Blinding Light"
-          id: upgrade_4
-          desc: |-
-            Light can be momentarily cast in the eyes of a creature within range. The creature must make a constitution save. On a failure, they are blinded for 1 turn.
           type: solo
 
   - name: "Minor Necromancy"
@@ -209,20 +443,81 @@ entries:
         desc: |-
           At 2nd, 6th, and 10th level, choose an upgrade:
       items:
-        - name: "Stronger Effect"
-          id: upgrade_1
+        - name: Fleshmend
+          id: upgrade_3
           desc: |-
-            Double the effect of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric (1d4 > 2d4 > 3d4)
-          type: multi
+            Learn a new ability: fleshmend - As an action, heal a non-construct, non-elemental creature below 10 health by 1d4 HP.
+          type: solo
         - name: "Longer Duration"
           id: upgrade_2
           desc: |-
             Double the duration of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric.
           type: multi
-        - name: Fleshmend
+        - name: "Stronger Effect"
+          id: upgrade_1
+          desc: |-
+            Double the effect of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric (1d4 > 2d4 > 3d4)
+          type: multi
+
+  - name: "Minor Pyromancy"
+    id: arcane_minor_pyromancy
+    group: arcane
+    lvl: 0
+    types: [arcane, evocation]
+    components:
+      - somatic
+      - verbal
+    range: 30 ft
+    duration: 1 minute
+    casting: action
+    effect: |-
+      As an action, produce one of the following effects:
+
+      * <b>Singe</b> - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+
+      * <b>Fire Bolt</b> - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+
+      * <b>Spark</b> - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+
+      * <b>Extinguish</b> - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 4th, 7th, and 10th level, increase the number of damage dice of any spell effect by 1. Also at those levels, choose one upgrade from the list below:
+      items:
+        - name: "Additional Spark Cast"
+          id: upgrade_1
+          desc: |-
+            Increase the number of times you can cast spark with or without a source of fire by 1. Can be taken multiple times.
+          type: multi
+        - name: "Bonus to All Fire Damage"
+          id: upgrade_6
+          desc: |-
+            Increase all fire damage you deal by 1.
+          type: solo
+        - name: Fireflies
+          id: upgrade_5
+          desc: |-
+            If your source of fire is a campfire or brazier, or similar powerful source, you may choose to cast a new effect, Fireflies: Cause 2d4 arcane sparks to rise from the source of fire and land in a 20 ft cone. The cone originates from the source of fire, and it always points from the caster toward the source of fire. You may choose where each spark lands, but no more than 1 spark may land in the same tile. Any creature in a tile where a spark lands must make a dexterity save, taking 1d6 + casting mod (min 1) damage, and only half damage on a success.
+          type: solo
+        - name: "Longer Fire Bolt Range"
+          id: upgrade_4
+          desc: |-
+            Increase fire bolt range by 30/60 feet.
+          type: solo
+        - name: "Remove All Burning"
           id: upgrade_3
           desc: |-
-            Learn a new ability: fleshmend - As an action, heal a non-construct, non-elemental creature below 10 health by 1d4 HP.
+            Extinguish removes all instances of burning from 1 creature.
+          type: solo
+        - name: "Singe on a Melee Hit"
+          id: upgrade_2
+          desc: |-
+            If your source of fire is an item you wield, which can be used to make a melee attack, then singe may be cast as a bonus action on any creature you strike with it.
           type: solo
 
   - name: "Prestidigitation"
@@ -288,20 +583,15 @@ entries:
         desc: |-
           At 5th and 9th level, choose an upgrade:
       items:
-        - name: "Block for an Ally"
-          id: upgrade_1
-          desc: |-
-            You can cast this spell as a reaction to an ally within 10 feet being attacked, effectively blocking in their place. If you fail, the ally may still attempt to block.
-          type: solo
         - name: "Block Check Bonus"
           id: upgrade_2
           desc: |-
             You gain a +1 bonus to the block check. Can be taken twice.
           type: multi-2
-        - name: "Saving Throw Ward"
-          id: upgrade_3
+        - name: "Block for an Ally"
+          id: upgrade_1
           desc: |-
-            You can also cast ward as a reaction when making a saving throw, to grant yourself a 1d4 bonus to it.
+            You can cast this spell as a reaction to an ally within 10 feet being attacked, effectively blocking in their place. If you fail, the ally may still attempt to block.
           type: solo
         - name: "Death Save Bonus"
           id: upgrade_4
@@ -316,298 +606,8 @@ entries:
                 basis: character
               add:
                 deathSaveBonus: 1
-    
-  - name: "Lesser Cryomancy"
-    id: arcane_lesser_cryomancy
-    group: arcane
-    lvl: "0"
-    types: [arcane, evocation]
-    components:
-      - somatic
-      - verbal
-    range: 20 ft
-    duration: per effect
-    effect: |-
-      As an action, invoke a minor cryomancy effect:
-
-      * <b>Ice Spike</b> - Make a ranged spell attack, dealing 1d4 + casting bonus cold damage if the target does not block it. The critical multiplier of ice spike is x3.
-
-      * <b>Ice Barrier</b> - Conjure an ice barrier up to 5 ft in area. Requires nearby available water. It has 1d10 + casting bonus HP, and otherwise functions as regular ice.
-
-      * <b>Freeze</b> - Cause exposed liquids in a 5 ft cube to freeze, or a 5 ft surface to become difficult terrain. Creatures can become encased by this, requiring a strength check as an action to break free.
-
-      * <b>Dispel Fire</b> - Cause a medium fire to go out, a creature to lose 1d6 instances of the burning condition, or a fire elemental to take twice the ice spike damage on a failed constitution save.
-    upgrades:
-      meta:
-        name: Upgrades
-        id: upgrades
-        desc: |-
-          At 2nd, 5th, 8th, and 11th level, choose an upgrade:
-      items:
-        - name: "Double Range"
-          id: upgrade_1
-          desc: |-
-            Double the range. Can be taken multiple times.
-          type: multi
-        - name: "More Ice Spike Damage"
-          id: upgrade_2
-          desc: |-
-            Increase ice spike damage dealt by 1d4. Can be taken multiple times.
-          type: multi
-        - name: "Larger, Sturdier Ice Barrier"
+        - name: "Saving Throw Ward"
           id: upgrade_3
           desc: |-
-            Ice barrier may have double the area, and double the HP. Can be taken multiple times.
-          type: multi
-
-  - name: "Lesser Ethurgy"
-    id: arcane_lesser_ethurgy
-    group: arcane
-    lvl: 0
-    types: [arcane, evocation]
-    components:
-      - somatic
-      - verbal
-    range: per effect
-    duration: per effect
-    casting: action
-    effect: |-
-      As an action, produce one of the following effects:
-
-      * <b>Zap</b>: Force a creature within 20 ft to make a constitution save, taking 1d6 + casting bonus lightning damage, or half the amount if they succeed on the save.
-
-      * <b>Bubble</b>: Create a small persistent bubble around the head of a creature within 10 ft, or a 5 ft bubble around a specific location or point underwater within 10 ft. The bubble repels liquids, contains fresh air, and lasts 5 minutes. You cannot have more bubbles active than your casting bonus - 2 (min 1.)
-
-      * <b>Wind Jump</b>: Jump 10 ft in a direction of your choice. Distance is increased by 5 ft per casting bonus.
-    upgrades:
-      meta:
-        name: Upgrades
-        id: upgrades
-        desc: |-
-          At 2nd, 5th, 8th, and 10th level, increase the range and distance (but not area) of all this cantrip's effects by 5 feet. Also at those levels, choose an upgrade:
-      items:
-        - name: "Fall Damage Resistance"
-          id: upgrade_1
-          desc: |-
-            You have resistance to fall damage while conscious.
-          type: solo
-        - name: "More Active Bubbles"
-          id: upgrade_2
-          desc: |-
-            Increase the number of bubbles that can remain active at once by 4.
-          type: solo
-        - name: "Larger Zap Damage Dice"
-          id: upgrade_3
-          desc: |-
-            Increase the damage of zap by 1 die size category (1d6 > 1d8 > 1d10 > 1d12.) May be taken up to 3 times.
-          type: multi-3
-        - name: "Longer-Lasting Bubbles"
-          id: upgrade_4
-          desc: |-
-            Increase the duration of bubbles to 15 minutes. May be taken twice to increase it to 1 hour.
-          type: multi-2
-        - name: "Dry Bubble Enclosure"
-          id: upgrade_5
-          desc: |-
-            Bubble may be cast to magically encase a target creature, allowing the entire creature to remain dry while submerged.
-          type: solo
-        - name: "Greater Range and Distance"
-          id: upgrade_6
-          desc: |-
-            Further increase the range and distance of all effects by 5 feet. Can be taken multiple times.
-          type: multi
-        - name: "Ranged Attack Bonus"
-          id: upgrade_7
-          desc: |-
-            Your ranged attacks and ranged spell attacks gain a +1 bonus to hit.
-          type: solo
-        - name: "Ranged Weapon Range Bonus"
-          id: upgrade_8
-          desc: |-
-            Your ranged weapon attacks gain a 20/40 ft bonus to range. Can be taken multiple times.
-          type: multi
-    
-  - name: "Minor Geomancy"
-    id: arcane_minor_geomancy
-    group: arcane
-    lvl: 0
-    types: [arcane, transmutation]
-    components:
-      - somatic
-      - verbal
-    range: 10 ft
-    duration: instant
-    casting: action
-    effect: |-
-      Invoke one of the following effects:
-
-      * <b>Move Earth</b> - As an action, cause up to a 5 ft cube of soil or dirt within 30 feet to move and shift up to 5 feet. If this would encase a creature, it must make a strength save if its strength is below 14 when attempting to move. On a failure, the move attempt is wasted.
-
-      * <b>Erosion</b> - As an action, turn a 5 ft area of hard rocky surfaces into soil or brittle earth, or erode a 5 ft cube area of soil, effectively granting you a tunneling speed of 5 feet in brittle earth or soil, and 5 feet per two rounds, in hard rocky earth.
-    upgrades:
-      meta:
-        name: Upgrades
-        id: upgrades
-        desc: |-
-          At 5th level, this spell can affect even hard stone or clay masonry. At 9th level, this spell can affect solid stone. Also at 5th and 9th level, choose an upgrade, which grants a new option to pick for the spell effect:
-      items:
-        - name: Earthbind
-          id: upgrade_1
-          desc: |-
-            Earthbind: As an action, cause a creature within 30 feet to make a dexterity save. On a failure, they are entangled for 1d6 rounds, and can attempt a strength save as an action to escape.
-          type: solo
-        - name: Rust
-          id: upgrade_2
-          desc: |-
-            Rust: As an action, cause a metal object within 10 feet to rapidly corrode, dealing 1d8 damage to the item.
-          type: solo
-        - name: Crush
-          id: upgrade_3
-          desc: |-
-            Crush: As an action, cause a medium or smaller creature inside a pit, partially buried, or encased in dirt to take 2d10 + casting bonus bludgeoning damage as they are crushed. The creature may make a constitution save to halve the damage, but on a critical failure they gain 1 level of fatigue.
-          type: solo
-
-  - name: "Minor Pyromancy"
-    id: arcane_minor_pyromancy
-    group: arcane
-    lvl: 0
-    types: [arcane, evocation]
-    components:
-      - somatic
-      - verbal
-    range: 30 ft
-    duration: 1 minute
-    casting: action
-    effect: |-
-      As an action, produce one of the following effects:
-
-      * <b>Singe</b> - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
-
-      * <b>Fire Bolt</b> - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
-
-      * <b>Spark</b> - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
-
-      * <b>Extinguish</b> - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
-
-      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
-    upgrades:
-      meta:
-        name: Upgrades
-        id: upgrades
-        desc: |-
-          At 4th, 7th, and 10th level, increase the number of damage dice of any spell effect by 1. Also at those levels, choose one upgrade from the list below:
-      items:
-        - name: "Additional Spark Cast"
-          id: upgrade_1
-          desc: |-
-            Increase the number of times you can cast spark with or without a source of fire by 1. Can be taken multiple times.
-          type: multi
-        - name: "Singe on a Melee Hit"
-          id: upgrade_2
-          desc: |-
-            If your source of fire is an item you wield, which can be used to make a melee attack, then singe may be cast as a bonus action on any creature you strike with it.
-          type: solo
-        - name: "Remove All Burning"
-          id: upgrade_3
-          desc: |-
-            Extinguish removes all instances of burning from 1 creature.
-          type: solo
-        - name: "Longer Fire Bolt Range"
-          id: upgrade_4
-          desc: |-
-            Increase fire bolt range by 30/60 feet.
-          type: solo
-        - name: Fireflies
-          id: upgrade_5
-          desc: |-
-            If your source of fire is a campfire or brazier, or similar powerful source, you may choose to cast a new effect, Fireflies: Cause 2d4 arcane sparks to rise from the source of fire and land in a 20 ft cone. The cone originates from the source of fire, and it always points from the caster toward the source of fire. You may choose where each spark lands, but no more than 1 spark may land in the same tile. Any creature in a tile where a spark lands must make a dexterity save, taking 1d6 + casting mod (min 1) damage, and only half damage on a success.
-          type: solo
-        - name: "Bonus to All Fire Damage"
-          id: upgrade_6
-          desc: |-
-            Increase all fire damage you deal by 1.
-          type: solo
-
-  - name: "Arcane Dart"
-    id: arcane_dart
-    group: arcane
-    lvl: 0
-    types: [arcane, conjuration]
-    components:
-      - verbal
-      - somatic
-      - arcane focus
-    duration: 3 rounds
-    range: 40/80 ft
-    casting: action
-    effect: |-
-      As an action, conjure a glowing spark in your palm, which levitates in it and remains for 3 rounds, turning to spectral dust afterwards. For the duration, you may spend an action to launch it at a target creature within range by making a ranged spell attack against it. The spark deals 1d10 + casting mod force damage. The attack has disadvantage in the second range increment. The target may attempt to block to negate damage, but the attack is treated as a critical hit, if the target critically fails the block check.
-    upgrades:
-      meta:
-        name: Upgrades
-        id: upgrades
-        desc: |-
-          At 4th, 8th, and 12th level, choose an upgrade:
-      items:
-        - name: "More Damage"
-          id: upgrade_1
-          desc: |-
-            Increase damage by 1d10.
-          type: solo
-        - name: "Longer Range"
-          id: upgrade_2
-          desc: |-
-            Increase range by 40/80.
-          type: solo
-        - name: "Bonus Action Dart"
-          id: upgrade_3
-          desc: |-
-            You may fire the arcane dart as a bonus action.
-          type: solo
-        - name: "Critical and Block Fumble Range"
-          id: upgrade_4
-          desc: |-
-            Increase crit range by 1, and increase the enemy's block fumble range by 1 (they critically fail a check on a nat 2.)
-          type: solo
-
-  - name: "Counteract"
-    id: arcane_counteract
-    group: arcane
-    lvl: 0
-    types: [arcane, abjuration]
-    components:
-      - verbal
-      - somatic
-      - arcane focus
-    duration: 2 rounds
-    range: self
-    casting: 1 action
-    effect: |-
-      As an action, grant yourself a +1d4 bonus to a save of choice for 2 rounds.
-    upgrades:
-      meta:
-        name: Upgrades
-        id: upgrades
-        desc: |-
-          At 4th, 8th, and 12th level, choose an upgrade:
-      items:
-        - name: "Longer Duration"
-          id: upgrade_1
-          desc: |-
-            Increase duration by 1 round. Can be taken multiple times.
-          type: multi
-        - name: "Reaction Casting"
-          id: upgrade_2
-          desc: |-
-            May be cast as a reaction instead, but doing so grants the caster 1 point of fatigue.
-          type: solo
-        - name: "Cast on an Ally"
-          id: upgrade_3
-          desc: |-
-            May be cast on an ally within 20 ft.
-          type: solo
-        - name: "Remake Ongoing Saves"
-          id: upgrade_4
-          desc: |-
-            When cast, the spell target must immediately remake saves VS ongoing effects which offer a save that the target may make.
+            You can also cast ward as a reaction when making a saving throw, to grant yourself a 1d4 bonus to it.
           type: solo

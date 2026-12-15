@@ -146,17 +146,6 @@ entries:
   summon_links:
   - monster: "Undead Warrior"
   summon_source: dnd spreadsheet.xlsx / spells!M63
-- name: "Disregardment"
-  id: arcane_disregardment
-  group: arcane
-  lvl: '3'
-  types: [Enchantment, Arcane 3]
-  casting: action
-  components: verbal, somatic
-  duration: 1d4 + casting bonus hours
-  range: 60 feet
-  effect: |-
-    As an action, cause a creature preoccupied with an ongoing task (such as working, cleaning, reading, eating, standing guard, or sleeping) to make a wisdom save. On a failure, they disregard things beyond their immediate surroundings and enter a daydream-like state. In this state they have a -10 penalty to perception and insight checks. Being directly interacted with or rudely disturbed will dispel the effect.
 - name: "Dispel Magic"
   id: arcane_dispel_magic
   group: arcane
@@ -172,6 +161,17 @@ entries:
     On a failure, continue onwards down the list of effects, ordered by DC from greatest to least.
 
     Permanent effects or permanent enchantments may only flicker and be disabled for 1d8 turns.
+- name: "Disregardment"
+  id: arcane_disregardment
+  group: arcane
+  lvl: '3'
+  types: [Enchantment, Arcane 3]
+  casting: action
+  components: verbal, somatic
+  duration: 1d4 + casting bonus hours
+  range: 60 feet
+  effect: |-
+    As an action, cause a creature preoccupied with an ongoing task (such as working, cleaning, reading, eating, standing guard, or sleeping) to make a wisdom save. On a failure, they disregard things beyond their immediate surroundings and enter a daydream-like state. In this state they have a -10 penalty to perception and insight checks. Being directly interacted with or rudely disturbed will dispel the effect.
 - name: "Energy Beam"
   id: arcane_energy_beam
   group: arcane

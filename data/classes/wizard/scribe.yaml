@@ -30,6 +30,9 @@ entries:
       At 4th wizard level, choose 3 upgrades from below:
 
     options:
+    - name: "2 Seal Method"
+      rules: |-
+        Your arcane seals no longer dispel themselves when two are active. They now dispel when 3 are active.
     - name: "Arcane Cartography"
       rules: |
         Your enchanted maps will now attempt to fill in the space around the footsteps, to a somewhat rudimentary ability. This does not create place-names on the map, though it can be influenced by arcane forces ( Subject to GM. )
@@ -57,20 +60,26 @@ entries:
     - name: "Scroll Displacement"
       rules: |
         When you use up a scroll you did not create, you gain a blank scroll.
-    - name: "2 Seal Method"
-      rules: |-
-        Your arcane seals no longer dispel themselves when two are active. They now dispel when 3 are active.
   - name: "Spell Book Project"
     intro: |+
       At 5th wizard level, your personal spell book becomes a project onto itself. You can modify your spell books in 3 of the following ways:
 
     options:
-    - name: "Inscribed Cantrip"
+    - name: "Arcane Compass"
       rules: |
-        Learn a cantrip specific to your spell book. You may cast it while wielding the spell book.
-    - name: "Immediate Spell Compartment"
+        Your spell book has an arcane compass, allowing you to place waypoints by marking physical objects with a waypoint rune. This always appears in your arcane maps, and can alter arcane maps to your liking. A waypoint is destroyed if the rune is removed. You may check the book, and the compass will point towards your waypoint of choice. Only as many waypoints as your intelligence bonus can remain active for the book. You can choose to remove a waypoint from the book.
+    - name: "Arcane Translation Page"
+      rules: |-
+        Choose up to 2 languages. Gain the ability to speak those languages while holding the tome, and turning to this page. The page translates and explains how to convey the meaning of the sentence.
+    - name: "Casting Contracts"
       rules: |
-        You may lock a spell into the book until next rest, allowing you to cast it at the lowest possible level once without expending a spell slot, but forbidding you from preparing it yourself. When casting it, roll a 1d20. On a 20, you may cast it again.
+        When casting a spell, you can spend 1 arcane note to grant it a modification in one of the following ways:
+          * Change the range from reach to target within 30 feet.
+          * Double the duration of the spell.
+          * Cause the spell to only manifest and come into effect after a duration of your liking, up to a year.
+    - name: "Combat Note Section"
+      rules: |
+        Every time you critically strike on a spell attack, you can spend a bonus action within the next 2 rounds to make an arcane note.
     - name: "Defense Aura"
       rules: |
         You gain a +1 bonus to AC while wielding the tome.
@@ -80,37 +89,28 @@ entries:
     - name: "Entangled Belonging"
       rules: |
         You can conjure your spell book to your possession as a bonus action. If you are in another plane, or blocked from teleportation magic, this effect is nullified.
-    - name: "Casting Contracts"
-      rules: |
-        When casting a spell, you can spend 1 arcane note to grant it a modification in one of the following ways:
-          * Change the range from reach to target within 30 feet.
-          * Double the duration of the spell.
-          * Cause the spell to only manifest and come into effect after a duration of your liking, up to a year.
     - name: "Experimentation Notes"
       rules: |
         You gain one specific extra scribe secrets upgrade while in possession of the spell book.
-    - name: "Combat Note Section"
-      rules: |
-        Every time you critically strike on a spell attack, you can spend a bonus action within the next 2 rounds to make an arcane note.
     - name: "Field Note Section"
       rules: |
         Every time 1 or more creatures critically fail a saving throw against one of your spells, you can spend a bonus action within the next 2 rounds to make an arcane note.
+    - name: "Immediate Spell Compartment"
+      rules: |
+        You may lock a spell into the book until next rest, allowing you to cast it at the lowest possible level once without expending a spell slot, but forbidding you from preparing it yourself. When casting it, roll a 1d20. On a 20, you may cast it again.
+    - name: "Inscribed Cantrip"
+      rules: |
+        Learn a cantrip specific to your spell book. You may cast it while wielding the spell book.
     - name: "Mana-Catcher"
       rules: |
         You gain 1 arcane rest dice each long rest. You may use it while wielding the tome. The tome retains the arcane rest die between long rests, allowing you to keep up to as many as your intelligence bonus - 2 (min 1) in the spell book.
-    - name: "Arcane Compass"
-      rules: |
-        Your spell book has an arcane compass, allowing you to place waypoints by marking physical objects with a waypoint rune. This always appears in your arcane maps, and can alter arcane maps to your liking. A waypoint is destroyed if the rune is removed. You may check the book, and the compass will point towards your waypoint of choice. Only as many waypoints as your intelligence bonus can remain active for the book. You can choose to remove a waypoint from the book.
     - name: "Seal Slots"
       rules: |
         You may spend an arcane seal to immediately cast a 1st level spell at 1st level from your spell book. It can be any 1st level spell within the spell book.
-    - name: "Arcane Translation Page"
-      rules: |-
-        Choose up to 2 languages. Gain the ability to speak those languages while holding the tome, and turning to this page. The page translates and explains how to convey the meaning of the sentence.
+    outro: |-
+      Only your active spell book retains this effect, and abandoned project spell books tend to decay ( Subject to GM.)
 
-        Only your active spell book retains this effect, and abandoned project spell books tend to decay ( Subject to GM.)
-
-        Acquiring a new spell book allows you to apply different modifications.
+      Acquiring a new spell book allows you to apply different modifications.
   - name: "Read Between the Lines"
     rules: |-
       At 6th wizard level, you regain 1 rest die every time you read a 2nd level or higher scroll.

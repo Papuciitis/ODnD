@@ -96,6 +96,17 @@ entries:
   duration: "Until rest"
   effect: |-
     As an action, grant a creature 1d100 temporary health that lasts until rest.
+- name: Negate
+  id: oath_negate
+  group: oath
+  lvl: '6'
+  types: [Transmutation, Abjuration, Oath 6]
+  casting: "Reaction"
+  components: "Verbal, somatic"
+  range: "Self"
+  duration: "Instant"
+  effect: |-
+    As a reaction, reduce an incoming instance of damage by 10d8 + casting bonus.
 - name: Onto Glory
   id: oath_last_stand
   group: oath
@@ -111,17 +122,6 @@ entries:
     While the spell lasts, you can spend 2 rest dice to scream defiantly as a bonus action and extend its duration by 1 round.
 
     Take all the tallied damage at the end of your turn when the spell expires.
-- name: Negate
-  id: oath_negate
-  group: oath
-  lvl: '6'
-  types: [Transmutation, Abjuration, Oath 6]
-  casting: "Reaction"
-  components: "Verbal, somatic"
-  range: "Self"
-  duration: "Instant"
-  effect: |-
-    As a reaction, reduce an incoming instance of damage by 10d8 + casting bonus.
 - name: "Power Word: Audience"
   id: oath_power_word_audience
   group: oath

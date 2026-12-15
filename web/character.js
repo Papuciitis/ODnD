@@ -27,6 +27,8 @@
   for(const section of globalThis.DND_CATALOG || [])globalThis.MagicItems?.apply(section);
   const Rules = globalThis.CharacterRules.create(globalThis.DND_CHARACTER_RULES || {}, globalThis.DND_CATALOG || []);
   const Order = globalThis.EntryOrder;
+  const compareNames = (a,b) => Order.compare({name:ruleName(a)},{name:ruleName(b)});
+  const compareText = (a,b) => compareNames({name:a},{name:b});
   const storageKey = "vara.character-sheets.v1";
   const currentRules = globalThis.DND_RULES_VERSION || "vara-rules-prototype";
   const abilityNames = globalThis.RulesConfig.abilityNames;
@@ -321,7 +323,7 @@
     byId("character-name").value = character.name;
     byId("character-subtitle").textContent = ["Level " + character.level, character.className || "Choose a class", character.ancestry].filter(Boolean).join(" · ");
     document.title = (character.name || "Character sheet") + " · ODnD";
-    byId("character-picker").innerHTML = library.map(item => `<option value="${escape(item.id)}" ${item.id === character.id ? "selected" : ""}>${escape(item.name || "Unnamed character")}</option>`).join("");
+    byId("character-picker").innerHTML = [...library].sort(compareNames).map(item => `<option value="${escape(item.id)}" ${item.id === character.id ? "selected" : ""}>${escape(item.name || "Unnamed character")}</option>`).join("");
     const built = !!character.build?.enabled;
     byId("edit-build").textContent = built ? "Edit build" : "Build character";
     byId("edit-build").className = "button button-small" + (built ? " button-quiet" : " button-primary");
@@ -404,12 +406,12 @@
       return `<div class="save-row play-row"><span class="skill-name"><span class="training-mark ${d.saves[key]?'trained':''}" data-training-save="${key}" aria-label="${d.saves[key]?'Proficient':'Untrained'}"></span>${escape(name)}</span>${button(signed(bonus), "roll", `data-save-roll="${key}" data-label="${escape(name)} saving throw" data-bonus="${bonus}" aria-label="Roll ${escape(name)} saving throw"`, "skill-bonus")}</div>`;
     }).join("");
     const saveSettings=Object.entries(abilityNames).map(([key,name])=>`<div class="save-row"><label class="check-label"><input type="checkbox" data-path="training.saves.${key}" ${d.saves[key]?'checked':''} ${d.saves[key]&&!character.training.saves[key]?'disabled':''}>${escape(name)}</label><input class="bonus-input" type="number" inputmode="numeric" data-path="training.saveBonuses.${key}" value="${character.training.saveBonuses?.[key]||0}" aria-label="Additional ${escape(name)} save bonus" min="-1000" max="1000"></div>`).join("");
-    const skillRows = Object.entries(skills).map(([name, ability]) => {
+    const skillRows = Object.entries(skills).sort(([a],[b])=>compareText(a,b)).map(([name, ability]) => {
       const rank = d.skillRanks[name] || 0;
       const bonus = State.abilityModifier(d.abilities[ability]) + rank * proficiency() + (d.skillBonuses[name] || 0);
       return `<div class="skill-row play-row"><span class="skill-name"><span class="training-mark ${rank?'trained':''} ${rank===2?'expert':''}" data-training-skill="${escape(name)}" aria-label="${rank===2?'Expertise':rank?'Proficient':'Untrained'}"></span>${escape(name)}<small class="skill-ability">${ability.toUpperCase()}</small></span>${button(signed(bonus), "roll", `data-skill-roll="${escape(name)}" data-label="${escape(name)}" data-bonus="${bonus}" aria-label="Roll ${escape(name)}"`, "skill-bonus")}</div>`;
     }).join("");
-    const skillSettings=Object.entries(skills).map(([name])=>{const rank=d.skillRanks[name]||0;return `<div class="skill-settings-row"><label class="field"><span>${escape(name)}</span><select class="training-select" data-path="training.skills.${escape(name)}" data-number="true" aria-label="${escape(name)} training"><option value="0" ${rank===0?'selected':''}>Untrained</option><option value="1" ${rank===1?'selected':''}>Proficient</option><option value="2" ${rank===2?'selected':''}>Expertise</option></select></label><input class="bonus-input" type="number" inputmode="numeric" min="-1000" max="1000" data-path="training.skillBonuses.${escape(name)}" value="${character.training.skillBonuses?.[name]||0}" aria-label="Additional ${escape(name)} bonus"></div>`;}).join("");
+    const skillSettings=Object.entries(skills).sort(([a],[b])=>compareText(a,b)).map(([name])=>{const rank=d.skillRanks[name]||0;return `<div class="skill-settings-row"><label class="field"><span>${escape(name)}</span><select class="training-select" data-path="training.skills.${escape(name)}" data-number="true" aria-label="${escape(name)} training"><option value="0" ${rank===0?'selected':''}>Untrained</option><option value="1" ${rank===1?'selected':''}>Proficient</option><option value="2" ${rank===2?'selected':''}>Expertise</option></select></label><input class="bonus-input" type="number" inputmode="numeric" min="-1000" max="1000" data-path="training.skillBonuses.${escape(name)}" value="${character.training.skillBonuses?.[name]||0}" aria-label="Additional ${escape(name)} bonus"></div>`;}).join("");
     return `<aside class="ability-panel">${panel("Ability scores", abilities)}<details class="panel disclosure" data-expanded="saves" ${expanded.has("saves") ? "open" : ""}><summary>Saving throws</summary>${saves}<details class="quiet-disclosure"><summary>Adjust save training</summary>${saveSettings}</details></details><details class="panel disclosure" data-expanded="skills" ${expanded.has("skills") ? "open" : ""}><summary>Skills</summary><div class="skill-list">${skillRows}</div><details class="quiet-disclosure"><summary>Adjust skill training</summary><p class="section-note">Training and additional bonuses.</p>${skillSettings}</details></details></aside>`;
   }
 
@@ -513,6 +515,7 @@
   function renderCollection(list, title, description, kind) {
     let items = character[list].map((item,index)=>({item,index,rule:entries.get(item.entryId)}));
     if (list === "spells") items = items.filter(row=>!spellFilter || String(Order.level(row.rule))===spellFilter).sort((a,b)=>Order.compare({...a.rule,name:a.item.name},{...b.rule,name:b.item.name},spellSort));
+    else items.sort((a,b)=>compareNames(a.item,b.item));
     const actions = button("Add from rules", "catalog", `data-kind="${kind}"`, "button-primary") + button("Add custom", "add-item", `data-list="${list}"`);
     const body = items.length ? `<div class="list">${items.map(({item,index,rule}) => {
       let toggle = "";
@@ -579,7 +582,7 @@
   function printInventoryRows() {
     if(!character.inventory.length)return '<p>Your pack is empty.</p>';
     return ["Weapons","Armor & shields","Consumables","Miscellaneous"].map(group=>{
-      const members=character.inventory.map(item=>({item,rule:entries.get(item.entryId)})).filter(({item,rule})=>gearGroup(item,rule)===group);
+      const members=character.inventory.map(item=>({item,rule:entries.get(item.entryId)})).filter(({item,rule})=>gearGroup(item,rule)===group).sort((a,b)=>compareNames(a.item,b.item));
       if(!members.length)return "";
       return `<section class="gear-print-group"><h3>${group}</h3>${members.map(({item,rule})=>`<article class="gear-print-item"><h4 class="gear-print-name">${escape(ruleName(item))}</h4><p>${[`Quantity ${item.quantity}`,item.equipped?'Equipped':'',globalThis.MagicItems?.requiresAttunement(rule)&&item.attuned?'Attuned':''].filter(Boolean).join(' · ')}</p>${item.notes?`<p class="preserve-lines">${escape(item.notes)}</p>`:''}</article>`).join("")}</section>`;
     }).join("");
@@ -591,7 +594,7 @@
     const filtered=rows.filter(({item,rule,group})=>[item.name,item.notes,rule?.group,group].join(" ").toLowerCase().includes(query));
     if(!filtered.length)return `<p class="section-note">${rows.length?'No equipment matches your search.':'Your pack is empty. Add equipment from the rules or create a custom item.'}</p>`;
     return ["Weapons","Armor & shields","Consumables","Miscellaneous"].map(group=>{
-      const members=filtered.filter(row=>row.group===group);
+      const members=filtered.filter(row=>row.group===group).sort((a,b)=>compareNames(a.item,b.item));
       if(!members.length)return "";
       return `<section class="gear-group"><h3 class="gear-group-title">${group}<span>${members.length}</span></h3><div class="gear-list">${members.map(({item,index,rule})=>{
         const key="gear-"+item.id, attunes=globalThis.MagicItems?.requiresAttunement(rule);
@@ -670,7 +673,7 @@
   }
 
   function identityDialog() {
-    const suggestions = (id, section, group) => `<datalist id="${id}">${catalog.filter(entry => entry.section === section && (!group || entry.group === group)).map(entry => `<option value="${escape(ruleName(entry))}"></option>`).join("")}</datalist>`;
+    const suggestions = (id, section, group) => `<datalist id="${id}">${catalog.filter(entry => entry.section === section && (!group || entry.group === group)).sort(compareNames).map(entry => `<option value="${escape(ruleName(entry))}"></option>`).join("")}</datalist>`;
     openDialog("Edit character", `<div class="form-grid">${field("Character name", "name")}${field("Player", "player")}${field("Ancestry", "ancestry", "text", {list: "ancestry-options"})}${field("Class", "className", "text", {list: "class-options"})}${field("Archetype / subclass", "subclass")}${field("Additional archetypes", "additionalArchetypes")}${numberField("Level", "level", {min: 1, max: 100})}${numberField("Experience points (XP)", "experience")}${field("Background", "background", "text", {list: "background-options"})}</div>${suggestions("ancestry-options", "races")}${suggestions("class-options", "classes", "Base class")}${suggestions("background-options", "backgrounds")}`, button("Done", "done", "", "button-primary"));
   }
 
@@ -1038,7 +1041,7 @@
     "add-item"(target) { addItem(target.dataset.list); },
     "edit-item"(target) { itemEditor(target.dataset.list, Number(target.dataset.index)); },
     remove(target) { character[target.dataset.list].splice(Number(target.dataset.index), 1); if (target.dataset.close) closeDialog(); commit(); render(); },
-    condition() { return withSections(["conditions"], () => openDialog("Add condition", `<label class="field"><span>Condition or temporary effect</span><input id="condition-name" type="text" list="condition-options" maxlength="120" placeholder="Choose or type a condition"></label><datalist id="condition-options">${catalog.filter(entry => entry.section === "conditions").map(entry => `<option value="${escape(ruleName(entry))}"></option>`).join("")}</datalist>`, button("Add condition", "save-condition", "", "button-primary")), true); },
+    condition() { return withSections(["conditions"], () => openDialog("Add condition", `<label class="field"><span>Condition or temporary effect</span><input id="condition-name" type="text" list="condition-options" maxlength="120" placeholder="Choose or type a condition"></label><datalist id="condition-options">${catalog.filter(entry => entry.section === "conditions").sort(compareNames).map(entry => `<option value="${escape(ruleName(entry))}"></option>`).join("")}</datalist>`, button("Add condition", "save-condition", "", "button-primary")), true); },
     "save-condition"() { const name = byId("condition-name").value.trim(); if (!name) return notify("Enter a condition name."); if (!character.conditions.includes(name)) character.conditions.push(name); closeDialog(); commit(); render(); },
     "remove-condition"(target) { character.conditions.splice(Number(target.dataset.index), 1); commit(); render(); },
     catalog(target) { const kind = target.dataset.kind;catalogSpellAll=false; return withSections(kind === "spells" ? ["spells"] : kind === "inventory" ? ["items", ...((globalThis.DND_CATALOG || []).some(section=>section.key==="magic-items")?["magic-items"]:[])] : ["classes", "feats", "races", "backgrounds"], () => openCatalog(kind), true); },

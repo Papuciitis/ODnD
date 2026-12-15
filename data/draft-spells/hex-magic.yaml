@@ -1,595 +1,6 @@
 # Retired hex source and pending replacements; not active spells.
 section: geomancy-review
 entries:
-- name: Disruption
-  group: Hex spell drafts
-  id: hex_disruption
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Necromancy
-  - Hex 1
-  casting: bonus action
-  duration: 1 round
-  cost: 1 rest die or 1 fatigue
-  target: creature or magical
-  range: 15 ft
-  effect: As a bonus action, force a creature maintaining concentration within 15 ft to make a concentration
-    check. Alternatively, make an Arcana check vs an ongoing tile, creature, or object affecting spells DC.
-    On a success, it is dissipated for 1 round, after which it returns to full effect.
-  upgrades: |-
-    * Double range, geometrically. Can be taken multiple times.
-    * Increase dissipation duration by 1 round.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Author-directed rewrite for further review.
-    conversion:
-      name: Disruption
-      magic_class: Arcane
-      level: '1'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: 15 feet
-      duration: Concentration, up to the suppression duration
-      effect: |-
-        Choose one of the following effects against a target within range.
-
-        Break Concentration. Choose a creature concentrating on a spell. It makes a concentration check. On a failure, end a level-1 spell it is concentrating on, or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.
-
-        Disrupt an Effect. Choose an ongoing spell effect on a tile or object. Make a concentration check against that spell's DC. On a success, end a level-1 spell, or suppress a level-2 or level-3 spell for 1d3 rounds.
-
-        Disrupt a Curse. Choose a curse affecting a creature. Make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse, or suppress a higher-level curse for 1d10 minutes.
-
-        You must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes.
-      design_notes: Arcane 1 dispelling draft. The three target-dependent modes retain their existing rolls,
-        limits and suppression durations; the layout now matches a choose-one multi-effect spell.
-    questions:
-    - What DC does the concentrating creature check against?
-    - Does suppression cover the entire spell or only its effect on the chosen creature, object or tile?
-    - Does the original caster have to maintain concentration during suppression, and does that spell's duration
-      continue to elapse?
-- name: Hex of Distraction
-  group: Hex spell drafts
-  id: hex_of_distraction
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Enchantment
-  - Hex 1
-  casting: bonus action
-  cooldown: 1d3 >2
-  duration: 1 hour
-  target: creature
-  range: 15 ft
-  effect: |-
-    As a bonus action force a creature within range to make a Wisdom save. On a failure, it is hexed for 1 hour to take a 1d3 penalty to attacks and skill checks.
-
-    A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
-  upgrades: '* Double range, geometrically. Can be taken multiple times.'
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
-      source below for comparison; this proposal stays pending and is not an active spell.
-    conversion:
-      name: Distracting curse
-      magic_class: Occult
-      level: '1'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: 15 feet
-      duration: Concentration, up to 1 minute
-      effect: One creature within range must make a Wisdom save. On a failure, it takes a 1d3 penalty to attack
-        rolls and skill checks for the duration. You can affect only one creature with this spell at a time; a
-        new successful casting ends your previous casting. This penalty cannot stack with another casting of this
-        spell.
-      higher_levels: For each spell-slot level above 1, increase the range by 15 feet.
-      design_notes: A sustained attack/check penalty is proposed as Occult 1 rather than a freely repeated cantrip.
-        Concentration and the shorter duration replace its recovery roll. All classification, costs and scaling
-        here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain
-        below for comparison.
-    questions:
-    - Approve, revise, merge or reject Distracting curse as Occult 1?
-    - Keep the original one-hour duration instead, and should the target receive repeat saves?
-    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
-      the replacement spell.
-- name: Hex of Noth
-  group: Hex spell drafts
-  id: hex_of_noth
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Abjuration
-  - Necromancy
-  - Hex 1
-  casting: bonus action
-  cooldown: 1d3 >3
-  duration: 1d12 rounds
-  target: creature
-  range: 15 ft
-  effect: |-
-    As a bonus action, force a creature within range to make a Charisma save. On a failure, it is hexed for 1d12 rounds, having a 1d3 penalty to their spell, ability, maneuver, or block DC.
-
-    A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
-  upgrades: |-
-    * Increase range to 60 ft.
-    * Increase penalty to 1d4.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
-      source below for comparison; this proposal stays pending and is not an active spell.
-    conversion:
-      name: Noth's malediction
-      magic_class: Occult
-      level: '2'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: 15 feet
-      duration: Concentration, up to 1 minute
-      effect: One creature within range must make a Charisma save. On a failure, reduce its spell, ability, maneuver
-        and Block DCs by 1d3 for the duration. Roll the penalty once when the spell takes effect. Only one creature
-        can be affected by your casting at a time, and multiple castings cannot stack on it.
-      higher_levels: With a slot of level 3 or higher, the range is 60 feet. With a slot of level 4 or higher,
-        the penalty is 1d4.
-      design_notes: Keeps the unusual DC-reduction identity. A slot and concentration replace the original recovery
-        roll and random duration. All classification, costs and scaling here are proposals awaiting author review.
-        The original effect, costs, cooldown and upgrade list remain below for comparison.
-    questions:
-    - Approve, revise, merge or reject Noth's malediction as Occult 2?
-    - Does one penalty apply to all listed DCs, and should creatures receive repeat saves? Confirm the proposed
-      roll-once rule.
-    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
-      the replacement spell.
-- name: Hex of Syndr
-  group: Hex spell drafts
-  id: hex_of_syndr
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Evocation
-  - Hex 1
-  casting: bonus action
-  cooldown: 1d2 >1
-  duration: instant
-  target: special
-  range: 15 ft cone or touch
-  effect: As a bonus action, spark a flame, dealing 1d4 fire damage to creatures in a 10 ft cone, or in a controlled
-    manner in your palm, allowing you to ignite an object at will.
-  upgrades: |-
-    * Increase damage dice by 1 size category. Can be taken twice.
-    * Increase range by 5 ft. Can be taken multiple times.
-    * Allow invoking the hex in reverse: either extinguishing a target tile where you would ignite instead, or dealing cold damage when you would deal fire damage with the spell. Doing so deals double damage to fire elementals.
-    * Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other fire or ignite spells or abilities you cast.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Author-directed rewrite for further review.
-    conversion:
-      name: Syndr's Spark
-      magic_class: Mystic
-      level: '0'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: Self (10-foot cone) or touch
-      duration: Instantaneous
-      effect: Release a small flame in a 10-foot cone. Each creature in the cone takes 1d3 fire damage. Alternatively,
-        create a controlled flame in your palm to ignite a flammable object you touch that is not worn or carried.
-      upgrades: |-
-        At character levels 3, 7 and 11, choose one upgrade.
-
-        Larger Damage Die increases the damage die by one size. You can choose this upgrade twice.
-
-        Longer Range extends the cone by 5 feet. Can be taken multiple times.
-
-        With Reverse Invocation, you can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.
-
-        Narrow Cone lets you narrow the cone and extend it by 10 feet.
-
-        With Controlled Flame, when you cast the cone, choose one creature in it. That creature takes no damage from this casting.
-      design_notes: Mystic Evocation cantrip. Controlled Flame is a provisional upgrade for playtesting.
-    questions:
-    - What width or grid shape counts as a narrow cone, and can it combine with Longer Range?
-    - Should the 3, 7 and 11 selection schedule and the two-pick limit for Larger Damage Die stay?
-    - Keep the extinguishing use of Reverse Invocation and the Controlled Flame test upgrade?
-- name: Hex of Wotan
-  group: Hex spell drafts
-  id: hex_of_wotan
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Evocation
-  - Hex 1
-  casting: bonus action
-  cooldown: 1d3 <2
-  duration: 1 turn
-  target: self
-  range: self
-  effect: As a bonus action, empower your next melee or thrown attack to deal 1d10 extra lightning damage. The
-    bonus is lost if you do not attack by the end of your turn, and you suffer 1d4 lightning damage instead.
-  upgrades: '* You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1 size
-    category. Can be taken multiple times. The maximum cooldown die is 1d12.'
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Author-directed rewrite for further review.
-    conversion:
-      name: Wotan's Charge
-      magic_class: Oath
-      level: '1'
-      casting: Bonus action or reaction to taking lightning damage
-      components: Verbal, Somatic; one free casting hand
-      range: Self
-      duration: One round per damage die in the weapon's charge
-      effect: |-
-        You must be holding a metal weapon. Charge it with three charges. Each charge is worth 1d6 lightning damage.
-
-        If you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.
-
-        The charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage. A creature can take this electrification damage only once per round.
-
-        The next attack that hits with the weapon deals the charge as extra lightning damage, then discharges the weapon and ends the spell. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage.
-      design_notes: Oath 1 Evocation draft. One charge now explicitly means 1d6 lightning damage; the initial
-        three charges retain the 3d6 base. A hit ends the spell and electrification can damage a creature only
-        once per round.
-    questions:
-    - At what step of damage resolution does the reaction trigger? How do odd numbers of incoming dice count,
-      and how long does the lightning resistance last?
-    - Can the electrified area damage its caster?
-    - If every attack misses before the charge expires, do you take the backlash? How should a ranged or thrown
-      attack resolve losing hold of the weapon?
-- name: Light
-  group: Hex spell drafts
-  id: hex_light
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Evocation
-  - Hex 1
-  casting: bonus action
-  duration: 1 minute
-  target: object
-  range: touch
-  effect: As a bonus action, imbue an object with light for 1 minute. It sheds a light of choice in a 30 ft
-    radius for the duration. If cast on a projectile, it deals +1d3 radiant damage.
-  upgrades: |-
-    * Increase radiant damage dealt by 1 die size category and increase duration by 1 minute. Can be taken multiple times.
-    * You can instead make a melee spell attack, dealing 1d3 radiant damage. The damage cannot be blocked.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
-      source below for comparison; this proposal stays pending and is not an active spell.
-    conversion:
-      name: Runelight
-      magic_class: Oath
-      level: '0'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: Touch
-      duration: 1 minute
-      effect: Touch an object and make it shed light of a color you choose in a 30-foot radius for the duration.
-        If the object is a projectile, its next hit before the spell ends deals an extra 1d3 radiant damage, then
-        the light ends. Only one object can carry your Runelight at a time.
-      upgrades: |-
-        At character levels 3, 7 and 11, choose one upgrade:
-
-        * Increase the radiant die one size and the duration by 1 minute. Can be taken multiple times.
-        * Gain the option to cast as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.
-      design_notes: Renamed to distinguish it from existing light spells. The one-object limit and one-hit projectile
-        discharge are proposed safeguards against stockpiling unlimited empowered ammunition. All classification,
-        costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and
-        upgrade list remain below for comparison.
-    questions:
-    - Approve, revise, merge or reject Runelight as Oath cantrip?
-    - Keep the projectile damage on a cantrip, merge with an existing light spell, or split illumination and radiant
-      attack into separate spells?
-    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
-      the replacement spell.
-- name: Sanguine Blade
-  group: Hex spell drafts
-  id: hex_sanguine_blade
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Transmutation
-  - Hex 1
-  casting: bonus action
-  cooldown: 1d4 >3
-  duration: 1 round
-  target: self
-  range: self
-  effect: 'As a bonus action, grant your next melee slashing weapon attack an extra feature for 1 round: If
-    unblocked, creatures hit take an extra 1d4 force damage and must make a Constitution save or receive the
-    bleed condition. On a critical Constitution failure, the attack critically strikes instead.'
-  upgrades: '* Increase bonus damage by 1d4 and effect DC by 1.'
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Author-directed rewrite for further review.
-    conversion:
-      name: Sanguine Blade
-      magic_class: Occult
-      level: '1'
-      casting: Action
-      components: Verbal, Somatic; one free casting hand
-      range: The weapon's range
-      duration: Instantaneous
-      effect: |-
-        Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.
-
-        If the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, use a ×3 critical multiplier.
-      design_notes: Occult 1 Transmutation draft. The weapon attack happens as part of the spell's action.
-    questions:
-    - Does the ×3 multiplier replace a weapon's own critical multiplier, including one already at ×3 or higher?
-    - Can a ranged or thrown piercing weapon use this spell?
-- name: Vanish
-  group: Hex spell drafts
-  id: hex_vanish
-  hex_tier: minor
-  lvl: '0'
-  types:
-  - Illusion
-  - Hex 1
-  casting: bonus action
-  duration: 1d3 turns
-  target: self
-  range: self
-  effect: |-
-    As a bonus action, shroud yourself and become invisible for 1d3 rounds. Attacking, casting other spells, or using objects from your person or inventory (such as potions, wands, scrolls, or similar) will end the effect. Disturbing objects, smells, noise, and leaving tracks may still attract attention (subject to the GM).
-
-    Repeating the hex still briefly makes you visible.
-  upgrades: '* +1 rounds to duration. Can be taken multiple times.'
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
-      source below for comparison; this proposal stays pending and is not an active spell.
-    conversion:
-      name: Brief vanishing
-      magic_class: Arcane
-      level: '1'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: Self
-      duration: Concentration, up to 1d3 rounds
-      effect: Become invisible for 1d3 rounds. Attacking, casting another spell, or using an object from your
-        person or inventory ends the spell. Disturbing objects, leaving tracks, smells and noise can still reveal
-        your presence as the GM decides. Casting this spell again briefly makes you visible before the new invisibility
-        begins.
-      higher_levels: For each spell-slot level above 1, increase the duration by 1 round.
-      design_notes: A short invisibility spell; keeps the original object-use restriction and visible recasting
-        gap. Concentration is proposed. All classification, costs and scaling here are proposals awaiting author
-        review. The original effect, costs, cooldown and upgrade list remain below for comparison.
-    questions:
-    - Approve, revise, merge or reject Brief vanishing as Arcane 1?
-    - Approve the brief random duration and concentration, or merge into the existing invisibility family?
-    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
-      the replacement spell.
-    - 'Existing-rule comparison: Minor Invisibility (Arcane 1) and Illusory Decoy (Arcane 3) supply short self-invisibility.
-      Concealment Rune (Arcane 4) and Go Unseen (Mystic 6) also cover magical nondetection. Compare their targeting,
-      timing and detection limits before choosing Vanish''s role.'
-- name: Lifesight
-  group: Hex spell drafts
-  id: hex_lifesight
-  hex_tier: major
-  lvl: '0'
-  types:
-  - Divination
-  - Hex 2
-  casting: bonus action
-  duration: 1 round
-  cooldown: 1d12 >11
-  target: self
-  range: self
-  effect: |-
-    As a bonus action, blink with enchanted eyes until the end of your turn, gaining darkvision and perceiving which creatures have heartbeats and which do not and extending the critical range of melee attacks against such creatures by 1 for the duration.
-
-    If you slay a creature while under this effect, you gain a permanent +1 bonus to max HP, up to a total maximum of +2.
-  upgrades: |-
-    * Increase duration by 1 round (till the end of your next turn.) Can be taken multiple times.
-    * Increase total max HP that can be gained by 3. Can be taken multiple times.
-    * Gain permanent darkvision at 60 ft. Can be taken multiple times.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Author-directed rewrite for further review.
-    conversion:
-      name: Lifesight
-      magic_class:
-      - Mystic
-      - Occult
-      level: '0'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: Self
-      duration: Until the end of your next turn
-      effect: |-
-        You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.
-
-        When you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.
-      upgrades: |-
-        At character levels 4 and 8, choose one of the following upgrades.
-
-        Longer Duration increases the duration by 1 round. Can be taken multiple times.
-
-        Greater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.
-
-        Permanent Darkvision grants permanent darkvision to 60 feet. Can be taken multiple times.
-      design_notes: Divination cantrip proposed for both Mystic and Occult. The original three upgrades are
-        restored for review.
-    questions:
-    - What does a second pick of Permanent Darkvision grant?
-    - What happens if a character learns Lifesight from both traditions?
-- name: Rune of Njorn
-  group: Hex spell drafts
-  id: hex_rune_of_njorn
-  hex_tier: major
-  lvl: '0'
-  types:
-  - Necromancy
-  - Evocation
-  - Hex 2
-  casting: bonus action
-  duration: instant
-  target: 5 ft surface tile
-  range: 30 ft
-  effect: |-
-    As a bonus action, mark an area within range with a rune that affects up to a 10 ft square area. Creatures that enter or start their turn in the area marked by the rune take 1d8 cold damage and have disadvantage on Dexterity saves while in the area. You can break the rune as a bonus action or reaction to force creatures within the marked area to make a Dexterity save. On a failure, they take 2d10 cold damage and are hexed to have disadvantage to saves vs spells for the next 1d10 rounds.
-
-    Only one rune can be placed at a time.
-  upgrades: |-
-    * Increase both instances of damage by 1 die. Can be taken multiple times.
-    * Increase cast range by 15 ft and max rune area size by 5 ft. Can be taken multiple times.
-    * Increase number of runes/areas you can mark to 2.
-    * Allows you to split the rune into smaller 5 ft tiles within range, equivalent to the area covered, but doing so reduces the damage dice used by 1 size category.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
-      source below for comparison; this proposal stays pending and is not an active spell.
-    conversion:
-      name: Njorn's frost rune
-      magic_class: Arcane
-      level: '3'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: 30 feet
-      duration: Concentration, up to 1 minute
-      effect: Mark one 10-foot-square surface area within range with a frost rune. A creature that enters the
-        marked area for the first time on a turn or starts its turn there takes 1d8 cold damage and has disadvantage
-        on Dexterity saves while in the area. You can break the rune as a bonus action or reaction. Creatures
-        then in the marked area make a Dexterity save; on a failure, they take 2d10 cold damage and have disadvantage
-        on saves against spells for 1d10 rounds. The rune then ends. You can maintain only one rune at a time.
-      higher_levels: For each spell-slot level above 3, add 1d8 to the ongoing damage and 1d10 to the breaking
-        damage. With a slot of level 5 or higher, the marked square may be 15 feet on each side.
-      design_notes: Adds a finite concentration duration and a once-per-turn entry limit. Uses the 10-foot square
-        in the effect over the 5-foot target header. The powerful post-detonation save penalty remains visible
-        for review. All classification, costs and scaling here are proposals awaiting author review. The original
-        effect, costs, cooldown and upgrade list remain below for comparison.
-    questions:
-    - Approve, revise, merge or reject Njorn's frost rune as Arcane 3?
-    - Should the post-detonation penalty require continuing concentration, repeat saves, or a shorter duration?
-      Confirm reaction timing and whether the rune's own Dexterity save has disadvantage.
-    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
-      the replacement spell.
-- name: Rune of Yjs
-  group: Hex spell drafts
-  id: hex_rune_of_yjs
-  hex_tier: major
-  lvl: '0'
-  types:
-  - Abjuration
-  - Hex 2
-  casting: bonus action
-  duration: instant
-  cooldown: 1d10 <2
-  target: self
-  range: self
-  effect: As a bonus action, grant yourself 1d8 temporary health which lasts 1d10 rounds, and grant yourself
-    a +1 bonus vs necromancy spells and spells cast by undead or eldritch creatures.
-  upgrades: |-
-    * Increase temporary health by 1d8. Can be taken multiple times.
-    * Increase the bonus by 1. Can be taken multiple times.
-    * Increase duration by 1d10 rounds
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Author-directed draft combining Rune of Yjs with Temperance
-      for further review.
-    conversion:
-      name: Rune of Yjs
-      magic_class: Oath
-      level: '1'
-      casting: Action
-      components: Verbal, somatic
-      range: Reach
-      duration: 3d4 rounds
-      effect: Bless a creature within reach for 3d4 rounds. At the start of each of its turns, if it has less
-        than 1 temporary HP, it gains 2 temporary HP. Any temporary HP granted by this spell disappears when
-        the spell ends. While the spell lasts, the creature gains +1 on saves against necromancy spells and
-        spells cast by undead or eldritch creatures.
-      design_notes: Oath 1 Abjuration. This proposed replacement for Temperance uses its temporary HP rule together
-        with the Rune of Yjs saving-throw bonus.
-    questions:
-    - Review the combined Rune of Yjs proposal with start-of-turn temporary HP and expiration when the spell
-      ends before approving it as a replacement for Temperance.
-- name: Warping Circle
-  group: Hex spell drafts
-  id: hex_warping_circle
-  hex_tier: major
-  lvl: '0'
-  types:
-  - Abjuration
-  - Hex 2
-  casting: bonus action
-  duration: instant
-  cooldown: 1d10 <3
-  target: 10 ft surface area
-  range: touch
-  effect: |-
-    As a bonus action, mark a 10 ft diameter circle surface adjacent or overlapping you. While standing within it, all hexes cast are upgraded an additional time.
-
-    Ethereal creatures lose physical damage immunity or resistance and lose cold, acid, and lightning resistances while in the area.
-  upgrades: |-
-    * Increase diameter by 5 ft. Can be taken multiple times.
-    * Undead creatures within the circle lose poison and acid resistances or immunities.
-    * Eldritch creatures within the circle either have their psychic immunity downgraded to a resistance, or lose resistance.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
-      source below for comparison; this proposal stays pending and is not an active spell.
-    conversion:
-      name: Warping circle
-      magic_class: Occult
-      level: '3'
-      casting: Bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: Touch
-      duration: Concentration, up to 1 minute
-      effect: Mark a 10-foot-diameter circle on a surface adjacent to or beneath you. Ethereal creatures in the
-        circle lose immunity and resistance to physical damage, and lose resistance to cold, acid and lightning
-        damage, while they remain inside it.
-      higher_levels: For each spell-slot level above 3, increase the diameter by 5 feet. With a slot of level
-        4 or higher, undead in the circle also lose poison and acid resistance and immunity. With a slot of level
-        5 or higher, eldritch creatures in it lose psychic resistance, while psychic immunity becomes resistance
-        instead.
-      design_notes: Removes the universal extra-hex-upgrade aura rather than translating it into an unrestricted
-        boost to every spell. The remaining defence-stripping circle receives a proposed finite duration. All
-        classification, costs and scaling here are proposals awaiting author review. The original effect, costs,
-        cooldown and upgrade list remain below for comparison.
-    questions:
-    - Approve, revise, merge or reject Warping circle as Occult 3?
-    - Delete the old upgrade aura, or replace it with a narrow named-spell benefit? Should defence stripping permit
-      a save and affect allies as well as enemies?
-    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
-      the replacement spell.
 - name: Blink Hex
   group: Hex spell drafts
   id: hex_blink_hex
@@ -738,6 +149,156 @@ entries:
       use. Should this instead become a separately defined summon?
     - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
       the replacement spell.
+- name: Disruption
+  group: Hex spell drafts
+  id: hex_disruption
+  hex_tier: minor
+  lvl: '0'
+  types:
+  - Necromancy
+  - Hex 1
+  casting: bonus action
+  duration: 1 round
+  cost: 1 rest die or 1 fatigue
+  target: creature or magical
+  range: 15 ft
+  effect: As a bonus action, force a creature maintaining concentration within 15 ft to make a concentration
+    check. Alternatively, make an Arcana check vs an ongoing tile, creature, or object affecting spells DC.
+    On a success, it is dissipated for 1 round, after which it returns to full effect.
+  upgrades: |-
+    * Double range, geometrically. Can be taken multiple times.
+    * Increase dissipation duration by 1 round.
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Author-directed rewrite for further review.
+    conversion:
+      name: Disruption
+      magic_class: Arcane
+      level: '1'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: 15 feet
+      duration: Concentration, up to the suppression duration
+      effect: |-
+        Choose one of the following effects against a target within range.
+
+        Break Concentration. Choose a creature concentrating on a spell. It makes a concentration check. On a failure, end a level-1 spell it is concentrating on, or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.
+
+        Disrupt an Effect. Choose an ongoing spell effect on a tile or object. Make a concentration check against that spell's DC. On a success, end a level-1 spell, or suppress a level-2 or level-3 spell for 1d3 rounds.
+
+        Disrupt a Curse. Choose a curse affecting a creature. Make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse, or suppress a higher-level curse for 1d10 minutes.
+
+        You must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes.
+      design_notes: Arcane 1 dispelling draft. The three target-dependent modes retain their existing rolls,
+        limits and suppression durations; the layout now matches a choose-one multi-effect spell.
+    questions:
+    - What DC does the concentrating creature check against?
+    - Does suppression cover the entire spell or only its effect on the chosen creature, object or tile?
+    - Does the original caster have to maintain concentration during suppression, and does that spell's duration
+      continue to elapse?
+- name: Greater Rune of Chaos
+  group: Hex spell drafts
+  id: hex_greater_rune_of_chaos
+  hex_tier: greater
+  lvl: '0'
+  types:
+  - Evocation
+  - Necromancy
+  - Hex 3
+  casting: bonus action and action
+  cost: 1 rest die
+  duration: instant
+  cooldown: 1d12 >11
+  target: special
+  range: 25 ft
+  effect: As a bonus action and action, spend 1 rest die, invoke a great rune of chaos. For any number of different
+    tiles of choice within range, roll a 1d10 chance die. On a 7 or higher, deal 1d8 radiant and 1d8 necrotic
+    damage to creatures and objects on the chosen tile. Repeat the chance die effect for every tile.
+  upgrades: |-
+    * Increase range by 25 ft. Can be taken multiple times.
+    * Add 1d8 fire damage to the damage dealt.
+    * Add 1d8 psychic damage to the damage dealt.
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
+      source below for comparison; this proposal stays pending and is not an active spell.
+    conversion:
+      name: Chaos lattice
+      magic_class: Occult
+      level: '3'
+      casting: Action and bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: 25 feet
+      duration: Instantaneous
+      effect: Choose any number of different 5-foot surface tiles within range. Roll a separate d10 for each tile.
+        On a 7 or higher, creatures and objects on that tile take 1d8 radiant and 1d8 necrotic damage. A creature
+        or object occupying more than one chosen tile can take this damage only once per casting.
+      higher_levels: For each spell-slot level above 3, increase the range by 25 feet. With a slot of level 4
+        or higher, add 1d8 fire damage. With a slot of level 5 or higher, also add 1d8 psychic damage.
+      design_notes: Retains the separate per-tile chance mechanic, which resolves this effect rather than recharging
+        it. Adds a once-per-creature limit to prevent large creatures multiplying damage by occupied tiles. All
+        classification, costs and scaling here are proposals awaiting author review. The original effect, costs,
+        cooldown and upgrade list remain below for comparison.
+    questions:
+    - Approve, revise, merge or reject Chaos lattice as Occult 3?
+    - Approve the per-creature limit and tile size, and should the caster choose all tiles before rolling? Is
+      a save needed in addition to the chance roll?
+    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
+      the replacement spell.
+- name: Greater Rune of Yjs
+  group: Hex spell drafts
+  id: hex_greater_rune_of_yjs
+  hex_tier: greater
+  lvl: '0'
+  types:
+  - Abjuration
+  - Hex 3
+  casting: bonus action
+  cost: 1 rest die
+  duration: instant
+  cooldown: 1d12 >10
+  target: 10 ft surface tile
+  range: 30 ft
+  effect: As a bonus action, spend a rest die and sign a greater rune of Yjs at a target 10 ft square area within
+    range. Creatures within the area that died within 1 round are revived to 0hp. All creatures within the area
+    are healed for 2d10 health and are allowed to remake another save vs an ongoing effect.
+  upgrades: '* Increase healing by 1d10, and increase duration within which a target can be revived by 1 turn.
+    Can be taken multiple times.'
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
+      source below for comparison; this proposal stays pending and is not an active spell.
+    conversion:
+      name: Yjs's returning rune
+      magic_class: Oath
+      level: '5'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: 30 feet
+      duration: Instantaneous
+      effect: Mark a 10-foot-square area within range. Creatures in it that died within the past round return
+        to life at 0 HP. Then heal all creatures in the area for 2d10 HP. Each affected creature may also remake
+        one save against one ongoing effect on it.
+      higher_levels: With a level-6 spell slot, increase healing by 1d10 and extend the revival window by 1 round.
+      design_notes: Area revival and another save suggest Oath 5 despite modest healing. Makes the sequence explicit;
+        one effect per extra save is a proposed interpretation of the original singular wording. All classification,
+        costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and
+        upgrade list remain below for comparison.
+    questions:
+    - Approve, revise, merge or reject Yjs's returning rune as Oath 5?
+    - Which deaths and bodies are eligible, does the returning creature then receive the healing, and should revival
+      require consumed material or other limits? Is the extra save against one or every ongoing effect?
+    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
+      the replacement spell.
 - name: Hex of Death
   group: Hex spell drafts
   id: hex_of_death
@@ -795,25 +356,74 @@ entries:
       5 Power Word: Contract has a conditional forced death save; Occult 2 Necrotic Curse overlaps on one-target
       necrotic damage and a critical-failure payoff. Death Omen also combines poison and Fatigue damage. Review
       those differences before adding another spell.'
-- name: Greater Rune of Yjs
+- name: Hex of Distraction
   group: Hex spell drafts
-  id: hex_greater_rune_of_yjs
-  hex_tier: greater
+  id: hex_of_distraction
+  hex_tier: minor
+  lvl: '0'
+  types:
+  - Enchantment
+  - Hex 1
+  casting: bonus action
+  cooldown: 1d3 >2
+  duration: 1 hour
+  target: creature
+  range: 15 ft
+  effect: |-
+    As a bonus action force a creature within range to make a Wisdom save. On a failure, it is hexed for 1 hour to take a 1d3 penalty to attacks and skill checks.
+
+    A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
+  upgrades: '* Double range, geometrically. Can be taken multiple times.'
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
+      source below for comparison; this proposal stays pending and is not an active spell.
+    conversion:
+      name: Distracting curse
+      magic_class: Occult
+      level: '1'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: 15 feet
+      duration: Concentration, up to 1 minute
+      effect: One creature within range must make a Wisdom save. On a failure, it takes a 1d3 penalty to attack
+        rolls and skill checks for the duration. You can affect only one creature with this spell at a time; a
+        new successful casting ends your previous casting. This penalty cannot stack with another casting of this
+        spell.
+      higher_levels: For each spell-slot level above 1, increase the range by 15 feet.
+      design_notes: A sustained attack/check penalty is proposed as Occult 1 rather than a freely repeated cantrip.
+        Concentration and the shorter duration replace its recovery roll. All classification, costs and scaling
+        here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain
+        below for comparison.
+    questions:
+    - Approve, revise, merge or reject Distracting curse as Occult 1?
+    - Keep the original one-hour duration instead, and should the target receive repeat saves?
+    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
+      the replacement spell.
+- name: Hex of Noth
+  group: Hex spell drafts
+  id: hex_of_noth
+  hex_tier: minor
   lvl: '0'
   types:
   - Abjuration
-  - Hex 3
+  - Necromancy
+  - Hex 1
   casting: bonus action
-  cost: 1 rest die
-  duration: instant
-  cooldown: 1d12 >10
-  target: 10 ft surface tile
-  range: 30 ft
-  effect: As a bonus action, spend a rest die and sign a greater rune of Yjs at a target 10 ft square area within
-    range. Creatures within the area that died within 1 round are revived to 0hp. All creatures within the area
-    are healed for 2d10 health and are allowed to remake another save vs an ongoing effect.
-  upgrades: '* Increase healing by 1d10, and increase duration within which a target can be revived by 1 turn.
-    Can be taken multiple times.'
+  cooldown: 1d3 >3
+  duration: 1d12 rounds
+  target: creature
+  range: 15 ft
+  effect: |-
+    As a bonus action, force a creature within range to make a Charisma save. On a failure, it is hexed for 1d12 rounds, having a 1d3 penalty to their spell, ability, maneuver, or block DC.
+
+    A creature cannot be hexed in such a way more than once. And you cannot hex more than one creature at a time in this way.
+  upgrades: |-
+    * Increase range to 60 ft.
+    * Increase penalty to 1d4.
   source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
     below are evidence for this pending spell conversion, not playable spell grants.
   review_kind: source-spell
@@ -822,77 +432,25 @@ entries:
     decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
       source below for comparison; this proposal stays pending and is not an active spell.
     conversion:
-      name: Yjs's returning rune
-      magic_class: Oath
-      level: '5'
+      name: Noth's malediction
+      magic_class: Occult
+      level: '2'
       casting: Bonus action
       components: Verbal, Somatic; one free casting hand
-      range: 30 feet
-      duration: Instantaneous
-      effect: Mark a 10-foot-square area within range. Creatures in it that died within the past round return
-        to life at 0 HP. Then heal all creatures in the area for 2d10 HP. Each affected creature may also remake
-        one save against one ongoing effect on it.
-      higher_levels: With a level-6 spell slot, increase healing by 1d10 and extend the revival window by 1 round.
-      design_notes: Area revival and another save suggest Oath 5 despite modest healing. Makes the sequence explicit;
-        one effect per extra save is a proposed interpretation of the original singular wording. All classification,
-        costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and
-        upgrade list remain below for comparison.
+      range: 15 feet
+      duration: Concentration, up to 1 minute
+      effect: One creature within range must make a Charisma save. On a failure, reduce its spell, ability, maneuver
+        and Block DCs by 1d3 for the duration. Roll the penalty once when the spell takes effect. Only one creature
+        can be affected by your casting at a time, and multiple castings cannot stack on it.
+      higher_levels: With a slot of level 3 or higher, the range is 60 feet. With a slot of level 4 or higher,
+        the penalty is 1d4.
+      design_notes: Keeps the unusual DC-reduction identity. A slot and concentration replace the original recovery
+        roll and random duration. All classification, costs and scaling here are proposals awaiting author review.
+        The original effect, costs, cooldown and upgrade list remain below for comparison.
     questions:
-    - Approve, revise, merge or reject Yjs's returning rune as Oath 5?
-    - Which deaths and bodies are eligible, does the returning creature then receive the healing, and should revival
-      require consumed material or other limits? Is the extra save against one or every ongoing effect?
-    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
-      the replacement spell.
-- name: Greater Rune of Chaos
-  group: Hex spell drafts
-  id: hex_greater_rune_of_chaos
-  hex_tier: greater
-  lvl: '0'
-  types:
-  - Evocation
-  - Necromancy
-  - Hex 3
-  casting: bonus action and action
-  cost: 1 rest die
-  duration: instant
-  cooldown: 1d12 >11
-  target: special
-  range: 25 ft
-  effect: As a bonus action and action, spend 1 rest die, invoke a great rune of chaos. For any number of different
-    tiles of choice within range, roll a 1d10 chance die. On a 7 or higher, deal 1d8 radiant and 1d8 necrotic
-    damage to creatures and objects on the chosen tile. Repeat the chance die effect for every tile.
-  upgrades: |-
-    * Increase range by 25 ft. Can be taken multiple times.
-    * Add 1d8 fire damage to the damage dealt.
-    * Add 1d8 psychic damage to the damage dealt.
-  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
-    below are evidence for this pending spell conversion, not playable spell grants.
-  review_kind: source-spell
-  review:
-    status: draft
-    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
-      source below for comparison; this proposal stays pending and is not an active spell.
-    conversion:
-      name: Chaos lattice
-      magic_class: Occult
-      level: '3'
-      casting: Action and bonus action
-      components: Verbal, Somatic; one free casting hand
-      range: 25 feet
-      duration: Instantaneous
-      effect: Choose any number of different 5-foot surface tiles within range. Roll a separate d10 for each tile.
-        On a 7 or higher, creatures and objects on that tile take 1d8 radiant and 1d8 necrotic damage. A creature
-        or object occupying more than one chosen tile can take this damage only once per casting.
-      higher_levels: For each spell-slot level above 3, increase the range by 25 feet. With a slot of level 4
-        or higher, add 1d8 fire damage. With a slot of level 5 or higher, also add 1d8 psychic damage.
-      design_notes: Retains the separate per-tile chance mechanic, which resolves this effect rather than recharging
-        it. Adds a once-per-creature limit to prevent large creatures multiplying damage by occupied tiles. All
-        classification, costs and scaling here are proposals awaiting author review. The original effect, costs,
-        cooldown and upgrade list remain below for comparison.
-    questions:
-    - Approve, revise, merge or reject Chaos lattice as Occult 3?
-    - Approve the per-creature limit and tile size, and should the caster choose all tiles before rolling? Is
-      a save needed in addition to the chance roll?
+    - Approve, revise, merge or reject Noth's malediction as Occult 2?
+    - Does one penalty apply to all listed DCs, and should creatures receive repeat saves? Confirm the proposed
+      roll-once rule.
     - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
       the replacement spell.
 - name: Hex of Paralysis
@@ -938,6 +496,265 @@ entries:
     - Approve, revise, merge or reject Paralyzing sigil as Occult 2?
     - Who chooses Constitution or Wisdom, can the target change its choice on repeat saves, and should creature
       type or size restrict this effect?
+    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
+      the replacement spell.
+- name: Hex of Syndr
+  group: Hex spell drafts
+  id: hex_of_syndr
+  hex_tier: minor
+  lvl: '0'
+  types:
+  - Evocation
+  - Hex 1
+  casting: bonus action
+  cooldown: 1d2 >1
+  duration: instant
+  target: special
+  range: 15 ft cone or touch
+  effect: As a bonus action, spark a flame, dealing 1d4 fire damage to creatures in a 10 ft cone, or in a controlled
+    manner in your palm, allowing you to ignite an object at will.
+  upgrades: |-
+    * Increase damage dice by 1 size category. Can be taken twice.
+    * Increase range by 5 ft. Can be taken multiple times.
+    * Allow invoking the hex in reverse: either extinguishing a target tile where you would ignite instead, or dealing cold damage when you would deal fire damage with the spell. Doing so deals double damage to fire elementals.
+    * Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other fire or ignite spells or abilities you cast.
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Author-directed rewrite for further review.
+    conversion:
+      name: Syndr's Spark
+      magic_class: Mystic
+      level: '0'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: Self (10-foot cone) or touch
+      duration: Instantaneous
+      effect: Release a small flame in a 10-foot cone. Each creature in the cone takes 1d3 fire damage. Alternatively,
+        create a controlled flame in your palm to ignite a flammable object you touch that is not worn or carried.
+      upgrades: |-
+        At character levels 3, 7 and 11, choose one upgrade.
+
+        Larger Damage Die increases the damage die by one size. You can choose this upgrade twice.
+
+        Longer Range extends the cone by 5 feet. Can be taken multiple times.
+
+        With Reverse Invocation, you can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.
+
+        Narrow Cone lets you narrow the cone and extend it by 10 feet.
+
+        With Controlled Flame, when you cast the cone, choose one creature in it. That creature takes no damage from this casting.
+      design_notes: Mystic Evocation cantrip. Controlled Flame is a provisional upgrade for playtesting.
+    questions:
+    - What width or grid shape counts as a narrow cone, and can it combine with Longer Range?
+    - Should the 3, 7 and 11 selection schedule and the two-pick limit for Larger Damage Die stay?
+    - Keep the extinguishing use of Reverse Invocation and the Controlled Flame test upgrade?
+- name: Hex of Wotan
+  group: Hex spell drafts
+  id: hex_of_wotan
+  hex_tier: minor
+  lvl: '0'
+  types:
+  - Evocation
+  - Hex 1
+  casting: bonus action
+  cooldown: 1d3 <2
+  duration: 1 turn
+  target: self
+  range: self
+  effect: As a bonus action, empower your next melee or thrown attack to deal 1d10 extra lightning damage. The
+    bonus is lost if you do not attack by the end of your turn, and you suffer 1d4 lightning damage instead.
+  upgrades: '* You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1 size
+    category. Can be taken multiple times. The maximum cooldown die is 1d12.'
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Author-directed rewrite for further review.
+    conversion:
+      name: Wotan's Charge
+      magic_class: Oath
+      level: '1'
+      casting: Bonus action or reaction to taking lightning damage
+      components: Verbal, Somatic; one free casting hand
+      range: Self
+      duration: One round per damage die in the weapon's charge
+      effect: |-
+        You must be holding a metal weapon. Charge it with three charges. Each charge is worth 1d6 lightning damage.
+
+        If you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.
+
+        The charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage. A creature can take this electrification damage only once per round.
+
+        The next attack that hits with the weapon deals the charge as extra lightning damage, then discharges the weapon and ends the spell. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage.
+      design_notes: Oath 1 Evocation draft. One charge now explicitly means 1d6 lightning damage; the initial
+        three charges retain the 3d6 base. A hit ends the spell and electrification can damage a creature only
+        once per round.
+    questions:
+    - At what step of damage resolution does the reaction trigger? How do odd numbers of incoming dice count,
+      and how long does the lightning resistance last?
+    - Can the electrified area damage its caster?
+    - If every attack misses before the charge expires, do you take the backlash? How should a ranged or thrown
+      attack resolve losing hold of the weapon?
+- name: Lifesight
+  group: Hex spell drafts
+  id: hex_lifesight
+  hex_tier: major
+  lvl: '0'
+  types:
+  - Divination
+  - Hex 2
+  casting: bonus action
+  duration: 1 round
+  cooldown: 1d12 >11
+  target: self
+  range: self
+  effect: |-
+    As a bonus action, blink with enchanted eyes until the end of your turn, gaining darkvision and perceiving which creatures have heartbeats and which do not and extending the critical range of melee attacks against such creatures by 1 for the duration.
+
+    If you slay a creature while under this effect, you gain a permanent +1 bonus to max HP, up to a total maximum of +2.
+  upgrades: |-
+    * Increase duration by 1 round (till the end of your next turn.) Can be taken multiple times.
+    * Increase total max HP that can be gained by 3. Can be taken multiple times.
+    * Gain permanent darkvision at 60 ft. Can be taken multiple times.
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Author-directed rewrite for further review.
+    conversion:
+      name: Lifesight
+      magic_class:
+      - Mystic
+      - Occult
+      level: '0'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: Self
+      duration: Until the end of your next turn
+      effect: |-
+        You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.
+
+        When you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.
+      upgrades: |-
+        At character levels 4 and 8, choose one of the following upgrades.
+
+        Longer Duration increases the duration by 1 round. Can be taken multiple times.
+
+        Greater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.
+
+        Permanent Darkvision grants permanent darkvision to 60 feet. Can be taken multiple times.
+      design_notes: Divination cantrip proposed for both Mystic and Occult. The original three upgrades are
+        restored for review.
+    questions:
+    - What does a second pick of Permanent Darkvision grant?
+    - What happens if a character learns Lifesight from both traditions?
+- name: Light
+  group: Hex spell drafts
+  id: hex_light
+  hex_tier: minor
+  lvl: '0'
+  types:
+  - Evocation
+  - Hex 1
+  casting: bonus action
+  duration: 1 minute
+  target: object
+  range: touch
+  effect: As a bonus action, imbue an object with light for 1 minute. It sheds a light of choice in a 30 ft
+    radius for the duration. If cast on a projectile, it deals +1d3 radiant damage.
+  upgrades: |-
+    * Increase radiant damage dealt by 1 die size category and increase duration by 1 minute. Can be taken multiple times.
+    * You can instead make a melee spell attack, dealing 1d3 radiant damage. The damage cannot be blocked.
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
+      source below for comparison; this proposal stays pending and is not an active spell.
+    conversion:
+      name: Runelight
+      magic_class: Oath
+      level: '0'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: Touch
+      duration: 1 minute
+      effect: Touch an object and make it shed light of a color you choose in a 30-foot radius for the duration.
+        If the object is a projectile, its next hit before the spell ends deals an extra 1d3 radiant damage, then
+        the light ends. Only one object can carry your Runelight at a time.
+      upgrades: |-
+        At character levels 3, 7 and 11, choose one upgrade:
+
+        * Increase the radiant die one size and the duration by 1 minute. Can be taken multiple times.
+        * Gain the option to cast as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.
+      design_notes: Renamed to distinguish it from existing light spells. The one-object limit and one-hit projectile
+        discharge are proposed safeguards against stockpiling unlimited empowered ammunition. All classification,
+        costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and
+        upgrade list remain below for comparison.
+    questions:
+    - Approve, revise, merge or reject Runelight as Oath cantrip?
+    - Keep the projectile damage on a cantrip, merge with an existing light spell, or split illumination and radiant
+      attack into separate spells?
+    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
+      the replacement spell.
+- name: Rune of Njorn
+  group: Hex spell drafts
+  id: hex_rune_of_njorn
+  hex_tier: major
+  lvl: '0'
+  types:
+  - Necromancy
+  - Evocation
+  - Hex 2
+  casting: bonus action
+  duration: instant
+  target: 5 ft surface tile
+  range: 30 ft
+  effect: |-
+    As a bonus action, mark an area within range with a rune that affects up to a 10 ft square area. Creatures that enter or start their turn in the area marked by the rune take 1d8 cold damage and have disadvantage on Dexterity saves while in the area. You can break the rune as a bonus action or reaction to force creatures within the marked area to make a Dexterity save. On a failure, they take 2d10 cold damage and are hexed to have disadvantage to saves vs spells for the next 1d10 rounds.
+
+    Only one rune can be placed at a time.
+  upgrades: |-
+    * Increase both instances of damage by 1 die. Can be taken multiple times.
+    * Increase cast range by 15 ft and max rune area size by 5 ft. Can be taken multiple times.
+    * Increase number of runes/areas you can mark to 2.
+    * Allows you to split the rune into smaller 5 ft tiles within range, equivalent to the area covered, but doing so reduces the damage dice used by 1 size category.
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
+      source below for comparison; this proposal stays pending and is not an active spell.
+    conversion:
+      name: Njorn's frost rune
+      magic_class: Arcane
+      level: '3'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: 30 feet
+      duration: Concentration, up to 1 minute
+      effect: Mark one 10-foot-square surface area within range with a frost rune. A creature that enters the
+        marked area for the first time on a turn or starts its turn there takes 1d8 cold damage and has disadvantage
+        on Dexterity saves while in the area. You can break the rune as a bonus action or reaction. Creatures
+        then in the marked area make a Dexterity save; on a failure, they take 2d10 cold damage and have disadvantage
+        on saves against spells for 1d10 rounds. The rune then ends. You can maintain only one rune at a time.
+      higher_levels: For each spell-slot level above 3, add 1d8 to the ongoing damage and 1d10 to the breaking
+        damage. With a slot of level 5 or higher, the marked square may be 15 feet on each side.
+      design_notes: Adds a finite concentration duration and a once-per-turn entry limit. Uses the 10-foot square
+        in the effect over the 5-foot target header. The powerful post-detonation save penalty remains visible
+        for review. All classification, costs and scaling here are proposals awaiting author review. The original
+        effect, costs, cooldown and upgrade list remain below for comparison.
+    questions:
+    - Approve, revise, merge or reject Njorn's frost rune as Arcane 3?
+    - Should the post-detonation penalty require continuing concentration, repeat saves, or a shorter duration?
+      Confirm reaction timing and whether the rune's own Dexterity save has disadvantage.
     - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
       the replacement spell.
 - name: Rune of Savat
@@ -996,6 +813,136 @@ entries:
       manipulation or define its units and eligible effects?
     - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
       the replacement spell.
+- name: Rune of Yjs
+  group: Hex spell drafts
+  id: hex_rune_of_yjs
+  hex_tier: major
+  lvl: '0'
+  types:
+  - Abjuration
+  - Hex 2
+  casting: bonus action
+  duration: instant
+  cooldown: 1d10 <2
+  target: self
+  range: self
+  effect: As a bonus action, grant yourself 1d8 temporary health which lasts 1d10 rounds, and grant yourself
+    a +1 bonus vs necromancy spells and spells cast by undead or eldritch creatures.
+  upgrades: |-
+    * Increase temporary health by 1d8. Can be taken multiple times.
+    * Increase the bonus by 1. Can be taken multiple times.
+    * Increase duration by 1d10 rounds
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Author-directed draft combining Rune of Yjs with Temperance
+      for further review.
+    conversion:
+      name: Rune of Yjs
+      magic_class: Oath
+      level: '1'
+      casting: Action
+      components: Verbal, somatic
+      range: Reach
+      duration: 3d4 rounds
+      effect: Bless a creature within reach for 3d4 rounds. At the start of each of its turns, if it has less
+        than 1 temporary HP, it gains 2 temporary HP. Any temporary HP granted by this spell disappears when
+        the spell ends. While the spell lasts, the creature gains +1 on saves against necromancy spells and
+        spells cast by undead or eldritch creatures.
+      design_notes: Oath 1 Abjuration. This proposed replacement for Temperance uses its temporary HP rule together
+        with the Rune of Yjs saving-throw bonus.
+    questions:
+    - Review the combined Rune of Yjs proposal with start-of-turn temporary HP and expiration when the spell
+      ends before approving it as a replacement for Temperance.
+- name: Sanguine Blade
+  group: Hex spell drafts
+  id: hex_sanguine_blade
+  hex_tier: minor
+  lvl: '0'
+  types:
+  - Transmutation
+  - Hex 1
+  casting: bonus action
+  cooldown: 1d4 >3
+  duration: 1 round
+  target: self
+  range: self
+  effect: 'As a bonus action, grant your next melee slashing weapon attack an extra feature for 1 round: If
+    unblocked, creatures hit take an extra 1d4 force damage and must make a Constitution save or receive the
+    bleed condition. On a critical Constitution failure, the attack critically strikes instead.'
+  upgrades: '* Increase bonus damage by 1d4 and effect DC by 1.'
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Author-directed rewrite for further review.
+    conversion:
+      name: Sanguine Blade
+      magic_class: Occult
+      level: '1'
+      casting: Action
+      components: Verbal, Somatic; one free casting hand
+      range: The weapon's range
+      duration: Instantaneous
+      effect: |-
+        Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.
+
+        If the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, use a ×3 critical multiplier.
+      design_notes: Occult 1 Transmutation draft. The weapon attack happens as part of the spell's action.
+    questions:
+    - Does the ×3 multiplier replace a weapon's own critical multiplier, including one already at ×3 or higher?
+    - Can a ranged or thrown piercing weapon use this spell?
+- name: Vanish
+  group: Hex spell drafts
+  id: hex_vanish
+  hex_tier: minor
+  lvl: '0'
+  types:
+  - Illusion
+  - Hex 1
+  casting: bonus action
+  duration: 1d3 turns
+  target: self
+  range: self
+  effect: |-
+    As a bonus action, shroud yourself and become invisible for 1d3 rounds. Attacking, casting other spells, or using objects from your person or inventory (such as potions, wands, scrolls, or similar) will end the effect. Disturbing objects, smells, noise, and leaving tracks may still attract attention (subject to the GM).
+
+    Repeating the hex still briefly makes you visible.
+  upgrades: '* +1 rounds to duration. Can be taken multiple times.'
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
+      source below for comparison; this proposal stays pending and is not an active spell.
+    conversion:
+      name: Brief vanishing
+      magic_class: Arcane
+      level: '1'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: Self
+      duration: Concentration, up to 1d3 rounds
+      effect: Become invisible for 1d3 rounds. Attacking, casting another spell, or using an object from your
+        person or inventory ends the spell. Disturbing objects, leaving tracks, smells and noise can still reveal
+        your presence as the GM decides. Casting this spell again briefly makes you visible before the new invisibility
+        begins.
+      higher_levels: For each spell-slot level above 1, increase the duration by 1 round.
+      design_notes: A short invisibility spell; keeps the original object-use restriction and visible recasting
+        gap. Concentration is proposed. All classification, costs and scaling here are proposals awaiting author
+        review. The original effect, costs, cooldown and upgrade list remain below for comparison.
+    questions:
+    - Approve, revise, merge or reject Brief vanishing as Arcane 1?
+    - Approve the brief random duration and concentration, or merge into the existing invisibility family?
+    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
+      the replacement spell.
+    - 'Existing-rule comparison: Minor Invisibility (Arcane 1) and Illusory Decoy (Arcane 3) supply short self-invisibility.
+      Concealment Rune (Arcane 4) and Go Unseen (Mystic 6) also cover magical nondetection. Compare their targeting,
+      timing and detection limits before choosing Vanish''s role.'
 - name: Ward Hex
   group: Hex spell drafts
   id: hex_ward_hex
@@ -1037,3 +984,56 @@ entries:
         the existing 1d6+1-round duration; using a Block no longer ends the ward.
     questions:
     - Can the ward Block an attack that normally cannot be Blocked, and does it use a reaction?
+- name: Warping Circle
+  group: Hex spell drafts
+  id: hex_warping_circle
+  hex_tier: major
+  lvl: '0'
+  types:
+  - Abjuration
+  - Hex 2
+  casting: bonus action
+  duration: instant
+  cooldown: 1d10 <3
+  target: 10 ft surface area
+  range: touch
+  effect: |-
+    As a bonus action, mark a 10 ft diameter circle surface adjacent or overlapping you. While standing within it, all hexes cast are upgraded an additional time.
+
+    Ethereal creatures lose physical damage immunity or resistance and lose cold, acid, and lightning resistances while in the area.
+  upgrades: |-
+    * Increase diameter by 5 ft. Can be taken multiple times.
+    * Undead creatures within the circle lose poison and acid resistances or immunities.
+    * Eldritch creatures within the circle either have their psychic immunity downgraded to a resistance, or lose resistance.
+  source_notes: Historical source only. The global minor/major/greater hex system is retired. Its original rules
+    below are evidence for this pending spell conversion, not playable spell grants.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The global hex system is retired. Provisional spell conversion requested for review. Keep the historical
+      source below for comparison; this proposal stays pending and is not an active spell.
+    conversion:
+      name: Warping circle
+      magic_class: Occult
+      level: '3'
+      casting: Bonus action
+      components: Verbal, Somatic; one free casting hand
+      range: Touch
+      duration: Concentration, up to 1 minute
+      effect: Mark a 10-foot-diameter circle on a surface adjacent to or beneath you. Ethereal creatures in the
+        circle lose immunity and resistance to physical damage, and lose resistance to cold, acid and lightning
+        damage, while they remain inside it.
+      higher_levels: For each spell-slot level above 3, increase the diameter by 5 feet. With a slot of level
+        4 or higher, undead in the circle also lose poison and acid resistance and immunity. With a slot of level
+        5 or higher, eldritch creatures in it lose psychic resistance, while psychic immunity becomes resistance
+        instead.
+      design_notes: Removes the universal extra-hex-upgrade aura rather than translating it into an unrestricted
+        boost to every spell. The remaining defence-stripping circle receives a proposed finite duration. All
+        classification, costs and scaling here are proposals awaiting author review. The original effect, costs,
+        cooldown and upgrade list remain below for comparison.
+    questions:
+    - Approve, revise, merge or reject Warping circle as Occult 3?
+    - Delete the old upgrade aura, or replace it with a narrow named-spell benefit? Should defence stripping permit
+      a save and affect allies as well as enemies?
+    - Approve the proposed spell-slot/cantrip progression and decide which original upgrades should survive in
+      the replacement spell.

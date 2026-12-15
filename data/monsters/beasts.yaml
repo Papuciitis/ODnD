@@ -1,282 +1,207 @@
 section: monsters
 entries:
-- name: Camelfolk Pyromancer
-  group: 'Chronica · Mercenary group #1 - The Shieldwrights'
-  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15893'
-  encounter_theme: [Deserts, Magic & artifice]
-  meta: Humanoid/Beast
-  ac: '10'
-  hp: '48'
-  speed: '25'
+- name: Armored Marsh Behemoth
+  group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30150
+  meta: Huge beast
+  ac: '15'
+  hp: '135'
+  speed: 40 ft; burrow 50 ft
   abilities:
-    str: '12'
+    str: '22'
     dex: '8'
-    con: '14'
-    int: '12'
-    wis: '12'
-    cha: '16'
+    con: '16'
+    int: '2'
+    wis: '10'
+    cha: '6'
   traits:
-  - name: "Food Storage"
-    description: Can survive 14 days without food and 7 days without water before deprivation applies.
-  - name: Control Flames
+  - name: Charge
     description: |-
-      Spell: minor pyromancy (Arcane cantrips).
-
-      Casting: action.
-
-      Range: 30 ft.
-
-      Duration: 1 minute.
-
-      Components: somatic, verbal.
-
-      As an action, produce one of the following effects:
-      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
-      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
-      * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
-      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
-
-      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
-
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
-  - name: Heart of Fire
+      If the behemoth moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a gore attack on the same turn, that target must succeed on a DC 12 Strength saving throw or be knocked Prone. If the target is Prone, the behemoth can make one bite attack against it as a bonus action.
+  - name: "Hold Breath"
     description: |-
-      A creature touching the pyromancer, or landing an unblocked melee strike against it while within 5 ft., takes 5 (1d10) fire damage. This contact damage has no separate attack roll.
-  - name: Fire in the Veins
-    description: |-
-      You gain resistance to fire damage. In addition, spells you cast ignore resistance to fire damage.
-  - name: Twinned Spell
-    description: |-
-      When casting a spell that targets one creature, spend 3 MP to target one additional creature within the spell's range. Reduce the cost by 1 for an Enchantment spell.
-  - name: Flash Recall
-    description: |-
-      When casting a known spell, spend 2 MP to cast it as a bonus action instead of an action. Reduce the cost by 1 for a Divination spell. Shares the same Metamagic pool.
+      The Armored Marsh Behemoth can hold its breath for 30 minutes.
   actions:
-  - name: Battleaxe
-    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d8+1 (1d10+1) Slashing.'
-  - name: Fire Bolt
+  - name: Bite (1x)
+    description: 'Attack +9 to hit; Block DC 17. Reach/range: 5 ft. Unblocked strike: 3d10+5 Piercing.'
+  - name: Gore (1x)
+    description: 'Attack +9 to hit; Block DC 17. Reach/range: 5 ft. Unblocked strike: 3d8+6 Piercing.'
+  - name: Tail (1x)
     description: |-
-      Spell: minor pyromancy (Arcane cantrips).
-
-      Casting: action.
-
-      Range: 30 ft.
-
-      Duration: 1 minute.
-
-      Components: somatic, verbal.
-
-      As an action, produce one of the following effects:
-      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
-      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
-      * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
-      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
-
-      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
-
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
-  - name: Burning Hands (4x)
-    description: |-
-      Spell: Cone of fire (Arcane spells).
-
-      Casting: 1 action.
-
-      Range: 15 ft cone.
-
-      Components: verbal, somatic.
-
-      As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire. If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
-
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
-  - name: Flaming Sphere (4x)
-    description: |-
-      Spell: Fire flask (Occult spells).
-
-      Casting: 1 action.
-
-      Range: 40 feet.
-
-      Duration: concentration.
-
-      Components: Somatic, material(1 flask of oil).
-
-      Throw an enchanted flask of oil at a 10-foot square within 40 feet. Each creature in the square or within 5 feet of it makes a Dexterity save. On a failure, it takes 2d8 + casting bonus fire damage. On a success, it takes half. Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
-
-      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
-  immunities: Extreme Heat; Fire
-  saving_throws: STR +1; DEX -1; CON +5; INT +1; WIS +1; CHA +6
-  height: 8 feet 10 inches
-  weight: 388 pounds
-  metamagic: 6 MP maximum; restore 1d4+1 MP each rest and all MP after a long rest.
-  cr: '3'
+      Attack +9 to hit; Block DC 17. Additional save: DC 16 STR. Reach/range: 10 ft. Unblocked strike: 2d8+5 Bludgeoning (Knocked prone).
+  description: CR 6
+  saving_throws: STR +5; DEX -1; CON +3; INT -4; WIS +0; CHA -2
+  height: Length 40 feet
+  weight: 17600 pounds
+  cr: '6'
   ability_score_status: reconstructed
-  senses: passive Perception 11 (untrained default; special senses not recorded)
+  senses: passive Perception 10 (untrained default; special senses not recorded)
   languages: Not recorded
   block: 0 pool / -1 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  casting_ability: CHA +3
-  spell_attack: '+6'
-  spell_save_dc: '14'
-  spell_references:
-  - source_spell: flaming sphere
-    name: "Fire Flask"
-    group: Occult spells
-    source: draft-spells/lvl-2-occult-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '2'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 40 feet.
-
-      Duration: concentration.
-
-      Components: Somatic, material(1 flask of oil).
-
-      Throw an enchanted flask of oil at a 10-foot square within 40 feet. Each creature in the square or within 5 feet of it makes a Dexterity save. On a failure, it takes 2d8 + casting bonus fire damage. On a success, it takes half.
-      Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
-  - source_spell: control flames
-    name: "Minor Pyromancy"
-    group: Arcane cantrips
-    source: spells/arcane_cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 ft.
-
-      Duration: 1 minute.
-
-      Components: somatic, verbal.
-
-      As an action, produce one of the following effects:
-      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
-      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
-      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
-      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
-      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
-  - source_spell: burning hands
-    name: "Cone of Fire"
-    group: Arcane spells
-    source: draft-spells/lvl-1-arcane-spells.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '1'
-    current_rule: |-
-      Casting: 1 action.
-
-      Range: 15 ft cone.
-
-      Components: verbal, somatic.
-
-      As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.
-      If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
-  - source_spell: fire bolt
-    name: "Minor Pyromancy"
-    group: Arcane cantrips
-    source: spells/arcane_cantrips.yaml
-    rule: |-
-      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
-    level: '0'
-    current_rule: |-
-      Casting: action.
-
-      Range: 30 ft.
-
-      Duration: 1 minute.
-
-      Components: somatic, verbal.
-
-      As an action, produce one of the following effects:
-      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
-      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
-      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
-      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
-      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
-  limited_spell_uses: "Burning Hands (4x); Flaming Sphere (4x). Each activation uses the current spell's casting time and spends one printed use. These are separate use pools, not spell slots."
-  type: humanoid/beast
+  size: Huge
+  type: beast
+  encounter_theme: [Deserts, Swamps & marshes]
   source_naming:
-    original_name: Camelfolk female sorcerer - Papaya
-    generic_name: Camelfolk Pyromancer
-    changed_on: '2026-11-27'
-    note: |-
-      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
-- name: Hyena
-  group: Chronica · Enemies/gnolls
-  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15912
-  encounter_theme: [Deserts, Grasslands & savannas]
-  meta: Medium beast, unaligned
-  ac: '11'
-  hp: 1d8+1
-  speed: '50'
+    original_name: Rocktor
+    previous_names:
+    - Rocktor
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Bark Lizard
+  group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30147
+  encounter_theme: [Forests, Deserts, Swamps & marshes, Waters & shores]
+  meta: Large beast
+  ac: '16'
+  hp: '138'
+  speed: 35 ft; burrow 20 ft; fly 70 ft
   abilities:
-    str: '11'
-    dex: '13'
-    con: '12'
-    int: '2'
-    wis: '12'
-    cha: '5'
+    str: '18'
+    dex: '10'
+    con: '16'
+    int: '4'
+    wis: '4'
+    cha: '8'
   traits:
-  - name: "Pack Tactics"
+  - name: Camouflage
     description: |-
-      The hyena has advantage on an attack roll against a creature if at least one of the hyena's allies is within 5 feet of the creature and the ally isn't incapacitated.
+      When stationary for at least 3 turns, the creature becomes like a dead tree and camouflaged from others. With a DC 20 Perception check, a person can recognize that it is not just a dead tree.
+  - name: Osmosis
+    description: |-
+      When the creature is damaged by cold damage, it is immune to that damage, heals itself for half of the damage, and grows by 3 inches. The healing cap is 900 hit points.
+  - name: Tremorsense
+    description: |-
+      When stationary for at least 3 turns, the creature can root itself into the ground and sense creatures up to 60 ft. away.
+  - name: "Water Walk"
+    description: |-
+      The Bark Lizard can move across water without sinking. The creature can't be drowned or sunk.
   actions:
-  - name: Bite
-    description: 'Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d6 Piercing.'
-  cr: '0'
-  senses: passive Perception 13
-  languages: —
-  ability_score_status: sourced
-  block: 1 pool / +1 check
+  - name: Bite (1x)
+    description: |-
+      Melee attack +7, reach 10 ft., Block DC 15. Unblocked strike: 2d6+4 piercing damage; DC 13 Constitution save or 1d4 poison damage, half on success.
+  - name: Claw (2x)
+    description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d6 +4 Slashing.'
+  - name: "Vine Throw (Recharge 5-6)"
+    description: |-
+      Action; range 60 ft. and DC 15. Make a +5 ranged attack, Block DC 13; an unblocked strike Pins the target in vines. The target can spend an action and make DC 15 Strength check to escape. The vines can be destroyed: AC 10, HP 5, vulnerable to fire; immune to bludgeoning, poison and psychic damage.
+  description: |-
+    Osmosis
+
+    When it has gained 380 hit points, its size is now Huge and its attacks now deal extra dice damage. When it has gained 760 hit points, its size is now Gargantuan and all attacks deal an extra 3d10 poison damage on a failed DC 17 CON save.
+
+    CR 5 ; 12 ; 18
+  immunities: Cold
+  vulnerabilities: Fire
+  saving_throws: STR +4; DEX +3; CON +6; INT -3; WIS -3; CHA -1
+  height: 10 ft
+  weight: 1200 pounds
+  cr: '5'
+  ability_score_status: reconstructed
+  senses: passive Perception 7 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 0 pool / +0 check
   block_rules: |-
     Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  multiattack: "Repeated physical attacks are permitted: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
+  size: Large
+  type: beast
+- name: Black-Eyed Hound
+  group: Hounds
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Black-Eyed Hound
+  encounter_theme: [Grasslands & savannas, Horror & hauntings]
+  meta: Medium beast, unaligned
   size: Medium
   type: beast
   alignment: unaligned
-- name: Canyon Viper
-  group: Chronica · Creatures/Desert
-  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28881
-  encounter_theme: [Deserts, Mountains & highlands]
-  meta: Medium beast
-  ac: '14'
-  hp: '80'
-  speed: 30 ft; swim 20 ft
+  cr: '1'
+  ac: 13 (natural armor)
+  hp: '27'
+  speed: 40 ft.
+  block: 2 / +2 check
   abilities:
-    str: '12'
-    dex: '18'
-    con: '14'
-    int: '2'
-    wis: '14'
-    cha: '1'
+    str: '14'
+    dex: '15'
+    con: '12'
+    int: '12'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  description: |-
+    A hairless pack hunter with glossy black eyes unsettles prey with its stare and carries its howls over empty moorland.
   traits:
-  - name: Infrared
+  - name: Keen Hearing and Smell
     description: |-
-      The canyon viper can sense the heat signatures of all creatures within a 30 foot radius not behind at least 5 feet of cover even if they are magically hidden.
-  - name: Keen Smell
-    description: The canyon viper has advantage on Wisdom (Perception) checks that rely on smell.
+      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
+  - name: Pack Tactics
+    description: |-
+      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
+  - name: Shadow Stealth
+    description: |-
+      Advantage on Dexterity (Stealth) checks in shadows or darkness.
+  - name: Wicked Grin
+    description: |-
+      A creature that starts its turn within 10 ft. and can see the hound makes a DC 11 Wisdom save. On failure it is Afraid of the hound until the end of its next turn. On success it is immune to this hound’s Wicked Grin for 24 hours. Repeated fear follows the current Afraid condition, including its escalation save.
   actions:
   - name: Bite
     description: |-
-      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+4 piercing damage; DC 12 Constitution save or 3d6 poison damage, half on success.
-  additional_rules: |-
-    Senses passive Perception 14
-    Languages —
-    Challenge 1 (200 XP)
-  senses: passive Perception 14
-  languages: —
-  immunities: poison; poisoned
-  saving_throws: STR +1; DEX +5; CON +2; INT -4; WIS +3; CHA -5
-  cr: '1'
-  ability_score_status: reconstructed
-  block: 4 pool / +4 check
-  block_rules: |-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  size: Medium
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d8 + 4 piercing damage.
+  - name: Claws
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 4 slashing damage.
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
+  - name: Terrifying Howl (Recharge 5–6)
+    description: |-
+      Each creature within 30 ft. that can hear the hound makes a DC 12 Wisdom save. On failure it is Afraid of the hound for 1 minute; repeat the save at the end of each of its turns, ending the effect on success. A success on either the initial or a repeat save grants immunity to this hound’s Terrifying Howl for 24 hours. This immunity is separate from Wicked Grin. Roll recharge at the start of the hound’s turn. No Block.
+- name: Bone Crab
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=7
+  encounter_theme: Waters & shores
+  meta: Small beast, unaligned
+  size: Small
   type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: '13'
+  hp: '27'
+  speed: 25 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '14'
+    int: '10'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: —; empathic hive-link 90 ft. with bone crabs
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
+  actions:
+  - name: Claws
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing damage. The target makes a DC 12 CON save. Failure: Diseased. After 24 hours, one failed CON save against this DC adds 1 Fatigue; a success ends the infection. It cannot cause more than 3 Fatigue. Normal Diseased recovery also applies.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +2, DEX +3, CON +2, INT +0, WIS +3, CHA +0
+  bonus_actions:
+  - name: Hive Opening
+    description: |-
+      One allied bone crab within 10 ft. that can sense it may use its reaction to make one Claws attack against a target the caller just damaged with Claws. This granted strike cannot trigger Hive Opening again.
+  - name: Leaping Scuttle
+    description: Jumps up to 10 ft., using its remaining movement. Grants no extra attack.
 - name: Bull Shapeshifter
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26579
@@ -325,591 +250,6 @@ entries:
     previous_names:
     - Sirian Werebull
     note: Reusable encounter title; stable identity and combat statistics retained.
-- name: Armored Marsh Behemoth
-  group: Chronica · Creatures/Desert
-  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30150
-  meta: Huge beast
-  ac: '15'
-  hp: '135'
-  speed: 40 ft; burrow 50 ft
-  abilities:
-    str: '22'
-    dex: '8'
-    con: '16'
-    int: '2'
-    wis: '10'
-    cha: '6'
-  traits:
-  - name: "Hold Breath"
-    description: |-
-      The Armored Marsh Behemoth can hold its breath for 30 minutes.
-  - name: Charge
-    description: |-
-      If the behemoth moves at least 20 feet straight toward a creature and then lands an unblocked strike against it with a gore attack on the same turn, that target must succeed on a DC 12 Strength saving throw or be knocked Prone. If the target is Prone, the behemoth can make one bite attack against it as a bonus action.
-  actions:
-  - name: Gore (1x)
-    description: 'Attack +9 to hit; Block DC 17. Reach/range: 5 ft. Unblocked strike: 3d8+6 Piercing.'
-  - name: Bite (1x)
-    description: 'Attack +9 to hit; Block DC 17. Reach/range: 5 ft. Unblocked strike: 3d10+5 Piercing.'
-  - name: Tail (1x)
-    description: |-
-      Attack +9 to hit; Block DC 17. Additional save: DC 16 STR. Reach/range: 10 ft. Unblocked strike: 2d8+5 Bludgeoning (Knocked prone).
-  description: CR 6
-  saving_throws: STR +5; DEX -1; CON +3; INT -4; WIS +0; CHA -2
-  height: Length 40 feet
-  weight: 17600 pounds
-  cr: '6'
-  ability_score_status: reconstructed
-  senses: passive Perception 10 (untrained default; special senses not recorded)
-  languages: Not recorded
-  block: 0 pool / -1 check
-  block_rules: |-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  size: Huge
-  type: beast
-  encounter_theme: [Deserts, Swamps & marshes]
-  source_naming:
-    original_name: Rocktor
-    previous_names:
-    - Rocktor
-    note: Reusable encounter title; stable identity and combat statistics retained.
-- name: Bark Lizard
-  group: Chronica · Creatures/Desert
-  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30147
-  encounter_theme: [Forests, Deserts, Swamps & marshes, Waters & shores]
-  meta: Large beast
-  ac: '16'
-  hp: '138'
-  speed: 35 ft; burrow 20 ft; fly 70 ft
-  abilities:
-    str: '18'
-    dex: '10'
-    con: '16'
-    int: '4'
-    wis: '4'
-    cha: '8'
-  traits:
-  - name: "Water Walk"
-    description: |-
-      The Bark Lizard can move across water without sinking. The creature can't be drowned or sunk.
-  - name: Tremorsense
-    description: |-
-      When stationary for at least 3 turns, the creature can root itself into the ground and sense creatures up to 60 ft. away.
-  - name: Osmosis
-    description: |-
-      When the creature is damaged by cold damage, it is immune to that damage, heals itself for half of the damage, and grows by 3 inches. The healing cap is 900 hit points.
-  - name: Camouflage
-    description: |-
-      When stationary for at least 3 turns, the creature becomes like a dead tree and camouflaged from others. With a DC 20 Perception check, a person can recognize that it is not just a dead tree.
-  actions:
-  - name: Bite (1x)
-    description: |-
-      Melee attack +7, reach 10 ft., Block DC 15. Unblocked strike: 2d6+4 piercing damage; DC 13 Constitution save or 1d4 poison damage, half on success.
-  - name: Claw (2x)
-    description: 'Attack +7 to hit; Block DC 15. Reach/range: 5 ft. Unblocked strike: 1d6 +4 Slashing.'
-  - name: "Vine Throw (Recharge 5-6)"
-    description: |-
-      Action; range 60 ft. and DC 15. Make a +5 ranged attack, Block DC 13; an unblocked strike Pins the target in vines. The target can spend an action and make DC 15 Strength check to escape. The vines can be destroyed: AC 10, HP 5, vulnerable to fire; immune to bludgeoning, poison and psychic damage.
-  description: |-
-    Osmosis
-
-    When it has gained 380 hit points, its size is now Huge and its attacks now deal extra dice damage. When it has gained 760 hit points, its size is now Gargantuan and all attacks deal an extra 3d10 poison damage on a failed DC 17 CON save.
-
-    CR 5 ; 12 ; 18
-  immunities: Cold
-  vulnerabilities: Fire
-  saving_throws: STR +4; DEX +3; CON +6; INT -3; WIS -3; CHA -1
-  height: 10 ft
-  weight: 1200 pounds
-  cr: '5'
-  ability_score_status: reconstructed
-  senses: passive Perception 7 (untrained default; special senses not recorded)
-  languages: Not recorded
-  block: 0 pool / +0 check
-  block_rules: |-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  multiattack: "Repeated physical attacks are permitted: Claw (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action."
-  size: Large
-  type: beast
-- name: Kongamato
-  group: Chronica · Creatures/Desert
-  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26578
-  encounter_theme: [Jungles, Swamps & marshes]
-  meta: Large beast, unaligned
-  ac: '14'
-  hp: 7d10+14
-  speed: 15 ft; fly 60 ft
-  abilities:
-    str: '18'
-    dex: '15'
-    con: '14'
-    int: '3'
-    wis: '13'
-    cha: '6'
-  traits:
-  - name: Flyby
-    description: The kongamato doesn’t provoke an opportunity attack when it flies out of an enemy’s reach.
-  - name: Keen Sight
-    description: The kongamato has advantage on Wisdom (Perception) checks that rely on sight.
-  - name: Swoop
-    description: |-
-      If the kongamato flies at least 30 feet straight toward a creature and then lands an unblocked strike against it with a bite attack on the same turn it can use a bonus action to try to bowl the creature over. The creature must succeed on a DC 14 Strength saving throw or be knocked prone.
-  - name: Soar
-    description: |-
-      When the kongamato grapples a prone creature with its talons it can use its reaction to fly up to half its flying speed.
-  actions:
-  - name: Bite
-    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d6+4 Piercing.'
-  - name: Talons
-    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d8 +4 Piercing.'
-  description: |-
-    First described and named by Frank Welland in Witchbound Africa (1932) as a large beaked, reddish creature with leathery wings, much of the writing about the kongamato points to locals identifying illustrations of a pterodactyl as the same creature. He also notes that “[locals] do not consider it to be an unnatural thing like a mulombe (demon) only a very awful thing, like a man-eating lion or a rogue elephant, but infinitely worse”. However, the kongamato is a proper cryptid if there ever was one: there are many stories about it, and in truth it resembles a variety of airborne mythical creatures.
-  additional_rules: |-
-    Senses passive Perception 13
-    Languages —
-    Challenge 3 (700 XP)
-  senses: passive Perception 13
-  languages: —
-  saving_throws: STR +4; DEX +2; CON +2; INT -4; WIS +3; CHA -2
-  cr: '3'
-  ability_score_status: sourced
-  block: 2 pool / +2 check
-  block_rules: |-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  size: Large
-  type: beast
-  alignment: unaligned
-- name: Dread Rat
-  group: Chronica · The Fuckening Start
-  reference: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25844
-  encounter_theme: [Dungeons & lairs, Forests]
-  meta: Large beast, unaligned
-  ac: '13'
-  hp: 3d10+6 (22)
-  speed: 30 ft
-  abilities:
-    str: '14'
-    dex: '16'
-    con: '15'
-    int: '4'
-    wis: '11'
-    cha: '7'
-  traits:
-  - name: Keen Smell
-    description: The rat has advantage on Wisdom (Perception) checks that rely on smell.
-  - name: Pack Tactics
-    description: |-
-      The rat has advantage on an attack roll against a creature if at least one of the rat's allies is within 5 feet of the creature and the ally isn't incapacitated.
-  actions:
-  - name: Bite
-    description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d8+3 Piercing.'
-  - name: Claws
-    description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d6+3 Slashing.'
-  description: |-
-    Strong and extremely large, dread rats are opportunistic omnivores that can eat almost anything. They prefer to eat easy meals, such as carcasses left by predators, but a pack of dread rats might hunt a flock of sheep or lone humanoid. Dread rats only attack dangerous creatures, such as bears and wolves, if they feel they have a distinct advantage. Some goblinoids keep dread rats as pets or hunting companions, though they can be trained as pack animals and mounts.
-  additional_rules: |-
-    Senses: darkvision 60 ft., passive Perception 12
-    Languages: ---
-  senses: darkvision 60 ft., passive Perception 12
-  languages: —
-  saving_throws: STR +2; DEX +3; CON +2; INT -3; WIS +0; CHA -2
-  cr: '1'
-  ability_score_status: sourced
-  block: 3 pool / +3 check
-  block_rules: |-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  size: Large
-  type: beast
-  alignment: unaligned
-- name: Mindleech Mole
-  group: Cross-system creature conversions
-  reference: User-supplied statblock screenshot / Brain Mole
-  meta: Tiny beast, neutral
-  size: Tiny
-  type: beast
-  alignment: neutral
-  cr: 1/3
-  ac: '16'
-  hp: '1'
-  speed: 10 ft., burrow 5 ft.
-  block: 2 / +2 check
-  abilities:
-    str: '3'
-    dex: '15'
-    con: '10'
-    int: '2'
-    wis: '14'
-    cha: '4'
-  proficiency_bonus: '+2'
-  senses: tremorsense 10 ft. (ground contact), passive Perception 12
-  languages: —
-  traits:
-  - name: Burrow Cover
-    description: While entirely inside a burrow, gains +10 to DEX (Stealth) checks. It cannot attack through solid
-      earth.
-  - name: Cascade Flu
-    description: |-
-      After an unblocked Bite, the target makes a DC 13 CON save. Failure: Diseased after 24 hours. Once each day while diseased, its first spell/power use requires a DC 13 CON save after resolution; failure adds 1 Fatigue (maximum 3 from this infection). A daily successful save ends the disease. Normal Diseased recovery also applies; removing it does not itself remove Fatigue.
-  actions:
-  - name: Bite
-    description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1 piercing damage.
-  - name: Mind Thrust (Recharge 5–6)
-    description: |-
-      One creature with a mind within 30 ft. makes a DC 12 WIS save. Failure: 1d6 psychic damage and Distracted until the end of its next turn; success: no effect.
-  - name: Detect Active Magic
-    description: |-
-      Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner or exact location. This is a creature sense.
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  saving_throws: STR -4, DEX +2, CON +0, INT -4, WIS +2, CHA -3
-  casting_ability: WIS
-  spell_attack: '+4'
-  spell_save_dc: '12'
-  bonus_actions:
-  - name: "Psionic Burst (1/Day)"
-    description: Moves up to 10 ft. using its normal movement rules. Grants no additional attack.
-  encounter_theme:
-  - Dungeons & lairs
-  - Magic & artifice
-  source_naming:
-    original_name: Brain Mole
-    previous_names:
-    - Brain Mole
-    note: Reusable encounter title; stable identity and combat statistics retained.
-- name: Grizzly Mastodon
-  group: Cross-system creature conversions
-  reference: User-supplied statblock screenshot / Grizzly Mastodon
-  encounter_theme: [Forests, Mountains & highlands, Tundra & taiga]
-  meta: Huge beast, neutral
-  size: Huge
-  type: beast
-  alignment: neutral
-  cr: '13'
-  ac: '16'
-  hp: '172'
-  speed: 40 ft.
-  block: 0 / +0 check
-  abilities:
-    str: '35'
-    dex: '10'
-    con: '23'
-    int: '2'
-    wis: '15'
-    cha: '7'
-  proficiency_bonus: '+5'
-  senses: darkvision 60 ft., low-light vision, scent 60 ft. (imprecise), passive Perception 12
-  languages: —
-  traits: []
-  actions:
-  - name: Multiattack
-    description: Makes one Slam and two Stomp attacks, or one Gore attack. Trample replaces this entire action.
-  - name: Slam
-    description: |-
-      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 2d6 + 12 bludgeoning damage.
-  - name: Stomp
-    description: |-
-      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d6 + 6 bludgeoning damage.
-  - name: Gore
-    description: |-
-      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 4d8 + 12 piercing damage.
-  - name: Trample
-    description: |-
-      Spends its action and normal movement to cross spaces of Large or smaller creatures. Each crossed creature once this turn makes a DC 25 DEX save: 4d8 + 18 bludgeoning on failure, half on success. Does not grant extra movement or free Stomp attacks; normal reactions still apply.
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  saving_throws: STR +12, DEX +0, CON +6, INT -4, WIS +2, CHA -2
-- name: Burrow Hound Juggernaut
-  group: Cross-system creature conversions
-  reference: User-provided armored burrowing-beast statblock image
-  encounter_theme: Dungeons & lairs
-  meta: Large beast, neutral
-  size: Large
-  type: beast
-  alignment: neutral
-  cr: '6'
-  ac: '19'
-  hp: '85'
-  speed: 30 ft., burrow 10 ft., swim 10 ft.
-  block: 3 / +11 check
-  abilities:
-    str: '26'
-    dex: '14'
-    con: '20'
-    int: '2'
-    wis: '10'
-    cha: '2'
-  proficiency_bonus: '+3'
-  saving_throws: STR +8, DEX +5, CON +8, INT -4, WIS +0, CHA -4
-  skills: Athletics +11, Acrobatics +5, Perception +3, Survival +3
-  senses: blindsight 30 ft., scent 60 ft. (imprecise), passive Perception 13
-  languages: —
-  equipment: Patchwork mail barding (current Chain shirt profile)
-  block_rules: |-
-    Trained Chain shirt barding adds 1 Block to DEX +2, for 3. Medium armor allows STR: +8 STR +3 proficiency = +11 check. Natural hide grants no Block or armor training. Successful Block negates blockable damage and attached strike riders. Saves and automatic damage cannot be Blocked. Temporary Block does not stack.
-  traits:
-  - name: Dense Hide and Barding
-    description: |-
-      Natural hide adds +5 AC, already included. Current Chain shirt: base AC 13, Bulk 1, Block 1, Slow 1; with DEX +2 and STR +8 this gives AC 19. Without barding, AC is 17, Block 2 and check +2. Natural hide grants no extra Block.
-  - name: Soft-Earth Burrow
-    description: |-
-      Burrows through soil and loose rubble, leaving a usable tunnel 10 ft. in diameter. Cannot burrow through solid rock. Its movement is paid normally and does not damage creatures or collapse occupied structures automatically.
-  - name: Powerful Build
-    description: |-
-      Counts as Huge when checking size limits for carrying, pushing, shoving, grappling and resisting those maneuvers. This grants no automatic success, extra reach, smaller squeezing space or AC bonus.
-  - name: "Ferocity (1/Day)"
-    description: |-
-      When reduced to 0 HP without being killed outright, remains at 1 HP instead and is Dazed until the end of its next turn. Further damage resolves normally. This does not grant actions while Incapacitated or extra death saves.
-  actions:
-  - name: Multiattack
-    description: Makes one Bite and two Claw attacks.
-  - name: Bite
-    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 + 8 piercing
-      damage.'
-  - name: Claw
-    description: |-
-      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 4 slashing damage. The fixed +4 claw damage is a secondary-natural-weapon exception.
-  bonus_actions:
-  - name: "Wormkiller Frenzy (1/Day)"
-    description: |-
-      After it deals or takes HP damage in combat with an underground worm, insect, spider or other invertebrate, enters a frenzy for 6 rounds. Gains 18 temporary HP (nonstacking, removed when the frenzy ends), +2 on STR/CON checks and saves, +2 natural-weapon attack rolls, damage and Block DC, and +2 to its trained STR Block check; AC decreases by 2. It cannot end the frenzy voluntarily while that triggering enemy is alive and visible. Ends if Incapacitated or when its duration expires. These are explicit creature bonuses, not a character class grant.
-  ability_score_status: sourced
-  source_naming:
-    original_name: Dogmole Juggernaut
-    previous_names:
-    - Dogmole Juggernaut
-    note: Reusable creature title.
-- name: Ruby Dawn-Crier
-  group: Recovered farm fauna
-  reference: GPT discussion / 2023-06-15 / Ruby Dawn-Crier; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: [Forests, Grasslands & savannas]
-  meta: Small beast, unaligned
-  size: Small
-  type: beast
-  alignment: unaligned
-  cr: 1/8
-  ac: '10'
-  hp: 7 (2d6)
-  speed: 20 ft., fly 30 ft.
-  block: 1 / +1 check
-  abilities:
-    str: '6'
-    dex: '13'
-    con: '8'
-    int: '2'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: passive Perception 11
-  languages: understands Common but cannot speak
-  traits:
-  - name: Early Riser
-    description: Advantage on Wisdom (Perception) checks during dawn.
-  actions:
-  - name: Peck
-    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1 piercing
-      damage.'
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
-- name: Emerald Twilight-Hen
-  group: Recovered farm fauna
-  reference: GPT discussion / 2023-06-16 / Emerald Twilight-Hen; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Settlements & roads
-  meta: Small beast, unaligned
-  size: Small
-  type: beast
-  alignment: unaligned
-  cr: '0'
-  ac: '10'
-  hp: 5 (2d6 − 2)
-  speed: 20 ft.
-  block: 0 / +0 check
-  abilities:
-    str: '2'
-    dex: '10'
-    con: '8'
-    int: '2'
-    wis: '11'
-    cha: '5'
-  proficiency_bonus: '+2'
-  senses: passive Perception 10
-  languages: understands Common but cannot speak
-  traits:
-  - name: Twilight Layer
-    description: Advantage on Dexterity (Stealth) checks during twilight.
-  actions:
-  - name: Peck
-    description: |-
-      Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d4 − 2 piercing damage (minimum 1).
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
-  description: A gentle farm bird with emerald feathers and blue eggs. Valued for year-round laying.
-- name: Gelatinous Leafhopper
-  group: Recovered aquatic fauna
-  reference: |-
-    GPT discussion / 2023-07-29 / Gelatinous Leafhopper; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: [Forests, Swamps & marshes, Waters & shores]
-  meta: Small beast, unaligned
-  size: Small
-  type: beast
-  alignment: unaligned
-  cr: 1/4
-  ac: '12'
-  hp: 18 (4d6 + 4)
-  speed: 20 ft., swim 20 ft.
-  block: 2 / +2 check
-  abilities:
-    str: '6'
-    dex: '14'
-    con: '12'
-    int: '2'
-    wis: '10'
-    cha: '4'
-  proficiency_bonus: '+2'
-  senses: blindsight 60 ft., passive Perception 10
-  languages: —
-  traits:
-  - name: Amphibious
-    description: Can breathe air and water.
-  - name: Camouflage
-    description: Advantage on Dexterity (Stealth) checks to hide in aquatic or forest environments.
-  - name: Standing Leap
-    description: Can jump up to 20 ft. without a running start; jumping spends its movement.
-  actions:
-  - name: Sting
-    description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage. The target makes a DC 11 Constitution save, taking 2d6 poison damage on failure or half on success. Both damage parts belong to the unblocked strike.
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
-  skills: Stealth +4
-- name: Quirkbeak
-  group: Recovered aquatic fauna
-  reference: GPT discussion / 2025-09-17 / Quirkbeak; recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Forests
-  meta: Tiny beast, unaligned
-  size: Tiny
-  type: beast
-  alignment: unaligned
-  cr: 1/8
-  ac: '12'
-  hp: 5 (2d4)
-  speed: 20 ft., fly 40 ft., swim 20 ft.
-  block: 2 / +2 check
-  abilities:
-    str: '6'
-    dex: '14'
-    con: '10'
-    int: '2'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: darkvision 30 ft., passive Perception 13
-  languages: —
-  traits:
-  - name: Keen Sight
-    description: Advantage on sight-based Wisdom (Perception) checks.
-  actions:
-  - name: Beak Peck
-    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 1 piercing
-      damage.'
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
-  skills: Perception +3, Stealth +4
-  bonus_actions:
-  - name: "Mocking Squawk (1/Day)"
-    description: |-
-      When threatened, choose one creature within 15 ft. that can hear it. DC 10 Wisdom save; failure imposes disadvantage on the target's next attack before the end of its next turn.
-- name: Bone Crab
-  group: Setting creature conversions
-  reference: https://www.scribd.com/document/590183663#page=7
-  encounter_theme: Waters & shores
-  meta: Small beast, unaligned
-  size: Small
-  type: beast
-  alignment: unaligned
-  cr: '1'
-  ac: '13'
-  hp: '27'
-  speed: 25 ft.
-  block: 3 / +3 check
-  abilities:
-    str: '14'
-    dex: '16'
-    con: '14'
-    int: '10'
-    wis: '16'
-    cha: '10'
-  proficiency_bonus: '+2'
-  senses: passive Perception 13
-  languages: —; empathic hive-link 90 ft. with bone crabs
-  traits:
-  - name: Physical Reduction
-    description: |-
-      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
-  actions:
-  - name: Claws
-    description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing damage. The target makes a DC 12 CON save. Failure: Diseased. After 24 hours, one failed CON save against this DC adds 1 Fatigue; a success ends the infection. It cannot cause more than 3 Fatigue. Normal Diseased recovery also applies.
-  ability_score_status: reconstructed
-  block_rules: |-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  saving_throws: STR +2, DEX +3, CON +2, INT +0, WIS +3, CHA +0
-  bonus_actions:
-  - name: Leaping Scuttle
-    description: Jumps up to 10 ft., using its remaining movement. Grants no extra attack.
-  - name: Hive Opening
-    description: |-
-      One allied bone crab within 10 ft. that can sense it may use its reaction to make one Claws attack against a target the caller just damaged with Claws. This granted strike cannot trigger Hive Opening again.
-- name: Carrion Beetle
-  group: Setting creature conversions
-  reference: https://www.scribd.com/document/590183663#page=9
-  encounter_theme: Dungeons & lairs
-  meta: Large beast, unaligned
-  size: Large
-  type: beast
-  alignment: unaligned
-  cr: '4'
-  ac: '13'
-  hp: '70'
-  speed: 35 ft., burrow 20 ft.
-  block: 3 / +3 check
-  abilities:
-    str: '20'
-    dex: '16'
-    con: '18'
-    int: '6'
-    wis: '14'
-    cha: '8'
-  proficiency_bonus: '+2'
-  senses: passive Perception 12
-  languages: —
-  traits:
-  - name: Physical Reduction
-    description: |-
-      Reduce bludgeoning, piercing and slashing damage from each source by 6 (minimum 0). This is natural body protection; it grants no equipment Block.
-  - name: Armor Etching
-    description: |-
-      After an unblocked Acid Spit damages a wearer of nonmagical armor, it makes a DC 14 CON save; on failure the armor provides -1 AC, nonstacking, until washed with 1 gallon of water as an action.
-  actions:
-  - name: Mandible Crush
-    description: |-
-      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 15). Holds only one target with this limb and releases it if Incapacitated or separated beyond 5 ft.
-  - name: Acid Spit
-    description: |-
-      Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 3d6 acid damage. A creature damaged makes a DC 14 CON save or takes 1d6 acid at the start of each turn for 1 minute. Repeat the save at the end of each turn, ending it on success. An action and 1 gallon of water also end it. Reapplication refreshes without stacking.
-  - name: Acid Spray (Recharge 5–6)
-    description: 'Creatures in a 15-ft. cone make a DC 14 DEX save: 3d6 + 4 acid on failure or half on success.
-      No Block.'
-  ability_score_status: reconstructed
-  block_rules: |-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  saving_throws: STR +5, DEX +3, CON +4, INT -2, WIS +2, CHA -1
 - name: Burrow Hound
   group: Setting creature conversions
   reference: https://www.scribd.com/document/590183663#page=17
@@ -954,340 +294,585 @@ entries:
     previous_names:
     - Dogmole
     note: Reusable encounter title; stable identity and combat statistics retained.
-- name: Shore Scavenger Swarm
-  group: Setting creature conversions
-  reference: https://www.scribd.com/document/590183663#page=50
-  meta: Medium beast, unaligned
+- name: Burrow Hound Juggernaut
+  group: Cross-system creature conversions
+  reference: User-provided armored burrowing-beast statblock image
+  encounter_theme: Dungeons & lairs
+  meta: Large beast, neutral
+  size: Large
+  type: beast
+  alignment: neutral
+  cr: '6'
+  ac: '19'
+  hp: '85'
+  speed: 30 ft., burrow 10 ft., swim 10 ft.
+  block: 3 / +11 check
+  abilities:
+    str: '26'
+    dex: '14'
+    con: '20'
+    int: '2'
+    wis: '10'
+    cha: '2'
+  proficiency_bonus: '+3'
+  saving_throws: STR +8, DEX +5, CON +8, INT -4, WIS +0, CHA -4
+  skills: Athletics +11, Acrobatics +5, Perception +3, Survival +3
+  senses: blindsight 30 ft., scent 60 ft. (imprecise), passive Perception 13
+  languages: —
+  equipment: Patchwork mail barding (current Chain shirt profile)
+  block_rules: |-
+    Trained Chain shirt barding adds 1 Block to DEX +2, for 3. Medium armor allows STR: +8 STR +3 proficiency = +11 check. Natural hide grants no Block or armor training. Successful Block negates blockable damage and attached strike riders. Saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  traits:
+  - name: Dense Hide and Barding
+    description: |-
+      Natural hide adds +5 AC, already included. Current Chain shirt: base AC 13, Bulk 1, Block 1, Slow 1; with DEX +2 and STR +8 this gives AC 19. Without barding, AC is 17, Block 2 and check +2. Natural hide grants no extra Block.
+  - name: "Ferocity (1/Day)"
+    description: |-
+      When reduced to 0 HP without being killed outright, remains at 1 HP instead and is Dazed until the end of its next turn. Further damage resolves normally. This does not grant actions while Incapacitated or extra death saves.
+  - name: Powerful Build
+    description: |-
+      Counts as Huge when checking size limits for carrying, pushing, shoving, grappling and resisting those maneuvers. This grants no automatic success, extra reach, smaller squeezing space or AC bonus.
+  - name: Soft-Earth Burrow
+    description: |-
+      Burrows through soil and loose rubble, leaving a usable tunnel 10 ft. in diameter. Cannot burrow through solid rock. Its movement is paid normally and does not damage creatures or collapse occupied structures automatically.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 + 8 piercing
+      damage.'
+  - name: Claw
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 4 slashing damage. The fixed +4 claw damage is a secondary-natural-weapon exception.
+  - name: Multiattack
+    description: Makes one Bite and two Claw attacks.
+  bonus_actions:
+  - name: "Wormkiller Frenzy (1/Day)"
+    description: |-
+      After it deals or takes HP damage in combat with an underground worm, insect, spider or other invertebrate, enters a frenzy for 6 rounds. Gains 18 temporary HP (nonstacking, removed when the frenzy ends), +2 on STR/CON checks and saves, +2 natural-weapon attack rolls, damage and Block DC, and +2 to its trained STR Block check; AC decreases by 2. It cannot end the frenzy voluntarily while that triggering enemy is alive and visible. Ends if Incapacitated or when its duration expires. These are explicit creature bonuses, not a character class grant.
+  ability_score_status: sourced
+  source_naming:
+    original_name: Dogmole Juggernaut
+    previous_names:
+    - Dogmole Juggernaut
+    note: Reusable creature title.
+- name: Camelfolk Pyromancer
+  group: 'Chronica · Mercenary group #1 - The Shieldwrights'
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #1 - The Shieldwrights / entity 15893'
+  encounter_theme: [Deserts, Magic & artifice]
+  meta: Humanoid/Beast
+  ac: '10'
+  hp: '48'
+  speed: '25'
+  abilities:
+    str: '12'
+    dex: '8'
+    con: '14'
+    int: '12'
+    wis: '12'
+    cha: '16'
+  traits:
+  - name: Control Flames
+    description: |-
+      Spell: minor pyromancy (Arcane cantrips).
+
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
+  - name: Fire in the Veins
+    description: |-
+      You gain resistance to fire damage. In addition, spells you cast ignore resistance to fire damage.
+  - name: Flash Recall
+    description: |-
+      When casting a known spell, spend 2 MP to cast it as a bonus action instead of an action. Reduce the cost by 1 for a Divination spell. Shares the same Metamagic pool.
+  - name: "Food Storage"
+    description: Can survive 14 days without food and 7 days without water before deprivation applies.
+  - name: Heart of Fire
+    description: |-
+      A creature touching the pyromancer, or landing an unblocked melee strike against it while within 5 ft., takes 5 (1d10) fire damage. This contact damage has no separate attack roll.
+  - name: Twinned Spell
+    description: |-
+      When casting a spell that targets one creature, spend 3 MP to target one additional creature within the spell's range. Reduce the cost by 1 for an Enchantment spell.
+  actions:
+  - name: Battleaxe
+    description: 'Attack +4 to hit; Block DC 12. Reach/range: 5 ft. Unblocked strike: 1d8+1 (1d10+1) Slashing.'
+  - name: Burning Hands (4x)
+    description: |-
+      Spell: Cone of fire (Arcane spells).
+
+      Casting: 1 action.
+
+      Range: 15 ft cone.
+
+      Components: verbal, somatic.
+
+      As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire. If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
+
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
+  - name: Fire Bolt
+    description: |-
+      Spell: minor pyromancy (Arcane cantrips).
+
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Lightning Mote - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
+  - name: Flaming Sphere (4x)
+    description: |-
+      Spell: Fire flask (Occult spells).
+
+      Casting: 1 action.
+
+      Range: 40 feet.
+
+      Duration: concentration.
+
+      Components: Somatic, material(1 flask of oil).
+
+      Throw an enchanted flask of oil at a 10-foot square within 40 feet. Each creature in the square or within 5 feet of it makes a Dexterity save. On a failure, it takes 2d8 + casting bonus fire damage. On a success, it takes half. Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
+
+      Monster spell attack +6; ordinary Block DC 14. Monster spell save DC 14. Use the printed monster casting-ability modifier. Ordinary attack damage and riders require an unblocked strike; the spell's explicit exceptions take priority (including unblockable Harm damage and Acid bolt's on-hit ongoing acid). Saving-throw-only effects cannot be Blocked. A printed (Nx) is a use limit, not extra castings in one action.
+  immunities: Extreme Heat; Fire
+  saving_throws: STR +1; DEX -1; CON +5; INT +1; WIS +1; CHA +6
+  height: 8 feet 10 inches
+  weight: 388 pounds
+  metamagic: 6 MP maximum; restore 1d4+1 MP each rest and all MP after a long rest.
+  cr: '3'
+  ability_score_status: reconstructed
+  senses: passive Perception 11 (untrained default; special senses not recorded)
+  languages: Not recorded
+  block: 0 pool / -1 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  casting_ability: CHA +3
+  spell_attack: '+6'
+  spell_save_dc: '14'
+  spell_references:
+  - source_spell: control flames
+    name: "Minor Pyromancy"
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+  - source_spell: fire bolt
+    name: "Minor Pyromancy"
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    level: '0'
+    current_rule: |-
+      Casting: action.
+
+      Range: 30 ft.
+
+      Duration: 1 minute.
+
+      Components: somatic, verbal.
+
+      As an action, produce one of the following effects:
+      * Singe - make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage
+      * Fire bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.
+      * Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.
+      * Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.
+      If you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.
+  - source_spell: burning hands
+    name: "Cone of Fire"
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    level: '1'
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 15 ft cone.
+
+      Components: verbal, somatic.
+
+      As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.
+      If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
+  - source_spell: flaming sphere
+    name: "Fire Flask"
+    group: Occult spells
+    source: draft-spells/lvl-2-occult-spells.yaml
+    rule: |-
+      Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.
+    level: '2'
+    current_rule: |-
+      Casting: 1 action.
+
+      Range: 40 feet.
+
+      Duration: concentration.
+
+      Components: Somatic, material(1 flask of oil).
+
+      Throw an enchanted flask of oil at a 10-foot square within 40 feet. Each creature in the square or within 5 feet of it makes a Dexterity save. On a failure, it takes 2d8 + casting bonus fire damage. On a success, it takes half.
+      Creatures in the square have disadvantage on this save and must also make a Constitution save. On a failed Constitution save, they gain Burning. The enchanted oil sets the ongoing damage from this spell to 1d6 fire damage at the start of each affected creature’s turn.
+  limited_spell_uses: "Burning Hands (4x); Flaming Sphere (4x). Each activation uses the current spell's casting time and spends one printed use. These are separate use pools, not spell slots."
+  type: humanoid/beast
+  source_naming:
+    original_name: Camelfolk female sorcerer - Papaya
+    generic_name: Camelfolk Pyromancer
+    changed_on: '2026-11-27'
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
+- name: Canyon Viper
+  group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28881
+  encounter_theme: [Deserts, Mountains & highlands]
+  meta: Medium beast
+  ac: '14'
+  hp: '80'
+  speed: 30 ft; swim 20 ft
+  abilities:
+    str: '12'
+    dex: '18'
+    con: '14'
+    int: '2'
+    wis: '14'
+    cha: '1'
+  traits:
+  - name: Infrared
+    description: |-
+      The canyon viper can sense the heat signatures of all creatures within a 30 foot radius not behind at least 5 feet of cover even if they are magically hidden.
+  - name: Keen Smell
+    description: The canyon viper has advantage on Wisdom (Perception) checks that rely on smell.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack +6, reach 10 ft., Block DC 14. Unblocked strike: 1d6+4 piercing damage; DC 12 Constitution save or 3d6 poison damage, half on success.
+  additional_rules: |-
+    Senses passive Perception 14
+    Languages —
+    Challenge 1 (200 XP)
+  senses: passive Perception 14
+  languages: —
+  immunities: poison; poisoned
+  saving_throws: STR +1; DEX +5; CON +2; INT -4; WIS +3; CHA -5
+  cr: '1'
+  ability_score_status: reconstructed
+  block: 4 pool / +4 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
   size: Medium
   type: beast
-  alignment: unaligned
-  cr: '2'
-  ac: '14'
-  hp: '43'
-  speed: 30 ft., swim 30 ft.
-  block: 4 / +4 check
-  abilities:
-    str: '10'
-    dex: '18'
-    con: '16'
-    int: '8'
-    wis: '14'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: passive Perception 12
-  languages: —
-  traits:
-  - name: Swarm Body
-    description: |-
-      Medium swarm of Tiny wharflings. Can occupy other creatures' spaces and pass 1-inch gaps; has resistance to bludgeoning, piercing and slashing damage from attacks except area effects. Cannot grapple or be Grappled.
-  actions:
-  - name: Multiattack
-    description: Makes one Swarming Bite against each creature sharing its space, at most once per target.
-  - name: Swarming Bite
-    description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 piercing damage. 1d3 wharflings attach to the target (maximum 3 per target, use higher count). At the start of its turn, it takes 1 piercing per attached wharfling. A bonus action STR check DC 14 removes one; an action removes all. They are riders, not separate attacking creatures.
-  ability_score_status: reconstructed
-  block_rules: |-
-    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
-  saving_throws: STR +0, DEX +4, CON +3, INT -1, WIS +2, CHA -2
-  bonus_actions:
-  - name: Pilfer
-    description: |-
-      Makes one DEX (Sleight of Hand) check opposed by one adjacent creature's WIS (Perception). Success steals one exposed, unattended small metal trinket or 1d3 loose coins. Cannot remove worn armor, a held weapon or an activated magic item. One check per bonus action.
-  encounter_theme: Waters & shores
-  source_naming:
-    original_name: Wharfling Swarm
-    previous_names:
-    - Wharfling Swarm
-    note: Reusable encounter title; stable identity and combat statistics retained.
-- name: "Lesser Eidolon"
-  group: Workbook reference creatures
-  reference: dnd spreadsheet.xlsx / creatures!A19:P19
-  source_naming:
-    previous_names: [Baseline Eidolon]
-  encounter_theme: Horror & hauntings
-  meta: small cosmic beast
-  cr: '5'
-  ac: '18'
-  block: 2 / +10
-  hp: 5d12+15
-  speed: 30ft, fly
-  abilities:
-    str: '16'
-    dex: '18'
-    con: 17(+3)
-    int: '12'
-    wis: 14(+3)
-    cha: '9'
-  traits:
-  - name: Traits
-    description: immune to charm and sleep, immune to domination or compulsion effects.
-  properties: |-
-    eternally summoned: a lesser eidolon is a small shard of the true creature, and thus it simply dematerializes when reduced to 0 HP, and is not considered dead.
-  actions:
-  - name: "Native Spell Caster"
-    description: An eidolon knows 2 cantrips of choice, though these can vary based on the instance of the eidolon.
-  - name: Attack + 6
-    description: 2d6 + 3, considered magical.
-  material_configuration:
-    kind: upgrades
-  material_rules: |-
-    Choose three upgrades when you first cast Behold, the Eidolon. When you gain an ability score increase or feat class ability, the spell lets you grant the eidolon another upgrade in place of its other advancement choices. Select each upgrade the eidolon has gained. Critter Eidolon and Dire Eidolon are mutually exclusive.
-  material_options:
-  - name: Oracle Eidolon
-    id: eidolon:oracle
-    effect: The eidolon can speak, read and understand one language the caster knows. It can spend 1 Block to increase the level of a divination or conjuration spell the summoner casts by 1.
-  - name: Trickster Eidolon
-    id: eidolon:trickster
-    effect: The eidolon has +13 to Deception and Sleight checks. It can blink 50 feet as an action.
-  - name: Collector Eidolon
-    id: eidolon:collector
-    effect: The eidolon can keep items given to it between summons, up to its normal carrying capacity.
-  - name: Critter Eidolon
-    id: eidolon:critter
-    exclusive_group: eidolon:size
-    effects:
-      size: Tiny
-      walkSpeed: 30
-      dex: 2
-      features: [Loses flight, Poison immunity]
-    effect: The eidolon becomes Tiny, loses flight, gains 30 feet of movement speed, gains +2 Dexterity and becomes immune to poison.
-  - name: Serpent Eidolon
-    id: eidolon:serpent
-    effects:
-      stealth: 9
-      features: [Loses flight, Slither, Burrow]
-    effect: The eidolon loses flight, gains slither and burrowing, and gains +9 to Stealth. Its bite has +7 to hit and deals 2d8 + its Dexterity modifier in piercing damage. Triple the bite's damage on a critical strike.
-  - name: Messenger Eidolon
-    id: eidolon:messenger
-    effect: As an action, the eidolon can blink to a place it has visited within 10,000 feet. It can speak, read, write and understand a language of the caster's choice.
-  - name: Survivalist Eidolon
-    id: eidolon:survivalist
-    effects:
-      combatBlock: 3
-    effect: Choose three damage types. The eidolon gains resistance to them and gains 3 Block at the start of combat.
-  - name: Hungry Eidolon
-    id: eidolon:hungry
-    effect: The eidolon gains keen scent, darkvision, infravision to 30 feet and tremorsense to 30 feet. It restores 1d6 HP when it consumes the remains of a foe of your oath.
-  - name: Hunter Eidolon
-    id: eidolon:hunter
-    effects:
-      extraAttacks: 1
-      walkSpeed: 10
-      attackRolls: 2
-    effect: The eidolon gains an extra attack and 10 feet of movement speed. It gains +2 to attacks and spell attacks.
-  - name: Sage Eidolon
-    id: eidolon:sage
-    effect: The eidolon can communicate understanding and intent telepathically and can cast scrolls. It can spend 1 Block and take 1 damage to fatigue to transport a creature within 20 feet to another point within 20 feet. Both locations must be solid surfaces with roughly the same slope.
-  - name: Abstract Eidolon
-    id: eidolon:abstract
-    effect: The eidolon can jump onto a surface and occupy it as a living script of runes. It can display itself or conceal its nature. An item it occupies gains a +1 bonus and regains 1 charge each rest.
-  - name: Dire Eidolon
-    id: eidolon:dire
-    exclusive_group: eidolon:size
-    effects:
-      sizeSteps: 1
-      maxHpDice: 3d12
-    effect: Increase the eidolon's size by one category and its maximum HP by 3d12. Its melee attacks and melee spell attacks deal an extra 1d6 damage. The spell also lists a separate +1 whose target is unspecified.
-  - name: Enchanted Eidolon
-    id: eidolon:enchanted
-    effect: The eidolon can see invisibility, gains aurasight to 50 feet, can communicate telepathically to 60 feet and learns an extra cantrip.
-  - name: Primal Eidolon
-    id: eidolon:primal
-    effects:
-      str: 4
-    effect: The eidolon gains +6 to Handle Animal and Command checks and +4 Strength. Its attacks gain Ram. It can spend a bonus action to add 1 damage per 5 feet moved to an attack.
-  notes:
-  - "The existing spell's rules and embedded creature statistics take priority where they differ."
-- name: Stirge
-  group: Flying vermin
-  reference: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-s#Stirge
-  meta: Tiny beast, unaligned
-  size: Tiny
-  type: beast
-  alignment: unaligned
-  cr: 1/8
-  ac: '14'
-  hp: '2'
-  speed: 10 ft., fly 40 ft.
-  block: 3 / +3 check
-  abilities:
-    str: '4'
-    dex: '16'
-    con: '11'
-    int: '2'
-    wis: '8'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: darkvision 60 ft., passive Perception 9
-  languages: None
-  traits:
-  - name: Attached Feeding
-    description: |-
-      Can remain attached to only one living creature at a time. While attached it makes no attacks; at the start of its turn, deal 1d4 +3 piercing damage to that host from blood loss. This ongoing automatic damage cannot be Blocked. Track blood-loss HP actually dealt; after ten in total, or when the host dies, detach. It can voluntarily detach by spending 5 ft. of movement. Any creature within reach, including the host, can use an action to pull it off without a check. Incapacitating the stirge ends attachment. It cannot attach to a creature without blood.
-  actions:
-  - name: Blood Drain
-    description: |-
-      Melee attack +5, reach 5 ft., one living creature; Block DC 13. Unblocked strike deals 1d4 +3 piercing and attaches the stirge. A successful Block prevents both damage and attachment.
-  block_rules: |-
-    Rested Block equals DEX +3; natural armor grants no equipment Block or training. Temporary Block does not stack. Attached automatic blood loss cannot be Blocked, but the initial attack can.
-  ability_score_status: sourced
-  encounter_theme: [Forests, Swamps & marshes, Dungeons & lairs]
-- name: Giant Riding Owl
-  group: Trained woodland mounts
-  reference: Elven resource batch / 2026-12-03 / Giant Riding Owl
-  encounter_theme: Forests
-  description: A large owl trained to carry a willing Medium or smaller rider. A bond is a relationship with a real
-    creature, not a summoning ability.
+- name: Carrion Beetle
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=9
+  encounter_theme: Dungeons & lairs
   meta: Large beast, unaligned
   size: Large
   type: beast
   alignment: unaligned
-  cr: '1'
-  ac: '12'
-  hp: '38'
-  speed: 10 ft., fly 60 ft.
-  block: 2 / +2 check
+  cr: '4'
+  ac: '13'
+  hp: '70'
+  speed: 35 ft., burrow 20 ft.
+  block: 3 / +3 check
   abilities:
-    str: '16'
-    dex: '15'
-    con: '14'
-    int: '8'
-    wis: '15'
-    cha: '10'
+    str: '20'
+    dex: '16'
+    con: '18'
+    int: '6'
+    wis: '14'
+    cha: '8'
   proficiency_bonus: '+2'
-  senses: darkvision 120 ft., passive Perception 16
-  languages: understands simple commands in Common and Elvish; cannot speak
-  traits:
-  - name: Keen Hearing and Sight
-    description: Has advantage on Perception checks relying on hearing or sight.
-  - name: Flyby
-    description: Its flight does not provoke opportunity attacks when it flies out of a creature's reach. This does
-      not protect its rider from separately triggered attacks.
-  - name: Willing Riding Mount
-    description: Can carry one Medium or smaller rider and equipment within its normal carrying capacity (240 lb.);
-      heavier loads prevent flight. Mounting requires its consent or appropriate handling, not mere ownership of
-      this profile. A bonded owl is not automatically summoned, replaced or resurrected.
-  - name: Mount Turn
-    description: When independent, it has its own initiative and acts normally. When trained and willingly ridden,
-      choose before its turn to act immediately after its rider on the same initiative. It has its own movement,
-      action, bonus action and reaction. The rider may direct its movement verbally; one rider bonus action commands
-      one Talons action that turn. Without that command it takes Dodge or, if needed to reach safety, Dash or Disengage,
-      and cannot attack. One command grants no extra action. A rider cannot command more than one controlled companion
-      with that bonus action unless an explicit feature says so.
-  actions:
-  - name: Talons
-    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 slashing
-      damage.'
-  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
-    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
-    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
-    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
-    cannot be Blocked.
-  equipment: Fitted riding harness, if trained; no armor or shield.
-  ability_score_status: reconstructed
-  skills: Perception +6, Stealth +4
-- name: Black-Eyed Hound
-  group: Hounds
-  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Black-Eyed Hound
-  encounter_theme: [Grasslands & savannas, Horror & hauntings]
-  meta: Medium beast, unaligned
-  size: Medium
-  type: beast
-  alignment: unaligned
-  cr: '1'
-  ac: 13 (natural armor)
-  hp: '27'
-  speed: 40 ft.
-  block: 2 / +2 check
-  abilities:
-    str: '14'
-    dex: '15'
-    con: '12'
-    int: '12'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: darkvision 60 ft., passive Perception 13
+  senses: passive Perception 12
   languages: —
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3, Stealth +4
-  description: |-
-    A hairless pack hunter with glossy black eyes unsettles prey with its stare and carries its howls over empty moorland.
   traits:
-  - name: Keen Hearing and Smell
+  - name: Armor Etching
     description: |-
-      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
-  - name: Pack Tactics
+      After an unblocked Acid Spit damages a wearer of nonmagical armor, it makes a DC 14 CON save; on failure the armor provides -1 AC, nonstacking, until washed with 1 gallon of water as an action.
+  - name: Physical Reduction
     description: |-
-      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
-  - name: Shadow Stealth
-    description: |-
-      Advantage on Dexterity (Stealth) checks in shadows or darkness.
-  - name: Wicked Grin
-    description: |-
-      A creature that starts its turn within 10 ft. and can see the hound makes a DC 11 Wisdom save. On failure it is Afraid of the hound until the end of its next turn. On success it is immune to this hound’s Wicked Grin for 24 hours. Repeated fear follows the current Afraid condition, including its escalation save.
+      Reduce bludgeoning, piercing and slashing damage from each source by 6 (minimum 0). This is natural body protection; it grants no equipment Block.
   actions:
-  - name: Multiattack
+  - name: Acid Spit
     description: |-
-      Makes one Bite and one Claws attack.
+      Ranged attack: +5 to hit, range 20/35 ft., one target; Block DC 13. Unblocked strike: 3d6 acid damage. A creature damaged makes a DC 14 CON save or takes 1d6 acid at the start of each turn for 1 minute. Repeat the save at the end of each turn, ending it on success. An action and 1 gallon of water also end it. Reapplication refreshes without stacking.
+  - name: Acid Spray (Recharge 5–6)
+    description: 'Creatures in a 15-ft. cone make a DC 14 DEX save: 3d6 + 4 acid on failure or half on success.
+      No Block.'
+  - name: Mandible Crush
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d6 + 5 piercing damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 15). Holds only one target with this limb and releases it if Incapacitated or separated beyond 5 ft.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +5, DEX +3, CON +4, INT -2, WIS +2, CHA -1
+
+- name: Crestwing Pterosaur
+  group: Flying dinosaurs
+  meta: Huge beast, neutral
+  size: Huge
+  type: beast
+  alignment: neutral
+  cr: '6'
+  ac: 17 (natural armor)
+  hp: 76 (9d8 + 36)
+  speed: 40 ft., fly 100 ft.
+  abilities:
+    str: '26'
+    dex: '11'
+    con: '18'
+    int: '2'
+    wis: '12'
+    cha: '8'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  description: A huge crested pterosaur that hunts the warm coasts and tropical islands, roosting above its prey.
+  traits:
+  - name: Low-Light Vision
+    description: Advantage on sight-based Perception checks in dim light. This does not allow seeing through darkness.
+  - name: Poor Flight
+    description: It cannot hover. During a fly move it must travel at least 20 ft. straight before each turn of
+      up to 90 degrees; a shorter move may remain straight. It cannot turn more sharply in place. If it becomes
+      Incapacitated or loses its flying speed while aloft, it falls.
+  - name: Scent
+    description: Within 30 ft., scent detects that a creature with an odor is present, but not its exact space.
+      It does not permit sight-only targeting or negate unseen-target disadvantage.
+  - name: Trained Mount
+    description: A willing creature can carry a rider with a fitted exotic saddle. Rider and mount pay their own
+      movement and actions on their own turns. Riding grants no control, free attack or additional mount turn.
+      A magical effect controlling a mount supplies its own control terms.
+  actions:
   - name: Bite
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d8 + 4 piercing damage.
-  - name: Claws
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 piercing damage.
+  - name: Claw
     description: |-
-      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 4 slashing damage.
-  - name: Terrifying Howl (Recharge 5–6)
-    description: |-
-      Each creature within 30 ft. that can hear the hound makes a DC 12 Wisdom save. On failure it is Afraid of the hound for 1 minute; repeat the save at the end of each of its turns, ending the effect on success. A success on either the initial or a repeat save grants immunity to this hound’s Terrifying Howl for 24 hours. This immunity is separate from Wicked Grin. Roll recharge at the start of the hound’s turn. No Block.
-- name: Sawtooth Crow
-  group: Birds
-  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodcrow
-  encounter_theme: [Forests, Grasslands & savannas]
-  meta: Small beast, Unaligned
-  size: Small
-  type: beast
-  alignment: Unaligned
-  cr: '1'
-  ac: 14 (natural armor)
-  hp: '22'
-  speed: 10 ft., fly 60 ft.
-  block: 4 / +4 check
-  abilities:
-    str: '8'
-    dex: '18'
-    con: '14'
-    int: '3'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: darkvision 60 ft., passive Perception 13
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 + 6 slashing damage.
+  - name: Multiattack
+    description: As one action, make one Bite and two Claw attacks.
+  block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
+    DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
+    Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot
+    be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment
+    Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
+    after a rest. A short rest takes one day; a long rest takes one week.'
+  block: 0 / +0 check
+  encounter_theme: Waters & shores
+  saving_throws: STR +8, DEX +3, CON +7, INT -4, WIS +4, CHA -1
+  skills: Perception +4
+  senses: "low-light vision, scent 30 ft. (imprecise), passive Perception 14"
   languages: —
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3, Stealth +6
-  source_naming:
-    original_name: Bloodcrow
-    method: Reusable species or role title; original identity retained in evidence.
-  description: |-
-    A hooked-beak scavenger that gathers with its flock around wounded animals.
+  reference: https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dinosaur, Dragonnel
+- name: Dread Rat
+  group: Chronica · The Fuckening Start
+  reference: Chronica Tales of Custead pt.2 / The Fuckening Start / entity 25844
+  encounter_theme: [Dungeons & lairs, Forests]
+  meta: Large beast, unaligned
+  ac: '13'
+  hp: 3d10+6 (22)
+  speed: 30 ft
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '15'
+    int: '4'
+    wis: '11'
+    cha: '7'
   traits:
+  - name: Keen Smell
+    description: The rat has advantage on Wisdom (Perception) checks that rely on smell.
   - name: Pack Tactics
     description: |-
-      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
-  - name: Blood Frenzy
-    description: |-
-      Advantage on melee attack rolls against a creature that has fewer than its maximum HP.
-  - name: Flock Instinct
-    description: |-
-      Three to six crows can form a tight flock while every participating crow is within 5 ft. of every other participant. They may share the space of a Medium or larger creature. Each participating crow adds damage equal to the number of participants (maximum +6) to its own unblocked Toothed Beak strike. Each crow keeps its own HP, Block and ordinary turn; forming a flock grants no additional attacks. A crow loses the benefit as soon as the formation requirements are no longer met. A crow can benefit from only one flock at a time. If the formation breaks, it must leave the larger creature’s space using normal movement before making another attack.
+      The rat has advantage on an attack roll against a creature if at least one of the rat's allies is within 5 feet of the creature and the ally isn't incapacitated.
   actions:
-  - name: Toothed Beak
+  - name: Bite
+    description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d8+3 Piercing.'
+  - name: Claws
+    description: 'Attack +5 to hit; Block DC 13. Reach/range: 5 ft. Unblocked strike: 1d6+3 Slashing.'
+  description: |-
+    Strong and extremely large, dread rats are opportunistic omnivores that can eat almost anything. They prefer to eat easy meals, such as carcasses left by predators, but a pack of dread rats might hunt a flock of sheep or lone humanoid. Dread rats only attack dangerous creatures, such as bears and wolves, if they feel they have a distinct advantage. Some goblinoids keep dread rats as pets or hunting companions, though they can be trained as pack animals and mounts.
+  additional_rules: |-
+    Senses: darkvision 60 ft., passive Perception 12
+    Languages: ---
+  senses: darkvision 60 ft., passive Perception 12
+  languages: —
+  saving_throws: STR +2; DEX +3; CON +2; INT -3; WIS +0; CHA -2
+  cr: '1'
+  ability_score_status: sourced
+  block: 3 pool / +3 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Large
+  type: beast
+  alignment: unaligned
+- name: Emerald Twilight-Hen
+  group: Recovered farm fauna
+  reference: GPT discussion / 2023-06-16 / Emerald Twilight-Hen; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Settlements & roads
+  meta: Small beast, unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: '0'
+  ac: '10'
+  hp: 5 (2d6 − 2)
+  speed: 20 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '2'
+    dex: '10'
+    con: '8'
+    int: '2'
+    wis: '11'
+    cha: '5'
+  proficiency_bonus: '+2'
+  senses: passive Perception 10
+  languages: understands Common but cannot speak
+  traits:
+  - name: Twilight Layer
+    description: Advantage on Dexterity (Stealth) checks during twilight.
+  actions:
+  - name: Peck
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 slashing damage.
+      Melee attack: +2 to hit, reach 5 ft., one target; Block DC 10. Unblocked strike: 1d4 − 2 piercing damage (minimum 1).
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  description: A gentle farm bird with emerald feathers and blue eggs. Valued for year-round laying.
+- name: Foul-Gas Barking Toad
+  group: Jungle amphibians
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 43 / Blot Toad
+  encounter_theme:
+  - Jungles
+  - Swamps & marshes
+  meta: Small beast, unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: 1/4
+  xp: '50'
+  ac: '11'
+  hp: '13'
+  speed: 20 ft., swim 20 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '6'
+    dex: '12'
+    con: '14'
+    int: '2'
+    wis: '10'
+    cha: '3'
+  proficiency_bonus: '+2'
+  ability_score_status: authored
+  senses: darkvision 30 ft., passive Perception 10
+  languages: —
+  source_naming:
+    original_name: Blot Toad
+    method: Reusable species or role title; original identity and online origin references remain in source notes.
+  description: An oversized jungle toad creeps into cliff nests to gorge on reptile eggs. Its barking calls accompany bursts
+    of foul marsh gas; a gathering of these amphibians can repel much larger animals.
+  traits:
+  - name: Amphibious
+    description: Can breathe both air and water.
+  - name: Power Nature
+    description: Barking Gas is a nonmagical creature effect. Its Bite is a nonmagical physical attack unless another effect
+      changes it.
+  - name: Standing Leap
+    description: Its long jump can reach 10 ft. and its high jump 5 ft. without a running start. Each foot jumped consumes
+      movement and it must finish in a legal space that supports it; this grants no extra movement or flight.
+  actions:
+  - name: Barking Gas (Recharge 5–6)
+    description: 'Release a burst in a 10-ft. radius centered on itself. Each breathing creature in the area other than a
+      Foul-Gas Barking Toad, and not behind total cover, makes a DC 11 Constitution save. Failure: Poisoned until the end
+      of its next turn; success: no effect. If at least two other conscious Foul-Gas Barking Toads are within 10 ft. of the
+      acting toad when it releases the burst, a failed save also makes the target Afraid of the acting toad for the same duration.
+      At the end of each of its turns, an affected creature repeats the Constitution save, ending both conditions from this
+      burst on success; they otherwise expire at the stated endpoint. Overlapping bursts do not stack or escalate fear; keep
+      the latest expiry. A creature immune to the Poisoned condition is immune to this burst. This saving-throw-only effect
+      cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.'
+  - name: Bite
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1 piercing damage.'
+  block_rules: Rested Block is max(0, Dexterity modifier), here 1; check +1. It has no armor training or equipment Block.
+    After a hit and before damage, spend 1 Block and make the listed check; success negates blockable damage and attached
+    unblocked-strike riders. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot
+    be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest;
+    a short rest normally takes 1 day and a long rest 1 week.
+- name: Gelatinous Leafhopper
+  group: Recovered aquatic fauna
+  reference: |-
+    GPT discussion / 2023-07-29 / Gelatinous Leafhopper; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: [Forests, Swamps & marshes, Waters & shores]
+  meta: Small beast, unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: 1/4
+  ac: '12'
+  hp: 18 (4d6 + 4)
+  speed: 20 ft., swim 20 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '6'
+    dex: '14'
+    con: '12'
+    int: '2'
+    wis: '10'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft., passive Perception 10
+  languages: —
+  traits:
+  - name: Amphibious
+    description: Can breathe air and water.
+  - name: Camouflage
+    description: Advantage on Dexterity (Stealth) checks to hide in aquatic or forest environments.
+  - name: Standing Leap
+    description: Can jump up to 20 ft. without a running start; jumping spends its movement.
+  actions:
+  - name: Sting
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage. The target makes a DC 11 Constitution save, taking 2d6 poison damage on failure or half on success. Both damage parts belong to the unblocked strike.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  skills: Stealth +4
 - name: Ghost Beetle
   group: Beetles
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Ghost Beetle
@@ -1324,6 +909,571 @@ entries:
   - name: Bite
     description: |-
       Melee attack: +1 to hit, reach 5 ft., one target; Block DC 9. Unblocked strike: 1d6 slashing damage.
+- name: Giant Anaconda
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=16 / Giant Snake, Anaconda
+  encounter_theme: [Jungles, Swamps & marshes, Waters & shores]
+  meta: Huge beast, unaligned
+  size: Huge
+  type: beast
+  alignment: unaligned
+  cr: '3'
+  ac: 15 (natural armor)
+  hp: '85'
+  speed: 30 ft., swim 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '15'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Giant Snake, Anaconda
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A massive river snake that waits in cover before wrapping its prey in heavy coils.
+  traits:
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: One Constricted Target
+    description: |-
+      Can hold only one creature with Bite and Constrict. While holding it, the snake cannot use that attack against another target. It can release the held creature at any time without an action. Both conditions end when this grapple ends, including if the snake is Incapacitated or the target leaves its 10-ft. reach.
+  actions:
+  - name: Bite and Constrict
+    description: |-
+      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 piercing damage. The target makes a DC 16 Strength save or becomes Grappled and Snared. At the start of each of its turns, it first repeats the DC 16 Strength save, ending both conditions on success. If it fails and is still Grappled and Snared by this hold, it takes 2d10 + 5 bludgeoning damage automatically. The recurring damage cannot be Blocked.
+- name: Giant Pit Viper
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=17 / Giant Snake, Pit Viper
+  encounter_theme: [Forests, Jungles]
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: 14 (natural armor)
+  hp: '60'
+  speed: 30 ft., climb 20 ft., swim 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '14'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +5
+  source_naming:
+    original_name: Giant Snake, Pit Viper
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A broad-headed ambusher that detects body heat through darkness and concealing cover.
+  traits:
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Pit Senses
+    description: |-
+      Detects a creature’s body heat within 30 ft., including behind cover, and has advantage on attacks against a detected creature it cannot otherwise see. Detection does not let attacks pass through solid cover; its bite must still physically reach the target.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 piercing plus 4d6 poison damage. The target makes a DC 15 Constitution save or is Poisoned for 1 minute. Repeat the save at the end of each of its turns, ending the condition on success.
+- name: Giant Python
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=18 / Giant Snake, Python
+  encounter_theme: [Jungles, Swamps & marshes, Waters & shores]
+  meta: Huge beast, unaligned
+  size: Huge
+  type: beast
+  alignment: unaligned
+  cr: '4'
+  ac: 15 (natural armor)
+  hp: '90'
+  speed: 30 ft., swim 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '22'
+    dex: '14'
+    con: '15'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Giant Snake, Python
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A huge ambush snake that grips prey in its jaws and tightens its coils around it.
+  traits:
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: One Constricted Target
+    description: |-
+      Can hold only one creature with Bite and Constrict. While holding it, the snake cannot use that attack against another target. It can release the held creature at any time without an action. Both conditions end when this grapple ends, including if the snake is Incapacitated or the target leaves its 10-ft. reach.
+  actions:
+  - name: Bite and Constrict
+    description: |-
+      Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 2d10 + 6 piercing damage. The target makes a DC 17 Strength save or becomes Grappled and Snared. At the start of each of its turns, it first repeats the DC 17 Strength save, ending both conditions on success. If it fails and is still Grappled by this hold, it takes 2d12 + 5 bludgeoning damage automatically. The recurring damage cannot be Blocked.
+- name: Giant Rattlesnake
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=19 / Giant Snake, Rattlesnake
+  encounter_theme: [Deserts, Grasslands & savannas]
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '2'
+  ac: 14 (natural armor)
+  hp: '65'
+  speed: 30 ft., climb 20 ft., swim 30 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '14'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +5
+  source_naming:
+    original_name: Giant Snake, Rattlesnake
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A thick-bodied venomous snake that warns approaching animals with a dry tail rattle.
+  traits:
+  - name: Ambusher
+    description: |-
+      Advantage on attack rolls against a creature surprised by this snake.
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 piercing plus 4d6 poison damage. The target makes a DC 14 Constitution save or is Poisoned for 1 minute. Repeat the save at the end of each of its turns, ending the condition on success.
+  bonus_actions:
+  - name: Rattle Warning
+    description: |-
+      Each chosen creature within 30 ft. that can hear the snake makes a DC 13 Wisdom save. On failure it is Weakened until the start of the snake’s next turn. No Block.
+- name: Giant Riding Owl
+  group: Trained woodland mounts
+  reference: Elven resource batch / 2026-12-03 / Giant Riding Owl
+  encounter_theme: Forests
+  description: A large owl trained to carry a willing Medium or smaller rider. A bond is a relationship with a real
+    creature, not a summoning ability.
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: '12'
+  hp: '38'
+  speed: 10 ft., fly 60 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '15'
+    con: '14'
+    int: '8'
+    wis: '15'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: darkvision 120 ft., passive Perception 16
+  languages: understands simple commands in Common and Elvish; cannot speak
+  traits:
+  - name: Flyby
+    description: Its flight does not provoke opportunity attacks when it flies out of a creature's reach. This does
+      not protect its rider from separately triggered attacks.
+  - name: Keen Hearing and Sight
+    description: Has advantage on Perception checks relying on hearing or sight.
+  - name: Mount Turn
+    description: When independent, it has its own initiative and acts normally. When trained and willingly ridden,
+      choose before its turn to act immediately after its rider on the same initiative. It has its own movement,
+      action, bonus action and reaction. The rider may direct its movement verbally; one rider bonus action commands
+      one Talons action that turn. Without that command it takes Dodge or, if needed to reach safety, Dash or Disengage,
+      and cannot attack. One command grants no extra action. A rider cannot command more than one controlled companion
+      with that bonus action unless an explicit feature says so.
+  - name: Willing Riding Mount
+    description: Can carry one Medium or smaller rider and equipment within its normal carrying capacity (240 lb.);
+      heavier loads prevent flight. Mounting requires its consent or appropriate handling, not mere ownership of
+      this profile. A bonded owl is not automatically summoned, replaced or resurrected.
+  actions:
+  - name: Talons
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 slashing
+      damage.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked.
+  equipment: Fitted riding harness, if trained; no armor or shield.
+  ability_score_status: reconstructed
+  skills: Perception +6, Stealth +4
+- name: Giant Spitting Cobra
+  group: Giant snakes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=20 / Giant Snake, Spitting Cobra
+  encounter_theme: [Deserts, Grasslands & savannas, Dungeons & lairs]
+  meta: Large beast, unaligned
+  size: Large
+  type: beast
+  alignment: unaligned
+  cr: '1'
+  ac: 14 (natural armor)
+  hp: '45'
+  speed: 30 ft., swim 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '14'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: blindsight 10 ft., passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +4
+  source_naming:
+    original_name: Giant Snake, Spitting Cobra
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A raised-hood serpent that sprays blinding venom before striking with long fangs.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 piercing damage. The target also makes a DC 12 Constitution save, taking 4d6 poison damage on failure or half on success. Both damage parts require an unblocked strike.
+  - name: Venom Spit (Recharge 5–6)
+    description: |-
+      Ranged attack: +4 to hit, range 20/40 ft., one target; Block DC 12. Unblocked strike: 3d6 poison damage. The target makes a DC 12 Constitution save. On failure it is Blinded until the end of its next turn. On success its next attack roll before the end of its next turn has disadvantage instead. Roll recharge at the start of the snake’s turn.
+  bonus_actions:
+  - name: Threat Display
+    description: |-
+      Each chosen creature within 10 ft. that can see the snake makes a DC 12 Wisdom save. On failure its next attack roll against this snake before the end of its next turn has disadvantage. No Block.
+- name: Grizzly Mastodon
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Grizzly Mastodon
+  encounter_theme: [Forests, Mountains & highlands, Tundra & taiga]
+  meta: Huge beast, neutral
+  size: Huge
+  type: beast
+  alignment: neutral
+  cr: '13'
+  ac: '16'
+  hp: '172'
+  speed: 40 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '35'
+    dex: '10'
+    con: '23'
+    int: '2'
+    wis: '15'
+    cha: '7'
+  proficiency_bonus: '+5'
+  senses: darkvision 60 ft., low-light vision, scent 60 ft. (imprecise), passive Perception 12
+  languages: —
+  traits: []
+  actions:
+  - name: Gore
+    description: |-
+      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 4d8 + 12 piercing damage.
+  - name: Multiattack
+    description: Makes one Slam and two Stomp attacks, or one Gore attack. Trample replaces this entire action.
+  - name: Slam
+    description: |-
+      Melee attack: +17 to hit, reach 5 ft., one target; Block DC 25. Unblocked strike: 2d6 + 12 bludgeoning damage.
+  - name: Stomp
+    description: |-
+      Melee attack: +12 to hit, reach 5 ft., one target; Block DC 20. Unblocked strike: 2d6 + 6 bludgeoning damage.
+  - name: Trample
+    description: |-
+      Spends its action and normal movement to cross spaces of Large or smaller creatures. Each crossed creature once this turn makes a DC 25 DEX save: 4d8 + 18 bludgeoning on failure, half on success. Does not grant extra movement or free Stomp attacks; normal reactions still apply.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +12, DEX +0, CON +6, INT -4, WIS +2, CHA -2
+- name: Hyena
+  group: Chronica · Enemies/gnolls
+  reference: Chronica Tales of Custead pt.2 / Enemies/gnolls / entity 15912
+  encounter_theme: [Deserts, Grasslands & savannas]
+  meta: Medium beast, unaligned
+  ac: '11'
+  hp: 1d8+1
+  speed: '50'
+  abilities:
+    str: '11'
+    dex: '13'
+    con: '12'
+    int: '2'
+    wis: '12'
+    cha: '5'
+  traits:
+  - name: "Pack Tactics"
+    description: |-
+      The hyena has advantage on an attack roll against a creature if at least one of the hyena's allies is within 5 feet of the creature and the ally isn't incapacitated.
+  actions:
+  - name: Bite
+    description: 'Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d6 Piercing.'
+  cr: '0'
+  senses: passive Perception 13
+  languages: —
+  ability_score_status: sourced
+  block: 1 pool / +1 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Medium
+  type: beast
+  alignment: unaligned
+- name: Kongamato
+  group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 26578
+  encounter_theme: [Jungles, Swamps & marshes]
+  meta: Large beast, unaligned
+  ac: '14'
+  hp: 7d10+14
+  speed: 15 ft; fly 60 ft
+  abilities:
+    str: '18'
+    dex: '15'
+    con: '14'
+    int: '3'
+    wis: '13'
+    cha: '6'
+  traits:
+  - name: Flyby
+    description: The kongamato doesn’t provoke an opportunity attack when it flies out of an enemy’s reach.
+  - name: Keen Sight
+    description: The kongamato has advantage on Wisdom (Perception) checks that rely on sight.
+  - name: Soar
+    description: |-
+      When the kongamato grapples a prone creature with its talons it can use its reaction to fly up to half its flying speed.
+  - name: Swoop
+    description: |-
+      If the kongamato flies at least 30 feet straight toward a creature and then lands an unblocked strike against it with a bite attack on the same turn it can use a bonus action to try to bowl the creature over. The creature must succeed on a DC 14 Strength saving throw or be knocked prone.
+  actions:
+  - name: Bite
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 2d6+4 Piercing.'
+  - name: Talons
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d8 +4 Piercing.'
+  description: |-
+    First described and named by Frank Welland in Witchbound Africa (1932) as a large beaked, reddish creature with leathery wings, much of the writing about the kongamato points to locals identifying illustrations of a pterodactyl as the same creature. He also notes that “[locals] do not consider it to be an unnatural thing like a mulombe (demon) only a very awful thing, like a man-eating lion or a rogue elephant, but infinitely worse”. However, the kongamato is a proper cryptid if there ever was one: there are many stories about it, and in truth it resembles a variety of airborne mythical creatures.
+  additional_rules: |-
+    Senses passive Perception 13
+    Languages —
+    Challenge 3 (700 XP)
+  senses: passive Perception 13
+  languages: —
+  saving_throws: STR +4; DEX +2; CON +2; INT -4; WIS +3; CHA -2
+  cr: '3'
+  ability_score_status: sourced
+  block: 2 pool / +2 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Large
+  type: beast
+  alignment: unaligned
+- name: "Lesser Eidolon"
+  group: Workbook reference creatures
+  reference: dnd spreadsheet.xlsx / creatures!A19:P19
+  source_naming:
+    previous_names: [Baseline Eidolon]
+  encounter_theme: Horror & hauntings
+  meta: small cosmic beast
+  cr: '5'
+  ac: '18'
+  block: 2 / +10
+  hp: 5d12+15
+  speed: 30ft, fly
+  abilities:
+    str: '16'
+    dex: '18'
+    con: 17(+3)
+    int: '12'
+    wis: 14(+3)
+    cha: '9'
+  traits:
+  - name: Traits
+    description: immune to charm and sleep, immune to domination or compulsion effects.
+  properties: |-
+    eternally summoned: a lesser eidolon is a small shard of the true creature, and thus it simply dematerializes when reduced to 0 HP, and is not considered dead.
+  actions:
+  - name: Attack + 6
+    description: 2d6 + 3, considered magical.
+  - name: "Native Spell Caster"
+    description: An eidolon knows 2 cantrips of choice, though these can vary based on the instance of the eidolon.
+  material_configuration:
+    kind: upgrades
+  material_rules: |-
+    Choose three upgrades when you first cast Behold, the Eidolon. When you gain an ability score increase or feat class ability, the spell lets you grant the eidolon another upgrade in place of its other advancement choices. Select each upgrade the eidolon has gained. Critter Eidolon and Dire Eidolon are mutually exclusive.
+  material_options:
+  - name: Abstract Eidolon
+    id: eidolon:abstract
+    effect: The eidolon can jump onto a surface and occupy it as a living script of runes. It can display itself or conceal its nature. An item it occupies gains a +1 bonus and regains 1 charge each rest.
+  - name: Collector Eidolon
+    id: eidolon:collector
+    effect: The eidolon can keep items given to it between summons, up to its normal carrying capacity.
+  - name: Critter Eidolon
+    id: eidolon:critter
+    exclusive_group: eidolon:size
+    effects:
+      size: Tiny
+      walkSpeed: 30
+      dex: 2
+      features: [Loses flight, Poison immunity]
+    effect: The eidolon becomes Tiny, loses flight, gains 30 feet of movement speed, gains +2 Dexterity and becomes immune to poison.
+  - name: Dire Eidolon
+    id: eidolon:dire
+    exclusive_group: eidolon:size
+    effects:
+      sizeSteps: 1
+      maxHpDice: 3d12
+    effect: Increase the eidolon's size by one category and its maximum HP by 3d12. Its melee attacks and melee spell attacks deal an extra 1d6 damage. The spell also lists a separate +1 whose target is unspecified.
+  - name: Enchanted Eidolon
+    id: eidolon:enchanted
+    effect: The eidolon can see invisibility, gains aurasight to 50 feet, can communicate telepathically to 60 feet and learns an extra cantrip.
+  - name: Hungry Eidolon
+    id: eidolon:hungry
+    effect: The eidolon gains keen scent, darkvision, infravision to 30 feet and tremorsense to 30 feet. It restores 1d6 HP when it consumes the remains of a foe of your oath.
+  - name: Hunter Eidolon
+    id: eidolon:hunter
+    effects:
+      extraAttacks: 1
+      walkSpeed: 10
+      attackRolls: 2
+    effect: The eidolon gains an extra attack and 10 feet of movement speed. It gains +2 to attacks and spell attacks.
+  - name: Messenger Eidolon
+    id: eidolon:messenger
+    effect: As an action, the eidolon can blink to a place it has visited within 10,000 feet. It can speak, read, write and understand a language of the caster's choice.
+  - name: Oracle Eidolon
+    id: eidolon:oracle
+    effect: The eidolon can speak, read and understand one language the caster knows. It can spend 1 Block to increase the level of a divination or conjuration spell the summoner casts by 1.
+  - name: Primal Eidolon
+    id: eidolon:primal
+    effects:
+      str: 4
+    effect: The eidolon gains +6 to Handle Animal and Command checks and +4 Strength. Its attacks gain Ram. It can spend a bonus action to add 1 damage per 5 feet moved to an attack.
+  - name: Sage Eidolon
+    id: eidolon:sage
+    effect: The eidolon can communicate understanding and intent telepathically and can cast scrolls. It can spend 1 Block and take 1 damage to fatigue to transport a creature within 20 feet to another point within 20 feet. Both locations must be solid surfaces with roughly the same slope.
+  - name: Serpent Eidolon
+    id: eidolon:serpent
+    effects:
+      stealth: 9
+      features: [Loses flight, Slither, Burrow]
+    effect: The eidolon loses flight, gains slither and burrowing, and gains +9 to Stealth. Its bite has +7 to hit and deals 2d8 + its Dexterity modifier in piercing damage. Triple the bite's damage on a critical strike.
+  - name: Survivalist Eidolon
+    id: eidolon:survivalist
+    effects:
+      combatBlock: 3
+    effect: Choose three damage types. The eidolon gains resistance to them and gains 3 Block at the start of combat.
+  - name: Trickster Eidolon
+    id: eidolon:trickster
+    effect: The eidolon has +13 to Deception and Sleight checks. It can blink 50 feet as an action.
+  notes:
+  - "The existing spell's rules and embedded creature statistics take priority where they differ."
+- name: Mindleech Mole
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Brain Mole
+  meta: Tiny beast, neutral
+  size: Tiny
+  type: beast
+  alignment: neutral
+  cr: 1/3
+  ac: '16'
+  hp: '1'
+  speed: 10 ft., burrow 5 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '3'
+    dex: '15'
+    con: '10'
+    int: '2'
+    wis: '14'
+    cha: '4'
+  proficiency_bonus: '+2'
+  senses: tremorsense 10 ft. (ground contact), passive Perception 12
+  languages: —
+  traits:
+  - name: Burrow Cover
+    description: While entirely inside a burrow, gains +10 to DEX (Stealth) checks. It cannot attack through solid
+      earth.
+  - name: Cascade Flu
+    description: |-
+      After an unblocked Bite, the target makes a DC 13 CON save. Failure: Diseased after 24 hours. Once each day while diseased, its first spell/power use requires a DC 13 CON save after resolution; failure adds 1 Fatigue (maximum 3 from this infection). A daily successful save ends the disease. Normal Diseased recovery also applies; removing it does not itself remove Fatigue.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1 piercing damage.
+  - name: Detect Active Magic
+    description: |-
+      Senses whether active magical or psionic effects are within 30 ft., without learning their school, owner or exact location. This is a creature sense.
+  - name: Mind Thrust (Recharge 5–6)
+    description: |-
+      One creature with a mind within 30 ft. makes a DC 12 WIS save. Failure: 1d6 psychic damage and Distracted until the end of its next turn; success: no effect.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR -4, DEX +2, CON +0, INT -4, WIS +2, CHA -3
+  casting_ability: WIS
+  spell_attack: '+4'
+  spell_save_dc: '12'
+  bonus_actions:
+  - name: "Psionic Burst (1/Day)"
+    description: Moves up to 10 ft. using its normal movement rules. Grants no additional attack.
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  source_naming:
+    original_name: Brain Mole
+    previous_names:
+    - Brain Mole
+    note: Reusable encounter title; stable identity and combat statistics retained.
 - name: Moor Hound
   group: Swamp hounds
   reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Moor Hound
@@ -1354,18 +1504,18 @@ entries:
   description: |-
     An agile marsh predator that uses reeds, branches and shallow water to close on its prey.
   traits:
-  - name: Pack Tactics
-    description: |-
-      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
-  - name: Keen Hearing and Smell
-    description: |-
-      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
   - name: Foliage Camouflage
     description: |-
       Advantage on Dexterity (Stealth) checks made to hide in foliage.
+  - name: Keen Hearing and Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on hearing or smell.
   - name: Locked Jaws
     description: |-
       Can hold only one creature with Locking Bite. While holding it, the hound cannot use Locking Bite against another target. The target can use an action to make a DC 14 Strength check, ending the grapple on success. The hound can release it at any time without an action. The grapple also ends if the hound is Incapacitated or the target leaves its 5-ft. reach.
+  - name: Pack Tactics
+    description: |-
+      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
   actions:
   - name: Locking Bite
     description: |-
@@ -1418,9 +1568,6 @@ entries:
     description: |-
       Ignores difficult terrain caused by snow or ice.
   actions:
-  - name: Multiattack
-    description: |-
-      Makes one Bite and two Claws attacks.
   - name: Bite
     description: |-
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 piercing damage.
@@ -1430,288 +1577,206 @@ entries:
   - name: Intimidating Stance
     description: |-
       Each creature within 60 ft. that can both see and hear the ape makes a DC 14 Wisdom save. On failure its melee attack rolls against this ape have disadvantage for 1 minute. Repeat the save at the start of each affected creature’s turn, ending the effect on success. This penalty affects only melee attacks against this ape. No Block.
-- name: Water-Running Steed
-  group: Swift mounts
-  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Velocimare
-  encounter_theme: [Grasslands & savannas, Settlements & roads]
-  meta: Large beast, unaligned
-  size: Large
+  - name: Multiattack
+    description: |-
+      Makes one Bite and two Claws attacks.
+- name: Quirkbeak
+  group: Recovered aquatic fauna
+  reference: GPT discussion / 2025-09-17 / Quirkbeak; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Forests
+  meta: Tiny beast, unaligned
+  size: Tiny
   type: beast
   alignment: unaligned
-  cr: '3'
+  cr: 1/8
   ac: '12'
-  hp: '19'
-  speed: 60 ft.
+  hp: 5 (2d4)
+  speed: 20 ft., fly 40 ft., swim 20 ft.
   block: 2 / +2 check
   abilities:
-    str: '18'
-    dex: '15'
-    con: '14'
-    int: '10'
+    str: '6'
+    dex: '14'
+    con: '10'
+    int: '2'
     wis: '12'
-    cha: '8'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 30 ft., passive Perception 13
+  languages: —
+  traits:
+  - name: Keen Sight
+    description: Advantage on sight-based Wisdom (Perception) checks.
+  actions:
+  - name: Beak Peck
+    description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 1 piercing
+      damage.'
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  skills: Perception +3, Stealth +4
+  bonus_actions:
+  - name: "Mocking Squawk (1/Day)"
+    description: |-
+      When threatened, choose one creature within 15 ft. that can hear it. DC 10 Wisdom save; failure imposes disadvantage on the target's next attack before the end of its next turn.
+- name: Ruby Dawn-Crier
+  group: Recovered farm fauna
+  reference: GPT discussion / 2023-06-15 / Ruby Dawn-Crier; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: [Forests, Grasslands & savannas]
+  meta: Small beast, unaligned
+  size: Small
+  type: beast
+  alignment: unaligned
+  cr: 1/8
+  ac: '10'
+  hp: 7 (2d6)
+  speed: 20 ft., fly 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '6'
+    dex: '13'
+    con: '8'
+    int: '2'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: passive Perception 11
+  languages: understands Common but cannot speak
+  traits:
+  - name: Early Riser
+    description: Advantage on Wisdom (Perception) checks during dawn.
+  actions:
+  - name: Peck
+    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1 piercing
+      damage.'
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+- name: Sawtooth Crow
+  group: Birds
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodcrow
+  encounter_theme: [Forests, Grasslands & savannas]
+  meta: Small beast, Unaligned
+  size: Small
+  type: beast
+  alignment: Unaligned
+  cr: '1'
+  ac: 14 (natural armor)
+  hp: '22'
+  speed: 10 ft., fly 60 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '8'
+    dex: '18'
+    con: '14'
+    int: '3'
+    wis: '12'
+    cha: '6'
   proficiency_bonus: '+2'
   senses: darkvision 60 ft., passive Perception 13
   languages: —
   ability_score_status: sourced
   block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3, Stealth +6
   source_naming:
-    original_name: Velocimare
+    original_name: Bloodcrow
     method: Reusable species or role title; original identity retained in evidence.
   description: |-
-    A long-legged horse that can sustain a burst of speed across quiet water.
+    A hooked-beak scavenger that gathers with its flock around wounded animals.
   traits:
-  - name: Sure-Footed
+  - name: Blood Frenzy
     description: |-
-      Advantage on Strength and Dexterity saves against being knocked Prone.
-  - name: Tread Water
+      Advantage on melee attack rolls against a creature that has fewer than its maximum HP.
+  - name: Flock Instinct
     description: |-
-      While Full Gallop is active and the steed keeps running, it can travel across calm or slow-moving water as solid ground. It can remain supported between its turns if it continues running on its next turn. If it stops, cannot move, or Full Gallop ends while it is over water, it enters the water and uses the ordinary swimming rules; this trait grants no swim speed.
-  - name: Trampling Charge
+      Three to six crows can form a tight flock while every participating crow is within 5 ft. of every other participant. They may share the space of a Medium or larger creature. Each participating crow adds damage equal to the number of participants (maximum +6) to its own unblocked Toothed Beak strike. Each crow keeps its own HP, Block and ordinary turn; forming a flock grants no additional attacks. A crow loses the benefit as soon as the formation requirements are no longer met. A crow can benefit from only one flock at a time. If the formation breaks, it must leave the larger creature’s space using normal movement before making another attack.
+  - name: Pack Tactics
     description: |-
-      After moving at least 20 ft. straight toward a creature and landing an unblocked Hooves strike against it on the same turn, that creature makes a DC 14 Strength save or falls Prone. If that target is Prone, the steed can make one Hooves attack against it as a bonus action.
+      Advantage on attack rolls against a creature while at least one ally is within 5 ft. of that creature and the ally is not Incapacitated.
   actions:
-  - name: Hooves
+  - name: Toothed Beak
     description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 4 bludgeoning damage.
-  bonus_actions:
-  - name: "Full Gallop (1/24 Hours)"
-    description: |-
-      Its walking speed becomes 120 ft. for 1 hour. It may end this effect at any time without an action. Movement still spends its normal movement budget; this ability grants no extra action or attack. Regains the use 24 hours after activation.
-- name: Giant Anaconda
-  group: Giant snakes
-  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=16 / Giant Snake, Anaconda
-  encounter_theme: [Jungles, Swamps & marshes, Waters & shores]
-  meta: Huge beast, unaligned
-  size: Huge
-  type: beast
-  alignment: unaligned
-  cr: '3'
-  ac: 15 (natural armor)
-  hp: '85'
-  speed: 30 ft., swim 40 ft.
-  block: 2 / +2 check
-  abilities:
-    str: '20'
-    dex: '14'
-    con: '15'
-    int: '2'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: blindsight 10 ft., passive Perception 13
-  languages: —
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3, Stealth +4
-  source_naming:
-    original_name: Giant Snake, Anaconda
-    method: Reusable species or role title; original identity retained in evidence.
-  description: |-
-    A massive river snake that waits in cover before wrapping its prey in heavy coils.
-  traits:
-  - name: Keen Smell
-    description: |-
-      Advantage on Wisdom (Perception) checks that rely on smell.
-  - name: Ambusher
-    description: |-
-      Advantage on attack rolls against a creature surprised by this snake.
-  - name: One Constricted Target
-    description: |-
-      Can hold only one creature with Bite and Constrict. While holding it, the snake cannot use that attack against another target. It can release the held creature at any time without an action. Both conditions end when this grapple ends, including if the snake is Incapacitated or the target leaves its 10-ft. reach.
-  actions:
-  - name: Bite and Constrict
-    description: |-
-      Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 piercing damage. The target makes a DC 16 Strength save or becomes Grappled and Snared. At the start of each of its turns, it first repeats the DC 16 Strength save, ending both conditions on success. If it fails and is still Grappled and Snared by this hold, it takes 2d10 + 5 bludgeoning damage automatically. The recurring damage cannot be Blocked.
-- name: Giant Pit Viper
-  group: Giant snakes
-  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=17 / Giant Snake, Pit Viper
-  encounter_theme: [Forests, Jungles]
-  meta: Large beast, unaligned
-  size: Large
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 slashing damage.
+- name: Shore Scavenger Swarm
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=50
+  meta: Medium beast, unaligned
+  size: Medium
   type: beast
   alignment: unaligned
   cr: '2'
-  ac: 14 (natural armor)
-  hp: '60'
-  speed: 30 ft., climb 20 ft., swim 30 ft.
-  block: 3 / +3 check
-  abilities:
-    str: '16'
-    dex: '16'
-    con: '14'
-    int: '2'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: darkvision 60 ft., blindsight 10 ft., passive Perception 13
-  languages: —
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3, Stealth +5
-  source_naming:
-    original_name: Giant Snake, Pit Viper
-    method: Reusable species or role title; original identity retained in evidence.
-  description: |-
-    A broad-headed ambusher that detects body heat through darkness and concealing cover.
-  traits:
-  - name: Keen Smell
-    description: |-
-      Advantage on Wisdom (Perception) checks that rely on smell.
-  - name: Ambusher
-    description: |-
-      Advantage on attack rolls against a creature surprised by this snake.
-  - name: Pit Senses
-    description: |-
-      Detects a creature’s body heat within 30 ft., including behind cover, and has advantage on attacks against a detected creature it cannot otherwise see. Detection does not let attacks pass through solid cover; its bite must still physically reach the target.
-  actions:
-  - name: Bite
-    description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 piercing plus 4d6 poison damage. The target makes a DC 15 Constitution save or is Poisoned for 1 minute. Repeat the save at the end of each of its turns, ending the condition on success.
-- name: Giant Python
-  group: Giant snakes
-  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=18 / Giant Snake, Python
-  encounter_theme: [Jungles, Swamps & marshes, Waters & shores]
-  meta: Huge beast, unaligned
-  size: Huge
-  type: beast
-  alignment: unaligned
-  cr: '4'
-  ac: 15 (natural armor)
-  hp: '90'
-  speed: 30 ft., swim 40 ft.
-  block: 2 / +2 check
-  abilities:
-    str: '22'
-    dex: '14'
-    con: '15'
-    int: '2'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: blindsight 10 ft., passive Perception 13
-  languages: —
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3, Stealth +4
-  source_naming:
-    original_name: Giant Snake, Python
-    method: Reusable species or role title; original identity retained in evidence.
-  description: |-
-    A huge ambush snake that grips prey in its jaws and tightens its coils around it.
-  traits:
-  - name: Keen Smell
-    description: |-
-      Advantage on Wisdom (Perception) checks that rely on smell.
-  - name: Ambusher
-    description: |-
-      Advantage on attack rolls against a creature surprised by this snake.
-  - name: One Constricted Target
-    description: |-
-      Can hold only one creature with Bite and Constrict. While holding it, the snake cannot use that attack against another target. It can release the held creature at any time without an action. Both conditions end when this grapple ends, including if the snake is Incapacitated or the target leaves its 10-ft. reach.
-  actions:
-  - name: Bite and Constrict
-    description: |-
-      Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 2d10 + 6 piercing damage. The target makes a DC 17 Strength save or becomes Grappled and Snared. At the start of each of its turns, it first repeats the DC 17 Strength save, ending both conditions on success. If it fails and is still Grappled by this hold, it takes 2d12 + 5 bludgeoning damage automatically. The recurring damage cannot be Blocked.
-- name: Giant Rattlesnake
-  group: Giant snakes
-  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=19 / Giant Snake, Rattlesnake
-  encounter_theme: [Deserts, Grasslands & savannas]
-  meta: Large beast, unaligned
-  size: Large
-  type: beast
-  alignment: unaligned
-  cr: '2'
-  ac: 14 (natural armor)
-  hp: '65'
-  speed: 30 ft., climb 20 ft., swim 30 ft.
-  block: 3 / +3 check
-  abilities:
-    str: '16'
-    dex: '16'
-    con: '14'
-    int: '2'
-    wis: '12'
-    cha: '6'
-  proficiency_bonus: '+2'
-  senses: darkvision 60 ft., blindsight 10 ft., passive Perception 13
-  languages: —
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3, Stealth +5
-  source_naming:
-    original_name: Giant Snake, Rattlesnake
-    method: Reusable species or role title; original identity retained in evidence.
-  description: |-
-    A thick-bodied venomous snake that warns approaching animals with a dry tail rattle.
-  traits:
-  - name: Keen Smell
-    description: |-
-      Advantage on Wisdom (Perception) checks that rely on smell.
-  - name: Ambusher
-    description: |-
-      Advantage on attack rolls against a creature surprised by this snake.
-  actions:
-  - name: Bite
-    description: |-
-      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 piercing plus 4d6 poison damage. The target makes a DC 14 Constitution save or is Poisoned for 1 minute. Repeat the save at the end of each of its turns, ending the condition on success.
-  bonus_actions:
-  - name: Rattle Warning
-    description: |-
-      Each chosen creature within 30 ft. that can hear the snake makes a DC 13 Wisdom save. On failure it is Weakened until the start of the snake’s next turn. No Block.
-- name: Giant Spitting Cobra
-  group: Giant snakes
-  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=20 / Giant Snake, Spitting Cobra
-  encounter_theme: [Deserts, Grasslands & savannas, Dungeons & lairs]
-  meta: Large beast, unaligned
-  size: Large
-  type: beast
-  alignment: unaligned
-  cr: '1'
-  ac: 14 (natural armor)
-  hp: '45'
+  ac: '14'
+  hp: '43'
   speed: 30 ft., swim 30 ft.
-  block: 2 / +2 check
+  block: 4 / +4 check
   abilities:
-    str: '16'
-    dex: '14'
-    con: '14'
-    int: '2'
-    wis: '12'
+    str: '10'
+    dex: '18'
+    con: '16'
+    int: '8'
+    wis: '14'
     cha: '6'
   proficiency_bonus: '+2'
-  senses: blindsight 10 ft., passive Perception 13
+  senses: passive Perception 12
   languages: —
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
-  skills: Perception +3, Stealth +4
-  source_naming:
-    original_name: Giant Snake, Spitting Cobra
-    method: Reusable species or role title; original identity retained in evidence.
-  description: |-
-    A raised-hood serpent that sprays blinding venom before striking with long fangs.
   traits:
-  - name: Keen Smell
+  - name: Swarm Body
     description: |-
-      Advantage on Wisdom (Perception) checks that rely on smell.
+      Medium swarm of Tiny wharflings. Can occupy other creatures' spaces and pass 1-inch gaps; has resistance to bludgeoning, piercing and slashing damage from attacks except area effects. Cannot grapple or be Grappled.
   actions:
-  - name: Bite
+  - name: Multiattack
+    description: Makes one Swarming Bite against each creature sharing its space, at most once per target.
+  - name: Swarming Bite
     description: |-
-      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 1d10 + 3 piercing damage. The target also makes a DC 12 Constitution save, taking 4d6 poison damage on failure or half on success. Both damage parts require an unblocked strike.
-  - name: Venom Spit (Recharge 5–6)
-    description: |-
-      Ranged attack: +4 to hit, range 20/40 ft., one target; Block DC 12. Unblocked strike: 3d6 poison damage. The target makes a DC 12 Constitution save. On failure it is Blinded until the end of its next turn. On success its next attack roll before the end of its next turn has disadvantage instead. Roll recharge at the start of the snake’s turn.
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 piercing damage. 1d3 wharflings attach to the target (maximum 3 per target, use higher count). At the start of its turn, it takes 1 piercing per attached wharfling. A bonus action STR check DC 14 removes one; an action removes all. They are riders, not separate attacking creatures.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +0, DEX +4, CON +3, INT -1, WIS +2, CHA -2
   bonus_actions:
-  - name: Threat Display
+  - name: Pilfer
     description: |-
-      Each chosen creature within 10 ft. that can see the snake makes a DC 12 Wisdom save. On failure its next attack roll against this snake before the end of its next turn has disadvantage. No Block.
+      Makes one DEX (Sleight of Hand) check opposed by one adjacent creature's WIS (Perception). Success steals one exposed, unattended small metal trinket or 1d3 loose coins. Cannot remove worn armor, a held weapon or an activated magic item. One check per bonus action.
+  encounter_theme: Waters & shores
+  source_naming:
+    original_name: Wharfling Swarm
+    previous_names:
+    - Wharfling Swarm
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Stirge
+  group: Flying vermin
+  reference: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/monster-stat-blocks-s#Stirge
+  meta: Tiny beast, unaligned
+  size: Tiny
+  type: beast
+  alignment: unaligned
+  cr: 1/8
+  ac: '14'
+  hp: '2'
+  speed: 10 ft., fly 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '4'
+    dex: '16'
+    con: '11'
+    int: '2'
+    wis: '8'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 9
+  languages: None
+  traits:
+  - name: Attached Feeding
+    description: |-
+      Can remain attached to only one living creature at a time. While attached it makes no attacks; at the start of its turn, deal 1d4 +3 piercing damage to that host from blood loss. This ongoing automatic damage cannot be Blocked. Track blood-loss HP actually dealt; after ten in total, or when the host dies, detach. It can voluntarily detach by spending 5 ft. of movement. Any creature within reach, including the host, can use an action to pull it off without a check. Incapacitating the stirge ends attachment. It cannot attach to a creature without blood.
+  actions:
+  - name: Blood Drain
+    description: |-
+      Melee attack +5, reach 5 ft., one living creature; Block DC 13. Unblocked strike deals 1d4 +3 piercing and attaches the stirge. A successful Block prevents both damage and attachment.
+  block_rules: |-
+    Rested Block equals DEX +3; natural armor grants no equipment Block or training. Temporary Block does not stack. Attached automatic blood loss cannot be Blocked, but the initial attack can.
+  ability_score_status: sourced
+  encounter_theme: [Forests, Swamps & marshes, Dungeons & lairs]
 - name: Striped Musk Bear
   group: Forest mammals
   reference: https://www.scribd.com/document/998809930/Forgotten-Bestiary-4#page=45 / Skunkbear
@@ -1749,15 +1814,15 @@ entries:
     description: |-
       Advantage on Wisdom (Perception) checks that rely on smell.
   actions:
-  - name: Multiattack
-    description: |-
-      Makes one Bite and one Claws attack.
   - name: Bite
     description: |-
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 piercing damage.
   - name: Claws
     description: |-
       Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d4 + 3 slashing damage.
+  - name: Multiattack
+    description: |-
+      Makes one Bite and one Claws attack.
   - name: Stink Spray (Recharge 5–6)
     description: |-
       Each creature in a 15-ft. cone makes a DC 13 Constitution save. On failure it is Poisoned for 1 minute; while Poisoned by this spray it is also Blinded and has disadvantage on Wisdom (Perception) checks that rely on smell. Repeat the save at the end of each of its turns, ending all effects of this spray on success. Reapplication refreshes the duration without stacking. Roll recharge at the start of the bear’s turn. No Block.
@@ -1796,134 +1861,69 @@ entries:
   damage_resistances: fire, bludgeoning, piercing, slashing
   condition_immunities: Charmed, Shaken, Afraid, Terrified, Grappled, Paralyzed, Prone, Snared, Stunned, Diseased
   traits:
-  - name: Swarm
-    description: |-
-      The swarm can occupy another creature’s space and vice versa, and pass through openings large enough for a rat. It cannot regain HP or gain temporary HP. It is one creature with one HP pool, Block pool and ordinary turn; individual rats gain no separate actions.
-  - name: Infestation Instinct
-    description: |-
-      Advantage on attack rolls against a Prone or Snared creature.
-  - name: Vermin Resilience
-    description: |-
-      Advantage on saves to avoid becoming Poisoned. Immune to diseases and effects that turn it to stone.
   - name: Crop Ravagers
     description: |-
       Can ruin an unguarded harvest during a night of uninterrupted feeding. This feeding gives no special combat damage or additional actions.
+  - name: Infestation Instinct
+    description: |-
+      Advantage on attack rolls against a Prone or Snared creature.
+  - name: Swarm
+    description: |-
+      The swarm can occupy another creature’s space and vice versa, and pass through openings large enough for a rat. It cannot regain HP or gain temporary HP. It is one creature with one HP pool, Block pool and ordinary turn; individual rats gain no separate actions.
+  - name: Vermin Resilience
+    description: |-
+      Advantage on saves to avoid becoming Poisoned. Immune to diseases and effects that turn it to stone.
   actions:
   - name: Bites
     description: |-
       Melee attack: +4 to hit, reach 0 ft., one creature in the swarm’s space; Block DC 12. Unblocked strike: 4d4 piercing damage, or 2d4 piercing damage while the swarm has 18 HP or fewer.
-- name: Foul-Gas Barking Toad
-  group: Jungle amphibians
-  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 43 / Blot Toad
-  encounter_theme:
-  - Jungles
-  - Swamps & marshes
-  meta: Small beast, unaligned
-  size: Small
+- name: Water-Running Steed
+  group: Swift mounts
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Velocimare
+  encounter_theme: [Grasslands & savannas, Settlements & roads]
+  meta: Large beast, unaligned
+  size: Large
   type: beast
   alignment: unaligned
-  cr: 1/4
-  xp: '50'
-  ac: '11'
-  hp: '13'
-  speed: 20 ft., swim 20 ft.
-  block: 1 / +1 check
+  cr: '3'
+  ac: '12'
+  hp: '19'
+  speed: 60 ft.
+  block: 2 / +2 check
   abilities:
-    str: '6'
-    dex: '12'
+    str: '18'
+    dex: '15'
     con: '14'
-    int: '2'
-    wis: '10'
-    cha: '3'
-  proficiency_bonus: '+2'
-  ability_score_status: authored
-  senses: darkvision 30 ft., passive Perception 10
-  languages: —
-  source_naming:
-    original_name: Blot Toad
-    method: Reusable species or role title; original identity and online origin references remain in source notes.
-  description: An oversized jungle toad creeps into cliff nests to gorge on reptile eggs. Its barking calls accompany bursts
-    of foul marsh gas; a gathering of these amphibians can repel much larger animals.
-  traits:
-  - name: Amphibious
-    description: Can breathe both air and water.
-  - name: Standing Leap
-    description: Its long jump can reach 10 ft. and its high jump 5 ft. without a running start. Each foot jumped consumes
-      movement and it must finish in a legal space that supports it; this grants no extra movement or flight.
-  - name: Power Nature
-    description: Barking Gas is a nonmagical creature effect. Its Bite is a nonmagical physical attack unless another effect
-      changes it.
-  actions:
-  - name: Bite
-    description: 'Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d4 + 1 piercing damage.'
-  - name: Barking Gas (Recharge 5–6)
-    description: 'Release a burst in a 10-ft. radius centered on itself. Each breathing creature in the area other than a
-      Foul-Gas Barking Toad, and not behind total cover, makes a DC 11 Constitution save. Failure: Poisoned until the end
-      of its next turn; success: no effect. If at least two other conscious Foul-Gas Barking Toads are within 10 ft. of the
-      acting toad when it releases the burst, a failed save also makes the target Afraid of the acting toad for the same duration.
-      At the end of each of its turns, an affected creature repeats the Constitution save, ending both conditions from this
-      burst on success; they otherwise expire at the stated endpoint. Overlapping bursts do not stack or escalate fear; keep
-      the latest expiry. A creature immune to the Poisoned condition is immune to this burst. This saving-throw-only effect
-      cannot be Blocked. Roll 1d6 at the start of each of its turns while expended; recharge on 5 or 6.'
-  block_rules: Rested Block is max(0, Dexterity modifier), here 1; check +1. It has no armor training or equipment Block.
-    After a hit and before damage, spend 1 Block and make the listed check; success negates blockable damage and attached
-    unblocked-strike riders. A critical hit imposes disadvantage on the check. Automatic and saving-throw-only effects cannot
-    be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest;
-    a short rest normally takes 1 day and a long rest 1 week.
-
-- name: Crestwing Pterosaur
-  group: Flying dinosaurs
-  meta: Huge beast, neutral
-  size: Huge
-  type: beast
-  alignment: neutral
-  cr: '6'
-  ac: 17 (natural armor)
-  hp: 76 (9d8 + 36)
-  speed: 40 ft., fly 100 ft.
-  abilities:
-    str: '26'
-    dex: '11'
-    con: '18'
-    int: '2'
+    int: '10'
     wis: '12'
     cha: '8'
-  proficiency_bonus: '+3'
-  ability_score_status: sourced
-  description: A huge crested pterosaur that hunts the warm coasts and tropical islands, roosting above its prey.
-  traits:
-  - name: Poor Flight
-    description: It cannot hover. During a fly move it must travel at least 20 ft. straight before each turn of
-      up to 90 degrees; a shorter move may remain straight. It cannot turn more sharply in place. If it becomes
-      Incapacitated or loses its flying speed while aloft, it falls.
-  - name: Low-Light Vision
-    description: Advantage on sight-based Perception checks in dim light. This does not allow seeing through darkness.
-  - name: Trained Mount
-    description: A willing creature can carry a rider with a fitted exotic saddle. Rider and mount pay their own
-      movement and actions on their own turns. Riding grants no control, free attack or additional mount turn.
-      A magical effect controlling a mount supplies its own control terms.
-  - name: Scent
-    description: Within 30 ft., scent detects that a creature with an odor is present, but not its exact space.
-      It does not permit sight-only targeting or negate unseen-target disadvantage.
-  actions:
-  - name: Multiattack
-    description: As one action, make one Bite and two Claw attacks.
-  - name: Bite
-    description: |-
-      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 + 8 piercing damage.
-  - name: Claw
-    description: |-
-      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 + 6 slashing damage.
-  block_rules: 'After an attack hits and before damage, spend 1 Block and make the listed check against its Block
-    DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the
-    Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot
-    be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment
-    Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns
-    after a rest. A short rest takes one day; a long rest takes one week.'
-  block: 0 / +0 check
-  encounter_theme: Waters & shores
-  saving_throws: STR +8, DEX +3, CON +7, INT -4, WIS +4, CHA -1
-  skills: Perception +4
-  senses: "low-light vision, scent 30 ft. (imprecise), passive Perception 14"
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 13
   languages: —
-  reference: https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dinosaur, Dragonnel
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +3
+  source_naming:
+    original_name: Velocimare
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A long-legged horse that can sustain a burst of speed across quiet water.
+  traits:
+  - name: Sure-Footed
+    description: |-
+      Advantage on Strength and Dexterity saves against being knocked Prone.
+  - name: Trampling Charge
+    description: |-
+      After moving at least 20 ft. straight toward a creature and landing an unblocked Hooves strike against it on the same turn, that creature makes a DC 14 Strength save or falls Prone. If that target is Prone, the steed can make one Hooves attack against it as a bonus action.
+  - name: Tread Water
+    description: |-
+      While Full Gallop is active and the steed keeps running, it can travel across calm or slow-moving water as solid ground. It can remain supported between its turns if it continues running on its next turn. If it stops, cannot move, or Full Gallop ends while it is over water, it enters the water and uses the ordinary swimming rules; this trait grants no swim speed.
+  actions:
+  - name: Hooves
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 4 bludgeoning damage.
+  bonus_actions:
+  - name: "Full Gallop (1/24 Hours)"
+    description: |-
+      Its walking speed becomes 120 ft. for 1 hour. It may end this effect at any time without an action. Movement still spends its normal movement budget; this ability grants no extra action or attack. Regains the use 24 hours after activation.

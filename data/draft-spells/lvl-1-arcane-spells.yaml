@@ -1,134 +1,6 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells/arcane-magic/lvl-1-arcane-spells
 section: spells
 entries:
-- name: "Chaos Arcana"
-  id: arcane_chaos_arcana
-  group: arcane
-  lvl: '1'
-  types: [Evocation, Transmutation, Arcane 1]
-  casting: 1 action
-  components: verbal, somatic
-  duration: 1d4 rounds
-  range: 20/40 ft spell attack.
-  target: creature
-  effect: |-
-    As an action, conjure a blue sphere of energy in your palm. It remains stable in your palm for 1d4 rounds and can be discharged as a free action to deal 1d4 * 1d4 + casting bonus damage to a target within range as a ranged spell attack. If you exceed the duration, the target is you and it automatically hits. Roll 1d4 to determine the outcome:
-
-    * 1 - Damage is fire, target is ignited.
-    * 2 - Damage is cold, target is slowed by half for 1d4 rounds.
-    * 3 - Damage is bleeding, target gains an instance of bleed if unblocked and has disadvantage on block checks.
-    * 4 - Damage is lightning, cannot be blocked, target is shocked for 1d4 rounds, and if exposed to water or metal, also deals the attack's damage to creatures within 15 ft who are also in contact with the material.
-
-    Once used, roll a 1d4 chance die. On a 4 or higher, any spell slots or resources used to cast it are not expended.
-  higher_levels: |-
-    Per level above 1st, increase all dice used by 1 size category, adding the following new outcomes when reachable:
-
-    * 5 - Damage is piercing, crit range of the spell attack is increased by 1. Targets are pinned for 1d4 rounds on a critical strike.
-    * 6 - Damage is force, target is stunned for 1d4 rounds on a critical hit.
-    * 7 - Damage is sonic, target is distracted for 1d4 rounds.
-    * 8 - Damage is poison, target must make a constitution save and becomes sickened and poisoned for 1d4 minutes on a failure.
-    * 9 - Damage is psychic, target has a -1d4 penalty vs saves you cast for the next 1d4 rounds.
-    * 10 - Damage is acid, target is weakened and takes 1d4 acid damage at the start of their round for 1d4 rounds on a failed constitution save if hit, or a -1 to ac and block checks for 1d4 rounds if blocked.
-    * 11 - Damage is necrotic, grants 2d4 arcane health if it slays the target.
-    * 12 - Damage is radiant, causes target to become blinded and deafened for 1d4 rounds if unblocked.
-
-    If cast at 6th level, instead of granting further bonuses, roll 1d4 (unaltered) when casting the spell, and deal that many extra damage dice to the target.
-- name: "Enchanted Edge"
-  id: arcane_enchanted_edge
-  group: arcane
-  lvl: '1'
-  types: [transmutation, abjuration, arcane 1]
-  casting: 1 action
-  components: "somatic; a melee slashing or piercing weapon you wield"
-  range: melee weapon attack
-  effect: |-
-    As an action, invoke arcane power in a melee slashing or piercing weapon you wield, allowing you to make one attack with it as a free action until the start of your next round. This attack deals an extra 1d6 force damage, and allows you to apply a weapon maneuver to it without expending a bonus action.
-  higher_levels: |-
-    Per spell slot level above 1st, increase force damage by 1d6.
-- name: "Arcane Darts"
-  id: arcane_darts
-  group: arcane
-  lvl: '1'
-  types: [arcane 1, conjuration, evocation]
-  casting: 1 action
-  components: verbal, somatic
-  duration: 4 rounds
-  range: 40 ft.
-  effect: |-
-    As an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.
-
-    If a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success.
-  higher_levels: |-
-    Per spell slot level above 1st, increase number of bolts by 1 and increase the duration of the spell by 1 round.
-- name: Blur
-  id: arcane_blur
-  group: arcane
-  lvl: '1'
-  types: [arcane 1, illusion]
-  casting: 1 action
-  components: somatic, concentration
-  duration: 1d4 rounds
-  range: 30 feet
-  effect: |-
-    As an action, shroud yourself or an ally within 30 feet and blur their image for 1d4 rounds. So long as the target has moved, cast a spell, or attacked since the beginning of their last turn, all attacks against them have disadvantage.
-  higher_levels: |-
-    For every spell slot level above 1st, increase the duration by 1d4 rounds.
-- name: "Cone of Fire"
-  id: arcane_cone_of_fire
-  group: arcane
-  lvl: '1'
-  types: [arcane 1, evocation]
-  casting: 1 action
-  components: verbal, somatic
-  range: 15 ft cone
-  effect: |-
-    As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.
-
-    If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
-  higher_levels: |-
-    Per spell slot level above 1st, you can increase the damage by 1d6, and the max range by 5 ft.
-- name: Shield
-  id: arcane_shield
-  group: arcane
-  lvl: '1'
-  types: [arcane 1, abjuration]
-  casting: action or reaction
-  components: verbal, somatic
-  range: self
-  effect: |-
-    As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming attack, reducing the amount of temporary block to 1 and the duration to 1 turn.
-  higher_levels: |-
-    If cast using a 3rd level spell slot, increase the amount of block gained in either case by 1.
-- name: "Shocking Grasp"
-  id: arcane_shocking_grasp
-  group: arcane
-  lvl: '1'
-  types: [arcane 1, evocation]
-  casting: 1 action
-  components: verbal, somatic
-  duration: instant
-  range: melee
-  effect: |-
-    As an action, make a melee spell attack against a creature. On a successful hit, the target takes 3d6 lightning damage and must make a constitution save, becoming stunned for 1 round on a failure.
-  higher_levels: |-
-    Per spell slot above 1st, increase damage dealt by 1d6 and potential stun duration by 1 round.
-- name: Telekinesis
-  id: arcane_telekinesis
-  group: arcane
-  lvl: '1'
-  types: [arcane 1, abjuration, evocation]
-  casting: 1 action
-  components: somatic, concentration
-  duration: special
-  range: 60 feet
-  effect: |-
-    As an action, cause one of the following effects:
-
-    * Stop a falling character's descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
-    * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
-    * Propel a small or smaller object, such as a stone or tool, at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (Subject to the GM.)
-    * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
-    * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.
 - name: "Acid Bolt"
   id: arcane_acid_bolt
   group: arcane
@@ -173,6 +45,21 @@ entries:
     If the target is wearing metal armor, the spell attack has advantage.
   higher_levels: |-
     Per spell slot level above 1st, increase the damage by 1d6.
+- name: "Arcane Darts"
+  id: arcane_darts
+  group: arcane
+  lvl: '1'
+  types: [arcane 1, conjuration, evocation]
+  casting: 1 action
+  components: verbal, somatic
+  duration: 4 rounds
+  range: 40 ft.
+  effect: |-
+    As an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.
+
+    If a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success.
+  higher_levels: |-
+    Per spell slot level above 1st, increase number of bolts by 1 and increase the duration of the spell by 1 round.
 - name: Assume Image
   id: arcane_assume_image
   group: arcane
@@ -206,6 +93,65 @@ entries:
     For the duration of the spell, whenever you deal sonic damage, increase it by 1d4 (applies to this spell as well.)
   higher_levels: |-
     Per spell slot level above 1st, increase the unblockable damage by 1d4.
+- name: Blur
+  id: arcane_blur
+  group: arcane
+  lvl: '1'
+  types: [arcane 1, illusion]
+  casting: 1 action
+  components: somatic, concentration
+  duration: 1d4 rounds
+  range: 30 feet
+  effect: |-
+    As an action, shroud yourself or an ally within 30 feet and blur their image for 1d4 rounds. So long as the target has moved, cast a spell, or attacked since the beginning of their last turn, all attacks against them have disadvantage.
+  higher_levels: |-
+    For every spell slot level above 1st, increase the duration by 1d4 rounds.
+- name: "Chaos Arcana"
+  id: arcane_chaos_arcana
+  group: arcane
+  lvl: '1'
+  types: [Evocation, Transmutation, Arcane 1]
+  casting: 1 action
+  components: verbal, somatic
+  duration: 1d4 rounds
+  range: 20/40 ft spell attack.
+  target: creature
+  effect: |-
+    As an action, conjure a blue sphere of energy in your palm. It remains stable in your palm for 1d4 rounds and can be discharged as a free action to deal 1d4 * 1d4 + casting bonus damage to a target within range as a ranged spell attack. If you exceed the duration, the target is you and it automatically hits. Roll 1d4 to determine the outcome:
+
+    * 1 - Damage is fire, target is ignited.
+    * 2 - Damage is cold, target is slowed by half for 1d4 rounds.
+    * 3 - Damage is bleeding, target gains an instance of bleed if unblocked and has disadvantage on block checks.
+    * 4 - Damage is lightning, cannot be blocked, target is shocked for 1d4 rounds, and if exposed to water or metal, also deals the attack's damage to creatures within 15 ft who are also in contact with the material.
+
+    Once used, roll a 1d4 chance die. On a 4 or higher, any spell slots or resources used to cast it are not expended.
+  higher_levels: |-
+    Per level above 1st, increase all dice used by 1 size category, adding the following new outcomes when reachable:
+
+    * 5 - Damage is piercing, crit range of the spell attack is increased by 1. Targets are pinned for 1d4 rounds on a critical strike.
+    * 6 - Damage is force, target is stunned for 1d4 rounds on a critical hit.
+    * 7 - Damage is sonic, target is distracted for 1d4 rounds.
+    * 8 - Damage is poison, target must make a constitution save and becomes sickened and poisoned for 1d4 minutes on a failure.
+    * 9 - Damage is psychic, target has a -1d4 penalty vs saves you cast for the next 1d4 rounds.
+    * 10 - Damage is acid, target is weakened and takes 1d4 acid damage at the start of their round for 1d4 rounds on a failed constitution save if hit, or a -1 to ac and block checks for 1d4 rounds if blocked.
+    * 11 - Damage is necrotic, grants 2d4 arcane health if it slays the target.
+    * 12 - Damage is radiant, causes target to become blinded and deafened for 1d4 rounds if unblocked.
+
+    If cast at 6th level, instead of granting further bonuses, roll 1d4 (unaltered) when casting the spell, and deal that many extra damage dice to the target.
+- name: "Cone of Fire"
+  id: arcane_cone_of_fire
+  group: arcane
+  lvl: '1'
+  types: [arcane 1, evocation]
+  casting: 1 action
+  components: verbal, somatic
+  range: 15 ft cone
+  effect: |-
+    As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.
+
+    If both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.
+  higher_levels: |-
+    Per spell slot level above 1st, you can increase the damage by 1d6, and the max range by 5 ft.
 - name: "Conjure Minor Wisp"
   id: arcane_conjure_minor_wisp
   group: arcane
@@ -258,18 +204,18 @@ entries:
   summon_links:
   - monster: "Animated Skeleton"
   summon_source: dnd spreadsheet.xlsx / spells!M29
-- name: Foretell
-  id: arcane_foretell
+- name: "Enchanted Edge"
+  id: arcane_enchanted_edge
   group: arcane
   lvl: '1'
-  types: [Divination, Arcane 1]
-  casting: reaction
-  components: verbal, somatic
-  range: self/special
+  types: [transmutation, abjuration, arcane 1]
+  casting: 1 action
+  components: "somatic; a melee slashing or piercing weapon you wield"
+  range: melee weapon attack
   effect: |-
-    As a reaction to a roll made by a character within 60 feet, make a prediction about whether the roll will succeed or fail, and what specific number the roll's result will be. On a successful guess, you may, as a bonus action, bestow an ally within 60 feet advantage on their next d20 roll. If you guess the exact number correctly, you may immediately replace the outcome of the roll with whatever roll you wish (so long as it is possible. Someone with a +5 in athletics cannot roll a 26 or above even with a nat 20; subject to the GM) and restore 1 rest die to yourself.
+    As an action, invoke arcane power in a melee slashing or piercing weapon you wield, allowing you to make one attack with it as a free action until the start of your next round. This attack deals an extra 1d6 force damage, and allows you to apply a weapon maneuver to it without expending a bonus action.
   higher_levels: |-
-    When you cast this spell using a 2nd level spell slot, the spell is not wasted if the prediction is true, and you regain 1 rest die if you guess the number exactly.
+    Per spell slot level above 1st, increase force damage by 1d6.
 - name: "Flash Freeze"
   id: arcane_flash_freeze
   group: arcane
@@ -284,6 +230,18 @@ entries:
     If this reduces the creature to 0 hp, it is frozen solid instead.
   higher_levels: |-
     Per spell slot level above 1st, increase the damage by 1d6.
+- name: Foretell
+  id: arcane_foretell
+  group: arcane
+  lvl: '1'
+  types: [Divination, Arcane 1]
+  casting: reaction
+  components: verbal, somatic
+  range: self/special
+  effect: |-
+    As a reaction to a roll made by a character within 60 feet, make a prediction about whether the roll will succeed or fail, and what specific number the roll's result will be. On a successful guess, you may, as a bonus action, bestow an ally within 60 feet advantage on their next d20 roll. If you guess the exact number correctly, you may immediately replace the outcome of the roll with whatever roll you wish (so long as it is possible. Someone with a +5 in athletics cannot roll a 26 or above even with a nat 20; subject to the GM) and restore 1 rest die to yourself.
+  higher_levels: |-
+    When you cast this spell using a 2nd level spell slot, the spell is not wasted if the prediction is true, and you regain 1 rest die if you guess the number exactly.
 - name: "Mind Spike"
   id: arcane_mind_spike
   group: arcane
@@ -323,6 +281,31 @@ entries:
     As an action, target a creature within 60 feet. The creature must make a wisdom save. On a failure, the target becomes mute for 1d4 + your casting bonus rounds, and is shaken for 1 round. On a success, the duration is halved, and the target is not shaken.
   higher_levels: |-
     Per spell slot level above 1st, you can either increase the duration by 1d4 rounds, or affect an additional target within range.
+- name: Shield
+  id: arcane_shield
+  group: arcane
+  lvl: '1'
+  types: [arcane 1, abjuration]
+  casting: action or reaction
+  components: verbal, somatic
+  range: self
+  effect: |-
+    As an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming attack, reducing the amount of temporary block to 1 and the duration to 1 turn.
+  higher_levels: |-
+    If cast using a 3rd level spell slot, increase the amount of block gained in either case by 1.
+- name: "Shocking Grasp"
+  id: arcane_shocking_grasp
+  group: arcane
+  lvl: '1'
+  types: [arcane 1, evocation]
+  casting: 1 action
+  components: verbal, somatic
+  duration: instant
+  range: melee
+  effect: |-
+    As an action, make a melee spell attack against a creature. On a successful hit, the target takes 3d6 lightning damage and must make a constitution save, becoming stunned for 1 round on a failure.
+  higher_levels: |-
+    Per spell slot above 1st, increase damage dealt by 1d6 and potential stun duration by 1 round.
 - name: Sleep
   id: arcane_sleep
   group: arcane
@@ -335,3 +318,20 @@ entries:
     As an action, target a 15-foot-radius sphere within 80 feet. All creatures within the target area, starting with the creature with the highest health, must make a Constitution save. On a failure, the creature falls asleep. Once a number of creatures equal to your casting bonus (minimum 1) have fallen asleep, the spell no longer targets additional creatures, and you must make a Wisdom save against the spell DC yourself. On a failure, you can either fall asleep yourself or take 1 point of damage to fatigue.
   higher_levels: |-
     Per spell slot level above 1st, you can either increase the creature limit by 1, or increase the radius by 10 feet.
+- name: Telekinesis
+  id: arcane_telekinesis
+  group: arcane
+  lvl: '1'
+  types: [arcane 1, abjuration, evocation]
+  casting: 1 action
+  components: somatic, concentration
+  duration: special
+  range: 60 feet
+  effect: |-
+    As an action, cause one of the following effects:
+
+    * Stop a falling character's descent, taking 1d4 psychic damage per every 10 feet fallen past 40.
+    * Create a barrier around a target creature or object, stopping all attacks and projectiles until the start of your next turn, but taking half the damage they would otherwise take as psychic damage.
+    * Propel a small or smaller object, such as a stone or tool, at a creature within range as a spell attack, dealing 4d4 damage of whatever kind that the object would deal (Subject to the GM.)
+    * Leap to a target destination within range. If you need to make acrobatics checks for this, add your intelligence modifier as a bonus to the roll.
+    * Lift a large or smaller object up to 10 feet in the air, being able to move it 5 ft as a move action so long as you retain concentration. If the object is heavier than you, you take 1d4 psychic damage at the start of every turn that you maintain concentration on this spell.

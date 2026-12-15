@@ -20,32 +20,32 @@ entries:
       At 7th fighter level, choose an upgrade:
 
     options:
-    - name: "Band of Sword"
-      rules: |
-        When using Stand your ground!, you now also grant affected allies and yourself advantage to their attack until the start of your next turn.
-    - name: "Band of Shields"
-      rules: |
-        You can spend an extra rest die when using Stand your ground! to increase the block granted by 1.
     - name: "Band of Heroes"
       rules: |
         When using Stand your ground! you also grant allies the ability to immediately reroll against all fear, subjugation or compulsion, and curse effects. You gain a +1 bonus to persuasion and checks.
+    - name: "Band of Shields"
+      rules: |
+        You can spend an extra rest die when using Stand your ground! to increase the block granted by 1.
+    - name: "Band of Sword"
+      rules: |
+        When using Stand your ground!, you now also grant affected allies and yourself advantage to their attack until the start of your next turn.
     - name: "Iron Brother"
       rules: |
         When using your own block check to block for an ally, gain a +3 bonus to the block check. Gain a +1 bonus to all other block checks.
-    - name: "Peak Vitality"
-      rules: |-
-        Your second wind ability restores 1 extra dice of HP per rest die spent, and has its healing dice increased by 1 size category. Gain +1 to constitution and gain an extra death save slot.
-    - name: "Peak Strength"
-      rules: |
-        Gain a +2 bonus to strength and a +1 bonus to athletics checks. Ignore 1 instance of bulk from armor and items. Gain a +1 bonus to strength saves.
     - name: "Peak Agility"
       rules: |
         Gain a +2 bonus to dexterity. Gain a +5 bonus to movement speed. Gain an extra reaction.
+    - name: "Peak Strength"
+      rules: |
+        Gain a +2 bonus to strength and a +1 bonus to athletics checks. Ignore 1 instance of bulk from armor and items. Gain a +1 bonus to strength saves.
+    - name: "Peak Vitality"
+      rules: |-
+        Your second wind ability restores 1 extra dice of HP per rest die spent, and has its healing dice increased by 1 size category. Gain +1 to constitution and gain an extra death save slot.
     - name: Security
       rules: |-
         You gain a +1 bonus to checks made to assist or interact with creatures that have less health than you. Gain a +2 bonus to checks made to create or detect traps, or to block or fortify structures, barricades, or portals.
-
-        At 8th and 9th fighter level, choose an extra upgrade.
+    outro: |-
+      At 8th and 9th fighter level, choose an extra upgrade.
     automation:
       baseGrants:
       - target:

@@ -1,6 +1,33 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells/mystic-magic/lvl-4-mystic-spells
 section: spells
 entries:
+- name: "Communion of the Moon"
+  id: mystic_communion_of_the_moon
+  group: mystic
+  lvl: '4'
+  types: [Divination, Transmutation, Conjuration, Mystic 4]
+  casting: "Full round action"
+  components: "Verbal; sacrifice one of: an elf, gnome, dwarf or firbolg heart; 4 rest dice; or a spellcaster eye and the skull of a sentient creature that could speak and dream"
+  duration: 2d8 minutes
+  range: "Self"
+  effect: |-
+    As a full round action, sacrifice one of the following:
+
+    * The heart of an elder race (elf, gnome, dwarf, or firbolg)
+    * 4 rest dice
+    * The eye of a spellcaster of any race and the skull of a sentient creature that could speak and dream.
+
+    If you do so, you may assume the moonkin form for 2d8 minutes, so long as you do not lose sight of the moon for more than 2 rounds. While in this form, you gain the following benefits:
+
+    * +2 bonus to Wisdom and Charisma.
+    * Fly speed of 35 ft.
+    * Do not require food, water, or breathing.
+    * You can steal 1/2 of any healing, temporary health, or radiant damage being dealt within 40 ft as a reaction. When you do so, make a Wisdom check vs the target's Wisdom check, granting it to yourself as arcane health instead.
+    * You can spend up to 3d6 arcane health to add it anywhere in any spell or ability you use, but this cannot be used to increase the amount of AC or block provided. Doing so causes you to take the amount rolled as damage.
+    * Gain advantage on concentration checks.
+    * When this spell ends or is dispelled, all remaining arcane health is spread out to all creatures within sight equally (Subject to the GM.)
+  higher_levels: When cast at 5th level, double all values used in this, as well as duration. When cast
+    at 6th, increase duration to 1 hour.
 - name: "Druidic Shapeshift"
   id: mystic_druidic_shapeshift
   group: mystic
@@ -99,30 +126,3 @@ entries:
     When casting this spell, roll a 1d4 chance die. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed.
   higher_levels: If cast at 5th caster level or higher, the wings remain after the initial burst, providing
     a fly speed equal to your movement speed for 1 minute, with excellent maneuverability.
-- name: "Communion of the Moon"
-  id: mystic_communion_of_the_moon
-  group: mystic
-  lvl: '4'
-  types: [Divination, Transmutation, Conjuration, Mystic 4]
-  casting: "Full round action"
-  components: "Verbal; sacrifice one of: an elf, gnome, dwarf or firbolg heart; 4 rest dice; or a spellcaster eye and the skull of a sentient creature that could speak and dream"
-  duration: 2d8 minutes
-  range: "Self"
-  effect: |-
-    As a full round action, sacrifice one of the following:
-
-    * The heart of an elder race (elf, gnome, dwarf, or firbolg)
-    * 4 rest dice
-    * The eye of a spellcaster of any race and the skull of a sentient creature that could speak and dream.
-
-    If you do so, you may assume the moonkin form for 2d8 minutes, so long as you do not lose sight of the moon for more than 2 rounds. While in this form, you gain the following benefits:
-
-    * +2 bonus to Wisdom and Charisma.
-    * Fly speed of 35 ft.
-    * Do not require food, water, or breathing.
-    * You can steal 1/2 of any healing, temporary health, or radiant damage being dealt within 40 ft as a reaction. When you do so, make a Wisdom check vs the target's Wisdom check, granting it to yourself as arcane health instead.
-    * You can spend up to 3d6 arcane health to add it anywhere in any spell or ability you use, but this cannot be used to increase the amount of AC or block provided. Doing so causes you to take the amount rolled as damage.
-    * Gain advantage on concentration checks.
-    * When this spell ends or is dispelled, all remaining arcane health is spread out to all creatures within sight equally (Subject to the GM.)
-  higher_levels: When cast at 5th level, double all values used in this, as well as duration. When cast
-    at 6th, increase duration to 1 hour.

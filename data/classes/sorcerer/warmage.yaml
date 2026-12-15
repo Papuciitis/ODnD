@@ -31,9 +31,6 @@ entries:
       At 5th sorcerer level, choose an ability from the list below:
 
     options:
-    - name: "Aura-Consumption"
-      rules: |
-        When you slay a creature that can cast spells or cantrips, or when such a creature dies within 20 ft, you regain 1 MP.
     - name: "Arcane Armor"
       rules: |
         Gain medium armor proficiency. If already proficient, gain heavy armor proficiency. You can enchant your armor during rest to grant +1 block at the start of combat. Can only be applied to one armor set at a time.
@@ -49,6 +46,9 @@ entries:
     - name: "Arcane Shield"
       rules: |
         Gain proficiency with light shields. You can spend a spell slot as a reaction to gain 1 temporary block and 1d8 temporary health while wielding a shield, which last 1 minute.
+    - name: "Aura-Consumption"
+      rules: |
+        When you slay a creature that can cast spells or cantrips, or when such a creature dies within 20 ft, you regain 1 MP.
     - name: "Battle Arcana"
       rules: |
         You can spend up to 3 MP or rest dice to regain a spell slot of a level equal to the number of MP or dice spent.
@@ -69,17 +69,17 @@ entries:
     - name: "Runes of Protection"
       rules: |
         You apply runes to your body. -2 to checks made to avoid standing out. Once per rest you can apply a +1d6 bonus to a save. If this results in a successful save, roll a 1d4. On a 1, the ability can be used again until next rest.
+    - name: "Smith-Mage"
+      rules: |-
+        Gain proficiency with smith’s tools. You can spend 1 MP during a rest to restore 1 charge to an item or weapon in your possession.
     - name: "Spellsword Casting"
       rules: |
         You can make a melee attack in place of a melee spell attack or touch component for a spell you cast, applying your weapon damage alongside the effect of the spell.
     - name: "Warmage Channeling"
       rules: |
         You regain 1 MP whenever an ally uses a rest die within 30 ft.
-    - name: "Smith-Mage"
-      rules: |-
-        Gain proficiency with smith’s tools. You can spend 1 MP during a rest to restore 1 charge to an item or weapon in your possession.
-
-        Gain another 2 upgrades at 6th, and then another one at 7th, and 8th sorcerer level.
+    outro: |-
+      Gain another 2 upgrades at 6th, and then another one at 7th, and 8th sorcerer level.
     choice_layout:
       groups:
       - label: "Choose features"
@@ -102,11 +102,6 @@ entries:
       At 7th sorcerer level, you gain an upgrade based on your warmage method abilities you already have:
 
     options:
-    - name: "Aura-Consumption+"
-      rules: |
-        You regain 1d2 MP instead of 1. Your MP maximum is increased by 1.
-      bonuses:
-        metamagicMaximum: 1
     - name: Arcane Armor+
       rules: |
         You can also enchant 1 set of armor at a time, during a rest, to make it grant its wearer 1d4 arcane health every rest.
@@ -122,6 +117,11 @@ entries:
     - name: "Arcane Shield+"
       rules: |
         After using Arcane shield, grant it a +1 bonus for the 1 minute duration.
+    - name: "Aura-Consumption+"
+      rules: |
+        You regain 1d2 MP instead of 1. Your MP maximum is increased by 1.
+      bonuses:
+        metamagicMaximum: 1
     - name: "Battle Arcana+"
       rules: |
         You can now spend up to 4 MP for battle arcana, and you regain 1 extra MP every short rest.
@@ -140,6 +140,9 @@ entries:
     - name: "Runes of Protection+"
       rules: |
         Roll 1d3 instead of 1d4 to determine if the ability can be used again. You can also apply the bonus to block checks and death saves, or arcana checks made to avoid calamity or disaster.
+    - name: "Smith-Mage+"
+      rules: |-
+        The number of charges restored is increased to 1d3. Weapons, ammunition, and items you create or enchant deal 1 extra damage, grant 1 extra block, and have a +2 to any DCs.
     - name: "Spellsword Casting+"
       rules: |-
         You can cast a spell attack spell as a bonus action, even if the spell’s casting time is an action, on successful melee attacks made with your warmage armaments weapon group. Doing so costs 1 MP and has the spell attack succeed.
@@ -148,11 +151,8 @@ entries:
         Your MP maximum is increased by 1. You regain 1 MP at the start of combat.
       bonuses:
         metamagicMaximum: 1
-    - name: "Smith-Mage+"
-      rules: |-
-        The number of charges restored is increased to 1d3. Weapons, ammunition, and items you create or enchant deal 1 extra damage, grant 1 extra block, and have a +2 to any DCs.
-
-        At 8th level, choose another.
+    outro: |-
+      At 8th level, choose another.
     choice_layout:
       groups:
       - label: "Current upgrades"

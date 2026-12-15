@@ -221,6 +221,32 @@ entries:
       At 2nd level, your innate magic manifests, which grants both new abilities, and downsides. Choose two of the following:
 
     options:
+    - name: "Arcane Ascension"
+      rules: |-
+        You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
+        Downside: You take a -1 penalty to constitution.
+      bonuses:
+        abilities:
+          con: -1
+      automation:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+        grants:
+        - from: spell-upgrade-target
+          count: 2
+        effects:
+        - add:
+            metamagicMaximum: 1
+          when:
+            level: 4
+        - add:
+            metamagicMaximum: 3
+          when:
+            level: 8
     - name: "Arcane Dreams"
       rules: |
         You have strange lucid dreams. You gain a dream spell slot. It can be occupied by any arcane spell. You can swap it for another arcane spell during a long rest, or spend 1 rest die to swap it during a short rest. This does not need to be a spell known. You can cast your dream spell once per long rest, at the highest spell level you could cast from any class or source.
@@ -311,32 +337,6 @@ entries:
           dex: 1
         skillBonuses:
           Persuasion: -1
-    - name: "Arcane Ascension"
-      rules: |-
-        You made yourself become a vessel of arcane powers. Upgrade a cantrip you know by 2 steps. At 4th level, your MP maximum is increased by 1. At 8th level, your MP maximum is further increased by 3.
-        Downside: You take a -1 penalty to constitution.
-      bonuses:
-        abilities:
-          con: -1
-      automation:
-        choices:
-        - key: spell-upgrade-target
-          label: Cantrip to upgrade
-          type: owned-target
-          scope: spells
-          filter: upgradeable-cantrip
-        grants:
-        - from: spell-upgrade-target
-          count: 2
-        effects:
-        - add:
-            metamagicMaximum: 1
-          when:
-            level: 4
-        - add:
-            metamagicMaximum: 3
-          when:
-            level: 8
   - name: "Ability Score Improvement"
     rules: |-
       At 3rd, 7th, and 11th level, gain +2 to ability scores in any distribution, or a feat.
@@ -364,6 +364,21 @@ entries:
         * (3) Double range of spell
         * (3) Cause the spell to target all creatures within 20 feet instead of the original range.
         * (3) If the spell creates or enchants objects, it can target twice the amount of ammunition or 1 extra item/object.
+      * Divination
+        * (3) The effective target tiles or area of the spell is revealed for the next 1d4 turns, revealing invisible or hidden creatures, events, and objects that enter it.
+        * (3) Grant a spell attack a +1d4 bonus
+        * (1) Choose the outcome of 1 non d20 dice used in the spell.
+        * (2) Cause the spell to be cast as a bonus action instead of an action.
+        * (1) Choose which creatures in the spell’s area of effect are ignored by the spell.
+        * (2) You may reroll one die used in the casting of the spell.
+      * Enchantment
+        * (2) The duration of a spell’s sleep, charm, fear, domination, or emotional effect is doubled.
+        * (3) A single target spell becomes a multi-target spell that can target an extra target within the range of the spell.
+        * (3) Change the spell’s save type to wisdom and increase the DC by 1
+        * (2) Increase a penalty applied by a spell by 1.
+        * (3) Change the spell’s DC to be reduced by 3 but grant the spell’s targets disadvantage on the save.
+        * (3) When the target of a ranged spell is in melee range, grant advantage on a spell attack, or grant disadvantage on the save for the melee targets of the spell.
+        * (3) Creatures targeted by the spell have disadvantage on the next spell you target them with. Lasts until next rest.
       * Evocation
         * (2) The speed of any moving object or effect created by the spell is doubled.
         * (3) Increase all forms of damage dealt by the spell by 1d4
@@ -372,13 +387,6 @@ entries:
         * (2) Cause a melee/touch range spell to have a range of 20 feet.
         * (3) Cause all targeted creatures to take 1d6 lightning damage.
         * (5) Focus an area spell into a single tile, dealing twice the damage, increasing DCs by 2, Increasing durations by half, and granting a +4 bonus to any associated spell attacks or checks.
-      * Divination
-        * (3) The effective target tiles or area of the spell is revealed for the next 1d4 turns, revealing invisible or hidden creatures, events, and objects that enter it.
-        * (3) Grant a spell attack a +1d4 bonus
-        * (1) Choose the outcome of 1 non d20 dice used in the spell.
-        * (2) Cause the spell to be cast as a bonus action instead of an action.
-        * (1) Choose which creatures in the spell’s area of effect are ignored by the spell.
-        * (2) You may reroll one die used in the casting of the spell.
       * Illusion
         * (3) An area affecting spell can also display minor illusion within the area, for the duration of the spell.
         * (2) An illusion created by the spell gains a heightened effect (Subject to GM)
@@ -395,14 +403,6 @@ entries:
         * (2) The spell’s poison damage becomes acid damage and is increased by 1 dice category.
         * (2) If the spell has a save, it also applies one of the conditions: shaken, shocked, winded, sickened, staggered for 1d4 turns to all targets on a failed save.
         * (4) Creatures slain by the spell allow the caster to ignore material components when casting necromancy spells on the remains.
-      * Enchantment
-        * (2) The duration of a spell’s sleep, charm, fear, domination, or emotional effect is doubled.
-        * (3) A single target spell becomes a multi-target spell that can target an extra target within the range of the spell.
-        * (3) Change the spell’s save type to wisdom and increase the DC by 1
-        * (2) Increase a penalty applied by a spell by 1.
-        * (3) Change the spell’s DC to be reduced by 3 but grant the spell’s targets disadvantage on the save.
-        * (3) When the target of a ranged spell is in melee range, grant advantage on a spell attack, or grant disadvantage on the save for the melee targets of the spell.
-        * (3) Creatures targeted by the spell have disadvantage on the next spell you target them with. Lasts until next rest.
       * Transmutation
         * (1) Alter the damage dealt by a spell to another damage type.
         * (3) Increase a roll bonus die (Any dice provided by a spell as a bonus to d20 rolls, such as a +1d4 to a skill check) and increase it by one die category.
@@ -418,8 +418,8 @@ entries:
       At 5th level, choose your 1st archetype:
 
       * Arcanist
-      * Warmage
       * Graymage
+      * Warmage
       * Wildmage
   - name: 2nd Archetype
     rules: |-

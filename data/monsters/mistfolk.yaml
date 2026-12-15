@@ -1,59 +1,5 @@
 section: monsters
 entries:
-- name: Mistfolk Warrior
-  group: Mistfolk
-  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 21 / Fimir Warrior
-  encounter_theme:
-  - Waters & shores
-  - Dungeons & lairs
-  meta: Medium humanoid (mistfolk), lawful evil
-  size: Medium
-  type: humanoid
-  alignment: lawful evil
-  cr: '2'
-  ac: '17'
-  hp: '66'
-  speed: 30 ft.
-  block: 4 / +6 check
-  abilities:
-    str: '19'
-    dex: '15'
-    con: '18'
-    int: '13'
-    wis: '15'
-    cha: '9'
-  proficiency_bonus: '+2'
-  skills: History +3, Insight +4, Perception +4, Survival +4
-  senses: darkvision 40 ft., passive Perception 12
-  languages: Mistfolk
-  ability_score_status: sourced
-  source_naming:
-    original_name: Fimir Warrior
-    method: Reusable species or role title; original source identity remains in evidence.
-  description: A one-eyed marsh warrior fighting with a heavy macestaff and a clubbed tail.
-  traits:
-  - name: Cold Blooded
-    description: Advantage on saving throws against becoming Charmed, Shaken, Afraid or Terrified. This grants no immunity.
-  - name: Fenlurkers
-    description: |-
-      Advantage on Dexterity (Stealth) checks in swamps, fens, moors and similar terrain. While in fog or mist, half cover grants +2 AC against ranged attack rolls; do not stack multiple half-cover bonuses. This benefit grants no Dexterity-save bonus. It does not create fog, see through fog or remove normal sight, hiding, line-of-effect or targeting restrictions.
-  actions:
-  - name: Multiattack
-    description: Makes one Macestaff attack and one Tail attack.
-  - name: Macestaff
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 4 bludgeoning
-      damage.'
-  - name: Tail
-    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 bludgeoning
-      damage.'
-  block_rules: |-
-    Rested Block 4 = DEX 2 + 2 armor. Check +6 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
-  equipment:
-  - name: "Ring Coat"
-    description: |-
-      Trained heavy armor supplies 2 armor Block and an initiative floor of 2. Printed AC and speed remain fixed; add no extra damage reduction, shield, protection or movement penalty.
-  - name: Macestaff
-    description: Use the printed Macestaff attack. It adds no shield Block or separate equipment maneuvers.
 - name: Mistfolk Cursecaster
   group: Mistfolk
   reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Balefiend
@@ -139,38 +85,35 @@ entries:
     description: |-
       Only the linked existing compendium spells are prepared. Spend one shared slot at least as high as its current level; the three listed cantrips are at will. Preserve the printed reserve 4/4/4/3/2/1, recovered on a completed long rest (1 week). Caster level 12 grants no automatic current cantrip upgrades. Casting bonus is Intelligence +4, spell attack +6 and save DC 14 when the current spell calls for those values. An explicitly named ability or skill check uses that check instead: Arcana +6, Charisma +2 or the appropriate printed ability modifier. Pay every current HP, rest-die, material and other cost, including at-will modes. A higher slot grants only the current entry’s stated higher-slot benefits. A full-round spell spends this creature’s action, bonus action and move action. Concentrate on one spell at a time; starting another concentration ends the first. Concentration also ends on death, Incapacitated or an effect that forbids it; after damage make CON save +4 against DC 10 or half damage rounded down, whichever is higher, or lose it. Ordinary spell attacks use Block DC 8 + their attack bonus unless the spell says damage is unblockable; saves and automatic damage have no Block. Current spell rules apply without the retired custom spell-power exceptions.
   spell_references:
-  - source_spell: chill touch
-    name: Minor Necromancy
-    group: Arcane cantrips
-    source: spells/arcane_cantrips.yaml
+  - source_spell: thunderclap
+    name: Devitalize
+    group: Occult cantrips
+    source: draft-spells/occult-cantrips.yaml
     level: '0'
     rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
       concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
       No optional character-level upgrades are selected.
     current_rule:
-      id: arcane_minor_necromancy
+      id: occult_devitalize
       lvl: '0'
       types:
-      - arcane
       - necromancy
-      components:
-      - somatic
-      - verbal
-      range: 30 ft
-      duration: per effect
-      casting: special
-      effect: "You have dabbled in necromancy, gaining the ability to perform the following effects as an action:\n\
-        \  * False life: As an action, cause a recently dead creature to forcefully come to life for one turn.\
-        \ A creature cannot be subject to this effect more than twice in its \n    existence. After 1 turn the\
-        \ creature collapses again and its decay is accelerated. The creature cannot act beyond speaking, looking,\
-        \ or pointing.\n\n  * Suppress: As an action, deal 1d4 necrotic damage to a creature within range. Deals\
-        \ double damage to temporary health.\n\n  * Shortcut: As a bonus action, take 1 necrotic damage and gain\
-        \ a +1 bonus to your next d20 roll until the end of your next turn (1 round)"
+      - abjuration
+      - occult
+      - cantrip
+      casting: action
+      components: verbal, somatic
+      range: 30 ft.
+      effect: As an action, cause up to a 10 ft sphere within range to take 1d4 + 1 cold damage and require creatures
+        within the area to make a constitution save. On a failure, they are weakened for 1 turn. On a success,
+        they take half damage.
       upgrades: |-
-        At 2nd, 6th, and 10th level choose an upgrade:
-        * Double the effect of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric (1d4 > 2d4 > 3d4)
-        * Double the duration of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric.
-        * Learn a new ability: fleshmend - As an action, heal a non-construct non-elemental creature below 10 health by 1d4 HP.
+        At 3rd, 7th, and 11th level, choose an upgrade:
+        * Increase range by 10 ft and max sphere size by 5 ft. Can be taken multiple times.
+        * Increase debuff duration by 1 turn.
+        * Creatures that fail the save are also sickened.
+        * The area affected has its small and medium fires put out, as well as minor magical lights dispelled. You can spend a rest dice to freeze liquids solid in the area of effect.
+        * The cold damage is increased by 2d4 and scales with casting modifier. Can be taken multiple times, increasing the damage by 2d4 extra each time.
   - source_spell: minor illusion
     name: Minor Illusion
     group: Arcane cantrips
@@ -207,35 +150,60 @@ entries:
         * You can choose phantasmal sound to originate in the ears of a creature within range, dealing 1d4 nonlethal sonic damage, if it can hear.
         * Lesser image can be moved up to 30 feet per turn, and can emit low volume, simple sounds.
         * Light can be momentarily cast in the eyes of a creature within range. The creature must make a constitution save. On a failure, they are blinded for 1 turn.
-  - source_spell: thunderclap
-    name: Devitalize
-    group: Occult cantrips
-    source: draft-spells/occult-cantrips.yaml
+  - source_spell: chill touch
+    name: Minor Necromancy
+    group: Arcane cantrips
+    source: spells/arcane_cantrips.yaml
     level: '0'
     rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
       concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
       No optional character-level upgrades are selected.
     current_rule:
-      id: occult_devitalize
+      id: arcane_minor_necromancy
       lvl: '0'
       types:
+      - arcane
       - necromancy
-      - abjuration
-      - occult
-      - cantrip
+      components:
+      - somatic
+      - verbal
+      range: 30 ft
+      duration: per effect
+      casting: special
+      effect: "You have dabbled in necromancy, gaining the ability to perform the following effects as an action:\n\
+        \  * False life: As an action, cause a recently dead creature to forcefully come to life for one turn.\
+        \ A creature cannot be subject to this effect more than twice in its \n    existence. After 1 turn the\
+        \ creature collapses again and its decay is accelerated. The creature cannot act beyond speaking, looking,\
+        \ or pointing.\n\n  * Suppress: As an action, deal 1d4 necrotic damage to a creature within range. Deals\
+        \ double damage to temporary health.\n\n  * Shortcut: As a bonus action, take 1 necrotic damage and gain\
+        \ a +1 bonus to your next d20 roll until the end of your next turn (1 round)"
+      upgrades: |-
+        At 2nd, 6th, and 10th level choose an upgrade:
+        * Double the effect of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric (1d4 > 2d4 > 3d4)
+        * Double the duration of one of the cantrip abilities, if possible. Can be taken multiple times. Progression is linear, not geometric.
+        * Learn a new ability: fleshmend - As an action, heal a non-construct non-elemental creature below 10 health by 1d4 HP.
+  - source_spell: witch bolt
+    name: Arc Lightning
+    group: Arcane spells
+    source: draft-spells/lvl-1-arcane-spells.yaml
+    level: '1'
+    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
+      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
+      No optional character-level upgrades are selected.
+    current_rule:
+      id: arcane_arc_lightning
+      lvl: '1'
+      types:
+      - Evocation
+      - Arcane 1
       casting: action
       components: verbal, somatic
-      range: 30 ft.
-      effect: As an action, cause up to a 10 ft sphere within range to take 1d4 + 1 cold damage and require creatures
-        within the area to make a constitution save. On a failure, they are weakened for 1 turn. On a success,
-        they take half damage.
-      upgrades: |-
-        At 3rd, 7th, and 11th level, choose an upgrade:
-        * Increase range by 10 ft and max sphere size by 5 ft. Can be taken multiple times.
-        * Increase debuff duration by 1 turn.
-        * Creatures that fail the save are also sickened.
-        * The area affected has its small and medium fires put out, as well as minor magical lights dispelled. You can spend a rest dice to freeze liquids solid in the area of effect.
-        * The cold damage is increased by 2d4 and scales with casting modifier. Can be taken multiple times, increasing the damage by 2d4 extra each time.
+      range: 20/40
+      effect: |-
+        As an action, make a ranged spell attack against a target creature within range. Dealing 1d6 + casting bonus lightning damage to the target. The damage cannot be blocked. On a successful hit, make the attack again against the closest enemy creature within range of the previously hit target, repeating the spell effect up to as many times as your casting bonus. You cannot retarget an already hit creature.
+
+        If the target is wearing metal armor, the spell attack has advantage.
+      higher_levels: Per spell slot level above 1st, increase the damage by 1d6.
   - source_spell: bane
     name: Black Speck
     group: Occult spells
@@ -287,72 +255,6 @@ entries:
         Creatures that critically fail their dexterity save are knocked prone.
       higher_levels: per slot level above 1st, increase all damage by 1d4, and increase the cone and ray distance
         by 5ft.
-  - source_spell: witch bolt
-    name: Arc Lightning
-    group: Arcane spells
-    source: draft-spells/lvl-1-arcane-spells.yaml
-    level: '1'
-    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
-      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
-      No optional character-level upgrades are selected.
-    current_rule:
-      id: arcane_arc_lightning
-      lvl: '1'
-      types:
-      - Evocation
-      - Arcane 1
-      casting: action
-      components: verbal, somatic
-      range: 20/40
-      effect: |-
-        As an action, make a ranged spell attack against a target creature within range. Dealing 1d6 + casting bonus lightning damage to the target. The damage cannot be blocked. On a successful hit, make the attack again against the closest enemy creature within range of the previously hit target, repeating the spell effect up to as many times as your casting bonus. You cannot retarget an already hit creature.
-
-        If the target is wearing metal armor, the spell attack has advantage.
-      higher_levels: Per spell slot level above 1st, increase the damage by 1d6.
-  - source_spell: crown of madness
-    name: 'Enchant: Rage'
-    group: Arcane spells
-    source: draft-spells/lvl-5-arcane-spells.yaml
-    level: '5'
-    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
-      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
-      No optional character-level upgrades are selected.
-    current_rule:
-      id: arcane_enchant_rage
-      lvl: '5'
-      types:
-      - Enchantment
-      - Illusion
-      - Arcane 5
-      casting: 1 action
-      components: verbal, somatic
-      duration: 10 minutes.
-      range: 30 ft
-      effect: "As an action, force a creature to make an intelligence save. On a failure, choose another creature within range. The target is immediately charmed to attack the target and treat it as hostile. Other creatures can attempt to make them retry the save (Subject to the GM.)"
-      higher_levels: At 6th level, both targets are affected by the charm and the range is doubled.
-  - source_spell: heat metal
-    name: Hellfire
-    group: Occult spells
-    source: draft-spells/lvl-2-occult-spells.yaml
-    level: '2'
-    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
-      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
-      No optional character-level upgrades are selected.
-    current_rule:
-      id: occult_hellfire
-      lvl: '2'
-      types:
-      - evocation
-      - enchantment
-      casting: 1 action
-      components: Verbal, Somatic
-      duration: concentration
-      range: cone or special
-      effect: |-
-        Choose a 15-foot cone or one creature within 15 feet.
-
-        * <b>Cone</b>. Each creature in the cone makes a Dexterity save. On a failure, it takes 2d6 fire damage and gains Burning. Use its size to determine the ongoing damage. On a success, it takes half the initial damage.
-        * <b>Single Target</b>. The creature makes one Constitution save per +2 of your casting bonus (minimum one save). For each failed save, it takes 1d8 + casting bonus fire damage and gains Burning. This mode sets a minimum of 1d6 ongoing fire damage. Use the higher ongoing damage if its normal Burning damage or current burn is greater. On each successful save, it takes half the initial damage.
   - source_spell: phantasmal force
     name: Enchant
     group: Arcane spells
@@ -378,6 +280,29 @@ entries:
         If you attack the target, the effect ends.
       higher_levels: Per spell slot level above 2nd, increase the range by 10 feet and the number of targets it
         can affect by 1.
+  - source_spell: heat metal
+    name: Hellfire
+    group: Occult spells
+    source: draft-spells/lvl-2-occult-spells.yaml
+    level: '2'
+    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
+      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
+      No optional character-level upgrades are selected.
+    current_rule:
+      id: occult_hellfire
+      lvl: '2'
+      types:
+      - evocation
+      - enchantment
+      casting: 1 action
+      components: Verbal, Somatic
+      duration: concentration
+      range: cone or special
+      effect: |-
+        Choose a 15-foot cone or one creature within 15 feet.
+
+        * <b>Cone</b>. Each creature in the cone makes a Dexterity save. On a failure, it takes 2d6 fire damage and gains Burning. Use its size to determine the ongoing damage. On a success, it takes half the initial damage.
+        * <b>Single Target</b>. The creature makes one Constitution save per +2 of your casting bonus (minimum one save). For each failed save, it takes 1d8 + casting bonus fire damage and gains Burning. This mode sets a minimum of 1d6 ongoing fire damage. Use the higher ongoing damage if its normal Burning damage or current burn is greater. On each successful save, it takes half the initial damage.
   - source_spell: bestow curse
     name: Lesser Curse
     group: Oath spells
@@ -404,6 +329,57 @@ entries:
         * lose ability to speak a language of the casters choice.
 
         If the creature critically fails the save, the duration becomes permanent.
+  - source_spell: blight
+    name: Wither
+    group: Arcane spells
+    source: draft-spells/lvl-2-arcane-spells.yaml
+    level: '2'
+    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
+      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
+      No optional character-level upgrades are selected.
+    current_rule:
+      id: arcane_wither
+      lvl: '2'
+      types:
+      - Necromancy
+      - Arcane 2
+      casting: action
+      components: somatic, verbal
+      duration: instant
+      range: 60 feet
+      effect: As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature
+        must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take
+        1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic
+        damage and an extra 1d2 points of fatigue damage.
+      higher_levels: Per spell slot level above 2nd, increase the range by 10 feet and the necrotic damage by
+        1d6.
+  - source_spell: contagion
+    name: Bestow Affliction
+    group: Occult spells
+    source: draft-spells/lvl-3-occult-spells.yaml
+    level: '3'
+    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
+      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
+      No optional character-level upgrades are selected.
+    current_rule:
+      id: occult_bestow_affliction
+      lvl: '3'
+      types:
+      - necromancy
+      - transmutation
+      - abjuration
+      casting: 1 action
+      components: Verbal, Somatic
+      duration: concentration
+      range: Touch
+      effect: |-
+        As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a constitution save. On a failure, the target suffers the following effects:
+
+        * 2d6 acid damage
+        * 2d6 poison damage
+        * The target becomes afflicted, and must make a constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.
+        * Any creature the target comes into physical contact with must make a constitution save to not become afflicted.
+        * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.
   - source_spell: counterspell
     name: Dispel Magic
     group: Arcane spells
@@ -450,30 +426,31 @@ entries:
         beam must make a dexterity save. On a failure they take 3d6 fire and 3d6 lightning damage. On a success,
         they take only lightning damage. The beam can be reflected on crystal, mirror, and metallic surfaces.
       higher_levels: For every level above 3rd, increase lightning and fire damage by 1d6.
-  - source_spell: blight
-    name: Wither
-    group: Arcane spells
-    source: draft-spells/lvl-2-arcane-spells.yaml
-    level: '2'
+  - source_spell: destructive wave
+    name: Earthshatter
+    group: Oath spells
+    source: draft-spells/lvl-5-oath-spells.yaml
+    level: '5'
     rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
       concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
       No optional character-level upgrades are selected.
     current_rule:
-      id: arcane_wither
-      lvl: '2'
+      id: oath_earthshatter
+      lvl: '5'
       types:
-      - Necromancy
-      - Arcane 2
-      casting: action
-      components: somatic, verbal
+      - Evocation
+      - Oath 5
+      casting: full round action
+      components: verbal, somatic
+      range: 50 ft cone
       duration: instant
-      range: 60 feet
-      effect: As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature
-        must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take
-        1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic
-        damage and an extra 1d2 points of fatigue damage.
-      higher_levels: Per spell slot level above 2nd, increase the range by 10 feet and the necrotic damage by
-        1d6.
+      effect: |-
+        As a full-round action, either stomp the earth or strike it with a staff. This shatters surfaces in a 50 ft cone area, creating difficult terrain and dealing 5d8 + casting bonus force damage to all creatures in the area, which can be reduced to half by a successful dexterity save.
+
+        On a failed dexterity save, creatures are pushed back 5 ft and knocked prone. Collisions cause 1d8 + casting bonus damage.
+
+        Deals double damage to structures.
+      higher_levels: At 6th level, the range is either extended to 90 ft, or a 40 ft area around the caster.
   - source_spell: phantasmal killer
     name: 'Enchant: Fear'
     group: Arcane spells
@@ -500,58 +477,27 @@ entries:
 
         If the target is tackled/intercepted, they can be allowed another save vs the spell (Subject to the GM.)
       higher_levels: At 6th level, can target creatures within a 30 ft sphere, within a range of 60 ft.
-  - source_spell: contagion
-    name: Bestow Affliction
-    group: Occult spells
-    source: draft-spells/lvl-3-occult-spells.yaml
-    level: '3'
-    rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
-      concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
-      No optional character-level upgrades are selected.
-    current_rule:
-      id: occult_bestow_affliction
-      lvl: '3'
-      types:
-      - necromancy
-      - transmutation
-      - abjuration
-      casting: 1 action
-      components: Verbal, Somatic
-      duration: concentration
-      range: Touch
-      effect: |-
-        As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a constitution save. On a failure, the target suffers the following effects:
-
-        * 2d6 acid damage
-        * 2d6 poison damage
-        * The target becomes afflicted, and must make a constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.
-        * Any creature the target comes into physical contact with must make a constitution save to not become afflicted.
-        * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.
-  - source_spell: destructive wave
-    name: Earthshatter
-    group: Oath spells
-    source: draft-spells/lvl-5-oath-spells.yaml
+  - source_spell: crown of madness
+    name: 'Enchant: Rage'
+    group: Arcane spells
+    source: draft-spells/lvl-5-arcane-spells.yaml
     level: '5'
     rule: Use the existing compendium entry exactly, including casting time, components, range, checks, costs,
       concentration and higher-slot rules. Printed monster save DC/attack apply only where a spell uses them.
       No optional character-level upgrades are selected.
     current_rule:
-      id: oath_earthshatter
+      id: arcane_enchant_rage
       lvl: '5'
       types:
-      - Evocation
-      - Oath 5
-      casting: full round action
+      - Enchantment
+      - Illusion
+      - Arcane 5
+      casting: 1 action
       components: verbal, somatic
-      range: 50 ft cone
-      duration: instant
-      effect: |-
-        As a full-round action, either stomp the earth or strike it with a staff. This shatters surfaces in a 50 ft cone area, creating difficult terrain and dealing 5d8 + casting bonus force damage to all creatures in the area, which can be reduced to half by a successful dexterity save.
-
-        On a failed dexterity save, creatures are pushed back 5 ft and knocked prone. Collisions cause 1d8 + casting bonus damage.
-
-        Deals double damage to structures.
-      higher_levels: At 6th level, the range is either extended to 90 ft, or a 40 ft area around the caster.
+      duration: 10 minutes.
+      range: 30 ft
+      effect: "As an action, force a creature to make an intelligence save. On a failure, choose another creature within range. The target is immediately charmed to attack the target and treat it as hostile. Other creatures can attempt to make them retry the save (Subject to the GM.)"
+      higher_levels: At 6th level, both targets are affected by the charm and the range is doubled.
   - source_spell: eyebite
     name: Mind Override
     group: Arcane spells
@@ -620,19 +566,73 @@ entries:
     description: |-
       Advantage on Dexterity (Stealth) checks in swamps, fens, moors and similar terrain. While in fog or mist, half cover grants +2 AC against ranged attack rolls; do not stack multiple half-cover bonuses. This benefit grants no Dexterity-save bonus. It does not create fog, see through fog or remove normal sight, hiding, line-of-effect or targeting restrictions.
   actions:
-  - name: Multiattack
-    description: Makes two Macestaff attacks and one Tail attack.
   - name: Macestaff
     description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d8 + 5 bludgeoning
       damage.'
+  - name: Multiattack
+    description: Makes two Macestaff attacks and one Tail attack.
   - name: Tail
     description: 'Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d8 + 5 bludgeoning
       damage.'
   block_rules: |-
     Rested Block 5 = DEX 3 + 2 armor. Check +7 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
   equipment:
+  - name: Macestaff
+    description: Use the printed Macestaff attack. It adds no shield Block or separate equipment maneuvers.
   - name: "Plated Armor Suit"
     description: |-
       Trained heavy armor supplies 2 armor Block and an initiative floor of 2. Printed AC and speed remain fixed; add no extra damage reduction, shield, protection or movement penalty.
+- name: Mistfolk Warrior
+  group: Mistfolk
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 21 / Fimir Warrior
+  encounter_theme:
+  - Waters & shores
+  - Dungeons & lairs
+  meta: Medium humanoid (mistfolk), lawful evil
+  size: Medium
+  type: humanoid
+  alignment: lawful evil
+  cr: '2'
+  ac: '17'
+  hp: '66'
+  speed: 30 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '19'
+    dex: '15'
+    con: '18'
+    int: '13'
+    wis: '15'
+    cha: '9'
+  proficiency_bonus: '+2'
+  skills: History +3, Insight +4, Perception +4, Survival +4
+  senses: darkvision 40 ft., passive Perception 12
+  languages: Mistfolk
+  ability_score_status: sourced
+  source_naming:
+    original_name: Fimir Warrior
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A one-eyed marsh warrior fighting with a heavy macestaff and a clubbed tail.
+  traits:
+  - name: Cold Blooded
+    description: Advantage on saving throws against becoming Charmed, Shaken, Afraid or Terrified. This grants no immunity.
+  - name: Fenlurkers
+    description: |-
+      Advantage on Dexterity (Stealth) checks in swamps, fens, moors and similar terrain. While in fog or mist, half cover grants +2 AC against ranged attack rolls; do not stack multiple half-cover bonuses. This benefit grants no Dexterity-save bonus. It does not create fog, see through fog or remove normal sight, hiding, line-of-effect or targeting restrictions.
+  actions:
+  - name: Macestaff
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d8 + 4 bludgeoning
+      damage.'
+  - name: Multiattack
+    description: Makes one Macestaff attack and one Tail attack.
+  - name: Tail
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d8 + 4 bludgeoning
+      damage.'
+  block_rules: |-
+    Rested Block 4 = DEX 2 + 2 armor. Check +6 uses Strength plus proficiency +2 once for trained heavy armor. At initiative with this armor raise remaining Block to 2 if lower, and spend that minimum last. Spend 1 Block after an attack hits, before damage; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the Block check. Save-only and automatic damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest.
+  equipment:
   - name: Macestaff
     description: Use the printed Macestaff attack. It adds no shield Block or separate equipment maneuvers.
+  - name: "Ring Coat"
+    description: |-
+      Trained heavy armor supplies 2 armor Block and an initiative floor of 2. Printed AC and speed remain fixed; add no extra damage reduction, shield, protection or movement penalty.

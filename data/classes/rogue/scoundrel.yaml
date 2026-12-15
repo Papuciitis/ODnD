@@ -30,15 +30,6 @@ entries:
     - name: "Feinting Leap"
       rules: |
         Once per turn you can make a feinting leap, dash up to 10 feet. This provokes attacks of opportunity, and if it misses you may respond with a melee attack as a free action.
-    - name: "Quick Leap"
-      rules: |
-        As a bonus action, leap, roll, or slide 15 ft. This movement does not provoke attacks of opportunity or reactions.
-    - name: Regards
-      rules: |+
-        After a successful unblocked dagger attack, you can leave (equip) the blade in the target, applying bleed and dealing an extra 1d6 piercing damage.
-
-        The following maneuvers become available for later selection at level 5:
-
     - name: "Improved Dodge"
       rules: |
         The distance of dodge (rogue 1) is increased by 5 feet.
@@ -48,6 +39,15 @@ entries:
     - name: Pincushion
       rules: |
         You can spend an action, a bonus action, and a move action to make 4 attacks while wielding 2 light piercing weapons.
+    - name: "Quick Leap"
+      rules: |
+        As a bonus action, leap, roll, or slide 15 ft. This movement does not provoke attacks of opportunity or reactions.
+    - name: Regards
+      rules: |+
+        After a successful unblocked dagger attack, you can leave (equip) the blade in the target, applying bleed and dealing an extra 1d6 piercing damage.
+
+        The following maneuvers become available for later selection at level 5:
+
     - name: "Thorn Leap"
       rules: |-
         While using dodge, feinting leap, or any other dash-like movement ability, you can make a thrown weapon attack at disadvantage as a free action. This can only be done once per round.
@@ -67,11 +67,11 @@ entries:
       * Driven Edge+ - The bonus damage also benefits from your sneak attack damage.
       * Engarde+ - This attack benefits from your sneak attack damage.
       * Feinting Leap+ - You can do so twice per turn, and can counter attack two targets if wielding two weapons, or a cleave weapon.
-      * Quick Leap+ - Distance is increased by 5 ft. Gain a +2 bonus to acrobatics checks.
-      * Regards+ - Regards applies an extra stack of bleed and deals sneak attack damage.
       * Improved Dodge+ - You can also dodge when subject to a dexterity based save effect but still requires a block check and incurs loss of 1 block on a failure. On a critical success, the block is refunded.
       * Overtake+ - You can spend a reaction to immediately attack the target you overtake.
       * Pincushion+ - The amount of attacks is increased by 1, and can be done with just one piercing weapon to make 3 attacks.
+      * Quick Leap+ - Distance is increased by 5 ft. Gain a +2 bonus to acrobatics checks.
+      * Regards+ - Regards applies an extra stack of bleed and deals sneak attack damage.
       * Thorn Leap+ - The attack is no longer made with disadvantage and it can be a ranged weapon attack.
   - name: "Extra Maneuvers"
     rules: At 6th rogue level, learn or upgrade 1 extra scoundrel maneuver.

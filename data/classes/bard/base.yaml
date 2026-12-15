@@ -103,13 +103,13 @@ entries:
       At 1st level, and whenever you gain an ability score increase, choose one upgrade:
 
     options:
-    - name: "The inspiration dice are increased by 1 size category"
-      rules: |-
-        The inspiration dice are increased by 1 size category. Can be taken multiple times, up to a maximum size of 1d12.
+    - name: "Inspiration dice can be added to the damage of spells being cast"
+      rules: |
+        Inspiration dice can be added to the damage of spells being cast.
       format: text
-    - name: "You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)"
-      rules: |-
-        You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)
+    - name: "Inspiration dice can be added to the healing provided by a spell you cast"
+      rules: |
+        Inspiration dice can be added to the healing provided by a spell you cast.
       format: text
     - name: "Inspiration dice can be used for a bonus to a mental saving throw"
       rules: |
@@ -127,20 +127,20 @@ entries:
       rules: |
         Inspiration dice can be used for extra damage to a weapon attack.
       format: text
-    - name: "Inspiration dice can be added to the damage of spells being cast"
-      rules: |
-        Inspiration dice can be added to the damage of spells being cast.
+    - name: "The inspiration dice are increased by 1 size category"
+      rules: |-
+        The inspiration dice are increased by 1 size category. Can be taken multiple times, up to a maximum size of 1d12.
       format: text
-    - name: "Inspiration dice can be added to the healing provided by a spell you cast"
-      rules: |
-        Inspiration dice can be added to the healing provided by a spell you cast.
+    - name: "You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)"
+      rules: |-
+        You restore 1 rest die if the inspiration dice causes the ally to succeed on the check and you are within sight to see it (The ally would have failed without it.)
       format: text
     - name: "Your maximum number of bardic inspiration dice is increased by 1"
       rules: |-
         Your maximum number of bardic inspiration dice is increased by 1.
-
-        These apply both to you and allies using the inspiration dice.
       format: text
+    outro: |-
+      These apply both to you and allies using the inspiration dice.
     choice_layout:
       groups:
       - label: "Choose features"
@@ -407,9 +407,9 @@ entries:
     rules: |-
       At 4th level, choose your 1st archetype:
 
+      * Aspirant
       * Fool
       * Poet
-      * Aspirant
   - name: "2nd Archetype"
     rules: At 7th level, choose your 2nd archetype
   - name: "3rd Archetype"

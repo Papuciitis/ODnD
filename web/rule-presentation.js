@@ -2,6 +2,7 @@
 
 // Reading layout only: source wording and the saved rules remain unchanged.
 (() => {
+  const collate = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
   const keyTerms = /\b(?:bonus action|reaction|action|DC\s+\d+(?:\s*\+\s*(?:proficiency|your\s+[A-Za-z]+\s+modifier|[A-Za-z]+\s+modifier|\d+))*|\d+d\d+(?:\s*[+−-]\s*\d+)?|(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)\s+(?:saving throw|save|check))\b/gi;
   const actionTitle = text => /^As a bonus action\b/i.test(text) ? "Bonus action"
     : /^As a reaction\b/i.test(text) ? "Reaction"
@@ -122,7 +123,8 @@
     const list=entry.spellUpgrades;
     if(!list?.meta)return null;
     return {heading:list.meta.name,intro:list.meta.desc,
-      items:list.items.map(({name,desc})=>({name,desc,heading:spellOptionHeading(name,desc)}))};
+      items:[...list.items].sort((a,b)=>collate.compare(a.name,b.name))
+        .map(({name,desc})=>({name,desc,heading:spellOptionHeading(name,desc)}))};
   }
 
   function spellUpgradeTerms(entry) {

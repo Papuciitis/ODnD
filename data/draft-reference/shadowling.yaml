@@ -18,8 +18,6 @@ entries:
         rules: Reduce your maximum HP by 2.
         bonuses:
           hpFlat: -2
-      - name: Uncursed
-        rules: Gain +1 on saves against curses and against necromancy and transmutation spells.
       - name: "Shadowling Origin"
         rules: Choose one origin.
         minitrait_list:
@@ -203,3 +201,5 @@ entries:
             - name: "Wraith-Blooded"
               rules: Take −1 on d20 rolls during the day and gain +1 at night. Apply Uncursed to saves
                 against enchantment and divination spells too.
+      - name: Uncursed
+        rules: Gain +1 on saves against curses and against necromancy and transmutation spells.

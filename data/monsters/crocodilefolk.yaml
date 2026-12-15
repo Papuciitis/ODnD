@@ -32,23 +32,23 @@ entries:
     method: Reusable species or role title; original source identity remains in evidence.
   description: A broad-jawed swamp hunter that pulls struggling prey beneath the surface.
   traits:
-  - name: Hold Breath
-    description: Can hold its breath for 15 minutes. It breathes air, not water; after that limit use the Airless Prey procedure
-      for it as well.
-  - name: Claw Hold
-    description: |-
-      Grappled prevents move actions except its contested Strength option to move both creatures 5 ft., and gives disadvantage on Block checks. The hold ends if the grappler is Incapacitated or the captive leaves its reach. It can hold one creature with its claws at a time, without an added size cap. Its claws may attack only that captive while holding it; Bite and Tail Slap remain available. Release costs no action. The captive can spend an action to make a Strength or Dexterity check against DC 14, ending the hold on success. Carrying the captive halves the drowner’s movement once and requires space for both bodies; neither is moved through solid matter.
   - name: Airless Prey
     description: |-
       A creature that needs to breathe has grace equal to twice its Constitution score in rounds without breathable air, counting any uninterrupted time already spent without it. After that, at each end of its turn it makes a DC 10 Constitution save, increasing DC by 1 for every previous such check. Failure, including being unable to make the save, reduces it to 0 HP and begins dying; it cannot regain HP until it can breathe again. Breathing again resets the timer. Creatures needing no breath ignore this procedure.
+  - name: Claw Hold
+    description: |-
+      Grappled prevents move actions except its contested Strength option to move both creatures 5 ft., and gives disadvantage on Block checks. The hold ends if the grappler is Incapacitated or the captive leaves its reach. It can hold one creature with its claws at a time, without an added size cap. Its claws may attack only that captive while holding it; Bite and Tail Slap remain available. Release costs no action. The captive can spend an action to make a Strength or Dexterity check against DC 14, ending the hold on success. Carrying the captive halves the drowner’s movement once and requires space for both bodies; neither is moved through solid matter.
+  - name: Hold Breath
+    description: Can hold its breath for 15 minutes. It breathes air, not water; after that limit use the Airless Prey procedure
+      for it as well.
   actions:
-  - name: Multiattack
-    description: Makes one Bite or Tail Slap attack, then two Claws attacks, three attacks total.
   - name: Bite
     description: 'Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2d8 + 4 piercing damage.'
   - name: Claws
     description: |-
       Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2d6 + 4 piercing damage. If both Claws attacks in the same Multiattack are unblocked strikes against the same target, that target makes a DC 14 Strength save or is Grappled in the one Claw Hold. A current captive remains in the same hold rather than occupying another. An occupied hold cannot acquire a second captive.
+  - name: Multiattack
+    description: Makes one Bite or Tail Slap attack, then two Claws attacks, three attacks total.
   - name: Tail Slap
     description: |-
       Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 2d8 + 4 bludgeoning damage. A Medium or smaller target then makes a DC 14 Dexterity save, falling Prone on failure. Prone reduces speed to 5 ft., gives advantage to melee attacks against it, disadvantage to its own melee attacks and to non-point-blank ranged attacks against it; stand as a bonus action.

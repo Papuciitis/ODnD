@@ -11,6 +11,28 @@ entries:
   review_decision: Adapt explicitly requires no components.
   review_questions:
   - Does the explicit component-free casting text match the approved exception?
+- name: Behold, the Eidolon — Casting Components
+  id: question-components-oath_behold_the_eidolon
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - oath_behold_the_eidolon
+  review_decision: Critter and Dire Eidolon are mutually exclusive in the spell and creature options.
+  review_questions:
+  - Which statistic is increased by Dire Eidolon's isolated '+1'?
+- name: Cold Presence — Casting Components
+  id: question-components-oath_cold_presence
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - oath_cold_presence
+  review_decision: The header now lists Verbal and Somatic components, a duration of 1d4 minutes, and the Abjuration and Necromancy types.
+  review_questions:
+  - Does the corrected header match the approved revision?
 - name: Empower — Casting Components
   id: question-components-mystic_empower
   group: Spell rule questions
@@ -22,6 +44,17 @@ entries:
   review_decision: The author approved verbal-only components.
   review_questions:
   - The verbal-only header is approved.
+- name: Geomancy — Casting Components
+  id: question-components-arcane_geomancy
+  group: Spell rule questions
+  review_kind: rule-question
+  review_target:
+  - spells
+  - id
+  - arcane_geomancy
+  review_decision: Geomancy requires verbal and somatic components.
+  review_questions:
+  - Review the clarified verbal and somatic header.
 - name: Shroud — Casting Components
   id: question-components-mystic_shroud
   group: Spell rule questions
@@ -34,39 +67,6 @@ entries:
     a more specific declaration, so the spell’s effects and costs are unchanged.
   review_questions:
   - The current rule supplies no component field. Does it require verbal, somatic, material or focus components?
-- name: Cold Presence — Casting Components
-  id: question-components-oath_cold_presence
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - oath_cold_presence
-  review_decision: The header now lists Verbal and Somatic components, a duration of 1d4 minutes, and the Abjuration and Necromancy types.
-  review_questions:
-  - Does the corrected header match the approved revision?
-- name: Behold, the Eidolon — Casting Components
-  id: question-components-oath_behold_the_eidolon
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - oath_behold_the_eidolon
-  review_decision: Critter and Dire Eidolon are mutually exclusive in the spell and creature options.
-  review_questions:
-  - Which statistic is increased by Dire Eidolon's isolated '+1'?
-- name: Geomancy — Casting Components
-  id: question-components-arcane_geomancy
-  group: Spell rule questions
-  review_kind: rule-question
-  review_target:
-  - spells
-  - id
-  - arcane_geomancy
-  review_decision: Geomancy requires verbal and somatic components.
-  review_questions:
-  - Review the clarified verbal and somatic header.
 - name: Wild Hair — Casting Components
   id: question-components-mystic_wild_hair
   group: Spell rule questions

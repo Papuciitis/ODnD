@@ -71,6 +71,9 @@ entries:
       id: upgrades
       desc: At 7th level, choose one upgrade.
     items:
+      - name: Cleanse Doubt
+        id: cleanse_doubt
+        desc: Add Stunned, Shaken, and Dazed to the conditions you can remove.
       - name: Fiery Cleanse
         id: fiery_cleanse
         desc: Increase the damage this spell deals when you use its damage-only effect by 1d4. Can be taken multiple times.
@@ -78,9 +81,6 @@ entries:
       - name: Merciful Cleanse
         id: merciful_cleanse
         desc: When you remove conditions from an ally, that ally takes 1d4 total fire damage.
-      - name: Cleanse Doubt
-        id: cleanse_doubt
-        desc: Add Stunned, Shaken, and Dazed to the conditions you can remove.
 - name: Condemn
   id: oath_condemn
   group: oath
@@ -101,25 +101,25 @@ entries:
 
         At 5th level and 9th level choose one additional upgrade:
     items:
-      - name: "Impair Blocks"
-        id: upgrade_1
+      - name: "Cursed Damage"
+        id: upgrade_4
         desc: |-
-          The condemned target has disadvantage on block checks made against you.
+          The extra damage dealt is cursed, and cannot be healed with magic.
         type: solo
       - name: "Impair Attacks"
         id: upgrade_2
         desc: |-
           The condemned target has disadvantage on attacks made against you.
         type: solo
+      - name: "Impair Blocks"
+        id: upgrade_1
+        desc: |-
+          The condemned target has disadvantage on block checks made against you.
+        type: solo
       - name: "Longer Condemnation"
         id: upgrade_3
         desc: |-
           The duration is increased to 3d6 turns.
-        type: solo
-      - name: "Cursed Damage"
-        id: upgrade_4
-        desc: |-
-          The extra damage dealt is cursed, and cannot be healed with magic.
         type: solo
 - name: Guidance
   id: oath_guidance
@@ -138,27 +138,6 @@ entries:
     Answers are subject to the GM.
   passive: |-
     You gain a +1 bonus on checks made to evaluate decisions.
-- name: "Strike True"
-  id: oath_strike_true
-  group: oath
-  lvl: '0'
-  types: [Evocation]
-  casting: "Action"
-  components: "Verbal"
-  range: "Self"
-  effect: |-
-    As a bonus and move action, pray to grant you one of the following benefits to your next attack until the start of your next turn:
-
-    * Your next attack gains a +1 bonus to hit.
-    * Your next attack deals an additional 1d8 radiant damage.
-    * Your next attack gains a +2 bonus to the block DC.
-  upgrades:
-    meta:
-      name: Upgrades
-      id: upgrades
-      desc: |-
-        At 7th level, the effects are doubled.
-    items: []
 - name: "Purifying Fire"
   id: oath_purifying_fire
   group: oath
@@ -190,3 +169,24 @@ entries:
     As an action, cause a dying creature to become stable, lose up to 1 failed death save, and gain one temporary hit point.
   passive: |-
     Once per long rest, when reduced to 0 health, remain at 1 health instead.
+- name: "Strike True"
+  id: oath_strike_true
+  group: oath
+  lvl: '0'
+  types: [Evocation]
+  casting: "Action"
+  components: "Verbal"
+  range: "Self"
+  effect: |-
+    As a bonus and move action, pray to grant you one of the following benefits to your next attack until the start of your next turn:
+
+    * Your next attack gains a +1 bonus to hit.
+    * Your next attack deals an additional 1d8 radiant damage.
+    * Your next attack gains a +2 bonus to the block DC.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: |-
+        At 7th level, the effects are doubled.
+    items: []

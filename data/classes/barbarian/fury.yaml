@@ -20,12 +20,12 @@ entries:
     - name: Carnage
       rules: |
         You deal double damage (an extra instance) to structures, constructs, and golem creatures.
-    - name: "Indomitable Rage"
-      rules: |
-        Choose a damage type. You gain resistance to it while under the effects of rage. Can be taken multiple times.
     - name: "Incensate Rage"
       rules: |
         Choose a damage type from physical, fire, lightning, or sonic. While under the effects of rage, you deal 1d6 extra damage of the chosen type with all your attacks and damage dealing abilities. Can be taken multiple times, increasing damage by 1d6.
+    - name: "Indomitable Rage"
+      rules: |
+        Choose a damage type. You gain resistance to it while under the effects of rage. Can be taken multiple times.
     - name: "Lethal Rage"
       rules: |-
         While under the effects of rage, your weapons have their critical strike range increased by 1.
@@ -37,9 +37,6 @@ entries:
       At 11th barbarian level, choose one:
 
     options:
-    - name: "Leaping Fury"
-      rules: |
-        You gain a +30 bonus to jump distance and movement speed while under the effects of rage.
     - name: "Eternal Brawl"
       rules: |
         +10 max HP. You gain +2 temporary block when entering rage.
@@ -49,6 +46,9 @@ entries:
     - name: Hatred III
       rules: |-
         Your rage bonuses are further increased by 1, and the duration of rage by 1.
+    - name: "Leaping Fury"
+      rules: |
+        You gain a +30 bonus to jump distance and movement speed while under the effects of rage.
   - name: "Eternal Fury"
     rules: At 12th barbarian level, you can enter rage by spending a battle die, or by sacrificing 1d4 points of HP.
   - name: Strife

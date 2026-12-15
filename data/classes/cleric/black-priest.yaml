@@ -19,18 +19,18 @@ entries:
     - name: "Crypt Priest"
       rules: |
         You gain perfect darkvision. You learn undercommon and infernal as languages that you can speak, read, and write. You gain a +3 bonus to checks made to perform rites, rituals, and to concentration checks. Gain resistance to poison damage, or if already resistant, gain immunity.
-    - name: "Shadow Priest"
-      rules: |
-        You may cause healing spells to deal necrotic damage to targets instead, and can allow spells that target allies to target opponents of your oath, as well as valid targets of your turn undead ability. You gain a +1 bonus to wisdom while in darkness or shadow.
     - name: "Death Priest"
       rules: |
         Whenever an ally dies within range, you regain 1 rest die. You may spend 1 rest die to sanctify a recently deceased humanoid as a 10 minute ritual. After doing so, you regain 2 rest dice and the remains cannot be turned into undead or eldritch entities. Gain a +2 bonus to death saves.
-    - name: "War Prophet"
-      rules: |
-        You may spend 1 rest die when rolling initiative to force up to as many allies as your wisdom bonus - 3 (min 1) to reroll initiative. Turn undead can target warriors, mercenaries, and assassins (subject to GM.) in the service of opponents of your oath.
     - name: "Penitent Priest"
       rules: |-
         Your max HP is reduced by 3. You gain 100 ft of darkvision and echosight. Turn undead costs 1 less rest dice and allows you to apply either a stun or compulsion on just a failed save, and doubles the duration on a critical failure.
+    - name: "Shadow Priest"
+      rules: |
+        You may cause healing spells to deal necrotic damage to targets instead, and can allow spells that target allies to target opponents of your oath, as well as valid targets of your turn undead ability. You gain a +1 bonus to wisdom while in darkness or shadow.
+    - name: "War Prophet"
+      rules: |
+        You may spend 1 rest die when rolling initiative to force up to as many allies as your wisdom bonus - 3 (min 1) to reroll initiative. Turn undead can target warriors, mercenaries, and assassins (subject to GM.) in the service of opponents of your oath.
   - name: Accuse
     rules: |-
       At 8th cleric level, you can spend a rest die to curse a target within 40 ft, forcing it to make a wisdom save. On a failure, it is cursed for 1 hour. Other creatures that attack it and are not its allies are healed for 1d6 health.
@@ -44,9 +44,9 @@ entries:
 
       Abyssal ( accuse and turn undead can target demonic type creatures. )
 
-        * The Name of Chaos - you can spend 1 rest die or 1 level worth of spell slots to disturb magic and reality ever so slightly around a target within range as an action. The target must make a wisdom save. On a failure, they are cursed for 1d3 rounds and have one of their resistances or immunities disabled.
         * Abyssal Chains - You can spend 1 rest die when using accuse to cause the target to also make a strength save. On a failure, ethereal chains restrict the target in place. It can remake the strength save each turn as an action to break free, but doing so causes the target to take 1d6 cold damage and 1d6 necrotic.
         * The Mad Myth - When you slay a sentient creature with a soul in combat, you restore 1 rest die. This is tripled if it was an ally. Your rest dice maximum is increased by 1. You take a -2 penalty to intelligence and a -1 penalty to charisma. You can spend 1 rest die to trigger an undead constitution effect (roll a constitution save vs damage taken, remain at 5HP on a success) when being reduced to 0 HP.
+        * The Name of Chaos - you can spend 1 rest die or 1 level worth of spell slots to disturb magic and reality ever so slightly around a target within range as an action. The target must make a wisdom save. On a failure, they are cursed for 1d3 rounds and have one of their resistances or immunities disabled.
 
       Cosmic ( accuse and turn undead can target cosmic and elemental type creatures, but the DC for such creatures is reduced by 2. )
 
@@ -71,18 +71,18 @@ entries:
 
       Undeath ( accuse and turn undead can target abomination type creatures. )
     options:
+    - name: "Afterlife Economics"
+      rules: |-
+        When sanctifying (by any means necessary) the corpse of a dead creature that was not your opponent, you may spend 3 rest dice to create a ferryman coin. This can be done once per long rest. A ferryman coin is lost when you would die, allowing you to return to 1 HP within up to 1 hour.
+    - name: "Dark Lotus Invocation"
+      rules: |
+        You gain resistance to necrotic damage. If you are slain by necrotic damage, make an additional death save. On a success, gain a +2 bonus to mental stats and raise as undead. In such cases, so long as you do not break your oath, you can still count as mortal for the purposes of healing spells.
     - name: "Forbidden Life Teaching"
       rules: |
         Learn a spell of any class that creates undead or elemental creatures from remains. It must be level 4 or lower. You can cast it only on creatures that died while subject to your turn undead or accuse ability, but it costs 1 level less in terms of its spell slot use (a level 3 spell would require only 2 levels of a spell slot to be cast at 3rd. A level 1 spell requires no spell slots to cast on such targets.) Such undead gain advantage to saves made to compel or manipulate them and obey your commands perfectly (Subject to GM.)
     - name: "Knowledge of Stillborn Gods"
       rules: |-
         You can spend rest dice as an action to deal 1d10 + your wisdom bonus necrotic damage per die spent to a target within 30 ft, or 1d12 + your wisdom bonus necrotic damage if the target is within melee. You can alternatively use a whole spell slot, using slot levels in place of rest dice. You take 1d4 necrotic damage per die of damage dealt. The target can make a constitution save to halve the damage, and so can you. The DC is 9 + your prof + your casting modifier bonus. The duration of turn undead’s effect is increased by 1 unit category when targeting undead (round > minute > hour > day )
-    - name: "Dark Lotus Invocation"
-      rules: |
-        You gain resistance to necrotic damage. If you are slain by necrotic damage, make an additional death save. On a success, gain a +2 bonus to mental stats and raise as undead. In such cases, so long as you do not break your oath, you can still count as mortal for the purposes of healing spells.
-    - name: "Afterlife Economics"
-      rules: |-
-        When sanctifying (by any means necessary) the corpse of a dead creature that was not your opponent, you may spend 3 rest dice to create a ferryman coin. This can be done once per long rest. A ferryman coin is lost when you would die, allowing you to return to 1 HP within up to 1 hour.
   - name: "Tonal Throat Singing"
     rules: |-
       At 10th cleric level gain a +5 bonus to performance checks made to perform deep or guttural ritual and religious chants. This is detectable from a distance. Entering a deep chant requires 2 + 1d4 turns of chanting even for masters of the art.

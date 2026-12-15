@@ -2,6 +2,8 @@
 
 // Creature presentation is independent of source file shape and reader routes.
 (() => {
+  const names = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
+  const alphabetic = rows => [...rows].sort((a,b)=>names.compare(a.name,b.name));
   const types=Object.freeze(["aberration","beast","celestial","construct","dragon","elemental","fey","fiend","giant","humanoid","monstrosity","ooze","plant","undead","object"]);
   const titles=Object.freeze(Object.fromEntries(types.map(type=>[type,type[0].toUpperCase()+type.slice(1)])));
   const normalize=value=>String(value??"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
@@ -480,7 +482,7 @@
           if(changes)content.push(el("p","monster-infusion-changes",changes));
         }
         if(config.chosen.length){
-          const active=el("ul","monster-infusion-active");for(const option of config.chosen){const row=el("li");row.append(el("strong","",option.name+": "),el("span","",option.effect||(upgrades?"":"See the material rules.")));active.append(row);}content.push(active);
+          const active=el("ul","monster-infusion-active");for(const option of alphabetic(config.chosen)){const row=el("li");row.append(el("strong","",option.name+": "),el("span","",option.effect||(upgrades?"":"See the material rules.")));active.append(row);}content.push(active);
         }
         if(config.inactive.length)content.push(el("p","monster-infusion-inactive",(upgrades?"Saved upgrades not applied: ":"Saved material choices not applied: ")+config.inactive.join(', ')+'.'));
         replace(summary,...content);
@@ -490,7 +492,7 @@
           input.checked=active.has(key);input.disabled=config.chosen.length>=(config.maxChoices??Infinity)&&!input.checked&&!replaces;
         }
       }
-      for(const option of options){
+      for(const option of alphabetic(options)){
         const row=el("div","monster-infusion-option"),top=el("div","monster-infusion-option-heading"),input=el("input","monster-infusion-choice"),key=materialId(option);
         input.type="checkbox";input.setAttribute("aria-label","Add "+option.name+(upgrades?" upgrade":" infusion"));
         controls.push({input,key,option});input.addEventListener("change",()=>{

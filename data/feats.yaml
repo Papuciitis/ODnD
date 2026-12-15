@@ -22,10 +22,6 @@ entries:
         key: upgrade
         upgradeable: true
         options:
-          - name: "Reduce Psychic Damage to d6"
-            id: cost
-          - name: "Learn a Level 2 Arcane Spell"
-            id: spell
           - name: +1 Intelligence
             id: int
             bonuses:
@@ -36,6 +32,10 @@ entries:
             bonuses:
               skillBonuses:
                 Arcana: 3
+          - name: "Learn a Level 2 Arcane Spell"
+            id: spell
+          - name: "Reduce Psychic Damage to d6"
+            id: cost
       - name: "Arcane Cantrip"
         key: learn-cantrip
         type: spell
@@ -160,10 +160,10 @@ entries:
       - name: "Crossbow Benefit"
         key: bolt-benefit
         options:
-          - name: "Load One Extra Bolt per Reload"
-            id: bolt
           - name: Capacity +3
             id: capacity
+          - name: "Load One Extra Bolt per Reload"
+            id: bolt
     notes:
       - Spend the rest die during a long rest and apply the chosen benefit with the listed Reload cost.
   - name: Bowmanship
@@ -300,16 +300,6 @@ entries:
         key: upgrade
         upgradeable: true
         options:
-          - name: "Trained Hand"
-            rules: |-
-              Off-hand weapons apply your attribute to the damage roll (by default, off-hand weapons apply only the attribute bonus to hit, not to damage)
-            id: trained
-            bonuses:
-              offHandAbilityDamage: true
-          - name: "Quick Strikes"
-            rules: |-
-              You may treat all light weapons as swift (may make an attack as a bonus action, even when not otherwise attacking.)
-            id: quick
           - name: "Agile Defense"
             rules: |-
               While dual wielding two light or agile weapons, you gain a +1 bonus to AC and block checks.
@@ -318,10 +308,20 @@ entries:
             rules: |-
               While dual wielding two light or agile weapons, you gain an extra reaction (+1 reaction per round.)
             id: reaction
+          - name: "Quick Strikes"
+            rules: |-
+              You may treat all light weapons as swift (may make an attack as a bonus action, even when not otherwise attacking.)
+            id: quick
           - name: "Swift Combat"
             rules: |-
               While dual wielding two light weapons, you gain an extra attack (+1 attack when taking the attack action. The extra attack must be made with the off-hand weapon.)
             id: swift
+          - name: "Trained Hand"
+            rules: |-
+              Off-hand weapons apply your attribute to the damage roll (by default, off-hand weapons apply only the attribute bonus to hit, not to damage)
+            id: trained
+            bonuses:
+              offHandAbilityDamage: true
       - name: "Ability Score +1"
         key: ability
         type: ability
@@ -370,12 +370,12 @@ entries:
       - name: Element
         key: element
         options:
-          - name: "Lightning"
-            id: lightning
-          - name: "Fire"
-            id: fire
           - name: "Cold"
             id: cold
+          - name: "Fire"
+            id: fire
+          - name: "Lightning"
+            id: lightning
     context_rules:
       - label: "Elemental Sigils: Lightning"
         match:
@@ -819,15 +819,15 @@ entries:
       - name: "Spiritsong Grant"
         key: song-mode
         options:
-          - name: Cantrip
-            id: cantrip
           - name: "1st-Level Spell"
             id: spell
+          - name: Cantrip
+            id: cantrip
       - name: "Casting Skill"
         key: song-casting
         options:
-          - name: Performance
           - name: Insight
+          - name: Performance
       - name: "Spiritsong Spell"
         key: learn-song
         type: spell
@@ -985,6 +985,11 @@ entries:
         key: upgrade
         upgradeable: true
         options:
+          - name: "+1 Charisma Saves"
+            id: charisma
+            bonuses:
+              saveBonuses:
+                cha: 1
           - name: +1 Deception, Intimidation and Disguise
             id: social
             bonuses:
@@ -997,11 +1002,6 @@ entries:
             bonuses:
               skillBonuses:
                 Stealth: 2
-          - name: "+1 Charisma Saves"
-            id: charisma
-            bonuses:
-              saveBonuses:
-                cha: 1
   - name: Grit
     rules: |-
       Your number of death save slots is increased by 1 (from 3 to 4, by default.)
@@ -1104,12 +1104,12 @@ entries:
         key: upgrade
         upgradeable: true
         options:
-          - name: "Herbal Healing Potion"
-            id: healing
-          - name: "Herbal Endurance Potion"
-            id: endurance
           - name: "Herbal Antidote Potion"
             id: antidote
+          - name: "Herbal Endurance Potion"
+            id: endurance
+          - name: "Herbal Healing Potion"
+            id: healing
           - name: "Herbal Vigor Potion"
             id: vigor
   - name: Hermeticism
@@ -1357,12 +1357,12 @@ entries:
       - name: "Casting Method"
         key: casting-method
         options:
-          - name: "One Rest Die per Spell Level"
-            id: rest
-          - name: "Fatigue per Half Spell Level, Rounded Up"
-            id: fatigue
           - name: "d4 Psychic Damage per Spell Level (Non-Healing Spell)"
             id: psychic
+          - name: "Fatigue per Half Spell Level, Rounded Up"
+            id: fatigue
+          - name: "One Rest Die per Spell Level"
+            id: rest
       - name: "Confirm This Chosen Spell Is Not a Healing Spell"
         key: psychic-eligibility
         type: spell
@@ -1464,14 +1464,14 @@ entries:
           minimum: 1
           maximum: 4
         options:
-          - name: "Save in Place of an Ally (Once per Long Rest)"
-            id: ally-save
-          - name: "-2 Maximum HP, +1 Death-Save Slot, +1 Rest Die"
-            id: defensive-rest
           - name: "+1 to Saves Against Spells"
             id: saves
+          - name: "-2 Maximum HP, +1 Death-Save Slot, +1 Rest Die"
+            id: defensive-rest
           - name: "Sacrifice a Level-1 Spell for +2 Rest Dice"
             id: spell-sacrifice
+          - name: "Save in Place of an Ally (Once per Long Rest)"
+            id: ally-save
       - name: "Permanently Sacrificed Level-1 Spell"
         key: sacrificed-spell
         type: spell
@@ -1815,20 +1815,6 @@ entries:
         key: upgrade
         upgradeable: true
         options:
-          - name: Troglodyte
-            rules: |-
-              Gain a -2 penalty to intelligence. Your unarmed and bite attacks deal an extra 1d4 slashing damage. You gain +60 ft of darkvision.
-            id: troglodyte
-            bonuses:
-              abilities:
-                int: -2
-          - name: Drakeling
-            rules: |-
-              Gain a -2 penalty to wisdom. Gain the "fire breath" draconid racial ability, but reduce its range to "5 ft per 2 constitution bonus" and its chance dice to 1d4.
-            id: drakeling
-            bonuses:
-              abilities:
-                wis: -2
           - name: Cavebold
             rules: |-
               Gain a -2 penalty to charisma. Gain rough fur covering (resistance to cold, bleed, and fire damage) and echosight at a range of 100 ft.
@@ -1837,13 +1823,13 @@ entries:
               abilities:
                 cha: -2
               resistances: [cold, fire]
-          - name: Rokold
+          - name: Drakeling
             rules: |-
-              Gain a -2 penalty to constitution. You may spend 2 rest dice to attempt to stun a target within 20 ft by looking in their eyes, requiring a wisdom save vs a DC of 8 + your insight bonus. On a failure, they are stunned for 1d3 rounds.
-            id: rokold
+              Gain a -2 penalty to wisdom. Gain the "fire breath" draconid racial ability, but reduce its range to "5 ft per 2 constitution bonus" and its chance dice to 1d4.
+            id: drakeling
             bonuses:
               abilities:
-                con: -2
+                wis: -2
           - name: Goldling
             rules: |-
               Gain a -2 penalty to death saves and a -1 penalty to AC. Gain a +3 bonus to intelligence.
@@ -1864,6 +1850,20 @@ entries:
             bonuses:
               speed: -5
               resistances: [acid, slashing]
+          - name: Rokold
+            rules: |-
+              Gain a -2 penalty to constitution. You may spend 2 rest dice to attempt to stun a target within 20 ft by looking in their eyes, requiring a wisdom save vs a DC of 8 + your insight bonus. On a failure, they are stunned for 1d3 rounds.
+            id: rokold
+            bonuses:
+              abilities:
+                con: -2
+          - name: Troglodyte
+            rules: |-
+              Gain a -2 penalty to intelligence. Your unarmed and bite attacks deal an extra 1d4 slashing damage. You gain +60 ft of darkvision.
+            id: troglodyte
+            bonuses:
+              abilities:
+                int: -2
   - name: "Necromantic Circle"
     rules: |-
       You may spend 10 minutes to create a necromantic circle around a creature, made from bone dust, blood, or iron filings. When doing so, the caster must make a DC 14 + spell lvl arcana check, allowing you to cast a necromancy spell without paying its cost (rest dice, spell slots, etc.) and incinerating the circle on a success.
@@ -1945,16 +1945,16 @@ entries:
         key: benefits
         count: 2
         options:
+          - name: "+2 to Death Saving Throws"
+            id: death-bonus
+            bonuses:
+              deathSaveBonus: 2
           - name: "Learn a 1st-Level Oath or Arcane Spell"
             id: spell
           - name: "One Extra Maximum Occult Slot"
             id: occult-slot
             bonuses:
               occultSlots: 1
-          - name: "+2 to Death Saving Throws"
-            id: death-bonus
-            bonuses:
-              deathSaveBonus: 2
           - name: "One Extra Maximum Rest Die"
             id: rest-die
             bonuses:
@@ -1983,14 +1983,14 @@ entries:
         key: occult-benefit
         includeCastingAbilities: true
         options:
+          - name: +1 Charisma
+            id: cha
+          - name: +1 Intelligence
+            id: int
           - name: "+1 Maximum Occult Slot"
             id: slot
             bonuses:
               occultSlots: 1
-          - name: +1 Intelligence
-            id: int
-          - name: +1 Charisma
-            id: cha
     bonuses:
       knownSpells: 1
       castingTradition: occult
@@ -2039,10 +2039,10 @@ entries:
       - name: Improve
         key: spell-mode
         options:
-          - name: "Spell Attack +1"
-            id: attack
           - name: Save DC +1
             id: save
+          - name: "Spell Attack +1"
+            id: attack
           - name: "Spell Attack and Save DC +1"
             id: both
       - name: "Confirm This Spell Uses a Spell Attack"
@@ -2213,16 +2213,16 @@ entries:
       - name: "Proficiency Type"
         key: training-kind
         options:
+          - name: "Instrument"
+            id: instrument
+          - name: "Language"
+            id: language
           - name: "Skill"
             id: skill
           - name: "Tool"
             id: tool
-          - name: "Language"
-            id: language
           - name: "Weapon"
             id: weapon
-          - name: "Instrument"
-            id: instrument
       - name: "New Proficiency"
         key: training
         type: text
@@ -2359,14 +2359,14 @@ entries:
         key: upgrade
         upgradeable: true
         options:
-          - name: "Rite Spell"
-            id: spell
-          - name: "Rite Slot"
-            id: slot
           - name: "Minor Rites"
             id: cantrips
           - name: "Rite Dice"
             id: die
+          - name: "Rite Slot"
+            id: slot
+          - name: "Rite Spell"
+            id: spell
       - name: "2nd-Level Oath Spell"
         key: learn-rite
         type: spell
@@ -2628,12 +2628,12 @@ entries:
         key: upgrade
         upgradeable: true
         options:
+          - name: "Forfeit the Level 2 Spell for a Level 4 Oath Spell"
+            id: fourth
           - name: "Learn a Level 3 Oath Spell"
             id: third
           - name: "Learn an Oath Cantrip"
             id: cantrip
-          - name: "Forfeit the Level 2 Spell for a Level 4 Oath Spell"
-            id: fourth
       - name: "1st-Level Oath Spell"
         key: learn-first
         type: spell
@@ -2836,10 +2836,10 @@ entries:
       - name: "Remove Component"
         key: component
         options:
-          - name: Verbal
-            id: verbal
           - name: Somatic
             id: somatic
+          - name: Verbal
+            id: verbal
     spell_modifiers:
       - targetChoice: spell-eligibility
         when:
@@ -3058,14 +3058,14 @@ entries:
         key: worldly-skills
         count: 2
         options:
+          - name: Arcana
+          - name: Deception
           - name: History
           - name: Insight
-          - name: Religion
-          - name: Arcana
+          - name: Medicine
           - name: Nature
           - name: Persuasion
-          - name: Deception
-          - name: Medicine
+          - name: Religion
     effects:
       - target: proficiencies.languages
         choice: languages

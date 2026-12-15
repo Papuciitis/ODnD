@@ -29,18 +29,18 @@ entries:
     - name: "Dire Healing Touch"
       rules: |-
         You may spend all additional rest dice when using healing touch, healing for an extra 1d6 per rest die spent beyond the first.
+    - name: "Lay on Hands"
+      rules: |
+        If you have both hands free, you can apply healing touch to two creatures at once, or you can enhance healing touch against one target to increase it by 1d10.
+    - name: "Life-Force"
+      rules: |
+        Your healing spells can be used to deal damage to undead directly, converting all healing into radiant damage. +4 max HP. If rest dice are spent to perform the spell or ability and it kills the undead, then the rest dice are refunded.
     - name: "Life-Saver"
       rules: |
         If healing touch revives a dying ally, the rest dice cost is refunded.
     - name: "Lucky Heal"
       rules: |
         If you critically heal with healing touch, you restore 1 rest die to either yourself or the ally.
-    - name: "Life-Force"
-      rules: |
-        Your healing spells can be used to deal damage to undead directly, converting all healing into radiant damage. +4 max HP. If rest dice are spent to perform the spell or ability and it kills the undead, then the rest dice are refunded.
-    - name: "Lay on Hands"
-      rules: |
-        If you have both hands free, you can apply healing touch to two creatures at once, or you can enhance healing touch against one target to increase it by 1d10.
     - name: "Powerful Heal"
       rules: |
         The heal provided by healing touch is increased by 1d10. Can be chosen multiple times.

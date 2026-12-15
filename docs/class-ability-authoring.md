@@ -16,7 +16,9 @@ For example, Barbarian's Stamina is now one entry under **Barbarian traits → o
 
 To make the automatic rest-die increase 2, change both the sentence and `restDice: 1` to `restDice: 2` here. No programming or AI is needed for supported bonus fields. The separate `name` identifies the option and makes collapsed editor entries readable. The build does not interpret arbitrary sentences as executable rules; the fatigue exception remains a rule for the table.
 
-`rules` contains the complete rule text without repeating its named heading. The section's `intro` contains its opening text. Keep embedded lists and their indentation inside the rule. `|` keeps the final newline, `|-` removes it, and `|+` retains extra blank lines. New options always begin on a new line.
+`rules` contains the complete rule text without repeating its named heading. The section's `intro` contains its opening text. Use section-level `outro` for general instructions that follow the whole option list, such as when to choose another upgrade. Keep embedded lists and their indentation inside the rule. `|` keeps the final newline, `|-` removes it, and `|+` retains extra blank lines. New options always begin on a new line.
+
+Keep named options and sibling skills in alphabetical order, moving each complete entry together with its rules, bonuses, automation and children. When entries have explicit levels, sort by level first and A–Z within each level. Sort children within their existing parent; moving a child to another parent changes its prerequisites. Keep level sections, numbered steps and other progression in their intended sequence.
 
 Most options need only `name` and `rules`. Existing `format: heading` entries retain unbulleted headings; `format: group` entries retain circle headings above their benefits. `format: text` preserves a sentence-only choice without adding a separate printed heading. Such choices retain their existing sentence as the name/identity and their complete printed text in `rules`. Keep those existing format annotations when editing.
 

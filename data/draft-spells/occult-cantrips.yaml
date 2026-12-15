@@ -17,11 +17,6 @@ entries:
       id: upgrades
       desc: 'At 2nd, 4th, 6th, 8th, 10th, and 12th level choose an upgrade:'
     items:
-      - name: "More Damage Dice"
-        id: upgrade_1
-        desc: |-
-          Increase damage by 1d6. Can be taken multiple times.
-        type: multi
       - name: "Greater Casting Bonus"
         id: upgrade_2
         desc: Apply your casting bonus to damage dealt. Treat your casting modifier as 1 higher for this
@@ -31,6 +26,11 @@ entries:
         id: upgrade_3
         desc: |-
           Increase range by 5 ft. Increase DC by 1. Can be taken multiple times.
+        type: multi
+      - name: "More Damage Dice"
+        id: upgrade_1
+        desc: |-
+          Increase damage by 1d6. Can be taken multiple times.
         type: multi
       - name: "Weapon Enchantment"
         id: upgrade_4
@@ -60,27 +60,27 @@ entries:
       id: upgrades
       desc: 'At 4th, 7th, and 10th level, choose an upgrade:'
     items:
-      - name: "Guarding Dagger"
-        id: upgrade_1
-        desc: The enchanted daggers can be commanded to protect the caster, granting 1 AC.
-        type: solo
       - name: "Close-Range Advantage"
         id: upgrade_2
         desc: The enchanted dagger gains advantage on attacks if the target is within 5 feet.
         type: solo
-      - name: "Two Daggers"
-        id: upgrade_3
-        desc: You can enchant two daggers, allowing two commands instead of just one, and allowing the caster
-          to use the daggers as steps to traverse walls when foregoing any commands.
-        type: solo
-      - name: "Quick Poison Application"
-        id: upgrade_4
-        desc: The caster can apply poison to all enchanted daggers as a bonus action.
+      - name: "Guarding Dagger"
+        id: upgrade_1
+        desc: The enchanted daggers can be commanded to protect the caster, granting 1 AC.
         type: solo
       - name: "Intelligence-Based Dagger"
         id: upgrade_5
         desc: |-
           Enchanted daggers use the caster's Intelligence modifier.
+        type: solo
+      - name: "Quick Poison Application"
+        id: upgrade_4
+        desc: The caster can apply poison to all enchanted daggers as a bonus action.
+        type: solo
+      - name: "Two Daggers"
+        id: upgrade_3
+        desc: You can enchant two daggers, allowing two commands instead of just one, and allowing the caster
+          to use the daggers as steps to traverse walls when foregoing any commands.
         type: solo
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
@@ -107,6 +107,10 @@ entries:
         id: upgrade_1
         desc: Range is doubled. Can be taken twice.
         type: multi-2
+      - name: "Fire Damage to Wielder"
+        id: upgrade_5
+        desc: If a wielder fails a save, they take 1d6 fire damage unless they drop the item immediately.
+        type: solo
       - name: "Radiant Corrosion"
         id: upgrade_2
         desc: Damage type can be radiant.
@@ -120,10 +124,6 @@ entries:
         desc: Damage dice size is increased by 1 size category. Damage is increased by 1. Can be taken multiple
           times.
         type: multi
-      - name: "Fire Damage to Wielder"
-        id: upgrade_5
-        desc: If a wielder fails a save, they take 1d6 fire damage unless they drop the item immediately.
-        type: solo
 - name: "Dark Inscriptions"
   id: occult_dark_inscriptions
   group: occult
@@ -184,19 +184,19 @@ entries:
         id: upgrade_2
         desc: Increase debuff duration by 1 turn.
         type: solo
-      - name: "Sicken on Failure"
-        id: upgrade_3
-        desc: Creatures that fail the save are also sickened.
-        type: solo
+      - name: "More Cold Damage"
+        id: upgrade_5
+        desc: The cold damage is increased by 2d4 and scales with casting modifier. Can be taken multiple times. Each additional pick increases the damage by 2d4.
+        type: multi
       - name: "Quench Lights and Freeze Liquids"
         id: upgrade_4
         desc: |-
           The area affected has its small and medium fires put out, as well as minor magical lights dispelled. You can spend a rest die to freeze liquids solid in the area of effect.
         type: solo
-      - name: "More Cold Damage"
-        id: upgrade_5
-        desc: The cold damage is increased by 2d4 and scales with casting modifier. Can be taken multiple times. Each additional pick increases the damage by 2d4.
-        type: multi
+      - name: "Sicken on Failure"
+        id: upgrade_3
+        desc: Creatures that fail the save are also sickened.
+        type: solo
 - name: "Eldritch Blast"
   id: occult_eldritch_blast
   group: occult
@@ -217,11 +217,6 @@ entries:
         id: upgrade_1
         desc: Gain an extra spell attack. It can target a different creature. Can be taken multiple times.
         type: multi
-      - name: "Repelling Blast"
-        id: upgrade_2
-        desc: |-
-          Spell attacks have repel 1. Can be taken multiple times.
-        type: multi
       - name: "Critical Blast"
         id: upgrade_3
         desc: |-
@@ -232,17 +227,22 @@ entries:
         desc: |-
           Increase range by 60/120. Can be taken multiple times.
         type: multi
+      - name: "Repelling Blast"
+        id: upgrade_2
+        desc: |-
+          Spell attacks have repel 1. Can be taken multiple times.
+        type: multi
+      - name: Ricochet
+        id: upgrade_6
+        desc: |-
+          This cantrip's spell attacks gain ricochet. They can be retargeted on an initial miss.
+        type: solo
       - name: "Seeking Bolts"
         id: upgrade_5
         desc: |-
           Requires at least two Eldritch Blast attacks. If your first blast hits, you may make all remaining attacks against that target. Each of those attacks gains a +1 bonus to hit and deals an extra 1d4 + 1 psychic damage on a hit.
         type: solo
         prerequisite_set: [upgrade_1]
-      - name: Ricochet
-        id: upgrade_6
-        desc: |-
-          This cantrip's spell attacks gain ricochet. They can be retargeted on an initial miss.
-        type: solo
 - name: "False Image"
   id: occult_false_image
   group: occult
@@ -285,23 +285,23 @@ entries:
       id: upgrades
       desc: 'At 4th, 6th, 8th, and 10th level, choose an upgrade:'
     items:
+      - name: "Attack and Damage Bonus"
+        id: upgrade_3
+        desc: Gain a +1 bonus to hit and damage on the enchanted attack.
+        type: solo
       - name: "Larger Damage Dice"
         id: upgrade_1
         desc: |-
           Increase the damage dice by 1 size category. Can be taken multiple times.
         type: multi
-      - name: "Retain Action on Kill"
-        id: upgrade_2
-        desc: On a killing blow the action cost of the cantrip is not spent.
-        type: solo
-      - name: "Attack and Damage Bonus"
-        id: upgrade_3
-        desc: Gain a +1 bonus to hit and damage on the enchanted attack.
-        type: solo
       - name: "Lightning Strike"
         id: upgrade_4
         desc: 'Gain a new damage type: Lightning. On hit, the target is shocked for 1 turn. On critical
           hit, they are stunned instead.'
+        type: solo
+      - name: "Retain Action on Kill"
+        id: upgrade_2
+        desc: On a killing blow the action cost of the cantrip is not spent.
         type: solo
 - name: Leech
   id: occult_leech
@@ -366,11 +366,6 @@ entries:
       id: upgrades
       desc: 'At 2nd, 5th, 8th, and 11th level, choose an upgrade:'
     items:
-      - name: "Larger Damage Dice and Range"
-        id: upgrade_1
-        desc: |-
-          Increase damage dice size by 1 size category, and range by 10 ft. Can be taken multiple times.
-        type: multi
       - name: "Critical on Critical Failure"
         id: upgrade_2
         desc: |-
@@ -385,6 +380,11 @@ entries:
         desc: |-
           Also apply your Intelligence modifier to the damage dealt.
         type: solo
+      - name: "Larger Damage Dice and Range"
+        id: upgrade_1
+        desc: |-
+          Increase damage dice size by 1 size category, and range by 10 ft. Can be taken multiple times.
+        type: multi
 - name: Sacrifice
   id: occult_sacrifice
   group: occult
@@ -411,10 +411,6 @@ entries:
       id: upgrades
       desc: 'At 2nd, 5th, 8th, and 11th level choose an upgrade:'
     items:
-      - name: "More Damage Dice"
-        id: upgrade_1
-        desc: Damage is increased by 1d4. Can be taken multiple times.
-        type: multi
       - name: "Greater Sign Cone"
         id: upgrade_2
         desc: Can cast a greater sign by spending both an action and bonus action, causing the effect to
@@ -425,6 +421,62 @@ entries:
         desc: Increase range by 5 ft, can spend a movement action while casting to further extend it by
           5 ft.
         type: solo
+      - name: "More Damage Dice"
+        id: upgrade_1
+        desc: Damage is increased by 1d4. Can be taken multiple times.
+        type: multi
+- name: "Spawn Spiderlings"
+  id: occult_spawn_spiderlings
+  group: occult
+  lvl: '0'
+  types: [necromancy, conjuration, occult, cantrip]
+  casting: "Special"
+  components: "Verbal, somatic"
+  range: 20 feet.
+  effect: As an action, conjure a poisoned spiderling within range. A spiderling acts after your turn and understands
+    simple commands you give it. You can cause any number of spiderlings to explode as a bonus action or reaction,
+    dealing 1d4 + your casting modifier poison damage to all adjacent creatures. A poisoned spiderling decays
+    and withers after 10 rounds.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: 'At 2nd, 4th, 6th, 8th, 10th, and 12th level choose an upgrade:'
+    items:
+      - name: "Acid Spiderlings"
+        id: upgrade_4
+        desc: Spiderling bite damage deals an extra 1d3 acid damage, and the spiderling explosion damage
+          is changed to acid.
+        type: solo
+      - name: "Additional Spiderling"
+        id: upgrade_3
+        desc: You conjure an extra spiderling.
+        type: solo
+      - name: "Bonus Action Spawning"
+        id: upgrade_1
+        desc: You can conjure a spiderling as a bonus action.
+        type: solo
+      - name: "Faster, Hardier Spiderlings"
+        id: upgrade_6
+        desc: |-
+          Spiderling movement speed is increased by 10 ft, their AC is increased by 1, and their attack bonus is increased by 2.
+        type: solo
+      - name: "Spawn from a Corpse"
+        id: upgrade_2
+        desc: You can cast this spell on a target corpse or carrion. If it is small, conjure 1d3 spiderlings.
+          For each size above small, conjure 1d3 extra spiderlings. This consumes the corpse.
+        type: solo
+      - name: "Spawn on Linked Ability Kills"
+        id: upgrade_7
+        desc: Choose another spell, cantrip, or class ability you know. It creates a spiderling for every
+          creature slain by it. Once chosen it cannot be changed.
+        type: solo
+      - name: "Stronger Explosion"
+        id: upgrade_5
+        desc: Increase spiderling explosion damage by 1d4. Can be taken multiple times.
+        type: multi
+  summon_links:
+  - "Poisoned Spiderling"
 - name: "Spinning Disc"
   id: occult_spinning_disc
   group: occult
@@ -441,6 +493,14 @@ entries:
       id: upgrades
       desc: 'At 4th, 7th, 10th level choose an upgrade:'
     items:
+      - name: "Arcane Health on Hit"
+        id: upgrade_4
+        desc: Gain 1 arcane health for every small or larger creature hit.
+        type: solo
+      - name: "Bonus Action Casting"
+        id: upgrade_3
+        desc: Change the casting time to a bonus action.
+        type: solo
       - name: "Larger Damage Dice"
         id: upgrade_1
         desc: |-
@@ -451,14 +511,6 @@ entries:
         desc: |-
           Increase the range by 5 feet, allowing you to target all creatures 10 feet away instead. Can be taken twice to allow targeting both ranges at the same time.
         type: multi-2
-      - name: "Bonus Action Casting"
-        id: upgrade_3
-        desc: Change the casting time to a bonus action.
-        type: solo
-      - name: "Arcane Health on Hit"
-        id: upgrade_4
-        desc: Gain 1 arcane health for every small or larger creature hit.
-        type: solo
 - name: Spoil
   id: occult_spoil
   group: occult
@@ -480,55 +532,3 @@ entries:
 
         At 9th level, creatures also become stunned for 1 turn, and take an extra 1d6 unblockable acid damage.
     items: []
-- name: "Spawn Spiderlings"
-  id: occult_spawn_spiderlings
-  group: occult
-  lvl: '0'
-  types: [necromancy, conjuration, occult, cantrip]
-  casting: "Special"
-  components: "Verbal, somatic"
-  range: 20 feet.
-  effect: As an action, conjure a poisoned spiderling within range. A spiderling acts after your turn and understands
-    simple commands you give it. You can cause any number of spiderlings to explode as a bonus action or reaction,
-    dealing 1d4 + your casting modifier poison damage to all adjacent creatures. A poisoned spiderling decays
-    and withers after 10 rounds.
-  upgrades:
-    meta:
-      name: Upgrades
-      id: upgrades
-      desc: 'At 2nd, 4th, 6th, 8th, 10th, and 12th level choose an upgrade:'
-    items:
-      - name: "Bonus Action Spawning"
-        id: upgrade_1
-        desc: You can conjure a spiderling as a bonus action.
-        type: solo
-      - name: "Spawn from a Corpse"
-        id: upgrade_2
-        desc: You can cast this spell on a target corpse or carrion. If it is small, conjure 1d3 spiderlings.
-          For each size above small, conjure 1d3 extra spiderlings. This consumes the corpse.
-        type: solo
-      - name: "Additional Spiderling"
-        id: upgrade_3
-        desc: You conjure an extra spiderling.
-        type: solo
-      - name: "Acid Spiderlings"
-        id: upgrade_4
-        desc: Spiderling bite damage deals an extra 1d3 acid damage, and the spiderling explosion damage
-          is changed to acid.
-        type: solo
-      - name: "Stronger Explosion"
-        id: upgrade_5
-        desc: Increase spiderling explosion damage by 1d4. Can be taken multiple times.
-        type: multi
-      - name: "Faster, Hardier Spiderlings"
-        id: upgrade_6
-        desc: |-
-          Spiderling movement speed is increased by 10 ft, their AC is increased by 1, and their attack bonus is increased by 2.
-        type: solo
-      - name: "Spawn on Linked Ability Kills"
-        id: upgrade_7
-        desc: Choose another spell, cantrip, or class ability you know. It creates a spiderling for every
-          creature slain by it. Once chosen it cannot be changed.
-        type: solo
-  summon_links:
-  - "Poisoned Spiderling"

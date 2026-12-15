@@ -20,27 +20,27 @@ entries:
       At 5th monk level, choose an upgrade:
 
     options:
+    - name: "Armored Brawler"
+      rules: |
+        You gain proficiency with medium armor. You can choose to alter flow, applying a bonus to block checks instead of extra instances of block. You gain 1 extra block at the start of combat.
     - name: "Catch Projectile"
       rules: |
         You can spend a reaction to catch a thrown weapon or projectile. You can throw it back as a reaction.
     - name: "Critical Power Attack"
       rules: |
         Power attack has its critical range increased by 1.
-    - name: "Armored Brawler"
-      rules: |
-        You gain proficiency with medium armor. You can choose to alter flow, applying a bonus to block checks instead of extra instances of block. You gain 1 extra block at the start of combat.
     - name: "Fists of Steel"
       rules: |
         Increase your unarmed attack damage by 1 size category. The critical range of your unarmed attacks is increased by 1.
+    - name: Hardened
+      rules: |
+        Gain a +2 bonus to strength saves and con saves, reduce damage taken by 1, +4 max HP.
     - name: "Leaping Power Attack"
       rules: |
         You can leap up to half your movement speed and make a power attack. If making a power attack from at least a 1/2 movement speed jump distance, grant it an extra attack to add to it.
     - name: Musclebound
       rules: |
         Gain a +2 bonus to strength. Gain a +1 bonus to athletics checks. Your thrown weapon attacks have a +20/+40 increase to range.
-    - name: Hardened
-      rules: |
-        Gain a +2 bonus to strength saves and con saves, reduce damage taken by 1, +4 max HP.
     - name: "Raw Power"
       rules: |-
         All bludgeoning and force damage you deal is increased by 1d4.

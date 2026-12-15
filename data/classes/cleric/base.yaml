@@ -125,53 +125,20 @@ entries:
         Choose one of the following oaths:
       Oaths:
         entries:
-          - name: "Oath of Truth"
+          - name: "Oath of Courage"
             rules: |-
-              "Pursue truth"
+              "Strength is necessary"
 
-              Sign - You gain proficiency with insight. If you already had proficiency with insight, you gain expertise instead. If you already had expertise, gain proficiency with a skill of choice.
+              Sign - You are immune to fear effects.
 
-              Blessing - You gain advantage on all checks made to detect illusions. You can end any enchantment spell affecting you as a bonus action by spending a number of rest dice equal to its level (minimum of 1.)
+              Blessing - Your Strength score is increased by 2.
             automation:
               facets:
                 blessing:
-                  contextRules:
-                  - label: Detect illusions
-                    match:
-                      field: roll.tags
-                      in:
-                      - detect-illusions
-                    effects:
-                      advantage: true
-                  notes:
-                  - You gain advantage on checks made to detect illusions. As a bonus action, you may end an enchantment spell affecting
-                    you by spending rest dice equal to its level (minimum 1).
-          - name: "Oath of the Lore Keeper"
-            rules: |-
-              "Pursue knowledge, preserve the lore, understand."
-
-              Sign - You gain use of 2 languages of your choice. You gain proficiency with history. If you already had proficiency with history, gain expertise instead.
-
-              Blessing - When using a scroll, you can spend 1 rest die to make a wisdom check. The DC is equal to 10 + the level of the scroll. On a success, the scroll is not consumed.
-            automation:
-              facets:
-                blessing:
-                  notes:
-                  - When using a scroll, you may spend 1 rest die and make a Wisdom check against DC 10 + its level. On success, the scroll
-                    is not consumed.
-          - name: "Oath of the Shepherd"
-            rules: |-
-              "Go forth and bless the ones on the path."
-
-              Sign - You can allow others within 30 ft to use your rest dice for actions. A maximum amount of rest dice equal to your wisdom modifier (min 1) can be used in this way per round.
-
-              Blessing - Whenever you or someone else spends any of your rest dice, you are healed for 1d6 health per rest die spent.
-            automation:
-              facets:
-                blessing:
-                  notes:
-                  - Whenever you or someone else spends your rest dice, you are healed for 1d6 health per rest die spent. Resolve this
-                    healing when that event occurs.
+                  effects:
+                  - add:
+                      abilities:
+                        str: 2
           - name: "Oath of Justice"
             rules: |-
               "Let no Evil persist"
@@ -200,20 +167,53 @@ entries:
                   notes:
                   - As a free action, spend 1 rest die to stabilize a dying character within 10 feet, or 2 rest dice to raise a character
                     who died this round. Each can be done once per rest.
-          - name: "Oath of Courage"
+          - name: "Oath of the Lore Keeper"
             rules: |-
-              "Strength is necessary"
+              "Pursue knowledge, preserve the lore, understand."
 
-              Sign - You are immune to fear effects.
+              Sign - You gain use of 2 languages of your choice. You gain proficiency with history. If you already had proficiency with history, gain expertise instead.
 
-              Blessing - Your Strength score is increased by 2.
+              Blessing - When using a scroll, you can spend 1 rest die to make a wisdom check. The DC is equal to 10 + the level of the scroll. On a success, the scroll is not consumed.
             automation:
               facets:
                 blessing:
-                  effects:
-                  - add:
-                      abilities:
-                        str: 2
+                  notes:
+                  - When using a scroll, you may spend 1 rest die and make a Wisdom check against DC 10 + its level. On success, the scroll
+                    is not consumed.
+          - name: "Oath of the Shepherd"
+            rules: |-
+              "Go forth and bless the ones on the path."
+
+              Sign - You can allow others within 30 ft to use your rest dice for actions. A maximum amount of rest dice equal to your wisdom modifier (min 1) can be used in this way per round.
+
+              Blessing - Whenever you or someone else spends any of your rest dice, you are healed for 1d6 health per rest die spent.
+            automation:
+              facets:
+                blessing:
+                  notes:
+                  - Whenever you or someone else spends your rest dice, you are healed for 1d6 health per rest die spent. Resolve this
+                    healing when that event occurs.
+          - name: "Oath of Truth"
+            rules: |-
+              "Pursue truth"
+
+              Sign - You gain proficiency with insight. If you already had proficiency with insight, you gain expertise instead. If you already had expertise, gain proficiency with a skill of choice.
+
+              Blessing - You gain advantage on all checks made to detect illusions. You can end any enchantment spell affecting you as a bonus action by spending a number of rest dice equal to its level (minimum of 1.)
+            automation:
+              facets:
+                blessing:
+                  contextRules:
+                  - label: Detect illusions
+                    match:
+                      field: roll.tags
+                      in:
+                      - detect-illusions
+                    effects:
+                      advantage: true
+                  notes:
+                  - You gain advantage on checks made to detect illusions. As a bonus action, you may end an enchantment spell affecting
+                    you by spending rest dice equal to its level (minimum 1).
           - name: "Oath of Vigilance"
             rules: |-
               "I shall be ready for the great battle"

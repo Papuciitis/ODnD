@@ -14,12 +14,12 @@ entries:
     - name: "Ki Awareness"
       rules: |
         Gain 2 maximum points of Ki. You regain them every rest. You can spend a Ki point during focus to cast a spell you know at 4th level.
-    - name: "Spell Point Awareness"
-      rules: |
-        Gain 1 maximum spell point. It is restored every long rest. You can spend 1 spell point during focus to cast a spell you know at 1/2 your character level (rounded up.) You can use dexterity as the casting modifier. You gain a new base choice of effect when using prep: regain 1 spell point.
     - name: "Mana-Tincture"
       rules: |-
         You gain a maximum amount of Alchemy points equal to half your spell level. You regain 1d4 alchemy points every rest. You can spend an alchemy point up to 3 times per rest to use prep without spending a rest die, or to pick an extra base option when using prep. You gain a new prep option: mana tincture - create 1 mana tincture potion, allowing you to cast a spell you know at its lowest level, but requires a DC 15 constitution save, taking 1 damage to fatigue on a failure.
+    - name: "Spell Point Awareness"
+      rules: |
+        Gain 1 maximum spell point. It is restored every long rest. You can spend 1 spell point during focus to cast a spell you know at 1/2 your character level (rounded up.) You can use dexterity as the casting modifier. You gain a new base choice of effect when using prep: regain 1 spell point.
   - name: "Minor Focus Magic"
     intro: |+
       At 7th ranger level, choose one:
@@ -36,33 +36,30 @@ entries:
       At 7th ranger level, choose one:
 
     options:
-    - name: "Occult Insight"
-      rules: |
-        Learn a 1st, 2nd, and 3rd level occult spell.
-    - name: "Mystical Insight"
-      rules: |
-        Learn a 3rd or 4th level mystic spell. It is made special, as whenever it is cast, its casting modifier gets a +1 bonus.
     - name: "Fundamental Insight"
       rules: |
         Learn 2 spells that are any of: arcane, mystic, or occult. They must be of 3rd or lower level. Gain a +1 bonus to arcana checks.
     - name: "Hex Insight"
       rules: |-
         Upgrade every cantrip you know once. You can spend either Ki, Spell points, or consume a mana tincture to upgrade a cantrip you know once for 1 hour.
-
-        For any spells learned in this manner, use wisdom as the casting modifier.
       automation:
         choices:
         - key: chosen-upgrades
           label: Cantrips and chosen upgrades
           type: text
           optional: true
+    - name: "Mystical Insight"
+      rules: |
+        Learn a 3rd or 4th level mystic spell. It is made special, as whenever it is cast, its casting modifier gets a +1 bonus.
+    - name: "Occult Insight"
+      rules: |
+        Learn a 1st, 2nd, and 3rd level occult spell.
+    outro: |-
+      For any spells learned in this manner, use wisdom as the casting modifier.
   - name: "Special Training"
     intro: |-
       At 8th ranger level, choose 1 upgrade from the list below:
     options:
-    - name: "Extra Spell Points"
-      rules: |
-        If you have at least one spell point, increase your maximum by 1.
     - name: "Extra Ki"
       rules: |
         If you have Ki, increase your maximum Ki by 1.
@@ -74,6 +71,9 @@ entries:
         - target:
             feature: "Minor Focus Magic"
             group: Choose features
+    - name: "Extra Spell Points"
+      rules: |
+        If you have at least one spell point, increase your maximum by 1.
     - name: "Focus Channeling"
       rules: |-
         If you have Ki, you can spend 2 ki instead, or 1 ki and 3 rest dice to cast a spell you know, casting it at 5th level.
@@ -120,15 +120,15 @@ entries:
       At 9th nomad level, either choose an extra wandering art mastery upgrade, or gain the following based on your wandering art choice:
 
     options:
-    - name: "Hex Mysteries"
-      rules: |
-        +1 to initiative.
-    - name: "Occult Focus"
-      rules: |
-        Learn a level 5 occult spell. You can cast it once per long rest while in focus. Uses wisdom or dexterity as the casting modifier, and the casting modifier is increased by 1. The spell is cast at 1/2 your character level (rounded up.)
-    - name: "Ki Mysticism"
-      rules: |
-        +1 max Ki. Learn either an arcane, occult, or mystic cantrip and upgrade it twice. It can be cast while you have at least 1 Ki.
     - name: "Expanded Magic Awareness"
       rules: |-
         Learn a level 1, level 2, level 3, and level 4 spell. Each spell must be of a different class of magic. Gain a +1 bonus to arcana checks.
+    - name: "Hex Mysteries"
+      rules: |
+        +1 to initiative.
+    - name: "Ki Mysticism"
+      rules: |
+        +1 max Ki. Learn either an arcane, occult, or mystic cantrip and upgrade it twice. It can be cast while you have at least 1 Ki.
+    - name: "Occult Focus"
+      rules: |
+        Learn a level 5 occult spell. You can cast it once per long rest while in focus. Uses wisdom or dexterity as the casting modifier, and the casting modifier is increased by 1. The spell is cast at 1/2 your character level (rounded up.)

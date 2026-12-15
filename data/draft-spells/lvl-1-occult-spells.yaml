@@ -47,6 +47,18 @@ entries:
     * <b>3rd Failed Save</b> - target takes 2d4 points of damage to fatigue.
   higher_levels: |-
     If cast as a 2nd level spell, add another save check, and the first save has disadvantage. If the creature ends up with 4 failed saves, they fall prone and have disadvantage on saves against spells you cast until they take a long rest. All other spell effect durations are increased to last until a long rest.
+- name: "Evil Hex"
+  id: occult_evil_hex
+  group: occult
+  lvl: '1'
+  types: [enchantment, necromancy]
+  casting: 1 action
+  components: Verbal, Somatic
+  range: 15 feet
+  effect: |-
+    As an action, force a creature within range to make a Charisma save. On a failure, they become hexed for 1 hour. On a critical failure, they are hexed against you permanently until dispelled.
+
+    Your attacks against a hexed creature gain a +1d4 bonus to hit, and have their block DC increased by 3.
 - name: "Fire Speck"
   id: occult_fire_speck
   group: occult
@@ -80,18 +92,24 @@ entries:
     * The target cannot maintain concentration, and has a miscast chance of 1d8.
 
     Once the effect ends, the target must make a Constitution save. On a failure, they take 1 damage to fatigue.
-- name: "Evil Hex"
-  id: occult_evil_hex
+- name: "Infuse Flesh"
+  id: occult_infuse_flesh
   group: occult
   lvl: '1'
-  types: [enchantment, necromancy]
+  types: [transmutation, abjuration, conjuration]
   casting: 1 action
-  components: Verbal, Somatic
-  range: 15 feet
+  components: Somatic
+  range: 10 feet
   effect: |-
-    As an action, force a creature within range to make a Charisma save. On a failure, they become hexed for 1 hour. On a critical failure, they are hexed against you permanently until dispelled.
+    As an action, restore 1d4 + casting bonus health to a living creature and/or restore 1 point of fatigue, or reduce the duration of one of the following conditions afflicting the creature by half, rounded down:
 
-    Your attacks against a hexed creature gain a +1d4 bonus to hit, and have their block DC increased by 3.
+    * <b>Shaken</b>
+    * <b>Exhausted</b>
+    * <b>Sickened</b>
+  higher_levels: |-
+    When cast from a 2nd level spell slot or higher, the spell can target a creature that has died within the last 1 round, instead allowing it to make another death save. On a success, it is returned to life at 0 HP, stabilized, and with 1 failed death save. A creature revived in this way permanently loses 1 max HP.
+
+    When cast from a 3rd level spell slot or higher, the healing is increased to 3d4 + casting bonus, revived creatures are returned with no failed death saves, and the spell can target allies that have died within 2 rounds.
 - name: "Mud Servant"
   id: occult_mud_servant
   group: occult
@@ -168,21 +186,3 @@ entries:
 
     If the creature fails the save or check, it takes 1d4 + casting bonus damage of any types of the caster's choice 4 times.
   higher_levels: For every spell slot above 1st, grant an additional instance of damage.
-- name: "Infuse Flesh"
-  id: occult_infuse_flesh
-  group: occult
-  lvl: '1'
-  types: [transmutation, abjuration, conjuration]
-  casting: 1 action
-  components: Somatic
-  range: 10 feet
-  effect: |-
-    As an action, restore 1d4 + casting bonus health to a living creature and/or restore 1 point of fatigue, or reduce the duration of one of the following conditions afflicting the creature by half, rounded down:
-
-    * <b>Shaken</b>
-    * <b>Exhausted</b>
-    * <b>Sickened</b>
-  higher_levels: |-
-    When cast from a 2nd level spell slot or higher, the spell can target a creature that has died within the last 1 round, instead allowing it to make another death save. On a success, it is returned to life at 0 HP, stabilized, and with 1 failed death save. A creature revived in this way permanently loses 1 max HP.
-
-    When cast from a 3rd level spell slot or higher, the healing is increased to 3d4 + casting bonus, revived creatures are returned with no failed death saves, and the spell can target allies that have died within 2 rounds.

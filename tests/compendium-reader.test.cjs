@@ -378,6 +378,33 @@ test('individual entries save review requests with dialog notes and export them 
 const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
 const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
 
+test('dwarf named menus alphabetize visible choices without changing defaults or tier progression',async()=>{
+  const data=dwarfBuilderData(),def=data.rules.find(row=>row.details.builder?.kind==='many-dudes').details.builder;
+  for(const key of ['ancestry','magic','features','examples'])def[key].reverse();
+  for(const key of ['weapons','armors','shields'])def.equipment[key].reverse();
+  const before=JSON.stringify(def),h=boot(data),defaults=JSON.parse(JSON.stringify(h.context.ManyDudes.defaults(def)));
+  await h.route(dwarfBuilderRoute);await settle();await settle();
+  const options=id=>h.document.getElementById(id).children.map(row=>row.textContent);
+  const names=new Intl.Collator('en',{numeric:true,sensitivity:'base'}),ordered=rows=>[...rows].sort(names.compare);
+  assert.deepEqual(options('dude-tier'),def.tiers.map(row=>row.name));
+  for(const key of ['role','weapon','armor','shield']){
+    assert.deepEqual(options('dude-'+key),ordered(options('dude-'+key)),key);
+    assert.equal(h.document.getElementById('dude-'+key).value,defaults[key],key+' default');
+  }
+  for(let i=0;i<defaults.ancestry.length;i++)assert.deepEqual(options('dude-ancestry-'+i),ordered(options('dude-ancestry-'+i)));
+  const examples=h.reader.querySelectorAll('.many-dudes-example').map(row=>row.textContent);
+  assert.deepEqual(examples,ordered(examples));
+  const tier=h.document.getElementById('dude-tier');tier.value='veteran';tier.dispatch('change');
+  const role=h.document.getElementById('dude-role');role.value='caster';role.dispatch('change');
+  const choices=h.context.ManyDudes.options(def,{tier:'veteran',role:'caster'});
+  const expectedMagic=Array.from(choices.magic).sort((a,b)=>a.level-b.level||names.compare(a.name,b.name)).map(row=>row.name);
+  assert.deepEqual(h.reader.querySelector('.many-dudes-magic').querySelectorAll('strong').map(row=>row.textContent),expectedMagic);
+  const signatures=h.reader.querySelectorAll('.many-dudes-choice-group').find(row=>row.querySelector('legend')?.textContent.startsWith('Signatures'));
+  const signatureNames=signatures.querySelectorAll('strong').map(row=>row.textContent);
+  assert.deepEqual(signatureNames,ordered(signatureNames));
+  assert.equal(JSON.stringify(def),before);
+});
+
 test('inline score arrows spend and refund points, preserve focus and save their final recipe',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   assert.equal(h.document.getElementById('dude-boost-0'),null);
@@ -688,6 +715,27 @@ test('tree connectors shrink with the layout instead of preserving their own old
   canvas.clientHeight=300;canvas.scrollHeight=615;tree.dispatch('toggle');assert.equal(svg.getAttribute('height'),'300');
 });
 
+test('skill trees alphabetize sibling branches without changing prerequisites or source nodes',async()=>{
+  const nodes=[
+    {name:'Z training',rules:'Z training - Root rule.',parent:null},
+    {name:'zebra 10',rules:'zebra 10 - Tenth rule.',parent:0},
+    {name:'Zebra 2',rules:'Zebra 2 - Second rule.',parent:0},
+    {name:'Alpha',rules:'Alpha - Child rule.',parent:0},
+    {name:'A training',rules:'A training - Other root rule.',parent:null}
+  ],before=JSON.stringify(nodes);
+  const fighter=entry('Fighter','Base class',{sections:[{heading:'Skills',body:'Printed tree.',reader_tree:{intro:'Choose skills.',nodes}}]});
+  const h=boot({classes:[fighter]});await h.route('#section=classes&entry=Fighter&group=Base+class');
+  const tree=h.reader.querySelector('.class-skill-tree');
+  assert.deepEqual(tree.querySelectorAll('.skill-tree-rule').map(node=>node.querySelector('summary').textContent),['A training','Z training','Alpha','Zebra 2','zebra 10']);
+  const branches=tree.querySelector('.skill-tree-branches').querySelectorAll('button');
+  assert.deepEqual(branches.map(node=>node.textContent),['All branches','A training','Z training']);
+  tree.querySelector('.skill-tree-canvas').getBoundingClientRect=()=>({width:0});
+  branches[2].click();
+  const roots=tree.querySelector('.skill-tree-roots').children;
+  assert.equal(roots[0].hidden,true);assert.equal(roots[1].hidden,false);
+  assert.equal(JSON.stringify(nodes),before);
+});
+
 test('named spell upgrades show original prose, support search and hide source keys', async () => {
   const spell = entry('Fixture cantrip','Arcane cantrips',{lvl:0,effect:'Fixture effect.',upgrades:'Intro line.\n\n* First printed rule.\n\nMore text.\n* Named opener. Original wording.'});
   spell.spellUpgrades = {meta:{id:'hidden-list-key',name:'Arcane variations',desc:'Intro line.'},items:[
@@ -702,6 +750,20 @@ test('named spell upgrades show original prose, support search and hide source k
   assert.doesNotMatch(h.reader.textContent,/hidden-item-key|hidden-list-key|opaque-option/);
   await h.route('#q=Bright+echo');
   assert.deepEqual(names(h),['Fixture cantrip']);
+});
+
+test('named spell upgrades sort naturally while keeping complete rules and source order intact',async()=>{
+  const spell=entry('Fixture spell','Arcane cantrips',{lvl:0,upgrades:'Original prose.'});
+  spell.spellUpgrades={meta:{name:'Variations',desc:'Choose one.'},items:[
+    {name:'Z echo 10',desc:'Tenth complete rule.\n\nIts nested restriction.'},
+    {name:'z echo 2',desc:'Second complete rule.'},
+    {name:'Alpha',desc:'Alpha. Keep the printed opening.'}
+  ]};
+  const before=JSON.stringify(spell),h=boot({spells:[spell]});
+  await h.route('#section=spells&entry=Fixture+spell&group=Arcane+cantrips');
+  const options=h.reader.querySelectorAll('.spell-upgrade-option');
+  assert.deepEqual(options.map(node=>node.textContent),['Alpha. Keep the printed opening.','z echo 2Second complete rule.','Z echo 10Tenth complete rule.Its nested restriction.']);
+  assert.equal(JSON.stringify(spell),before);
 });
 
 test('summon links with an entry ID use the matching creature when names collide', async () => {
@@ -1370,16 +1432,18 @@ test('a story confirmation reads as ordinary feat requirement text', async () =>
   assert.doesNotMatch(h.reader.textContent,/ConfirmPaid|\[object Object\]/);
 });
 
-test('archetype links and group lists use only explicitly supplied unlock levels', async () => {
-  const classes = [entry('Fighter','Base class'),Object.assign(entry('A advanced','Fighter archetype'),{requiredLevel:7,levelSource:'explicit'}),Object.assign(entry('Z early','Fighter archetype'),{requiredLevel:2,levelSource:'explicit'}),entry('B unknown','Fighter archetype',{description:'At level 1 you may choose this option.'})];
+test('archetypes sort by explicit level then alphabetically within each level', async () => {
+  const classes = [entry('Fighter','Base class'),Object.assign(entry('A advanced','Fighter archetype'),{requiredLevel:7,levelSource:'explicit'}),Object.assign(entry('Z early','Fighter archetype'),{requiredLevel:2,levelSource:'explicit'}),Object.assign(entry('C early','Fighter archetype'),{requiredLevel:2,levelSource:'explicit'}),entry('B unknown','Fighter archetype',{description:'At level 1 you may choose this option.'})];
   const h = boot({classes}); await h.route('#section=classes&entry=Fighter&group=Base+class');
   const links = h.reader.querySelector('.class-archetypes'); assert(links);
-  assert.deepEqual(links.querySelectorAll('a').map(node=>node.textContent), ['Z early','A advanced','B unknown']);
+  assert.deepEqual(links.querySelectorAll('a').map(node=>node.textContent), ['C early','Z early','A advanced','B unknown']);
   assert.match(links.textContent, /Z early · Level 2/); assert.match(links.textContent, /A advanced · Level 7/); assert.doesNotMatch(links.textContent, /Level 1/);
-  await h.route('#section=classes&group=Fighter+archetype'); assert.deepEqual(names(h), ['Z early','A advanced','B unknown']);
+  await h.route('#section=classes');
+  assert.deepEqual(h.reader.querySelector('.archetype-list').querySelectorAll('a').map(node=>node.textContent), ['C early','Z early','A advanced','B unknown']);
+  await h.route('#section=classes&group=Fighter+archetype'); assert.deepEqual(names(h), ['C early','Z early','A advanced','B unknown']);
   assert.equal(h.document.getElementById('entry-sort').value, 'level-asc');
-  await h.change('entry-sort','name'); assert.deepEqual(names(h), ['A advanced','B unknown','Z early']);
-  await h.route('#section=classes&browse=all'); assert.deepEqual(names(h), ['A advanced','B unknown','Fighter','Z early']);
+  await h.change('entry-sort','name'); assert.deepEqual(names(h), ['A advanced','B unknown','C early','Z early']);
+  await h.route('#section=classes&browse=all'); assert.deepEqual(names(h), ['A advanced','B unknown','C early','Fighter','Z early']);
 });
 
 test('native archetype stage metadata stays out of printed rules without mutating its source', async () => {
@@ -1628,14 +1692,24 @@ test('a class of magic includes spells and level-zero cantrips through filters a
 });
 
 test('object-map trait choices like Shadowling render as individual children while named records remain intact', async () => {
-  const options=Object.fromEntries(Array.from({length:15},(_,index)=>['Shadow gift '+index,'Gift rules '+index]));
+  const options=Object.fromEntries(Array.from({length:15},(_,index)=>['Shadow gift '+index,'Gift rules '+index]).reverse());
   const race=entry('Shadowling','',{traits:[{name:'Shadow gifts',minitrait_list:options},{name:'Other gifts',minitrait_list:{name:'Named gift',description:'Named rules'}}]});
+  const before=JSON.stringify(race);
   const h=boot({races:[race]});await h.route('#section=races&entry=Shadowling');
   const lists=h.reader.querySelectorAll('.trait-children');
-  assert.equal(lists[0].querySelectorAll('.trait-child').length,15);
-  assert.equal(lists[1].querySelectorAll('.trait-child').length,1);
-  assert.match(lists[0].textContent,/Shadow gift 14Gift rules 14/);
-  assert.match(lists[1].textContent,/Named giftNamed rules/);
+  assert.equal(lists[0].querySelectorAll('.trait-child').length,1);
+  assert.equal(lists[1].querySelectorAll('.trait-child').length,15);
+  assert.match(lists[0].textContent,/Named giftNamed rules/);
+  assert.deepEqual(lists[1].querySelectorAll('.trait-child').map(node=>node.textContent),Array.from({length:15},(_,index)=>'Shadow gift '+index+'Gift rules '+index));
+  assert.equal(JSON.stringify(race),before);
+});
+
+test('named rule lists prioritize explicit levels before alphabetical ties',async()=>{
+  const traits=[{name:'A later',level:7,description:'Later rules.'},{name:'Z early',level:2,description:'Early rules.'},{name:'C early',level:2,description:'Other early rules.'}],before=JSON.stringify(traits);
+  const h=boot({races:[entry('Fixture ancestry','',{traits})]});
+  await h.route('#section=races&entry=Fixture+ancestry');
+  assert.deepEqual(h.reader.querySelectorAll('.trait-name').map(node=>node.textContent),['C early','Z early','A later']);
+  assert.equal(JSON.stringify(traits),before);
 });
 
 test('magic categories combine with rarity, type and search while legacy rarity routes still work', async () => {
@@ -2145,7 +2219,7 @@ function assertGolemSelection(builder,profile,selected) {
   const summary=builder.querySelector('.monster-infusion-configuration');
   const active=summary.querySelector('.monster-infusion-active');
   const names=active?active.querySelectorAll('li').map(row=>row.firstElementChild.textContent.replace(/:\s*$/,'')):[];
-  assert.deepEqual(names,chosen.map(option=>option.name));
+  assert.deepEqual(names,chosen.map(option=>option.name).sort(new Intl.Collator('en',{numeric:true,sensitivity:'base'}).compare));
   for(const option of chosen)assert(active.textContent.includes(option.effect),option.name+' must show its actual selected effect');
   for(const option of options){
     const input=golemInfusionControl(builder,option.name);

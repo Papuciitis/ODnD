@@ -29,6 +29,9 @@ entries:
     - name: "At Peace"
       rules: |-
         White arcana is now expanded to include spells that remove, grant immunity from, allow rerolls for, or grant protection from negative conditions but do not directly deal damage (Subject to GM.) You are immune to fear, compulsion, and charm effects. Gain a +2 bonus to insight checks. You restore 1 extra rest die every rest.
+    - name: "Saving Spirit"
+      rules: |-
+        White arcana is now expanded to include all spells that have the ability to revive a fallen creature. Learn one such spell (specifically revive, not cleric or white arcana. It can be of any class of magic.) Gain a +1 bonus to all saves, including death saves.
     - name: "Shield-Priest"
       rules: |
         White arcana is now expanded to include spells that grant block, temporary block, or increases to ability scores. Gain proficiency with large shields. Gain proficiency with medium armor. If already proficient, gain proficiency with heavy armor. If already proficient with heavy armor, learn an extra white arcana spell of a level you can cast. You gain +1 temporary block at the start of combat.
@@ -37,9 +40,6 @@ entries:
         White arcana is now expanded to include spells that grant awareness of evil or danger (subject to gm.) Learn 3 extra cleric or white arcana spells. Your rest dice maximum is increased by 1.
       bonuses:
         restDice: 1
-    - name: "Saving Spirit"
-      rules: |-
-        White arcana is now expanded to include all spells that have the ability to revive a fallen creature. Learn one such spell (specifically revive, not cleric or white arcana. It can be of any class of magic.) Gain a +1 bonus to all saves, including death saves.
   - name: "Light Mana"
     rules: |-
       At 8th cleric level, you may spend up to as many rest dice as your constitution bonus -1 (min 1.) as an action, gaining one of the following effects based on the number of rest dice spent:

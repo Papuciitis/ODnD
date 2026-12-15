@@ -33,6 +33,9 @@ entries:
     - name: "Dark Conduit"
       rules: |
         Learn an occult, mystic, and oath spell. They must be 2nd, 3rd, and 4th level. While transformed, you may cast them by spending 1d4 HP per spell level as a movement action or a bonus action, using your constitution or wisdom bonus as the casting modifier. While not transformed, you can cast them but at 1d8 HP per spell level instead.
+    - name: "Eyes of a Hunter"
+      rules: |
+        While transformed, gain perfect darkvision and a +4 bonus to perception and investigation. You can examine a creature for 3 rounds, granting you a 1d8 bonus on your next stealth or deception check made against them.
     - name: "False Deer Cult"
       rules: |
         While transformed, you can consume a medium or smaller corpse as a full round action to heal 3d10 health. You gain a +3 bonus to saves vs diseases and curses while transformed, and a +1 bonus when not.
@@ -42,18 +45,15 @@ entries:
     - name: "Primal Fangs"
       rules: |
         When transformed, you gain a 1d8 bite attack, or increase your innate bite attack by 2 dice size categories. So long as you have not moved, you can make one bite attack as a free action once per turn.
-    - name: "Eyes of a Hunter"
-      rules: |
-        While transformed, gain perfect darkvision and a +4 bonus to perception and investigation. You can examine a creature for 3 rounds, granting you a 1d8 bonus on your next stealth or deception check made against them.
     - name: "Primal Speech"
       rules: |
         While transformed, you can speak with animals, though they fear you (subject to GM.) You can learn a mystic spell (up to level 3) that can be cast by spending a battle die or rest dice while transformed. It uses wisdom as the casting modifier.
-    - name: "Swamp Creature"
-      rules: |
-        While transformed, you gain waterbreathing, you gain a swim speed of 80 ft, your jump distance is increased by 10 ft, and you gain immunity to poison damage.
     - name: "Superenhanced Senses"
       rules: |-
         While transformed, you gain 200 ft of echosight, 100 ft of tremorsense, and a +3 bonus to medicine and nature checks.
+    - name: "Swamp Creature"
+      rules: |
+        While transformed, you gain waterbreathing, you gain a swim speed of 80 ft, your jump distance is increased by 10 ft, and you gain immunity to poison damage.
   - name: "Rapid Transformation"
     rules: At 11th barbarian level, warg transformation only requires an action instead of a full round action.
   - name: "Primal Traits II"

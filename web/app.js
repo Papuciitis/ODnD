@@ -878,8 +878,10 @@
   function traitChildren(value, depth) {
     const list = el("ul", "trait-children");
     const children = Array.isArray(value) ? value : plain(value) || ["name", "desc", "description"].some(key => Object.hasOwn(value, key))
-      ? [value] : Object.entries(value).map(([name, body]) => ({[name]: body}));
-    for (const item of children) {
+      ? [value] : Object.entries(value).sort(([a], [b]) => collate.compare(a, b)).map(([name, body]) => ({[name]: body}));
+    const ordered = children.every(item => item && typeof item.name === "string")
+      ? [...children].sort((a, b) => order.compare(a, b, "level-asc")) : children;
+    for (const item of ordered) {
       const child = el("li", "trait-child");
       child.append(renderValue(item, depth));
       list.append(child);
@@ -896,7 +898,9 @@
     }
     if (Array.isArray(value)) {
       const output = el(value.every(plain) ? "ul" : "div", value.every(plain) ? "rule-list" : "records");
-      for (const item of value) {
+      const items = value.every(item => item && typeof item.name === "string")
+        ? [...value].sort((a, b) => order.compare(a, b, "level-asc")) : value;
+      for (const item of items) {
         const child = el(output.localName === "ul" ? "li" : "div", output.localName === "ul" ? "" : "record");
         child.append(renderValue(item, depth, title));
         output.append(child);

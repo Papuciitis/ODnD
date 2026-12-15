@@ -33,12 +33,12 @@ entries:
 
       Changes:
 
-      * The Shared Pain - You gain regeneration 1 while below 1/3 health (rounded down)
-      * Tainted Blood - If you spend HP on casting spells, the level of that spell is boosted by 1.
       * Sudden Mutation - You can spend 1 rest die as a bonus action to shift between any of the following benefits, losing 1d3 HP in the process:
         * +2 to an ability score.
         * +20 movement, burrow, fly, wall climb, jump distance, or swim speed.
         * fire resistance, cold resistance, or acid resistance.
+      * Tainted Blood - If you spend HP on casting spells, the level of that spell is boosted by 1.
+      * The Shared Pain - You gain regeneration 1 while below 1/3 health (rounded down)
   - name: The Hunger
     rules: |-
       It is speculated to be an elder god of entropy whose spirit was blinded in the deep past. The Devourer is poorly understood. It both loves its children and also feeds on them.
@@ -47,8 +47,8 @@ entries:
 
       Changes:
 
-      * Soul-Cannibal - You can spend 1 rest die when consuming a creature’s heart, either gaining their background feature, a +1 bonus to max HP up to a total maximum of +10, a mode of perception available to them, or gaining a +3 bonus to the skill which was the creature’s best skill, or replacing a spell known with a spell the target knew that is of an appropriate level that you can cast (using your casting modifier.) Only one such bonus may take effect at a time. A creature whose heart you consume in such a fashion has disadvantage on checks made to raise them from the dead or reconjure their spirit.
       * Dark Guts - You gain immunity to poison damage and resistance to acid damage. You are immune to adverse effects from consuming potions.
+      * Soul-Cannibal - You can spend 1 rest die when consuming a creature’s heart, either gaining their background feature, a +1 bonus to max HP up to a total maximum of +10, a mode of perception available to them, or gaining a +3 bonus to the skill which was the creature’s best skill, or replacing a spell known with a spell the target knew that is of an appropriate level that you can cast (using your casting modifier.) Only one such bonus may take effect at a time. A creature whose heart you consume in such a fashion has disadvantage on checks made to raise them from the dead or reconjure their spirit.
       * The Hunger - You gain lifesight, you can perceive living creatures and lifeforce as a slightly colored aura.
   - name: The Moth God
     rules: |-
@@ -59,8 +59,8 @@ entries:
       Changes:
 
       * Hear Intent - You can understand all sentient languages. You cannot speak or read them.
-      * Surrender Self - You can surrender yourself to the moths, losing all but one of your rest dice, and dematerializing into a swarm of spectral moths. You rematerialize somewhere nearby within 1d10 miles after 12 hours, and your max HP is permanently reduced by 2.
       * Misaligned - You have a +2 bonus to saves vs teleportation or conjuration spells affecting you. When you critically succeed such an effect, you may redirect as though you were the caster of only that part of the spell/effect (Subject to GM.)
+      * Surrender Self - You can surrender yourself to the moths, losing all but one of your rest dice, and dematerializing into a swarm of spectral moths. You rematerialize somewhere nearby within 1d10 miles after 12 hours, and your max HP is permanently reduced by 2.
   - name: The Slayer
     rules: |-
       There is a "god" of justice that was not present for and is indifferent towards the lives of mortals, one who has been waging war against unseen things in the abyss since eons ago. The old elven seers divined his name to be "Nuald", only to be irrevocably cursed for their arrogance.
@@ -69,8 +69,8 @@ entries:
 
       Changes:
 
-      * The Mark of Nuald - Your face and eye become marked. You gain a -2 penalty to disguise checks. When an effect checks how long you’ve been dead to determine if it can restore you (“dead no longer than X”), treat X as tripled for you.
       * Prove Your Worth - You may sacrifice a demonic, eldritch, infernal, fiendish, or aberration creature during a rest and beseech your patron, requesting a gift. You may or may not be rewarded with a spell known from any class of magic ( Offerings must only increase in quality. Subject to GM. )
+      * The Mark of Nuald - Your face and eye become marked. You gain a -2 penalty to disguise checks. When an effect checks how long you’ve been dead to determine if it can restore you (“dead no longer than X”), treat X as tripled for you.
       * The Slayer’s Call - Your spell DCs gain a +1 bonus and your attack rolls have their crit range extended by 1 so long as the target is an eldritch, fiendish, infernal, or demonic creature.
   - name: The Deep One
     rules: |-
@@ -80,9 +80,9 @@ entries:
 
       Changes:
 
-      * The Deep Power — Your maximum number of occult slots increases by 2.
       * Deep Trance - You can choose to spend a rest die to gain a +3 bonus to intelligence checks, as well as checks made to interact with magical or alchemical items. This lasts for as long as you maintain concentration. For the duration, your eyes go blank and you are hobbled. During this state, you have disadvantage on saves vs spells and abilities from abyssal and aberrant creatures (Subject to GM.)
       * Deep-Source Mutations - Choose one: waterbreathing, burrow speed of 10 ft, 20 ft swim speed, or tremorsense 30 ft.
+      * The Deep Power — Your maximum number of occult slots increases by 2.
       * Unnatural Influence - Your rest dice maximum is increased by 1. Your natural lifespan is increased by half.
   - name: Broken Archon
     rules: |-
@@ -92,9 +92,9 @@ entries:
 
       Changes:
 
+      * Ancient Knowledge - You gain a +3 bonus to history and religion checks.
       * Cosmic Protection - you ignore the partial results suffered from successful saves of any kind so long as their source is an eldritch, undead, or demonic creature.
       * Intervention - You may spend 7 rest dice to beseech your patron for an intervention, stopping time for everyone except yourself and up to as many allies as your wisdom bonus (min 1.) granting all of you an additional 1d3 rounds. During this time, no interaction can be made with living things that are stopped and from the perspective of the creatures that can act, they are in stasis.
-      * Ancient Knowledge - You gain a +3 bonus to history and religion checks.
   - name: Infernal Contract
     rules: |-
       There still exist infernal ancestors whose influence reaches far and wide even while imprisoned in their hellish realm. Most official contract scrolls have been destroyed by holy orders, but there are ways...
@@ -103,12 +103,12 @@ entries:
 
       Changes:
 
-      * You Can No Longer Judge - You gain a -3 penalty to insight checks.
       * An Evil Gift - Choose one:
-        * Life-Taking - slaying a sentient small or larger creature restores 1 rest die.
         * Great Influence - Your compulsion and charm spell DCs are increased by 3.
+        * Life-Taking - slaying a sentient small or larger creature restores 1 rest die.
         * Raw Power - Your attacks, damage dealing abilities, and spells deal an extra 1d6 damage.
       * The Fine Print - When you die, you cannot be revived unless the creature making the revival ability psychically negotiates with your patron (subject to GM.)
+      * You Can No Longer Judge - You gain a -3 penalty to insight checks.
   - name: The Draconic Principle
     rules: |-
       The dragon cult’s great teachings do not concern themselves with the origin of the world, merely the origin of the draconic soul and how it pierced the world. The true form of what draconic creatures are is still said to be obscured.
@@ -118,9 +118,9 @@ entries:
       Changes:
 
       * Ascended Form - You are now considered draconic by spells and abilities, choose one:
-        * Wings - Gain wings and a fly speed of 30 ft.
         * Breath - Your breath attacks deal 1d6 extra damage of your chosen kind (non-physical,) and you can spend 2 rest dice to breathe the chosen damage in a ray, dealing 3d6(+1d6) damage of the chosen kind to creatures that fail a DC 20 dexterity save.
         * Scales - You gain a +1 bonus to AC and intimidation checks.
+        * Wings - Gain wings and a fly speed of 30 ft.
       * Draconic Casting - You may spend 1 rest die when casting an evocation, abjuration, or transmutation spell, shouting its draconic verse as a verbal component and doing the following:
         * Increase its range by half if applicable.
         * Increase its duration by 1 unit size (rounds > minutes > hours > days)
@@ -135,9 +135,9 @@ entries:
       Changes:
 
       * Abyssal Change - You gain a -1 penalty to charisma. You gain a +1 bonus to a different ability score of choice. Choose one:
-        * Void Power - You can spend 3 rest dice as a free action to attempt to counter a spell that is targeting you, or a spell whose effect intersects any point within 15 ft of you. Make an arcana check vs spell DC to negate it.
         * Abyssal Fortitude - You gain an extra death save slot. If you are slain, you must roll a 1d4 chance die. On a 2 or lower, you are returned to 8 HP and lose 2 rest dice.
         * Translatable Form - You can spend 4 rest dice or take 1d6 damage to fatigue to blink to any point you can see. Gain a -1 penalty to saves vs conjuration and teleportation spells.
+        * Void Power - You can spend 3 rest dice as a free action to attempt to counter a spell that is targeting you, or a spell whose effect intersects any point within 15 ft of you. Make an arcana check vs spell DC to negate it.
       * Dark Power — Pending slot cost. Intended effect: Spend 2 rest dice and take 1 damage to fatigue to immediately gain an extra turn after the current one. You can only do so once per round during your turn.
       * Marked One - You have a -1 penalty to saves vs divination and abjuration spells.
   - name: The Coven
@@ -164,9 +164,9 @@ entries:
       Changes:
 
       * Arcane Handshake - Choose two cantrips you know, upgrade each once.
-      * Repurpose Magic - You can exchange your occult spells for arcane spells when using your dark ritual ability to swap occultist spells. You may use your occultist casting modifier when casting them.
-      * Mana-Adaptation - So long as you have consumed a mana potion within the last 2 days, you gain permanent aurasight at a range of 30 ft, a +1 bonus to constitution, +1 to max rest dice, and a +4 bonus to arcana checks. But so long as you have not consumed a mana potion in the past 2 days, you gain a -2 penalty to constitution.
       * Consume Magic - You can spend 4 rest dice to attempt to dispel a spell, making an arcana check with advantage vs the DC. If the attempt is successful, you regain 2 rest dice.
+      * Mana-Adaptation - So long as you have consumed a mana potion within the last 2 days, you gain permanent aurasight at a range of 30 ft, a +1 bonus to constitution, +1 to max rest dice, and a +4 bonus to arcana checks. But so long as you have not consumed a mana potion in the past 2 days, you gain a -2 penalty to constitution.
+      * Repurpose Magic - You can exchange your occult spells for arcane spells when using your dark ritual ability to swap occultist spells. You may use your occultist casting modifier when casting them.
   - name: "Occult Providence"
     rules: At 10th occultist level, learn an extra occult cantrip from the list below
   - name: "Eldritch Tendrils"

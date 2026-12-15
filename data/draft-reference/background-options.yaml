@@ -31,20 +31,15 @@ entries:
     proficiencies: 1 of Artificer's tools, smith's tools, mechanic's tools, Thieves' tools. 1 of nature, history,
       investigation, medicine, survival, or arcana.
     abilities:
+    - name: "Always Stand Clear, Just in Case"
+      rules: +1 to Dexterity saves.
     - name: "Fascinating"
       rules: +1 bonus to checks made to identify, examine, or interact with mechanisms, traps, machines,
         golems, and magical devices.
-    - name: "Always Stand Clear, Just in Case"
-      rules: +1 to Dexterity saves.
   - name: "Arcane Experiment"
     group: Backgrounds
     proficiencies: One of survival, arcana, or investigation.
     abilities:
-    - name: "Mana Infused"
-      rules: You gain use of an arcane cantrip of your choice, and use Intelligence as the casting attribute.
-    - name: "Mana Manipulation"
-      rules: |-
-        You can regain a 1st-level spell slot, a rest die, or 1 point of fatigue during a rest. You can do so a number of times per long rest equal to the average of your Intelligence and Constitution bonuses (rounded up) but doing so will give you a stacking -1 penalty to a random mental save until you finish a long rest.
     - name: "Arcane Signature"
       rules: |-
         You have disadvantage on saves and rolls made against scrying and detection spells.
@@ -58,6 +53,11 @@ entries:
             - detection-spell
           effects:
             disadvantage: true
+    - name: "Mana Infused"
+      rules: You gain use of an arcane cantrip of your choice, and use Intelligence as the casting attribute.
+    - name: "Mana Manipulation"
+      rules: |-
+        You can regain a 1st-level spell slot, a rest die, or 1 point of fatigue during a rest. You can do so a number of times per long rest equal to the average of your Intelligence and Constitution bonuses (rounded up) but doing so will give you a stacking -1 penalty to a random mental save until you finish a long rest.
   - name: "Arena Fighter"
     group: Backgrounds
     proficiencies: 1 melee or thrown weapon of choice, 1 of athletics, intimidation, insight, or performance.
@@ -79,15 +79,15 @@ entries:
     group: Backgrounds
     proficiencies: 1 of arcana, nature, or survival. 1 specific weapon of choice.
     abilities:
-    - name: "Withstand Misery"
-      rules: Gain a +1 bonus to mental saves.
+    - name: "Ashlung"
+      rules: -1 to max HP.
     - name: "Tough Life"
       rules: |-
         Your rest dice maximum is increased by 1.
       bonuses:
         restDice: 1
-    - name: "Ashlung"
-      rules: -1 to max HP.
+    - name: "Withstand Misery"
+      rules: Gain a +1 bonus to mental saves.
   - name: Authoritarian
     group: Backgrounds
     proficiencies: Intimidation, 1 weapon.
@@ -117,19 +117,19 @@ entries:
     group: Backgrounds
     proficiencies: 1 of survival, investigation, or nature, 2 languages.
     abilities:
+    - name: "Legwork"
+      rules: +5 feet of movement speed.
     - name: "Make Do"
       rules: When you spend your last rest die, you gain a +1 bonus to all ability score checks, a +1 bonus
         to death saves, and 1d6 temporary health. The bonuses last until your next rest.
-    - name: "Legwork"
-      rules: +5 feet of movement speed.
   - name: Bookworm
     group: Backgrounds
     proficiencies: 3 of medicine, nature, history, religion, or arcana.
     abilities:
-    - name: "Learned"
-      rules: +1 to Intelligence or Wisdom.
     - name: "Frail"
       rules: -1 to Constitution.
+    - name: "Learned"
+      rules: +1 to Intelligence or Wisdom.
   - name: "Bounty Hunter"
     group: Backgrounds
     proficiencies: Light armor, crossbows, investigation.
@@ -154,11 +154,11 @@ entries:
     group: Backgrounds
     proficiencies: "Athletics, light hammer, smith’s hammer, mallet, 1 of Carpenter's tools, stoneworker’s tools, or Mechanic's tools."
     abilities:
+    - name: "Craftsman"
+      rules: Gain a +2 bonus to tool checks that you are proficient with.
     - name: "Well Let's Have a Look Then"
       rules: Gain a +2 bonus to all checks made to investigate the integrity, composition,
         or history of structures, tools, and works of clockwork, stone, carpentry or other such similar engineering.
-    - name: "Craftsman"
-      rules: Gain a +2 bonus to tool checks that you are proficient with.
   - name: "Cave Dweller"
     group: Backgrounds
     proficiencies: Survival, 1 simple weapon, 1 of perception, stealth, or intimidation.
@@ -184,6 +184,17 @@ entries:
       rules: +1 Charisma.
     - name: "Rose Glasses Off"
       rules: -1 to an ability score of your choice. -2 to a skill of your choice.
+  - name: Collector
+    group: Backgrounds
+    proficiencies: 1 tool of choice, 1 instrument or game set of choice, sleight of hand.
+    abilities:
+    - name: "Extra Slot"
+      rules: You gain an extra slot, allowing you to attune to one more ring or medallion item, but only
+        one.
+    - name: "Pockets"
+      rules: You always have minor ingredients, small components, or any other nonsense the GM asks for like
+        casting components that don't seem like a serious deal (subject to the GM and player discussion, the
+        threshold should not be anything worth more than 1 gold).
   - name: Commoner
     group: Backgrounds
     proficiencies: 2 tools of choice, 1 skill.
@@ -191,21 +202,15 @@ entries:
     - name: "Fumble"
       rules: You can reroll 1 roll per rest without disadvantage or advantage, taking the new result regardless
         of the outcome.
-  - name: Collector
-    group: Backgrounds
-    proficiencies: 1 tool of choice, 1 instrument or game set of choice, sleight of hand.
-    abilities:
-    - name: "Pockets"
-      rules: You always have minor ingredients, small components, or any other nonsense the GM asks for like
-        casting components that don't seem like a serious deal (subject to the GM and player discussion, the
-        threshold should not be anything worth more than 1 gold).
-    - name: "Extra Slot"
-      rules: You gain an extra slot, allowing you to attune to one more ring or medallion item, but only
-        one.
   - name: Conduit
     group: Backgrounds
     proficiencies: Religion.
     abilities:
+    - name: "Ley-Line Tapping"
+      rules: You may spend 2 rest dice during a rest to perform a ritual with up to three allies.
+        Each ally partaking in the ritual is restored 1 rest die, except you. You instead gain 1d10 arcane health
+        for each rest die restored. Everyone participating may make a DC 20 insight check. If there are at least
+        two successes, 1 member partaking in the ritual is granted inspiration.
     - name: "Locus"
       rules: You have a -1 penalty to all saves against spells and magical effects.
     - name: "Reserve"
@@ -213,19 +218,14 @@ entries:
         Your rest dice maximum is increased by 1.
       bonuses:
         restDice: 1
-    - name: "Ley-Line Tapping"
-      rules: You may spend 2 rest dice during a rest to perform a ritual with up to three allies.
-        Each ally partaking in the ritual is restored 1 rest die, except you. You instead gain 1d10 arcane health
-        for each rest die restored. Everyone participating may make a DC 20 insight check. If there are at least
-        two successes, 1 member partaking in the ritual is granted inspiration.
   - name: Courtier
     group: Backgrounds
     proficiencies: "2 skills of choice and 1 tool or language of choice."
     abilities:
-    - name: "Pleasant Conversation"
-      rules: +1 to persuasion and insight checks.
     - name: "Befuddle"
       rules: Once per long rest, you can reroll a natural 1 on a Charisma roll.
+    - name: "Pleasant Conversation"
+      rules: +1 to persuasion and insight checks.
   - name: "Coven Outcast"
     group: Backgrounds
     proficiencies: 1 language of choice, 1 of religion, history, deception, medicine, or deception.
@@ -257,10 +257,10 @@ entries:
     group: Backgrounds
     proficiencies: 1 skill of choice.
     abilities:
-    - name: "Twisted Gift"
-      rules: Learn a damage-dealing cantrip. Change the damage type to necrotic.
     - name: "Fell Omen"
       rules: All necrotic damage you inflict is increased by 1.
+    - name: "Twisted Gift"
+      rules: Learn a damage-dealing cantrip. Change the damage type to necrotic.
   - name: Delver
     group: Backgrounds
     proficiencies: "Jeweler’s tools and 2 of survival, nature, acrobatics, perception, sleight of hand, or investigation."
@@ -322,6 +322,9 @@ entries:
     group: Backgrounds
     proficiencies: Intimidation, history.
     abilities:
+    - name: "It Gets Worse!"
+      rules: Once per long rest, your foretold doom comes true, and a bad situation suddenly becomes
+        worse (subject to the GM).
     - name: "We're All Gonna Die!"
       rules: |-
         Advantage on saves against fear.
@@ -337,9 +340,6 @@ entries:
               - fear
           effects:
             advantage: true
-    - name: "It Gets Worse!"
-      rules: Once per long rest, your foretold doom comes true, and a bad situation suddenly becomes
-        worse (subject to the GM).
   - name: "Eldritch Witness"
     group: Backgrounds
     proficiencies: Insight, perception.
@@ -399,32 +399,6 @@ entries:
       rules: When you roll a natural 20 on a meaningful religion check, you assemble a fragment of a mantra.
         3 fragments make a full mantra. You can speak a mantra as a bonus action, restoring 1 rest die to yourself.
         You cannot have more than 3 mantras.
-  - name: Fraud
-    group: Backgrounds
-    proficiencies: Forgery kit, disguise set, 1 of performance, persuasion or deception.
-    abilities:
-    - name: "Hello, My Name Is"
-      rules: When you directly, successfully, and meaningfully deceive a group or person as to your
-        identity, you can regain 1 rest die. This can occur a number of times per long rest equal to your Charisma
-        bonus - 2 (min 1).
-  - name: Freeloader
-    group: Backgrounds
-    proficiencies: 1 tool, game set, vehicle, or instrument of choice.
-    abilities:
-    - name: "Good Vibe"
-      rules: Ignore minor expenses. You can always find a spot to hide out, though it might not be glamorous.
-        Party has a +1d4 bonus to find safety and shelter so long as you assist in any of the associated rolls.
-    - name: "Gift Keeping"
-      rules: Once per long rest, you can gain a free item from wishful benefactors, through frugality,
-        or simply friendship from a new market place or trader that you find. The smaller the market or seller,
-        the smaller the gift. The gifts can range from good will, food, potions, scrolls, wands, or other items
-        (subject to the GM).
-  - name: "Free Thinker"
-    group: Backgrounds
-    proficiencies: 1 skill or tool of your choice.
-    abilities:
-    - name: "Unpredictable"
-      rules: You gain a +1 bonus to skill checks you are not proficient with.
   - name: "Fortune Teller"
     group: Backgrounds
     proficiencies: Insight, set of cards, 2 of arcana, history, performance, or religion.
@@ -439,13 +413,36 @@ entries:
         * Critical failure: -2 penalty to skill and save.
         * Mixed critical: Failed reading. Fortune teller restores 1 rest die.
         You can perform a reading for yourself, but the DC is increased to 16. A character cannot benefit from a reading more than once per rest.
+  - name: Fraud
+    group: Backgrounds
+    proficiencies: Forgery kit, disguise set, 1 of performance, persuasion or deception.
+    abilities:
+    - name: "Hello, My Name Is"
+      rules: When you directly, successfully, and meaningfully deceive a group or person as to your
+        identity, you can regain 1 rest die. This can occur a number of times per long rest equal to your Charisma
+        bonus - 2 (min 1).
+  - name: "Free Thinker"
+    group: Backgrounds
+    proficiencies: 1 skill or tool of your choice.
+    abilities:
+    - name: "Unpredictable"
+      rules: You gain a +1 bonus to skill checks you are not proficient with.
+  - name: Freeloader
+    group: Backgrounds
+    proficiencies: 1 tool, game set, vehicle, or instrument of choice.
+    abilities:
+    - name: "Gift Keeping"
+      rules: Once per long rest, you can gain a free item from wishful benefactors, through frugality,
+        or simply friendship from a new market place or trader that you find. The smaller the market or seller,
+        the smaller the gift. The gifts can range from good will, food, potions, scrolls, wands, or other items
+        (subject to the GM).
+    - name: "Good Vibe"
+      rules: Ignore minor expenses. You can always find a spot to hide out, though it might not be glamorous.
+        Party has a +1d4 bonus to find safety and shelter so long as you assist in any of the associated rolls.
   - name: Gambler
     group: Backgrounds
     proficiencies: '1 game set, 2 of: sleight of hand, deception, or insight.'
     abilities:
-    - name: "Tempt Fate"
-      rules: When the GM rolls to determine the outcome of an event, you can spend a rest die to force the
-        GM to reroll, allowing you to choose which outcome to go with.
     - name: "Raise the Stakes"
       rules: |-
         You can spend a rest die to gain advantage on a skill check made to participate in or convince someone to accept a riskier proposal, typically a bet, dare, wager, contract, or game (subject to the GM).
@@ -467,6 +464,9 @@ entries:
                 equals: proposing-or-participating-in-risk
             effects:
               advantage: true
+    - name: "Tempt Fate"
+      rules: When the GM rolls to determine the outcome of an event, you can spend a rest die to force the
+        GM to reroll, allowing you to choose which outcome to go with.
   - name: "Gifted Soul"
     group: Backgrounds
     proficiencies: Expertise with Insight, and proficiency with one from arcana, or religion.
@@ -514,20 +514,20 @@ entries:
     group: Backgrounds
     proficiencies: 2 of a skill, weapon, tool, instrument, game set, or language of choice in any combination.
     abilities:
-    - name: "Reduced Awareness"
-      rules: -1 to Wisdom and Dexterity based skill checks.
     - name: "Enhanced Constitution"
       rules: +7 max HP.
+    - name: "Reduced Awareness"
+      rules: -1 to Wisdom and Dexterity based skill checks.
   - name: Hunter
     group: Backgrounds
     proficiencies: Simple bows, survival, 1 of Animal Handling, nature, or perception.
     abilities:
-    - name: "Track"
-      rules: Once per long rest, you can spend 1 rest die to gain a +1 bonus to all rolls made to track or pursue
-        a target. Lasts until the next rest.
     - name: "The Hunt"
       rules: If you capture or kill a creature that you have spent any rest dice to pursue or track since
         your last rest, you regain 1 rest die. You can only do so once per rest.
+    - name: "Track"
+      rules: Once per long rest, you can spend 1 rest die to gain a +1 bonus to all rolls made to track or pursue
+        a target. Lasts until the next rest.
   - name: Inspector
     group: Backgrounds
     proficiencies: Investigation, insight, perception.
@@ -538,12 +538,6 @@ entries:
     group: Backgrounds
     proficiencies: 1 tool or vehicle, athletics.
     abilities:
-    - name: "Strong"
-      rules: |-
-        +1 to Strength.
-      bonuses:
-        abilities:
-          str: 1
     - name: "Hardy"
       rules: |-
         Once per rest, gain advantage on a Strength-based roll.
@@ -569,6 +563,12 @@ entries:
               equals: str
             effects:
               advantage: true
+    - name: "Strong"
+      rules: |-
+        +1 to Strength.
+      bonuses:
+        abilities:
+          str: 1
   - name: "Latent Prophet"
     group: Backgrounds
     proficiencies: 1 of religion, intimidation, insight, perception, or performance. 1 language of choice.
@@ -584,11 +584,11 @@ entries:
     - name: "Administrative Wit"
       rules: You gain a +1 bonus to rolls for any kind of planning or preparation type activity
         that is not made while under attack.
+    - name: "Pittance"
+      rules: You start the game with 1 lesser healing potion or its gold equivalent.
     - name: "Spark of Nobility"
       rules: You can grant an ally an extra rest die to use for any purpose during a rest. Can only
         be done once per long rest.
-    - name: "Pittance"
-      rules: You start the game with 1 lesser healing potion or its gold equivalent.
   - name: "Lone Wanderer"
     group: Backgrounds
     proficiencies: Insight, survival.
@@ -618,12 +618,6 @@ entries:
     proficiencies: 'Choose either 2 proficiencies or 1 expertise from: arcana, medicine, survival, deception,
       insight, intimidation.'
     abilities:
-    - name: "Mana-Burned"
-      rules: |-
-        Your rest dice maximum is reduced by 1. This cannot reduce your maximum rest dice below 1.
-      bonuses:
-        restDice: -1
-        restDiceMinimum: 1
     - name: "Arcane Adaptation"
       rules: Reduce all incoming lightning, psychic, radiant, and force damage by 1 (min 1).
     - name: "Energy Conductor"
@@ -631,14 +625,20 @@ entries:
         can regain 1 rest die. You can do so a number of times equal to your Constitution bonus + your Charisma
         bonus, but the threshold for the ability to trigger is increased by 1 die every time. This threshold
         is reset after a rest.
+    - name: "Mana-Burned"
+      rules: |-
+        Your rest dice maximum is reduced by 1. This cannot reduce your maximum rest dice below 1.
+      bonuses:
+        restDice: -1
+        restDiceMinimum: 1
   - name: "Marsh Dweller"
     group: Backgrounds
     proficiencies: Survival, nature.
     abilities:
-    - name: "Swamp Legs"
-      rules: Ignore the first 5 feet of difficult terrain.
     - name: "Swamp Fungus"
       rules: -1 to Constitution. +1 to Wisdom.
+    - name: "Swamp Legs"
+      rules: Ignore the first 5 feet of difficult terrain.
   - name: Mercenary
     group: Backgrounds
     proficiencies: Choose 3 of light armor, medium armor, light shields, 3 simple weapons, 2 martial weapons,
@@ -687,13 +687,13 @@ entries:
     group: Backgrounds
     proficiencies: Picks and pickaxes, athletics.
     abilities:
+    - name: "Bad Lungs"
+      rules: -1 Constitution. -1 max HP.
     - name: "Heavy Hauling"
       rules: +1 Strength. Ignore 1 increment of bulk and movement speed reduction from armor and equipment.
     - name: "Prospecting"
       rules: Expertise on nature, survival, and investigation checks made to evaluate the structural integrity,
         purpose, make, and mineral richness of caves, digs, mineral veins, and tunnels.
-    - name: "Bad Lungs"
-      rules: -1 Constitution. -1 max HP.
   - name: Minstrel
     group: Backgrounds
     proficiencies: 1 of performance or acrobatics, expertise with 1 tool, 2 languages, and instrument or game
@@ -708,11 +708,11 @@ entries:
     proficiencies: Athletics and 1 of either stoneworker tools, jeweler's tools, brewer's tools, herbalist's
       kit, or cook's utensils.
     abilities:
-    - name: "Harrumph"
-      rules: +3 max HP.
     - name: "Firm Footing"
       rules: +1 to physical saves so long as you have not moved more than 5 feet since the start of your
         turn.
+    - name: "Harrumph"
+      rules: +3 max HP.
   - name: Mutant
     group: Backgrounds
     proficiencies: 2 of survival, stealth, or intimidation.
@@ -772,19 +772,36 @@ entries:
     proficiencies: Hand-axe, and 1 of survival, athletics, intimidation, Animal Handling, round shield, Hunting
       bow, or Brewer's tools.
     abilities:
-    - name: "Used to the Cold"
-      rules: You have resistance to cold damage.
     - name: "Axe-Throwing"
       rules: Your thrown weapon range is increased by 20/40 feet.
+    - name: "Used to the Cold"
+      rules: You have resistance to cold damage.
   - name: "Occult Seer"
     group: Backgrounds
     proficiencies: 1 of arcana, religion, or insight.
     abilities:
+    - name: "Occult Insight"
+      rules: Gain a +1 bonus to insight checks.
     - name: "Whispers"
       rules: Once per long rest you can ask for cryptic insight regarding a matter or situation (subject to
         the GM).
-    - name: "Occult Insight"
-      rules: Gain a +1 bonus to insight checks.
+  - name: Oracle
+    group: Backgrounds
+    proficiencies: Religion, history.
+    abilities:
+    - name: "Foretell"
+      rules: After a long rest, roll 3d20. Choose one from the list. You can replace any roll until your next
+        long rest with the outcome of the chosen dice.
+  - name: Outcast
+    group: Backgrounds
+    proficiencies: 1 skill, tool, weapon group, or shield type.
+    abilities:
+    - name: "Do Better"
+      rules: 'If your race offers you an ability that has a number of uses per rest or per long rest, it
+        can be used 1 additional time. If it has a resource limit (for example: Maximum number of special points
+        or dice) then it is increased by 1.'
+    - name: "Odd Gift"
+      rules: If your race offers you a choice from a list, take another.
   - name: "Outlander Sage"
     group: Backgrounds
     proficiencies: 1 weapon of choice, 2 languages of choice, 1 tool, insight, medicine.
@@ -826,23 +843,6 @@ entries:
               - eldritch
           effects:
             rollBonus: 1
-  - name: Oracle
-    group: Backgrounds
-    proficiencies: Religion, history.
-    abilities:
-    - name: "Foretell"
-      rules: After a long rest, roll 3d20. Choose one from the list. You can replace any roll until your next
-        long rest with the outcome of the chosen dice.
-  - name: Outcast
-    group: Backgrounds
-    proficiencies: 1 skill, tool, weapon group, or shield type.
-    abilities:
-    - name: "Odd Gift"
-      rules: If your race offers you a choice from a list, take another.
-    - name: "Do Better"
-      rules: 'If your race offers you an ability that has a number of uses per rest or per long rest, it
-        can be used 1 additional time. If it has a resource limit (for example: Maximum number of special points
-        or dice) then it is increased by 1.'
   - name: "Pearl Diver"
     group: Backgrounds
     proficiencies: Athletics, nature, investigation.
@@ -869,20 +869,28 @@ entries:
     proficiencies: 1 of healer's kit, herbalist's kit, or Alchemist's kit. 1 of medicine, nature, or survival.
       And 1 of history, religion, or arcana.
     abilities:
-    - name: "The Gloves Are Important!"
-      rules: Reduce all incoming poison and acid damage by 1.
+    - name: "Exposure"
+      rules: -1 to Strength and Dexterity saves.
     - name: "Field Notes"
       rules: You have a notebook. Each time you fail a medicine, nature, or healing/biology related, arcana
         or religion check, you can collect 1 note in your notebook as a bonus action. You can spend up to 3 notes
         to gain a bonus to such a check. The bonus gained is equal to the amount of notes spent.
-    - name: "Exposure"
-      rules: -1 to Strength and Dexterity saves.
+    - name: "The Gloves Are Important!"
+      rules: Reduce all incoming poison and acid damage by 1.
   - name: Prisoner
     group: Backgrounds
     proficiencies: Survival and 2 skills or languages of choice.
     abilities:
     - name: "Escape"
       rules: Gain a +2 bonus to checks made to escape incarceration, interrogation, or binds.
+  - name: "Prospector Alchemist"
+    group: Backgrounds
+    proficiencies: 1 of Alchemist's tools, Tinker's tools, or cartographer's tools.
+    abilities:
+    - name: "Acquire Explosives"
+      rules: |-
+        You can spend 1 rest die during a rest in a civilized large settlement or outpost (subject to the GM) or 2 rest dice, 2 phials of either acid or oil, and 2 flasks of heavy alcohol when not in such an area. When doing so, you can create 1d3 prospector’s bombs. A prospector bomb can be ignited to have a fuse of anywhere between 1 and 10 rounds, and can be thrown at a range of 30/60 ft. A prospector bomb deals 4d10 + your Intelligence modifier fire and force damage in a 35 ft area.
+        The damage is split. Creatures beyond 10 ft must make a Dexterity save, and take half damage on a successful save. Prospector bombs become bad and unreliable after a long rest.
   - name: Protector
     group: Backgrounds
     proficiencies: 'Light armor, light shields, one of: insight, intimidation, or investigation.'
@@ -892,14 +900,6 @@ entries:
         would reduce a protected individual within 10 feet to 0 HP, you can interpose yourself and negate that
         attack's damage without spending block. The GM determines whether you move adjacent to the target. You
         and the GM can revise the protected individual or group as the story develops.
-  - name: "Prospector Alchemist"
-    group: Backgrounds
-    proficiencies: 1 of Alchemist's tools, Tinker's tools, or cartographer's tools.
-    abilities:
-    - name: "Acquire Explosives"
-      rules: |-
-        You can spend 1 rest die during a rest in a civilized large settlement or outpost (subject to the GM) or 2 rest dice, 2 phials of either acid or oil, and 2 flasks of heavy alcohol when not in such an area. When doing so, you can create 1d3 prospector’s bombs. A prospector bomb can be ignited to have a fuse of anywhere between 1 and 10 rounds, and can be thrown at a range of 30/60 ft. A prospector bomb deals 4d10 + your Intelligence modifier fire and force damage in a 35 ft area.
-        The damage is split. Creatures beyond 10 ft must make a Dexterity save, and take half damage on a successful save. Prospector bombs become bad and unreliable after a long rest.
   - name: Psion
     group: Backgrounds
     proficiencies: None.
@@ -922,11 +922,11 @@ entries:
     group: Backgrounds
     proficiencies: 1 of whips or polearms, Animal Handling, and 1 of nature, survival, intimidation, or medicine.
     abilities:
+    - name: "Animal Wisdom"
+      rules: +1 to Animal Handling checks.
     - name: "Whoa There!"
       rules: +1 to melee weapon based pin, trip, push, and grapple checks. +2 if that target is further
         than 5 feet away.
-    - name: "Animal Wisdom"
-      rules: +1 to Animal Handling checks.
   - name: Recluse
     group: Backgrounds
     proficiencies: Insight, and one of history, disguise, performance, deception, stealth, or survival.
@@ -950,12 +950,6 @@ entries:
     abilities:
     - name: "Run Away"
       rules: Your movement speed is increased by 10 feet.
-  - name: Savage
-    group: Backgrounds
-    proficiencies: Survival, Animal Handling.
-    abilities:
-    - name: "Against All Odds"
-      rules: You reduce all incoming damage by 1 (min 1).
   - name: Saboteur
     group: Backgrounds
     proficiencies: Deception, 1 simple weapon, and 2 of forgery kit, Thieves' tools, disguise kit, Poisoner's
@@ -984,6 +978,12 @@ entries:
       rules: +2 to contested physical rolls.
     - name: "Rough and Ready"
       rules: +1 max HP, +1 to initiative.
+  - name: Savage
+    group: Backgrounds
+    proficiencies: Survival, Animal Handling.
+    abilities:
+    - name: "Against All Odds"
+      rules: You reduce all incoming damage by 1 (min 1).
   - name: Savant
     group: Backgrounds
     proficiencies: Expertise with 1 skill.
@@ -1022,23 +1022,16 @@ entries:
     group: Backgrounds
     proficiencies: "4 of cook's utensils, Carpenter's tools, Scribe's tools, performance, insight, survival, Animal Handling, medicine, 1 language and 1 instrument of choice, 2 languages, Brewer's tools, tailor's kit."
     abilities:
+    - name: "A Bit of Diligence"
+      rules: Gain a +1 bonus to a skill of your choice.
     - name: "Helping Hand"
       rules: If an ally within 30 feet fails a check by just 1, you may immediately grant them a +1 to
         that roll. This can be done once per rest.
-    - name: "A Bit of Diligence"
-      rules: Gain a +1 bonus to a skill of your choice.
   - name: "Sewer Rat"
     group: Backgrounds
     proficiencies: 3 of stealth, survival, deception, sleight of hand, acrobatics, performance, or Animal Handling,
       Thieves' tools.
     abilities:
-    - name: "No Place to Live"
-      rules: |-
-        -1 max hp. -1 Constitution.
-      bonuses:
-        hpFlat: -1
-        abilities:
-          con: -1
     - name: "But It's Home"
       rules: |-
         Resistance to poison damage. Advantage on all saves against disease.
@@ -1057,6 +1050,13 @@ entries:
               - disease
           effects:
             advantage: true
+    - name: "No Place to Live"
+      rules: |-
+        -1 max hp. -1 Constitution.
+      bonuses:
+        hpFlat: -1
+        abilities:
+          con: -1
     - name: "Slippery"
       rules: You can make a move action immediately regardless of if it's your turn a number of times per
         long rest equal to your Dexterity bonus -1 (min 1). You cannot do this more than once per turn.
@@ -1086,13 +1086,13 @@ entries:
     group: Backgrounds
     proficiencies: 2 weapons of choice, light crossbow, and 1 of history, insight, survival, nature, or investigation.
     abilities:
-    - name: "Plan B"
-      rules: Once per long rest during an encounter, you and all allies can reroll initiative again before the
-        start of any turn, and start from the top.
     - name: "Issue Orders"
       rules: You can grant an ally that can hear you an extra movement action or bonus action as a free
         action. They must use up the movement action immediately. You can only do this once per turn, and only
         a number of times per long rest equal to your Wisdom + Intelligence bonus - 3 (min. 1).
+    - name: "Plan B"
+      rules: Once per long rest during an encounter, you and all allies can reroll initiative again before the
+        start of any turn, and start from the top.
   - name: "Temple Student"
     group: Backgrounds
     proficiencies: 2 specific weapons of choice. 1 of history or religion.
@@ -1137,31 +1137,31 @@ entries:
     group: Backgrounds
     proficiencies: 'Performance and 1 of: intimidation, persuasion, an instrument, or a game set of choice.'
     abilities:
+    - name: "Not Too Serious"
+      rules: -1 to intimidation and persuasion checks.
     - name: "Shocking Behavior"
       rules: Once per long rest, choose a creature that can see or hear you. It makes a Charisma
         save against DC 5 + your proficiency bonus + your Charisma, Intelligence, and Wisdom bonuses. On a failure,
         apply Stunned for 1 round. On a success, apply Shocked for 1 round instead. Resolve both conditions using
         their current definitions.
-    - name: "Not Too Serious"
-      rules: -1 to intimidation and persuasion checks.
   - name: "Underdark Traveler"
     group: Backgrounds
     proficiencies: 1 of survival, arcana, investigation, religion, or insight.
     abilities:
+    - name: "Attuned to the Dark"
+      rules: Gain 60 ft of darkvision.
     - name: "Undercommon Knowledge"
       rules: You can understand dwarven, elvish, orc, goblin, and kobold languages, but poorly
         (subject to the GM).
-    - name: "Attuned to the Dark"
-      rules: Gain 60 ft of darkvision.
   - name: Veteran
     group: Backgrounds
     proficiencies: '2 martial weapons of choice, light armor, light shields, survival, and 1 of: athletics,
       stealth, Animal Handling, or 2 languages.'
     abilities:
-    - name: "War Scars"
-      rules: -1 max HP, -1 to a save of choice, -1 to perception.
     - name: "Hold the Line!"
       rules: +2 to block checks.
+    - name: "War Scars"
+      rules: -1 max HP, -1 to a save of choice, -1 to perception.
   - name: "Wanderer of the Wastes"
     group: Backgrounds
     proficiencies: Survival, 1 weapon of choice.
@@ -1173,13 +1173,13 @@ entries:
     group: Backgrounds
     proficiencies: Arcana, 1 weapon of choice.
     abilities:
-    - name: "Occult Insight"
-      rules: Gain an occult cantrip. Use either Intelligence or Charisma as the casting attribute.
     - name: "Dark Pact"
       rules: Learn a 1st level occult spell that you can cast once per rest. This spell is always cast as
         a level 1 spell. Use either Intelligence or Charisma as the casting attribute. If you slay a small or
         larger living creature while still able to cast the spell, you may instead spend the casting of the spell
         to regain a rest die.
+    - name: "Occult Insight"
+      rules: Gain an occult cantrip. Use either Intelligence or Charisma as the casting attribute.
     - name: "The Cost"
       rules: -2 max hp.
   - name: Warrior
@@ -1193,28 +1193,28 @@ entries:
     group: Backgrounds
     proficiencies: Crossbows, perception, 1 skill of choice.
     abilities:
-    - name: "Owl-Sighted"
-      rules: You gain darkvision out to a range of 60 feet.
     - name: "Keen Shot"
       rules: You may spend a rest die as a free action to cause your next ranged attack to ignore partial
         cover and gain 100/200 feet of extra range.
+    - name: "Owl-Sighted"
+      rules: You gain darkvision out to a range of 60 feet.
   - name: Woodsman
     group: Backgrounds
     proficiencies: Survival or athletics, simple axes and bows.
     abilities:
+    - name: "Elbow Grease"
+      rules: Gain a +2 bonus to Strength and Constitution based checks during rests.
     - name: "Technique"
       rules: Add +1 to checks to execute Chop, Cleave, or Swing with a weapon that grants that maneuver.
         Use that weapon's version of the maneuver.
-    - name: "Elbow Grease"
-      rules: Gain a +2 bonus to Strength and Constitution based checks during rests.
   - name: Wretch
     group: Backgrounds
     proficiencies: Acrobatics or athletics, and 1 simple weapon.
     abilities:
-    - name: "Scrapped Talent"
-      rules: Gain proficiency with two skills of choice, but you have a -2 penalty to them.
     - name: "Rage Against the Dying of Light"
       rules: +3 to death saving throws.
+    - name: "Scrapped Talent"
+      rules: Gain proficiency with two skills of choice, but you have a -2 penalty to them.
   - name: Zealot
     group: Backgrounds
     proficiencies: 1 simple weapon, religion.

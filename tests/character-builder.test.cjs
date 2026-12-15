@@ -7,7 +7,7 @@ const vm = require('./helpers/context.cjs');
 const root = path.resolve(__dirname, '..');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-function setup(extraSections = []) {
+function setup(extraSections = [], metadataOverrides = {}) {
   const file = path.join(root, 'web/character-builder.js');
   assert.ok(fs.existsSync(file), 'The character creator must provide a six-step draft wizard');
   const context = vm.createContext({crypto:require('node:crypto').webcrypto});
@@ -19,6 +19,7 @@ function setup(extraSections = []) {
     classes:[{id:'fighter',name:'Fighter',hitDie:'d10',description:'Fighter prose',saves:['str','dex'],proficiencies:{armor:'all armor',weapons:'simple weapons',tools:''},skillChoice:{count:1,options:['Athletics','Perception']},castingAbilities:[],archetypeLevels:[4,7],features:[]}],
     archetypes:[{id:'arch4',name:'Early archetype',className:'Fighter',archetypeLevel:4,features:[]},{id:'arch7',name:'Later archetype',className:'Fighter',archetypeLevel:7,features:[]}]
   };
+  Object.assign(metadata,metadataOverrides);
   const catalog=[{key:'items',entries:[{name:'Dagger',group:'Light blades',details:{damage:'1d4',type:'simple',properties:'light, versatile'}}]},...extraSections];
   const rules=context.CharacterRules.create(metadata,catalog),shows=[],finished=[],cancelled=[];
   const builder=context.CharacterBuilder.create({rules,show:(...args)=>shows.push(args),onFinish:(...args)=>finished.push(args),onCancel:()=>cancelled.push(true),renderRule:value=>'<p>'+String(value).replace(/</g,'&lt;')+'</p>'});
@@ -199,7 +200,7 @@ test('weapon proficiency groups use equipment families for embedded and later-lo
     builder.start(State.createCharacter());
     builder.handleAction('builder-step',{dataset:{builderStep:'4'}});
     const groups=[...shows.at(-1)[1].matchAll(/data-builder-group="([^"]+)"/g)].map(match=>match[1]);
-    assert.deepEqual(groups,['Light blades','firearms']);
+    assert.deepEqual(groups,['firearms','Light blades']);
     builder.handleChange({dataset:{builderGroup:'Rare'},checked:true,type:'checkbox'});
     builder.handleChange({dataset:{builderGroup:'firearms'},checked:true,type:'checkbox'});
     builder.handleAction('builder-step',{dataset:{builderStep:'5'}});
@@ -255,4 +256,90 @@ test('feature step presents engine-generated ability score improvement selection
   builder.handleChange({dataset:{builderChoice:choice.id,builderChoiceIndex:'0'},value:strength.id});
   builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});builder.handleAction('builder-finish',{});
   assert.equal(rules.derive(finished[0][0]).abilities.str,12);
+});
+
+const localOwner=(id,name,features=[],extra={})=>({id,name,hitDie:'d8',saves:[],proficiencies:{},archetypeLevels:[],features,...extra});
+const selectValues=(html,attributes)=>Array.from(html.match(new RegExp('<select '+attributes+'[^>]*>(.*?)</select>','s'))[1].matchAll(/<option value="([^"]*)"/g),match=>match[1]);
+
+test('named builder catalogs sort displayed names and archetypes retain level order with natural name ties',()=>{
+  const classes=[localOwner('z','A source',[],{displayName:'Zulu',archetypeLevels:[4,7]}),localOwner('a','Z source',[],{displayName:'Alpha'})];
+  const races=[{id:'rz',name:'Z ancestry',traits:[]},{id:'ra',name:'A ancestry',traits:[]}];
+  const archetypes=[
+    {id:'z4',name:'A archetype source',displayName:'Path 10',className:'A source',archetypeLevel:4,features:[]},
+    {id:'a4',name:'Z archetype source',displayName:'Path 2',className:'A source',archetypeLevel:4,features:[]},
+    {id:'a7',name:'Earlier name, later slot',className:'A source',archetypeLevel:7,features:[]}
+  ];
+  const backgrounds={key:'backgrounds',entries:[{entryId:'bz',name:'Z background',details:{}},{entryId:'ba',name:'A background',details:{}}]};
+  const h=setup([backgrounds],{classes,races,archetypes}),c=h.rules.enable(h.State.createCharacter());c.level=7;c.build.classId='z';
+  h.builder.start(c);
+  assert.deepEqual(selectValues(h.shows.at(-1)[1],'data-builder-path="build.raceId"'),['','ra','rz']);
+  assert.deepEqual(selectValues(h.shows.at(-1)[1],'data-builder-path="build.backgroundId"'),['','ba','bz']);
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Class'}});
+  const html=h.shows.at(-1)[1];
+  assert.deepEqual(selectValues(html,'data-builder-path="build.classId"'),['','a','z']);
+  assert.deepEqual(selectValues(html,'data-builder-path="build.archetypes.0"'),['','a4','z4']);
+  assert.deepEqual(selectValues(html,'data-builder-path="build.archetypes.1"'),['','a7']);
+  assert.ok(html.indexOf('level 4 archetype')<html.indexOf('level 7 archetype'),'Unlock levels precede alphabetical names across slots');
+  assert.deepEqual(classes.map(row=>row.id),['z','a']);assert.deepEqual(races.map(row=>row.id),['rz','ra']);assert.deepEqual(archetypes.map(row=>row.id),['z4','a4','a7']);
+});
+
+test('large feature and upgrade lists sort before pagination while saved picks retain acquisition order',()=>{
+  const options=Array.from({length:40},(_,index)=>({id:'pick-'+(40-index),name:'Source '+(40-index),displayName:'Technique '+(40-index),details:'Printed rules.'}));
+  const group={id:'techniques',label:'Techniques',count:2,options};
+  const h=setup([],{races:[],classes:[localOwner('owner','Owner',[{id:'training',name:'Training',level:1,details:'Choose techniques.',choices:[group]}])]});
+  const c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Features'}});
+  const shown=()=>Array.from(h.shows.at(-1)[1].matchAll(/data-action="builder-preview-option" data-option-id="([^"]+)"/g),match=>match[1]);
+  assert.deepEqual(shown(),Array.from({length:36},(_,index)=>'pick-'+(index+1)));
+  h.builder.handleAction('builder-more-options',{});
+  assert.equal(shown().at(-1),'pick-40');
+  h.builder.handleAction('builder-choose-option',{dataset:{choiceId:'techniques',optionId:'pick-40'}});
+  h.builder.handleAction('builder-choose-option',{dataset:{choiceId:'techniques',optionId:'pick-1'}});
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.deepEqual(plain(h.finished[0][0].build.choices.techniques),['pick-40','pick-1']);
+  assert.deepEqual(options.map(row=>row.id),Array.from({length:40},(_,index)=>'pick-'+(40-index)));
+});
+
+test('explicit feature and upgrade levels take priority over displayed name order',()=>{
+  const options=[
+    {id:'later',name:'A later upgrade',requiredLevel:10},
+    {id:'tie10',name:'A source',displayName:'Path 10',minLevel:2},
+    {id:'unknown',name:'A level-free upgrade'},
+    {id:'first',name:'Z first upgrade',level:1},
+    {id:'tie2',name:'Z source',displayName:'Path 2',requiredLevel:2}
+  ];
+  const h=setup([],{races:[],classes:[localOwner('owner','Owner',[{id:'training',name:'Training',level:1,details:'Choose an upgrade.',choices:[{id:'upgrades',label:'Upgrades',count:1,options}]}])]});
+  const c=h.rules.enable(h.State.createCharacter());c.level=12;c.build.classId='owner';
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Features'}});
+  assert.deepEqual(Array.from(h.shows.at(-1)[1].matchAll(/data-action="builder-preview-option" data-option-id="([^"]+)"/g),match=>match[1]),['first','tie2','tie10','later','unknown']);
+});
+
+test('follow-up named dropdowns sort visible labels and ability menus keep ability order',()=>{
+  const feature={id:'gift',name:'Gift',level:1,details:'Choose a gift.',choices:[],automation:{choices:[
+    {key:'upgrade',label:'Upgrade',type:'select',count:1,options:[{id:'z',name:'A source',displayName:'Zulu upgrade'},{id:'a',name:'Z source',displayName:'Alpha upgrade'}]},
+    {key:'ability',label:'Ability',type:'ability',count:1,abilities:['str','dex','con','int','wis','cha']}
+  ]}};
+  const h=setup([],{races:[],classes:[localOwner('owner','Owner',[feature])]}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Features'}});
+  const html=h.shows.at(-1)[1];
+  assert.deepEqual(selectValues(html,'data-builder-feat-choice data-feat-id="gift" data-choice-key="upgrade"'),['','a','z']);
+  assert.deepEqual(selectValues(html,'data-builder-feat-choice data-feat-id="gift" data-choice-key="ability"'),['','str','dex','con','int','wis','cha']);
+  h.builder.handleChange({dataset:{builderFeatChoice:'',featId:'gift',choiceKey:'upgrade',choiceSlot:'0'},value:'z'});
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.deepEqual(plain(h.finished[0][0].build.featChoices.gift.upgrade),['z']);
+});
+
+test('equipment catalog and owned rows sort without changing storage indexes used by edits',()=>{
+  const h=setup([{key:'items',entries:[{name:'Z rope',group:'Gear',details:{}},{name:'A rope',group:'Gear',details:{}}]}]);
+  const c=h.State.createCharacter();c.inventory=[{id:'z',name:'Z rope',quantity:1},{id:'a',name:'A rope',quantity:1}];
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Equipment'}});
+  const catalog=Array.from(h.shows.at(-1)[1].matchAll(/data-action="builder-preview-item"[^>]*><strong>([^<]+)<\/strong>/g),match=>match[1]);
+  assert.deepEqual(catalog,['A rope','Dagger','Z rope']);
+  h.builder.handleAction('builder-equipment-view',{dataset:{equipmentView:'inventory'}});
+  const html=h.shows.at(-1)[1];
+  assert.deepEqual(Array.from(html.matchAll(/data-action="builder-edit-item" data-item-id="([^"]+)"/g),match=>match[1]),['a','z']);
+  assert.match(html,/data-builder-gear="quantity" data-builder-index="1"/);
+  h.builder.handleChange({dataset:{builderGear:'quantity',builderIndex:'1'},value:'3'});
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.deepEqual(plain(h.finished[0][0].inventory.map(row=>[row.id,row.quantity])),[['z',1],['a',3]]);
 });

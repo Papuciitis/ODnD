@@ -38,7 +38,7 @@ def prepare(feature, where):
     """Restore a printed list without reinterpreting nested bullets as prerequisites."""
     if 'options' not in feature:
         return [], []
-    keys(feature, {'heading', 'level', 'view', 'intro', 'options', 'automation', 'bonuses', 'choice_layout'}, where)
+    keys(feature, {'heading', 'level', 'view', 'intro', 'outro', 'options', 'automation', 'bonuses', 'choice_layout'}, where)
     body = text(feature.get('intro'), where + '.intro')
     options = items(feature['options'], where + '.options')
     if not options:
@@ -103,6 +103,13 @@ def prepare(feature, where):
             if totals[name] > 1:
                 target['occurrence'] = occurrences[name]
             declarations.append({'target': target, 'mechanics': definition, 'where': location})
+    if 'outro' in feature:
+        outro = text(feature.pop('outro'), where + '.outro')
+        body = body.rstrip('\n') + '\n\n' + outro
+        # The existing prose reader retains closing paragraphs with the final
+        # printed option. Keep that contract while authors store the note once,
+        # after the complete sortable list.
+        printed_options[-1]['details'] = printed_options[-1]['details'].rstrip('\n') + '\n\n' + outro.rstrip()
     feature.pop('intro')
     feature.pop('options')
     feature['body'] = body

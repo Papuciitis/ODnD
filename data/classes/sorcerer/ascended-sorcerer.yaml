@@ -11,6 +11,19 @@ entries:
       At 9th sorcerer level, upgrade every sorcerer trait (sorcerer 2) you have:
 
     options:
+    - name: "Arcane Ascension"
+      rules: |-
+        Your spell slot progression is further advanced by 1 level (learn your 1st level 6 spell at sorcerer level 10.) but your number of spells known is reduced by 1. Upgrade one cantrip you know once. Gain an extra level 6 spell slot at level 12.
+      automation:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+        grants:
+        - from: spell-upgrade-target
+          count: 1
     - name: "Arcane Dreams"
       rules: |
         Your number of dream slots is increased by 1.
@@ -37,8 +50,8 @@ entries:
     - name: "Elemental Soul"
       rules: |
         Increase the initial damage reduction and damage bonus from elemental soul by 1. You are considered as an elemental for the purposes of spells and magical effects/abilities. Choose one damage type and gain resistance to it, as well as an additional ability:
-          * Fire - When using Overcharge, you can also add 1d8 fire damage to the spell.
           * Cold - You ignore frost, cold, or ice based difficult terrain.
+          * Fire - When using Overcharge, you can also add 1d8 fire damage to the spell.
           * Lightning - You gain 30 ft of aurasight.
           * Sonic - You cannot be deafened. Any jump, fly, or dash distances you grant or have (either via abilities, feats, or spells) are increased by 10 ft.
     - name: "Mana-Symbiosis"
@@ -50,19 +63,6 @@ entries:
     - name: "Serpentine Blood"
       rules: |
         You gain a +2 bonus to dex. You either learn draconic, or if already proficient, you also can communicate with all serpents and reptiles. You gain resistance to acid and fire damage.
-    - name: "Arcane Ascension"
-      rules: |-
-        Your spell slot progression is further advanced by 1 level (learn your 1st level 6 spell at sorcerer level 10.) but your number of spells known is reduced by 1. Upgrade one cantrip you know once. Gain an extra level 6 spell slot at level 12.
-      automation:
-        choices:
-        - key: spell-upgrade-target
-          label: Cantrip to upgrade
-          type: owned-target
-          scope: spells
-          filter: upgradeable-cantrip
-        grants:
-        - from: spell-upgrade-target
-          count: 1
     choice_layout:
       groups:
       - label: "Current upgrades"
@@ -128,48 +128,6 @@ entries:
           optional: true
         notes:
         - Apply the two ordinary upgrades and your two choices from the special upgrade list to the recorded cantrip.
-    - name: "Magical Knowledge"
-      rules: |-
-        Magical Knowledge
-        A lot of this is actually intuition, but it hardly matters for most plebs.
-
-        Learn 5 extra arcane spells. At 11th and 12th level learn an extra arcane spell. Gain a +3 bonus to arcana checks.
-      format: text
-    - name: "Magical Manipulation"
-      rules: |-
-        Magical Manipulation
-        It's actually quite easy once you get it.
-
-        Learn 10 additional metamagic effects from your level 4 sorcerer list. You can sacrifice a potion (such as a health potion that heals at least 2d4+2 health, or a potion that grants at least a +2 bonus to an ability score, or at least a +15 bonus to movement speed) to regain 1 MP (or more, subject to GM.)
-
-        If you have innate dispelling, spell redirection, or counterspelling abilities which require a cost, then reduce the cost by 1 (either rest dice, HP dice, or damage to fatigue.) Cannot reduce cost below 0.
-      format: text
-    - name: Spell Signature
-      rules: |
-        Spell Signature
-         A renowned sorcerer should have a signature spell.
-
-        Choose a level 1 spell you can cast. You may cast it innately without spending spell slots or rest dice, as a 1st level spell.
-      format: text
-    - name: "Sword and Sorcery"
-      rules: |-
-        Sword and Sorcery
-        True sorcerer kings always wield a blade or weapon of some kind.
-
-        Gain proficiency with a light, medium, or large blade. You add your charisma bonus to the damage of the chosen weapon. Touch and melee spell attack type spells can be applied by spending 1 rest die (in place of a casting time) when landing an attack with the chosen weapon.
-      format: text
-    - name: "True Erudition"
-      rules: |-
-        True Erudition
-        Magic can certainly help in one’s training.
-
-        Learn 1 extra language, gain 2 upgrades from the list below:
-          * Gain proficiency with 2 skills of choice.
-          * Gain expertise with a skill you are proficient with.
-          * Gain a +2 bonus to a save of choice.
-          * Gain a +5 bonus to one of your lowest skills.
-          * Learn 3 extra languages.
-      format: text
     - name: "Draconic Blood Manifestation"
       rules: |-
         Draconic Blood Manifestation
@@ -197,6 +155,22 @@ entries:
       format: text
       bonuses:
         restDice: 3
+    - name: "Magical Knowledge"
+      rules: |-
+        Magical Knowledge
+        A lot of this is actually intuition, but it hardly matters for most plebs.
+
+        Learn 5 extra arcane spells. At 11th and 12th level learn an extra arcane spell. Gain a +3 bonus to arcana checks.
+      format: text
+    - name: "Magical Manipulation"
+      rules: |-
+        Magical Manipulation
+        It's actually quite easy once you get it.
+
+        Learn 10 additional metamagic effects from your level 4 sorcerer list. You can sacrifice a potion (such as a health potion that heals at least 2d4+2 health, or a potion that grants at least a +2 bonus to an ability score, or at least a +15 bonus to movement speed) to regain 1 MP (or more, subject to GM.)
+
+        If you have innate dispelling, spell redirection, or counterspelling abilities which require a cost, then reduce the cost by 1 (either rest dice, HP dice, or damage to fatigue.) Cannot reduce cost below 0.
+      format: text
     - name: "Moonkyne Blood Manifestation"
       rules: |-
         Moonkyne Blood Manifestation
@@ -241,6 +215,32 @@ entries:
         Gain a +3 bonus to social checks with other wizards, sorcerers, magical entities, and arcane constructs and intelligences. Gain a +3 bonus to checks made to interact with magical items and arcane artifacts.
 
         You learn 2 extra arcane spells.
+      format: text
+    - name: Spell Signature
+      rules: |
+        Spell Signature
+         A renowned sorcerer should have a signature spell.
+
+        Choose a level 1 spell you can cast. You may cast it innately without spending spell slots or rest dice, as a 1st level spell.
+      format: text
+    - name: "Sword and Sorcery"
+      rules: |-
+        Sword and Sorcery
+        True sorcerer kings always wield a blade or weapon of some kind.
+
+        Gain proficiency with a light, medium, or large blade. You add your charisma bonus to the damage of the chosen weapon. Touch and melee spell attack type spells can be applied by spending 1 rest die (in place of a casting time) when landing an attack with the chosen weapon.
+      format: text
+    - name: "True Erudition"
+      rules: |-
+        True Erudition
+        Magic can certainly help in one’s training.
+
+        Learn 1 extra language, gain 2 upgrades from the list below:
+          * Gain proficiency with 2 skills of choice.
+          * Gain expertise with a skill you are proficient with.
+          * Gain a +2 bonus to a save of choice.
+          * Gain a +5 bonus to one of your lowest skills.
+          * Learn 3 extra languages.
       format: text
     choice_layout:
       groups:

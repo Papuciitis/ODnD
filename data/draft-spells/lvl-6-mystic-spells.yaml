@@ -14,6 +14,19 @@ entries:
     As an action, grant another ally a spark from your own magic, costing you 1 rest die in the process. Revive them if they have died within the last 2d4 minutes, heal them for 3d10 HP, and grant them 3d10 temporary HP. Restore 2 rest dice to them.
 
     If cast on a lesser elemental (subject to the GM), allow them to become a first-generation Ginasi.
+- name: "Channel the Cosmos"
+  id: mystic_channel_the_cosmos
+  group: mystic
+  lvl: '6'
+  types: [Divination, Mystic 6]
+  casting: "Action"
+  components: Somatic, verbal, 1 rest die.
+  duration: 3 rounds, special
+  range: "Self"
+  effect: |-
+    As an action, spend 1 rest die to make yourself take on an ascended form. For the next 3 rounds, you have a +1 bonus to all saves and you can spend an action to speak a name of a school of magic to record. After the 3 rounds, you manifest 3 spells of 3rd level or lower of any class of magic that is of the recorded schools and cast them using the modifier cast for the spell.
+
+    You can end the effect with only 1 or 2 words, allowing you to trigger 1 or 2 spells accordingly.
 - name: "Elder Rune of Binding"
   id: mystic_elder_rune_of_binding
   group: mystic
@@ -35,6 +48,26 @@ entries:
     * As a bonus action, make a marker rune shatter, forcing creatures on top of it to make a Dexterity save, becoming snared and dispelled for 1 minute on a failure.
 
     The caster may sacrifice the rune in his palm to seal an object covered in 5 or more marker runes, making it obscure to divination and sealing its contents in stasis for the ages, but doing so costs 1d8 rest dice, or death saves when out of rest dice.
+- name: "Fae Circle"
+  id: mystic_fae_circle
+  group: mystic
+  lvl: '6'
+  types: [Conjuration, Mystic 6]
+  casting: 1-hour ritual
+  components: Somatic, verbal, material (3d4 HP worth of blood, 1000 silver worth of dust, 1 gold worth
+    of salt)
+  duration: "Special"
+  range: "Special"
+  effect: |-
+    As a 1 hour long ritual, create a fae circle in the ground around you by expending phials of 3d4 HP worth of blood, 1000 silver worth of silver dust, and 1 gold worth of salt. The circle can have a radius of 5 to 30 ft.
+
+    Once created, the fae circle becomes engraved in the land after being undisturbed for 1d100 days, leaving behind a circle of mushrooms.
+
+    A fae circle can be invoked by spending 4 rest dice, allowing those within to all make a DC 20 Arcana check. If the majority fail, or if anyone has a critical failure, they are ejected into the ethereal plane. Otherwise, the circle extends to act as a gateway into the faewild at a corresponding circle. The corresponding circle is of the same size and once linked, cannot be unlinked.
+
+    Those who can cast this spell can invoke a fae circle to bring them to another circle that they are aware of that is of the same size within the same plane.
+
+    Those who can cast this spell can invoke a fae circle by being only within 30 ft of one.
 - name: "Go Unseen"
   id: mystic_go_unseen
   group: mystic
@@ -48,6 +81,28 @@ entries:
     As an action, spend 1 rest die and become invisible for 1 hour. For the duration of the spell, detection, divination, and location sensitive magic does not perceive you (Subject to the GM.)
 
     Making an attack or casting a damaging spell ends this effect.
+- name: "Ironwood Ceremony"
+  id: mystic_ironwood_ceremony
+  group: mystic
+  lvl: '6'
+  types: [Transmutation, Abjuration, Mystic 6]
+  casting: "Full round action"
+  components: Somatic, Verbal, material (carving implement)
+  duration: "Permanent"
+  range: "Touch"
+  effect: |-
+    As a full round action, inscribe a tree with a rune of the great worldtree. You become its grovetender, and the tree slowly takes on the aspects of an ironwood tree.
+
+    A 100 ft radius area around the tree becomes enchanted so long as it remains standing. Allies within the area are untargetable by spells, powers, and non-mundane abilities originating from outside the area.
+
+    As grovetender, you can choose one when engraving the rune:
+
+    * <b>Beseech the Roots</b> - the tree's roots twist and grow to fortify whatever structure, ecosystem, or fortifications exist either beneath it, or around it within the enchanted zone (Subject to the GM.)
+    * <b>Bless the Earth</b> - the earth, soil, and water within the enchanted area becomes purified, removing contaminants, poisons, and disease. Magical diseases are muted while within its presence.
+    * <b>Praise the Skies</b> - The tree grows to extreme heights, reaching up to 5 times higher than its siblings would. All lightning, sun, and moon limitation spells cast in its presence are treated as being valid (as though the moon was out, the sun was visible, or that thunder and lightning was storming) and allow for the spell's casting.
+    * <b>Ward the Forest</b> - Hostile creatures, or creatures of a type decided by the caster when marking the tree must succeed on a Wisdom save to enter the area, being barred as though by impassable force for the next day on a failure.
+
+    You may pass over the title of grovetender to another by spending 1 rest die during a rest, allowing you to cast this spell again without the need to destroy the tree created.
 - name: "Power Word: Freeze"
   id: mystic_power_word_freeze
   group: mystic
@@ -87,19 +142,6 @@ entries:
     Creatures caught in the area must make a Constitution save to avoid taking 3d10 acid damage.
 
     Metallic and stone structures, metal and stone creatures, and metal and stone constructs take double damage.
-- name: "Channel the Cosmos"
-  id: mystic_channel_the_cosmos
-  group: mystic
-  lvl: '6'
-  types: [Divination, Mystic 6]
-  casting: "Action"
-  components: Somatic, verbal, 1 rest die.
-  duration: 3 rounds, special
-  range: "Self"
-  effect: |-
-    As an action, spend 1 rest die to make yourself take on an ascended form. For the next 3 rounds, you have a +1 bonus to all saves and you can spend an action to speak a name of a school of magic to record. After the 3 rounds, you manifest 3 spells of 3rd level or lower of any class of magic that is of the recorded schools and cast them using the modifier cast for the spell.
-
-    You can end the effect with only 1 or 2 words, allowing you to trigger 1 or 2 spells accordingly.
 - name: "Primordial Strength"
   id: mystic_primordial_strength
   group: mystic
@@ -124,6 +166,23 @@ entries:
     * All physical damage dealt is increased by 1 die size category
 
     After the spell ends, make another death save.
+- name: "Rile Dark Spirits"
+  id: mystic_rile_dark_spirits
+  group: mystic
+  lvl: '6'
+  types: [Transmutation, Mystic 6]
+  casting: "Action"
+  components: Somatic, verbal, material (corpse of eldritch, greater undead, or large or larger monstrosity)
+  duration: 3 hours
+  range: 3 mile radius
+  effect: |-
+    As 3 full round actions, conjure the disturbed spirits out of an eldritch, greater undead, or large or larger monstrosity corpse. At the end, you conjure 1d4+1 dark spirits to do your bidding. They follow your commands.
+
+    If a caster falls below 10 HP, the dark spirits break free of their control and turn on them.
+
+    A dark spirit cannot willingly enter direct open sunlight unless commanded.
+  summon_links:
+  - "Dark Spirit"
 - name: "Sever Fate"
   id: mystic_sever_fate
   group: mystic
@@ -167,62 +226,3 @@ entries:
     You are allowed to see clearly in the fog. You can grant this benefit to up to as many allies as your casting bonus.
 
     Cannot be cast during high sun.
-- name: "Fae Circle"
-  id: mystic_fae_circle
-  group: mystic
-  lvl: '6'
-  types: [Conjuration, Mystic 6]
-  casting: 1-hour ritual
-  components: Somatic, verbal, material (3d4 HP worth of blood, 1000 silver worth of dust, 1 gold worth
-    of salt)
-  duration: "Special"
-  range: "Special"
-  effect: |-
-    As a 1 hour long ritual, create a fae circle in the ground around you by expending phials of 3d4 HP worth of blood, 1000 silver worth of silver dust, and 1 gold worth of salt. The circle can have a radius of 5 to 30 ft.
-
-    Once created, the fae circle becomes engraved in the land after being undisturbed for 1d100 days, leaving behind a circle of mushrooms.
-
-    A fae circle can be invoked by spending 4 rest dice, allowing those within to all make a DC 20 Arcana check. If the majority fail, or if anyone has a critical failure, they are ejected into the ethereal plane. Otherwise, the circle extends to act as a gateway into the faewild at a corresponding circle. The corresponding circle is of the same size and once linked, cannot be unlinked.
-
-    Those who can cast this spell can invoke a fae circle to bring them to another circle that they are aware of that is of the same size within the same plane.
-
-    Those who can cast this spell can invoke a fae circle by being only within 30 ft of one.
-- name: "Ironwood Ceremony"
-  id: mystic_ironwood_ceremony
-  group: mystic
-  lvl: '6'
-  types: [Transmutation, Abjuration, Mystic 6]
-  casting: "Full round action"
-  components: Somatic, Verbal, material (carving implement)
-  duration: "Permanent"
-  range: "Touch"
-  effect: |-
-    As a full round action, inscribe a tree with a rune of the great worldtree. You become its grovetender, and the tree slowly takes on the aspects of an ironwood tree.
-
-    A 100 ft radius area around the tree becomes enchanted so long as it remains standing. Allies within the area are untargetable by spells, powers, and non-mundane abilities originating from outside the area.
-
-    As grovetender, you can choose one when engraving the rune:
-
-    * <b>Beseech the Roots</b> - the tree's roots twist and grow to fortify whatever structure, ecosystem, or fortifications exist either beneath it, or around it within the enchanted zone (Subject to the GM.)
-    * <b>Bless the Earth</b> - the earth, soil, and water within the enchanted area becomes purified, removing contaminants, poisons, and disease. Magical diseases are muted while within its presence.
-    * <b>Praise the Skies</b> - The tree grows to extreme heights, reaching up to 5 times higher than its siblings would. All lightning, sun, and moon limitation spells cast in its presence are treated as being valid (as though the moon was out, the sun was visible, or that thunder and lightning was storming) and allow for the spell's casting.
-    * <b>Ward the Forest</b> - Hostile creatures, or creatures of a type decided by the caster when marking the tree must succeed on a Wisdom save to enter the area, being barred as though by impassable force for the next day on a failure.
-
-    You may pass over the title of grovetender to another by spending 1 rest die during a rest, allowing you to cast this spell again without the need to destroy the tree created.
-- name: "Rile Dark Spirits"
-  id: mystic_rile_dark_spirits
-  group: mystic
-  lvl: '6'
-  types: [Transmutation, Mystic 6]
-  casting: "Action"
-  components: Somatic, verbal, material (corpse of eldritch, greater undead, or large or larger monstrosity)
-  duration: 3 hours
-  range: 3 mile radius
-  effect: |-
-    As 3 full round actions, conjure the disturbed spirits out of an eldritch, greater undead, or large or larger monstrosity corpse. At the end, you conjure 1d4+1 dark spirits to do your bidding. They follow your commands.
-
-    If a caster falls below 10 HP, the dark spirits break free of their control and turn on them.
-
-    A dark spirit cannot willingly enter direct open sunlight unless commanded.
-  summon_links:
-  - "Dark Spirit"

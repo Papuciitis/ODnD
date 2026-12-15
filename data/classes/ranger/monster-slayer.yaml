@@ -9,38 +9,38 @@ entries:
       At 7th ranger level, choose one enemy of choice:
 
     options:
-    - name: Undead
-      rules: |
-        Undead
-      format: text
-    - name: "Moonkin (Werewolves, wendigos, and creatures with a strong association with the moon or night)"
-      rules: |-
-        Moonkin (Werewolves, wendigos, and creatures with a strong association with the moon or night)
-      format: text
     - name: Aberrations
       rules: |
         Aberrations
+      format: text
+    - name: "Constructs (golems, clankers, crystal creatures)"
+      rules: |-
+        Constructs (golems, clankers, crystal creatures)
       format: text
     - name: "Dragonids (Dragons, pseudodragons, kobolds, and dragonborn)"
       rules: |-
         Dragonids (Dragons, pseudodragons, kobolds, and dragonborn)
       format: text
-    - name: Insectoids
-      rules: |
-        Insectoids
-      format: text
     - name: "Elementals (elementals and Ginasi)"
       rules: |-
         Elementals (elementals and Ginasi)
       format: text
-    - name: "Constructs (golems, clankers, crystal creatures)"
-      rules: |-
-        Constructs (golems, clankers, crystal creatures)
-
-        You deal 1d4 extra damage and a +1 bonus to DCs vs creatures of the chosen kind (Subject to GM.)
-
-        You don't need to spend a bonus action when making maneuvers vs your enemy of choice.
+    - name: Insectoids
+      rules: |
+        Insectoids
       format: text
+    - name: "Moonkin (Werewolves, wendigos, and creatures with a strong association with the moon or night)"
+      rules: |-
+        Moonkin (Werewolves, wendigos, and creatures with a strong association with the moon or night)
+      format: text
+    - name: Undead
+      rules: |
+        Undead
+      format: text
+    outro: |-
+      You deal 1d4 extra damage and a +1 bonus to DCs vs creatures of the chosen kind (Subject to GM.)
+
+      You don't need to spend a bonus action when making maneuvers vs your enemy of choice.
     choice_layout:
       groups:
       - label: "Choose features"
@@ -65,9 +65,9 @@ entries:
     - name: Snakescale
       rules: |-
         Gain a +1 bonus to dexterity, +1 bonus to ac, +5 movement speed, and +1 to block checks. Choose one:
-          * Two Fang Method - You can perform the same maneuver with two light weapons you wield by spending a bonus action and an action.
           * Hydra Style - You can choose to allow your off-hand weapon attacks to scale with wisdom, and to add your wisdom bonus to your off-hand weapon damage.
           * Lying in Wait - You have a +1 bonus to d20 rolls while hidden, or when having stood still for at least a round.
+          * Two Fang Method - You can perform the same maneuver with two light weapons you wield by spending a bonus action and an action.
     - name: "Thunder Servants"
       rules: |-
         You gain a +1 bonus to arcana and religion checks. You can spend 2 rest dice as an action to invoke the aspect of storm and make a weapon attack. The attack requires 2 extra instances of block to negate, and deals 3d8 extra lightning damage. The lightning damage is halved on a block. On a critical strike, the target is stunned for 2d3 rounds. This ability has a 1d4<2 cooldown chance dice when used. The damage is increased to 6d8 when exposed to the elements during a storm (Subject to GM.)
@@ -86,24 +86,24 @@ entries:
       At 8th ranger level, choose 2 upgrades:
 
     options:
-    - name: "Greater Monster Dissection"
-      rules: |
-        Using target dissection now costs 1 less rest dice. Your AP maximum is increased by 1. You can spend 1 AP to grant an item you create (during prep or otherwise) a +2 bonus anywhere in the item description.
-    - name: "Monster Lore"
-      rules: |
-        Choose a second enemy of choice. Gain a +1 bonus to wisdom. Gain a +2 bonus to intelligence checks made vs your enemy of choice creatures. Can be taken multiple times.
+    - name: "Big Game Hunter"
+      rules: |-
+        Your enemy of choice damage and DC bonuses are doubled against creatures that are larger than you.
     - name: Exterminator
       rules: |
         Your enemy of choice damage bonus is increased by 1 dice size. You do not suffer disadvantage from maneuvers vs your enemy of choice.
     - name: "Forced Adaptation"
       rules: |
         You gain a +3 bonus to saves vs poisons, and resistance to poison damage. Choose 2 other types alongside your enemy of choice. Gain a +2 bonus to saves vs natural or innate abilities of such creatures and your enemy of choice. Gain an extra feat.
+    - name: "Greater Monster Dissection"
+      rules: |
+        Using target dissection now costs 1 less rest dice. Your AP maximum is increased by 1. You can spend 1 AP to grant an item you create (during prep or otherwise) a +2 bonus anywhere in the item description.
     - name: Mentorship
       rules: |
         When you use triage, you can grant another creature your enemy of choice benefits until rest. Gain a +1 bonus to history, religion, arcana, and nature checks.
-    - name: "Big Game Hunter"
-      rules: |-
-        Your enemy of choice damage and DC bonuses are doubled against creatures that are larger than you.
+    - name: "Monster Lore"
+      rules: |
+        Choose a second enemy of choice. Gain a +1 bonus to wisdom. Gain a +2 bonus to intelligence checks made vs your enemy of choice creatures. Can be taken multiple times.
   - name: "Extra Ranger Training"
     rules: At 8th ranger level, gain an extra ranger training (ranger 3) upgrade.
     automation:
@@ -120,6 +120,15 @@ entries:
       At 9th ranger level, choose one:
 
     options:
+    - name: "Rare Materials Expert"
+      rules: |-
+        Gain the following:
+          * Whenever you create an item, any damage dice, healing, and temporary health is increased by 1 dice of the highest value, if it has any. The duration is increased by 2 units (turns, rounds, minutes, or hours.)
+          * Your max AP is increased by 1.
+          * Your rest dice maximum is increased by 1.
+          * Gain a +1 bonus to nature checks.
+      bonuses:
+        restDice: 1
     - name: "Special Preservation Method"
       rules: |
         Gain the following:
@@ -142,12 +151,3 @@ entries:
         - target:
             feature: "Enemy of Choice"
             group: Choose features
-    - name: "Rare Materials Expert"
-      rules: |-
-        Gain the following:
-          * Whenever you create an item, any damage dice, healing, and temporary health is increased by 1 dice of the highest value, if it has any. The duration is increased by 2 units (turns, rounds, minutes, or hours.)
-          * Your max AP is increased by 1.
-          * Your rest dice maximum is increased by 1.
-          * Gain a +1 bonus to nature checks.
-      bonuses:
-        restDice: 1

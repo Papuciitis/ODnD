@@ -27,26 +27,26 @@ entries:
         desc: |-
           Increase the damage dice of force strike by 1 size category, and the spell attack gains the critical property, allowing it to crit on a natural 19. This upgrade can be taken twice.
         type: multi-2
-      - name: "More Force Strike Dice"
-        id: upgrade_2
-        desc: |-
-          Increase the number of damage dice for force strike by 2.
-        type: solo
-      - name: "Stronger Levitation"
-        id: upgrade_3
-        desc: |-
-          Increase the distance you can move an object with levitate by 20 feet, and gain a +3 bonus to the calculated strength score for it. Can be taken twice.
-        type: multi-2
-      - name: "Retain Force Shield Reaction"
-        id: upgrade_4
-        desc: |-
-          Once per round, the reaction is not spent on force shield, if the reduced attack does not hit. This upgrade can be taken twice to increase this to twice per round.
-        type: multi-2
       - name: "Force Choke"
         id: upgrade_5
         desc: |-
           Learn Force Choke - a target creature that is large or smaller within 30 range must make a strength save. On a failure, it takes 1 damage to fatigue and is hobbled.
         type: solo
+      - name: "More Force Strike Dice"
+        id: upgrade_2
+        desc: |-
+          Increase the number of damage dice for force strike by 2.
+        type: solo
+      - name: "Retain Force Shield Reaction"
+        id: upgrade_4
+        desc: |-
+          Once per round, the reaction is not spent on force shield, if the reduced attack does not hit. This upgrade can be taken twice to increase this to twice per round.
+        type: multi-2
+      - name: "Stronger Levitation"
+        id: upgrade_3
+        desc: |-
+          Increase the distance you can move an object with levitate by 20 feet, and gain a +3 bonus to the calculated strength score for it. Can be taken twice.
+        type: multi-2
 - name: "Minor Telepathy"
   id: arcane_minor_telepathy
   group: arcane
@@ -72,10 +72,10 @@ entries:
         desc: |-
           Telepathy can communicate a more complicated message, such as any sound or voice, or still images of your choice. Can be taken twice to allow sending moving images, scenes, and even experiences, and to be able to receive more complicated thoughts as a response.
         type: multi-2
-      - name: "Quadruple Telepathy Range"
-        id: upgrade_2
+      - name: "Extended Range"
+        id: upgrade_6
         desc: |-
-          Telepathy has 4 times the range.
+          Increase range by 120 feet.
         type: solo
       - name: "Mind Spike Damage"
         id: upgrade_3
@@ -87,13 +87,13 @@ entries:
         desc: |-
           Telepathy and mind spike no longer interrupt concentration.
         type: solo
+      - name: "Quadruple Telepathy Range"
+        id: upgrade_2
+        desc: |-
+          Telepathy has 4 times the range.
+        type: solo
       - name: "Sense Presence"
         id: upgrade_5
         desc: |-
           Learn sense presence: Retain concentration and remain still. Any creature moving within or entering spell range must make a wisdom save, or their presence (but not location) will become known.
-        type: solo
-      - name: "Extended Range"
-        id: upgrade_6
-        desc: |-
-          Increase range by 120 feet.
         type: solo

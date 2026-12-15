@@ -45,6 +45,21 @@ class ClassAbilitySourceTests(FixtureTestCase):
         _, changed = compile_feature(feature)
         self.assertEqual(changed['automation']['sources'][options[1]['id']]['effects'], [{'add': {'hpFlat': 12}}])
 
+    def test_list_follow_up_stays_after_all_options_without_becoming_an_option(self):
+        intro = 'At 1st level, choose one:\n\n'
+        outro = 'Choose another upgrade at 5th level.'
+        feature = {'heading': 'Traits', 'intro': intro, 'options': [
+            {'name': 'Stamina', 'rules': 'Gain 1 rest die.', 'bonuses': {'restDice': 1}},
+            {'name': 'Tough', 'rules': 'Gain 9 HP.'}], 'outro': outro}
+        entry, result = compile_feature(feature)
+        section = entry['details']['sections'][0]
+        self.assertEqual(section, {'heading': 'Traits', 'body': intro +
+            '* Stamina - Gain 1 rest die.\n* Tough - Gain 9 HP.\n\n' + outro})
+        options = result['classes'][0]['features'][0]['choices'][0]['options']
+        self.assertEqual([option['name'] for option in options], ['Stamina', 'Tough'])
+        self.assertNotIn(outro, options[0]['details'])
+        self.assertTrue(options[1]['details'].endswith(outro))
+
     def test_plain_bullets_circles_and_heading_options_keep_their_actual_names(self):
         examples = [('* gain 1 rest die.\n', '* learn something.', 'gain 1 rest die'),
                     ('* The Toad\n* Health - Gain 1 rest die.\n\n', '* The Fox\n* Speed - Walk.', 'The Toad'),

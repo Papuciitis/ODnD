@@ -1,6 +1,19 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells/arcane-magic/lvl-2-arcane-spells
 section: spells
 entries:
+- name: "Arcane Boost"
+  id: arcane_boost
+  group: arcane
+  lvl: '2'
+  types: [Transmutation, Evocation, Arcane 2]
+  casting: action
+  components: somatic, verbal
+  duration: 1d4 minutes
+  range: self
+  effect: |-
+    As an action, choose a cantrip you can cast and upgrade it once. Roll 2d4 chance dice. For every 3 or higher, gain an extra upgrade to the cantrip for the duration.
+  higher_levels: |-
+    At 3rd, 4th, and 5th level, roll an extra chance die.
 - name: "Arcane Familiar"
   id: arcane_familiar
   group: arcane
@@ -24,30 +37,6 @@ entries:
     If cast using a 3rd level spell slot, the familiar gains the following effect: +2 intelligence instead, the caster can now communicate telepathically, and the caster can recall the familiar to a point next to them as a bonus action.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
-- name: "Arcane Boost"
-  id: arcane_boost
-  group: arcane
-  lvl: '2'
-  types: [Transmutation, Evocation, Arcane 2]
-  casting: action
-  components: somatic, verbal
-  duration: 1d4 minutes
-  range: self
-  effect: |-
-    As an action, choose a cantrip you can cast and upgrade it once. Roll 2d4 chance dice. For every 3 or higher, gain an extra upgrade to the cantrip for the duration.
-  higher_levels: |-
-    At 3rd, 4th, and 5th level, roll an extra chance die.
-- name: "Lesser Weapon Enchantment"
-  id: arcane_lesser_weapon_enchantment
-  group: arcane
-  lvl: '2'
-  types: [transmutation, arcane 2]
-  casting: action
-  components: somatic, verbal
-  duration: 8 hours.
-  range: touch
-  effect: |-
-    As an action, enchant a weapon with a +1 bonus. This does not apply to already enchanted weapons.
 - name: "Burning Palm"
   id: arcane_burning_palm
   group: arcane
@@ -101,26 +90,58 @@ entries:
     Per level above 2nd, increase damage dealt by 1d6, durations by 1 instance (rounds or minutes,) and range increased by 10 ft.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
-- name: Pyromancy
-  id: arcane_pyromancy
+- name: "Detonate Undead"
+  id: arcane_detonate_undead
   group: arcane
   lvl: '2'
-  types: [Abjuration, Conjuration, Arcane 2]
+  types: [Evocation, Necromancy, Arcane 2]
+  casting: 1 reaction
+  components: verbal
+  duration: instant
+  range: 60 ft
+  effect: |-
+    As a reaction, detonate an undead creature of your creation or under your control. The target undead and creatures within 5 ft of it take 1d10 acid damage and 2d10 poison damage. Creatures besides the target can make a dexterity save to halve the damage. This damage ignores the target undead creature's resistances and immunities.
+
+    If it kills the undead, or the creatures critically fail the check, they become poisoned for 1d10 minutes.
+  higher_levels: |-
+    Per spell slot level above 2nd, increase instances of damage and potential poison duration by 1d10, and affected area around undead range by 5 ft.
+- name: Enchant
+  id: arcane_enchant
+  group: arcane
+  lvl: '2'
+  types: [Enchantment]
+  casting: action
+  components: verbal
+  duration: 1 hour
+  range: 15 feet
+  effect: |-
+    As an action, make a statement to a creature, and cause a creature to make a wisdom saving throw. Unless this statement goes against the creature's fundamental beliefs or understanding, the creature will believe it. Once the duration is over, if the creature still remembers your statement, it will be given another save. On a success, it will know that it was deceived. On a failure, it will forget the encounter.
+
+    Every time the creature is made aware of an inconsistency, it gains another save to end the effect.
+
+    If you attack the target, the effect ends.
+  higher_levels: |-
+    Per spell slot level above 2nd, increase the range by 10 feet and the number of targets it can affect by 1.
+- name: Ethermancy
+  id: arcane_ethermancy
+  group: arcane
+  lvl: '2'
+  types: [Evocation, Transmutation, Arcane 2]
   casting: special
-  components: verbal, somatic
+  components: "Verbal, somatic; Arcana Focusing Technique only: hold or wield an unenchanted gemstone worth at least 50 gold (destroyed when the spell ends), or a mundane copper or iron ring (heats for 1 fire damage)"
   range: special
   duration: special
   effect: |-
-    Invoke aspects of arcane fire. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):
+    Invoke aspects of arcane ambient energy in the atmosphere. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):
 
-    * <b>Flame Aura</b> - Enchant target creature within reach. For the next minute, creatures that enter within 5 ft of the enchanted creature or start their turn within 5 ft must make a constitution save, taking 2d6 fire damage on a failed save and half on a success. For the duration, the target reduces fire and cold damage taken by 2d4.
-    * <b>Fireweave</b> - As a reaction, either redirect a fire-damage-dealing effect (ray, spell attack, or projectile) targeting you or a creature within 5 ft of you by attempting to contest it with an arcana check. On a successful check, you can retarget the spell to your liking (Subject to the GM. Should typically not allow more than 180 degree change in trajectory.)
-    * <b>Chaotic Fire Wisps</b> - Remain stationary and project flaming wisps from your palm in a 25 ft cone, blasting 1d4 + 1 chaotic fire wisps, each dealing 1d8 + casting bonus damage. Roll 1d3 for each wisp, on a 2 or 3 you can control where it lands, but on a 1 it is chaotic (Subject to the GM.) You may make a concentration check to attempt to maintain this spell, repeating it again on the next turn so long as you now do not move and maintain concentration.
-    * <b>Pyromantic Flame</b> - Conjure a chaotic arcane fire rune in your palm. For the next 1d4+2 rounds, you can retain the rune and while holding it, launch flame in a 15 ft ray, forcing creatures to take 2d6 + casting bonus fire damage, making a dex save to try and halve it, but taking double damage on a critical failure.
-    * <b>Emberscar</b> - Cause a 4d4 + casting bonus worth of 5 ft tiles to ignite in a drawn line of your choice, starting from a tile within 5 ft of you. The path cannot overlap itself. Creatures on the path take 1d6 fire when it is cast, and the surfaces become difficult terrain that deals 1 fire damage to creatures walking through it.
-    * <b>Molten Projectile</b> - Make a 40/80 ft spell attack vs a target creature, dealing 3d6 + casting bonus fire damage to it. On a critical strike, it explodes, splashing all creatures within 10 ft with 3d6 fire damage, and half on a successful dexterity save.
+    * <b>Whirlburst</b> - Create a 10 ft diameter and height cylinder gust centered on a point within 30 ft. Maintain it so long as you maintain concentration. Creatures coming into contact with it must make a strength save, being pushed 10 ft as an action and taking 1d6 bludgeoning damage on collision or impact. You can move the whirlburst up to 5 ft per casting modifier (min 1) as a move action or bonus action. Creatures cannot attack through the whirlburst. A creature falling into a whirlburst has its fall negated and automatically fails the contact save of the spell.
+    * <b>Draft-Jump</b> - As a bonus action, reaction, or move action, launch yourself up to 15 + 5 ft per casting bonus (min 1.) When doing so, roll a 1d3 chance die. On a result larger than 1, the spell slot or resources used to cast this spell are refunded.
+    * <b>Charged Air</b> - Enchant an ally with an aura of static wind for 1d4 minutes. Ranged metal projectile attacks against them have disadvantage, and the first creature to melee attack them takes 1d6 + casting bonus lightning damage and is shocked. Reduce lightning damage they take by 1d4.
+    * <b>Arcana Focusing Technique</b> - Enchant a gemstone worth 50g or more, or a mundane copper or iron ring to transfer concentration from a spell into it, causing the item to either be destroyed when the spell ends, in case of a gem, or the equipped ring to heat up, dealing 1 point of fire damage to the wielder. This cannot be done to an already enchanted ring or crystal, and still requires the caster to hold or wield the item. Two resonant crystals or rings cause interference and adverse effects (Subject to the GM.)
+    * <b>Crushing Field</b> - Choose a 10 ft-radius sphere within 30 ft. Creatures inside must make a strength save or become restrained for 1 round, and are moved to the center. On a failure, they take 2d6 force damage; half on a success.
+    * <b>Aural Harmony</b> - Touch a spell-manifested object, artifact, or scroll that has an area of effect or number of tiles affected. Double either the area of effect or tiles affected by the spell for the next 1d6 hours, or as long as the spell lasts.
   higher_levels: |-
-    Per level above 2nd, increase all damage, amount, and duration dice by 1 die size category and increase targeting ranges by 10 ft.
+    Per level above 2nd, increase targeting distances by 15 ft.
 
     At 7th character level, learn an extra effect that you can invoke.
 - name: Geomancy
@@ -159,60 +180,6 @@ entries:
     At 7th character level, learn an extra effect that you can invoke.
   AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
     spell bonuses rather than adding them together. The spells' other effects still apply.
-- name: Ethermancy
-  id: arcane_ethermancy
-  group: arcane
-  lvl: '2'
-  types: [Evocation, Transmutation, Arcane 2]
-  casting: special
-  components: "Verbal, somatic; Arcana Focusing Technique only: hold or wield an unenchanted gemstone worth at least 50 gold (destroyed when the spell ends), or a mundane copper or iron ring (heats for 1 fire damage)"
-  range: special
-  duration: special
-  effect: |-
-    Invoke aspects of arcane ambient energy in the atmosphere. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):
-
-    * <b>Whirlburst</b> - Create a 10 ft diameter and height cylinder gust centered on a point within 30 ft. Maintain it so long as you maintain concentration. Creatures coming into contact with it must make a strength save, being pushed 10 ft as an action and taking 1d6 bludgeoning damage on collision or impact. You can move the whirlburst up to 5 ft per casting modifier (min 1) as a move action or bonus action. Creatures cannot attack through the whirlburst. A creature falling into a whirlburst has its fall negated and automatically fails the contact save of the spell.
-    * <b>Draft-Jump</b> - As a bonus action, reaction, or move action, launch yourself up to 15 + 5 ft per casting bonus (min 1.) When doing so, roll a 1d3 chance die. On a result larger than 1, the spell slot or resources used to cast this spell are refunded.
-    * <b>Charged Air</b> - Enchant an ally with an aura of static wind for 1d4 minutes. Ranged metal projectile attacks against them have disadvantage, and the first creature to melee attack them takes 1d6 + casting bonus lightning damage and is shocked. Reduce lightning damage they take by 1d4.
-    * <b>Arcana Focusing Technique</b> - Enchant a gemstone worth 50g or more, or a mundane copper or iron ring to transfer concentration from a spell into it, causing the item to either be destroyed when the spell ends, in case of a gem, or the equipped ring to heat up, dealing 1 point of fire damage to the wielder. This cannot be done to an already enchanted ring or crystal, and still requires the caster to hold or wield the item. Two resonant crystals or rings cause interference and adverse effects (Subject to the GM.)
-    * <b>Crushing Field</b> - Choose a 10 ft-radius sphere within 30 ft. Creatures inside must make a strength save or become restrained for 1 round, and are moved to the center. On a failure, they take 2d6 force damage; half on a success.
-    * <b>Aural Harmony</b> - Touch a spell-manifested object, artifact, or scroll that has an area of effect or number of tiles affected. Double either the area of effect or tiles affected by the spell for the next 1d6 hours, or as long as the spell lasts.
-  higher_levels: |-
-    Per level above 2nd, increase targeting distances by 15 ft.
-
-    At 7th character level, learn an extra effect that you can invoke.
-- name: "Detonate Undead"
-  id: arcane_detonate_undead
-  group: arcane
-  lvl: '2'
-  types: [Evocation, Necromancy, Arcane 2]
-  casting: 1 reaction
-  components: verbal
-  duration: instant
-  range: 60 ft
-  effect: |-
-    As a reaction, detonate an undead creature of your creation or under your control. The target undead and creatures within 5 ft of it take 1d10 acid damage and 2d10 poison damage. Creatures besides the target can make a dexterity save to halve the damage. This damage ignores the target undead creature's resistances and immunities.
-
-    If it kills the undead, or the creatures critically fail the check, they become poisoned for 1d10 minutes.
-  higher_levels: |-
-    Per spell slot level above 2nd, increase instances of damage and potential poison duration by 1d10, and affected area around undead range by 5 ft.
-- name: Enchant
-  id: arcane_enchant
-  group: arcane
-  lvl: '2'
-  types: [Enchantment]
-  casting: action
-  components: verbal
-  duration: 1 hour
-  range: 15 feet
-  effect: |-
-    As an action, make a statement to a creature, and cause a creature to make a wisdom saving throw. Unless this statement goes against the creature's fundamental beliefs or understanding, the creature will believe it. Once the duration is over, if the creature still remembers your statement, it will be given another save. On a success, it will know that it was deceived. On a failure, it will forget the encounter.
-
-    Every time the creature is made aware of an inconsistency, it gains another save to end the effect.
-
-    If you attack the target, the effect ends.
-  higher_levels: |-
-    Per spell slot level above 2nd, increase the range by 10 feet and the number of targets it can affect by 1.
 - name: "Lesser Arcane Curse"
   id: arcane_lesser_arcane_curse
   group: arcane
@@ -245,6 +212,17 @@ entries:
     If cast as a 4th level spell, the skeleton's duration is made permanent.
   summon_links:
   - "Lesser Skeleton"
+- name: "Lesser Weapon Enchantment"
+  id: arcane_lesser_weapon_enchantment
+  group: arcane
+  lvl: '2'
+  types: [transmutation, arcane 2]
+  casting: action
+  components: somatic, verbal
+  duration: 8 hours.
+  range: touch
+  effect: |-
+    As an action, enchant a weapon with a +1 bonus. This does not apply to already enchanted weapons.
 - name: "Lock and Chain"
   id: arcane_lock_and_chain
   group: arcane
@@ -308,6 +286,28 @@ entries:
     Illuminates concealed and invisible creatures.
   higher_levels: |-
     Per spell slot level above 2nd, increase starting damage by 1d6 and range by 5 feet.
+- name: Pyromancy
+  id: arcane_pyromancy
+  group: arcane
+  lvl: '2'
+  types: [Abjuration, Conjuration, Arcane 2]
+  casting: special
+  components: verbal, somatic
+  range: special
+  duration: special
+  effect: |-
+    Invoke aspects of arcane fire. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):
+
+    * <b>Flame Aura</b> - Enchant target creature within reach. For the next minute, creatures that enter within 5 ft of the enchanted creature or start their turn within 5 ft must make a constitution save, taking 2d6 fire damage on a failed save and half on a success. For the duration, the target reduces fire and cold damage taken by 2d4.
+    * <b>Fireweave</b> - As a reaction, either redirect a fire-damage-dealing effect (ray, spell attack, or projectile) targeting you or a creature within 5 ft of you by attempting to contest it with an arcana check. On a successful check, you can retarget the spell to your liking (Subject to the GM. Should typically not allow more than 180 degree change in trajectory.)
+    * <b>Chaotic Fire Wisps</b> - Remain stationary and project flaming wisps from your palm in a 25 ft cone, blasting 1d4 + 1 chaotic fire wisps, each dealing 1d8 + casting bonus damage. Roll 1d3 for each wisp, on a 2 or 3 you can control where it lands, but on a 1 it is chaotic (Subject to the GM.) You may make a concentration check to attempt to maintain this spell, repeating it again on the next turn so long as you now do not move and maintain concentration.
+    * <b>Pyromantic Flame</b> - Conjure a chaotic arcane fire rune in your palm. For the next 1d4+2 rounds, you can retain the rune and while holding it, launch flame in a 15 ft ray, forcing creatures to take 2d6 + casting bonus fire damage, making a dex save to try and halve it, but taking double damage on a critical failure.
+    * <b>Emberscar</b> - Cause a 4d4 + casting bonus worth of 5 ft tiles to ignite in a drawn line of your choice, starting from a tile within 5 ft of you. The path cannot overlap itself. Creatures on the path take 1d6 fire when it is cast, and the surfaces become difficult terrain that deals 1 fire damage to creatures walking through it.
+    * <b>Molten Projectile</b> - Make a 40/80 ft spell attack vs a target creature, dealing 3d6 + casting bonus fire damage to it. On a critical strike, it explodes, splashing all creatures within 10 ft with 3d6 fire damage, and half on a successful dexterity save.
+  higher_levels: |-
+    Per level above 2nd, increase all damage, amount, and duration dice by 1 die size category and increase targeting ranges by 10 ft.
+
+    At 7th character level, learn an extra effect that you can invoke.
 - name: Slow
   id: arcane_slow
   group: arcane

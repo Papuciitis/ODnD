@@ -14,35 +14,35 @@ entries:
       At 5th barbarian level choose one of the upgrades below:
 
     options:
-    - name: "Ringed Sabers"
-      rules: |
-        Gain proficiency with the heavy blades, axes, and medium blades martial weapon groups, or gain a +1 bonus to damage with them if already proficient. Gain a +4 bonus to all weapon based contested checks, and a +3 bonus to all other contested checks.
-    - name: "Red Hooks"
-      rules: |
-        The rend, chop, hook, and expose properties of weapons you wield deal 1d4 extra damage on a successful maneuver. You can modify a weapon during a long rest to give it 5 feet of reach. To other creatures, this incurs disadvantage on attacks. Gain a +2 bonus to checks made to commune with primal, dark, or cosmic forces (Subject to GM.)
-    - name: "Rune-Skins"
-      rules: |
-        You can spend a battle die to gain a 1d4 bonus to a mental save. Gain proficiency with arcana. If already proficient, gain expertise. If already expert, learn an arcana cantrip with somatic components. You use strength as the casting attribute.
-    - name: "Fire-Branded"
-      rules: |
-        Reduce maximum HP by 3. You gain fire and cold resistance while raging. Increase all fire damage you deal by 2. Gain a +1 bonus to religion checks.
-    - name: "Mana-Burned"
-      rules: |
-        Reduce maximum HP by 3. You gain psychic and lightning resistance while raging. Your rest dice maximum is increased by 1. -1 to arcana checks.
-      bonuses:
-        restDice: 1
     - name: "Adder's Child"
       rules: |
         Gain immunity to poison damage. You gain a +2 bonus to persuasion and stealth checks.
+    - name: "Fire-Branded"
+      rules: |
+        Reduce maximum HP by 3. You gain fire and cold resistance while raging. Increase all fire damage you deal by 2. Gain a +1 bonus to religion checks.
     - name: "Iron-Born"
       rules: |
         You gain 1 block at the start of combat while wearing medium or heavier armor.
     - name: "Lost Clan"
       rules: |
         Gain proficiency with heavy shields and two weapon groups of choice. You deal 2 extra damage with your attacks while raging.
+    - name: "Mana-Burned"
+      rules: |
+        Reduce maximum HP by 3. You gain psychic and lightning resistance while raging. Your rest dice maximum is increased by 1. -1 to arcana checks.
+      bonuses:
+        restDice: 1
     - name: Outcast
       rules: |-
         Gain proficiency with survival. Gain 1 extra battle dice. Gain proficiency with a weapon group of choice.
+    - name: "Red Hooks"
+      rules: |
+        The rend, chop, hook, and expose properties of weapons you wield deal 1d4 extra damage on a successful maneuver. You can modify a weapon during a long rest to give it 5 feet of reach. To other creatures, this incurs disadvantage on attacks. Gain a +2 bonus to checks made to commune with primal, dark, or cosmic forces (Subject to GM.)
+    - name: "Ringed Sabers"
+      rules: |
+        Gain proficiency with the heavy blades, axes, and medium blades martial weapon groups, or gain a +1 bonus to damage with them if already proficient. Gain a +4 bonus to all weapon based contested checks, and a +3 bonus to all other contested checks.
+    - name: "Rune-Skins"
+      rules: |
+        You can spend a battle die to gain a 1d4 bonus to a mental save. Gain proficiency with arcana. If already proficient, gain expertise. If already expert, learn an arcana cantrip with somatic components. You use strength as the casting attribute.
   - name: "Show of Strength"
     rules: |-
       At 6th barbarian level, you can spend 1 turn of rage to do any of the following:
@@ -62,24 +62,24 @@ entries:
       At 8th barbarian level, choose one ability:
 
     options:
-    - name: "Mark of the Snake"
-      rules: |
-        You can spend battle dice to gain them as a bonus to hit, instead of damage.
-    - name: "Mark of the Owl"
-      rules: |
-        You can spend battle dice to gain them as a bonus to a mental save.
     - name: "Mark of the Badger"
       rules: |
         You can spend battle dice to gain them as a bonus to a physical save.
-    - name: "Mark of the Cat"
-      rules: |
-        You can spend 1 battle die to gain an extra move or bonus action.
-    - name: "Mark of the Wolf"
-      rules: |
-        You can spend 1 battle die to gain it as a bonus to a tracking or perception check.
-    - name: "Mark of the Raven"
-      rules: |
-        You can spend 1 battle die to gain a bonus to deception and stealth checks.
     - name: "Mark of the Bear"
       rules: |-
         When spending battle dice to deal additional damage, you may spend a rest die to add it as well.
+    - name: "Mark of the Cat"
+      rules: |
+        You can spend 1 battle die to gain an extra move or bonus action.
+    - name: "Mark of the Owl"
+      rules: |
+        You can spend battle dice to gain them as a bonus to a mental save.
+    - name: "Mark of the Raven"
+      rules: |
+        You can spend 1 battle die to gain a bonus to deception and stealth checks.
+    - name: "Mark of the Snake"
+      rules: |
+        You can spend battle dice to gain them as a bonus to hit, instead of damage.
+    - name: "Mark of the Wolf"
+      rules: |
+        You can spend 1 battle die to gain it as a bonus to a tracking or perception check.

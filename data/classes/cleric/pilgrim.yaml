@@ -19,11 +19,11 @@ entries:
     rules: |-
       At 2nd cleric level, you can spend 1 rest die during a rest to enchant 1 item you own. Only one item can be enchanted at any time, and the blessing differs depending on the type of item chosen, and is determined upon enchantment:
 
-      * Weapon Blessing - Grant the weapon a +1 bonus. You gain advantage on checks made to retain and not lose it, as well as skill checks involving the use of the weapon.
-      * Shield Blessing - Grant the shield a +1 bonus. While wielding it, you can make block checks instead of dex saves against cone and ray attacks.
-      * Ring Blessing - The ring grants a +1 bonus to an ability score of choice.
-      * Pendant Blessing - The pendant grants a +2 bonus to a save of choice, chosen during the blessing.
       * Armor Blessing - The armor grants the wearer 1d6 temporary health every 2 rounds after taking damage.
+      * Pendant Blessing - The pendant grants a +2 bonus to a save of choice, chosen during the blessing.
+      * Ring Blessing - The ring grants a +1 bonus to an ability score of choice.
+      * Shield Blessing - Grant the shield a +1 bonus. While wielding it, you can make block checks instead of dex saves against cone and ray attacks.
+      * Weapon Blessing - Grant the weapon a +1 bonus. You gain advantage on checks made to retain and not lose it, as well as skill checks involving the use of the weapon.
   - name: "Ward of Protection"
     rules: At 3rd cleric level, you can spend 1 rest die to reroll a save or block check.
   - name: "Circle of Runes"
@@ -42,36 +42,36 @@ entries:
     - name: "Abundance of Enchantment"
       rules: |
         You can simultaneously have two enchantments at once.
-    - name: "Greater Weapon Blessing"
+    - name: "Bless Scroll"
+      rules: |
+        You can target a scroll, increasing its casting level by 1 when cast, and granting it a 1d4 chance of not being consumed on cast. Does not stack.
+    - name: "Bless the Runes"
+      rules: |
+        You can choose to enchant the circle of runes as a blessed item, trapping outsiders within without a save (creatures not native simply cannot pass the runes or disrupt them of their own volition. Subject to GM.) and shielding anything within from scrying effects.
+    - name: "Bless Wand"
+      rules: |
+        You can target a wand with blessed tools, granting it an extra 1d6 charges if it has charges, a +1 bonus to spell attacks or buffs granted by the wand, as well as increasing any associated DCs by 1.
+    - name: "Blessed Wards"
       rules: |-
-        Your enchanted weapon gains 1 weapon property of choice (must fit its type, cannot apply ranged to melee and vice versa, subject to GM.) and deals an extra 1d6 damage of your choosing.
-    - name: "Greater Shield Blessing"
-      rules: |
-        Your enchanted shield bonus is increased to +2 and grants 1 temporary block at the start of combat.
-    - name: "Greater Ring Blessing"
-      rules: |
-        Your enchanted ring bonus is increased to +2.
+        You can choose to grant an ally your ward of protection ability during a rest. Doing so costs 1 rest die. You and the ally can now both spend rest dice to allow a reroll for either yourself or the other, as per the ability. The affected ally counts as a blessed item.
+    - name: "Enchanted Map"
+      rules: |-
+        You can enchant a map with blessed tools, granting its user advantage on checks made to navigate while consulting the map, so long as it is within the bounds of the map’s area depicted, as well as granting you a +4 bonus to checks made to find hidden or lost locations or passages while consulting the map.
     - name: "Greater Armor Blessing"
       rules: |
         Your enchanted armor grants damage resistance to a damage type of choice and the temporary HP is increased to 2d8.
     - name: "Greater Pendant Blessing"
       rules: |-
         Your enchanted pendant can now apply the bonus to two of any combination of: save, skill, initiative.
-    - name: "Bless Scroll"
+    - name: "Greater Ring Blessing"
       rules: |
-        You can target a scroll, increasing its casting level by 1 when cast, and granting it a 1d4 chance of not being consumed on cast. Does not stack.
-    - name: "Bless Wand"
+        Your enchanted ring bonus is increased to +2.
+    - name: "Greater Shield Blessing"
       rules: |
-        You can target a wand with blessed tools, granting it an extra 1d6 charges if it has charges, a +1 bonus to spell attacks or buffs granted by the wand, as well as increasing any associated DCs by 1.
-    - name: "Enchanted Map"
+        Your enchanted shield bonus is increased to +2 and grants 1 temporary block at the start of combat.
+    - name: "Greater Weapon Blessing"
       rules: |-
-        You can enchant a map with blessed tools, granting its user advantage on checks made to navigate while consulting the map, so long as it is within the bounds of the map’s area depicted, as well as granting you a +4 bonus to checks made to find hidden or lost locations or passages while consulting the map.
-    - name: "Bless the Runes"
-      rules: |
-        You can choose to enchant the circle of runes as a blessed item, trapping outsiders within without a save (creatures not native simply cannot pass the runes or disrupt them of their own volition. Subject to GM.) and shielding anything within from scrying effects.
-    - name: "Blessed Wards"
-      rules: |-
-        You can choose to grant an ally your ward of protection ability during a rest. Doing so costs 1 rest die. You and the ally can now both spend rest dice to allow a reroll for either yourself or the other, as per the ability. The affected ally counts as a blessed item.
+        Your enchanted weapon gains 1 weapon property of choice (must fit its type, cannot apply ranged to melee and vice versa, subject to GM.) and deals an extra 1d6 damage of your choosing.
   - name: "The Lost Runes"
     rules: |-
       At 6th cleric level, you can invoke an elder rune a number of times per rest equal to your wisdom modifier -1 (min 1.) as a bonus action.

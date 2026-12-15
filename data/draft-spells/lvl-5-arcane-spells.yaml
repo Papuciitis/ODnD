@@ -94,6 +94,25 @@ entries:
     At the start of your turn, roll a 1d4. On a 1, the rune detonates, dealing 2d6 fire and 2d6 radiant damage to you.
 
     All damage of the rune is increased by 1 die per damage type for every turn that the rune has been active.
+- name: "Elder Direfrost"
+  id: arcane_elder_direfrost
+  group: arcane
+  lvl: '5'
+  types: [Transmutation, Conjuration, Arcane 5]
+  casting: 1 action
+  components: verbal, somatic
+  duration: permanent
+  range: 50 ft
+  effect: |-
+    As an action, conjure a single snowflake of primordial direfrost from a deep source at the target location. The snowflake immediately destabilizes and collapses into itself, falling to the ground and forcing all creatures and objects within 50 ft of it to take 5d12 + casting bonus cold damage and 1d4 damage to fatigue, half on a constitution save.
+
+    Creatures that fail the save are affected by direfrost, becoming exhausted until the effect is dispelled by magical means.
+
+    Creatures slain or reduced to 0hp by the spell become petrified in ice until dispelled.
+
+    Causes all exposed liquids to freeze solid, encasing creatures submerged in direfrost.
+  higher_levels: |-
+    At 6th level, the damage is increased by 1d12, the range by 10 ft, the area by 5 ft, and cause creatures to take a -1d4 penalty to constitution as part of the direfrost effect.
 - name: 'Enchant: Fear'
   id: arcane_enchant_fear
   group: arcane
@@ -157,25 +176,6 @@ entries:
     An equivalent portal is inscribed on the ethereal plane, but it requires a DC 20 arcana check to realize, in addition to the resource cost, and lasts only 1d10 turns (Subject to the GM.)
 
     Portals that are placed too close to one another may disrupt one another (Subject to the GM.)
-- name: "Elder Direfrost"
-  id: arcane_elder_direfrost
-  group: arcane
-  lvl: '5'
-  types: [Transmutation, Conjuration, Arcane 5]
-  casting: 1 action
-  components: verbal, somatic
-  duration: permanent
-  range: 50 ft
-  effect: |-
-    As an action, conjure a single snowflake of primordial direfrost from a deep source at the target location. The snowflake immediately destabilizes and collapses into itself, falling to the ground and forcing all creatures and objects within 50 ft of it to take 5d12 + casting bonus cold damage and 1d4 damage to fatigue, half on a constitution save.
-
-    Creatures that fail the save are affected by direfrost, becoming exhausted until the effect is dispelled by magical means.
-
-    Creatures slain or reduced to 0hp by the spell become petrified in ice until dispelled.
-
-    Causes all exposed liquids to freeze solid, encasing creatures submerged in direfrost.
-  higher_levels: |-
-    At 6th level, the damage is increased by 1d12, the range by 10 ft, the area by 5 ft, and cause creatures to take a -1d4 penalty to constitution as part of the direfrost effect.
 - name: "Greater Geomancy"
   id: arcane_greater_geomancy
   group: arcane
@@ -234,23 +234,6 @@ entries:
     If the target critically fails the block check or save, you deal an extra 2d6 lightning damage and gain 1 extra resource.
 
     If this slays the target, you gain 2d10 temporary health and 1 extra resource.
-- name: "Spectral Blade Array"
-  id: arcane_spectral_blade_array
-  group: arcane
-  lvl: '5'
-  types: [Illusion, Arcane 5]
-  casting: 1 action
-  components: verbal, somatic, material(1 gemstone or runestone, which is consumed.)
-  duration: 3d4 rounds
-  range: self
-  effect: |-
-    As an action, conjure 3d4 + 2 spectral blades which hover above you for the next 3d4 rounds. You can spend an action to cause a number of blades equal to your casting bonus to fly at a target creature within 50/100 ft. Make a spell attack per blade launched, dealing 1d12 + casting bonus psychic damage to the target, which cannot be blocked.
-
-    While any blade persists, you gain a +4 bonus to block checks and can use your casting modifier to block at all times, and can sacrifice 1d3 rounds of duration from the spell to make a block check.
-
-    You can end the spell prematurely by making a sweep with all blades, dealing 1d10 psychic damage per remaining blade to all creatures within 10 ft, halved on a successful dexterity save.
-  higher_levels: |-
-    If cast at 6th level, increase amount of blades by an extra 1d4 + 1 and allows you to change damage type to force.
 - name: "Mage Knight Armor"
   id: arcane_mage_knight_armor
   group: arcane
@@ -331,6 +314,29 @@ entries:
   range: touch
   effect: |-
     As 3 full round actions, make 3 arcana checks and gain 3 insights on a creature, location, or object you are aware of, of a quality corresponding to your arcana checks. Results below 20 are unreliable. (Subject to the GM.)
+- name: "Shadow Apparition"
+  id: arcane_shadow_apparition
+  group: arcane
+  lvl: '5'
+  types: [Necromancy, Illusion, Arcane 5]
+  casting: "1 full round action."
+  components: verbal, somatic
+  duration: 1 minute.
+  range: 10 ft
+  effect: |-
+    As a full round action, summon an arcane ethereal apparition. The apparition can be ordered to act by the caster, and may choose to do as it pleases when it kills a creature. A shadow apparition consumes the lifeforce of its surroundings and rapidly decays otherwise.
+
+    Shadow apparitions consume magic and light and are native to the outer dark. Their specific arcane signature means that invoking them is surprisingly easy.
+
+    Feed - Slaying a small or larger creature expends the spell's duration by 1d10 rounds.
+
+    Using Consume power extends the duration of the spell by 1 round.
+
+    Using Consume light increases the spell's duration by 1d12 rounds.
+
+    Possess pauses the duration of the spell for its 1d4-round possession.
+  summon_links:
+  - "Shadow Apparition"
 - name: "Siege Golem"
   id: arcane_siege_golem
   group: arcane
@@ -361,29 +367,6 @@ entries:
     After the spell's duration, it becomes inert and inoperable except by arcane means.
   summon_links:
   - "Siege Golem"
-- name: "Shadow Apparition"
-  id: arcane_shadow_apparition
-  group: arcane
-  lvl: '5'
-  types: [Necromancy, Illusion, Arcane 5]
-  casting: "1 full round action."
-  components: verbal, somatic
-  duration: 1 minute.
-  range: 10 ft
-  effect: |-
-    As a full round action, summon an arcane ethereal apparition. The apparition can be ordered to act by the caster, and may choose to do as it pleases when it kills a creature. A shadow apparition consumes the lifeforce of its surroundings and rapidly decays otherwise.
-
-    Shadow apparitions consume magic and light and are native to the outer dark. Their specific arcane signature means that invoking them is surprisingly easy.
-
-    Feed - Slaying a small or larger creature expends the spell's duration by 1d10 rounds.
-
-    Using Consume power extends the duration of the spell by 1 round.
-
-    Using Consume light increases the spell's duration by 1d12 rounds.
-
-    Possess pauses the duration of the spell for its 1d4-round possession.
-  summon_links:
-  - "Shadow Apparition"
 - name: "Skeletal Servant"
   id: arcane_skeletal_servant
   group: arcane
@@ -411,6 +394,23 @@ entries:
   summon_links:
   - monster: "Skeleton Servant"
   summon_source: dnd spreadsheet.xlsx / spells!M117
+- name: "Spectral Blade Array"
+  id: arcane_spectral_blade_array
+  group: arcane
+  lvl: '5'
+  types: [Illusion, Arcane 5]
+  casting: 1 action
+  components: verbal, somatic, material(1 gemstone or runestone, which is consumed.)
+  duration: 3d4 rounds
+  range: self
+  effect: |-
+    As an action, conjure 3d4 + 2 spectral blades which hover above you for the next 3d4 rounds. You can spend an action to cause a number of blades equal to your casting bonus to fly at a target creature within 50/100 ft. Make a spell attack per blade launched, dealing 1d12 + casting bonus psychic damage to the target, which cannot be blocked.
+
+    While any blade persists, you gain a +4 bonus to block checks and can use your casting modifier to block at all times, and can sacrifice 1d3 rounds of duration from the spell to make a block check.
+
+    You can end the spell prematurely by making a sweep with all blades, dealing 1d10 psychic damage per remaining blade to all creatures within 10 ft, halved on a successful dexterity save.
+  higher_levels: |-
+    If cast at 6th level, increase amount of blades by an extra 1d4 + 1 and allows you to change damage type to force.
 - name: Yterpolate
   id: arcane_yterpolate
   group: arcane

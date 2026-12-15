@@ -22,19 +22,6 @@ entries:
 
     While the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain.
   higher_levels: "If cast with a 2nd level spell slot, the animal companion can also take a feat (Subject to the GM.)"
-- name: Begone
-  id: mystic_begone
-  group: mystic
-  lvl: '1'
-  types: [mystic 1, evocation, abjuration]
-  casting: 1 action
-  components: Verbal, Somatic
-  duration: Instantaneous
-  range: 5-20 ft cone
-  effect: |-
-    As an action, cause all creatures in a cone emanating from your outstretched palm to make a Strength save. On a failure, they are sent back up to 10 ft. Creatures colliding with objects or other creatures take 1d6 points of bludgeoning damage. They must also make a Dexterity save to not be knocked prone upon landing. The size of the cone is up to the caster and can be between 5 to 20 ft in range.
-  higher_levels: If cast using a 2nd level slot, the area is changed to all creatures in a radius around
-    the caster.
 - name: "Be Unseen"
   id: mystic_be_unseen
   group: mystic
@@ -48,6 +35,19 @@ entries:
     Cause yourself to blend into the environment as an action, granting any check attempting to find you disadvantage. Moving or attacking causes the spell to break. For every Wisdom bonus above +2, you can target an additional creature within 20 feet.
   higher_levels: For every spell slot level above 1st, you can target an additional creature within 20
     feet.
+- name: Begone
+  id: mystic_begone
+  group: mystic
+  lvl: '1'
+  types: [mystic 1, evocation, abjuration]
+  casting: 1 action
+  components: Verbal, Somatic
+  duration: Instantaneous
+  range: 5-20 ft cone
+  effect: |-
+    As an action, cause all creatures in a cone emanating from your outstretched palm to make a Strength save. On a failure, they are sent back up to 10 ft. Creatures colliding with objects or other creatures take 1d6 points of bludgeoning damage. They must also make a Dexterity save to not be knocked prone upon landing. The size of the cone is up to the caster and can be between 5 to 20 ft in range.
+  higher_levels: If cast using a 2nd level slot, the area is changed to all creatures in a radius around
+    the caster.
 - name: "Blessing of the Moon"
   id: mystic_blessing_of_the_moon
   group: mystic
@@ -123,19 +123,6 @@ entries:
     For every spell slot level above 1st, allow the food to be administered to an additional creature. If using a 2nd or higher level slot, you may even use food that has turned or gone sour, restoring it to an edible state.
 
     When cast at 3rd level, and the heart of a medium creature with an Intelligence of 5 or more is consumed by the caster, the caster's maximum HP is increased by 1. Health can only be increased up to a maximum of +10 in this way.
-- name: "Healing Wish"
-  id: mystic_healing_wish
-  group: mystic
-  lvl: '1'
-  types: [evocation]
-  casting: 1 action
-  components: Verbal, Somatic
-  duration: Unspecified in the draft
-  range: 30 feet
-  effect: As an action, heal a creature within 30 feet for 1d4 + casting bonus health, and restore 1 point
-    of fatigue.
-  higher_levels: For every spell slot level above 1st, increase healing by 1d4 or number of targets by
-    1.
 - name: "Heal Nature"
   id: mystic_heal_nature
   group: mystic
@@ -150,6 +137,46 @@ entries:
 
     * Stabilize a dying medium or smaller sized animal, beast, or other critter (subject to the GM) or heal it for 2d6 + casting bonus health, and remove up to one of the following conditions: sickened, poisoned, diseased, shaken, or terrified.
     * Gain advantage on the next check made to befriend, influence, or handle an animal, beast or other critter (subject to the GM) for the next 1 hour.
+- name: "Healing Wish"
+  id: mystic_healing_wish
+  group: mystic
+  lvl: '1'
+  types: [evocation]
+  casting: 1 action
+  components: Verbal, Somatic
+  duration: Unspecified in the draft
+  range: 30 feet
+  effect: As an action, heal a creature within 30 feet for 1d4 + casting bonus health, and restore 1 point
+    of fatigue.
+  higher_levels: For every spell slot level above 1st, increase healing by 1d4 or number of targets by
+    1.
+- name: "Hunter's Prayer"
+  id: mystic_hunter_s_prayer
+  group: mystic
+  lvl: '1'
+  types: [mystic 1, divination, evocation]
+  casting: 1 action
+  components: Verbal, Material (Bow and arrow)
+  duration: "Instantaneous"
+  range: "Special"
+  effect: As part of casting this spell, fire an arrow from a bow as a single attack. The shot
+    suffers no range penalty, gains a +1 bonus to hit, deals an extra 1d6 damage, and the target has disadvantage
+    on any block check against it. If this kills or knocks the target unconscious, the spell slot is not
+    spent.
+  higher_levels: For every spell slot level above 1st, increase damage by 1d6.
+- name: Illumination
+  id: mystic_illumination
+  group: mystic
+  lvl: '1'
+  types: [mystic 1, evocation, abjuration]
+  casting: 1 action
+  components: Verbal, Somatic
+  duration: 2d6 minutes
+  range: 30 feet
+  effect: |-
+    As an action, cause a ghostly light to shine from above your head, that illuminates the surrounding 60 ft area in a soft dim light. Perception, Insight, and Investigation checks made are at targets within the illuminated area. The caster can at will choose to cause one object or area to give off an identifiable faint glow, so as to indicate focus.
+  higher_levels: |-
+    When cast at 2nd level, the duration is increased to 1 hour, and the caster can spend an action to push an object, or apply force to a creature within the light, forcing them to make a Wisdom save, being pushed back or down by 10 ft, and if the caster chooses, taking 1d10 + casting bonus damage.
 - name: Moonbeam
   id: mystic_moonbeam
   group: mystic
@@ -165,20 +192,6 @@ entries:
     Cause a streak of light to beam from your fingertips to the target as an action. The target must make a Wisdom saving throw. On a failure, they take 2d8 radiant damage and are stunned for 1 round. On a success, they take half damage.
   higher_levels: For every spell slot level above 1st, increase damage by 1d8. For every spell slot level
     above 3rd, you can target an additional creature.
-- name: "Hunter's Prayer"
-  id: mystic_hunter_s_prayer
-  group: mystic
-  lvl: '1'
-  types: [mystic 1, divination, evocation]
-  casting: 1 action
-  components: Verbal, Material (Bow and arrow)
-  duration: "Instantaneous"
-  range: "Special"
-  effect: As part of casting this spell, fire an arrow from a bow as a single attack. The shot
-    suffers no range penalty, gains a +1 bonus to hit, deals an extra 1d6 damage, and the target has disadvantage
-    on any block check against it. If this kills or knocks the target unconscious, the spell slot is not
-    spent.
-  higher_levels: For every spell slot level above 1st, increase damage by 1d6.
 - name: "Spore Cloud"
   id: mystic_spore_cloud
   group: mystic
@@ -191,16 +204,3 @@ entries:
   effect: |-
     As an action, conjure a 5 ft sphere of spores and propel it up to 30 feet in a direction. Any creature caught in its path must make a Dexterity or Constitution save, taking 1d6 poison damage on a failure. Creatures that breathe and roll a natural 1 or 2 on their save take double damage and take 1 point of damage to fatigue.
   higher_levels: For every spell slot level above 1st, increase damage by 1d6.
-- name: Illumination
-  id: mystic_illumination
-  group: mystic
-  lvl: '1'
-  types: [mystic 1, evocation, abjuration]
-  casting: 1 action
-  components: Verbal, Somatic
-  duration: 2d6 minutes
-  range: 30 feet
-  effect: |-
-    As an action, cause a ghostly light to shine from above your head, that illuminates the surrounding 60 ft area in a soft dim light. Perception, Insight, and Investigation checks made are at targets within the illuminated area. The caster can at will choose to cause one object or area to give off an identifiable faint glow, so as to indicate focus.
-  higher_levels: |-
-    When cast at 2nd level, the duration is increased to 1 hour, and the caster can spend an action to push an object, or apply force to a creature within the light, forcing them to make a Wisdom save, being pushed back or down by 10 ft, and if the caster chooses, taking 1d10 + casting bonus damage.

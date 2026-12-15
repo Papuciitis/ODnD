@@ -1,6 +1,9 @@
 "use strict";
 
 (() => {
+  const names = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
+  const compareNames = (a,b) => names.compare(a.name,b.name);
+  const alphabetic = rows => [...rows].sort(compareNames);
   const clone=value=>JSON.parse(JSON.stringify(value));
   const recipe=entry=>entry?.details?.builder_recipe;
   const identity=entry=>entry?.details?.id||entry?._monsterEditorKey;
@@ -47,9 +50,9 @@
     });exportButton.setAttribute("data-action","export-dude");
     actions.append(saveButton,copyButton,exportButton);
     name.addEventListener("input",()=>{selection.name=name.value;update(false);});
-    function field(title,id,rows,value,changed) {
+    function field(title,id,rows,value,changed,ordered=false) {
       const label=el("label","many-dudes-field"),select=el("select");select.id=id;
-      for(const row of rows){const o=el("option","",row.name);o.value=row.id;select.append(o);}select.value=value;
+      for(const row of ordered?rows:alphabetic(rows)){const o=el("option","",row.name);o.value=row.id;select.append(o);}select.value=value;
       select.addEventListener("change",()=>changed(select.value));label.append(el("span","",title),select);return label;
     }
     function appendSource(host,row){
@@ -74,7 +77,7 @@
           if((key==="role"||key==="tier")&&value!==selection[key])spentSpellSlots={};
           if(key==="role"&&value!==selection.role){delete selection.magic;delete selection.features;}
           selection[key]=value;update(true);
-        }));
+        },key==="tier"));
       }
       const tier=choices.tiers.find(row=>row.id===selection.tier),role=choices.roles.find(row=>row.id===selection.role);
       fields.append(el("p","many-dudes-hint",tier.description+" "+role.description));
@@ -86,7 +89,7 @@
         magic.append(el("p","many-dudes-hint many-dudes-slots",slots.length
           ?"Shared spell slots: "+slots.map(([level,count])=>"Level "+level+": "+count+" slot"+(Number(count)===1?"":"s")+(remaining&&remaining[level]!==undefined?" ("+remaining[level]+" left after the comparison)":"")).join(" · ")+"."
           :"This archetype has no spell slots; its powers use their listed source limits."));
-        for(const row of choices.magic){
+        for(const row of [...choices.magic].sort((a,b)=>Number(a.level)-Number(b.level)||compareNames(a,b))){
           const label=el("label","many-dudes-check"),input=el("input");input.type="checkbox";input.id="dude-magic-"+row.id;input.checked=selection.magic.includes(row.id);
           input.disabled=!input.checked&&selection.magic.length>=choices.magicLimit;
           input.addEventListener("change",()=>{selection.magic=input.checked?[...selection.magic,row.id]:selection.magic.filter(id=>id!==row.id);update(true);});
@@ -115,7 +118,7 @@
       fields.append(ancestry);
       const signatures=el("fieldset","many-dudes-choice-group");signatures.append(el("legend","","Signatures · up to "+choices.featureLimit));
       if(!choices.features.length)signatures.append(el("p","many-dudes-hint","No signatures are available for this archetype, tier and weapon."));
-      for(const row of choices.features){
+      for(const row of alphabetic(choices.features)){
         const label=el("label","many-dudes-check"),input=el("input");input.type="checkbox";input.id="dude-feature-"+row.id;input.checked=selection.features.includes(row.id);
         input.disabled=!input.checked&&selection.features.length>=choices.featureLimit;
         input.addEventListener("change",()=>{selection.features=input.checked?[...selection.features,row.id]:selection.features.filter(id=>id!==row.id);update(true);});
@@ -299,7 +302,7 @@
       const monsters=catalog.monsters.filter(row=>recipe(row)?.builderId===def.id);
       savedHost.replaceChildren(el("h2","","Your saved dwarves"));
       if(!monsters.length)savedHost.append(el("p","many-dudes-hint","Saved creatures will appear here and in the Monster manual in this browser."));
-      for(const row of monsters){
+      for(const row of alphabetic(monsters)){
         const line=el("div","many-dudes-saved-row"),a=el("a","text-link",row.name);a.href=route(row);
         line.append(a,button("Edit build",()=>{openSaved(row);if(update(true))status.textContent="Editing a draft of "+row.name+". Use Update saved creature to apply changes.";}));savedHost.append(line);
       }
@@ -331,11 +334,11 @@
         }}
       }catch(_){loadMessage="The previous draft could not be restored; a new draft is ready.";}
       const examples=el("section","many-dudes-examples");examples.append(el("h2","","Start from an example"));
-      for(const example of def.examples||[])examples.append(button(example.name,()=>{
+      for(const example of alphabetic(def.examples||[]))examples.append(button(example.name,()=>{
         original=null;manualConflict=false;spentSpellSlots={};selection=globalThis.ManyDudes.options(def,{...clone(example.selection),name:example.name}).selection;name.value=selection.name;if(update(true))status.textContent=(example.description?example.description+" ":"")+"Example loaded as a draft. Save it when ready.";
       },"many-dudes-example"));
       const premades=el("div","many-dudes-premades");
-      for(const premade of def.premades||[]){const existing=catalog.monsters.find(row=>row.name===premade.name);if(existing){const a=el("a","text-link",existing.name+" · existing creature");a.href=route(existing);premades.append(a,el("p","many-dudes-hint",premade.description));}}
+      for(const premade of alphabetic(def.premades||[])){const existing=catalog.monsters.find(row=>row.name===premade.name);if(existing){const a=el("a","text-link",existing.name+" · existing creature");a.href=route(existing);premades.append(a,el("p","many-dudes-hint",premade.description));}}
       const scope=disclosure("Prototype scope & ancestry choices",el("p","",def.prototype_note),el("p","",def.ancestry_scope),el("p","","Saves stay in this browser and page location. Export files to move them. Encounter groups and live tabletop synchronization are future work."));
       controls.append(examples,nameLabel,fields,actions,estimateHost,scope,premades);name.value=selection.name;const ready=update(true);renderSaved();
       if(ready)status.textContent=loadMessage||"Draft ready. Changes update the sheet; Save creature adds it to your Monster manual.";

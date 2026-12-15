@@ -34,12 +34,6 @@ entries:
     options:
     - name: Darksight
       rules: Gain 300 ft of darkvision.
-    - name: Silent Watcher
-      rules: Gain a +3 bonus to stealth and insight checks.
-      bonuses:
-        skillBonuses:
-          Stealth: 3
-          Insight: 3
     - name: Extra Hex Cantrip
       rules: Learn an extra hex cantrip. May be taken multiple times.
       automation:
@@ -53,6 +47,9 @@ entries:
             resource: free
             notes: Apply hex casting's somatic component and dexterity scaling; retain the cantrip's other printed
               rules.
+    - name: Fade to Dark
+      rules: You can hide in dim light and darkness, even when not near clear or obvious cover or terrain. This
+        is a magical ability. While hidden or unobserved, the range of Shadow Step is doubled.
     - name: Nocturnal Shadow
       rules: Restore 1 rest die each sunset. Gain a +1d6 bonus to initiative during the night, or when deep
         underground.
@@ -71,6 +68,9 @@ entries:
             rollDice:
             - count: 1
               sides: 6
+    - name: Phantomslayer
+      rules: Your sneak attack damage is increased by 3d6 against phantasms and ghosts, and reduces any relevant
+        damage immunity to resistance, so long as you are attuned to the weapon.
     - name: Shadow-warp
       rules: Learn Shadowwarp. You may cast it 3 times per day, using your arcana bonus as the casting modifier.
         This increases to 5 times per day at 5th rogue level, and 7 times per day at 6th rogue level.
@@ -101,12 +101,12 @@ entries:
               level 5, then 7 at rogue level 6).
           traditions:
           - occult
-    - name: Phantomslayer
-      rules: Your sneak attack damage is increased by 3d6 against phantasms and ghosts, and reduces any relevant
-        damage immunity to resistance, so long as you are attuned to the weapon.
-    - name: Fade to Dark
-      rules: You can hide in dim light and darkness, even when not near clear or obvious cover or terrain. This
-        is a magical ability. While hidden or unobserved, the range of Shadow Step is doubled.
+    - name: Silent Watcher
+      rules: Gain a +3 bonus to stealth and insight checks.
+      bonuses:
+        skillBonuses:
+          Stealth: 3
+          Insight: 3
     choice_layout:
       groups:
       - label: Choose features
@@ -127,6 +127,8 @@ entries:
   - name: Shadowmancer Art
     intro: 'At 6th rogue level, choose 1 upgrade from the list below:'
     options:
+    - name: Greater Shadow-step
+      rules: Double the range of Shadow Step. Using Shadow Step as a reaction no longer costs 1 rest die.
     - name: Hex Casting Expertise
       rules: Learn a level 1, a level 2, and a level 3 spell. The spells have the same restrictions as hex cantrips
         (must be somatic and must be illusion, enchantment, or necromancy). The spells scale with dexterity,
@@ -155,8 +157,6 @@ entries:
           grantSpell:
             ability: dex
             resource: restDice
-    - name: Greater Shadow-step
-      rules: Double the range of Shadow Step. Using Shadow Step as a reaction no longer costs 1 rest die.
     - name: Shadow-blade
       rules: Weapons that you are attuned to deal an extra 1d8 psychic or necrotic damage. Choose the damage
         type only once. The damage is multiplied on a critical hit. Your sneak attack damage may become the

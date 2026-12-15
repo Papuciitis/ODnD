@@ -22,15 +22,18 @@ entries:
       At 8th rogue level, choose one upgrade:
 
     options:
-    - name: "Warrior of Shadow"
+    - name: Duskstep
       rules: |-
-        Gain an extra attack. You can spend 1 hex die to gain it as a bonus to AC as a reaction.
-    - name: "Hexer Knowledge"
-      rules: |
-        You gain +1 max hex dice.
+        You can spend 1 hex die to grant yourself duskstep for a number of rounds equal to the hex dice roll / 2 (rounded up. min 1.) While under the effects of duskstep, your movement speed is increased by 30 ft, you can traverse through the air so long as the movement ends on a solid surface and so long as the path is not illuminated (resulting in falling otherwise,) and have a +1 bonus to AC.
+    - name: Facestealer
+      rules: |-
+        You can spend 1 hex die to steal a character’s appearance when you either land the killing blow, or have a full round of access to them. Afterwards you can spend 1 hex to appear as a stolen appearance. This is an illusion effect that requires a DC 20 wisdom save to perceive. You cannot have more stolen appearances available than your wisdom bonus (min 1.)
     - name: "Hex Power"
       rules: |
         Your hex dice are increased by 1 dice size category (1d10)
+    - name: "Hexer Knowledge"
+      rules: |
+        You gain +1 max hex dice.
     - name: Hexmage
       rules: |-
         Learn an occult or arcane cantrip, and use dexterity as the casting modifier. Then upgrade a cantrip you know once. Learn a level 3 arcane or occult spell which can be cast by spending 1 hex die, and which uses your dexterity as the casting modifier.
@@ -44,15 +47,12 @@ entries:
         grants:
         - from: spell-upgrade-target
           count: 1
-    - name: Duskstep
-      rules: |-
-        You can spend 1 hex die to grant yourself duskstep for a number of rounds equal to the hex dice roll / 2 (rounded up. min 1.) While under the effects of duskstep, your movement speed is increased by 30 ft, you can traverse through the air so long as the movement ends on a solid surface and so long as the path is not illuminated (resulting in falling otherwise,) and have a +1 bonus to AC.
-    - name: Facestealer
-      rules: |-
-        You can spend 1 hex die to steal a character’s appearance when you either land the killing blow, or have a full round of access to them. Afterwards you can spend 1 hex to appear as a stolen appearance. This is an illusion effect that requires a DC 20 wisdom save to perceive. You cannot have more stolen appearances available than your wisdom bonus (min 1.)
     - name: "Mojo Lore"
       rules: |-
         You can spend 1 hex die to gain a bonus to medicine, nature, religion, arcana, alchemy tools, thieves’ tools, or tinker’s tools checks.
+    - name: "Warrior of Shadow"
+      rules: |-
+        Gain an extra attack. You can spend 1 hex die to gain it as a bonus to AC as a reaction.
   - name: "Extra Trait."
     rules: At 9th rogue level, gain an extra Hexer traits upgrade
     automation:
@@ -69,15 +69,15 @@ entries:
       At 9th rogue level, choose one:
 
     options:
-    - name: "Shadow Ward"
-      rules: |-
-        While in shadow, you can spend a hex dice to gain its roll as a bonus to a save vs a spell or magical effect.
     - name: Feed
       rules: |-
         When you slay a creature in darkness, you restore 1 hex die.
-    - name: "True Shadowling"
-      rules: |-
-        You can spend 1 rest die or 1 hex die to become ethereal for 1d3 rounds. Your movement speed is doubled while ethereal, and you have an extra attack while ethereal or while in the ethereal plane.
     - name: "Hex Master"
       rules: |-
         Your maximum amount of hex dice is increased by 1.
+    - name: "Shadow Ward"
+      rules: |-
+        While in shadow, you can spend a hex dice to gain its roll as a bonus to a save vs a spell or magical effect.
+    - name: "True Shadowling"
+      rules: |-
+        You can spend 1 rest die or 1 hex die to become ethereal for 1d3 rounds. Your movement speed is doubled while ethereal, and you have an extra attack while ethereal or while in the ethereal plane.

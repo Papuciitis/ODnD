@@ -1,6 +1,34 @@
 # Source: https://sites.google.com/view/dnd5plus/home/spells/oath-magic/lvl-2-oath-spells
 section: spells
 entries:
+- name: "Battle Prayer"
+  id: oath_war_prayer
+  group: oath
+  lvl: '2'
+  types: [enchantment]
+  casting: "Action"
+  components: "Verbal, somatic"
+  range: 30ft
+  duration: 1 minute
+  effect: |-
+    As an action, produce one of the following effects:
+    * <b>Dire Calling</b> - In combat, grant a creature a +1d10 bonus to initiative. If this causes the target's turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.
+    * <b>Foretell Victory</b> - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.
+    * <b>Promise Death</b> - Force enemies in a 30-foot cone to make a Charisma save. On a failure, an enemy becomes Exposed. The next attack against it has advantage and ends the condition.
+- name: "Bellow Flame"
+  id: oath_bellow_flame
+  group: oath
+  lvl: '2'
+  types: [evocation]
+  casting: "Action + bonus action"
+  components: "Verbal, somatic, material (source of fire within 5 feet, such as a held torch or candle, or a bonfire)"
+  range: "Special"
+  effect: |-
+    As an action, breathe into a source of fire within reach or 5 ft, spreading forth a 15 ft cone of fire from the origin of the flame that deals 4d4 points of fire damage. All creatures caught in the cone must make a Dexterity save, taking half damage on a success.
+
+    Extra: You can also spend a bonus action before casting this to take a deep breath. If you do so, make a Constitution check. For every 4 points above 10, increase the damage by 1d4.
+
+    Scaling: The range is increased by 5 feet for every 3 points of Constitution above 10. The damage is increased by 1d4 for every 2 points of Constitution above 10.
 - name: "Bestow Greatness"
   id: oath_bestow_greatness
   group: oath
@@ -61,6 +89,23 @@ entries:
     As a bonus action, cast the spell and make a weapon attack. The attack deals an additional 2d8 radiant damage. Damage is doubled vs undead.
   higher_levels: |-
     For every level above 2nd, deal an additional 1d8 radiant damage.
+- name: "Lesser Curse"
+  id: oath_lesser_curse
+  group: oath
+  lvl: '2'
+  types: [necromancy, enchantment]
+  casting: "Action"
+  components: "Verbal, somatic"
+  range: 20ft
+  duration: 1 week
+  effect: |-
+    As an action, curse a creature within range, forcing them to make a Wisdom save. On a failure, you may apply one of the following conditions to the target:
+    * -2 to an ability score of the caster's choice. Multiple lesser curses reduce an ability further than -2.
+    * Disadvantage on a skill of the caster's choice.
+    * -1 penalty to AC and saves.
+    * Lose the ability to speak a language of the caster's choice.
+
+    If the creature critically fails the save, the duration becomes permanent.
 - name: "Lesser Restoration"
   id: oath_lesser_restoration
   group: oath
@@ -118,6 +163,22 @@ entries:
   range: "Self"
   effect: |-
     As an action, heal yourself for 3d8 + casting bonus health, restore 1 block, and restore 1 fatigue to yourself.
+- name: Stillness
+  id: oath_stillness
+  group: oath
+  lvl: '2'
+  types: [enchantment]
+  casting: "Action"
+  components: "Verbal, somatic"
+  range: 20ft
+  duration: 1 minute
+  effect: |-
+    As an action, speak stillness into a creature, allowing it to make a Charisma save to try and negate the effect if it is unwilling. If the creature is willing or fails the save, all fear, rage, and madness effects affecting it are suppressed for the duration of the spell.
+
+    While under the effects of this spell, a creature cannot raise its voice to a yell and has its critical strike range reduced by 1. Also while under the effects of Stillness, a creature gains advantage on saves vs fear and madness effects.
+  higher_levels: |-
+    Per spell slot above 1st, you may target an additional creature.
+
 - name: "Toll the Bell"
   id: oath_toll_the_bell
   group: oath
@@ -136,67 +197,6 @@ entries:
     * The creature must move in the target direction, or it must make a Constitution save to not take 1d10 necrotic damage.
 
     You can toll the bell again as an action, but doing so requires a concentration check.
-- name: "Bellow Flame"
-  id: oath_bellow_flame
-  group: oath
-  lvl: '2'
-  types: [evocation]
-  casting: "Action + bonus action"
-  components: "Verbal, somatic, material (source of fire within 5 feet, such as a held torch or candle, or a bonfire)"
-  range: "Special"
-  effect: |-
-    As an action, breathe into a source of fire within reach or 5 ft, spreading forth a 15 ft cone of fire from the origin of the flame that deals 4d4 points of fire damage. All creatures caught in the cone must make a Dexterity save, taking half damage on a success.
-
-    Extra: You can also spend a bonus action before casting this to take a deep breath. If you do so, make a Constitution check. For every 4 points above 10, increase the damage by 1d4.
-
-    Scaling: The range is increased by 5 feet for every 3 points of Constitution above 10. The damage is increased by 1d4 for every 2 points of Constitution above 10.
-- name: Stillness
-  id: oath_stillness
-  group: oath
-  lvl: '2'
-  types: [enchantment]
-  casting: "Action"
-  components: "Verbal, somatic"
-  range: 20ft
-  duration: 1 minute
-  effect: |-
-    As an action, speak stillness into a creature, allowing it to make a Charisma save to try and negate the effect if it is unwilling. If the creature is willing or fails the save, all fear, rage, and madness effects affecting it are suppressed for the duration of the spell.
-
-    While under the effects of this spell, a creature cannot raise its voice to a yell and has its critical strike range reduced by 1. Also while under the effects of Stillness, a creature gains advantage on saves vs fear and madness effects.
-  higher_levels: |-
-    Per spell slot above 1st, you may target an additional creature.
-
-- name: "Battle Prayer"
-  id: oath_war_prayer
-  group: oath
-  lvl: '2'
-  types: [enchantment]
-  casting: "Action"
-  components: "Verbal, somatic"
-  range: 30ft
-  duration: 1 minute
-  effect: |-
-    As an action, produce one of the following effects:
-    * <b>Dire Calling</b> - In combat, grant a creature a +1d10 bonus to initiative. If this causes the target's turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.
-    * <b>Foretell Victory</b> - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.
-    * <b>Promise Death</b> - Force enemies in a 30-foot cone to make a Charisma save. On a failure, an enemy becomes Exposed. The next attack against it has advantage and ends the condition.
-- name: "Lesser Curse"
-  id: oath_lesser_curse
-  group: oath
-  lvl: '2'
-  types: [necromancy, enchantment]
-  casting: "Action"
-  components: "Verbal, somatic"
-  range: 20ft
-  duration: 1 week
-  effect: |-
-    As an action, curse a creature within range, forcing them to make a Wisdom save. On a failure, you may apply one of the following conditions to the target:
-    * -2 to an ability score of the caster's choice. Multiple lesser curses reduce an ability further than -2.
-    * Disadvantage on a skill of the caster's choice.
-    * -1 penalty to AC and saves.
-    * Lose the ability to speak a language of the caster's choice.
-
-    If the creature critically fails the save, the duration becomes permanent.
 # - name: 
 #   id:
 #   group:

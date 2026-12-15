@@ -1,40 +1,5 @@
 section: monsters
 entries:
-- name: Scorpion
-  group: Chronica · Creatures/Desert
-  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28879
-  encounter_theme: [Deserts, Grasslands & savannas]
-  meta: Tiny beast
-  ac: '11'
-  hp: '3'
-  speed: '10'
-  abilities:
-    str: '2'
-    dex: '11'
-    con: '8'
-    int: '1'
-    wis: '8'
-    cha: '2'
-  traits:
-  - name: Blindsight 10 ft
-    description: |-
-      Perceives its surroundings within the printed radius without relying on sight.
-  actions:
-  - name: Sting
-    description: |-
-      Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d1 + 1d8 (DC 9 CON/halved) Piercing + poison.
-  additional_rules: |-
-    Senses Blindsight 10 Ft., passive Perception 9
-    Challenge 0 (10 XP)
-  senses: Blindsight 10 Ft., passive Perception 9
-  cr: '0'
-  languages: —
-  ability_score_status: sourced
-  block: 0 pool / +0 check
-  block_rules: |-
-    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
-  size: Tiny
-  type: beast
 - name: Giant Scorpion
   group: Chronica · Creatures/Desert
   reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28878
@@ -226,6 +191,41 @@ entries:
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+- name: Scorpion
+  group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 28879
+  encounter_theme: [Deserts, Grasslands & savannas]
+  meta: Tiny beast
+  ac: '11'
+  hp: '3'
+  speed: '10'
+  abilities:
+    str: '2'
+    dex: '11'
+    con: '8'
+    int: '1'
+    wis: '8'
+    cha: '2'
+  traits:
+  - name: Blindsight 10 ft
+    description: |-
+      Perceives its surroundings within the printed radius without relying on sight.
+  actions:
+  - name: Sting
+    description: |-
+      Attack +2 to hit; Block DC 10. Reach/range: 5 ft. Unblocked strike: 1d1 + 1d8 (DC 9 CON/halved) Piercing + poison.
+  additional_rules: |-
+    Senses Blindsight 10 Ft., passive Perception 9
+    Challenge 0 (10 XP)
+  senses: Blindsight 10 Ft., passive Perception 9
+  cr: '0'
+  languages: —
+  ability_score_status: sourced
+  block: 0 pool / +0 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Tiny
+  type: beast
 - name: Scorpionfolk Glaive Tyrant
   group: Recovered enemy archetypes
   reference: GPT discussion / 2024-10-26 / Omari; recovered summaries in the 2026-11-27 monster conversation
@@ -250,33 +250,33 @@ entries:
   senses: darkvision 60 ft., passive Perception 18
   languages: Common, Giant
   traits:
-  - name: Rest Dice
-    description: |-
-      Three d12 rest dice, recovered after a long rest. These are the creature's explicit resource, not an automatic player recovery rule.
   - name: "Rage (Once per Combat)"
     description: |-
       Spend 1 rest die as a free action on its turn or immediately after taking damage. Lasts 1d4 + 1 rounds; advantage on Strength checks/saves, +8 damage on Strength-based melee/thrown weapon strikes, resistance to bludgeoning/piercing/slashing, and disadvantage on Block checks. A kill or incoming critical hit extends it by 1d4 rounds; may end it as a free action.
   - name: Reckless Combat
     description: May forgo its reaction for the round instead of spending a bonus action for a listed weapon maneuver.
+  - name: Rest Dice
+    description: |-
+      Three d12 rest dice, recovered after a long rest. These are the creature's explicit resource, not an automatic player recovery rule.
   actions:
   - name: Multiattack
     description: |-
       Make two Glaive attacks and one Stinger. With no held targets it may use the two-handed Poisoned Glaive; with one pincer holding a target use One-handed Poisoned Glaive or Pincer; with both pincers holding targets use two Pincer attacks and Stinger. Resolve each strike and Block separately.
-  - name: Poisoned Glaive
+  - name: "One-Handed Poisoned Glaive"
     description: |-
-      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d4 + 6 slashing plus 1d6 poison damage.
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 1d8 + 6 slashing plus 1d6 poison damage.
   - name: Pincer
     description: |-
       Melee attack: +10 to hit, reach 5 ft., one target; Block DC 18. Unblocked strike: 2d6 + 6 bludgeoning damage. A Large or smaller target is Grappled (escape DC 18: spend an action to make a Strength (Athletics) or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves its reach. Each of its two pincers can hold one target; it cannot hold the glaive two-handed while either pincer is holding a creature.
+  - name: Poisoned Glaive
+    description: |-
+      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 2d4 + 6 slashing plus 1d6 poison damage.
   - name: Stinger
     description: |-
       Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 1d6 + 4 piercing damage. The target makes a DC 18 Constitution save, taking 4d10 poison on failure or half on success. The poison requires an unblocked strike.
   - name: "Stinger Blast (Recharge 5-6)"
     description: |-
       A 30-ft. line 5 ft. wide; DC 18 Dexterity save. Failure: 3d6 fire damage. Success: half damage and no other effect. Saving-throw-only damage cannot be Blocked.
-  - name: "One-Handed Poisoned Glaive"
-    description: |-
-      Melee attack: +10 to hit, reach 10 ft., one target; Block DC 18. Unblocked strike: 1d8 + 6 slashing plus 1d6 poison damage.
   ability_score_status: reconstructed
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +4. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.

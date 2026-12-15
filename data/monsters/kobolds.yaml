@@ -27,12 +27,12 @@ entries:
     description: |-
       Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
   actions:
-  - name: Light Crossbow
-    description: |-
-      Ranged attack: +6 to hit, range 100/200 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
   - name: Dagger
     description: |-
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. Agile, Light, Swift, Throw 20/40.
+  - name: Light Crossbow
+    description: |-
+      Ranged attack: +6 to hit, range 100/200 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
   - name: Short Sword
     description: |-
       Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Balanced, Light, Swift, Versatile 1d8.

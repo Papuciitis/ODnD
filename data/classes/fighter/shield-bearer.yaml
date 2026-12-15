@@ -32,18 +32,18 @@ entries:
       At 5th level, you can choose a defense style ability from the list below:
 
     options:
-    - name: "Shield Taunt"
-      rules: |
-        You can spend an instance of block to slam a creature within melee range with your shield. It must make a dexterity save. The DC is strength based. Add any bonus your shield has to the DC. On a failure, the creature takes shield bash damage and has disadvantage on its next attack. You can do so twice on your turn.
-    - name: "Iron Mountain"
-      rules: |
-        While wearing heavy armor, you reduce all incoming weapon damage by your strength modifier.
-    - name: Vigor
-      rules: |-
-        Your second wind heals for 1d4 more health per rest die spent.
     - name: Disruptive
       rules: |-
         You gain advantage on all checks made to preoccupy, block, restrict, or obstruct enemies, or to cause them to attack you instead of an ally. Increase maximum health by 1d6.
+    - name: "Iron Mountain"
+      rules: |
+        While wearing heavy armor, you reduce all incoming weapon damage by your strength modifier.
+    - name: "Shield Taunt"
+      rules: |
+        You can spend an instance of block to slam a creature within melee range with your shield. It must make a dexterity save. The DC is strength based. Add any bonus your shield has to the DC. On a failure, the creature takes shield bash damage and has disadvantage on its next attack. You can do so twice on your turn.
+    - name: Vigor
+      rules: |-
+        Your second wind heals for 1d4 more health per rest die spent.
   - name: "Stand Resolute"
     rules: At 6th level, roll 1d6 > 5 chance dice at the start of your turn if you are below half your maximum block (rounded
       down, min 1.) On a success, you regain 1 block.

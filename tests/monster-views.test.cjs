@@ -504,15 +504,31 @@ test('golem infusion selections cap at four, calculate costs and bonuses, and ne
   {name:'Erbion Essence',cost_gp:450,effect:'Touch healing.'}
  ],source=entry({ac:'16 (natural armor)',material_options:options,material_configuration:{maxChoices:4,minimumCostGp:1000,surcharges:[{count:3,gp:400},{count:4,gp:2000}]},material_rules:'Up to four different materials.'}),before=JSON.stringify(source),block=views.statblock(source,helpers),section=block.byClass('monster-material-infusions')[0],inputs=section.all('input'),summary=()=>section.byClass('monster-infusion-configuration')[0].textContent;
  assert.equal(inputs.length,5);assert.match(summary(),/Base creature.*1,000 gp/);assert.doesNotMatch(summary(),/Poison cloud|Touch healing/);
- const links=section.all('a');assert.equal(links.length,5);const route=new URLSearchParams(links[0].href.slice(1));assert.equal(route.get('section'),'rules');assert.equal(route.get('entry'),'Lanthara Crystal');assert.equal(route.get('group'),'Tarta Homebrewery - Materials');
- const change=(index,checked)=>{inputs[index].checked=checked;inputs[index].events.change();};
+ const links=section.all('a');assert.deepEqual(links.map(link=>link.textContent),['Erbion Essence','Euralite Gem','Holmara Rock','Lanthara Crystal','Samarkium Ore']);const route=new URLSearchParams(links.find(link=>link.textContent==='Lanthara Crystal').href.slice(1));assert.equal(route.get('section'),'rules');assert.equal(route.get('entry'),'Lanthara Crystal');assert.equal(route.get('group'),'Tarta Homebrewery - Materials');
+ const sourceInputs=options.map(option=>inputs.find(input=>attr(input,'aria-label')==='Add '+option.name+' infusion'));
+ const change=(index,checked)=>{sourceInputs[index].checked=checked;sourceInputs[index].events.change();};
  change(0,true);assert.match(summary(),/Configured Armor Class 18/);assert.doesNotMatch(summary(),/Melee attack and damage \+2/);
  change(1,true);assert.match(summary(),/melee attack rolls, Block DCs and damage \+2/);assert.match(summary(),/Creation materials: 1,000 gp/);
  change(2,true);assert.match(summary(),/Creation materials: 1,400 gp/);
- change(3,true);assert.match(summary(),/Creation materials: 3,600 gp/);assert.equal(inputs[4].disabled,true);
- change(4,true);assert.equal(inputs[4].checked,false);assert.doesNotMatch(summary(),/Touch healing/);
- change(0,false);assert.equal(inputs[4].disabled,false);assert.match(summary(),/Armor Class unchanged/);change(4,true);assert.match(summary(),/Touch healing/);assert.match(summary(),/Creation materials: 3,650 gp/);
+ change(3,true);assert.match(summary(),/Creation materials: 3,600 gp/);assert.equal(sourceInputs[4].disabled,true);
+ change(4,true);assert.equal(sourceInputs[4].checked,false);assert.doesNotMatch(summary(),/Touch healing/);
+ change(0,false);assert.equal(sourceInputs[4].disabled,false);assert.match(summary(),/Armor Class unchanged/);change(4,true);assert.match(summary(),/Touch healing/);assert.match(summary(),/Creation materials: 3,650 gp/);
  assert.equal(JSON.stringify(source),before);assert.match(block.byClass('monster-stat-lead')[0].textContent,/Armor Class 16/);assert.equal(block.byClass('monster-additional-rule').length,0);
+});
+
+test('creature upgrade menus sort names while retaining source priority for saved conflicts',()=>{
+ const {views,helpers}=setup(),source=entry({material_configuration:{kind:'upgrades'},material_selection:['z','a','two','ten'],material_options:[
+  {id:'z',name:'Z form',exclusive_group:'form',effect:'Original selected form.',effects:{ac:2}},
+  {id:'a',name:'A form',exclusive_group:'form',effect:'Conflicting form.',effects:{ac:5}},
+  {id:'ten',name:'Echo 10',effect:'Tenth complete rule.'},
+  {id:'two',name:'echo 2',effect:'Second complete rule.'}
+ ]}),before=JSON.stringify(source),block=views.statblock(source,helpers),section=block.byClass('monster-material-infusions')[0];
+ const inputs=section.all('input');
+ assert.deepEqual(inputs.map(input=>attr(input,'aria-label')),['Add A form upgrade','Add echo 2 upgrade','Add Echo 10 upgrade','Add Z form upgrade']);
+ assert.equal(inputs.find(input=>attr(input,'aria-label')==='Add Z form upgrade').checked,true);
+ assert.equal(inputs.find(input=>attr(input,'aria-label')==='Add A form upgrade').checked,false);
+ assert.deepEqual(section.byClass('monster-infusion-active')[0].all('strong').map(node=>node.textContent),['echo 2: ','Echo 10: ','Z form: ']);
+ assert.equal(JSON.stringify(source),before);
 });
 
 test('summon creator links lead to the controlling spell or feature without implying self spellcasting',()=>{

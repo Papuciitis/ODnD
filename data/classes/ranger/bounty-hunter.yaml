@@ -9,25 +9,19 @@ entries:
       At 4th ranger level, you gain 3 upgrades from the list below (you may take the same one multiple times):
 
     options:
-    - name: "proficiency with skill of choice and 1 language of choice"
-      rules: |
-        proficiency with skill of choice and 1 language of choice.
+    - name: "Learn a cantrip of a class of magic that you know the least cantrips from"
+      rules: |-
+        Learn a cantrip of a class of magic that you know the least cantrips from. Use wisdom as the casting attribute.
       format: text
       automation:
         choices:
-        - key: skills
-          label: Skill proficiency
-          type: skill
-          rankBelow: 1
-        - key: language
-          label: Language
-          type: text
-        effects:
-        - target: skills
-          choice: skills
-          amount: 1
-        - target: proficiencies.languages
-          choice: language
+        - key: learn-cantrip
+          label: Cantrip from a least-known tradition
+          type: spell
+          level: 0
+          grantSpell:
+            ability: wis
+            resource: manual
     - name: "proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary block at the start of combat"
       rules: |
         proficiency progression with medium armor > heavy armor and/or heavy shields > +1 temporary block at the start of combat.
@@ -58,18 +52,6 @@ entries:
             label: +1 temporary combat block
             effects:
               combatBlock: 1
-    - name: "proficiency with 1 weapon group of choice"
-      rules: |
-        proficiency with 1 weapon group of choice.
-      format: text
-      automation:
-        choices:
-        - key: weapon-groups
-          label: Weapon group
-          type: weapon-group
-        effects:
-        - target: weaponGroups
-          choice: weapon-groups
     - name: "proficiency with 1 tool of choice and a +1 bonus to that tool’s checks"
       rules: |-
         proficiency with 1 tool of choice and a +1 bonus to that tool’s checks.
@@ -83,19 +65,37 @@ entries:
         - target: proficiencies.tools
           choice: tool
           suffix: ' (+1 to checks)'
-    - name: "Learn a cantrip of a class of magic that you know the least cantrips from"
-      rules: |-
-        Learn a cantrip of a class of magic that you know the least cantrips from. Use wisdom as the casting attribute.
+    - name: "proficiency with 1 weapon group of choice"
+      rules: |
+        proficiency with 1 weapon group of choice.
       format: text
       automation:
         choices:
-        - key: learn-cantrip
-          label: Cantrip from a least-known tradition
-          type: spell
-          level: 0
-          grantSpell:
-            ability: wis
-            resource: manual
+        - key: weapon-groups
+          label: Weapon group
+          type: weapon-group
+        effects:
+        - target: weaponGroups
+          choice: weapon-groups
+    - name: "proficiency with skill of choice and 1 language of choice"
+      rules: |
+        proficiency with skill of choice and 1 language of choice.
+      format: text
+      automation:
+        choices:
+        - key: skills
+          label: Skill proficiency
+          type: skill
+          rankBelow: 1
+        - key: language
+          label: Language
+          type: text
+        effects:
+        - target: skills
+          choice: skills
+          amount: 1
+        - target: proficiencies.languages
+          choice: language
     choice_layout:
       groups:
       - label: "Choose features"
@@ -123,6 +123,12 @@ entries:
       At 5th ranger level, pick 2 upgrades from the list below:
 
     options:
+    - name: "Always Ready"
+      rules: |
+        Your maximum amount of prepared maneuvers is increased by 3.
+    - name: "Armor Prep"
+      rules: |
+        While wearing armor, you gain 1 extra block at the start of combat.
     - name: "Barrier-Breaker"
       rules: |
         You gain advantage on checks made to break open or dismantle chains, restraints, doors, and portals. You gain a +2 bonus to saves made while in crumbling or breaking structures or environments.
@@ -156,12 +162,6 @@ entries:
               - crumbling-environment
           effects:
             rollBonus: 2
-    - name: "Armor Prep"
-      rules: |
-        While wearing armor, you gain 1 extra block at the start of combat.
-    - name: "Always Ready"
-      rules: |
-        Your maximum amount of prepared maneuvers is increased by 3.
     - name: "Contract Experience"
       rules: |
         You gain a +3 bonus to checks made to examine or construct contracts or documents of negotiation.
@@ -171,8 +171,8 @@ entries:
     - name: "Fire Cask"
       rules: |-
         You learn 2 new prep options:
-          * Fireflask - create a 25/50 throwing weapon that deals 4d6 fire damage on hit, ignite on crit, and afterwards also requires a dex save from creatures in a cone outwards from the target hit, or the area hit, taking half damage on a success.
           * Enhance Oils - you can enhance a fire damage dealing consumable, or 1d3 bolts that deal fire damage, granting it an extra die of fire damage. This can be done to an item up to twice.
+          * Fireflask - create a 25/50 throwing weapon that deals 4d6 fire damage on hit, ignite on crit, and afterwards also requires a dex save from creatures in a cone outwards from the target hit, or the area hit, taking half damage on a success.
     - name: "For Gold"
       rules: |
         If you are contractually obliged to capture or find a target, your attacks and attempts to track them gain a +1 bonus. You gain a +1 bonus to significant (subject to GM.) checks made to fulfill bets or deals.

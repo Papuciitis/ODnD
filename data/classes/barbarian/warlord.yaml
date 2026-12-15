@@ -21,9 +21,6 @@ entries:
       At 10th barbarian level, choose 2 upgrades from the list below:
 
     options:
-    - name: Cruelty
-      rules: |-
-        Your contender bonus is increased by 1 and applies to creatures who are subordinate to you.
     - name: "Battle Hardened"
       rules: |
         Your number of battle dice is increased by 2. Gain 2 extra barbarian traits (barbarian 2) upgrades.
@@ -51,6 +48,9 @@ entries:
     - name: "Booming Command"
       rules: |-
         When you successfully intimidate a creature, you can force them to immediately make a command that is not self-hurtful or harms their loved ones (subject to GM.) Creatures that are shaken or afraid of you have their duration increased by 2 units (rounds, minutes, hours)
+    - name: Cruelty
+      rules: |-
+        Your contender bonus is increased by 1 and applies to creatures who are subordinate to you.
     - name: "Fiendish Bargaining"
       rules: |-
         You may spend a rest die or 2 other class resources (battle dice, alchemy points, bardic inspiration dice) during a rest to attain an occult spell (max level equal to your character (max level of (character level - 1) / 2, rounded up), which uses your constitution or strength as the casting attribute. Only one such spell can be known at a time. Casting it requires a number of rest dice or class resource dice equal to its level, or you must take 1d6 necrotic damage per level of the spell. You can only do so up to as many times as your wisdom mod (min 1) per long rest.

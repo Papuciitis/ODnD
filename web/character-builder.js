@@ -25,13 +25,17 @@
     let equipmentView='catalog',itemLimit=48,focusedItem='',ownedQuery='',lastAdded='';
     const metadata = rules.metadata || {};
     const order = globalThis.EntryOrder;
-    const races = metadata.races || [], classes = metadata.classes || [], archetypes = metadata.archetypes || [];
+    const compareNames = (a,b) => order.compare({name:ruleName(a)},{name:ruleName(b)});
+    const compareLevels = (a,b) => order.compare({...a,name:ruleName(a)},{...b,name:ruleName(b)},'level-asc');
+    const alphabetic = values => [...values].sort(compareNames);
+    const compareText = (a,b) => compareNames({name:a},{name:b});
+    const races = alphabetic(metadata.races || []), classes = alphabetic(metadata.classes || []), archetypes = alphabetic(metadata.archetypes || []);
     const qualificationLabels = [...new Set((rules.catalog || []).filter(section=>section.key==='feats')
-      .flatMap(section=>section.entries || []).flatMap(entry=>globalThis.CharacterPrerequisites?.confirmations(entry) || []))];
+      .flatMap(section=>section.entries || []).flatMap(entry=>globalThis.CharacterPrerequisites?.confirmations(entry) || []))].sort(compareText);
     const itemEntries = () => (rules.catalog || []).flatMap(section => ["items","magic-items"].includes(section.key) ? (section.entries || []).map(entry => ({...entry,section:section.key,entryId:globalThis.MagicItems?.entryId(section.key,entry) || globalThis.RuleIdentity.entryId(section.key,entry)})) : []);
     let items=itemEntries();
     let weaponGroups=[];
-    const allSkills = Object.keys(globalThis.CharacterRules?.skillAbilities || {});
+    const allSkills = Object.keys(globalThis.CharacterRules?.skillAbilities || {}).sort(compareText);
     function applyOrderedSpellChoice(group,index,id){
       const candidate=copy(draft);
       rules.setOrderedSpellChoice(candidate.build.choices,group,index,id);
@@ -43,7 +47,7 @@
     const textInput = (path, value, type = "text", extra = "") => `<input type="${type}" data-builder-path="${escape(path)}" value="${escape(value)}" ${extra}>`;
     const selectedClass = () => classes.find(item => item.id === draft.build.classId);
     const selectedRace = () => races.find(item => item.id === draft.build.raceId);
-    const backgroundEntries = () => (rules.catalog || []).filter(section=>section.key==='backgrounds').flatMap(section=>(section.entries || []).map(entry=>({...entry,id:globalThis.RuleIdentity.entryId(section.key,entry)}))).sort((a,b)=>a.name.localeCompare(b.name));
+    const backgroundEntries = () => alphabetic((rules.catalog || []).filter(section=>section.key==='backgrounds').flatMap(section=>(section.entries || []).map(entry=>({...entry,id:globalThis.RuleIdentity.entryId(section.key,entry)}))));
 
     function ancestry() {
       const race = selectedRace(), backgrounds = backgroundEntries(), background = backgrounds.find(item=>item.id===draft.build.backgroundId);
@@ -68,7 +72,7 @@
         if(owner.training?.instrument)html+=field('Musical instrument',`<input type="text" data-builder-class-tool="${escape(owner.id)}" value="${escape(draft.build.classTools[owner.id] || '')}">`);
         if(!slots.length)html+=`<p class="muted">${current.archetypeLevels?.length?'The first '+escape(ruleName(current))+' archetype slot opens at class level '+current.archetypeLevels[0]+'.':'This source has no specified archetype slots.'}</p>`;
         html+=grid(slots.map((level,index)=>{
-          const value=saved[index] || '',eligible=archetypes.filter(item=>globalThis.CharacterRules.archetypeFitsSlot(item,current,level)).sort((a,b)=>order.compare(a,b,'level-asc')),selected=archetypes.find(item=>item.id===value);
+          const value=saved[index] || '',eligible=archetypes.filter(item=>globalThis.CharacterRules.archetypeFitsSlot(item,current,level)).sort(compareLevels),selected=archetypes.find(item=>item.id===value);
           const input=owner.id===cls.id?`data-builder-path="build.archetypes.${index}"`:`data-builder-class-archetype="${escape(owner.id)}" data-builder-choice-index="${index}"`;
           return `<div>${field(ruleName(current)+' level '+level+' archetype',`<select ${input}>${option('','Choose an archetype',!value)}${selected && !eligible.includes(selected)?option(value,ruleName(selected)+' — review eligibility',true,true):''}${eligible.map(item=>option(item.id,ruleName(item)+(item.status?' ('+item.status+')':''),item.id===value,saved.some((id,slot)=>slot!==index && id===item.id))).join('')}</select>`)}${selected?details(ruleName(selected)+': source details',selected.description || selected.status || selected.features?.map(feature=>({name:feature.name,details:feature.details}))):''}</div>`;
         }).join(''))+'</section>';
@@ -98,6 +102,7 @@
 
     function skillChoices(key, count, options,classId='') {
       const values = classId?draft.build.classSkills[classId] || []:draft.build[key] || [];
+      options = [...options].sort(compareText);
       return grid(Array.from({length:count},(_,index) => field(`${key === "skills" ? "Class" : "Ancestry"} skill ${index+1}`,`<select data-builder-skills="${key}" data-builder-skill-class="${escape(classId)}" data-builder-choice-index="${index}">${option("","Choose a skill",!values[index])}${options.map(name => option(name,name,name === values[index],values.some((value,other) => name === value && other !== index))).join("")}</select>`)).join(""));
     }
 
@@ -108,10 +113,11 @@
       if(!spec?.fields.length)return '';
       const controls=spec.fields.map(choice=>{
         const slots=spec.slots?.[choice.key] || spec.values[choice.key] || [];
+        const options=choice.choiceType==='ability'?choice.options:[...choice.options || []].sort(compareLevels);
         return Array.from({length:choice.count},(_,index)=>{
           if(!filter(choice,index))return '';
           const label=choice.label+(choice.count>1?' '+(index+1)+' / '+choice.count:'')+(choice.slotLabels?.[index]?' · '+choice.slotLabels[index]:'');
-          const input=choice.type==='text'?`<input type="text" data-builder-feat-choice data-feat-id="${escape(source.id)}" data-choice-key="${escape(choice.key)}" data-choice-slot="${index}" value="${escape(slots[index] || '')}">`:`<select data-builder-feat-choice data-feat-id="${escape(source.id)}" data-choice-key="${escape(choice.key)}" data-choice-slot="${index}">${optionTag('',choice.optional?'Optional':'Choose…',!slots[index])}${choice.options.map(item=>optionTag(item.id,ruleName(item)+(item.unavailableReason?' — '+item.unavailableReason:''),slots[index]===item.id,!!item.unavailableReason || slots.filter((id,other)=>id===item.id && other!==index).length>=(item.repeatLimit ?? (choice.repeat?100:1)))).join('')}</select>`;
+          const input=choice.type==='text'?`<input type="text" data-builder-feat-choice data-feat-id="${escape(source.id)}" data-choice-key="${escape(choice.key)}" data-choice-slot="${index}" value="${escape(slots[index] || '')}">`:`<select data-builder-feat-choice data-feat-id="${escape(source.id)}" data-choice-key="${escape(choice.key)}" data-choice-slot="${index}">${optionTag('',choice.optional?'Optional':'Choose…',!slots[index])}${options.map(item=>optionTag(item.id,ruleName(item)+(item.unavailableReason?' — '+item.unavailableReason:''),slots[index]===item.id,!!item.unavailableReason || slots.filter((id,other)=>id===item.id && other!==index).length>=(item.repeatLimit ?? (choice.repeat?100:1)))).join('')}</select>`;
           return field(label,input)+(choice.options || []).filter(item=>slots[index]===item.id && item.details).map(item=>'<div class="rule-body">'+renderRule(item.details)+'</div>').join('');
         }).join('');
       }).join('');
@@ -171,7 +177,7 @@
         const selected=task.selectedSlots || [],available=task.options.filter(item=>{
           const used=task.selected.filter(id=>id===item.id).length;
           return (showLocked || !item.unavailableReason) && used<(item.repeatLimit || 1) && (!featureQuery || (ruleName(item)+' '+JSON.stringify(optionRules(item))).toLowerCase().includes(featureQuery.toLowerCase()));
-        });
+        }).sort(compareLevels);
         const preview=task.options.find(item=>item.id===focusedOption) || task.options.find(item=>task.selected.includes(item.id)) || available[0];
         const previewUsed=preview?task.selected.filter(id=>id===preview.id).length:0;
         const canAdd=preview && !preview.unavailableReason && previewUsed<(preview.repeatLimit || 1) && task.selected.length<task.count;
@@ -200,7 +206,7 @@
       const matching=selection.eligible.filter(entry=>{
         const info=casting.spellInfo(entry,derived.casting.profile.tradition);
         return (spellKind==='cantrips'?info.cantrip:!info.cantrip) && (spellLevel==='' || String(info.level)===spellLevel) && words.every(word=>(entry.name+' '+JSON.stringify(entry.details)+' '+(globalThis.RulePresentation?.spellUpgradeTerms(entry) || '')).toLowerCase().includes(word));
-      }).sort((a,b)=>casting.spellInfo(a,derived.casting.profile.tradition).level-casting.spellInfo(b,derived.casting.profile.tradition).level || a.name.localeCompare(b.name));
+      }).sort((a,b)=>casting.spellInfo(a,derived.casting.profile.tradition).level-casting.spellInfo(b,derived.casting.profile.tradition).level || compareNames(a,b));
       const picked=matching.find(entry=>casting.spellId(entry)===spellToAdd) || matching.find(entry=>!draft.spells.some(row=>row.entryId===casting.spellId(entry))) || matching[0];
       const pickedId=picked?casting.spellId(picked):'',already=draft.spells.some(row=>row.entryId===pickedId && row.classId===derived.casting.classId);
       const reason=picked&&!already?casting.spellLearningError(draft,derived,rules.catalog,picked):'';
@@ -239,7 +245,7 @@
 
     function matchingEquipment() {
       const words = itemQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      return items.filter(item => (!itemCategory || equipmentCategory(item) === itemCategory) && words.every(word => `${item.name} ${item.group} ${item.details?.type || ""}`.toLowerCase().includes(word)));
+      return alphabetic(items.filter(item => (!itemCategory || equipmentCategory(item) === itemCategory) && words.every(word => `${item.name} ${item.group} ${item.details?.type || ""}`.toLowerCase().includes(word))));
     }
 
     function equipmentCount() {
@@ -274,7 +280,7 @@
       if(host)host.innerHTML=equipmentResults();else render();
     }
     function ownedEquipment() {
-      const matching=draft.inventory.map((row,index)=>({row,index})).filter(({row})=>row.name.toLowerCase().includes(ownedQuery.toLowerCase()));
+      const matching=draft.inventory.map((row,index)=>({row,index})).filter(({row})=>row.name.toLowerCase().includes(ownedQuery.toLowerCase())).sort((a,b)=>compareNames(a.row,b.row));
       const picked=matching.find(({row})=>row.id===focusedItem) || matching[0];
       if(picked)focusedItem=picked.row.id;
       let preview='<p>Choose equipment from the catalog to start your pack.</p>';
@@ -497,7 +503,7 @@
         const group=entry.section === "magic-items" ? entry.details?.weapon_group : entry.group;
         const profile=globalThis.MagicItems?.equipment(entry,rules.catalog) || entry;
         return group && profile.details?.damage && profile.details?.type ? [group] : [];
-      }))].sort();
+      }))].sort(compareText);
       draft = rules.enable(copy(character)); stage = "Ancestry"; open = true; isNew = !!fresh; itemToAdd = ""; itemQuery = ""; itemCategory = "";equipmentView='catalog';itemLimit=48;focusedItem='';ownedQuery='';lastAdded='';spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';showLocked=false;optionLimit=36;globalThis.CharacterFeats?.recordUpgradeSources?.(draft,rules.derive(draft));render(); return true;
     }
     function cancel() { if (!open) return false; open = false; draft = null; onCancel(); return true; }

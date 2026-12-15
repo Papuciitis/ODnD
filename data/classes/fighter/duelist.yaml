@@ -20,36 +20,36 @@ entries:
       At 5th level, choose 3 upgrades from the list below:
 
     options:
+    - name: Belligerence
+      rules: |
+        Your slam and pummel attacks now deal full damage. Your shove and hook maneuvers have their DC increased by 1.
     - name: "Expert Cleave"
       rules: |
         Cleave can target 1 additional creature.
     - name: Footwork
       rules: |
         The distance of movement maneuvers such as lunge, sidestep, or slash have their movement or distance increased by 5 ft.
-    - name: "Perfect Form"
-      rules: |
-        The block DC of your weapons is increased by 1. You gain a +1 bonus to block checks.
-    - name: Belligerence
-      rules: |
-        Your slam and pummel attacks now deal full damage. Your shove and hook maneuvers have their DC increased by 1.
-    - name: "Power Strikes"
-      rules: |
-        The critical range of your chop attacks is increased by 1, and your crush maneuvers critically strike if the target rolls a natural 1.
-    - name: "Wind Strikes"
-      rules: |-
-        The swift and double-strike now have a third attack that triggers if both previous attacks hit. All-in provides an extra free attack.
     - name: Momentum
       rules: |
         All weapons you wield have the ram property.
-    - name: "Pursue Mastery"
-      rules: |
-        Learn 3 extra fighting skills.
     - name: Overpowering
       rules: |
         Your overpower damage dice count and size category are increased by 1.
+    - name: "Perfect Form"
+      rules: |
+        The block DC of your weapons is increased by 1. You gain a +1 bonus to block checks.
+    - name: "Power Strikes"
+      rules: |
+        The critical range of your chop attacks is increased by 1, and your crush maneuvers critically strike if the target rolls a natural 1.
+    - name: "Pursue Mastery"
+      rules: |
+        Learn 3 extra fighting skills.
     - name: "Stamina Reserves"
       rules: |-
         You have a number of stamina points per rest equal to your highest physical ability score. You can spend a stamina point in place of a bonus or move action for a weapon maneuver.
+    - name: "Wind Strikes"
+      rules: |-
+        The swift and double-strike now have a third attack that triggers if both previous attacks hit. All-in provides an extra free attack.
   - name: "Extra Reaction"
     rules: At 6th level, you gain an extra reaction.
   - name: "Overcome Adversity"
