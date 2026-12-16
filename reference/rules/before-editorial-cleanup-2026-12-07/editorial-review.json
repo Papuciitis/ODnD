@@ -1,0 +1,533 @@
+{
+  "date": "2026-12-07",
+  "source_revisions": [
+    "f7e6126aa0e485d48ff806736387a5813ef36dc8",
+    "762e4b3"
+  ],
+  "reviewed_other_current_entries": 1802,
+  "original_scope_coverage": {
+    "expected": 1787,
+    "reviewed_occurrences": 1787,
+    "unique_reviewed": 1787,
+    "by_family": {
+      "characters": 378,
+      "equipment": 708,
+      "general": 131,
+      "monsters": 570
+    },
+    "missing": [],
+    "duplicates": [],
+    "source_files": 170
+  },
+  "archive_validation": {
+    "manifest_files": 186,
+    "unique_manifest_paths": 186,
+    "sha256_verified": 186,
+    "hash_failures": [],
+    "backup_files_written": false
+  },
+  "independent_raw_source_audit": "PASS: Complete unique coverage; all archived originals hash-exact; every final changed scalar is traced to documented editorial/reference/integration steps; no unexplained authored numeric/effect change or lost playable restriction found. Editorial prose is intentionally changed, and the explicit integration exceptions are recorded rather than described as byte-identical mechanics.",
+  "ordinary_spells": {
+    "expected": 568,
+    "baseline": 568,
+    "current": 568,
+    "source_files": 35,
+    "body_differences": [],
+    "link_only_differences": [
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_animate_skull\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "animated skull"
+        },
+        "after": {
+          "monster": "Animated Skull"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-7e233573b5b8a6607e47\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_conjure_minor_wisp\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Minor wisp"
+        },
+        "after": {
+          "monster": "Minor Wisp"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-ed1637722097fcbf5d33\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_create_skeleton\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "animated skeleton"
+        },
+        "after": {
+          "monster": "Animated Skeleton"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-dc32b9e3e958fb4693fc\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"occult_mud_servant\"]",
+        "path": [
+          "summon_links",
+          1
+        ],
+        "before": {
+          "monster": "mud golem"
+        },
+        "after": {
+          "monster": "Mud Golem"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-96956e55fda7b92429c8\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_create_undead\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "raised undead"
+        },
+        "after": {
+          "monster": "Raised Undead"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-d199fe1e9266c9843316\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_lesser_skeleton\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Lesser skeleton"
+        },
+        "after": {
+          "monster": "Lesser Skeleton"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-f61c957f3099371c3586\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_animate_arcane_golem\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "animated golem"
+        },
+        "after": {
+          "monster": "Animated Golem"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-1168c879fe39b857f540\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_create_undead_warrior\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "undead warrior"
+        },
+        "after": {
+          "monster": "Undead Warrior"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-b8624f9289c5e161bd13\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_elemental\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "summoned arcane elemental"
+        },
+        "after": {
+          "monster": "Summoned Arcane Elemental"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-fc5129af2abeb15c96f3\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"occult_meld_to_the_void\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Servant wisp"
+        },
+        "after": {
+          "monster": "Servant Wisp"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-7bac485b621c281834f3\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_animate_item\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Animated item"
+        },
+        "after": {
+          "monster": "Animated Item"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-57292ff8213dfeb8f4e6\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_raise_zombies\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "shambling undead"
+        },
+        "after": {
+          "monster": "Shambling Undead"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-3ce34c8be0bc7845e8fc\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"mystic_necrofungus\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Necrofungus undead"
+        },
+        "after": {
+          "monster": "Necrofungus Undead"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-714c18b7eb7c5a725515\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_siege_golem\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Siege golem"
+        },
+        "after": {
+          "monster": "Siege Golem"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-06aeb373fa1abaf72e39\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_shadow_apparition\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Shadow apparition"
+        },
+        "after": {
+          "monster": "Shadow Apparition"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-fe58160cf70b28f2dc74\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_skeletal_servant\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "skeleton servant"
+        },
+        "after": {
+          "monster": "Skeleton Servant"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-85da718543af9cdc8a9d\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_greater_elemental\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Greater elemental"
+        },
+        "after": {
+          "monster": "Greater Elemental"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-16e31e7ffc06ad0f41e1\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_greater_elemental\"]",
+        "path": [
+          "summon_links",
+          1
+        ],
+        "before": {
+          "monster": "greater ice elemental"
+        },
+        "after": {
+          "monster": "Greater Ice Elemental"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-68b4fe417a387c7e57dd\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_greater_elemental\"]",
+        "path": [
+          "summon_links",
+          2
+        ],
+        "before": {
+          "monster": "greater fire elemental"
+        },
+        "after": {
+          "monster": "Greater Fire Elemental"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-57c64086964caea4a9bb\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_greater_elemental\"]",
+        "path": [
+          "summon_links",
+          3
+        ],
+        "before": {
+          "monster": "greater wind elemental"
+        },
+        "after": {
+          "monster": "Greater Wind Elemental"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-e2cfd2ab0df386b2b815\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_greater_elemental\"]",
+        "path": [
+          "summon_links",
+          4
+        ],
+        "before": {
+          "monster": "greater lightning elemental"
+        },
+        "after": {
+          "monster": "Greater Lightning Elemental"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-c6ed399982c7453e62b1\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_greater_elemental\"]",
+        "path": [
+          "summon_links",
+          5
+        ],
+        "before": {
+          "monster": "greater crystal elemental"
+        },
+        "after": {
+          "monster": "Greater Crystal Elemental"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-58c809cc4384db937798\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_summon_cosmic_trigon\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "cosmic trigon"
+        },
+        "after": {
+          "monster": "Cosmic Trigon"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-5b597e75937e18bcbf64\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"mystic_rile_dark_spirits\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Dark spirit"
+        },
+        "after": {
+          "monster": "Dark Spirit"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-c6c16a4b8a6e16f6bf83\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"occult_bind_wraith\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Bound wraith"
+        },
+        "after": {
+          "monster": "Bound Wraith"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-622d3577b4b11aac4a80\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"occult_spawn_spiderlings\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "Poisoned spiderling"
+        },
+        "after": {
+          "monster": "Poisoned Spiderling"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-f38e92fcfcbb11a9acdd\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"arcane_animate_zombie\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "shambling undead"
+        },
+        "after": {
+          "monster": "Shambling Undead"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-3ce34c8be0bc7845e8fc\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"oath_behold_the_eidolon\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "baseline eidolon"
+        },
+        "after": {
+          "monster": "Baseline Eidolon"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-2fefc63c9172cd59765a\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"occult_raise_occult_skeleton\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "animated skeleton"
+        },
+        "after": {
+          "monster": "Animated Skeleton"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-dc32b9e3e958fb4693fc\"]"
+      },
+      {
+        "entryId": "[\"spells\",\"id\",\"occult_bound_imp\"]",
+        "path": [
+          "summon_links",
+          0
+        ],
+        "before": {
+          "monster": "arcane imp"
+        },
+        "after": {
+          "monster": "Arcane Imp"
+        },
+        "target_entryId_unchanged": "[\"monsters\",\"id\",\"mon-0a191f0ff80ebff5137b\"]"
+      }
+    ],
+    "method": "Read-only per-spell source normalization against the pre-task compiled catalog; no full catalog/runtime build."
+  },
+  "integration_exceptions": [
+    {
+      "kind": "explicit stable native choice IDs",
+      "count": 8,
+      "proof": "Every new id equals its exact original implicit fallback name; display names may change independently.",
+      "record": "native-choice-display-ids.json"
+    },
+    {
+      "kind": "empty UI-only note removal",
+      "count": 3,
+      "proof": "Each deleted sole notes item becomes empty only after the exact logged non-rule UI fragment removal; no playable rule text is removed.",
+      "record": "compendium-editorial-root-corrections.json"
+    },
+    {
+      "kind": "named option-selector key correction",
+      "count": 29,
+      "proof": "Every renamed mapping key follows an exact recorded display-reference correction, at the same dictionary position, with list order/values preserved.",
+      "records": [
+        "compendium-editorial-format-text-fix-report.json",
+        "compendium-editorial-reference-followup.json"
+      ]
+    },
+    {
+      "kind": "genuine source stub restored",
+      "count": 1,
+      "proof": "Shadow Mage Consume Light rules remain exactly the original You; no effect was invented.",
+      "record": "compendium-editorial-root-corrections.json"
+    },
+    {
+      "kind": "prose-parser level neutrality",
+      "count": 3,
+      "proof": "Empath original introductory phrase restored; Fury and Pilgrim keep the same printed numeric level with revised heading punctuation. Exact corrections are traced.",
+      "record": "compendium-editorial-root-corrections.json"
+    }
+  ],
+  "upstream_additions": {
+    "reviewed_entries": 15,
+    "source_backups": 7,
+    "declared_minor_scalar_changes": 12,
+    "audit": "PASS",
+    "previous_edits_preserved": true,
+    "character_asset_identical": true
+  },
+  "final_whitespace_cleanup": {
+    "copied_spell_effect_scalars": 2,
+    "only_change": "Remove spaces on otherwise empty lines; all words, lists and numeric tokens unchanged."
+  },
+  "structured_calculations": {
+    "residual_differences": 0,
+    "comparison": "Normalize documented current names, source references and derived IDs; exclude display prose/labels/notes and level-source provenance. All numeric unlock levels, bonuses, conditional effects, choice/tree structure and resource rules retained."
+  },
+  "pending_reviews": {
+    "previous": 509,
+    "current": 660,
+    "rule_question_cards": 151,
+    "question_strings": 165,
+    "previous_spell_questions": 68,
+    "additional_cards": 83,
+    "additional_questions": 97,
+    "all_targets_resolved": true,
+    "duplicate_group_labels_unified": true
+  },
+  "catalog_version": "catalog-c54d48d3918d",
+  "validation": {
+    "python_tests": 725,
+    "javascript_browser_tests": 1084,
+    "full_local_suites": "passed",
+    "portable_static_build": "passed",
+    "browser_review_controls_and_tree": "passed",
+    "independent_code_review": "approved",
+    "independent_raw_source_review": "passed",
+    "git_whitespace": "passed"
+  }
+}

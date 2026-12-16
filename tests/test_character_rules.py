@@ -1,4 +1,6 @@
-"""Character metadata follows the house-rule catalog, including its draft limits."""
+"""Character mechanics compile stable authored examples, including draft limits."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data
 
 import importlib
 import importlib.util
@@ -7,21 +9,16 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from compiler import compile_data
 
-
-ROOT = Path(__file__).resolve().parents[1]
-
-
-class CharacterRulesTests(unittest.TestCase):
+class CharacterRulesTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sections = compile_data(ROOT / "data")
+        cls.sections = compile_data()
 
     def catalog(self, sections=None):
-        self.assertIsNotNone(importlib.util.find_spec("character_rules"),
+        self.assertIsNotNone(importlib.util.find_spec("odnd.character.character_rules"),
                              "The build needs a source-derived character metadata compiler")
-        return importlib.import_module("character_rules").compile_character_rules(sections or self.sections)
+        return importlib.import_module("odnd.character.character_rules").compile_character_rules(sections or self.sections)
 
     def entry(self, kind, name):
         return next(item for item in self.catalog()[kind] if item["name"] == name)
@@ -171,8 +168,6 @@ entries:
                             self.assertFalse(definition.get("grants"))
                             records.append(source)
         self.assertCountEqual(grants, [
-            ("Fighter", "Fighting skills", 1, "Hex training III", "hex", 1, 1, False, False),
-            ("Fighter", "Fighting skills", 1, "Hex training III", "hex", 1, 1, False, False),
             ("Monk", "Pursuant of the ways", 1, "Hex discipline", "hex", 1, 1, False, False),
             ("Hex warrior", "Hex warrior II", 6, None, "hex", 1, 1, False, False),
             ("Incanter", "Occult insight", 5, "expanded cantrips", "cantrip", 1, 1, False, False),
@@ -346,7 +341,15 @@ entries:
                          ["Armor training", "Weapon expertise", "Battle engineering", "Survival training", "Tactical training"])
         self.assertNotIn("Alchemists kit", [item["name"] for item in choice["options"]])
         self.assertIn("Armor heft", [item["name"] for item in choice["options"]])
-        self.assertIn("Brutal tactics", [item["name"] for item in choice["options"]])
+        defense = next(item for item in choice["options"] if item["name"] == "Self defense training")
+        brawl = next(item for item in choice["options"] if item["name"] == "Brawl tactics")
+        self.assertEqual(brawl["requires"], [defense["id"]])
+        removed = {
+            "Rudimentary arcane ward training", "Crude counterspell", "Sigil training", "Cantrip training",
+            "Hex training", "Hex training II", "Hex training III", "Vital strike", "Brutal tactics",
+            "Critical mastery", "Improved vital strike",
+        }
+        self.assertTrue(removed.isdisjoint(item["name"] for item in choice["options"]))
         self.assertIn("Heavy armor training", armor["details"])
 
     def test_cumulative_choice_counts_include_every_level_and_class_improvement(self):
@@ -390,8 +393,8 @@ entries:
 
     def test_spellblade_belongs_to_occultist_at_explicit_fifth_level(self):
         spellblade = self.entry("archetypes", "Spellblade")
-        self.assertEqual((spellblade["className"], spellblade["minLevel"]), ("Occultist", 5))
-        self.assertEqual(spellblade["minLevelSource"], "explicit")
+        self.assertEqual((spellblade["className"], spellblade["archetypeLevel"]), ("Occultist", 5))
+        self.assertEqual(spellblade["archetypeLevelSource"], "explicit")
         art = next(item for item in spellblade["features"] if item["name"] == "Spell-blade art")
         self.assertEqual(art["level"], 5)
         self.assertEqual(art["choices"][0]["count"], 1)
@@ -423,24 +426,25 @@ entries:
         pursuant = next(item for item in monk["features"] if item["name"] == "Pursuant of the ways")
         self.assertEqual(pursuant["choices"][0]["count"], 2)
 
-    def test_declared_archetype_minimum_level_is_independent_of_its_first_feature(self):
+    def test_declared_archetype_stage_is_independent_of_its_first_feature(self):
         sections = [{"key": "classes", "entries": [
             {"name": "Renamed host", "group": "Base class", "details": {"sections": [
-                {"heading": "Archetype choice", "body": "At 4th level, choose an archetype."}]}},
+                {"heading": "Archetype choice", "body": "At 4th level, choose an archetype."},
+                {"heading": "Later archetype choice", "body": "At 7th level, choose an archetype."}]}},
             {"name": "Renamed path", "group": "Renamed host archetypes", "details": {
-                "minimum_level": 4, "sections": [
+                "archetype_level": 4, "sections": [
                     {"heading": "First path feature", "body": "At 5th level, gain a feature."}]}},
         ]}]
         path = self.catalog(sections)["archetypes"][0]
-        self.assertEqual(path["minLevel"], 4)
+        self.assertEqual(path["archetypeLevel"], 4)
         self.assertEqual(path["features"][0]["level"], 5)
         details = sections[0]["entries"][1]["details"]
         for invalid in (False, 0, "4.5"):
-            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "minimum_level"):
-                details["minimum_level"] = invalid
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "archetype_level"):
+                details["archetype_level"] = invalid
                 self.catalog(sections)
-        del details["minimum_level"]
-        self.assertEqual(self.catalog(sections)["archetypes"][0]["minLevel"], 5)
+        del details["archetype_level"]
+        self.assertEqual(self.catalog(sections)["archetypes"][0]["archetypeLevel"], 7)
 
     def test_cleric_oaths_are_a_single_choice_instead_of_automatic_features(self):
         features = self.entry("classes", "Cleric")["features"]
@@ -469,8 +473,8 @@ entries:
         self.assertTrue(self.entry("classes", "Monk")["warnings"])
         artificer = self.entry("archetypes", "Artificer")
         self.assertEqual(artificer["status"], "Unfinished draft")
-        self.assertEqual(artificer["minLevel"], 1)
-        self.assertEqual(artificer["minLevelSource"], "parent fallback")
+        self.assertEqual(artificer["archetypeLevel"], 1)
+        self.assertEqual(artificer["archetypeLevelSource"], "parent fallback")
         self.assertEqual(artificer["features"], [])
 
     def test_metadata_preserves_original_feature_details_and_stable_unique_ids(self):

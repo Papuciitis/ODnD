@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
-const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),plain=x=>JSON.parse(JSON.stringify(x));
+const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,plain=x=>JSON.parse(JSON.stringify(x));
 function context(){const b=vm.createContext({crypto:require('node:crypto').webcrypto});for(const name of ['magic-items','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-automation','character-feats','character-rules','character-checks'])vm.runInContext(fs.readFileSync(path.join(root,'web',name+'.js'),'utf8'),b);return b;}
 const entry=(section,name)=>catalog.find(s=>s.key===section).entries.find(e=>e.name===name),definition=(section,name)=>metadata.automation.sources[entry(section,name).entryId];
 test('published feats and backgrounds expose reusable contextual declarations',()=>{

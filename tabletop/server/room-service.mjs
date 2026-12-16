@@ -6,6 +6,7 @@ export class MemoryStore {
   async get(key) { return copy(this.values.get(key)); }
   async put(key,value) { this.values.set(key,copy(value)); }
   async delete(key) { this.values.delete(key); }
+  async deleteAll() { this.values.clear(); }
 }
 
 // Every adapter shares this service. Queue mutations so reads, validation and
@@ -60,7 +61,7 @@ export class RoomService {
       if (hash===room.auth.ownerHash) return project(room,await this.actor(room,key));
       let guest=room.auth.guests[hash];
       if (!guest) {
-        if (room.players.length>=LIMITS.players) throw new RoomError('This prototype supports 12 players per game.',409);
+        if (room.players.length>=LIMITS.players) throw new RoomError('A table supports up to 12 players.',409);
         if (room.scene.tokens.length>=LIMITS.tokens) throw new RoomError('This scene is full. Ask the DM to remove a token.',409);
         guest={id:uid(),name:label(name,'Adventurer',32)};
         room.auth.guests[hash]=guest;
@@ -75,6 +76,13 @@ export class RoomService {
     });
   }
   view(key) { return this.run(async()=>{const room=await this.read();return project(room,await this.actor(room,key));}); }
+  deleteCampaign(key) {
+    return this.run(async()=>{
+      const room=await this.read();requireDM(await this.actor(room,key));
+      await this.storage.deleteAll();
+      return {deleted:true};
+    });
+  }
   command(key,command) {
     return this.run(async()=>{
       const room=await this.read(), actor=await this.actor(room,key);
@@ -131,7 +139,7 @@ export class RoomService {
   importCampaign(key,backup) {
     return this.run(async()=>{
       const room=await this.read(),actor=await this.actor(room,key);requireDM(actor);
-      if (!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION) throw new RoomError('Choose a version 1 Vara tabletop campaign backup.');
+      if (!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION) throw new RoomError('Choose a version 1 ODnD tabletop campaign backup.');
       if (JSON.stringify(backup).length>LIMITS.backup) throw new RoomError('This backup is too large.');
       const scene=importedScene(backup.scene);
       if (backup.mapDataUrl) validateImage(backup.mapDataUrl);

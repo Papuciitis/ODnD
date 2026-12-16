@@ -1,13 +1,14 @@
 """Sequential training declarations are validated before reaching the browser."""
+
+from tests.fixture_data import FixtureTestCase
 from copy import deepcopy
 import unittest
 
 try:
-    from character_training import training_progressions
+    from odnd.character.character_training import training_progressions
 except ImportError:
     training_progressions = None
-
-from character_automation import effects
+from odnd.character.character_automation import effects
 
 
 def progression(**changes):
@@ -19,7 +20,7 @@ def progression(**changes):
         "terminal": {"id": "bonus", "label": "Block bonus", "effects": {"blockCheck": "2"}}, **changes}
 
 
-class TrainingProgressionSchemaTests(unittest.TestCase):
+class TrainingProgressionSchemaTests(FixtureTestCase):
     def test_malformed_proficiency_container_has_a_source_labeled_error(self):
         with self.assertRaisesRegex(ValueError, "Fixture training"):
             training_progressions([progression(proficiency=[])], "Fixture training", effects)

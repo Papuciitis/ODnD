@@ -1,0 +1,54 @@
+section: monsters
+entries:
+- name: Dragonkin Runestaff Envoy
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=36
+  encounter_theme: Magic & artifice
+  meta: Medium humanoid, unaligned
+  size: Medium
+  type: humanoid
+  alignment: unaligned
+  cr: '4'
+  ac: '14'
+  hp: '33'
+  speed: 40 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '12'
+    dex: '18'
+    con: '12'
+    int: '14'
+    wis: '14'
+    cha: '20'
+  proficiency_bonus: '+2'
+  senses: passive Perception 12
+  languages: Common, Draconic
+  traits: []
+  actions:
+  - name: Arcane Lance
+    description: 'Ranged attack: +7 to hit, range 60/120 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5
+      force damage. '
+  - name: Iron Runestaff
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d3 + 2 bludgeoning damage. If ignited, an additional 1d6 fire damage. Current Quarterstaff: Two-handed, Balanced. Source fixed +2 damage retained for the runestaff.
+  - name: Innate Spellcasting (3/day total)
+    description: |-
+      Casts one linked spell, using CHA and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +1, DEX +4, CON +1, INT +2, WIS +2, CHA +5
+  casting_ability: CHA
+  spell_attack: '+7'
+  spell_save_dc: '15'
+  bonus_actions:
+  - name: Ignite Iron
+    description: |-
+      Ignites its own held runestaff for 1 minute, adding the stated fire damage to its unblocked strikes. The effect ends when it releases the staff and cannot be transferred to allies. This is a monster trait, not a spell added to the player catalogue.
+  spell_references:
+  - name: "Point Lightning"
+    group: Arcane spells
+  - name: "Healing Wish"
+    group: Mystic spells
+  - name: Shield
+    group: Arcane spells

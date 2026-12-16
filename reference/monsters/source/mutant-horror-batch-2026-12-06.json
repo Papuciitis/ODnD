@@ -1,0 +1,126 @@
+{
+  "batch": {
+    "id": "2026-12-06-mutant-horrors",
+    "label": "Mutants and deep-dungeon horrors",
+    "order": 14
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Many-Eyed Maw Demon",
+      "source_name": "Chaos Eater",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        10
+      ],
+      "family": "data/monsters/fiends.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 10 / Chaos Eater",
+      "cr": "2",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Keep formal type separate from family placement and lore.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Natural armor supplies no equipment Block/training. Pike Slime alone has its declared trained shield contribution; source Shieldwall changes Dexterity saves rather than Block checks.",
+        "Source frightened maps to current Afraid/fear-stage immunity, exhaustion to Fatigue/Exhausted, and restrained to Snared with Grappled only where appropriate. Poisoned uses current rules. Shocked uses its full current rules including low-CON fainting. Expiring start-turn effects end before a new exposure save. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical effects are classified in playable text. No generic fiend/ooze/dragon immunities, lore-only regeneration, special senses, new player spells or equipment entries are inferred.",
+        "Keep the source’s actual lack of damage/condition immunity lines; no generic demon defenses or darkvision are added. Corroding Spray has no HP damage. Its uniformly selected worn-armor/wielded-weapon pool excludes shields unless used as weapons, uses separate permanent penalties and destruction at five, without material/magical exceptions or changes to hit/Block before destruction. Weapon corrosion is applied once to the primary weapon-damage component, not each added rider.",
+        "Complete tentaclaw capacity, escape/carrying and gullet timing without a new swallow attack or initial save. Toss ends the holding limb’s grapple and uses current Blinded/Snared; no unprinted suffocation is added. Inside damage uses normal defenses, a cumulative 20-damage-per-turn threshold and one end-turn Constitution retry, failing when no save can be made. Corpse extraction/ejection endpoints and stopping acid on death are explicit completions. Voluntary regurgitation uses an action and a dead victim retains the single gullet slot until removed.",
+        "Toss and Eat releases every one of this demon’s tentaclaw holds on the swallowed victim, freeing all those limbs while preserving its hold on any other creature."
+      ]
+    },
+    {
+      "name": "Unstable Flesh Mutant",
+      "source_name": "Chaos Spawn",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        11
+      ],
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 11 / Chaos Spawn",
+      "cr": "2",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Keep formal type separate from family placement and lore.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Natural armor supplies no equipment Block/training. Pike Slime alone has its declared trained shield contribution; source Shieldwall changes Dexterity saves rather than Block checks.",
+        "Source frightened maps to current Afraid/fear-stage immunity, exhaustion to Fatigue/Exhausted, and restrained to Snared with Grappled only where appropriate. Poisoned uses current rules. Shocked uses its full current rules including low-CON fainting. Expiring start-turn effects end before a new exposure save. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical effects are classified in playable text. No generic fiend/ooze/dragon immunities, lore-only regeneration, special senses, new player spells or equipment entries are inferred.",
+        "Retain the additive 4d6 feet on top of base 20 for only that turn, exact feet without a hidden multiplier or recurring accumulation. Multiattack rolls 1d4 attacks per action, with an independent uniformly selected B/P/S type per strike. The type is selected before the attack to avoid choosing after defenses are known.",
+        "Fear triggers on all creatures at their start within range, without an invented visual gate; immunity is individual and granted only by success for one hour. Current fear immunity includes all three stages, but no other aberration immunities are inferred. Old fear expires before a new exposure save."
+      ]
+    },
+    {
+      "name": "Madness Chimera",
+      "source_name": "Jabberslythe",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        28
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 28 / Jabberslythe",
+      "cr": "7",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Keep formal type separate from family placement and lore.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Natural armor supplies no equipment Block/training. Pike Slime alone has its declared trained shield contribution; source Shieldwall changes Dexterity saves rather than Block checks.",
+        "Source frightened maps to current Afraid/fear-stage immunity, exhaustion to Fatigue/Exhausted, and restrained to Snared with Grappled only where appropriate. Poisoned uses current rules. Shocked uses its full current rules including low-CON fainting. Expiring start-turn effects end before a new exposure save. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical effects are classified in playable text. No generic fiend/ooze/dragon immunities, lore-only regeneration, special senses, new player spells or equipment entries are inferred.",
+        "Preserve Huge size with 19d10 + 76 HP and DEX 7/check −2. Source Madness table leaves spare movement/bonus actions in attack branches unspecified; complete it as the whole turn’s controlled behavior, retaining defensive Block/automatic rules, a single attack rather than Multiattack, eight compass directions, safe legal movement and uniformly selected other targets. The owner-only aura exclusion is a declared completion, without generic charm/confusion immunity.",
+        "No-reaction maps to full current Shocked; old duration expires before exposure. Bile Blood is actual positive piercing/slashing damage within 5 ft., once per event and not limited to weapons/reactions. Tongue DC 15, one-victim capacity, action escape, legal pull endpoints and carrying are declared completions from its +7 attack/STR 4/PB 3, without extra Snared or a size immunity. Fixed short claw poison has no invented retry or one-minute extension.",
+        "Madness attack outcomes include any legal available single melee attack, including an unarmed strike. On 8–9 it must select an attack with a legal other-creature target when one exists. Repeated tongue hits on an already-adjacent target leave that target in its current legal space."
+      ]
+    },
+    {
+      "name": "Pike Slime",
+      "source_name": "Phalanx",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        38
+      ],
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 38 / Phalanx",
+      "cr": "1",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Keep formal type separate from family placement and lore.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Natural armor supplies no equipment Block/training. Pike Slime alone has its declared trained shield contribution; source Shieldwall changes Dexterity saves rather than Block checks.",
+        "Source frightened maps to current Afraid/fear-stage immunity, exhaustion to Fatigue/Exhausted, and restrained to Snared with Grappled only where appropriate. Poisoned uses current rules. Shocked uses its full current rules including low-CON fainting. Expiring start-turn effects end before a new exposure save. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical effects are classified in playable text. No generic fiend/ooze/dragon immunities, lore-only regeneration, special senses, new player spells or equipment entries are inferred.",
+        "Retain formal monstrosity type and Medium size with 4d10 + 8 HP; its slime appearance supplies no ooze immunities, Amorphous or HP regeneration. Map its printed shield to a trained current Kite shield, with natural AC 14 plus 2 shield retained as fixed AC 16, 1 shield Block and STR 3 + PB 2 check +5. Anatomy supports pike/shield together; no player equipment or extra shield maneuvers are granted.",
+        "Shieldwall counts other allied Pike Slimes, cap +5 AC/Dex saves, not Block. Bulwark uses a reaction only after a successful qualifying Dex-half-damage save with two allies nearby; no failure benefit is added. Regenerating Weapon supplies one start-turn pike if needed and no mid-turn extra throw or HP regeneration. Source Multiattack is melee-only."
+      ]
+    },
+    {
+      "name": "Tentacled Guardian",
+      "source_name": "Pisaca",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        39
+      ],
+      "family": "data/monsters/humanoid-horrors.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 39 / Pisaca",
+      "cr": "1/4",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Keep formal type separate from family placement and lore.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Natural armor supplies no equipment Block/training. Pike Slime alone has its declared trained shield contribution; source Shieldwall changes Dexterity saves rather than Block checks.",
+        "Source frightened maps to current Afraid/fear-stage immunity, exhaustion to Fatigue/Exhausted, and restrained to Snared with Grappled only where appropriate. Poisoned uses current rules. Shocked uses its full current rules including low-CON fainting. Expiring start-turn effects end before a new exposure save. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical effects are classified in playable text. No generic fiend/ooze/dragon immunities, lore-only regeneration, special senses, new player spells or equipment entries are inferred.",
+        "Keep printed monstrosity type in the Humanoid Horrors family, the exact previous-life creature-understanding language, and blind-beyond-30-ft. blindsight. No speech prohibition, swim speed, Soaked, immunities or Multiattack is inferred. Its grapple bars attacks against any other target, including Water Jet. One-hold capacity, escape/carrying and release are explicit completions."
+      ]
+    },
+    {
+      "name": "Shardscale Dragon",
+      "source_name": "Shard Dragon",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        45
+      ],
+      "family": "data/monsters/dragons.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 45 / Shard Dragon",
+      "cr": "20",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills, attack bonuses/dice, defenses and source CR, including irregular totals. No source prints PB; derive current PB from CR without recalculating printed bonuses. Keep formal type separate from family placement and lore.",
+        "Ordinary attack Block DC is printed attack bonus +8. Damage and explicitly unblocked-strike riders need unblocked strikes; automatic and saving-throw-only effects have no Block. Natural armor supplies no equipment Block/training. Pike Slime alone has its declared trained shield contribution; source Shieldwall changes Dexterity saves rather than Block checks.",
+        "Source frightened maps to current Afraid/fear-stage immunity, exhaustion to Fatigue/Exhausted, and restrained to Snared with Grappled only where appropriate. Poisoned uses current rules. Shocked uses its full current rules including low-CON fainting. Expiring start-turn effects end before a new exposure save. Daily uses recover after 24 hours; recharge rolls occur at turn start.",
+        "Procedural completions are recorded separately from printed facts. Magical effects are classified in playable text. No generic fiend/ooze/dragon immunities, lore-only regeneration, special senses, new player spells or equipment entries are inferred.",
+        "Preserve Gargantuan size with 25d12 + 175 HP, all printed saves, Perception +9/passive 13, and actual absence of damage/condition defense lines. Razor Scales triggers on each qualifying melee weapon miss within 5 ft., not on blocked hits or spell attacks. No flight, general rock travel, Magic Weapons or generic dragon immunity is added.",
+        "Interpret the breath’s 5–6 heading as recharge and the omitted half-damage result as success. Complete three-point legendary costs as 1/2/1, nonstacking Harden +2 until start-next-turn and physical burrow endpoints. Rock Burn retains each creature, including owner/allies, with 0 damage on success, then optional full-current-burrow-speed movement through solid rock. The dragon has no acid immunity; source owner inclusion remains real. Magical fear/breath versus nonmagical scales/rock/weapon effects are explicit.",
+        "The original-source archive explicitly retains the printed three-action legendary budget, one-option end-of-other-turn timing and start-owner-turn recovery, separately from the option list."
+      ]
+    }
+  ]
+}

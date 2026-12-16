@@ -1,0 +1,405 @@
+{
+  "batch": {
+    "id": "2026-12-07-sparse-theme-creatures",
+    "label": "Creatures of tundra, jungle and grassland",
+    "order": 20
+  },
+  "status": "added",
+  "count": 15,
+  "profiles": [
+    {
+      "name": "Frost-Breath Werewolf",
+      "source_name": "Werewolf, Frostfang",
+      "source_id": "forgotten-bestiary-1",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/humanoid-horrors.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Werewolf, Frostfang",
+      "cr": "3",
+      "encounter_theme": [
+        "Tundra & taiga",
+        "Horror & hauntings"
+      ],
+      "theme_rationale": "Tundra & taiga is explicit northern tundra/snowy forest ecology. Horror & hauntings fits the lycanthropic encounter curse.",
+      "conversion_notes": [
+        "Printed AC, HP, movement, six scores, attacks, damage, breath DC/recharge and CR remain fixed.",
+        "Block uses DEX +1 only and ordinary Block DC 12; the breath and curse save cannot be independently Blocked. A successful Block prevents bite damage and transmission.",
+        "The omitted lycanthropy progression is completed as a bounded seven-day encounter curse with Sickened episodes; it grants no player transformation or monster package.",
+        "The original form text says only AC differs, but the same source explicitly lists wolf movement and form-restricted actions; those explicit exceptions are used.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Arctic Dread Hound",
+      "source_name": "Devil Dog",
+      "source_id": "monsters-unleashed-v1",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Devil Dog",
+      "cr": "3",
+      "encounter_theme": "Tundra & taiga",
+      "theme_rationale": "Tundra & taiga follows explicit any-cold-land ecology. The name Devil Dog does not justify Fiends & cults.",
+      "conversion_notes": [
+        "Retain AC 15, HP 30, speed 50, six scores, bite damage and fear DC 12; legacy CR 3 becomes a provisional current encounter estimate.",
+        "Replace BAB/Weapon Focus bite +7 with STR +2/PB +2 = +4, Block DC 12. Fort/Ref become trained CON/DEX +4; Will becomes ordinary WIS +1.",
+        "Current skill bonuses are authored: Perception +5 includes a retained +2 keen-sense bonus, Stealth +4 plus snow +4, Survival +3 plus scent tracking +4. Legacy totals remain archived.",
+        "Trip becomes an unblocked-strike DC 12 STR save to Prone. Legacy frightened becomes Afraid with end-turn saves and no stacking/escalation.",
+        "Howl receives a three-use daily reserve; coup-de-grace death and resurrection restrictions become a bounded doubled-dice attack against Paralyzed or at 0 HP prey. Fire vulnerability uses the current damage-vulnerability rule.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Ice Mantis Devil",
+      "source_name": "Gelugon (Ice Devil)",
+      "source_id": "missing-monsters",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/fiends.yaml",
+      "reference": "https://www.scribd.com/document/426828642/45203003-Missing-Monsters-1-0-pdf / Gelugon (Ice Devil)",
+      "cr": "8",
+      "encounter_theme": [
+        "Tundra & taiga",
+        "Fiends & cults"
+      ],
+      "theme_rationale": "Fiends & cults is explicit devil identity. Tundra & taiga is a declared authored frozen-battlefield encounter suggestion based on its ice walls, storm, numbing spear and ice-carved body; no terrestrial ecology claim.",
+      "conversion_notes": [
+        "AC 26 and walking 40 ft. are retained source values. HP 54 is derived as the exact average of 12d8 , with no added CON modifier because no source CON was provided; the 54 is not a printed total.",
+        "Retain printed INT 16; author STR 18, DEX 14, CON 18, WIS 14, CHA 18. Status reconstructed means a partial original array completed with explicit authored scores, not inferred hidden source values.",
+        "Provisional CR 8 gives PB +3; attack +7=STR +4/PB +3 and DC 15=8/PB 3/CHA 4. P/M becomes proficiency in all six physical/mental saves. Original legacy accuracy was not supplied.",
+        "Retain all printed attack dice without ability damage modifiers; spear 3d4 is cold by the explicit enchanted-cold-spear prose. STRsave rider becomes bounded Hobbled +Dazed with recovery.",
+        "SR 11 becomes advantage on magical saves. Preserve source shared cold resistance, not a later-edition cold immunity. Poisoned immunity explicitly completes the shared poison immunity.",
+        "At-will wall/flight/darkness/self-polymorph become three shared daily uses with explicit areas, concentration and counters. Detect Magic stays at will, one paid action. Ice Storm remains 1/day with authored 3 D geometry, DC anddamage.",
+        "Shared summons are replaced by one 30%-success Imp attempt 1/day, limited duration/concentration/commands and no chain. It does not import unconverted Lemures or copies of this devil. The source's psionic modes and unspecified SPELLUSE heading are represented by this complete bounded intrinsic power suite, not by an extra unrecorded spellbook.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged.",
+        "Replace the legacy Darkness effect with the exact current Occult Darkness cantrip, retaining its somatic component, light-step reduction, small-light extinguishing and printed passive. The shared three-use reserve remains; base area is explicitly 30 ft. diameter/15 ft. radius and concentration is capped at one minute for this creature. Darkvision is not defeated, intrinsic powers are not spells for the passive bonus, and no seventh-level upgrade is inferred from source Hit Dice."
+      ]
+    },
+    {
+      "name": "Spellshroud Lammasu",
+      "source_name": "Lammasu",
+      "source_id": "ionus-2021",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021 / p. 30 / Lammasu",
+      "cr": "7",
+      "encounter_theme": [
+        "Dungeons & lairs",
+        "Magic & artifice"
+      ],
+      "theme_rationale": "Dungeons & lairs follows the explicit remote ruins. Magic & artifice follows spellcasting and suppression of magic items. No open-country theme is forced.",
+      "conversion_notes": [
+        "Printed AC 15, HP 144, speeds, six scores, saves, skills, DC 16, spellattack +8, claw +6/ 2d6 +3, breath 22(5d8)/CON 16/recharge 6 and CR 7 retained.",
+        "All 13 original spell names are archived and mapped to existing 603-compendium spells; no new spell or pending review is introduced. Current levels regroup the finite source 4/3/3 slots; innate replacements stay at will.",
+        "Comprehend Languages becomes Speak Tongues with its actual deduction procedure; Dominate Beast becomes Enchant persuasion/deception and never direct beast control. Bane becomes Oath Lesser Curse 2; Command becomes Compel 3; Dissonant Whispers becomes Mind Spike 1; Hellish Rebuke becomes Palm Of Force 1.",
+        "Eldritch Blast and Fireball use their existing current names; Fire Bolt becomes Minor Pyromancy; Minor Illusion uses the current entry. Aganazzar's Scorcher becomes Cone Of Fire 1; Pyrotechnics becomes current Pyromancy 2 with three named aspects; Stinking Cloud becomes current Miasma Cloud 3.",
+        "Spellshroud suppression is bounded to its 5 ft.radius with item restoration, no retroactive instant-effect reversal, and no removal of independent creatures.",
+        "Component handling, three consumed acidflasks, Compel 60 ft.range, stationary-only Miasma use, one-cloud limit, and mount action accounting explicitly complete missing creature procedures. Every current_rule is a deep copy of the exact current compiled spell details.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged.",
+        "Resolve Enchant’s undefined initial save locally: success prevents belief, failure permits only a compatible statement, and a successful inconsistency save ends belief. Keep its separate expiry save, attack-ending condition and base-level at-will casting. No allegiance, direct orders or free upcasting are added; the linked published spell remains unchanged.",
+        "Interruption imposes feedback only when the current spell or interrupting effect expressly defines it. There is no generic interruption damage or extra HP charge in this profile.",
+        "For its third-level Miasma Cloud, interpret the ambiguous base sphere as 20 ft. diameter/10 ft. radius, centered within 50 ft. The cloud is stationary because the published movement distance is incomplete. Current duration, damage and DC 16 remain; this is a local creature ruling, not an edit to the active spell."
+      ]
+    },
+    {
+      "name": "Werefalcon",
+      "source_name": "Werefalcon",
+      "source_id": "forgotten-bestiary-5",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/humanoid-horrors.yaml",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Werefalcon",
+      "cr": "3",
+      "encounter_theme": [
+        "Mountains & highlands",
+        "Grasslands & savannas"
+      ],
+      "theme_rationale": "Authored encounter suggestions: high-vantage sentinels suit Mountains & highlands; controlled diving patrols over open terrain suit Grasslands & savannas. The source supplies behavior, not a biome name.",
+      "conversion_notes": [
+        "All printed core numbers, saves, skills, attacks, damage, DCs and CR 3 retained. DEX +3 gives rested Block 3/check +3 and ordinary Block DC 13.",
+        "Source knockdown uses current Prone only after an unblocked strike. Diving Strike damage likewise requires an unblocked strike.",
+        "The unbounded phrase after 20 ft.flight is clarified as one next qualifying attack per distinct 20 ft.straightapproach; it grants no extra movement. No arbitrary once-per-turn nerf is imposed if it can pay for two separate approaches.",
+        "Only the two printed forms exist; no source-unsupported bite, curse, damage immunity or full-bird profile is added.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Cragwing Sky Hunter",
+      "source_name": "Dragonnel",
+      "source_id": "monsters-unleashed-v1",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dragonnel",
+      "cr": "6",
+      "encounter_theme": "Mountains & highlands",
+      "theme_rationale": "Mountains & highlands follows explicit temperate hills and crag/flight hunting; not an exclusive alpine claim.",
+      "conversion_notes": [
+        "Retain AC 17, HP 76, printed HD, speed 40/fly 100, six scores, reach 10 ft., and printed attack damage. Legacy CR 6 becomes a provisional current estimate.",
+        "Replace legacy bite/claw accuracy +14 with current STR +8/PB +3=+11, ordinary Block DC 19. DEX 0 gives rested Block 0/check +0; naturalarmor grants no trained Block.",
+        "Fort/Ref/Will become trained CON +7, DEX +3, WIS +3. Retain keen-sense differences as current Perception +5 rather than legacy +8/+9.",
+        "Poorflight is completed as explicit 20 ft.straight/90 degree turns and no hover. Lowlightvision becomes advantage in dimlight. Legacy BAB, CMB, CMD, Flyranks and feats grant no additional attack/action/proficiency package.",
+        "This is a full independent encounter body. The source's smaller Dragonnel Companions box remains queued; riding does not activate it or grant free attacks/turns.",
+        "The source 6 week/DC 25 friendly mount training is converted to WIS (Animal Handling); free mount attacks and the old Ride-check attack prerequisite are replaced by normal individual turns.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Crestwing Pterosaur",
+      "source_name": "Dinosaur, Dragonnel",
+      "source_id": "monsters-unleashed-v1",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/beasts.yaml",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dinosaur, Dragonnel",
+      "cr": "6",
+      "encounter_theme": "Waters & shores",
+      "theme_rationale": "Waters & shores follows explicit warm coastlines and tropical islands; neither Jungles nor Grasslands & savannas is forced.",
+      "conversion_notes": [
+        "Retain AC 17, HP 76, printed HD, speed 40/fly 100, six scores, reach 10 ft., and printed attack damage. Legacy CR 6 becomes a provisional current estimate.",
+        "Replace legacy bite/claw accuracy +12 with current STR +8/PB +3=+11, ordinary Block DC 19. DEX 0 gives rested Block 0/check +0; naturalarmor grants no trained Block.",
+        "Fort/Ref/Will become trained CON +7, DEX +3, WIS +4. Retain keen-sense differences as current Perception +4 rather than legacy +8/+9.",
+        "Poorflight is completed as explicit 20 ft.straight/90 degree turns and no hover. Lowlightvision becomes advantage in dimlight. Legacy BAB, CMB, CMD, Flyranks and feats grant no additional attack/action/proficiency package.",
+        "This is a full independent encounter body. The source's smaller Dragonnel Companions box remains queued; riding does not activate it or grant free attacks/turns.",
+        "The natural dinosaur remains a separate beast and does not inherit Common, darkvision, training lore or malicious alignment from the magical beast.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Jungle Swooping Reptile",
+      "source_name": "Ripperdactyl",
+      "source_id": "ionus-2021",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021 / p. 43 / Ripperdactyl",
+      "cr": "1",
+      "encounter_theme": [
+        "Jungles"
+      ],
+      "theme_rationale": "Jungles is directly supported by the inspected Ionus habitat and independent Warhammer-derived ecology. No grassland or cold habitat is inferred.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Retains printed ground speed 50 ft. and explicitly adds authored fly 50 ft. to make the source Dive Attack usable. This is a missing movement-mode completion, not a recovered printed fly value.",
+        "The source does not type the extra Dive Attack damage; piercing follows the Bite delivering it. The existing Foul-Gas Barking Toad is the current trigger counterpart of the source Blot Toad.",
+        "Retains passive Perception 9 and Perception +1 exactly despite their disagreement. Retains the printed 11 (3d6) Dive Attack rather than silently changing the fixed average to 10.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged.",
+        "Toad-Triggered Fury uses the existing Foul-Gas Barking Toad, the current adaptation of the source Blot Toad. This establishes only this reptile’s trigger; it adds no creature, summon, extra toad ability or change to the prior toad profile."
+      ]
+    },
+    {
+      "name": "Anaconda Dragon",
+      "source_name": "Draconda",
+      "source_id": "forgotten-bestiary-1",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/dragons.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Draconda",
+      "cr": "5",
+      "encounter_theme": [
+        "Jungles",
+        "Swamps & marshes",
+        "Dungeons & lairs"
+      ],
+      "theme_rationale": "Jungles, Swamps & marshes and Dungeons & lairs each have explicit source context; none is inferred from its dragon family alone.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Replaces legacy restrained in a coil with current Grappled plus Snared and retains the source Bite advantage. Uses the printed escape DC 16 for a mandatory free start-of-turn Strength check, so declining an optional check cannot avoid constriction damage.",
+        "Adds an action escape using Strength or Dexterity against DC 16, single-hold capacity, release/separation timing and half-speed carrying. Recurring coil damage has one trigger per captive turn and cannot multiply from repeated Constrict attacks.",
+        "Swallow remains a bonus action immediately after an unblocked Bite on its own turn. Its omitted Dexterity DC is authored as 16, using the same body's printed escape DC. Live action escape DC 16, regurgitation, death timing and legal exit space are authored counterplay. Snared plus Blinded replaces restrained inside; the source one-stomach capacity and 4d6 acid remain.",
+        "Retains source +6 attacks despite STR +4 and PB +3 suggesting +7. Retains source HP 65 despite 7d10 + 21 averaging 59. Printed CR 5 remains a source estimate, not a certification of the completed swallow rules.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged.",
+        "Complete interior attacks with body AC 13/shared body HP and no internal Block. A successful escape, free regurgitation, corpse exit or adjacent-ally extraction uses an unoccupied space within five feet or the nearest legal fallback, with ordinary falling if unsupported. Swallowing adds no separate suffocation clock; existing environmental breath deprivation remains. Printed digestion, conditions and escape DC are retained."
+      ]
+    },
+    {
+      "name": "Komodofolk Venom-Spear Hunter",
+      "source_name": "Odomok",
+      "source_id": "forgotten-bestiary-5",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/lizardfolk.yaml",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Odomok",
+      "cr": "2",
+      "encounter_theme": [
+        "Jungles"
+      ],
+      "theme_rationale": "Jungles is an explicitly authored hunting encounter using its scent, spear and venom rules. The source does not establish a native biome, and the profile does not claim one.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Jungles is an authored encounter suggestion for this reptilian venom-spear hunter; the source supplies no habitat. It is not marked source jungle ecology.",
+        "Lick is an action, matching its source Actions placement, and explicitly uses the same DC 13 and 5 (2d4) poison payload as Bite. The coating expires on the next hit, including a blocked hit, or end of the next turn. No extra attack is included.",
+        "The source bacteria description creates no separate unbounded disease. The inability to heal lasts only while Poisoned by this saliva, at most one minute per failed exposure, with the printed end-turn Constitution recovery saves.",
+        "Retains printed Bite 8 (1d8 + 3), whose fixed value differs from the usual floor-average 7. Other source attack/save numbers are unchanged.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Apefolk Spear Hunter",
+      "source_name": "Chimoko",
+      "source_id": "forgotten-bestiary-4",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/apefolk.yaml",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Chimoko",
+      "cr": "1",
+      "encounter_theme": [
+        "Jungles",
+        "Mountains & highlands"
+      ],
+      "theme_rationale": "Jungles and Mountains & highlands reflect the source's explicit dense-jungle and rocky-terrain context, reinforced by climb/swing rules.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Renames the species language to Apefolk with the generic species-role title. The original source language name stays in numerical evidence.",
+        "The source Nasty Temper is kept as a defined fury buff, without the incompatible current enraged condition. Prehensile feet grant manipulation, not extra actions or attacks.",
+        "Retains the unusual printed spear dice, including 1d10 + 3 specifically when thrown with two hands, rather than silently applying the ordinary weapon table.",
+        "Leather armor training is an explicit current equipment donor for Block check +4 = DEX +2 plus proficiency +2; its pool stays 2. Source AC 14 stays fixed despite the current leather Base AC 13 plus DEX +2 suggesting 15.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Venomclaw Jungle Stalker",
+      "source_name": "Naktu",
+      "source_id": "forgotten-bestiary-4",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Naktu",
+      "cr": "1",
+      "encounter_theme": [
+        "Jungles",
+        "Horror & hauntings"
+      ],
+      "theme_rationale": "Jungles is explicit source habitat; Horror & hauntings reflects the source corruption and hallucination predator encounter, without changing its monstrosity type.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Uses current Poisoned plus Weakened for the source venom's save/skill and attack disadvantage. This is not Confused and does not import unprinted loss of concentration, reactions, or paralysis.",
+        "The printed venom duration is already finite at one minute. No extra damage, onset delay, repeat recovery save or unlimited disease is added. Successful-save immunity lasts the printed 24 hours and is scoped to this stalker.",
+        "Only Venomous Digit injects the mechanical venom. The separate Claws attack remains its printed slashing damage rather than acquiring another rider from descriptive lore.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Leaf-Skinned Apefolk",
+      "source_name": "Kech",
+      "source_id": "monsters-unleashed-v1",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/apefolk.yaml",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Kech",
+      "cr": "2",
+      "encounter_theme": [
+        "Forests",
+        "Jungles",
+        "Tundra & taiga"
+      ],
+      "theme_rationale": "Forests is direct supplied-source ecology. Jungles is supported separately by the older AD&D tropical-forest range and explicit Pathfinder jungle ecology; it is not falsely attributed to the supplied temperate-forest line. Tundra & taiga is supported by the same MC5 Greyhawk reference’s explicit subarctic-pine range; this broadens the current encounter suggestion without replacing the supplied temperate-forest ecology or importing that edition’s numbers.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "This is a legacy Pathfinder conversion: retain the encounter's exact six scores, HP 30 and speeds 30/climb 20; remove legacy Dodge +1 from AC 16 to make current natural AC 15. Do not mix in the appendix speed 40 or natural armor +2.",
+        "Replace legacy BAB +4 with current proficiency +2: Bite and Claws become +3 = STR +1 plus PB +2, Block DC 11. Preserve the printed damage dice/modifiers. Three natural attacks share one action; Rend is a single rider requiring both unblocked claws against the same target.",
+        "Replace Ref/Will with current trained DEX +4 and WIS +3; untrained CON is +2. Current skills use one proficiency bonus, with the source racial +2 perception retained: Acrobatics +4, Athletics +3, Perception +5, Stealth +4, Survival +3. Leaf camouflage becomes advantage in foliage instead of stacking legacy skill bonuses. Mobility provides no imported bonus reaction or undefined legacy feat.",
+        "Treat its body as current humanoid (apefolk), preserving legacy monstrous humanoid in evidence. It is not a plant. The source language becomes Apefolk. Natural armor gives Block 2/check +2 without proficiency.",
+        "Constant legacy pass without trace becomes a self-only innate terrain rule covering ground tracks, with explicit sensory limits. No unrelated current spell is renamed, no spell references are fabricated, and no player spell is introduced.",
+        "Current CR 2 / XP 450 is a provisional estimate for AC 15, HP 30, three modest natural strikes plus one Rend, stealth and tracking utility. Source legacy CR 3 / XP 800 remains exact in evidence and is not claimed to be a 5e challenge rating.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged.",
+        "Include Tundra & taiga for independently documented subarctic-pine encounters, alongside tropical/jungle and temperate forest references. No cold immunity, new ability or alternative numerical donor is inferred."
+      ]
+    },
+    {
+      "name": "Ram-Horned Lion",
+      "source_name": "Liramion",
+      "source_id": "forgotten-bestiary-4",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Liramion",
+      "cr": "2",
+      "encounter_theme": [
+        "Grasslands & savannas",
+        "Mountains & highlands"
+      ],
+      "theme_rationale": "Grasslands & savannas and Mountains & highlands directly match the source grasslands and rocky hills. No jungle setting is added.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Keeps all source core, save, attack, resistance and charge numbers. Supplies ordinary Block DC 13 for both +5 attacks and applies charge only after an unblocked Ram strike.",
+        "Uses current Prone; failed charge saves preserve the source push plus Prone, and successful saves avoid both. Solid-obstacle and legal-space boundaries complete the push.",
+        "Retains printed Bite 11 (2d6 + 3) and Ram 13 (2d8 + 3), although usual floor-averages would be 10 and 12. No silent damage fix is made.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    },
+    {
+      "name": "Rattlesnake Wyrm",
+      "source_name": "Rattlewyrm",
+      "source_id": "forgotten-bestiary-1",
+      "source_kind": "converted full statblock",
+      "family": "data/monsters/dragons.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Rattlewyrm",
+      "cr": "7",
+      "encounter_theme": [
+        "Forests"
+      ],
+      "theme_rationale": "Forests is direct and detailed source habitat. Its treetop/stream/cave description does not establish grasslands or jungles, so neither is added.",
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Retains printed AC, HP, movement, six scores, CR 7, XP 2900, +9 Bite/Claws, damage and DC 16 saves. Retains passive Perception 15 and Stealth +7 despite their disagreement with usual untrained/proficient derivation.",
+        "Quick rattle and venom spittle each cost an action, completing omitted source timing. Warning rattle is harmless communication. Rapid Rattle uses current afraid instead of legacy frightened and cannot reapply itself to an already affected target, preventing automatic fear escalation and indefinite duration refresh.",
+        "Spittle blindness has an authored one-minute maximum; the printed action-and-liquid cure remains and an adjacent helper may perform it. Recharge remains 5–6 at the start of its turn.",
+        "Tail Slap's missing attack bonus is completed as +9 to match its other natural attacks, with Block DC 17 and reach 10 ft. from the printed reaction trigger. It uses its single reaction after the triggering attack resolves; its existing 14 (2d8 + 5) damage, Dexterity DC 16 and 30-ft. push are unchanged.",
+        "Source habitat requires Forests. It is not assigned Grasslands & savannas merely to improve a sparse-theme count.",
+        "Encounter themes are current encounter suggestions. Printed habitat facts and authored encounter placements are distinguished in the source research; labels do not imply exclusive ecology.",
+        "The original title stays in archived evidence without a new global prose alias. Existing creature rules and named links remain unchanged."
+      ]
+    }
+  ],
+  "theme_counts_before": {
+    "Elemental forces": 83,
+    "Horror & hauntings": 127,
+    "Swamps & marshes": 28,
+    "Dungeons & lairs": 124,
+    "Magic & artifice": 120,
+    "Waters & shores": 53,
+    "Fiends & cults": 25,
+    "Tundra & taiga": 12,
+    "Jungles": 21,
+    "Settlements & roads": 88,
+    "Deserts": 29,
+    "Grasslands & savannas": 21,
+    "Mountains & highlands": 27,
+    "Forests": 98
+  },
+  "selection_method": "Start with the three lowest populated current encounter themes. Preserve printed ecology and explicitly label authored encounter suggestions; some selected supporting profiles retain other source-supported themes.",
+  "theme_counts_after": {
+    "Elemental forces": 83,
+    "Horror & hauntings": 129,
+    "Swamps & marshes": 29,
+    "Dungeons & lairs": 126,
+    "Magic & artifice": 121,
+    "Waters & shores": 54,
+    "Fiends & cults": 26,
+    "Tundra & taiga": 16,
+    "Jungles": 27,
+    "Settlements & roads": 88,
+    "Deserts": 29,
+    "Grasslands & savannas": 23,
+    "Mountains & highlands": 31,
+    "Forests": 100
+  }
+}

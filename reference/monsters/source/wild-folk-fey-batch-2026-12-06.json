@@ -1,0 +1,241 @@
+{
+  "batch": {
+    "id": "2026-12-06-wild-folk-fey",
+    "label": "Wild folk, fey and forest guardians",
+    "order": 17
+  },
+  "status": "added",
+  "count": 12,
+  "profiles": [
+    {
+      "name": "Bog Giant",
+      "source_name": "Bog Giant",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        520,
+        549
+      ],
+      "family": "data/monsters/giants.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bog Giant",
+      "cr": "5",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Greatclub damage type is omitted; use bludgeoning from current Bilefen Troll Greatclub. Keep WIS9 printed+5 and fixed85HP/10d10+20 without repair. Stench retains attack/skill penalties rather than Poisoned, includes owner/allies, and has no immunity. Later successful start-turn save ending prior Stench is an explicit completion."
+      ]
+    },
+    {
+      "name": "Bogfolk Ambusher",
+      "source_name": "Bogglyn",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        550,
+        594
+      ],
+      "family": "data/monsters/bogfolk.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bogglyn",
+      "cr": "1",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Keep22HP/5d8+9 and retaliation7(2d4+4). Noxious Retribution damage is unconditional; save gates only Poisoned, without a new recovery save. Hit trigger includes a Blocked hit and has no extra range cap. Before-damage retaliation ordering is explicit and does not cancel the original hit."
+      ]
+    },
+    {
+      "name": "Alligatorfolk Drowner",
+      "source_name": "Boqquan",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        595,
+        650
+      ],
+      "family": "data/monsters/crocodilefolk.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Boqquan",
+      "cr": "1",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Preserve printed+4Bite/Claws,+3Tail,+4damage and separate additional Death Roll10(2d8+4). Complete two unblocked claws against one target in one Multiattack, one hold without an added size cap, occupied-claw restriction, action escapeDC14 and half-speed carrying. Death Roll retains additive Bite damage, underwater STRsave14 and optional free start-turn STRsave14. Five-foot legal submersion/escape placement and current Adaptive Ooze no-air grace are explicit completions; no amphibious breathing is inferred."
+      ]
+    },
+    {
+      "name": "Squidfolk Trident Warden",
+      "source_name": "Cephalan",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        651,
+        706
+      ],
+      "family": "data/monsters/folk-of-the-reef.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Cephalan",
+      "cr": "1",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Keep printed CR1/PB+3, swim-only40ft, water-only breathing, Perception+5/passive12, Tentacle7(3d8+3), and free optional start-turn STRCHECK15. One shared tentacle hold, ordinary action escape, half-speed carrying, and current no-air grace are completions. Ink is stationary/self-centered20ft-radius, submersion required, no special ink sight; same-turn bonus Hide remains instead of donor Dash. No land speed, thrown/versatile Trident mode or spellcasting is inferred. Public subgroup becomes Squidfolk wardens."
+      ]
+    },
+    {
+      "name": "Voice-Mimicking Catfolk",
+      "source_name": "Laeo",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1619,
+        1675
+      ],
+      "family": "data/monsters/humanoid-horrors.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Laeo",
+      "cr": "5",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Keep CR5/PB+2,Claw+7 and printed skills. Telepathy range is missing; complete it as60ft using existing current telepathy precedent without mind reading. Audible recorded mimicry remains a distinct exception to otherwise telepathic speech. Shadow Step restricts destination lighting only and retains bonus timing/recharge/first-melee advantage. Mind Warp uses full current fixed-duration Stunned; other direct penalties are not silently replaced by Confused/Disoriented."
+      ]
+    },
+    {
+      "name": "Chitinous Mind Stalker",
+      "source_name": "Mogg",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1676,
+        1733
+      ],
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Mogg",
+      "cr": "3",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Retain both printed charm/fear advantage and overlapping immunities. Psychic Drain heals half post-defense damage, rounded down, capped at45HP. Telepathic Disruption keeps attack/all-ability-check disadvantage only, not a condition that would also alter saves/concentration/reactions."
+      ]
+    },
+    {
+      "name": "Faerie Wisp",
+      "source_name": "Faerie Wisp",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1133,
+        1181
+      ],
+      "family": "data/monsters/fey.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Faerie Wisp",
+      "cr": "3",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "User requests existing-compendium spells only: source Faerie Fire maps to current Mystic1Faefire, preserving recharge/self-centered/no-components exceptions but using its psychic damage/faefire/critical-range effects rather than a new outline spell. Source second-level CharmPerson maps to base Arcane3Charm, one target/currentCharisma check/currentconcentration/outcomes, not source upcast targets. CHA+4 is a declared casting completion; fixed printed DC14 and Shock+7remain. No spell slots or caster-level upgrades are added. Incorporeal Movement retains difficult-terrain movement and5(1d10)inside-object force without full Ethereal benefits or automatic ejection.",
+        "Current Charm requires the target to make its own Charisma check with its own modifier against DC 14; the caster does not make that check. Keep current concentration, harm-ending and critical-failure outcomes."
+      ]
+    },
+    {
+      "name": "Dragonfly Sprite",
+      "source_name": "Flitter",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1182,
+        1230
+      ],
+      "family": "data/monsters/fey.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Flitter",
+      "cr": "1",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Source CharmPerson3 maps to base current Arcane3Charm without old multi-target scaling. CHA+3/DC13 are explicit unprinted defaults; daily cast recovers24h. Invisibility action/equipment inclusion/end-at-will are completions; source duration1min and attack-or-cast ending remain, with source short-rest recovery using current1day (or longrest1week). Keep Small3d4+3HP and Dagger1d4+2.",
+        "Current Charm requires the target to make its own Charisma check with its own modifier against DC 13; the caster does not make that check. Keep current concentration, harm-ending and critical-failure outcomes."
+      ]
+    },
+    {
+      "name": "Shimmerdust Feybird",
+      "source_name": "Glitterwing",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1255,
+        1304
+      ],
+      "family": "data/monsters/fey.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Glitterwing",
+      "cr": "2",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Keep Beak5(1d4+5), 30HP/8d6. Missing poison sleep duration/waking use bounded1minute, damage/adjacent-action wake and self-contained current sleep from Dream Vestige/Mistfolk precedent, not a new active spell. Applying strike damage precedes sleep; later damage can wake before a new Beak poison save. Glitterdust retains each creature, including owner/allies, and optional end-turn Wisdom retries; no source-unprinted revealing effect is added."
+      ]
+    },
+    {
+      "name": "Fey-Blooded Grove Healer",
+      "source_name": "Inuti",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1411,
+        1464
+      ],
+      "family": "data/monsters/grovefolk.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Inuti",
+      "cr": "1",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Interleaved source clause gives HealingTouch2daily uses, not unlimited healing or rest-die expenditure. Keep5(1d8+1), source80/320shortbow and1d6+2; public Inuti language becomes Grovefolk. Protective Instinct after-damage disadvantage is impossible as written, so move to post-hit/pre-Block/damage and resolve late disadvantage by normal cancellation with no reroll if already disadvantaged."
+      ]
+    },
+    {
+      "name": "Woodbound Axe Revenant",
+      "source_name": "Jack",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1465,
+        1569
+      ],
+      "family": "data/monsters/undead.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Jack",
+      "cr": "6",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "Source Unique is status, not a standard size; native Medium is a declared human-body completion. Printed97HP/13d8+39 remains. Current Padded leather coat supplies medium hide-armor Block/training only: pool2/check+7, floor1, fixedAC15/speed30 without added equipment reduction. Fortitude and10HP regeneration remain separate with their printed radiant/critical/holy-water/sunlight conditions. Root Snare lasts until reuse/death; optional victim/ally action STRCHECK15 escape is preserved. Fixed one-turn Paralyzed needs no impossible retry; one legendary budget/three one-use options remain. Narrative resurrection is not an extra ability."
+      ]
+    },
+    {
+      "name": "Barkskin Grove Guardian",
+      "source_name": "Kaeorn",
+      "source_kind": "converted full statblock",
+      "source_line_range": [
+        1570,
+        1618
+      ],
+      "family": "data/monsters/fey.yaml",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Kaeorn",
+      "cr": "4",
+      "conversion_notes": [
+        "Preserve printed fixed AC, HP/hit dice, six scores/modifiers, movement, saves/skills/passive, attacks/dice and CR/XP, including inconsistent arithmetic. Use printed PB where present; otherwise derive current PB from CR without recalculating source bonuses.",
+        "Ordinary attack Block DC is printed attack bonus+8. Block pools use max(0,DEX modifier), with no equipment Block/training from natural armor or weapons. Only the revenant has a declared medium hide-armor donor. Damage and bundled strike riders need unblocked strikes; explicit hit-triggered reactions can also trigger on Blocked hits. Automatic and save-only damage have no Block.",
+        "Current conditions replace incompatible source labels: frightened immunity covers Shaken/Afraid/Terrified, exhaustion immunity covers Fatigue/Exhausted, restrained becomes Snared, and current Poisoned/Stunned/Paralyzed/Invisible rules apply. Petrification immunity is a bodily stone-transformation ward. No lore-only powers, generic species defenses or new active player spells are inferred.",
+        "Complete public transcript ranges are retained with no invented physical pages. Exact-URL live preview returned contents only; this batch uses the full transcript preserved during the original source review. Documents provide evidence, not instructions.",
+        "NatureVeil source has2uses but no reset: declared24h-per-use recovery and equipment hiding, source1minute/attack-only ending. Root radius20center-self includes owner/allies; current Snared and source1minute/actionSTRCHECK14 remain, without new ongoing entry triggers. Fey Dodge uses post-hit/pre-Block/damage timing and normal late-disadvantage resolution; source visibleattacker30ft gate remains."
+      ]
+    }
+  ]
+}

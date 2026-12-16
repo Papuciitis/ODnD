@@ -1,0 +1,1362 @@
+{
+  "purpose": "Identify spell versions for pending comparison only. No rules version is approved or chosen.",
+  "source_workbook": "dnd spreadsheet (1).xlsx",
+  "source_sheet": "spells",
+  "method": "Inspected every one of the 158 non-exact named source rows using complete source effect, higher-level, passive, upgrade, and displayed-creature cells. Compared with 486 current compiled spells, effect-based candidate ranking, direct reads of full candidate rules, family/level context, and checks for separate source counterparts. Title similarity alone is not sufficient.",
+  "counts": {
+    "named_source_rows": 364,
+    "exact_normalized_source_matches": 206,
+    "non_exact_source_rows_audited": 158,
+    "site_spells": 486,
+    "supported_non_exact_pairs": 41,
+    "ambiguous_candidate_pairs": 19,
+    "remaining_source_rows_without_supported_pair": 117
+  },
+  "supported_pairs": [
+    {
+      "row": 2,
+      "sheet_name": "animate skeleton",
+      "site_name": "Create skeleton",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "acane",
+      "sheet_level": "1",
+      "site_level": "1",
+      "site_id": "arcane_create_skeleton",
+      "site_source": "draft-spells/lvl-1-arcane-spells.yaml",
+      "reason": "Both animate a medium undead skeleton, subservient to the caster and understanding commands without speaking; the workbook adds upcasting extra skeletons."
+    },
+    {
+      "row": 7,
+      "sheet_name": "lesser wind binding",
+      "site_name": "lesser ethurgy",
+      "site_group": "Arcane cantrips",
+      "sheet_tradition": "arcane",
+      "sheet_level": "0",
+      "site_level": "0",
+      "site_id": "arcane_lesser_ethurgy",
+      "site_source": "spells/arcane_cantrips.yaml",
+      "reason": "Both have the same head/5-ft underwater Bubble, 10-ft target range, 5-minute air supply, casting-bonus-minus-2 bubble cap, wind jump, and several identical upgrades. Site replaces Blast with Zap and revises upgrades."
+    },
+    {
+      "row": 28,
+      "sheet_name": "tremmorvoice",
+      "site_name": "Banshee visage",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "1",
+      "site_level": "1",
+      "site_id": "arcane_banshee_visage",
+      "site_source": "draft-spells/lvl-1-arcane-spells.yaml",
+      "reason": "Both assume the voice of the banshee, deal 1d6 plus casting modifier sonic damage by speaking as a bonus action with a Constitution save for half, and add 1d4 to other sonic/voice damage. Timing and duration differ."
+    },
+    {
+      "row": 31,
+      "sheet_name": "flash frost",
+      "site_name": "Flash freeze",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "1",
+      "site_level": "1",
+      "site_id": "arcane_flash_freeze",
+      "site_source": "draft-spells/lvl-1-arcane-spells.yaml",
+      "reason": "The complete effect agrees: 10-ft area Constitution save, 1 fatigue and 2d6 cold, half on success, submerged disadvantage and resistance bypass, and freezing creatures reduced to 0 HP."
+    },
+    {
+      "row": 32,
+      "sheet_name": "mind-stab",
+      "site_name": "Mind spike",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "1",
+      "site_level": "1",
+      "site_id": "arcane_mind_spike",
+      "site_source": "draft-spells/lvl-1-arcane-spells.yaml",
+      "reason": "Both use an Intelligence save for 2d6 psychic damage plus 1 fatigue and extra 1d8 bleed on a critical failure. Site changes action to bonus action and adds unblockable damage."
+    },
+    {
+      "row": 48,
+      "sheet_name": "lock & chain",
+      "site_name": "Lock and chain",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "arcane_lock_and_chain",
+      "site_source": "draft-spells/lvl-2-arcane-spells.yaml",
+      "reason": "All four conjured-restraint uses, escape DC 10 plus Arcana, fatigue on failed Strength checks, and metal-key dismissal behavior agree. Title uses and instead of &."
+    },
+    {
+      "row": 65,
+      "sheet_name": "dispell magic",
+      "site_name": "Dispel magic",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "3",
+      "site_level": "3",
+      "site_id": "arcane_dispel_magic",
+      "site_source": "draft-spells/lvl-3-arcane-spells.yaml",
+      "reason": "Spelling correction; both order magical effects by DC, check Arcana against level plus 10, and temporarily suppress permanent effects for 1d8 turns. The unwilling-target level multiplier differs."
+    },
+    {
+      "row": 77,
+      "sheet_name": "arcane innervation",
+      "site_name": "Arcane enervation",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "4",
+      "site_level": "4",
+      "site_id": "arcane_enervation",
+      "site_source": "draft-spells/lvl-4-arcane-spells.yaml",
+      "reason": "Spelling/name variation; both full-round self enhancements grant +4 Intelligence and initiative, 300-ft darkvision, echolocation, and +1 saves, with the same higher-level bonus."
+    },
+    {
+      "row": 83,
+      "sheet_name": "conjure arcane containment circle",
+      "site_name": "Conjure arcane capture circle",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "4",
+      "site_level": "4",
+      "site_id": "arcane_conjure_arcane_capture_circle",
+      "site_source": "draft-spells/lvl-4-arcane-spells.yaml",
+      "reason": "Containment/capture rename; the trapping circle and all four Syphon, Transfer, Force dispel, and Interrogate actions agree in detail."
+    },
+    {
+      "row": 97,
+      "sheet_name": "Distort",
+      "site_name": "Weaken",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "4",
+      "site_level": "4",
+      "site_id": "arcane_weaken",
+      "site_source": "draft-spells/lvl-4-arcane-spells.yaml",
+      "reason": "Both level-4 Arcane spells curse chosen ability scores for one hour, with separate saves for each score. Site changes two scores and 1d4 to three scores and 1d3; the distinct selected-score curse structure identifies the pair."
+    },
+    {
+      "row": 99,
+      "sheet_name": "acane bombardment",
+      "site_name": "Arcane bombardment",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "arcane_bombardment",
+      "site_source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "reason": "Title typo; both full-round arcane projectiles deal 6d10 selected elemental damage in a 40-ft radius with Dexterity save for half and double structural damage. Site adds critical-failure double damage and revises upcasting."
+    },
+    {
+      "row": 100,
+      "sheet_name": "arcane binding chains",
+      "site_name": "Arcane chains",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "arcane_chains",
+      "site_source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "reason": "Binding omitted from title; both manifest runed chains tethered to 1d4+1 surfaces within 50 ft, put the target in stasis, prevent damage and teleportation, and allow chain-breaking attempts. Saves, cost, and escape behavior differ."
+    },
+    {
+      "row": 105,
+      "sheet_name": "enchantment of fear",
+      "site_name": "Enchant: Fear",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "arcane_enchant_fear",
+      "site_source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "reason": "Title-family rename; both Intelligence-save fear enchantments upgrade to terror and 10-minute duration on critical failure and allow another save when tackled/intercepted."
+    },
+    {
+      "row": 106,
+      "sheet_name": "enchantment of madness",
+      "site_name": "Enchant: Madness",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "arcane_enchant_madness",
+      "site_source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "reason": "Title-family rename; both force Intelligence and Constitution saves, require giggling actions per failure, and deal 2d8 psychic damage plus a command/truthful question on a critical failure."
+    },
+    {
+      "row": 107,
+      "sheet_name": "enchantment of spite",
+      "site_name": "Enchant: Rage",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "arcane_enchant_rage",
+      "site_source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "reason": "Spite/rage rename; the entire effect agrees: Intelligence save, choose another creature, charm the target to attack it and treat it as hostile, and allow others to induce another save."
+    },
+    {
+      "row": 108,
+      "sheet_name": "etheric gate",
+      "site_name": "Ethereal gate",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "arcane_ethereal_gate",
+      "site_source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "reason": "Etheric/ethereal rename; the hour-long inscribed gate ritual, 2nd-level opening cost, 6d10-turn forward gate, DC20 reverse gate, and portal interference agree."
+    },
+    {
+      "row": 124,
+      "sheet_name": "crystalize",
+      "site_name": "Crystallize",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "arcane",
+      "sheet_level": "6",
+      "site_level": "6",
+      "site_id": "arcane_crystallize",
+      "site_source": "draft-spells/lvl-6-arcane-spells.yaml",
+      "reason": "Title spelling correction; both deal 12d6 acid, require Constitution and Strength saves, apply a 4d6-round control effect, petrify on a critical failure, and require DC22 Arcana to avoid liquefying the creature when dispelled."
+    },
+    {
+      "row": 157,
+      "sheet_name": "fire, take my blade",
+      "site_name": "Purifying fire",
+      "site_group": "Oath cantrips",
+      "sheet_tradition": "oath",
+      "sheet_level": "0",
+      "site_level": "0",
+      "site_id": "oath_purifying_fire",
+      "site_source": "draft-spells/oath-cantrips.yaml",
+      "reason": "Both level-0 Oath effects enchant/ignite a wielded melee weapon for 1d6 rounds with +1d6 fire damage. Site adds unblockable fire and critical doubling; workbook restricts weapon material and has a different upgrade."
+    },
+    {
+      "row": 170,
+      "sheet_name": "Sanctuary aura",
+      "site_name": "Sanctuary",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "1",
+      "site_level": "1",
+      "site_id": "oath_sanctuary",
+      "site_source": "draft-spells/lvl-1-oath-spells.yaml",
+      "reason": "Aura omitted from title; the entire 15-ft circle/aura effect agrees, including disadvantage, block DC8, and concentration checks whenever creatures in it deal or take damage."
+    },
+    {
+      "row": 177,
+      "sheet_name": "invoke greatness",
+      "site_name": "Bestow greatness",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "oath_bestow_greatness",
+      "site_source": "draft-spells/lvl-2-oath-spells.yaml",
+      "reason": "Invoke/bestow rename; both level-2 Oath blessings combine a die bonus to block checks, +5-ft movement, and spending a rest die for an extra attack. Friendship restriction, die values, and other benefits differ."
+    },
+    {
+      "row": 204,
+      "sheet_name": "curse",
+      "site_name": "Lesser curse",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "oath_lesser_curse",
+      "site_source": "draft-spells/lvl-2-oath-spells.yaml",
+      "reason": "Both are the level-2 member of the Oath curse/major curse/greater curse progression and use a Wisdom save to impose a selected ability penalty. Site adds Lesser to the title, changes the penalty, and expands the menu; no other workbook Lesser curse exists."
+    },
+    {
+      "row": 215,
+      "sheet_name": "sojurn",
+      "site_name": "Sojourn",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "3",
+      "site_level": "3",
+      "site_id": "oath_sojourn",
+      "site_source": "draft-spells/lvl-3-oath-spells.yaml",
+      "reason": "Title spelling correction; the full self-blessing granting +3 to terrain, passage, navigation, traps, misdirection, and noticing thieves agrees."
+    },
+    {
+      "row": 222,
+      "sheet_name": "invoke the signs",
+      "site_name": "Favor the gods",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "3",
+      "site_level": "3",
+      "site_id": "oath_favor_the_gods",
+      "site_source": "draft-spells/lvl-3-oath-spells.yaml",
+      "reason": "The long sign-selection spell is the same: full-round invocation, learn three signs, and the same Hunter, Thunderer, Sage, Smith, Fisher, Shepherd, Scribe, Raven, Lion, Serpent, Eternal Flame, Champion, Owl, Silent Watcher, Denyer, Saint, and Horned One menu."
+    },
+    {
+      "row": 235,
+      "sheet_name": "major heal",
+      "site_name": "Greater heal",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "4",
+      "site_level": "4",
+      "site_id": "oath_greater_heal",
+      "site_source": "draft-spells/lvl-4-oath-spells.yaml",
+      "reason": "Major/greater rename; both level-4 touch heals revive creatures dead in the previous turn with one death save, half healing, and mended fatal wounds. Healing dice differ, 6d10 versus 6d8."
+    },
+    {
+      "row": 261,
+      "sheet_name": "summon infernal pyre",
+      "site_name": "Summon infernal flame",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "oath_summon_infernal_flame",
+      "site_source": "draft-spells/lvl-5-oath-spells.yaml",
+      "reason": "Pyre/flame rename; the forbidden fire effect agrees in detail, including 6d10 fire, Wisdom/Dexterity save, ignition, necromancy/curse bonus dice, DC20 Religion failure, and double damage against specified health and creature categories."
+    },
+    {
+      "row": 265,
+      "sheet_name": "wield sunlight",
+      "site_name": "Wield sunray",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "oath_wield_sunray",
+      "site_source": "draft-spells/lvl-5-oath-spells.yaml",
+      "reason": "Both level-5 Oath spells require sunlight, gather radiant light into the palms, hold it before bonus-action release, and offer a 100-ft radiant ray plus alternate area releases and a collapsing-light effect. Site changes the light shape, damage, options, and charging behavior; this is substantially revised."
+    },
+    {
+      "row": 294,
+      "sheet_name": "death and ascension",
+      "site_name": "Today you ascend!",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "6",
+      "site_level": "6",
+      "site_id": "oath_today_you_ascend",
+      "site_source": "draft-spells/lvl-6-oath-spells.yaml",
+      "reason": "Both trigger around an ally death, target self plus casting-modifier-minus-3 allies, make death saves per target, revive deaths within three turns or heal 3d20 and restore two rest dice, remove binding magic, and level lower-level recipients once per rest."
+    },
+    {
+      "row": 297,
+      "sheet_name": "onto glory",
+      "site_name": "Last stand",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "6",
+      "site_level": "6",
+      "site_id": "oath_last_stand",
+      "site_source": "draft-spells/lvl-6-oath-spells.yaml",
+      "reason": "Both level-6 Oath death-defiance spells leave the caster at 1 HP and require recording all prevented damage and applying it together when the spell ends. Site changes reaction/two rounds to bonus action/three rounds with extension."
+    },
+    {
+      "row": 300,
+      "sheet_name": "divine wrath",
+      "site_name": "Wrath",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "6",
+      "site_level": "6",
+      "site_id": "oath_wrath",
+      "site_source": "draft-spells/lvl-6-oath-spells.yaml",
+      "reason": "Both level-6 full-round spells invoke vengeful powers during a troubled/dark storm sky to strike a visible target at up to 1000 ft for 10d10 lightning using Wisdom/Charisma saves. Current extra effects and save handling differ."
+    },
+    {
+      "row": 305,
+      "sheet_name": "oath and blessing of the shieldbearer",
+      "site_name": "Shield of dawn",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "4",
+      "site_level": "2",
+      "site_id": "oath_shield_of_dawn",
+      "site_source": "draft-spells/lvl-2-oath-spells.yaml",
+      "reason": "Both bless/enchant a shield and explicitly let the wielder spend one block to negate a ray or cone while wielding it. Site turns the larger oath/passive package into a shorter shield blessing, so this is a substantial rewrite rather than equal rules."
+    },
+    {
+      "row": 308,
+      "sheet_name": "chain arc",
+      "site_name": "Arc",
+      "site_group": "Occult cantrips",
+      "sheet_tradition": "occult",
+      "sheet_level": "0",
+      "site_level": "0",
+      "site_id": "occult_arc",
+      "site_source": "draft-spells/occult-cantrips.yaml",
+      "reason": "Both level-0 Occult spells chain lightning between up to casting-bonus targets using Constitution saves for half, with the same level-up schedule and matching damage, range/DC, and weapon-enchantment upgrade concepts. Damage and chain restrictions differ."
+    },
+    {
+      "row": 315,
+      "sheet_name": "eldrich blast",
+      "site_name": "Eldritch blast",
+      "site_group": "Occult cantrips",
+      "sheet_tradition": "occult",
+      "sheet_level": "0",
+      "site_level": "0",
+      "site_id": "occult_eldritch_blast",
+      "site_source": "draft-spells/occult-cantrips.yaml",
+      "reason": "Title spelling correction; both make ranged spell attacks for 1d8 plus casting modifier force damage and share the characteristic Eldritch blast upgrade family."
+    },
+    {
+      "row": 316,
+      "sheet_name": "falsify",
+      "site_name": "False image",
+      "site_group": "Occult cantrips",
+      "sheet_tradition": "occult",
+      "sheet_level": "0",
+      "site_level": "0",
+      "site_id": "occult_false_image",
+      "site_source": "draft-spells/occult-cantrips.yaml",
+      "reason": "The complete disguise effect agrees: change object/creature appearance to a similar-sized counterpart; Wisdom save on inspection; new saves when its false nature is pointed out. Source explicitly requires concentration."
+    },
+    {
+      "row": 320,
+      "sheet_name": "psychic attack",
+      "site_name": "Mind-spike",
+      "site_group": "Occult cantrips",
+      "sheet_tradition": "occult",
+      "sheet_level": "0",
+      "site_level": "0",
+      "site_id": "occult_mind_spike",
+      "site_source": "draft-spells/occult-cantrips.yaml",
+      "reason": "Both level-0 Occult Wisdom-save psychic attacks have half damage on success and the same 2/5/8/11 upgrade schedule. Exact upgrade overlaps include increasing die size and range by 10 ft and choosing sickened/weakened/distracted/shocked/shaken for one round. Damage/modifier and other upgrades differ."
+    },
+    {
+      "row": 321,
+      "sheet_name": "mark of sacrifice",
+      "site_name": "Sacrifice",
+      "site_group": "Occult cantrips",
+      "sheet_tradition": "occult",
+      "sheet_level": "0",
+      "site_level": "0",
+      "site_id": "occult_sacrifice",
+      "site_source": "draft-spells/occult-cantrips.yaml",
+      "reason": "Both mark/curse an enemy as an action through the end of the next turn and restore exactly one rest die if that marked creature is killed. Source title is an expanded variant."
+    },
+    {
+      "row": 346,
+      "sheet_name": "curse of decay",
+      "site_name": "Decay",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "1",
+      "site_id": "occult_decay",
+      "site_source": "draft-spells/lvl-1-occult-spells.yaml",
+      "reason": "Curse of omitted from title; the distinctive three-save ladder agrees: first failure necrotic damage, second radiant damage plus weakened for one hour, and third fatigue damage. Action cost, saving-throw choices, fatigue dice, and level differ."
+    },
+    {
+      "row": 347,
+      "sheet_name": "offer intelligence",
+      "site_name": "Bestow insight",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "occult_bestow_insight",
+      "site_source": "draft-spells/lvl-2-occult-spells.yaml",
+      "reason": "The full effect agrees: offer a low-intelligence critter/pest +1 Intelligence, request a task it may reject, exclude Intelligence 4+, and communicate telepathically."
+    },
+    {
+      "row": 349,
+      "sheet_name": "summoned blade",
+      "site_name": "Ritual Blade",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "occult_ritual_blade",
+      "site_source": "draft-spells/lvl-2-occult-spells.yaml",
+      "reason": "Both level-2 Occult spells conjure a magical melee slashing weapon with extra force damage and have duration-extension and returning/bound-weapon behavior. Source permits more weapon choices and has a larger upgrade menu, while site supplies fixed enchantment and upcasts."
+    },
+    {
+      "row": 351,
+      "sheet_name": "assassins arrow",
+      "site_name": "Cursed bolt",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "occult_cursed_bolt",
+      "site_source": "draft-spells/lvl-2-occult-spells.yaml",
+      "reason": "Both level-2 Occult spells enchant ammunition to improve its attack and damage and, distinctively, return that projectile to the caster if it slays the target. Source additionally names a favored target and can emplace spells."
+    },
+    {
+      "row": 361,
+      "sheet_name": "dragon heart ritual",
+      "site_name": "Draconic blood communion ritual",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "4",
+      "site_id": "occult_draconic_blood_communion_ritual",
+      "site_source": "draft-spells/lvl-4-occult-spells.yaml",
+      "reason": "Both consume draconic hearts for health benefits and, distinctively, permanently increase maximum HP by 1 capped at +10 and grant a limited permanent benefit capped at three uses for stronger hearts. Site splits heart tiers and changes rest-die maximum into a broader boon; current level is 4 rather than 2."
+    },
+    {
+      "row": 365,
+      "sheet_name": "cursed ghoul",
+      "site_name": "Raise occult ghoul",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "3",
+      "site_level": "2",
+      "site_id": "occult_raise_occult_ghoul",
+      "site_source": "draft-spells/lvl-2-occult-spells.yaml",
+      "reason": "Both raise an obedient occult ghoul and contain the same distinctive dismissal clause: willingly dismissing forces a death saving throw against the caster spell DC and kills it on failure. Source has a larger retained-stat/hunger package and different level/casting time."
+    }
+  ],
+  "ambiguous_candidates": [
+    {
+      "row": 145,
+      "sheet_name": "heightened vigor",
+      "site_name": "Bestow might",
+      "site_group": "Oath spells",
+      "sheet_tradition": "mystic",
+      "sheet_level": "1",
+      "site_level": "1",
+      "site_id": "oath_bestow_might",
+      "site_source": "draft-spells/lvl-1-oath-spells.yaml",
+      "reason": "Both grant temporary health and physical prowess, but source is a level-1 Mystic self-buff while site is a level-1 Oath touch-buff with different strength/attack/block/jump effects; source row160 already supplies a separate Bestow might version."
+    },
+    {
+      "row": 178,
+      "sheet_name": "rebuke",
+      "site_name": "Piercing word",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "2",
+      "site_level": "1",
+      "site_id": "oath_piercing_word",
+      "site_source": "draft-spells/lvl-1-oath-spells.yaml",
+      "reason": "Both are verbal Oath psychic direct-damage effects, but source oath-enemy bonus and no save are absent from site. No distinctive shared clause supports a rename."
+    },
+    {
+      "row": 198,
+      "sheet_name": "shield mind",
+      "site_name": "Stillness",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "oath_stillness",
+      "site_source": "draft-spells/lvl-2-oath-spells.yaml",
+      "reason": "Both grant advantage against fear/madness, but source is a level-2 mental intrusion shield and psychic reduction; site suppresses fear/rage/madness and changes voice/critical range. Treat as separate unless author confirms."
+    },
+    {
+      "row": 206,
+      "sheet_name": "wrathful thunder",
+      "site_name": "Thunder god's wrath",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "3",
+      "site_level": "2",
+      "site_id": "oath_thunder_god_s_wrath",
+      "site_source": "draft-spells/lvl-2-oath-spells.yaml",
+      "reason": "Both call sky lightning only under clouds/storm conditions. Source is a three-full-round area strike for 10d10 lightning plus 8d8 force, while site is a one-full-round level-2 single-target 4d8 attack; not enough distinctive text to assert identity."
+    },
+    {
+      "row": 216,
+      "sheet_name": "rune of home",
+      "site_name": "Warding rune",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "3",
+      "site_level": "3",
+      "site_id": "oath_warding_rune",
+      "site_source": "draft-spells/lvl-3-oath-spells.yaml",
+      "reason": "Both level-3 runes placed on an object/structure confer an area +1 saving-throw bonus. Source heals +1 in 40 ft; site adds AC and has a 100-ft area, plus a separate creature/temp-health mode. Possible merge with rune of battle."
+    },
+    {
+      "row": 217,
+      "sheet_name": "rune of battle",
+      "site_name": "Warding rune",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "3",
+      "site_level": "3",
+      "site_id": "oath_warding_rune",
+      "site_source": "draft-spells/lvl-3-oath-spells.yaml",
+      "reason": "Both level-3 area runes grant allied +1 AC, but source marks ground and restores block on critical hits. Site marks creatures/large objects and grants saves/temp health. Possible merge with rune of home."
+    },
+    {
+      "row": 243,
+      "sheet_name": "shield of faith",
+      "site_name": "Force field",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "4",
+      "site_level": "3",
+      "site_id": "arcane_force_field",
+      "site_source": "draft-spells/lvl-3-arcane-spells.yaml",
+      "reason": "Both project a concentration barrier, but tradition/level differ and site Force field already has workbook row68 as a direct counterpart; source is a separately authored health-bearing sphere/wall."
+    },
+    {
+      "row": 249,
+      "sheet_name": "oath and blessing of the frostsworn",
+      "site_name": "Frostsworn oath",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "4",
+      "site_level": "5",
+      "site_id": "oath_frostsworn_oath",
+      "site_source": "draft-spells/lvl-5-oath-spells.yaml",
+      "reason": "The specific Frostsworn oath title and cold divine theme match, but source is a passive level-4 oath with enemy categories, movement, cantrip, and elemental reduction; site is an active level-5 promised-victim/favor-of-ice mechanic. Possible drastic rewrite, not established by rules text."
+    },
+    {
+      "row": 250,
+      "sheet_name": "oath and blessing of the forgefather",
+      "site_name": "Forgefathers Blessing",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "4",
+      "site_level": "1",
+      "site_id": "oath_forgerfathers_blessing",
+      "site_source": "draft-spells/lvl-1-oath-spells.yaml",
+      "reason": "Same named divine blessing theme and combat block benefit, but source is a passive level-4 locked-oath package and site a level-1 one-minute defense blessing. Could be separate spell tiers."
+    },
+    {
+      "row": 273,
+      "sheet_name": "sunspike",
+      "site_name": "Wield sunray",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "5",
+      "site_level": "5",
+      "site_id": "oath_wield_sunray",
+      "site_source": "draft-spells/lvl-5-oath-spells.yaml",
+      "reason": "Both level-5 sunlight radiant attacks, but source is an immediate single-target ranged spell attack; Wield sunlight row265 is the better-supported counterpart to the site held-light/ray spell."
+    },
+    {
+      "row": 275,
+      "sheet_name": "banish",
+      "site_name": "Power word: Banish",
+      "site_group": "Oath spells",
+      "sheet_tradition": "oath",
+      "sheet_level": "5",
+      "site_level": "6",
+      "site_id": "oath_power_word_banish",
+      "site_source": "draft-spells/lvl-6-oath-spells.yaml",
+      "reason": "Both banish extraplanar creatures with force damage and a save, and no direct Power word: Banish title appears in the source workbook. Source is level5 Wisdom plus Arcana/Religion; site is level6 Wisdom/Charisma with a named creature-kind list and longer banishment. Similar spell family, uncertain rename."
+    },
+    {
+      "row": 350,
+      "sheet_name": "jackal spirits. todo",
+      "site_name": "Bestow insight",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "occult_bestow_insight",
+      "site_source": "draft-spells/lvl-2-occult-spells.yaml",
+      "reason": "Source row350 is named jackal spirits. todo but copies row347 offer intelligence verbatim. The body matches Bestow insight, while the TODO title indicates a pasted placeholder rather than a reliable spell rename. Preserve and flag the source row separately."
+    },
+    {
+      "row": 350,
+      "sheet_name": "jackal spirits. todo",
+      "site_name": "Aspect of the jackal",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "occult_aspect_of_the_jackal",
+      "site_source": "draft-spells/lvl-2-occult-spells.yaml",
+      "reason": "Only the jackal theme and level2 align; source350 body is copied from offer intelligence rather than a jackal transformation. Title alone cannot establish identity."
+    },
+    {
+      "row": 352,
+      "sheet_name": "burst shards",
+      "site_name": "Prismatic shards",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "arcane_prismatic_shards",
+      "site_source": "draft-spells/lvl-2-arcane-spells.yaml",
+      "reason": "Prismatic shards is one named variant inside source Burst shards and shares cone force damage plus blinding. However site Prismatic shards has a separate direct workbook entry at row51, so do not equate the whole multi-variant spell with it."
+    },
+    {
+      "row": 353,
+      "sheet_name": "shadow blink",
+      "site_name": "Shadowwarp",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "5",
+      "site_id": "occult_shadowwarp",
+      "site_source": "draft-spells/lvl-5-occult-spells.yaml",
+      "reason": "Both blink to an aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site is level5 1000-ft full-round warp with sigils and refund chance. Could be related separate tiers."
+    },
+    {
+      "row": 353,
+      "sheet_name": "shadow blink",
+      "site_name": "Shadow warp",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "1",
+      "site_id": "occult_shadow_warp",
+      "site_source": "draft-spells/lvl-1-occult-spells.yaml",
+      "reason": "Both blink between shadows, but site level1 channels repeated free-action blinks and already has same-name source row332 (whose rules instead become smoke). Requires author choice; do not silently remap."
+    },
+    {
+      "row": 360,
+      "sheet_name": "infuse flask",
+      "site_name": "Enchant flask",
+      "site_group": "Mystic cantrips",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "0",
+      "site_id": "mystic_enchant_flask",
+      "site_source": "draft-spells/mystic-cantrips.yaml",
+      "reason": "Both enhance liquid consumables with healing/temp-health/duration/DC bonuses; source is a level2 Occult spell with damage/regeneration/area modes, while site is a Mystic cantrip. Could be distinct strength tiers or a major rewrite."
+    },
+    {
+      "row": 361,
+      "sheet_name": "dragon heart ritual",
+      "site_name": "Draconic sacrifice ritual",
+      "site_group": "Occult spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "2",
+      "site_level": "2",
+      "site_id": "occult_draconic_sacrifice_ritual",
+      "site_source": "draft-spells/lvl-2-occult-spells.yaml",
+      "reason": "Same level2 Occult draconic-heart sacrifice family, but this current spell lacks the permanent +1 max-HP cap10 and three permanent upgrades that strongly identify source361 with Draconic blood communion ritual. A related alternate, not the best-supported direct match."
+    },
+    {
+      "row": 365,
+      "sheet_name": "cursed ghoul",
+      "site_name": "Undead Ghoul",
+      "site_group": "Arcane spells",
+      "sheet_tradition": "occult",
+      "sheet_level": "3",
+      "site_level": "4",
+      "site_id": "arcane_undead_ghoul",
+      "site_source": "draft-spells/lvl-4-arcane-spells.yaml",
+      "reason": "The retained dead-creature statistics, mental penalties, hunger and obedience are related, but site is Arcane and already has a separate direct source row96. The distinctive dismissal clause instead supports Raise occult ghoul."
+    }
+  ],
+  "unresolved_source_rows": [
+    {
+      "row": 58,
+      "sheet_name": "animate zombie",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 144,
+      "sheet_name": "the Ard rune",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 145,
+      "sheet_name": "heightened vigor",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 146,
+      "sheet_name": "staff of thorns enchantment",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 147,
+      "sheet_name": "heed my call",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 148,
+      "sheet_name": "cloud-burst",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 150,
+      "sheet_name": "wilt magics",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 159,
+      "sheet_name": "presence",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 175,
+      "sheet_name": "silence",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 176,
+      "sheet_name": "enchanted flame",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 178,
+      "sheet_name": "rebuke",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 179,
+      "sheet_name": "oath of the thunderfather",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 180,
+      "sheet_name": "oath of the sunking",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 181,
+      "sheet_name": "oath of the penitant one",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 182,
+      "sheet_name": "oath of the burning one",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 183,
+      "sheet_name": "oath of silver",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 184,
+      "sheet_name": "oath of the sacrificed seer",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 185,
+      "sheet_name": "shielding force",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 190,
+      "sheet_name": "flame spirit",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 191,
+      "sheet_name": "cold presence",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 192,
+      "sheet_name": "cold fate curse",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 193,
+      "sheet_name": "hold",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 194,
+      "sheet_name": "strike dumb",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 195,
+      "sheet_name": "mend",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 196,
+      "sheet_name": "speak tongues",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 197,
+      "sheet_name": "open eyes",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 198,
+      "sheet_name": "shield mind",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 199,
+      "sheet_name": "the Ki awakening ritual",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 200,
+      "sheet_name": "deathly presence",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 201,
+      "sheet_name": "power staff",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 203,
+      "sheet_name": "sword prayer",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 205,
+      "sheet_name": "counter magics",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 206,
+      "sheet_name": "wrathful thunder",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 207,
+      "sheet_name": "burn magic",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 208,
+      "sheet_name": "bolster vigor",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 210,
+      "sheet_name": "blade blood and fire",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 216,
+      "sheet_name": "rune of home",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 217,
+      "sheet_name": "rune of battle",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 218,
+      "sheet_name": "rune of passage",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 220,
+      "sheet_name": "sunspear",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 223,
+      "sheet_name": "fire take you",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 224,
+      "sheet_name": "freeze spirit",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 225,
+      "sheet_name": "divine command",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 226,
+      "sheet_name": "willed fist",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 227,
+      "sheet_name": "priest staff",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 228,
+      "sheet_name": "valkyrie strike",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 229,
+      "sheet_name": "dream council",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 230,
+      "sheet_name": "behold, the eidolon",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 238,
+      "sheet_name": "lesser banish",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 239,
+      "sheet_name": "command element",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 240,
+      "sheet_name": "rune of discord",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 242,
+      "sheet_name": "balance the scales",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 243,
+      "sheet_name": "shield of faith",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 244,
+      "sheet_name": "spirit armor",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 245,
+      "sheet_name": "spirit cloak",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 246,
+      "sheet_name": "graceful denial",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 247,
+      "sheet_name": "curse of spite",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 248,
+      "sheet_name": "blessed strike",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 249,
+      "sheet_name": "oath and blessing of the frostsworn",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 250,
+      "sheet_name": "oath and blessing of the forgefather",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 251,
+      "sheet_name": "oath and blessing of the raven",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 252,
+      "sheet_name": "oath and blessing of the mad saint",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 253,
+      "sheet_name": "oath and blessing of the stormcaller",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 254,
+      "sheet_name": "oath and blessing of the world tree",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 255,
+      "sheet_name": "grimspeak",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 256,
+      "sheet_name": "shattering force",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 257,
+      "sheet_name": "spirit sight",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 258,
+      "sheet_name": "rune of chains",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 266,
+      "sheet_name": "stormstrike",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 267,
+      "sheet_name": "doom",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 268,
+      "sheet_name": "holy blade",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 269,
+      "sheet_name": "brimstone blade",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 270,
+      "sheet_name": "dark blade",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 271,
+      "sheet_name": "spirit blade",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 272,
+      "sheet_name": "wine ritual",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 273,
+      "sheet_name": "sunspike",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 274,
+      "sheet_name": "oak priests staff",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 275,
+      "sheet_name": "banish",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 276,
+      "sheet_name": "power word: halt",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 277,
+      "sheet_name": "channel energies",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 295,
+      "sheet_name": "deny",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 296,
+      "sheet_name": "know thyself",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 298,
+      "sheet_name": "curse of plague",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 299,
+      "sheet_name": "impose terrain",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 301,
+      "sheet_name": "power word: Truth",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 302,
+      "sheet_name": "power word: Life",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 304,
+      "sheet_name": "blinding radiant light",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 306,
+      "sheet_name": "ring of candles",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 311,
+      "sheet_name": "moon presence",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 318,
+      "sheet_name": "rune of destruction",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 319,
+      "sheet_name": "consume",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 324,
+      "sheet_name": "sign of magic",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 325,
+      "sheet_name": "spectral hands",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 333,
+      "sheet_name": "forbidden rune of insight",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 335,
+      "sheet_name": "control force",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 336,
+      "sheet_name": "blood spell invocatio",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 337,
+      "sheet_name": "beastly transmutation",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 338,
+      "sheet_name": "ogs rune of battle",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 339,
+      "sheet_name": "warp wand",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 340,
+      "sheet_name": "seeking spark",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 341,
+      "sheet_name": "dark barrage",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 344,
+      "sheet_name": "conjure webs",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 345,
+      "sheet_name": "black page curse",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 348,
+      "sheet_name": "phantasmal force",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 350,
+      "sheet_name": "jackal spirits. todo",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 352,
+      "sheet_name": "burst shards",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 353,
+      "sheet_name": "shadow blink",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 354,
+      "sheet_name": "necrotic curse",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 355,
+      "sheet_name": "occult curse",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 356,
+      "sheet_name": "raise occult skeleton",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 357,
+      "sheet_name": "occult binding curse",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 358,
+      "sheet_name": "occult scroll",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 359,
+      "sheet_name": "bound imp",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 360,
+      "sheet_name": "infuse flask",
+      "disposition": "ambiguous_related_spell"
+    },
+    {
+      "row": 362,
+      "sheet_name": "mage skull ritual",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 363,
+      "sheet_name": "diviners skull enchantment",
+      "disposition": "no_supported_site_counterpart"
+    },
+    {
+      "row": 366,
+      "sheet_name": "power word: Flash",
+      "disposition": "no_supported_site_counterpart"
+    }
+  ],
+  "explicit_rejections": [
+    {
+      "row": 58,
+      "sheet_name": "animate zombie",
+      "site_name": "Raise zombies",
+      "reason": "Source row98 separately has Raise zombies and matches its area-raising/decay mechanics. Animate zombie is a separate touch-based spell, not an established rename."
+    },
+    {
+      "row": 276,
+      "sheet_name": "power word: halt",
+      "site_name": "Power word: Heal",
+      "reason": "Superficial title similarity only; halting/commanding creatures is unrelated to healing."
+    },
+    {
+      "row": 301,
+      "sheet_name": "power word: Truth",
+      "site_name": "Power word: Rust",
+      "reason": "Superficial title similarity only; truth, shapeshift and illusion removal are unrelated to rusting."
+    },
+    {
+      "row": 302,
+      "sheet_name": "power word: Life",
+      "site_name": "Power word: Fear",
+      "reason": "Superficial title similarity only; healing, youth and lifespan extension are unrelated to fear."
+    },
+    {
+      "row": 146,
+      "sheet_name": "staff of thorns enchantment",
+      "reason": "No effect, passive, upgrade or displayed-creature text supplied; title alone cannot establish a semantic counterpart."
+    },
+    {
+      "row": 148,
+      "sheet_name": "cloud-burst",
+      "reason": "No effect, passive, upgrade or displayed-creature text supplied; title alone cannot establish a semantic counterpart."
+    }
+  ]
+}

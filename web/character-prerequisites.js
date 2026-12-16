@@ -103,7 +103,7 @@
         if(/martial/.test(value))return /martial/.test(String(entry.details.type));
         if(/crossbow/.test(value))return /crossbow/.test(description) || /similar/.test(value) && /firearm|pistol|rifle|gun/.test(description);
         if(/\bbows?\b/.test(value))return /\bbows?\b/.test(description);
-        return /throwing|thrown/.test(description+' '+String(entry.details.properties));
+        return /throwing|thrown/.test(description) || /\bthrow\s+\d+(?:\s*\/\s*\d+)?\b/i.test(String(entry.details.properties));
       });
       const result=candidates.some(entry=>{
         const probe={...facts.character,inventory:[{id:'prerequisite-probe',entryId:globalThis.RuleIdentity.entryId('items',entry),name:entry.name,quantity:1,equipped:true}]};
@@ -146,7 +146,7 @@
       return results.some(value=>value===true)?known(true):results.every(value=>value!==null)?known(false):unknown();
     }
     const archetype=text.match(/^(.+?) archetype(?: \((.+)\))?$/);
-    if(archetype)return known(facts.derived.eligibleArchetypes.some(item=>normalize(item.name)===archetype[1] && (item.grantedAt ?? item.minLevel)<=facts.level));
+    if(archetype)return known(facts.derived.eligibleArchetypes.some(item=>normalize(item.name)===archetype[1] && (item.grantedAt ?? item.archetypeLevel)<=facts.level));
     // A list of race/class/background identities is an OR clause. Match only
     // catalog identities, so misspelled or obsolete names cannot silently pass.
     const identity=text.replace(/\b(?:or has the|has the|has|the|background|class)\b/g,' ').replace(/\s+/g,' ').trim();

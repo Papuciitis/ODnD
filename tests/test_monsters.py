@@ -1,5 +1,7 @@
 """Workbook imports must preserve rule text without changing existing spells."""
 
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
+
 from io import BytesIO
 import json
 from pathlib import Path
@@ -57,7 +59,7 @@ def workbook_bytes(creatures, spells=(), *, date1904=False):
     return stream.getvalue()
 
 
-class MonsterImportTests(unittest.TestCase):
+class MonsterImportTests(FixtureTestCase):
     def importer(self):
         self.assertIsNotNone(import_monsters, "The read-only monster importer has not been implemented")
         return import_monsters
@@ -104,6 +106,7 @@ class MonsterImportTests(unittest.TestCase):
         )))
         with tempfile.TemporaryDirectory() as temporary:
             data_dir = Path(temporary)
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', data_dir / 'rules-config.yaml')
             (data_dir / "spells.yaml").write_text(yaml.safe_dump({
                 "section": "spells", "entries": [
                     {"name": "Create skeleton", "group": "Arcane spells", "effect": "Existing rule"},
@@ -125,6 +128,7 @@ class MonsterImportTests(unittest.TestCase):
         )))
         with tempfile.TemporaryDirectory() as temporary:
             data_dir = Path(temporary)
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', data_dir / 'rules-config.yaml')
             (data_dir / "spells.yaml").write_text(yaml.safe_dump({
                 "section": "spells", "entries": [{"name": "Animate skull", "group": "Arcane spells"}],
             }), encoding="utf-8")
@@ -163,6 +167,7 @@ class MonsterImportTests(unittest.TestCase):
             output = directory / "generated"
             catalog = directory / "canonical"
             catalog.mkdir()
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', catalog / 'rules-config.yaml')
             (catalog / "spells.yaml").write_text(yaml.safe_dump({
                 "section": "spells", "entries": [{"name": "Animate skull", "group": "Arcane spells"}],
             }), encoding="utf-8")
@@ -182,6 +187,7 @@ class MonsterImportTests(unittest.TestCase):
             shutil.copyfile(importer.__file__, script)
             published = directory / "data"
             published.mkdir()
+            shutil.copyfile(FIXTURE_ROOT / 'data/rules-config.yaml', published / 'rules-config.yaml')
             (published / "spells.yaml").write_text("section: spells\nentries: []\n", encoding="utf-8")
             source = directory / "source.xlsx"
             source.write_bytes(workbook_bytes([(1, {"A": "name"}), (2, {"A": "Imported creature"})]))
@@ -190,7 +196,7 @@ class MonsterImportTests(unittest.TestCase):
             staging = directory / "monster-import" / "workbook"
             self.assertTrue((staging / "monsters.yaml").exists())
             self.assertTrue((staging / "summon-references.json").exists())
-            self.assertEqual({path.name for path in published.iterdir()}, {"spells.yaml"})
+            self.assertEqual({path.name for path in published.iterdir()}, {"spells.yaml", "rules-config.yaml"})
 
     def test_check_mode_detects_drift_without_writing_or_changing_source(self):
         importer = self.importer()
@@ -200,11 +206,12 @@ class MonsterImportTests(unittest.TestCase):
             original = workbook_bytes([(1, {"A": "name"}), (2, {"A": "simple creature"})])
             source.write_bytes(original)
             output = directory / "data"
-            self.assertEqual(importer.main([str(source), "--output-dir", str(output)]), 0)
-            self.assertEqual(importer.main([str(source), "--output-dir", str(output), "--check"]), 0)
+            args = [str(source), "--output-dir", str(output), "--catalog-dir", str(FIXTURE_ROOT / 'data')]
+            self.assertEqual(importer.main(args), 0)
+            self.assertEqual(importer.main([*args, "--check"]), 0)
             monsters = output / "monsters.yaml"
             monsters.write_text("changed\n", encoding="utf-8")
-            self.assertEqual(importer.main([str(source), "--output-dir", str(output), "--check"]), 1)
+            self.assertEqual(importer.main([*args, "--check"]), 1)
             self.assertEqual(monsters.read_text(encoding="utf-8"), "changed\n")
             self.assertEqual(source.read_bytes(), original)
 

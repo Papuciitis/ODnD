@@ -49,7 +49,7 @@ Base weapon and armor inheritance already works when the magic item does not ove
 
 ## 3. Many persistent IDs depend on names and groups
 
-Evidence: `character_rules.py:22`; `web/character-casting.js:235`; `web/character.js:44`; `web/magic-items.js:12`. Tabletop: `tabletop/web/resources.mjs`, `monsterId`.
+Evidence: `odnd/character/character_rules.py:22`; `web/character-casting.js:235`; `web/character.js:44`; `web/magic-items.js:12`. Tabletop: `tabletop/web/resources.mjs`, `monsterId`.
 
 Older IDs encode section, group, name, and sometimes nested names or occurrence positions. A display rename, move to a different group, or reordering of duplicate options can therefore change a saved reference. Some magic items and monsters already support explicit IDs, but that is not a universal contract.
 
@@ -69,7 +69,7 @@ The current generated coverage inventory contains **38 declarations**, **147 leg
 
 ## 5. Class casting is only partly generic
 
-Evidence: `character_rules.py:404`, `:453`, `:485`, `:523`; `web/character-casting.js:36`, `:319`.
+Evidence: `odnd/character/character_rules.py:404`, `:453`, `:485`, `:523`; `web/character-casting.js:36`, `:319`.
 
 The runtime can interpret several casting models, and ordinary slot tables are read from data. However, the compiler assigns those models through an allowlist of six class names: Wizard, Sorcerer, Druid, Cleric, Occultist, and Bard. Learning/casting formulas, some preparation rules, recovery headings, and selected capacity modifiers also have named branches.
 
@@ -81,7 +81,7 @@ Keep unresolved rulings explicit. For example, this migration should not invent 
 
 ## 6. Recurring progression, starting feats, and multiclass training
 
-Evidence: `character_rules.py:567`, `:714`; `web/character-rules.js:61`.
+Evidence: `odnd/character/character_rules.py:567`, `:714`; `web/character-rules.js:61`.
 
 Fighter Fighting skills, Alchemist Alchemy methods, and Bard Inspiration dice upgrade have compiler special cases. Human Extra Feat and the two named ancestry options have explicit feat-grant branches. Secondary-class training is a JavaScript map keyed by class names.
 
@@ -103,7 +103,7 @@ Periodic effects, context-dependent triggers, summoned creatures, and GM decisio
 
 ## 8. Shared configuration is repeated
 
-Evidence: `character_rules.py:15`; `web/character-rules.js:6`; `web/character.js:30`; `web/entry-order.js:7`; `web/character-state.js:292`; `web/character-casting.js:36`.
+Evidence: `odnd/character/character_rules.py:15`; `web/character-rules.js:6`; `web/character.js:30`; `web/entry-order.js:7`; `web/character-state.js:292`; `web/character-casting.js:36`.
 
 The skill list and ability mappings appear in more than one place. The four magic traditions appear in the reader, casting, review UI, and validation. The supported level range is encoded in several compiler/runtime paths, including 12-level caps, while saved character levels can be higher. Proficiency's progression formula is another centrally meaningful rule embedded in runtime code.
 

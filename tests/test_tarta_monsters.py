@@ -1,4 +1,6 @@
 """Completed Tarta profiles preserve their immutable sources and bound action economy."""
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 import importlib.util
 import json
 from pathlib import Path
@@ -8,16 +10,18 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCE = FIXTURE_ROOT / 'reference/monsters/source/tarta-wiki.json'
+ARCHIVED = FIXTURE_ROOT / 'reference/monsters/collections/monsters/tarta-wiki.yaml'
 spec = importlib.util.spec_from_file_location('tarta_import', ROOT / 'scripts/import_tarta_monsters.py')
 importer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(importer)
 
 
-class TartaMonstersTests(unittest.TestCase):
+class TartaMonstersTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.snapshot = json.loads(importer.SOURCE.read_text(encoding='utf-8'))
-        cls.document = importer.build()
+        cls.snapshot = json.loads(SOURCE.read_text(encoding='utf-8'))
+        cls.document = importer.build(source=SOURCE, themes_from=ARCHIVED)
         cls.entries = cls.document['entries']
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
@@ -29,7 +33,7 @@ class TartaMonstersTests(unittest.TestCase):
         self.assertTrue(all(entry['source_ref'].startswith('https://tarta.fandom.com/wiki/') for entry in self.entries))
 
     def test_generated_yaml_matches_reviewed_conversion(self):
-        actual = yaml.safe_load(importer.ARCHIVED.read_text(encoding='utf-8'))
+        actual = yaml.safe_load(ARCHIVED.read_text(encoding='utf-8'))
         self.assertEqual(actual, self.document)
 
     def test_fixed_source_numbers_and_full_original_remain_intact(self):

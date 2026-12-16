@@ -1,0 +1,751 @@
+section: spells
+entries:
+  - name: moon presence
+    id: occult_moon_presence
+    group: occult
+    lvl: 0
+    types: [divination, necromancy]
+    casting: action
+    components: somatic
+    range: self
+    effect: |-
+      As an action, awaken your eyes to the truth, granting you aurasign over things illuminated by the moons
+      light, as well as true sign through illusions and invisibility so long as the moons light shines uppon
+      the thing you see. Lasts 4d10 rounds.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '311'
+  - name: rune of destruction
+    id: occult_rune_of_destruction
+    group: occult
+    lvl: 0
+    types: [evocation, transmutation]
+    casting: action and bonus action
+    components: somatic, material(1sp worth of ink)
+    range: touch
+    duration: special
+    effect: |-
+      As an action and bonus action, inscribe a volatile rune, causing it to detonate in up to 6d4 rounds,
+      dealing 1d8 + casting bonus force damage to the covered object or structures, and 1d6+casting mod damage
+      to creatures within 5ft, allowing for a dexterity save to halve the damage.
+
+      the duration can be altered to the casters will uppon casting, by factors of 1d4 dice.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 3rd, 6th, 9th, and 12 lvl, choose an upgrade:
+      items:
+        - name: Damage
+          id: damage
+          desc: |-
+            increase damage by 1 dice. Repeatable.
+          type: multi
+        - name: Minute duration
+          id: minute_duration
+          desc: |-
+            allow for duration to be in minutes
+          type: solo
+        - name: Premature detonation
+          id: premature_detonation
+          desc: |-
+            the caster can command a rune to explode prematurely as a bonus action.
+          type: solo
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '318'
+  - name: consume
+    id: occult_consume
+    group: occult
+    lvl: 0
+    types: [transmutation, conjuration]
+    casting: action
+    components: somatic
+    range: 10ft
+    effect: |-
+      As an action, do one of the following:
+
+      * consume a consumable within range, gaining its effects.
+      * extinguish a fire or flame within range, gaining 1d8 temporary health
+      * attempt to make a spell effect within range to flicked, becoming temporarily dispelled for 1 round on
+        a failure. doing so requires an arcana check vs the spell.
+      * Cause up to a 1ft cube of food, or a small corpse to dematerialize, and gain the energy equivalent of
+        a light meal.
+
+      You do not suffer adverse effects from this kind of consumption as it is a conjuration effect.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '319'
+  - name: sign of magic
+    id: occult_sign_of_magic
+    group: occult
+    lvl: 0
+    types: [evocation, divination, conjuration]
+    casting: action
+    components: verbal
+    range: 15ft
+    effect: |-
+      As an action, invoke an ad-hoc or improvised sign or magic on a creature, or object, which is about to
+      make a check within the next 2 rounds, allowing you to intervene once and grant it either a +1 or -1
+      penalty anywhere.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          At 7th level, increase the maximum you can impose as a bonus or penalty by 1.
+      items: []
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '324'
+  - name: spectral hands
+    id: occult_spectral_hands
+    group: occult
+    lvl: 1
+    types: [evocation, illusion]
+    casting: action
+    components: somatic, rest dice
+    range: 20ft
+    effect: |-
+      As an action, conjure two spectral hands which hocer by your side, allowing you to do one of the
+      following as a bonus action:
+
+      * attempt a grapple check on a target within range, making an arcana check for the maneuver.
+      * make a slam attack against a target within half the range of the spell as a melee spell attack,
+        dealing 2d6 + casting mod force damage.
+      * Launch at target within range, making a ranged spell attack, allowing a block check, and dealing 1d8 +
+        casting mod force damage.
+      * Hold or manipulate a heavy object.
+    higher_levels: |-
+      per spell slot level above 1st, choose an upgrade:
+
+      * Can be cast as a bonus action.
+      * Extend range by 20ft
+      * Increase damage by 1 dice. Repeatable.
+      * Increase effective strength score of hands by 2, applying to damage and ability to lift or
+        grapple(arcana checks.)
+      * Can command all hands to grapple a target within range, forcing them do make a dex or str save vs the
+        spells dc and increasing the DC by 2 per hand. occulies all spectral hands.
+      * Attempt to crush a target, requiring a dex or strength save, taking 1d6 force damage per hand and per
+        spell slot level above 1st. Occupies all hands.
+      * Spectral hands can be used to perform the somatic components of spells.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '325'
+  - name: forbidden rune of insight
+    id: occult_forbidden_rune_of_insight
+    group: occult
+    lvl: 1
+    types: [divination]
+    casting: action
+    components: somatic, material(ink, paint, or 1HP worth of blood)
+    range: 5ft
+    effect: |-
+      As an action, mark a willing creatures forehead with a forbidden rune, granting it the following:
+
+      * Disadvantage on wisdom saves
+      * Gain aurasight at a range of 30ft
+      * gains darksight at range of 30ft
+      * ranged spells that the creature cast have their range increased by 15ft
+    higher_levels: |-
+      Per spell slot level above 1st, increase range of all effects by 15ft.]
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '333'
+  - name: control force
+    id: occult_control_force
+    group: occult
+    lvl: 1
+    types: [evocation, transmutation, abjuration]
+    casting: action + bonus action
+    components: verbal, somatic
+    range: 25ft
+    duration: 1 round
+    effect: |-
+      As an action and bonus action, compell a structure or pbject to function as though moved by a strength
+      score of up to 18.
+
+      Can be used to grapple a target creature, force or shut a door or mechanism, make a 3d6 + casting damage
+      spell attack attack against a structure that ignores resistance, or hold an object in place.
+    higher_levels: |-
+      Per spell slot level above 1st, increase duration by 1 round, allowing you to use a new effect each
+      consecutive round as a bonus action. Increase maxim strength score of the force by 2.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '335'
+  - name: blood spell invocatio
+    id: occult_blood_spell_invocatio
+    group: occult
+    lvl: 1
+    types: [necromancy, evocation]
+    casting: action and bonus action
+    components: verbal, somatic, material(1d4 HP worth of blood)
+    range: self
+    duration: 1 round
+    effect: |-
+      As an action and bonus action, grant yourself an enchantment for 1 round, causing your next spell you
+      cast until the end of the next round to be upcast by 1 level.
+
+      When casting the spell, make a DC 20 arcana check, refunding the spell slots or points spent to cast the
+      spell.
+
+      When the spell is cast, it will require sacrificing phials of blood worth 1d4 HP per level of the spell
+      initially being cast, or it will automatically consume 1d4 hp per initial level from the caster.
+    higher_levels: |-
+      If cast using a 2nd level slot, you may change the enchantment to upgrade a cantrip the caster can cast
+      for 1 hour.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '336'
+  - name: beastly transmutation
+    id: occult_beastly_transmutation
+    group: occult
+    lvl: 1
+    types: [transmutation]
+    casting: bonus action
+    components: somatic
+    range: self
+    duration: 1d6 rounds
+    effect: |-
+      As a bonus action, transmute yourself to have a beastly or monstrous benefit for 1d6 rounds. You may
+      choose to spend an action to enhance the spell, extending the duration to 1d6 minutes.
+
+      * Claws - unarmed or clas attacks deal an extra 1d6 slashing damage and have the hook property.
+      * Jaws - gain a bite attack as an action, scaling with con, dealing 2d6 damage, and healing the caster
+        by 1d4HP on a success or when consuming a potion or creature.
+      * Hooven feet - gain a +10 to jump and movement speed, and ignore difficult terrain.
+      * Eyes - gain a +5 bonus to perception and insight checks, gain darkvision 300ft.
+      * Ears - gain echosight at a range of 300ft, gain keen-hearing, gain tremmorsense.
+      * Hide - gain a +1 bonus to AC and resistance to cold damage.
+      * Horns - you can make a push maneuver as a bonus action, adding your con to the roll. You are always
+        considered as having lunged or moved at least 5ft for the purposes of maneuvers.
+      * Whiskers - gain keen scent, gain tremmorsense st a range of 20ft, and gain an extra reaction.
+      * forked tongue - gain heat vision at a range of 40ft, gain poison resistance, and immunity to the
+        poisoned condition.
+      * scales - gain an extra instance of block at the start of combat and redtore 1 when casting the spell.
+
+      When casting, make a dc 14 arcana check, becoming permanently stuck with the chosen transformation
+      untill dispelled. If you become stuck with 3 such effects, you can no longer cast the spell.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '337'
+  - name: ogs rune of battle
+    id: occult_ogs_rune_of_battle
+    group: occult
+    lvl: 1
+    types: [evocation, necromancy]
+    casting: action and bonus action, special
+    components: verbal, somatic
+    range: touch
+    duration: 1 hour
+    effect: |-
+      As an action and bonus action, sign the rune of the dead god of war, and enchant a weapon for an hour.
+      When the weapon tastes blood, the duration of the spell is refreshed.
+
+      When the weapon reduces a creature to 0 HP, its wielder(or controller) gains a 1d6 dice of Og. A
+      creature cannot have more such dice than their highest attribute mod(min 1.)
+
+      A wielder can use the dice in place of HP or blood for spells(replacing up to 1d6 dice, or rolling and
+      determining the hp, and granting the rest from the caster)
+
+      A dice of Og can be used in place of rest dice for both maneuvers with the weapon and spells they cast.
+
+      The wielder can scrifice a dice of Og when landing a critical hit with the weapon to deal 3d6 extra
+      force damage to the target.
+
+      If the caster is a half-orc, dragonborn, or dwaf, the weapon starts with 1d3 dice of Og.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '338'
+  - name: warp wand
+    id: occult_warp_wand
+    group: occult
+    lvl: 1
+    types: [transmutation, enchantment]
+    casting: action
+    components: verbal, somatic, material (1 gemstone or iron needle or otherwand)
+    range: touch
+    effect: |-
+      As an action, warp a wand, applying a warp effect:
+
+      * If the wand has multiple attacks, reduce it to one attack and grant the wand a target area(ray, cone,
+        sphere within range, etc) of a spell you can cast, locking the spell until rest and allowing the wand
+        to target all creatures in an area with the spell attack.
+      * If the wand makes a ranged spell attack, grant it an extra spell attack.
+      * If the wand grants a buff or benefit to rolls, make it cast a cantrip effect you can cast instead.
+      * If the wand deals damage, reduce damage by 1 dice size category and double the range.
+      * If the wand casts a damage dealing spell that creates difficult terrain, granting the area/targeting
+        mechanics of a cantrip you can cast, and applying the difficult terrain/spell effect at the new target
+        areas, but remove the spell effect otherwise. +3 charges.
+      * Reduce the wands damage dealt and healing provided by 1 dice size category, double its charges.
+
+      A wand affected by this cannot be warped again.
+    higher_levels: |-
+      Per spell slot level above 1st, add an extra warp effect.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '339'
+  - name: seeking spark
+    id: occult_seeking_spark
+    group: occult
+    lvl: 1
+    types: [evocation, divination]
+    casting: action
+    components: verbal, somatic
+    range: 40ft
+    effect: |-
+      As an action, conjure a spark that immediately seeks out a target within range, requiring either a
+      dexterity save or a block check. The DC gains a +2 bonus, and the spark deals 1d8 + casting mod fire
+      damage and 1d8 + casting mod force damage on a hit.
+
+      If the target critically fails either the save or the block check, they take an extra 1d8 + casting mod
+      bludgeoning damage and are knocker prone.
+
+      Ignores cover and obstruction, merely requiring an awareness of the target.
+    higher_levels: |-
+      Per spell slot level above 1st, increase damage by 1 dice size category and increase ange by 20ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '340'
+  - name: dark barrage
+    id: occult_dark_barrage
+    group: occult
+    lvl: 1
+    types: [conjuration, evocation]
+    casting: action, bonus action
+    components: verbal, somatic
+    range: 50ft cone outer half
+    effect: |-
+      As an action and bonus action, conjure lesser burning world-rain, forcing creatures in the outer half of
+      a 50ft eminating from your focus to make a dexterity save or block check, taking 2d6 + casting mod force
+      damage and 2d6 + casting mod fire damage on a failure, and half on a success.
+
+      when learning the spell, choose one modification:
+
+      * targets are ignited on a failed save
+      * creates difficult terrain in the affected tiles.
+      * targets that critically fail the save take an extra 1d6 + casting bonus necrotic damage.
+      * can spend a rest dice to affect entire cone.
+      * can target a single target creature beyond half range and within range, increasing dc by 2 and
+        disallowing block checks.
+    higher_levels: |-
+      Per spell slot level above 1st, allows extending range by 10ft and increases all damage by 1d8.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '341'
+  - name: conjure webs
+    id: occult_conjure_webs
+    group: occult
+    lvl: 1
+    types: [conjuration]
+    casting: action
+    components: verbal, somatic
+    range: 25ft
+    effect: |-
+      As an action, summon little ethereal spiders in up to as many tiles as your total casting attribute
+      score. The tiles must be interconnected, and can have as many separate clumps of tiles as your casting
+      mod - 2(min 1)
+
+      After 2 rounds, the tiles selected become filled with spiderwebs, which count as difficult terrain,
+      hobbling movement and prevent creatures that are knocked prone from getting up, requiring a strength
+      check as an action vs the spells DC to rise.
+
+      Casting in the ethereal plane or particularly dead planar regions will fizzle the spell as there are no
+      ethereal spiderlings overlapping the space.
+
+      Ethereal spiderlings are one of the most common minor pests in the ethereal realm, are about the size of
+      a small coin, are technically closer to a silk mite than a spider, and quickly create webs between
+      surfaces, before quickly discorporating from reality.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '344'
+  - name: black page curse
+    id: occult_black_page_curse
+    group: occult
+    lvl: 1
+    types: [necromancy, divination, conjuration]
+    casting: action and bonus action
+    components: verbal, somatic, material(black page)
+    range: 40ft
+    effect: |-
+      As an action and bonus action, sacrifice a black page to curse a creature within range, forcing it to
+      make a charisma save. On a failure, it takes 1d8 + casting mod psychic damage, and can be considered
+      15ft away for the purposes of spells the caster casts, so long as the target is within 100ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '345'
+  - name: phantasmal force
+    id: occult_phantasmal_force
+    group: occult
+    lvl: 2
+    types: [evocation, illusion]
+    casting: action and bonus action
+    components: verbal, somatic
+    range: 60ft
+    effect: |-
+      As an action and bonus action, tap magic directly from a phantasmic source, and dispersing it in one of
+      the following ways
+
+      * ray: project a ray of force, targeting all creatures, requiring a dex or str check, dealing 3d10 force
+        damage and knocking creatures prone on a failure, dealing only half on a success.
+      * cone: reduce range by half(rounded up.) Project force in a cone, targeting all creatures, allowing for
+        a dex or strength save, dealing 2d6 + casting bonus force damage to creatures and knocking them prone
+        on a failure, and only dealing half damage on a success.
+      * surroundings - reduce range to 1/4(rounded up.) project the force outwards, dealing 4d8 + casting mod
+        force damage and knocking down all creatures that fail a dexterity or strength save, dealing only half
+        damage on a success.
+      * Charging force - requires focus item. The force moves outwards, crawling surfaces to the casters
+        liking, allowing the caster to select a chain of tiles to their liking, up to 1 tile per 5ft of spell.
+        Creatures hit by the force and objects inbetween the forces path take 2d6 + casting mod force damage
+        and are knocked prone on a failure, and take only half on a success.
+
+      The caster can choose to make the damage nonlethal.
+    higher_levels: |-
+      Per spell slot level above 2nd, increase range by 20ft and damage by 1 dice.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '348'
+  - name: jackal spirits. todo
+    id: occult_jackal_spirits_todo
+    group: occult
+    lvl: 2
+    types: [conjuration, evocation, illusion]
+    casting: action and bonus action
+    components: verbal, somatic
+    range: self
+    duration: permanent
+    effect: |-
+      As an action, offer a  critter, pest or similar creature of beastly low intelligence,  a  +1 bonus to
+      intelligence and request it to do your bidding. A creature with an intelligence of 4 or more is immune
+      to this spell. For the duration of the spell, you can communicate with it telepathically.
+
+      The creature can reject the gift of knowledge and thereby not carry out your request (subject to GM.)
+    draft_note: |-
+      Author TODO: Excel row 350 is titled "jackal spirits. todo", but its effect is copied verbatim from
+      "offer intelligence" in row 347 (the imported counterpart is Bestow insight). That text grants
+      intelligence to a small creature and does not describe the intended Jackal spirits spell.
+      Supply the actual effect and confirm the intended title, casting time, components, range and duration.
+      The copied body and supplied fields are retained as evidence, not an author-approved Jackal effect.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '350'
+  - name: burst shards
+    id: occult_burst_shards
+    group: occult
+    lvl: 2
+    types: [conjuration, evocation]
+    casting: action
+    components: somatic
+    range: 20ft
+    effect: |-
+      As an action, conjure and blast shards at targets in a narrow cone, dealing 3d10 + casting bonus force
+      damage to all creatures in a narrow cone, taking only half on a failed save.
+    higher_levels: |-
+      Per spell slot level above 1st, increase range by 5ft and damage by 1 dice.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          As there are many variations lf this spell, pick one upgrade when learning this spell:
+      items:
+        - name: Cutting shards
+          id: cutting_shards
+          desc: |-
+            cutting shards - damage is slashing. creatures that critically fail the save are critically struck for
+            double damage. When casting, make an untargeted spell attack, critically striking all targets if the
+            spell attack critically strikes. cannot crit twice.
+          type: solo
+        - name: Ice shards
+          id: ice_shards
+          desc: |-
+            ice shards - damage is piercing and deals 2d6 extra cold damage.
+          type: solo
+        - name: Prismatic shards
+          id: prismatic_shards
+          desc: |-
+            Prismatic shards - creatures struck must also make a wisdom save, becoming blinded for 1d4 rounds on a
+            failure. Deals 2d10 extra force damage to phantoms, illusions, and ethereal creatures.
+          type: solo
+        - name: Cursebearers blast
+          id: cursebearers_blast
+          desc: |-
+            cursebearers blast - deals 1d6 extra force damage and has range extended by 10ft per curse affecting the
+            caster.
+          type: solo
+        - name: Wide bombard
+          id: wide_bombard
+          desc: |-
+            wide bombard - damage is reduced by 2 dice, cone becomes wide, and the spell is cast twice.
+          type: solo
+        - name: Brimstone shards
+          id: brimstone_shards
+          desc: |-
+            Brimstone shards - shards deal 1d8 extra fire damage and ignite targets on a failed save. If the target
+            critically fails the save, they are ignited again for an additional round.
+          type: solo
+        - name: Sonic blast
+          id: sonic_blast
+          desc: |-
+            Sonic blast - damage is reduced by 2 dice, deals an extra 3d6 sonic damage. Targets that fail the save
+            are deafened for 1d4 rounds, and those that critically fail are deafened for 1d10 minutes instead.
+          type: solo
+        - name: Psionic blast
+          id: psionic_blast
+          desc: |-
+            psionic blast - deals an extra 1d8 psychic damage, and sentient creatures that are not resistant or
+            immune to psychic damage become stunned for 1 round on a critical failure.
+          type: solo
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '352'
+  - name: shadow blink
+    id: occult_shadow_blink
+    group: occult
+    lvl: 2
+    types: [illusion, conjuration]
+    casting: action
+    components: somatic, focus
+    range: 60ft
+    effect: |-
+      As an action, while in shadow or darkness, warp and blink to another dark or shadowy point within range.
+      It can be a point you are aware of, but the spell fizzles if the target point is illuminated in bright
+      light.
+    higher_levels: |-
+      Per spell slot lvl above 2nd, increase range by 60ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '353'
+  - name: necrotic curse
+    id: occult_necrotic_curse
+    group: occult
+    lvl: 2
+    types: [necromancy]
+    casting: action
+    components: verbal, somatic
+    range: 15ft
+    effect: |-
+      As an action, curse a creature within range, forcing them to make a wisdom save. The target creature
+      takes 3d8+casting mod necrotic damage on a failed save, and half on a success.
+
+      If the target critically fails the save, or if this slays the target, the spell slot or point spent in
+      the casting of the spell is refunded and the caster gains 2d6 arcane health.
+    higher_levels: |-
+      Per spell slot level above 2nd, increase damage by 2d8 and range by 5ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '354'
+  - name: occult curse
+    id: occult_occult_curse
+    group: occult
+    lvl: 2
+    types: [necromancy]
+    casting: action
+    components: verbal, somatic
+    range: 20ft
+    duration: permanent
+    effect: |-
+      As an action, curse a creature within range, forcing them to make a wisdom save. On a failure, they
+      become cursed and have a -3 penalty to saves vs other curses you perform.
+
+      If a creature dies while cursed in this manner, the death durations of spells(how long ago a character
+      must have died in order for the spell to work) is extended by 1 duration category (rounds > minutes >
+      hours > days > years) for your spells.
+
+      If the remains of a creature cursed in this manner are raised as undead, then the undead creature gains
+      a +2 bonus to mental attributes, and a +1 bonus to physical attributes.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '355'
+  - name: raise occult skeleton
+    id: occult_raise_occult_skeleton
+    group: occult
+    lvl: 2
+    types: [necromancy]
+    casting: full round action
+    components: verbal, somatic, focus, material ( heart of a tiny or larger creature )
+    range: 15ft
+    effect: |-
+      As an action, raise the skeletal remains of a creature and infuse them with the nascent energies in the
+      area, animating a skeleton.
+
+      During casting, make a DC 20 arcana or insight check. On a success, the skeleton is imbued with a
+      background feature of the casters choice, on a failure it is random(subject to gm.)
+
+      It understands and obeys the caster, but is otherwise motivated by strange archetypal will linked with
+      the background.
+
+      The skeleton sees the caster as an ally and obeys their commands.
+    higher_levels: |-
+      Per spell slot above 2nd, grant the skeleton a feat.
+    summon_links:
+      - animated skeleton
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '356'
+  - name: occult binding curse
+    id: occult_occult_binding_curse
+    group: occult
+    lvl: 2
+    types: [abjuration]
+    casting: action and bonus action
+    components: verbal, somatic, material(black page)
+    range: 20ft
+    effect: |-
+      As an action and bonus action, sacrifice a black page to conjure shadowy chains to emerge from it and
+      encase a target within range. The target must make a dexterity save, becoming ensnared and restrained on
+      a failure. The chains persist as long as you maintain concentration, or until dispelled. If the target
+      critically fails the save, the spell persists eithout the need for concentration.
+    higher_levels: |-
+      Per spell slot level above 2nd, increase range by 5ft and DC by 1.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '357'
+  - name: occult scroll
+    id: occult_occult_scroll
+    group: occult
+    lvl: 2
+    types: [transmutation, divination]
+    casting: action and full round action
+    components: verbal, somatic, material (black page)
+    range: 5ft
+    duration: permanent
+    effect: |-
+      As an action and bonus action, infuse a spell you can cast into a black page, making a spell scroll.
+      when doing so, make a DC 17 arcana check. On a success, the spell scroll is made. On a critical success,
+      the scroll gains a +1 bonus to the level at which it is cast when used.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '358'
+  - name: bound imp
+    id: occult_bound_imp
+    group: occult
+    lvl: 2
+    types: [conjuration, abjuration, divination]
+    casting: 10 minute ritual
+    components: verbal, somatic, material(special)
+    range: 15ft
+    duration: slot lock
+    effect: |-
+      As a 10 minute ritual, attempt to forge a forbidden arcane contract to conjure an arcane imp. Doing so
+      requires sacrificing either 3 black pages, 5 mana potions, or a gemstone worth 500gold or more, or the
+      skull of a mage(subject to GM.)
+
+      The imp remains bound and allied to you as long as the spent slot and this spell remain locked.
+
+      A slain imp can be resummoned by either recasting the spell or performing a 10 minute ritual which
+      requires either 2 rest dice or 1d3 HP to peform.
+
+      The imp is given knowledge of up to 2 languages the caster can speak, and eats very little. It desummons
+      on death and leaves no remains.
+    higher_levels: |-
+      Per spell slot level above 2nd, grant the imp either an extra feat, a +1d6+2 bonus to health and +1
+      block, or grant the imp a +2 bonus to int.
+    summon_links:
+      - arcane imp
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '359'
+  - name: infuse flask
+    id: occult_infuse_flask
+    group: occult
+    lvl: 2
+    types: [transmutation]
+    casting: action
+    components: verbal, somatic
+    range: 10ft
+    duration: 1 minute
+    effect: |-
+      As an action, infuse a flask, phial, or alchemical item, enhancing its properties in the following ways:
+
+      * If it deals poison, acid, fire, or cold damage, increase it by 1d8.
+      * if it heals or grants temporary hp, increase both by 1d8.
+      * if it grants regeneration, improve it by one.
+      * If it grants a lasting effect, increase its duration by 3(rounds, minutes, or hours, respectively.)
+      * if it explodes or affects an area, increase the areas size by 5ft.
+      * if it has a dc, increase it by 1.
+
+      An item cannot benefit by more than 1 spell of this kind at a time.
+    higher_levels: |-
+      If cast using a 3rd lvl spell slot, duration is 8 hours. if cast using a 4th level spell slot, apply
+      improvements twice.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '360'
+  - name: mage skull ritual
+    id: occult_mage_skull_ritual
+    group: occult
+    lvl: 2
+    types: [necromancy]
+    casting: 1 minute ritual
+    components: verbal, somatic, material(skull)
+    range: 5ft
+    duration: special
+    effect: |-
+      As a 1 minute ritual, sacrifice the skull of a spellcaster, gaining a +3 bonus to arcana checks until
+      long rest, and granting you knowledge of a spell or cantrip that the caster could cast until rest.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '362'
+  - name: diviners skull enchantment
+    id: occult_diviners_skull_enchantment
+    group: occult
+    lvl: 2
+    types: [necromancy, divination]
+    casting: action and bonus action
+    components: verbal, material (skull)
+    range: 5ft
+    duration: 2 rounds, special
+    effect: |-
+      As an action and bonus action, enchant the skull of a creature which could cast oath or mystic magic,
+      asking it a question, which the skull must answer as it is imbued with magic for 2 rounds, during which
+      it can speak to the caster with the imprint of the creatures mind when they were alive. A skull that is
+      cast on again may refuse, in which case it is no longer a valid target of the spell.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '363'
+  - name: 'power word: Flash'
+    id: occult_power_word_flash
+    group: occult
+    lvl: 6
+    types: [evocation]
+    casting: special
+    components: verbal
+    range: self
+    effect: |-
+      Once per round, you can cast the great magic for swiftness, expending this spell slot for an extra
+      action. This does not count towards your maximum spells cast. When cast, you do not provoke reactions
+      until the end of the round.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '366'

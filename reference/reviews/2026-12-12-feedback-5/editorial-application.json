@@ -1,0 +1,530 @@
+{
+  "spell_count": 591,
+  "verified_spell_identities": 143,
+  "retired_hex_review_rows": 31,
+  "style_file_count": 32,
+  "styled_spell_count": 131,
+  "named_bullets": 366,
+  "gm_parentheticals": 84,
+  "metadata": [
+    {
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "id": "mystic_faefire",
+      "name": "Faefire",
+      "field": "range",
+      "before": "Cone",
+      "after": "40 feet",
+      "prose": "a point within 40 feet and ignite in a 10 ft sphere"
+    },
+    {
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "id": "occult_mud_servant",
+      "name": "Mud Servant",
+      "field": "casting",
+      "before": "2 full round actions.",
+      "after": "Action",
+      "prose": "As an action, cause a pile of mud"
+    },
+    {
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "id": "arcane_create_undead_warrior",
+      "name": "Create Undead Warrior",
+      "field": "range",
+      "before": "20 feet",
+      "after": "5 feet",
+      "prose": "from a medium humanoid corpse within 5 feet"
+    },
+    {
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "id": "occult_aspect_of_the_weaver",
+      "name": "Aspect of the Weaver",
+      "field": "range",
+      "before": "80/240 feet",
+      "after": "Self",
+      "prose": "sprout 8 spider legs from your back"
+    },
+    {
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "id": "occult_curse_of_failure",
+      "name": "Curse of Failure",
+      "field": "range",
+      "before": "80/240 feet",
+      "after": "60 feet",
+      "prose": "curse a creature within 60 feet"
+    },
+    {
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "id": "arcane_accelerate",
+      "name": "Accelerate",
+      "field": "components",
+      "before": "verbal, somatic",
+      "after": "Verbal, somatic, 1 rest die to stabilize (subject to the GM)",
+      "prose": "costs 1 rest die to stabilize (subject to the GM)"
+    },
+    {
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "id": "arcane_accelerate",
+      "name": "Accelerate",
+      "field": "range",
+      "before": "Object 10 ft",
+      "after": "10 ft (creature or object)",
+      "prose": "accelerate a creature or object within range"
+    },
+    {
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "id": "arcane_transpose",
+      "name": "Transpose",
+      "field": "range",
+      "before": "self, 400 ft.",
+      "after": "Self, 500 ft",
+      "prose": "up to a range of 500 ft"
+    },
+    {
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "id": "arcane_ethereal_gate",
+      "name": "Ethereal Gate",
+      "field": "casting",
+      "before": "1 hour",
+      "after": "1-hour ritual",
+      "prose": "As an hour long ritual"
+    },
+    {
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "id": "arcane_polarize",
+      "name": "Polarize",
+      "field": "casting",
+      "before": "1 hour",
+      "after": "Action",
+      "prose": "As an action, curse target object"
+    },
+    {
+      "source": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "id": "occult_pseudolycanthropy",
+      "name": "Pseudolycanthropy",
+      "field": "casting",
+      "before": "Action or reaction",
+      "after": "Full-round action or reaction",
+      "prose": "As a full round action, undergo a bestial transformation"
+    },
+    {
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "id": "mystic_elder_rune_of_binding",
+      "name": "Elder Rune of Binding",
+      "field": "duration",
+      "before": "Instant",
+      "after": "3d8 minutes",
+      "prose": "a binding rune in your palm that persists for 3d8 minutes"
+    },
+    {
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "id": "mystic_go_unseen",
+      "name": "Go Unseen",
+      "field": "duration",
+      "before": "Instant",
+      "after": "Up to 1 hour",
+      "prose": "become invisible for 1 hour"
+    },
+    {
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "id": "mystic_sever_fate",
+      "name": "Sever Fate",
+      "field": "duration",
+      "before": "Instant",
+      "after": "1 round",
+      "prose": "gain divine sight for 1 round"
+    },
+    {
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "id": "mystic_fae_circle",
+      "name": "Fae Circle",
+      "field": "casting",
+      "before": "1 hour",
+      "after": "1-hour ritual",
+      "prose": "As a 1 hour long ritual"
+    },
+    {
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "id": "oath_blade_blood_and_fire",
+      "name": "Blade Blood and Fire",
+      "field": "casting",
+      "before": "Full round action",
+      "after": "Action",
+      "prose": "As an action, cut your palm"
+    },
+    {
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "id": "oath_blade_blood_and_fire",
+      "name": "Blade Blood and Fire",
+      "field": "components",
+      "before": "Verbal, somatic",
+      "after": "Verbal, somatic, slashing weapon in your possession, 1d4 HP",
+      "prose": "cut your palm with a slashing weapon in your possession, sacrificing 1d4 HP"
+    },
+    {
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "id": "oath_graceful_denial",
+      "name": "Graceful Denial",
+      "field": "components",
+      "before": "Somatic",
+      "after": "Somatic, 1d6 HP",
+      "prose": "by spending 1d6HP"
+    },
+    {
+      "source": "data/spells/workbook-occult.yaml",
+      "id": "occult_raise_occult_skeleton",
+      "name": "Raise Occult Skeleton",
+      "field": "casting",
+      "before": "Full round action",
+      "after": "Action",
+      "prose": "As an action, raise the skeletal remains"
+    },
+    {
+      "source": "data/spells/workbook-occult.yaml",
+      "id": "occult_occult_scroll",
+      "name": "Occult Scroll",
+      "field": "casting",
+      "before": "Action and full round action",
+      "after": "Action and bonus action",
+      "prose": "As an action and bonus action, infuse a spell"
+    }
+  ],
+  "review": [
+    {
+      "spell": "Pseudolycanthropy",
+      "question": "Bestial Strength gives +2 Strength and Constitution. Higher-level text refers to +2 Strength and Dexterity. The reaction retained from the header has no trigger in the prose."
+    },
+    {
+      "spell": "Polarize",
+      "question": "Casting and materials duplicate Ethereal Gate. The effect fixes the action cost but never names replacement material requirements."
+    },
+    {
+      "spell": "Curse of Failure",
+      "question": "Prose sets a one-day ceiling. The Concentration header could cap it sooner. Confirm whether concentration is required."
+    },
+    {
+      "spell": "Call Order",
+      "question": "The casting header specifies 1 round. The caster begins the chant as an action, which can be a step of a longer casting procedure. Confirm the full casting time."
+    },
+    {
+      "spell": "Beacon, Bind Wraith, Chaos Mutation, Power Word: Nightmare, Power Word: Reap, Power Word: Rot, Power Word: Undeath, Presence, Lesser Banish",
+      "question": "The headers list extra casting modes the prose never defines. Confirm those modes before removing them."
+    },
+    {
+      "spell": "Power Word: Nightmare",
+      "question": "A 50-foot area radius can coexist with a 30-foot targeting distance. Prose gives the curse a 3d6-minute duration but the header can refer to the immediate damage."
+    },
+    {
+      "spell": "Jackal Spirits. TODO",
+      "question": "Draft placeholder expressly copies another spell. Do not infer this spell’s casting or material rule from placeholder prose."
+    },
+    {
+      "spell": "Beacon",
+      "question": "Spacing/punctuation in the embedded `( subject to the GM, )` is malformed; the parenthetical interrupts the sentence rather than ending it."
+    }
+  ],
+  "exact_snapshot_updates": [
+    [
+      "data/monsters/mistfolk.yaml",
+      "Mistfolk Cursecaster",
+      "arcane_enchant_rage",
+      "effect"
+    ],
+    [
+      "data/monsters/mistfolk.yaml",
+      "Mistfolk Cursecaster",
+      "occult_hellfire",
+      "effect"
+    ],
+    [
+      "data/monsters/mistfolk.yaml",
+      "Mistfolk Cursecaster",
+      "arcane_enchant_fear",
+      "effect"
+    ],
+    [
+      "data/monsters/monstrosities.yaml",
+      "Spellshroud Lammasu",
+      "arcane_minor_pyromancy",
+      "effect"
+    ],
+    [
+      "data/monsters/monstrosities.yaml",
+      "Spellshroud Lammasu",
+      "arcane_minor_illusion",
+      "effect"
+    ],
+    [
+      "data/monsters/monstrosities.yaml",
+      "Spellshroud Lammasu",
+      "arcane_pyromancy",
+      "effect"
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Woodland Grove Druid",
+      "arcane_minor_pyromancy",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Woodland Grove Druid",
+      "mystic_command_nature",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Hellborn Battle Mage",
+      "arcane_direfrost",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Hellborn Battle Mage",
+      "arcane_transpose",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Hellborn Battle Mage",
+      "arcane_minor_pyromancy",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Hellborn Battle Mage",
+      "arcane_minor_telekinesis",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Hellborn Battle Mage",
+      "arcane_direfrost",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Hellborn Battle Mage",
+      "arcane_minor_pyromancy",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Forest Child Shaman",
+      "arcane_minor_pyromancy",
+      null
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Forest Child Shaman",
+      "mystic_command_nature",
+      null
+    ],
+    [
+      "data/monsters/undead.yaml",
+      "Graveworm Colossus",
+      "arcane_ethereal_gate",
+      null
+    ],
+    [
+      "data/monsters/undead.yaml",
+      "Graveworm Colossus",
+      "arcane_accelerate",
+      null
+    ],
+    [
+      "data/monsters/undead.yaml",
+      "Unborn Death Colossus",
+      "arcane_ethereal_gate",
+      null
+    ],
+    [
+      "data/monsters/undead.yaml",
+      "Unborn Death Colossus",
+      "arcane_accelerate",
+      null
+    ]
+  ],
+  "snapshot_matches_with_no_exact_field": [
+    [
+      "data/monsters/aberrations.yaml",
+      "Ocular Mage",
+      "arcane_minor_telekinesis",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/aberrations.yaml",
+      "Ocular Mage",
+      "arcane_minor_pyromancy",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/aberrations.yaml",
+      "Ocular Mage",
+      "arcane_telekinesis",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/aberrations.yaml",
+      "Veteran Ocular Mage",
+      "arcane_minor_telekinesis",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/aberrations.yaml",
+      "Veteran Ocular Mage",
+      "arcane_minor_pyromancy",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/aberrations.yaml",
+      "Veteran Ocular Mage",
+      "arcane_telekinesis",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/aberrations.yaml",
+      "Elder Eye Orb",
+      "arcane_minor_telekinesis",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/aberrations.yaml",
+      "Elder Eye Orb",
+      "arcane_telekinesis",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/beasts.yaml",
+      "Camelfolk Pyromancer",
+      "arcane_minor_pyromancy",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/beasts.yaml",
+      "Camelfolk Pyromancer",
+      "arcane_minor_pyromancy",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/fey.yaml",
+      "Faerie Wisp",
+      "mystic_faefire",
+      [
+        "range"
+      ]
+    ],
+    [
+      "data/monsters/fiends.yaml",
+      "Imp",
+      "arcane_minor_pyromancy",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/giants.yaml",
+      "Death Titan",
+      "arcane_create_greater_undead",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/mistfolk.yaml",
+      "Mistfolk Cursecaster",
+      "arcane_minor_necromancy",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/mistfolk.yaml",
+      "Mistfolk Cursecaster",
+      "arcane_minor_illusion",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/mistfolk.yaml",
+      "Mistfolk Cursecaster",
+      "arcane_mind_override",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/orcs.yaml",
+      "Half-Orc Spellbinder",
+      "arcane_minor_pyromancy",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Woodland Grove Druid",
+      "mystic_animal_companion",
+      [
+        "higher_levels"
+      ]
+    ],
+    [
+      "data/monsters/spellcasters.yaml",
+      "Forest Child Shaman",
+      "mystic_animal_companion",
+      [
+        "higher_levels"
+      ]
+    ],
+    [
+      "data/monsters/undead.yaml",
+      "Graveworm Colossus",
+      "arcane_direfrost",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/undead.yaml",
+      "Unborn Death Colossus",
+      "arcane_direfrost",
+      [
+        "effect"
+      ]
+    ],
+    [
+      "data/monsters/undead.yaml",
+      "Unborn Death Colossus",
+      "arcane_telekinesis",
+      [
+        "effect"
+      ]
+    ]
+  ],
+  "verified": [
+    "YAML parses to exactly the planned changed scalars",
+    "numeric tokens and bullet count unchanged in styling edits",
+    "native compiled entry IDs, available list IDs, option IDs, choice levels, prerequisites, exclusivities and repeat limits match the pre-edit working sources"
+  ]
+}

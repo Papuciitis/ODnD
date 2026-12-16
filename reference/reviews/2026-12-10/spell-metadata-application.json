@@ -1,0 +1,1893 @@
+{
+  "date": "2026-12-10",
+  "generated_at_utc": "2026-12-10T17:08:04.629600+00:00",
+  "source_audit": ".task-tools/feedback-2026-12-10/spell-metadata-audit.json",
+  "before_snapshot": ".task-tools/feedback-2026-12-10/before-spell-metadata.zip",
+  "records": [
+    {
+      "audit_proposal_index": 0,
+      "path": "data/spells/workbook-mystic.yaml",
+      "id": "mystic_heightened_vigor",
+      "name": "Heightened Vigor",
+      "field": "types",
+      "before": [],
+      "proposed": [
+        "transmutation"
+      ],
+      "after": [
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "The effect enhances the caster Strength and vigor. Workbook D145 is blank, so this is a new school judgment.",
+      "current_rule_evidence": {
+        "effect": "As an action, summon vigor and health, gaining 2d12 temporary health and a +3 bonus to Strength based checks for the duration.",
+        "higher_levels": "Per spell slot level above 1st, increase temp HP by 1d6.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "Can attune the spell to a focus, allowing its casting to affect all creatures in a 10ft cone."
+          },
+          "items": []
+        }
+      }
+    },
+    {
+      "audit_proposal_index": 1,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_votive_gem",
+      "name": "Votive Gem",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "after": [
+        "oath",
+        "evocation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Creates and maintains magical light on a gemstone and luminous signs.",
+      "current_rule_evidence": {
+        "effect": "Bless a gemstone you touch. It sheds bright light in a 20-foot radius and dim light for a further 20 feet, in a colour you choose. Covering the gemstone with an opaque object covers its light.\n\nA creature holding the blessed gemstone can use an action to touch it to a surface and trace a luminous sign no larger than a handspan: a simple arrow, warning symbol, or up to five written words. The sign glows visibly in darkness but does not illuminate its surroundings. Up to three signs made by this casting can exist at once; making another erases the oldest. They last until the spell ends and confer no automatic understanding, protection, check bonus or other magical effect. A gemstone with this enchantment can function as a spellcasting focus akin to a crystal ball while held, and does not require attunement. Only one gem can be enchanted in this manner by you at a time. Casting the cantrip again ends your previous casting and its signs. You can also end your casting as a bonus action while touching its gemstone.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At 5th and 9th character level, increase both the bright-light radius and the additional dim-light distance by 10 feet, and increase the number of simultaneous signs by one."
+          },
+          "items": []
+        }
+      }
+    },
+    {
+      "audit_proposal_index": 2,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_compass",
+      "name": "Compass",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Reveals a bearing to a previously known stationary destination.",
+      "current_rule_evidence": {
+        "effect": "While touching the ground, name one stationary place on your current plane that you have personally visited or directly observed well enough to distinguish it from other places. A name, rumour, or imagined description alone is insufficient. Spend a spell slot and attune the needle to that one destination.\n\nIf the destination lies within 100 miles, the needle points along the direct horizontal bearing from you to it. It updates as you travel for the duration, but gives no distance, elevation, safe route, information about obstacles, or information about what is at the destination. It does not point to a person, creature, portable object, or a place defined by the presence of one.\n\nIf the destination is invalid, outside the spell's sensing range, on another plane, or protected from this divination, the needle gives no bearing. These failures are indistinguishable. The destination cannot be changed during the casting; choosing another place requires another casting and another slot. The spell ends if the destination moves or you cease touching the ground.",
+        "higher_levels": "With a spell slot of 3rd level or higher, the sensing range is 1,000 miles. With a spell slot of 5th level or higher, it is 5,000 miles. The casting time, duration and one-destination limit remain unchanged."
+      }
+    },
+    {
+      "audit_proposal_index": 3,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_lithoresonance",
+      "name": "Lithoresonance",
+      "field": "types",
+      "before": [
+        "mystic",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "ritual",
+        "transmutation",
+        "divination"
+      ],
+      "after": [
+        "mystic",
+        "ritual",
+        "transmutation",
+        "divination"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Enchants a physical stone with sound-storage/signalling modes, including movement sensing.",
+      "current_rule_evidence": {
+        "effect": "Spend a spell slot and attune one stone or crystal by touching it throughout the ritual. Choose one mode permitted by the slot used. Only one object can carry your Lithoresonance at a time; completing another casting ends your previous one. An object whose mode requires it to remain in place loses its enchantment if moved.\n\n* Whisper Pebble. Place a pebble on a solid surface. The first Small or larger creature to move across the same connected surface within 10 feet of it causes the pebble to ring for one round, audible within 60 feet, then become inert. Creatures that touched the pebble during the ritual do not trigger it. It detects movement through the surface, not thoughts, identities, flight, or creatures standing still.\n* Noise Stone. Record one sound or spoken message of up to twenty-five words during the ritual. A creature touching the stone can use an action to tap it thrice, making it sound out the recorded sound. It comes out as crackling, deep, and with an earthy timbre (Subject to the GM.)\n* Thunder Rock. Prepare one pebble or piece of stone ammunition. The first time it strikes a creature or solid surface after being thrown or launched, it gives off a crack audible within 300 feet and becomes inert. Creatures within 5 feet of the impact must make a Constitution save against your spell DC, becoming deafened until the start of your next turn on a failure. Resolve any weapon attack and its damage normally; this mode grants no extra impact damage.\n\nAll sounds are audible warnings or signals, not mental messages. Sound-blocking effects prevent a sound from crossing their boundary. The spell cannot force a creature to notice or interpret a sound when it could not normally hear it.",
+        "higher_levels": "Higher slots retain all lower-level choices and add the following modes:\n\n* 2nd level: Stone Gong. Enchant a stationary boulder at least 3 feet across. Set up to three distinct tones during the ritual. A creature touching it can use an action to sound one tone, audible in the open air within 1 mile. It transmits no words or private information.\n* 3rd level: Crystal Resonance. Enchant a stationary natural crystal formation at least 2 feet across. Structures the crystal is part of or attached to gain a +1 bonus to saves and resistance to damage.\n* 4th level: Mountain Saga. Enchant a stationary natural stone outcrop at least 10 feet across. While touching it, you can use an action to make it sound a signal or repeat up to twenty-five words you speak aloud. The sound can be heard in the open air within 5 miles. A 5th-level slot increases this distance to 20 miles; a 6th-level slot increases it to 100 miles. Ordinary enclosed spaces and magical sound barriers can still prevent a creature from hearing the broadcast."
+      }
+    },
+    {
+      "audit_proposal_index": 4,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_wind_slash",
+      "name": "Wind Slash",
+      "field": "types",
+      "before": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "evocation"
+      ],
+      "after": [
+        "mystic",
+        "evocation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Projects a transient cutting gust as a damaging spell attack.",
+      "current_rule_evidence": {
+        "effect": "Sweep your held slashing weapon or focus through the air and make one ranged spell attack against a creature or object you can see within range. On a hit, the cutting gust deals 1d8 + your casting bonus slashing damage. Resolve blocking as for a normal ranged spell attack.\n\nThis is a spell attack, not a weapon attack. It does not add the held weapon's damage, weapon attack bonus, or weapon maneuvers. The gust does not remain after the attack and cannot be used as a persistent cutting tool.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At 2nd, 6th and 10th character level, choose one upgrade:"
+          },
+          "items": [
+            {
+              "name": "More Damage",
+              "id": "upgrade_1",
+              "desc": "Increase the damage by 1d8. This upgrade can be chosen twice.",
+              "type": "multi-2"
+            },
+            {
+              "name": "Longer Range",
+              "id": "upgrade_2",
+              "desc": "Increase the range by 30 feet. This upgrade can be chosen twice.",
+              "type": "multi-2"
+            },
+            {
+              "name": "Push on Hit",
+              "id": "upgrade_3",
+              "desc": "The target is pushed back 5 feet if the attack hits and is not blocked.",
+              "type": "solo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "audit_proposal_index": 5,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_rebuke_thy_name",
+      "name": "Rebuke Thy Name",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "enchantment"
+      ],
+      "after": [
+        "oath",
+        "enchantment"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "An audible invocation directly stuns a creature through a Wisdom save.",
+      "current_rule_evidence": {
+        "effect": "Speak an oath of arrest in a ringing voice, addressing one creature within range by its actual name or by the name of its kind. The addressed creature does not need to be in your line of sight and may be behind you. It must be able to hear you. It makes a Wisdom save against your spell DC; if you address it by its actual name, increase the DC by 2. On a failure, it is stunned until the start of your next turn. If the target rolls 5 or lower on its saving throw, add 1d3 rounds to the stun's duration. On a successful save, it is unaffected. A creature that cannot hear you is unaffected.\n\nThe spell deals no damage. It has no effect on a creature already stunned by Rebuke thy Name, so repeated castings cannot extend that creature's current stun.",
+        "higher_levels": "Each spell-slot level above 1st increases the range by 5 feet. Each spell-slot level above 2nd allows you to target one additional creature. When addressing multiple creatures, you must address them by the name of their kind (such as elves, bandits, witches, gnolls or King Hadvard's sons); creatures that are not of that kind are ignored. The +2 DC bonus for an actual name does not apply when targeting multiple creatures."
+      }
+    },
+    {
+      "audit_proposal_index": 6,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_gemstone_keenness",
+      "name": "Gemstone Keenness",
+      "field": "types",
+      "before": [
+        "oath",
+        "concentration"
+      ],
+      "proposed": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "after": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Alters a held weapon to improve its attack and damage.",
+      "current_rule_evidence": {
+        "effect": "Crush the gemstone against one weapon you are wielding that deals slashing or piercing damage. For the duration, attacks made with that weapon gain a +1 bonus to their attack rolls and damage rolls.\n\nThis is a separate sharpening blessing and adds to the weapon's existing magical attack and damage bonus. Multiple castings of Gemstone Keenness on the same weapon do not stack. The spell ends if you cease wielding the weapon or cast Gemstone Keenness again.",
+        "higher_levels": "A 2nd-level slot increases the maximum duration to 10 minutes. A slot of 3rd level or higher increases it to 1 hour and removes the concentration requirement. Higher slots do not increase the +1 bonus."
+      }
+    },
+    {
+      "audit_proposal_index": 7,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_geomantic_awareness",
+      "name": "Geomantic Awareness",
+      "field": "types",
+      "before": [
+        "mystic",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "after": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Reveals the surrounding natural geography.",
+      "current_rule_evidence": {
+        "effect": "Spend a spell slot while touching natural ground. Sense the broad natural geography in a 1-mile radius around your position: dominant terrain, major rivers and lakes, coastlines, mountain ranges, and the relative directions of these features. The GM describes a rough mental overview appropriate to the scale of the area.\n\nThis is an overview of the land, not a detailed survey. It does not reveal creatures, ownership, buildings, traps, hidden rooms, valuable mineral deposits, individual underground passages, or a safe route. Larger sensing areas give a broader overview rather than proportionally finer detail. The information concerns the land as it is when the ritual finishes and does not update afterwards.",
+        "higher_levels": "The sensing radius is 10 miles with a 2nd-level slot, 100 miles with a 3rd-level slot, 500 miles with a 4th-level slot, 1,000 miles with a 5th-level slot, and 5,000 miles with a 6th-level slot."
+      }
+    },
+    {
+      "audit_proposal_index": 8,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_granite_gaze",
+      "name": "Granite Gaze",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "divination"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Grants sight through existing stone without changing the stone.",
+      "current_rule_evidence": {
+        "effect": "Touch a nonliving natural or worked stone surface no more than 2 feet thick. While you maintain contact with that surface and concentration, you can see through that thickness of stone as though it were transparent. Only your vision is affected; other creatures do not gain the benefit.\n\nThis grants no light source, darkvision, greater viewing distance, hearing through the stone, or vision through additional materials behind it. The stone remains physically solid and continues to block movement, attacks and other spell effects normally. The spell ends when you cease touching the chosen surface.",
+        "higher_levels": "Each spell-slot level above 1st adds 10 minutes to the maximum duration. The maximum stone thickness remains 2 feet."
+      }
+    },
+    {
+      "audit_proposal_index": 9,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_barkskin",
+      "name": "Barkskin",
+      "field": "types",
+      "before": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "after": [
+        "mystic",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Alters the resilience of the target skin.",
+      "current_rule_evidence": {
+        "effect": "Touch a willing creature and bless its skin with the resilience of bark. It gains a +1 bonus to AC for the duration. The blessing provides no benefit while the creature wears heavy armor; removing the heavy armor restores the benefit if the duration has not expired.\n\nThis spell grants no additional Block or temporary health. Multiple castings of Barkskin on the same creature do not stack.",
+        "higher_levels": "Each spell-slot level above 1st lets you bless one additional willing creature that you touch as part of the same casting."
+      }
+    },
+    {
+      "audit_proposal_index": 10,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_bestow_comfort",
+      "name": "Bestow Comfort",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "abjuration"
+      ],
+      "after": [
+        "oath",
+        "abjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Grants temporary health; the existing Bolster cantrip uses Abjuration for the same protective benefit.",
+      "current_rule_evidence": {
+        "effect": "Grant 1d3 + casting bonus temporary health to allies within 20 feet. The number of allies affected cannot exceed your casting bonus + 1 (minimum 2). These temporary health points last for 10 minutes.",
+        "higher_levels": "When you cast this spell using a spell slot of 2nd level or higher, the temporary hit points double for each slot level above 1st."
+      }
+    },
+    {
+      "audit_proposal_index": 11,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "occult_thornmantle",
+      "name": "Thornmantle",
+      "field": "types",
+      "before": [
+        "occult",
+        "concentration"
+      ],
+      "proposed": [
+        "occult",
+        "concentration",
+        "abjuration",
+        "evocation"
+      ],
+      "after": [
+        "occult",
+        "concentration",
+        "abjuration",
+        "evocation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Combines a protective AC mantle with retaliatory damage.",
+      "current_rule_evidence": {
+        "effect": "Wrap yourself in a mantle of spectral thorns. For the duration, gain a +2 bonus to AC. Whenever a creature within 5 feet deals damage to you with a melee attack, the mantle deals 1d6 piercing damage to that creature. This retaliation requires no action and is resolved after the attack's damage.\n\nCasting this spell again ends your previous Thornmantle.",
+        "higher_levels": "When cast with a 3rd-level or higher slot, retaliation damage becomes 2d6. With a 5th-level or higher slot, it becomes 3d6. The AC bonus remains +2. At 2nd spell level, duration becomes 10 minutes. At 4th spell level, the spell no longer requires concentration."
+      }
+    },
+    {
+      "audit_proposal_index": 12,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "occult_crystal_blight",
+      "name": "Crystal Blight",
+      "field": "types",
+      "before": [
+        "occult"
+      ],
+      "proposed": [
+        "occult",
+        "transmutation"
+      ],
+      "after": [
+        "occult",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Causes body-covering crystals that damage and hinder a creature.",
+      "current_rule_evidence": {
+        "effect": "Cause brittle crystals to spread over a creature you can see within range. The creature makes a Constitution save against your spell DC. On a failure, it takes 2d8 + casting bonus piercing damage and becomes Hobbled for up to 1 minute. On a success, it takes half damage and is not Hobbled.\n\nAt the end of each of its turns, an affected creature repeats the Constitution save, ending the Hobbled effect on a success. Ending or removing Hobbled also causes the crystals to crumble. They have no value and cannot be harvested.\n\nThis spell does not petrify a creature or permanently injure its limbs.",
+        "higher_levels": "Each slot level above 2nd adds 1d8 initial damage. Duration and the Hobbled condition do not increase."
+      }
+    },
+    {
+      "audit_proposal_index": 13,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_earthen_bonds",
+      "name": "Earthen Bonds",
+      "field": "types",
+      "before": [
+        "oath",
+        "concentration"
+      ],
+      "proposed": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "after": [
+        "oath",
+        "concentration",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Shapes existing earth or stone into restraints.",
+      "current_rule_evidence": {
+        "effect": "Choose a 10-foot square of earth or stone you can see within range. Earth rises around the feet of each creature touching that surface in the square. Each such creature makes a Strength save against your spell DC. On a failure, it is Snared for the duration.\n\nA Snared creature can spend an action to make a Strength check against your spell DC, freeing itself on a success. Teleporting or being moved out of the chosen square by another effect also frees it. Creatures that enter the square after the casting are not bound.\n\nWhen the spell ends, the bindings fall apart and all creatures bound by this casting are freed.",
+        "higher_levels": "Each slot level above 1st increases the square's side length by 5 feet. The save DC and duration do not change. At 3rd slot level or higher, this spell no longer requires concentration."
+      }
+    },
+    {
+      "audit_proposal_index": 14,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_landmemory",
+      "name": "Landmemory",
+      "field": "types",
+      "before": [
+        "mystic",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "after": [
+        "mystic",
+        "ritual",
+        "divination"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Reveals historical impressions of a natural feature.",
+      "current_rule_evidence": {
+        "effect": "Complete the ritual and spend a spell slot of 2nd level or higher. Touch a natural geographical feature, or a naturally fallen fragment of it, and contemplate its history. Choose one connected feature no more than 1 mile across, such as a stretch of river, a grove, a cliff or part of a mountain.\n\nReceive up to three broad impressions of significant natural changes that affected that feature within the past century. Examples include a river changing course, a major fire, a landslide or a forest dying back. The GM describes impressions and their approximate order, rather than exact dates.\n\nThe spell does not reveal the identities, conversations or individual actions of people who visited the feature, expose hidden creatures or treasure, or answer arbitrary questions about nearby events. Recasting it on the same feature within a day repeats the same impressions.",
+        "higher_levels": "If cast using a 3rd level spell slot, the duration one can look back is increased to 300 years. If cast using a 4th level spell slot, the duration one can look back is increased to 500 years. If cast using a 5th level spell slot, the duration one can look back is increased to 1000 years. If cast using a 6th level spell slot, the duration one can look back is increased by 10000 years."
+      }
+    },
+    {
+      "audit_proposal_index": 15,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_binding_smite",
+      "name": "Binding Smite",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation",
+        "conjuration"
+      ],
+      "after": [
+        "oath",
+        "evocation",
+        "conjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Charges a weapon with radiant damage and manifests binding bands.",
+      "current_rule_evidence": {
+        "effect": "Enchant a melee weapon you wield. The next unblocked hit you land with that weapon before the end of your next turn deals an extra 1d8 radiant damage. The struck creature also makes a Strength save against your spell DC. On a failure, oath-forged bands bind it and it becomes Snared for up to 1 minute.\n\nA bound creature can spend an action to make a Strength check against your spell DC, ending the binding on a success. Teleporting also ends its binding. This spell requires no concentration, but you can maintain only one binding from it at a time: casting Binding Smite again releases a creature bound by your previous casting and replaces any unused charge.\n\nIf the charged weapon leaves your hand before the hit, the unused charge ends.",
+        "higher_levels": "Each slot level above 2nd adds 1d8 extra damage, and the duration increases by 1 minute."
+      }
+    },
+    {
+      "audit_proposal_index": 16,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_stoneshell",
+      "name": "Stoneshell",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "transmutation",
+        "abjuration"
+      ],
+      "after": [
+        "oath",
+        "transmutation",
+        "abjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Shapes existing loose stone into a protective shell granting temporary health and defenses.",
+      "current_rule_evidence": {
+        "effect": "Touch loose stone and bind it around your body as a protective shell. Gain 3d6 + casting bonus temporary health (min 3d8 + 1.) While any temporary health from this casting remains, gain a +2 bonus to AC and block checks.\n\nIf its temporary health is replenished by another spell (you gain a larger amount than you currently have) it is treated as healing and restoring the stoneshell.\n\nWhen the spell ends, the material falls harmlessly at your body as ordinary loose stone bits. It is moved by the spell, not created.",
+        "higher_levels": "Each slot level above 2nd adds 1d8 temporary health. The AC and block-check bonuses remain +2."
+      }
+    },
+    {
+      "audit_proposal_index": 17,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_earthwalk",
+      "name": "Earthwalk",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Alters how the caster and equipment pass through existing earth and stone.",
+      "current_rule_evidence": {
+        "effect": "Move through nonmagical, unworked earth and stone at your normal walking speed without disturbing the material. Worked masonry, metal, magical stone and other materials remain barriers. Your worn and carried equipment travels with you, but you cannot take another creature through solid terrain with this spell.\n\nWhile touching connected earth or stone, sense the location of creatures moving in contact with that material within 30 feet. This sense does not let you see through solids, read, detect airborne creatures or hear conversations. The spell does not supply air while you are submerged in terrain.\n\nYou can end a turn inside permitted terrain. If the spell ends while you occupy solid material, you and your equipment are forced along the shortest route through permitted material to the nearest unoccupied space that can hold you. Apply fall damage as though you had fallen twice the distance you were forced to travel. If equally near spaces exist, return toward the space where you entered the terrain.",
+        "higher_levels": "Each slot level above 3rd extends the maximum duration by 1 minute. It does not permit passage through additional materials or increase the sensing range."
+      }
+    },
+    {
+      "audit_proposal_index": 18,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_siege_stone",
+      "name": "Siege Stone",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "after": [
+        "oath",
+        "evocation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Propels and shatters an existing boulder as a direct damaging attack.",
+      "current_rule_evidence": {
+        "effect": "Touch a loose boulder and launch it toward a point you can see within 120 feet. It follows a direct path and strikes the first substantial obstruction in that path; it cannot travel through a solid barrier to reach your chosen point.\n\nAt impact, the stone shatters. Each creature within 10 feet of the impact makes a Dexterity save against your spell DC, taking 5d6 + casting bonus bludgeoning damage on a failure or half on a success. A creature may instead attempt a block check against your spell DC, taking half damage on a successful block. It chooses one defense and cannot attempt both.\n\nThe impact deals double damage to unattended structures in the area. The stone remains as ordinary debris; the spell creates no additional stone.",
+        "higher_levels": "Each slot level above 3rd adds 1d6 impact damage. The impact radius and maximum boulder weight remain unchanged."
+      }
+    },
+    {
+      "audit_proposal_index": 19,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_one_with_the_land",
+      "name": "One with the Land",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration",
+        "ritual"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "ritual",
+        "divination"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "ritual",
+        "divination"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Extends the caster senses through connected earth or stone.",
+      "current_rule_evidence": {
+        "effect": "Complete the ritual and spend a spell slot of 3rd level or higher. Attune your senses to movement carried through earth and stone. While you remain in contact with a connected mass of either material, you can sense the location of creatures moving in contact with that same mass within 500 feet. For the duration of the casting, you must willingly become blinded and close your other senses off from the world. Airborne creatures, creatures separated from the connected material, and completely motionless creatures produce no location for this sense. It does not provide sight, reveal a creature's identity, translate conversations, read writing or engravings, but it can give you an accurate idea of maps and caverns within it, as well as solid blobs and pockets of other material. Losing contact with the ground suspends the sense until contact is restored; it does not by itself end concentration. Ending concentration ends the sense.",
+        "higher_levels": "The sensing radius is 750 feet with a 4th-level slot, 1000 feet with a 5th-level slot, and 5000 feet with a 6th-level slot. The maximum duration remains 1 hour."
+      }
+    },
+    {
+      "audit_proposal_index": 20,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_grasping_green",
+      "name": "Grasping Green",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Animates existing vegetation rather than creating new plants.",
+      "current_rule_evidence": {
+        "effect": "Choose a point you can see within range where living roots, vines, grass or similar vegetation already grows. Animate that vegetation within a 20-foot radius. Planted ground in the chosen area becomes difficult terrain for the duration; the spell does not create vegetation on bare surfaces.\n\nEach grounded creature standing in that vegetation when you cast makes a Strength save against your spell DC. On a failure, it becomes Snared. An affected creature can spend an action to make a Strength check against your spell DC, freeing itself on a success. A creature within 5 feet of it can instead spend an action with a slashing weapon or suitable cutting tool to cut it free.\n\nCreatures entering later encounter the difficult terrain but are not automatically Snared. Teleporting or being moved out of the animated vegetation frees a bound creature. When concentration ends, the plants return to their ordinary state and all bindings end.",
+        "higher_levels": "Each slot level above 2nd increases the area's radius by 5 feet. The maximum duration remains 10 minutes."
+      }
+    },
+    {
+      "audit_proposal_index": 21,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_crystal_shard",
+      "name": "Crystal Shard",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "conjuration",
+        "abjuration"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "conjuration",
+        "abjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Conjures a physical crystal and redirects incoming single-target magic.",
+      "current_rule_evidence": {
+        "effect": "You conjure a large crystal shard at a point you can see within range. The shard has an AC of 15 and 10 hit points. When the shard is hit by a spell of 1st level or higher that targets only a single creature, the spell instead targets all creatures in a 15-foot cone originating from the shard in the direction of the spell's origin. The spell's effect is halved for these new targets.",
+        "higher_levels": "When you cast this spell using a spell slot of 5th level or higher, the length of the cone increases by 5 feet, AC increases by 1 and hit points increase by 5 for each slot level above 4th."
+      }
+    },
+    {
+      "audit_proposal_index": 22,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_quake_hammer",
+      "name": "Quake Hammer",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "evocation"
+      ],
+      "after": [
+        "oath",
+        "evocation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Channels a strike into a damaging ground shock wave.",
+      "current_rule_evidence": {
+        "effect": "Strike the ground with the held weapon. Each other creature touching the same continuous ground within 10 feet makes a Dexterity save against your spell DC. On a failure, it takes 3d6 + casting bonus bludgeoning damage and is knocked prone. On a success, it takes half damage and is not knocked prone. Creatures not touching the ground are unaffected. This casting replaces a weapon attack; it does not also deal the weapon's damage. If done on loose ground, sand, or dust, it also fills the area with dust for 1 round which obscures vision past 5ft. Deals double damage to the structure underneath the caster.",
+        "higher_levels": "Each spell slot level above 2nd adds 1d6 damage. At 3rd level or higher, you may increase the radius to 15 feet; at 5th level or higher, you may increase it to 20 feet."
+      }
+    },
+    {
+      "audit_proposal_index": 23,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_seal_of_protection",
+      "name": "Seal of Protection",
+      "field": "types",
+      "before": [
+        "oath",
+        "concentration"
+      ],
+      "proposed": [
+        "oath",
+        "concentration",
+        "abjuration"
+      ],
+      "after": [
+        "oath",
+        "concentration",
+        "abjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Grants temporary Block and a defensive AC bonus.",
+      "current_rule_evidence": {
+        "effect": "Touch one willing creature and attune its flesh to the steadiness of stone. It is granted 3 temporary block, and for the duration, it gains a fixed +3 bonus to AC. If another spell grants it a numerical bonus to AC, it uses the largest of those spell bonuses rather than adding them together. Its ordinary armor, shield and class AC rules still apply."
+      }
+    },
+    {
+      "audit_proposal_index": 24,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_stoneskin",
+      "name": "Stoneskin",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Covers a creature in a movement-limiting stone shell that protects it from nonmagical physical attacks.",
+      "current_rule_evidence": {
+        "effect": "Touch one willing creature, covering it in a heavy stone shell. For the duration, it is immune to bludgeoning, piercing and slashing damage from nonmagical attacks. Magical attacks and other damage types affect it normally. The shell halves its movement speed, and it cannot fly or jump while the shell remains. The shell grants no bonus to AC, but does grant a +3 bonus to block checks. The creature may shed it as an action, ending the spell on itself.",
+        "higher_levels": "When cast using a 6th-level spell slot, you may affect two willing creatures touched as part of the same casting. Concentration maintains both shells, and either creature may end only its own shell."
+      }
+    },
+    {
+      "audit_proposal_index": 25,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_breeze_whisper",
+      "name": "Breeze Whisper",
+      "field": "types",
+      "before": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "evocation"
+      ],
+      "after": [
+        "mystic",
+        "evocation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "A magical air current carries an actual whispered message.",
+      "current_rule_evidence": {
+        "effect": "Whisper a message of up to twenty-five words to a creature whose voice you know. The creature must be within range, but you do not need to see it. A faint current of air carries your words around corners and through openings to the recipient, which hears them as a whisper. It can immediately whisper one reply of up to twenty-five words along the same route. The spell does not translate either message.\n\nAn open route through air must connect you and the recipient. The current cannot pass through a solid barrier or an area that prevents sound. A creature that cannot hear receives no message. If the recipient is absent, out of range, unreachable, or chooses not to reply, you receive no reply and learn no reason for the silence."
+      }
+    },
+    {
+      "audit_proposal_index": 26,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "occult_clay_simulacra",
+      "name": "Clay Simulacra",
+      "field": "types",
+      "before": [
+        "occult"
+      ],
+      "proposed": [
+        "occult",
+        "transmutation",
+        "illusion"
+      ],
+      "after": [
+        "occult",
+        "transmutation"
+      ],
+      "disposition": "applied-with-school-judgment",
+      "classification": "new-authoring-judgment",
+      "rationale": "The current rule transforms real clay into a physical living copy with independent HP and resources. Transmutation describes that effect directly; resemblance alone does not establish an illusion effect.",
+      "current_rule_evidence": {
+        "effect": "Shape the clay into one living likeness of yourself throughout the casting. On completion, spend the spell slot and lose health equal to one-third of your maximum health, rounded up. This cost cannot be reduced, redirected or paid with temporary health, and you must have enough current health to pay it while retaining at least 1 health. The clay then becomes your simulacrum.\n\nIt copies your permanent creature statistics, proficiencies, memories, known spells and class features at the completion of casting, before temporary modifiers. Its maximum and starting health are one-third of your maximum health at that time, rounded up. Choose two different attributes: it gains +2 to one and +1 to the other. These bonuses do not change its fixed maximum health. Later changes to your statistics do not update the copy.\n\nThe simulacrum has its own turn, actions, bonus actions and reactions. It can perform the actions available to you when it was created, using its own statistics and resources and meeting their normal requirements. You can give it mental instructions at any distance, with no control-range limit; distance does not end the spell. This command link does not share senses or let either of you originate actions or spells from the other's body.\n\nAfter you pay this casting's costs, separately count each remaining class resource pool, including each spell-slot level and each rest-die type. The simulacrum receives its own pool equal to half that remaining amount, rounded down. These are independent resources: its use does not spend yours, and yours does not spend its resources. A copied pool's maximum is its starting amount. It copies only spell slots of levels 1 through 3 and cannot cast a spell above 3rd level by any means, including a ritual or an item. It therefore cannot cast Clay Simulacra itself.\n\nThe simulacrum cannot recover or replenish copied class resources or spell slots through rests, restoration effects, conversion of other resources, or any other means. Its remaining resources cannot be transferred back to you. Its health can be restored normally up to its fixed maximum; this does not restore any other resource. It learns no new spells or features.\n\nEquipment and magic items are not duplicated. Any apparent clothing or belongings formed from its clay are part of its body, have no independent value or item function, and cannot supply material components. Provide real equipment and components for actions that require them; consumed components are consumed normally. Real items given to it remain when the spell ends.\n\nThe simulacrum collapses into ordinary clay when reduced to 0 health or when the duration ends. More than one of your clay simulacra can exist at once, subject to the GM: they are known to conspire.",
+        "higher_levels": "A 5th-level slot gives a duration of 3 days; a 6th-level slot gives a duration of 7 days. Higher slots do not increase its health, copied resources or maximum spell level, and do not refresh its resources."
+      }
+    },
+    {
+      "audit_proposal_index": 27,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "occult_dunedash",
+      "name": "Dunedash",
+      "field": "types",
+      "before": [
+        "occult",
+        "polymorph"
+      ],
+      "proposed": [
+        "occult",
+        "polymorph",
+        "transmutation"
+      ],
+      "after": [
+        "occult",
+        "polymorph",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Transforms the caster into a moving whirlwind of sand.",
+      "current_rule_evidence": {
+        "effect": "You transform into a whirlwind of sand. You gain a flying speed of 60 feet, and you can enter and occupy the space of another creature. At the start of each of your rounds, and at the start of the turns of creatures that occupy the same area as you, you can deal 2d8 + casting bonus slashing damage to any creature whose space you occupy.\n\nThis is a polymorph effect. For the duration of the effect, you are immune to non-magical damage and cannot perform actions other than interacting or carrying an object, moving, dashing, and pushing.\n\nWhen you transform, you gain 2d8 temporary health. When you lose all temporary health, you are forced out of the transformation and the spell ends.",
+        "higher_levels": "When you cast this spell using a spell slot of 6th level or higher, the flying speed increases by 10 feet and the damage increases by 1d10 for each slot level above 5th."
+      }
+    },
+    {
+      "audit_proposal_index": 28,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_rockrise",
+      "name": "Rockrise",
+      "field": "types",
+      "before": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "after": [
+        "mystic",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Reshapes and extends existing stone.",
+      "current_rule_evidence": {
+        "effect": "Touch a nonmagical stone object or continuous stone surface. Grow one attached extension fitting inside a 5-foot cube, such as a step, support, simple barrier, bridge segment or blunt tool. The extension must remain attached to the touched stone when formed, must fit in unoccupied space and cannot grow inside a creature or object. It cannot create machinery, writing, precious minerals or a magically enhanced weapon. Its AC is 10 + your casting bonus and its HP is 10 times the sum of your character level and casting bonus, with a minimum of 10 HP. Damage affects the extension rather than the original stone unless an effect also reaches that stone.",
+        "higher_levels": "Each spell slot level above 3rd adds one adjacent 5-foot cube to the maximum extension and increases the extension's total HP by 10. The entire extension must be one connected simple shape."
+      }
+    },
+    {
+      "audit_proposal_index": 29,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_bloomheal",
+      "name": "Bloomheal",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "transmutation",
+        "abjuration",
+        "necromancy"
+      ],
+      "disposition": "applied-with-school-judgment",
+      "classification": "new-authoring-judgment",
+      "rationale": "The current spell both stimulates natural healing/regrowth and has a separate undead-targeted mode dealing necrotic damage and imposing Maimed/Hobbled. Retained the proposed healing schools and added Necromancy for that authored mode.",
+      "current_rule_evidence": {
+        "effect": "Touch a willing living creature and stimulate its natural healing. It immediately regains 4d8 + casting bonus HP, then regains 1 HP at the start of each of its turns while the spell continues. If you maintain concentration for the full 2 minutes, the target regrows any limbs, digits or other ordinary body parts lost before the casting. A severed part held against its matching wound instead reattaches when the spell is cast. The spell cannot revive a dead creature, replace a missing soul, or remove a disease or curse. If the target creature is below half HP and is undead, you may instead force them to make a constitution save, becoming maimed and hobbled for 2d4 + 1 rounds on a failure. The spell also deals 4d6 necrotic damage to the undead on a failure, and half the damage on a success.",
+        "higher_levels": "Each spell slot level above 4th adds 1d8 + 5 to the initial healing. A higher-level casting does not reduce the time needed to regrow a missing part."
+      }
+    },
+    {
+      "audit_proposal_index": 30,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "arcane_crystal_prison",
+      "name": "Crystal Prison",
+      "field": "types",
+      "before": [
+        "arcane",
+        "concentration"
+      ],
+      "proposed": [
+        "arcane",
+        "concentration",
+        "conjuration"
+      ],
+      "after": [
+        "arcane",
+        "concentration",
+        "conjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Creates a physical crystal cage around the target.",
+      "current_rule_evidence": {
+        "effect": "Choose one Large or smaller creature you can see within range. It makes a Dexterity save against your spell DC. On a failure, a cage of sharp crystal forms around it: it is Snared, and takes 4d6 piercing damage at the start of each of its turns. It can use an action to attempt a Strength check against your spell DC, breaking the cage and ending the spell on a success. The cage can also be attacked; it has AC 15 and 40 HP. Destroying it ends the spell without dealing extra damage to the prisoner. The cage permits air and sight and does not block spells or attacks that otherwise have a clear path through its gaps. A creature that teleports out of the cage escapes and ends the spell. On a successful initial save, no cage forms and the creature takes no damage. You may choose to reinforce the crystals instead when casting the spell, removing the damage effect, but increasing the DC by 3.",
+        "higher_levels": "When cast using a 6th-level spell slot, the ongoing damage increases to 5d6 piercing damage and the cage has 60 HP."
+      }
+    },
+    {
+      "audit_proposal_index": 31,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_raise_highland",
+      "name": "Raise Highland",
+      "field": "types",
+      "before": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "after": [
+        "mystic",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Reshapes existing natural earth or stone into raised terrain.",
+      "current_rule_evidence": {
+        "effect": "Choose a continuous area of natural earth or stone you can see within range, up to 100 feet across. Reshape its upper surface into one broad hill, ridge, terrace or plateau up to 100 feet higher than its original surface. The new surface must remain attached to and supported by the surrounding ground. Creatures on it are carried with the surface into unoccupied space without falling or taking damage from the reshaping itself; if no such arrangement is possible, that part of the ground is unchanged. The spell cannot be centered inside a constructed building, move manufactured structures, crush buried creatures, or grow through an existing solid barrier. It creates no ore, gems, finished masonry or machinery. Once formed, the landform is ordinary terrain: dispelling does not remove it, and excavation, erosion or later magic can alter it normally.",
+        "higher_levels": "When cast using a 6th-level spell slot, the chosen area may be up to 200 feet across and its surface may rise up to 200 feet above its original height."
+      }
+    },
+    {
+      "audit_proposal_index": 32,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_brethren_unite",
+      "name": "Brethren Unite",
+      "field": "types",
+      "before": [
+        "oath"
+      ],
+      "proposed": [
+        "oath",
+        "enchantment"
+      ],
+      "after": [
+        "oath",
+        "enchantment"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "An invocation strengthens willing companions common purpose and grants advantage.",
+      "current_rule_evidence": {
+        "effect": "Speak an invocation that draws nearby companions into common purpose. Choose yourself and up to five other willing creatures within 30 feet that can hear you. Each chosen creature gains advantage on attack rolls, saving throws and ability checks until the end of your next turn. A creature retains the benefit after leaving the radius. Additional castings overlap in duration but grant no further advantage to the same roll.",
+        "higher_levels": "Each spell slot level above 4th increases the initial selection radius by 10 feet and allows two additional creatures to be chosen."
+      }
+    },
+    {
+      "audit_proposal_index": 33,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "occult_malefic_mirror",
+      "name": "Malefic Mirror",
+      "field": "types",
+      "before": [
+        "occult",
+        "concentration"
+      ],
+      "proposed": [
+        "occult",
+        "concentration",
+        "abjuration"
+      ],
+      "after": [
+        "occult",
+        "concentration",
+        "abjuration"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Protects the wielder by turning a targeted spell back on its caster.",
+      "current_rule_evidence": {
+        "effect": "Enchant a mirror held in one of your hands. While holding it, you may spend your reaction when a creature you can see casts a spell of 4th level or lower that directly targets you. Turn the mirror toward the caster: you cease to be the target, and the original caster becomes the target instead if it is a legal target within that spell's range measured from you. Resolve the spell using its original caster's spell DC and other casting values. If the caster is not a legal target, the effect against you is negated. This reflection cannot affect an area spell, a continuing effect already on you, or a spell that has already been reflected. The enchantment ends if you stop holding the mirror, the mirror is destroyed, or you cast this spell again. When reflecting a spell's sub-effect (for example, when you are one of many specific targets of a spell), you may only reflect that sub-effect and not completely recast the entire spell.",
+        "higher_levels": "When cast using a 6th-level spell slot, the mirror may reflect a spell of 5th level or lower."
+      }
+    },
+    {
+      "audit_proposal_index": 34,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_seismic_echo",
+      "name": "Seismic Echo",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "evocation"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "evocation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Creates damaging shock waves and repeated tremors.",
+      "current_rule_evidence": {
+        "effect": "You create a seismic wave at a point within range. All creatures in a 20-foot radius must make a Dexterity save. On a failure, they take 4d8 bludgeoning damage and are knocked prone, or half damage on a successful save. The ground becomes difficult terrain.\n\nThe seismic wave emits a loud echo, audible up to 600 feet away. While concentrating, you can use a bonus action on your turn to cause a secondary tremor, forcing creatures in the area to make the saving throw again.",
+        "higher_levels": "When cast at 9th level, the radius, damage, and echo range increase by 50%."
+      }
+    },
+    {
+      "audit_proposal_index": 35,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_geomantic_ascendancy",
+      "name": "Geomantic Ascendancy",
+      "field": "types",
+      "before": [
+        "mystic",
+        "concentration"
+      ],
+      "proposed": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "after": [
+        "mystic",
+        "concentration",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Transforms the caster into a half-elemental form.",
+      "current_rule_evidence": {
+        "effect": "Attune your body to the primordial forces of the earth, transmuting into a half-elemental form. For the duration you gain the following effects:\n\n* You can understand and speak with earth and water elementals.\n* You are immune to non-magical weapon damage.\n* You gain resistance to physical damage, as well as resistance to non-magical fire, lightning, force, and cold damage.\n* You are considered an elemental for the purposes of spells.\n* You gain a swim speed of 60ft, and a burrow speed of 20ft, and you do not leave behind a tunnel when burrowing.\n* Your burrowing movement does not allow you to pass through solid metal, worked stone, or magical barriers.\n* You must still breathe, and as such cannot stay burrowed or underwater for longer than your constitution total in rounds.\n* You gain tremorsense and aurasight at a range of 60ft.\n* If the spell ends while you are in a solid space, you are thrown towards the nearest empty space as your form decays, treating it as though you had taken fall damage and fallen for twice the distance of forced movement."
+      }
+    },
+    {
+      "audit_proposal_index": 36,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "mystic_bloomguard",
+      "name": "Bloomguard",
+      "field": "types",
+      "before": [
+        "mystic"
+      ],
+      "proposed": [
+        "mystic",
+        "transmutation"
+      ],
+      "after": [
+        "mystic",
+        "transmutation"
+      ],
+      "disposition": "applied",
+      "classification": "new-authoring-judgment",
+      "rationale": "Mutates an existing organism and directs its rapid physical growth.",
+      "current_rule_evidence": {
+        "effect": "As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud containing a fungal or floral strain or microbe. It mutates into a rapidly growing organism, instantly filling the first 5-foot cube. You can direct its growth, size and direction only while physically holding the same focus tool used to cast the spell.\n\nThe organism grows for up to 3d4 rounds, growing one additional 5-foot cube each round. Each round it grows, you can use an action to direct the new growth. You can also attempt to direct an extra 5-foot cube of growth as a bonus action by succeeding on a DC 17 Arcana or Nature check. If you do not direct its growth, the GM decides how it grows. The GM adjudicates its placement and growth timing.\n\nYou may sacrifice one rest die to force one 5-foot cube into a static shape or function, such as stairs, supports, latches or hooks. These shapes cannot move or attack.\n\nEach 5-foot cube is a separate Resilient Plant with its own HP, using the linked creature's Bloomguard Profile. Destroyed cubes can regrow in adjacent spaces previously occupied by the organism, reconnecting its surviving parts. The GM decides the details and timing of regrowth.\n\nThe organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating.\n\nIts magically altered nature is closer to algae or lichen, while its macroscopic appearance adapts into a strange tree, mushroom, or sponge-like structure."
+      }
+    },
+    {
+      "audit_proposal_index": 37,
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "id": "mystic_adapt",
+      "name": "Adapt",
+      "field": "components",
+      "before": null,
+      "proposed": "Somatic",
+      "after": null,
+      "disposition": "declined-unsupported-component-assignment",
+      "classification": "new-authoring-judgment",
+      "rationale": "No gesture or other casting component is supplied. Adding Somatic would invent a restriction; retain the absent field for author review.",
+      "current_rule_evidence": {
+        "effect": "As a full round action, grant yourself a +1 bonus to an attribute of your choice. Lasts until dispelled, or a new attribute is chosen."
+      }
+    },
+    {
+      "audit_proposal_index": 38,
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "id": "mystic_empower",
+      "name": "Empower",
+      "field": "components",
+      "before": null,
+      "proposed": "None",
+      "after": null,
+      "disposition": "declined-unsupported-component-assignment",
+      "classification": "new-authoring-judgment",
+      "rationale": "The current rule supplies no casting component. Replacing an unspecified field with an explicit None would settle an unauthored rule; retain absence for author review.",
+      "current_rule_evidence": {
+        "effect": "As a bonus action, gain an extra 1d4 damage on your next attack, damaging ability, or healing for your next healing ability or spell until the start of your next turn. At the start of your next turn, gain 1 fatigue.\n\nThis die increases by 1 size category, up until a maximum of 1d8 each time it is used. This increase is reset every rest."
+      }
+    },
+    {
+      "audit_proposal_index": 39,
+      "path": "data/draft-spells/mystic-cantrips.yaml",
+      "id": "mystic_shroud",
+      "name": "Shroud",
+      "field": "components",
+      "before": null,
+      "proposed": "None",
+      "after": null,
+      "disposition": "declined-unsupported-component-assignment",
+      "classification": "new-authoring-judgment",
+      "rationale": "The effect is passive and at will, but the rule does not expressly specify components for activation or alteration. Retain the absent field rather than invent a formal None rule.",
+      "current_rule_evidence": {
+        "effect": "Passive: Your face is shrouded by magic, causing it to always appear covered to your liking, such as with a mask, veil, smoke or other such covering. The appearance and look of the shroud can be altered as a bonus action. This effect can be muted at will by the caster.\n\nOther creatures have a -1 penalty to Insight checks made against you."
+      }
+    },
+    {
+      "audit_proposal_index": 40,
+      "path": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "id": "oath_seanse_of_prayer",
+      "name": "Seance of Prayer",
+      "field": "components",
+      "before": null,
+      "proposed": "Verbal",
+      "after": "Verbal",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The effect expressly requires the caster to speak the prayer. No gesture or material is specified.",
+      "current_rule_evidence": {
+        "effect": "Over the course of 10 minutes, prepare yourself and invoke a prayer to the powers above (the gods, the ancestors, or the embodiment of your oaths.)\n\nThe caster must speak the prayer, gaining at least one of the following benefits, if the GM deems it worthy and within the power of the higher powers to grant:\n* Restore 1 block, 1 fatigue, and 1d6 HP.\n* +1 bonus to a skill of choice for the duration.\n* Grant a small insight into a subject matter, or a direct message from the GM. The information may not exceed the complexity and format of a simple sentence to the caster (Subject to GM.)\n\nDepending on the skill of the performed prayer, the higher powers being prayed to, and the caster's nature, the GM may extend the duration, increase one or multiple bonuses granted by the spell, or permit the effect to target a close ally of the caster.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "Choose an upgrade once you reach a +7, +10, and +13 bonus to Religion:",
+            "unlock": {
+              "skill": "Religion",
+              "bonuses": [
+                7,
+                10,
+                13
+              ]
+            }
+          },
+          "items": [
+            {
+              "name": "To Overcome Mine Enemies",
+              "id": "upgrade_1",
+              "desc": "The spell may grant a +1 bonus to weapon and spell damage as one of its benefits to the caster.",
+              "type": "solo"
+            },
+            {
+              "name": "To Have the Strength and Will to Endure",
+              "id": "upgrade_2",
+              "desc": "The spell may grant a +1 bonus to saves as one of its benefits to the caster.",
+              "type": "solo"
+            },
+            {
+              "name": "To Help Mine Allies",
+              "id": "upgrade_3",
+              "desc": "The spell may grant its benefits to an ally instead of yourself.",
+              "type": "solo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "audit_proposal_index": 41,
+      "path": "data/spells/review-approved-hexes.yaml",
+      "id": "arcane_force_marked_shot",
+      "name": "Force-Marked Shot",
+      "field": "components",
+      "before": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a ranged weapon you wield",
+      "after": "Verbal, Somatic; one free casting hand; a ranged weapon you wield",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "Mark a ranged weapon you wield. While wielding it for the duration, gain +1 to Block checks and Perception checks. The next attack you make with it gains +2d8 force damage, +2 Block DC and +1 critical range. The spell ends after that attack.",
+        "higher_levels": "For each spell-slot level above 2, add 1d8 to the bonus damage and extend the duration by 2d3 rounds. With a slot of level 4 or higher, the Block DC bonus becomes +3."
+      }
+    },
+    {
+      "audit_proposal_index": 42,
+      "path": "data/spells/review-approved-hexes.yaml",
+      "id": "occult_savats_desperate_rune",
+      "name": "Savat's Desperate Rune",
+      "field": "components",
+      "before": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a death save (lock that slot on a failure)",
+      "after": "Verbal, Somatic; one free casting hand; a death save (lock that slot on a failure)",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "Make a death save and lock that death save slot on a failure. Restore 2d20 HP, remake one save against each ongoing negative effect or condition that permits a save, and gain five d4 power dice for the duration.\n\nBefore a melee or thrown weapon damage roll, a spell damage roll, or an Athletics check, you may expend one power die. If you do, roll all power dice you currently have, add their total to that roll, then remove the expended die. Unused power dice disappear when the spell ends. A new casting replaces the old pool.",
+        "higher_levels": "With a level-6 spell slot, begin with six d4 power dice instead."
+      }
+    },
+    {
+      "audit_proposal_index": 43,
+      "path": "data/spells/review-approved-hexes.yaml",
+      "id": "occult_sanguine_blade",
+      "name": "Sanguine Blade",
+      "field": "components",
+      "before": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a piercing or slashing weapon used for the attack",
+      "after": "Verbal, Somatic; one free casting hand; a piercing or slashing weapon used for the attack",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.\n\nIf the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, stack the critical multipliers. For example, a ×2 critical hit becomes ×3."
+      }
+    },
+    {
+      "audit_proposal_index": 44,
+      "path": "data/spells/review-approved-hexes.yaml",
+      "id": "oath_stormlord_weapon",
+      "name": "Stormlord Weapon",
+      "field": "components",
+      "before": "Verbal, Somatic; one free casting hand",
+      "proposed": "Verbal, Somatic; one free casting hand; a metal weapon held by the caster",
+      "after": "Verbal, Somatic; one free casting hand; a metal weapon held by the caster",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "You must be holding a metal weapon. Charge it with three charges. Each charge is worth 1d6 lightning damage.\n\nIf you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.\n\nThe charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage. A creature can take this electrification damage only once per round.\n\nThe next attack that hits with the weapon deals the charge as extra lightning damage, then discharges the weapon and ends the spell. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage."
+      }
+    },
+    {
+      "audit_proposal_index": 45,
+      "path": "data/spells/geomancy-approved.yaml",
+      "id": "oath_binding_smite",
+      "name": "Binding Smite",
+      "field": "components",
+      "before": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a melee weapon you wield",
+      "after": "Verbal, somatic; a melee weapon you wield",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "Enchant a melee weapon you wield. The next unblocked hit you land with that weapon before the end of your next turn deals an extra 1d8 radiant damage. The struck creature also makes a Strength save against your spell DC. On a failure, oath-forged bands bind it and it becomes Snared for up to 1 minute.\n\nA bound creature can spend an action to make a Strength check against your spell DC, ending the binding on a success. Teleporting also ends its binding. This spell requires no concentration, but you can maintain only one binding from it at a time: casting Binding Smite again releases a creature bound by your previous casting and replaces any unused charge.\n\nIf the charged weapon leaves your hand before the hit, the unused charge ends.",
+        "higher_levels": "Each slot level above 2nd adds 1d8 extra damage, and the duration increases by 1 minute."
+      }
+    },
+    {
+      "audit_proposal_index": 46,
+      "path": "data/spells/workbook-occult.yaml",
+      "id": "occult_dark_barrage",
+      "name": "Dark Barrage",
+      "field": "components",
+      "before": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a focus; optionally 1 rest die for the entire-cone modification",
+      "after": "Verbal, somatic; a focus; 1 rest die only when using the learned entire-cone modification",
+      "disposition": "applied-with-source-qualification",
+      "classification": "explicit-current-rule",
+      "rationale": "The effect requires a focus and allows the rest-die expenditure only after learning that particular modification; the header preserves both conditions.",
+      "current_rule_evidence": {
+        "effect": "As an action and bonus action, conjure lesser burning world-rain, forcing creatures in the outer half of a 50ft cone emanating from your focus to make a Dexterity save or block check, taking 2d6 + casting mod force damage and 2d6 + casting mod fire damage on a failure, and half on a success.\n\nWhen learning the spell, choose one modification:\n\n* Targets are ignited on a failed save\n* Creates difficult terrain in the affected tiles.\n* Targets that critically fail the save take an extra 1d6 + casting bonus necrotic damage.\n* Can spend a rest die to affect entire cone.\n* Can target a single target creature beyond half range and within range, increasing DC by 2 and disallowing block checks.",
+        "higher_levels": "Per spell slot level above 1st, allows extending range by 10ft and increases all damage by 1d8."
+      }
+    },
+    {
+      "audit_proposal_index": 47,
+      "path": "data/spells/workbook-occult.yaml",
+      "id": "occult_phantasmal_force",
+      "name": "Phantasmal Force",
+      "field": "components",
+      "before": "Verbal, somatic",
+      "proposed": "Verbal, somatic; a focus item for Charging Force only",
+      "after": "Verbal, somatic; a focus item for Charging Force only",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action and bonus action, tap magic directly from a phantasmic source, and disperse it in one of the following ways:\n\n* Ray: Project a ray of force, targeting all creatures, requiring a Dexterity or Strength check, dealing 3d10 force damage and knocking creatures prone on a failure, dealing only half on a success.\n* Cone: Reduce range by half (rounded up). Project force in a cone, targeting all creatures, allowing for a Dexterity or Strength save, dealing 2d6 + casting bonus force damage to creatures and knocking them prone on a failure, and only dealing half damage on a success.\n* Surroundings: Reduce range to 1/4 (rounded up). Project the force outwards, dealing 4d8 + casting mod force damage and knocking down all creatures that fail a Dexterity or Strength save, dealing only half damage on a success.\n* Charging Force: Requires a focus item. The force moves outwards, crawling surfaces to the caster's liking, allowing the caster to select a chain of tiles to their liking, up to 1 tile per 5ft of spell. Creatures hit by the force and objects in the force's path take 2d6 + casting mod force damage and are knocked prone on a failure, and take only half on a success.\n\nThe caster can choose to make the damage nonlethal.",
+        "higher_levels": "Per spell slot level above 2nd, increase range by 20ft and damage by 1 die."
+      }
+    },
+    {
+      "audit_proposal_index": 48,
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "id": "oath_power_word_life",
+      "name": "Power Word: Life",
+      "field": "components",
+      "before": "Verbal, somatic",
+      "proposed": "Verbal, somatic; 1 rest die for the rejuvenation mode",
+      "after": "Verbal, somatic; 1 rest die for the rejuvenation mode",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "Requires a loving spirit (Subject to GM.)\n\nAs an action, spend 1 rest die, granting a character a slightly more youthful appearance (down to middle age), 2d20 temporary health, restoring 4 rest dice, and extending their natural lifespan by half a year. Can only be cast once per long rest.\n\nAlternatively can be used to heal a child or young creature as an action, removing disease and afflictions, healing wounds and missing limbs and digits, restoring sight and hearing, and healing them to full health."
+      }
+    },
+    {
+      "audit_proposal_index": 49,
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "id": "oath_brimstone_blade",
+      "name": "Brimstone Blade",
+      "field": "components",
+      "before": "Verbal, somatic",
+      "proposed": "Verbal, somatic; optionally 1d4 HP from slicing your palm with the enchanted weapon",
+      "after": "Verbal, somatic; a melee weapon to enchant; optionally sacrifice 1d4 HP by slicing your palm with that weapon",
+      "disposition": "applied-with-source-qualification",
+      "classification": "explicit-current-rule",
+      "rationale": "The current effect enchants a melee weapon and explicitly makes the blood payment optional; no blood is required for the base casting.",
+      "current_rule_evidence": {
+        "effect": "Requires a dark, vengeful, warlike, or power-hungry spirit (subject to GM.)\n\nAs an action, infuse a melee weapon with grim and dark magic, causing its attacks to deal an extra 1d6 fire damage, 1d6 necrotic damage, and 1d6 force damage. Lasts for 1 hour.\n\nIf you sacrifice 1d4 HP by slicing your palm with the weapon, you may make it deal an extra 1d6 psychic or acid damage as well, chosen when casting the spell."
+      }
+    },
+    {
+      "audit_proposal_index": 50,
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "id": "occult_hemomancy",
+      "name": "Hemomancy",
+      "field": "components",
+      "before": "Somatic, Verbal",
+      "proposed": "Somatic, Verbal; 1d4 HP, a phial of blood worth 1d4 HP, or a Small or Medium creature remains containing blood (sacrificed)",
+      "after": "Somatic, Verbal; 1d4 HP, a phial of blood worth 1d4 HP, or a Small or Medium creature remains containing blood (sacrificed)",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As a full round action, sacrifice either 1d4 HP, a phial of blood worth 1d4 HP, or a small or medium creature's remains with blood in them, to conjure an orb of hemomantic blood that levitates in your palm for up to a minute, or as long as there are charges remaining. It contains 2d4 + casting bonus charges. Charges can be used to trigger any of the following effects while wielding the hemomantic blood sphere:\n\n* Blood spike - at the cost of one charge, make a ranged spell attack as a bonus action or action, dealing 3d6 + casting bonus piercing damage.\n* Frozen veins- at the cost of one charge, as an action or bonus action you can force a creature within 30 ft to make a Constitution save. On a failure, the target is stunned for 1 round. On a critical failure it is stunned for 1d3 rounds and takes 1d4 + casting bonus cold damage, and on a save the creature is shaken and weakened for 1 round instead.\n* Blood talons - at the cost of 2 charges, make a melee spell attack vs every creature within a 10 ft cone as an action, dealing 3d12 + casting bonus necrotic damage. On a critical strike it applies bleed to all creatures affected. The spell attack is treated as and modified by abilities and features that affect unarmed attacks.\n* Lifesteal - At the cost of 2 charges, force a creature within 10 ft to make a Constitution save, taking 1d6 acid damage on a successful save, and 4d10 + casting bonus necrotic damage on a failed save, healing yourself for half the amount.\n* Bloodmute - At the cost of 3 charges, force a creature within 30 ft to make a Constitution save. On a failure, it cannot heal for the next 1d3 rounds.\n* Bloodboil - At the cost of 3 charges, force a creature within 30 ft to make a Constitution save, taking 4d12 + casting bonus fire damage on a failed save, and half on a success."
+      }
+    },
+    {
+      "audit_proposal_index": 51,
+      "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "id": "arcane_gauntlet",
+      "name": "Arcane Gauntlet",
+      "field": "components",
+      "before": "verbal, somatic",
+      "proposed": "verbal, somatic; a ring, glove, bracer or gauntlet you wield; optionally lock 3 rest dice for permanence",
+      "after": "verbal, somatic; a ring, glove, bracer or gauntlet you wield; optionally lock 3 rest dice for permanence",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action, enchant a ring, glove, bracer, or gauntlet you wield to have it manifest an arcane interface and shield. Either for the duration, or permanently if you lock 3 rest dice which can only be unlocked by disenchanting the item during a rest. Choose up to as many benefits from the list below as your casting modifier -4 (min 1) when creating the gauntlet and add them as enchantments:\n\n* You gain a +2 bonus to saves vs spells and magical effects.\n* You have a +2 bonus to block checks and a +1 bonus to AC.\n* You can spend 1 rest die as a bonus action or reaction to force a golem or construct to make an intelligence save. On a failure, you can issue a command to them. You can expend a spell slot instead, granting its level as a bonus to the save DC.\n* You can use any spell-granted ability that would require you to use an action, move action, or bonus action as a free action instead once per round.\n* You can cast 1 extra cantrip as a free action once per round. Has a 1d3=1 cooldown chance.\n* You gain a +4 bonus to checks made to interact with magical artifacts or energies.\n* You can spend a rest die to detect magic in a 15 ft cone, highlighting schools of magic used. This cone can be moved and lasts up to 1 minute.\n* You gain a +2 bonus to strength while wielding it.",
+        "higher_levels": "Per slot level used above 4th, grant an extra upgrade."
+      }
+    },
+    {
+      "audit_proposal_index": 52,
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "id": "arcane_master_weapon_enchantment",
+      "name": "Master Weapon Enchantment",
+      "field": "components",
+      "before": "verbal, somatic",
+      "proposed": "verbal, somatic; lock 2 rest dice; optionally spend 2 additional rest dice for the extra damage",
+      "after": "verbal, somatic; a weapon to enchant; lock 2 rest dice; optionally spend 2 additional rest dice for the extra damage",
+      "disposition": "applied-with-source-qualification",
+      "classification": "explicit-current-rule",
+      "rationale": "Summarizes the existing weapon target, mandatory two locked dice and optional extra two spent dice without changing payment.",
+      "current_rule_evidence": {
+        "effect": "During a rest, you can lock 2 rest dice to grant a weapon a +3 enchantment and increase its damage dice by 1 size category. You can unlock and dispel enchantments during a rest.\n\nWeapons with this enchantment ignore regeneration and physical damage resistance or immunity.\n\nYou can also spend 2 extra rest dice during the item enchantment to grant all its attacks an extra 1d8 damage of your choosing."
+      }
+    },
+    {
+      "audit_proposal_index": 53,
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "id": "oath_deathlessness",
+      "name": "Deathlessness",
+      "field": "components",
+      "before": "Verbal",
+      "proposed": "Verbal; lose 1 rest die and lock 1 death save slot until a long rest",
+      "after": "Verbal; lose 1 rest die and lock 1 death save slot until a long rest",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As a reaction to being reduced to 0HP, be restored to 1d6 HP instead, lose 1 rest die, and lock 1 death save slot until you finish a long rest."
+      }
+    },
+    {
+      "audit_proposal_index": 54,
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "id": "mystic_storm",
+      "name": "Storm",
+      "field": "components",
+      "before": "Somatic, verbal",
+      "proposed": "Somatic, verbal; a sacrificed blood token for Blood Rain only",
+      "after": "Somatic, verbal; a sacrificed blood token for Blood Rain only",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As a full round action, invoke deep magic and rile the sky to worsen within a radius of 500 ft per casting modifier bonus. On a clear sky it begins to rain, putting out small and medium fires naturally and reducing the attack range of ranged projectile attacks and spell attacks by 10 ft or half, whichever is more. Also causes creatures to be soaked while exposed. In cold weather, it snows instead, reducing vision of creatures to 30 ft instead of soaking them.\n\nWhen casting this spell, make an Arcana check to amplify the storm. Each consecutive turn you may continue to make an Arcana check as a full round action to amplify the storm, up to as many successful times as your casting bonus -4. The DC is 18.\n\nEvery time you worsen the storm, choose one added condition to apply to the weather:\n\n* Heavy rain - ground, sand, and clay surfaces become difficult terrain as mud/snow accumulates.\n* Heavy wind - Flying creatures are grounded or require Strength save to maintain flight. Ranged attacks have disadvantage.\n* Hail - Flying creatures are grounded. Exposed creatures gain a -1d4 penalty to physical skill checks.\n* Thundering - Creatures gain a +1d8 bonus to Stealth checks made to pass undetected and unheard.\n* Charged atmosphere - Lightning damage dealing spells and abilities have a 1d12<=1 chance to cause an arc from the skies, dealing an extra 2d8 lightning damage to the target.\n* Acid rain - Exposed creatures take 1 acid damage per turn.\n* Blood rain - Requires sacrificing a blood token during casting. Causes blood to rain from the sky. Exposed creatures lose resistances, advantages, and bonuses to saves vs fear effects. Creatures with immunity to fear effects now have to make saves at advantage vs fear effects instead. Undead creatures are not affected."
+      }
+    },
+    {
+      "audit_proposal_index": 55,
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "id": "occult_dream_warp",
+      "name": "Dream Warp",
+      "field": "components",
+      "before": "Somatic, Verbal",
+      "proposed": "Somatic, Verbal; optionally consume a sleeping potion when casting",
+      "after": "Somatic, Verbal; optionally consume a sleeping potion when casting",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action, attempt to intrude into the dreams of a nearby sleeping creature within range. The creature must make a Charisma or Wisdom save. If you yourself consume a sleeping potion as part of casting this spell, the target has disadvantage.\n\nOn a failure, you may invade the dreams of the target creature. You remain asleep for the duration of this spell and the target cannot awaken by its own means for the duration of the spell.\n\nIn all other regards, this is like another world, where you may cast spells as usual, though none of your items traverse with you, unless otherwise stated. The target's ability to control the dreamscape is subject to the GM, but the caster may expend a rest die to cause any change in the dream realm equivalent to the caster's highest possible spell level + 2 (subject to the GM).\n\nThe target can make a Wisdom save in the spell to recognize the caster as an outsider the first time they are encountered. If either the target or the caster is reduced to 0 HP in the dream, they remain in a nightmarish limbo for the remainder of the spell's maximum possible duration, and the other may awaken, if possible."
+      }
+    },
+    {
+      "audit_proposal_index": 56,
+      "path": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "id": "oath_major_blessing",
+      "name": "Major Blessing",
+      "field": "components",
+      "before": "Verbal, somatic",
+      "proposed": "Verbal, somatic; optionally 1 rest die to increase the duration to 1 hour",
+      "after": "Verbal, somatic; optionally 1 rest die to increase the duration to 1 hour",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action, bless a creature, allowing it to remake a save against a spell or ongoing curse effect to dispel it, and grant it a +1d6 bonus to an attribute of choice for 1d10 minutes.\n\nYou can expend a rest die when casting the spell to increase the duration to 1 hour."
+      }
+    },
+    {
+      "audit_proposal_index": 57,
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "id": "arcane_illusory_realm",
+      "name": "Illusory Realm",
+      "field": "components",
+      "before": "verbal, somatic",
+      "proposed": "verbal, somatic; optionally 4 rest dice to last 1d8 days",
+      "after": "verbal, somatic; optionally 4 rest dice to last 1d8 days",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action, cause a structure or area you are in up to the range of the spell to be hidden from the mundane world. Its doors, entrances, and passages become hidden doors to the outside world and the area becomes shielded from the spells of the outside world so long as their casters have not found the realm. Unwanted sound and light do not emit out from the spell's affected structure or area to the outside world.\n\nYou can expend 4 rest dice when casting the spell to make it last for 1d8 days."
+      }
+    },
+    {
+      "audit_proposal_index": 58,
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "id": "arcane_necrofex",
+      "name": "Necrofex",
+      "field": "components",
+      "before": "verbal, somatic.",
+      "proposed": "verbal, somatic; optionally make a death save for +3d10 damage",
+      "after": "verbal, somatic; optionally make a death save for +3d10 damage",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action, force a creature within range to make a wisdom save. On a failure, they take 8d10 + casting bonus necrotic damage. If this kills a creature, you regain 2 rest dice, gain 1d20 arcane health, restore 2 block, restore 1d4 fatigue, and can remake saves vs ongoing effects and conditions.\n\nCreatures slain by this spell gain an extra feat when brought back as undead.\n\nYou can choose to make a death save to increase the damage by 3d10."
+      }
+    },
+    {
+      "audit_proposal_index": 59,
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "id": "oath_binding",
+      "name": "Binding",
+      "field": "components",
+      "before": "Verbal,",
+      "proposed": "Verbal; spell slot locked on a successful binding",
+      "after": "Verbal; spell slot locked on a successful binding",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target may make one will save. On a success, the binding fails. On a successful binding, the spell slot used to cast this spell is locked until the creature is dismissed or slain.\n\nA bound creature is under the following effects:\n\n* It cannot attack you or attempt to cause injury to you.\n* It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (subject to the GM.)\n* The caster can cause the bound target to be still as a free action, or suffer any amount of nonlethal damage.\n* The caster can dismiss the target, in which case they resume the death that was prevented by this spell."
+      }
+    },
+    {
+      "audit_proposal_index": 60,
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "id": "arcane_enchanted_edge",
+      "name": "Enchanted Edge",
+      "field": "components",
+      "before": "somatic",
+      "proposed": "somatic; a melee slashing or piercing weapon you wield",
+      "after": "somatic; a melee slashing or piercing weapon you wield",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action, invoke arcane power in a melee slashing or piercing weapon you wield, allowing you to make one attack with it as a free action until the start of your next round. This attack deals an extra 1d6 force damage, and allows you to apply a weapon maneuver to it without expending a bonus action.",
+        "higher_levels": "Per spell slot level above 1st, increase force damage by 1d6."
+      }
+    },
+    {
+      "audit_proposal_index": 61,
+      "path": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "id": "oath_holy_smite",
+      "name": "Holy Smite",
+      "field": "components",
+      "before": "Verbal",
+      "proposed": "Verbal; a weapon used for the attack",
+      "after": "Verbal; a weapon used for the attack",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As a bonus action, cast the spell and make a weapon attack. The attack deals an additional 2d8 radiant damage. Damage is doubled vs undead.",
+        "higher_levels": "For every level above 2nd, deal an additional 1d8 radiant damage."
+      }
+    },
+    {
+      "audit_proposal_index": 62,
+      "path": "data/spells/workbook-mystic.yaml",
+      "id": "mystic_heightened_vigor",
+      "name": "Heightened Vigor",
+      "field": "components",
+      "before": "None, special",
+      "proposed": "None, special; a focus only for its cone upgrade",
+      "after": "None, special; a focus only for its cone upgrade",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The component header omits this requirement or cost stated in the current rule. Summarize it without adding consumption, replacement or timing rules.",
+      "current_rule_evidence": {
+        "effect": "As an action, summon vigor and health, gaining 2d12 temporary health and a +3 bonus to Strength based checks for the duration.",
+        "higher_levels": "Per spell slot level above 1st, increase temp HP by 1d6.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "Can attune the spell to a focus, allowing its casting to affect all creatures in a 10ft cone."
+          },
+          "items": []
+        }
+      }
+    },
+    {
+      "audit_proposal_index": 63,
+      "path": "data/spells/workbook-occult.yaml",
+      "id": "occult_bound_imp",
+      "name": "Bound Imp",
+      "field": "components",
+      "before": "Verbal, somatic, material(special)",
+      "proposed": "Verbal, somatic; sacrifice 3 black pages, 5 mana potions, a gemstone worth at least 500 gold, or the skull of a mage; spell slot locked while bound",
+      "after": "Verbal, somatic; sacrifice 3 black pages, 5 mana potions, a gemstone worth at least 500 gold, or the skull of a mage; spell slot locked while bound",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand the existing material(special) from the current explicit casting sacrifices. Keep the 2 rest dice or 1d3 HP resummoning ritual separate from initial casting.",
+      "current_rule_evidence": {
+        "effect": "As a 10 minute ritual, attempt to forge a forbidden arcane contract to conjure an arcane imp. Doing so requires sacrificing either 3 black pages, 5 mana potions, or a gemstone worth 500gold or more, or the skull of a mage(subject to GM.)\n\nThe imp remains bound and allied to you as long as the spent slot and this spell remain locked.\n\nA slain imp can be resummoned by either recasting the spell or performing a 10 minute ritual which requires either 2 rest dice or 1d3 HP to perform.\n\nThe imp is given knowledge of up to 2 languages the caster can speak, and eats very little. It desummons on death and leaves no remains.",
+        "higher_levels": "Per spell slot level above 2nd, grant the imp either an extra feat, a +1d6+2 bonus to health and +1 block, or grant the imp a +2 bonus to Intelligence."
+      }
+    },
+    {
+      "audit_proposal_index": 64,
+      "path": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "id": "mystic_communion_of_the_moon",
+      "name": "Communion of the Moon",
+      "field": "components",
+      "before": "Verbal, Material (special)",
+      "proposed": "Verbal; sacrifice an elf, gnome, dwarf or firbolg heart, 4 rest dice, or a spellcaster eye plus a sentient creature skull",
+      "after": "Verbal; sacrifice one of: an elf, gnome, dwarf or firbolg heart; 4 rest dice; or a spellcaster eye and the skull of a sentient creature that could speak and dream",
+      "disposition": "applied-with-source-qualification",
+      "classification": "explicit-current-rule",
+      "rationale": "The current rule supplies three alternatives; the skull qualification that its creature could speak and dream is retained.",
+      "current_rule_evidence": {
+        "effect": "As a full round action, sacrifice one of the following:\n\n* The heart of an elder race (elf, gnome, dwarf, or firbolg)\n* 4 rest dice\n* The eye of a spellcaster of any race and the skull of a sentient creature that could speak and dream.\n\nIf you do so, you may assume the moonkin form for 2d8 minutes, so long as you do not lose sight of the moon for more than 2 rounds. While in this form, you gain the following benefits:\n\n* +2 bonus to Wisdom and Charisma.\n* Fly speed of 35 ft.\n* Do not require food, water, or breathing.\n* You can steal 1/2 of any healing, temporary health, or radiant damage being dealt within 40 ft as a reaction. When you do so, make a Wisdom check vs the target's Wisdom check, granting it to yourself as arcane health instead.\n* You can spend up to 3d6 arcane health to add it anywhere in any spell or ability you use, but this cannot be used to increase the amount of AC or block provided. Doing so causes you to take the amount rolled as damage.\n* Gain advantage on concentration checks.\n* When this spell ends or is dispelled, all remaining arcane health is spread out to all creatures within sight equally (subject to the GM).",
+        "higher_levels": "When cast at 5th level, double all values used in this, as well as duration. When cast at 6th, increase duration to 1 hour."
+      }
+    },
+    {
+      "audit_proposal_index": 65,
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "id": "arcane_ethermancy",
+      "name": "Ethermancy",
+      "field": "components",
+      "before": "verbal, somatic, special",
+      "proposed": "Verbal, somatic; for Arcana Focusing Technique, hold or wield a gemstone worth at least 50 gold (destroyed when the spell ends), or a mundane copper or iron ring (heats for 1 fire damage)",
+      "after": "Verbal, somatic; Arcana Focusing Technique only: hold or wield an unenchanted gemstone worth at least 50 gold (destroyed when the spell ends), or a mundane copper or iron ring (heats for 1 fire damage)",
+      "disposition": "applied-with-source-qualification",
+      "classification": "explicit-current-rule",
+      "rationale": "The material is required only for Arcana Focusing Technique, and the original prohibition on already enchanted items is retained. Other modes require no such item.",
+      "current_rule_evidence": {
+        "effect": "Invoke aspects of arcane ambient energy in the atmosphere. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):\n\n* Whirlburst - Create a 10 ft diameter and height cylinder gust centered on a point within 30 ft. Maintain it so long as you maintain concentration. Creatures coming into contact with it must make a strength save, being pushed 10 ft as an action and taking 1d6 bludgeoning damage on collision or impact. You can move the whirlburst up to 5 ft per casting modifier (min 1) as a move action or bonus action. Creatures cannot attack through the whirlburst. A creature falling into a whirlburst has its fall negated and automatically fails the contact save of the spell.\n* Draft-Jump - As a bonus action, reaction, or move action, launch yourself up to 15 + 5 ft per casting bonus (min 1.) When doing so, roll a 1d3 chance die. On a result larger than 1, the spell slot or resources used to cast this spell are refunded.\n* Charged Air - Enchant an ally with an aura of static wind for 1d4 minutes. Ranged metal projectile attacks against them have disadvantage, and the first creature to melee attack them takes 1d6 + casting bonus lightning damage and is shocked. Reduce lightning damage they take by 1d4.\n* Arcana Focusing Technique - Enchant a gemstone worth 50g or more, or a mundane copper or iron ring to transfer concentration from a spell into it, causing the item to either be destroyed when the spell ends, in case of a gem, or the equipped ring to heat up, dealing 1 point of fire damage to the wielder. This cannot be done to an already enchanted ring or crystal, and still requires the caster to hold or wield the item. Two resonant crystals or rings cause interference and adverse effects (subject to the GM).\n* Crushing Field - Choose a 10 ft-radius sphere within 30 ft. Creatures inside must make a strength save or become restrained for 1 round, and are moved to the center. On a failure, they take 2d6 force damage; half on a success.\n* Aural Harmony - Touch a spell-manifested object, artifact, or scroll that has an area of effect or number of tiles affected. Double either the area of effect or tiles affected by the spell for the next 1d6 hours, or as long as the spell lasts.",
+        "higher_levels": "Per level above 2nd, increase targeting distances by 15 ft.\n\nAt 7th character level, learn an extra effect that you can invoke."
+      }
+    },
+    {
+      "audit_proposal_index": 66,
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "id": "mystic_primal_bite",
+      "name": "Primal Bite",
+      "field": "components",
+      "before": "Somatic, verbal, special",
+      "proposed": "Somatic, verbal; a bite attack",
+      "after": "Somatic, verbal; a bite attack",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The special entry is the explicit prerequisite that the caster possess and use a bite attack; no separate material cost is stated.",
+      "current_rule_evidence": {
+        "effect": "While possessing a bite attack, as an action make an attack with it, gaining resistance to damage from biting down or attacks of opportunity, and doubling the damage dealt, including any bonus damage. The critical strike range of this attack is increased by 1.",
+        "higher_levels": "If cast at 6th level, the damage is tripled instead."
+      }
+    },
+    {
+      "audit_proposal_index": 67,
+      "path": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "id": "mystic_worldtree_root_whispers",
+      "name": "Worldtree Root-Whispers",
+      "field": "components",
+      "before": "Somatic, verbal, special",
+      "proposed": "Somatic, verbal; touch roots or bark of a living sacred tree, plant, grove or worldtree offshoot still attached to its original plant",
+      "after": "Somatic, verbal; touch roots or bark of a living sacred tree, plant, grove or worldtree offshoot still attached to its original plant",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "The special entry is the specified living, rooted contact target. This is a summary of the existing contact condition, not a consumed component.",
+      "current_rule_evidence": {
+        "effect": "As a full round action, touch the roots or bark of a living sacred tree, plant, grove, or offshoot of the worldtree which is not potted or removed from the original plant, and begin concentrating.\n\nIf you do, you are able to project your psyche onto the world-tree, having only 1d3 per caster level HP, no access to your items (except ones that are trans-personal and can be carried into dream realms or when astral projecting.)\n\nYou can continue to remain there so long as you maintain concentration. You can choose to do any of the following while there:\n\n* Leave a message wisp - A wisp of your own mind/being remains dormant and invisible there. It will relay the message and communicate as you would choose to any target of your choice and will vanish afterwards. You must know or know of the target. You can leave one small item to the message wisp. No more than one message wisp can be left at a time. A message wisp can be dismissed only while you are walking on the worldtree plane.\n* Sense denizens - Meditate for a minute to determine the planar location (with rough approximation; subject to the GM) of a creature or structure you seek.\n* Reach down - You may spend an hour descending the roots to find where you touched the worldtree. This location innately calls out to you and can be achieved by anyone using this spell. When you do so, you may take an item from your person in the original plane, or give an item given by another to your original form in your original plane. Giving the single item to your original plane will immediately require a concentration check."
+      }
+    },
+    {
+      "audit_proposal_index": 68,
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "id": "occult_burn_karmic_aura",
+      "name": "Burn Karmic Aura",
+      "field": "components",
+      "before": "Verbal, somatic, special.",
+      "proposed": "Verbal, somatic; 1d4 psychic damage, then 1 fatigue and no spellcasting for 1d4+1 rounds after the effect",
+      "after": "Verbal, somatic; 1d4 psychic damage, then 1 fatigue and no spellcasting for 1d4+1 rounds after the effect",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "Replace the vague special with the existing costs and aftereffect, keeping the original timing.",
+      "current_rule_evidence": {
+        "effect": "As a reaction, sacrifice magical power directly, taking 1d4 psychic damage and gaining the following benefits:\n\n* Boost to the next 2 spells cast within the duration of the spell, at which point the effect ends. For the next minute, the next 2 spells cast have their level raised by 1 and their damage and effect dice increased by 1 size category, as well as their range doubled if they have a range greater than touch, and their area by half (a 10 ft sphere becomes a 15 ft sphere)\n* Restore 1 use of a per-rest ability.\n\nAfterwards, take 1 damage to fatigue and lose the ability to cast spells for the next 1d4+1 rounds."
+      }
+    },
+    {
+      "audit_proposal_index": 69,
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "id": "occult_outer_dark_invocation",
+      "name": "Outer Dark Invocation",
+      "field": "components",
+      "before": "Verbal, somatic, special.",
+      "proposed": "Verbal, somatic; on a failed DC 20 Arcana check, 1 rest die (or 1d20 psychic damage if unable); on a failed DC 20 Constitution check, 1d20 necrotic damage",
+      "after": "Verbal, somatic; on a failed DC 20 Arcana check, 1 rest die (or 1d20 psychic damage if unable); on a failed DC 20 Constitution check, 1d20 necrotic damage",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand special with the existing conditional casting costs. Successful checks do not incur these payments.",
+      "current_rule_evidence": {
+        "effect": "Diminish the borders between target 100 ft radius area within sight, or within the territory of the target structure within sight and the lost planes of the outer darkness.\n\nWhen you cast this spell make a DC 20 Arcana and DC 20 Constitution check. On a failed Arcana check, you must spend 1 rest die and suffer 1d20 psychic damage if you cannot. On a failed Constitution check, you take 1d20 necrotic damage.\n\nThe affected area benefits from 2 of the following effects of your choice, chosen when casting, gaining an extra choice per successful Arcana or Constitution check:\n\n* All teleportation spells and abilities within the affected area require 1 less of any rest dice or fatigue to cast/use.\n* All spell slots used for teleportation or conjuration spells or abilities are treated as 1 level higher, and can be cast with slot 1 level beneath them for the normal effect.\n* The damage dice of all cold and psychic damage within the area are increased by 1 size category and the durations of spells, effects, and alchemy that deals such damage are doubled.\n* Light is significantly diminished within the area, causing it to count as either dim darkness when illuminated, or magically dark when not.\n\nAdditionally, the area may now be accessible to other entities that may reside there, though the veil is not fully pierced (subject to the GM)."
+      }
+    },
+    {
+      "audit_proposal_index": 70,
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "id": "arcane_jar",
+      "name": "Arcane Jar",
+      "field": "components",
+      "before": "verbal, somatic, material (special)",
+      "proposed": "Verbal, somatic; a jar, clay pot or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood",
+      "after": "Verbal, somatic; a jar, clay pot or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood",
+      "disposition": "applied",
+      "classification": "explicit-current-rule",
+      "rationale": "Expand material (special) with the vessel and precise mixture expressly required by the current rule. Do not invent a quantity or value for the other blood.",
+      "current_rule_evidence": {
+        "effect": "As a 1 hour ritual during a rest, enchant a jar, clay pot, or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood. The enchanted vessel is inscribed with your own personal arcane rune, which breaks and shatters the vessel if you die, birthing a copy of yourself that your mind is pulled into.\n\nWhen this occurs, roll 1d10:\n\n* 1, 2, 3 - Nothing happens.\n* 4, 5 - You lose 2 max HP.\n* 6, 7 - You shift an ability score, granting a -1 penalty to one and a +1 bonus to another.\n* 8 - You permanently lose 1 death save slot. This cannot reduce you below 1 death save slot.\n* 9 - You gain a random minor mutation (subject to the GM.)\n* 10 - It is no longer you (subject to the GM.)"
+      }
+    },
+    {
+      "audit_proposal_index": null,
+      "path": "data/spells/review-approved-hexes.yaml",
+      "id": "arcane_disruption",
+      "name": "Disruption",
+      "field": "types",
+      "before": [
+        "Necromancy",
+        "concentration"
+      ],
+      "after": [
+        "Abjuration",
+        "concentration"
+      ],
+      "disposition": "applied-explicit-author-directed-school-judgment",
+      "classification": "authorized-effect-based-classification",
+      "rationale": "The approved current conversion ends or suppresses concentration spells, ongoing effects and curses. Abjuration fits this effect-cancelling magic; the former Necromancy tag belonged to the retired hex source, and no effect or cost is changed."
+    }
+  ],
+  "unresolved": [
+    {
+      "audit_section": "school_findings",
+      "path": "data/spells/workbook-mystic.yaml",
+      "id": "mystic_cloud_burst",
+      "name": "Cloud-Burst",
+      "field": "types",
+      "before": [],
+      "after": [],
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Workbook D148 and the effect are absent. A name alone is insufficient to assign a school; keep this pending until the rule is supplied."
+    },
+    {
+      "audit_section": "missing_components",
+      "path": "data/spells/workbook-mystic.yaml",
+      "id": "mystic_staff_of_thorns_enchantment",
+      "name": "Staff of Thorns Enchantment",
+      "field": "components",
+      "before": null,
+      "after": null,
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "The preserved workbook F cell and effect are blank; do not invent components from the title."
+    },
+    {
+      "audit_section": "missing_components",
+      "path": "data/spells/workbook-mystic.yaml",
+      "id": "mystic_cloud_burst",
+      "name": "Cloud-Burst",
+      "field": "components",
+      "before": null,
+      "after": null,
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "The preserved workbook F cell and effect are blank; do not invent components from the title."
+    },
+    {
+      "audit_section": "generic_special_component_headers",
+      "path": "data/spells/workbook-oath-levels-0-3.yaml",
+      "id": "oath_cold_presence",
+      "name": "Cold Presence",
+      "field": "components",
+      "before": "Verbal, somatic, special",
+      "after": "Verbal, somatic, special",
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Special is not explained as a casting cost. Fires are extinguished to determine benefits; adding a new material would invent a rule."
+    },
+    {
+      "audit_section": "generic_special_component_headers",
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "id": "oath_behold_the_eidolon",
+      "name": "Behold, the Eidolon",
+      "field": "components",
+      "before": "Special",
+      "after": "Special",
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Workbook F230 already says special (misspelled specual); the current effect supplies no concrete casting component. A new component would require authoring judgment."
+    },
+    {
+      "audit_section": "generic_special_component_headers",
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "id": "arcane_geomancy",
+      "name": "Geomancy",
+      "field": "components",
+      "before": "verbal, somatic, special",
+      "after": "verbal, somatic, special",
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "The effect gives environmental and mode requirements, including solid ground or softer. These may stay in its mode text; do not invent a carried material from special."
+    },
+    {
+      "audit_section": "unresolved_generic_material_header",
+      "path": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "id": "mystic_wild_hair",
+      "name": "Wild Hair",
+      "field": null,
+      "before": "Verbal, Material",
+      "after": "Verbal, Material",
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "The effect supplies no particular material; no matching preserved workbook row supplies it. Do not invent a component."
+    },
+    {
+      "audit_section": "name_only_workbook_version_conflicts",
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "id": "occult_sangrila",
+      "name": "Sangrila",
+      "field": null,
+      "before": null,
+      "after": null,
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Workbook uses a piercing-weapon attack; the live spell is a stealth melee spell attack with different level, damage, tags and reward."
+    },
+    {
+      "audit_section": "name_only_workbook_version_conflicts",
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "id": "oath_earthshatter",
+      "name": "Earthshatter",
+      "field": null,
+      "before": null,
+      "after": null,
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Workbook requires a focus and has different area/dice; the live rule permits a stomp OR a staff strike. Making a focus mandatory would change that option."
+    },
+    {
+      "audit_section": "name_only_workbook_version_conflicts",
+      "path": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "id": "oath_prayer_of_life",
+      "name": "Prayer of Life",
+      "field": null,
+      "before": null,
+      "after": null,
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Workbook costs 1 rest die and has a different revival window/check; the live version has no rest-die cost. Needs an author decision."
+    },
+    {
+      "audit_section": "name_only_workbook_version_conflicts",
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "id": "oath_binding",
+      "name": "Binding",
+      "field": null,
+      "before": null,
+      "after": null,
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Workbook has somatic and 1d3 rest-die casting costs (or necrotic damage substitution); current approved-corrected rule omits these. Do not restore them through metadata."
+    },
+    {
+      "audit_section": "name_only_workbook_version_conflicts",
+      "path": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "id": "oath_colossal_weapon",
+      "name": "Colossal Weapon",
+      "field": null,
+      "before": null,
+      "after": null,
+      "disposition": "left-as-authored-insufficient-or-conflicting-evidence",
+      "rationale": "Workbook special cost is a rune plus 1 rest die to enlarge; the current version has materially different handling and no rest-die cost. Do not add a resource cost from name matching."
+    }
+  ],
+  "counts": {
+    "audit_proposals_reviewed": 71,
+    "applied_field_changes": 69,
+    "declined_component_proposals": 3,
+    "unresolved_evidence_findings": 12,
+    "school_assignments": 38,
+    "component_header_updates": 31
+  },
+  "limits": [
+    "Changes are confined to types/components headers; no spell effects, levels, casting actions, numerical costs, material prices or consumption rules changed.",
+    "Inferred school classifications are authorized authoring judgments and are recorded for parent review.",
+    "Optional, learned-upgrade and selected-mode component requirements retain those exact scopes.",
+    "No global hex legacy sources, documents/reports, creatures or pending review cards edited by this pass."
+  ],
+  "verification": {
+    "ordinary_active_spells_scanned_and_normalized": 591,
+    "ordinary_unique_ids": 591,
+    "school_coverage": {
+      "with_recognized_school": 590,
+      "missing": [
+        {
+          "path": "data/spells/workbook-mystic.yaml",
+          "id": "mystic_cloud_burst",
+          "name": "Cloud-Burst",
+          "effect_present": false
+        }
+      ]
+    },
+    "component_coverage": {
+      "with_authored_header": 586,
+      "missing": [
+        {
+          "path": "data/draft-spells/mystic-cantrips.yaml",
+          "id": "mystic_adapt",
+          "name": "Adapt"
+        },
+        {
+          "path": "data/draft-spells/mystic-cantrips.yaml",
+          "id": "mystic_empower",
+          "name": "Empower"
+        },
+        {
+          "path": "data/draft-spells/mystic-cantrips.yaml",
+          "id": "mystic_shroud",
+          "name": "Shroud"
+        },
+        {
+          "path": "data/spells/workbook-mystic.yaml",
+          "id": "mystic_staff_of_thorns_enchantment",
+          "name": "Staff of Thorns Enchantment"
+        },
+        {
+          "path": "data/spells/workbook-mystic.yaml",
+          "id": "mystic_cloud_burst",
+          "name": "Cloud-Burst"
+        }
+      ]
+    },
+    "generic_or_unresolved_special_headers": [
+      {
+        "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+        "id": "arcane_geomancy",
+        "name": "Geomancy",
+        "components": "verbal, somatic, special"
+      },
+      {
+        "path": "data/draft-spells/lvl-2-mystic-spells.yaml",
+        "id": "mystic_wild_hair",
+        "name": "Wild Hair",
+        "components": "Verbal, Material"
+      },
+      {
+        "path": "data/spells/workbook-mystic.yaml",
+        "id": "mystic_heightened_vigor",
+        "name": "Heightened Vigor",
+        "components": "None, special; a focus only for its cone upgrade"
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-0-3.yaml",
+        "id": "oath_cold_presence",
+        "name": "Cold Presence",
+        "components": "Verbal, somatic, special"
+      },
+      {
+        "path": "data/spells/workbook-oath-levels-4-6.yaml",
+        "id": "oath_behold_the_eidolon",
+        "name": "Behold, the Eidolon",
+        "components": "Special"
+      }
+    ],
+    "files_checked_against_pre_metadata_snapshot": 37,
+    "entries_checked_for_unchanged_rules_and_values": 591,
+    "metadata_only": "Only the recorded types/components fields changed; all effects, levels, casting actions, other fields and peers match the pre-metadata snapshot.",
+    "snapshot_copy_sync": "No affected spell has a copied current_rule snapshot in canonical monsters; no creature metadata synchronization needed.",
+    "tests_or_builds": "No full build or full test suite run by this worker."
+  }
+}

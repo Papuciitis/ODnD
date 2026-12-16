@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),copy=value=>JSON.parse(JSON.stringify(value));
-const records=JSON.parse(fs.readFileSync(path.join(root,'reference/monsters/source/cross-system-index.json'),'utf8')).records;
+const records=JSON.parse(fs.readFileSync(path.join(require('./helpers/compiled-assets.cjs').fixture().sourceRoot,'reference/monsters/source/cross-system-index.json'),'utf8')).records;
 const names=new Set(records.map(r=>r.name));
 const catalog=require('./helpers/catalog.cjs')();
 const identities=entries=>Array.from(entries,entry=>JSON.stringify([entry.source,entry.group,entry.name])).sort();

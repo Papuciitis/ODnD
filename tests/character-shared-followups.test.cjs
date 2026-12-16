@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
-const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),published=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),published=require('./helpers/compiled-assets.cjs').fixture().metadata;
 const plain=value=>JSON.parse(JSON.stringify(value));
 function setup(className,level=4,skills={}){
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});

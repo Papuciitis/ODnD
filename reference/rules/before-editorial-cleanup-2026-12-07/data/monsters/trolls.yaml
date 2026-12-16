@@ -1,0 +1,125 @@
+section: monsters
+entries:
+- name: Stonehide Troll
+  group: Stonehide trolls
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / Stone Troll
+  encounter_theme: [Mountains & highlands, Dungeons & lairs]
+  meta: Large giant, chaotic evil
+  size: Large
+  type: giant
+  alignment: chaotic evil
+  cr: '6'
+  ac: '17'
+  hp: '84'
+  speed: 30 ft., climb 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '18'
+    dex: '13'
+    con: '20'
+    int: '7'
+    wis: '9'
+    cha: '7'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 12
+  languages: Giant
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  saving_throws: CON +8
+  skills: Perception +2
+  source_naming:
+    original_name: Stone Troll
+    method: Reusable species or loadout title; original source identity remains in evidence.
+  description: |-
+    A rock-skinned troll that climbs steep caves and shrugs off magical harm.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Regeneration
+    description: |-
+      At the start of its turn it regains 10 HP, including when at 0 HP. If it has taken acid or fire damage since the start of its previous turn, it does not regenerate at this turn’s start. Being reduced to 0 HP alone does not kill it: it dies if it starts its turn at 0 HP and does not regenerate. This does not revive a troll already killed by a separate effect.
+  - name: Optional Club Loadout
+    description: |-
+      Choose natural weapons or an oversized greatclub before the encounter. Switching between those loadouts during combat spends its move action. The club is wielded two-handed; the club routine is an alternative, not extra attacks added to the natural routine.
+  - name: Stonehide
+    description: |-
+      Its natural hide’s +2 AC is already included in AC 17. It resists damage from spells and other magical effects, but gains no advantage on magical saves and no resistance to ordinary nonmagical weapon damage.
+  actions:
+  - name: Multiattack
+    description: |-
+      With natural weapons, makes one Bite and two Claw attacks. In the club loadout, instead makes two melee weapon attacks, each chosen from Bite, an available Claw or Greatclub; a two-handed club occupies both claws during its attack. Never add the two routines together.
+  - name: Bite
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 7 (1d6 + 4) piercing damage.
+  - name: Claw
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 11 (2d6 + 4) slashing damage.
+  - name: Greatclub (club loadout)
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 15 (2d10 + 4) bludgeoning damage.
+  damage_resistances: damage from spells and other magical effects
+- name: Bilefen Troll
+  group: Wetland trolls
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 72 / River Troll
+  encounter_theme: [Waters & shores, Swamps & marshes]
+  meta: Large giant, chaotic evil
+  size: Large
+  type: giant
+  alignment: chaotic evil
+  cr: '6'
+  ac: '15'
+  hp: '84'
+  speed: 30 ft., swim 30 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '18'
+    dex: '13'
+    con: '20'
+    int: '7'
+    wis: '9'
+    cha: '7'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 12
+  languages: Giant
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Perception +2
+  source_naming:
+    method: Distinct source variant; original River Troll identity stays in evidence to avoid aliasing the existing River Troll creature.
+  description: |-
+    A foul-smelling wetland troll that drives prey from the riverbank with burning bile.
+  traits:
+  - name: Keen Smell
+    description: |-
+      Advantage on Wisdom (Perception) checks that rely on smell.
+  - name: Regeneration
+    description: |-
+      At the start of its turn it regains 10 HP, including when at 0 HP. If it has taken acid or fire damage since the start of its previous turn, it does not regenerate at this turn’s start. Being reduced to 0 HP alone does not kill it: it dies if it starts its turn at 0 HP and does not regenerate. This does not revive a troll already killed by a separate effect.
+  - name: Optional Club Loadout
+    description: |-
+      Choose natural weapons or an oversized greatclub before the encounter. Switching between those loadouts during combat spends its move action. The club is wielded two-handed; the club routine is an alternative, not extra attacks added to the natural routine.
+  - name: Poison Resilience
+    description: |-
+      Has advantage on saving throws to avoid or end Poisoned. This does not grant poison damage resistance or Poisoned immunity. Current Poisoned disadvantage interacts normally with that advantage.
+  - name: Stench
+    description: |-
+      A non-troll creature that starts its turn within 5 ft. makes a DC 12 Constitution save or is Poisoned until the start of its next turn. Success grants immunity to the Stench of every Bilefen Troll for 1 hour; failure grants no immunity. All trolls are exempt. No Block.
+  actions:
+  - name: Multiattack
+    description: |-
+      With natural weapons, makes one Bite and two Claw attacks. In the club loadout, instead makes two melee weapon attacks, each chosen from Bite, an available Claw or Greatclub; a two-handed club occupies both claws during its attack. Never add the two routines together.
+  - name: Bite
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 7 (1d6 + 4) piercing damage.
+  - name: Claw
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 11 (2d6 + 4) slashing damage.
+  - name: Greatclub (club loadout)
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 15 (2d10 + 4) bludgeoning damage.
+  - name: Bile Spray (1/24 hours)
+    description: |-
+      Creatures in a 15-ft. cone make a DC 14 Dexterity save, taking 21 (6d6) acid damage on failure or half on success. This uses its action instead of Multiattack and causes no unprinted equipment damage. No Block. Regains the use 24 hours after activation.

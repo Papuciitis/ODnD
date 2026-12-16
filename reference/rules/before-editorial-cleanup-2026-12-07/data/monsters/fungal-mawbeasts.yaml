@@ -1,0 +1,161 @@
+section: monsters
+entries:
+- name: Cave Mawbeast
+  group: Fungal mawbeasts
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 63 / Cave Squig
+  encounter_theme:
+  - Dungeons & lairs
+  - Mountains & highlands
+  meta: Small monstrosity, unaligned
+  size: Small
+  type: monstrosity
+  alignment: unaligned
+  cr: 1/4
+  ac: '11'
+  hp: '13'
+  speed: 20 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '16'
+    dex: '10'
+    con: '11'
+    int: '1'
+    wis: '6'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 8
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Cave Squig
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A round fungal cave predator with springing legs and a mouth crowded with sharp teeth.
+  traits:
+  - name: Erratic Bounds
+    description: |-
+      At the start of each of its turns, roll 3d6 once. Add the exact total in feet to its walking speed until the end of that turn; do not round to 5-ft. increments. Any triple, including three 1s, unlocks Triple Rush for this turn. This grants no extra action or attack by itself and is not rerolled for a Dash or an off-turn move.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (2d4 + 3) piercing damage.
+  - name: Spit
+    description: |-
+      Ranged attack: +5 to hit, range 15/30 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 3) acid damage.
+  - name: Triple Rush
+    description: |-
+      Available only on a turn whose Erratic Bounds roll is a triple. Spend its one action to make two Bite attacks against the same creature. Each uses its normal attack roll, Block and damage; this replaces a normal Bite or Spit action.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 0; check +0. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Greater Cave Mawbeast
+  group: Fungal mawbeasts
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 64 / Great Cave Squig
+  encounter_theme:
+  - Dungeons & lairs
+  - Mountains & highlands
+  meta: Medium monstrosity, unaligned
+  size: Medium
+  type: monstrosity
+  alignment: unaligned
+  cr: '1'
+  ac: '13'
+  hp: '38'
+  speed: 25 ft.
+  block: 1 / +1 check
+  abilities:
+    str: '18'
+    dex: '12'
+    con: '13'
+    int: '2'
+    wis: '8'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 9
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Great Cave Squig
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A broad-bodied fungal cave predator that surges forward in erratic bounds.
+  traits:
+  - name: Erratic Bounds
+    description: |-
+      At the start of each of its turns, roll 3d6 once. Add the exact total in feet to its walking speed until the end of that turn; do not round to 5-ft. increments. Any triple, including three 1s, unlocks Triple Rush for this turn. This grants no extra action or attack by itself and is not rerolled for a Dash or an off-turn move.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 13 (2d8 + 4) piercing damage.
+  - name: Spit
+    description: |-
+      Ranged attack: +6 to hit, range 15/30 ft., one target; Block DC 14. Unblocked strike: 8 (1d8 + 4) acid damage.
+  - name: Triple Rush
+    description: |-
+      Available only on a turn whose Erratic Bounds roll is a triple. Spend its one action to make two Bite attacks against the same creature. Each uses its normal attack roll, Block and damage; this replaces a normal Bite or Spit action.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 1; check +1. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.
+- name: Colossal Cave Mawbeast
+  group: Fungal mawbeasts
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 64 / Colossal Squig
+  encounter_theme:
+  - Dungeons & lairs
+  - Mountains & highlands
+  meta: Huge monstrosity, unaligned
+  size: Huge
+  type: monstrosity
+  alignment: unaligned
+  cr: '9'
+  ac: '16'
+  hp: '189'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '22'
+    dex: '14'
+    con: '18'
+    int: '3'
+    wis: '10'
+    cha: '1'
+  proficiency_bonus: '+4'
+  senses: darkvision 120 ft., passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  source_naming:
+    original_name: Colossal Squig
+    method: Reusable species title; original source identity remains in evidence.
+  description: |-
+    A huge fungal predator whose bouncing bulk can bowl over nearby creatures and whose jaws can swallow a traveler.
+  traits:
+  - name: Erratic Bounds
+    description: |-
+      At the start of each of its turns, roll 3d6 once. Add the exact total in feet to its walking speed until the end of that turn; do not round to 5-ft. increments. Any triple, including three 1s, unlocks Triple Rush for this turn. This grants no extra action or attack by itself and is not rerolled for a Dash or an off-turn move.
+  - name: Digestive Collapse
+    description: |-
+      When it dies, every other creature within 10 ft., including its swallowed captive, takes 7 (2d6) acid damage once, without a save or Block. Outside creatures behind total cover from the body are unaffected. Resolve this burst before ending the swallowing effects and allowing corpse escape. No ongoing acid pool remains.
+  - name: Shaking Bounds
+    description: |-
+      After it voluntarily moves into a space within 5 ft. of a Medium or smaller creature outside its body and not carried in its jaws, that creature makes a DC 14 Dexterity save or falls Prone. A creature makes this save at most once on each turn, even if the mawbeast leaves and re-enters its vicinity. Allies are included. Forced movement and teleportation do not trigger this trait. No Block.
+  - name: Jaw Hold
+    description: |-
+      Its jaws hold at most one creature. A held creature is Grappled and Snared; it can spend an action for a DC 17 Strength or Dexterity check to escape. Both conditions end together on escape, release without an action, the mawbeast becoming Incapacitated, or separation beyond 5 ft. The mawbeast cannot Bite another target while this hold lasts. It can carry a Medium or smaller captive with it, placing the captive in a legal adjacent space; a larger held creature anchors it in place until the hold ends. Holding prey does not supply an extra attack.
+  - name: Swallowed Prey
+    description: |-
+      Stomach capacity is one Medium or smaller creature or its remains. Inside, it is Blinded and Snared, has total cover against attacks and effects outside the mawbeast, and cannot target anything outside except the mawbeast itself. It may attack the stomach using AC 16 and ordinary attack/Block rules. At the start of the mawbeast’s turn it takes 28 (8d6) acid damage automatically, without Block. If the captive deals at least 30 damage to the mawbeast on one turn while inside, the mawbeast makes a DC 15 Constitution save at that turn’s end; failure, or being unable to make the save, regurgitates the captive Prone in a legal unoccupied space within 10 ft., or the nearest legal space if none is available. Teleporting out also escapes. On death, after Digestive Collapse, the swallowing conditions end and the captive can exit Prone by spending 15 ft. of movement. No unprinted suffocation timer applies.
+  actions:
+  - name: Bite
+    description: |-
+      Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 45 (6d12 + 6) piercing damage. A creature is also held by Jaw Hold, without an initial save, if the jaws are free or already hold that creature.
+  - name: Spit
+    description: |-
+      Ranged attack: +9 to hit, range 20/40 ft., one target; Block DC 17. Unblocked strike: 27 (6d6 + 6) acid damage.
+  - name: Swallow
+    description: |-
+      If its stomach is empty, make one Bite attack against a Medium or smaller creature held in its jaws within 5 ft. An unblocked strike deals the Bite damage and swallows the victim instead of applying another jaw hold. The outside grapple ends. A blocked strike deals no damage, does not swallow and leaves the existing hold intact.
+  - name: Triple Rush
+    description: |-
+      Available only on a turn whose Erratic Bounds roll is a triple. Spend its one action on either two Bite attacks against the same creature, or one Bite attack followed by Swallow against that same creature if it is eligible then. Swallow itself includes a second Bite attack; this is two attacks in total, never three. A blocked first Bite does not create a new hold, but does not end an existing hold. Resolve every attack and Block separately; forgo any option that no longer has a legal target.
+  - name: Regurgitate
+    description: |-
+      As an action, expel the swallowed creature or remains Prone into a legal unoccupied space within 10 ft., or the nearest legal space if none is available. This clears stomach capacity and ends this creature’s swallowing effects, restores no HP and does not change whether the expelled creature is alive, dead or dying.
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), here 2; check +2. Unarmored or natural defense grants no equipment Block or armor training. After a hit and before damage, spend 1 Block; success negates blockable damage and attached unblocked-strike riders. Saving-throw-only and automatic damage cannot be Blocked. Temporary Block is spent first and does not stack; keep the higher grant. Spent Block returns after a rest.

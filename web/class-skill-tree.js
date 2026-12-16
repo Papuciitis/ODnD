@@ -2,6 +2,7 @@
 
 // Reading only. Prerequisites and complete rules come from the existing compiler.
 (() => {
+  const collate = new Intl.Collator("en", {numeric:true, sensitivity:"base"});
   function render(tree, {el, prose, title = "Skill tree"}) {
     const root = el("section", "class-skill-tree");
     if (tree.intro) root.append(prose(tree.intro));
@@ -12,6 +13,9 @@
       if (node.parent === null) roots.push(index);
       else { if (!children.has(node.parent)) children.set(node.parent, []); children.get(node.parent).push(index); }
     });
+    const compare = (a, b) => collate.compare(tree.nodes[a].name, tree.nodes[b].name);
+    roots.sort(compare);
+    for (const siblings of children.values()) siblings.sort(compare);
     const controls = el("nav", "skill-tree-branches");
     controls.setAttribute("aria-label", title + " branches");
     const viewport = el("div", "skill-tree-viewport");

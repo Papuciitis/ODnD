@@ -1,6 +1,8 @@
 """Build-time contracts for hex, sacrifice and selected-target mechanics."""
+
+from tests.fixture_data import FixtureTestCase
 import unittest
-from character_automation import apply, condition, mechanics, selector
+from odnd.character.character_automation import apply, condition, mechanics, selector
 
 
 def choice(key, kind="select", **changes):
@@ -20,7 +22,7 @@ def hex_gate(**changes):
                                      "minimum": 2, "excludeSource": True, **changes}}
 
 
-class HexSacrificeTargetSchemaTests(unittest.TestCase):
+class HexSacrificeTargetSchemaTests(FixtureTestCase):
     def validate(self, choices, **changes):
         return mechanics({"choices": choices, **changes}, "combined test")
 

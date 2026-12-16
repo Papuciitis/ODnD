@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..');
-function setup(){
-  const context=vm.createContext({console,structuredClone});
+function setup(configuration){
+  const context=vm.createContext({console,structuredClone,...(configuration?{DND_RULES_CONFIG:configuration}:{})});
   for(const file of ['character-conditions','character-state','character-effects','character-equipment','character-casting','character-prerequisites','character-feats','character-rules']){
     vm.runInContext(fs.readFileSync(path.join(root,'web',file+'.js'),'utf8'),context);
   }
@@ -45,7 +45,6 @@ test('condition roll policies apply advantage, disadvantage, automatic failures 
   assert.equal(c.rollPolicy(['Hypnotized'],{kind:'save',ability:'cha'}).automaticFailure,true);
   const penalties=c.rollPolicy(['Fatigue ×3','Shaken','Terrified','Chilled'],{kind:'skill',ability:'str'}).penalties;
   assert.deepEqual(Array.from(penalties,row=>row.sides),[3,12,4]);
-  assert.equal(c.rollPolicy(['Fatigue ×6'],{kind:'attack'}).unresolvedFatigue,true);
 });
 test('known spell restrictions use action timing and the printed Intelligence threshold',()=>{
   const {c}=setup();
@@ -95,4 +94,43 @@ test('resting reconciles fatigue counts and the numeric tracker without losing o
   assert(c.has(c.forCharacter(character),'snared'));
   character=rules.rest(character,'long');assert.equal(c.has(c.forCharacter(character),'fatigue'),false);
   assert(c.has(c.forCharacter(character),'snared'));
+});
+
+test('current Fatigue caps, roll penalties and reminders follow the live shared configuration',()=>{
+  const configuration=require('./helpers/compiled-assets.cjs').live().configuration;
+  const {c}=setup(configuration),fatigue=configuration.conditions.fatigue;
+  assert.equal(c.lookup('fatigue').maxStacks,fatigue.maximum);
+  for(const [level,penalty] of Object.entries(fatigue.penalties)){
+    const plan=c.rollPolicy([{id:'fatigue',stacks:Number(level)}],{kind:'save',ability:'con'});
+    assert.equal(plan.unresolvedFatigue,false);
+    assert.deepEqual(Array.from(plan.penalties,row=>({...(row.sides?{die:row.sides}:{}),...(row.flat?{flat:row.flat}:{})})),[penalty]);
+    assert(!c.status([{id:'fatigue',stacks:Number(level)}]).notes.some(note=>/no printed penalty|ruling/.test(note)));
+  }
+  assert.throws(()=>c.normalize([{id:'fatigue',stacks:fatigue.maximum+1}],{strict:true}),/stacks/);
+  const character=c.applyToCharacter({build:{health:{fatigue:0}}},[{id:'fatigue',stacks:fatigue.maximum}]);
+  assert.equal(c.forCharacter(character)[0].stacks,fatigue.maximum);
+  assert.equal(c.forCharacter({build:{health:{fatigue:fatigue.maximum+3}}})[0].stacks,fatigue.maximum);
+});
+
+test('condition Fatigue uses configurable caps and reports only genuinely unspecified penalties',()=>{
+  const configuration=require('./helpers/compiled-assets.cjs').fixture().configuration;
+  configuration.conditions.fatigue={...configuration.conditions.fatigue,name:'Weariness',maximum:4,penalties:{1:{flat:2},2:{die:4},4:{die:6}}};
+  const {c}=setup(configuration);
+  assert.equal(c.lookup('fatigue').maxStacks,4);
+  assert.equal(c.rollPolicy(['Fatigue ×2']).penalties[0].sides,4);
+  assert.equal(c.rollPolicy(['Fatigue ×3']).unresolvedFatigue,true);
+  assert(c.status(['Fatigue ×3']).notes.some(note=>note.includes('Weariness level 3')));
+  assert.equal(c.rollPolicy(['Fatigue ×4']).unresolvedFatigue,false);
+  assert.throws(()=>c.normalize(['Fatigue ×5'],{strict:true}),/1 to 4/);
+});
+
+test('Frostbite stacks raise the DC while hourly failure damage remains one d6',()=>{
+  const {c}=setup();
+  for(const stacks of [1,3]){
+    const note=c.status([{id:'frostbite',stacks}]).notes.find(note=>note.startsWith('Frostbite:'));
+    assert(note.includes('DC '+(16+stacks)));
+    assert(note.includes('per hour (1d6 cold damage on failure)'));
+    assert(note.includes('A success removes one stack'));
+    assert(!note.includes(stacks+'d6 per failed save'));
+  }
 });

@@ -15,6 +15,194 @@ const entry = (name, group = '', details = {description: name + ' rules'}) => ({
 const baseNames = ['Alchemist', 'Barbarian', 'Bard', 'Cleric', 'Druid', 'Fighter', 'Monk', 'Occultist', 'Ranger', 'Rogue', 'Sorcerer', 'Wizard'];
 const classData = [...baseNames.map(name => entry(name, 'Base class')), entry('Battle master', 'Fighter archetype'), entry('Champion', 'Fighter archetype'), entry('Wild magic', 'Wizard archetype')];
 
+test('reference collections share scoped styling without leaking between routes',async()=>{
+  const data={classes:classData,items:[entry('Paper saber','Blades',{type:'martial',damage:'1d8',properties:['versatile 1d10'],maneuvers:[{name:'Thrust',description:'Complete thrust rule.'}]})],
+    'magic-items':[entry('Glass ward','Rare',{rarity:'Rare',description:'Complete ward rule.'})],
+    spells:[entry('Paper light','Arcane cantrips',{lvl:'0',effect:'Complete light rule.'})],races:[entry('Paper folk','Ancestries')],
+    feats:[entry('Paper insight','',{description:'Complete insight rule.',requirements:[{text:'Wisdom 13+'}]})],
+    backgrounds:[entry('Paper wanderer','Backgrounds',{proficiencies:'Survival',Shelter:'Complete shelter rule.'})],
+    rules:[entry('Paper guide','Guides',{description:'Full rule text.',sections:[{heading:'Timing',body:{columns:['Step','Rule'],rows:[[1,'Keep complete timing.']]}}]})],
+    conditions:[entry('Paper condition','Conditions',{desc:'Full condition rule.',special:'Keep the special restriction.'})],
+    'weapon-rules':[entry('Paper reach','Properties','Complete weapon rule.')],
+    'design-notes':[entry('Paper note','Notes')],
+    'geomancy-review':[entry('Paper review','Cantrips',{level:0,effect:'Complete draft rule.'})]};
+  const before=JSON.stringify(data),h=boot(data);
+  for(const [section,kind,name]of [['rules','rules','Paper guide'],['conditions','conditions','Paper condition'],['weapon-rules','weapon-rules','Paper reach'],['races','races','Paper folk'],['feats','feats','Paper insight'],['backgrounds','backgrounds','Paper wanderer'],['spells','spell','Paper light'],['classes','class','Fighter'],['items','item','Paper saber'],['magic-items','item','Glass ward']]){
+    const modes=['races','feats','backgrounds'].includes(section)?['','&filter=paper','&view=list','&view=pages']:['','&filter=paper'];
+    for(const suffix of modes){
+      await h.route('#section='+section+suffix);
+      assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,new RegExp('\\b'+kind+'-index\\b'));
+      assert.doesNotMatch(h.reader.className,/\breference-page\b/);
+    }
+    await h.route('#'+new URLSearchParams({section,entry:name}));
+    assert.match(h.reader.className,/\barticle\b/);assert.match(h.reader.className,/\breference-page\b/);
+    assert.match(h.reader.className,new RegExp('\\b'+kind+'-page\\b'));assert.doesNotMatch(h.reader.className,/\breference-index\b/);
+  }
+  assert.match(h.reader.textContent,/Complete ward rule\./);
+  await h.route('#section=items&entry=Paper+saber');
+  for(const text of ['1d8','versatile 1d10','Complete thrust rule.'])assert.ok(h.reader.textContent.includes(text));
+  await h.route('#section=classes&entry=Battle+master');assert.match(h.reader.className,/\bclass-page\b/);
+  await h.route('#section=feats&entry=Paper+insight');assert.match(h.reader.textContent,/Wisdom 13\+/);
+  await h.route('#section=backgrounds&entry=Paper+wanderer');assert.match(h.reader.textContent,/Survival.*Complete shelter rule\./s);
+  await h.route('#section=rules&entry=Paper+guide');assert.ok(h.reader.querySelector('.table-scroll'));assert.match(h.reader.textContent,/Keep complete timing\./);
+  await h.route('#section=conditions&entry=Paper+condition');assert.match(h.reader.textContent,/Full condition rule\..*Special.*Keep the special restriction\./s);
+  await h.route('#section=weapon-rules&entry=Paper+reach');assert.match(h.reader.textContent,/Complete weapon rule\./);
+  for(const [section,name]of [['design-notes','Paper note'],['geomancy-review','Paper review']]){
+    await h.route('#section='+section);assert.match(h.reader.className,/\breference-index\b/);
+    assert.doesNotMatch(h.reader.className,/\breference-page\b/);
+    await h.route('#'+new URLSearchParams({section,entry:name}));assert.match(h.reader.className,/\breference-page\b/);
+    assert.doesNotMatch(h.reader.className,/\breference-index\b/);assert.match(h.reader.textContent,new RegExp(name));
+  }
+  await h.route('#q=paper');assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,/\bsearch-index\b/);
+  assert.doesNotMatch(h.reader.className,/\breference-page\b/);assert.ok(names(h).includes('Paper light'));
+  await h.route('#');assert.match(h.reader.className,/\breference-index\b/);assert.match(h.reader.className,/\bcompendium-home\b/);
+  assert.doesNotMatch(h.reader.className,/\breference-page\b/);assert.equal(h.reader.querySelectorAll('.shelf').length,3);
+  assert.equal(JSON.stringify(data),before);
+});
+
+test('short and long spells keep effects higher levels and complete upgrade options in one open flow',async()=>{
+  for(const repeat of [1,180]){
+    const spell=entry('Paper ward','Arcane cantrips',{lvl:0,effect:'Keep the complete ward procedure. '.repeat(repeat),upgrades:'Printed upgrades.',higher_levels:'Spend the higher slot and keep its cost.'});
+    spell.spellUpgrades={meta:{id:'hidden-list',name:'Ward variations',desc:'Choose at the printed levels.'},items:[
+      {id:'hidden-option',name:'Bright echo',desc:'Preserve the complete first rule.'},
+      {id:'second-option',name:'Named opener',desc:'Named opener. Preserve the complete second rule.'}
+    ]};
+    const before=JSON.stringify(spell),h=boot({spells:[spell]});
+    await h.route('#section=spells&entry=Paper+ward');
+    const blocks=h.reader.querySelectorAll('.spell-rule-section');
+    assert.deepEqual(blocks.map(block=>block.querySelector('h2').textContent),['Effect','Ward variations','At higher levels']);
+    assert.equal(h.reader.querySelectorAll('.chapter').length,0);
+    assert.equal(h.document.getElementById('chapter-picker'),null);
+    assert.equal(blocks[0].querySelector('.rule-paragraph').textContent,spell.details.effect.trim());
+    const options=h.reader.querySelectorAll('.spell-upgrade-option');assert.equal(options.length,2);
+    assert.match(options[0].textContent,/Bright echo.*Preserve the complete first rule\./s);
+    assert.equal(options[1].querySelectorAll('h3').length,0);
+    assert.equal((options[1].textContent.match(/Named opener/g)||[]).length,1);
+    assert.match(blocks[2].textContent,/Spend the higher slot and keep its cost\./);
+    assert.doesNotMatch(h.reader.textContent,/hidden-list|hidden-option|second-option/);
+    assert.equal(JSON.stringify(spell),before);
+  }
+});
+
+test('named rule links find current titles regardless of capitalization', async () => {
+  const h=boot({rules:[entry('Using Converted Monsters','Monsters',{description:'Current conversion instructions.'})]});
+  await h.route('#section=rules&group=Monsters&entry=Using+converted+monsters');
+  assert.match(h.reader.textContent,/Current conversion instructions/);
+  assert.match(h.reader.textContent,/Using Converted Monsters/);
+  await h.route('#section=rules&entry=Using+converted+monsters&entryId=missing');
+  assert.match(h.reader.textContent,/Entry unavailable/);
+});
+
+test('spreadsheet reviews load current rules, show coverage and save decisions in list and page views', async () => {
+  const comparison = entry('Paper light', 'Spreadsheet · Arcane', {
+    review_kind: 'spreadsheet-comparison', review_status: 'needs-design',
+    review_spreadsheet: {file: 'example.xlsx', sheet: 'spells', row: 2, headers: {},
+      url: 'https://example.com/worksheet', cells: {A: 'arcane', B: '0', C: 'Paper light', I: 'Complete workbook rules.', L: 'Workbook upgrade.'}},
+    review_current_spells: [{name: 'Paper light', group: 'Arcane cantrips'}]});
+  const data = {'geomancy-review': [comparison], spells: [entry('Paper light', 'Arcane cantrips', {lvl: '0', effect: 'Complete current rules.',
+    summons: [{monster: 'Paper moth', notes: 'Profile notes retained.'}]})]};
+  const storage = new Map(), h = boot(data, '', {storage});
+  h.sections.find(section => section.key === 'geomancy-review').spreadsheet_review = {named: 1, matched: 1, unmatched: 0,
+    source: {file: 'example.xlsx'}, incomplete_rows: [], rows: [{row: 2, name: 'Paper light', magic_class: 'arcane', level: '0',
+      matches: [{name: 'Paper light', group: 'Arcane cantrips'}], review: {name: 'Paper light', group: 'Spreadsheet · Arcane'}}]};
+  await h.route('#section=geomancy-review');
+  assert.ok(h.calls.includes('spells'), 'Current spell data is required before rendering comparisons');
+  assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
+  assert.match(h.reader.textContent, /Complete workbook rules/);
+  assert.match(h.reader.textContent, /Complete current rules/);
+  assert.match(h.reader.textContent, /Profile notes retained/);
+  let editor = h.reader.querySelector('.review-feedback');
+  editor.querySelector('textarea').value = 'Prefer the current casting time.';
+  editor.querySelector('textarea').dispatch('input');
+  editor.querySelectorAll('input')[2].click();
+  await h.route('#section=geomancy-review&entry=Paper+light&group=Spreadsheet+%C2%B7+Arcane');
+  editor = h.reader.querySelector('.review-feedback');
+  assert.equal(editor.querySelector('textarea').value, 'Prefer the current casting time.');
+  assert.equal(editor.querySelectorAll('input')[2].checked, true);
+  assert.ok(h.reader.querySelector('.review-feedback-toolbar'));
+  assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
+});
+
+test('rule questions load nonspell context and keep decisions across list and page views',async()=>{
+  const identity=JSON.stringify(['items','Test equipment','Paper Shield']);
+  const current={...entry('Paper Shield','Test equipment',{description:'Full shield rule: gain 1 AC.'}),entryId:identity};
+  const question=entry('Shield question','Equipment rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',review_decision:'Current rules remain unchanged.',
+    review_origin:{section:'items',entry:'Paper Shield',group:'Test equipment',entryId:identity,source:'items.yaml',collection:'Items'},
+    review_questions:['Which <shield type> is intended?']});
+  const h=boot({'geomancy-review':[question],items:[current],classes:classData},'',{storage:new Map()});
+  await h.route('#section=geomancy-review&kind=questions');
+  assert.ok(h.calls.includes('items'),'Load question context before rendering');
+  assert.ok(!h.calls.includes('classes'),'Unrelated compendiums remain lazy');
+  assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
+  assert.match(h.reader.textContent,/Which <shield type> is intended/);
+  assert.equal(h.document.getElementById('review-kind').value,'questions');
+  assert.equal(h.document.getElementById('spell-level'),null);
+  assert.equal(h.document.getElementById('review-magic-class'),null);
+  let editor=h.reader.querySelector('.review-feedback');editor.querySelector('textarea').value='Keep the rule; explain the shield.';editor.querySelector('textarea').dispatch('input');editor.querySelectorAll('input')[2].click();
+  await h.route('#section=geomancy-review&entry=Shield+question&group=Equipment+rule+questions');
+  editor=h.reader.querySelector('.review-feedback');
+  assert.equal(editor.querySelector('textarea').value,'Keep the rule; explain the shield.');
+  assert.equal(editor.querySelectorAll('input')[2].checked,true);
+  assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
+});
+
+test('monster rule questions show the current statblock card in list and page views',async()=>{
+  const identity=JSON.stringify(['monsters','id','wax_guardian']);
+  const current={...entry('Wax Guardian','Constructs',{id:'wax_guardian',meta:'Medium construct',ac:'14',hp:'22',speed:'30 ft.',
+    abilities:{str:14,dex:8,con:12,int:3,wis:10,cha:1},actions:[{name:'Contain',description:'A captive takes 2d6 acid damage at the start of its turn.'}]}),entryId:identity};
+  const question=entry('Guardian question','Monster rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',
+    review_origin:{section:'monsters',entry:current.name,group:current.group,entryId:identity,source:'monsters/constructs.yaml',collection:'Monster manual'},
+    review_questions:['Confirm the captive-turn timing.']});
+  const h=boot({'geomancy-review':[question],monsters:[current]});
+  for(const route of ['#section=geomancy-review&kind=questions','#section=geomancy-review&entry=Guardian+question&group=Monster+rule+questions']){
+    await h.route(route);
+    const card=h.reader.querySelector('.geomancy-rule-context')?.querySelector('.monster-parchment');
+    assert.ok(card,'Reviewed creatures should use the readable monster statblock card');
+    assert.match(card.textContent,/Wax Guardian/);assert.match(card.textContent,/14/);assert.match(card.textContent,/22/);
+    assert.match(card.textContent,/Contain/);assert.match(card.textContent,/start of its turn/);
+  }
+});
+
+test('rule questions normalize stale draft filters before loading their current context',async()=>{
+  const identity=JSON.stringify(['items','Test equipment','Paper Shield']);
+  const current={...entry('Paper Shield','Test equipment',{description:'Full shield rule remains current.'}),entryId:identity};
+  const question=entry('Shield question','Equipment rule questions',{
+    review_kind:'rule-question',review_status:'needs-design',review_origin:{section:'items',entry:'Paper Shield',group:'Test equipment',entryId:identity,source:'items.yaml',collection:'Items'},
+    review_questions:['Which shield is intended?']});
+  const draft=entry('Draft Spark','Spell drafts',{lvl:'0',review_status:'draft',description:'A test draft.'});
+  const data={'geomancy-review':[question,draft],items:[current]};
+  const h=boot(data);
+  await h.route('#section=geomancy-review&kind=spells&review=draft');
+  assert.ok(!h.calls.includes('items'));
+  await h.change('review-kind','questions');
+  assert.equal(h.document.getElementById('review-status').value,'all');
+  assert.ok(h.calls.includes('items'));
+  assert.match(h.reader.textContent,/Full shield rule remains current/);
+  const direct=boot(data);
+  await direct.route('#section=geomancy-review&kind=questions&review=draft&proposed=Arcane');
+  assert.ok(direct.calls.includes('items'),'Normalize invalid status and stale magic filter on direct links too');
+  assert.match(direct.reader.textContent,/Full shield rule remains current/);
+});
+
+test('rule questions load context only for text and source-level matching cards',async()=>{
+  const shieldId=JSON.stringify(['items','Test equipment','Paper Shield']),wizardId=JSON.stringify(['classes','Base class','Wizard']);
+  const question=(name,section,current,group,entryId,lvl)=>entry(name,'Rule questions',{
+    lvl,review_kind:'rule-question',review_status:'needs-design',review_questions:['Clarify '+name],
+    review_origin:{section,entry:current,group,entryId,source:'test.yaml',collection:section}});
+  const data={'geomancy-review':[question('Shield','items','Paper Shield','Test equipment',shieldId,'1'),question('Wizard','classes','Wizard','Base class',wizardId,'2')],
+    items:[{...entry('Paper Shield','Test equipment',{description:'The matching shield rules.'}),entryId:shieldId}],
+    classes:[{...entry('Wizard','Base class',{description:'Unrelated wizard rules.'}),entryId:wizardId}]};
+  for(const hash of ['#section=geomancy-review&kind=questions&filter=Shield','#section=geomancy-review&level=1']){
+    const h=boot(data,'',{load:key=>{if(key==='classes')throw Error('Unrelated data unavailable');}});
+    await h.route(hash);
+    assert.ok(h.calls.includes('items'));
+    assert.ok(!h.calls.includes('classes'),'Do not let unrelated context block a filtered review');
+    assert.match(h.reader.textContent,/The matching shield rules/);
+  }
+});
+
 test('compendium navigation keeps ODnD in the page title',async()=>{
   const h=boot();await settle();
   assert.equal(h.document.title,'Rules compendium · ODnD');
@@ -52,28 +240,37 @@ test('ancestry choice instructions stay before their options after name-first co
 
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
-  const downloads=[],objectUrls=new Map();
+  const downloads=[],objectUrls=new Map(),openedTabs=[];
   class Node {
-    constructor(tag = '') { this.localName = tag; this.children = []; this.parentNode = null; this.listeners = {}; this.attributes = {}; this.className = ''; this.value = ''; this._text = ''; this.scrollLeft = 0; this.clientWidth = 500; }
+    constructor(tag = '') { this.localName = tag; this.children = []; this.parentNode = null; this.listeners = {}; this.attributes = {}; this.className = ''; this.value = ''; this._text = ''; this.scrollLeft = 0; this.clientWidth = 500; if(tag==='dialog'&&options.modalUnavailable)this.showModal=undefined; }
     get textContent() { return this._text + this.children.map(node => node.textContent).join(''); }
     set textContent(value) { this._text = String(value); this.replaceChildren(); }
     get childElementCount() { return this.children.filter(n => !['#text', '#fragment'].includes(n.localName)).length; }
     get firstElementChild() { return this.children.find(n => n.localName !== '#text'); }
     get firstChild() { return this.children[0]; }
     get isConnected() { return this === document || !!this.parentNode?.isConnected; }
-    get classList() { return {add: name => { this.className += ' ' + name; }}; }
-    append(...nodes) { for (let node of nodes) { if (typeof node === 'string') { const t = new Node('#text'); t._text = node; node = t; } if (node.localName === '#fragment') { this.append(...node.children); node.children = []; } else { node.parentNode = this; this.children.push(node); } } }
+    get classList() { return {add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); }}; }
+    append(...nodes) { for (let node of nodes) { if (typeof node === 'string') { const t = new Node('#text'); t._text = node; node = t; } if (node.localName === '#fragment') { this.append(...node.children); node.children = []; } else { node.remove(); node.parentNode = this; this.children.push(node); } } }
     replaceChildren(...nodes) { for (const child of this.children) child.parentNode = null; this.children = []; this.append(...nodes); }
     setAttribute(name, value) { this.attributes[name] = String(value); }
     getAttribute(name) { return this.attributes[name] ?? null; }
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
-    dispatch(type, extra = {}) { for (const listener of this.listeners[type] || []) listener({target: this, preventDefault() {}, ...extra}); }
-    click() {
+    dispatch(type, extra = {}) {
+      const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...extra};
+      for(let node=this;node;node=type==='click'?node.parentNode:null)for(const listener of node.listeners[type]||[])listener(event);
+      if(type==='cancel'&&this.localName==='dialog'&&!event.defaultPrevented)this.close();
+      return event;
+    }
+    click(extra = {}) {
       if (this.disabled) return;
       const checkbox=this.localName==='input'&&this.type==='checkbox';
       if(checkbox)this.checked=!this.checked;
       if(this.localName==='a'&&this.download)downloads.push({name:this.download,blob:objectUrls.get(this.href)});
-      this.dispatch('click');
+      const event=this.dispatch('click',extra);
+      if(this.localName==='a'&&!this.download&&!event.defaultPrevented&&this.href){
+        if(this.target==='_blank'||event.ctrlKey||event.metaKey||event.shiftKey||event.button===1)openedTabs.push(this.href);
+        else if(this.href.startsWith('#')){location.hash=this.href;window.dispatch('hashchange');}
+      }
       if(checkbox){this.dispatch('input');this.dispatch('change');}
       if(this.localName==='summary'&&this.parentNode?.localName==='details'){
         this.parentNode.open=!this.parentNode.open;this.parentNode.dispatch('toggle');
@@ -104,7 +301,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
   }
   document = new Node('document');
-  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a']]) { const node = new Node(tag); node.id = id; document.append(node); }
+  for (const [id, tag] of [['reader','article'], ['trail','nav'], ['search','input'], ['section-picker','select'], ['announcement','p'], ['rules-update','aside'], ['search-form','form'], ['skip','a'], ['dev-feedback','div']]) { const node = new Node(tag); node.id = id; document.append(node); }
   document.getElementById = id => document.querySelector('#' + id);
   document.createElement = tag => new Node(tag);
   document.createElementNS = (_namespace, tag) => new Node(tag);
@@ -113,7 +310,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   document.activeElement = document;
   document.body = document;
   const window = new Node('window'); window.scrollTo = () => {};
-  const location = {hash: initial,reloads:0,reload(){this.reloads++;}};
+  const location = {hash: initial,href:options.url || 'https://example.test/ODnD/index.html',reloads:0,reload(){this.reloads++;}};
   const sections = Object.entries(data).map(([key, entries]) => ({key, title: key[0].toUpperCase() + key.slice(1), count: entries.length, entries: []}));
   const calls = [];
   const loaded = new Set();
@@ -125,7 +322,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   };
   const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, DndCatalog: loader,DND_RULES_CONFIG:options.configuration,
     showSaveFilePicker: options.showSaveFilePicker,
-    Blob,setTimeout:fn=>fn(),URL:{createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;},revokeObjectURL(url){objectUrls.delete(url);}},
+    Blob,setTimeout:fn=>fn(),URL:class extends URL {static createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;}static revokeObjectURL(url){objectUrls.delete(url);}},
     localStorage: {getItem:key=>options.storage?.get(key) || null,setItem:(key,value)=>{if(options.storageFailure)throw new Error('Storage unavailable');if(options.storage)options.storage.set(key,value);}},
     history: {replaceState(_state, _title, hash) { location.hash = hash; }},
     Option: function Option(name, value) { const node = new Node('option'); node.textContent = name; node.value = value; return node; }
@@ -133,26 +330,86 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   if (options.manifestGlobal) context.DND_CATALOG = sections;
   if (options.portable) { context.DND_CATALOG = sections; sections.forEach(s => { s.entries = data[s.key]; }); delete context.DndCatalog; }
   vm.runInContext(orderSource, context, {filename:'entry-order.js'});
-  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
+  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js', 'review-feedback.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
   for(const name of ['creature-cr','creature-abilities','many-dudes','many-dudes-ui'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/'+name+'.js'),'utf8'),context,{filename:name+'.js'});
   vm.runInContext(source, context, {filename: 'app.js'});
   const reader = document.getElementById('reader');
-  return {context, document, reader, calls, sections, downloads, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
+  return {context, document, reader, calls, sections, downloads, openedTabs, get hash() { return location.hash; }, async route(hash) { location.hash = hash; window.dispatch('hashchange'); await settle(); }, async change(id, value) { const select = document.getElementById(id); assert(select, 'Missing '+id); select.value = value; select.dispatch('change'); window.dispatch('hashchange'); await settle(); }, link(text) { return reader.querySelectorAll('a').find(n => n.textContent === text); }};
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
 
+test('individual entries save review requests with dialog notes and export them beside review decisions from any page',async()=>{
+  const storage=new Map();
+  const shield={...entry('Paper Shield','Gear',{id:'paper_shield',description:'Original shield rules.'}),source:'items/shields.yaml',entryId:'["items","id","paper_shield"]'};
+  const draft={...entry('Paper Mist','Drafts',{review_status:'draft',effect:'Draft effect.'}),source:'reviews/drafts.yaml',entryId:'["geomancy-review","Drafts","Paper Mist"]'};
+  const data={items:[shield],feats:[{...entry('Paper Shield','Feats'),source:'feats/paper.yaml',entryId:'["feats","Feats","Paper Shield"]'}],'geomancy-review':[draft]};
+  const h=boot(data,'',{storage});
+  await h.route('#section=items&entry=Paper+Shield&group=Gear');
+  let control=h.reader.querySelector('.review-request');assert.ok(control,'Ordinary entries need the request checkbox');
+  control.querySelector('input').click();
+  const dialog=control.querySelector('dialog');assert.equal(dialog.open,true);
+  dialog.querySelector('textarea').value='Is the bonus for every shield?';
+  dialog.querySelectorAll('button').find(node=>node.textContent==='Save request').click();
+  await h.route('#section=geomancy-review&entry=Paper+Mist&group=Drafts');
+  assert.ok(h.reader.querySelector('.review-request'),'Review entries have the same request control');
+  const editor=h.reader.querySelector('.review-feedback');editor.querySelector('textarea').value='Keep this pending.';editor.querySelector('textarea').dispatch('input');
+  editor.querySelectorAll('input')[2].click();
+  await h.route('#section=feats&entry=Paper+Shield&group=Feats');
+  assert.equal(Boolean(h.reader.querySelector('.review-request').querySelector('input').checked),false,'The same title in another collection is independent');
+  await h.route('#section=items&entry=Paper+Shield&group=Gear');
+  assert.equal(h.reader.querySelector('.review-request').querySelector('input').checked,true);
+  await h.route('#');
+  const dev=h.document.getElementById('dev-feedback').querySelector('button');assert.ok(dev,'Export remains available on the home page');
+  dev.click();assert.equal(h.downloads.length,1);
+  const file=JSON.parse(await h.downloads[0].blob.text());
+  assert.equal(file.requests.length,1);assert.equal(file.requests[0].section,'items');
+  assert.equal(file.requests[0].source,'items/shields.yaml');assert.equal(file.requests[0].entryId,'["items","id","paper_shield"]');
+  assert.equal(file.requests[0].notes,'Is the bonus for every shield?');
+  assert.equal(file.records[0].decision,'more-review');assert.equal(file.records[0].notes,'Keep this pending.');
+  const reopened=boot(data,'',{storage});await reopened.route('#section=items&entry=Paper+Shield&group=Gear');
+  assert.equal(reopened.reader.querySelector('.review-request').querySelector('input').checked,true);
+  assert.equal(shield.details.description,'Original shield rules.');
+});
+
 const dwarfBuilderData=()=>Object.fromEntries(require('./helpers/catalog.cjs')().filter(s=>['rules','monsters','races','items','spells'].includes(s.key)).map(s=>[s.key,s.entries]));
 const dwarfBuilderRoute='#'+new URLSearchParams({section:'rules',entry:'Many Dudes — Dwarf builder'});
+
+test('dwarf named menus alphabetize visible choices without changing defaults or tier progression',async()=>{
+  const data=dwarfBuilderData(),def=data.rules.find(row=>row.details.builder?.kind==='many-dudes').details.builder;
+  for(const key of ['ancestry','magic','features','examples'])def[key].reverse();
+  for(const key of ['weapons','armors','shields'])def.equipment[key].reverse();
+  const before=JSON.stringify(def),h=boot(data),defaults=JSON.parse(JSON.stringify(h.context.ManyDudes.defaults(def)));
+  await h.route(dwarfBuilderRoute);await settle();await settle();
+  const options=id=>h.document.getElementById(id).children.map(row=>row.textContent);
+  const names=new Intl.Collator('en',{numeric:true,sensitivity:'base'}),ordered=rows=>[...rows].sort(names.compare);
+  assert.deepEqual(options('dude-tier'),def.tiers.map(row=>row.name));
+  for(const key of ['role','weapon','armor','shield']){
+    assert.deepEqual(options('dude-'+key),ordered(options('dude-'+key)),key);
+    assert.equal(h.document.getElementById('dude-'+key).value,defaults[key],key+' default');
+  }
+  for(let i=0;i<defaults.ancestry.length;i++)assert.deepEqual(options('dude-ancestry-'+i),ordered(options('dude-ancestry-'+i)));
+  const examples=h.reader.querySelectorAll('.many-dudes-example').map(row=>row.textContent);
+  assert.deepEqual(examples,ordered(examples));
+  const tier=h.document.getElementById('dude-tier');tier.value='veteran';tier.dispatch('change');
+  const role=h.document.getElementById('dude-role');role.value='caster';role.dispatch('change');
+  const choices=h.context.ManyDudes.options(def,{tier:'veteran',role:'caster'});
+  const expectedMagic=Array.from(choices.magic).sort((a,b)=>a.level-b.level||names.compare(a.name,b.name)).map(row=>row.name);
+  assert.deepEqual(h.reader.querySelector('.many-dudes-magic').querySelectorAll('strong').map(row=>row.textContent),expectedMagic);
+  const signatures=h.reader.querySelectorAll('.many-dudes-choice-group').find(row=>row.querySelector('legend')?.textContent.startsWith('Signatures'));
+  const signatureNames=signatures.querySelectorAll('strong').map(row=>row.textContent);
+  assert.deepEqual(signatureNames,ordered(signatureNames));
+  assert.equal(JSON.stringify(def),before);
+});
 
 test('inline score arrows spend and refund points, preserve focus and save their final recipe',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   assert.equal(h.document.getElementById('dude-boost-0'),null);
   assert.match(h.document.getElementById('dude-score-budget').textContent,/2 points? (?:available|remaining)/i);
-  h.document.getElementById('dude-panel-traits').scrollTop=120;
+  h.document.getElementById('dude-tab-traits').click();h.document.getElementById('dude-panel-traits').scrollTop=120;
   let down=h.document.getElementById('dude-score-down-cha');assert.ok(down);down.focus();down.click();
   assert.match(h.document.getElementById('dude-score-budget').textContent,/3 points? (?:available|remaining)/i);
   assert.equal(h.document.activeElement.id,'dude-score-down-cha');assert.equal(h.document.getElementById('dude-panel-traits').scrollTop,120);
@@ -177,19 +434,22 @@ test('score arrows stop at their floor and cap and long caster sheets are marked
   h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
   assert.ok(h.reader.querySelector('.many-dudes-sheet-long'));
   h.document.getElementById('dude-score-up-int').click();assert.equal(h.document.getElementById('dude-score-up-int').disabled,true);
-  assert.match(h.reader.querySelector('[data-ability="int"]').textContent,/20 \(\+5\)/);
+  assert.equal(h.reader.querySelector('[data-ability="int"]').querySelector('.many-dudes-score-value').textContent,'20 / +8');
 });
 
 test('builder sheet tabs preserve active view through edits and expose separate actions, spells and items',async()=>{
   const h=boot(dwarfBuilderData());await h.route(dwarfBuilderRoute);await settle();await settle();
   const tabs=h.reader.querySelector('.many-dudes-sheet-tabs');assert.ok(tabs);
-  assert.deepEqual(tabs.querySelectorAll('button').map(node=>node.textContent),['Traits','Actions','Spells','Items']);
-  assert.equal(h.document.getElementById('dude-panel-traits').hidden,false);assert.equal(h.document.getElementById('dude-panel-actions').hidden,true);
+  assert.deepEqual(tabs.querySelectorAll('button').map(node=>node.textContent),['Traits','Actions','Items','Lore']);
+  assert.equal(h.document.getElementById('dude-panel-traits').hidden,true);assert.equal(h.document.getElementById('dude-panel-actions').hidden,false);
+  assert.equal(h.document.getElementById('dude-tab-actions').getAttribute('aria-selected'),'true');
   h.document.getElementById('dude-tab-actions').click();h.document.getElementById('dude-score-up-str').click();
   assert.equal(h.document.getElementById('dude-panel-actions').hidden,false);
   h.document.getElementById('dude-tab-actions').dispatch('keydown',{key:'ArrowRight'});
-  assert.equal(h.document.activeElement.id,'dude-tab-spells');assert.equal(h.document.getElementById('dude-panel-spells').hidden,false);
+  assert.equal(h.document.activeElement.id,'dude-tab-items');assert.equal(h.document.getElementById('dude-panel-items').hidden,false);
   h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf ring mage').click();
+  assert.equal(h.document.getElementById('dude-tab-spells').textContent,'Magic');
+  h.document.getElementById('dude-tab-spells').click();assert.equal(h.document.getElementById('dude-panel-spells').hidden,false);
   assert.match(h.document.getElementById('dude-panel-spells').textContent,/Fireball/);
   assert.doesNotMatch(h.document.getElementById('dude-panel-actions').textContent,/Fireball/);
   assert.match(h.document.getElementById('dude-panel-items').textContent,/Quarterstaff|Metal breastplate/);
@@ -240,18 +500,18 @@ test('dwarf builder shows its starting statblock and adaptations beside the live
 test('Siegebreaker example uses editable score points and a selectable stance',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   const example=h.reader.querySelectorAll('button').find(node=>node.textContent==='Dwarf Siegebreaker build');assert.ok(example);example.click();
-  assert.match(h.reader.querySelector('[data-ability="str"]').textContent,/20 \(\+5\)/);
+  assert.equal(h.reader.querySelector('[data-ability="str"]').querySelector('.many-dudes-score-value').textContent,'20');
   assert.equal(h.document.getElementById('dude-feature-iron-stance').checked,true);
-  let preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/20 \(\+5\)/);assert.match(preview.textContent,/Iron Stance/);
+  let preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/Iron Stance/);
   h.document.getElementById('dude-score-down-str').click();h.document.getElementById('dude-score-down-str').click();
-  preview=h.reader.querySelector('.many-dudes-preview');assert.match(preview.textContent,/18 \(\+4\)/);
+  preview=h.reader.querySelector('.many-dudes-preview');assert.equal(preview.querySelector('[data-ability="str"]').querySelector('.many-dudes-score-value').textContent,'18');
   const stance=h.document.getElementById('dude-feature-iron-stance');stance.checked=false;stance.dispatch('change');
   assert.doesNotMatch(h.reader.querySelector('.many-dudes-preview').textContent,/Iron Stance/);
   h.reader.querySelector('[data-action="save-dude"]').click();
   const saved=h.sections.find(s=>s.key==='monsters').entries.find(row=>row.name==='Dwarf Siegebreaker build');assert.ok(saved);assert.equal(saved.details.abilities.str,18);
   assert.deepEqual(JSON.parse(JSON.stringify(saved.details.builder_recipe.selection.abilityAdjustments)),{dex:2,con:4});
   const fresh=boot(dwarfBuilderData(),'',{storage});await fresh.route(dwarfBuilderRoute);await settle();await settle();
-  assert.match(fresh.reader.querySelector('[data-ability="str"]').textContent,/18 \(\+4\)/);assert.match(fresh.reader.querySelector('[data-ability="con"]').textContent,/20 \(\+5\)/);
+  assert.equal(fresh.reader.querySelector('[data-ability="str"]').querySelector('.many-dudes-score-value').textContent,'18');assert.match(fresh.reader.querySelector('[data-ability="con"]').querySelector('.many-dudes-score-value').textContent,/^20(?: \/ [+-]\d+)?$/);
   assert.equal(fresh.reader.querySelector('[data-action="save-dude"]').disabled,false);
 });
 test('dwarf builder loads its rules dependencies and offers a live bounded draft',async()=>{
@@ -455,6 +715,27 @@ test('tree connectors shrink with the layout instead of preserving their own old
   canvas.clientHeight=300;canvas.scrollHeight=615;tree.dispatch('toggle');assert.equal(svg.getAttribute('height'),'300');
 });
 
+test('skill trees alphabetize sibling branches without changing prerequisites or source nodes',async()=>{
+  const nodes=[
+    {name:'Z training',rules:'Z training - Root rule.',parent:null},
+    {name:'zebra 10',rules:'zebra 10 - Tenth rule.',parent:0},
+    {name:'Zebra 2',rules:'Zebra 2 - Second rule.',parent:0},
+    {name:'Alpha',rules:'Alpha - Child rule.',parent:0},
+    {name:'A training',rules:'A training - Other root rule.',parent:null}
+  ],before=JSON.stringify(nodes);
+  const fighter=entry('Fighter','Base class',{sections:[{heading:'Skills',body:'Printed tree.',reader_tree:{intro:'Choose skills.',nodes}}]});
+  const h=boot({classes:[fighter]});await h.route('#section=classes&entry=Fighter&group=Base+class');
+  const tree=h.reader.querySelector('.class-skill-tree');
+  assert.deepEqual(tree.querySelectorAll('.skill-tree-rule').map(node=>node.querySelector('summary').textContent),['A training','Z training','Alpha','Zebra 2','zebra 10']);
+  const branches=tree.querySelector('.skill-tree-branches').querySelectorAll('button');
+  assert.deepEqual(branches.map(node=>node.textContent),['All branches','A training','Z training']);
+  tree.querySelector('.skill-tree-canvas').getBoundingClientRect=()=>({width:0});
+  branches[2].click();
+  const roots=tree.querySelector('.skill-tree-roots').children;
+  assert.equal(roots[0].hidden,true);assert.equal(roots[1].hidden,false);
+  assert.equal(JSON.stringify(nodes),before);
+});
+
 test('named spell upgrades show original prose, support search and hide source keys', async () => {
   const spell = entry('Fixture cantrip','Arcane cantrips',{lvl:0,effect:'Fixture effect.',upgrades:'Intro line.\n\n* First printed rule.\n\nMore text.\n* Named opener. Original wording.'});
   spell.spellUpgrades = {meta:{id:'hidden-list-key',name:'Arcane variations',desc:'Intro line.'},items:[
@@ -469,6 +750,20 @@ test('named spell upgrades show original prose, support search and hide source k
   assert.doesNotMatch(h.reader.textContent,/hidden-item-key|hidden-list-key|opaque-option/);
   await h.route('#q=Bright+echo');
   assert.deepEqual(names(h),['Fixture cantrip']);
+});
+
+test('named spell upgrades sort naturally while keeping complete rules and source order intact',async()=>{
+  const spell=entry('Fixture spell','Arcane cantrips',{lvl:0,upgrades:'Original prose.'});
+  spell.spellUpgrades={meta:{name:'Variations',desc:'Choose one.'},items:[
+    {name:'Z echo 10',desc:'Tenth complete rule.\n\nIts nested restriction.'},
+    {name:'z echo 2',desc:'Second complete rule.'},
+    {name:'Alpha',desc:'Alpha. Keep the printed opening.'}
+  ]};
+  const before=JSON.stringify(spell),h=boot({spells:[spell]});
+  await h.route('#section=spells&entry=Fixture+spell&group=Arcane+cantrips');
+  const options=h.reader.querySelectorAll('.spell-upgrade-option');
+  assert.deepEqual(options.map(node=>node.textContent),['Alpha. Keep the printed opening.','z echo 2Second complete rule.','Z echo 10Tenth complete rule.Its nested restriction.']);
+  assert.equal(JSON.stringify(spell),before);
 });
 
 test('summon links with an entry ID use the matching creature when names collide', async () => {
@@ -530,8 +825,151 @@ test('expandable monster rows render on first open, expand independently, and re
   await h.change('entry-sort','challenge-desc');
   rows=h.reader.querySelectorAll('.monster-disclosure');assert(rows.every(row=>row.open));
   assert.equal(h.reader.querySelectorAll('.monster-parchment').length,2);
-  assert.match(h.reader.textContent,/12 \(\+1\)/);
+  assert.ok(h.reader.querySelectorAll('[data-ability="str"]').some(cell=>cell.querySelector('dd').textContent==='12'));
   assert(h.reader.querySelectorAll('a').some(link=>link.textContent==='Open monster page'));
+});
+
+test('monster spell popups keep the monster route and selected tab while showing complete current rules',async()=>{
+  const spell=entry('Paper ward','Arcane spells',{lvl:2,casting:'One full action',range:'Touch one willing creature',duration:'Until the next sunrise',components:['Voice','A silver feather'],effect:'Keep every step. <img src=x onerror=alert(1)> '.repeat(40),upgrades:'Printed upgrades.',higher_levels:'Spend the higher slot and keep its complete cost.',summons:[{monster:'Paper familiar',notes:'Keep its control rules.'}]});
+  spell.spellUpgrades={meta:{name:'Ward variations',desc:'Choose at the printed levels.'},items:[{name:'Wide ward',desc:'Guard every named ally.',level:4},{name:'Lasting ward',desc:'Keep the original duration limit.',level:6}]};
+  spell.relatedEntries=[{section:'rules',name:'Paper guide',group:'Reference'}];spell.source='spells/paper.yaml';
+  const monster=entry('Paper mage','Wizards',{hp:22,spellcasting:'The mage can cast Paper ward.',spell_references:[{name:spell.name,group:spell.group}]}),before=JSON.stringify(spell);
+  const h=boot({monsters:[monster,entry('Paper familiar','Wizards',{hp:3})],spells:[spell],rules:[entry('Paper guide','Reference')]});
+  const hash='#section=monsters&entry=Paper+mage&group=Wizards';await h.route(hash);
+  const card=h.reader.querySelector('.monster-parchment'),magic=card.querySelector('button[data-monster-tab="magic"]');magic.click();
+  const opener=card.querySelector('.monster-spell-link');opener.focus();opener.click();
+  const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.ok(popup,'a spell opens in a native dialog');assert.equal(popup.open,true);
+  const scrollBody=popup.querySelector('.entry-preview-body');assert.equal(scrollBody.getAttribute('tabindex'),'0');assert.equal(scrollBody.getAttribute('role'),'region');assert.equal(scrollBody.getAttribute('aria-label'),'Spell rules');
+  assert.equal(h.hash,hash);assert.equal(magic.getAttribute('aria-selected'),'true');assert.equal(h.reader.querySelector('.monster-parchment'),card);
+  await settle();assert.ok(h.calls.includes('spells'),'spells load lazily without redrawing the monster');
+  assert.equal(popup.querySelector('h2').textContent,spell.name);
+  for(const text of ['Arcane spells','One full action','Touch one willing creature','Until the next sunrise','Voice, A silver feather',spell.details.effect.trim(),'Spend the higher slot and keep its complete cost.','Guard every named ally.','Keep the original duration limit.','Paper guide','Paper familiar','Keep its control rules.','data/spells/paper.yaml'])assert.ok(popup.textContent.includes(text),text);
+  assert.equal(popup.querySelectorAll('.spell-upgrade-option').length,2);assert.equal(popup.querySelector('img'),null);
+  assert.equal(popup.querySelectorAll('details').filter(node=>node.className.includes('chapter')).length,0,'current spell rules stay open');
+  const full=popup.querySelectorAll('a').find(node=>node.textContent==='Open full spell in new tab');assert.ok(full);
+  for(const anchor of popup.querySelectorAll('a')){assert.equal(anchor.target,'_blank');assert.equal(anchor.rel,'noopener');}
+  full.click();assert.deepEqual(h.openedTabs,[full.href]);assert.equal(h.hash,hash);
+  popup.querySelector('.entry-preview-close').click();assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null);assert.equal(h.document.activeElement,opener);
+  assert.equal(JSON.stringify(spell),before);assert.equal(magic.getAttribute('aria-selected'),'true');
+});
+
+test('monster spell popup loading keeps only the latest request and cannot reopen after closing or navigation',async()=>{
+  const gate=deferred(),monster=entry('Paper mage','Wizards',{hp:22,spell_references:[{name:'First',group:'Arcane spells'},{name:'Second',group:'Arcane spells'}]});
+  const h=boot({monsters:[monster],spells:[entry('First','Arcane spells',{effect:'First complete effect.'}),entry('Second','Arcane spells',{effect:'Second complete effect.'})]},'',{load:key=>key==='spells'?gate.promise:Promise.resolve()});
+  await h.route('#section=monsters&entry=Paper+mage');const [first,second]=h.reader.querySelectorAll('.monster-spell-link');
+  first.click();second.click();assert.equal(h.document.querySelectorAll('dialog.entry-preview-dialog').length,1);assert.equal(h.document.querySelector('dialog.entry-preview-dialog').querySelector('h2').textContent,'Second');
+  gate.resolve();await settle();const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.match(popup.textContent,/Second complete effect/);assert.doesNotMatch(popup.textContent,/First complete effect/);
+  assert.equal(h.calls.filter(key=>key==='spells').length,1);popup.dispatch('cancel');assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null);
+  assert.equal(h.document.activeElement,first,'Esc returns to the original monster link');
+  const slow=deferred(),pending=boot({monsters:[monster],spells:[entry('First','Arcane spells')]},'',{load:key=>key==='spells'?slow.promise:Promise.resolve()});
+  await pending.route('#section=monsters&entry=Paper+mage');pending.reader.querySelector('.monster-spell-link').click();pending.document.querySelector('dialog.entry-preview-dialog').dispatch('cancel');
+  slow.resolve();await settle();assert.equal(pending.document.querySelector('dialog.entry-preview-dialog'),null);
+  first.click();await h.route('#section=monsters');assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null,'navigation closes the old spell');
+});
+
+test('missing ambiguous or unavailable monster spells keep a useful new-tab fallback',async()=>{
+  const monster=entry('Paper mage','Wizards',{spell_references:[{name:'Missing',group:'Arcane spells'},{name:'Twin'}]}),hash='#section=monsters&entry=Paper+mage';
+  const h=boot({monsters:[monster],spells:[entry('Twin','Arcane spells',{effect:'Arcane twin.'}),entry('Twin','Mystic spells',{effect:'Mystic twin.'})]});await h.route(hash);
+  const [missing,twin]=h.reader.querySelectorAll('.monster-spell-link');missing.click();await settle();let popup=h.document.querySelector('dialog.entry-preview-dialog');
+  assert.match(popup.textContent,/not available/i);assert.equal(h.hash,hash);const full=popup.querySelector('a');assert.equal(full.target,'_blank');assert.equal(full.rel,'noopener');assert.ok(full.href.includes('entry=Missing'));
+  twin.click();await settle();popup=h.document.querySelector('dialog.entry-preview-dialog');assert.match(popup.textContent,/more than one/i);assert.doesNotMatch(popup.textContent,/Arcane twin\.|Mystic twin\./);assert.equal(h.hash,hash);
+  const fallback=boot({monsters:[monster],spells:[]},'',{modalUnavailable:true});await fallback.route(hash);const anchor=fallback.reader.querySelector('.monster-spell-link');anchor.click();
+  assert.equal(fallback.document.querySelector('dialog.entry-preview-dialog'),null);assert.deepEqual(fallback.openedTabs,[anchor.href]);assert.equal(fallback.hash,hash);assert.equal(anchor.rel,'noopener');
+  const failed=boot({monsters:[monster],spells:[entry('Missing','Arcane spells')]},'',{load:key=>key==='spells'?Promise.reject(new Error('Offline')):Promise.resolve()});await failed.route(hash);failed.reader.querySelector('.monster-spell-link').click();await settle();
+  assert.match(failed.document.querySelector('dialog.entry-preview-dialog').textContent,/could not load/i);assert.equal(failed.hash,hash);
+});
+
+test('monster spell popup delegation works from a nested editor dialog and preserves modified clicks',async()=>{
+  const h=boot({monsters:[entry('Paper mage','Wizards',{spell_references:[{name:'Paper light',group:'Arcane cantrips'}]})],spells:[entry('Paper light','Arcane cantrips',{effect:'Every current light rule.'})]});
+  await h.route('#section=monsters&entry=Paper+mage');const hash=h.hash,anchor=h.reader.querySelector('.monster-spell-link');
+  for(const extra of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{button:1}])anchor.click(extra);
+  assert.equal(h.openedTabs.length,4);assert.equal(h.hash,hash);assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),null);assert.ok(!h.calls.includes('spells'));
+  const editor=h.document.createElement('dialog'),preview=h.document.createElement('a');preview.className='monster-spell-link';preview.href=anchor.href;preview.textContent=anchor.textContent;editor.append(preview);h.document.body.append(editor);editor.showModal();preview.focus();preview.click();await settle();
+  const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.match(popup.textContent,/Every current light rule/);assert.equal(editor.open,true);popup.dispatch('cancel');assert.equal(h.document.activeElement,preview);assert.equal(editor.open,true);assert.equal(h.hash,hash);
+});
+
+test('following a summoned monster spell inside the popup reuses the dialog and returns to the original monster',async()=>{
+  const first=entry('Call paper','Arcane spells',{effect:'Complete calling instructions.',summons:[{monster:'Paper familiar'}]}),second=entry('Paper light','Arcane cantrips',{effect:'Complete familiar light instructions.'});
+  const h=boot({monsters:[entry('Paper mage','Wizards',{spell_references:[{name:first.name,group:first.group}]}),entry('Paper familiar','Wizards',{spell_references:[{name:second.name,group:second.group}]})],spells:[first,second]});
+  await h.route('#section=monsters&entry=Paper+mage');const hash=h.hash,opener=h.reader.querySelector('.monster-spell-link');opener.focus();opener.click();await settle();
+  const popup=h.document.querySelector('dialog.entry-preview-dialog'),nested=popup.querySelector('.monster-spell-link');assert.ok(nested);nested.click();await settle();
+  assert.equal(h.document.querySelectorAll('dialog.entry-preview-dialog').length,1);assert.equal(h.document.querySelector('dialog.entry-preview-dialog'),popup);assert.match(popup.querySelector('.entry-preview-body').textContent,/Complete familiar light instructions/);assert.doesNotMatch(popup.querySelector('.entry-preview-body').textContent,/Complete calling instructions/);
+  popup.dispatch('cancel');assert.equal(h.document.activeElement,opener);assert.equal(h.hash,hash);
+});
+
+test('individual directory and search results preview full entries across all reference collections',async()=>{
+  const data={classes:classData,items:[entry('Paper saber','Blades',{damage:'1d8',description:'Complete saber rules.'})],
+    'magic-items':[entry('Glass ward','Rare',{description:'Complete ward rules.'})],spells:[entry('Paper light','Arcane cantrips',{effect:'Complete light rules.'})],
+    races:[entry('Paper folk','Ancestries')],feats:[entry('Paper insight','Feats')],backgrounds:[entry('Paper wanderer','Backgrounds')],
+    rules:[entry('Paper guide','Reference')],conditions:[entry('Paper condition','Conditions')],'weapon-rules':[entry('Paper reach','Properties','Complete reach rules.')],
+    monsters:[entry('Paper guardian','Constructs',{hp:22,traits:[{name:'Ward',description:'Complete ward trait.'}],actions:[{name:'Strike',description:'Complete strike rule.'}]})]};
+  const h=boot(data),before=JSON.stringify(data);
+  for(const [section,name,kind]of [['classes','Fighter','class'],['items','Paper saber','item'],['magic-items','Glass ward','item'],['spells','Paper light','spell'],['races','Paper folk','races'],['feats','Paper insight','feats'],['backgrounds','Paper wanderer','backgrounds'],['rules','Paper guide','rules'],['conditions','Paper condition','conditions'],['weapon-rules','Paper reach','weapon-rules'],['monsters','Paper guardian','monster']]){
+    const hash='#section='+section+'&view=pages&filter='+encodeURIComponent(name);await h.route(hash);
+    const result=h.reader.querySelectorAll('a').find(a=>new URLSearchParams(a.href?.split('#')[1]).get('entry')===name);assert.ok(result,name);
+    const oldChildren=[...h.reader.children];result.focus();result.click();await settle();
+    const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.ok(popup,section);assert.equal(popup.open,true);assert.equal(h.hash,hash);assert.deepEqual(h.reader.children,oldChildren);
+    const body=popup.querySelector('.entry-preview-body');assert.match(body.className,new RegExp('\\b'+kind+'-page\\b'));
+    assert.equal(popup.querySelector('h2').textContent,name);assert.equal(body.getAttribute('aria-busy'),'false');
+    if(section==='classes')assert.match(body.textContent,/Fighter archetypes.*Battle master.*Champion/s);
+    if(section==='monsters'){assert.ok(body.querySelector('.monster-parchment'));assert.match(body.textContent,/Complete strike rule/);assert.equal(body.querySelector('.monster-editor'),null);}
+    if(section==='items')assert.match(body.textContent,/1d8.*Complete saber rules/s);
+    const full=popup.querySelector('.entry-preview-full');full.click();assert.equal(h.openedTabs.at(-1),full.href);assert.equal(h.hash,hash);
+    popup.dispatch('cancel');assert.equal(h.document.activeElement,result);
+  }
+  await h.route('#q=Paper+light');const result=h.reader.querySelector('.result');result.click();await settle();
+  assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light rules/);assert.equal(h.hash,'#q=Paper+light');assert.equal(JSON.stringify(data),before);
+});
+
+test('nested reference previews restore the previous body tab scroll and focus',async()=>{
+  const monster=entry('Paper mage','Wizards',{traits:[{name:'Ward',description:'Complete trait.'}],actions:[{name:'Strike',description:'Complete strike.'}]});
+  monster.relatedEntries=[{section:'spells',name:'Paper light',group:'Arcane cantrips'}];
+  const h=boot({monsters:[monster],spells:[entry('Paper light','Arcane cantrips',{effect:'Complete nested spell.'})]});await h.route('#q=Paper+mage&scope=monsters');
+  h.reader.querySelector('.result').click();await settle();const popup=h.document.querySelector('dialog.entry-preview-dialog');assert.ok(popup);
+  const body=popup.querySelector('.entry-preview-body'),traits=body.querySelector('[data-monster-tab="traits"]');traits.click();body.scrollTop=180;
+  const nested=body.querySelector('.related').querySelector('a');nested.focus();nested.click();await settle();
+  assert.equal(h.document.querySelectorAll('.entry-preview-dialog').length,1);assert.match(popup.textContent,/Complete nested spell/);
+  assert.equal(body.hidden,true);assert.equal(body.isConnected,true);
+  popup.querySelector('.entry-preview-back').click();assert.equal(popup.querySelector('.entry-preview-body'),body);assert.equal(body.scrollTop,180);assert.equal(traits.getAttribute('aria-selected'),'true');assert.equal(h.document.activeElement,nested);
+  assert.equal(popup.querySelector('.entry-preview-back').hidden,true);
+});
+
+test('lazy cross-collection previews resolve exact identities and load review context without losing editor drafts',async()=>{
+  const first=entry('Twin','First',{description:'First complete rule.'}),second=entry('Twin','Second',{description:'Second complete rule.'});
+  second.entryId=JSON.stringify(['items','id','second']);
+  const question=entry('Paper question','Questions',{review_kind:'rule-question',review_status:'needs-design',review_origin:{section:'items',entry:'Twin',group:'Second',entryId:second.entryId},review_questions:['Keep the full question.']});
+  const home=entry('Paper guide','Reference');home.relatedEntries=[{section:'items',name:'Twin',group:'Second',entryId:second.entryId},{section:'geomancy-review',name:question.name,group:question.group}];
+  const h=boot({rules:[home],items:[first,second],'geomancy-review':[question],spells:[entry('Paper light','Arcane cantrips')]},'',{storage:new Map()});await h.route('#section=rules&entry=Paper+guide');
+  const form=h.document.createElement('form'),draft=h.document.createElement('textarea');draft.value='Unsaved text';form.append(draft);h.reader.append(form);
+  const links=h.reader.querySelector('.related').querySelectorAll('a');assert.ok(!h.calls.includes('items'));links[0].click();await settle();
+  let popup=h.document.querySelector('.entry-preview-dialog');assert.match(popup.querySelector('.entry-preview-body').textContent,/Second complete rule/);assert.doesNotMatch(popup.querySelector('.entry-preview-body').textContent,/First complete rule/);
+  popup.dispatch('cancel');links[1].click();await settle();popup=h.document.querySelector('.entry-preview-dialog');
+  assert.ok(h.calls.includes('spells'));assert.match(popup.querySelector('.entry-preview-body').textContent,/Second complete rule/);assert.match(popup.querySelector('.entry-preview-body').textContent,/Keep the full question/);
+  assert.equal(draft.value,'Unsaved text');assert.equal(draft.isConnected,true);assert.equal(h.hash,'#section=rules&entry=Paper+guide');
+  popup.dispatch('cancel');const ambiguous=h.document.createElement('a');ambiguous.href='#section=items&entry=Twin';h.reader.append(ambiguous);ambiguous.click();await settle();
+  assert.match(h.document.querySelector('.entry-preview-body').textContent,/More than one/);assert.doesNotMatch(h.document.querySelector('.entry-preview-body').textContent,/First complete rule|Second complete rule/);
+});
+
+test('portable references use the same popup and dedicated builder links keep their workspace',async()=>{
+  const tool=entry('Paper builder','Tools',{builder:{kind:'many-dudes'}}),spell=entry('Paper light','Arcane cantrips',{effect:'Complete portable effect.'});
+  const h=boot({rules:[tool],spells:[spell]},'',{portable:true,url:'file:///C:/Rules/offline/index.html'});await h.route('#section=spells');h.reader.querySelector('.result').click();await settle();
+  assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete portable effect/);h.document.querySelector('.entry-preview-dialog').dispatch('cancel');
+  await h.route('#section=rules&filter=Paper+builder');const link=h.reader.querySelector('.result');assert.ok(link);const event=link.dispatch('click');assert.equal(event.defaultPrevented,false);assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+});
+
+test('preview routing preserves navigation escapes and rejects external or unrelated document routes',async()=>{
+  const h=boot({spells:[entry('Paper light','Arcane cantrips',{effect:'Complete light.'}),entry('Paper ward','Arcane cantrips')],rules:[entry('Paper guide','Reference')]});
+  await h.route('#section=spells&entry=Paper+light');const next=h.reader.querySelector('.entry-navigation').querySelectorAll('a')[0];next.click();await settle();assert.ok(h.hash.includes('Paper+ward'));assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+  const hash=h.hash;
+  for(const route of ['https://elsewhere.test/ODnD/index.html#section=spells&entry=Paper+light','https://example.test/ODnD/character.html#section=spells&entry=Paper+light','#section=spells','#section=unknown&entry=Paper+light']){
+    const a=h.document.createElement('a');a.href=route;h.document.body.append(a);const event=a.dispatch('click');await settle();assert.equal(event.defaultPrevented,false,route);assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+  }
+  for(const route of ['#section=spells&entry=Paper+light','index.html#section=spells&entry=Paper+light','https://example.test/ODnD/index.html#section=spells&entry=Paper+light']){
+    const a=h.document.createElement('a');a.href=route;h.document.body.append(a);a.click({ctrlKey:true});assert.equal(h.document.querySelector('.entry-preview-dialog'),null);
+    a.click();await settle();assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light/);assert.equal(h.hash,hash);h.document.querySelector('.entry-preview-dialog').dispatch('cancel');
+  }
+  const directory=boot({spells:[entry('Paper light','Arcane cantrips')]},'',{url:'https://example.test/ODnD/'});await directory.route('#section=spells');
+  const a=directory.document.createElement('a');a.href='index.html#section=spells&entry=Paper+light';directory.document.body.append(a);a.click();await settle();assert.ok(directory.document.querySelector('.entry-preview-dialog'));
 });
 
 test('monster browse keeps active filters visible and removes one without resetting the others', async () => {
@@ -586,7 +1024,7 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   const h = boot({monsters:[original]}, '', {storage});
   await h.route('#section=monsters');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Create monster').click();
-  let dialog = h.document.querySelector('dialog');
+  let dialog = h.document.querySelector('dialog.monster-editor-dialog');
   const input = (title, root=dialog) => root.querySelectorAll('label').find(label => label._text === title).querySelector('input');
   const destination = dialog.querySelectorAll('label').find(label => label._text === 'Source file').querySelector('select');
   assert.equal(destination.value, 'monsters/new-creatures.yaml');
@@ -614,9 +1052,9 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert(names(reloaded).includes('Lantern wisp'));
   await h.route('#section=monsters&entry=Lantern+wisp&group=Custom+monsters');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Edit statblock').click();
-  dialog = h.document.querySelector('dialog'); input('Name').value = 'Discard this';
+  dialog = h.document.querySelector('dialog.monster-editor-dialog'); input('Name').value = 'Discard this';
   dialog.querySelectorAll('button').find(button => button.textContent === 'Cancel').click();
-  assert.equal(h.document.querySelector('dialog'), null);
+  assert.equal(h.document.querySelector('dialog.monster-editor-dialog'), null);
   assert.match(h.reader.textContent, /Lantern wisp/);
   assert.doesNotMatch(h.reader.textContent, /Discard this/);
 });
@@ -628,7 +1066,7 @@ test('editing one browser statblock field leaves untouched numeric and authored 
   const h=boot({monsters:[creature]},'',{storage:new Map()});
   await h.route('#section=monsters&entry=Watch+captain&group=Guard');
   h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
-  const dialog=h.document.querySelector('dialog');
+  const dialog=h.document.querySelector('dialog.monster-editor-dialog');
   dialog.querySelectorAll('label').find(label=>label._text==='Name').querySelector('input').value='Gate captain';
   dialog.querySelector('form').dispatch('submit');await settle();
   const menu=h.reader.querySelector('.monster-entry-menu');
@@ -642,7 +1080,7 @@ test('multi-theme editing shows one label per line and preserves unedited scalar
   const make=(name,id,theme)=>({...entry(name,'Guard',{id,hp:20,encounter_theme:theme}),source:'monsters/guards.yaml'});
   const storage=new Map(),originals=[make('Sea captain','sea',['Seas & coasts','Night encounters']),make('Night guard','night','Night encounters'),make('Lone scout','scout',['Forests & wilds'])];
   const h=boot({monsters:originals},'',{storage});
-  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog');};
+  const open=async name=>{await h.route('#section=monsters&entry='+encodeURIComponent(name)+'&group=Guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();return h.document.querySelector('dialog.monster-editor-dialog');};
   let dialog=await open('Sea captain');
   const theme=()=>dialog.querySelectorAll('label').find(label=>label._text==='Theme / setting').querySelector('textarea');
   assert.equal(theme().value,'Seas & coasts\nNight encounters');
@@ -666,7 +1104,7 @@ test('browser monster renames keep summon cards linked to their original identit
   const h = boot({monsters:[monster], spells:[spell]}, '', {storage:new Map()});
   await h.route('#section=monsters&entry=Skeleton&group=Undead');
   h.reader.querySelectorAll('button').find(button => button.textContent === 'Edit statblock').click();
-  const dialog = h.document.querySelector('dialog');
+  const dialog = h.document.querySelector('dialog.monster-editor-dialog');
   dialog.querySelectorAll('label').find(label => label._text === 'Name').querySelector('input').value = 'Rattler';
   dialog.querySelector('form').dispatch('submit'); await settle();
   await h.route('#section=spells&entry=Raise+skeleton&group=Occult+spells');
@@ -821,10 +1259,81 @@ test('spell class filter has four combined classes while hexes and references st
 });
 
 test('browse and result-page links use plain labels', async () => {
-  const h = boot({classes:classData,spells:Array.from({length:26},(_,index)=>entry('Spell '+index,'Arcane spells',{lvl:'1'}))});
+  const {defaultSize}=await resultSizeChoices();
+  const h = boot({classes:classData,spells:Array.from({length:defaultSize+2},(_,index)=>entry('Spell '+index,'Arcane spells',{lvl:'1'}))});
   await h.route('#section=classes'); assert(h.link('Browse all class entries'));
   await h.route('#section=spells'); assert(h.link('Next'));
   await h.route('#section=spells&page=2'); assert(h.link('Previous'));
+});
+
+async function resultSizeChoices(){
+  const h=boot({backgrounds:[entry('Example background')]});await h.route('#section=backgrounds');
+  const select=h.document.getElementById('result-page-size'),values=select.children.map(option=>option.value);
+  const defaultSize=Number(select.value),larger=values.filter(value=>value!=='all'&&Number(value)>defaultSize);
+  assert.ok(Number.isInteger(defaultSize)&&defaultSize>0);assert.ok(larger.length);assert.ok(values.includes('all'));
+  return {defaultSize,larger,maximum:Math.max(...values.filter(value=>value!=='all').map(Number))};
+}
+
+test('searchable directories can show larger or all results while preserving filters and page ranges',async()=>{
+  const {defaultSize,larger}=await resultSizeChoices(),size=Number(larger[0]),total=Math.max(defaultSize*2+17,size+17);
+  for(const key of ['backgrounds','feats','monsters']){
+    const records=Array.from({length:total},(_,index)=>entry('Match '+index,'Fixtures',{meta:'Medium beast',cr:1}));
+    const h=boot({[key]:records});
+    await h.route('#section='+key+'&view=pages&filter=Match&sort=name&page=2');
+    assert.equal(names(h).length,defaultSize);
+    await h.change('result-page-size',larger[0]);
+    let state=new URLSearchParams(h.hash.slice(1));
+    assert.equal(state.get('limit'),larger[0]);assert.equal(state.has('page'),false);
+    assert.equal(state.get('filter'),'Match');assert.equal(state.get('sort'),'name');assert.equal(state.get('view'),'pages');
+    assert.equal(names(h).length,size);
+    assert.equal(h.reader.querySelector('.result-count').textContent,'1–'+size+' of '+total+' entries');
+    await h.route(h.link('Next').href);
+    assert.equal(new URLSearchParams(h.hash.slice(1)).get('limit'),larger[0]);
+    assert.equal(names(h).length,Math.min(size,total-size));
+    assert.equal(h.reader.querySelector('.result-count').textContent,(size+1)+'–'+Math.min(size*2,total)+' of '+total+' entries');
+    for(const value of larger){
+      await h.change('result-page-size',value);
+      assert.equal(names(h).length,Math.min(Number(value),total));assert.equal(Boolean(h.link('Next')),total>Number(value));
+    }
+    await h.change('result-page-size','all');
+    assert.equal(names(h).length,total);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
+    await h.route('#section='+key+'&view=pages&filter=Match&sort=name&limit=all&page=999');
+    assert.equal(names(h).length,total);assert.equal(h.document.getElementById('result-page-size').value,'all');
+    const input=h.document.getElementById('section-search');input.value='Missing';input.dispatch('input');await settle();
+    assert.equal(names(h).length,0);assert.equal(h.document.getElementById('result-page-size').value,'all');
+    assert.match(h.reader.textContent,/No matching entries/);
+  }
+});
+
+test('global search retains larger result lists through typing, sorting and scope changes',async()=>{
+  const {larger}=await resultSizeChoices(),size=Number(larger[0]),total=size*2+5;
+  const records=Array.from({length:total},(_,index)=>entry('Match '+index,'Fixtures'));
+  const h=boot({backgrounds:records,feats:[entry('Match feat','Feats')]});
+  await h.route('#q=Match&scope=backgrounds&limit='+larger[0]+'&page=2');
+  assert.equal(names(h).length,size);assert.equal(h.reader.querySelector('.result-count').textContent,(size+1)+'–'+(size*2)+' of '+total+' entries');
+  await h.change('result-page-size','all');
+  assert.equal(names(h).length,total);assert.equal(h.reader.querySelectorAll('.pagination').length,0);
+  await h.change('entry-sort','name');
+  const input=h.document.getElementById('search');input.value='10';input.dispatch('input');await settle();
+  let state=new URLSearchParams(h.hash.slice(1));
+  assert.equal(state.get('q'),'10');assert.equal(state.get('limit'),'all');assert.equal(state.get('scope'),'backgrounds');assert.equal(state.get('sort'),'name');
+  assert.equal(names(h).length,records.filter(record=>record.name.includes('10')).length);
+  await h.change('search-scope','feats');
+  state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('limit'),'all');assert.equal(state.get('scope'),'feats');
+  assert.equal(names(h).length,0);
+});
+
+test('grouped general entries honor the result limit and malformed limits keep the default',async()=>{
+  const {defaultSize,larger,maximum}=await resultSizeChoices(),size=Number(larger[0]);
+  const general=Array.from({length:size+17},(_,index)=>entry('General '+index));
+  const h=boot({rules:[...general,entry('Grouped A','First group'),entry('Grouped B','Second group')]});
+  await h.route('#section=rules&limit='+larger[0]);
+  assert.equal(names(h).length,size);assert.equal(h.document.getElementById('result-page-size').value,larger[0]);
+  await h.route(h.link('Next').href);assert.equal(names(h).length,17);
+  for(const limit of ['0','-1',size+'oops',String(maximum+1)]){
+    await h.route('#section=rules&browse=all&limit='+limit);
+    assert.equal(names(h).length,defaultSize);assert.equal(h.document.getElementById('result-page-size').value,String(defaultSize));
+  }
 });
 
 test('spell directory defaults to class of magic then level and name, with explicit numeric orders available', async () => {
@@ -994,16 +1503,42 @@ test('a story confirmation reads as ordinary feat requirement text', async () =>
   assert.doesNotMatch(h.reader.textContent,/ConfirmPaid|\[object Object\]/);
 });
 
-test('archetype links and group lists use only explicitly supplied unlock levels', async () => {
-  const classes = [entry('Fighter','Base class'),Object.assign(entry('A advanced','Fighter archetype'),{requiredLevel:7,levelSource:'explicit'}),Object.assign(entry('Z early','Fighter archetype'),{requiredLevel:2,levelSource:'explicit'}),entry('B unknown','Fighter archetype',{description:'At level 1 you may choose this option.'})];
+test('archetypes sort by explicit level then alphabetically within each level', async () => {
+  const classes = [entry('Fighter','Base class'),Object.assign(entry('A advanced','Fighter archetype'),{requiredLevel:7,levelSource:'explicit'}),Object.assign(entry('Z early','Fighter archetype'),{requiredLevel:2,levelSource:'explicit'}),Object.assign(entry('C early','Fighter archetype'),{requiredLevel:2,levelSource:'explicit'}),entry('B unknown','Fighter archetype',{description:'At level 1 you may choose this option.'})];
   const h = boot({classes}); await h.route('#section=classes&entry=Fighter&group=Base+class');
   const links = h.reader.querySelector('.class-archetypes'); assert(links);
-  assert.deepEqual(links.querySelectorAll('a').map(node=>node.textContent), ['Z early','A advanced','B unknown']);
+  assert.deepEqual(links.querySelectorAll('a').map(node=>node.textContent), ['C early','Z early','A advanced','B unknown']);
   assert.match(links.textContent, /Z early · Level 2/); assert.match(links.textContent, /A advanced · Level 7/); assert.doesNotMatch(links.textContent, /Level 1/);
-  await h.route('#section=classes&group=Fighter+archetype'); assert.deepEqual(names(h), ['Z early','A advanced','B unknown']);
+  await h.route('#section=classes');
+  assert.deepEqual(h.reader.querySelector('.archetype-list').querySelectorAll('a').map(node=>node.textContent), ['C early','Z early','A advanced','B unknown']);
+  await h.route('#section=classes&group=Fighter+archetype'); assert.deepEqual(names(h), ['C early','Z early','A advanced','B unknown']);
   assert.equal(h.document.getElementById('entry-sort').value, 'level-asc');
-  await h.change('entry-sort','name'); assert.deepEqual(names(h), ['A advanced','B unknown','Z early']);
-  await h.route('#section=classes&browse=all'); assert.deepEqual(names(h), ['A advanced','B unknown','Fighter','Z early']);
+  await h.change('entry-sort','name'); assert.deepEqual(names(h), ['A advanced','B unknown','C early','Z early']);
+  await h.route('#section=classes&browse=all'); assert.deepEqual(names(h), ['A advanced','B unknown','C early','Fighter','Z early']);
+});
+
+test('native archetype stage metadata stays out of printed rules without mutating its source', async () => {
+  const path=entry('Unregistered Path','Rogue archetypes',{archetype_level:4,sections:[
+    {heading:'Path feature',body:'At 5th rogue level, gain the printed feature.'}
+  ]});
+  const before=JSON.stringify(path),h=boot({classes:[entry('Rogue','Base class'),path]});
+  await h.route('#section=classes&entry=Unregistered+Path&group=Rogue+archetypes');
+  assert.match(h.reader.textContent,/Path feature/);
+  assert.match(h.reader.textContent,/At 5th rogue level, gain the printed feature/);
+  assert.doesNotMatch(h.reader.textContent,/Archetype level|archetype_level/i);
+  assert.equal(JSON.stringify(path),before);
+});
+
+test('a class feature level keeps its ordinary heading and body without technical record labels', async () => {
+  const path=entry('Unregistered Path','Rogue archetypes',{sections:[
+    {heading:'Path feature',level:4,body:'Gain the printed path feature.'}
+  ]});
+  const before=JSON.stringify(path),h=boot({classes:[entry('Rogue','Base class'),path]});
+  await h.route('#section=classes&entry=Unregistered+Path&group=Rogue+archetypes');
+  assert.deepEqual(h.reader.querySelectorAll('.field').flatMap(node=>node.querySelectorAll('h2')).map(node=>node.textContent),['Path feature']);
+  assert.match(h.reader.textContent,/Gain the printed path feature\./);
+  assert.doesNotMatch(h.reader.textContent,/Heading|Level4|Body|Sections/);
+  assert.equal(JSON.stringify(path),before);
 });
 
 test('home uses manifest counts without fetching sections', async () => {
@@ -1127,7 +1662,7 @@ test('summon picker reads canonical monsters on demand and navigates cards', asy
   assert.match(picker.textContent, /Canonical bite rules/); assert.match(picker.textContent, /Canonical bear trait/);
   const cards = picker.querySelectorAll('.summon-card'); assert.equal(cards.length, 2);
   assert.match(cards[0].querySelector('a').href, /section=monsters.*entry=Wolf/);
-  const buttons = picker.querySelectorAll('button'); assert.equal(buttons.length, 2);
+  const buttons = picker.querySelector('.summon-controls').querySelectorAll('button'); assert.equal(buttons.length, 2);
   assert.equal(buttons[0].disabled, true); buttons[1].click(); assert.equal(buttons[1].disabled, true); assert.equal(buttons[0].disabled, false);
   assert.doesNotMatch(cards[1].textContent, /Armor class|Strength/);
   await h.route('#section=monsters&entry=Wolf&group=Beasts');
@@ -1160,32 +1695,34 @@ test('entry navigation stays in its original group and item category, including 
 });
 
 test('race comparison defaults to every entry with independent bodies and no duplicate feature picker IDs', async () => {
-  const races=Array.from({length:30},(_,index)=>entry('Race '+index,'Ancestries',{
+  const {defaultSize}=await resultSizeChoices(),total=Math.max(30,defaultSize+6);
+  const races=Array.from({length:total},(_,index)=>entry('Race '+index,'Ancestries',{
     description:'Race '+index+' rules',
     sections:Array.from({length:6},(_,n)=>({heading:'Feature '+n,body:'Feature text '+n}))
   }));
   const h=boot({races});await h.route('#section=races');
   assert.equal(h.document.getElementById('entry-view').value,'list');
-  assert.equal(h.reader.querySelectorAll('.comparison-entry').length,30);
+  assert.equal(h.reader.querySelectorAll('.comparison-entry').length,total);
   assert.equal(h.reader.querySelectorAll('#chapter-picker').length,0);
   assert.equal(h.reader.querySelectorAll('.pagination').length,0);
   const cards=h.reader.querySelectorAll('.comparison-entry');cards[0].open=true;cards[1].open=true;
   assert.equal(cards[0].open,true);assert.equal(cards[1].open,true);
-  assert.match(cards[29].querySelector('.comparison-body').textContent,/Feature text 5/);
+  assert.match(cards.at(-1).querySelector('.comparison-body').textContent,/Feature text 5/);
   await h.change('entry-view','pages');
-  assert.equal(names(h).length,24);assert(h.link('Next'));
+  assert.equal(names(h).length,defaultSize);assert(h.link('Next'));
 });
 
 test('feats and backgrounds offer a complete comparison list while retaining group and text filters', async () => {
+  const {defaultSize}=await resultSizeChoices(),commonCount=Math.max(27,defaultSize+3),filteredName='Choice '+(commonCount-1);
   for(const key of ['feats','backgrounds']){
-    const records=Array.from({length:29},(_,index)=>entry('Choice '+index,index<27?'Common':'Other'));
+    const records=Array.from({length:commonCount+2},(_,index)=>entry('Choice '+index,index<commonCount?'Common':'Other'));
     const h=boot({[key]:records});await h.route('#section='+key+'&group=Common');
-    assert.equal(names(h).length,24);
+    assert.equal(names(h).length,defaultSize);
     await h.change('entry-view','list');
-    assert.equal(names(h).length,27);
+    assert.equal(names(h).length,commonCount);
     assert.equal(new URLSearchParams(h.hash.slice(1)).get('group'),'Common');
-    const input=h.document.getElementById('section-search');input.value='Choice 26';input.dispatch('input');await settle();
-    assert.deepEqual(names(h),['Choice 26']);
+    const input=h.document.getElementById('section-search');input.value=filteredName;input.dispatch('input');await settle();
+    assert.deepEqual(names(h),[filteredName]);
     assert.equal(h.document.getElementById('entry-view').value,'list');
   }
 });
@@ -1228,14 +1765,24 @@ test('a class of magic includes spells and level-zero cantrips through filters a
 });
 
 test('object-map trait choices like Shadowling render as individual children while named records remain intact', async () => {
-  const options=Object.fromEntries(Array.from({length:15},(_,index)=>['Shadow gift '+index,'Gift rules '+index]));
+  const options=Object.fromEntries(Array.from({length:15},(_,index)=>['Shadow gift '+index,'Gift rules '+index]).reverse());
   const race=entry('Shadowling','',{traits:[{name:'Shadow gifts',minitrait_list:options},{name:'Other gifts',minitrait_list:{name:'Named gift',description:'Named rules'}}]});
+  const before=JSON.stringify(race);
   const h=boot({races:[race]});await h.route('#section=races&entry=Shadowling');
   const lists=h.reader.querySelectorAll('.trait-children');
-  assert.equal(lists[0].querySelectorAll('.trait-child').length,15);
-  assert.equal(lists[1].querySelectorAll('.trait-child').length,1);
-  assert.match(lists[0].textContent,/Shadow gift 14Gift rules 14/);
-  assert.match(lists[1].textContent,/Named giftNamed rules/);
+  assert.equal(lists[0].querySelectorAll('.trait-child').length,1);
+  assert.equal(lists[1].querySelectorAll('.trait-child').length,15);
+  assert.match(lists[0].textContent,/Named giftNamed rules/);
+  assert.deepEqual(lists[1].querySelectorAll('.trait-child').map(node=>node.textContent),Array.from({length:15},(_,index)=>'Shadow gift '+index+'Gift rules '+index));
+  assert.equal(JSON.stringify(race),before);
+});
+
+test('named rule lists prioritize explicit levels before alphabetical ties',async()=>{
+  const traits=[{name:'A later',level:7,description:'Later rules.'},{name:'Z early',level:2,description:'Early rules.'},{name:'C early',level:2,description:'Other early rules.'}],before=JSON.stringify(traits);
+  const h=boot({races:[entry('Fixture ancestry','',{traits})]});
+  await h.route('#section=races&entry=Fixture+ancestry');
+  assert.deepEqual(h.reader.querySelectorAll('.trait-name').map(node=>node.textContent),['C early','Z early','A later']);
+  assert.equal(JSON.stringify(traits),before);
 });
 
 test('magic categories combine with rarity, type and search while legacy rarity routes still work', async () => {
@@ -1390,7 +1937,7 @@ test('review kind filters separate ability proposals and clear spell-only filter
   await h.route('#section=geomancy-review&proposed=Mystic&level=0');
   assert(h.document.getElementById('review-kind'),'Mixed reviews need a kind filter');
   assert.deepEqual(h.document.getElementById('review-kind').children.map(option=>[option.value,option.textContent]),
-    [['all','All reviews'],['spells','Spell drafts'],['abilities','Ability reviews']]);
+    [['all','All reviews'],['spells','Spell drafts'],['abilities','Ability reviews'],['questions','Rule questions']]);
   await h.change('review-kind','abilities');
   assert.deepEqual(names(h),['Claw swipe','Fey step']);
   let route=new URLSearchParams(h.hash.slice(1));
@@ -1483,6 +2030,21 @@ test('Geomancy proposed class, source level, text and display filters combine an
   assert.deepEqual(names(h),['Geomorpher compass']);
 });
 
+test('A pending cantrip with two proposed traditions matches either tradition filter', async () => {
+  const draft = entry('Bell hex', 'Hex spell drafts', {lvl:'0', effect:'Ring a bell.',
+    review_kind:'hex-conversion', review_status:'draft',
+    review_conversion:{name:'Evening chime', magic_class:['Mystic','Occult'], level:'0', casting:'Action',
+      components:'Verbal', range:'Self', duration:'Instantaneous', effect:'Sound a distant chime.'}});
+  const h = boot({'geomancy-review':[draft]});
+  for (const tradition of ['Mystic', 'Occult']) {
+    await h.route('#section=geomancy-review&proposed=' + tradition + '&view=pages');
+    assert.deepEqual(names(h), ['Bell hex']);
+    assert.match(h.reader.textContent, /Mystic \/ Occult · Cantrip/);
+  }
+  await h.route('#section=geomancy-review&proposed=Arcane');
+  assert.deepEqual(names(h), []);
+});
+
 test('Geomancy stale status routes show the pending queue and older rejected routes remain supported when present', async () => {
   const h=boot({'geomancy-review':geomancyFixture()});
   await h.route('#section=geomancy-review&review=rejected');
@@ -1493,6 +2055,39 @@ test('Geomancy stale status routes show the pending queue and older rejected rou
   await legacy.route('#section=geomancy-review&review=rejected');
   assert.equal(legacy.document.getElementById('review-status').value,'rejected');
   assert.deepEqual(names(legacy),['Magma pebble']);
+});
+
+test('worksheet comparison shows formatted upgrades beside the current version without changing raw cells',async()=>{
+  const cells={A:'occult',B:'2',C:'Paper Blade',I:'First.||Second.',L:'Choose one:[Edge - Gain 1 damage.;Return - Recall <weapon>.]'};
+  const comparison=entry('Paper Blade','Spreadsheet · Occult',{
+    review_kind:'spreadsheet-comparison',review_status:'needs-design',
+    review_spreadsheet:{file:'test.xlsx',sheet:'spells',row:2,url:'https://example.com',headers:{},cells,
+      formatted_cells:{I:'First.\n\nSecond.',L:'Choose one:\n\n* Edge - Gain 1 damage.\n* Return - Recall <weapon>.'}},
+    review_current_spells:[{name:'Paper Blade',group:'Occult spells'}]});
+  const before=JSON.stringify(cells),h=boot({'geomancy-review':[comparison],spells:[entry('Paper Blade','Occult spells',{effect:'Current effect.',upgrades:'Current upgrades.'})]});
+  await h.route('#section=geomancy-review&entry=Paper+Blade&group=Spreadsheet+%C2%B7+Occult');
+  const sheet=h.reader.querySelector('.spreadsheet-version');
+  assert.equal(sheet.querySelectorAll('li').length,2);
+  assert.match(sheet.textContent,/Return - Recall <weapon>/);
+  assert.doesNotMatch(sheet.textContent,/\|\||\[Edge|damage\.;Return/);
+  assert.match(h.reader.textContent,/Current upgrades/);
+  assert.equal(JSON.stringify(cells),before);
+});
+
+test('pending spell creatures show their canonical statblocks once in list and page views',async()=>{
+  const bloom=geomancyFixture().find(record=>record.name==='Bloomguard');
+  bloom.details.summons=[{monster:'Fixture Plant',entryId:'fixture-plant'}];
+  const plant={...entry('Fixture Plant','Test plants',{meta:'Huge plant',ac:17,hp:88,speed:'0 ft.',traits:[{name:'Rooted',description:'Cannot move.'}]}),entryId:'fixture-plant'};
+  for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
+    const h=boot({'geomancy-review':[bloom],monsters:[plant]});
+    await h.route(route);
+    assert.ok(h.calls.includes('monsters'),'Load the creature before rendering its review');
+    assert.equal(h.reader.querySelectorAll('.summon-picker').length,1,'One canonical creature picker in either view');
+    const picker=h.reader.querySelector('.summon-picker');
+    assert.match(picker.textContent,/Fixture Plant/);
+    assert.match(picker.textContent,/88/);
+    assert.match(picker.textContent,/Rooted/);
+  }
 });
 
 test('Geomancy latest incomplete author follow-up is separate from the original review and keeps markup literal', async () => {
@@ -1675,7 +2270,9 @@ function golemBuilderFixture() {
   // Keep the legacy summon link and a monster-section manifest available. The
   // embedded builder must not depend on fetching that section or add a second UI.
   golem.details.summons=[{monster:profile.name}];
-  return {golem,profile,data:{'geomancy-review':reviews,monsters:[profile]}};
+  // Isolate the embedded builder: other review cards can independently need
+  // their linked creature catalog, as covered by the summon-picker tests.
+  return {golem,profile,data:{'geomancy-review':[golem],monsters:[profile]}};
 }
 
 function golemInfusionControl(builder,name) {
@@ -1695,7 +2292,7 @@ function assertGolemSelection(builder,profile,selected) {
   const summary=builder.querySelector('.monster-infusion-configuration');
   const active=summary.querySelector('.monster-infusion-active');
   const names=active?active.querySelectorAll('li').map(row=>row.firstElementChild.textContent.replace(/:\s*$/,'')):[];
-  assert.deepEqual(names,chosen.map(option=>option.name));
+  assert.deepEqual(names,chosen.map(option=>option.name).sort(new Intl.Collator('en',{numeric:true,sensitivity:'base'}).compare));
   for(const option of chosen)assert(active.textContent.includes(option.effect),option.name+' must show its actual selected effect');
   for(const option of options){
     const input=golemInfusionControl(builder,option.name);
@@ -1917,4 +2514,43 @@ test('elf proposals coexist with hex reviews and offer groups from the selected 
   await h.change('review-kind','all');
   assert.equal(names(h).length,3);
   assert.equal(new Set(names(h)).size,3);
+});
+
+test('ability proposal with a spell conversion shows both in list and page views', async () => {
+  const proposal=abilityProposalFixture();
+  proposal.details.source_ability='Fey step (1/day)';
+  proposal.details.review_status='draft';
+  proposal.details.review_conversion={
+    name:'Reed ward',magic_class:'Mystic',level:'3',casting:'1 action',range:'40 ft',
+    duration:'1 minute',components:'V, S',effect:'A ring of reeds shields one ally.',
+    higher_levels:'At level 4, choose a second ally.',
+    upgrades:'Reed shelter grants cover.',design_notes:'The duration still needs review.'
+  };
+  const h=boot({'geomancy-review':[proposal,geomancyFixture()[0]]});
+  await h.route('#section=geomancy-review&kind=abilities');
+  assert.deepEqual(names(h),['Fey step']);
+  const openProposal=h.reader.querySelector('.comparison-open');
+
+  for(const route of [h.hash,openProposal.href]){
+    await h.route(route);
+    const wrap=h.reader.querySelector('.geomancy-ability-proposal');
+    const draft=wrap.querySelector('.geomancy-conversion');
+    assert.ok(draft,'The converted spell must appear on its ability review card');
+    assert.equal(draft.querySelector('.geomancy-conversion-name').textContent,'Reed ward');
+    assert.match(draft.textContent,/Mystic · Level 3/);
+    assert.deepEqual(draft.querySelector('.geomancy-conversion-stats').querySelectorAll('dd').map(node=>node.textContent),
+      ['1 action','40 ft','1 minute','V, S']);
+    assert.match(draft.textContent,/A ring of reeds shields one ally/);
+    assert.match(draft.textContent,/At higher spell levels.*At level 4, choose a second ally/);
+    assert.match(draft.textContent,/Upgrades.*Reed shelter grants cover/);
+    assert.match(draft.querySelector('.geomancy-drafting-notes').textContent,/The duration still needs review/);
+    assert.match(wrap.querySelector('.geomancy-source-ability').textContent,/Fey step \(1\/day\)/);
+    assert.match(wrap.querySelector('.geomancy-ability-description').textContent,/Teleport to a space you can see/);
+    assert.match(wrap.querySelector('.geomancy-questions').textContent,/Which limit should/);
+    const source=wrap.querySelector('.geomancy-source-creatures').querySelector('a');
+    const sourceRoute=new URLSearchParams(source.href.slice(1));
+    assert.equal(sourceRoute.get('section'),'monsters');
+    assert.equal(sourceRoute.get('entry'),'Moon elf');
+  }
+  assert.equal(h.reader.querySelector('h1').textContent,'Fey step');
 });

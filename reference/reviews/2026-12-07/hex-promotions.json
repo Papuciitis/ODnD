@@ -1,0 +1,601 @@
+{
+  "verification_phase": "Promotion audit before the later six comparison findings. The three added legacy-hex review notes change metadata only; actual legacy rule fields remain equal to the baseline.",
+  "source": "data/spells/review-approved-hexes.yaml",
+  "unchanged_legacy_source": "data/draft-spells/hex-magic.yaml",
+  "legacy_source_sha256_matches_baseline": "45398db5be3a5688552bec8a3893d341e29b491ed5b0cf72f1f1783458d32bd2",
+  "checks": [
+    "One ordinary spell entry for each approved hex draft, with no collision in baseline or live spell names and IDs.",
+    "All published mechanics and headers compare to the selected draft, with explicit effect edits shown alongside the full text.",
+    "Schools retained from the original printed tags. Concentration tag follows the approved duration.",
+    "Legacy source bytes match the source snapshot. Stable original entries and rule fields agree with baseline.",
+    "Runelight compiles to upgrades at character levels 3, 7 and 11 with one repeatable and one single-pick option.",
+    "Browser spell access applies the approved tradition, level, and cantrip gating to the actual compiled spell entries.",
+    "Class access entries show default supported ability to learn those spells. Any-tradition classes can also learn them when their configured learning level or cantrip capacity allows.",
+    "Published spell names follow the catalog's Title Case style. The name changes preserve stable spell IDs, rules fields and class access."
+  ],
+  "promotions": [
+    {
+      "feedback_title": "Blink hex",
+      "author_feedback": "",
+      "legacy_hex_id": "hex_blink_hex",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_blink_hex\"]",
+      "legacy_display_group": "Greater hexes",
+      "published_id": "arcane_runic_blink",
+      "published_entry_id": "[\"spells\",\"id\",\"arcane_runic_blink\"]",
+      "published_display_group": "Arcane spells",
+      "approved_draft_level": "2",
+      "published_fields": {
+        "name": "Runic Blink",
+        "id": "arcane_runic_blink",
+        "group": "arcane",
+        "lvl": "2",
+        "types": [
+          "conjuration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "30 feet",
+        "duration": "Instantaneous",
+        "effect": "Teleport to an unoccupied space within range that you can see.",
+        "higher_levels": "For each spell-slot level above 2, increase the range by 20 feet."
+      },
+      "approved_draft_effect": "Teleport to an unoccupied space within range that you can see.",
+      "effect_edits": [],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "A straightforward slot-powered teleport. Adds an unoccupied-destination requirement; the recovery-improvement upgrade is obsolete. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Runic blink as Arcane 2?",
+          "Approve as a separate spell or merge with an existing short-range teleport?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        },
+        {
+          "class": "Sorcerer",
+          "firstClassLevel": 2,
+          "spellLevel": 2
+        },
+        {
+          "class": "Wizard",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        }
+      ],
+      "approved_draft_name": "Runic blink"
+    },
+    {
+      "feedback_title": "Bullet hex",
+      "author_feedback": "",
+      "legacy_hex_id": "hex_bullet_hex",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_bullet_hex\"]",
+      "legacy_display_group": "Greater hexes",
+      "published_id": "arcane_force_marked_shot",
+      "published_entry_id": "[\"spells\",\"id\",\"arcane_force_marked_shot\"]",
+      "published_display_group": "Arcane spells",
+      "approved_draft_level": "2",
+      "published_fields": {
+        "name": "Force-Marked Shot",
+        "id": "arcane_force_marked_shot",
+        "group": "arcane",
+        "lvl": "2",
+        "types": [
+          "conjuration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self",
+        "duration": "2d3 rounds",
+        "effect": "Mark a ranged weapon you wield. While wielding it for the duration, gain +1 to Block checks and Perception checks. The next attack you make with it gains +2d8 force damage, +2 Block DC and +1 critical range. The spell ends after that attack.",
+        "higher_levels": "For each spell-slot level above 2, add 1d8 to the bonus damage and extend the duration by 2d3 rounds. With a slot of level 4 or higher, the Block DC bonus becomes +3."
+      },
+      "approved_draft_effect": "Mark a ranged weapon you wield. While wielding it for the duration, gain +1 to Block checks and Perception checks. The next attack you make with it gains +2d8 force damage, +2 Block DC and +1 critical range; the spell ends after that attack.",
+      "effect_edits": [
+        [
+          "+1 critical range; the spell ends",
+          "+1 critical range. The spell ends"
+        ]
+      ],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "Uses the self/weapon targeting in the effect instead of the unexplained 30-foot area header. A slot replaces the rest-die/fatigue cost. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Force-marked shot as Arcane 2?",
+          "Does a missed attack consume the mark, and should higher slots grant additional empowered attacks instead of the proposed single-shot scaling?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        },
+        {
+          "class": "Sorcerer",
+          "firstClassLevel": 2,
+          "spellLevel": 2
+        },
+        {
+          "class": "Wizard",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        }
+      ],
+      "approved_draft_name": "Force-marked shot"
+    },
+    {
+      "feedback_title": "Decoy hex",
+      "author_feedback": "",
+      "legacy_hex_id": "hex_decoy_hex",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_decoy_hex\"]",
+      "legacy_display_group": "Greater hexes",
+      "published_id": "occult_shadow_decoy",
+      "published_entry_id": "[\"spells\",\"id\",\"occult_shadow_decoy\"]",
+      "published_display_group": "Occult spells",
+      "approved_draft_level": "4",
+      "published_fields": {
+        "name": "Shadow Decoy",
+        "id": "occult_shadow_decoy",
+        "group": "occult",
+        "lvl": "4",
+        "types": [
+          "illusion",
+          "concentration"
+        ],
+        "casting": "Action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "25 feet",
+        "duration": "Concentration, up to 2d6 rounds",
+        "effect": "Create a semi-illusory copy of yourself in an unoccupied space within range. It has your current HP when created, takes a -3 penalty to skill checks and saves, deals half your damage, takes triple damage, and has no rest dice. It cannot cast spells above level 2 or spend your resources.\n\nIt acts as you direct on your turn, using your action and movement allowances instead of gaining an independent turn, and does not share its senses with you. It vanishes at 0 HP or when this spell ends.",
+        "higher_levels": "For each spell-slot level above 4, grant the decoy 20 additional maximum and current HP and increase the duration by 2d6 rounds. With a slot of level 6, it also shares its senses with you."
+      },
+      "approved_draft_effect": "Create a semi-illusory copy of yourself in an unoccupied space within range. It has your current HP when created, a -3 penalty to your skill checks and saves, deals half your damage, takes triple damage, and has no rest dice. It cannot cast spells above level 2 or spend your resources. It acts as you direct on your turn, using your action and movement allowances instead of gaining an independent turn, and does not share its senses with you. It vanishes at 0 HP or when this spell ends.",
+      "effect_edits": [
+        [
+          "when created, a -3 penalty to your skill checks and saves",
+          "when created, takes a -3 penalty to skill checks and saves"
+        ]
+      ],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "The original omits base HP, action budget, spell resources and an agreed casting time. Action, shared allowances, copied current HP and concentration are explicit proposed rulings, not recovered source rules. No canonical creature statblock is invented. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Shadow decoy as Occult 4?",
+          "Approve or replace the proposed casting time, HP, action budget, equipment and spell-resource limits before use. Should this instead become a separately defined summon?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [
+        "The copy's action and movement share the caster's allowances, and it cannot spend the caster's resources. The draft supplies no independent spell-slot or equipment rules."
+      ],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 7,
+          "spellLevel": 4
+        },
+        {
+          "class": "Occultist",
+          "firstClassLevel": 7,
+          "spellLevel": 4
+        }
+      ],
+      "approved_draft_name": "Shadow decoy"
+    },
+    {
+      "feedback_title": "Greater rune of Yjs",
+      "author_feedback": "",
+      "legacy_hex_id": "hex_greater_rune_of_yjs",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_greater_rune_of_yjs\"]",
+      "legacy_display_group": "Greater hexes",
+      "published_id": "oath_yjss_returning_rune",
+      "published_entry_id": "[\"spells\",\"id\",\"oath_yjss_returning_rune\"]",
+      "published_display_group": "Oath spells",
+      "approved_draft_level": "5",
+      "published_fields": {
+        "name": "Yjs's Returning Rune",
+        "id": "oath_yjss_returning_rune",
+        "group": "oath",
+        "lvl": "5",
+        "types": [
+          "abjuration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "30 feet",
+        "duration": "Instantaneous",
+        "effect": "Mark a 10-foot-square area within range. Creatures in it that died within the past round return to life at 0 HP. Then heal all creatures in the area for 2d10 HP. Each affected creature may also remake one save against one ongoing effect on it.",
+        "higher_levels": "With a level-6 spell slot, increase healing by 1d10 and extend the revival window by 1 round."
+      },
+      "approved_draft_effect": "Mark a 10-foot-square area within range. Creatures in it that died within the past round return to life at 0 HP. Then heal all creatures in the area for 2d10 HP. Each affected creature may also remake one save against one ongoing effect on it.",
+      "effect_edits": [],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "Area revival and another save suggest Oath 5 despite modest healing. Makes the sequence explicit; one effect per extra save is a proposed interpretation of the original singular wording. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Yjs's returning rune as Oath 5?",
+          "Which deaths and bodies are eligible, does the returning creature then receive the healing, and should revival require consumed material or other limits? Is the extra save against one or every ongoing effect?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 9,
+          "spellLevel": 5
+        }
+      ],
+      "approved_draft_name": "Yjs's returning rune"
+    },
+    {
+      "feedback_title": "Hex of distraction",
+      "author_feedback": "I think its good. might need some work to grant a more serious condition at higher levels but its good.",
+      "legacy_hex_id": "hex_of_distraction",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_of_distraction\"]",
+      "legacy_display_group": "Minor hexes",
+      "published_id": "occult_distracting_curse",
+      "published_entry_id": "[\"spells\",\"id\",\"occult_distracting_curse\"]",
+      "published_display_group": "Occult spells",
+      "approved_draft_level": "1",
+      "published_fields": {
+        "name": "Distracting Curse",
+        "id": "occult_distracting_curse",
+        "group": "occult",
+        "lvl": "1",
+        "types": [
+          "enchantment",
+          "concentration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "15 feet",
+        "duration": "Concentration, up to 1 minute",
+        "effect": "One creature within range must make a Wisdom save. On a failure, it takes a 1d3 penalty to attack rolls and skill checks for the duration. You can affect only one creature with this spell at a time. A new successful casting ends your previous casting. This penalty cannot stack with another casting of this spell.",
+        "higher_levels": "For each spell-slot level above 1, increase the range by 15 feet."
+      },
+      "approved_draft_effect": "One creature within range must make a Wisdom save. On a failure, it takes a 1d3 penalty to attack rolls and skill checks for the duration. You can affect only one creature with this spell at a time; a new successful casting ends your previous casting. This penalty cannot stack with another casting of this spell.",
+      "effect_edits": [
+        [
+          "at a time; a new successful casting",
+          "at a time. A new successful casting"
+        ]
+      ],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "A sustained attack/check penalty is proposed as Occult 1 rather than a freely repeated cantrip. Concentration and the shorter duration replace its recovery roll. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Distracting curse as Occult 1?",
+          "Keep the original one-hour duration instead, and should the target receive repeat saves?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [
+        "Feedback mentions a possible future stronger higher-slot condition and specifies no condition or threshold. The approved range scaling is published."
+      ],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 1,
+          "spellLevel": 1
+        },
+        {
+          "class": "Occultist",
+          "firstClassLevel": 1,
+          "spellLevel": 1
+        }
+      ],
+      "approved_draft_name": "Distracting curse"
+    },
+    {
+      "feedback_title": "Hex of Noth",
+      "author_feedback": "approved cus it reduces THEIR DCs.",
+      "legacy_hex_id": "hex_of_noth",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_of_noth\"]",
+      "legacy_display_group": "Minor hexes",
+      "published_id": "occult_noths_malediction",
+      "published_entry_id": "[\"spells\",\"id\",\"occult_noths_malediction\"]",
+      "published_display_group": "Occult spells",
+      "approved_draft_level": "2",
+      "published_fields": {
+        "name": "Noth's Malediction",
+        "id": "occult_noths_malediction",
+        "group": "occult",
+        "lvl": "2",
+        "types": [
+          "abjuration",
+          "necromancy",
+          "concentration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "15 feet",
+        "duration": "Concentration, up to 1 minute",
+        "effect": "One creature within range must make a Charisma save. On a failure, reduce its spell, ability, maneuver and Block DCs by 1d3 for the duration. Roll the penalty once when the spell takes effect. Only one creature can be affected by your casting at a time, and multiple castings cannot stack on it.",
+        "higher_levels": "With a slot of level 3 or higher, the range is 60 feet. With a slot of level 4 or higher, the penalty is 1d4."
+      },
+      "approved_draft_effect": "One creature within range must make a Charisma save. On a failure, reduce its spell, ability, maneuver and Block DCs by 1d3 for the duration. Roll the penalty once when the spell takes effect. Only one creature can be affected by your casting at a time, and multiple castings cannot stack on it.",
+      "effect_edits": [],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "Keeps the unusual DC-reduction identity. A slot and concentration replace the original recovery roll and random duration. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Noth's malediction as Occult 2?",
+          "Does one penalty apply to all listed DCs, and should creatures receive repeat saves? Confirm the proposed roll-once rule.",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        },
+        {
+          "class": "Occultist",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        }
+      ],
+      "approved_draft_name": "Noth's malediction"
+    },
+    {
+      "feedback_title": "Hex of paralysis",
+      "author_feedback": "",
+      "legacy_hex_id": "hex_of_paralysis",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_of_paralysis\"]",
+      "legacy_display_group": "Greater hexes",
+      "published_id": "occult_paralyzing_sigil",
+      "published_entry_id": "[\"spells\",\"id\",\"occult_paralyzing_sigil\"]",
+      "published_display_group": "Occult spells",
+      "approved_draft_level": "2",
+      "published_fields": {
+        "name": "Paralyzing Sigil",
+        "id": "occult_paralyzing_sigil",
+        "group": "occult",
+        "lvl": "2",
+        "types": [
+          "necromancy",
+          "concentration"
+        ],
+        "casting": "Action and bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "25 feet",
+        "duration": "Concentration, up to 1 minute",
+        "effect": "One creature within range makes a Constitution or Wisdom save, choosing which to use. On a failure, it is Paralyzed for the duration. At the start of each of its turns, it repeats the save, ending the spell on a success.",
+        "higher_levels": "For each spell-slot level above 2, increase the range by 15 feet."
+      },
+      "approved_draft_effect": "One creature within range makes a Constitution or Wisdom save, choosing which to use. On a failure, it is Paralyzed for the duration. At the start of each of its turns, it repeats the save, ending the spell on a success.",
+      "effect_edits": [],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "The source recovery threshold 1d12 >101 is impossible and is not reinterpreted. A slot and a finite concentration duration replace recovery. The target choosing the save is an explicit proposal. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Paralyzing sigil as Occult 2?",
+          "Who chooses Constitution or Wisdom, can the target change its choice on repeat saves, and should creature type or size restrict this effect?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [
+        "The draft says the creature repeats the save on its later turns and leaves whether it can switch the save ability implicit."
+      ],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        },
+        {
+          "class": "Occultist",
+          "firstClassLevel": 3,
+          "spellLevel": 2
+        }
+      ],
+      "approved_draft_name": "Paralyzing sigil"
+    },
+    {
+      "feedback_title": "Light",
+      "author_feedback": "",
+      "legacy_hex_id": "hex_light",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_light\"]",
+      "legacy_display_group": "Minor hexes",
+      "published_id": "oath_runelight",
+      "published_entry_id": "[\"spells\",\"id\",\"oath_runelight\"]",
+      "published_display_group": "Oath cantrips",
+      "approved_draft_level": "0",
+      "published_fields": {
+        "name": "Runelight",
+        "id": "oath_runelight",
+        "group": "oath",
+        "lvl": "0",
+        "types": [
+          "evocation"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Touch",
+        "duration": "1 minute",
+        "effect": "Touch an object and make it shed light of a color you choose in a 30-foot radius for the duration. If the object is a projectile, its next hit before the spell ends deals an extra 1d3 radiant damage, then the light ends. Only one object can carry your Runelight at a time.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At character levels 3, 7 and 11, choose one upgrade."
+          },
+          "items": [
+            {
+              "name": "Greater Radiance and Duration",
+              "id": "radiance_and_duration",
+              "desc": "Increase the radiant die one size and the duration by 1 minute. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Melee Spell Attack",
+              "id": "melee_spell_attack",
+              "desc": "You can cast Runelight as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.",
+              "type": "solo"
+            }
+          ]
+        }
+      },
+      "approved_draft_effect": "Touch an object and make it shed light of a color you choose in a 30-foot radius for the duration. If the object is a projectile, its next hit before the spell ends deals an extra 1d3 radiant damage, then the light ends. Only one object can carry your Runelight at a time.",
+      "effect_edits": [],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "Renamed to distinguish it from existing light spells. The one-object limit and one-hit projectile discharge are proposed safeguards against stockpiling unlimited empowered ammunition. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Runelight as Oath cantrip?",
+          "Keep the projectile damage on a cantrip, merge with an existing light spell, or split illumination and radiant attack into separate spells?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [
+        "The radiant die upgrade retains the draft's broad wording about which damage mode it improves."
+      ],
+      "class_access_default_progression": [
+        {
+          "class": "Cleric",
+          "firstClassLevel": 1,
+          "spellLevel": 0
+        }
+      ],
+      "approved_draft_name": "Runelight"
+    },
+    {
+      "feedback_title": "Rune of Njorn",
+      "author_feedback": "ice ice baby",
+      "legacy_hex_id": "hex_rune_of_njorn",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_rune_of_njorn\"]",
+      "legacy_display_group": "Major hexes",
+      "published_id": "arcane_njorns_frost_rune",
+      "published_entry_id": "[\"spells\",\"id\",\"arcane_njorns_frost_rune\"]",
+      "published_display_group": "Arcane spells",
+      "approved_draft_level": "3",
+      "published_fields": {
+        "name": "Njorn's Frost Rune",
+        "id": "arcane_njorns_frost_rune",
+        "group": "arcane",
+        "lvl": "3",
+        "types": [
+          "necromancy",
+          "evocation",
+          "concentration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "30 feet",
+        "duration": "Concentration, up to 1 minute",
+        "effect": "Mark one 10-foot-square surface area within range with a frost rune. A creature that enters the marked area for the first time on a turn or starts its turn there takes 1d8 cold damage and has disadvantage on Dexterity saves while in the area.\n\nYou can break the rune as a bonus action or reaction. Creatures then in the marked area make a Dexterity save. On a failure, they take 2d10 cold damage and have disadvantage on saves against spells for 1d10 rounds. The rune then ends. You can maintain only one rune at a time.",
+        "higher_levels": "For each spell-slot level above 3, add 1d8 to the ongoing damage and 1d10 to the breaking damage. With a slot of level 5 or higher, the marked square may be 15 feet on each side."
+      },
+      "approved_draft_effect": "Mark one 10-foot-square surface area within range with a frost rune. A creature that enters the marked area for the first time on a turn or starts its turn there takes 1d8 cold damage and has disadvantage on Dexterity saves while in the area. You can break the rune as a bonus action or reaction. Creatures then in the marked area make a Dexterity save; on a failure, they take 2d10 cold damage and have disadvantage on saves against spells for 1d10 rounds. The rune then ends. You can maintain only one rune at a time.",
+      "effect_edits": [
+        [
+          "make a Dexterity save; on a failure",
+          "make a Dexterity save. On a failure"
+        ]
+      ],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "Adds a finite concentration duration and a once-per-turn entry limit. Uses the 10-foot square in the effect over the 5-foot target header. The powerful post-detonation save penalty remains visible for review. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Njorn's frost rune as Arcane 3?",
+          "Should the post-detonation penalty require continuing concentration, repeat saves, or a shorter duration? Confirm reaction timing and whether the rune's own Dexterity save has disadvantage.",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [
+        "The draft leaves the reaction trigger implicit.",
+        "The draft says creatures in the marked area have disadvantage on Dexterity saves and also calls for a Dexterity save when the rune breaks. Both clauses remain as written."
+      ],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 5,
+          "spellLevel": 3
+        },
+        {
+          "class": "Sorcerer",
+          "firstClassLevel": 4,
+          "spellLevel": 3
+        },
+        {
+          "class": "Wizard",
+          "firstClassLevel": 5,
+          "spellLevel": 3
+        }
+      ],
+      "approved_draft_name": "Njorn's frost rune"
+    },
+    {
+      "feedback_title": "Rune of Savat",
+      "author_feedback": "should be knocked down to a lvl 4.",
+      "legacy_hex_id": "hex_rune_of_savat",
+      "legacy_entry_id": "[\"spells\",\"id\",\"hex_rune_of_savat\"]",
+      "legacy_display_group": "Greater hexes",
+      "published_id": "occult_savats_desperate_rune",
+      "published_entry_id": "[\"spells\",\"id\",\"occult_savats_desperate_rune\"]",
+      "published_display_group": "Occult spells",
+      "approved_draft_level": "5",
+      "published_fields": {
+        "name": "Savat's Desperate Rune",
+        "id": "occult_savats_desperate_rune",
+        "group": "occult",
+        "lvl": "4",
+        "types": [
+          "evocation",
+          "necromancy"
+        ],
+        "casting": "Action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self",
+        "duration": "1 minute or until all power dice are spent",
+        "effect": "Make a death save and lock that death save slot on a failure. Restore 2d20 HP, remake one save against each ongoing negative effect or condition that permits a save, and gain five d4 power dice for the duration.\n\nBefore a melee or thrown weapon damage roll, a spell damage roll, or an Athletics check, you may expend one power die. If you do, roll all power dice you currently have, add their total to that roll, then remove the expended die. Unused power dice disappear when the spell ends. A new casting replaces the old pool.",
+        "higher_levels": "With a level-6 spell slot, begin with six d4 power dice instead."
+      },
+      "approved_draft_effect": "Make a death save, locking that slot on a failure. Restore 2d20 HP, remake one save against each ongoing negative effect or condition that permits a save, and gain five d4 power dice for the duration. Before a melee or thrown weapon damage roll, a spell damage roll, or an Athletics check, you may expend one power die: roll all power dice you currently have, add their total to that roll, then remove the expended die. Unused power dice disappear when the spell ends. A new casting replaces the old pool.",
+      "effect_edits": [
+        [
+          "a death save, locking that slot on a failure",
+          "a death save and lock that death save slot on a failure"
+        ],
+        [
+          "one power die: roll all power dice",
+          "one power die. If you do, roll all power dice"
+        ]
+      ],
+      "editorial_fragments_excluded_from_publication": {
+        "decision": "Provisional spell conversion requested for review. Keep the original hex available while this draft is pending; do not add the proposal to normal spell lists.",
+        "design_notes": "Keeps the dangerous death-save payment in addition to the slot. Self, action, finite duration, one pool and limited uses of the rolled total are proposals because the source lacks these limits. Increasing arbitrary spell duration/range/area is removed pending defined units. All classification, costs and scaling here are proposals awaiting author review. The original effect, costs, cooldown and upgrade list remain below for comparison.",
+        "questions": [
+          "Approve, revise, merge or reject Savat's desperate rune as Occult 5?",
+          "Approve the additional death-save cost, casting time, pool lifetime and spend procedure. Delete range/area/duration manipulation or define its units and eligible effects?",
+          "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive."
+        ]
+      },
+      "remaining_table_interpretations": [],
+      "class_access_default_progression": [
+        {
+          "class": "Bard",
+          "firstClassLevel": 7,
+          "spellLevel": 4
+        },
+        {
+          "class": "Occultist",
+          "firstClassLevel": 7,
+          "spellLevel": 4
+        }
+      ],
+      "approved_draft_name": "Savat's desperate rune"
+    }
+  ]
+}

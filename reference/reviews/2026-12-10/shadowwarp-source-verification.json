@@ -1,0 +1,54 @@
+{
+  "kind": "actual-source-shadowwarp-check",
+  "status": "passed",
+  "source": "data/classes/rogue/shadow.yaml",
+  "sourceSha256": "98308db296f36a69d55679da33b51fedf61455a9816204f39770d67cfe72d6d2",
+  "compileScope": [
+    "actual Rogue base",
+    "actual Shadow",
+    "actual Shadowwarp spell",
+    "synthetic unrelated Occult3 spell"
+  ],
+  "usedExistingGenericCapabilities": [
+    "fixed select",
+    "includeChoices",
+    "skillChoice",
+    "ordinary spell grant"
+  ],
+  "redObserved": {
+    "spellOptions": [
+      "[\"spells\",\"id\",\"occult_shadowwarp\"]",
+      "[\"spells\",\"id\",\"unrelated_occult_3\"]"
+    ],
+    "invalidGrantedSpellIds": [
+      "[\"spells\",\"id\",\"unrelated_occult_3\"]"
+    ],
+    "result": "Assertion failed before source fix"
+  },
+  "greenObserved": {
+    "spellOptions": [
+      "[\"spells\",\"id\",\"occult_shadowwarp\"]"
+    ],
+    "validGrantedSpellIds": [
+      "[\"spells\",\"id\",\"occult_shadowwarp\"]"
+    ],
+    "validCasting": [
+      {
+        "resource": "manual",
+        "skill": "Arcana"
+      }
+    ],
+    "invalidGrantedSpellIds": [],
+    "forgedReferenceGrants": [],
+    "removedTraitGrants": []
+  },
+  "checks": [
+    "Only canonical Shadowwarp offered",
+    "Canonical grant retains Arcana/manual casting",
+    "Unrelated spell injection rejected",
+    "Forged fixed reference rejected",
+    "Missing fixed reference grants nothing",
+    "Removing trait removes grant"
+  ],
+  "fullBuildOrSuiteRun": false
+}

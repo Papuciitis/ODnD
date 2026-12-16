@@ -1,18 +1,17 @@
 """Protect the four imported age categories and their Varis combat boundaries."""
 
-from pathlib import Path
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
+
 import re
 import unittest
 
-from catalog_expectations import MONSTER_REFERENCE, authored_relocated_monsters
-
-ROOT = Path(__file__).resolve().parents[1]
+from tests.catalog_expectations import MONSTER_REFERENCE, authored_relocated_monsters
 
 
-class SteelDragonTests(unittest.TestCase):
+class SteelDragonTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = authored_relocated_monsters(ROOT / 'data', {'monsters/steel-dragons.yaml'})
+        cls.entries = authored_relocated_monsters(FIXTURE_ROOT / 'data', {'monsters/steel-dragons.yaml'})
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
     def test_every_source_age_category_is_playable(self):

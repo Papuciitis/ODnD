@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from compiler import RulesLoader, collection_documents, name_text, named_records
-from monster_themes import normalize_theme
+from odnd.catalog.compiler import RulesLoader, collection_documents, name_text, named_records
+from odnd.monsters.monster_themes import normalize_theme
 
 REFERENCE = ROOT / 'reference/monsters'
 SOURCE = REFERENCE / 'source/tarta-wiki.json'

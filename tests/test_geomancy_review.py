@@ -1,4 +1,6 @@
 """Keep the remaining source spell review separate from current character rules."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 import json
 from copy import deepcopy
 from pathlib import Path
@@ -6,24 +8,57 @@ import re
 import unittest
 
 import yaml
-
-from compiler import RulesLoader, compile_data
-from catalog_expectations import authored_monster_records, authored_review_records
-from character_rules import compile_character_rules
+from odnd.catalog.compiler import RulesLoader
+from tests.catalog_expectations import authored_monster_records, authored_review_records
+from odnd.character.character_rules import compile_character_rules
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class PendingSummonOwnershipTests(unittest.TestCase):
+class InlineReviewOwnershipTests(unittest.TestCase):
+    def test_same_title_in_distinct_groups_keeps_each_inline_review_on_its_owner(self):
+        from odnd.reviews.geomancy_review import apply_geomancy_review
+
+        def entry(group, proposal, note):
+            return {'name': 'Evening veil', 'group': group, 'source': group + '.yaml', 'details': {
+                'review_kind': 'source-spell', 'description': note,
+                'review': {'status': 'draft', 'decision': note, 'questions': [note], 'conversion': {
+                    'name': proposal, 'magic_class': 'Mystic', 'level': '0', 'casting': 'Action',
+                    'components': 'Verbal', 'range': 'Self', 'duration': '1 round', 'effect': note}}}}
+
+        first = entry('Retired sources', 'Evening curtain', 'Review the retired source.')
+        second = entry('New proposals', 'Evening screen', 'Review the new source.')
+        untouched = {'name': 'Evening veil', 'group': 'Rule questions', 'source': 'questions.yaml',
+                     'details': {'review_kind': 'rule-question', 'review_questions': ['Which limit applies?']}}
+        sections = {'geomancy-review': {'entries': [first, second, untouched]}, 'spells': {'entries': []}}
+        apply_geomancy_review([], None, sections)
+        for owner, proposal, decision in ((first, 'Evening curtain', 'Review the retired source.'),
+                                          (second, 'Evening screen', 'Review the new source.')):
+            self.assertEqual(owner['details']['review_conversion']['name'], proposal)
+            self.assertEqual(owner['details']['review_decision'], decision)
+            self.assertEqual(owner['details']['review_questions'], [decision])
+        self.assertNotIn('review_conversion', untouched['details'])
+        self.assertEqual(untouched['details']['review_questions'], ['Which limit applies?'])
+
+    def test_flat_external_decisions_still_reject_an_ambiguous_title(self):
+        from odnd.reviews.geomancy_review import apply_geomancy_review
+        sections = {'geomancy-review': {'entries': [
+            {'name': 'Evening veil', 'group': group, 'details': {}}
+            for group in ('One source', 'Another source')]}, 'spells': {'entries': []}}
+        with self.assertRaisesRegex(ValueError, 'unambiguous'):
+            apply_geomancy_review([], {'geomancy_decisions': []}, sections)
+
+
+class PendingSummonOwnershipTests(FixtureTestCase):
     def test_pending_summon_spells_link_complete_canonical_creature_blocks(self):
-        creatures = {record['name']: (source, record) for source, record in authored_monster_records(ROOT / 'data')}
+        creatures = {record['name']: (source, record) for source, record in authored_monster_records(FIXTURE_ROOT / 'data')}
         for filename, spell, monster, identity, source in [
             ('source-55-60.yaml', 'Bloomguard', 'Resilient Plant',
              'homebrewery-resilient-plant', 'monsters/plants.yaml'),
             ('source-61-67.yaml', 'Geochemical Golem', 'Geochemical Golem',
              'homebrewery-geochemical-golem', 'monsters/earth-elementals.yaml'),
         ]:
-            document = yaml.load((ROOT / 'data/geomancy-review' / filename).read_text(encoding='utf-8'), Loader=RulesLoader)
+            document = yaml.load((FIXTURE_ROOT / 'data/geomancy-review' / filename).read_text(encoding='utf-8'), Loader=RulesLoader)
             entry = next(row for row in document['entries'] if row['name'] == spell)
             self.assertNotIn('summons', entry)
             self.assertEqual(entry['summon_links'], [monster])
@@ -34,18 +69,18 @@ class PendingSummonOwnershipTests(unittest.TestCase):
             self.assertTrue(block['actions'])
 
 
-class GeomancyReviewTests(unittest.TestCase):
+class GeomancyReviewTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sections = compile_data(ROOT / 'data')
+        cls.sections = compile_data()
         cls.catalog = {section['key']: section for section in cls.sections}
         cls.entries = [entry for entry in cls.catalog['geomancy-review']['entries']
                        if entry['details'].get('kind') != 'ability-proposal'
                        and not entry['details'].get('review_kind')]
-        cls.index = json.loads((ROOT / 'data/geomancy-review/source-index.json').read_text(encoding='utf-8'))
+        cls.index = json.loads((FIXTURE_ROOT / 'data/geomancy-review/source-index.json').read_text(encoding='utf-8'))
         cls.archive = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-28.json').read_text(encoding='utf-8'))
         cls.completion = json.loads((ROOT / 'docs/archives/geomancy-review-2026-11-29.json').read_text(encoding='utf-8'))
-        cls.decisions = authored_review_records(ROOT / 'data')
+        cls.decisions = authored_review_records(FIXTURE_ROOT / 'data')
 
     def test_every_index_title_and_extra_printed_body_is_accounted_for(self):
         aliases = self.index['body_title_aliases']
@@ -134,7 +169,7 @@ class GeomancyReviewTests(unittest.TestCase):
                     result[name] = {**row, 'text': row[text_column]}
             return result
 
-        materials = yaml.load((ROOT / 'data/draft-reference/tarta-materials.yaml').read_text(encoding='utf-8'),
+        materials = yaml.load((FIXTURE_ROOT / 'data/draft-reference/tarta-materials.yaml').read_text(encoding='utf-8'),
                               Loader=RulesLoader)['entries']
         expected = {normalized(row['name']): row['source_original']['golem_infusion'] for row in materials
                     if 'golem_infusion' in row.get('source_original', {})}

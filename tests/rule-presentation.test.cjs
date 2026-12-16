@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.join(__dirname,'..');
 
-function setup() {
+function setup(kind='fixture') {
   class Node {
     constructor(tag,document){this.tag=tag;this.ownerDocument=document;this.className='';this.children=[];this.text='';this.attributes={};this.events={};this.open=false;}
     append(...nodes){this.children.push(...nodes);}
@@ -19,7 +19,7 @@ function setup() {
     click(){this.events.click?.();}
   }
   const document={createElement(tag){return new Node(tag,document);},createTextNode(text){const node=new Node('#text',document);node.textContent=text;return node;}};
-  const context=vm.createContext({document,localStorage:{getItem:()=>null,setItem:()=>{}},confirm:()=>true});
+  const context=vm.createContextFor(kind,{document,localStorage:{getItem:()=>null,setItem:()=>{}},confirm:()=>true});
   for(const name of ['rule-presentation.js','magic-items.js'])vm.runInContext(fs.readFileSync(path.join(root,'web',name),'utf8'),context);
   const render=(text,entry)=>{const host=document.createElement('div');context.RulePresentation.appendDescription(host,text,entry);return host;};
   return {context,document,render};
@@ -31,10 +31,9 @@ function catalog() {
 
 const rulesText=host=>host.byClass('rule-copy').map(node=>node.textContent).join('');
 
-test('every catalog item retains every rule character and original order in its reading layout',()=>{
-  const {render}=setup();
-  const entries=catalog();
-  assert.ok(entries.length>=300);
+test('every live catalog item retains every rule character and original order in its reading layout',()=>{
+  const {render}=setup('live');
+  const entries=require('./helpers/catalog.cjs').live().find(section=>section.key==='magic-items').entries;
   for(const entry of entries) {
     for(const key of ['desc','description'])if(typeof entry.details?.[key]==='string') {
       const original=entry.details[key],before=JSON.stringify(entry),host=render(original,entry);

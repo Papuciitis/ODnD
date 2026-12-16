@@ -1,29 +1,29 @@
 """Editorial ability proposals preserve evidence without granting game rules."""
+
+from tests.fixture_data import FixtureTestCase, compile_fixture_data as compile_data, FIXTURE_ROOT
 from copy import deepcopy
 from pathlib import Path
 import re
 import unittest
 
 import yaml
-
-from character_rules import compile_character_rules
-from compiler import compile_data
-from creature_review_pages import ABILITY
+from odnd.character.character_rules import compile_character_rules
+from odnd.reviews.creature_review_pages import ABILITY
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'data/ability-review/elves.yaml'
+SOURCE = FIXTURE_ROOT / 'data/ability-review/elves.yaml'
 REJECTED = {'Canine Speech', 'Claws and Wild Leap', 'Clay-Touched Adaptation',
             'Ember Adaptation / Heated Blade', 'Giant-Owl Bond', 'Mounted Training',
             'Natural Armor: Bone or Scales'}
 
 
-class AbilityReviewTests(unittest.TestCase):
+class AbilityReviewTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
         cls.document = yaml.safe_load(SOURCE.read_text(encoding='utf-8'))
         cls.records = cls.document['entries']
-        cls.sections = compile_data(ROOT / 'data')
+        cls.sections = compile_data()
         cls.catalog = {section['key']: section for section in cls.sections}
 
     def test_all_annotated_selections_and_the_unresolved_net_are_present(self):
@@ -82,7 +82,9 @@ class AbilityReviewTests(unittest.TestCase):
     def test_proposals_stay_in_review_and_do_not_change_character_grants(self):
         published = [entry for entry in self.catalog['geomancy-review']['entries']
                      if entry['source'] == 'ability-review/elves.yaml']
-        self.assertEqual(len(published), 110)
+        expected = {row['name'] for row in self.records if row['review']['status'] != 'rejected'}
+        self.assertEqual({row['name'] for row in published}, expected)
+        self.assertTrue(all(row['details']['review_status'] != 'rejected' for row in published))
         for section in self.sections:
             if section['key'] != 'geomancy-review':
                 self.assertFalse(any(entry['source'] == 'ability-review/elves.yaml' for entry in section['entries']))

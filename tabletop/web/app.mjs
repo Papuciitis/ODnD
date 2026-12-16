@@ -57,7 +57,7 @@ async function checkServer() {
   if(!client.api) {$('server-status').textContent='Start the local preview, or connect a game server.';$('connection-settings').open=true;return false;}
   try {
     const health=await client.request('/api/health');
-    if(health.service!=='vara-tabletop')throw new Error('This address is not a Vara tabletop server.');
+    if(health.service!=='vara-tabletop')throw new Error('This address is not an ODnD tabletop server.');
     serverMode=health.mode;$('server-dot').className='status-dot ready';
     $('server-status').textContent=serverMode==='local'?'Local preview · games save on this computer':'Game server connected';
     $('create-game').disabled=false;$('join-game').disabled=false;return true;
@@ -78,7 +78,7 @@ function receive(next,presence) {
   for(const el of document.querySelectorAll('[data-dm]'))el.hidden=next.self.role!=='dm';
   $('invite-open').hidden=next.self.role!=='dm';
   $('party-tip').textContent=next.self.role==='dm'?'Drag any token. Use the eye brushes to reveal or conceal areas.':'Drag your own tokens inside revealed areas. Your DM controls the scene.';
-  $('board-hint').textContent=next.self.role==='dm'?'Select · drag · discover':'Drag your character to explore';
+  $('board-hint').textContent=next.self.role==='dm'?'Select or drag a token':'Drag your character to move';
   if(document.activeElement!==$('grid-size'))$('grid-size').value=next.scene.gridSize;
   $('show-grid').checked=next.scene.showGrid;$('fog-enabled').checked=next.scene.fog.enabled;
   renderTokens();renderPlayers();renderInspector();renderCombat();renderLog();loadMap();tokenTools.render();
@@ -225,8 +225,37 @@ async function copyLink(text,input) {
 function savedTables() {
   const records=sessions();$('saved-section').hidden=!records.length;
   $('saved-games').replaceChildren(...records.map(record=>{
-    const button=element('button','saved-table'),text=element('span');text.append(element('strong','',record.name || 'Saved game'),element('small','',record.role==='dm'?'Dungeon master · Resume your game':'Player · Rejoin the party'));button.append(text);
-    button.onclick=async()=>{try {client.setServer(record.server);if(await checkServer())await enter(await client.request(`/api/rooms/${record.id}/view`,{key:record.key}),record.key);}catch(error){lobbyError(error);}};return button;
+    const name=record.name || 'Saved table',row=element('div','saved-table-row');
+    const button=element('button','saved-table'),text=element('span'),actions=element('div','saved-table-actions');
+    button.type='button';text.append(element('strong','',name),element('small','',record.role==='dm'?'Dungeon master':'Player'));button.append(text);
+    button.onclick=async()=>{try {client.setServer(record.server);if(await checkServer())await enter(await client.request(`/api/rooms/${record.id}/view`,{key:record.key}),record.key);}catch(error){lobbyError(error);}};
+    function forget() {
+      const remaining=sessions().filter(saved=>!(saved.id===record.id && saved.server===record.server));
+      if(!write(SESSION_KEY,remaining))throw new Error('This browser could not update your saved tables.');
+      savedTables();($('saved-games').querySelector('.saved-table') || $('create-tab')).focus();
+    }
+    if(record.role==='dm') {
+      const remove=element('button','text-button danger-text saved-table-delete','Delete table');remove.type='button';
+      remove.setAttribute('aria-label',`Delete table: ${name}`);
+      remove.onclick=async()=>{
+        if(!confirm(`Delete “${name}” permanently? This deletes the table and its map, tokens, notes and log for everyone. Keep a backup if you need them.`))return;
+        $('lobby-error').hidden=true;for(const control of row.querySelectorAll('button'))control.disabled=true;
+        try {
+          const deletion=new GameClient({});deletion.setServer(record.server);
+          await deletion.request(`/api/rooms/${record.id}/campaign`,{key:record.key,method:'DELETE'});
+          forget();notify('Table deleted.');
+        } catch(error) {lobbyError(error);for(const control of row.querySelectorAll('button'))control.disabled=false;}
+      };
+      actions.append(remove);
+    }
+    const forgetButton=element('button','text-button saved-table-remove','Remove from list');forgetButton.type='button';
+    forgetButton.setAttribute('aria-label',`Remove from list: ${name}`);
+    forgetButton.onclick=()=>{
+      const access=record.role==='dm'?' Keep your private access link to resume it.':' You can rejoin with an invitation.';
+      if(!confirm(`Remove “${name}” from this browser’s saved tables? The table stays on the server.${access}`))return;
+      try {forget();} catch(error) {lobbyError(error);}
+    };
+    actions.append(forgetButton);row.append(button,actions);return row;
   }));
 }
 async function lobbyAction(callback) {
@@ -296,21 +325,21 @@ $('map-upload').onchange=async()=>{
     if(canvas.width<100 || canvas.height<100){image.close();throw new Error('Choose a map at least 100 pixels wide and tall.');}
     canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
     let dataUrl;for(const quality of [.85,.65,.45]){dataUrl=canvas.toDataURL('image/webp',quality);if(dataUrl.length<1500000)break;}
-    if(dataUrl.length>=1500000)throw new Error('This image is too detailed for the prototype. Try a smaller copy.');
+    if(dataUrl.length>=1500000)throw new Error('This image is too large. Choose a smaller image.');
     receive(await client.request(`/api/rooms/${roomId}/map`,{key:roomKey,body:{dataUrl,width:canvas.width,height:canvas.height}}));notify('Map uploaded. Use the reveal brush to uncover areas.');
   }catch(error){notify(error.message,true);}finally{$('map-upload').value='';pending--;saveStatus();}
 };
 $('export-campaign').onclick=async()=>{
   try {
     const backup=await client.room('backup'),url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
-    const a=element('a');a.href=url;a.download=(backup.name.replace(/[^\p{L}\p{N}-]+/gu,'_') || 'Vara')+'-campaign.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify('Campaign backup download started.');
+    const a=element('a');a.href=url;a.download=(backup.name.replace(/[^\p{L}\p{N}-]+/gu,'_') || 'ODnD')+'-campaign.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify('Campaign backup download started.');
   }catch(error){notify(error.message,true);}
 };
 $('import-campaign').onchange=async()=>{
   const file=$('import-campaign').files[0];if(!file)return;
   const roomId=client.id,roomKey=client.key;
   try {
-    if(file.size>2000000)throw new Error('This backup is too large for the prototype.');
+    if(file.size>2000000)throw new Error('This backup is too large.');
     const backup=JSON.parse(await file.text());if(!confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
     receive(await client.request(`/api/rooms/${roomId}/import`,{key:roomKey,body:backup}));notify('Campaign restored. Reassign tokens to your current players.');
   }catch(error){notify(error.message,true);}finally{$('import-campaign').value='';}

@@ -1,0 +1,745 @@
+section: spells
+entries:
+  - name: "Dream Council"
+    id: oath_dream_council
+    group: oath
+    lvl: 4
+    types: [divination]
+    casting: "None"
+    components: "Sleep"
+    range: "Special, self"
+    duration: "Sleep"
+    effect: |-
+      While dreaming, you may expend a spell slot to be able to walk between the dreams of your close allies and those non-enemies who are asleep within 100ft.
+
+      During such time, you may attempt to pull allies from their dream into the council area, which is a dreamlike place between each person's dreams.
+
+      Once a council room has been used, it can be resummoned, allowing allies who can lucid dream to reenter the space while the caster is asleep.
+
+      A caster only requires remembering the council room to choose it when casting the spell.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '229'
+  - name: "Behold, the Eidolon"
+    id: oath_behold_the_eidolon
+    group: oath
+    lvl: 4
+    types: [conjuration, divination]
+    casting: "Full round action"
+    components: "Special"
+    range: 15ft
+    duration: "Special"
+    effect: |-
+      You find the archetypal beast, most in tune with yourself and your oaths.
+
+      As a full round action, conjure one of the fragments of the archetypal beasts. This spell allows the caster to only be closely aligned with one such creature that it can summon, which must be discovered the first time they cast this spell.
+
+      An eidolon is initially friendly and allied towards its summoner, but this relationship can be strained.
+
+      When first casting this spell, choose 3 upgrades for the eidolon.
+
+      * Oracle Eidolon - It can speak, read, and understand a language that the caster can, and can spend 1 block to increase a divination or conjuration spell the summoner casts by 1 level.
+      * Trickster Eidolon - Has a +13 to Deception and sleight checks, can blink 50 ft as an action.
+      * Collector Eidolon - The eidolon can be given items which it can hold onto in between being desummoned, up to a maximum that it could normally carry.
+      * Critter Eidolon - Loses flight, gains +30 movement speed, becomes tiny, gains +2 to dex and poison immunity.
+      * Serpent Eidolon - Loses flight, gains slither, gains burrowing, gains a +9 to Stealth, gains a +7 bite attack which deals 2d8+dex piercing damage and triples the damage on a critical strike.
+      * Messenger Eidolon - Can blink between far distances as an action, so long as it has visited them before, up to 10000 feet away. Can speak, read, write, and understand a language of the caster's choice.
+      * Survivalist Eidolon - Gain resistance to three damage types of choice. Gain 3 block at the start of combat.
+      * Hungry Eidolon - Has keen scent, darkvision, infravision 30ft, and tremorsense 30ft. Restores 1d6 HP when consuming the remains of a foe of your oath.
+      * Hunter Eidolon - Has an extra attack, +10ft to movement speed, attacks and spell attacks gain a +2 bonus.
+      * Sage Eidolon - Can speak understanding and intent telepathically, can cast scrolls, can spend 1 block and take 1 damage to fatigue to transport a creature within 20ft up to another point within 20ft. Both locations must be solid surfaces with roughly the same slope.
+      * Abstract Eidolon - The creature can jump onto a surface and occupy it as a living script of runes, either actively displaying itself or concealing this nature. When it resides in an item in this way, the item gains a +1 bonus and restores 1 charge every rest.
+      * Dire Eidolon - Increase size by 1 category, grant +3d12 max HP. +1. Grant +1d6 to melee attacks and melee spell attack damage.
+      * Enchanted Eidolon - Can see invisibility and has aurasight at range 50ft, can communicate telepathically at a range of 60ft, Learns an extra cantrip.
+      * Primal Eidolon - Gains a +6 bonus to handle animal and command checks and a +4 bonus to Strength. Attacks have ram(can spend bonus action to apply 1 damage per 5ft moved to attack.)
+    passive: |-
+      When leveling up, grant the eidolon a feat. When gaining an ability score increase or feat class ability, instead grant the eidolon either an extra cantrip, a lvl 1 spell you know and 1 rest die to use to cast it, or grant it an extra upgrade from the spell.
+    summon_links:
+      - "Baseline Eidolon"
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '230'
+  - name: "Lesser Banish"
+    id: oath_lesser_banish
+    group: oath
+    lvl: 4
+    types: ["evocation", conjuration, abjuration]
+    casting: "Reaction or bonus action"
+    components: "Verbal, somatic"
+    range: 20ft
+    effect: |-
+      As a reaction to a creature, object, or item being summoned, or as a reaction to a portal being opened, attempt to interfere:
+
+      Roll 2 Arcana or Insight checks vs the spell's DC.
+
+      If both succeed, deal half the creature's health as damage on summon, or temporarily dispel the portal for 1d4 rounds.
+
+      If at least one crits: also deal 1d4 necrotic damage for every hit die of the summoned creature to the caster, or dispel the portal for 1 hour.
+
+      If both crit, dispel the summon entirely, or in case of a portal, dispel it entirely, making it defunct. In case of very potent or larger than giant structures, dispel them for 1d10 days instead.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '238'
+  - name: "Command Element"
+    id: oath_command_element
+    group: oath
+    lvl: 4
+    types: [evocation, conjuration]
+    casting: "Action"
+    components: "Verbal, somatic, focus"
+    range: 50ft
+    effect: |-
+      Learn the name of an element to command, allowing its effect to be invoked by this spell so long as you possess a focus or a staff.
+
+      * Fire:
+        * Force a fire elemental to make a Wisdom save, obeying your commands on a failure for up to 1 hour.
+        * Return a character that has died by fire within the last hour to attempt to revive by making a death save, requires remains or ashes. Force up to as many tiles as your casting modifier x3 to become engulfed in flame for 1 hour, obscuring vision and dealing 2d8 + casting modifier fire damage on contact or exposure.
+      * Ice:
+        * Command an ice elemental to make a Wisdom save, obeying your commands for up to an hour on a failure.
+        * Force up to as many tiles as your casting bonus x4 within range to freeze over, locking mechanisms and portals shut, and creating difficult terrain. Lasts 1 hour. Can be used to construct structures out of ice.
+        * Blast a narrow cone of cold, forcing all creatures to make a Constitution save, taking 6d10 + casting bonus cold damage on a failure, and half on a success, and becoming hobbled for 1d3 rounds.
+      * Lightning:
+        * Force a lightning elemental to make a Wisdom save, obeying your commands for an hour on a failure.
+        * Cause a zap of lightning to arc from your focus to a target creature within range, forcing them to make a Constitution save, taking 5d10 + casting mod lightning damage on a failure and half on a success, and becoming stunned for 1d3 rounds on a failure.
+        * Force creatures in a cone to make a Constitution save, taking 1d8 lightning damage on a failure and negating it on a success. On a failure, they are also shocked and hobbled for 1 round.
+
+      A caster cannot learn more than one element's name at a time.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '239'
+  - name: "Rune of Discord"
+    id: oath_rune_of_discord
+    group: oath
+    lvl: 4
+    types: [abjuration, necromancy]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Special"
+    effect: |-
+      As an action, sign and speak a rune of discord, then either leave it, allowing it to ring outwards, or as a bonus action link it to either a creature or item within range:
+
+      * Allowed to Ring - Disrupts concentration in a 300ft radius, all creatures under the effect of a curse take 2d10+casting bonus damage.
+      * Creature - It takes 3d10 + casting bonus damage, taking half on a successful spell. For the next 2 hours, if it failed the save, it has disadvantage on saves vs curses.
+      * Object - If magical, it is muted for 1d8 hours. If mundane, the surrounding 100ft area becomes hard to scry, applying disadvantage and interference to any attempt made to scry within or out of the area.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '240'
+  - name: "Balance the Scales"
+    id: oath_balance_the_scales
+    group: oath
+    lvl: 4
+    types: ["illusion", enchantment, necromancy]
+    casting: "Action"
+    components: "Verbal"
+    range: 15ft
+    effect: |-
+      As an action, condemn a sentient creature that can understand you, and force it to make a Wisdom save for every close ally of the caster's it has slain, up to a maximum of 10. For every time it fails, the target takes 1 temporary damage to fatigue which is restored by 1 every round, down to a minimum of 2 until the curse is dispelled. Also for each critical failure, the target locks the use of a cantrip you are aware of them possessing, and the caster restores 1 rest die.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '242'
+  - name: "Shield of Faith"
+    id: oath_shield_of_faith
+    group: oath
+    lvl: 4
+    types: [abjuration]
+    casting: "Action"
+    components: "Somatic, focus"
+    effect: |-
+      As an action, project a protective barrier via your focus, creating either a sphere or wall of force up to a number of feet in radius or square size equal to 5ft per your casting bonus. The sphere has 3d10 health, counts as a structure, but reduces all incoming damage by 5d12. So long as you maintain your focus and concentration, the forcefield remains and does not allow creatures or projectiles to pass.
+
+      When the barrier takes damage, you can choose to take it instead of the barrier.
+    higher_levels: |-
+      Per spell slot level above 4th, increase barrier HP by 2d10 and area/radius per modifier by 5ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '243'
+  - name: "Spirit Armor"
+    id: oath_spirit_armor
+    group: oath
+    lvl: 4
+    types: [abjuration, evocation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Self"
+    duration: 6d10 minutes
+    effect: |-
+      As an action, while wearing no set of armor, summon an ethereal set of armor, changing your base AC to 17, and granting yourself a +3 bonus to block checks. Lasts 6d10 minutes.
+    higher_levels: |-
+      Per spell slot level above 4th, increase base AC by 1.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '244'
+  - name: "Spirit Cloak"
+    id: oath_spirit_cloak
+    group: oath
+    lvl: 4
+    types: [abjuration, evocation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      As an action, bless a creature, granting it protection from detection magic, incurring disadvantage on it, and reducing incoming necrotic and psychic damage by 2d6. If a creature dies while under the effect of this spell, they may deliver one final message in ghostly form to a creature of their choice.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '245'
+  - name: "Graceful Denial"
+    id: oath_graceful_denial
+    group: oath
+    lvl: 4
+    types: [transmutation]
+    casting: "Reaction"
+    components: "Somatic"
+    range: "Self"
+    effect: |-
+      As a reaction to a spell targeting yourself, attempt to counter it by spending 1d6HP and making a Wisdom save with advantage. On a success, the spell is negated entirely.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '246'
+  - name: "Curse of Spite"
+    id: oath_curse_of_spite
+    group: oath
+    lvl: 4
+    types: [evocation]
+    casting: "Action"
+    components: "Verbal, somatic, rest dice, condition"
+    range: "Touch"
+    effect: |-
+      As an action, attempt to grab a target with a melee spell attack and curse them with a curse of spite, dealing 1 point of damage for every 2 points of damage you are missing.
+
+      This damage is doubled vs temporary and arcane health, but only for the purposes of reducing temporary and arcane health ( A character with 10HP and 10 temporary HP, when taking 20 damage from this spell, will lose 10 temporary health and 5HP. )
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '247'
+  - name: "Blessed Strike"
+    id: oath_blessed_strike
+    group: oath
+    lvl: 4
+    types: [evocation, divination]
+    casting: "Action"
+    components: "Verbal, somatic, attack"
+    effect: |-
+      As an action, pronounce the fate of a target and make a single weapon attack against it. This attack has a +3 bonus to hit and block DC, ignores resistances, reduces fire and lightning immunity to resistances which are not further reduced, and deals an extra 2d10 force damage. If this slays the target and it is an enemy of your oaths, the spell slot is not spent.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '248'
+  - name: "Oath and Blessing of the Frostsworn"
+    id: oath_oath_and_blessing_of_the_frostsworn
+    group: oath
+    lvl: 4
+    types: [evocation, necromancy]
+    casting: "Full round action"
+    components: "Verbal, somatic, rest dice"
+    effect: |-
+      As a full round action, take on the blessings of those that stand against the great serpent of chaos, spending one rest die in the process. This lasts as long as you do not cast another "oaths and blessing of" lvl 4 spell, at which point this blessing and its effects will wane from you. While in effect, you consider dragons, wyrms, pseudodragons, and sea monsters as enemies of your oath.
+    passive: |-
+      While under the frostsworn oath, you ignore difficult terrain, you know an extra cold damage dealing cantrip of any class, you reduce incoming lightning, cold, and fire damage by 1d4.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '249'
+  - name: "Oath and Blessing of the Forgefather"
+    id: oath_oath_and_blessing_of_the_forgefather
+    group: oath
+    lvl: 4
+    types: [evocation, divination]
+    casting: "Full round action"
+    components: "Verbal, somatic, rest dice"
+    effect: |-
+      As a full round action, take on the blessing of the forgefather, spending 1 rest die and gaining this spell's passive benefits until another lvl 4 "oath of" spell is cast. While under the effects of this oath, you treat devils, vampires, and ethereal creatures as enemies of your oath.
+    passive: |-
+      Gain +1 to mental attributes, gain +1 block at the start of combat, gain a +3 bonus to negotiation, Persuasion, and command checks.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '250'
+  - name: "Oath and Blessing of the Raven"
+    id: oath_oath_and_blessing_of_the_raven
+    group: oath
+    lvl: 4
+    types: [divination, abjuration]
+    casting: "Full round action"
+    components: "Verbal, somatic, rest dice"
+    effect: |-
+      As a full round action, take on the blessing of the messenger spirit, gaining the passive benefits of this spell until you cast another "oath and blessing of" lvl 4 spell. While under the effect of this blessing, you consider aberrations and eldritch entities as foes and enemies of your oath.
+    passive: |-
+      Gain a +2 bonus to Arcana checks, and all items and effects with charges have 1 extra charge just for you to use. You can spend 1 rest die as an action to vanish in smoke, reappearing either at the side of a deep ally(one whose life has been saved by you, or who has saved your life) or adjacent to a creature that is under your command. The maximum range for this is 500ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '251'
+  - name: "Oath and Blessing of the Mad Saint"
+    id: oath_oath_and_blessing_of_the_mad_saint
+    group: oath
+    lvl: 4
+    types: [divination, illusion, enchantment]
+    casting: "Full round action"
+    components: "Verbal, somatic, rest dice"
+    effect: |-
+      As a full round action, take on the blessing of the saint of the god with no name, spending 1 rest die and gaining the passive benefits of this spell until another "oath and blessing of" lvl 4 spell is cast.
+
+      While under this blessing, you treat all shapeshifters, healers, and elder races(elves, firbolgs, gnomes, but not half elves) as enemies of your oath.
+    passive: |-
+      Gain a +1 bonus to mental saves. All healing you do is increased by 1 round, and the duration which creatures need to be deceased in order to be revived is doubled. You can spend a full round action and 7 rest dice to regenerate a creature that has died within the past hour, restoring it to 7HP, so long as you have access to its skull or remains, and the skull of a spellcaster, who was a foe of your oath, which is consumed in the process.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '252'
+  - name: "Oath and Blessing of the Stormcaller"
+    id: oath_oath_and_blessing_of_the_stormcaller
+    group: oath
+    lvl: 4
+    types: [divination, evocation]
+    casting: "Full round action"
+    components: "Verbal, somatic, rest dice"
+    effect: |-
+      As a full round action, take on the blessing of the stormcaller, gaining its passive effects until another "oath and blessing of" lvl 4 spell is cast. For the duration of the blessing, you consider aberrations and horrors and the dire races(half-orc, griphir, dragonborn) as enemies of your oath.
+    passive: |-
+      Gain a +1 bonus to physical saves. You can spend an action during a storm to energize yourself, healing 1d4 + casting bonus health and granting your next attack or spell within the next 2 hours a +2d4 bonus to damage. You can spend 5 full round actions and 1 rest die to attempt to worsen or lighten the weather by making a DC 20 Religion check. You can sacrifice the heart of a foe of your oath to restore 1 rest die.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '253'
+  - name: "Oath and Blessing of the World Tree"
+    id: oath_oath_and_blessing_of_the_world_tree
+    group: oath
+    lvl: 4
+    types: [divination, abjuration, transmutation]
+    casting: "Full round action"
+    components: "Verbal, somatic, rest dice"
+    effect: |-
+      As a full round action, take on the blessing of the great spirit of the world tree, gaining the benefits of this spell's passive until another "oath and blessing of" lvl 4 spell is cast. For the duration, treat constructs, eldritch creatures, as well as time travelers as enemies of your oath.
+    passive: |-
+      Your max HP is increased by 8, you have an extra death save slot, and you have aurasight at a range of 100ft(you can see auras, enchantments, and emotions as colors.)
+
+      You can spend 2 rest dice to either force a portal, arcane circle, gate, or similar magical transportation device or structure within 30ft to open as an action, without necessarily knowing where it leads.
+
+      You can spend 1 rest die to regain a lvl 2 spell slot as an action, up to 4 times per rest.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '254'
+  - name: "Grimspeak"
+    id: oath_grimspeak
+    group: oath
+    lvl: 4
+    types: [divination, evocation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 30ft
+    effect: |-
+      As an action, pronounce a grim and booming sentence on an enemy creature within range. It must make a Wisdom save, taking 3d10 + casting mod force damage on a failure, and half on a success.
+
+      When you cast this spell, choose one of the following to happen:
+
+      * The surrounding area becomes cold, fires are extinguished, and the target also takes 3d10 + casting bonus cold damage.
+      * All creatures and structures within range take 1d10 force damage, cracking and shattering glass and pottery, and all enemies, including the primary target, within range must make a Dexterity save to reduce it by half.
+      * Roll a DC 25 Arcana or Religion check, manifesting a bolt of lightning in the sky on a success, having your words become thunderously audible in a mile wide area around you, and causing all enemies within range under the open sky to take 1d8 sonic damage. Enemies can make a Constitution save to halve the sonic damage.
+      * Change the damage to necrotic, and envelop the surrounding area in mist or smoke, which the caster can see through clearly.
+      * Point at the target after casting the spell, and cause a fracture, either through surface or air, to run from your outstretched hand to the target, dealing 2d6 sonic damage to all creatures between you and the target, and also the target. Creatures struck by this secondary effect are deafened for 1d8 rounds.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '255'
+  - name: "Shattering Force"
+    id: oath_shattering_force
+    group: oath
+    lvl: 4
+    types: [evocation]
+    casting: "Action + bonus action"
+    components: "Somatic, focus"
+    range: 40ft
+    effect: |-
+      As an action and bonus action, use a focus to channel power at a point within range: cause all creatures or objects within a 5ft radius sphere within a range of 80ft to take 4d12 + casting bonus force damage. Ignores the resistances and damage reduction of objects, and deals double damage to constructs and crystalline creatures.
+
+      Creatures affected can make a Constitution save to halve the damage, but double it on a critical failure.
+
+      Can alternatively be used to launch a loose large or smaller object as a projectile at a target up to 80ft away from the projectile, dealing an extra 1d12 damage of an appropriate physical kind(based on launched object) and dealing 4d12 + casting mod force damage to both the creature and the target creature, allowing a Dexterity save by the creature to avoid the hit.
+
+      If the force is enough to destroy the launched object, instead reduce the damage dice of this spell by 2 size categories, and deal its damage as bludgeoning in a cone emanating from the shattered object, with a range equal to the spell's range.
+    higher_levels: |-
+      Per spell slot level above 4th, increase range by 20ft, area by 10ft, save DC by 1, and area and impact damage by 2 dice.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '256'
+  - name: "Spirit Sight"
+    id: oath_spirit_sight
+    group: oath
+    lvl: 4
+    types: [conjuration, divination]
+    casting: 10 minute ritual
+    components: "Verbal, somatic"
+    effect: |-
+      As a 10 minute ritual, attempt to see a vision of a target location, or target character's location. You will gain a 1 minute vision of the location as a spirit. You can walk around as you would normally, cannot otherwise cast or act, and cannot see life, objects that are not static most of the time(silverware, chairs, living creatures, fire, water, and the tips of swaying trees) but can attempt to scout out and examine the area. If a scrying negating effect is in place, your vision walk is cast out to a far distance from the target object.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '257'
+  - name: "Rune of Chains"
+    id: oath_rune_of_chains
+    group: oath
+    lvl: 4
+    types: [conjuration, evocation, abjuration]
+    casting: "Action"
+    components: "Somatic, verbal"
+    effect: |-
+      As an action, sign a rune of servitude and target a creature within range, forcing them to make a Wisdom or Dexterity save. On a failure, they become paralyzed for up to 1d10 minutes. On a critical failure, they become bound to you, allowing you to command it. A creature can spend 1 rest die or take 1 point of damage to fatigue to try and break free once per rest, making a Charisma save and ending the spell on a success.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '258'
+  - name: "Stormstrike"
+    id: oath_stormstrike
+    group: oath
+    lvl: 5
+    types: [evocation]
+    casting: "Action"
+    components: "Verbal, somatic, environment"
+    effect: |-
+      Can only be cast so long as the caster is not of a deceptive, innoble, or cowardly spirit (Subject to GM.)
+
+      As an action, exposed to the sky during a storm, speak the runes of the thunderfather and invoke his deeds of honor, and strike true with a weapon attack at an enemy within range, and expend a rest die to invoke the mighty power. If you do so, a lightning bolt charges from the sky and down your weapon as it lands, dealing an extra 6d12 lightning damage, which is multiplied on a critical hit and cannot be blocked.
+
+      If this slays the creature, then the rest spell slot is restored.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '266'
+  - name: "Doom"
+    id: oath_doom
+    group: oath
+    lvl: 5
+    types: [necromancy, divination]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 15ft
+    effect: |-
+      As an action, curse a creature within range, forcing it to make a Wisdom save. On a failure, it becomes permanently cursed until a blessing spell is cast on it. While cursed, it has a -1d4 to saves and block checks, and cannot be hidden from scrying and detection spells.
+
+      Once while the target is doomed, the caster can force the doomed target to automatically fail its next save as a free action.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '267'
+  - name: "Holy Blade"
+    id: oath_holy_blade
+    group: oath
+    lvl: 5
+    types: [evocation, divination]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      Requires having a pious, zealous, fair, beautiful, wise, or sacred spirit (Subject to GM.)
+
+      As an action, bless a melee weapon, granting it an extra 2d8 radiant damage on attacks for the next hour. The damage is multiplied on a critical strike.
+    higher_levels: |-
+      At 6th spell slot level, increases bonus damage to 4d8.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '268'
+  - name: "Brimstone Blade"
+    id: oath_brimstone_blade
+    group: oath
+    lvl: 5
+    types: [evocation]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      Requires a dark, vengeful, warlike, or power-hungry spirit (subject to GM.)
+
+      As an action, infuse a melee weapon with grim and dark magic, causing its attacks to deal an extra 1d6 fire damage, 1d6 necrotic damage, and 1d6 force damage. Lasts for 1 hour.
+
+      If you sacrifice 1d4 HP by slicing your palm with the weapon, you may make it deal an extra 1d6 psychic or acid damage as well, chosen when casting the spell.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '269'
+  - name: "Dark Blade"
+    id: oath_dark_blade
+    group: oath
+    lvl: 5
+    types: [evocation, abjuration]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      Requires a cold, grim, fatalistic, or dire spirit ( Subject to GM.)
+
+      As an action, enchant a melee weapon for an hour, granting it +4d4 cold damage. The damage is multiplied on a critical hit. Unblocked attacks with the weapon hobble the target for 1 round.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '270'
+  - name: "Spirit Blade"
+    id: oath_spirit_blade
+    group: oath
+    lvl: 5
+    types: [evocation, enchantment]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Touch"
+    duration: 1 hour
+    effect: |-
+      Requires a hopeful, desperate, or heroic spirit (subject to GM.)
+
+      As an action, enchant a melee weapon, granting its attacks an extra 2d6 force damage which is multiplied on a critical strike, and granting the weapon the swift property(can attack as a bonus action.)
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '271'
+  - name: "Wine Ritual"
+    id: oath_wine_ritual
+    group: oath
+    lvl: 5
+    types: [transmutation, conjuration]
+    casting: 1 minute ritual
+    components: "Verbal, somatic, material(water or drink containers)"
+    range: 15ft
+    duration: 1 hour
+    effect: |-
+      As a minute long ritual, enchant up to 2d8 flasks, cups, or potions of drinkable water, transforming it into enchanted wine. You may lock a spell known in the process until rest, causing creatures that consume the wine to become subject to the spell's effects shortly after consuming it(each separately.)
+
+      On its own, the enchanted liquid heals 1d4+1 health, restores 1 fatigue, but is still alcoholic.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '272'
+  - name: "Sunspike"
+    id: oath_sunspike
+    group: oath
+    lvl: 5
+    types: [evocation]
+    casting: "Action"
+    components: "Verbal, somatic, environment, focus"
+    range: 40ft
+    effect: |-
+      As an action, while in radiant daylight, extend your focus and focus the power of the sun through your focus and at a target within range, making a ranged spell attack, dealing 5d12 + casting bonus radiant damage to the target, only halving the damage on a successful block.
+    higher_levels: |-
+      At 6th level, the range becomes sight.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '273'
+  - name: "Oak Priest's Staff"
+    id: oath_oak_priests_staff
+    group: oath
+    lvl: 5
+    types: [evocation, "transmutation"]
+    casting: "Action"
+    components: "Verbal, somatic, slot lock, weapon"
+    range: "Touch"
+    duration: "Slot lock"
+    effect: |-
+      As an action, lock the slot and enchant a staff or polearm until either the weapon is destroyed, or the spell is dismissed or dispelled. The enchanted staff gains the following:
+
+      * A +2 weapon bonus.
+      * Loses the unwieldy or inaccurate properties.
+      * Can be invoked as a bonus action to grant an ally within 30ft an instance of temporary block for 1 round.
+      * Can be invoked as a bonus action to grant an ally within 15ft 1d12 temporary health, which lasts up to 10 minutes.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '274'
+  - name: "Banish"
+    id: oath_banish
+    group: oath
+    lvl: 5
+    types: [evocation, conjuration, abjuration]
+    casting: "Action"
+    components: "Somatic, material(cloak or cape)"
+    range: "Self"
+    effect: |-
+      As an action, compel an extraplanar, summoned, or ethereal creature to make a Wisdom save, and for you to make an Arcana or Religion check. If the creature fails the save, it takes 5d10 force damage. If you critically succeed on the check, or if the creature critically fails the save, it is returned to its plane of origin.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '275'
+  - name: "Power Word: Halt"
+    id: oath_power_word_halt
+    group: oath
+    lvl: 5
+    types: [enchantment]
+    casting: "Action"
+    components: "Verbal"
+    range: 40ft
+    duration: "Special"
+    effect: |-
+      As an action, command all creatures in a cone to halt. All creatures that can hear and understand must make a Wisdom save, becoming commanded on a failure, allowing for them to repeat the save at the end of each consecutive turn. While commanded to halt, they remain still, forfeit their turn in waiting, but do not endanger themselves.
+
+      Can be cast as a reaction against incoming or fast velocity objects, stopping them instead.
+    higher_levels: |-
+      If cast using a 6th level slot, increases DC by 2, and range to all creatures of choice within 60ft.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '276'
+  - name: "Channel Energies"
+    id: oath_channel_energies
+    group: oath
+    lvl: 5
+    types: [evocation, enchantment, transmutation]
+    casting: "Action"
+    components: "Somatic"
+    range: 30ft
+    effect: |-
+      As an action, channel the life forces of all the creatures within range, choosing to either heal or harm each creature separately. The spell can deal 3d6 + casting bonus necrotic damage, heal 2d8 + casting bonus health, or deal 1d20 + casting bonus cold damage which is doubled against phantoms and illusory or ethereal creatures.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '277'
+  - name: "Deny"
+    id: oath_deny
+    group: oath
+    lvl: 6
+    types: [abjuration]
+    casting: "Reaction"
+    components: "Verbal, somatic, focus"
+    range: 30ft
+    effect: |-
+      As a reaction to a 4th or lower level spell being cast, within range or at a target within range, engulf a cone emanating from your palm in a muting power, negating spells and their effects within the cone until the start of your next turn.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '295'
+  - name: "Know Thyself"
+    id: oath_know_thyself
+    group: oath
+    lvl: 6
+    types: [divination]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: "Self"
+    duration: 1 hour
+    effect: |-
+      As an action, become fully aware of your soul for 1 hour, gaining the ability to choose a 15 as a result for d20 dice up to twice per turn.
+    passive: |-
+      You can always tell what is an illusion or phantom creature.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '296'
+  - name: "Curse of Plague"
+    id: oath_curse_of_plague
+    group: oath
+    lvl: 6
+    types: [necromancy, conjuration, divination]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 30ft
+    duration: "Until long rest, special"
+    effect: |-
+      As an action, curse a creature, which must be a foe of your oaths within range, forcing them to make a Wisdom and Constitution save. If either fails, the target is afflicted with a cursed plague, taking 1d4 poison damage and having a permanent 1 penalty to fatigue. A creature can transmit the plague to other foes of your oaths within 10ft, requiring them to also make the save. Every long rest, they must remake the save, increasing the fatigue floor by 1 on a failure.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '298'
+  - name: "Impose Terrain"
+    id: oath_impose_terrain
+    group: oath
+    lvl: 6
+    types: [evocation, conjuration, transmutation]
+    casting: "Full round action"
+    components: "Verbal, somatic, concentration, focus, 3 rest dice"
+    range: "Special"
+    duration: "Concentration"
+    effect: |-
+      As a full round action, spend 3 rest dice to invoke your focus, and impose your will on the world around you. The spells range is equal to 1d4 * 5ft per each total casting attribute point, and can either be a 100st cylinder centered on the caster, a 100ft radius sphere centered on a point within range, or a cone emanating from the focus out to range. The terrain within the affected area can be altered to the caster's liking, allowing earth, wood, stone and nature to bend and make paths, form semi-natural looking structures, difficult terrain, fortifications or supports, or repairing large stone structures to your liking, and causing water within the area to flow to the caster's liking, or obstructing water and repelling it around the affected area. Lasts for as long as you maintain concentration, allowing you to spend an action to repeat the effect in up to a 30ft radius sphere area within 100ft which overlaps the spell's area of effect.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '299'
+  - name: "Power Word: Truth"
+    id: oath_power_word_truth
+    group: oath
+    lvl: 6
+    types: [abjuration, enchantment]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 30ft
+    effect: |-
+      As an action, compel a creature within range to make 3 Wisdom saves, forcing a different effect of choice from the list below for each failed save:
+
+      * Force the target to truthfully answer a question of choice.
+      * Dispels all illusion effects affecting the target.
+      * Forces target to exit a shapeshifted or transmuted state.
+      * Force the target to exit altered or enhanced states.
+      * Force the creature to end all ongoing alchemical effects.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '301'
+  - name: "Power Word: Life"
+    id: oath_power_word_life
+    group: oath
+    lvl: 6
+    types: [abjuration]
+    casting: "Action"
+    components: "Verbal, somatic"
+    range: 15ft
+    effect: |-
+      Requires a loving spirit (Subject to GM.)
+
+      As an action, spend 1 rest die, granting a character a slightly more youthful appearance (down to middle age), 2d20 temporary health, restoring 4 rest dice, and extending their natural lifespan by half a year. Can only be cast once per long rest.
+
+      Alternatively can be used to heal a child or young creature as an action, removing disease and afflictions, healing wounds and missing limbs and digits, restoring sight and hearing, and healing them to full health.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '302'
+  - name: "Blinding Radiant Light"
+    id: oath_blinding_radiant_light
+    group: oath
+    lvl: 4
+    types: [necromancy, abjuration]
+    casting: "Action"
+    components: "Somatic, focus"
+    range: 80ft cone
+    effect: |-
+      As an action, cast a blinding radiant light in an 80ft cone with your focus, forcing enemies to make a Constitution save, becoming blinded for 2d4 rounds on a failure, and permanently on a critical failure. The light lingers from the caster for a while, treating the caster's environment as being during the day for the purposes of other spells and abilities, and granting them advantage on Perception and Insight checks for another 2 rounds.
+
+      The caster may choose to have the light deal 2d6 radiant damage to enemies hit.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '304'
+  - name: "Ring of Candles"
+    id: oath_ring_of_candles
+    group: oath
+    lvl: 4
+    types: [abjuration, conjuration]
+    casting: 10 minute ritual
+    components: "Verbal, somatic, material(8 torches, candles, or lanterns. Target item.)"
+    range: 10ft
+    effect: |-
+      As a 10 minute ritual, perform a ring of light ritual and attempt to empower a target item, weapon, spellbook, or tool set. The process requires a ring of candles or similar lights to truthfully invoke the 8 aspects of magic. The target item gains the following benefits, if applicable:
+
+      * If item has charges - Restore 1d8 charges.
+      * If item is focus - Gains an innate cantrip which the caster can use while wielding it. Only the last enchanted target item retains a usable cantrip.
+      * If item has a curse - Make an Arcana check to dispel it when casting.
+      * If item is a spell book - Make an Arcana check to convert a spell within to a scroll that you can use. DC is equal to 10 + 2 x the level of the spell. Reduce DC by 1 if you know what the spell is. If you do not know, pick randomly.
+      * If item is a tool or a tool set - Once per rest, a creature using these can ignore the rest dice cost of one of their actions.
+      * If item is a melee weapon: enchant it for 1d10 days to deal an extra 1d10 cold damage and be considered magical for the purposes of attacking spirits, undead, and aberrations.
+      * If it is a ranged weapon - Enchant it for 1d10 days, granting its attacks an extra 1d4 force damage, and giving it the chanted arrow maneuver(attack maneuver - as a bonus action, draw and make an attack, casting an action or bonus action casting time spell in the process, and treating the target of the weapon's attack as the target of the spell on a successful hit.)
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '306'

@@ -1,0 +1,68 @@
+[
+  {
+    "revised": {
+      "name": "Miasma Cloud",
+      "id": "question-arcane_miasma_cloud",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "arcane_miasma_cloud"
+      ],
+      "review_questions": [
+        "Does the 20-foot sphere describe a radius or diameter?",
+        "How far can the cloud move when its caster spends a bonus action?"
+      ]
+    }
+  },
+  {
+    "revised": {
+      "name": "Arcfire",
+      "id": "question-arcane_arcfire",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "arcane_arcfire"
+      ],
+      "review_questions": [
+        "With a level-5 slot, do the two extra initial charges override the base maximum of four charges or is the initial total capped at four?",
+        "Does a level-6 slot receive the level-5 benefits or have another effect?"
+      ]
+    }
+  },
+  {
+    "removed": {
+      "name": "Ritual Blade",
+      "id": "question-occult_ritual_blade",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "occult_ritual_blade"
+      ],
+      "review_questions": [
+        "The duration field is 2d4 + casting bonus rounds while the summoned weapon crumbles after 2d4 rounds. Which duration applies?"
+      ]
+    }
+  },
+  {
+    "removed": {
+      "name": "Thunder God's Wrath",
+      "id": "question-oath_thunder_god_s_wrath",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "oath_thunder_god_s_wrath"
+      ],
+      "review_questions": [
+        "The lightning-bolt effect gives a damage amount without an explicit damage type."
+      ]
+    }
+  }
+]

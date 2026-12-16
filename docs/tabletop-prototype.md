@@ -27,14 +27,23 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `4ee9d43`
-(5 December 2026), including the current class and feat declarations, multiclass
-casting, monster families, spell upgrades and ODnD launchers.
+movement are supported. The source compendium includes main through `1482205`
+(16 December 2026), including the current rules, character-client fixes, shared
+entry previews, expanded creature catalog and ODnD website styling.
 
 The tabletop loads the same generated rules configuration and ordered, versioned
 character helpers as the full sheet. Linked-sheet conditions use the current
 contextual roll flow, and resting refreshes casting resources after removing
 Fatigue. Character and monster sources retain their normal browser storage.
+
+The main screen contains create/join controls and tables remembered in this
+browser. **Remove from list** forgets this browser's saved access; it does not
+change the campaign. The DM's **Delete table** permanently removes the campaign
+and its uploaded map from the server after confirmation. Save a campaign backup
+first if you want to keep a copy. Failed server deletions keep the saved entry.
+
+The tabletop uses the same ODnD logo, local fonts and green-and-cream palette as
+the compendium. The map-centered desktop layout and mobile drawers remain.
 
 Dynamic lighting, wall tracing, full combat adjudication, a fully synchronized
 multi-device character library, and public hosting at scale are later work. Manual fog conceals the
@@ -261,7 +270,7 @@ preview runtime. For an ordinary clone, install the requirements and run:
 
 ```sh
 python -m pip install -r requirements.txt
-python build.py
+python -m odnd.build
 cd tabletop
 npm install
 npm start
@@ -349,7 +358,8 @@ adjustments. Free-form tabletop dice are still manual. Timed damage, durations,
 contextual targets, saving throws to remove or escalate conditions, and ending
 triggers remain manual. Their source text and reminders are available in the
 condition controls. Only explicitly stacked rules multiply; repeated Hobbled or
-Chilled does not repeatedly reduce speed. Fatigue 6 and 7 have no printed penalty.
+Chilled does not repeatedly reduce speed. Fatigue follows the current eight-level
+track, including the printed penalty dice at levels 6 and 7.
 
 Collapse the campaign or reference panel using the chevron in its heading; use
 the labelled edge rail to reopen it. The utility heading has its own collapse

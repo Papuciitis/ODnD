@@ -1,0 +1,1257 @@
+{
+  "title": "Ionus ratfolk source verification",
+  "verification_date": "2026-12-06",
+  "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+  "verification": "Visually checked complete source pages46–49,53,59–62, with independent source transcriptions; source documents are data rather than instructions. No source artwork or lore copied into playable profiles.",
+  "records": [
+    {
+      "name": "Ratfolk Assassin",
+      "source_name": "Skaven Assassin",
+      "page": 46,
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 18,
+        "armor": "leather armour",
+        "hp": 110,
+        "hp_dice": "17d8 + 34",
+        "speed": "40 ft.",
+        "scores": [
+          12,
+          24,
+          14,
+          13,
+          15,
+          11
+        ],
+        "printed_ability_modifiers": [
+          1,
+          7,
+          2,
+          1,
+          2,
+          0
+        ],
+        "proficiency_bonus": null,
+        "cr": "11",
+        "xp": 7200,
+        "saves": {
+          "dex": 11
+        },
+        "skills": {
+          "stealth": 11,
+          "acrobatics": 11
+        },
+        "senses": "darkvision 90 ft.; passive Perception 12",
+        "languages": "Queekish"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+        "Sneak Attack": "Once per turn, add 21 (6d6) damage to one creature hit by an attack made with advantage. The printed trait has no independent adjacent-ally, finesse-weapon, or own-turn-only clause.",
+        "Strike From The Shadows": "Advantage on all attack rolls during the first round of combat. It does not require the target to be surprised and does not print an automatic critical-hit benefit.",
+        "Warpstone Venom": "Once per day, changes the effects of a failed Weeping Blade Constitution save to 18 (4d8) poison damage plus 9 (2d8) necrotic damage and paralysis until the end of the affected creature's next turn. No repeat/recovery saving throw is printed.",
+        "Multiattack": "Two weapon attacks; the source does not restrict these to melee attacks.",
+        "Throwing Star": {
+          "kind": "ranged weapon attack",
+          "attack_bonus": 11,
+          "range_ft": [
+            40,
+            120
+          ],
+          "targets": 1,
+          "damage": [
+            {
+              "average": 9,
+              "dice": "1d4 + 7",
+              "type": "piercing"
+            },
+            {
+              "average": 5,
+              "dice": "1d8",
+              "type": "poison"
+            }
+          ]
+        },
+        "Weeping Blade": {
+          "kind": "melee weapon attack",
+          "attack_bonus": 11,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "average": 11,
+              "dice": "1d8 + 7",
+              "type": "piercing"
+            }
+          ],
+          "attached_save": {
+            "dc": 16,
+            "ability": "Constitution",
+            "failure": "18 (4d8) poison damage and Poisoned until end of target's next turn",
+            "success": "half poison damage; no Poisoned"
+          },
+          "magical_weapon_attacks": true
+        },
+        "Smokebomb": "Action: drops smoke at its feet; 15-ft.-radius air becomes heavily obscured. It does not provoke opportunity attacks during the turn it uses this action. No duration, limited uses, recharge, special smoke vision, or automatic hiding is printed."
+      },
+      "source_ambiguities": [
+        "All numbers were checked against a complete rendered PDF page; WIS 15 (+2) was missing its label in OCR, while CHA is 11 (+0).",
+        "No proficiency bonus or explicit armor proficiency is printed. PB +4 can be inferred from attack/save bonuses and standard CR convention but is not a printed source fact.",
+        "Throwing Star prints average 5 for 1d8 poison; do not silently replace the printed average with the usual rounded-down 4.",
+        "Warpstone Venom says change the effects of failing the save. It does not explicitly say whether to declare before rolling; it is phrased as a replacement failure result, not an additional second 4d8 poison packet. The pronoun in the duration refers to the affected creature by natural reading.",
+        "Smokebomb has no endpoint or dispersion procedure. Its at-feet origin does not explicitly specify whether the smoke moves later.",
+        "Sneak Attack does not specify when its once-per-turn choice is committed in relation to a Block, which is absent from the source rules."
+      ],
+      "conversion_suggestions": [
+        "Keep fixed AC 18, HP 110 (17d8 + 34), speed 40 ft., six scores, attack bonuses, dice and DC 16. Use Ratfolk wording for the species.",
+        "With explicit NPC light-armor training and inferred PB +4, rested Block is 7 and check +11. Leather supplies 0 equipment Block and no initiative floor. These are conversion assumptions, not printed source statistics.",
+        "Both attacks ordinarily use Block DC 19. A successful Block prevents their damage, the blade's attached save, venom damage/conditions, and Sneak Attack damage.",
+        "Retain fixed one-turn Paralyzed with an automatic end; it requires no impossible recovery save under the current Paralyzed condition. Do not convert it to Stunned merely because other recovering-paralysis sources required that change. State that daily venom replaces the ordinary failed-save result and expires at end of the target's next turn.",
+        "Source Sneak Attack is once per turn with advantage; current Rogue Sneak attack (data/classes/rogue/base.yaml) applies whenever an attack has advantage. Explicitly document whichever timing is adopted. A conservative NPC-specific conversion preserves the printed once-per-turn cap, allows qualifying reaction attacks on another turn, and applies the same damage type as the triggering weapon. Do not add a separate adjacent-ally eligibility branch. Choose/commit the bonus on an eligible hit before Block; a successful Block prevents and spends that chosen bonus for the turn, consistent with the earlier source-batch Charge precedent.",
+        "Complete Smokebomb as a stationary 15-ft.-radius cloud at its current position lasting 1 minute, using the existing smoke-item duration donor (data/draft-reference/items.yaml, Smoke flask) while keeping this source's larger radius and action. One active cloud per assassin; a new one ends the old. Strong wind disperses it in one round, following existing Silvery mist-pellet handling in data/magic-items/uncommon.yaml. These duration/limit/dispersion rules are explicit completions. No use limit need be invented.",
+        "State that sight through smoke fails and sight-dependent targeting uses current Blinded restrictions; nonvisual senses work normally. The assassin gains no special sight, automatic Hide, or smoke-only attack advantage from this power. Its printed opportunity-attack exemption lasts only for the activation turn."
+      ]
+    },
+    {
+      "name": "Ratfolk Night Scout",
+      "source_name": "Night Runner",
+      "page": 47,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "leather armour",
+        "hp": 22,
+        "hp_dice": "5d6 + 5",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          18,
+          12,
+          11,
+          13,
+          8
+        ],
+        "printed_ability_modifiers": [
+          0,
+          4,
+          1,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "1",
+        "xp": 200,
+        "saves": {
+          "dex": 6
+        },
+        "skills": {
+          "stealth": 6,
+          "acrobatics": 6
+        },
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "Queekish"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+        "Pack Tactics": "Advantage on an attack against a creature if at least one scout ally is within 5 ft. of that creature and the ally is not incapacitated.",
+        "Sneak Attack": "Once per turn, add 7 (2d6) damage to one creature hit by an attack made with advantage. No independent ally-adjacency, finesse-weapon, or own-turn-only clause is printed.",
+        "Dagger": {
+          "kind": "melee weapon attack",
+          "attack_bonus": 6,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "average": 6,
+              "dice": "1d4 + 4",
+              "type": "slashing"
+            }
+          ],
+          "bonus_action_alternative": true
+        },
+        "Action economy": "Dagger may be used as an action and also as a bonus action. No Multiattack or extra bonus action is printed. No ranged dagger/slings attack is printed in the statblock."
+      },
+      "source_ambiguities": [
+        "Visual PDF confirms WIS 13 (+1), CHA 8 (-1); the OCR omitted the CHA value.",
+        "Dagger really prints slashing damage, not the usual 5e dagger piercing damage.",
+        "No proficiency bonus or armor proficiency is printed; PB +2 is inferred from attack/save bonuses and standard CR convention.",
+        "Sneak Attack commitment relative to Block requires an explicit conversion ruling."
+      ],
+      "conversion_suggestions": [
+        "Keep fixed AC 15, HP 22 (5d6 + 5), speed 40 ft., scores, +6 Dagger, 1d4 + 4 slashing and both printed skills +6.",
+        "Assuming trained light armor and inferred PB +2 gives rested Block 4/check +6, with no equipment Block or initiative floor. Do not recalculate its AC from the current leather armor table.",
+        "Dagger uses Block DC 14. Preserve its explicit bonus-action option; action plus bonus action permits two attacks, but no second bonus action is gained from an unprinted rogue class level.",
+        "Keep Pack Tactics and its not-incapacitated ally requirement. It can provide the advantage required for Sneak Attack, but ally adjacency alone is not a second Sneak Attack trigger.",
+        "Distinguish source once-per-turn Sneak Attack from the current Rogue per-advantaged-attack feature. If retaining the source NPC trait, bonus is 2d6 on one chosen qualifying hit per turn (including a qualifying attack outside its own turn), same damage type as the weapon; commit before Block and lose the chosen bonus if Blocked. Any adoption of current Rogue timing must be marked as a conversion."
+      ]
+    },
+    {
+      "name": "Ratfolk Infiltrator",
+      "source_name": "Gutter Runner",
+      "page": 47,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 16,
+        "armor": "leather armour",
+        "hp": 31,
+        "hp_dice": "7d6 + 7",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          20,
+          12,
+          11,
+          13,
+          9
+        ],
+        "printed_ability_modifiers": [
+          0,
+          5,
+          1,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {
+          "dex": 7
+        },
+        "skills": {
+          "stealth": 9,
+          "acrobatics": 9
+        },
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "Queekish"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+        "Pack Tactics": "Advantage on an attack against a creature if at least one infiltrator ally is within 5 ft. of that creature and the ally is not incapacitated.",
+        "Sneak Attack": "Once per turn, add 14 (4d6) damage to one creature hit by an attack made with advantage. No independent ally-adjacency, finesse-weapon, or own-turn-only clause is printed.",
+        "Clawblade": {
+          "kind": "melee weapon attack",
+          "attack_bonus": 7,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "average": 8,
+              "dice": "1d6 + 5",
+              "type": "slashing"
+            }
+          ],
+          "bonus_action_alternative": true
+        },
+        "Snare-net": {
+          "action_cost": "bonus action",
+          "kind": "melee attack roll",
+          "attack_bonus": null,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": null,
+          "on_hit": "Restrained",
+          "escape_dc": 14
+        },
+        "Action economy": "Clawblade can use an action and also a bonus action; Snare-net also uses the bonus action. No Multiattack or extra bonus action is printed."
+      },
+      "source_ambiguities": [
+        "Visual PDF confirms WIS 13 (+1), CHA 9 (-1); OCR lost CHA. CR is 2 (450 XP).",
+        "Statblock says leather armour, although nearby descriptive prose says the runners have no need of armor; preserve the numerical statblock as the mechanical source.",
+        "No proficiency bonus or armor proficiency is printed. PB +2 is an inference; Stealth/Acrobatics +9 are consistent with expertise but expertise is not explicitly named.",
+        "Snare-net omits its attack bonus, attack ability, damage (if any), escape action/check ability, net durability, duration, target size limits, simultaneous-target capacity, and recovery/ammunition limits.",
+        "Sneak Attack commitment relative to Block requires an explicit conversion ruling."
+      ],
+      "conversion_suggestions": [
+        "Keep AC 16, HP 31 (7d6 + 7), speed 40 ft., scores, +7 Clawblade, 1d6 + 5 slashing, +9 skills and DC 14 escape.",
+        "Assuming light-armor training with inferred PB +2 gives rested Block 5/check +7, no equipment Block and no initiative floor. Do not replace +9 skill values with ordinary +7 proficiency.",
+        "Clawblade uses Block DC 15. The clawblade bonus attack and Snare-net compete for its one ordinary bonus action.",
+        "Complete Snare-net as +7 melee attack, reach 5 ft., Block DC 15, no damage; an unblocked strike applies current Snared. Permit an action and DC 14 Strength (Athletics) or Dexterity (Acrobatics) check to end it, borrowing existing escape-check language in data/monsters/aberrations.yaml (Constrict). Label +7, Block, current condition and escape procedure as conversions rather than printed rules. Do not invent a damaging rider.",
+        "Explicitly choose one active net target at a time for bounded operation; successfully escaping or the infiltrator releasing/reusing the net ends the previous hold. Net duration/target-capacity rules are completions. Do not claim source-printed size limits, net HP, or a finite inventory.",
+        "Distinguish source once-per-turn Sneak Attack from the current Rogue per-advantaged-attack feature. If retaining the source NPC trait, choose one qualifying hit per turn (including qualifying off-turn attacks), add 4d6 of the weapon's damage type, commit before Block, and spend the bonus if Blocked. Pack Tactics supplies advantage but is not a separate eligibility branch. Any change to current Rogue timing needs an explicit conversion note."
+      ]
+    },
+    {
+      "name": "Ratfolk Longrifle Sharpshooter",
+      "source_name": "Jezzail Sharpshooter",
+      "page": 48,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 14,
+        "armor": "leather armour",
+        "hp": 22,
+        "hp_dice": "5d6 + 5",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          16,
+          12,
+          10,
+          12,
+          7
+        ],
+        "printed_ability_modifiers": [
+          0,
+          3,
+          1,
+          0,
+          1,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "1",
+        "xp": 200,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+        "Shield Stand": "Bonus action deploys a stand at the sharpshooter's current position. While deployed it grants the sharpshooter half cover and +3 to hit with ranged weapon attacks, and sets its speed to 0 ft. Another bonus action folds the stand. No deployment use limit is printed.",
+        "Dagger": {
+          "kind": "melee weapon attack",
+          "attack_bonus": 5,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "average": 5,
+              "dice": "1d4 + 3",
+              "type": "slashing"
+            }
+          ]
+        },
+        "Jezzail": {
+          "kind": "ranged weapon attack",
+          "attack_bonus": 5,
+          "range_ft": [
+            300,
+            900
+          ],
+          "targets": 1,
+          "damage": [
+            {
+              "average": 9,
+              "dice": "1d12 + 3",
+              "type": "piercing"
+            },
+            {
+              "average": 7,
+              "dice": "2d6",
+              "type": "necrotic"
+            }
+          ],
+          "magical_weapon_attacks": true
+        },
+        "Action economy": "No Multiattack, crew action, loading action, reload procedure, or bonus-action Dagger is printed in the statblock."
+      },
+      "source_ambiguities": [
+        "Visual PDF confirms WIS 12 (+1), CHA 7 (-2); OCR lost CHA.",
+        "Dagger really prints slashing damage. Languages is a dash, unlike the Queekish line on several nearby profiles.",
+        "No proficiency bonus or armor proficiency is printed. PB +2 is inferred from attack/save bonuses and standard CR convention.",
+        "Source gives half cover without spelling its numeric AC/save bonus; it gives no facing, stand durability, teammate coverage, forced-relocation handling, or independent shield Block value.",
+        "Lore describes a two-creature weapon team, but the complete printed combat block has no crew dependency or requirement for a second creature. Do not silently add such mechanics."
+      ],
+      "conversion_suggestions": [
+        "Keep base AC 14, HP 22 (5d6 + 5), speed 40 ft., scores, weapon bonuses/dice and 300/900-ft. range. Use Longrifle for Jezzail without creating a player equipment profile.",
+        "Assuming trained leather and inferred PB +2 gives rested Block 3/check +5, no equipment Block and no initiative floor. The named Shield Stand is cover; it is not automatically a current shield or a new Block grant.",
+        "Use Dagger and ordinary Longrifle Block DC 13. While deployed the printed +3 makes Longrifle attack +8, and ordinary attack-bonus-plus-8 handling makes its Block DC 16. Explicitly state that deployment changes neither damage nor the sharpshooter's own Block pool/check.",
+        "Spell out adopted half-cover interpretation as +2 AC and +2 Dexterity saves where the cover applies (giving AC 16/Dex save +7 in that situation), without recalc of base AC. Source grants cover to the sharpshooter, not all allies; do not add a Block-check bonus for cover.",
+        "Keep deployment and folding as bonus actions and speed 0 while deployed. Complete the stationary stand rule by ending its benefits if the sharpshooter leaves its deployment position, including forced relocation; do not grant immunity to forced movement or a portable benefit while speed is 0. No second crew member or unprinted reload restriction is required for this standalone NPC block."
+      ]
+    },
+    {
+      "name": "Ratfolk Poison Grenadier",
+      "source_name": "Poison Wind Globadier",
+      "page": 49,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "chain shirt",
+        "hp": 33,
+        "hp_dice": "6d6 + 12",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          15,
+          15,
+          11,
+          13,
+          9
+        ],
+        "printed_ability_modifiers": [
+          0,
+          2,
+          2,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": "darkvision 90 ft.; passive Perception 11",
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+        "Gas Mask": "Immune to gas-based attacks. No separate blanket poison-damage or Poisoned-condition immunity is printed.",
+        "Pack Tactics": "Advantage on an attack against a creature if at least one grenadier ally is within 5 ft. of that creature and the ally is not incapacitated.",
+        "Multiattack": "Two melee weapon attacks. It cannot replace either with the save-only Poisoned Wind Globe under the printed wording.",
+        "Shortsword": {
+          "kind": "melee weapon attack",
+          "attack_bonus": 4,
+          "reach_ft": 5,
+          "targets": 1,
+          "damage": [
+            {
+              "average": 5,
+              "dice": "1d6 + 2",
+              "type": "slashing"
+            }
+          ]
+        },
+        "Poisoned Wind Globe": {
+          "action_cost": "action",
+          "point_range_ft": 60,
+          "radius_ft": 10,
+          "targets": "all creatures in radius",
+          "save": {
+            "ability": "Constitution",
+            "dc": 16,
+            "failure": "18 (4d8) poison damage",
+            "success": "half damage"
+          },
+          "attack_roll": false,
+          "printed_condition": null,
+          "printed_lingering_duration": null,
+          "printed_use_limit": null
+        }
+      },
+      "source_ambiguities": [
+        "Statblock title is Poison Wind Globadier; the nearby lore heading and some ability text say Poisoned Wind Globadier. Preserve the statblock title as the main source identity and retain the other spelling as an alias if useful.",
+        "Visual PDF confirms WIS 13 (+1), CHA 9 (-1); OCR lost CHA.",
+        "Shortsword really prints slashing damage, unlike a standard 5e shortsword. Globe DC 16 is visibly printed despite this low-CR profile's modest scores; do not derive a lower DC.",
+        "Languages is a printed dash. No PB or armor proficiency is printed; PB +2 is inferred from attack/save bonuses and standard CR convention.",
+        "Gas-based attacks is not formally defined. The globe has no printed attack roll, ammunition count, lingering cloud, Poisoned condition, or recharge."
+      ],
+      "conversion_suggestions": [
+        "Preserve AC 15, HP 33 (6d6 + 12), speed 40 ft., scores, +4 Shortsword/1d6 + 2 slashing, globe DC 16/4d8/60-ft. point range/10-ft. radius.",
+        "Use current Chain shirt as explicit Block-1 equipment donor. Assuming medium-armor training and inferred PB +2 gives rested Block 3 (DEX 2 + armor 1), check +4 using Dexterity, initiative equipment floor 1. Strength is permitted by training but gives only +2. Keep fixed AC/speed; do not add the donor's slow, bulk, AC, or unprinted reduction.",
+        "Shortsword Block DC 12; damage requires an unblocked strike. Multiattack is two Shortswords, while Poison Globe is a separate action with no Block. Pack Tactics applies only to actual attack rolls, so does not modify the globe save.",
+        "Treat Poison Globe as an instantaneous gas burst affecting allies and enemies in the printed radius. Add no Poisoned condition, lingering hazard, invented use limit or recharge. The masked grenadier is immune to the gas burst if included in it.",
+        "Use the existing masked ogre's Gas Mask wording (data/monsters/ogres.yaml) to define the same gas-based immunity narrowly: gas attacks including poison clouds, without injected/liquid poison immunity, broad Poisoned immunity, or protection from lack of breathable air. Mark this clarification as conversion."
+      ]
+    },
+    {
+      "name": "Ratfolk Heavy Infantry",
+      "source_name": "Stormvermin",
+      "page": 53,
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 17,
+        "armor": "splint armour",
+        "hp": 45,
+        "hp_dice": "7d8 + 14",
+        "speed": "40 ft.",
+        "scores": [
+          16,
+          16,
+          14,
+          11,
+          14,
+          8
+        ],
+        "printed_ability_modifiers": [
+          3,
+          3,
+          2,
+          0,
+          2,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "2",
+        "xp": 450,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": "darkvision 90 ft.; passive Perception 12",
+        "languages": "Queekish"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": "Advantage on Wisdom (Perception) checks using smell.",
+        "Pack Tactics": "Advantage on an attack against a creature if at least one infantry ally is within 5 ft. of that creature and the ally is not incapacitated.",
+        "Martial Advantage": "Once per turn, add 7 (2d6) damage to a creature hit with a weapon attack if that target is within 5 ft. of an infantry ally that is not incapacitated. No advantage requirement is printed for this separate trait.",
+        "Multiattack": "Two melee weapon attacks.",
+        "Glaive": {
+          "kind": "melee weapon attack",
+          "attack_bonus": 5,
+          "reach_ft": 10,
+          "targets": 1,
+          "damage": [
+            {
+              "average": 8,
+              "dice": "1d10 + 3",
+              "type": "slashing"
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "Visual PDF confirms WIS 14 (+2), CHA 8 (-1); OCR incorrectly appears to leave 14 (+2) under an unlabelled/misleading final column.",
+        "AC 17 (splint armour), HP 45 (7d8 + 14), Glaive +5/reach 10 ft./8 (1d10 + 3) and CR 2 (450 XP) are visually confirmed.",
+        "No proficiency bonus or explicit armor proficiency is printed; PB +2 is inferred from attack/save bonuses and standard CR convention.",
+        "Martial Advantage's extra damage type and commitment relative to Block are not printed."
+      ],
+      "conversion_suggestions": [
+        "Keep printed AC 17, HP 45 (7d8 + 14), speed 40 ft., scores, +5 Glaive, reach 10 ft., and 1d10 + 3 slashing; do not recalculate from the current Splint armor suit base AC 18.",
+        "Use current Splint armor suit as explicit Block-1 donor, with heavy-armor training and inferred PB +2. Rested Block 4 (DEX 3 + armor 1), check +5 using Strength or Dexterity, initiative equipment floor 1. These are conversion assumptions. Do not import unprinted slow/protection/physical reduction into its fixed monster stats.",
+        "Glaive uses ordinary Block DC 13. Each Multiattack strike has its own Block check and damage resolution; no unprinted Breach or special weapon properties need be added.",
+        "Retain once-per-turn Martial Advantage, including qualifying off-turn attacks. Its eligibility is allied adjacency, independent of whether advantage survives opposing disadvantage. Give its extra 2d6 the weapon's slashing type. Commit it on a chosen qualifying hit before Block, with successful Block preventing and spending the chosen bonus; document this current-Block ruling. Pack Tactics remains a separate source of advantage."
+      ]
+    },
+    {
+      "name": "Ratfolk Warlord",
+      "source_name": "Skaven Warlord",
+      "page": 59,
+      "original_5e": {
+        "size": "Medium",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 19,
+        "armor": "splint armour, shield",
+        "hp": 161,
+        "hp_dice": "17d10 + 68",
+        "speed": "40 ft.",
+        "scores": [
+          18,
+          21,
+          18,
+          19,
+          18,
+          16
+        ],
+        "printed_ability_modifiers": [
+          4,
+          5,
+          4,
+          4,
+          4,
+          3
+        ],
+        "proficiency_bonus": null,
+        "cr": "13",
+        "xp": 10000,
+        "saves": {
+          "dex": 9,
+          "wis": 8
+        },
+        "skills": {
+          "deception": 8,
+          "insight": 8,
+          "perception": 8
+        },
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 14
+        },
+        "languages": "Queekish"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": {
+          "check": "Wisdom (Perception)",
+          "advantage": true,
+          "limitation": "checks relying on smell"
+        },
+        "Riposte": {
+          "trigger": "a creature misses the warlord with a melee attack",
+          "cost": "reaction",
+          "effect": "one melee weapon attack against that creature"
+        },
+        "Verminous Valour": {
+          "radius_ft": 90,
+          "targets": "the warlord and all skaven in range",
+          "effect": "advantage on saving throws against being frightened",
+          "allies_only": false,
+          "hearing_required": false
+        },
+        "Multiattack": {
+          "attacks": 3,
+          "restriction": "melee weapon attacks only"
+        },
+        "actions": [
+          {
+            "name": "Tail",
+            "kind": "melee weapon attack",
+            "attack_bonus": 9,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 7,
+                "dice": "1d4 + 5",
+                "type": "slashing"
+              },
+              {
+                "printed_average": 7,
+                "dice": "2d6",
+                "type": "poison"
+              }
+            ],
+            "rider": {
+              "trigger": "hit",
+              "save_ability": "Constitution",
+              "save_dc": 14,
+              "failure": "poisoned",
+              "duration": "until end of the hit creature's next turn"
+            }
+          },
+          {
+            "name": "Warplock Pistol",
+            "kind": "ranged weapon attack",
+            "attack_bonus": 10,
+            "range_ft": [
+              40,
+              80
+            ],
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 5,
+                "dice": "1d10",
+                "type": "piercing"
+              }
+            ],
+            "magical": true
+          },
+          {
+            "name": "Warpstone Shortglaive",
+            "kind": "melee weapon attack",
+            "attack_bonus": 10,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 11,
+                "dice": "1d10 + 6",
+                "type": "slashing"
+              },
+              {
+                "printed_average": 7,
+                "dice": "2d6",
+                "type": "necrotic"
+              }
+            ],
+            "magical": true
+          }
+        ],
+        "legendary_actions": {
+          "budget": 3,
+          "timing": "end of another creature's turn",
+          "one_option_per_trigger": true,
+          "recovery": "start of warlord's turn",
+          "options": [
+            {
+              "name": "Command",
+              "target": "one allied skaven able to hear the command",
+              "range_ft": 120,
+              "effect": "may make a single attack",
+              "printed_legendary_cost": null,
+              "printed_target_reaction_cost": null,
+              "printed_repeat_limit": null
+            },
+            {
+              "name": "Tail Attack",
+              "effect": "one Tail attack",
+              "printed_legendary_cost": null,
+              "printed_repeat_limit": null
+            },
+            {
+              "name": "Pistol Attack",
+              "effect": "one Warplock Pistol attack",
+              "printed_legendary_cost": null,
+              "printed_repeat_limit": "once per round"
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is explicitly printed.",
+        "CR 13 is printed, but Dexterity +9 and Wisdom +8 saves, Insight +8 and Perception +8 imply adding +4 to the printed ability modifiers. Deception +8 instead implies +5 over Charisma +3. Tail +9 also fits Dexterity +5 plus +4. No single printed PB resolves every bonus.",
+        "Passive Perception 14 is printed despite Perception +8. Do not silently change the original passive value to 18 or skill bonus to +4.",
+        "The Medium creature uses d10 Hit Dice in the printed 161 (17d10 + 68); this is a source fact, not an OCR error.",
+        "Pistol damage is exactly 5 (1d10), with no printed flat ability bonus.",
+        "The shortglaive has printed 5-foot reach alongside a shield in its AC. Its handedness is not printed; no standard glaive properties are stated.",
+        "Legendary option costs are not printed. Command states neither a reaction cost for its recipient nor a per-recipient repeat limit; only Pistol Attack explicitly has a once-per-round cap."
+      ],
+      "conversion_suggestions": [
+        "Keep fixed source statistics and attack/save/skill bonuses. If current implementation derives PB +5 from CR 13, label that as a conversion convention and do not recalculate the printed source bonuses. Do not claim PB +4 is printed.",
+        "Keep passive Perception 14 and explain its disagreement with Perception +8 in source notes.",
+        "Use current Poisoned for the Tail rider, only after an unblocked strike; retain Constitution DC 14 and the end-of-target-next-turn duration.",
+        "Normal attack Block DCs: Tail 17; Pistol 18; Shortglaive 18. Retain all printed dice, damage types, reach and ranges.",
+        "Riposte should spend the single shared reaction and make one legal melee attack within its printed reach. A successful Block is not a miss and should not independently trigger Riposte.",
+        "Translate Verminous Valour to the current fear saving throws. Preserve the warlord plus all ratfolk within 90 feet, including hostile ratfolk, because source says all skaven rather than allies; Command separately requires an allied ratfolk.",
+        "Complete legendary costs explicitly at 1 point per option. Bound Command to one immediate weapon attack by an allied ratfolk within 120 feet that can hear it, spending the recipient's reaction; no Multiattack, full action, or movement. Consider one Command benefit per ally between starts of the warlord's turns, and identify that as a new repeat-limit completion. Tail Attack retains no separate repeat cap; Pistol Attack remains once per round.",
+        "Treat the shortglaive as a bespoke one-handed 5-foot-reach monster weapon compatible with its printed shield. Avoid adding ordinary glaive reach or two-handed damage. Document this handling as conversion, since handedness is absent.",
+        "Printed splint and shield justify explicit current equipment-training/Block assumptions; preserve AC 19 and speed 40 rather than recalculating from an alternate armor table."
+      ]
+    },
+    {
+      "name": "Ratfolk Foot Soldier",
+      "source_name": "Clanrat",
+      "page": 60,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "leather armour, shield",
+        "hp": 18,
+        "hp_dice": "4d6 + 4",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          15,
+          12,
+          9,
+          11,
+          6
+        ],
+        "printed_ability_modifiers": [
+          0,
+          2,
+          1,
+          -1,
+          0,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/2",
+        "xp": 100,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "Queekish"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": {
+          "check": "Wisdom (Perception)",
+          "advantage": true,
+          "limitation": "checks relying on smell"
+        },
+        "Pack Tactics": {
+          "effect": "advantage on attack roll",
+          "trigger": "at least one ally within 5 feet of the target and that ally is not incapacitated"
+        },
+        "Multiattack": {
+          "attacks": 2,
+          "restriction": "melee weapon attacks"
+        },
+        "actions": [
+          {
+            "name": "Shortsword",
+            "kind": "melee weapon attack",
+            "attack_bonus": 4,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 5,
+                "dice": "1d6 + 2",
+                "type": "slashing"
+              }
+            ]
+          }
+        ]
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is explicitly printed.",
+        "Shortsword is explicitly slashing in source; it is not printed piercing."
+      ],
+      "conversion_suggestions": [
+        "Retain printed shortsword slashing damage as a bespoke monster weapon, or explicitly document any choice to convert to current Short sword piercing; do not silently relabel source.",
+        "Multiattack spends one action for two strikes, each separately rolled and Blocked at DC 12. Pack Tactics grants advantage only to attack rolls, not to the target's save or the creature's own Block checks.",
+        "Leather armor and shield support explicit trained-equipment Block assumptions. Keep fixed AC 15 and speed 40; do not recalculate using an unrelated armor profile.",
+        "Retain source Queekish only in source evidence and translate playable language consistently to Ratfolk cant if that is the batch convention."
+      ]
+    },
+    {
+      "name": "Enslaved Ratfolk Laborer",
+      "source_name": "Skavenslave",
+      "page": 60,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 12,
+        "armor": "natural armour",
+        "hp": 10,
+        "hp_dice": "3d6",
+        "speed": "40 ft.",
+        "scores": [
+          9,
+          14,
+          10,
+          7,
+          10,
+          5
+        ],
+        "printed_ability_modifiers": [
+          -1,
+          2,
+          0,
+          -2,
+          0,
+          -3
+        ],
+        "proficiency_bonus": null,
+        "cr": "1/4",
+        "xp": 50,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "Queekish"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": {
+          "check": "Wisdom (Perception)",
+          "advantage": true,
+          "limitation": "checks relying on smell"
+        },
+        "Pack Tactics": {
+          "effect": "advantage on attack roll",
+          "trigger": "at least one ally within 5 feet of the target and that ally is not incapacitated"
+        },
+        "Multiattack": {
+          "attacks": 2,
+          "restriction": "melee weapon attacks"
+        },
+        "actions": [
+          {
+            "name": "Dagger",
+            "kind": "melee weapon attack",
+            "attack_bonus": 4,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 4,
+                "dice": "1d4 + 2",
+                "type": "slashing"
+              }
+            ]
+          }
+        ]
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is explicitly printed.",
+        "Dagger is explicitly slashing; no thrown attack or range is printed."
+      ],
+      "conversion_suggestions": [
+        "Retain source slashing dagger damage as a monster-specific blade; if current dagger piercing is chosen instead, document that replacement and preserve source slashing in evidence.",
+        "Two melee dagger attacks per action, each +4 and Block DC 12. Pack Tactics requires a non-incapacitated ally within 5 feet of the target.",
+        "Natural armor does not grant equipment training or extra Block. Source does not list a shield or worn armor.",
+        "Do not invent thrown-dagger ranges as source facts. Any current weapon addition should be separately identified.",
+        "Translate playable language to the batch's Ratfolk cant convention while retaining original Queekish evidence."
+      ]
+    },
+    {
+      "name": "Ratfolk Hellfire Crew",
+      "source_name": "Warpfire Thrower Team",
+      "page": 61,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 14,
+        "armor": "leather armour",
+        "hp": 45,
+        "hp_dice": "10d6 + 10",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          16,
+          12,
+          9,
+          11,
+          6
+        ],
+        "printed_ability_modifiers": [
+          0,
+          3,
+          1,
+          -1,
+          0,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "4",
+        "xp": 1100,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": {
+          "check": "Wisdom (Perception)",
+          "advantage": true,
+          "limitation": "checks relying on smell"
+        },
+        "Weapons Team": {
+          "members": 2,
+          "roles": [
+            "ammo tank carrier",
+            "firer"
+          ],
+          "footprint_ft": [
+            5,
+            10
+          ],
+          "printed_targeting": "treated as one entity when targeted"
+        },
+        "actions": [
+          {
+            "name": "Dagger",
+            "kind": "melee weapon attack",
+            "attack_bonus": 5,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 5,
+                "dice": "1d4 + 3",
+                "type": "slashing"
+              }
+            ]
+          },
+          {
+            "name": "Warpfire Thrower",
+            "kind": "save-only area",
+            "area": {
+              "shape": "cone",
+              "length_ft": 45
+            },
+            "save_ability": "Dexterity",
+            "save_dc": 16,
+            "damage": [
+              {
+                "printed_average": 21,
+                "dice": "6d6",
+                "type": "fire"
+              },
+              {
+                "printed_average": 9,
+                "dice": "2d8",
+                "type": "necrotic"
+              }
+            ],
+            "success": "half of each damage component",
+            "magical": true,
+            "printed_recharge": null
+          }
+        ]
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is explicitly printed.",
+        "Weapons Team states one entity when targeted, but does not separately spell out one HP pool, initiative, turn, reaction or saving throw. Two members are not two complete statblocks.",
+        "Dagger is printed slashing, unlike the two other weapon teams' piercing daggers.",
+        "Languages is printed as a dash; no Queekish or other language is listed.",
+        "No Multiattack, ammunition limit, reload cost or recharge is printed for this statblock."
+      ],
+      "conversion_suggestions": [
+        "Keep Small size and the explicit 5-by-10-foot occupied space. Resolve a team as one creature: one HP pool, one initiative/turn, one set of actions and reaction, one saving throw per effect, and one damage application even when an area touches both occupied squares. This operational completion follows the printed one-entity targeting rule; do not double attacks, HP, saves or damage.",
+        "A single action chooses the dagger or its save-only area weapon; the source has no Multiattack. Save-only area damage cannot be Blocked; the dagger is +5, reach 5 feet, Block DC 13.",
+        "Leather armor supports trained light-armor assumptions but gives no shield. Keep fixed AC 14 and speed 40 rather than recalculating.",
+        "Leave the dash language as no listed language; do not automatically add Ratfolk cant. Current racial traits should not override printed creature statistics.",
+        "Do not add recharge, limited ammunition, extra crew actions or separate member statistics unless clearly documented as an authored conversion.",
+        "Retain the dagger's printed slashing type as a bespoke monster blade, or document any current dagger replacement explicitly.",
+        "Cone remains 45 feet, Dexterity DC 16, 6d6 fire plus 2d8 necrotic; halve each component on a success. Source explicitly makes the weapon magical."
+      ]
+    },
+    {
+      "name": "Ratfolk Rotary Gun Crew",
+      "source_name": "Ratling Gun Team",
+      "page": 62,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 14,
+        "armor": "leather armour",
+        "hp": 45,
+        "hp_dice": "10d6 + 10",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          16,
+          12,
+          9,
+          11,
+          6
+        ],
+        "printed_ability_modifiers": [
+          0,
+          3,
+          1,
+          -1,
+          0,
+          -2
+        ],
+        "proficiency_bonus": null,
+        "cr": "4",
+        "xp": 1100,
+        "saves": {
+          "dex": 5
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 10
+        },
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": {
+          "check": "Wisdom (Perception)",
+          "advantage": true,
+          "limitation": "checks relying on smell"
+        },
+        "Weapons Team": {
+          "members": 2,
+          "roles": [
+            "ammo cranker",
+            "firer"
+          ],
+          "footprint_ft": [
+            5,
+            10
+          ],
+          "printed_targeting": "treated as one entity when targeted"
+        },
+        "actions": [
+          {
+            "name": "Dagger",
+            "kind": "melee weapon attack",
+            "attack_bonus": 5,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 5,
+                "dice": "1d4 + 3",
+                "type": "piercing"
+              }
+            ]
+          },
+          {
+            "name": "Ratling Gun",
+            "kind": "save-only area",
+            "area": {
+              "shape": "line",
+              "length_ft": 90,
+              "width_ft": null
+            },
+            "save_ability": "Dexterity",
+            "save_dc": 16,
+            "damage": [
+              {
+                "printed_average": 23,
+                "dice": "5d8",
+                "type": "piercing"
+              },
+              {
+                "printed_average": 7,
+                "dice": "2d6",
+                "type": "necrotic"
+              }
+            ],
+            "success": "half of each damage component",
+            "magical": true,
+            "printed_recharge": null
+          }
+        ]
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is explicitly printed.",
+        "90-foot line has no printed width.",
+        "Piercing damage average is printed 23 (5d8), whose mathematical mean is 22.5. Preserve the printed average and dice rather than silently normalizing.",
+        "Weapons Team defines one entity when targeted; there is no separate per-member HP/action/save procedure.",
+        "Languages is a dash; no spoken language is printed.",
+        "No Multiattack, ammunition limit, reload cost or recharge is printed."
+      ],
+      "conversion_suggestions": [
+        "Keep Small size and the explicit 5-by-10-foot occupied space. Resolve a team as one creature: one HP pool, one initiative/turn, one set of actions and reaction, one saving throw per effect, and one damage application even when an area touches both occupied squares. This operational completion follows the printed one-entity targeting rule; do not double attacks, HP, saves or damage.",
+        "A single action chooses the dagger or its save-only area weapon; the source has no Multiattack. Save-only area damage cannot be Blocked; the dagger is +5, reach 5 feet, Block DC 13.",
+        "Leather armor supports trained light-armor assumptions but gives no shield. Keep fixed AC 14 and speed 40 rather than recalculating.",
+        "Leave the dash language as no listed language; do not automatically add Ratfolk cant. Current racial traits should not override printed creature statistics.",
+        "Do not add recharge, limited ammunition, extra crew actions or separate member statistics unless clearly documented as an authored conversion.",
+        "Complete the omitted line width as 5 feet, explicitly labelled as a conversion. Keep length 90 feet, Dexterity DC 16, 5d8 piercing plus 2d6 necrotic, with half of each on success.",
+        "Retain source printed average 23 and dice 5d8 in evidence even if the playable presentation shows only dice. The weapon is explicitly magical."
+      ]
+    },
+    {
+      "name": "Ratfolk Poison Mortar Crew",
+      "source_name": "Poison Wind Mortar Team",
+      "page": 62,
+      "original_5e": {
+        "size": "Small",
+        "type": "humanoid (skaven)",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "armor": "chain shirt",
+        "hp": 65,
+        "hp_dice": "10d6 + 30",
+        "speed": "40 ft.",
+        "scores": [
+          11,
+          15,
+          16,
+          11,
+          13,
+          8
+        ],
+        "printed_ability_modifiers": [
+          0,
+          2,
+          3,
+          0,
+          1,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": "4",
+        "xp": 1100,
+        "saves": {
+          "dex": 4
+        },
+        "skills": {},
+        "senses": {
+          "darkvision_ft": 90,
+          "passivePerception": 11
+        },
+        "languages": "-"
+      },
+      "ability_and_action_facts": {
+        "Keen Nose": {
+          "check": "Wisdom (Perception)",
+          "advantage": true,
+          "limitation": "checks relying on smell"
+        },
+        "Gas Mask": {
+          "effect": "immune to gas-based attacks"
+        },
+        "Weapons Team": {
+          "members": 2,
+          "roles": [
+            "loader",
+            "firer"
+          ],
+          "footprint_ft": [
+            5,
+            10
+          ],
+          "printed_targeting": "treated as one entity when targeted"
+        },
+        "actions": [
+          {
+            "name": "Dagger",
+            "kind": "melee weapon attack",
+            "attack_bonus": 5,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 5,
+                "dice": "1d4 + 3",
+                "type": "piercing"
+              }
+            ]
+          },
+          {
+            "name": "Poison Wind Mortar",
+            "kind": "save-only area",
+            "range_ft": 200,
+            "target": "point in range",
+            "area": {
+              "shape": "radius around target point",
+              "radius_ft": 20
+            },
+            "save_ability": "Constitution",
+            "save_dc": 16,
+            "damage": [
+              {
+                "printed_average": 27,
+                "dice": "6d8",
+                "type": "poison"
+              }
+            ],
+            "success": "half damage",
+            "printed_recharge": null,
+            "magical_status": "not stated"
+          }
+        ],
+        "indirect_fire_lore": {
+          "page": 61,
+          "lore_claim": "can fire indirectly using directions from another skaven",
+          "statblock_mechanical_trait": false
+        }
+      },
+      "source_ambiguities": [
+        "No proficiency bonus is explicitly printed.",
+        "Dagger +5 to hit and 1d4 + 3 damage are printed despite Dexterity 15 (+2) and Dexterity save +4. Preserve these source bonuses rather than recalculating to +4 and +2.",
+        "Gas Mask says gas-based attacks, not all poison damage or all poison conditions. The source does not define the exact boundary of gas-based.",
+        "Indirect fire is mentioned in page-61 lore only. Page-62 statblock has no indirect-fire trait, spotter procedure, cover exception or permission to ignore total cover.",
+        "Mortar has no explicit magical-weapon statement, unlike the gun and thrower.",
+        "Weapons Team defines one entity when targeted without a separate per-member HP/action/save procedure.",
+        "No Multiattack, ammunition limit, reload cost or recharge is printed; languages is a dash."
+      ],
+      "conversion_suggestions": [
+        "Keep Small size and the explicit 5-by-10-foot occupied space. Resolve a team as one creature: one HP pool, one initiative/turn, one set of actions and reaction, one saving throw per effect, and one damage application even when an area touches both occupied squares. This operational completion follows the printed one-entity targeting rule; do not double attacks, HP, saves or damage.",
+        "A single action chooses the dagger or mortar, not both. The printed dagger stays +5 to hit, 1d4 + 3 piercing, reach 5 feet, Block DC 13. Mortar is a Constitution DC 16 save-only 20-foot-radius burst centered on a point within 200 feet, 6d8 poison and half on success; it cannot be Blocked.",
+        "Complete Gas Mask consistently with existing ratfolk ogre gas masks: immunity to gas-based attacks including poison-cloud bursts, not blanket poison-damage or Poisoned-condition immunity, injected/liquid poison or suffocation immunity. Mark this scope clarification as conversion.",
+        "Use ordinary targeting and cover rules; do not infer an ability to target through total cover from lore alone. If indirect fire is desired, it needs an explicitly authored, bounded spotter rule and source-note distinction.",
+        "Chain shirt is actual medium armor, supporting explicit current training/Block assumptions. Preserve printed AC 15, HP 65 and speed 40. There is no shield.",
+        "Do not add a magical-weapon trait as a source fact; the mortar has no printed magical-weapon statement. Any added magical status is a conversion choice.",
+        "Leave the dash language as no listed language; do not automatically add Ratfolk cant. Current racial traits should not override printed creature statistics.",
+        "Do not add recharge, limited ammunition, extra crew actions or separate member statistics unless clearly documented as an authored conversion."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+[
+  {
+    "source": "data/conditions.yaml",
+    "name": "Fatigue",
+    "changes": {
+      "desc": {
+        "previous": "When an ability makes a character gain fatigue, record the damage as a condition with levels from 1 to 10, with 10 the highest. Each level of fatigue applies an increasing penalty to rolls. 1: -1 penalty. 2: -1d2 penalty. 3: -1d3 penalty. 4: -1d4 penalty. 5: -1d6 penalty. 8: -1d8 penalty. 9: -1d10 penalty. 10: -1d12 penalty. When gaining more fatigue, instead make a DC 10 Constitution save, and automatically fail a death save on a failure.\n\nFatigue is fully restored during a long rest. After a short rest, a number of levels of fatigue are lost equal to your con modifier (min 1). During a short rest, you can choose to spend 1 rest die to remove one level of fatigue.",
+        "current": "When an ability makes a character gain fatigue, record the damage as a condition with levels from 1 to 8, with 8 the highest. Each level of fatigue applies an increasing penalty to rolls. 1: -1 penalty. 2: -1d2 penalty. 3: -1d3 penalty. 4: -1d4 penalty. 5: -1d6 penalty. 6: -1d8 penalty. 7: -1d10 penalty. 8: -1d12 penalty. When gaining more fatigue, instead make a DC 10 Constitution save, and automatically fail a death save on a failure.\n\nFatigue is fully restored during a long rest. After a short rest, a number of levels of fatigue are lost equal to your con modifier (min 1). During a short rest, you can choose to spend 1 rest die to remove one level of fatigue."
+      }
+    }
+  },
+  {
+    "source": "data/conditions.yaml",
+    "name": "Frostbite",
+    "changes": {
+      "desc": {
+        "previous": "Frostbite may stack. A frostbitten character must make a DC 17 Constitution save every minute, taking 1 cold damage on a failure, and gaining 1 fatigue on a critical failure. On a nat 20, remove 1 stack. The DC is increased by 1 per stack of frostbite beyond the first. If hours are used, increase it to 1d6 per stack. If magic or alchemy heals you with an effect that restores health and involves dice (\"restore 2d6+2 HP\" instead of \"Restore 2 HP\") you may forgo two dice and remove one instance of frostbite instead.",
+        "current": "Frostbite may stack. A frostbitten character must make a DC 17 Constitution save every minute, taking 1 cold damage on a failure, and gaining 1 fatigue on a critical failure. On a successful save, remove 1 stack. The DC is increased by 1 per stack of frostbite beyond the first. If magic or alchemy heals you with an effect that restores health and involves dice (\"restore 2d6+2 HP\" instead of \"Restore 2 HP\") you may forgo two dice and remove one instance of frostbite instead.\n\nThe GM may resolve Frostbite hourly instead of every minute. Make one save per hour; a failed save deals 1d6 cold damage instead of 1 cold damage. The other save outcomes remain the same."
+      }
+    }
+  },
+  {
+    "source": "data/conditions.yaml",
+    "name": "Compulsion",
+    "changes": {
+      "spec": {
+        "previous": "If above 18 Wisdom, may make a Wisdom save at the start of the turn to become stunned for 1 round.",
+        "current": "If above 18 Wisdom, you may make a DC 20 Wisdom save at the start of your turn. On a success, you resist the compulsion by becoming Stunned for 1 round instead of performing the compelled actions."
+      }
+    }
+  },
+  {
+    "source": "data/rules-config.yaml",
+    "field": "conditions.fatigue",
+    "previous": {
+      "name": "Fatigue",
+      "maximum": 10,
+      "penalties": {
+        "1": {
+          "flat": 1
+        },
+        "2": {
+          "die": 2
+        },
+        "3": {
+          "die": 3
+        },
+        "4": {
+          "die": 4
+        },
+        "5": {
+          "die": 6
+        },
+        "8": {
+          "die": 8
+        },
+        "9": {
+          "die": 10
+        },
+        "10": {
+          "die": 12
+        }
+      },
+      "shortRest": {
+        "ability": "con",
+        "minimum": 1
+      },
+      "longRestClears": true
+    },
+    "current": {
+      "name": "Fatigue",
+      "maximum": 8,
+      "penalties": {
+        "1": {
+          "flat": 1
+        },
+        "2": {
+          "die": 2
+        },
+        "3": {
+          "die": 3
+        },
+        "4": {
+          "die": 4
+        },
+        "5": {
+          "die": 6
+        },
+        "6": {
+          "die": 8
+        },
+        "7": {
+          "die": 10
+        },
+        "8": {
+          "die": 12
+        }
+      },
+      "shortRest": {
+        "ability": "con",
+        "minimum": 1
+      },
+      "longRestClears": true
+    }
+  },
+  {
+    "source": "data/draft-reference/items.yaml",
+    "name": "Dragonite",
+    "changes": {
+      "description": {
+        "previous": "A heavy bright red metal alloy forged from a secret alloy, the creation of which requires exceedingly unattainable heat, only obtained by a dragon's breath or powerful magic. Any weapon created from it has its damage dice increased by 1, but incurs 1 extra bulk.",
+        "current": "A heavy bright red metal alloy forged from a secret alloy, the creation of which requires exceedingly unattainable heat, only obtained by a dragon's breath or powerful magic. Any weapon created from it gains one additional damage die of the same kind: 1d12 becomes 2d12, and 3d4 becomes 4d4. It incurs 1 extra bulk."
+      }
+    }
+  },
+  {
+    "source": "data/magic-items/rare.yaml",
+    "name": "Brass Door Knob",
+    "changes": {
+      "desc": {
+        "previous": "As an action, hold this knob in empty air and turn it to open a shimmering cupboard door. It is inert while physically attached to a wall or real door. Its extradimensional cupboard has ten shelves, five visible at once through an internal pulley. Each is 4 feet wide, 18 inches deep and 2 feet high, holding up to 100 pounds. Overloading a shelf ejects its contents safely onto the ground beneath the doorway. Air lasts 10 divided by the number of breathing creatures inside, rounded down to a minimum of 1 minute; then ordinary suffocation begins. Closing the door traps contents until it is reopened. Placing the knob inside another extradimensional storage item, or one inside the cupboard, destroys both and opens a one-way Astral rupture. Every creature within 10 feet is drawn to one random shared Astral location; the rupture immediately closes. The cupboard provides storage, not a safe rest location or extra exits.",
+        "current": "As an action, hold this knob in empty air and turn it to open a shimmering cupboard door. It is inert while physically attached to a wall or real door. Its extradimensional cupboard has ten shelves, five visible at once through an internal pulley. Each is 4 feet wide, 18 inches deep and 2 feet high, holding up to 100 pounds. Overloading a shelf ejects its contents safely onto the ground beneath the doorway. Air lasts 10 minutes divided by the number of breathing creatures inside, rounded down to a minimum of 1 minute; then ordinary suffocation begins. Closing the door traps contents until it is reopened. Placing the knob inside another extradimensional storage item, or one inside the cupboard, destroys both and opens a one-way Astral rupture. Every creature within 10 feet is drawn to one random shared Astral location; the rupture immediately closes. The cupboard provides storage, not a safe rest location or extra exits."
+      }
+    }
+  },
+  {
+    "source": "data/draft-reference/equipment-quality.yaml",
+    "newRule": {
+      "section": "rules",
+      "entries": [
+        {
+          "name": "Equipment Bonuses and Damage",
+          "group": "Equipment",
+          "description": "A flat +X or -X on an item is its magical bonus or penalty. Apply it to the item's valid statistics: attack rolls, Block DC and damage for weapons; AC and Block gained at the start of combat for armor; AC and Block bonuses for shields. An armor penalty is not a penalty to Block checks.\n\nOrdinary equipment can be undamaged or damaged. An item is normally destroyed when its damage penalty reaches -4. For a magical item, record its innate bonus and damage penalty separately. A Longsword +3(-6) has a +3 magical bonus and a -6 damage penalty, for an effective -3. It is destroyed when the damage penalty reaches -7, reducing the effective bonus to -4. Follow a specific item's printed exceptions."
+        }
+      ]
+    }
+  }
+]

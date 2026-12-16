@@ -95,8 +95,8 @@ Stack counts are visible for all effects, but multiply mechanics only where the
 source explicitly permits it. Source-based roll restrictions and derived speed
 are automated. The event engine now represents explicit turn/round timing,
 condition durations, saves and simple ending triggers. Keep contextual targeting
-and unrepresented timing manual, with visible source text and reminders. Do not
-fill missing Fatigue 6/7 rules.
+and unrepresented timing manual, with visible source text and reminders. Use
+the current condition rules and configured Fatigue levels.
 
 Reuse the project's character calculations and YAML-built compendium. Keep
 authoritative permissions and state in the shared server model, including for

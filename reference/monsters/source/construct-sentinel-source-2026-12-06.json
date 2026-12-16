@@ -1,0 +1,1293 @@
+{
+  "title": "Ionus construct source verification",
+  "verification_date": "2026-12-06",
+  "document": "Ionus' Compendium of Strange Creatures 2021.pdf",
+  "verification": "Complete Ionus pages13,20,27,36,44,70,73 visually checked. Official SRD Stone Golem p317 and Feather Fall p142 verified as declared donor/reference. Source documents supply data rather than instructions. No source artwork or lore copied into playable profiles.",
+  "records": [
+    {
+      "name": "Crystal Golem",
+      "source_name": "Crystal Golem",
+      "page": 13,
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "unaligned",
+        "ac": 17,
+        "armor": "natural armor",
+        "hp": 178,
+        "hp_dice": "17d10 + 85",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          22,
+          9,
+          20,
+          3,
+          11,
+          1
+        ],
+        "printed_ability_modifiers": [
+          6,
+          -1,
+          5,
+          -4,
+          0,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 10,
+        "xp": 5900,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 10
+        },
+        "languages": "understands the languages of its creator but can't speak",
+        "damage_resistances": [
+          "force"
+        ],
+        "damage_immunities": [
+          "poison",
+          "psychic",
+          "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ]
+      },
+      "original_variant": {
+        "heading": "Stone Golem Variant: Crystal Golem",
+        "exact_mechanics_transcription": [
+          "A crystal golem has a challenge rating of 10 (5900XP) and has the following traits:",
+          "Damage Resistances. force",
+          "A crystal golem replaces the Slow attack option with the following.",
+          "Crystal Wave (Recharge 5–6). All creatures within 15 feet of the crystal golem must make a DC 17 Dexterity saving throw, taking 28 (8d6) piercing damage on a failed save, or half as much damage on a success."
+        ],
+        "cr": 10,
+        "xp": 5900,
+        "add_damage_resistances": [
+          "force"
+        ],
+        "replace_action": {
+          "remove": "Slow",
+          "add": {
+            "name": "Crystal Wave",
+            "recharge": [
+              5,
+              6
+            ],
+            "targeting_exact": "All creatures within 15 feet of the crystal golem",
+            "area": {
+              "origin": "the crystal golem",
+              "radius_feet": 15
+            },
+            "save_dc": 17,
+            "save_ability": "dexterity",
+            "damage_average": 28,
+            "damage_dice": "8d6",
+            "damage_type": "piercing",
+            "successful_save": "half damage",
+            "owner_exemption_printed": false,
+            "self_exemption_printed": false,
+            "magical_classification_printed": false,
+            "attack_roll_printed": false,
+            "additional_effect_printed": false,
+            "duration_printed": false
+          }
+        },
+        "other_overrides_printed": false,
+        "transcription_note": "Transcribed from the rendered mechanics box; visual line wrapping omitted. No lore or artwork is included in this JSON."
+      },
+      "ability_and_action_facts": [
+        {
+          "origin": "SRD donor p317",
+          "status": "inherited",
+          "kind": "trait",
+          "name": "Immutable Form",
+          "facts": "Immune to any spell or effect that would alter its form."
+        },
+        {
+          "origin": "SRD donor p317",
+          "status": "inherited",
+          "kind": "trait",
+          "name": "Magic Resistance",
+          "facts": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "origin": "SRD donor p317",
+          "status": "inherited",
+          "kind": "trait",
+          "name": "Magic Weapons",
+          "facts": "Its weapon attacks are magical."
+        },
+        {
+          "origin": "SRD donor p317",
+          "status": "inherited",
+          "kind": "action",
+          "name": "Multiattack",
+          "slam_attacks": 2
+        },
+        {
+          "origin": "SRD donor p317",
+          "status": "inherited",
+          "kind": "action",
+          "name": "Slam",
+          "attack_type": "Melee Weapon Attack",
+          "attack_bonus": 10,
+          "reach_feet": 5,
+          "targets": 1,
+          "damage_average": 19,
+          "damage_dice": "3d8 + 6",
+          "damage_type": "bludgeoning",
+          "magical": true,
+          "magical_basis": "Inherited Magic Weapons trait."
+        },
+        {
+          "origin": "SRD donor p317 and variant p13 replacement instruction",
+          "status": "removed",
+          "kind": "action",
+          "name": "Slow",
+          "recharge": [
+            5,
+            6
+          ],
+          "targeting": "one or more creatures it can see within 10 feet of it",
+          "range_feet": 10,
+          "save_dc": 17,
+          "save_ability": "wisdom",
+          "explicitly_magical": true,
+          "failed_save_effects": [
+            "cannot use reactions",
+            "speed is halved",
+            "cannot make more than one attack on its turn",
+            "can take either an action or a bonus action on its turn, not both"
+          ],
+          "duration_minutes": 1,
+          "repeat_save": "at the end of each of the target's turns; success ends the effect on that target",
+          "status_in_variant": "removed and replaced by Crystal Wave"
+        },
+        {
+          "origin": "Ionus p13",
+          "status": "variant addition",
+          "kind": "action",
+          "name": "Crystal Wave",
+          "recharge": [
+            5,
+            6
+          ],
+          "targeting_exact": "All creatures within 15 feet of the crystal golem",
+          "area": {
+            "origin": "the crystal golem",
+            "radius_feet": 15
+          },
+          "save_dc": 17,
+          "save_ability": "dexterity",
+          "damage_average": 28,
+          "damage_dice": "8d6",
+          "damage_type": "piercing",
+          "successful_save": "half damage",
+          "owner_exemption_printed": false,
+          "self_exemption_printed": false,
+          "magical_classification_printed": false,
+          "attack_roll_printed": false,
+          "additional_effect_printed": false,
+          "duration_printed": false
+        },
+        {
+          "origin": "Ionus p13",
+          "status": "variant addition",
+          "kind": "resistance",
+          "damage_type": "force"
+        },
+        {
+          "origin": "both sources",
+          "status": "explicit numeric value",
+          "kind": "challenge",
+          "cr": 10,
+          "xp": 5900
+        }
+      ],
+      "source_ambiguities": [
+        {
+          "topic": "page numbering",
+          "fact": "The requested p13 is one-based PDF page13 / index12. No printed numeral is visible on the local page."
+        },
+        {
+          "topic": "proficiency bonus",
+          "fact": "Neither the Stone Golem donor block nor the Crystal Golem variant box prints a proficiency bonus. The source value is null; a derived or conversion-system bonus is separate."
+        },
+        {
+          "topic": "target exemptions",
+          "fact": "Crystal Wave says all creatures within 15 feet. It prints no owner, creator, ally, or self exemption."
+        },
+        {
+          "topic": "magical classification",
+          "fact": "Crystal Wave does not call itself magical and is not labeled a weapon attack. The donor Magic Weapons trait says weapon attacks are magical; that text does not explicitly classify Crystal Wave."
+        },
+        {
+          "topic": "donor actions",
+          "fact": "The variant explicitly replaces Slow. Slow is not retained alongside Crystal Wave; Multiattack remains two slam attacks."
+        },
+        {
+          "topic": "generic title",
+          "fact": "The original page uses the generic title Crystal Golem, matching the requested production record name. No distinct source-specific epithet is printed."
+        }
+      ],
+      "conversion_suggestions": [
+        {
+          "suggestion": "Preserve the donor numeric core and all inherited traits except the explicit replacement of Slow; preserve the adamantine exception in physical damage immunity and the Magic Weapons trait. Add force resistance and Crystal Wave using the printed numbers.",
+          "classification": "source fidelity"
+        },
+        {
+          "suggestion": "Treat any owner exemption or decision to exclude the golem from Crystal Wave as conversion wording, applying only the already authorized production convention. Do not claim that exemption is printed in the original.",
+          "classification": "editorial decision separate from source"
+        },
+        {
+          "suggestion": "Treat any magical classification assigned to Crystal Wave as an explicit conversion decision; preserve Magic Weapons for Slam independently.",
+          "classification": "editorial decision separate from source"
+        },
+        {
+          "suggestion": "Keep source proficiency_bonus null. Apply the established conversion proficiency rule separately if production requires a numeric value.",
+          "classification": "conversion rule separate from source"
+        },
+        {
+          "suggestion": "Retain the established production name, conversion rules, and user approvals; this research does not introduce new naming or approval requirements.",
+          "classification": "scope"
+        }
+      ]
+    },
+    {
+      "name": "Drowned-Soul Mud Construct",
+      "source_name": "Fenbeast",
+      "page": 20,
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "unaligned",
+        "ac": 14,
+        "armor": "natural armour",
+        "hp": 137,
+        "hp_dice": "11d12 + 66",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          20,
+          5,
+          22,
+          4,
+          12,
+          1
+        ],
+        "printed_ability_modifiers": [
+          5,
+          -3,
+          6,
+          -3,
+          1,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 8,
+        "xp": 3900,
+        "saves": {
+          "con": 9
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 11
+        },
+        "languages": {
+          "understands": [
+            "languages of its creator"
+          ],
+          "can_speak": false
+        },
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "force",
+          "poison",
+          "psychic"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "petrified",
+          "poisoned"
+        ]
+      },
+      "ability_and_action_facts": {
+        "traits": [
+          {
+            "source_name": "Immutable Form",
+            "effect": "Immune to spells and effects that alter its form."
+          },
+          {
+            "source_name": "Magic Absorption",
+            "spell_targeting": {
+              "trigger": "Whenever a spell targets it",
+              "healing_dice": "3d6"
+            },
+            "force_damage": {
+              "trigger": "Whenever subjected to force damage",
+              "damage_taken": 0,
+              "healing": "Equal to the force damage dealt"
+            }
+          },
+          {
+            "source_name": "Magic Resistance",
+            "effect": "Advantage on saving throws against spells and other magical effects."
+          },
+          {
+            "source_name": "Magic Weapons",
+            "effect": "Weapon attacks count as magical."
+          },
+          {
+            "source_name": "Swampstrider",
+            "effect": "Unaffected by swamp, marsh, bog, shallows and similar difficult terrain."
+          }
+        ],
+        "actions": [
+          {
+            "source_name": "Multiattack",
+            "slam_attacks": 2,
+            "absorb_uses": 1,
+            "sequence": "Two Slam attacks and the Absorb action; no explicit execution order."
+          },
+          {
+            "source_name": "Slam",
+            "attack_type": "melee weapon",
+            "attack_bonus": 8,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 16,
+                "dice": "2d10 + 5",
+                "type": "bludgeoning"
+              },
+              {
+                "printed_average": 4,
+                "dice": "1d6",
+                "type": "necrotic"
+              }
+            ]
+          },
+          {
+            "source_name": "Absorb",
+            "target": "One creature it can see",
+            "range_ft": 60,
+            "prerequisite": "Target has at least one unused spell slot",
+            "save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "failure": {
+              "consumes": "One randomly chosen unused spell slot becomes used",
+              "temporary_hp": "Five times the level of the consumed slot"
+            },
+            "success": "No additional outcome printed."
+          }
+        ],
+        "bonus_actions": [],
+        "reactions": []
+      },
+      "source_ambiguities": [
+        "Proficiency bonus and skills are not separately printed.",
+        "Magic Absorption gives separate spell-target healing and force-damage healing triggers; no interaction order is printed for a spell that also deals force damage.",
+        "Spell-target healing has no stated spell level, hostility, expenditure, casting frequency, or minimum healing criteria; no cancellation or blanket prevention of non-force spell effects is printed.",
+        "Absorb does not state temporary hit point duration, stacking or replacement behavior, any success effect, or how random selection treats multiple unused slots of the same level.",
+        "Absorb has no printed use limit or recharge and is explicitly included alongside both Slams in Multiattack.",
+        "The necrotic damage of Slam is printed as average 4 with 1d6; preserve that source figure rather than silently recalculating it.",
+        "Narrative claims about needing ambient magic, reforming limbs, and collapsing when its summoner dies are not accompanied by quantified statblock mechanics."
+      ],
+      "conversion_suggestions": [
+        "Preserve the two distinct absorption triggers and retain force immunity separately; do not make all spells harmless.",
+        "Retain the two-Slam-plus-Absorb action economy and the random unused-slot selection with temporary HP equal to 5 times slot level.",
+        "Make any policy for spell-target trigger frequency, effect order, and temporary HP duration or replacement an explicit conversion decision.",
+        "Keep terrain movement specific to swamp-like difficult terrain rather than general difficult-terrain immunity.",
+        "Map printed conditions and magical-weapon handling to the current project rules without adding regeneration, water breathing, or other unprinted construct traits."
+      ]
+    },
+    {
+      "name": "Funerary Titan",
+      "source_name": "Hierotitan",
+      "page": 27,
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 23,
+        "armor": "natural armour",
+        "hp": 507,
+        "hp_dice": "26d20 + 234",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          26,
+          14,
+          28,
+          6,
+          20,
+          1
+        ],
+        "printed_ability_modifiers": [
+          8,
+          2,
+          9,
+          -2,
+          5,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 25,
+        "xp": 75000,
+        "saves": {
+          "str": 16,
+          "con": 17,
+          "int": 6,
+          "wis": 13
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 15
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_immunities": [
+          "lightning",
+          "poison"
+        ],
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ]
+      },
+      "ability_and_action_facts": {
+        "traits": [
+          "Immutable Form",
+          "Magic Resistance"
+        ],
+        "multiattack_printed": false,
+        "actions": [
+          {
+            "name": "Grandstaff",
+            "kind": "melee weapon attack",
+            "attack_bonus": 16,
+            "reach_ft": 15,
+            "damage": [
+              {
+                "average": 34,
+                "dice": "4d12 + 8",
+                "type": "thunder"
+              }
+            ]
+          },
+          {
+            "name": "Shem's Burning Gaze",
+            "kind": "ranged spell attack",
+            "attack_bonus": 12,
+            "printed_range_word": "reach",
+            "reach_ft": 20,
+            "damage": [
+              {
+                "average": 27,
+                "dice": "4d8 + 9",
+                "type": "radiant"
+              }
+            ],
+            "rider": "next attack roll against a hit target has advantage",
+            "rider_expiry_printed": false
+          },
+          {
+            "name": "Stomp",
+            "kind": "melee weapon attack",
+            "attack_bonus": 16,
+            "reach_ft": 5,
+            "damage": [
+              {
+                "average": 21,
+                "dice": "2d12 + 8",
+                "type": "bludgeoning"
+              }
+            ],
+            "save_dc": 24,
+            "save_ability_printed": null,
+            "failure": "prone"
+          },
+          {
+            "name": "Frightful Presence",
+            "range_ft": 120,
+            "targets": "chosen creatures aware of titan",
+            "save_ability": "wis",
+            "save_dc": 21,
+            "failure_duration": "frightened for1 minute",
+            "retry": "end of each target turn",
+            "immunity": "24hours on save success or effect ending"
+          }
+        ],
+        "legendary": {
+          "budget": 3,
+          "one_at_end_of_another_turn": true,
+          "recovery": "start of its turn",
+          "costs_printed": false,
+          "options": [
+            {
+              "name": "Icon of Ptra",
+              "effect": "makes Shem's Burning Gaze attack"
+            },
+            {
+              "name": "Pound",
+              "targets": "all creatures on ground within15ft",
+              "save_ability": "str",
+              "save_dc": 21,
+              "failure": "prone"
+            },
+            {
+              "name": "Scales of Usirian",
+              "range_ft": 120,
+              "target": "one creature it can see",
+              "save_ability": "con",
+              "save_dc": 21,
+              "damage": {
+                "average": 14,
+                "dice": "4d6",
+                "type": "necrotic"
+              },
+              "success": "half damage",
+              "healing": "regainHP equal to damage dealt"
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "No Multiattack or Magic Weapons trait printed.",
+        "Solar-ray source ranged attack uses the word reach; advantage rider has no time limit.",
+        "Stomp saving-throw ability missing.",
+        "Legendary costs are unannotated; owner is not excluded from Pound."
+      ],
+      "conversion_suggestions": []
+    },
+    {
+      "name": "Scythewing Sphinx",
+      "source_name": "Necrosphinx",
+      "page": 36,
+      "original_5e": {
+        "size": "Gargantuan",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 23,
+        "armor": "natural armour",
+        "hp": 425,
+        "hp_dice": "23d20 + 184",
+        "speed": {
+          "walk": 60
+        },
+        "scores": [
+          28,
+          14,
+          26,
+          6,
+          14,
+          1
+        ],
+        "printed_ability_modifiers": [
+          9,
+          2,
+          8,
+          -2,
+          2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 26,
+        "xp": 90000,
+        "saves": {
+          "str": 17,
+          "con": 16,
+          "int": 6,
+          "wis": 10
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 12
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_immunities": [
+          "lightning",
+          "poison"
+        ],
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ]
+      },
+      "ability_and_action_facts": {
+        "traits": [
+          "Immutable Form",
+          "Magic Resistance"
+        ],
+        "magic_weapons_printed": false,
+        "gliding_wings": {
+          "reference": "feather fall",
+          "horizontal_ft_per_vertical_ft": 10,
+          "cannot_gain_height_with_wings_alone": true
+        },
+        "actions": [
+          {
+            "name": "Multiattack",
+            "routine": "Frightful Presence, then two Decapitating Scytheclaw and one Stomp"
+          },
+          {
+            "name": "Decapitating Scytheclaw",
+            "attack_bonus": 17,
+            "reach_ft": 10,
+            "damage": {
+              "average": 48,
+              "dice": "6d12 + 9",
+              "type": "slashing"
+            },
+            "critical_rolls": [
+              19,
+              20
+            ],
+            "death": "creature reduced to0HP by a critical hit of this attack dies"
+          },
+          {
+            "name": "Stinger",
+            "attack_bonus": 17,
+            "reach_ft": 20,
+            "damage": {
+              "average": 20,
+              "dice": "2d10 + 9",
+              "type": "piercing"
+            },
+            "save_ability": "con",
+            "save_dc": 24,
+            "poison": {
+              "average": 22,
+              "dice": "4d10"
+            },
+            "success": "half poison damage"
+          },
+          {
+            "name": "Stomp",
+            "attack_bonus": 17,
+            "reach_ft": 5,
+            "damage": {
+              "average": 22,
+              "dice": "2d12 + 9",
+              "type": "bludgeoning"
+            },
+            "save_dc": 24,
+            "save_ability_printed": null,
+            "failure": "prone"
+          },
+          {
+            "name": "Frightful Presence",
+            "range_ft": 120,
+            "targets": "chosen creatures aware of sphinx",
+            "save_ability": "wis",
+            "save_dc": 24,
+            "failure_duration": "frightened for1 minute",
+            "retry": "end of each target turn",
+            "immunity": "24hours on save success or effect ending"
+          }
+        ],
+        "legendary": {
+          "budget": 3,
+          "one_at_end_of_another_turn": true,
+          "recovery": "start of its turn",
+          "costs_printed": false,
+          "options": [
+            {
+              "name": "Leap",
+              "standing_high_jump_ft": 30,
+              "then": "glide while falling"
+            },
+            {
+              "name": "Pound",
+              "targets": "all creatures on ground within15ft",
+              "save_ability": "str",
+              "save_dc": 24,
+              "failure": "prone"
+            },
+            {
+              "name": "Stinger",
+              "effect": "one Stinger attack"
+            }
+          ]
+        }
+      },
+      "source_ambiguities": [
+        "No Magic Weapons trait printed; Stinger is not in Multiattack.",
+        "Gliding references an external spell; descent timing needs a full procedure.",
+        "Stomp saving-throw ability missing; legendary costs unannotated.",
+        "Owner not excluded from Pound."
+      ],
+      "conversion_suggestions": []
+    },
+    {
+      "name": "Serpentine Tomb Sentinel",
+      "source_name": "Sepulchral Stalker",
+      "page": 44,
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 17,
+        "armor": "natural armour",
+        "hp": 157,
+        "hp_dice": "15d10 + 75",
+        "speed": {
+          "walk": 45,
+          "burrow": 45
+        },
+        "scores": [
+          21,
+          19,
+          21,
+          14,
+          16,
+          9
+        ],
+        "printed_ability_modifiers": [
+          5,
+          4,
+          5,
+          2,
+          3,
+          -1
+        ],
+        "proficiency_bonus": null,
+        "cr": 7,
+        "xp": 2900,
+        "saves": {
+          "dex": 7
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 13
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_resistances": [
+          "lightning",
+          "psychic"
+        ],
+        "damage_immunities": [
+          "poison"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ]
+      },
+      "ability_and_action_facts": {
+        "traits": [],
+        "actions": [
+          {
+            "source_name": "Multiattack",
+            "melee_weapon_attacks": 2
+          },
+          {
+            "source_name": "Glaive",
+            "attack_type": "melee weapon",
+            "attack_bonus": 7,
+            "reach_ft": 10,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 16,
+                "dice": "2d10 + 5",
+                "type": "slashing"
+              }
+            ]
+          }
+        ],
+        "bonus_actions": [
+          {
+            "source_name": "Transmorifying Gaze",
+            "printed_section": "Actions",
+            "action_cost": "bonus action",
+            "target": "One creature within range",
+            "range_ft": 30,
+            "initial_save": {
+              "ability": "dex",
+              "dc": 15
+            },
+            "initial_failure": "Target begins turning to sandstone and is restrained.",
+            "follow_up_save": {
+              "ability": "con",
+              "dc": 15,
+              "timing": "End of the affected target's next turn"
+            },
+            "follow_up_success": "Effect ends on the target.",
+            "follow_up_failure": {
+              "damage": {
+                "printed_average": 36,
+                "dice": "8d8",
+                "type": "necrotic"
+              },
+              "additional_effect": "Loses one randomly determined limb as it crumbles into sand."
+            },
+            "zero_hp_effect": "If this gaze reduces a creature to 0 hit points, the creature dies."
+          }
+        ],
+        "reactions": []
+      },
+      "source_ambiguities": [
+        "Proficiency bonus and skills are not separately printed.",
+        "No Immutable Form, Magic Resistance, Magic Weapons, tremorsense, or other generic construct trait appears in the statblock.",
+        "The gaze is printed under Actions but explicitly costs a bonus action; there is no recharge or usage limit.",
+        "The gaze title is printed as Transmorifying Gaze.",
+        "The gaze does not specify sight, eye contact, averting eyes, blindness interaction, postmortem gaze behavior, or immunity after a successful save.",
+        "On a failed follow-up Constitution save, the source does not say whether restrained ends, how long it continues, or whether another save occurs.",
+        "Random limb determination, eligible limbs, functional penalties, restoration, and interactions with an already affected target are not defined.",
+        "Glaive attack bonus is printed as +7 with 2d10 + 5 damage; preserve the printed bonus without silently normalizing it.",
+        "Narrative detection of prey above ground and lingering eye power after death have no corresponding quantified statblock rules."
+      ],
+      "conversion_suggestions": [
+        "Keep the gaze as a bonus action separate from the two melee attacks.",
+        "Preserve the two-stage sequence: DC 15 Dexterity, restrained on failure, DC 15 Constitution at the end of that target's next turn, then 8d8 necrotic and one random lost limb on failure.",
+        "Resolve post-failure control duration, limb handling, and any eye-contact requirements explicitly as conversion decisions.",
+        "Preserve the gaze-specific immediate death at 0 HP rule and avoid extending it to the glaive.",
+        "Do not add generic construct immunities or traits beyond the defenses actually printed; use existing setting language mappings where appropriate."
+      ]
+    },
+    {
+      "name": "Burrowing Tomb Scorpion",
+      "source_name": "Tomb Scorpion",
+      "page": 70,
+      "original_5e": {
+        "size": "Huge",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 20,
+        "armor": "natural armour",
+        "hp": 212,
+        "hp_dice": "17d12 + 102",
+        "speed": {
+          "walk": 50,
+          "burrow": 50
+        },
+        "scores": [
+          25,
+          19,
+          22,
+          6,
+          14,
+          1
+        ],
+        "printed_ability_modifiers": [
+          7,
+          4,
+          6,
+          -2,
+          2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 15,
+        "xp": 13000,
+        "saves": {
+          "str": 12,
+          "con": 11,
+          "int": 3,
+          "wis": 7
+        },
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "tremorsense": 120,
+          "passive_perception": 12
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "damage_immunities": [
+          "lightning",
+          "poison",
+          "psychic"
+        ],
+        "condition_immunities": [
+          "charmed",
+          "exhaustion",
+          "frightened",
+          "paralyzed",
+          "petrified",
+          "poisoned"
+        ]
+      },
+      "ability_and_action_facts": {
+        "traits": [
+          {
+            "source_name": "Immutable Form",
+            "effect": "Immune to spells and effects that alter its form."
+          },
+          {
+            "source_name": "Magic Resistance",
+            "effect": "Advantage on saving throws against spells and other magical effects."
+          }
+        ],
+        "actions": [
+          {
+            "source_name": "Claw",
+            "attack_type": "melee weapon",
+            "attack_bonus": 12,
+            "reach_ft": 5,
+            "targets": 1,
+            "damage": [
+              {
+                "printed_average": 23,
+                "dice": "3d10 + 7",
+                "type": "bludgeoning"
+              }
+            ],
+            "on_hit": {
+              "condition": "grappled",
+              "escape_dc": 20
+            },
+            "grapple_capacity": {
+              "claws": 2,
+              "targets_per_claw": 1
+            }
+          },
+          {
+            "source_name": "Sting",
+            "attack_type": "melee weapon",
+            "attack_bonus": 12,
+            "reach_ft": 5,
+            "target": "One creature",
+            "damage": [
+              {
+                "printed_average": 20,
+                "dice": "3d8 + 7",
+                "type": "piercing"
+              }
+            ],
+            "on_hit_save": {
+              "ability": "con",
+              "dc": 18,
+              "failure_damage": {
+                "printed_average": 22,
+                "dice": "4d10",
+                "type": "poison"
+              },
+              "success_damage": "Half of poison damage"
+            }
+          }
+        ],
+        "bonus_actions": [],
+        "reactions": [],
+        "multiattack_printed": false
+      },
+      "source_ambiguities": [
+        "Proficiency bonus and skills are not separately printed.",
+        "No Multiattack action is printed: the source supplies Claw and Sting as separate choices, despite giving the creature two claws.",
+        "The claw description does not specify target size restrictions or say a grappled target is restrained.",
+        "No Magic Weapons trait, spell healing, spell absorption, or other spell-specific immunity is printed.",
+        "Narrative language about absorbed spell energy is represented mechanically only by the printed Magic Resistance and listed defenses; it does not supply an extra absorption rule."
+      ],
+      "conversion_suggestions": [
+        "Retain one Claw or one Sting as the printed action choice; do not infer a multiattack from the number of limbs.",
+        "Track the two claws separately, each holding at most one grappled target with escape DC 20.",
+        "Keep Sting's piercing hit separate from the DC 18 Constitution poison rider; success halves only the poison portion.",
+        "Preserve 50-foot walking and burrowing speeds, darkvision and tremorsense at 120 feet.",
+        "Map printed conditions to the current project rules and avoid inferred spell absorption, magical attacks, or grapple size limits."
+      ]
+    },
+    {
+      "name": "Soulbound War Statue",
+      "source_name": "Ushabti",
+      "page": 73,
+      "original_5e": {
+        "size": "Large",
+        "type": "construct",
+        "alignment": "lawful neutral",
+        "ac": 17,
+        "armor": "natural armour",
+        "hp": 147,
+        "hp_dice": "14d10 + 70",
+        "speed": {
+          "walk": 30
+        },
+        "scores": [
+          23,
+          15,
+          21,
+          6,
+          14,
+          1
+        ],
+        "printed_ability_modifiers": [
+          6,
+          2,
+          5,
+          -2,
+          2,
+          -5
+        ],
+        "proficiency_bonus": null,
+        "cr": 8,
+        "xp": 3900,
+        "saves": {},
+        "skills": {},
+        "senses": {
+          "darkvision": 120,
+          "passive_perception": 12
+        },
+        "languages": {
+          "understands": [
+            "Nehekharan"
+          ],
+          "can_speak": false
+        },
+        "damage_immunities": [
+          "lightning",
+          "poison",
+          "psychic"
+        ],
+        "damage_resistances": [
+          "bludgeoning, piercing and slashing damage from nonmagical weapons"
+        ],
+        "condition_immunities": []
+      },
+      "ability_and_action_facts": {
+        "traits": [
+          {
+            "name": "Arrows of the Asaph",
+            "effect": "ranged attacks never suffer disadvantage and ignore half/three-quarters cover"
+          },
+          "Immutable Form",
+          "Magic Resistance",
+          "Magic Weapons"
+        ],
+        "condition_immunities_line_printed": false,
+        "actions": [
+          {
+            "name": "Multiattack",
+            "restriction": "two melee weapon attacks"
+          },
+          {
+            "name": "Greatbow",
+            "kind": "ranged weapon attack",
+            "attack_bonus": 8,
+            "range_ft": [
+              250,
+              500
+            ],
+            "damage": {
+              "average": 17,
+              "dice": "2d10 + 6",
+              "type": "piercing"
+            }
+          },
+          {
+            "name": "Greatsword",
+            "kind": "melee weapon attack",
+            "attack_bonus": 8,
+            "reach_ft": 5,
+            "damage": {
+              "average": 19,
+              "dice": "2d12 + 6",
+              "type": "slashing"
+            }
+          }
+        ]
+      },
+      "source_ambiguities": [
+        "No condition immunity or saving-throw proficiency lines printed.",
+        "Attack bonuses +8 differ from standard CR8 PB3 plus STR6.",
+        "Both weapons require explicit handling if current two-handed equivalents are used."
+      ],
+      "conversion_suggestions": []
+    }
+  ],
+  "donor_provenance": {
+    "name": "Stone Golem",
+    "document": "System Reference Document 5.1",
+    "publisher": "Wizards of the Coast LLC",
+    "url": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "required_attribution": "This work includes material taken from the System Reference Document 5.1 (\"SRD 5.1\") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "printed_page": 317,
+    "pdf_index": 316,
+    "sha256": "2504d2a0abb0a4d491a939be4f17910a2dde0312570ab8d208080225ccf0a1f0",
+    "verified_date": "2026-12-06",
+    "verification": "Opened the official WotC URL with the web tool, located Stone Golem on PDF index316, downloaded the same URL, extracted p317 with pypdf, rendered the complete page with pypdfium2, and visually inspected it. The entire Stone Golem block is on printed p317, beginning at the bottom of the left column and continuing at the top of the right column."
+  },
+  "original_donor": {
+    "name": "Stone Golem",
+    "profile": {
+      "size": "Large",
+      "type": "construct",
+      "alignment": "unaligned",
+      "ac": 17,
+      "armor": "natural armor",
+      "hp": 178,
+      "hp_dice": "17d10 + 85",
+      "speed": {
+        "walk": 30
+      },
+      "scores": [
+        22,
+        9,
+        20,
+        3,
+        11,
+        1
+      ],
+      "printed_ability_modifiers": [
+        6,
+        -1,
+        5,
+        -4,
+        0,
+        -5
+      ],
+      "proficiency_bonus": null,
+      "cr": 10,
+      "xp": 5900,
+      "saves": {},
+      "skills": {},
+      "senses": {
+        "darkvision": 120,
+        "passive_perception": 10
+      },
+      "languages": "understands the languages of its creator but can't speak",
+      "damage_resistances": [],
+      "damage_immunities": [
+        "poison",
+        "psychic",
+        "bludgeoning, piercing, and slashing from nonmagical attacks that aren't adamantine"
+      ],
+      "condition_immunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "petrified",
+        "poisoned"
+      ]
+    },
+    "traits": [
+      {
+        "name": "Immutable Form",
+        "facts": "Immune to any spell or effect that would alter its form."
+      },
+      {
+        "name": "Magic Resistance",
+        "facts": "Advantage on saving throws against spells and other magical effects."
+      },
+      {
+        "name": "Magic Weapons",
+        "facts": "Its weapon attacks are magical."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "slam_attacks": 2
+      },
+      {
+        "name": "Slam",
+        "attack_type": "Melee Weapon Attack",
+        "attack_bonus": 10,
+        "reach_feet": 5,
+        "targets": 1,
+        "damage_average": 19,
+        "damage_dice": "3d8 + 6",
+        "damage_type": "bludgeoning",
+        "magical": true,
+        "magical_basis": "Inherited Magic Weapons trait."
+      },
+      {
+        "name": "Slow",
+        "recharge": [
+          5,
+          6
+        ],
+        "targeting": "one or more creatures it can see within 10 feet of it",
+        "range_feet": 10,
+        "save_dc": 17,
+        "save_ability": "wisdom",
+        "explicitly_magical": true,
+        "failed_save_effects": [
+          "cannot use reactions",
+          "speed is halved",
+          "cannot make more than one attack on its turn",
+          "can take either an action or a bonus action on its turn, not both"
+        ],
+        "duration_minutes": 1,
+        "repeat_save": "at the end of each of the target's turns; success ends the effect on that target",
+        "status_in_variant": "removed and replaced by Crystal Wave"
+      }
+    ],
+    "bonus_actions_printed": false,
+    "reactions_printed": false,
+    "legendary_actions_printed": false,
+    "source_page": 317
+  },
+  "glide_reference": {
+    "document": "System Reference Document5.1",
+    "url": "https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf",
+    "printed_page": 142,
+    "descent_ft_per_round": 60,
+    "safe_landing_on_feet": true,
+    "scope": "Numerical falling reference for monster wings only; no player spell grant."
+  }
+}

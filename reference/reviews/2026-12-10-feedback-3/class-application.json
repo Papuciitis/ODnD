@@ -1,0 +1,69 @@
+{
+  "checks": [
+    "Compiled only Fighter, Druid and rules-config against HEAD and updated data.",
+    "Ran production browser character derivation and check resolver against the class-only compiler output."
+  ],
+  "fighter": {
+    "path": "data/classes/fighter/base.yaml",
+    "sha256": "92557efb62a4c61319166eeaac09345cf1bdc97238144a2c9d3e411edf20c7a2",
+    "approvedRecord": "Brave",
+    "added": "Overcome Fear",
+    "parent": "Survival training",
+    "optionId": "[\"classes\",\"Base class\",\"Fighter\"]/feature/Fighting Skills/0/1/choice/Choose features/Overcome Fear/0",
+    "rules": "Overcome Fear - You have advantage on saving throws against becoming Shaken.\n\nWhile Terrified, add your Terrified penalty dice as a bonus to melee and thrown weapon damage rolls. Your d20 rolls still take the Terrified penalty (normally −1d12), while those damage rolls gain the corresponding bonus (+1d12).",
+    "oldSkillCount": 85,
+    "currentSkillCount": 86,
+    "choiceCounts": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      17
+    ],
+    "invariants": [
+      "The previous 85 option IDs, rules, prerequisites, repeat limits, and automation sources are preserved.",
+      "Survival training includes the new immediate child.",
+      "The recurring allowance and other class metadata are unchanged."
+    ],
+    "automation": "A save with the player-supplied circumstance against shaken has advantage only when Overcome Fear is selected and its prerequisite remains active.",
+    "limitation": "Apply the Terrified penalty dice as extra melee and thrown weapon damage at the table. The damage resolver consumes only flat damage bonuses and total multipliers, and a rollDice declaration affects d20 rolls. The existing Terrified rules and d20 penalty were preserved."
+  },
+  "druid": {
+    "path": "data/classes/druid/base.yaml",
+    "sha256": "9ebafcbcd1ac57db68e7f883f6834477528c72b73327582f9514bf94ec85cb86",
+    "approvedRecord": "Cloudvision",
+    "added": "Cloudvision",
+    "feature": "Ability Score Improvement",
+    "rules": "Cloudvision - Gain mist-sight out to 50 feet. Within that range, you can see through fog, mist, falling snow, and similar airborne water, including magical fog. You can choose Cloudvision only once.",
+    "extraUpgradeGroups": [
+      {
+        "level": 2,
+        "groupId": "[\"classes\",\"Base class\",\"Druid\"]/feature/Ability Score Improvement/0/2/choice/Choose features",
+        "optionId": "[\"classes\",\"Base class\",\"Druid\"]/feature/Ability Score Improvement/0/2/choice/Choose features/Cloudvision/0"
+      },
+      {
+        "level": 6,
+        "groupId": "[\"classes\",\"Base class\",\"Druid\"]/feature/Ability Score Improvement/0/6/choice/Choose features",
+        "optionId": "[\"classes\",\"Base class\",\"Druid\"]/feature/Ability Score Improvement/0/6/choice/Choose features/Cloudvision/0"
+      },
+      {
+        "level": 10,
+        "groupId": "[\"classes\",\"Base class\",\"Druid\"]/feature/Ability Score Improvement/0/10/choice/Choose features",
+        "optionId": "[\"classes\",\"Base class\",\"Druid\"]/feature/Ability Score Improvement/0/10/choice/Choose features/Cloudvision/0"
+      }
+    ],
+    "invariants": [
+      "Each ASI still grants one additional upgrade.",
+      "All eight existing upgrade IDs, printed rules and repeat allowances remain unchanged at every level.",
+      "Remaining class metadata and casting are unchanged."
+    ],
+    "limitation": "Cloudvision grants 50 feet of mist-sight once per character in its printed rule. The sheet has no mechanical sight field or across-group repeat check for normal class options. The builder keeps the separate saved ASI groups and can store the choice in more than one group; apply the once-per-character limit at the table."
+  }
+}

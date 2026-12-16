@@ -1,0 +1,41 @@
+section: monsters
+entries:
+- name: Dwarf Axe Siegebreaker
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=23
+  encounter_theme: Settlements & roads
+  meta: Medium humanoid, unaligned
+  size: Medium
+  type: humanoid
+  alignment: unaligned
+  cr: '3'
+  ac: '17'
+  hp: '41'
+  speed: 20 ft.
+  block: 3 / +9 check
+  abilities:
+    str: '20'
+    dex: '14'
+    con: '18'
+    int: '12'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common, Dwarvish
+  traits:
+  - name: Iron Stance
+    description: |-
+      While standing on solid ground and conscious, has advantage on saves/checks against being pushed, pulled or knocked Prone. This requires no action but does not prevent teleportation.
+  actions:
+  - name: Battle Axe
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 slashing damage. Versatile 1d10 with both hands; while using two hands the shield is set aside (AC -2).
+  - name: Heavy Crossbow
+    description: |-
+      Ranged attack: +4 to hit, range 150/300 ft., one target; Block DC 12. Unblocked strike: 1d10 + 2 piercing damage. Two-handed, Reload IV (two of any actions), Bolt DC 12 (STR check per reload). Must set aside its Round shield to fire: AC 15 instead of 17; Block pool/check remain unchanged through its trained armor.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Metal breastplate and Round shield. Rested Block = max(0, DEX modifier) + 1 armor Block + 0 shield Block. Check +9 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +5, DEX +2, CON +4, INT +1, WIS +3, CHA +1
+  equipment: Metal breastplate; Round shield; Battle axe; Heavy crossbow; Short sword

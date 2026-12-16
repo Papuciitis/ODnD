@@ -1,0 +1,25 @@
+{
+  "changedFiles": [
+    "web/geomancy-review.js",
+    "tests/compendium-reader.test.cjs"
+  ],
+  "behavior": "Ability proposals render their optional proposed spell conversion in the same list and entry page card as the source ability, source links, and review questions. Ordinary spell reviews use the same presentation. Upgrade lists use the heading Upgrades.",
+  "red": {
+    "command": "node --test --test-name-pattern 'ability proposal with a spell conversion' tests/compendium-reader.test.cjs",
+    "exitCode": 1,
+    "assertion": "The converted spell must appear on its ability review card",
+    "tests": {
+      "passed": 0,
+      "failed": 1
+    }
+  },
+  "green": {
+    "command": "node --test --test-name-pattern 'ability proposal|review kind filters|Geomancy page and list share|monster rule questions show' tests/compendium-reader.test.cjs",
+    "exitCode": 0,
+    "output": "✔ monster rule questions show the current statblock card in list and page views (103.3805ms)\n✔ ability proposals show the full source and editorial fields openly without spell conversion controls (19.4534ms)\n✔ ability proposals retain original title frequency when the proposal name is shortened (17.9359ms)\n✔ ability proposals link source creatures and current rules to their own catalog sections (20.1503ms)\n✔ review kind filters separate ability proposals and clear spell-only filters before showing them (23.6416ms)\n✔ Geomancy page and list share the proposed rules, collapsed source and literal author comments (20.3128ms)\n✔ ability proposal with a spell conversion shows both in list and page views (21.8898ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 499.6918\n",
+    "tests": {
+      "passed": 7,
+      "failed": 0
+    }
+  }
+}

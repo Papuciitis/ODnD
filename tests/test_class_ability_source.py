@@ -1,11 +1,12 @@
 """Class option text and sheet effects can be edited in the same YAML entry."""
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 from copy import deepcopy
-from pathlib import Path
 import hashlib
 import json
 import unittest
 
-from test_source_local_annotations import compile_entries
+from tests.test_source_local_annotations import compile_entries
 
 
 def compile_feature(feature):
@@ -14,7 +15,19 @@ def compile_feature(feature):
     return entries[0], metadata
 
 
-class ClassAbilitySourceTests(unittest.TestCase):
+class ClassAbilitySourceTests(FixtureTestCase):
+    def test_named_option_keeps_nested_rule_bullets_with_its_own_bonus(self):
+        entry, result = compile_feature({'heading': 'Traits', 'intro': 'At 1st level, choose one:\n', 'options': [
+            {'name': 'Whiteflame Secrets', 'rules': 'Gain a benefit.\n* Spark-Sigil - Spend 1 AP.',
+             'bonuses': {'hpFlat': 2}},
+            {'name': 'Stamina', 'rules': 'Gain 1 rest die.', 'bonuses': {'restDice': 1}}]})
+        options = result['classes'][0]['features'][0]['choices'][0]['options']
+        self.assertEqual([option['name'] for option in options], ['Whiteflame Secrets', 'Stamina'])
+        self.assertIn('Spark-Sigil - Spend 1 AP.', options[0]['details'])
+        self.assertEqual(result['automation']['sources'][options[0]['id']]['effects'], [{'add': {'hpFlat': 2}}])
+        self.assertEqual(result['automation']['sources'][options[1]['id']]['effects'], [{'add': {'restDice': 1}}])
+        self.assertIn('  * Spark-Sigil', entry['details']['sections'][0]['body'])
+
     def test_flat_options_preserve_printed_text_and_bonus_edits_change_sheet_effects(self):
         intro = 'At 1st level, choose one:\n\n'
         first = '* Stamina - Gain 1 rest die.\n'
@@ -31,6 +44,21 @@ class ClassAbilitySourceTests(unittest.TestCase):
         feature['options'][1]['bonuses']['hpFlat'] = 12
         _, changed = compile_feature(feature)
         self.assertEqual(changed['automation']['sources'][options[1]['id']]['effects'], [{'add': {'hpFlat': 12}}])
+
+    def test_list_follow_up_stays_after_all_options_without_becoming_an_option(self):
+        intro = 'At 1st level, choose one:\n\n'
+        outro = 'Choose another upgrade at 5th level.'
+        feature = {'heading': 'Traits', 'intro': intro, 'options': [
+            {'name': 'Stamina', 'rules': 'Gain 1 rest die.', 'bonuses': {'restDice': 1}},
+            {'name': 'Tough', 'rules': 'Gain 9 HP.'}], 'outro': outro}
+        entry, result = compile_feature(feature)
+        section = entry['details']['sections'][0]
+        self.assertEqual(section, {'heading': 'Traits', 'body': intro +
+            '* Stamina - Gain 1 rest die.\n* Tough - Gain 9 HP.\n\n' + outro})
+        options = result['classes'][0]['features'][0]['choices'][0]['options']
+        self.assertEqual([option['name'] for option in options], ['Stamina', 'Tough'])
+        self.assertNotIn(outro, options[0]['details'])
+        self.assertTrue(options[1]['details'].endswith(outro))
 
     def test_plain_bullets_circles_and_heading_options_keep_their_actual_names(self):
         examples = [('* gain 1 rest die.\n', '* learn something.', 'gain 1 rest die'),
@@ -134,10 +162,9 @@ class ClassAbilitySourceTests(unittest.TestCase):
         self.assertEqual([o['name'] for o in options], ['Tough', 'Another route'])
 
     def test_all_old_class_sources_are_backed_up_with_verified_hashes_outside_published_data(self):
-        root = Path(__file__).resolve().parents[1]
-        backup = root / 'reference/classes/before-local-abilities-2026-12-05'
+        backup = FIXTURE_ROOT / 'reference/classes/before-local-abilities-2026-12-05'
         manifest = json.loads((backup / 'manifest.json').read_text(encoding='utf-8'))
-        self.assertNotIn(root / 'data', backup.parents)
+        self.assertNotIn(FIXTURE_ROOT / 'data', backup.parents)
         self.assertEqual(len(manifest['source_commit']), 40)
         self.assertEqual(len(manifest['files']), 90)
         self.assertEqual(set(manifest['files']), {p.relative_to(backup).as_posix() for p in backup.rglob('*.yaml')})

@@ -1,0 +1,53 @@
+section: monsters
+entries:
+- name: Bogfolk Ambusher
+  group: Bogfolk
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bogglyn
+  encounter_theme:
+  - Waters & shores
+  - Swamps & marshes
+  meta: Medium humanoid, chaotic evil
+  size: Medium
+  type: humanoid
+  alignment: chaotic evil
+  cr: '1'
+  xp: '200'
+  ac: '14'
+  hp: '22'
+  speed: 30 ft., swim 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '13'
+    dex: '16'
+    con: '14'
+    int: '11'
+    wis: '12'
+    cha: '10'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 13
+  languages: Aquan, Common
+  source_naming:
+    original_name: Bogglyn
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: An amphibious marsh hunter with claws and a coat of toxic slime.
+  traits:
+  - name: Amphibious
+    description: Breathes air and water.
+  - name: Swamp Camouflage
+    description: Advantage on Dexterity (Stealth) checks to hide in swampy or marshy terrain.
+  actions:
+  - name: Multiattack
+    description: Makes one Claw attack and one Bite attack.
+  - name: Claw
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 7 (1d8 + 3) slashing damage.'
+  - name: Bite
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d10 + 3) piercing damage.'
+  reactions:
+  - name: Noxious Retribution
+    description: |-
+      Immediately when a melee attack hits it, including a Blocked hit, before that strike’s damage, it may spend its reaction. The attacker takes 7 (2d4 + 4) poison damage automatically and makes a DC 13 Constitution save, becoming Poisoned for 1 minute on failure. Success prevents only the condition, not the damage. Poisoned gives disadvantage on saves and skill checks, not attacks. The incoming hit still resolves. There is no extra retaliation range limit, repeat save or additional use limit. This slime is nonmagical; its automatic damage cannot be Blocked.
+  saving_throws: DEX +5, CON +4
+  skills: Stealth +5, Perception +3
+  block_rules: |-
+    Rested Block 3, check +3. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

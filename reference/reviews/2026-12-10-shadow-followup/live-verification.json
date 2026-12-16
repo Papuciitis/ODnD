@@ -1,0 +1,246 @@
+{
+  "commit": "746a4bf067156c817c0901a934cdad7e5de45e39",
+  "catalog_version": "catalog-79858a4f7a9b",
+  "client_version": "client-0166fa4e66a1",
+  "counts": {
+    "rules": 44,
+    "classes": 92,
+    "items": 271,
+    "magic-items": 332,
+    "weapon-rules": 105,
+    "feats": 155,
+    "races": 14,
+    "spells": 594,
+    "geomancy-review": 258,
+    "conditions": 47,
+    "backgrounds": 116,
+    "monsters": 586,
+    "design-notes": 5
+  },
+  "matching_published_files": [
+    {
+      "path": "assets/app.0d61ddd2415f.js",
+      "sha256": "0d61ddd2415f6cd83d42f0afe91d4981b768a47493681deb9f280b8af1ed1f24"
+    },
+    {
+      "path": "assets/browse-views.0faa30eec481.js",
+      "sha256": "0faa30eec481226e5f4856a2cb96b34955d265aa217b74ef91a44d44a89ea69e"
+    },
+    {
+      "path": "assets/catalog-loader.438d8ad75de7.js",
+      "sha256": "438d8ad75de7dc58b1a7b150719fd4f9d8065e1562e62190fb00dc75d47957b6"
+    },
+    {
+      "path": "assets/character-actions.442177f5495d.js",
+      "sha256": "442177f5495d454792246eb4992e88206155eaf3b897bece60e01d20465ed303"
+    },
+    {
+      "path": "assets/character-automation.bca530c4ba31.js",
+      "sha256": "bca530c4ba318634feccd0f9c6ec4daeca19f808fd92cfe26eaf32723f6de57c"
+    },
+    {
+      "path": "assets/character-builder.6e670626b67f.js",
+      "sha256": "6e670626b67f1f6897da25151f9a200efc69e2c712debcad1712d5ae7dded05b"
+    },
+    {
+      "path": "assets/character-casting.cd4fe64993df.js",
+      "sha256": "cd4fe64993df30256f1c0d567cb8c48b5bfc860781c9fa2c3dc1ad261d6c482d"
+    },
+    {
+      "path": "assets/character-checks.44c8810be9a8.js",
+      "sha256": "44c8810be9a8550d9360ce0f47682b542fa810e55ebce895c882a4c8ce866a2b"
+    },
+    {
+      "path": "assets/character-effects.ab42372c1991.js",
+      "sha256": "ab42372c199122b9cd1a2e8967f29cc91ea06273cd382a4fe108d0b93032d7f8"
+    },
+    {
+      "path": "assets/character-equipment.7dcc0f1064f6.js",
+      "sha256": "7dcc0f1064f6fa81e2afdbd39b93af31567e52c31b22f8278e18c3dd3fa26936"
+    },
+    {
+      "path": "assets/character-feats.d202a3ca161b.js",
+      "sha256": "d202a3ca161bdebea1d9badff7f601624d4dd25e58c2d7817fa152fbafaa3bbb"
+    },
+    {
+      "path": "assets/character-prerequisites.7e9fab0a5e4d.js",
+      "sha256": "7e9fab0a5e4df66ef7c0137460d0d321eccd43475b5d1357b58ed34dd6446f3e"
+    },
+    {
+      "path": "assets/character-rules.ff60a13043e7.js",
+      "sha256": "ff60a13043e707283afec6b83f588504ac0f6db65a6b65bb727825a70f9afd64"
+    },
+    {
+      "path": "assets/character-selections.280be240263d.js",
+      "sha256": "280be240263d260419284c116cd30afda2b93889e2df3211f5c38206187b4c58"
+    },
+    {
+      "path": "assets/character-state.b8a6a15f0f13.js",
+      "sha256": "b8a6a15f0f133389cc5e0b3ae2e01494c9c54c6b3b939e52d91eeacb4065d4b8"
+    },
+    {
+      "path": "assets/character-training.c5397d6318e6.js",
+      "sha256": "c5397d6318e6d5e8af5cf6a0808abae42d1a56bc4fb557151f44615f3906a46e"
+    },
+    {
+      "path": "assets/character.31ce936479c2.css",
+      "sha256": "31ce936479c2dfab65c46607bb36fa4aa77e19fa65ac4f2039b47f302cfb6978"
+    },
+    {
+      "path": "assets/character.f9070d132895.js",
+      "sha256": "f9070d1328951aa8bb0ce94068b9276446e104cd0de62325d58bd89bf5029f7c"
+    },
+    {
+      "path": "assets/class-skill-tree.0766ddcd0584.js",
+      "sha256": "0766ddcd0584e0766e86a18dd35676b57872c16c8e85f4c393f3c2c8c563db64"
+    },
+    {
+      "path": "assets/creature-abilities.5113e86da2fd.js",
+      "sha256": "5113e86da2fda403d9e7bc34058c01fb317d7ecbf455503de2774fdbf5abcb9c"
+    },
+    {
+      "path": "assets/creature-cr.5c5b5ba20ba3.js",
+      "sha256": "5c5b5ba20ba3515f1ab87b656f60e0c38b79b2297f1970601f59a497a068b848"
+    },
+    {
+      "path": "assets/entry-order.e361b8aeb4d7.js",
+      "sha256": "e361b8aeb4d7584040fc3e9a8373d573b5300515420f85f428a30722fb45150f"
+    },
+    {
+      "path": "assets/geomancy-review.152a47ab49c9.js",
+      "sha256": "152a47ab49c9ff464b64b725d2101cb11e7b48b24f88521b488addaa2afa5be4"
+    },
+    {
+      "path": "assets/item-views.4e7d8e7359fe.js",
+      "sha256": "4e7d8e7359fecc1d3f88823f9f59f3665ffd134d84216c2949245f7705521aca"
+    },
+    {
+      "path": "assets/magic-categories.cc34f62f2193.js",
+      "sha256": "cc34f62f2193001538840c50ba4dd48a2552c10d090f32a076a8596c024ea09e"
+    },
+    {
+      "path": "assets/magic-items.7985f351e284.js",
+      "sha256": "7985f351e284d80bb5e0bd77e0a20f5de609623a7f42c25db4581c740b4fc1e1"
+    },
+    {
+      "path": "assets/many-dudes-ui.fc671ea297aa.js",
+      "sha256": "fc671ea297aa7a1e2e60103f8f98004c8f6ec5e22e7b62dd2c1a5f43204a38a7"
+    },
+    {
+      "path": "assets/many-dudes.748019415cc9.js",
+      "sha256": "748019415cc9eaead28bdb7187efdd84a0d3f4f21cb0adc8efc059e8a1e3a891"
+    },
+    {
+      "path": "assets/monster-editor.74843aa216d8.js",
+      "sha256": "74843aa216d80a6ccacbd755ba03a8a87916fb01cdfa89830ad67d44a6b66476"
+    },
+    {
+      "path": "assets/monster-views.28604b19d8b3.js",
+      "sha256": "28604b19d8b3c530cdd57bb8b54957f319e90d39d32b54735bd3aa9dfe6c078a"
+    },
+    {
+      "path": "assets/odnd-icon.c5f7835a58c1.png",
+      "sha256": "c5f7835a58c1c74d00d12f62132231ef26e21b1a40cb5d6a47ed14dc2ecc2ca9"
+    },
+    {
+      "path": "assets/odnd-logo.3cdb06896105.png",
+      "sha256": "3cdb06896105974a1078cac6a19684d60b15c829046e9d8728d041c88392861f"
+    },
+    {
+      "path": "assets/review-feedback.0993920d3bd9.js",
+      "sha256": "0993920d3bd9fa5129625835e07571b0b7bd1c0754d872e447089d5411d2009b"
+    },
+    {
+      "path": "assets/rule-identities.dadb338726c4.js",
+      "sha256": "dadb338726c4a818c3b0ade19aea66c47181e5b97fb039c3b709125d27bbc40e"
+    },
+    {
+      "path": "assets/rule-presentation.9b8f4fd01c7c.js",
+      "sha256": "9b8f4fd01c7cf1ddba2c8777361a58a23b9d3487c201126cc4504bd8d455d223"
+    },
+    {
+      "path": "assets/rules-config.4d9a7c24b930.js",
+      "sha256": "4d9a7c24b930542f8ca91534e65df8cbe64d0454954fdc1cd67d9d9a15b11c46"
+    },
+    {
+      "path": "assets/styles.f2c4749e2a5d.css",
+      "sha256": "f2c4749e2a5d1b8e75b80f831023030c9d748da2c7e50d780b14a8404966a6c9"
+    },
+    {
+      "path": "character.html",
+      "sha256": "e81393aee6421ba4366b991a309ab237d41d0ee9ae58b4cd57f99956d8552b97"
+    },
+    {
+      "path": "data/backgrounds.8bb171a14d13.json",
+      "sha256": "8bb171a14d13403773c8c8e9102fc790aec9538ac0a44d72b4704e59bb4784c1"
+    },
+    {
+      "path": "data/catalog-manifest.json",
+      "sha256": "421a73cd801b7008005e53021cbb0209f0f4b02f6e5835e6f49dff2c680332e2"
+    },
+    {
+      "path": "data/character-rules.5cb54a06a3ee.json",
+      "sha256": "5cb54a06a3ee58cb95518de49bed678b29f755293ee275ee7cf4c9bbd4f137d9"
+    },
+    {
+      "path": "data/classes.d810b790e82e.json",
+      "sha256": "d810b790e82e9ed69142cd3cec59157488c1aeb4d4f5c153c00cbf173a50ea75"
+    },
+    {
+      "path": "data/conditions.69886efc5bcd.json",
+      "sha256": "69886efc5bcd5a3fe8ed7c54b08f4ecbc559b8bbd3f0b6cadfe82bce738a4d3e"
+    },
+    {
+      "path": "data/design-notes.9d0106d834d6.json",
+      "sha256": "9d0106d834d65ce0abfa44d1ed9815e972cc024b40b0ec9846a7db4944c4558f"
+    },
+    {
+      "path": "data/feats.cea03a28bdda.json",
+      "sha256": "cea03a28bdda6ef3168f4e4ad8ae1e5fc9b16a22ff1d28127d80024865a617c3"
+    },
+    {
+      "path": "data/geomancy-review.268892cbc13f.json",
+      "sha256": "268892cbc13f1a6de695176b2d7d988fe99956c91ae8fad477f705f1c652f84b"
+    },
+    {
+      "path": "data/items.8f23cefef92f.json",
+      "sha256": "8f23cefef92f5ec75ccf6ae33d6a67958b749d7175029105563745dd0252954d"
+    },
+    {
+      "path": "data/magic-items.3f24b08887a6.json",
+      "sha256": "3f24b08887a6b4bdb1e0a42fc8d53807e3676698c57082c1a438815a2f4bdf58"
+    },
+    {
+      "path": "data/monsters.9526ccb217a7.json",
+      "sha256": "9526ccb217a77979ac94aa8adca68b54d34a0a2de0a125a3ab1da256fd1e8e91"
+    },
+    {
+      "path": "data/races.25cb4de8c175.json",
+      "sha256": "25cb4de8c1753627dcf3b9f9d76ecb43f9e937aac7b185ba7b5fc48654169b6c"
+    },
+    {
+      "path": "data/rules-definitions.f29e475918e8.json",
+      "sha256": "f29e475918e8f07205a68fde34e1afff33865e2958a2ac9abc43afaaa1a8244b"
+    },
+    {
+      "path": "data/rules.b4aa5b8b55a9.json",
+      "sha256": "b4aa5b8b55a9d48d0d2326583fbc2d1a3f277c4efdec63a0a4a4a6f0373fbcaa"
+    },
+    {
+      "path": "data/spells.e627dedc959e.json",
+      "sha256": "e627dedc959ec009c131c28911906b514356cabc9940fbfdd1571b53749be079"
+    },
+    {
+      "path": "data/weapon-rules.ef5c4430b320.json",
+      "sha256": "ef5c4430b3200128b359e2494d7427abc89cc24e7accae108135e4f35b79f3d7"
+    },
+    {
+      "path": "index.html",
+      "sha256": "ea856e236fa0bec692f67cd9da6fb3d9f27fd4e716a60ec598fc3ea23dcde47b"
+    },
+    {
+      "path": "patch-notes.html",
+      "sha256": "b0afdae3dcc0a651611505a058b4e1eec410c66b0b13d3d06ab661fd55c3a03b"
+    }
+  ]
+}

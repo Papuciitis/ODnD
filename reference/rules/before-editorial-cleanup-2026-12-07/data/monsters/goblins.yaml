@@ -1,0 +1,466 @@
+section: monsters
+entries:
+- name: Goblin
+  group: Goblin encounter variants
+  reference: User-supplied goblin or brute-goblin screenshot / Goblin
+  encounter_theme: Settlements & roads
+  meta: Small humanoid, neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: 1/3
+  ac: '16'
+  hp: '6'
+  speed: 30 ft.
+  block: 3 / +4 check
+  abilities:
+    str: '11'
+    dex: '15'
+    con: '12'
+    int: '10'
+    wis: '9'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 9
+  languages: Goblin
+  traits: []
+  actions:
+  - name: Short Sword
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 piercing damage. Balanced, Light, Swift, Versatile 1d8 in two hands; cannot use the shield while using two hands.
+  - name: Short Bow
+    description: |-
+      Ranged attack: +4 to hit, range 60/180 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage. Two-handed, Reload I (any action to reload), critical range +1; the shield must be set aside to fire.
+  ability_score_status: sourced
+  block_rules: |-
+    Trained Leather and Arm pauldron (wooden shield equivalent). Rested Block = max(0, DEX modifier) + 0 armor Block + 1 shield Block. Check +4 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +0, DEX +2, CON +1, INT +0, WIS -1, CHA -2
+  equipment: Leather; Arm pauldron (wooden shield equivalent); Short sword; Short bow
+  bonus_actions:
+  - name: Swift Short Sword
+    description: |-
+      Makes one Short Sword attack while holding it in one hand or two hands, following its Swift property. Normal one-bonus-action limit applies.
+- name: Small Greataxe Goblin Brute
+  group: Goblin encounter variants
+  reference: User-supplied goblin or brute-goblin screenshot / Small Greataxe Goblin Brute
+  encounter_theme: Settlements & roads
+  meta: Small humanoid, unaligned
+  size: Small
+  type: humanoid
+  alignment: unaligned
+  cr: '1'
+  ac: '13'
+  hp: '6'
+  speed: 20 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '14'
+    dex: '16'
+    con: '15'
+    int: '10'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Goblin
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 2 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Optional Goblin Folklore
+    description: |-
+      Before an encounter, the GM may select one weakness: cannot enter consecrated holy ground; hearing consecrated church bells makes it Afraid until the sound ends (WIS save DC 13 at the end of each turn ends this); or an intact mistletoe sprig prevents passage through its single warded doorway/window. Announce the selected weakness. Other source qualities are not active in this default block.
+  actions:
+  - name: Greataxe
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d12 + 2 slashing damage. Two-handed, Very Inaccurate (disadvantage if it moved since the start of its previous turn), DC+ (already included).
+  - name: Short Bow
+    description: |-
+      Ranged attack: +5 to hit, range 60/180 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 piercing damage. Two-handed, Reload I, critical range +1. Must be reloaded using any action before firing again.
+  ability_score_status: sourced
+  block_rules: |-
+    Trained Plated leather breastplate. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +6 includes proficiency +2 and Protection 1; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +2, DEX +3, CON +2, INT +0, WIS +1, CHA -2
+  equipment: Plated leather breastplate; Greataxe; Short bow
+  bonus_actions:
+  - name: Brute Frenzy (1/day)
+    description: |-
+      For 1 minute, +2 melee damage and -2 AC. Ends early if Incapacitated or no enemy has been attacked or damaged it since the start of its previous turn. This is a bounded creature trait, not a Barbarian class grant.
+- name: Greatsword Goblin Brute
+  group: Goblin encounter variants
+  reference: User-supplied goblin or brute-goblin screenshot / Greatsword Goblin Brute
+  encounter_theme: Settlements & roads
+  meta: Medium humanoid, unaligned
+  size: Medium
+  type: humanoid
+  alignment: unaligned
+  cr: '2'
+  ac: '15'
+  hp: '21'
+  speed: 30 ft.
+  block: 1 / +8 check
+  abilities:
+    str: '18'
+    dex: '11'
+    con: '16'
+    int: '10'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Goblin
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 4 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Optional Goblin Folklore
+    description: |-
+      Before an encounter, the GM may select one weakness: cannot enter consecrated holy ground; hearing consecrated church bells makes it Afraid until the sound ends (WIS save DC 13 at the end of each turn ends this); or an intact mistletoe sprig prevents passage through its single warded doorway/window. Announce the selected weakness. Other source qualities are not active in this default block.
+  actions:
+  - name: Greatsword
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 2d6 + 4 slashing damage. Two-handed, Unwieldy (natural 2 is also a critical failure), DC+++ (already included).
+  - name: Short Bow
+    description: |-
+      Ranged attack: +2 to hit, range 60/180 ft., one target; Block DC 10. Unblocked strike: 1d4 piercing damage. Two-handed, Reload I, critical range +1. Must be reloaded using any action before firing again.
+  ability_score_status: sourced
+  block_rules: |-
+    Trained Metal breastplate. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +8 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +4, DEX +0, CON +3, INT +0, WIS +1, CHA -2
+  equipment: Metal breastplate; Greatsword; Short bow
+  bonus_actions:
+  - name: Brute Frenzy (1/day)
+    description: |-
+      For 1 minute, +2 melee damage and -2 AC. Ends early if Incapacitated or no enemy has been attacked or damaged it since the start of its previous turn. This is a bounded creature trait, not a Barbarian class grant.
+- name: Greatclub Goblin Brute
+  group: Goblin encounter variants
+  reference: User-supplied goblin or brute-goblin screenshot / Greatclub Goblin Brute
+  encounter_theme: Settlements & roads
+  meta: Large humanoid, unaligned
+  size: Large
+  type: humanoid
+  alignment: unaligned
+  cr: '5'
+  ac: '13'
+  hp: '72'
+  speed: 40 ft.
+  block: 0 / +5 check
+  abilities:
+    str: '26'
+    dex: '10'
+    con: '20'
+    int: '6'
+    wis: '13'
+    cha: '6'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Goblin
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 6 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Optional Goblin Folklore
+    description: |-
+      Before an encounter, the GM may select one weakness: cannot enter consecrated holy ground; hearing consecrated church bells makes it Afraid until the sound ends (WIS save DC 13 at the end of each turn ends this); or an intact mistletoe sprig prevents passage through its single warded doorway/window. Announce the selected weakness. Other source qualities are not active in this default block.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Great-club attacks. Each uses the current weapon profile and Inaccurate; no legacy +14/+9 BAB sequence is used.
+  - name: Great-club
+    description: |-
+      Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 4d3 + 8 bludgeoning damage. Two-handed, Unwieldy (natural 2 is also a critical failure), Inaccurate (disadvantage if it moved this turn).
+  ability_score_status: sourced
+  block_rules: |-
+    Trained Studded leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +5 includes proficiency +3 and Protection 2; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +8, DEX +0, CON +5, INT -2, WIS +1, CHA -2
+  equipment: Studded leather; Great-club
+  bonus_actions:
+  - name: Brute Frenzy (1/day)
+    description: |-
+      For 1 minute, +2 melee damage and -2 AC. Ends early if Incapacitated or no enemy has been attacked or damaged it since the start of its previous turn. This is a bounded creature trait, not a Barbarian class grant.
+- name: Sharkskin Goblin
+  group: Goblin encounter variants
+  reference: https://www.scribd.com/document/698529612/Goblin-Variants-PDF-sp-check / Sharkskin Goblin
+  encounter_theme: Waters & shores
+  meta: Small humanoid, neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: 1/2
+  ac: '14'
+  hp: '9'
+  speed: 30 ft., swim 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '8'
+    dex: '14'
+    con: '12'
+    int: '8'
+    wis: '10'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., blindsight 30 ft. underwater, passive Perception 10
+  languages: Common, Goblin
+  traits:
+  - name: Amphibious
+    description: Breathes air and water.
+  - name: Blood Frenzy
+    description: Has advantage on melee attacks against a creature below its maximum HP.
+  actions:
+  - name: Bite
+    description: "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 2d4 + 2 piercing\
+      \ damage. A Small or smaller target makes a DC 11 STR save; failure: Prone; success: remains standing. "
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR -1, DEX +2, CON +1, INT -1, WIS +0, CHA -2
+  bonus_actions:
+  - name: Nimble Escape
+    description: Takes Hide or Disengage as a bonus action.
+- name: Organ Goblin
+  group: Goblin encounter variants
+  reference: https://www.scribd.com/document/698529612/Goblin-Variants-PDF-sp-check / Organ Goblin
+  encounter_theme: Horror & hauntings
+  meta: Small humanoid, chaotic neutral
+  size: Small
+  type: humanoid
+  alignment: chaotic neutral
+  cr: 1/2
+  ac: '15'
+  hp: '5'
+  speed: 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '6'
+    dex: '14'
+    con: '8'
+    int: '12'
+    wis: '12'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: darkvision 60 ft., passive Perception 11
+  languages: Common, Goblin; empathic telepathy 50 ft.
+  traits: []
+  actions:
+  - name: Life Drain
+    description: "Melee attack: +4 to hit, reach 30 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 necrotic\
+      \ damage. If it deals damage to a living creature, that target makes a DC 13 CON save; failure: its maximum\
+      \ HP decreases by the actual necrotic HP damage dealt, minimum maximum HP 1. Its current HP cannot exceed\
+      \ that new maximum. The reduction lasts until it completes a long rest (one week); success: no reduction. "
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: DEX +4, STR -2, CON -1, INT +1, WIS +1, CHA -2
+  skills: Stealth +6
+  bonus_actions:
+  - name: Nimble Escape
+    description: Takes Hide or Disengage as a bonus action.
+- name: Cactus Goblin
+  group: Goblin encounter variants
+  reference: https://www.scribd.com/document/698529612/Goblin-Variants-PDF-sp-check / Cactus Goblin
+  encounter_theme: Deserts
+  meta: Small humanoid, neutral evil
+  size: Small
+  type: humanoid
+  alignment: neutral evil
+  cr: 1/2
+  ac: '12'
+  hp: '12'
+  speed: 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '12'
+    dex: '8'
+    con: '12'
+    int: '8'
+    wis: '10'
+    cha: '8'
+  proficiency_bonus: '+2'
+  senses: tremorsense 60 ft. while touching ground, passive Perception 10
+  languages: Common, Goblin
+  traits:
+  - name: False Appearance
+    description: While motionless, indistinguishable from an ordinary cactus.
+  actions:
+  - name: Spike Slam
+    description: "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d8 + 2 piercing\
+      \ damage. The target makes a DC 11 CON save; failure: Poisoned for 1 minute; success: unaffected. Repeat the\
+      \ save at the end of each turn, ending Poisoned on success. "
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +1, DEX -1, CON +1, INT -1, WIS +0, CHA -1
+  damage_resistances: poison
+  condition_immunities: Blinded
+  skills: Nature +3, Stealth +3
+- name: Dust Goblin Scavenger
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=18
+  encounter_theme: Deserts
+  meta: Small humanoid, unaligned
+  size: Small
+  type: humanoid
+  alignment: unaligned
+  cr: '2'
+  ac: '14'
+  hp: '44'
+  speed: 30 ft.
+  block: 5 / +8 check
+  abilities:
+    str: '16'
+    dex: '18'
+    con: '16'
+    int: '14'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Goblin, Common
+  traits:
+  - name: Ambush Damage
+    description: |-
+      Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
+  - name: Desert Scavenger
+    description: |-
+      Has advantage on DEX (Stealth) checks among desert rubble and on INT checks to identify the mundane use of salvaged machinery. Does not automatically receive an artifact or new magic item.
+  actions:
+  - name: Battle Axe
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 slashing damage. Versatile 1d10 when using two hands.
+  - name: Short Sword
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Balanced, Light, Swift, Versatile 1d8.
+  - name: Light Crossbow
+    description: |-
+      Ranged attack: +6 to hit, range 100/200 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Metal breastplate. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +8 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +3, DEX +4, CON +3, INT +2, WIS +3, CHA +1
+  equipment: Metal breastplate; Battle axe; Short sword; Light crossbow
+- name: Shark-Shifting Goblin
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=26
+  encounter_theme: Waters & shores
+  meta: Small humanoid, unaligned
+  size: Small
+  type: humanoid
+  alignment: unaligned
+  cr: '2'
+  ac: '12'
+  hp: '27'
+  speed: 30 ft., swim 30 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '14'
+    con: '14'
+    int: '12'
+    wis: '14'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 12
+  languages: Goblin
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 3 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Amphibious
+    description: Breathes air and water.
+  actions:
+  - name: Sawfish Bonesword
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing damage. Uses the current Longsword profile; Versatile 1d10. Only usable in goblin form.
+  - name: Voracious Bite
+    description: "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 piercing\
+      \ damage. Causes one stack of current Bleeding, at most one stack from this creature. Current medical checks\
+      \ and healing remove it normally. "
+  - name: Smuggler's Pouch
+    description: |-
+      Hides or retrieves a nonliving object fitting a 6-inch cube from its internal pouch. It cannot swallow a creature, gain extra carrying capacity or hide an active effect from magical detection.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +3, DEX +2, CON +2, INT +1, WIS +2, CHA +0
+  bonus_actions:
+  - name: Shark Shape
+    description: |-
+      Changes between a Small goblin and a Small shark until changed again. Retains all HP, scores, AC, Block and speed; shark form cannot use gear, speak or take Bonesword attacks. No second health bar.
+  - name: Lunging Bite
+    description: |-
+      After it makes an unblocked Bonesword strike, makes one Voracious Bite against the same target. This is its only bonus action and cannot trigger itself.
+- name: Goblin Tyrant
+  group: Goblin commanders
+  reference: Elven resource batch / 2026-12-03 / Goblin Tyrant
+  encounter_theme: [Settlements & roads, Forests, Grasslands & savannas]
+  description: A powerful goblin ruler bullies followers into fighting and interposing themselves. Its bodyguard
+    tactics need actual willing allies, rather than producing free defenders.
+  meta: Medium humanoid (goblin), neutral evil
+  size: Medium
+  type: humanoid (goblin)
+  alignment: neutral evil
+  cr: '5'
+  ac: '16'
+  hp: 78 (12d8 + 24)
+  speed: 30 ft.
+  block: 3 / +8 check
+  abilities:
+    str: '17'
+    dex: '14'
+    con: '15'
+    int: '12'
+    wis: '9'
+    cha: '14'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., passive Perception 9
+  languages: Common, Goblin
+  traits:
+  - name: Resource timing
+    description: Daily uses recover after 24 hours. For each expended recharge ability, roll 1d6 at the start of
+      this creature's turn; regain it on the listed result. A short rest normally takes one day and a long rest
+      one week. It has only one bonus action per turn and one reaction until the start of its next turn; legendary
+      actions do not create extra reactions.
+  - name: Legendary action budget
+    description: 2 legendary actions, regained at the start of its turn. Spend one listed option at a time at the
+      end of another creature's turn. Costs come from this shared pool; these are not extra turns or reactions.
+  - name: Breastplate training
+    description: Uses the listed armor benefits. Its printed AC 16 is a fixed monster defense; Protection adds to
+      Block checks, not AC.
+  actions:
+  - name: Multiattack
+    description: Make three Scimitar attacks, or throw two available javelins. Resolve each attack and Block separately.
+  - name: Scimitar
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 slashing
+      damage. Balanced; if wielded in two hands instead deals 2d4 + 3 slashing. No shield is carried.'
+  - name: javelin
+    description: 'Ranged attack: +6 to hit, range 30/60 ft., one target; Block DC 14. Unblocked strike: 1d4 + 3
+      piercing damage. Thrown, Balanced; the same attack can be made in melee with 5-ft. reach. Each thrown attack
+      expends one of its six carried javelins until recovered.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked. Maximum 3 = Dexterity +2 and Metal breastplate Block 1; trained armor permits Strength +3,
+    PB +3 and Protection +2 for the printed +8 check. No shield.
+  equipment: Metal breastplate (trained; Block 1, Protection 2); Scimitar; six javelins; no shield.
+  ability_score_status: sourced
+  saving_throws: Con +5
+  skills: Intimidation +5, Persuasion +5
+  condition_immunities: Afraid, Terrified
+  bonus_actions:
+  - name: Nimble Escape
+    description: Take Disengage or attempt Hide using normal concealment requirements.
+  reactions:
+  - name: Redirect Attack
+    description: When a visible attack targets the tyrant before its roll, choose a willing non-Incapacitated goblin
+      ally within 5 ft. Both spend their reactions and swap positions into spaces each can legally occupy. The ally
+      becomes the target only if still within the attack's reach/range and line of effect. Resolve the original
+      attack once against the ally's AC and Block; otherwise no swap or reaction expenditure occurs. Cannot redirect
+      an already-redirected attack or an area effect.
+  legendary_actions:
+  - name: Slash (1 action)
+    description: Make one Scimitar attack.
+  - name: Command (1 action)
+    description: One willing goblin ally it can see within 30 ft. that can hear it may spend its reaction to make
+      one normal attack or move up to 15 ft. without opportunity attacks. It cannot receive this command without
+      a reaction; the command grants no Multiattack, spell, summoning or extra reaction.

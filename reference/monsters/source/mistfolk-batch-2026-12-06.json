@@ -1,0 +1,209 @@
+{
+  "batch": {
+    "id": "2026-12-06-mistfolk-clans",
+    "label": "Mistfolk marsh clans",
+    "order": 15
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Mistfolk Warrior",
+      "source_name": "Fimir Warrior",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        21
+      ],
+      "family": "data/monsters/mistfolk.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 21 / Fimir Warrior",
+      "cr": "2",
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Declared Ring coat heavy-armor Block/training donor keeps printed AC 17 and speed 30. Tail missing target count is completed as one target. No extra tail attack or spellcasting is inferred."
+      ]
+    },
+    {
+      "name": "Mistfolk Cursecaster",
+      "source_name": "Fimir Balefiend",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        22
+      ],
+      "family": "data/monsters/mistfolk.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Balefiend",
+      "cr": "4",
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Keep printed caster level 12, Intelligence DC 14/+6, all 17 prepared source entries and unusual slots 4/4/4/3/2/1 in original_5e. Playable mapped spells spend at least their CURRENT level; local donors use declared minimums. Original preparation tiers are evidence, not player-level pricing. Long-rest recovery, ordinary concentration checks, component handling and explicit higher-slot selections are procedural completions.",
+        "Current substitutions include Arc lightning, Enchant: Rage (5), Heat Clamp (2), Lesser curse (2), action Dispel magic (3), Wither (2), Enchant: Fear (5), Bestow affliction (3) and full-round Earthshatter (5). They change source procedures, durations, damage, targeting or cost; no source reaction interrupt, sustained heating, damaging nightmare or selective wave survives implicitly.",
+        "Local Ghostly Grasp, Crippling Hex, Searing Retort baseline, Lightning Line and Withering Gaze adapt SRD 5.1. Private Phantasm explicitly uses later SRD 5.2.1 2d8 damage; it is not reconstructed 2021 text. Required attribution and adaptation notices are tracked separately.",
+        "Minor illusion uses base equivalent level 1 and Thunder Pulse retains current 2d6; no wizard-level upgrades are inferred. Wither has no chosen upcast because all damage is ambiguous. Source cold-blooded defense does not protect from its own magical side costs.",
+        "Bestow affliction uses touch over its contradictory header, explicit one-minute ordinary-victim concentration, once-per-turn contact transmission of only the ongoing affliction, and separately permanent corpse/raised-undead persistence/removal. Earthshatter full round spends action/bonus/move, sixth-level area is interpreted as 40-ft. radius, and collision damage is force. Dispel missing levels are assigned by the GM and half-level rounds down. These are declared conversion completions, not edits to current player spells.",
+        "Review completions: creature-only powers are actual actions/reactions, not unresolved player-spell links; nine genuine native spell references remain. Shared casting is in the visible description. All ordinary afflictions including ordinary undead expire with concentration, and permanent corpses/specially raised undead cannot transmit after that casting ends. Gaze explicitly names the caster as chooser, sleep applies Incapacitated and ends concentration, and Retching penalizes all ability checks. Minor illusion requires an action every subsequent turn or ends at that turn end. Ordinary enchanted objects have object level 0 for Dispel; intrinsically magical objects receive a GM-assigned comparable item level."
+      ]
+    },
+    {
+      "name": "Mistfolk Noble",
+      "source_name": "Fimir Noble",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        22
+      ],
+      "family": "data/monsters/mistfolk.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 22 / Fimir Noble",
+      "cr": "4",
+      "conversion_notes": [
+        "Preserve printed AC, fixed HP/d10 hit dice despite Medium size, six scores/modifiers, movement, skills/passive discrepancies, attacks/dice and CR/XP. PB is unprinted; current +2 derives from CR, without recalculating source bonuses.",
+        "Rename the public humanoid subtype and language to Mistfolk while retaining original Fimir in source evidence. Advantage against frightened/charmed becomes advantage against all current fear stages and Charmed, not immunity.",
+        "Fenlurkers retains terrain-specific Stealth advantage and half cover only against ranged attacks while in fog/mist. Complete this as nonstacking +2 AC against ranged attack rolls, without a new Dexterity-save bonus or fog creation. Normal sight and targeting restrictions still apply.",
+        "Ordinary melee attacks use printed bonus +8 for Block DC. Natural armor adds no Block training; declared heavy-armor equivalents supply two armor Block and one proficiency addition. No shield, generic humanoid defense, sunlight weakness, extra lore magic or player spell catalog entry is inferred.",
+        "Declared Plated armor suit heavy-armor Block/training donor keeps printed AC 18 and speed 30. Tail missing target count is completed as one target. No extra tail attack or spellcasting is inferred."
+      ]
+    }
+  ],
+  "spell_mapping": [
+    {
+      "source_spell": "chill touch",
+      "source_level": 0,
+      "name": "minor necromancy",
+      "minimum_current_slot": 0,
+      "source": "spells/arcane_cantrips.yaml",
+      "conversion": "The Suppress mode is a direct ranged necrotic cantrip. It deals 1d4 to a creature in 30 feet and doubles that against temporary health. It adds neither an attack roll nor the previous healing lock and undead rider. False life and Shortcut remain the other printed modes."
+    },
+    {
+      "source_spell": "minor illusion",
+      "source_level": 0,
+      "name": "minor illusion",
+      "minimum_current_slot": 0,
+      "source": "spells/arcane_cantrips.yaml",
+      "conversion": "Keep the current visual, sound, or light modes and the action to perform or maintain them. The canonical 30 foot range, 10 minute duration, and concentration type apply. No creature-specific maintenance timing or optional caster-level upgrades."
+    },
+    {
+      "source_spell": "thunderclap",
+      "source_level": 0,
+      "name": "Devitalize",
+      "minimum_current_slot": 0,
+      "source": "draft-spells/occult-cantrips.yaml",
+      "conversion": "Preserves a small burst and Constitution save at will. Its printed 10 foot sphere can be placed within 30 feet; it deals cold instead of sonic and adds a one-turn Weakened rider on failure. Success halves damage."
+    },
+    {
+      "source_spell": "bane",
+      "source_level": 1,
+      "name": "Black speck",
+      "minimum_current_slot": 1,
+      "source": "draft-spells/lvl-1-occult-spells.yaml",
+      "conversion": "A failed Constitution save applies native Shaken (the current d20 penalty), for 1d6+1 turns after dealing damage. It affects one creature, with a spell attack normally or a direct save within 15 feet in the crush-and-blow mode. No source Charisma save, concentration, or extra targets. Higher slots change damage and range only as printed."
+    },
+    {
+      "source_spell": "hellish rebuke",
+      "source_level": 1,
+      "name": "Palm of force",
+      "minimum_current_slot": 1,
+      "source": "draft-spells/lvl-1-oath-spells.yaml",
+      "conversion": "Retains a damaging reaction and Dexterity save at the original general tier. Its reaction triggers on an enemy entering within 15 feet, inflicts bludgeoning instead of fire, and knocks Prone on a critical failure. Its printed action ray and cone remain available."
+    },
+    {
+      "source_spell": "witch bolt",
+      "source_level": 1,
+      "name": "Arc lightning",
+      "minimum_current_slot": 1,
+      "source": "draft-spells/lvl-1-arcane-spells.yaml",
+      "conversion": "Keep instantaneous lightning jumps on successful attacks and advantage against targets in metal armor. Damage is unblockable. Use printed chain limits and higher-slot damage in place of the old copy; no sustained lightning link."
+    },
+    {
+      "source_spell": "crown of madness",
+      "source_level": 2,
+      "name": "Enchant: Rage",
+      "minimum_current_slot": 5,
+      "source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "conversion": "Preserves control that turns a creature against another. Current level 5, with a 10-minute Intelligence-save charm and GM-adjudicated chances for intervention. Use the current spell text without a creature-only maintenance or timing rule."
+    },
+    {
+      "source_spell": "heat metal",
+      "source_level": 2,
+      "name": "Hellfire",
+      "minimum_current_slot": 2,
+      "source": "draft-spells/lvl-2-occult-spells.yaml",
+      "conversion": "Preserves sustained fire and threatening a single creature at level 2. Current concentration, 15-foot single-target or cone mode, and Burning apply. No metal restriction, heating of a worn object, or short-lived Shaken conversion. With casting bonus +4 the single-target mode calls for two Constitution saves."
+    },
+    {
+      "source_spell": "phantasmal force",
+      "source_level": 2,
+      "name": "Enchant",
+      "minimum_current_slot": 2,
+      "source": "draft-spells/lvl-2-arcane-spells.yaml",
+      "conversion": "Preserves a private altered perception that can unravel when a contradiction is noticed. A Wisdom save resists the false but plausible statement; no invented multisensory image, physical effect, damage, or fleece component. The printed ending, repeat saves, and one-hour duration apply."
+    },
+    {
+      "source_spell": "bestow curse",
+      "source_level": 3,
+      "name": "Lesser curse",
+      "minimum_current_slot": 2,
+      "source": "draft-spells/lvl-2-oath-spells.yaml",
+      "conversion": "Keep the current selectable Wisdom-save curse, 20-foot range, and week-long or critical-failure permanent duration. Use the Oath spell; the Occult cantrip bearing the same title is a different entry."
+    },
+    {
+      "source_spell": "counterspell",
+      "source_level": 3,
+      "name": "Dispel magic",
+      "minimum_current_slot": 3,
+      "source": "draft-spells/lvl-3-arcane-spells.yaml",
+      "conversion": "Keep level 3 and the Arcana +6 approach to ending or suppressing ongoing magic on a creature or object. Use the compiled DC procedure and action timing; there is no interrupt reaction. Raw text leaves assigning missing levels to the GM without a monster-specific formula."
+    },
+    {
+      "source_spell": "lightning bolt",
+      "source_level": 3,
+      "name": "Energy beam",
+      "minimum_current_slot": 3,
+      "source": "draft-spells/lvl-3-arcane-spells.yaml",
+      "conversion": "Best current match for an immediate multi-target lightning line: a 60-foot reflective ray. The spell uses both fire and lightning, and a successful Dexterity save negates fire rather than halving the total. No unattended-object ignition. Printed upcasting adds 1d6 fire and 1d6 lightning per slot level above 3."
+    },
+    {
+      "source_spell": "blight",
+      "source_level": 4,
+      "name": "Wither",
+      "minimum_current_slot": 2,
+      "source": "draft-spells/lvl-2-arcane-spells.yaml",
+      "conversion": "Keep the direct Constitution-save necrotic attack and Fatigue rider. Use current level 2 and printed critical failure and higher-slot rules; no special plant clauses."
+    },
+    {
+      "source_spell": "phantasmal killer",
+      "source_level": 4,
+      "name": "Enchant: Fear",
+      "minimum_current_slot": 5,
+      "source": "draft-spells/lvl-5-arcane-spells.yaml",
+      "conversion": "Keep the current Intelligence-save fear enchantment. On failure it imposes Afraid, or Terrified on a critical failure, without nightmare damage. Use its printed duration and intervention; any higher-slot option comes from the current spell, not printed caster level."
+    },
+    {
+      "source_spell": "contagion",
+      "source_level": 5,
+      "name": "Bestow affliction",
+      "minimum_current_slot": 3,
+      "source": "draft-spells/lvl-3-occult-spells.yaml",
+      "conversion": "Keep current touch delivery, Constitution save, concentration, contact transmission, and the corpse and raised undead provisions. The effect says touch while the range header says 80/240 feet. The catalog supplies no one-minute cap or bespoke epidemiology, so use the spell effect and ordinary concentration rules."
+    },
+    {
+      "source_spell": "destructive wave",
+      "source_level": 5,
+      "name": "Earthshatter",
+      "minimum_current_slot": 5,
+      "source": "draft-spells/lvl-5-oath-spells.yaml",
+      "conversion": "Preserves the area knockdown and heavy damage with a ground strike. Current full-round casting, 50-foot cone, difficult terrain, force damage and collateral targeting apply, with the printed higher-slot area when explicitly upcast."
+    },
+    {
+      "source_spell": "eyebite",
+      "source_level": 6,
+      "name": "Mind override",
+      "minimum_current_slot": 6,
+      "source": "draft-spells/lvl-6-arcane-spells.yaml",
+      "conversion": "Closest six-tier match for choosing between different effects after a failed Wisdom save. It begins with a full-round mental duel at 60 feet and offers psychic damage/permanent illusion, behavioral control, or mental-realm consequences. The current repeated saves concern the one target; no repeat targeting loop, sleep, or source panic/retch riders."
+    }
+  ],
+  "spell_attribution": "docs/mistfolk-spell-attribution.md",
+  "current_revision": "User-requested existing-compendium-only spell loadout; invented candidates moved to Pending review for V."
+}

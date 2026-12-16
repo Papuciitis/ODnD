@@ -1,0 +1,61 @@
+{
+  "baseline": "5671467b93c98854e38680031f71d147f6deb677",
+  "files": [
+    "data/spells/workbook-oath-levels-4-6.yaml",
+    "data/monsters/beasts.yaml",
+    "data/spells/geomancy-approved.yaml",
+    "data/monsters/plants.yaml",
+    "web/monster-views.js",
+    "tests/monster-material-options.test.cjs"
+  ],
+  "eidolon": {
+    "id": "mon-2fefc63c9172cd59765a",
+    "spell": "oath_behold_the_eidolon",
+    "components": "Verbal, somatic",
+    "name": "Lesser Eidolon",
+    "optionIds": [
+      "eidolon:oracle",
+      "eidolon:trickster",
+      "eidolon:collector",
+      "eidolon:critter",
+      "eidolon:serpent",
+      "eidolon:messenger",
+      "eidolon:survivalist",
+      "eidolon:hungry",
+      "eidolon:hunter",
+      "eidolon:sage",
+      "eidolon:abstract",
+      "eidolon:dire",
+      "eidolon:enchanted",
+      "eidolon:primal"
+    ],
+    "baseStatisticsPreserved": true,
+    "spellListAndAdvancementPreserved": true,
+    "initialChoices": 3,
+    "extraChoices": "Available on later ASI or feat class ability in place of the other spell advancement options. Count is guidance, without a lifetime cap."
+  },
+  "configuration": {
+    "model": "Existing material_options, material_selection and material_configuration with kind: upgrades. Selections use the same local statblock, editor and backup paths as infusions. Upgrades omit cost and material reference links.",
+    "projected": "Selected summary shows STR 16 + 4 = 20 (Primal); DEX 18 + 2 = 20 (Critter); 30 ft. walking speed +30 Critter and/or +10 Hunter; +2 attack and spell attack rolls and an extra attack (Hunter); +9 Stealth, slither and burrowing (Serpent); flight loss, poison immunity; +3 Block on combat start (Survivalist). Dire alone gives Medium size and 5d12+15 + 3d12 max HP. Critter alone sets Tiny size. Selecting both lists both size instructions.",
+    "manual": "Each choice prints its complete selected rule. Tracking damage type choices, languages, cantrips, dice riders, conditional healing, teleports, proficiency checks and spell-dependent effects remains at the table."
+  },
+  "open": [
+    "Dire: which statistic receives the isolated +1?",
+    "No size precedence is given if Critter and Dire combine. No assumed flight/burrow/slither rates, attack DC, missing sense ranges or ability-based scaling on the base attack."
+  ],
+  "rapidGrowth": {
+    "id": "mystic_bloomguard",
+    "summon": [
+      "Resilient Plant"
+    ],
+    "profile": "Rapid Growth Profile",
+    "mechanicsIdentical": true,
+    "workbookAlias": "No Bloomguard match target in reference/spells/workbook/matches.yaml. Historical geomancy source and feedback card titles retained so their approved identities still match."
+  },
+  "animateArcaneGolem": "Existing spell and effect specify the 1-hour ritual; its Animated Golem link and rules already present. No data rewrite.",
+  "checks": [
+    "Targeted source comparison to baseline and old manifest monster identity.",
+    "Two new synthetic RED/GREEN tests. node --test tests/monster-material-options.test.cjs: 18/18 passed.",
+    "After integration build, verify both canonical summon links, the Lesser Eidolon stable ID and upgrade picker, the spell option labels following the shared editorial pass, both resolved Rapid Growth review cards, and the still-open Behold question."
+  ]
+}

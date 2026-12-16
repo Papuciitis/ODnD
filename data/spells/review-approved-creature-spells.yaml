@@ -1,0 +1,82 @@
+section: spells
+entries:
+- name: Searing Retort
+  id: occult_searing_retort
+  group: occult
+  lvl: '3'
+  types:
+  - Abjuration
+  casting: Reaction to a spell or magical ability being cast on you or targeting you
+  components: Verbal, somatic
+  range: Self; the responding spell retains its own range
+  duration: Instantaneous
+  effect: When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2 spell
+    you know whose normal casting time is an action or bonus action. Your responding spell is delivered at the same
+    time as the incoming effect is received. The responding spell must target either yourself or the source of the
+    incoming spell or magical effect, and must otherwise have a legal target within its normal range.
+- name: Wind-slice Art
+  id: oath_wind_slice_art
+  group: oath
+  lvl: '3'
+  types: [Evocation]
+  casting: Action
+  components: Verbal, somatic, material (a slashing weapon you wield)
+  range: Self, 15-foot flat cone
+  duration: Instantaneous
+  effect: |-
+    Sweep a slashing weapon you wield to send a slice through a flat 15-foot cone. The arc is flat rather than a three-dimensional volume. Creatures in the first half of the cone, chosen by you, can only make a Dexterity save against your spell DC. Creatures in the second half may make that save or Block.
+
+    The slice deals 3d10 + the weapon's damage + your casting bonus, using the weapon's damage type. The attack counts as magical.
+  upgrades:
+    meta:
+      name: Upgrades
+      desc: Choose one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon.
+    items:
+    - name: Driving Cut
+      desc: Each target that fails its save or Block check is pushed 5 feet directly away from you.
+    - name: Greater Cleave
+      type: multi
+      desc: Increase the spell's damage by 1d10. Can be taken multiple times.
+    - name: Guarded Sweep
+      desc: Choose one creature in the cone to be unaffected by the slice.
+    - name: Long Arc
+      desc: Increase the cone's length by the amount that the weapon's reach exceeds 5 feet.
+    - name: Ruinous Edge
+      desc: A critical failure on a save or Block check against this spell is treated as a critical hit against that creature.
+    - name: Wider Sweep
+      desc: Increase the cone's range by 5 feet.
+    - name: Wind Lance Cut
+      desc: Double the range and make the slice a ray instead of a cone.
+    - name: Wounding Sweep
+      desc: Apply all of the weapon's on-hit effects to each target that fails its save or Block check.
+- name: Withering Gaze
+  id: occult_withering_gaze
+  group: occult
+  lvl: 3
+  types: [necromancy, concentration]
+  casting: Action
+  range: Self, select one visible creature within 60 feet per activation
+  components: Verbal, somatic
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Choose one visible creature within 60 feet. It makes a Wisdom save against your spell DC. On a failure choose one effect below. On later turns, you may spend your action to choose a different eligible creature within range and repeat the procedure without spending another slot. A creature can be selected only once per casting, regardless of its save result. Each effect ends when your concentration ends or the duration expires. This spell makes no attack and cannot be Blocked. Spend a 3rd-level spell slot.
+
+    Sleep. The creature falls Prone and becomes Incapacitated until it wakes. It drops held items, loses concentration and cannot move, perceive its surroundings, speak, act, react or Block. It fails Strength and Dexterity saves automatically. Attacks against it have advantage. It wakes when it takes damage, when an adjacent creature spends an action to wake it, or at the end of its next turn, whichever happens first. Waking ends the effect and leaves it Prone. A creature immune to magical sleep cannot be put to sleep.
+
+    Panic. The creature becomes Afraid of you, with a 1d8 penalty to d20 rolls and the condition’s usual fear escalation rules. At the start of a turn on which it can detect you, it spends its move action moving away by the safest available route and forfeits that movement if no safe route exists. It keeps its other actions. The effect ends early when the creature is at least 60 feet from you and cannot see you.
+
+    Retching. The creature has disadvantage on attack rolls and skill checks. At the end of each of its turns it repeats the Wisdom save against your spell DC, ending this effect on success.
+- name: Aether Collapse
+  id: occult_aether_collapse
+  group: occult
+  lvl: '4'
+  types:
+  - Evocation
+  casting: Action
+  components: Focus (required)
+  range: 90ft (88ft)
+  duration: Instantaneous
+  effect: Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on
+    that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus
+    force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied
+    space. On a success, it takes half damage and stays in place.

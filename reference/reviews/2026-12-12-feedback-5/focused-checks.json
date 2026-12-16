@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "C:\\Users\\NaurisKrišjānis\\Documents\\Vara-DnD\\.venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "tests.test_site_validation",
+      "-v"
+    ],
+    "exitCode": 0,
+    "seconds": 16.859,
+    "stdout": "Built site/ with section data and offline/ portable copies\n  Rules of play: 0\n  Classes: 2\n  Items: 0\n  Magic items: 0\n  Weapon rules: 0\n  Feats: 0\n  Races: 1\n  Spells: 1\n  Pending reviews: 0\n  Conditions: 0\n  Backgrounds: 0\n  Monster manual: 0\n  Design notes: 0\n",
+    "stderr": "test_real_builder_output_passes_the_publication_checker (tests.test_site_validation.RealWriterValidationTests.test_real_builder_output_passes_the_publication_checker) ... ok\ntest_all_current_character_and_spell_owners_must_reach_metadata (tests.test_site_validation.SiteValidationTests.test_all_current_character_and_spell_owners_must_reach_metadata) ... ok\ntest_automation_source_must_belong_to_a_current_entry (tests.test_site_validation.SiteValidationTests.test_automation_source_must_belong_to_a_current_entry) ... ok\ntest_blank_normal_and_portable_pages_are_not_publishable (tests.test_site_validation.SiteValidationTests.test_blank_normal_and_portable_pages_are_not_publishable) ... ok\ntest_inventory_accepts_overrides_embedded_summons_and_resolved_reviews (tests.test_site_validation.SiteValidationTests.test_inventory_accepts_overrides_embedded_summons_and_resolved_reviews) ... ok\ntest_manifest_count_must_match_generated_entries (tests.test_site_validation.SiteValidationTests.test_manifest_count_must_match_generated_entries) ... ok\ntest_metadata_owners_must_resolve_to_their_current_collection_and_name (tests.test_site_validation.SiteValidationTests.test_metadata_owners_must_resolve_to_their_current_collection_and_name) ... ok\ntest_missing_normal_script_stylesheet_image_and_icon_fail (tests.test_site_validation.SiteValidationTests.test_missing_normal_script_stylesheet_image_and_icon_fail) ... ok\ntest_nested_example_page_is_not_a_canonical_main_entrypoint (tests.test_site_validation.SiteValidationTests.test_nested_example_page_is_not_a_canonical_main_entrypoint) ... ok\ntest_normal_main_pages_require_the_config_loader_and_runtime_bootstrap (tests.test_site_validation.SiteValidationTests.test_normal_main_pages_require_the_config_loader_and_runtime_bootstrap) ... ok\ntest_portable_catalog_must_match_manifest_data (tests.test_site_validation.SiteValidationTests.test_portable_catalog_must_match_manifest_data) ... ok\ntest_portable_main_page_must_contain_its_own_current_catalog (tests.test_site_validation.SiteValidationTests.test_portable_main_page_must_contain_its_own_current_catalog) ... ok\ntest_portable_pages_reject_local_and_remote_embedded_resources (tests.test_site_validation.SiteValidationTests.test_portable_pages_reject_local_and_remote_embedded_resources) ... ok\ntest_referenced_automation_id_must_have_a_published_definition (tests.test_site_validation.SiteValidationTests.test_referenced_automation_id_must_have_a_published_definition) ... ok\ntest_root_relative_and_missing_css_assets_fail (tests.test_site_validation.SiteValidationTests.test_root_relative_and_missing_css_assets_fail) ... ok\ntest_source_inventory_catches_an_entry_silently_dropped_from_output (tests.test_site_validation.SiteValidationTests.test_source_inventory_catches_an_entry_silently_dropped_from_output) ... ok\ntest_spell_slot_scaling_is_not_a_permanent_progression_owner (tests.test_site_validation.SiteValidationTests.test_spell_slot_scaling_is_not_a_permanent_progression_owner) ... ok\ntest_valid_built_files_pass_without_fixed_live_counts (tests.test_site_validation.SiteValidationTests.test_valid_built_files_pass_without_fixed_live_counts) ... ok\ntest_workbook_comparison_target_must_follow_current_spell_rename (tests.test_site_validation.SiteValidationTests.test_workbook_comparison_target_must_follow_current_spell_rename) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 16.014s\n\nOK\n"
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "tests/monster-material-options.test.cjs",
+      "tests/rule-presentation.test.cjs"
+    ],
+    "exitCode": 0,
+    "seconds": 2.078,
+    "stdout": "✔ editor preview formats bold labels inside linked spell snapshots and leaves monster notes literal (173.1923ms)\n✔ creature upgrades show selection guidance, stacking bonuses and local rules without material costs or links (5.1516ms)\n✔ upgrade cards distinguish base values from adjusted statistics and rules after a toggle and reload (9.9238ms)\n✔ selected upgrades retain rolled HP, start-of-combat timing and unresolved size combinations (6.4444ms)\n✔ the published Geochemical Golem shows all twelve full material choices in its default statblock (65.4968ms)\n✔ unregistered creatures expose full option definitions without treating unselected effects as active (3.3635ms)\n✔ generic configured variants keep canonical distinct choices through YAML export and editor preview (7.5849ms)\n✔ material checkbox changes emit a configured copy and respect the four-choice limit (5.4343ms)\n✔ declared option numbers project without recognizing material names or interpreting effect prose (4.3864ms)\n✔ published material metadata matches canonical references and retains the established golem bonuses (43.7018ms)\n✔ editor material checkboxes change only the draft until Save and survive the normal backup path (22.713ms)\n✔ stable material IDs deduplicate legacy names and survive option renames and temporary removal (7.0281ms)\n✔ checkbox changes preserve inactive saved IDs through the editor backup path (8.7763ms)\n✔ material limits and pricing come from the supplied policy and absent policy has no hidden limits (8.4889ms)\n✔ unrecorded material costs stay unknown and only an explicit zero is free (17.3245ms)\n✔ saving an unchanged legacy configuration migrates names to stable IDs without dropping inactive answers (14.3254ms)\n✔ exporting an untouched authored material configuration retains its existing tokens (9.1503ms)\n✔ the built golem policy caps five saved choices and retains its printed floor and cumulative prices (62.478ms)\n✔ policy numeric strings are normalized while booleans and malformed values are rejected (4.6584ms)\n✔ permanent material IDs and inactive tokens are exact while legacy names remain case insensitive (3.862ms)\n✔ every live catalog item retains every rule character and original order in its reading layout (325.69ms)\n✔ organized-notes items render complete rule sentences rather than source wrapping fragments (108.7428ms)\n✔ Abyssal Harpoon exposes its three stages by source reference after its runtime identity changes (35.2955ms)\n✔ custom edits do not inherit stale item-specific headings (3.5433ms)\n✔ author line breaks, abbreviations, decimals and markup-looking text remain literal (3.0234ms)\n✔ long ordinary rules gain paragraphs and explicit actions gain headings (2.864ms)\n✔ backup tools stay collapsed while errors remain discoverable and save is the primary editor action (4.7006ms)\nℹ tests 27\nℹ suites 0\nℹ pass 27\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1552.5028\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern",
+      "Read spell rules formats|sheet rule views",
+      "tests/character-events.test.cjs"
+    ],
+    "exitCode": 0,
+    "seconds": 18.937,
+    "stdout": "✔ sheet rule views and builder review display original requirement text without typed evaluator fields (17365.4434ms)\n✔ Read spell rules formats authored bold labels and preserves literal markup in personal spell notes (610.6259ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 18695.6658\n",
+    "stderr": ""
+  }
+]

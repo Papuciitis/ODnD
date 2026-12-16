@@ -2,14 +2,15 @@
 
 from html.parser import HTMLParser
 from pathlib import Path
+import base64
 import json
 import re
 import tempfile
 import unittest
 from unittest.mock import patch
 
-import build as builder
-from build import build
+from odnd import build as builder
+from odnd.build import build
 
 
 class Assets(HTMLParser):
@@ -17,16 +18,145 @@ class Assets(HTMLParser):
         super().__init__()
         self.external = []
         self.links = []
+        self.images = []
+        self.icons = []
+        self.headings = []
+        self._heading = None
+        self.list_items = []
+        self._list_item = None
         self.feed(html)
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == 'h2':
+            self._heading = []
+        if tag == 'li':
+            self._list_item = []
         if tag == "script" and attrs.get("src"):
             self.external.append(attrs["src"])
         if tag == "link" and attrs.get("rel") == "stylesheet":
             self.external.append(attrs.get("href"))
+        if tag == "img" and attrs.get("src"):
+            self.images.append(attrs["src"])
+            if not attrs["src"].startswith('data:'):
+                self.external.append(attrs["src"])
+        if tag == "link" and attrs.get("rel") == "icon":
+            self.icons.append(attrs.get("href"))
+            if not attrs.get("href", '').startswith('data:'):
+                self.external.append(attrs.get("href"))
         if tag == "a":
             self.links.append(attrs.get("href", ""))
+
+    def handle_data(self, text):
+        if self._heading is not None:
+            self._heading.append(text)
+        if self._list_item is not None:
+            self._list_item.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == 'h2' and self._heading is not None:
+            self.headings.append(''.join(self._heading))
+            self._heading = None
+        if tag == 'li' and self._list_item is not None:
+            self.list_items.append(''.join(self._list_item))
+            self._list_item = None
+
+
+class ImageAssetTests(unittest.TestCase):
+    def test_hashed_file_publishes_binary_bytes_without_decoding_them(self):
+        payload = b'\x89PNG\r\n\x1a\n\xff\x00'
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            try:
+                relative = builder.hashed_file(output, 'assets', 'fixture', 'png', payload)
+            except (AttributeError, TypeError, UnicodeDecodeError) as error:
+                self.fail(f'Binary assets must be published without a text conversion: {error}')
+            self.assertRegex(relative, r'^assets/fixture\.[a-f0-9]{12}\.png$')
+            self.assertEqual((output / relative).read_bytes(), payload)
+            self.assertEqual(relative, builder.hashed_file(output, 'assets', 'fixture', 'png', payload))
+            changed = builder.hashed_file(output, 'assets', 'fixture', 'png', payload + b'changed')
+            self.assertNotEqual(relative, changed, 'Changed image bytes need a different published URL')
+            self.assertEqual((output / changed).read_bytes(), payload + b'changed')
+
+    def test_deployed_image_references_publish_relative_binary_files(self):
+        rewrite = getattr(builder, 'image_assets', None)
+        self.assertTrue(callable(rewrite), 'The build needs a shared local PNG publication/embedding helper')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            web, output = root / 'web', root / 'repository-prefix'
+            (web / 'branding').mkdir(parents=True)
+            logo, icon = b'\x89PNG\r\n\x1a\nlogo\xff', b'\x89PNG\r\n\x1a\nicon\x00'
+            (web / 'branding/logo.png').write_bytes(logo)
+            (web / 'branding/icon.png').write_bytes(icon)
+            template = ('<link href="./branding/icon.png" type="image/png" rel="icon">'
+                        "<img alt='' src='branding/logo.png'><img src='branding/logo.png'>"
+                        '<img src="https://example.test/remote.png">'
+                        '<a href="branding/logo.png">Download</a>')
+            html = rewrite(template, web, output)
+            parsed = Assets(html)
+            self.assertEqual(parsed.images[0], parsed.images[1], 'Repeated images share one published asset')
+            for url, content in ((parsed.images[0], logo), (parsed.icons[0], icon)):
+                self.assertRegex(url, r'^assets/(?:logo|icon)\.[a-f0-9]{12}\.png$')
+                self.assertEqual((output / url).read_bytes(), content)
+            self.assertEqual(parsed.images[2], 'https://example.test/remote.png')
+            self.assertEqual(parsed.links, ['branding/logo.png'], 'Navigation/download links are not image embeds')
+            self.assertEqual(len(list((output / 'assets').iterdir())), 2)
+
+    def test_portable_page_embeds_its_image_and_favicon_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            web = root / 'web'
+            (web / 'branding').mkdir(parents=True)
+            logo, icon = b'\x89PNG\r\n\x1a\nlogo\xff', b'\x89PNG\r\n\x1a\nicon\x00'
+            (web / 'branding/logo.png').write_bytes(logo)
+            (web / 'branding/icon.png').write_bytes(icon)
+            (web / 'styles.css').write_text('body { color: black; }', encoding='utf-8')
+            script = 'globalThis.fixtureLoader = \'<img src="script-only.png">\';'
+            (web / 'catalog-loader.js').write_text(script, encoding='utf-8')
+            (web / 'page.html').write_text(
+                '<html><head><link rel="stylesheet" href="styles.css">'
+                '<link rel="icon" href="branding/icon.png">'
+                '<script defer src="catalog-loader.js"></script></head>'
+                '<body><img src="branding/logo.png" alt="" aria-hidden="true"></body></html>', encoding='utf-8')
+            try:
+                with patch.object(builder, 'ROOT', root):
+                    html = builder.render_page('page.html', 'styles.css', (), '<script>fixtureCatalog = true;</script>')
+            except FileNotFoundError as error:
+                self.fail(f'Embedding page images must not reinterpret inline JavaScript strings: {error}')
+            parsed = Assets(html)
+            self.assertEqual(parsed.external, [], 'Portable output must not need image or favicon files')
+            for uri, content in ((parsed.images[0], logo), (parsed.icons[0], icon)):
+                self.assertTrue(uri.startswith('data:image/png;base64,'))
+                self.assertEqual(base64.b64decode(uri.split(',', 1)[1]), content)
+            self.assertIn(script, html, 'The image pipeline must preserve existing JavaScript source')
+            self.assertIn('fixtureCatalog', html)
+            self.assertIn('body { color: black; }', html)
+
+    def test_client_version_changes_when_nested_image_bytes_change_at_the_same_path(self):
+        with tempfile.TemporaryDirectory() as directory:
+            web = Path(directory)
+            (web / 'branding').mkdir()
+            (web / 'index.html').write_text('<img src="branding/logo.png">', encoding='utf-8')
+            image = web / 'branding/logo.png'
+            image.write_bytes(b'first image\xff')
+            first = builder.browser_version(web)
+            (web / 'branding/notes.md').write_text('Editor note', encoding='utf-8')
+            self.assertEqual(first, builder.browser_version(web))
+            image.write_bytes(b'changed image\x00')
+            self.assertNotEqual(first, builder.browser_version(web), 'Unchanged image names cannot preserve a stale client version')
+
+    def test_image_rewriting_uses_real_attributes_instead_of_data_attributes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            web = Path(directory)
+            (web / 'logo.png').write_bytes(b'actual image')
+            template = '<img data-src="missing.png" src="logo.png"><link data-rel="icon" rel="preload" href="missing.png">'
+            try:
+                html = builder.image_assets(template, web)
+            except FileNotFoundError as error:
+                self.fail(f'Only the actual image source may be loaded: {error}')
+            self.assertEqual(Assets(html).images, ['data:image/png;base64,YWN0dWFsIGltYWdl'])
+            self.assertIn('data-src="missing.png"', html)
+            self.assertIn('rel="preload" href="missing.png"', html)
 
 
 class BuildTests(unittest.TestCase):
@@ -46,14 +176,19 @@ class BuildTests(unittest.TestCase):
 
     def test_patch_notes_are_generated_from_the_shared_history_and_linked_on_both_pages(self):
         notes = (self.output / "patch-notes.html").read_text(encoding="utf-8")
-        self.assertIn("Character creation and spellcasting", notes)
-        self.assertIn("Cast spell", notes)
+        history = (builder.ROOT / 'PATCH_NOTES.md').read_text(encoding='utf-8').splitlines()
+        headings = [line[3:] for line in history if line.startswith('## ')]
+        bullets = [line[2:] for line in history if line.startswith('- ')]
+        self.assertTrue(headings, 'The shared history must contain release headings')
         self.assertNotIn("PATCH_NOTES_CONTENT", notes)
         for page in ("index.html", "character.html"):
             self.assertIn("patch-notes.html", Assets((self.output / page).read_text(encoding="utf-8")).links)
         portable = (self.output / "offline/patch-notes.html").read_text(encoding="utf-8")
         self.assertEqual(Assets(portable).external, [])
-        self.assertIn("Character creation and spellcasting", portable)
+        self.assertEqual(Assets(notes).headings, headings)
+        self.assertEqual(Assets(portable).headings, headings)
+        self.assertEqual(Assets(notes).list_items, bullets)
+        self.assertEqual(Assets(portable).list_items, bullets)
 
     def test_retired_elven_pages_redirect_to_the_one_pending_reviews_page(self):
         target = 'index.html#section=geomancy-review'
@@ -88,7 +223,7 @@ class BuildTests(unittest.TestCase):
         manifest = json.loads((self.output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
         self.assertRegex(manifest["version"], r"^catalog-[a-f0-9]{12}$")
         self.assertRegex(manifest["clientVersion"], r"^client-[a-f0-9]{12}$")
-        from rules_configuration import load_configuration
+        from odnd.catalog.rules_configuration import load_configuration
         self.assertEqual(json.loads((self.output / manifest['definitions']).read_text(encoding='utf-8')), load_configuration())
         self.assertIn('rules-config.', manifest['configuration'])
         self.assertIn('globalThis.DND_CLIENT_VERSION=' + json.dumps(manifest['clientVersion']), (self.output / manifest['configuration']).read_text(encoding='utf-8'))
@@ -99,7 +234,11 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(section["key"], summary["key"])
             self.assertEqual(len(section["entries"]), summary["count"])
         builder = json.loads((self.output / manifest["builder"]).read_text(encoding="utf-8"))
-        self.assertTrue(builder["classes"])
+        class_summary = next(section for section in manifest['sections'] if section['key'] == 'classes')
+        current_classes = json.loads((self.output / class_summary['url']).read_text(encoding='utf-8'))
+        self.assertEqual({owner['entryId'] for owner in builder['classes']},
+                         {entry['entryId'] for entry in current_classes['entries']
+                          if entry['group'].strip().casefold() == 'base class'})
         portable = (self.output / "data/portable-catalog.js").read_text(encoding="utf-8")
         self.assertIn("globalThis.DND_CATALOG=", portable)
         self.assertNotIn("<script>", portable)
@@ -107,7 +246,7 @@ class BuildTests(unittest.TestCase):
     def test_browser_only_changes_update_the_catalog_fingerprint_without_changing_rules_payloads(self):
         original = json.loads((self.output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
         output = self.output / 'changed-client'
-        with patch('build.browser_version', return_value='client-changed'):
+        with patch('odnd.build.browser_version', return_value='client-changed'):
             build(output)
         changed = json.loads((output / 'data/catalog-manifest.json').read_text(encoding='utf-8'))
         self.assertNotEqual(original['version'], changed['version'])
@@ -141,9 +280,9 @@ class BuildTests(unittest.TestCase):
                 self.assertIn("globalThis.DND_CATALOG=", html)
                 self.assertLess(html.index('globalThis.DND_RULES_CONFIG ??='), html.index('const values = freeze(globalThis.DND_RULES_CONFIG)'))
                 self.assertLess(html.index('const values = freeze(globalThis.DND_RULES_CONFIG)'), html.index('globalThis.RulesConfig.magicClasses'))
-                version = re.search(r"globalThis\.DND_RULES_VERSION='(catalog-[a-f0-9]{12})'", html)
+                version = re.search(r'''globalThis\.DND_RULES_VERSION=(["'])(catalog-[a-f0-9]{12})\1''', html)
                 self.assertIsNotNone(version, "Backups need the compiled rules fingerprint")
-                versions.append(version.group(1))
+                versions.append(version.group(2))
         self.assertEqual(len(set(versions)), 1)
         manifest = json.loads((self.output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(versions[0], manifest["version"])

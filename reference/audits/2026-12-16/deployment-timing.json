@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-16T15:06:25.382820+00:00",
+  "commit": "e41aec62fa84dadbef4c6e3f1bdef44075f14971",
+  "source": "Connected GitHub read-only API",
+  "runs": [
+    {
+      "id": 49641555816,
+      "name": "Build and deploy rules",
+      "url": "https://github.com/Papuciitis/ODnD/actions/runs/49641555816",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-15T20:36:53Z",
+      "updated_at": "2026-12-15T20:37:40Z",
+      "start_to_final_update_seconds": 47
+    },
+    {
+      "id": 49641556262,
+      "name": "Engine and browser regressions",
+      "url": "https://github.com/Papuciitis/ODnD/actions/runs/49641556262",
+      "status": "completed",
+      "conclusion": "success",
+      "run_started_at": "2026-12-15T20:36:53Z",
+      "updated_at": "2026-12-15T20:53:20Z",
+      "start_to_final_update_seconds": 987
+    }
+  ],
+  "note": "Prior runs for the audited base commit; current local repairs were not deployed. Local workflow files are unchanged and publication does not depend on the regression workflow."
+}

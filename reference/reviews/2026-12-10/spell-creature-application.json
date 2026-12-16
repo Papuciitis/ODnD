@@ -1,0 +1,3107 @@
+{
+  "records": [
+    {
+      "index": 0,
+      "feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Disruption",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-conversion-published",
+      "summary": "Published Arcane spells: Disruption using the approved conversion, without importing legacy hex costs or upgrades.",
+      "changed_files": [
+        "data/spells/review-approved-hexes.yaml"
+      ],
+      "remaining_questions": [
+        "What DC does the concentrating creature check against?",
+        "Does suppression cover the entire spell or only its effect on the chosen creature, object or tile?",
+        "Does the original caster have to maintain concentration during suppression, and does that spell's duration continue to elapse?"
+      ],
+      "targets": [
+        {
+          "source": "spells/review-approved-hexes.yaml",
+          "id": "arcane_disruption",
+          "name": "Disruption",
+          "group": "Arcane spells"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Syndr",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-conversion-published",
+      "summary": "Published Mystic cantrips: Syndr's Spark using the approved conversion, without importing legacy hex costs or upgrades.",
+      "changed_files": [
+        "data/spells/review-approved-hexes.yaml"
+      ],
+      "remaining_questions": [
+        "What width or grid shape counts as a narrow cone, and can it combine with Longer Range?",
+        "Should the 3, 7 and 11 selection schedule and the two-pick limit for Larger Damage Die stay?",
+        "Keep the extinguishing use of Reverse Invocation and the Controlled Flame test upgrade?"
+      ],
+      "targets": [
+        {
+          "source": "spells/review-approved-hexes.yaml",
+          "id": "mystic_syndr_s_spark",
+          "name": "Syndr's Spark",
+          "group": "Mystic cantrips"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Hex of Wotan",
+        "decision": "approved",
+        "notes": "Approved. Change name to \"Stormlord weapon\""
+      },
+      "disposition": "approved-conversion-published",
+      "summary": "Published Oath spells: Stormlord Weapon using the approved conversion, without importing legacy hex costs or upgrades.",
+      "changed_files": [
+        "data/spells/review-approved-hexes.yaml"
+      ],
+      "remaining_questions": [
+        "At what step of damage resolution does the reaction trigger? How do odd numbers of incoming dice count, and how long does the lightning resistance last?",
+        "Can the electrified area damage its caster?",
+        "If every attack misses before the charge expires, do you take the backlash? How should a ranged or thrown attack resolve losing hold of the weapon?"
+      ],
+      "targets": [
+        {
+          "source": "spells/review-approved-hexes.yaml",
+          "id": "oath_stormlord_weapon",
+          "name": "Stormlord Weapon",
+          "group": "Oath spells"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Lifesight",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-conversion-published",
+      "summary": "Published Mystic cantrips: Lifesight, Occult cantrips: Lifesight using the approved conversion, without importing legacy hex costs or upgrades.",
+      "changed_files": [
+        "data/spells/review-approved-hexes.yaml"
+      ],
+      "remaining_questions": [
+        "What does a second pick of Permanent Darkvision grant?",
+        "What happens if a character learns Lifesight from both traditions?"
+      ],
+      "targets": [
+        {
+          "source": "spells/review-approved-hexes.yaml",
+          "id": "mystic_lifesight",
+          "name": "Lifesight",
+          "group": "Mystic cantrips"
+        },
+        {
+          "source": "spells/review-approved-hexes.yaml",
+          "id": "occult_lifesight",
+          "name": "Lifesight",
+          "group": "Occult cantrips"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Rune of Yjs",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-conversion-published",
+      "summary": "Published Oath spells: Rune of Yjs using the approved conversion, without importing legacy hex costs or upgrades.",
+      "changed_files": [
+        "data/spells/review-approved-hexes.yaml",
+        "data/draft-spells/lvl-1-oath-spells.yaml"
+      ],
+      "remaining_questions": [
+        "Review the combined Rune of Yjs proposal with start-of-turn temporary HP and expiration when the spell ends before approving it as a replacement for Temperance."
+      ],
+      "targets": [
+        {
+          "source": "spells/review-approved-hexes.yaml",
+          "id": "oath_rune_of_yjs",
+          "name": "Rune of Yjs",
+          "group": "Oath spells"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Ward Hex",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-conversion-published",
+      "summary": "Published Mystic spells: Foretelling Ward using the approved conversion, without importing legacy hex costs or upgrades.",
+      "changed_files": [
+        "data/spells/review-approved-hexes.yaml"
+      ],
+      "remaining_questions": [
+        "Can the ward Block an attack that normally cannot be Blocked, and does it use a reaction?"
+      ],
+      "targets": [
+        {
+          "source": "spells/review-approved-hexes.yaml",
+          "id": "mystic_foretelling_ward",
+          "name": "Foretelling Ward",
+          "group": "Mystic spells"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "feedback": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Searing Retort",
+        "decision": "approved",
+        "notes": "school should be abjuration"
+      },
+      "disposition": "approved-conversion-published",
+      "summary": "Published the approved simultaneous spell response as Occult 3 Abjuration.",
+      "changed_files": [
+        "data/spells/review-approved-creature-spells.yaml"
+      ],
+      "remaining_questions": [
+        "Does Searing Retort’s level-3 slot also pay for the responding level-2 spell, or is a second slot required?",
+        "Which components of the responding spell must be supplied, and how are simultaneous effects resolved if one would incapacitate its caster?"
+      ],
+      "targets": [
+        {
+          "source": "spells/review-approved-creature-spells.yaml",
+          "id": "occult_searing_retort",
+          "name": "Searing Retort",
+          "group": "Occult spells"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "feedback": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "approved",
+        "notes": "combined version is approved and should be made main site version."
+      },
+      "disposition": "approved-combined-rule-published",
+      "summary": "Following the author’s explicit clarification, combined all three versions as alternate modes of the existing Occult 3 Shadowwarp. Retained each mode’s casting timing, restrictions, ranges and printed higher-level rules. Removed the duplicate level-1 Shadow Warp. Smoke Form explicitly lasts 3 rounds at the shared level-3 minimum, then +1 round per slot above 3rd, exactly equivalent to the original 1-round base plus 1 round per slot above 1st.",
+      "changed_files": [
+        "data/draft-spells/lvl-5-occult-spells.yaml",
+        "data/draft-spells/lvl-1-occult-spells.yaml"
+      ],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-5-occult-spells.yaml",
+          "id": "occult_shadowwarp",
+          "name": "Shadowwarp",
+          "group": "Occult spells",
+          "level": "3"
+        }
+      ],
+      "author_followup": "Combine all versions as modes of Occult 3 Shadowwarp.",
+      "remaining_questions": [
+        "Shadow Steps still does not specify the duration increase per extra move or bonus action.",
+        "Smoke Form’s source does not specify a numerical fly speed or the full meaning of mesh walking; these were preserved rather than invented."
+      ]
+    },
+    {
+      "index": 9,
+      "feedback": {
+        "source": "spell-review/creature-source-spells.yaml",
+        "group": "Creature-source spells",
+        "name": "Private Phantasm",
+        "decision": "more-review",
+        "notes": "the caster presumably controls the phantasm, or the phantasm has its own logic or stat blocks. it doesnt matter. and when its gone its gone. when it reaches 0 presumably it dies, or it stops existing for you. The point is that there is a spell mechanic that lets you create something complex like a separate stat blocked creature that can interact with a target in this way, without overloading the spells core concept. A Phantasm is basically anything from manifesting someones lack of faith, or doubt, or conjuring the psychic imprint of dead relatives or nightmares, or just at the most severe end literally bridging the psychic or dream worlds and allowing a non-creature into the corporeal ralm. The point is that its a way to say \"im gonna cast this, its gonna make a stat block which only can deal with what the spell says it deals with. in this case thats you, dude. Otherwise its like a condition that you can get rid of\".\n\nWhen you think about it, someone remembering the power of love and banishing evil, or someone overcoming some nightmare or fear feeding monster and dispelling its power, etc. These are all forms of a character making that \"disbelieve\" save and banishing them. Ive been playing around with this concept for a while.\n\nSo yes, make a phantasm, this is a new kind of creaature as opposed to aberrations and monstrocities and undead or demons. make it a basic psychic damage guy that can harm foes, and just attach it so I can discussi it further with N. Name it \"Lesser Phantasm\" and make it so the spell \"summons\" it. The spell should not become a conjuration type though. We wanna leave i as an enchantment and illusion combo spell."
+      },
+      "disposition": "explicit-provisional-creature-created-review-pending",
+      "summary": "Created the requested new phantasm type and a minimal usable Lesser Phantasm with one psychic attack, disbelief and disappearance at 0 HP. All invented numerical choices are visibly provisional. Parent owns spell-side summon_links, caster control, turn timing and target restrictions.",
+      "changed_files": [
+        "data/monsters/phantasms.yaml"
+      ],
+      "remaining_questions": [
+        "Provisional size, statistics, attack and standalone disbelief DC await author review."
+      ],
+      "targets": [
+        {
+          "source": "monsters/phantasms.yaml",
+          "name": "Lesser Phantasm",
+          "summon_link": "Lesser Phantasm"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Item",
+        "decision": "more-review",
+        "notes": "If the item has a save, as is sometimes the case, that is used. otherwise it uses the casters stats. \n\nmovement is 30ft and levitate up to 5ft. Thats it. charges and weapon damage etc is just whatever it is. if I cant slap you with a napkin then the napkin shouldnt be able to slap you. if its something unconventional like a frying pan thats forced to attack the gm can just pull something out. "
+      },
+      "disposition": "explicit-correction-applied-review-pending",
+      "summary": "Use item saves when present, otherwise caster saves; movement 30 feet and levitation up to 5 feet. Item damage and charges remain item-specific, with unconventional attacks adjudicated by the GM.",
+      "changed_files": [
+        "data/draft-spells/lvl-4-arcane-spells.yaml",
+        "data/monsters/constructs.yaml"
+      ],
+      "remaining_questions": [],
+      "targets": []
+    },
+    {
+      "index": 11,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Arcane Gauntlet",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified the current canonical rule exactly matches the December 9 corrected version; no duplicate changes made.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-4-arcane-spells.yaml",
+          "id": "arcane_gauntlet",
+          "name": "Arcane Gauntlet"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Monster rule questions",
+        "name": "Arcane Imp",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified Arcane Imp already has equal 30-foot walking and flying speeds.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "monsters/fiends.yaml",
+          "name": "Arcane Imp"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Arcane Jar",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified the current canonical rule exactly matches the December 9 corrected version; no duplicate changes made.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-6-arcane-spells.yaml",
+          "id": "arcane_jar",
+          "name": "Arcane Jar"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Arcfire",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified the current canonical rule exactly matches the December 9 corrected version; no duplicate changes made.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-4-arcane-spells.yaml",
+          "id": "arcane_arcfire",
+          "name": "Arcfire"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Avatar",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified the current canonical rule exactly matches the December 9 corrected version; no duplicate changes made.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-6-oath-spells.yaml",
+          "id": "oath_avatar",
+          "name": "Avatar"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Battle Prayer",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified the current canonical rule exactly matches the December 9 corrected version; no duplicate changes made.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-2-oath-spells.yaml",
+          "id": "oath_war_prayer",
+          "name": "Battle Prayer"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bestow Affliction",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified the current canonical rule exactly matches the December 9 corrected version; no duplicate changes made.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-3-occult-spells.yaml",
+          "id": "occult_bestow_affliction",
+          "name": "Bestow Affliction"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bestow Greatness",
+        "decision": "approved",
+        "notes": ""
+      },
+      "disposition": "approved-existing-corrected-rule",
+      "summary": "Verified the current canonical rule exactly matches the December 9 corrected version; no duplicate changes made.",
+      "changed_files": [],
+      "remaining_questions": [],
+      "targets": [
+        {
+          "source": "draft-spells/lvl-2-oath-spells.yaml",
+          "id": "oath_bestow_greatness",
+          "name": "Bestow Greatness"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Binding",
+        "decision": "",
+        "notes": "it is meant to be on a successful binding. If the creature makes its one save, the binding fails. please correct but dont make it too wordy. The spell slot becomes locked, so that holding onto genies is an expensive thing, ynow.,"
+      },
+      "disposition": "explicit-correction-applied-review-pending",
+      "summary": "One successful binding locks the casting slot; a successful target save prevents binding.",
+      "changed_files": [
+        "data/draft-spells/lvl-3-oath-spells.yaml"
+      ],
+      "remaining_questions": [],
+      "targets": []
+    },
+    {
+      "index": 25,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Blood Spell Invocatio",
+        "decision": "more-review",
+        "notes": "The idea here is that the blood spell invocation itself should be refunding itself on a success. I think the wording might need some work. "
+      },
+      "disposition": "explicit-correction-applied-review-pending",
+      "summary": "A successful DC 20 Arcana check refunds Blood Spell Invocatio itself.",
+      "changed_files": [
+        "data/spells/workbook-occult.yaml"
+      ],
+      "remaining_questions": [],
+      "targets": []
+    },
+    {
+      "index": 27,
+      "feedback": {
+        "source": "rule-review/feedback-followup-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bloomguard — Remaining Rule Questions",
+        "decision": "",
+        "notes": "1 - yes the bonus action thing gets extra cubes. thats the idea. it rewards.\n2 - fuck idk mate, it instantly fills in the first tile, and then one tile afterwards. the GM is ment to infer and decide themselves. we dont need to overdo rules.\n3 - having it. if I steal it you cant grow the thing. YOU NEED TO HOLD IT. a focus is an object. its not \"maintaining focus\" its \"holding on to a stick.\"\n4 - no it should be per 5ft cube. each ube is a separate statblock. each creature should have their own hp. its a static thing.\n5 - it doesnt matter, just adjacent tiles where there used to be \"the organism\"\n6 - it cant move or attack. its about static shapes not moving bits. Stairs, supports, plant material latches or hooks that hold a valve in place. \n7 - doesnt matter. basically instantly and the GM doesnt need to worry about it, nor do the rules. its up to the gm.\n\nalso the creature statblock shouldnt have the optional controlled whatever stat that doesnt matter."
+      },
+      "disposition": "explicit-correction-applied-review-pending",
+      "summary": "Added bonus-action extra cubes, instant first cube then one cube per round, physical focus holding, separate HP/statblocks per cube, adjacent-old-space regrowth and static shapes. Removed optional control/vitality traits and deferred growth/regrowth timing to the GM.",
+      "changed_files": [
+        "data/spells/geomancy-approved.yaml",
+        "data/monsters/plants.yaml"
+      ],
+      "remaining_questions": [],
+      "targets": []
+    },
+    {
+      "index": 31,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Chaos Mutation",
+        "decision": "",
+        "notes": "that is a mistake. it is meant to be 6d6, 1d6 per attribute."
+      },
+      "disposition": "explicit-correction-applied-review-pending",
+      "summary": "Corrected eight dice to six dice, one per attribute; retained the authored +1 bonus without assigning new meaning to the die results.",
+      "changed_files": [
+        "data/draft-spells/lvl-6-occult-spells.yaml"
+      ],
+      "remaining_questions": [
+        "The existing +1 bonus does not explain how the rolled die result affects that bonus; no rule beyond the explicit 6d6/one-per-attribute correction was invented."
+      ],
+      "targets": []
+    },
+    {
+      "index": 32,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Charm",
+        "decision": "",
+        "notes": "its meant to be a save not a check."
+      },
+      "disposition": "explicit-correction-applied-review-pending",
+      "summary": "The target makes a Charisma save rather than a check, including the same spell in creature actions and snapshots.",
+      "changed_files": [
+        "data/draft-spells/lvl-3-arcane-spells.yaml",
+        "data/monsters/fey.yaml",
+        "data/monsters/spellcasters.yaml"
+      ],
+      "remaining_questions": [],
+      "targets": []
+    },
+    {
+      "index": 34,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Essence Leech",
+        "decision": "",
+        "notes": "its meant to be 30ft"
+      },
+      "disposition": "explicit-correction-applied-review-pending",
+      "summary": "The range header now matches the existing 30-foot effect.",
+      "changed_files": [
+        "data/draft-spells/lvl-2-occult-spells.yaml"
+      ],
+      "remaining_questions": [],
+      "targets": []
+    },
+    {
+      "index": 35,
+      "feedback": {
+        "source": "draft-spells/spells.yaml",
+        "group": "Hex-dependent abilities",
+        "name": "Casting and Upgrading Hexes",
+        "decision": "",
+        "notes": "retire hex system entirely. this means any sub-effect that only interacts with hexes must be removed or altered to no longer mention the hex mechanic. the exception here is the shadow as they were so ordered around hexes that they would just get deleted so just dont touch that."
+      },
+      "disposition": "owned-subsystem-references-retired",
+      "summary": "Removed Burn Magic’s retired global hex category and Omen Elf Hexer’s legacy minor-hex grant, upgrade selection, cooldown and spell reference. Retained its independently useful distraction curse and existing range/save/duration/penalty, and retained Arcane Hex/Evil Hex spell names and useful ordinary spell rules. Clarified Arcane Hex’s one-current-casting limit as a rule of that cantrip itself.",
+      "changed_files": [
+        "data/spells/workbook-oath-levels-0-3.yaml",
+        "data/monsters/elves.yaml",
+        "data/spells/arcane_cantrips.yaml"
+      ],
+      "remaining_questions": [],
+      "targets": []
+    }
+  ],
+  "changes": [
+    {
+      "path": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "name": "Temperance",
+      "group": "oath",
+      "before": {
+        "name": "Temperance",
+        "id": "oath_temperance",
+        "group": "oath",
+        "lvl": "1",
+        "types": [
+          "Abjuration"
+        ],
+        "casting": "Action",
+        "components": "Verbal, somatic",
+        "duration": "3d4 turns",
+        "range": "Reach",
+        "effect": "Bless a creature with temporary health. For the next 3d4 turns, if the creature has less than 1 temporary health, they gain 2 temporary health."
+      },
+      "after": null
+    },
+    {
+      "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "name": "Shadow Warp",
+      "group": "occult",
+      "before": {
+        "name": "Shadow Warp",
+        "id": "occult_shadow_warp",
+        "group": "occult",
+        "lvl": "1",
+        "types": [
+          "Occult 1",
+          "Teleportation"
+        ],
+        "casting": "1 action",
+        "components": "Somatic",
+        "range": "Conditional, 60 ft.",
+        "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+      },
+      "after": null
+    },
+    {
+      "path": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "name": "Essence Leech",
+      "group": "occult",
+      "before": {
+        "name": "Essence Leech",
+        "id": "occult_essence_leech",
+        "group": "occult",
+        "lvl": "2",
+        "types": [
+          "Necromancy"
+        ],
+        "casting": "1 action",
+        "components": "Verbal, Somatic",
+        "range": "5 feet",
+        "effect": "As an action, cause a creature within 30 feet to make a Charisma save. On a failure, they take 4d6 necrotic damage and you are healed for 1d10 health. On a success, they take 1d6 necrotic damage and one damage to fatigue. If the creature is slain by this ability, the spell slot is not lost."
+      },
+      "after": {
+        "name": "Essence Leech",
+        "id": "occult_essence_leech",
+        "group": "occult",
+        "lvl": "2",
+        "types": [
+          "Necromancy"
+        ],
+        "casting": "1 action",
+        "components": "Verbal, Somatic",
+        "range": "30 feet",
+        "effect": "As an action, cause a creature within 30 feet to make a Charisma save. On a failure, they take 4d6 necrotic damage and you are healed for 1d10 health. On a success, they take 1d6 necrotic damage and one damage to fatigue. If the creature is slain by this ability, the spell slot is not lost."
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "name": "Charm",
+      "group": "arcane",
+      "before": {
+        "name": "Charm",
+        "id": "arcane_charm",
+        "group": "arcane",
+        "lvl": "3",
+        "types": [
+          "Enchantment",
+          "Arcane 3"
+        ],
+        "casting": "action",
+        "components": "somatic, verbal",
+        "duration": "concentration, up to 10 minutes.",
+        "range": "20 feet",
+        "effect": "As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect is dispelled if you harm the target."
+      },
+      "after": {
+        "name": "Charm",
+        "id": "arcane_charm",
+        "group": "arcane",
+        "lvl": "3",
+        "types": [
+          "Enchantment",
+          "Arcane 3"
+        ],
+        "casting": "action",
+        "components": "somatic, verbal",
+        "duration": "concentration, up to 10 minutes.",
+        "range": "20 feet",
+        "effect": "As an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect is dispelled if you harm the target."
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "name": "Binding",
+      "group": "oath",
+      "before": {
+        "name": "Binding",
+        "id": "oath_binding",
+        "group": "oath",
+        "lvl": "3",
+        "types": [
+          "oath 3",
+          "evocation",
+          "abjuration",
+          "transmutation"
+        ],
+        "casting": "Free action",
+        "components": "Verbal,",
+        "range": "15 feet",
+        "duration": "Special",
+        "effect": "As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target may make a will save to try and resist this effect. On a success, the spell slot used to cast this spell is locked until the creature is dismissed, or slain.\n\nA bound creature is under the following effects:\n\n* It cannot attack you or attempt to cause injury to you.\n* It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (subject to the GM.)\n* The caster can cause the bound target to be still as a free action, or suffer any amount of nonlethal damage.\n* The caster can dismiss the target, in which case they resume the death that was prevented by this spell."
+      },
+      "after": {
+        "name": "Binding",
+        "id": "oath_binding",
+        "group": "oath",
+        "lvl": "3",
+        "types": [
+          "oath 3",
+          "evocation",
+          "abjuration",
+          "transmutation"
+        ],
+        "casting": "Free action",
+        "components": "Verbal,",
+        "range": "15 feet",
+        "duration": "Special",
+        "effect": "As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target may make one will save. On a success, the binding fails. On a successful binding, the spell slot used to cast this spell is locked until the creature is dismissed or slain.\n\nA bound creature is under the following effects:\n\n* It cannot attack you or attempt to cause injury to you.\n* It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (subject to the GM.)\n* The caster can cause the bound target to be still as a free action, or suffer any amount of nonlethal damage.\n* The caster can dismiss the target, in which case they resume the death that was prevented by this spell."
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "name": "Animate Item",
+      "group": "arcane",
+      "before": {
+        "name": "Animate Item",
+        "id": "arcane_animate_item",
+        "group": "arcane",
+        "lvl": "4",
+        "types": [
+          "Enchantment",
+          "Conjuration"
+        ],
+        "casting": "1 action",
+        "components": "verbal, somatic",
+        "duration": "1 hour",
+        "range": "10 feet",
+        "effect": "As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.\n\nThe animated item uses your ability scores and proficiency bonus for its rolls. It retains its normal HP and AC and has no Block. It uses your saving throw bonuses for all saves except Constitution saves.",
+        "higher_levels": "At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.",
+        "summon_links": [
+          "Animated Item"
+        ]
+      },
+      "after": {
+        "name": "Animate Item",
+        "id": "arcane_animate_item",
+        "group": "arcane",
+        "lvl": "4",
+        "types": [
+          "Enchantment",
+          "Conjuration"
+        ],
+        "casting": "1 action",
+        "components": "verbal, somatic",
+        "duration": "1 hour",
+        "range": "10 feet",
+        "effect": "As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.\n\nThe animated item uses your ability scores and proficiency bonus for its rolls. It retains its normal HP and AC and has no Block. For a save, use the item's own saving throw bonus if it has one; otherwise use yours. It has a movement speed of 30 feet and can levitate up to 5 feet above the ground. It retains its own weapon damage, charges and other item rules. The GM decides how an unconventional item attacks, if it can attack at all.",
+        "higher_levels": "At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.",
+        "summon_links": [
+          "Animated Item"
+        ]
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "name": "Shadowwarp",
+      "group": "occult",
+      "before": {
+        "name": "Shadowwarp",
+        "id": "occult_shadowwarp",
+        "group": "occult",
+        "lvl": "3",
+        "types": [
+          "conjuration"
+        ],
+        "casting": "Full round action",
+        "components": "Somatic",
+        "duration": "Instant",
+        "range": "Self, 500 ft",
+        "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+        "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+      },
+      "after": {
+        "name": "Shadowwarp",
+        "id": "occult_shadowwarp",
+        "group": "occult",
+        "lvl": "3",
+        "types": [
+          "Conjuration",
+          "Transmutation",
+          "Evocation",
+          "Teleportation"
+        ],
+        "casting": "Full-round action, action, or conditional reaction; see modes",
+        "components": "Somatic",
+        "duration": "Instantaneous, 1d6 rounds, or 3 rounds; see modes",
+        "range": "Self; 500 feet for Distant Warp or 60 feet per Shadow Steps blink",
+        "effect": "Choose one mode when you cast this spell.\n\nDistant Warp. As a full-round action, warp to a point of darkness within 500 feet. You must be aware of the target location. When not observed by other creatures, you can cast this mode as a reaction instead. You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice; you can warp to it instead regardless of range. When you cast this mode, roll 1d4. On a 4, refund the spell points or spell slot spent casting it.\n\nShadow Steps. Channel the spell, spending your action and any number of move and bonus actions. Afterwards, for the next 1d6 rounds, you can blink between two shadows or dark areas as a free action once per turn. The distance between them can be up to 60 feet. The duration increases per move and bonus action spent.\n\nSmoke Form. As an action, transform yourself and your belongings into smoke for 3 rounds, taking an ethereal perspective of the smoke as a disembodied spirit. You have a fly speed and can mesh walk. You cannot cast spells, use items or attack. When the spell ends, you recongeal in a slight flash. If you recongeal in a solid space, you are thrown out to the nearest possible space and take 3d8 force damage.",
+        "higher_levels": "For Distant Warp, increase the range to 1,000 feet with a 4th-level slot, 1 mile with a 5th-level slot, or 5 miles with a 6th-level slot.\n\nFor Smoke Form, increase the duration by 1 round per spell-slot level above 3rd."
+      }
+    },
+    {
+      "path": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "name": "Chaos Mutation",
+      "group": "occult",
+      "before": {
+        "name": "Chaos Mutation",
+        "id": "occult_chaos_mutation",
+        "group": "occult",
+        "lvl": "6",
+        "types": [
+          "Evocation",
+          "Necromancy",
+          "Transmutation",
+          "Occult 6"
+        ],
+        "casting": "Action or reaction",
+        "components": "Verbal, Somatic, 1d4 HP worth of blood",
+        "duration": "Special",
+        "range": "20 ft",
+        "effect": "As an action, cause a creature to violently mutate by magical means. An unwilling creature can make a Constitution or Wisdom save to resist.\n\nOn mutation, the target must roll 8d6, granting a +1 bonus to the attribute (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma) for the duration. And the target gains 4 of the following traits at random (roll 1d6):\n\n* Claws - Gain or increase claw attack damage by 2d8 damage. Claw attack damage is cursed and cannot be healed, and ignores damage resistance.\n* Eldritch eyes - Gain 50 ft of darkvision, tremorsense. Can stare as an action, forcing an Intelligence or Dexterity save from a target within sight, taking 3d6 radiant damage on a failure.\n* Draconic scales - Gain a +1 bonus to AC and resistance to one of: fire, cold, acid, necrotic, or lightning damage.\n* Bioplasticity - Gain a climb, glide, and swim speed of 40 ft and gain waterbreathing. Gain a +5 bonus to movement speed.\n* Psionic horns - Gain a psionic strike, which can deal 4d10 psychic damage to a creature within 40 ft as a bonus action, allowing for half damage with a successful Intelligence save. Gain aura-detection. If taken multiple times, for each time, increase damage by 2d10 and range by 40 ft.\n* Fiendish fangs - Gain an unarmed proficient bite attack that scales with Constitution and gains a +3 bonus. It deals 3d12 necrotic damage and heals for 2d10 for each upgrade of fiendish fangs. If it kills a medium or larger creature, you can consume one of its feats, granting it for yourself. The feat is lost when the spell ends, and you cannot have more than one.\n\nThe mutation lasts 10 minutes, at the end of which you must roll a 1d10, resetting the duration on a 6 or below. Once the effect ends, take 1d3 points of fatigue damage for each 10 minutes spent transformed.",
+        "AC_bonus_stacking": "If another spell grants the affected creature a numerical bonus to AC, use the largest of those spell bonuses rather than adding them together. The spells' other effects still apply."
+      },
+      "after": {
+        "name": "Chaos Mutation",
+        "id": "occult_chaos_mutation",
+        "group": "occult",
+        "lvl": "6",
+        "types": [
+          "Evocation",
+          "Necromancy",
+          "Transmutation",
+          "Occult 6"
+        ],
+        "casting": "Action or reaction",
+        "components": "Verbal, Somatic, 1d4 HP worth of blood",
+        "duration": "Special",
+        "range": "20 ft",
+        "effect": "As an action, cause a creature to violently mutate by magical means. An unwilling creature can make a Constitution or Wisdom save to resist.\n\nOn mutation, the target must roll 6d6, one die for each attribute (Strength, Dexterity, Constitution, Intelligence, Wisdom, Charisma), granting a +1 bonus to that attribute for the duration. And the target gains 4 of the following traits at random (roll 1d6):\n\n* Claws - Gain or increase claw attack damage by 2d8 damage. Claw attack damage is cursed and cannot be healed, and ignores damage resistance.\n* Eldritch eyes - Gain 50 ft of darkvision, tremorsense. Can stare as an action, forcing an Intelligence or Dexterity save from a target within sight, taking 3d6 radiant damage on a failure.\n* Draconic scales - Gain a +1 bonus to AC and resistance to one of: fire, cold, acid, necrotic, or lightning damage.\n* Bioplasticity - Gain a climb, glide, and swim speed of 40 ft and gain waterbreathing. Gain a +5 bonus to movement speed.\n* Psionic horns - Gain a psionic strike, which can deal 4d10 psychic damage to a creature within 40 ft as a bonus action, allowing for half damage with a successful Intelligence save. Gain aura-detection. If taken multiple times, for each time, increase damage by 2d10 and range by 40 ft.\n* Fiendish fangs - Gain an unarmed proficient bite attack that scales with Constitution and gains a +3 bonus. It deals 3d12 necrotic damage and heals for 2d10 for each upgrade of fiendish fangs. If it kills a medium or larger creature, you can consume one of its feats, granting it for yourself. The feat is lost when the spell ends, and you cannot have more than one.\n\nThe mutation lasts 10 minutes, at the end of which you must roll a 1d10, resetting the duration on a 6 or below. Once the effect ends, take 1d3 points of fatigue damage for each 10 minutes spent transformed.",
+        "AC_bonus_stacking": "If another spell grants the affected creature a numerical bonus to AC, use the largest of those spell bonuses rather than adding them together. The spells' other effects still apply."
+      }
+    },
+    {
+      "path": "data/monsters/constructs.yaml",
+      "name": "Animated Item",
+      "group": "Spell creature profiles",
+      "before": {
+        "name": "Animated Item",
+        "group": "Spell creature profiles",
+        "reference": "data/draft-spells/lvl-4-arcane-spells.yaml / Animate item",
+        "meta": "Small construct, unaligned",
+        "size": "Small",
+        "type": "construct",
+        "alignment": "unaligned",
+        "cr": "1/4",
+        "ac": 18,
+        "hp": 10,
+        "block": "none",
+        "saving_throws": "+1 to all",
+        "proficiency_bonus": "+2 item (prof) bonus",
+        "encounter_theme": "Magic & artifice",
+        "abilities": {
+          "str": "12",
+          "dex": "12",
+          "con": "10",
+          "int": "3",
+          "wis": "10",
+          "cha": "1"
+        },
+        "ability_score_status": "reconstructed",
+        "traits": [
+          {
+            "name": "Item Function",
+            "description": "Can perform the animated item's own function, subject to the GM and Animate Item. The spell governs its orders, duration, operating boundary and higher-level bonuses. A spell-created item uses the caster's ability scores and proficiency bonus for rolls, its own natural HP and AC, no Block, and the caster's saving throw bonuses except Constitution. Movement, damage, Constitution saves and wand-charge handling still need an object-specific ruling; Item Strike is not a universal spell attack."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Item Strike (Standalone Tool Only)",
+            "description": "Standalone encounter only; this attack is not supplied by an actual Animate item casting. Tool attack (Strength +1 and the printed +2 item (prof) bonus): +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d6 + 1 bludgeoning damage. This is the chosen encounter tool's attack; actual items retain their own functions and require their own weapon or wand rules."
+          }
+        ],
+        "notes": "Provisional CR 1/4; its reconstructed abilities and Small striking-tool form are encounter assumptions. For this standalone encounter only, use 20 ft. ground movement; this movement and Item Strike are not extra capabilities granted by Animate item. Printed AC, HP, Block and save bonuses remain fixed rather than recalculated from reconstructed scores.\n\nFor a spell-created item, use the chosen object's natural HP and AC, no Block, and the caster's ability scores, proficiency bonus and saving throw bonuses except Constitution. The movement, damage, Constitution-save and wand-charge procedures remain open; the standalone encounter assumptions above do not fill in those spell rules."
+      },
+      "after": {
+        "name": "Animated Item",
+        "group": "Spell creature profiles",
+        "reference": "data/draft-spells/lvl-4-arcane-spells.yaml / Animate item",
+        "meta": "Small construct, unaligned",
+        "size": "Small",
+        "type": "construct",
+        "alignment": "unaligned",
+        "cr": "1/4",
+        "ac": 18,
+        "hp": 10,
+        "block": "none",
+        "saving_throws": "+1 to all",
+        "proficiency_bonus": "+2 item (prof) bonus",
+        "encounter_theme": "Magic & artifice",
+        "abilities": {
+          "str": "12",
+          "dex": "12",
+          "con": "10",
+          "int": "3",
+          "wis": "10",
+          "cha": "1"
+        },
+        "ability_score_status": "reconstructed",
+        "traits": [
+          {
+            "name": "Item Function",
+            "description": "Can perform the animated item's own function, subject to the GM and Animate Item. The spell governs its orders, duration, operating boundary and higher-level bonuses. A spell-created item uses the caster's ability scores and proficiency bonus for rolls, its own natural HP and AC, and no Block. For a save, use the item's own bonus if present, otherwise the caster's. It moves 30 feet and can levitate up to 5 feet above the ground. It retains its own damage, charges and item rules; the GM decides whether and how an unconventional item can attack. Item Strike is not a universal spell attack."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Item Strike (Standalone Tool Only)",
+            "description": "Standalone encounter only; this attack is not supplied by an actual Animate item casting. Tool attack (Strength +1 and the printed +2 item (prof) bonus): +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 1d6 + 1 bludgeoning damage. This is the chosen encounter tool's attack; actual items retain their own functions and require their own weapon or wand rules."
+          }
+        ],
+        "notes": "Provisional CR 1/4; its reconstructed abilities and Small striking-tool form are encounter assumptions. For this standalone encounter only, use 20 ft. ground movement; this movement and Item Strike do not replace the actual spell-created item's rules. Printed AC, HP, Block and save bonuses remain fixed rather than recalculated from reconstructed scores.\n\nFor a spell-created item, use the chosen object's natural HP and AC, no Block, and the caster's ability scores and proficiency bonus. For a save, use the item's own bonus if present, otherwise the caster's. Animate Item grants 30 ft. movement and levitation up to 5 ft. Damage and charges remain item-specific, with unconventional attacks adjudicated by the GM."
+      }
+    },
+    {
+      "path": "data/monsters/elves.yaml",
+      "name": "Omen Elf Hexer",
+      "group": "House hexers",
+      "before": {
+        "name": "Omen Elf Hexer",
+        "group": "House hexers",
+        "reference": "Elven resource batch / 2026-12-03 / Omen Elf Hexer",
+        "encounter_theme": "Horror & hauntings",
+        "description": "Omen hexers keep unwelcome records: broken contracts, eclipses, and the last words spoken before a disaster. Some houses retain them as candid advisers, while others exile them and then quietly seek their counsel when the same warning returns.",
+        "meta": "Medium humanoid fae (elf), any alignment",
+        "size": "Medium",
+        "type": "humanoid fae (elf)",
+        "alignment": "any alignment",
+        "cr": "3",
+        "ac": "15",
+        "hp": "55",
+        "speed": "35 ft.",
+        "block": "2 / +4 check",
+        "abilities": {
+          "str": "10",
+          "dex": "14",
+          "con": "14",
+          "int": "16",
+          "wis": "16",
+          "cha": "14"
+        },
+        "proficiency_bonus": "+2",
+        "senses": "passive Perception 13",
+        "languages": "Common, Elvish",
+        "ability_score_status": "reconstructed",
+        "traits": [
+          {
+            "name": "Tracing and Rest Dice",
+            "description": "5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation."
+          },
+          {
+            "name": "Elven Trait: Outcast House Descendant",
+            "description": "Proficient with Insight and Religion, the daggers & knives weapon group, and a diviner’s card set. Learns the minor Hex of distraction, cast with Wisdom (DC 13). Equivalent level 6 for this trait only: its single level-2 upgrade is Double range, raising range from 15 to 30 ft. No other hex upgrades are selected. Complete effect and cooldown are below."
+          },
+          {
+            "name": "Omen-Craft",
+            "description": "Its Thought Needle and other named omen actions are learned NPC techniques, not further ancestral cantrips. All limits and DCs appear in those actions."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Dagger",
+            "description": "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage."
+          },
+          {
+            "name": "Thought Needle",
+            "description": "Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 13. Unblocked strike: 3d6 + 3 psychic damage."
+          },
+          {
+            "name": "Ominous Gaze (1/Rest)",
+            "description": "One creature within 30 ft. that can see the hexer makes a DC 12 Wisdom save. On failure, it is Afraid of the hexer for up to 1 minute; repeat the save at the end of each of its turns, ending the effect on success. Ending the minute also ends it. This save-only effect cannot be Blocked. One use returns after a short or long rest."
+          },
+          {
+            "name": "Sunder Senses (1/Long Rest)",
+            "description": "One creature the hexer can see within 30 ft. makes a DC 13 Constitution save. On failure, choose Blinded or Deafened for 1 minute. It repeats the save at the end of each of its turns, ending the effect on success; the effect also ends after 1 minute. This save-only effect cannot be Blocked. One use returns after a long rest."
+          }
+        ],
+        "block_rules": "Rested Block maximum 2 = max(0, Dexterity modifier +2). Block check +4 includes proficiency +2 once for trained Leather armor. After a hit but before its damage, spend one Block and make the check against that attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack; use the higher grant.",
+        "equipment": [
+          {
+            "name": "Leather Armor",
+            "description": "Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are included in the printed AC and Block check."
+          },
+          {
+            "name": "Dagger",
+            "description": "Agile, Light, Swift, Throw 20/40; 1d4 piercing. Swift permits one attack as a bonus action, subject to the normal one-bonus-action limit."
+          },
+          {
+            "name": "Diviner’s card set",
+            "description": "Trained through Outcast house descendant; the cards neither guarantee predictions nor grant a second hex."
+          }
+        ],
+        "skills": "Insight +5, Intimidation +4, Religion +5",
+        "bonus_actions": [
+          {
+            "name": "Hex of Distraction",
+            "description": "A creature within 30 ft. makes a DC 13 Wisdom save. Failure hexes it for 1 hour, imposing a 1d3 penalty on attacks and skill checks. One creature at a time; a new successful hex ends the old one, and this hex cannot stack on a creature. Wisdom is the casting ability. After each attempt, the hex is unavailable until a start-of-turn cooldown roll of 1d3 exceeds 2; outside combat roll once per 6 seconds. An hour ending removes the penalty. This save-only effect cannot be Blocked. No component is specified by the current hex."
+          }
+        ],
+        "spell_references": [
+          {
+            "name": "Hex of Distraction",
+            "group": "Minor hexes"
+          }
+        ]
+      },
+      "after": {
+        "name": "Omen Elf Hexer",
+        "group": "House hexers",
+        "reference": "Elven resource batch / 2026-12-03 / Omen Elf Hexer",
+        "encounter_theme": "Horror & hauntings",
+        "description": "Omen hexers keep unwelcome records: broken contracts, eclipses, and the last words spoken before a disaster. Some houses retain them as candid advisers, while others exile them and then quietly seek their counsel when the same warning returns.",
+        "meta": "Medium humanoid fae (elf), any alignment",
+        "size": "Medium",
+        "type": "humanoid fae (elf)",
+        "alignment": "any alignment",
+        "cr": "3",
+        "ac": "15",
+        "hp": "55",
+        "speed": "35 ft.",
+        "block": "2 / +4 check",
+        "abilities": {
+          "str": "10",
+          "dex": "14",
+          "con": "14",
+          "int": "16",
+          "wis": "16",
+          "cha": "14"
+        },
+        "proficiency_bonus": "+2",
+        "senses": "passive Perception 13",
+        "languages": "Common, Elvish",
+        "ability_score_status": "reconstructed",
+        "traits": [
+          {
+            "name": "Tracing and Rest Dice",
+            "description": "5d8 rest dice: an NPC reserve of 4 dice, +1 from Tracing. Expended dice return after a long rest (normally one week). Spend dice for normal rest recovery under the current rest rules or an explicitly listed ability; this trait grants no combat healing. A short rest normally takes one day. The reserve is not a character-level or Hit Dice calculation."
+          },
+          {
+            "name": "Elven Trait: Outcast House Descendant",
+            "description": "Proficient with Insight and Religion, the daggers & knives weapon group, and a diviner’s card set. Its inherited distraction curse is a standalone magical creature ability, cast with Wisdom (DC 13); its complete effect is below."
+          },
+          {
+            "name": "Omen-Craft",
+            "description": "Its Thought Needle and other named omen actions are learned NPC techniques, not further ancestral cantrips. All limits and DCs appear in those actions."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Dagger",
+            "description": "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d4 + 2 piercing damage."
+          },
+          {
+            "name": "Thought Needle",
+            "description": "Ranged spell attack: +5 to hit, range 60 ft., one target; Block DC 13. Unblocked strike: 3d6 + 3 psychic damage."
+          },
+          {
+            "name": "Ominous Gaze (1/Rest)",
+            "description": "One creature within 30 ft. that can see the hexer makes a DC 12 Wisdom save. On failure, it is Afraid of the hexer for up to 1 minute; repeat the save at the end of each of its turns, ending the effect on success. Ending the minute also ends it. This save-only effect cannot be Blocked. One use returns after a short or long rest."
+          },
+          {
+            "name": "Sunder Senses (1/Long Rest)",
+            "description": "One creature the hexer can see within 30 ft. makes a DC 13 Constitution save. On failure, choose Blinded or Deafened for 1 minute. It repeats the save at the end of each of its turns, ending the effect on success; the effect also ends after 1 minute. This save-only effect cannot be Blocked. One use returns after a long rest."
+          }
+        ],
+        "block_rules": "Rested Block maximum 2 = max(0, Dexterity modifier +2). Block check +4 includes proficiency +2 once for trained Leather armor. After a hit but before its damage, spend one Block and make the check against that attack’s Block DC; success negates its blockable damage and unblocked-strike riders. Spent Block returns after a rest. Temporary Block is spent first and does not stack; use the higher grant.",
+        "equipment": [
+          {
+            "name": "Leather Armor",
+            "description": "Trained. Base AC 13; no Bulk, Protection, or equipment Block. Dexterity and armor training are included in the printed AC and Block check."
+          },
+          {
+            "name": "Dagger",
+            "description": "Agile, Light, Swift, Throw 20/40; 1d4 piercing. Swift permits one attack as a bonus action, subject to the normal one-bonus-action limit."
+          },
+          {
+            "name": "Diviner’s card set",
+            "description": "Trained through Outcast house descendant; the cards do not guarantee predictions."
+          }
+        ],
+        "skills": "Insight +5, Intimidation +4, Religion +5",
+        "bonus_actions": [
+          {
+            "name": "Hex of Distraction",
+            "description": "A creature within 30 ft. makes a DC 13 Wisdom save. On a failure, it takes a 1d3 penalty to attacks and skill checks for 1 hour. Only one creature can be affected at a time; a new successful use ends the previous effect, and this curse cannot stack on a creature. Wisdom is the casting ability. The penalty ends after 1 hour. This save-only effect cannot be Blocked."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/monsters/fey.yaml",
+      "name": "Faerie Wisp",
+      "group": "Wisps",
+      "before": {
+        "name": "Faerie Wisp",
+        "group": "Wisps",
+        "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Faerie Wisp",
+        "encounter_theme": [
+          "Forests",
+          "Magic & artifice"
+        ],
+        "meta": "Small fey, chaotic neutral",
+        "size": "Small",
+        "type": "fey",
+        "alignment": "chaotic neutral",
+        "cr": "3",
+        "xp": "700",
+        "ac": "15",
+        "hp": "27",
+        "speed": "0 ft., fly 50 ft. (hover)",
+        "block": "5 / +5 check",
+        "abilities": {
+          "str": "1",
+          "dex": "20",
+          "con": "12",
+          "int": "14",
+          "wis": "16",
+          "cha": "18"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "senses": "darkvision 60 ft., passive Perception 17",
+        "languages": "Sylvan, Common",
+        "source_naming": {
+          "original_name": "Faerie Wisp",
+          "method": "Reusable species or role title; original source identity remains in evidence."
+        },
+        "description": "A floating fey light that changes its outline into a humanoid guise.",
+        "casting_ability": "CHA +4",
+        "spell_save_dc": "14",
+        "traits": [
+          {
+            "name": "Magic Resistance",
+            "description": "Advantage on saves against spells and other magical effects."
+          },
+          {
+            "name": "Petrification Ward",
+            "description": "Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations."
+          },
+          {
+            "name": "Light Form",
+            "description": "Sheds bright light for 20 ft. and dim light for 20 ft. farther while its light is on."
+          },
+          {
+            "name": "Incorporeal Movement",
+            "description": "May move through creatures and objects as difficult terrain. Ending its turn inside an object deals 5 (1d10) force damage automatically, without Block or automatic ejection. Solid matter still blocks ordinary sight and targeting. This movement does not grant the Ethereal condition or additional physical immunity."
+          },
+          {
+            "name": "Innate Magic",
+            "description": "Uses the linked existing Faefire and Charm entries at their base current levels with the stated recharge/daily limits, without slots or automatic class upgrades. Casting bonus is Charisma +4; saving throw DC is 14 where the spell asks for a save. Spell checks keep the ability named in the current rule. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration. Each daily use returns 24 hours after expenditure. Shock is a separate magical creature attack, not a cast spell."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Shock",
+            "description": "Magical melee spell attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 14 (4d6) lightning damage."
+          },
+          {
+            "name": "Illusory Appearance",
+            "description": "Action; transform into the appearance and size of a Small or Medium humanoid, or back to its Small true form. All other statistics, type, senses, movement, defenses and powers remain unchanged. Worn/carried equipment does not transform. No concentration or timed expiry; death restores its true form."
+          },
+          {
+            "name": "Faerie Fire (Recharge 5–6)",
+            "description": "Action; cast the existing Faefire spell, centering its 10-ft. sphere on the wisp itself as this creature’s targeting restriction. Its current psychic damage, Dexterity save, faefire duration and increased critical range apply, including to the wisp/allies in the sphere. No components are required. This does not grant outlining, invisibility reveal or attack advantage. Use CHA +4 and save DC 14; initially available and roll recharge at turn start while unavailable."
+          },
+          {
+            "name": "Glamour (1/24 Hours)",
+            "description": "Cast the existing Charm spell at its base current Arcane level 3, with its normal action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 14, using the target’s modifier. One daily use; no slot. The original source’s second-level cast does not add another target or preserve the old spell’s effects."
+          }
+        ],
+        "bonus_actions": [
+          {
+            "name": "Light Form",
+            "description": "Turns its own Light Form illumination on or off."
+          }
+        ],
+        "saving_throws": "DEX +7, WIS +5",
+        "skills": "Perception +7, Stealth +9",
+        "damage_resistances": "Bludgeoning, Piercing, and Slashing from Nonmagical Attacks",
+        "damage_immunities": "Poison",
+        "condition_immunities": "Charmed, Fatigue, Exhausted, Grappled, Paralyzed, Petrified, Poisoned, Prone, Snared",
+        "spell_references": [
+          {
+            "source_spell": "faerie fire",
+            "name": "Faefire",
+            "group": "Mystic spells",
+            "source": "draft-spells/lvl-1-mystic-spells.yaml",
+            "level": "1",
+            "rule": "Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.",
+            "current_rule": {
+              "id": "mystic_faefire",
+              "lvl": "1",
+              "types": [
+                "transmutation",
+                "illusion"
+              ],
+              "casting": "1 action",
+              "components": "Verbal, Somatic",
+              "range": "cone",
+              "effect": "As an action, cause a bolt of light to spring from your palm to a point within 40 feet and ignite in a 10 ft sphere. All creatures caught in the sphere take 1d4 + casting bonus psychic damage and must make a dexterity save. On a failure, they become ignited by faefire for 3d4 rounds or until dispelled, which deals 1 psychic damage to the affected targets at the start of their turn, and increases the critical range of all attacks made against the target by 1.",
+              "higher_levels": "For every spell slot level above 1st, increase the duration by 1d4 and increase the diameter of the sphere by 5 feet."
+            }
+          },
+          {
+            "source_spell": "charm person",
+            "name": "Charm",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "level": "3",
+            "rule": "Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.",
+            "current_rule": {
+              "id": "arcane_charm",
+              "lvl": "3",
+              "types": [
+                "Enchantment",
+                "Arcane 3"
+              ],
+              "casting": "action",
+              "components": "somatic, verbal",
+              "duration": "concentration, up to 10 minutes.",
+              "range": "20 feet",
+              "effect": "As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target."
+            }
+          }
+        ],
+        "block_rules": "Rested Block 5, check +5. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest."
+      },
+      "after": {
+        "name": "Faerie Wisp",
+        "group": "Wisps",
+        "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Faerie Wisp",
+        "encounter_theme": [
+          "Forests",
+          "Magic & artifice"
+        ],
+        "meta": "Small fey, chaotic neutral",
+        "size": "Small",
+        "type": "fey",
+        "alignment": "chaotic neutral",
+        "cr": "3",
+        "xp": "700",
+        "ac": "15",
+        "hp": "27",
+        "speed": "0 ft., fly 50 ft. (hover)",
+        "block": "5 / +5 check",
+        "abilities": {
+          "str": "1",
+          "dex": "20",
+          "con": "12",
+          "int": "14",
+          "wis": "16",
+          "cha": "18"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "senses": "darkvision 60 ft., passive Perception 17",
+        "languages": "Sylvan, Common",
+        "source_naming": {
+          "original_name": "Faerie Wisp",
+          "method": "Reusable species or role title; original source identity remains in evidence."
+        },
+        "description": "A floating fey light that changes its outline into a humanoid guise.",
+        "casting_ability": "CHA +4",
+        "spell_save_dc": "14",
+        "traits": [
+          {
+            "name": "Magic Resistance",
+            "description": "Advantage on saves against spells and other magical effects."
+          },
+          {
+            "name": "Petrification Ward",
+            "description": "Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations."
+          },
+          {
+            "name": "Light Form",
+            "description": "Sheds bright light for 20 ft. and dim light for 20 ft. farther while its light is on."
+          },
+          {
+            "name": "Incorporeal Movement",
+            "description": "May move through creatures and objects as difficult terrain. Ending its turn inside an object deals 5 (1d10) force damage automatically, without Block or automatic ejection. Solid matter still blocks ordinary sight and targeting. This movement does not grant the Ethereal condition or additional physical immunity."
+          },
+          {
+            "name": "Innate Magic",
+            "description": "Uses the linked existing Faefire and Charm entries at their base current levels with the stated recharge/daily limits, without slots or automatic class upgrades. Casting bonus is Charisma +4; saving throw DC is 14 where the spell asks for a save. Spell checks keep the ability named in the current rule. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration. Each daily use returns 24 hours after expenditure. Shock is a separate magical creature attack, not a cast spell."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Shock",
+            "description": "Magical melee spell attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 14 (4d6) lightning damage."
+          },
+          {
+            "name": "Illusory Appearance",
+            "description": "Action; transform into the appearance and size of a Small or Medium humanoid, or back to its Small true form. All other statistics, type, senses, movement, defenses and powers remain unchanged. Worn/carried equipment does not transform. No concentration or timed expiry; death restores its true form."
+          },
+          {
+            "name": "Faerie Fire (Recharge 5–6)",
+            "description": "Action; cast the existing Faefire spell, centering its 10-ft. sphere on the wisp itself as this creature’s targeting restriction. Its current psychic damage, Dexterity save, faefire duration and increased critical range apply, including to the wisp/allies in the sphere. No components are required. This does not grant outlining, invisibility reveal or attack advantage. Use CHA +4 and save DC 14; initially available and roll recharge at turn start while unavailable."
+          },
+          {
+            "name": "Glamour (1/24 Hours)",
+            "description": "Cast the existing Charm spell at its base current Arcane level 3, with its normal action, verbal/somatic components, 20-ft. range, one-target Charisma save, social bonuses, concentration and critical outcomes. The target makes its own Charisma save against DC 14, using the target’s modifier. One daily use; no slot. The original source’s second-level cast does not add another target or preserve the old spell’s effects."
+          }
+        ],
+        "bonus_actions": [
+          {
+            "name": "Light Form",
+            "description": "Turns its own Light Form illumination on or off."
+          }
+        ],
+        "saving_throws": "DEX +7, WIS +5",
+        "skills": "Perception +7, Stealth +9",
+        "damage_resistances": "Bludgeoning, Piercing, and Slashing from Nonmagical Attacks",
+        "damage_immunities": "Poison",
+        "condition_immunities": "Charmed, Fatigue, Exhausted, Grappled, Paralyzed, Petrified, Poisoned, Prone, Snared",
+        "spell_references": [
+          {
+            "source_spell": "faerie fire",
+            "name": "Faefire",
+            "group": "Mystic spells",
+            "source": "draft-spells/lvl-1-mystic-spells.yaml",
+            "level": "1",
+            "rule": "Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.",
+            "current_rule": {
+              "id": "mystic_faefire",
+              "lvl": "1",
+              "types": [
+                "transmutation",
+                "illusion"
+              ],
+              "casting": "1 action",
+              "components": "Verbal, Somatic",
+              "range": "cone",
+              "effect": "As an action, cause a bolt of light to spring from your palm to a point within 40 feet and ignite in a 10 ft sphere. All creatures caught in the sphere take 1d4 + casting bonus psychic damage and must make a dexterity save. On a failure, they become ignited by faefire for 3d4 rounds or until dispelled, which deals 1 psychic damage to the affected targets at the start of their turn, and increases the critical range of all attacks made against the target by 1.",
+              "higher_levels": "For every spell slot level above 1st, increase the duration by 1d4 and increase the diameter of the sphere by 5 feet."
+            }
+          },
+          {
+            "source_spell": "charm person",
+            "name": "Charm",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "level": "3",
+            "rule": "Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.",
+            "current_rule": {
+              "id": "arcane_charm",
+              "lvl": "3",
+              "types": [
+                "Enchantment",
+                "Arcane 3"
+              ],
+              "casting": "action",
+              "components": "somatic, verbal",
+              "duration": "concentration, up to 10 minutes.",
+              "range": "20 feet",
+              "effect": "As an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target."
+            }
+          }
+        ],
+        "block_rules": "Rested Block 5, check +5. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest."
+      }
+    },
+    {
+      "path": "data/monsters/fey.yaml",
+      "name": "Dragonfly Sprite",
+      "group": "Woodland fey",
+      "before": {
+        "name": "Dragonfly Sprite",
+        "group": "Woodland fey",
+        "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Flitter",
+        "encounter_theme": [
+          "Forests",
+          "Magic & artifice"
+        ],
+        "meta": "Small fey, chaotic good",
+        "size": "Small",
+        "type": "fey",
+        "alignment": "chaotic good",
+        "cr": "1",
+        "xp": "200",
+        "ac": "15",
+        "hp": "10",
+        "speed": "10 ft., fly 40 ft. (hover)",
+        "block": "4 / +4 check",
+        "abilities": {
+          "str": "3",
+          "dex": "18",
+          "con": "12",
+          "int": "10",
+          "wis": "14",
+          "cha": "16"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "senses": "darkvision 60 ft., passive Perception 14",
+        "languages": "Sylvan, understands Common but cannot speak it",
+        "source_naming": {
+          "original_name": "Flitter",
+          "method": "Reusable species or role title; original source identity remains in evidence."
+        },
+        "description": "A delicate winged fey that hides itself and charms intruders.",
+        "casting_ability": "CHA +3",
+        "spell_save_dc": "13",
+        "traits": [
+          {
+            "name": "Magic Resistance",
+            "description": "Advantage on saves against spells and other magical effects."
+          },
+          {
+            "name": "Petrification Ward",
+            "description": "Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations."
+          },
+          {
+            "name": "Innate Magic",
+            "description": "Its Charm use casts the linked existing Arcane 3 spell, with its current rule and one daily use returning 24 hours after expenditure. Charisma +3 is its casting bonus; Charm has the target make its own Charisma check against DC 13. It has no spell slots or class upgrades. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Invisibility (1/Short Rest)",
+            "description": "Action; becomes Invisible for up to 1 minute or until it attacks or casts a spell. It may end this without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. No components or concentration. The use returns after a completed short rest (1 day) or long rest (1 week)."
+          },
+          {
+            "name": "Charm (1/24 Hours)",
+            "description": "Cast the linked existing Charm spell at base current Arcane level 3, using its current action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 13, using the target’s modifier. No three-humanoid target scaling is granted."
+          },
+          {
+            "name": "Multiattack",
+            "description": "Makes two Dagger attacks."
+          },
+          {
+            "name": "Dagger",
+            "description": "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 2 piercing damage."
+          }
+        ],
+        "saving_throws": "DEX +6, WIS +4, CHA +5",
+        "skills": "Perception +4, Stealth +8",
+        "damage_resistances": "Bludgeoning, Piercing, and Slashing from Nonmagical Attacks",
+        "condition_immunities": "Charmed, Fatigue, Exhausted, Grappled, Paralyzed, Petrified, Poisoned, Prone, Snared",
+        "spell_references": [
+          {
+            "source_spell": "charm person",
+            "name": "Charm",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "level": "3",
+            "rule": "Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.",
+            "current_rule": {
+              "id": "arcane_charm",
+              "lvl": "3",
+              "types": [
+                "Enchantment",
+                "Arcane 3"
+              ],
+              "casting": "action",
+              "components": "somatic, verbal",
+              "duration": "concentration, up to 10 minutes.",
+              "range": "20 feet",
+              "effect": "As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target."
+            }
+          }
+        ],
+        "block_rules": "Rested Block 4, check +4. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest."
+      },
+      "after": {
+        "name": "Dragonfly Sprite",
+        "group": "Woodland fey",
+        "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Flitter",
+        "encounter_theme": [
+          "Forests",
+          "Magic & artifice"
+        ],
+        "meta": "Small fey, chaotic good",
+        "size": "Small",
+        "type": "fey",
+        "alignment": "chaotic good",
+        "cr": "1",
+        "xp": "200",
+        "ac": "15",
+        "hp": "10",
+        "speed": "10 ft., fly 40 ft. (hover)",
+        "block": "4 / +4 check",
+        "abilities": {
+          "str": "3",
+          "dex": "18",
+          "con": "12",
+          "int": "10",
+          "wis": "14",
+          "cha": "16"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "senses": "darkvision 60 ft., passive Perception 14",
+        "languages": "Sylvan, understands Common but cannot speak it",
+        "source_naming": {
+          "original_name": "Flitter",
+          "method": "Reusable species or role title; original source identity remains in evidence."
+        },
+        "description": "A delicate winged fey that hides itself and charms intruders.",
+        "casting_ability": "CHA +3",
+        "spell_save_dc": "13",
+        "traits": [
+          {
+            "name": "Magic Resistance",
+            "description": "Advantage on saves against spells and other magical effects."
+          },
+          {
+            "name": "Petrification Ward",
+            "description": "Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations."
+          },
+          {
+            "name": "Innate Magic",
+            "description": "Its Charm use casts the linked existing Arcane 3 spell, with its current rule and one daily use returning 24 hours after expenditure. Charisma +3 is its casting bonus; Charm has the target make its own Charisma save against DC 13. It has no spell slots or class upgrades. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Invisibility (1/Short Rest)",
+            "description": "Action; becomes Invisible for up to 1 minute or until it attacks or casts a spell. It may end this without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. No components or concentration. The use returns after a completed short rest (1 day) or long rest (1 week)."
+          },
+          {
+            "name": "Charm (1/24 Hours)",
+            "description": "Cast the linked existing Charm spell at base current Arcane level 3, using its current action, verbal/somatic components, 20-ft. range, one-target Charisma save, social bonuses, concentration and critical outcomes. The target makes its own Charisma save against DC 13, using the target’s modifier. No three-humanoid target scaling is granted."
+          },
+          {
+            "name": "Multiattack",
+            "description": "Makes two Dagger attacks."
+          },
+          {
+            "name": "Dagger",
+            "description": "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 2 piercing damage."
+          }
+        ],
+        "saving_throws": "DEX +6, WIS +4, CHA +5",
+        "skills": "Perception +4, Stealth +8",
+        "damage_resistances": "Bludgeoning, Piercing, and Slashing from Nonmagical Attacks",
+        "condition_immunities": "Charmed, Fatigue, Exhausted, Grappled, Paralyzed, Petrified, Poisoned, Prone, Snared",
+        "spell_references": [
+          {
+            "source_spell": "charm person",
+            "name": "Charm",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "level": "3",
+            "rule": "Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.",
+            "current_rule": {
+              "id": "arcane_charm",
+              "lvl": "3",
+              "types": [
+                "Enchantment",
+                "Arcane 3"
+              ],
+              "casting": "action",
+              "components": "somatic, verbal",
+              "duration": "concentration, up to 10 minutes.",
+              "range": "20 feet",
+              "effect": "As an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target."
+            }
+          }
+        ],
+        "block_rules": "Rested Block 4, check +4. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest."
+      }
+    },
+    {
+      "path": "data/monsters/phantasms.yaml",
+      "name": "Lesser Phantasm",
+      "group": "Phantasms",
+      "before": null,
+      "after": {
+        "name": "Lesser Phantasm",
+        "group": "Phantasms",
+        "description": "A psychic manifestation shaped by doubt, memory, dreams or fear. Its appearance can resemble a person, a nightmare or an impossible presence.",
+        "meta": "Medium phantasm, unaligned",
+        "size": "Medium",
+        "type": "phantasm",
+        "alignment": "unaligned",
+        "cr": "1/4",
+        "ac": "12",
+        "hp": "14 (4d6)",
+        "speed": "30 ft.",
+        "block": "0 pool / +2 check",
+        "abilities": {
+          "str": "6",
+          "dex": "14",
+          "con": "10",
+          "int": "6",
+          "wis": "10",
+          "cha": "12"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "provisional",
+        "senses": "passive Perception 10",
+        "languages": "Understands its creator but cannot speak",
+        "encounter_theme": [
+          "Horror & hauntings",
+          "Magic & artifice"
+        ],
+        "traits": [
+          {
+            "name": "Phantasm",
+            "description": "Any creature that sees the phantasm may attempt to disbelieve it as an action, making a DC 12 Intelligence save, or using the creating spell’s save DC when created by a spell. On a success, the phantasm disappears and no longer exists for that creature. It cannot affect a creature for which it no longer exists. The creating spell limits which creatures can perceive or interact with it."
+          },
+          {
+            "name": "Unraveled",
+            "description": "At 0 HP, the phantasm ceases to exist."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Psychic Touch",
+            "description": "Melee spell attack: +4 to hit, reach 5 ft., one creature for which the phantasm exists; Block DC 12. Unblocked strike: 1d6 + 2 psychic damage."
+          }
+        ],
+        "block_rules": "It has no rested Block. Psychic Touch is an ordinary blockable spell attack; a successful Block prevents its damage.",
+        "notes": "Provisional profile for author review. The author supplied the new phantasm creature type, Lesser Phantasm name, psychic-damaging creature concept, disbelief property and disappearance at 0 HP. Medium size, CR 1/4, AC 12, 14 HP, 30 ft. speed, ability scores, proficiency +2, attack +4, Block DC 12, 1d6 + 2 damage, standalone disbelief DC 12, senses and language are proposed playable values. They are not approved numerical rules. The creating spell supplies control, initiative, duration and eligible targets."
+      }
+    },
+    {
+      "path": "data/monsters/plants.yaml",
+      "name": "Resilient Plant",
+      "group": "Tarta Homebrewery - Summons",
+      "before": {
+        "name": "Resilient Plant",
+        "group": "Tarta Homebrewery - Summons",
+        "reference": "draft2.pdf / PDF page 59",
+        "encounter_theme": [
+          "Forests",
+          "Jungles"
+        ],
+        "meta": "Huge plant, unaligned",
+        "size": "Huge",
+        "type": "plant",
+        "alignment": "unaligned",
+        "cr": "0",
+        "ac": "20 (natural armor)",
+        "hp": "200",
+        "speed": "0 ft.",
+        "abilities": {
+          "str": "1",
+          "dex": "1",
+          "con": "22",
+          "int": "1",
+          "wis": "3",
+          "cha": "1"
+        },
+        "traits": [
+          {
+            "name": "Optional Controlled Companion",
+            "description": "When an existing effect or the GM assigns it a controller, that effect or the GM sets its duration, active limit and command rules. If command timing is not supplied, it shares the controller's initiative, acts immediately afterward and receives a free verbal command on the controller's turn. Without a command it takes Dodge if able and avoids obvious hazards. Without an assigned controller, it acts independently on its own turn. Its listed restrictions still apply. Instructions grant no extra action, bonus action or reaction. This statblock grants no ability to create or summon it."
+          },
+          {
+            "name": "False Appearance",
+            "description": "While the resilient plant remains motionless, it is indistinguishable from an ordinary, inanimate plant."
+          },
+          {
+            "name": "Regeneration",
+            "description": "The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit point."
+          },
+          {
+            "name": "Rooted Barrier",
+            "description": "It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage according to its occupied space; it makes no attacks. It still has a turn for Regeneration."
+          },
+          {
+            "name": "Controller-Linked Vitality (Optional)",
+            "description": "If an existing effect or the GM uses the source controller-linked variant, add its assigned controller's spellcasting ability modifier to maximum and initial HP (minimum total 1). Otherwise use the printed 200 HP."
+          },
+          {
+            "name": "Bloomguard Profile",
+            "description": "An organism grown by Bloomguard uses the following defenses in place of conflicting reference values. It has AC 0, automatically fails all saves, cannot block, has resistance to all nonmagical damage, and has Regeneration 20. If a segment is destroyed, the organism attempts to regrow and reconnect with itself within 1d3+1 rounds."
+          }
+        ],
+        "actions": [
+          {
+            "name": "None",
+            "description": "Cannot take actions. This is a stationary created plant, not a combat attacker."
+          }
+        ],
+        "block": "0 pool / -5 check",
+        "damage_resistances": "bludgeoning, piercing and slashing from magical attacks",
+        "damage_immunities": "poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks",
+        "senses": "blindsight 30 ft. (blind beyond this radius), passive Perception 6",
+        "languages": "—",
+        "xp": "10",
+        "condition_immunities": "Blinded; Deafened; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned; Unconscious"
+      },
+      "after": {
+        "name": "Resilient Plant",
+        "group": "Tarta Homebrewery - Summons",
+        "reference": "draft2.pdf / PDF page 59",
+        "encounter_theme": [
+          "Forests",
+          "Jungles"
+        ],
+        "meta": "Huge plant, unaligned",
+        "size": "Huge",
+        "type": "plant",
+        "alignment": "unaligned",
+        "cr": "0",
+        "ac": "20 (natural armor)",
+        "hp": "200",
+        "speed": "0 ft.",
+        "abilities": {
+          "str": "1",
+          "dex": "1",
+          "con": "22",
+          "int": "1",
+          "wis": "3",
+          "cha": "1"
+        },
+        "traits": [
+          {
+            "name": "False Appearance",
+            "description": "While the resilient plant remains motionless, it is indistinguishable from an ordinary, inanimate plant."
+          },
+          {
+            "name": "Regeneration",
+            "description": "The resilient plant regains 10 hit points at the start of its turn if it has at least 1 hit point."
+          },
+          {
+            "name": "Rooted Barrier",
+            "description": "It cannot move, take actions, bonus actions or reactions. It provides cover and blocks passage according to its occupied space; it makes no attacks. It still has a turn for Regeneration."
+          },
+          {
+            "name": "Bloomguard Profile",
+            "description": "Each 5-foot cube grown by Bloomguard is a separate creature with its own 200 HP. It uses the following defenses in place of conflicting reference values: AC 0, automatically fails all saves, cannot Block, resistance to all nonmagical damage, and Regeneration 20. The cube cannot move or attack. The spell governs the organism's growth, static shapes and regrowth; the GM adjudicates regrowth timing."
+          }
+        ],
+        "actions": [
+          {
+            "name": "None",
+            "description": "Cannot take actions. This is a stationary created plant, not a combat attacker."
+          }
+        ],
+        "block": "0 pool / -5 check",
+        "damage_resistances": "bludgeoning, piercing and slashing from magical attacks",
+        "damage_immunities": "poison, psychic; bludgeoning, piercing and slashing from nonmagical attacks",
+        "senses": "blindsight 30 ft. (blind beyond this radius), passive Perception 6",
+        "languages": "—",
+        "xp": "10",
+        "condition_immunities": "Blinded; Deafened; Fatigue; Shaken, Afraid and Terrified; Paralyzed; Petrified; Poisoned; Unconscious"
+      }
+    },
+    {
+      "path": "data/monsters/spellcasters.yaml",
+      "name": "Hellborn Battle Mage",
+      "group": "Chronica · Mercenary group #4",
+      "before": {
+        "name": "Hellborn Battle Mage",
+        "group": "Chronica · Mercenary group #4",
+        "reference": "Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15900",
+        "meta": "Medium humanoid (any race), any alignment",
+        "ac": "12 (15 with mage armor)",
+        "hp": "40 (9d8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": "9",
+          "dex": "14",
+          "con": "11",
+          "int": "17",
+          "wis": "12",
+          "cha": "11"
+        },
+        "actions": [
+          {
+            "name": "Dagger",
+            "description": "Block DC 13. +5 to hit; reach 5 ft. or range 20/60 ft.; one target. Unblocked strike: 4 (1d4 + 2) piercing damage."
+          }
+        ],
+        "height": "6 feet 7 inches",
+        "weight": "192 pounds",
+        "cr": "6",
+        "senses": "passive Perception 11",
+        "languages": "any four languages",
+        "saving_throws": "Int +6, Wis +4",
+        "skills": "Arcana +6, History +6",
+        "spellcasting": {
+          "level": "9",
+          "ability": "Intelligence",
+          "save_dc": "14",
+          "attack_bonus": "+6",
+          "cantrips": [
+            "Minor Pyromancy",
+            "Minor Telekinesis",
+            "Prestidigitation"
+          ],
+          "slots": {
+            "1": "4",
+            "2": "3",
+            "3": "3",
+            "4": "3",
+            "5": "1"
+          },
+          "spells": {
+            "0": [
+              "Arcane Eye",
+              "Counteract"
+            ],
+            "3": [
+              "Aegis",
+              "Charm",
+              "Fireball"
+            ],
+            "1": [
+              "Arcane Darts",
+              "Shield",
+              "Minor Invisibility"
+            ],
+            "4": [
+              "Transpose",
+              "Spirit Wings",
+              "Direfrost"
+            ]
+          },
+          "rules": "Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression."
+        },
+        "ability_score_status": "sourced",
+        "block": "2 pool / +2 check",
+        "block_rules": "Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.",
+        "spell_attack": "+6",
+        "spell_save_dc": "14",
+        "spell_references": [
+          {
+            "source_spell": "greater invisibility",
+            "name": "Minor Invisibility",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "1",
+            "current_rule": "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: somatic.\n\nAs an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location."
+          },
+          {
+            "source_spell": "prestidigitation",
+            "name": "Prestidigitation",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: 10 ft.\n\nDuration: persistent.\n\nComponents: somatic, verbal.\n\nAs an action, you can manifest any of the following effects:\n\n* Cause a mundane, nearly worthless (subject to GM approval) object that can fit in your hand to manifest within range.\n* Instantly light or snuff out a candle, torch, or small campfire.\n* Instantly clean or soil an object or area no larger than 1 cubic foot.\n* Cause a pen, ink, and scroll to write to your liking.\n* Cause an instantaneous, harmless sensory effect, such as a small flash, a funny smell, a slight breeze, or a faint tune.\n* Create a nonmagical trinket or an illusory image that can fit in your hand. It lasts until the end of your next turn.\n* Cause an article of clothing to alter in appearance in a way that does not alter the material it is made of. Can alter color or markings.\n* Cause small objects such as stools, pebbles, and clothes in a 5 ft cube to become organized in some way. Clothes become folded, pebbles are piled up neatly, etc.\n* Cause a small, light object such as a dagger, cup, or book to levitate lightly within range.\n\nIf you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action."
+          },
+          {
+            "source_spell": "magic missile",
+            "name": "Arcane Darts",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "1",
+            "current_rule": "Casting: 1 action.\n\nRange: 40 ft.\n\nDuration: 4 rounds.\n\nComponents: verbal, somatic.\n\nAs an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.\n\nIf a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success."
+          },
+          {
+            "source_spell": "detect magic",
+            "name": "Arcane Eye",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: self.\n\nDuration: concentration.\n\nComponents: somatic.\n\nAs an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft."
+          },
+          {
+            "source_spell": "cone of cold",
+            "name": "Direfrost",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-4-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
+          },
+          {
+            "source_spell": "counterspell",
+            "name": "Counteract",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: 1 action.\n\nRange: self.\n\nDuration: 2 rounds.\n\nComponents: verbal, somatic, arcane focus.\n\nAs an action, grant yourself a +1d4 bonus to a save of choice for 2 rounds."
+          },
+          {
+            "source_spell": "mage armor",
+            "name": "Aegis",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "3",
+            "current_rule": "Casting: action.\n\nRange: self.\n\nDuration: 1d4 hours, concentration.\n\nComponents: verbal, somatic.\n\nAs an action, gain an instance of temporary block and gain a +1d4 bonus to block checks for as long as you retain the temporary instance of block. This temporary block is not lost if the block check is successful. The temporary block lasts a maximum of 1d4 hours."
+          },
+          {
+            "source_spell": "misty step",
+            "name": "Transpose",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-4-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: Full-round action.\n\nRange: self, 400 ft.\n\nDuration: instant.\n\nComponents: verbal, somatic.\n\nAs a full round action, teleport to an area within the structure you are in (subject to the GM), up to a range of 500 ft. You can grab a creature or object to try and pull it with you, if it is not attached to a far larger structure."
+          },
+          {
+            "source_spell": "suggestion",
+            "name": "Charm",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "3",
+            "current_rule": "Casting: action.\n\nRange: 20 feet.\n\nDuration: concentration, up to 10 minutes.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect is dispelled if you harm the target."
+          },
+          {
+            "source_spell": "fire bolt",
+            "name": "Minor Pyromancy",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: 30 ft.\n\nDuration: 1 minute.\n\nComponents: somatic, verbal.\n\nAs an action, produce one of the following effects:\n\n* Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage\n\n* Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\n\n* Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\n\n* Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.\n\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire."
+          },
+          {
+            "source_spell": "mage hand",
+            "name": "Minor Telekinesis",
+            "group": "Arcane cantrips",
+            "source": "draft-spells/arcane-cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: special.\n\nComponents: somatic.\n\nAs an action, produce one of the following effects:\n\n* Force Strike - Make a spell attack against a creature within 30 feet, dealing 2d4 + casting bonus force damage.\n* Levitate - Cause an object or creature within 30 feet to be levitated into the air, allowing it to be moved up to 30 feet, or be held suspended in the air. You can sustain this effect so long as you concentrate on it and do not use other effects of this spell. The maximum weight you can move is determined as though your casting bonus were the total strength score used.\n* Force Shield - As a reaction to a ranged or melee attack, cause the attack to gain disadvantage. For ranged attacks, the trajectory of the attack must intersect an area within 10 feet of you."
+          },
+          {
+            "source_spell": "ice storm",
+            "name": "Direfrost",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-4-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
+          },
+          {
+            "source_spell": "fireball",
+            "name": "Fireball",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "3",
+            "current_rule": "Casting: action.\n\nRange: 20 foot radius sphere within 80 ft.\n\nDuration: instant.\n\nComponents: somatic.\n\nAs an action, cause all creatures and objects in a 20 foot radius sphere within 80 feet to make a dexterity or constitution save, respectively. On a failure, they take 6d8 fire damage. On a success they take half. Any potentially affected area must have line of sight (with allowance for slight corners) to the center of the sphere in order to be affected."
+          },
+          {
+            "source_spell": "shield",
+            "name": "Shield",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "1",
+            "current_rule": "Casting: action or reaction.\n\nRange: self.\n\nComponents: verbal, somatic.\n\nAs an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming attack, reducing the amount of temporary block to 1 and the duration to 1 turn."
+          },
+          {
+            "source_spell": "light",
+            "name": "Minor Pyromancy",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: 30 ft.\n\nDuration: 1 minute.\n\nComponents: somatic, verbal.\n\nAs an action, produce one of the following effects:\n\n* Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage\n\n* Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\n\n* Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\n\n* Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.\n\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire."
+          },
+          {
+            "source_spell": "fly",
+            "name": "Spirit Wings",
+            "group": "Mystic spells",
+            "source": "draft-spells/lvl-4-mystic-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: Action or reaction.\n\nRange: 10 ft.\n\nDuration: 1 hour.\n\nComponents: Verbal, 1 fatigue.\n\nAs an action or reaction, manifest spectral wings and gain the ability to make a dash up to 60 ft + 5 ft per casting modifier bonus, or ignore or redirect a fall. You can choose to target the tile next to a creature within range and make an attack either with a weapon or innate attack you can use. This attack gains advantage to hit, deals an extra 1d10 force damage, and has its critical strike range increased by 1.\n\nThe dash does not need to be a straight line, as the wings offer excellent maneuverability.\n\nWhen casting this spell, roll a 1d4 chance die. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed."
+          }
+        ],
+        "size": "Medium",
+        "type": "humanoid",
+        "source_naming": {
+          "original_name": "Tiefling female sorcerer leader",
+          "generic_name": "Tiefling Battle Mage",
+          "changed_on": "2026-11-27",
+          "note": "Reusable encounter title; stable identity and combat statistics retained.",
+          "previous_names": [
+            "Tiefling Battle Mage"
+          ]
+        },
+        "encounter_theme": [
+          "Magic & artifice",
+          "Settlements & roads"
+        ]
+      },
+      "after": {
+        "name": "Hellborn Battle Mage",
+        "group": "Chronica · Mercenary group #4",
+        "reference": "Chronica Tales of Custead pt.2 / Mercenary group #4 / entity 15900",
+        "meta": "Medium humanoid (any race), any alignment",
+        "ac": "12 (15 with mage armor)",
+        "hp": "40 (9d8)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": "9",
+          "dex": "14",
+          "con": "11",
+          "int": "17",
+          "wis": "12",
+          "cha": "11"
+        },
+        "actions": [
+          {
+            "name": "Dagger",
+            "description": "Block DC 13. +5 to hit; reach 5 ft. or range 20/60 ft.; one target. Unblocked strike: 4 (1d4 + 2) piercing damage."
+          }
+        ],
+        "height": "6 feet 7 inches",
+        "weight": "192 pounds",
+        "cr": "6",
+        "senses": "passive Perception 11",
+        "languages": "any four languages",
+        "saving_throws": "Int +6, Wis +4",
+        "skills": "Arcana +6, History +6",
+        "spellcasting": {
+          "level": "9",
+          "ability": "Intelligence",
+          "save_dc": "14",
+          "attack_bonus": "+6",
+          "cantrips": [
+            "Minor Pyromancy",
+            "Minor Telekinesis",
+            "Prestidigitation"
+          ],
+          "slots": {
+            "1": "4",
+            "2": "3",
+            "3": "3",
+            "4": "3",
+            "5": "1"
+          },
+          "spells": {
+            "0": [
+              "Arcane Eye",
+              "Counteract"
+            ],
+            "3": [
+              "Aegis",
+              "Charm",
+              "Fireball"
+            ],
+            "1": [
+              "Arcane Darts",
+              "Shield",
+              "Minor Invisibility"
+            ],
+            "4": [
+              "Transpose",
+              "Spirit Wings",
+              "Direfrost"
+            ]
+          },
+          "rules": "Use the current spell rules and levels below. Spend a listed slot at least as high as the replacement spell's level; an at-will replacement remains at will. Slots and source use limits are NPC resources, not an assertion that this stand-in uses the player class's progression."
+        },
+        "ability_score_status": "sourced",
+        "block": "2 pool / +2 check",
+        "block_rules": "Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.",
+        "spell_attack": "+6",
+        "spell_save_dc": "14",
+        "spell_references": [
+          {
+            "source_spell": "greater invisibility",
+            "name": "Minor Invisibility",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "1",
+            "current_rule": "Casting: action.\n\nRange: self.\n\nDuration: 2d4 rounds.\n\nComponents: somatic.\n\nAs an action, cause yourself to become invisible. So long as you stand still, or move slowly (min 15 feet per turn) you will remain invisible. The moment you move quickly (cast another spell that requires a verbal component, deal damage to a creature, collide with something significant, or make an attack) you become visible until you end your movement at some location."
+          },
+          {
+            "source_spell": "prestidigitation",
+            "name": "Prestidigitation",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: 10 ft.\n\nDuration: persistent.\n\nComponents: somatic, verbal.\n\nAs an action, you can manifest any of the following effects:\n\n* Cause a mundane, nearly worthless (subject to GM approval) object that can fit in your hand to manifest within range.\n* Instantly light or snuff out a candle, torch, or small campfire.\n* Instantly clean or soil an object or area no larger than 1 cubic foot.\n* Cause a pen, ink, and scroll to write to your liking.\n* Cause an instantaneous, harmless sensory effect, such as a small flash, a funny smell, a slight breeze, or a faint tune.\n* Create a nonmagical trinket or an illusory image that can fit in your hand. It lasts until the end of your next turn.\n* Cause an article of clothing to alter in appearance in a way that does not alter the material it is made of. Can alter color or markings.\n* Cause small objects such as stools, pebbles, and clothes in a 5 ft cube to become organized in some way. Clothes become folded, pebbles are piled up neatly, etc.\n* Cause a small, light object such as a dagger, cup, or book to levitate lightly within range.\n\nIf you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time, and you can dismiss such an effect as an action."
+          },
+          {
+            "source_spell": "magic missile",
+            "name": "Arcane Darts",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "1",
+            "current_rule": "Casting: 1 action.\n\nRange: 40 ft.\n\nDuration: 4 rounds.\n\nComponents: verbal, somatic.\n\nAs an action, conjure 1d4+1 arcane darts that hover above your person for up to 4 rounds before vanishing. At any time for the duration of the spell, you can launch any number of bolts as a bonus action. Each bolt can target a separate creature or object within range and deals 1d4 + 1 force damage.\n\nIf a targeted creature has a reaction, they can spend it to make a dexterity save against all incoming bolts and negate the damage on a success."
+          },
+          {
+            "source_spell": "detect magic",
+            "name": "Arcane Eye",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: self.\n\nDuration: concentration.\n\nComponents: somatic.\n\nAs an action, form an arcane lens between both hands. This allows you to gain darksight through it in a narrow arc, and allows you to see through illusions with it. It remains so long as you maintain concentration and keep both hands free to form the lens. The lens grants a faint aura-sight out to a range of 5 ft."
+          },
+          {
+            "source_spell": "cone of cold",
+            "name": "Direfrost",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-4-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
+          },
+          {
+            "source_spell": "counterspell",
+            "name": "Counteract",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: 1 action.\n\nRange: self.\n\nDuration: 2 rounds.\n\nComponents: verbal, somatic, arcane focus.\n\nAs an action, grant yourself a +1d4 bonus to a save of choice for 2 rounds."
+          },
+          {
+            "source_spell": "mage armor",
+            "name": "Aegis",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "3",
+            "current_rule": "Casting: action.\n\nRange: self.\n\nDuration: 1d4 hours, concentration.\n\nComponents: verbal, somatic.\n\nAs an action, gain an instance of temporary block and gain a +1d4 bonus to block checks for as long as you retain the temporary instance of block. This temporary block is not lost if the block check is successful. The temporary block lasts a maximum of 1d4 hours."
+          },
+          {
+            "source_spell": "misty step",
+            "name": "Transpose",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-4-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: Full-round action.\n\nRange: self, 400 ft.\n\nDuration: instant.\n\nComponents: verbal, somatic.\n\nAs a full round action, teleport to an area within the structure you are in (subject to the GM), up to a range of 500 ft. You can grab a creature or object to try and pull it with you, if it is not attached to a far larger structure."
+          },
+          {
+            "source_spell": "suggestion",
+            "name": "Charm",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "3",
+            "current_rule": "Casting: action.\n\nRange: 20 feet.\n\nDuration: concentration, up to 10 minutes.\n\nComponents: somatic, verbal.\n\nAs an action, cause a creature to make a Charisma save. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent and requires no concentration. In either case, the effect is dispelled if you harm the target."
+          },
+          {
+            "source_spell": "fire bolt",
+            "name": "Minor Pyromancy",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: 30 ft.\n\nDuration: 1 minute.\n\nComponents: somatic, verbal.\n\nAs an action, produce one of the following effects:\n\n* Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage\n\n* Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\n\n* Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\n\n* Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.\n\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire."
+          },
+          {
+            "source_spell": "mage hand",
+            "name": "Minor Telekinesis",
+            "group": "Arcane cantrips",
+            "source": "draft-spells/arcane-cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: special.\n\nComponents: somatic.\n\nAs an action, produce one of the following effects:\n\n* Force Strike - Make a spell attack against a creature within 30 feet, dealing 2d4 + casting bonus force damage.\n* Levitate - Cause an object or creature within 30 feet to be levitated into the air, allowing it to be moved up to 30 feet, or be held suspended in the air. You can sustain this effect so long as you concentrate on it and do not use other effects of this spell. The maximum weight you can move is determined as though your casting bonus were the total strength score used.\n* Force Shield - As a reaction to a ranged or melee attack, cause the attack to gain disadvantage. For ranged attacks, the trajectory of the attack must intersect an area within 10 feet of you."
+          },
+          {
+            "source_spell": "ice storm",
+            "name": "Direfrost",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-4-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: 1 action.\n\nRange: 30 ft.\n\nDuration: permanent, special.\n\nComponents: verbal, somatic, material(1 crystal, gemstone, or pearl that is consumed on cast).\n\nAs an action, conjure arcane crystalline ice at a point within the target tile. It immediately spreads to cover additional connected tiles equal to 1d4 per casting bonus (min 1.)\n\nDirefrost is difficult terrain. Creatures must make a strength save to not become snared, requiring a strength save as an action to break free. Characters that enter or start their turn on direfrost take 1d10 + your casting bonus cold damage. The DC and damage increase by 1 per turn spent in direfrost (maximum 10.)\n\nDirefrost melts under sunlight or when exposed to arcane fires or potent magical lights, but is very resistant to fire and warmth otherwise (subject to the GM)."
+          },
+          {
+            "source_spell": "fireball",
+            "name": "Fireball",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "3",
+            "current_rule": "Casting: action.\n\nRange: 20 foot radius sphere within 80 ft.\n\nDuration: instant.\n\nComponents: somatic.\n\nAs an action, cause all creatures and objects in a 20 foot radius sphere within 80 feet to make a dexterity or constitution save, respectively. On a failure, they take 6d8 fire damage. On a success they take half. Any potentially affected area must have line of sight (with allowance for slight corners) to the center of the sphere in order to be affected."
+          },
+          {
+            "source_spell": "shield",
+            "name": "Shield",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "1",
+            "current_rule": "Casting: action or reaction.\n\nRange: self.\n\nComponents: verbal, somatic.\n\nAs an action, grant yourself 2 temporary block for 1d4 turns. This spell can be cast as a reaction to an incoming attack, reducing the amount of temporary block to 1 and the duration to 1 turn."
+          },
+          {
+            "source_spell": "light",
+            "name": "Minor Pyromancy",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "0",
+            "current_rule": "Casting: action.\n\nRange: 30 ft.\n\nDuration: 1 minute.\n\nComponents: somatic, verbal.\n\nAs an action, produce one of the following effects:\n\n* Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage\n\n* Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\n\n* Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\n\n* Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.\n\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire."
+          },
+          {
+            "source_spell": "fly",
+            "name": "Spirit Wings",
+            "group": "Mystic spells",
+            "source": "draft-spells/lvl-4-mystic-spells.yaml",
+            "rule": "Use the current compendium entry's casting time, range, level, components and effects. Printed monster attack/save modifiers still apply.",
+            "level": "4",
+            "current_rule": "Casting: Action or reaction.\n\nRange: 10 ft.\n\nDuration: 1 hour.\n\nComponents: Verbal, 1 fatigue.\n\nAs an action or reaction, manifest spectral wings and gain the ability to make a dash up to 60 ft + 5 ft per casting modifier bonus, or ignore or redirect a fall. You can choose to target the tile next to a creature within range and make an attack either with a weapon or innate attack you can use. This attack gains advantage to hit, deals an extra 1d10 force damage, and has its critical strike range increased by 1.\n\nThe dash does not need to be a straight line, as the wings offer excellent maneuverability.\n\nWhen casting this spell, roll a 1d4 chance die. On a 3 or higher, the spell slots/levels/resources used to cast this spell are not consumed."
+          }
+        ],
+        "size": "Medium",
+        "type": "humanoid",
+        "source_naming": {
+          "original_name": "Tiefling female sorcerer leader",
+          "generic_name": "Tiefling Battle Mage",
+          "changed_on": "2026-11-27",
+          "note": "Reusable encounter title; stable identity and combat statistics retained.",
+          "previous_names": [
+            "Tiefling Battle Mage"
+          ]
+        },
+        "encounter_theme": [
+          "Magic & artifice",
+          "Settlements & roads"
+        ]
+      }
+    },
+    {
+      "path": "data/monsters/spellcasters.yaml",
+      "name": "Avian Battle Healer",
+      "group": "Healers",
+      "before": {
+        "name": "Avian Battle Healer",
+        "group": "Healers",
+        "reference": "dnd-character-sheet-cleric.xlsx / Stats and Profs.; Inventory, Spells; Spellcasting",
+        "meta": "Medium humanoid (griphir), any alignment",
+        "size": "Medium",
+        "type": "humanoid",
+        "alignment": "any alignment",
+        "cr": "3",
+        "block": "4 / +6 check",
+        "saving_throws": "WIS +6, CHA +1",
+        "skills": "Acrobatics +5, Insight +6, Medicine +6, Religion +1, Survival +6",
+        "senses": "passive Perception 14",
+        "languages": "Common, Dwarven",
+        "equipment": "Threaded leather armor; Kite shield; oversized scimitar; light crossbow; Wand of Healing",
+        "casting_ability": "WIS",
+        "spell_attack": "+6",
+        "spell_save_dc": "14",
+        "traits": [
+          {
+            "name": "Healing Reserve",
+            "description": "Three d6 rest dice, restored after 24 hours; spending never exceeds three remaining. Healing Touch and Redemption share this pool. Morning Caller can restore at most one expended die after a short rest, without exceeding three. The healer also has six Divine Magic uses, restored after 24 hours. These are fixed creature reserves rather than player class progression or additional spell grants."
+          },
+          {
+            "name": "Critical Healing",
+            "description": "When its spells, Healing Touch or consumables it created restore HP, roll 1d10 per recipient. On a 1, double that healing. Aura of Life increases healing within 10 ft. by 1 HP per die healed. Power of Light gives the healer +4 on death saves."
+          },
+          {
+            "name": "Morning Caller",
+            "description": "After a short rest, regain an additional 1d10 HP and one expended rest die, up to its reserve maximum. This does not refresh daily spell, wand or Redemption uses. Its slashing talons supply the printed unarmed attack."
+          },
+          {
+            "name": "Redemption (Each Option 1/Short Rest)",
+            "description": "During combat, deliberately forgo advantage on one attack, save or skill check to restore one rest die, up to three. Separately, as a free action, spend one rest die to stabilize one dying creature within 10 ft., or two dice to return one creature that died since the end of the healer's previous turn to life at 1 HP, provided its body remains intact enough to live. The stabilize/revive option shares one use. A short rest takes one day; a long rest takes one week. Neither option restores the target's resources."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Oversized Scimitar",
+            "description": "Melee attack +5, reach 5 ft., one target; Block DC 13. Unblocked strike deals 1d8 +3 slashing, or 2d6 +3 while wielded in both hands. The two-handed option requires stowing the shield and loses its +2 AC, +1 rested Block while the shield is unavailable; trained light armor still supplies proficiency to Block checks."
+          },
+          {
+            "name": "Light Crossbow",
+            "description": "Ranged attack +5, range 100/200 ft., one target; Block DC 13. Unblocked strike deals 1d6 +3 piercing. Reload III and bolt DC 10 follow the current Light crossbow; the printed damage is retained. Stow the scimitar and free the shield hand to wield and reload the crossbow. While the shield is unavailable, use AC 16, rested Block 3 and Block check +6."
+          },
+          {
+            "name": "Talons",
+            "description": "Melee attack +2, reach 5 ft., one target; Block DC 10. Unblocked strike deals 1d6 slashing damage."
+          },
+          {
+            "name": "Healing Touch",
+            "description": "Spend one rest die as an action to touch a creature and restore 1d10 +4 HP, then apply any applicable healing traits."
+          },
+          {
+            "name": "Divine Magic (6/24h Total)",
+            "description": "Spend one use and the current spell's normal action/components to cast Heal, Rune of light, Temperance or Preach death using WIS, attack +6 and save DC 14. Use printed base levels and all current effects; repeating Preach death requires another action and reserve use. Bolster is available at will with its current duration and nonstacking temporary HP. No optional upgrades are assumed."
+          },
+          {
+            "name": "Wand of Healing",
+            "description": "Use the carried wand as an action, spending one of its ten charges to restore 1d8 +4 HP to one visible creature within 20 ft. Apply Aura of Life if applicable. These are the same physical wand's charges, shared with any other wielder; regain 1d6 at dawn, up to ten. Losing the wand removes this action."
+          },
+          {
+            "name": "Shield Bolster",
+            "description": "As an action while using the Kite shield, gain one temporary Block until the start of its next turn. Multiple grants keep only the higher temporary amount."
+          }
+        ],
+        "bonus_actions": [
+          {
+            "name": "Brace",
+            "description": "While using the Kite shield, gain +2 to Block checks until the start of its next turn."
+          }
+        ],
+        "spell_references": [
+          {
+            "name": "Bolster",
+            "group": "Oath cantrips"
+          },
+          {
+            "name": "Heal",
+            "group": "Oath spells"
+          },
+          {
+            "name": "Rune of Light",
+            "group": "Oath spells"
+          },
+          {
+            "name": "Temperance",
+            "group": "Oath spells"
+          },
+          {
+            "name": "Preach Death",
+            "group": "Oath spells"
+          }
+        ],
+        "block_rules": "With the shield: DEX +3 and shield Block +1 give four rested Block; DEX +3, proficiency +2 and armor Protection +1 give check +6 (+8 during Brace). Without it: AC 16, rested Block 3 and trained light-armor check +6. On initiative with the shield equipped, raise a depleted pool to at least one Block, spending that shield-granted floor last; this adds nothing to a full pool. Temporary Block is spent first and does not stack. Attacks and their strike riders require an unblocked strike; saving-throw-only effects cannot be Blocked.",
+        "ac": "18",
+        "hp": "34",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": "10",
+          "dex": "16",
+          "con": "16",
+          "int": "8",
+          "wis": "18",
+          "cha": "8"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "encounter_theme": "Magic & artifice"
+      },
+      "after": {
+        "name": "Avian Battle Healer",
+        "group": "Healers",
+        "reference": "dnd-character-sheet-cleric.xlsx / Stats and Profs.; Inventory, Spells; Spellcasting",
+        "meta": "Medium humanoid (griphir), any alignment",
+        "size": "Medium",
+        "type": "humanoid",
+        "alignment": "any alignment",
+        "cr": "3",
+        "block": "4 / +6 check",
+        "saving_throws": "WIS +6, CHA +1",
+        "skills": "Acrobatics +5, Insight +6, Medicine +6, Religion +1, Survival +6",
+        "senses": "passive Perception 14",
+        "languages": "Common, Dwarven",
+        "equipment": "Threaded leather armor; Kite shield; oversized scimitar; light crossbow; Wand of Healing",
+        "casting_ability": "WIS",
+        "spell_attack": "+6",
+        "spell_save_dc": "14",
+        "traits": [
+          {
+            "name": "Healing Reserve",
+            "description": "Three d6 rest dice, restored after 24 hours; spending never exceeds three remaining. Healing Touch and Redemption share this pool. Morning Caller can restore at most one expended die after a short rest, without exceeding three. The healer also has six Divine Magic uses, restored after 24 hours. These are fixed creature reserves rather than player class progression or additional spell grants."
+          },
+          {
+            "name": "Critical Healing",
+            "description": "When its spells, Healing Touch or consumables it created restore HP, roll 1d10 per recipient. On a 1, double that healing. Aura of Life increases healing within 10 ft. by 1 HP per die healed. Power of Light gives the healer +4 on death saves."
+          },
+          {
+            "name": "Morning Caller",
+            "description": "After a short rest, regain an additional 1d10 HP and one expended rest die, up to its reserve maximum. This does not refresh daily spell, wand or Redemption uses. Its slashing talons supply the printed unarmed attack."
+          },
+          {
+            "name": "Redemption (Each Option 1/Short Rest)",
+            "description": "During combat, deliberately forgo advantage on one attack, save or skill check to restore one rest die, up to three. Separately, as a free action, spend one rest die to stabilize one dying creature within 10 ft., or two dice to return one creature that died since the end of the healer's previous turn to life at 1 HP, provided its body remains intact enough to live. The stabilize/revive option shares one use. A short rest takes one day; a long rest takes one week. Neither option restores the target's resources."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Oversized Scimitar",
+            "description": "Melee attack +5, reach 5 ft., one target; Block DC 13. Unblocked strike deals 1d8 +3 slashing, or 2d6 +3 while wielded in both hands. The two-handed option requires stowing the shield and loses its +2 AC, +1 rested Block while the shield is unavailable; trained light armor still supplies proficiency to Block checks."
+          },
+          {
+            "name": "Light Crossbow",
+            "description": "Ranged attack +5, range 100/200 ft., one target; Block DC 13. Unblocked strike deals 1d6 +3 piercing. Reload III and bolt DC 10 follow the current Light crossbow; the printed damage is retained. Stow the scimitar and free the shield hand to wield and reload the crossbow. While the shield is unavailable, use AC 16, rested Block 3 and Block check +6."
+          },
+          {
+            "name": "Talons",
+            "description": "Melee attack +2, reach 5 ft., one target; Block DC 10. Unblocked strike deals 1d6 slashing damage."
+          },
+          {
+            "name": "Healing Touch",
+            "description": "Spend one rest die as an action to touch a creature and restore 1d10 +4 HP, then apply any applicable healing traits."
+          },
+          {
+            "name": "Divine Magic (6/24h Total)",
+            "description": "Spend one use and the current spell's normal action/components to cast Heal, Rune of light, Rune of Yjs or Preach death using WIS, attack +6 and save DC 14. Use printed base levels and all current effects; repeating Preach death requires another action and reserve use. Bolster is available at will with its current duration and nonstacking temporary HP. No optional upgrades are assumed."
+          },
+          {
+            "name": "Wand of Healing",
+            "description": "Use the carried wand as an action, spending one of its ten charges to restore 1d8 +4 HP to one visible creature within 20 ft. Apply Aura of Life if applicable. These are the same physical wand's charges, shared with any other wielder; regain 1d6 at dawn, up to ten. Losing the wand removes this action."
+          },
+          {
+            "name": "Shield Bolster",
+            "description": "As an action while using the Kite shield, gain one temporary Block until the start of its next turn. Multiple grants keep only the higher temporary amount."
+          }
+        ],
+        "bonus_actions": [
+          {
+            "name": "Brace",
+            "description": "While using the Kite shield, gain +2 to Block checks until the start of its next turn."
+          }
+        ],
+        "spell_references": [
+          {
+            "name": "Bolster",
+            "group": "Oath cantrips"
+          },
+          {
+            "name": "Heal",
+            "group": "Oath spells"
+          },
+          {
+            "name": "Rune of Light",
+            "group": "Oath spells"
+          },
+          {
+            "name": "Rune of Yjs",
+            "group": "Oath spells"
+          },
+          {
+            "name": "Preach Death",
+            "group": "Oath spells"
+          }
+        ],
+        "block_rules": "With the shield: DEX +3 and shield Block +1 give four rested Block; DEX +3, proficiency +2 and armor Protection +1 give check +6 (+8 during Brace). Without it: AC 16, rested Block 3 and trained light-armor check +6. On initiative with the shield equipped, raise a depleted pool to at least one Block, spending that shield-granted floor last; this adds nothing to a full pool. Temporary Block is spent first and does not stack. Attacks and their strike riders require an unblocked strike; saving-throw-only effects cannot be Blocked.",
+        "ac": "18",
+        "hp": "34",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": "10",
+          "dex": "16",
+          "con": "16",
+          "int": "8",
+          "wis": "18",
+          "cha": "8"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "encounter_theme": "Magic & artifice"
+      }
+    },
+    {
+      "path": "data/spells/arcane_cantrips.yaml",
+      "name": "Arcane Hex",
+      "group": "arcane",
+      "before": {
+        "name": "Arcane Hex",
+        "id": "arcane_hex",
+        "group": "arcane",
+        "lvl": "0",
+        "types": [
+          "arcane",
+          "necromancy",
+          "curse"
+        ],
+        "components": [
+          "somatic",
+          "verbal"
+        ],
+        "range": "30 ft",
+        "casting": "action",
+        "duration": "1 minute",
+        "effect": "Force a creature within 30 ft to make a wisdom save. On a failure, they become the subject of a lesser arcane curse for 1 minute. For the duration of the spell, your spell attacks and spell DCs are increased by 1 against the target. Only one hex can be applied at a time. Casting a new hex dispels the previous hex.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At 3rd, 7th, and 11th level, choose an upgrade:"
+          },
+          "items": [
+            {
+              "name": "Greater Spell Attack and DC Bonus",
+              "id": "upgrade_1",
+              "desc": "The bonus for spell attacks and DCs is increased by 1. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Advantage or Save Disadvantage",
+              "id": "upgrade_2",
+              "desc": "The next spell attack you make against the target has advantage, or the next save the target makes against your spells incurs disadvantage, whichever comes first.",
+              "type": "solo"
+            },
+            {
+              "name": "Transmutation Bonus",
+              "id": "upgrade_3",
+              "desc": "The bonus is increased by 2 for transmutation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Evocation Bonus",
+              "id": "upgrade_4",
+              "desc": "The bonus is increased by 2 for evocation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Necromancy Bonus",
+              "id": "upgrade_5",
+              "desc": "The bonus is increased by 2 for necromancy spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Longer Range",
+              "id": "upgrade_6",
+              "desc": "Range is increased by 30ft. Can be taken multiple times..",
+              "type": "multi"
+            }
+          ]
+        }
+      },
+      "after": {
+        "name": "Arcane Hex",
+        "id": "arcane_hex",
+        "group": "arcane",
+        "lvl": "0",
+        "types": [
+          "arcane",
+          "necromancy",
+          "curse"
+        ],
+        "components": [
+          "somatic",
+          "verbal"
+        ],
+        "range": "30 ft",
+        "casting": "action",
+        "duration": "1 minute",
+        "effect": "Force a creature within 30 ft to make a wisdom save. On a failure, they become the subject of a lesser arcane curse for 1 minute. For the duration of the spell, your spell attacks and spell DCs are increased by 1 against the target. Only one creature can be affected by your Arcane Hex at a time. Casting it again dispels your previous casting.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At 3rd, 7th, and 11th level, choose an upgrade:"
+          },
+          "items": [
+            {
+              "name": "Greater Spell Attack and DC Bonus",
+              "id": "upgrade_1",
+              "desc": "The bonus for spell attacks and DCs is increased by 1. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Advantage or Save Disadvantage",
+              "id": "upgrade_2",
+              "desc": "The next spell attack you make against the target has advantage, or the next save the target makes against your spells incurs disadvantage, whichever comes first.",
+              "type": "solo"
+            },
+            {
+              "name": "Transmutation Bonus",
+              "id": "upgrade_3",
+              "desc": "The bonus is increased by 2 for transmutation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Evocation Bonus",
+              "id": "upgrade_4",
+              "desc": "The bonus is increased by 2 for evocation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Necromancy Bonus",
+              "id": "upgrade_5",
+              "desc": "The bonus is increased by 2 for necromancy spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Longer Range",
+              "id": "upgrade_6",
+              "desc": "Range is increased by 30ft. Can be taken multiple times..",
+              "type": "multi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "data/spells/geomancy-approved.yaml",
+      "name": "Bloomguard",
+      "group": "mystic",
+      "before": {
+        "name": "Bloomguard",
+        "id": "mystic_bloomguard",
+        "group": "mystic",
+        "lvl": "5",
+        "types": [
+          "mystic"
+        ],
+        "casting": "1 action",
+        "components": "A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing a fungal or floral strain or microbe",
+        "range": "Touch to initiate",
+        "duration": "Up to 3d4 rounds of growth; 8 hours before deterioration begins",
+        "effect": "As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud. A fungal or floral strain or microbe in that substrate mutates into a rapidly growing large organism. Its growth, size and direction can be directed by you so long as you maintain the same focus tool used to cast the spell.\n\nThe organism grows for up to 3d4 rounds. Each round it grows, you can use an action to direct the new growth, allowing up to a 5-foot cube of mass to grow in an area of your choice. You may also attempt to direct growth as a bonus action by succeeding on a DC 17 Arcana or Nature check.\n\nYou may sacrifice one rest die to force a 5-foot area of the organism into a shape or function. If you are preoccupied and do not direct its growth, the GM decides how it grows.\n\nUse the linked Resilient Plant's hit points and Bloomguard Profile trait for the organism.\n\nThe organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating.\n\nIts magically altered nature is closer to algae or lichen, while its macroscopic appearance adapts into a strange tree, mushroom, or sponge-like structure.",
+        "summon_label": "Organism statistics",
+        "summon_links": [
+          "Resilient Plant"
+        ]
+      },
+      "after": {
+        "name": "Bloomguard",
+        "id": "mystic_bloomguard",
+        "group": "mystic",
+        "lvl": "5",
+        "types": [
+          "mystic"
+        ],
+        "casting": "1 action",
+        "components": "A staff, wand, polearm, or stick used as the focus, and dirt, soil, or mud containing a fungal or floral strain or microbe",
+        "range": "Touch to initiate",
+        "duration": "Up to 3d4 rounds of growth; 8 hours before deterioration begins",
+        "effect": "As an action, use a staff, wand, polearm, or stick to tap a piece of dirt, soil, or mud containing a fungal or floral strain or microbe. It mutates into a rapidly growing organism, instantly filling the first 5-foot cube. You can direct its growth, size and direction only while physically holding the same focus tool used to cast the spell.\n\nThe organism grows for up to 3d4 rounds, growing one additional 5-foot cube each round. Each round it grows, you can use an action to direct the new growth. You can also attempt to direct an extra 5-foot cube of growth as a bonus action by succeeding on a DC 17 Arcana or Nature check. If you do not direct its growth, the GM decides how it grows. The GM adjudicates its placement and growth timing.\n\nYou may sacrifice one rest die to force one 5-foot cube into a static shape or function, such as stairs, supports, latches or hooks. These shapes cannot move or attack.\n\nEach 5-foot cube is a separate Resilient Plant with its own HP, using the linked creature's Bloomguard Profile. Destroyed cubes can regrow in adjacent spaces previously occupied by the organism, reconnecting its surviving parts. The GM decides the details and timing of regrowth.\n\nThe organism lasts up to 8 hours before it begins suffering the adverse effects of accelerated growth, becoming frail and rapidly mutating.\n\nIts magically altered nature is closer to algae or lichen, while its macroscopic appearance adapts into a strange tree, mushroom, or sponge-like structure.",
+        "summon_label": "Organism statistics",
+        "summon_links": [
+          "Resilient Plant"
+        ]
+      }
+    },
+    {
+      "path": "data/spells/review-approved-creature-spells.yaml",
+      "name": "Searing Retort",
+      "group": "occult",
+      "before": null,
+      "after": {
+        "name": "Searing Retort",
+        "id": "occult_searing_retort",
+        "group": "occult",
+        "lvl": "3",
+        "types": [
+          "Abjuration"
+        ],
+        "casting": "Reaction to a spell or magical ability being cast on you or targeting you",
+        "components": "Verbal, somatic",
+        "range": "Self; the responding spell retains its own range",
+        "duration": "Instantaneous",
+        "effect": "When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2 spell you know whose normal casting time is an action or bonus action. Your responding spell is delivered at the same time as the incoming effect is received. The responding spell must target either yourself or the source of the incoming spell or magical effect, and must otherwise have a legal target within its normal range."
+      }
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Disruption",
+      "group": "arcane",
+      "before": null,
+      "after": {
+        "name": "Disruption",
+        "id": "arcane_disruption",
+        "group": "arcane",
+        "lvl": "1",
+        "types": [
+          "Necromancy",
+          "concentration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "15 feet",
+        "duration": "Concentration, up to the suppression duration",
+        "effect": "Choose one of the following effects against a target within range.\n\nBreak Concentration. Choose a creature concentrating on a spell. It makes a concentration check. On a failure, end a level-1 spell it is concentrating on, or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.\n\nDisrupt an Effect. Choose an ongoing spell effect on a tile or object. Make a concentration check against that spell's DC. On a success, end a level-1 spell, or suppress a level-2 or level-3 spell for 1d3 rounds.\n\nDisrupt a Curse. Choose a curse affecting a creature. Make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse, or suppress a higher-level curse for 1d10 minutes.\n\nYou must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes."
+      }
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Foretelling Ward",
+      "group": "mystic",
+      "before": null,
+      "after": {
+        "name": "Foretelling Ward",
+        "id": "mystic_foretelling_ward",
+        "group": "mystic",
+        "lvl": "2",
+        "types": [
+          "Abjuration"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self",
+        "duration": "1d6+1 rounds",
+        "effect": "For the duration, automatically Block the first attack that hits you each round without expending Block."
+      }
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Lifesight",
+      "group": "mystic",
+      "before": null,
+      "after": {
+        "name": "Lifesight",
+        "id": "mystic_lifesight",
+        "group": "mystic",
+        "lvl": "0",
+        "types": [
+          "Divination"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self",
+        "duration": "Until the end of your next turn",
+        "effect": "You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.\n\nWhen you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At character levels 4 and 8, choose one of the following upgrades."
+          },
+          "items": [
+            {
+              "name": "Longer Duration",
+              "id": "longer_duration",
+              "desc": "Increase the duration by 1 round. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Greater Maximum HP Gain",
+              "id": "greater_maximum_hp_gain",
+              "desc": "Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Permanent Darkvision",
+              "id": "permanent_darkvision",
+              "desc": "Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.",
+              "type": "multi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Syndr's Spark",
+      "group": "mystic",
+      "before": null,
+      "after": {
+        "name": "Syndr's Spark",
+        "id": "mystic_syndr_s_spark",
+        "group": "mystic",
+        "lvl": "0",
+        "types": [
+          "Evocation"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self (10-foot cone) or touch",
+        "duration": "Instantaneous",
+        "effect": "Release a small flame in a 10-foot cone. Each creature in the cone takes 1d3 fire damage. Alternatively, create a controlled flame in your palm to ignite a flammable object you touch that is not worn or carried.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At character levels 3, 7 and 11, choose one upgrade."
+          },
+          "items": [
+            {
+              "name": "Larger Damage Die",
+              "id": "larger_damage_die",
+              "desc": "Increase the damage die by one size. You can choose this upgrade twice.",
+              "type": "multi-2"
+            },
+            {
+              "name": "Longer Range",
+              "id": "longer_range",
+              "desc": "Extend the cone by 5 feet. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Reverse Invocation",
+              "id": "reverse_invocation",
+              "desc": "You can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object."
+            },
+            {
+              "name": "Narrow Cone",
+              "id": "narrow_cone",
+              "desc": "You can narrow the cone and extend it by 10 feet."
+            },
+            {
+              "name": "Controlled Flame",
+              "id": "controlled_flame",
+              "desc": "When you cast the cone, choose one creature in it. That creature takes no damage from this casting."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Rune of Yjs",
+      "group": "oath",
+      "before": null,
+      "after": {
+        "name": "Rune of Yjs",
+        "id": "oath_rune_of_yjs",
+        "group": "oath",
+        "lvl": "1",
+        "types": [
+          "Abjuration"
+        ],
+        "casting": "Action",
+        "components": "Verbal, somatic",
+        "range": "Reach",
+        "duration": "3d4 rounds",
+        "effect": "Bless a creature within reach for 3d4 rounds. At the start of each of its turns, if it has less than 1 temporary HP, it gains 2 temporary HP. Any temporary HP granted by this spell disappears when the spell ends. While the spell lasts, the creature gains +1 on saves against necromancy spells and spells cast by undead or eldritch creatures."
+      }
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Stormlord Weapon",
+      "group": "oath",
+      "before": null,
+      "after": {
+        "name": "Stormlord Weapon",
+        "id": "oath_stormlord_weapon",
+        "group": "oath",
+        "lvl": "1",
+        "types": [
+          "Evocation"
+        ],
+        "casting": "Bonus action or reaction to taking lightning damage",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self",
+        "duration": "One round per damage die in the weapon's charge",
+        "effect": "You must be holding a metal weapon. Charge it with three charges. Each charge is worth 1d6 lightning damage.\n\nIf you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.\n\nThe charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage. A creature can take this electrification damage only once per round.\n\nThe next attack that hits with the weapon deals the charge as extra lightning damage, then discharges the weapon and ends the spell. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage."
+      }
+    },
+    {
+      "path": "data/spells/review-approved-hexes.yaml",
+      "name": "Lifesight",
+      "group": "occult",
+      "before": null,
+      "after": {
+        "name": "Lifesight",
+        "id": "occult_lifesight",
+        "group": "occult",
+        "lvl": "0",
+        "types": [
+          "Divination"
+        ],
+        "casting": "Bonus action",
+        "components": "Verbal, Somatic; one free casting hand",
+        "range": "Self",
+        "duration": "Until the end of your next turn",
+        "effect": "You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.\n\nWhen you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.",
+        "upgrades": {
+          "meta": {
+            "name": "Upgrades",
+            "id": "upgrades",
+            "desc": "At character levels 4 and 8, choose one of the following upgrades."
+          },
+          "items": [
+            {
+              "name": "Longer Duration",
+              "id": "longer_duration",
+              "desc": "Increase the duration by 1 round. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Greater Maximum HP Gain",
+              "id": "greater_maximum_hp_gain",
+              "desc": "Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Permanent Darkvision",
+              "id": "permanent_darkvision",
+              "desc": "Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.",
+              "type": "multi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-0-3.yaml",
+      "name": "Burn Magic",
+      "group": "oath",
+      "before": {
+        "name": "Burn Magic",
+        "id": "oath_burn_magic",
+        "group": "oath",
+        "lvl": 3,
+        "types": [
+          "evocation",
+          "abjuration"
+        ],
+        "casting": "Action + bonus action",
+        "components": "Verbal, somatic, rest dice",
+        "range": "15ft",
+        "effect": "As an action and bonus action, spend a rest die and force a creature within range to make a Wisdom save, entering spell burn on a failure.\n\nWhen a character becomes spell burned, they must make a Wisdom save and the caster must make an Arcana check. If the caster's result exceeds the target's, they lose a magical effect and take 1d8 + casting bonus radiant damage, starting from the lowest level, and the process repeats. If the target creature critically fails the initial save or the spell burn Wisdom save, it loses two effects.\n\nThe caster can choose to prioritize beneficial or detrimental magic.\n\nA valid magical effect includes: a spell effect, a curse, a hex, an illusory or enchantment effect, a magical potion effect, a magical racial ability.",
+        "source_workbook": {
+          "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+          "sheet": "spells",
+          "row": "207"
+        }
+      },
+      "after": {
+        "name": "Burn Magic",
+        "id": "oath_burn_magic",
+        "group": "oath",
+        "lvl": 3,
+        "types": [
+          "evocation",
+          "abjuration"
+        ],
+        "casting": "Action + bonus action",
+        "components": "Verbal, somatic, rest dice",
+        "range": "15ft",
+        "effect": "As an action and bonus action, spend a rest die and force a creature within range to make a Wisdom save, entering spell burn on a failure.\n\nWhen a character becomes spell burned, they must make a Wisdom save and the caster must make an Arcana check. If the caster's result exceeds the target's, they lose a magical effect and take 1d8 + casting bonus radiant damage, starting from the lowest level, and the process repeats. If the target creature critically fails the initial save or the spell burn Wisdom save, it loses two effects.\n\nThe caster can choose to prioritize beneficial or detrimental magic.\n\nA valid magical effect includes: a spell effect, a curse, an illusory or enchantment effect, a magical potion effect, a magical racial ability.",
+        "source_workbook": {
+          "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+          "sheet": "spells",
+          "row": "207"
+        }
+      }
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "name": "Blood Spell Invocatio",
+      "group": "occult",
+      "before": {
+        "name": "Blood Spell Invocatio",
+        "id": "occult_blood_spell_invocatio",
+        "group": "occult",
+        "lvl": 1,
+        "types": [
+          "necromancy",
+          "evocation"
+        ],
+        "casting": "Action and bonus action",
+        "components": "Verbal, somatic, material(1d4 HP worth of blood)",
+        "range": "Self",
+        "duration": "1 round",
+        "effect": "As an action and bonus action, grant yourself an enchantment for 1 round, causing your next spell you cast until the end of the next round to be upcast by 1 level.\n\nWhen casting the spell, make a DC 20 Arcana check, refunding the spell slots or points spent to cast the spell.\n\nWhen the spell is cast, it will require sacrificing phials of blood worth 1d4 HP per level of the spell initially being cast, or it will automatically consume 1d4 HP per initial level from the caster.",
+        "higher_levels": "If cast using a 2nd level slot, you may change the enchantment to upgrade a cantrip the caster can cast for 1 hour.",
+        "source_workbook": {
+          "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+          "sheet": "spells",
+          "row": "336"
+        }
+      },
+      "after": {
+        "name": "Blood Spell Invocatio",
+        "id": "occult_blood_spell_invocatio",
+        "group": "occult",
+        "lvl": 1,
+        "types": [
+          "necromancy",
+          "evocation"
+        ],
+        "casting": "Action and bonus action",
+        "components": "Verbal, somatic, material(1d4 HP worth of blood)",
+        "range": "Self",
+        "duration": "1 round",
+        "effect": "As an action and bonus action, grant yourself an enchantment for 1 round, causing your next spell you cast until the end of the next round to be upcast by 1 level.\n\nWhen casting Blood Spell Invocatio, make a DC 20 Arcana check. On a success, refund the spell slot or points spent to cast Blood Spell Invocatio.\n\nWhen the spell is cast, it will require sacrificing phials of blood worth 1d4 HP per level of the spell initially being cast, or it will automatically consume 1d4 HP per initial level from the caster.",
+        "higher_levels": "If cast using a 2nd level slot, you may change the enchantment to upgrade a cantrip the caster can cast for 1 hour.",
+        "source_workbook": {
+          "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+          "sheet": "spells",
+          "row": "336"
+        }
+      }
+    }
+  ],
+  "copies_updated": [
+    {
+      "path": "data/monsters/constructs.yaml",
+      "name": "Animated Item",
+      "summary": "Updated the changed canonical rule or linked name while retaining creature-only cost/use limits."
+    },
+    {
+      "path": "data/monsters/fey.yaml",
+      "name": "Faerie Wisp",
+      "summary": "Updated the changed canonical rule or linked name while retaining creature-only cost/use limits."
+    },
+    {
+      "path": "data/monsters/fey.yaml",
+      "name": "Dragonfly Sprite",
+      "summary": "Updated the changed canonical rule or linked name while retaining creature-only cost/use limits."
+    },
+    {
+      "path": "data/monsters/spellcasters.yaml",
+      "name": "Hellborn Battle Mage",
+      "summary": "Updated the changed canonical rule or linked name while retaining creature-only cost/use limits."
+    },
+    {
+      "path": "data/monsters/spellcasters.yaml",
+      "name": "Avian Battle Healer",
+      "summary": "Updated the changed canonical rule or linked name while retaining creature-only cost/use limits."
+    }
+  ],
+  "pending_parent_resolution": [],
+  "phantasm_rationale": {
+    "author_concept": "New phantasm creature type, Lesser Phantasm, a basic psychic attacker with disbelief and 0-HP disappearance.",
+    "provisional_values": "CR1/4, AC12, HP14, 30ft speed, melee attack+4, BlockDC12, 1d6+2 psychic, standalone disbeliefDC12; no extra attacks, resistances or immunities.",
+    "balance_scope": "A modest single-attack creature; Private Phantasm remains limited to one eligible target by the creating spell and requires concentration. Numeric approval remains pending.",
+    "parent_link": {
+      "summon_links": [
+        "Lesser Phantasm"
+      ],
+      "family_source": "data/monsters/phantasms.yaml"
+    }
+  },
+  "notes": [
+    "Disruption’s approved conversion does not name a school; retained its original Necromancy school and explicit concentration requirement rather than silently inventing Abjuration.",
+    "Lifesight is emitted once per approved Mystic/Occult tradition because source group is a single tradition. Both retain the complete approved effect and upgrades.",
+    "Rune of Yjs replaces Temperance; canonical Avian Battle Healer references were updated, preserving its six-use Divine Magic reserve.",
+    "Parent owns review proposals/cards, legacy hex sources, global reports and feedback merging."
+  ],
+  "verification": {
+    "yaml_files_parsed": 20,
+    "spells_normalized": 263,
+    "canonical_creatures_resolved": 586,
+    "summon_links": "Changed spell links and Lesser Phantasm pending-spell link resolve uniquely.",
+    "unchanged_peers": "All pre-existing entries outside the 28 recorded semantic changes remain identical as parsed YAML.",
+    "targeted_assertions": 15,
+    "scope": "Lightweight source checks only; no full build or full test suite run by this worker."
+  },
+  "promotion_metadata_evidence": [
+    {
+      "record_index": 0,
+      "name": "Disruption",
+      "id": "arcane_disruption",
+      "types": [
+        "Necromancy",
+        "concentration"
+      ],
+      "components": "Verbal, Somatic; one free casting hand",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "Disruption’s approved conversion does not expressly specify school."
+    },
+    {
+      "record_index": 2,
+      "name": "Syndr's Spark",
+      "id": "mystic_syndr_s_spark",
+      "types": [
+        "Evocation"
+      ],
+      "components": "Verbal, Somatic; one free casting hand",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "No unprovided material costs or requirements added."
+    },
+    {
+      "record_index": 3,
+      "name": "Stormlord Weapon",
+      "id": "oath_stormlord_weapon",
+      "types": [
+        "Evocation"
+      ],
+      "components": "Verbal, Somatic; one free casting hand",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "No unprovided material costs or requirements added."
+    },
+    {
+      "record_index": 4,
+      "name": "Lifesight",
+      "id": "mystic_lifesight",
+      "types": [
+        "Divination"
+      ],
+      "components": "Verbal, Somatic; one free casting hand",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "No unprovided material costs or requirements added."
+    },
+    {
+      "record_index": 4,
+      "name": "Lifesight",
+      "id": "occult_lifesight",
+      "types": [
+        "Divination"
+      ],
+      "components": "Verbal, Somatic; one free casting hand",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "No unprovided material costs or requirements added."
+    },
+    {
+      "record_index": 5,
+      "name": "Rune of Yjs",
+      "id": "oath_rune_of_yjs",
+      "types": [
+        "Abjuration"
+      ],
+      "components": "Verbal, somatic",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "No unprovided material costs or requirements added."
+    },
+    {
+      "record_index": 6,
+      "name": "Foretelling Ward",
+      "id": "mystic_foretelling_ward",
+      "types": [
+        "Abjuration"
+      ],
+      "components": "Verbal, Somatic; one free casting hand",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "No unprovided material costs or requirements added."
+    },
+    {
+      "record_index": 7,
+      "name": "Searing Retort",
+      "id": "occult_searing_retort",
+      "types": [
+        "Abjuration"
+      ],
+      "components": "Verbal, somatic",
+      "basis": "Approved review.conversion supplies the exact components; school is explicit in design_notes, except Disruption retains its original Necromancy school because the conversion omits a school.",
+      "uncertainty": "No unprovided material costs or requirements added."
+    }
+  ]
+}

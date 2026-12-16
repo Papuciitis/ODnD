@@ -2,6 +2,10 @@
 
 Find the spell in `data/spells/` or `data/draft-spells/`. Edit its rules and upgrades there; edit any creature profile in its family file under `data/monsters/`, then rebuild. A new spell needs an entry in an existing collection or a new file with the same `section` and `entries` wrapper. No code change or registration step is needed for these supported fields.
 
+The added Excel entries live in `data/spells/workbook-*.yaml`, grouped by tradition and, for Oath, level range. They are normal spell-list entries. Edit their rules directly in those YAML files. `source_workbook` records the original file, sheet and row for comparison; it does not supply or override their current rules. The original workbook remains under `reference/spells/workbook/`, outside the site. Missing source effects and the copied Jackal TODO are marked with `draft_note` rather than invented rules.
+
+A workbook spell with a nonempty `draft_note` also appears in Pending reviews with that note shown openly. Missing effects use the missing-source status; copied placeholders retain their existing possible-counterpart review. Complete the source rules in the owning YAML and clear the draft note when resolved. An independent version comparison can remain pending afterward. No duplicate review file is needed.
+
 This is an illustrative entry, not an added game rule:
 
 ```yaml
@@ -29,13 +33,21 @@ entries:
           type: multi-2
 ```
 
-`group` is `arcane`, `mystic`, `oath` or `occult`; `lvl` is the printed spell level, with zero for cantrips. The browser derives its cantrip/spell shelves from these fields. Hexes use `group: hex`, `hex_tier: minor`, `major` or `greater`, and their existing printed `lvl: 0`. Keep the actual `types` tags separately, even if an old tag disagrees with the shelf. Do not silently correct a game rule while rearranging fields.
+`group` is `arcane`, `mystic`, `oath` or `occult`; `lvl` is the printed spell level, with zero for cantrips. The browser derives its cantrip/spell shelves from these fields. `types` contains the spell's actual schools and other printed tags. The global minor/major/greater hex system is retired: its former source entries are review-only cards, not a fifth spell tradition. Shadow's named hex-casting technique instead learns ordinary cantrips; see [editing Shadow](shadow-authoring.md).
 
 Leave fields absent when the rule does not supply them. Optional `area`, `higher_levels`, costs, notes and other existing spell fields stay beside `effect`. Spell-slot improvements belong in `higher_levels`; existing Call order retains its equivalent prose-only upgrades section. Keep the actual timing and range wording.
 
 ## Upgrades
 
-`upgrades` works on cantrips, hexes and leveled spells. Keep the spell's actual `lvl`; an upgrade list does not make it a cantrip. `meta.name` is the heading, and `meta.desc` is the introduction. Keep character-level instructions and automatic improvements there. Character-level pick schedules are derived from that introduction, so retain its complete wording when editing. An automatic improvement section can have `items: []`. Spell-slot improvements stay in `higher_levels`.
+`upgrades` works on cantrips and leveled spells. Keep the spell's actual `lvl`; an upgrade list does not make it a cantrip. `meta.name` is the heading, and `meta.desc` is the introduction. Keep character-level instructions and automatic improvements there. Character-level pick schedules are derived from that introduction, so retain its complete wording when editing. An automatic improvement section can have `items: []`. Spell-slot improvements stay in `higher_levels`.
+
+An upgrade can be chosen once by default, so its rule need not repeat “cannot be taken more than once.” State repeat permission or a cap when it applies. If a list explicitly makes repetition its default, retain that instruction and give each affected item's `type` the matching repeat permission.
+
+Component headers should include requirements already stated by the spell, including a focus, held weapon, blood or consumed material. Keep requirements specific to a mode or upgrade qualified as such. Do not turn another version's material into a new cost, or invent an item, price or consumption rule to fill an unexplained “special” field. Missing source requirements stay in Pending reviews.
+
+When a spell's effect explicitly gives its casting time, range, duration or cost, keep the corresponding header consistent with that prose. An unclear alternate mode or copied component list needs a review question. Capitalize named bullet labels and wrap just the label in `<b>...</b>`; ordinary `name` fields are already headings and need no markup. Write the GM parenthetical as `(Subject to the GM.)`.
+
+Explicit character-level lists support both ordinal and plain numbers with `level` or `lvl`. A printed instruction to pick one upgrade when learning the spell grants one choice while that spell is known, including when learned at a later level. This does not grant another pick at each later level. Creature-specific choice menus, such as the eidolon's forms and later improvements, retain their printed granting rules in the spell. Lesser Eidolon also has a checkbox preview on its canonical creature card; those choices do not change the caster's statistics.
 
 For upgrades unlocked by a skill bonus, add `meta.unlock` beside the printed introduction. Seanse of prayer uses its original rule:
 
@@ -109,3 +121,9 @@ Keep the spell's command rules, costs, duration, material choices and higher-lev
 Pending spell reviews use the same links. The compiler rejects the retired `summons` property and nested monster mappings in spell links. Unknown, ambiguous and duplicate targets produce source-local errors. No second source definition, registration file or generated-data edit is needed.
 
 V's original annotated [spell example](examples/spell_yaml_examples.yaml) is preserved as a reference. It includes placeholders and an intentionally broken option, so it lives outside published `data/`.
+
+## User-requested source spell drafts
+
+Place new proposals in a file under `data/spell-review/` with `section: geomancy-review` and `review_kind: source-spell` on each entry. A user-requested `review.status: draft` may be prepared before V. comments; leave author-review, verdict and response fields absent until the author supplies them. The exemption applies only to source-spell drafts; existing review workflows retain their author-feedback requirement. A draft does not publish an active spell or grant it to a creature or character.
+
+Each `review.conversion` requires `name`, `magic_class` (Arcane, Mystic, Oath or Occult), string `level` (0–6, or explicitly `Unspecified` for an incomplete pending proposal), `casting`, `components`, `range`, `duration` and `effect`. Include the proposed spell type/school in displayed `design_notes`; the review conversion format has no separate `types` field. Optional `higher_levels` and `upgrades` retain full proposed rules. `upgrades` accepts ordinary prose or the same native `meta`/`items` structure as a normal spell, with names and rule text kept separate. An unspecified review level does not make an incomplete draft a playable spell. Distinguish source mechanics from the proposed conversion, spell out current Block/save/condition and cost procedures, and keep source names in metadata when the draft uses an invented title. See the [Cursecaster draft guide](cursecaster-spells-and-review.md).

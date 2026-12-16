@@ -1,0 +1,909 @@
+{
+  "records": [
+    {
+      "index": 1,
+      "feedback": {
+        "source": "../reference/spells/workbook/spells.json#spells!C303",
+        "group": "Spreadsheet · Oath",
+        "name": "cleanse",
+        "decision": "approved",
+        "notes": "just put it in I guess ill fix it later"
+      },
+      "disposition": "approved-existing-rules",
+      "pending_review": false,
+      "summary": "Both traditions already implement the selected site revision and two level-7 upgrades.",
+      "changed_files": [],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/oath-cantrips.yaml",
+          "spell_id": "oath_cleanse",
+          "changed_fields": [],
+          "before_excerpt": "- name: Cleanse\n  id: oath_cleanse\n  group: oath\n  lvl: '0'\n  types: [Evocation]\n  casting: Bonus action\n  components: \"Somatic, verbal\"\n  save: \"Constitution\"\n  range: \"Touch\"\n  effect: |-\n    As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.\n\n    When learned as an Oath spell, Cleanse deals 3d4 fire damage to undead instead.\n  upgrades:\n    meta:\n      name: Upgrades\n      id: upgrades\n      desc: At 7th level, choose one upgrade.\n    items:\n      - name: Fiery Cleanse\n        id: fiery_cleanse\n        desc: When you target an undead creature or aberration, deal 1d6 fire damage per condition removed.\n      - name: Merciful Cleanse\n        id: merciful_cleanse\n        desc: When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them.",
+          "after_excerpt": "- name: Cleanse\n  id: oath_cleanse\n  group: oath\n  lvl: '0'\n  types: [Evocation]\n  casting: Bonus action\n  components: \"Somatic, verbal\"\n  save: \"Constitution\"\n  range: \"Touch\"\n  effect: |-\n    As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.\n\n    When learned as an Oath spell, Cleanse deals 3d4 fire damage to undead instead.\n  upgrades:\n    meta:\n      name: Upgrades\n      id: upgrades\n      desc: At 7th level, choose one upgrade.\n    items:\n      - name: Fiery Cleanse\n        id: fiery_cleanse\n        desc: When you target an undead creature or aberration, deal 1d6 fire damage per condition removed.\n      - name: Merciful Cleanse\n        id: merciful_cleanse\n        desc: When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them.",
+          "native_fields_preserved": {
+            "name": "Cleanse",
+            "id": "oath_cleanse",
+            "group": "oath",
+            "lvl": "0",
+            "types": [
+              "Evocation"
+            ],
+            "casting": "Bonus action",
+            "components": "Somatic, verbal",
+            "save": "Constitution",
+            "range": "Touch",
+            "effect": "As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.\n\nWhen learned as an Oath spell, Cleanse deals 3d4 fire damage to undead instead.",
+            "upgrades": {
+              "meta": {
+                "name": "Upgrades",
+                "id": "upgrades",
+                "desc": "At 7th level, choose one upgrade."
+              },
+              "items": [
+                {
+                  "name": "Fiery Cleanse",
+                  "id": "fiery_cleanse",
+                  "desc": "When you target an undead creature or aberration, deal 1d6 fire damage per condition removed."
+                },
+                {
+                  "name": "Merciful Cleanse",
+                  "id": "merciful_cleanse",
+                  "desc": "When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "path": "data/draft-spells/mystic-cantrips.yaml",
+          "spell_id": "mystic_cleanse",
+          "changed_fields": [],
+          "before_excerpt": "- name: Cleanse\n  id: mystic_cleanse\n  group: mystic\n  lvl: '0'\n  types: [Evocation]\n  casting: Bonus action\n  components: Somatic, verbal\n  save: Constitution\n  range: Touch\n  effect: |-\n    As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.\n\n    When learned as a Mystic spell, Cleanse deals 3d4 damage to aberrations instead.\n  upgrades:\n    meta:\n      name: Upgrades\n      id: upgrades\n      desc: At 7th level, choose one upgrade.\n    items:\n      - name: Fiery Cleanse\n        id: fiery_cleanse\n        desc: When you target an undead creature or aberration, deal 1d6 fire damage per condition removed.\n      - name: Merciful Cleanse\n        id: merciful_cleanse\n        desc: When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them.",
+          "after_excerpt": "- name: Cleanse\n  id: mystic_cleanse\n  group: mystic\n  lvl: '0'\n  types: [Evocation]\n  casting: Bonus action\n  components: Somatic, verbal\n  save: Constitution\n  range: Touch\n  effect: |-\n    As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.\n\n    When learned as a Mystic spell, Cleanse deals 3d4 damage to aberrations instead.\n  upgrades:\n    meta:\n      name: Upgrades\n      id: upgrades\n      desc: At 7th level, choose one upgrade.\n    items:\n      - name: Fiery Cleanse\n        id: fiery_cleanse\n        desc: When you target an undead creature or aberration, deal 1d6 fire damage per condition removed.\n      - name: Merciful Cleanse\n        id: merciful_cleanse\n        desc: When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them.",
+          "native_fields_preserved": {
+            "name": "Cleanse",
+            "id": "mystic_cleanse",
+            "group": "mystic",
+            "lvl": "0",
+            "types": [
+              "Evocation"
+            ],
+            "casting": "Bonus action",
+            "components": "Somatic, verbal",
+            "save": "Constitution",
+            "range": "Touch",
+            "effect": "As a bonus action, cause a creature you touch to take 1d4 fire damage and lose the Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, Dominated, or Stunned conditions. This damage cannot be Blocked.\n\nWhen learned as a Mystic spell, Cleanse deals 3d4 damage to aberrations instead.",
+            "upgrades": {
+              "meta": {
+                "name": "Upgrades",
+                "id": "upgrades",
+                "desc": "At 7th level, choose one upgrade."
+              },
+              "items": [
+                {
+                  "name": "Fiery Cleanse",
+                  "id": "fiery_cleanse",
+                  "desc": "When you target an undead creature or aberration, deal 1d6 fire damage per condition removed."
+                },
+                {
+                  "name": "Merciful Cleanse",
+                  "id": "merciful_cleanse",
+                  "desc": "When you target an ally, reduce the damage to 1. If both hands are free, you can target two allies at once. When you do, each ally regains 1d3 HP per condition you remove from them."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "unresolved_questions": [
+        "Is the listed Constitution save required, and what do success and failure change?",
+        "Does Fiery Cleanse add to or replace the spell’s base damage?"
+      ]
+    },
+    {
+      "index": 5,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Wrathful Thunder",
+        "decision": "approved",
+        "notes": "1d3 is 1 in 3. its fine."
+      },
+      "disposition": "approved-and-applied",
+      "pending_review": false,
+      "summary": "Clarified the storm chance as 1 in 3 without specifying a die face.",
+      "changed_files": [
+        "data/spells/workbook-oath-levels-0-3.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/spells/workbook-oath-levels-0-3.yaml",
+          "spell_id": "oath_wrathful_thunder",
+          "changed_fields": [
+            "effect"
+          ],
+          "before_excerpt": "  - name: \"Wrathful Thunder\"\n    id: oath_wrathful_thunder\n    group: oath\n    lvl: 3\n    types: [conjuration, evocation]\n    casting: 3 full-round actions\n    components: \"Verbal, somatic, environment\"\n    range: 500 feet\n    effect: |-\n      You must be under an open sky with clouds or a storm. Spend 3 full-round actions to call down a bolt of lightning at a point you can see within range. The bolt deals 10d10 lightning damage to any target at that exact point. Structures and creatures within 30 feet of the point take 8d8 nonlethal force damage.\n\n      The strike can ignite the surface at the point, splinter wood, and shatter glass.\n\n      If the sky is cloudy and there is no storm, the spell has a 1d3 chance to start one.\n\n      In a severe storm, the casting time is reduced to 2 full-round actions.\n    source_workbook:\n      file: dnd-spreadsheet-3ef29978374b.xlsx\n      sheet: spells\n      row: '206'",
+          "after_excerpt": "  - name: \"Wrathful Thunder\"\n    id: oath_wrathful_thunder\n    group: oath\n    lvl: 3\n    types: [conjuration, evocation]\n    casting: 3 full-round actions\n    components: \"Verbal, somatic, environment\"\n    range: 500 feet\n    effect: |-\n      You must be under an open sky with clouds or a storm. Spend 3 full-round actions to call down a bolt of lightning at a point you can see within range. The bolt deals 10d10 lightning damage to any target at that exact point. Structures and creatures within 30 feet of the point take 8d8 nonlethal force damage.\n\n      The strike can ignite the surface at the point, splinter wood, and shatter glass.\n\n      If the sky is cloudy and there is no storm, the spell has a 1-in-3 chance to start one.\n\n      In a severe storm, the casting time is reduced to 2 full-round actions.\n    source_workbook:\n      file: dnd-spreadsheet-3ef29978374b.xlsx\n      sheet: spells\n      row: '206'",
+          "native_fields_preserved": {
+            "name": "Wrathful Thunder",
+            "id": "oath_wrathful_thunder",
+            "group": "oath",
+            "lvl": "3",
+            "types": [
+              "conjuration",
+              "evocation"
+            ],
+            "casting": "3 full-round actions",
+            "components": "Verbal, somatic, environment",
+            "range": "500 feet",
+            "source_workbook": {
+              "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+              "sheet": "spells",
+              "row": "206"
+            }
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 10,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Wither",
+        "decision": "approved",
+        "notes": "damage increase should only apply to necrotic damage. pls fix."
+      },
+      "disposition": "approved-and-applied",
+      "pending_review": false,
+      "summary": "Only necrotic damage increases from upcasting.",
+      "changed_files": [
+        "data/draft-spells/lvl-2-arcane-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+          "spell_id": "arcane_wither",
+          "changed_fields": [
+            "higher_levels"
+          ],
+          "before_excerpt": "- name: Wither\n  id: arcane_wither\n  group: arcane\n  lvl: '2'\n  types: [Necromancy, Arcane 2]\n  casting: action\n  components: somatic, verbal\n  duration: instant\n  range: 60 feet\n  effect: |-\n    As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.\n  higher_levels: |-\n    Per spell slot level above 2nd, increase the range by 10 feet, and all damage by 1d6.",
+          "after_excerpt": "- name: Wither\n  id: arcane_wither\n  group: arcane\n  lvl: '2'\n  types: [Necromancy, Arcane 2]\n  casting: action\n  components: somatic, verbal\n  duration: instant\n  range: 60 feet\n  effect: |-\n    As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage.\n  higher_levels: |-\n    Per spell slot level above 2nd, increase the range by 10 feet and the necrotic damage by 1d6.",
+          "native_fields_preserved": {
+            "name": "Wither",
+            "id": "arcane_wither",
+            "group": "arcane",
+            "lvl": "2",
+            "types": [
+              "Necromancy",
+              "Arcane 2"
+            ],
+            "casting": "action",
+            "components": "somatic, verbal",
+            "duration": "instant",
+            "range": "60 feet",
+            "effect": "As an action, deal 4d6 + casting bonus necrotic damage to a creature within 60 feet. The creature must make a constitution save. On a success, the damage dealt is halved. On a failure, they also take 1d2 points of fatigue damage. On a critical failure, the creature takes an extra 1d6 points of necrotic damage and an extra 1d2 points of fatigue damage."
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 15,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Waypoint",
+        "decision": "",
+        "notes": "yeah change it to 1 hour, you are correct."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "The header matches the 1-hour waypoint.",
+      "changed_files": [
+        "data/draft-spells/lvl-3-arcane-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-3-arcane-spells.yaml",
+          "spell_id": "arcane_waypoint",
+          "changed_fields": [
+            "duration"
+          ],
+          "before_excerpt": "- name: Waypoint\n  id: arcane_waypoint\n  group: arcane\n  lvl: '3'\n  types: [Conjuration, Arcane 3]\n  casting: action\n  components: somatic, verbal\n  duration: instant\n  range: 20 feet\n  effect: |-\n    As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.\n  higher_levels: |-\n    Increase the duration to 8 hours at 4th level, 1 day at 5th, and 7 days at 6th.",
+          "after_excerpt": "- name: Waypoint\n  id: arcane_waypoint\n  group: arcane\n  lvl: '3'\n  types: [Conjuration, Arcane 3]\n  casting: action\n  components: somatic, verbal\n  duration: 1 hour\n  range: 20 feet\n  effect: |-\n    As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.\n  higher_levels: |-\n    Increase the duration to 8 hours at 4th level, 1 day at 5th, and 7 days at 6th.",
+          "native_fields_preserved": {
+            "name": "Waypoint",
+            "id": "arcane_waypoint",
+            "group": "arcane",
+            "lvl": "3",
+            "types": [
+              "Conjuration",
+              "Arcane 3"
+            ],
+            "casting": "action",
+            "components": "somatic, verbal",
+            "range": "20 feet",
+            "effect": "As an action, create a magical waypoint that you can return to as a reaction. You must mark the area or object with a symbol. The waypoint location is anchored to either an object, structure, or world location, and lasts 1 hour.",
+            "higher_levels": "Increase the duration to 8 hours at 4th level, 1 day at 5th, and 7 days at 6th."
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 26,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "The Great Mist",
+        "decision": "",
+        "notes": "well then its 3 full round actions"
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "The header and effect require 3 full-round actions.",
+      "changed_files": [
+        "data/draft-spells/lvl-6-mystic-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-6-mystic-spells.yaml",
+          "spell_id": "mystic_the_great_mist",
+          "changed_fields": [
+            "casting",
+            "effect"
+          ],
+          "before_excerpt": "- name: \"The Great Mist\"\n  id: mystic_the_great_mist\n  group: mystic\n  lvl: '6'\n  types: [Transmutation, Mystic 6]\n  casting: \"Action\"\n  components: Somatic, verbal\n  duration: 1 hour\n  range: 3 mile radius\n  effect: |-\n    As 3 full round actions, cause the surrounding area to be enveloped in a fog that deeply obscures for the next hour. This causes rain to become fine and misty, or snow to thaw and steam.\n\n    Creatures cannot be found by magical means while in the mist.\n\n    You are allowed to see clearly in the fog. You can grant this benefit to up to as many allies as your casting bonus.\n\n    Cannot be cast during high sun.",
+          "after_excerpt": "- name: \"The Great Mist\"\n  id: mystic_the_great_mist\n  group: mystic\n  lvl: '6'\n  types: [Transmutation, Mystic 6]\n  casting: 3 full-round actions\n  components: Somatic, verbal\n  duration: 1 hour\n  range: 3 mile radius\n  effect: |-\n    Spend 3 full-round actions to cause the surrounding area to be enveloped in a fog that deeply obscures for the next hour. This causes rain to become fine and misty, or snow to thaw and steam.\n\n    Creatures cannot be found by magical means while in the mist.\n\n    You are allowed to see clearly in the fog. You can grant this benefit to up to as many allies as your casting bonus.\n\n    Cannot be cast during high sun.",
+          "native_fields_preserved": {
+            "name": "The Great Mist",
+            "id": "mystic_the_great_mist",
+            "group": "mystic",
+            "lvl": "6",
+            "types": [
+              "Transmutation",
+              "Mystic 6"
+            ],
+            "components": "Somatic, verbal",
+            "duration": "1 hour",
+            "range": "3 mile radius"
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 30,
+      "feedback": {
+        "source": "draft-spells/hex-magic.yaml",
+        "group": "Hex spell drafts",
+        "name": "Sanguine Blade",
+        "decision": "approved",
+        "notes": "crit multipliers generally stack. Approved."
+      },
+      "disposition": "approved-and-promoted",
+      "pending_review": false,
+      "summary": "Published the approved Occult 1 Transmutation conversion and the stacking clarification. The old hex upgrade belongs to the minor hex.",
+      "changed_files": [
+        "data/spells/review-approved-hexes.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/spells/review-approved-hexes.yaml",
+          "spell_id": "occult_sanguine_blade",
+          "changed_fields": [
+            "casting",
+            "components",
+            "duration",
+            "effect",
+            "group",
+            "id",
+            "lvl",
+            "name",
+            "range",
+            "types"
+          ],
+          "before_excerpt": null,
+          "after_excerpt": "- name: Sanguine Blade\n  id: occult_sanguine_blade\n  group: occult\n  lvl: '1'\n  types: [transmutation]\n  casting: Action\n  components: Verbal, Somatic; one free casting hand\n  range: The weapon's range\n  duration: Instantaneous\n  effect: |-\n    Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.\n\n    If the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, stack the critical multipliers. For example, a ×2 critical hit becomes ×3.",
+          "native_fields_preserved": {
+            "name": "Sanguine Blade",
+            "casting": "Action",
+            "components": "Verbal, Somatic; one free casting hand",
+            "range": "The weapon's range",
+            "duration": "Instantaneous",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "transmutation"
+            ]
+          }
+        },
+        {
+          "path": "data/draft-spells/hex-magic.yaml",
+          "spell_id": "hex_sanguine_blade",
+          "before_excerpt": "- name: \"Sanguine Blade\"\n  id: hex_sanguine_blade\n  group: hex\n  hex_tier: minor\n  lvl: '0'\n  types: [Transmutation, Hex 1]\n  casting: bonus action\n  cooldown: 1d4 >3\n  duration: 1 round\n  target: self\n  range: self\n  effect: |-\n    As a bonus action, grant your next melee slashing weapon attack an extra feature for 1 round: If unblocked, creatures hit take an extra 1d4 force damage and must make a Constitution save or receive the bleed condition. On a critical Constitution failure, the attack critically strikes instead.\n  upgrades:\n    meta:\n      name: Upgrades\n      id: upgrades\n      desc: |-\n\n    items:\n      - name: \"Greater Damage and DC\"\n        id: upgrade_1\n        desc: |-\n          Increase bonus damage by 1d4 and effect DC by 1.\n        type: solo\n  spell_review:\n    decision: Author-directed rewrite for further review.\n    conversion:\n      name: Sanguine Blade\n      magic_class: Occult\n      level: '1'\n      casting: Action\n      components: Verbal, Somatic; one free casting hand\n      range: The weapon's range\n      duration: Instantaneous\n      effect: |-\n        Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.\n\n        If the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, use a ×3 critical multiplier.\n      design_notes: Occult 1 Transmutation draft. The weapon attack happens as part of the spell's action.\n    questions:\n    - Does the ×3 multiplier replace a weapon's own critical multiplier, including one already at ×3 or higher?\n    - Can a ranged or thrown piercing weapon use this spell?",
+          "native_fields_preserved": {
+            "name": "Sanguine Blade",
+            "id": "hex_sanguine_blade",
+            "group": "hex",
+            "hex_tier": "minor",
+            "lvl": "0",
+            "types": [
+              "Transmutation",
+              "Hex 1"
+            ],
+            "casting": "bonus action",
+            "cooldown": "1d4 >3",
+            "duration": "1 round",
+            "target": "self",
+            "range": "self",
+            "effect": "As a bonus action, grant your next melee slashing weapon attack an extra feature for 1 round: If unblocked, creatures hit take an extra 1d4 force damage and must make a Constitution save or receive the bleed condition. On a critical Constitution failure, the attack critically strikes instead.",
+            "upgrades": {
+              "meta": {
+                "name": "Upgrades",
+                "id": "upgrades",
+                "desc": ""
+              },
+              "items": [
+                {
+                  "name": "Greater Damage and DC",
+                  "id": "upgrade_1",
+                  "desc": "Increase bonus damage by 1d4 and effect DC by 1.",
+                  "type": "solo"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "unresolved_questions": [
+        "The approved text uses the weapon’s range. No specific ruling was supplied about ranged or thrown piercing weapons.",
+        "The author confirmed that critical multipliers stack. The text gives the approved ×2-to-×3 example, and the exact result for a preexisting ×3 or higher remains unstated."
+      ]
+    },
+    {
+      "index": 33,
+      "feedback": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "more-review",
+        "notes": "changer higher level to:\nAt 4th level, increase range to 1000ft\nAt 5th level, increase range to 1 mile\nAt 6th level, increase range to 5 miles"
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "Shadowwarp reaches 1,000 feet at 4th level, 1 mile at 5th level, and 5 miles at 6th level.",
+      "changed_files": [
+        "data/draft-spells/lvl-5-occult-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+          "spell_id": "occult_shadowwarp",
+          "changed_fields": [
+            "higher_levels"
+          ],
+          "before_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '3'\n  types:\n  - conjuration\n  casting: Full round action\n  components: Somatic\n  duration: Instant\n  range: Self, 500 ft\n  effect: |-\n    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\n    When not observed by other creatures, can be done as a reaction.\n\n    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\n    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.\n  higher_levels: At 6th, range is extended to 5 miles.",
+          "after_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '3'\n  types:\n  - conjuration\n  casting: Full round action\n  components: Somatic\n  duration: Instant\n  range: Self, 500 ft\n  effect: |-\n    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\n    When not observed by other creatures, can be done as a reaction.\n\n    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\n    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.\n  higher_levels: |-\n    At 4th level, increase the range to 1,000 feet.\n    At 5th level, increase the range to 1 mile.\n    At 6th level, increase the range to 5 miles.",
+          "native_fields_preserved": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "conjuration"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 500 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded."
+          }
+        },
+        {
+          "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+          "spell_id": "occult_shadow_warp",
+          "changed_fields": [],
+          "before_excerpt": "- name: \"Shadow Warp\"\n  id: occult_shadow_warp\n  group: occult\n  lvl: '1'\n  types: [Occult 1, Teleportation]\n  casting: 1 action\n  components: Somatic\n  range: \"Conditional, 60 ft.\"\n  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,\n    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus\n    action spent. For the duration, you can blink between two shadows or dark areas as a free action,\n    once per turn. The distance between the two can be up to 60 feet.",
+          "after_excerpt": "- name: \"Shadow Warp\"\n  id: occult_shadow_warp\n  group: occult\n  lvl: '1'\n  types: [Occult 1, Teleportation]\n  casting: 1 action\n  components: Somatic\n  range: \"Conditional, 60 ft.\"\n  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,\n    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus\n    action spent. For the duration, you can blink between two shadows or dark areas as a free action,\n    once per turn. The distance between the two can be up to 60 feet.",
+          "native_fields_preserved": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 40,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animal Companion",
+        "decision": "",
+        "notes": "its a mistake. it shouldnt be there."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "Removed the orphan alternative and retained the feat subject to the GM.",
+      "changed_files": [
+        "data/draft-spells/lvl-1-mystic-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-1-mystic-spells.yaml",
+          "spell_id": "mystic_animal_companion",
+          "changed_fields": [
+            "higher_levels"
+          ],
+          "before_excerpt": "- name: \"Animal Companion\"\n  id: mystic_animal_companion\n  group: mystic\n  lvl: '1'\n  types: [mystic 1, enchantment, abjuration]\n  casting: 1 action\n  components: Verbal, Somatic, Spell slot binding\n  duration: Instantaneous\n  range: 30 feet\n  effect: |-\n    As an action, attempt to tame a woodland creature. This requires an Animal Handling check subject to the GM. On a success, you can link the animal to you as your animal companion.\n\n    The companion gains the following benefits:\n\n    * An animal companion has their HP increased by 1d10.\n    * Allows the caster to speak with the animal companion while in sight of one another\n    * The caster can cast other spells with a range of self or touch, as though the animal companion was the caster.\n    * The caster may dismiss the animal companion during a rest by spending a rest die.\n\n    While the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain.\n  higher_levels: If cast with a 2nd level spell slot, the animal companion can also take a feat (subject\n    to the GM) or become <>",
+          "after_excerpt": "- name: \"Animal Companion\"\n  id: mystic_animal_companion\n  group: mystic\n  lvl: '1'\n  types: [mystic 1, enchantment, abjuration]\n  casting: 1 action\n  components: Verbal, Somatic, Spell slot binding\n  duration: Instantaneous\n  range: 30 feet\n  effect: |-\n    As an action, attempt to tame a woodland creature. This requires an Animal Handling check subject to the GM. On a success, you can link the animal to you as your animal companion.\n\n    The companion gains the following benefits:\n\n    * An animal companion has their HP increased by 1d10.\n    * Allows the caster to speak with the animal companion while in sight of one another\n    * The caster can cast other spells with a range of self or touch, as though the animal companion was the caster.\n    * The caster may dismiss the animal companion during a rest by spending a rest die.\n\n    While the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain.\n  higher_levels: If cast with a 2nd level spell slot, the animal companion can also take a feat (subject\n    to the GM).",
+          "native_fields_preserved": {
+            "name": "Animal Companion",
+            "id": "mystic_animal_companion",
+            "group": "mystic",
+            "lvl": "1",
+            "types": [
+              "mystic 1",
+              "enchantment",
+              "abjuration"
+            ],
+            "casting": "1 action",
+            "components": "Verbal, Somatic, Spell slot binding",
+            "duration": "Instantaneous",
+            "range": "30 feet",
+            "effect": "As an action, attempt to tame a woodland creature. This requires an Animal Handling check subject to the GM. On a success, you can link the animal to you as your animal companion.\n\nThe companion gains the following benefits:\n\n* An animal companion has their HP increased by 1d10.\n* Allows the caster to speak with the animal companion while in sight of one another\n* The caster can cast other spells with a range of self or touch, as though the animal companion was the caster.\n* The caster may dismiss the animal companion during a rest by spending a rest die.\n\nWhile the companion remains linked to the caster, the spell slot used is locked, and cannot be regained until the companion is either dismissed, or slain."
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 41,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Arcane Golem",
+        "decision": "",
+        "notes": "actually, change the wording and casting to be a 1 hour ritual. "
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "The header and effect require a 1-hour ritual.",
+      "changed_files": [
+        "data/draft-spells/lvl-3-arcane-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-3-arcane-spells.yaml",
+          "spell_id": "arcane_animate_arcane_golem",
+          "changed_fields": [
+            "casting",
+            "effect"
+          ],
+          "before_excerpt": "- name: \"Animate Arcane Golem\"\n  id: arcane_animate_arcane_golem\n  group: arcane\n  lvl: '3'\n  types: [Transmutation, Enchantment, Arcane 3]\n  casting: action\n  components: verbal, somatic, material (A preexisting artificial form to animate)\n  duration: special\n  range: touch\n  effect: |-\n    As 4 full round actions, inscribe arcane runes on a small, medium, or large golem-like creature, puppet, or scarecrow of choice, granting it additional bonuses based on its properties before enchanting. It can understand you and will do its best to obey.\n\n    Depending on the golem’s properties at creation, grant it the following:\n\n    * Made of Stone - Grant 3 extra block at the start of combat. Make it immune to cold and fire damage, as well as immune to non-magical physical weapon attacks.\n    * Made of Wood - Grant it regeneration 2. It treats fire damage as cursed damage.\n    * Made of Clay - Grant a +2 bonus to wis and a +3 bonus to charisma. Allow it to speak in basic monotone.\n    * Made of Metal - Grant it an extra attack. All damage taken is reduced by 3. Make it immune to cold and fire damage.\n    * Made Wielding a Weapon - Grant it proficiency with weapons it wields.\n    * Made with tools or items integrated into form - Will utilize and gain proficiency with items and tools granted.\n    * Made with Purpose - Gains a +5 bonus to a skill of choice when in its dedicated environment (example: A scarecrow gains a deception bonus in fields, subject to the GM).\n    * Small - Gain +10 ft of movement speed. Gain a 10 ft jump distance.\n    * Medium - Gain 5 ft of movement speed. +4 max HP.\n    * Large - +4d8 max HP. +2 to damage and block DC.\n    * Attached Weapons, Claws, or Integrated Traps - Golems should be permitted to use their parts (subject to the GM).\n  higher_levels: |-\n    For every level above 3rd, increase all ability scores by 1 and HP by 1d10.\n  summon_links:\n  - monster: \"Animated Golem\"\n  summon_source: dnd spreadsheet.xlsx / spells!M57",
+          "after_excerpt": "- name: \"Animate Arcane Golem\"\n  id: arcane_animate_arcane_golem\n  group: arcane\n  lvl: '3'\n  types: [Transmutation, Enchantment, Arcane 3]\n  casting: 1-hour ritual\n  components: verbal, somatic, material (A preexisting artificial form to animate)\n  duration: special\n  range: touch\n  effect: |-\n    Over a 1-hour ritual, inscribe arcane runes on a small, medium, or large golem-like creature, puppet, or scarecrow of choice, granting it additional bonuses based on its properties before enchanting. It can understand you and will do its best to obey.\n\n    Depending on the golem’s properties at creation, grant it the following:\n\n    * Made of Stone - Grant 3 extra block at the start of combat. Make it immune to cold and fire damage, as well as immune to non-magical physical weapon attacks.\n    * Made of Wood - Grant it regeneration 2. It treats fire damage as cursed damage.\n    * Made of Clay - Grant a +2 bonus to wis and a +3 bonus to charisma. Allow it to speak in basic monotone.\n    * Made of Metal - Grant it an extra attack. All damage taken is reduced by 3. Make it immune to cold and fire damage.\n    * Made Wielding a Weapon - Grant it proficiency with weapons it wields.\n    * Made with tools or items integrated into form - Will utilize and gain proficiency with items and tools granted.\n    * Made with Purpose - Gains a +5 bonus to a skill of choice when in its dedicated environment (example: A scarecrow gains a deception bonus in fields, subject to the GM).\n    * Small - Gain +10 ft of movement speed. Gain a 10 ft jump distance.\n    * Medium - Gain 5 ft of movement speed. +4 max HP.\n    * Large - +4d8 max HP. +2 to damage and block DC.\n    * Attached Weapons, Claws, or Integrated Traps - Golems should be permitted to use their parts (subject to the GM).\n  higher_levels: |-\n    For every level above 3rd, increase all ability scores by 1 and HP by 1d10.\n  summon_links:\n  - monster: \"Animated Golem\"\n  summon_source: dnd spreadsheet.xlsx / spells!M57",
+          "native_fields_preserved": {
+            "name": "Animate Arcane Golem",
+            "id": "arcane_animate_arcane_golem",
+            "group": "arcane",
+            "lvl": "3",
+            "types": [
+              "Transmutation",
+              "Enchantment",
+              "Arcane 3"
+            ],
+            "components": "verbal, somatic, material (A preexisting artificial form to animate)",
+            "duration": "special",
+            "range": "touch",
+            "higher_levels": "For every level above 3rd, increase all ability scores by 1 and HP by 1d10.",
+            "summon_links": [
+              {
+                "monster": "Animated Golem"
+              }
+            ],
+            "summon_source": "dnd spreadsheet.xlsx / spells!M57"
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 42,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Item",
+        "decision": "more-review",
+        "notes": "it uses the casters proficiency bonus and stats when considering rolls. It has the items natural HP and AC, no block, and uses the casters saves, except for constitution saves."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "Added the caster’s ability scores, proficiency bonus, and non-Constitution saving throw bonuses. The item retains its normal HP and AC and has no Block.",
+      "changed_files": [
+        "data/draft-spells/lvl-4-arcane-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+          "spell_id": "arcane_animate_item",
+          "changed_fields": [
+            "effect"
+          ],
+          "before_excerpt": "- name: \"Animate Item\"\n  id: arcane_animate_item\n  group: arcane\n  lvl: '4'\n  types: [Enchantment, Conjuration]\n  casting: 1 action\n  components: verbal, somatic\n  duration: 1 hour\n  range: 10 feet\n  effect: |-\n    As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.\n  higher_levels: |-\n    At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.\n  summon_links:\n  - \"Animated Item\"",
+          "after_excerpt": "- name: \"Animate Item\"\n  id: arcane_animate_item\n  group: arcane\n  lvl: '4'\n  types: [Enchantment, Conjuration]\n  casting: 1 action\n  components: verbal, somatic\n  duration: 1 hour\n  range: 10 feet\n  effect: |-\n    As an action, animate a wand, tool or tool set, or weapon to come to life for 1 hour. It can be told to patrol, guard, capture, subdue, attack, retain, obstruct, intercept, halt, or fulfill its function if it is a tool (subject to the GM). It can do so within 500 feet of its creation. If the enchanted object exits this range, it is dispelled.\n\n    The animated item uses your ability scores and proficiency bonus for its rolls. It retains its normal HP and AC and has no Block. It uses your saving throw bonuses for all saves except Constitution saves.\n  higher_levels: |-\n    At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.\n  summon_links:\n  - \"Animated Item\"",
+          "native_fields_preserved": {
+            "name": "Animate Item",
+            "id": "arcane_animate_item",
+            "group": "arcane",
+            "lvl": "4",
+            "types": [
+              "Enchantment",
+              "Conjuration"
+            ],
+            "casting": "1 action",
+            "components": "verbal, somatic",
+            "duration": "1 hour",
+            "range": "10 feet",
+            "higher_levels": "At 5th level the duration is permanent, until the item exits the range. Per level above 4th, +1 to AC, saves, and item bonus.",
+            "summon_links": [
+              "Animated Item"
+            ]
+          }
+        }
+      ],
+      "unresolved_questions": [
+        "How does the item make Constitution saves?",
+        "What movement, damage, and wand-charge procedures apply to the spell-created item, beyond the standalone statblock assumptions?"
+      ]
+    },
+    {
+      "index": 43,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Arcane Gauntlet",
+        "decision": "",
+        "notes": "the 5 is a mistake."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "Removed the stray 5 after the construct-command save DC.",
+      "changed_files": [
+        "data/draft-spells/lvl-4-arcane-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+          "spell_id": "arcane_gauntlet",
+          "changed_fields": [
+            "effect"
+          ],
+          "before_excerpt": "- name: \"Arcane Gauntlet\"\n  id: arcane_gauntlet\n  group: arcane\n  lvl: '4'\n  types: [Abjuration, Arcane 4]\n  casting: 1 action.\n  components: verbal, somatic\n  duration: 10 minutes.\n  range: self\n  effect: |-\n    As an action, enchant a ring, glove, bracer, or gauntlet you wield to have it manifest an arcane interface and shield. Either for the duration, or permanently if you lock 3 rest dice which can only be unlocked by disenchanting the item during a rest. Choose up to as many benefits from the list below as your casting modifier -4 (min 1) when creating the gauntlet and add them as enchantments:\n\n    * You gain a +2 bonus to saves vs spells and magical effects.\n    * You have a +2 bonus to block checks and a +1 bonus to AC.\n    * You can spend 1 rest die as a bonus action or reaction to force a golem or construct to make an intelligence save. On a failure, you can issue a command to them. You can expend a spell slot instead, granting its level as a bonus to the save DC.5\n    * You can use any spell-granted ability that would require you to use an action, move action, or bonus action as a free action instead once per round.\n    * You can cast 1 extra cantrip as a free action once per round. Has a 1d3=1 cooldown chance.\n    * You gain a +4 bonus to checks made to interact with magical artifacts or energies.\n    * You can spend a rest die to detect magic in a 15 ft cone, highlighting schools of magic used. This cone can be moved and lasts up to 1 minute.\n    * You gain a +2 bonus to strength while wielding it.\n  higher_levels: |-\n    Per slot level used above 4th, grant an extra upgrade.\n  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those\n    spell bonuses rather than adding them together. The spells' other effects still apply.",
+          "after_excerpt": "- name: \"Arcane Gauntlet\"\n  id: arcane_gauntlet\n  group: arcane\n  lvl: '4'\n  types: [Abjuration, Arcane 4]\n  casting: 1 action.\n  components: verbal, somatic\n  duration: 10 minutes.\n  range: self\n  effect: |-\n    As an action, enchant a ring, glove, bracer, or gauntlet you wield to have it manifest an arcane interface and shield. Either for the duration, or permanently if you lock 3 rest dice which can only be unlocked by disenchanting the item during a rest. Choose up to as many benefits from the list below as your casting modifier -4 (min 1) when creating the gauntlet and add them as enchantments:\n\n    * You gain a +2 bonus to saves vs spells and magical effects.\n    * You have a +2 bonus to block checks and a +1 bonus to AC.\n    * You can spend 1 rest die as a bonus action or reaction to force a golem or construct to make an intelligence save. On a failure, you can issue a command to them. You can expend a spell slot instead, granting its level as a bonus to the save DC.\n    * You can use any spell-granted ability that would require you to use an action, move action, or bonus action as a free action instead once per round.\n    * You can cast 1 extra cantrip as a free action once per round. Has a 1d3=1 cooldown chance.\n    * You gain a +4 bonus to checks made to interact with magical artifacts or energies.\n    * You can spend a rest die to detect magic in a 15 ft cone, highlighting schools of magic used. This cone can be moved and lasts up to 1 minute.\n    * You gain a +2 bonus to strength while wielding it.\n  higher_levels: |-\n    Per slot level used above 4th, grant an extra upgrade.\n  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those\n    spell bonuses rather than adding them together. The spells' other effects still apply.",
+          "native_fields_preserved": {
+            "name": "Arcane Gauntlet",
+            "id": "arcane_gauntlet",
+            "group": "arcane",
+            "lvl": "4",
+            "types": [
+              "Abjuration",
+              "Arcane 4"
+            ],
+            "casting": "1 action.",
+            "components": "verbal, somatic",
+            "duration": "10 minutes.",
+            "range": "self",
+            "higher_levels": "Per slot level used above 4th, grant an extra upgrade.",
+            "AC_bonus_stacking": "If another spell grants the affected creature a numerical bonus to AC, use the largest of those spell bonuses rather than adding them together. The spells' other effects still apply."
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 45,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Arcane Jar",
+        "decision": "",
+        "notes": "youre right. alter it to fit description."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "The headers identify the 1-hour ritual during a rest and the existing death trigger.",
+      "changed_files": [
+        "data/draft-spells/lvl-6-arcane-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+          "spell_id": "arcane_jar",
+          "changed_fields": [
+            "casting",
+            "duration"
+          ],
+          "before_excerpt": "- name: \"Arcane Jar\"\n  id: arcane_jar\n  group: arcane\n  lvl: '6'\n  types: [Necromancy, Abjuration, Arcane 6]\n  casting: 1 action.\n  components: verbal, somatic, material (special)\n  duration: 10 minutes.\n  range: self\n  effect: |-\n    As a 1 hour ritual during a rest, enchant a jar, clay pot, or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood. The enchanted vessel is inscribed with your own personal arcane rune, which breaks and shatters the vessel if you die, birthing a copy of yourself that your mind is pulled into.\n\n    When this occurs, roll 1d10:\n\n    * 1, 2, 3 - Nothing happens.\n    * 4, 5 - You lose 2 max HP.\n    * 6, 7 - You shift an ability score, granting a -1 penalty to one and a +1 bonus to another.\n    * 8 - You permanently lose 1 death save slot. This cannot reduce you below 1 death save slot.\n    * 9 - You gain a random minor mutation (subject to the GM.)\n    * 10 - It is no longer you (subject to the GM.)",
+          "after_excerpt": "- name: \"Arcane Jar\"\n  id: arcane_jar\n  group: arcane\n  lvl: '6'\n  types: [Necromancy, Abjuration, Arcane 6]\n  casting: 1-hour ritual during a rest\n  components: verbal, somatic, material (special)\n  duration: Until triggered by your death\n  range: self\n  effect: |-\n    As a 1 hour ritual during a rest, enchant a jar, clay pot, or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood. The enchanted vessel is inscribed with your own personal arcane rune, which breaks and shatters the vessel if you die, birthing a copy of yourself that your mind is pulled into.\n\n    When this occurs, roll 1d10:\n\n    * 1, 2, 3 - Nothing happens.\n    * 4, 5 - You lose 2 max HP.\n    * 6, 7 - You shift an ability score, granting a -1 penalty to one and a +1 bonus to another.\n    * 8 - You permanently lose 1 death save slot. This cannot reduce you below 1 death save slot.\n    * 9 - You gain a random minor mutation (subject to the GM.)\n    * 10 - It is no longer you (subject to the GM.)",
+          "native_fields_preserved": {
+            "name": "Arcane Jar",
+            "id": "arcane_jar",
+            "group": "arcane",
+            "lvl": "6",
+            "types": [
+              "Necromancy",
+              "Abjuration",
+              "Arcane 6"
+            ],
+            "components": "verbal, somatic, material (special)",
+            "range": "self",
+            "effect": "As a 1 hour ritual during a rest, enchant a jar, clay pot, or similar sealed vessel filled with blood mixed with 1 potion of mana and 1d6 HP worth of your own blood. The enchanted vessel is inscribed with your own personal arcane rune, which breaks and shatters the vessel if you die, birthing a copy of yourself that your mind is pulled into.\n\nWhen this occurs, roll 1d10:\n\n* 1, 2, 3 - Nothing happens.\n* 4, 5 - You lose 2 max HP.\n* 6, 7 - You shift an ability score, granting a -1 penalty to one and a +1 bonus to another.\n* 8 - You permanently lose 1 death save slot. This cannot reduce you below 1 death save slot.\n* 9 - You gain a random minor mutation (subject to the GM.)\n* 10 - It is no longer you (subject to the GM.)"
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 48,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Arcfire",
+        "decision": "",
+        "notes": "the lvl 5 increases the maximum too. it doesnt have a lvl 6 upgrade on purpose otherwise."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "A 5th-level slot starts with two extra charges and raises the maximum to six. No separate 6th-level upgrade was added.",
+      "changed_files": [
+        "data/draft-spells/lvl-4-arcane-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+          "spell_id": "arcane_arcfire",
+          "changed_fields": [
+            "higher_levels"
+          ],
+          "before_excerpt": "- name: Arcfire\n  id: arcane_arcfire\n  group: arcane\n  lvl: '4'\n  types: [Evocation, Abjuration]\n  casting: Action\n  components: Verbal, somatic\n  duration: 10 minutes\n  range: Self\n  effect: |-\n    As an action, conjure a blue flame from the aspect of abjuration that consumes other magic. The flame hovers above your palm for up to 10 minutes before going out. It starts with 1d4 charges and has a maximum of 4 charges.\n\n    As an action, throw the flame as a ranged spell attack against one target at a range of 30/60 feet, a 20-foot cone, or a 40-foot ray. The flame deals 2d6 fire damage plus 1d6 lightning damage per charge. Creatures in the cone or ray make a Dexterity save, taking half damage on a success. The flame loses one charge after the attack.\n\n    As a bonus action, you can invoke the flame to restore one charge.\n\n    The flame dispels magical effects with fewer than 4 rounds remaining on creatures it hits.\n  higher_levels: |-\n    When cast with a 5th-level slot, the flame starts with two additional charges. You can also throw the entire flame, dealing 1d10 force, 1d8 lightning, and 1d6 fire damage per charge lost. You can make this a ranged spell attack against one target at a range of 30/60 feet, which can critically hit, or target a 5-foot-radius area within 20 feet. Creatures in the area make a Dexterity save, taking half damage on a success.",
+          "after_excerpt": "- name: Arcfire\n  id: arcane_arcfire\n  group: arcane\n  lvl: '4'\n  types: [Evocation, Abjuration]\n  casting: Action\n  components: Verbal, somatic\n  duration: 10 minutes\n  range: Self\n  effect: |-\n    As an action, conjure a blue flame from the aspect of abjuration that consumes other magic. The flame hovers above your palm for up to 10 minutes before going out. It starts with 1d4 charges and has a maximum of 4 charges.\n\n    As an action, throw the flame as a ranged spell attack against one target at a range of 30/60 feet, a 20-foot cone, or a 40-foot ray. The flame deals 2d6 fire damage plus 1d6 lightning damage per charge. Creatures in the cone or ray make a Dexterity save, taking half damage on a success. The flame loses one charge after the attack.\n\n    As a bonus action, you can invoke the flame to restore one charge.\n\n    The flame dispels magical effects with fewer than 4 rounds remaining on creatures it hits.\n  higher_levels: |-\n    When cast with a 5th-level slot, the flame starts with two additional charges and can hold up to six charges. You can also throw the entire flame, dealing 1d10 force, 1d8 lightning, and 1d6 fire damage per charge lost. You can make this a ranged spell attack against one target at a range of 30/60 feet, which can critically hit, or target a 5-foot-radius area within 20 feet. Creatures in the area make a Dexterity save, taking half damage on a success.",
+          "native_fields_preserved": {
+            "name": "Arcfire",
+            "id": "arcane_arcfire",
+            "group": "arcane",
+            "lvl": "4",
+            "types": [
+              "Evocation",
+              "Abjuration"
+            ],
+            "casting": "Action",
+            "components": "Verbal, somatic",
+            "duration": "10 minutes",
+            "range": "Self",
+            "effect": "As an action, conjure a blue flame from the aspect of abjuration that consumes other magic. The flame hovers above your palm for up to 10 minutes before going out. It starts with 1d4 charges and has a maximum of 4 charges.\n\nAs an action, throw the flame as a ranged spell attack against one target at a range of 30/60 feet, a 20-foot cone, or a 40-foot ray. The flame deals 2d6 fire damage plus 1d6 lightning damage per charge. Creatures in the cone or ray make a Dexterity save, taking half damage on a success. The flame loses one charge after the attack.\n\nAs a bonus action, you can invoke the flame to restore one charge.\n\nThe flame dispels magical effects with fewer than 4 rounds remaining on creatures it hits."
+          }
+        }
+      ],
+      "unresolved_questions": [
+        "Does a 6th-level slot inherit the 5th-level benefits? The author confirmed there is no separate 6th-level upgrade."
+      ]
+    },
+    {
+      "index": 51,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Avatar",
+        "decision": "",
+        "notes": "my bad. fix it to fit desc."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "The header matches the 3d4 rounds stated in the effect.",
+      "changed_files": [
+        "data/draft-spells/lvl-6-oath-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-6-oath-spells.yaml",
+          "spell_id": "oath_avatar",
+          "changed_fields": [
+            "duration"
+          ],
+          "before_excerpt": "- name: Avatar\n  id: oath_avatar\n  group: oath\n  lvl: '6'\n  types: [Transmutation, Oath 6]\n  casting: \"Action\"\n  components: \"Verbal, somatic\"\n  range: \"Self\"\n  duration: \"Instant\"\n  effect: |-\n    As an action, manifest a halo of the runes of your oaths' pinnacle forces for 3d4 rounds. For the duration, you gain a +3 bonus to all d20 rolls, have true sight, ethereal sight, and aura detection, +3 AC, and you can levitate with a float speed of 30 ft.\n\n    For the duration, you have advantage on concentration checks, all your spell ranges are doubled, and you heal 1d10 health at the start of your turn.\n  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those\n    spell bonuses rather than adding them together. The spells' other effects still apply.",
+          "after_excerpt": "- name: Avatar\n  id: oath_avatar\n  group: oath\n  lvl: '6'\n  types: [Transmutation, Oath 6]\n  casting: \"Action\"\n  components: \"Verbal, somatic\"\n  range: \"Self\"\n  duration: 3d4 rounds\n  effect: |-\n    As an action, manifest a halo of the runes of your oaths' pinnacle forces for 3d4 rounds. For the duration, you gain a +3 bonus to all d20 rolls, have true sight, ethereal sight, and aura detection, +3 AC, and you can levitate with a float speed of 30 ft.\n\n    For the duration, you have advantage on concentration checks, all your spell ranges are doubled, and you heal 1d10 health at the start of your turn.\n  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those\n    spell bonuses rather than adding them together. The spells' other effects still apply.",
+          "native_fields_preserved": {
+            "name": "Avatar",
+            "id": "oath_avatar",
+            "group": "oath",
+            "lvl": "6",
+            "types": [
+              "Transmutation",
+              "Oath 6"
+            ],
+            "casting": "Action",
+            "components": "Verbal, somatic",
+            "range": "Self",
+            "effect": "As an action, manifest a halo of the runes of your oaths' pinnacle forces for 3d4 rounds. For the duration, you gain a +3 bonus to all d20 rolls, have true sight, ethereal sight, and aura detection, +3 AC, and you can levitate with a float speed of 30 ft.\n\nFor the duration, you have advantage on concentration checks, all your spell ranges are doubled, and you heal 1d10 health at the start of your turn.",
+            "AC_bonus_stacking": "If another spell grants the affected creature a numerical bonus to AC, use the largest of those spell bonuses rather than adding them together. The spells' other effects still apply."
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 53,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Battle Prayer",
+        "decision": "",
+        "notes": "30ft cone, same as spell range. And on a failure, obviously."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "Promise Death affects enemies in a 30-foot cone and applies Exposed on a failed Charisma save.",
+      "changed_files": [
+        "data/draft-spells/lvl-2-oath-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-2-oath-spells.yaml",
+          "spell_id": "oath_war_prayer",
+          "changed_fields": [
+            "effect"
+          ],
+          "before_excerpt": "- name: \"Battle Prayer\"\n  id: oath_war_prayer\n  group: oath\n  lvl: '2'\n  types: [enchantment]\n  casting: \"Action\"\n  components: \"Verbal, somatic\"\n  range: 30ft\n  duration: 1 minute\n  effect: |-\n    As an action, produce one of the following effects:\n    * Dire Calling - In combat, grant a creature a +1d10 bonus to initiative. If this causes the target's turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.\n    * Foretell Victory - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.\n    * Promise Death - Force enemies in a cone to make a Charisma save, becoming exposed (an exposed enemy grants the next attack against it advantage. This also ends the condition.)",
+          "after_excerpt": "- name: \"Battle Prayer\"\n  id: oath_war_prayer\n  group: oath\n  lvl: '2'\n  types: [enchantment]\n  casting: \"Action\"\n  components: \"Verbal, somatic\"\n  range: 30ft\n  duration: 1 minute\n  effect: |-\n    As an action, produce one of the following effects:\n    * Dire Calling - In combat, grant a creature a +1d10 bonus to initiative. If this causes the target's turn to move up before yours, it takes its turn immediately after you. Cannot cause a creature to take an extra turn.\n    * Foretell Victory - Name a spell, condition, or effect. All allies within range that can hear you gain a +1d4 bonus to saves vs that specific spell, condition, or effect for 1 minute.\n    * Promise Death - Force enemies in a 30-foot cone to make a Charisma save. On a failure, an enemy becomes Exposed. The next attack against it has advantage and ends the condition.",
+          "native_fields_preserved": {
+            "name": "Battle Prayer",
+            "id": "oath_war_prayer",
+            "group": "oath",
+            "lvl": "2",
+            "types": [
+              "enchantment"
+            ],
+            "casting": "Action",
+            "components": "Verbal, somatic",
+            "range": "30ft",
+            "duration": "1 minute"
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 54,
+      "feedback": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bestow Affliction",
+        "decision": "",
+        "notes": "yeaah it should be touch."
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "The initial range header matches the touch in the effect.",
+      "changed_files": [
+        "data/draft-spells/lvl-3-occult-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-3-occult-spells.yaml",
+          "spell_id": "occult_bestow_affliction",
+          "changed_fields": [
+            "range"
+          ],
+          "before_excerpt": "- name: \"Bestow Affliction\"\n  id: occult_bestow_affliction\n  group: occult\n  lvl: '3'\n  types: [necromancy, transmutation, abjuration]\n  casting: 1 action\n  components: Verbal, Somatic\n  duration: \"Concentration\"\n  range: 80/240 feet\n  effect: |-\n    As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:\n\n    * 2d6 acid damage\n    * 2d6 poison damage\n    * The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.\n    * Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.\n    * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.",
+          "after_excerpt": "- name: \"Bestow Affliction\"\n  id: occult_bestow_affliction\n  group: occult\n  lvl: '3'\n  types: [necromancy, transmutation, abjuration]\n  casting: 1 action\n  components: Verbal, Somatic\n  duration: \"Concentration\"\n  range: Touch\n  effect: |-\n    As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:\n\n    * 2d6 acid damage\n    * 2d6 poison damage\n    * The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.\n    * Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.\n    * If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently.",
+          "native_fields_preserved": {
+            "name": "Bestow Affliction",
+            "id": "occult_bestow_affliction",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "necromancy",
+              "transmutation",
+              "abjuration"
+            ],
+            "casting": "1 action",
+            "components": "Verbal, Somatic",
+            "duration": "Concentration",
+            "effect": "As an action, touch a creature, immediately dealing 1d8 necrotic damage to both you and the target. The target must then make a Constitution save. On a failure, the target suffers the following effects:\n\n* 2d6 acid damage\n* 2d6 poison damage\n* The target becomes afflicted, and must make a Constitution save again at the start of each of their turns to end the affliction. On a failure, the target takes 1d8 necrotic damage.\n* Any creature the target comes into physical contact with must make a Constitution save to not become afflicted.\n* If the creature dies while afflicted, its corpse remains afflicted. Any undead creature raised from the body of an afflicted creature will retain the affliction permanently."
+          }
+        }
+      ],
+      "unresolved_questions": []
+    },
+    {
+      "index": 55,
+      "feedback": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bestow Greatness",
+        "decision": "",
+        "notes": "its meant for the affected creature"
+      },
+      "disposition": "correction-applied-review-pending",
+      "pending_review": true,
+      "summary": "All four benefits go to the touched creature, which can use its own rest die for the extra attack.",
+      "changed_files": [
+        "data/draft-spells/lvl-2-oath-spells.yaml"
+      ],
+      "comparisons": [
+        {
+          "path": "data/draft-spells/lvl-2-oath-spells.yaml",
+          "spell_id": "oath_bestow_greatness",
+          "changed_fields": [
+            "effect"
+          ],
+          "before_excerpt": "- name: \"Bestow Greatness\"\n  id: oath_bestow_greatness\n  group: oath\n  lvl: '2'\n  types: [abjuration, concentration]\n  casting: \"Action\"\n  components: \"Verbal, somatic\"\n  duration: 1 hour\n  range: \"Touch\"\n  effect: |-\n    As an action, bless a creature, granting it the following benefits:\n\n    * Your attacks deal an additional 1d6 radiant damage.\n    * Your block checks gain a +1d6 bonus.\n    * Gain a +5 bonus to movement speed.\n    * You can spend up to 1 rest die as a free action to gain an extra attack.",
+          "after_excerpt": "- name: \"Bestow Greatness\"\n  id: oath_bestow_greatness\n  group: oath\n  lvl: '2'\n  types: [abjuration, concentration]\n  casting: \"Action\"\n  components: \"Verbal, somatic\"\n  duration: 1 hour\n  range: \"Touch\"\n  effect: |-\n    As an action, bless a creature you touch, granting it the following benefits:\n\n    * Its attacks deal an additional 1d6 radiant damage.\n    * Its Block checks gain a +1d6 bonus.\n    * It gains a +5 bonus to movement speed.\n    * It can spend up to 1 of its rest dice as a free action to gain an extra attack.",
+          "native_fields_preserved": {
+            "name": "Bestow Greatness",
+            "id": "oath_bestow_greatness",
+            "group": "oath",
+            "lvl": "2",
+            "types": [
+              "abjuration",
+              "concentration"
+            ],
+            "casting": "Action",
+            "components": "Verbal, somatic",
+            "duration": "1 hour",
+            "range": "Touch"
+          }
+        }
+      ],
+      "unresolved_questions": []
+    }
+  ],
+  "changed_files": [
+    "data/draft-spells/lvl-1-mystic-spells.yaml",
+    "data/draft-spells/lvl-2-arcane-spells.yaml",
+    "data/draft-spells/lvl-2-oath-spells.yaml",
+    "data/draft-spells/lvl-3-arcane-spells.yaml",
+    "data/draft-spells/lvl-3-occult-spells.yaml",
+    "data/draft-spells/lvl-4-arcane-spells.yaml",
+    "data/draft-spells/lvl-5-occult-spells.yaml",
+    "data/draft-spells/lvl-6-arcane-spells.yaml",
+    "data/draft-spells/lvl-6-mystic-spells.yaml",
+    "data/draft-spells/lvl-6-oath-spells.yaml",
+    "data/spells/review-approved-hexes.yaml",
+    "data/spells/workbook-oath-levels-0-3.yaml"
+  ],
+  "verified_native_spell_ids": [
+    "arcane_animate_arcane_golem",
+    "arcane_animate_item",
+    "arcane_arcfire",
+    "arcane_gauntlet",
+    "arcane_jar",
+    "arcane_waypoint",
+    "arcane_wither",
+    "mystic_animal_companion",
+    "mystic_cleanse",
+    "mystic_the_great_mist",
+    "oath_avatar",
+    "oath_bestow_greatness",
+    "oath_cleanse",
+    "oath_war_prayer",
+    "oath_wrathful_thunder",
+    "occult_bestow_affliction",
+    "occult_sanguine_blade",
+    "occult_shadow_warp",
+    "occult_shadowwarp"
+  ]
+}

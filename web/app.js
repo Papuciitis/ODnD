@@ -16,7 +16,7 @@
   const sectionByKey = new Map();
   const loadedSections = new Set();
   const sectionRequests = new Map();
-  const perPage = 24;
+  const resultPageSizes = ["24", "50", "100", "all"];
   const order = globalThis.EntryOrder;
   const itemViews = globalThis.ItemViews;
   const magicCategories = globalThis.MagicCategories;
@@ -66,6 +66,9 @@
     if (content !== undefined) node.textContent = String(content);
     return node;
   }
+  if (globalThis.ReviewFeedback && byId("dev-feedback")) {
+    byId("dev-feedback").append(globalThis.ReviewFeedback.devToolbar({el}));
+  }
   const cap = text => String(text).charAt(0).toUpperCase() + String(text).slice(1);
   const countText = n => n.toLocaleString("en") + (n === 1 ? " entry" : " entries");
   const plain = value => value === null || typeof value !== "object";
@@ -80,7 +83,13 @@
   function link(text, params, className) {
     const a = el("a", className, text);
     a.href = href(params);
+    if (params.section && (params.entry || params.entryId)) inNewTab(a);
     return a;
+  }
+  function inNewTab(anchor) {
+    anchor.target = "_blank";
+    anchor.rel = "noopener";
+    return anchor;
   }
   function href(params = {}) {
     const query = new URLSearchParams();
@@ -209,13 +218,18 @@
     document.title = name + " · ODnD";
     return h;
   }
-  function geomancyNotice() {
+  function geomancyNotice(section) {
     const note = el("aside", "geomancy-review-note");
     note.setAttribute("aria-label", "Pending reviews");
     note.append(el("strong", "", "Pending reviews"));
     note.append(el("p", "", "Spell drafts, ability proposals, unresolved decisions and source gaps that still need V.'s attention. Read the full source descriptions, author notes, proposed future use and findings together. Proposals await approval before joining the current rules and character sheet."));
     note.append(link("Current spell rules", {section: "spells"}, "text-link"));
-    note.append(el("p", "", "Hex spell drafts and ★ hex-dependent abilities are included here. Use the group or status filters to focus the review. Stars on original entries link to their abilities; keep, rewrite, replace and delete decisions are still pending."));
+    note.append(el("p", "", "Hex spell drafts preserve the retired system's source rules for comparison. Remaining ★ hex-dependent abilities are also included here. Use the group or status filters to focus the review; stars on current entries link to their unresolved questions."));
+    if (section?.spreadsheet_review) {
+      note.append(el("p", "", "Spreadsheet overlaps include both complete versions for comparison. The coverage list accounts for every spell in the supplied workbook."));
+      note.append(geomancyReview.coverage(section.spreadsheet_review, {el, link}));
+    }
+    if (globalThis.ReviewFeedback && section) note.append(globalThis.ReviewFeedback.toolbar(section.entries, {el}));
     return note;
   }
   function crumbs(parts) {
@@ -238,6 +252,7 @@
     return a;
   }
   function home() {
+    reader.classList.add("reference-index", "compendium-home");
     crumbs([]);
     const header = el("header", "index-heading");
     header.append(heading("Rules compendium"));
@@ -273,6 +288,8 @@
   }
   function resultList(rows, params) {
     const wrap = el("div", "result-set");
+    const limit = resultPageSizes.includes(params.limit) ? params.limit : "24";
+    const perPage = limit === "all" ? Math.max(1, rows.length) : Number(limit);
     const nPages = Math.max(1, Math.ceil(rows.length / perPage));
     const page = Math.max(1, Math.min(nPages, parseInt(params.page, 10) || 1));
     const first = (page - 1) * perPage;
@@ -280,7 +297,14 @@
       ? (first + 1).toLocaleString("en") + "–" + Math.min(first + perPage, rows.length).toLocaleString("en") + " of " + countText(rows.length)
       : countText(rows.length);
     byId("announcement").textContent = count;
-    wrap.append(el("p", "result-count", count));
+    const toolbar = el("div", "result-toolbar");
+    const [field, select] = labelledSelect("Results per page", "result-page-size");
+    field.classList.add("result-size");
+    for (const value of resultPageSizes) select.append(new Option(value === "all" ? "All" : value, value));
+    select.value = limit;
+    select.addEventListener("change", () => openFilters({...params, limit: select.value, page: ""}));
+    toolbar.append(el("p", "result-count", count), field);
+    wrap.append(toolbar);
     if (!rows.length) {
       wrap.append(el("h2", "empty-title", "No matching entries"));
       const reset = params.q ? {} : {section: params.section};
@@ -340,17 +364,25 @@
       location.hash = next;
     }
   }
+  function reviewFilters(section, params) {
+    const kind = geomancyReview.selectedKind(params);
+    const entries = section.entries.filter(entry => kind === "all" || geomancyReview.kind(entry) === kind);
+    return {...params, kind, review: geomancyReview.selectedStatus(entries, params),
+      ...(["abilities", "questions"].includes(kind) ? {level: "", proposed: ""} : {})};
+  }
   function directory(section, params) {
     if (section.key === "monsters") reader.className = "monster-manual";
+    if (section.key === "classes") reader.classList.add("reference-index", "class-index");
+    else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-index", "item-index");
+    else if (section.key === "spells") reader.classList.add("reference-index", "spell-index");
+    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules", "design-notes", "geomancy-review"].includes(section.key)) reader.classList.add("reference-index", section.key + "-index");
     const review = section.key === "geomancy-review";
     if (review && geomancyReview) {
-      params = {...params, kind: geomancyReview.selectedKind(params)};
-      if (params.kind === "abilities") params = {...params, level: "", proposed: ""};
+      params = reviewFilters(section, params);
     }
     const reviewEntries = review && geomancyReview ? section.entries.filter(entry =>
       params.kind === "all" || geomancyReview.kind(entry) === params.kind) : [];
-    if (review && geomancyReview) params = {...params, review: geomancyReview.selectedStatus(reviewEntries, params)};
-    const base = {section: section.key};
+    const base = {section: section.key, limit: params.limit};
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
     const category = categoryViews?.categories.find(item => item.key === params.category);
     const itemGroups = section.key === "items" && category ? new Set(section.entries.filter(entry => itemViews.category(entry) === category.key).map(entry => entry.group)) : null;
@@ -392,7 +424,7 @@
     }
     reader.append(head);
     if (review) {
-      reader.append(geomancyNotice());
+      reader.append(geomancyNotice(section));
       if (geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
         const choices = el("nav", "geomancy-review-statuses");
         choices.setAttribute("aria-label", "Pending review status");
@@ -513,7 +545,7 @@
       select.addEventListener("change", () => openFilters({...params, group: select.value, browse: "all", page: ""}));
       secondary.append(field);
     }
-    if (section.key === "spells" || review && params.kind !== "abilities") {
+    if (section.key === "spells" || review && !["abilities", "questions"].includes(params.kind)) {
       const levelEntries = review && geomancyReview ? section.entries.filter(entry => !geomancyReview.isAbility(entry)) : section.entries;
       const levels = [...new Set(levelEntries.map(entryLevel).filter(Boolean))].sort(collate.compare);
       if (levels.length) {
@@ -527,7 +559,7 @@
     }
     if (review && geomancyReview && section.entries.some(entry => geomancyReview.isReview(entry))) {
       const [kindField, kindSelect] = labelledSelect("Review kind", "review-kind");
-      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell drafts"], ["abilities", "Ability reviews"]]) {
+      for (const [value, text] of [["all", "All reviews"], ["spells", "Spell drafts"], ["abilities", "Ability reviews"], ["questions", "Rule questions"]]) {
         kindSelect.append(new Option(text, value));
       }
       kindSelect.value = params.kind;
@@ -541,7 +573,7 @@
       statusSelect.addEventListener("change", () => openFilters({...params, review: statusSelect.value,
         proposed: ["all", "draft"].includes(statusSelect.value) ? params.proposed : "", page: ""}));
       form.append(statusField);
-      if (params.kind !== "abilities") {
+      if (!["abilities", "questions"].includes(params.kind)) {
         const [classField, classSelect] = labelledSelect("Proposed class of magic", "review-magic-class");
         classSelect.append(new Option("All proposed classes", ""));
         for (const name of geomancyReview.classes) classSelect.append(new Option(name, name));
@@ -718,6 +750,7 @@
     return tree;
   }
   function globalResults(params) {
+    reader.classList.add("reference-index", "search-index");
     crumbs([["Search", null]]);
     const head = el("header", "index-heading");
     head.append(heading("Search results"));
@@ -826,7 +859,7 @@
   }
   function isSections(value) {
     return Array.isArray(value) && value.length && value.every(x => x && typeof x.heading === "string" &&
-      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "view", "reader_tree"].includes(k)));
+      Object.hasOwn(x, "body") && Object.keys(x).every(k => ["heading", "body", "level", "view", "reader_tree"].includes(k)));
   }
   function readerSection(section) {
     return section.reader_tree && globalThis.ClassSkillTree ? {
@@ -844,15 +877,20 @@
     const result=fragment();
     if(list.intro)result.append(prose(list.intro));
     for(const item of list.items){
-      result.append(item.heading?textField(item.heading,item.desc,depth,prose):prose(item.desc));
+      const option=item.heading?textField(item.heading,item.desc,depth,prose):el("div");
+      option.classList.add("spell-upgrade-option");
+      if(!item.heading)option.append(prose(item.desc));
+      result.append(option);
     }
     return result;
   }
   function traitChildren(value, depth) {
     const list = el("ul", "trait-children");
     const children = Array.isArray(value) ? value : plain(value) || ["name", "desc", "description"].some(key => Object.hasOwn(value, key))
-      ? [value] : Object.entries(value).map(([name, body]) => ({[name]: body}));
-    for (const item of children) {
+      ? [value] : Object.entries(value).sort(([a], [b]) => collate.compare(a, b)).map(([name, body]) => ({[name]: body}));
+    const ordered = children.every(item => item && typeof item.name === "string")
+      ? [...children].sort((a, b) => order.compare(a, b, "level-asc")) : children;
+    for (const item of ordered) {
       const child = el("li", "trait-child");
       child.append(renderValue(item, depth));
       list.append(child);
@@ -869,7 +907,9 @@
     }
     if (Array.isArray(value)) {
       const output = el(value.every(plain) ? "ul" : "div", value.every(plain) ? "rule-list" : "records");
-      for (const item of value) {
+      const items = value.every(item => item && typeof item.name === "string")
+        ? [...value].sort((a, b) => order.compare(a, b, "level-asc")) : value;
+      for (const item of items) {
         const child = el(output.localName === "ul" ? "li" : "div", output.localName === "ul" ? "" : "record");
         child.append(renderValue(item, depth, title));
         output.append(child);
@@ -891,12 +931,17 @@
     "range", "duration", "components", "cooldown", "target", "weight", "cost", "attribute_bonuses", "tradition", "school", "status",
     "prerequisite", "prerequisites", "requirements", "save", "base ac", "ac bonus", "current_rules", "rarity", "attunement",
     "price", "base_item", "magic_bonus", "category", "bulk", "block", "slow", "protection", "bolster"]);
-  function details(entry, target = reader, original = false) {
+  function details(entry, target = reader, original = false, layout = "") {
     if (!original) geomancyReview?.sourceFlags(entry, target, {el, link});
     if (!original) for (const summary of globalThis.RulesConfig.mechanicsSummary(entry.ruleMechanics)) target.append(el("p", "state-message", "On the character sheet: " + summary));
     if (!original && geomancyReview?.isReview(entry)) {
+      if (globalThis.ReviewFeedback) target.append(globalThis.ReviewFeedback.render(entry, {el}));
       geomancyReview.renderEntry(entry, target, {el, link,
-        renderOriginal: (source, body) => details(source, body, true),
+        resolveRule: reference => sectionByKey.get(reference.section)?.entries.find(rule => rule.entryId === reference.entryId),
+        resolveSpell: reference => sectionByKey.get("spells")?.entries.find(spell => spell.name === reference.name && spell.group === reference.group),
+        renderOriginal: (source, body, section) => section === "monsters" && monsterViews?.statblock
+          ? body.append(monsterBlock(source, 3)) : details(source, body, true),
+        renderSummons: source => summonPicker(source),
         renderBuilder: builder => monsterViews?.statblock ? monsterBlock(builder.entry, 3) : null});
       return;
     }
@@ -921,7 +966,7 @@
         ? raw.map(clause => clause?.text ?? clause?.confirm ?? clause)
         : /^(?:requirements|requires)$/i.test(key) ? raw?.text ?? raw?.confirm ?? raw : raw;
       if ((key === "name" && item === entry.name) || (key === "group" && item === entry.group)) continue;
-      if (key === "id" || key === "hex_tier") continue;
+      if (key === "id" || key === "hex_tier" || key === "archetype_level") continue;
       if (key === "upgrades" && upgrades) {
         chapters.push({heading:upgrades.heading,body:upgrades,renderBody:spellUpgradeProse});
         continue;
@@ -963,9 +1008,13 @@
     }
     if (stats.childElementCount) target.append(stats);
     target.append(intro);
-    if(provenance.length) {
-      // The converted rules lead; source comparisons stay closed until requested.
-      for(const item of chapters)target.append(textField(item.heading,item.body,2,item.renderBody));
+    if(layout === "spells" || provenance.length) {
+      // Spell rules stay open at every length; source comparisons remain optional.
+      for(const item of chapters){
+        const block=textField(item.heading,item.body,2,item.renderBody);
+        if(layout === "spells")block.classList.add("spell-rule-section");
+        target.append(block);
+      }
       target.append(...provenance);return;
     }
     const long = chapters.length > 4 || (chapters.length > 1 && JSON.stringify(chapters).length > 4200);
@@ -1176,6 +1225,7 @@
       const sibling = siblings[index + offset];
       const control = sibling ? link(text, entryRoute(section, sibling), "button-link") : el("span", "button-link is-disabled", text);
       if (sibling) {
+        control.target = "_self";
         control.setAttribute("aria-label", text + " entry: " + cap(sibling.name));
         control.title = cap(sibling.name);
       } else control.setAttribute("aria-disabled", "true");
@@ -1185,6 +1235,10 @@
   }
   function showEntry(section, entry) {
     if (section.key === "monsters" && monsterViews) reader.classList.add("monster-page");
+    if (section.key === "classes") reader.classList.add("reference-page", "class-page");
+    else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-page", "item-page");
+    else if (section.key === "spells") reader.classList.add("reference-page", "spell-page");
+    else if (["races", "feats", "backgrounds", "rules", "conditions", "weapon-rules", "design-notes", "geomancy-review"].includes(section.key)) reader.classList.add("reference-page", section.key + "-page");
     const base = {section: section.key};
     const parts = [[section.title, base]];
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
@@ -1196,11 +1250,15 @@
     crumbs(parts);
     const header = el("header", "entry-heading");
     header.append(heading(cap(entry.name)), entryNavigation(section, entry));
-    if (section.key === "monsters" && monsterViews) header.querySelector("h1")?.classList.add("sr-only");
+    if (section.key === "monsters" && monsterViews) {
+      header.classList.add("monster-entry-heading");
+      header.querySelector("h1")?.classList.add("sr-only");
+    }
     const links = relatedLinks(section, entry);
     if (links.childElementCount) header.append(links);
+    if (globalThis.ReviewFeedback) header.append(globalThis.ReviewFeedback.renderRequest(section.key, entry, {el}));
     reader.append(header);
-    if (section.key === "geomancy-review") reader.append(geomancyNotice());
+    if (section.key === "geomancy-review") reader.append(geomancyNotice(section));
     let itemEditor;
     if (section.key === "magic-items" && globalThis.MagicItems) {
       itemEditor = globalThis.MagicItems.editor(section, entry, updated => {
@@ -1232,9 +1290,9 @@
       }));
     }
     else if (section.key === "monsters") reader.append(monsterBlock(entry));
-    else details(entry);
+    else details(entry, reader, false, section.key);
     if (itemEditor) reader.append(itemEditor);
-    const summons = hasReviewBuilder(entry) ? null : summonPicker(entry);
+    const summons = hasReviewBuilder(entry) || reader.querySelector(".summon-picker") ? null : summonPicker(entry);
     if (summons) reader.append(summons);
     const footer = el("footer", "entry-footer");
     if (entry.source) {
@@ -1244,6 +1302,193 @@
     }
     if (footer.childElementCount) reader.append(footer);
   }
+  let entryPreview = null;
+  let previewRequest = 0;
+  function closeEntryPreview() {
+    entryPreview?.dialog.close();
+  }
+  function previewBody() {
+    const body = el("div", "entry-preview-body");
+    body.setAttribute("role", "region");
+    body.setAttribute("aria-label", "Entry rules");
+    body.setAttribute("tabindex", "0");
+    return body;
+  }
+  function mountPreviewBody(popup, body) {
+    body.hidden = false;
+    for (const previous of popup.history) previous.body.hidden = true;
+    // Keep earlier views connected: class tree observers and open controls retain
+    // their state while hidden, and the active reading region stays first.
+    popup.dialog.replaceChildren(popup.header, body, ...popup.history.map(previous => previous.body));
+    popup.body = body;
+  }
+  function previewDialog(opener) {
+    if (entryPreview?.dialog.open) return entryPreview;
+    const dialog = el("dialog", "entry-preview-dialog");
+    if (typeof dialog.showModal !== "function") return null;
+    const header = el("header", "entry-preview-heading");
+    const title = el("h2");
+    title.id = "entry-preview-title";
+    dialog.setAttribute("aria-labelledby", title.id);
+    const close = el("button", "button-link entry-preview-close", "Close");
+    close.type = "button";
+    close.setAttribute("aria-label", "Close preview");
+    close.addEventListener("click", () => dialog.close());
+    const group = el("p", "entry-preview-group");
+    const full = inNewTab(el("a", "text-link entry-preview-full", "Open full page in new tab"));
+    full.setAttribute("data-preview", "off");
+    const back = el("button", "button-link entry-preview-back", "Back");
+    back.type = "button";
+    back.hidden = true;
+    const body = previewBody();
+    header.append(title, close, group, full, back);
+    dialog.append(header, body);
+    const popup = {dialog, header, title, group, full, back, close, body, history:[]};
+    back.addEventListener("click", () => {
+      const previous = popup.history.pop();
+      if (!previous) return;
+      ++previewRequest;
+      mountPreviewBody(popup, previous.body);
+      title.textContent = previous.title;
+      group.textContent = previous.group;
+      full.href = previous.route;
+      full.textContent = previous.fullLabel;
+      back.hidden = !popup.history.length;
+      popup.body.scrollTop = previous.scrollTop;
+      if (previous.focus.isConnected) previous.focus.focus({preventScroll:true});
+      else popup.body.focus({preventScroll:true});
+    });
+    dialog.addEventListener("close", () => {
+      if (entryPreview === popup) {
+        entryPreview = null;
+        ++previewRequest;
+      }
+      dialog.remove();
+      if (opener.isConnected) opener.focus({preventScroll:true});
+    });
+    document.body.append(dialog);
+    try { dialog.showModal(); }
+    catch (_error) { dialog.remove(); return null; }
+    entryPreview = popup;
+    close.focus({preventScroll:true});
+    return popup;
+  }
+  async function showEntryPreview(popup, params, route, opener) {
+    const nested = opener.closest(".entry-preview-body") === popup.body;
+    if (nested) popup.history.push({body:popup.body, title:popup.title.textContent, group:popup.group.textContent,
+      route:popup.full.href, fullLabel:popup.full.textContent, scrollTop:popup.body.scrollTop, focus:opener});
+    else popup.history.length = 0;
+    mountPreviewBody(popup, previewBody());
+    popup.back.hidden = !popup.history.length;
+    (nested ? popup.back : popup.close).focus({preventScroll:true});
+    const request = ++previewRequest;
+    const hash = location.hash;
+    const current = () => entryPreview === popup && popup.dialog.open && popup.dialog.isConnected
+      && request === previewRequest && location.hash === hash;
+    const spell = params.section === "spells";
+    popup.body.setAttribute("aria-label", spell ? "Spell rules" : "Entry rules");
+    popup.title.textContent = params.entry || "Entry rules";
+    popup.group.textContent = params.group || sectionByKey.get(params.section)?.title || "Current rules";
+    popup.full.href = route;
+    popup.full.textContent = spell ? "Open full spell in new tab" : "Open full page in new tab";
+    popup.body.replaceChildren(el("p", "state-message", "Loading rules…"));
+    popup.body.setAttribute("aria-busy", "true");
+    function unavailable(message) {
+      const browse = inNewTab(link("Browse " + (spell ? "current spells" : "this collection") + " in new tab", {section:params.section, filter:params.entry}, "text-link"));
+      popup.body.replaceChildren(el("p", "state-message", message), browse);
+    }
+    try {
+      await initialize();
+      if (!current()) return;
+      let section = sectionByKey.get(params.section);
+      if (!section) { unavailable("This entry's current rules are not available."); return; }
+      section = await loadSection(params.section);
+      if (!current()) return;
+      const matches = section.entries.filter(entry => params.entryId
+        ? globalThis.RuleIdentity.entryId(section.key, entry) === params.entryId
+        : entry.name.toLocaleLowerCase() === params.entry?.toLocaleLowerCase() && (!params.group || entry.group === params.group));
+      const unique = new Map(matches.map(entry => [globalThis.RuleIdentity.entryId(section.key, entry), entry]));
+      if (unique.size !== 1) {
+        unavailable(unique.size ? "More than one entry has this name. Choose its group in the collection."
+          : "This entry's current rules are not available.");
+        return;
+      }
+      const entry = [...unique.values()][0];
+      // Tools need their own workspace; previews keep reading separate from editing.
+      if (entry.details?.builder?.kind === "many-dudes") {
+        location.hash = href(entryRoute(section, entry));
+        closeEntryPreview();
+        return;
+      }
+      const required = new Set();
+      if (section.key === "geomancy-review") {
+        required.add("spells");
+        if (entry.details?.review_kind === "rule-question") required.add(entry.details.review_origin?.section);
+      }
+      if (entry.details?.summons?.length && !hasReviewBuilder(entry)) required.add("monsters");
+      // An unavailable linked catalog must not hide this entry's own rules.
+      await Promise.all([...required].filter(key => sectionByKey.has(key)).map(key => loadSection(key).catch(() => null)));
+      if (!current()) return;
+      popup.title.textContent = cap(entry.name);
+      popup.group.textContent = [section.title, entry.group].filter(Boolean).join(" · ");
+      popup.full.href = href(entryRoute(section, entry));
+      popup.body.replaceChildren();
+      const kind = {classes:"class",items:"item","magic-items":"item",spells:"spell",monsters:"monster"}[section.key] || section.key;
+      popup.body.classList.add("reference-page", kind + "-page");
+      popup.body.setAttribute("aria-label", spell ? "Spell rules" : "Entry rules");
+      const related = relatedLinks(section, entry);
+      if (related.childElementCount) popup.body.append(related);
+      if (section.key === "classes") {
+        const archetypes = classArchetypes(section, entry);
+        if (archetypes) popup.body.append(archetypes);
+      }
+      if (section.key === "monsters") popup.body.append(monsterBlock(entry));
+      else details(entry, popup.body, false, section.key);
+      const summons = hasReviewBuilder(entry) || popup.body.querySelector(".summon-picker") ? null : summonPicker(entry);
+      if (summons) popup.body.append(summons);
+      if (entry.source) {
+        const footer = el("footer", "entry-footer");
+        const source = el("p", "source-file", "Source file ");
+        source.append(el("code", "", "data/" + entry.source));
+        footer.append(source);
+        popup.body.append(footer);
+      }
+      for (const anchor of popup.body.querySelectorAll("a")) inNewTab(anchor);
+    } catch (_error) {
+      if (current()) unavailable("We could not load these rules. Try the full page in a new tab.");
+    } finally {
+      if (current()) popup.body.setAttribute("aria-busy", "false");
+    }
+  }
+  function previewRoute(anchor) {
+    if (!anchor.href) return null;
+    if (anchor.closest('[data-preview="off"], .entry-navigation, .comparison-open, .monster-disclosure-tools') || anchor.hasAttribute?.("download")) return null;
+    let target, current;
+    try { target = new URL(anchor.href, location.href); current = new URL(location.href); }
+    catch (_error) { return null; }
+    const documentPath = path => path.endsWith("/") ? path + "index.html" : path;
+    if (target.origin !== current.origin || documentPath(target.pathname) !== documentPath(current.pathname) || target.search !== current.search) return null;
+    const params = Object.fromEntries(new URLSearchParams(target.hash.slice(1)));
+    if (!sectionByKey.has(params.section) || !(params.entry || params.entryId) || params.q) return null;
+    const section = sectionByKey.get(params.section);
+    if (section.entries.some(entry => entry.details?.builder?.kind === "many-dudes" && (params.entryId
+      ? globalThis.RuleIdentity.entryId(section.key, entry) === params.entryId
+      : entry.name === params.entry && (!params.group || entry.group === params.group)))) return null;
+    return params;
+  }
+  document.addEventListener("click", event => {
+    const anchor = event.target.closest?.("a");
+    if (!anchor) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey
+      || event.button != null && event.button !== 0) return;
+    const params = previewRoute(anchor);
+    if (!params) return;
+    inNewTab(anchor);
+    const popup = previewDialog(anchor);
+    if (!popup) return;
+    event.preventDefault();
+    void showEntryPreview(popup, params, anchor.href, anchor);
+  });
   let drawVersion = 0;
   function loading(title) {
     reader.replaceChildren();
@@ -1272,6 +1517,7 @@
     }
   }
   async function draw() {
+    closeEntryPreview();
     const version = ++drawVersion;
     const oldInput = document.activeElement?.id;
     const selection = oldInput === "section-search" ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
@@ -1285,6 +1531,7 @@
       picker.value = section?.key || "";
       if (search.value.trim() !== (params.q || "")) search.value = params.q || "";
       const required = params.q ? (sectionByKey.has(params.scope) ? [params.scope] : sections.map(item => item.key)) : section ? [section.key] : [];
+      if (required.includes("geomancy-review") && sectionByKey.has("spells") && !required.includes("spells")) required.push("spells");
       if (required.some(key => !loadedSections.has(key))) {
         loading(params.q ? "Loading search" : "Loading " + section.title.toLowerCase());
         await Promise.all(required.map(loadSection));
@@ -1293,9 +1540,26 @@
       let entry = null;
       if(section && params.entryId)entry=section.entries.find(record=>globalThis.RuleIdentity.entryId(section.key,record)===params.entryId);
       else if(section && params.entry){
-        const matches=section.entries.filter(record=>record.name===params.entry && (!params.group || record.group===params.group));
+        const matches=section.entries.filter(record=>record.name.toLocaleLowerCase()===params.entry.toLocaleLowerCase() && (!params.group || record.group===params.group));
         const unique=new Map(matches.map(record=>[globalThis.RuleIdentity.entryId(section.key,record),record]));
         if(unique.size===1)entry=[...unique.values()][0];
+      }
+      if (!params.q && section?.key === "geomancy-review") {
+        const effective = geomancyReview ? reviewFilters(section, params) : params;
+        const group = browseGroup(section, effective.group || "");
+        const rows = dataBySection.get(section.key).filter(({entry:card}) =>
+          (!group || browseGroup(section, card.group) === group) &&
+          (!effective.level || entryLevel(card) === effective.level) && geomancyReview?.matches(card, effective));
+        const cards = entry ? [entry] : effective.view === "pages" ? [] : matching(rows, effective.filter || "").map(row => row.entry);
+        const contexts = [...new Set([
+          ...cards.filter(card => card.details?.review_kind === "rule-question").map(card => card.details.review_origin.section),
+          ...(cards.some(card => card.details?.summons?.length && !hasReviewBuilder(card)) ? ["monsters"] : [])])]
+          .filter(key => sectionByKey.has(key) && !loadedSections.has(key));
+        if (contexts.length) {
+          loading("Loading current rules for review");
+          await Promise.all(contexts.map(loadSection));
+          if (version !== drawVersion) return false;
+        }
       }
       if (!params.q && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");
@@ -1336,7 +1600,7 @@
     const query = search.value.trim();
     const current = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     if (!query && !current.q) return;
-    openFilters(query ? {q: query, scope: current.scope, sort: current.sort} : {}, Object.hasOwn(current, "q"));
+    openFilters(query ? {q: query, scope: current.scope, sort: current.sort, limit: current.limit} : {}, Object.hasOwn(current, "q"));
   }
   search.addEventListener("input", searchAll);
   byId("search-form").addEventListener("submit", e => { e.preventDefault(); searchAll(); });

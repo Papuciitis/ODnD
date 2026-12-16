@@ -4,6 +4,30 @@ The manual keeps its creature profiles in canonical family files, including spel
 
 Each creature has one complete current definition. Original imports are reference evidence under `reference/monsters/`, outside published rules. The old shared `custom.yaml` replacement layer is retired. See [source organization](monster-organization.md) and [adding creatures](../data/monsters/README.md).
 
+Write ordinary attack damage as dice when the source supplies them, without a redundant fixed average: use `3d4 + 6 necrotic damage`. Keep effects that explicitly deal a fixed amount, flat modifiers, healing, damage reduction and original source evidence as written. Do not invent a damage die for an incomplete rule.
+
+## Field dossier display
+
+The shared reader puts complete HP, AC, Block and Speed values in a strip above the statblock. Abilities and defences form a reference column beside wider spellcasting and actions. Traits use the wider column when their text exceeds the other ordinary combat content; otherwise they remain in the reference column. Casting and additional rules count toward this comparison, so already-balanced profiles keep their arrangement. Legendary, mythic, lair and regional rules follow below. The same presentation serves standalone creatures, expandable lists, summons and editor previews, stacking to fit each available width and retaining print support.
+
+Casting instructions, slot expressions, innate spell lists and other authored casting fields remain with the spellcasting profile. Current spell links and their complete reference rules remain available. No game statistics or descriptions are abbreviated to fit the layout. Optional lore, evidence and Block explanations retain their existing disclosures. The embedded fonts also work in portable HTML without network access.
+
+## Ability lists
+
+For abilities with several rays, breath types, riders or roll outcomes, keep the shared action/targeting rules first, then put each option on its own bullet line in a literal description. Use `*`, `-` or `•` followed by a space. An option's label before a colon appears in bold; indent wrapped lines by two spaces to keep them in the same option. A blank line ends the list, so shared restrictions can follow as their own paragraph. The normal monster editor and complete-family YAML export retain this formatting. Ordinary descriptions remain ordinary prose.
+
+```yaml
+  - name: Eye Rays
+    description: |-
+      Action; choose two different rays against different visible creatures within 60 ft.
+
+      * Freeze: Resolve the printed save and cold damage.
+      * Ice: Resolve the printed save and Snared procedure.
+        Keep the escape checks with this option.
+
+      These save-only rays cannot be Blocked.
+```
+
 ## Conversion conventions
 
 For compatible 5e imports, printed creature AC, HP, speed, attacks and six abilities remain fixed monster statistics. Other systems require explicit conversions: see [Mixed-system conversions](cross-system-monsters.md) for eight-attribute ratings, legacy d20 level/BAB bonuses, equipment and legacy conditions. Block follows the current combat rules; natural armor alone does not grant armor training or additional Block. Ordinary proficient attacks show Block DC equal to their attack bonus plus 8, subject to explicit weapon or feature exceptions. Damage and attached on-strike effects require an unblocked strike; effects resolved solely by saving throws cannot be Blocked.
@@ -89,3 +113,43 @@ The fourth source step adds five plants, five oozes and six spiders. Their sourc
 ## Storm ogres, armed brutes and trolls
 
 The fifth source step adds nine ogre-family profiles and two completed troll variants in a new Trolls family. The [addition guide](creature-source-additions.md#storm-ogres-armed-brutes-and-trolls) records PDF verification, inherited chassis/overrides, the SRD Troll donor and current Block/condition/lair conversions. The existing River Troll in Giants remains separate.
+
+## Ratfolk warbands and weapon crews
+
+The sixth reviewed source step activates the Ratfolk family with twelve complete specialists, infantry, commander and weapon-crew profiles. The [addition guide](creature-source-additions.md#ratfolk-warbands-and-weapon-crews) records source checks, fixed-stat anomalies, shared crew handling and the current Block/condition/command conversions.
+
+## Fungal mawbeasts and strange vermin
+
+The seventh reviewed source step adds eight creatures, including three profiles in the new Fungal Mawbeasts family. The [addition guide](creature-source-additions.md#fungal-mawbeasts-and-strange-vermin) records verified source cores, exact random movement, bounded jaw/stomach procedures, permanent equipment corrosion, cloud timing and current Block/condition conversions.
+
+## Tomb sentinels and living constructs
+
+The eighth reviewed source step adds seven construct profiles. The [addition guide](creature-source-additions.md#tomb-sentinels-and-living-constructs) records the verified Stone Golem donor, retained source cores and creature-specific immunities, healing/slot drain, gaze injury, gliding, legendary budgets and current Block/condition conversions.
+
+## Barrow spirits and vampiric horrors
+
+The ninth reviewed source step adds eight complete undead profiles. The [addition guide](creature-source-additions.md#barrow-spirits-and-vampiric-horrors) records printed discrepancies, current Ethereal/Block/conditions, wheel and claw repeats, aura/wail/shriek differences, vampire drain/regeneration and explicit procedural completions.
+
+## Marsh, sea and grotto predators
+
+The tenth reviewed source step adds six complete monstrosity profiles. The [addition guide](creature-source-additions.md#marsh-sea-and-grotto-predators) records verified source cores, head/reaction accounting, clamp recovery, bite healing, stench, legendary actions, hit-triggered marks/weakening, and declared source completions.
+
+## Primeval behemoths and winged hunters
+
+The eleventh reviewed source step adds six complete monstrosity profiles. The [addition guide](creature-source-additions.md#primeval-behemoths-and-winged-hunters) records the verified Etherealness timing reference, retained numerical exceptions, relic/charge/feeding procedures, self-hit/fear handling, physical damage reduction and frozen-orb targeting.
+
+## Mutants and deep-dungeon horrors
+
+The twelfth reviewed source step adds six profiles across Fiends, Aberrations, Monstrosities, Humanoid Horrors and Dragons. The [addition guide](creature-source-additions.md#mutants-and-deep-dungeon-horrors) records exact source cores, corrosion/swallowing, random movement/control, shield formation/weapon regeneration, hold restrictions and dragon defenses/burrowing.
+
+The [Mistfolk marsh-clan batch](creature-source-additions.md#mistfolk-marsh-clans) activates the Mistfolk family with Warrior, Cursecaster and Noble; its 17 spell mappings and source evidence remain with those profiles.
+
+The [arcane predator and mutation-horror batch](creature-source-additions.md#arcane-predators-and-mutation-horrors) adds Cyclopean Mage-Hunter, Mutation Vortex Beast and Prismatic Ooze to their canonical families, including a link to the existing Unstable Flesh Mutant replacement.
+
+The [twelve-creature wild-folk/fey batch](creature-source-additions.md#wild-folk-fey-and-forest-guardians) activates Bogfolk, Crocodilefolk and Grovefolk. [Cursecaster spells and pending drafts](cursecaster-spells-and-review.md) records its existing-compendium loadout and the ten ODnD proposals awaiting V.
+
+The [fifteen lore adaptations](lore-creatures.md) document online origins, recovered rules and explicitly authored completions in their canonical families.
+
+The [24 ocular adaptations](contents-creatures.md) document independently researched legacy rules, refined current names/placements and explicit authored completions for the former contents-only queue.
+
+The [15 sparse-theme additions](sparse-theme-creatures.md) start with the least-populated encounter themes, with exact coverage counts, mixed-source conversions and the new Apefolk/Lizardfolk families.

@@ -1,0 +1,52 @@
+section: monsters
+entries:
+- name: Kobold Ambusher
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=31
+  meta: Small humanoid, unaligned
+  size: Small
+  type: humanoid
+  alignment: unaligned
+  cr: '1'
+  ac: '17'
+  hp: '21'
+  speed: 35 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '14'
+    dex: '18'
+    con: '12'
+    int: '12'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common, Draconic
+  traits:
+  - name: Ambush Damage
+    description: |-
+      Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
+  actions:
+  - name: Light Crossbow
+    description: |-
+      Ranged attack: +6 to hit, range 100/200 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Light, Reload III (action), Bolt DC 10 (STR check each reload). Source automatic/rapid reload is not free.
+  - name: Dagger
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. Agile, Light, Swift, Throw 20/40.
+  - name: Short Sword
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Balanced, Light, Swift, Versatile 1d8.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +6 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +2, DEX +4, CON +1, INT +1, WIS +3, CHA +0
+  equipment: Leather; Light crossbow; Dagger; Short sword; thieves' tools
+  bonus_actions:
+  - name: Quick Hide
+    description: Takes Hide as a bonus action when normal hiding requirements are met.
+  encounter_theme: Settlements & roads
+  source_naming:
+    original_name: Kobold Slyblade
+    previous_names:
+    - Kobold Slyblade
+    note: Reusable encounter title; stable identity and combat statistics retained.

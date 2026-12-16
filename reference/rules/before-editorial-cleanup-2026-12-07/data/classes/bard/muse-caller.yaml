@@ -1,0 +1,58 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/bard-x/muse-whisperer
+- name: Muse caller
+  group: Bard archetypes
+  also_known_as: Muse-whisperer
+  description: While the magi and the priests may argue over the nature of the gods, and warlocks and mystics speak of spirits
+    that move the world in ways unknown, some subtle souls instead tread the narrow path to find that which persists among
+    the common folk and goes unseen by more crude beings. A follower of such notions often call them muses, as they are
+    neither will, nor being, but they move the souls of mortals nonetheless and live on eternal in their art and stories.
+  sections:
+  - name: Inner muse
+    rules: At 7th Bard level, pick an inner muse from the selection below, gaining both a boon, and a musing which is an
+      ability which can be used during a rest.
+  - name: The Witness
+    rules: |-
+      description
+
+      Boon: You can learn an extra level 1 and level 3 talent spell. These do not count towards the maximum number of spells known, and the DC of learning new bard spells is reduced by 1.
+
+      Musing: You may spend 1 rest die or inspiration dice to gain advantage on checks made to determine lore, examine artifacts, or investigate or observe societal aspects during the rest.
+  - name: The Songbird
+    rules: |-
+      description
+
+      Boon: You may make performance checks in place of handle animal checks.
+
+      Musing: You can spend 2 inspiration dice during a rest (after they are restored) to restore 1 rest die to all allies. When you do so, roll the bardic inspiration dice, and restore that much health to allies, distributed in a manner of your choosing.
+  - name: The Glorious Will
+    rules: |-
+      description
+
+      Boon: You may grant an ally up to 1 more bardic inspiration dice at a time. (By default it an ally cannot have more than 1.) An ally may spend a rest die to apply both inspiration dice at the same time.
+
+      Musing: You may spend 1 rest die and 1 inspiration die during a rest to grant yourself a +1 bonus to all d20 rolls until next rest.
+  - name: The Spirit of Beauty
+    rules: |-
+      description
+
+      Boon: You can learn an extra level 1 and level 3 talent spell. These do not count towards the maximum number of spells known, and the DC of learning new bard spells is reduced by 1.
+
+      Musing: You may spend 1 rest die or inspiration dice to gain advantage on checks made to determine lore, examine artifacts, or investigate or observe societal aspects during the rest.
+  - name: The Fearless Love
+    rules: |-
+      description
+
+      Boon: You regain 1 inspiration die or 1 rest die whenever you pacify or befriend a meaningful foe or beast (Subject to GM,) or whenever you end a meaningful conflict among allies (Subject to GM.)
+
+      Musing: You can spend 1 inspiration die and 1 rest die during a rest to remove a curse or affliction from an ally or yourself without requiring a save or checks. This requires spending a 1 hour ritual with them where you discuss the nature of life, love, and the soul.
+  - name: The Revelry
+    rules: |-
+      description
+
+      Boon: You can spend 1 rest die, and either 1 inspiration die or 1 talent spell slot as an action to grant an ally within 30 ft advantage on an attack roll, or any roll that can benefit from your bardic inspiration dice
+
+      Musing: You may spend 1 rest die, 1 talent spell slot, and 1 inspiration die to grant yourself an extra attack and a +2 bonus to death saves until your next rest.
+  - name: True expression
+    rules: The draft supplies a heading without rules text.

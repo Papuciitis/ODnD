@@ -1,6 +1,6 @@
 # Rules review decisions
 
-The YAML under `data/` remains the rules source. The existing Git rule takes precedence over a matching draft rule, as described in [README](../README.md#rules-sources) and [COVERAGE](../COVERAGE.md). This review records decisions still needed; it does not supply missing rules or change balance.
+The YAML under `data/` remains the rules source. The existing Git rule takes precedence over a matching draft rule, as described in [README](../README.md#rules-sources) and [COVERAGE](coverage.md). This review records decisions still needed; it does not supply missing rules or change balance.
 
 The text cleanup audited the 66 existing YAML files and 1,268 compiled entries. It corrected contextual apostrophes, duplicated words, singular *die*, obvious grammar, sentence capitalization, and missing spaces. Entry names, groups, feature headings, option labels, numeric values, and stat fields were preserved. All cantrip files were left unchanged at the author's request. UTF-8 decoding found no replacement characters or common mojibake, so no encoding replacement was needed.
 

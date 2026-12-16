@@ -1,5 +1,41 @@
 section: monsters
 entries:
+- name: Earth Guardian
+  group: Recovered elemental guardians
+  reference: |-
+    GPT discussion / 2023-06-08 / Earth Guardian (Sequoia Bark Elemental); recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Elemental forces
+  meta: Large elemental, neutral
+  size: Large
+  type: elemental
+  alignment: neutral
+  cr: '5'
+  ac: '16'
+  hp: '95'
+  speed: 30 ft., burrow 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '20'
+    dex: '8'
+    con: '18'
+    int: '5'
+    wis: '10'
+    cha: '5'
+  proficiency_bonus: '+3'
+  senses: darkvision 60 ft., tremorsense 60 ft., passive Perception 10
+  languages: Terran
+  traits: []
+  actions:
+  - name: Slam
+    description: 'Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 bludgeoning
+      damage.'
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
+  damage_immunities: poison
+  damage_vulnerabilities: sonic
+  condition_immunities: Exhausted, Paralyzed, Poisoned
 - name: Forest Guardian
   group: Recovered elemental guardians
   reference: |-
@@ -111,42 +147,6 @@ entries:
   damage_resistances: sonic, lightning; bludgeoning, piercing and slashing from nonmagical attacks
   damage_immunities: poison
   condition_immunities: Poisoned
-- name: Earth Guardian
-  group: Recovered elemental guardians
-  reference: |-
-    GPT discussion / 2023-06-08 / Earth Guardian (Sequoia Bark Elemental); recovered summaries in the 2026-11-27 monster conversation
-  encounter_theme: Elemental forces
-  meta: Large elemental, neutral
-  size: Large
-  type: elemental
-  alignment: neutral
-  cr: '5'
-  ac: '16'
-  hp: '95'
-  speed: 30 ft., burrow 30 ft.
-  block: 0 / -1 check
-  abilities:
-    str: '20'
-    dex: '8'
-    con: '18'
-    int: '5'
-    wis: '10'
-    cha: '5'
-  proficiency_bonus: '+3'
-  senses: darkvision 60 ft., tremorsense 60 ft., passive Perception 10
-  languages: Terran
-  traits: []
-  actions:
-  - name: Slam
-    description: 'Melee attack: +8 to hit, reach 10 ft., one target; Block DC 16. Unblocked strike: 2d8 + 5 bludgeoning
-      damage.'
-  ability_score_status: sourced
-  block_rules: |-
-    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
-  damage_resistances: bludgeoning, piercing and slashing from nonmagical attacks
-  damage_immunities: poison
-  damage_vulnerabilities: sonic
-  condition_immunities: Exhausted, Paralyzed, Poisoned
 - name: Underground Guardian
   group: Recovered elemental guardians
   reference: |-
@@ -175,18 +175,18 @@ entries:
   languages: understands Terran but cannot speak
   traits: []
   actions:
+  - name: "Shape Earth"
+    description: |-
+      As an action, move or shape up to a 5-ft. cube of loose earth within 30 ft. Cannot move creatures, cause damage, or undermine a structure. It remains until disturbed.
   - name: Slam
     description: 'Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 2d8 + 3 bludgeoning
       damage.'
-  - name: Tremor (3/day)
-    description: |-
-      Creatures other than the guardian on ground within 10 ft.; DC 11 Dexterity save. Failure: 1d6 bludgeoning damage; Prone. Success: no damage or condition. Saving-throw-only damage cannot be Blocked. The area becomes difficult terrain for 1 minute.
-  - name: Spore Thorns (3/day)
+  - name: "Spore Thorns (3/Day)"
     description: |-
       A 10-ft.-radius patch of ground within 30 ft.; DC 11 Dexterity save. Failure: 2d4 piercing damage; Snared until the end of its next turn. Success: half damage and no Snared. Saving-throw-only damage cannot be Blocked. The patch remains difficult terrain for 1 minute; creating another patch ends the previous one.
-  - name: Shape earth
+  - name: "Tremor (3/Day)"
     description: |-
-      As an action, move or shape up to a 5-ft. cube of loose earth within 30 ft. Cannot move creatures, cause damage, or undermine a structure. It remains until disturbed.
+      Creatures other than the guardian on ground within 10 ft.; DC 11 Dexterity save. Failure: 1d6 bludgeoning damage; Prone. Success: no damage or condition. Saving-throw-only damage cannot be Blocked. The area becomes difficult terrain for 1 minute.
   ability_score_status: sourced
   block_rules: |-
     Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.

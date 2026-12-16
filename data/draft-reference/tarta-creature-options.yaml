@@ -1,12 +1,9 @@
 section: rules
 entries:
-- name: Tarta creature options
+- name: "Tarta Creature Options"
   group: Tarta Homebrewery - Creature options
-  description: Choose these as standalone monsters, NPCs, companions or possible summon forms when an existing rule
-    or the GM allows it. Each has its own monster page and editable statblock. This collection does not grant a
-    new spell, summoning power, class feature or extra character resource. For a controlled companion, use the existing
-    effect’s activation, resource cost, control limits and duration; otherwise the creature acts as an ordinary
-    independent monster. Variable duplicate templates require a selected model creature's profile.
+  description: |-
+    Choose these as standalone monsters, NPCs, companions or possible summon forms when an existing rule or the GM allows it. Each has its own monster page and editable statblock. This collection does not grant a new spell, summoning power, class feature or extra character resource. For a controlled companion, use the existing effect’s activation, resource cost, control limits and duration; otherwise the creature acts as an ordinary independent monster. Variable duplicate templates require a selected model creature's profile.
   summon_label: Creature options
   summons:
   - monster: Dirt Mite
@@ -43,7 +40,7 @@ entries:
   - monster: Colossal Sand Golem
   - monster: Thorn Spitter
   - monster: Rockplica duplicate
-  - monster: Stone illusion duplicate
+  - monster: "Stone Illusion Duplicate"
   source_ref: draft2.pdf / PDF pages 8, 14-26, 59-63, 71, 78; duplicate templates pages 34 and 57
   conversion_notes:
   - The original creating-spell names and class context remain historical source notes inside each monster. They

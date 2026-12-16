@@ -1,0 +1,362 @@
+{
+  "baseline": "9aa26ad6adc0ebc38fd7a7d72e5148404524e945",
+  "scope": "Native class and race YAML corrections for feedback export 6; no feat correction was present among these incoming records.",
+  "source_fields": [
+    {
+      "file": "data/classes/alchemist/base.yaml",
+      "changes": [
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            10,
+            "rules"
+          ],
+          "previous": "At 4th alchemist level, choose your first Alchemist archetype from those available at your Alchemist level.",
+          "current": "At 4th level, choose your 1st archetype."
+        },
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            11,
+            "rules"
+          ],
+          "previous": "At 7th alchemist level, choose a second Alchemist archetype available at your level that you have not already chosen.",
+          "current": "At 7th level, choose your 2nd archetype."
+        },
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            13,
+            "rules"
+          ],
+          "previous": "At 10th alchemist level, choose a third Alchemist archetype available at your level that you have not already chosen.",
+          "current": "At 10th level, choose your 3rd archetype."
+        }
+      ]
+    },
+    {
+      "file": "data/classes/alchemist/brewer.yaml",
+      "changes": [
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            3,
+            "options",
+            4,
+            "rules"
+          ],
+          "previous": "Sacrifice 1 extra AP and 4 spectral essences. Functions as a mana potion: When consumed do one of the following: Regain use of a per-rest ability, restore 1d2 rest dice, restore 1d4+1 levels worth of spell slots, gain a +2 bonus to damaged creatures.",
+          "current": "Sacrifice 1 extra AP and 4 spectral essences. Functions as a mana potion: When consumed do one of the following: Regain use of a per-rest ability, restore 1d2 rest dice, restore 1d4+1 levels worth of spell slots."
+        }
+      ]
+    },
+    {
+      "file": "data/classes/bard/empath.yaml",
+      "changes": [
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            9,
+            "options",
+            10,
+            "rules"
+          ],
+          "previous": "Per unexhausted memory mark, gain a +1 bonus\n",
+          "current": "Per unexhausted memory mark, gain a +1 bonus to initiative checks.\n"
+        }
+      ]
+    },
+    {
+      "file": "data/classes/fighter/base.yaml",
+      "changes": [
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            3,
+            "skills",
+            1,
+            "children",
+            2,
+            "children",
+            1,
+            "rules"
+          ],
+          "previous": "You may choose to reduce an incoming critical attack's damage by half while wearing medium or heavy armor, but this incurs a -1 penalty to it. This can be repaired with smith's tools.",
+          "current": "You may choose to reduce an incoming critical attack's damage by half while wearing medium or heavy armor, but the armor gains a -1 item penalty, reducing its AC and the Block it grants at the start of combat by 1. This can be repaired with smith's tools."
+        },
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            3,
+            "skills",
+            2,
+            "children",
+            0,
+            "children",
+            1,
+            "rules"
+          ],
+          "previous": "You can opt to make a <strong>Concussive throw</strong> when making a thrown weapon attack which deals bludgeoning or piercing damage. The attack stuns the target for 1 round instead of critically striking. This only applies to direct attacks, and not splash or AoE effects.",
+          "current": "When a direct thrown weapon attack that deals bludgeoning or piercing damage critically hits, you may make a <strong>Concussive throw</strong>, stunning the target for 1 round instead of dealing critical damage. This does not apply to splash or AoE effects."
+        },
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            3,
+            "skills",
+            3,
+            "children",
+            2,
+            "children",
+            0,
+            "rules"
+          ],
+          "previous": "When critically striking an enemy, you may spend a bonus reaction or move action to make them <strong>exposed</strong>, granting the next attack against them advantage. This applies to all weapons you wield.",
+          "current": "When critically striking an enemy on your turn, you may spend a bonus action or move action to make them <strong>exposed</strong>, granting the next attack against them advantage. This applies to all weapons you wield."
+        }
+      ]
+    },
+    {
+      "file": "data/classes/sorcerer/evoker.yaml",
+      "changes": [
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            2,
+            "options",
+            10,
+            "rules"
+          ],
+          "previous": "Spells that deal your power of choice damage gain an extra benefit that triggers if the spell has an attack component which critically hits, or a save component that is critically failed by the caster. This effect is on top of any other critical hit or failure effects the spell might have:\n  * Fire - Targets are ignited, becoming on fire.\n  * Cold - Targets are winded for 1 round and take 1 damage to fatigue.\n  * Lightning - Targets are stunned for 1 round.\n  * Force - Targets are either knocked prone, disarmed, or pushed back 5 ft.",
+          "current": "Spells that deal your power of choice damage gain an extra benefit that triggers if the spell has an attack component which critically hits, or a save component that is critically failed by the target. This effect is on top of any other critical hit or failure effects the spell might have:\n  * Fire - Targets are ignited, becoming on fire.\n  * Cold - Targets are winded for 1 round and take 1 damage to fatigue.\n  * Lightning - Targets are stunned for 1 round.\n  * Force - Targets are either knocked prone, disarmed, or pushed back 5 ft."
+        }
+      ]
+    },
+    {
+      "file": "data/classes/sorcerer/graymage.yaml",
+      "changes": [
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            2,
+            "rules"
+          ],
+          "previous": "At 6th sorcerer level, if you have 1 racial trait, gain a +1 background, class or archetype feature, or feat induced penalty (Such as the sorcerer trait downsides), remove it.\n\nOnly applies to one penalty (1 stat, or conditional/categorical penalty.)",
+          "current": "At 6th sorcerer level, choose one penalty you have from a racial trait, background, class or archetype feature, or feat. Improve that trait or feature by removing the penalty. For example, you can remove a sorcerer trait's downside or remove the Goblin's Hopeless trait entirely.\n\nThis applies to one penalty: either a penalty to one statistic or one conditional or categorical penalty."
+        },
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            4,
+            "rules"
+          ],
+          "previous": "At 7th sorcerer level, if you have 1 racial trait, gain a +1 background, class or archetype feature, or feat induced penalty (Such as the sorcerer trait downsides), remove it.\n\nOnly applies to one penalty (1 stat, or conditional/categorical penalty.)",
+          "current": "At 7th sorcerer level, choose one penalty you have from a racial trait, background, class or archetype feature, or feat. Improve that trait or feature by removing the penalty. For example, you can remove a sorcerer trait's downside or remove the Goblin's Hopeless trait entirely.\n\nThis applies to one penalty: either a penalty to one statistic or one conditional or categorical penalty."
+        },
+        {
+          "field": [
+            "entries",
+            0,
+            "sections",
+            5,
+            "rules"
+          ],
+          "previous": "At 8th sorcerer level, if you have 1 racial trait, gain a +1 background, class or archetype feature, or feat induced penalty (Such as the sorcerer trait downsides), remove it.\n\nOnly applies to one penalty (1 stat, or conditional/categorical penalty.)",
+          "current": "At 8th sorcerer level, choose one penalty you have from a racial trait, background, class or archetype feature, or feat. Improve that trait or feature by removing the penalty. For example, you can remove a sorcerer trait's downside or remove the Goblin's Hopeless trait entirely.\n\nThis applies to one penalty: either a penalty to one statistic or one conditional or categorical penalty."
+        }
+      ]
+    },
+    {
+      "file": "data/races.yml",
+      "changes": [
+        {
+          "field": [
+            "entries",
+            5,
+            "traits",
+            1,
+            "minitrait_list",
+            1,
+            "automation",
+            "notes",
+            1
+          ],
+          "previous": "Start with one maximum elemental magic point, add one at levels 2, 4 and 6, and regain up to two per rest.",
+          "current": "Start with one maximum elemental magic point, add one at character levels 2, 4 and 6, and regain up to two per rest."
+        },
+        {
+          "field": [
+            "entries",
+            5,
+            "traits",
+            1,
+            "minitrait_list",
+            1,
+            "rules"
+          ],
+          "previous": "At lvl 1, you have 1 elemental magic point (EMP.) At 1/3/5/7 character lvl you gain a new upgrade: At lvl 1 - Learn a cantrip and lvl 1 spell of choice. At lvl 3/5/7 you learn an extra lvl 1/2/3 spell, accordingly. Casting these spells requires expending existing spell slots or spell points from classes, by spending 2 rest dice per level of the spell, or by spending 1 elemental magic point per level of the spell. You gain +1 max EMP at 2/4/6 lvl increase max EMP by 1. You regain up to 2 EMP per rest.",
+          "current": "At lvl 1, you have 1 elemental magic point (EMP.) At 1/3/5/7 character lvl you gain a new upgrade: At lvl 1 - Learn a cantrip and lvl 1 spell of choice. At lvl 3/5/7 you learn an extra lvl 1/2/3 spell, accordingly. Casting these spells requires expending existing spell slots or spell points from classes, by spending 2 rest dice per level of the spell, or by spending 1 elemental magic point per level of the spell. You gain +1 max EMP at 2/4/6 character levels. You regain up to 2 EMP per rest."
+        },
+        {
+          "field": [
+            "entries",
+            11,
+            "traits",
+            1,
+            "minitrait_list",
+            2,
+            "bonuses"
+          ],
+          "previous": null,
+          "current": {
+            "skillBonuses": {
+              "Persuasion": 1,
+              "Insight": 1
+            }
+          }
+        },
+        {
+          "field": [
+            "entries",
+            11,
+            "traits",
+            1,
+            "minitrait_list",
+            2,
+            "rules"
+          ],
+          "previous": "Gain proficiency with a tool and skill of choice. Reduce your hopeless persuasion penalty to only -1.",
+          "current": "Gain proficiency with a tool and skill of choice. Hopeless no longer applies to your Persuasion or Insight checks."
+        }
+      ]
+    }
+  ],
+  "application": [
+    {
+      "name": "Alchemist",
+      "result": "Simplified archetype rules to the exact 4th/7th/10th level wording; native option names, six essence names and all 18 Alchemy Methods names were already capitalized and are preserved."
+    },
+    {
+      "name": "Brewer",
+      "result": "Removed only the broken +2 bonus to damaged creatures from Mana Potion; the 1 AP, four essences, per-rest ability, 1d2 rest dice and 1d4+1 spell-slot alternatives are preserved."
+    },
+    {
+      "name": "Empath",
+      "result": "Premonition gives +1 to initiative checks per unexhausted Memory Mark; no automatic flat bonus or new mark-tracking engine was introduced."
+    },
+    {
+      "name": "Evoker",
+      "result": "Power Mastery triggers on the target critically failing the save; all elemental benefits and numbers are unchanged."
+    },
+    {
+      "name": "Fighter — Fighting Skills Remake",
+      "result": "Armor brace applies a -1 item penalty to armor AC and starting-combat Block; Concussive throw is a critical-hit alternative only; Expose enemy flank spends a bonus or move action on the fighter’s turn only. Existing tree placement and all choices are preserved. Pack tactics is untouched."
+    },
+    {
+      "name": "Ginasi",
+      "result": "Removed duplicated maximum EMP wording; the increase is +1 at character levels 2/4/6, matching the existing manual-resource note and unchanged spell choices."
+    },
+    {
+      "name": "Goblin",
+      "result": "The note answers Civilized: that selected trait cancels Hopeless for Persuasion and Insight using local +1 bonuses. Base Hopeless and Intimidation remain unchanged."
+    },
+    {
+      "name": "Graymage",
+      "result": "Reworded the three Mend Trait features at levels 6/7/8 to remove one existing stat, conditional or categorical downside, with the supplied Sorcerer/Hopeless examples. No new cost, timing, eligibility, or automatic engine was introduced."
+    }
+  ],
+  "preserved": [
+    "All native entry, section, option, skill, and trait names, explicit IDs, choice keys and feature references are identical to the baseline.",
+    "All list lengths, option counts, tree parentage, numeric effect fields and automation are identical to the baseline except the authorized local Civilized cancellation bonuses.",
+    "Fighter Armor brace has no native automation and no incorrect automatic Block-check penalty. Its existing smith’s-tools repair remains.",
+    "Ginasi EMP remains table-managed; the existing notes and spell-grant levels are preserved with character-level wording clarified.",
+    "The common equipment -1/magical-bonus explanation is coordinator-owned."
+  ],
+  "verification": [
+    {
+      "file": "data/classes/alchemist/base.yaml",
+      "yaml": "parsed",
+      "identity_fields_preserved": 40,
+      "all_nonprose_data_preserved_except": null
+    },
+    {
+      "file": "data/classes/alchemist/brewer.yaml",
+      "yaml": "parsed",
+      "identity_fields_preserved": 31,
+      "all_nonprose_data_preserved_except": null
+    },
+    {
+      "file": "data/classes/bard/empath.yaml",
+      "yaml": "parsed",
+      "identity_fields_preserved": 30,
+      "all_nonprose_data_preserved_except": null
+    },
+    {
+      "file": "data/classes/fighter/base.yaml",
+      "yaml": "parsed",
+      "identity_fields_preserved": 110,
+      "all_nonprose_data_preserved_except": null
+    },
+    {
+      "file": "data/classes/sorcerer/evoker.yaml",
+      "yaml": "parsed",
+      "identity_fields_preserved": 38,
+      "all_nonprose_data_preserved_except": null
+    },
+    {
+      "file": "data/classes/sorcerer/graymage.yaml",
+      "yaml": "parsed",
+      "identity_fields_preserved": 20,
+      "all_nonprose_data_preserved_except": null
+    },
+    {
+      "file": "data/races.yml",
+      "yaml": "parsed",
+      "identity_fields_preserved": 195,
+      "all_nonprose_data_preserved_except": "Civilized local +1 Persuasion/+1 Insight cancellation"
+    }
+  ],
+  "bounded_checks": {
+    "yaml_files_parsed": 7,
+    "source_fields_changed": 16,
+    "native_alchemy_method_count": 18,
+    "native_essence_names": [
+      "Necrotic Essence",
+      "Volatile Essence",
+      "Vital Essence",
+      "Caustic Essence",
+      "Spectral Essence",
+      "Warping Essence"
+    ],
+    "git_diff_check": "passed",
+    "builds_or_test_runs": "None; source-only bounded YAML and baseline comparisons as requested."
+  },
+  "remaining_questions": [
+    {
+      "name": "Graymage",
+      "question": "The author remains unsure how useful Mend Trait is; balance review remains open. No missing operational rule was invented."
+    }
+  ]
+}

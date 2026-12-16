@@ -1,0 +1,95 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/monk-x/martial-artist
+- name: "Martial Artist"
+  group: Monk archetypes
+  minimum_level: 4
+  sections:
+  - name: "Greater Flurry"
+    rules: |-
+      At 5th monk level, you may use flurry and spend an extra rest die to grant an extra attack. The extra rest die is refunded alongside the original if the first attack lands.
+  - name: "Martial Techniques"
+    intro: |+
+      At 5th monk level, choose two upgrades from the list below:
+
+    options:
+    - name: "Art of the Knee"
+      rules: |
+        Gain a +3 bonus to saves and block checks vs maneuvers. You can push a creature as a free action once per round.
+    - name: "Blade Dance"
+      rules: |
+        You can spend 3 rest dice while wielding a slashing medium blade, polearm, or similar (Subject to GM) weapon to make three attacks against all creatures within reach of the weapon (An all-creature-cleave, one roll. Any ac below is hit and may attempt to block.)
+    - name: "Block Mastery"
+      rules: |
+        Gain 1 extra block at the start of combat. Gain a +1 bonus to block checks and strength saves. Can be taken multiple times.
+    - name: "Cleansing Method"
+      rules: |
+        You can spend 1 rest die to enhance a melee weapon in your possession as an action, granting it an extra 1d10 radiant damage on hits for 1 minute. This damage is cursed when attacking monstrous, eldritch, undead, or fae creatures, negating healing, and consecrates those slain by it, preventing their use for undeath or eldritch forces. You gain a +1 bonus to saves vs monstrous, eldritch, undead, or fae creature spells and magical abilities.
+    - name: "Defensive Mastery"
+      rules: |
+        Gain a +1 bonus to AC and dexterity saves.
+    - name: "Endurance Training"
+      rules: |
+        Increase max HP by 8. Your rest dice maximum is increased by 1. Gain a +1 bonus to constitution saves.
+      bonuses:
+        restDice: 1
+    - name: "Instinctive Combat"
+      rules: |
+        You can ignore blindness, deafness, or invisibility when making melee attacks within 10 ft. Gain a +1 bonus to wisdom.
+    - name: "Leaping Strikes"
+      rules: |
+        Your unarmed and melee weapon attacks can target creatures 5 feet further, allowing you to leap and strike them with every hit. Any attacks of opportunity made against you while leaping have disadvantage. Per dexterity modifier above 2, increase the distance by 5 ft.
+    - name: "Lightning Strikes"
+      rules: |
+        If two of your flurry attacks hit in one turn, you gain an extra flurry attack. This cannot trigger more than once per turn.
+    - name: "Robed Warrior"
+      rules: |
+        Gain proficiency progression in light armor > medium armor > heavy armor, and progress the category of armor that flow can apply with to light > medium > heavy. Gain proficiency with either a weapon group of choice or heavy shields.
+    - name: "Salvo Attack"
+      rules: |
+        You can choose to alter flurry when spending its rest dice, causing it to apply double the extra attacks, but only for thrown or ranged weapons. Reduce the reload property of weapons by 1 when using flurry.
+    - name: "Tool Weapon Mastery"
+      rules: |
+        You gain a +2 bonus to maneuver attacks and the DC of maneuvers made with weapons that have the tool property. Gain a +1 bonus to attacks made with weapons with the tool property. The tool property grants a +1 extra bonus.
+    - name: "Wall-Runner"
+      rules: |
+        You can scale a wall horizontally up to your movement speed, you can wall-hug while descending to ignore fall damage. Gain a +1 bonus to dexterity.
+    - name: "Way of the Fist"
+      rules: |
+        Your unarmed strike damage dice are increased by 1 size category. Gain a +1 bonus to block checks and AC while unarmed. Can be taken multiple times to increase dice size and block DC further, up to a maximum damage of 1d12.
+    - name: "Weapon Art"
+      rules: |-
+        Choose 4 weapon groups, gain proficiency if not proficient. Gain a +1 bonus to attack and damage rolls with them. 3 times per combat, you can ignore one bonus action cost for a weapon maneuver with chosen weapons.
+    - name: "Wind-Walker"
+      rules: |-
+        Increase your movement speed and jump distance by 10 ft. Gain a +1 bonus to dexterity.
+
+        At 6th monk level gain 2 extra upgrades.
+
+        At 7th character level, gain an extra upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: "Martial Techniques"
+          group: Choose features
+        countByLevel:
+        - level: 5
+          count: 0
+        - level: 6
+          count: 2
+      grants:
+      - target:
+          feature: "Martial Techniques"
+          group: Choose features
+        when:
+          level: 7
+          basis: character
+  - name: "Expanded Martial Arts"
+    rules: At 6th monk level, choose an extra upgrade from the Martial Arts (monk 1) list.
+  - name: "Mastered Form"
+    rules: At 6th monk level, you gain a +1 bonus to all physical ability scores.
+    bonuses:
+      abilities:
+        str: 1
+        dex: 1
+        con: 1

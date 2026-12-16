@@ -10,6 +10,12 @@ Start with [Authoring tabletop content](docs/content-authoring.md). Keep readabl
 
 [Spell YAML](docs/spell-yaml.md) follows V's self-contained format: tradition and level, tag lists, named upgrades with their own rules, and `summon_links` to canonical creature profiles.
 
+[Pending reviews](https://papuciitis.github.io/ODnD/index.html#section=geomancy-review) includes complete spreadsheet/current-spell comparisons, a coverage list for every supplied worksheet row, and author questions about current rules. Choose **Rule questions** to see what is unclear beside the full current rule and its source link. Use Approved, Rejected or More review and add notes. Feedback autosaves in that browser; Export backup / Import backup shares it between people or browsers. It does not change published rules. The original workbook and inspected title matches are kept [outside the site](reference/spells/workbook/README.md).
+
+Excel spells missing from the site have been added to the normal spell list in `data/spells/workbook-*.yaml`. Edit their readable rules, passives and upgrades there; the workbook backup is reference evidence. Existing alternative versions stay in Pending reviews. Incomplete source entries display a draft note.
+
+The applied author feedback now publishes approved spell versions and removes completed or rejected reviews from the queue. Remaining cards show shared author notes alongside personal browser feedback. See [applying review feedback](docs/review-feedback.md) for the current decision file, original export and authoring workflow.
+
 Optional client choices and effects use `automation:` beside their rule or option; class-list layouts can sit beside their feature too. Base-class casting and progression use `class_mechanics:` beside that class's sections. Open-ended exceptions can use player records and table adjustments. Start with the short [bonuses and choices examples](docs/character-automation.md); the [technical field reference](docs/character-automation-reference.md) and [class fields](docs/character-class-profiles.md) cover less common declarations.
 
 Shared skills, ability math, magic traditions and ordinary calculation parameters come from `data/rules-config.yaml`. Item-specific numbers belong on the item. See [Shared rule definitions](docs/shared-rule-definitions.md).
@@ -40,13 +46,33 @@ Workbook creature imports are staging material: `python scripts/import_monsters.
 
 On this machine, **Documents\Vara-DnD** is the canonical Git repository. The Codex app folder **Documents\ChatGPT\Vara DnD** is a Windows directory junction pointing to that same repository. Editing either path edits the same files. The junction is a machine-local arrangement; Git does not store it, and another computer only needs an ordinary clone.
 
-The tracked sources are `data/` for the rules, `web/` for the interface, and `build.py` / `compiler.py` / `character_rules.py` for the build and character metadata. Generated `site/`, local `.venv/`, and Python caches are ignored by Git. Edit the sources rather than `site/`, because rebuilding replaces the generated pages and data. Character saves live in the browser, outside this repository.
+The tracked sources are `data/` for the rules, `web/` for the interface, and `odnd/` for the Python build and character calculations. Generated `site/`, local `.venv/`, and Python caches are ignored by Git. Edit the sources rather than `site/`, because rebuilding replaces the generated pages and data. Character saves live in the browser, outside this repository.
+
+## Repository folders
+
+| Folder or file | Purpose |
+| --- | --- |
+| `data/` | Editable game rules and their local stat effects. |
+| `web/` | Compendium, character sheet and browser interface. |
+| `odnd/catalog/` | YAML compilation, shared rule definitions and content links. |
+| `odnd/character/` | Character calculations, choices, training, actions and class mechanics. |
+| `odnd/sources/` | Readers for class, race, background, feat, spell and item YAML formats. |
+| `odnd/monsters/` | Creature names, themes, source evidence and provenance. |
+| `odnd/reviews/` | Elf, hex and geomancy review metadata and retired-page redirects. |
+| `odnd/build.py` | Static-site build, run with `python -m odnd.build` from the repository root. |
+| `scripts/` | Windows opening helper, creature importers and other command-line tools. |
+| `scripts/excel/` | Standalone Excel workbook scripts; the former `testest` is `material-traceability.ts`. |
+| `docs/` | Authoring and technical guides, including [source coverage](docs/coverage.md). |
+| `reference/` | Original evidence, imports and backups outside the published site. |
+| `tests/` | Python and browser regression checks. |
+
+The launchers, README, patch notes, AI instructions, AI findings, minor-change notes and data-change report stay at the root for easy access. The Python package runs directly from this checkout; no package installation step is needed.
 
 ## How rules reach the pages
 
 1. **YAML:** `data/` holds the authoritative rule text, tables, ordinary stat fields and canonical creature families.
-2. **Compiler:** `compiler.py` validates and combines the collections. `character_rules.py` derives builder metadata from that same catalog; `character_automation.py` and `class_mechanics.py` validate declarations and resolve their source entries, choices and tables.
-3. **Build:** `build.py` writes `site/data/catalog-manifest.json`, a versioned JSON file for each section, and a separate builder metadata JSON file. Styles, scripts, and JSON payloads have content hashes in their filenames.
+2. **Compiler:** `odnd/catalog/compiler.py` validates and combines the collections. `odnd/character/character_rules.py` derives builder metadata from that same catalog; `odnd/character/character_automation.py` and `odnd/character/class_mechanics.py` validate declarations and resolve their source entries, choices and tables.
+3. **Build:** `odnd/build.py` writes `site/data/catalog-manifest.json`, a versioned JSON file for each section, and a separate builder metadata JSON file. Styles, scripts, and JSON payloads have content hashes in their filenames.
 4. **Reader and builder:** the hosted reader requests a section when it is needed; **Search all rules** loads the full catalog. The character sheet loads its builder metadata separately. Direct disk use of the root pages loads the generated portable catalog script, which supplies the same catalog and metadata. The optional standalone pages embed the catalog, metadata, styles, and scripts.
 
 Both outputs use the same rule definitions. The JSON and HTML are generated views of YAML.
@@ -108,9 +134,11 @@ Automatic damage passes through **Arcane Health → Temp HP → HP**; manual poo
 
 The compendium index groups sections by use. Choose a section or use **Search all rules** to find a name or phrase. The class overview links each base class and expands its archetypes. Races start as an expandable list for comparison; races, feats and backgrounds can switch between **Pages** and **Expandable list**. Entry pages offer **Previous** and **Next** within their own group and item category.
 
+Use **Results per page** to show 24, 50, 100 or **All** matches in paginated lists and global search. Bookmarks retain the selected list size along with filters and sorting.
+
 Items are organized into Weapons, Armor & shields, Items, Consumables, Materials, and Special plants & fungi. The Weapons view can expand training type, melee/ranged use, and weapon family, or switch to ordinary pages. These are display categories; source groups and saved item references stay unchanged.
 
-The reader's spell filter offers four classes of magic: Arcane, Oath, Occult and Mystic, each including spells and cantrips. Select level 0 for cantrips. Hexes and magic references remain accessible through separate links. Default reader order is class of magic, numeric level, then name; explicit level and alphabetical orders remain available. The sheet's spell picker and saved spell list retain numeric level order, and saved spells can be filtered by level. Archetypes and unlocked features use level order; monsters default to Challenge order. Search defaults to relevance. Display changes preserve preparations and rule links.
+The reader's spell filter offers four classes of magic: Arcane, Oath, Occult and Mystic, each including spells and cantrips. Select level 0 for cantrips. Hexes and magic references remain accessible through separate links. Default reader order is class of magic, numeric level, then name; explicit level and alphabetical orders remain available. The sheet's spell picker and saved spell list retain numeric level order, and saved spells can be filtered by level. Named catalogs, feature choices and upgrade lists use alphabetical order within their groups. Subclasses sort by level, then A–Z within each level. Feature progression stays in level order; monsters default to Challenge order. Search defaults to relevance. Display changes preserve preparations and rule links.
 
 Open a result to read its stats and expand the features you need. The address of an entry can be bookmarked. The monster manual starts with creature families, with compact parchment statblocks and expandable rows. Combine family, creature type, exact or ranged CR, optional encounter theme and text filters; unknown CR stays separate from CR 0. Add, edit or duplicate statblocks in the reader, then export their complete owning family file. Spell-specific statblocks also live in their monster-family file; spells and reviews link through `summon_links`. Original and reconstructed numerical evidence stays in collapsed source notes. See [monster editing](docs/monsters.md).
 
@@ -122,9 +150,9 @@ The YAML is the sole rules source used by the site. The original Git rules take 
 
 The workbook review adds 20 creature reference drafts and links 11 existing spells to them through 15 summon references. Workbook variants do not replace current spell mechanics or statistics. Existing backgrounds were reconciled without overwriting their YAML definitions. That workbook import did not change cantrips.
 
-See [the coverage comparison](COVERAGE.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
+See [the coverage comparison](docs/coverage.md) for counts and source reconciliation, [rules review decisions](docs/rules-review.md) for unresolved mechanics and balance topics, and [the workbook source review](docs/workbook-source-review.md) for import provenance and variant differences. The original sources are [varisvconsulting/open-dnd at 6a4053a](https://github.com/varisvconsulting/open-dnd/tree/6a4053a7c6bbff82cce60334cab715f8b092682f/data) and the [D&D 5e+ draft](https://sites.google.com/view/dnd5plus/home).
 
-The Spells section contains 486 entries, including 35 author-approved review spells. The normal Arcane, Oath, Occult and Mystic lists and character spell picker include those approvals. **Pending reviews** is the single review page, linked from both Spells and the Monster manual: 110 elf proposals, 31 hex spell drafts, 97 hex-dependent abilities and two geomancy spells. It opens with all 240 records; kind, group and status filters are optional. Both former elf reference URLs redirect there. Their original extraction documents remain under `docs/`, outside the published site.
+The normal Arcane, Oath, Occult and Mystic lists and character spell picker include author-approved review spells and the imported workbook spells. **Pending reviews** is the single review page, linked from both Spells and the Monster manual. It brings together elf proposals, hex spell drafts, hex-dependent abilities, geomancy proposals, spreadsheet comparisons, incomplete sources and rule questions. It opens with all current reviews; kind, group and status filters are optional. Both former elf reference URLs redirect there. Their original extraction documents remain under `docs/`, outside the published site.
 
 The two geomancy entries are a new Bloomguard draft with provisional Mystic 5 classification, and Geochemical Golem, restored for V.'s renewed full review. Across the original 156 geomancy review entries, 35 are approved, 117 rejected, two resolved duplicates and two pending. Everything in that original batch still lacking a current author review was rejected. Historical comments, prior spell text and complete outcome history are preserved outside the active catalog. Current verdicts, proposed wording, creature blocks and recovered source references live with the pending spell in its `data/geomancy-review/source-*.yaml` file. See [spell review and editing](docs/geomancy-spell-review.md).
 
@@ -163,10 +191,10 @@ The Windows launcher handles rebuilding. For a manual build with Python 3.12 or 
 
 ```sh
 python -m pip install -r requirements.txt
-python build.py
+python -m odnd.build
 ```
 
-Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `compiler.py`. Keep an entry's optional client fields with its rules, and use `summon_links` for spell creature references. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
+Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `odnd/catalog/compiler.py`. Keep an entry's optional client fields with its rules, and use `summon_links` for spell creature references. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
 
 ## Update and contribute with Git
 
@@ -181,20 +209,29 @@ git pull --ff-only
 
 Commit or stash unfinished work before pulling or changing branches. `git pull --ff-only` updates the current branch; it does not switch branches. The character sheet was merged in PR #2 at `d7090bc`, character automation in PR #3 at `f7869b2`, the compendium data and monster foundation in PR #4 at `419fc5b`, the character presentation update in PR #5 at `57f4d99`, and casting resources and ordering in PR #6 at `5002bf2`.
 
-For a new source change, create a branch from the version you want to change, edit the relevant `data/` or `web/` files, run the launcher and inspect the result:
+For an ordinary rules/content change, create a branch, edit the owning `data/` files, rebuild and validate the current publication:
 
 ```powershell
 git switch -c codex/my-rule-change
 .\scripts\open-local.ps1 -NoBrowser
-.\.venv\Scripts\python.exe -m unittest discover -s tests
-node --test tests/*.test.cjs
+.\.venv\Scripts\python.exe -m odnd.check_site
 git diff --check
 git diff
 ```
 
-The JavaScript checks use Node 24 and read the built catalog, so build before running them. Catalog inventory tests should derive expected membership and totals from the current YAML sources; centralize any unavoidable shared inventory values rather than repeating fixed whole-catalog spell or monster counts in individual tests. Documentation counts describe the current snapshot and are not a test contract.
+Changes to the engine, interface, compiler or tests also need the full regression checks. These use separate stable engine inputs so correct live-content edits do not rewrite their examples:
 
-Use controlled catalogs for picker ordering, filtering and pagination tests. Live-catalog checks must allow valid additions without assuming a named entry is on the first page, limiting the number of eligible choices, or requiring optional import history and encounter themes. Exact inventories belong to fixed fixtures or archived source batches selected by their original references; keep rule values, identity uniqueness and reference validation strict.
+```powershell
+.\.venv\Scripts\python.exe -m tests.build_browser_fixture
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+node --test tests/*.test.cjs
+```
+
+The JavaScript checks use Node 24. Build the actual site and prepare the separate engine test inputs before running them. Mechanics and named rendering examples use frozen test-owned YAML compiled by the current engine; live integration checks read the actual built catalog and independently compare it with the current YAML. See [test input policy](tests/fixtures/README.md). Valid changes to names, rules, options, bonuses and collection membership do not require editing these examples. Broken YAML, unsupported declarations and dangling references still fail.
+
+Use controlled catalogs for picker ordering, filtering, pagination and calculation tests. Keep fixed expected results against those fixtures; do not make a test silently skip when live content is absent. Live-catalog checks must derive membership from current source declarations and allow additions, removals and renames. Do not copy deleted abilities back into `data/` or refresh the fixed corpus merely to make author edits pass. Documentation counts describe the current snapshot and are not a test contract.
+
+Synthetic rule tests also isolate their configuration with `FixtureTestCase` and `compile_fixture_data`. Browser behavior checks find named choices by identity and read selectable page sizes from the controls. Simple creature render checks share a browser-element fixture so those mocks stay consistent. Keep explicit numerical answers for controlled calculation examples; the [fixture policy](tests/fixtures/README.md) explains these boundaries.
 
 Add the specific source files you changed with `git add`, commit them with `git commit -m "Describe the change"`, and publish your branch with `git push -u origin HEAD`. Open a pull request for review. Generated `site/` and character backups do not belong in commits.
 
@@ -202,4 +239,6 @@ Add the specific source files you changed with `git add`, commit them with `git 
 
 The phone addresses are [the character sheet on GitHub Pages](https://papuciitis.github.io/ODnD/character.html) and the [compendium alongside it](https://papuciitis.github.io/ODnD/). Pages updates after changes reach `main` and its deployment succeeds. Publishing a feature branch alone does not update the hosted page.
 
-Select **GitHub Actions** under the repository's Pages settings. The workflow installs Python 3.12 and Node 24, runs the Python checks, builds the site, and runs the JavaScript checks against that build. A successful run uploads a downloadable **vara-dnd-site** artifact containing the root pages, generated data and assets, and optional standalone copies. Extract the whole artifact and open `character.html` or `index.html` for direct disk use. Alternatively, the two pages in `offline/` can be used on their own. Keep the root pages, `assets/`, and `data/` together for either direct disk use or HTTP hosting. Pages deployment is limited to `main`; pull requests are validated without deployment.
+Select **GitHub Actions** under the repository's Pages settings. **Build and deploy rules** installs Python 3.12, runs the small publication-validator tests, builds the current site once and validates its data, links and assets. A successful run uploads a downloadable **vara-dnd-site** artifact containing the root pages, generated data and assets, and optional standalone copies. Extract the whole artifact and open `character.html` or `index.html` for direct disk use. Alternatively, the two pages in `offline/` can be used on their own. Keep the root pages, `assets/`, and `data/` together for either direct disk use or HTTP hosting. Pages deployment is limited to `main`; pull requests are validated without deployment.
+
+**Engine and browser regressions** runs the full Python and Node 24 suites independently for implementation changes. Ordinary content YAML edits use the fast publication workflow; shared `data/rules-config.yaml` changes also run regressions. Pages does not wait for that separate full-suite result. See [deployment checks](docs/deployment.md) for workflow triggers and verification details.

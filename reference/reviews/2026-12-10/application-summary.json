@@ -1,0 +1,31 @@
+{
+  "submitted_records": 37,
+  "approvals": 17,
+  "rejections": 2,
+  "more_review": 4,
+  "unselected": 14,
+  "removed_source_cards": 2,
+  "school_updates": 38,
+  "component_header_updates": 31,
+  "component_review_cards": 7,
+  "geomancy_spells_use_normal_schools": 36,
+  "geomancy_school_tags": 0,
+  "raw_source_backups": 65,
+  "ordinary_spells": 591,
+  "total_spells": 594,
+  "pending_reviews": 256,
+  "logo_dice": 6,
+  "focused_python": {
+    "initial_run": 142,
+    "passed_initially": 141,
+    "fixed_failure": "Stale Shadow Warp worksheet comparison target after its author-approved merge.",
+    "live_tests_rerun": 9,
+    "rerun_passed": 9
+  },
+  "focused_node": {
+    "passed": 257,
+    "failed": 0
+  },
+  "independent_review": "No outstanding issues; deterministic Shadowwarp grant and stale doc reference fixed.",
+  "full_ci": "Run on publishing main commit; verify deployment afterward."
+}

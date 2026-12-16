@@ -14,7 +14,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const voids=new Set('img br hr input area base col embed link meta param source track wbr'.split(' '));
 function boot(options={}){
  const fixtureCatalog=options.catalog || catalog;
- let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document;
+ let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document,replacingDialogBody=false;
+ const nativeSelectChanges=[];
  const context={console,crypto:options.crypto || crypto,URLSearchParams,Blob,Date,Uint32Array,
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
@@ -33,7 +34,23 @@ function boot(options={}){
   getAttribute(k){return this.attrs[k]??null;}
   append(n){n.parent=this;this.children.push(n)}
   remove(){if(this.parent)this.parent.children=this.parent.children.filter(n=>n!==this);this.parent=null;}
-  set innerHTML(s){for(const c of this.children)c.parent=null;this.children=[];this._text='';parse(s,this);}
+  set innerHTML(s){
+   const nativeReplacement=options.nativeSelectChangeOnRemoval && this.id==='dialog-body';
+   if(nativeReplacement && replacingDialogBody){const error=new Error("Failed to set 'innerHTML': the child can not be found in the parent during nested replacement.");error.name='NotFoundError';throw error;}
+   const focused=document?.activeElement;
+   const pendingChange=nativeReplacement && focused?.localName==='select' && focused.isConnected && focused.closest('#dialog-body')===this;
+   if(pendingChange)replacingDialogBody=true;
+   try{
+    // Native select removal can commit a pending change before detaching its old
+    // node. Replacing the same body recursively then fails inside the browser.
+    if(pendingChange){
+     const value=focused.value;if(options.nativeSelectChangeValue!==undefined)focused.value=options.nativeSelectChangeValue;
+     nativeSelectChanges.push({connected:focused.isConnected,value:focused.value});
+     try{fire(focused,'change');}finally{focused.value=value;}
+    }
+    for(const c of this.children)c.parent=null;this.children=[];this._text='';parse(s,this);
+   }finally{if(pendingChange)replacingDialogBody=false;}
+  }
   get textContent(){return (this._text||'')+this.children.map(n=>n.textContent).join('');}set textContent(t){this._text=String(t);this.children=[];}
   get value(){if(this._value!==null)return this._value;if(this.localName==='select'){const o=this.children.find(e=>'selected' in e.attrs)||this.children[0];return o?.attrs.value??o?.textContent??'';}return this.localName==='textarea'?this.textContent:'';}set value(v){this._value=String(v);}
   get style(){return this._style??={};}
@@ -44,18 +61,18 @@ function boot(options={}){
   querySelector(s){return this.find(n=>n.matches(s));}
   querySelectorAll(s){const all=[];for(const c of this.children){if(c.matches(s))all.push(c);all.push(...c.querySelectorAll(s));}return all;}
   getElementById(id){return this.find(n=>n.id===id);}
-  focus(){document.activeElement=this;}showModal(){this.open=true;}close(){this.open=false;fire(this,'close');}
+  focus(){document.activeElement=this;}setSelectionRange(start,end,direction='none'){this.selectionStart=start;this.selectionEnd=end;this.selectionDirection=direction;}showModal(){this.open=true;}close(){this.open=false;fire(this,'close');}
   click(){if(this.localName==='a')downloads.push({name:this.download,blob:blobData.get(this.href)});fire(this,'click');}
  }
  function parse(src,root){const stack=[root];for(const match of src.matchAll(/<[^>]+>|[^<]+/gs)){const v=match[0];if(v.startsWith('<!'))continue;if(v.startsWith('</')){stack.pop();continue;}if(v[0]!=='<'){stack.at(-1)._text=(stack.at(-1)._text||'')+decode(v);continue;}const tag=v.match(/^<([\w-]+)/)[1].toLowerCase(),attrs={};for(const m of v.slice(tag.length+1,-1).matchAll(/([-\w:]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/g)){attrs[m[1]]=decode(m[2]??m[3]??m[4]??'');}const n=new E(tag,attrs);stack.at(-1).append(n);if(!voids.has(tag)&&!v.endsWith('/>'))stack.push(n);}}
  document=new E('document');parse(source,document);document.body=document.querySelector('body');document.createElement=t=>new E(t);document.activeElement=document.body;context.document=document;context.window=new E('window');context.window.print=()=>{};
  const requests=[];
  if(options.lazy){
-  const sections=catalog.map(section=>({...section,entries:[]}));const loaded=new Set();
+  const sections=fixtureCatalog.map(section=>({...section,entries:[]}));const loaded=new Set();
   context.DND_CATALOG=sections;
   context.DndCatalog={ready:Promise.resolve(sections),version:'test-rules',isLoaded:key=>loaded.has(key),
-   async loadBuilder(){requests.push('builder');return {};},
-   async loadSection(key){requests.push(key);if(options.delay)await options.delay(key);const section=sections.find(item=>item.key===key);section.entries=catalog.find(item=>item.key===key).entries;loaded.add(key);return section;}};
+   async loadBuilder(){requests.push('builder');return options.metadata||{};},
+   async loadSection(key){requests.push(key);if(options.delay)await options.delay(key);const section=sections.find(item=>item.key===key);section.entries=fixtureCatalog.find(item=>item.key===key).entries;loaded.add(key);return section;}};
  }
  if(options.updates){
   context.location={reloads:0,reload(){this.reloads++;}};
@@ -68,15 +85,20 @@ function boot(options={}){
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
  function flush(){for(const [k,t] of [...timers])if(t.ms<=500){timers.delete(k);t.fn();}}
- return {q,field,action,fire,set,flush,downloads,document,context,requests};
+ return {q,field,action,fire,set,flush,downloads,document,context,requests,nativeSelectChanges};
 }
 
 test('character naming keeps ODnD in the page title and masthead',()=>{
  storage.clear();const h=boot();
- assert.equal(h.q('.brand-mark').textContent,'O');
+ const mark=h.q('.brand-mark'),masthead=h.q('.brand').textContent;
+ assert.equal(mark.localName,'img');
+ assert.equal(mark.getAttribute('alt'),'');
+ assert.equal(mark.getAttribute('aria-hidden'),'true');
+ assert.ok(fs.existsSync(path.join(web,mark.getAttribute('src'))),'The masthead logo must use an existing local asset');
  assert.match(h.q('.brand').textContent,/ODnD/);
  h.set(h.field('name'),'Naura of Druva');
  assert.equal(h.document.title,'Naura of Druva · ODnD');
+ assert.equal(h.q('.brand').textContent,masthead);
  h.set(h.field('name'),'');
  assert.equal(h.document.title,'Character sheet · ODnD');
  h.flush();const reloaded=boot();
@@ -111,13 +133,13 @@ function contextualSheet(contextRules,character={}){
  const fixtureCatalog=JSON.parse(JSON.stringify(catalog)),section=fixtureCatalog.find(section=>section.key==='conditions');section.entries.push(condition);
  const c=seed.context.CharacterState.normalizeCharacter({id:'context-sheet',conditions:[condition.name],...character});
  storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  metadata.automation.sources[condition.entryId]=condition.automation;
  return boot({catalog:fixtureCatalog,metadata});
 }
 
 test('sheet rule views and builder review display original requirement text without typed evaluator fields',()=>{
- storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ storage.clear();const seed=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const fixtureCatalog=JSON.parse(JSON.stringify(catalog)),feat=fixtureCatalog.find(section=>section.key==='feats').entries.find(entry=>entry.name==='Arcane ritual circle'),literal='ability to cast arcane or occult spells';
  const single={name:'Renamed single-root reader fixture',entryId:'reader-single',group:'Reader fixtures',source:'reader.yaml',details:{requirements:{text:'Original single-root requirement.',casting:{kind:'spell',traditions:['arcane']}},description:'Fixture rules.'},automation:{repeatLimit:1,abilityIncrease:false}};fixtureCatalog.find(section=>section.key==='feats').entries.push(single);
  const State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixtureCatalog);let c=rules.enable(State.normalizeCharacter({id:'requirements-reader',level:1}));c.build.classId=metadata.classes.find(cls=>cls.name==='Sorcerer').id;c.build.raceId=metadata.races.find(race=>race.name==='Human').id;
@@ -128,7 +150,7 @@ test('sheet rule views and builder review display original requirement text with
 });
 
 function actionSheet({match={field:'roll.kind',equals:'skill'},contextRules=[],choices=[],character={}}={}){
- storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ storage.clear();const seed=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const cls=metadata.classes.find(item=>item.name==='Fighter');
  cls.features.push({id:'fixture-paid-feature',entryId:'fixture-entry',name:'Unregistered focus',level:1,details:'Fixture focus rules.',choices:[]});
  metadata.automation.sources['fixture-paid-feature']={contextRules,choices,resources:[{key:'focus',label:'Focus charges',maximum:2,restoreOn:['long']}],actions:[{key:'boost',label:'Focused effort',costs:[{resource:{kind:'declared',key:'focus'},amount:1},{resource:{kind:'restDice'},amount:1}],roll:{match,effects:{rollDice:[{count:1,sides:6}]}}}]};
@@ -230,7 +252,7 @@ test('block and death save rolls carry their types through the real controls',()
 });
 
 test('generated attack damage resolves typed bonuses and object multipliers without changing health',()=>{
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const entry=catalog.find(section=>section.key==='items').entries.find(entry=>entry.details.damage && /hammer/i.test(entry.name));assert.ok(entry);
  const h=contextualSheet([{label:'Unfamiliar damage rule',match:{all:[{field:'roll.kind',equals:'attack'},{field:'target.kind',equals:'object'},{field:'target.magical',equals:false}]},effects:{damageBonus:{amount:2,type:'force'},damageMultiplier:{factor:2,scope:'total'}}}],{resources:{hp:{current:9,max:9}},build:{enabled:true,classId:metadata.classes.find(cls=>cls.name==='Fighter').id},inventory:[{id:'hammer-fixture',name:entry.name,entryId:entry.entryId,quantity:1,equipped:true}]});
  const before=saved().characters[0].resources.hp.current;
@@ -239,7 +261,7 @@ test('generated attack damage resolves typed bonuses and object multipliers with
 });
 
 test('newly matched multiple damage multipliers expose an explicit ruling',()=>{
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const entry=catalog.find(section=>section.key==='items').entries.find(entry=>entry.details.damage && /hammer/i.test(entry.name));
  const h=contextualSheet([2,3].map(factor=>({label:'Multiplier '+factor,match:{field:'target.kind',equals:'object'},effects:{damageMultiplier:{factor,scope:'total'}}})),{build:{enabled:true,classId:metadata.classes.find(cls=>cls.name==='Fighter').id},inventory:[{id:'hammer-fixture',name:entry.name,entryId:entry.entryId,quantity:1,equipped:true}]});
  h.action('resolve-attack-damage').click();h.set(h.q('#check-damage'),'10');h.set(h.q('[data-check-field="target.kind"]'),'object');
@@ -275,8 +297,7 @@ test('context tags offer choices from matching rules and explicit none remains a
 });
 
 test('an announced rules update keeps an unfinished builder draft open until saved or cancelled',async()=>{
- storage.clear();const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
- const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),h=boot({updates:true,metadata});await delay(0);
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({updates:true,metadata});await delay(0);
  h.action('new').click();h.set(h.q('[data-builder-path="name"]'),'Unfinished builder draft',false);
  const before=storage.get(key);h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});h.action('reload-rules').click();
  assert.equal(h.context.location.reloads,0);assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('[data-builder-path="name"]').value,'Unfinished builder draft');
@@ -310,7 +331,7 @@ test('configured display labels remain literal text in every ability control',()
 });
 
 test('breastplate AC and its visible Bulk explanation update on equip, ability changes and reload',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);
+ storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);
  let c=rules.enable(State.normalizeCharacter({id:'armor-ui',abilities:{str:10,dex:14},inventory:[{id:'breastplate',name:'Plated leather breastplate',entryId:JSON.stringify(['items','Medium armor','Plated leather breastplate']),quantity:1,equipped:true}]}));
  c.build.classId=metadata.classes.find(cls=>cls.name==='Fighter').id;c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
  let h=boot({metadata});const ac=()=>h.q('[data-combat-value="armorClass"]').textContent;
@@ -324,8 +345,7 @@ test('breastplate AC and its visible Bulk explanation update on equip, ability c
 
 test('spell actions on the main sheet spend the selected upcast slot, persist and can be pinned or hidden',()=>{
  storage.clear();const init=boot();
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
- const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+  const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const State=init.context.CharacterState,Rules=init.context.CharacterRules.create(metadata,catalog),Casting=init.context.CharacterCasting;
  const entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellInfo(entry).tradition==='arcane' && Casting.spellInfo(entry).level===1 && Casting.spellInfo(entry).simpleAttack);
  assert.ok(entry,'the real catalog needs a simple level-one arcane attack');
@@ -349,29 +369,29 @@ test('spell actions on the main sheet spend the selected upcast slot, persist an
 });
 
 test('spell summaries include off-schedule bonus picks and repeated upgrades, with compact current feature rules',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),profile=metadata.spellProgressions.find(profile=>profile.name==='Soulfire');
+ storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),profile=metadata.spellProgressions.find(profile=>profile.name==='Soulfire');
  let c=rules.enable(State.normalizeCharacter({id:'upgrade-summary',level:1,spells:[{id:'soul',entryId:profile.entryId,name:profile.name,prepared:true,onBar:true}]}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='Human').id;let d=rules.derive(c),featGroup=d.choices.find(group=>group.kind==='feat'),featOption=featGroup.options.find(option=>option.name==='Extra cantrip upgrade');c.build.choices[featGroup.id]=[featOption.id];d=rules.derive(c);const feat=d.features.find(feature=>feature.parent==='Feat' && feature.entryId===featOption.id);c.build.featChoices[feat.id]={cantrip:[profile.entryId],ability:['cha']};c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));let h=boot({metadata});assert.match(h.q('#pane-spells').textContent,/Current upgrades.*1 to choose/);
  c.level=7;c.build.choices[profile.id]=[profile.options[1].id,profile.options[1].id];d=rules.derive(c);const bard=d.choices.find(group=>group.featureName==='Inspiration dice upgrade'),size=bard.options.find(option=>/increased by 1 size category/.test(option.name));c.build.choices[bard.id]=[size.id,size.id];c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));h=boot({metadata});assert.equal(h.q('#pane-spells').querySelectorAll('.spell-progression').flatMap(node=>node.querySelectorAll('p')).filter(node=>node.textContent.startsWith('Whenever you deal fire or radiant damage')).length,2);assert.ok(h.q('#pane-features').querySelectorAll('.selected-feature-rule').some(node=>/Taken 2 times/.test(node.textContent)));assert.ok(h.q('#pane-features').querySelectorAll('summary').some(node=>node.textContent==='Full feature rules'));
 });
 
 test('multiclass creation saves another class and its own archetype slot through the real delegated controls',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),bard=metadata.classes.find(cls=>cls.name==='Bard'),fighter=metadata.classes.find(cls=>cls.name==='Fighter');let c=rules.enable(State.normalizeCharacter({id:'multiclass-ui',level:4}));c.build.classId=bard.id;c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-add-class]'),fighter.id);const input=h.q('#dialog-body').querySelectorAll('[data-builder-class-level]').find(node=>node.dataset.builderClassLevel===fighter.id);h.set(input,'4');const select=h.q('#dialog-body').querySelectorAll('[data-builder-class-archetype]').find(node=>node.dataset.builderClassArchetype===fighter.id),entry=metadata.archetypes.find(item=>item.className==='Fighter' && item.minLevel<=4);assert.ok(select);h.set(select,entry.id);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();let result=saved().characters[0];assert.equal(result.level,8);assert.ok(rules.derive(result).eligibleArchetypes.some(item=>item.id===entry.id));assert.match(result.className,/Bard 4 \/ Fighter 4/);h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-remove-class"]').find(node=>node.dataset.classId===fighter.id).click();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();result=saved().characters[0];assert.equal(result.level,4);assert.ok(!rules.derive(result).classProgressions.some(owner=>owner.id===fighter.id));
+ storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),bard=metadata.classes.find(cls=>cls.name==='Bard'),fighter=metadata.classes.find(cls=>cls.name==='Fighter');let c=rules.enable(State.normalizeCharacter({id:'multiclass-ui',level:4}));c.build.classId=bard.id;c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-add-class]'),fighter.id);const input=h.q('#dialog-body').querySelectorAll('[data-builder-class-level]').find(node=>node.dataset.builderClassLevel===fighter.id);h.set(input,'4');const select=h.q('#dialog-body').querySelectorAll('[data-builder-class-archetype]').find(node=>node.dataset.builderClassArchetype===fighter.id),entry=metadata.archetypes.find(item=>item.className==='Fighter' && item.archetypeLevel===4);assert.ok(select);h.set(select,entry.id);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();let result=saved().characters[0];assert.equal(result.level,8);assert.ok(rules.derive(result).eligibleArchetypes.some(item=>item.id===entry.id));assert.match(result.className,/Bard 4 \/ Fighter 4/);h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-remove-class"]').find(node=>node.dataset.classId===fighter.id).click();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();result=saved().characters[0];assert.equal(result.level,4);assert.ok(!rules.derive(result).classProgressions.some(owner=>owner.id===fighter.id));
 });
 
 test('mixed rest-dice pools spend and recover their own dice and retain the selected die after reload',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),fighter=metadata.classes.find(cls=>cls.name==='Fighter'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer');let c=rules.enable(State.normalizeCharacter({id:'rest-pools-ui',level:5,restDice:{max:5,current:5}}));c.build.classId=fighter.id;c.build.classOrder=[fighter.id,fighter.id,fighter.id,sorcerer.id,sorcerer.id];c=rules.reconcile(c);const target=c.restDice.pools.find(row=>row.classId===sorcerer.id);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));let h=boot({metadata});h.set(h.q('[data-rest-dice-pool]'),target.id);h.q('.rest-dice-pools').querySelectorAll('[data-action="resource"]').find(node=>node.dataset.key==='rest-pool:'+target.id && node.dataset.delta==='-1').click();let result=saved().characters[0];assert.equal(result.restDice.current,4);assert.equal(result.restDice.pools.find(row=>row.id===target.id).current,1);assert.equal(result.restDice.die,'d4');h=boot({metadata});assert.equal(h.q('[data-rest-dice-pool]').value,target.id);h.q('.rest-dice-pools').querySelectorAll('[data-action="resource"]').find(node=>node.dataset.key==='rest-pool:'+target.id && node.dataset.delta==='1').click();result=saved().characters[0];assert.equal(result.restDice.current,5);assert.equal(result.restDice.pools.find(row=>row.id===target.id).current,2);
+ storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),fighter=metadata.classes.find(cls=>cls.name==='Fighter'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer');let c=rules.enable(State.normalizeCharacter({id:'rest-pools-ui',level:5,restDice:{max:5,current:5}}));c.build.classId=fighter.id;c.build.classOrder=[fighter.id,fighter.id,fighter.id,sorcerer.id,sorcerer.id];c=rules.reconcile(c);const target=c.restDice.pools.find(row=>row.classId===sorcerer.id);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));let h=boot({metadata});h.set(h.q('[data-rest-dice-pool]'),target.id);h.q('.rest-dice-pools').querySelectorAll('[data-action="resource"]').find(node=>node.dataset.key==='rest-pool:'+target.id && node.dataset.delta==='-1').click();let result=saved().characters[0];assert.equal(result.restDice.current,4);assert.equal(result.restDice.pools.find(row=>row.id===target.id).current,1);assert.equal(result.restDice.die,'d4');h=boot({metadata});assert.equal(h.q('[data-rest-dice-pool]').value,target.id);h.q('.rest-dice-pools').querySelectorAll('[data-action="resource"]').find(node=>node.dataset.key==='rest-pool:'+target.id && node.dataset.delta==='1').click();result=saved().characters[0];assert.equal(result.restDice.current,5);assert.equal(result.restDice.pools.find(row=>row.id===target.id).current,2);
 });
 
 test('the spell-sheet class selector preserves a multiclass spell’s own casting pool',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),wizard=metadata.classes.find(cls=>cls.name==='Wizard'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer'),Casting=init.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(item=>Casting.spellInfo(item).tradition==='arcane' && Casting.spellInfo(item).level===1);let c=rules.enable(State.normalizeCharacter({id:'casting-classes-ui',level:3}));c.build.classId=wizard.id;c.build.classOrder=[wizard.id,sorcerer.id,sorcerer.id];c.spells=[{id:'wizard-source',name:entry.name,entryId:Casting.spellId(entry),classId:wizard.id,prepared:true},{id:'sorcerer-source',name:entry.name,entryId:Casting.spellId(entry),classId:sorcerer.id,prepared:true}];c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));let h=boot({metadata});h.set(h.q('[data-casting-class]'),sorcerer.id);h=boot({metadata});assert.equal(h.q('[data-casting-class]').value,sorcerer.id);let card=h.q('#pane-spells').querySelector('[data-spell-card="sorcerer-source"]'),select=card.querySelector('[data-spell-option]'),option=select.querySelectorAll('option').find(option=>/^Level 2/.test(option.textContent));assert.ok(option);h.set(select,option.value);card=h.q('#pane-spells').querySelector('[data-spell-card="sorcerer-source"]');card.querySelector('[data-action="cast-known-spell"]').click();const result=saved().characters[0],d=rules.derive(result);assert.equal(d.castings.find(item=>item.classId===sorcerer.id).pools.find(pool=>pool.level===2).current,0);assert.equal(d.castings.find(item=>item.classId===wizard.id).pools.find(pool=>pool.level===1).current,1);
+ storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog),wizard=metadata.classes.find(cls=>cls.name==='Wizard'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer'),Casting=init.context.CharacterCasting,entry=catalog.find(section=>section.key==='spells').entries.find(item=>Casting.spellInfo(item).tradition==='arcane' && Casting.spellInfo(item).level===1);let c=rules.enable(State.normalizeCharacter({id:'casting-classes-ui',level:3}));c.build.classId=wizard.id;c.build.classOrder=[wizard.id,sorcerer.id,sorcerer.id];c.spells=[{id:'wizard-source',name:entry.name,entryId:Casting.spellId(entry),classId:wizard.id,prepared:true},{id:'sorcerer-source',name:entry.name,entryId:Casting.spellId(entry),classId:sorcerer.id,prepared:true}];c=rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));let h=boot({metadata});h.set(h.q('[data-casting-class]'),sorcerer.id);h=boot({metadata});assert.equal(h.q('[data-casting-class]').value,sorcerer.id);let card=h.q('#pane-spells').querySelector('[data-spell-card="sorcerer-source"]'),select=card.querySelector('[data-spell-option]'),option=select.querySelectorAll('option').find(option=>/^Level 2/.test(option.textContent));assert.ok(option);h.set(select,option.value);card=h.q('#pane-spells').querySelector('[data-spell-card="sorcerer-source"]');card.querySelector('[data-action="cast-known-spell"]').click();const result=saved().characters[0],d=rules.derive(result);assert.equal(d.castings.find(item=>item.classId===sorcerer.id).pools.find(pool=>pool.level===2).current,0);assert.equal(d.castings.find(item=>item.classId===wizard.id).pools.find(pool=>pool.level===1).current,1);
 });
 
 test('Deep past can be removed through the picker and replaced without leaving stale controls',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const group=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=group.options.find(option=>option.name==='Deep past'),presence=group.options.find(option=>option.name==='Presence');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===group.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const followUp=h.q('[data-builder-feat-choice]');assert.equal(followUp.attrs.type,'text');h.set(followUp,'Owned ancestral list: recorded additional ability');h.action('builder-remove-choice').click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-feat-choice]').length,0);h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===presence.id).click();h.action('builder-choose-option').click();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const d=rules.derive(saved().characters[0]);assert.deepEqual(Array.from(d.choices.find(item=>item.id===group.id).selected),[presence.id]);assert.ok(!d.featPlan.sources.some(source=>source.choiceModel==='bard:Deep past'));
+ storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const group=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=group.options.find(option=>option.name==='Deep past'),presence=group.options.find(option=>option.name==='Presence');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===group.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const followUp=h.q('[data-builder-feat-choice]');assert.equal(followUp.attrs.type,'text');h.set(followUp,'Owned ancestral list: recorded additional ability');h.action('builder-remove-choice').click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-feat-choice]').length,0);h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===presence.id).click();h.action('builder-choose-option').click();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const d=rules.derive(saved().characters[0]);assert.deepEqual(Array.from(d.choices.find(item=>item.id===group.id).selected),[presence.id]);assert.ok(!d.featPlan.sources.some(source=>source.choiceModel==='bard:Deep past'));
 });
 
 test('Deep past keeps an optional player record without opening another feat upgrade',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-record-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const traits=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=traits.options.find(option=>option.name==='Deep past');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===traits.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const field=h.q('[data-choice-key="additional-ability"]');assert.equal(field.attrs.type,'text');h.set(field,'Owned custom list: a player-resolved ability');assert.doesNotMatch(h.q('#dialog-body').textContent,/Extra upgrade ·/);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const result=saved().characters[0],d=rules.derive(result),source=d.featPlan.sources.find(source=>source.name==='Deep past');assert.equal(d.featPlan.specs[source.id].values['additional-ability'][0],'Owned custom list: a player-resolved ability');assert.equal(d.featPlan.extraLists.length,0);
+ storage.clear();const init=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=init.context.CharacterState,rules=init.context.CharacterRules.create(metadata,catalog);let c=rules.enable(State.normalizeCharacter({id:'deep-past-record-ui',level:3}));c.build.classId=metadata.classes.find(cls=>cls.name==='Bard').id;c.build.raceId=metadata.races.find(race=>race.name==='elf').id;c=rules.reconcile(c);const traits=rules.derive(c).choices.find(group=>group.featureName==='Bardic traits'),deep=traits.options.find(option=>option.name==='Deep past');storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.action('builder').click();h.q('[data-builder-step="Features"]').click();h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===traits.id).click();h.q('#dialog-body').querySelectorAll('[data-action="builder-preview-option"]').find(node=>node.dataset.optionId===deep.id).click();h.action('builder-choose-option').click();const field=h.q('[data-choice-key="additional-ability"]');assert.equal(field.attrs.type,'text');h.set(field,'Owned custom list: a player-resolved ability');assert.doesNotMatch(h.q('#dialog-body').textContent,/Extra upgrade ·/);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();const result=saved().characters[0],d=rules.derive(result),source=d.featPlan.sources.find(source=>source.name==='Deep past');assert.equal(d.featPlan.specs[source.id].values['additional-ability'][0],'Owned custom list: a player-resolved ability');assert.equal(d.featPlan.extraLists.length,0);
 });
 
 test('death saves use independent, accessible clickable dots and persist through reload',()=>{
@@ -388,8 +408,8 @@ test('death saves use independent, accessible clickable dots and persist through
 });
 
 test('automatic rest-dice maximum is readonly, follows level and exposes its source breakdown',()=>{
- storage.clear();const init=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
- const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ storage.clear();const init=boot();
+ const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const State=init.context.CharacterState,Rules=init.context.CharacterRules.create(metadata,catalog);
  let c=Rules.enable(State.normalizeCharacter({id:'rest-ui',level:3,restDice:{current:1,max:3}}));
  c.build.classId=metadata.classes.find(cls=>cls.name==='Fighter').id;c=Rules.reconcile(c);
@@ -491,6 +511,30 @@ test('owned catalog equipment shares compendium categories including Vial of mos
   const row=h.q('[data-expanded="gear-category-'+index+'"]');
   assert.equal(row.closest('.gear-group').querySelector('.gear-group-title').textContent.replace(/\d+$/,''),expected,entry.name);
  }
+ storage.clear();
+});
+
+test('sheet lists alphabetize names while inventory edits keep their saved indexes',()=>{
+ storage.clear();const seed=boot(),State=seed.context.CharacterState;
+ const c=State.normalizeCharacter({id:'sorted-sheet',inventory:[{id:'z',name:'Z rope',quantity:1},{id:'a',name:'A rope',quantity:1}],features:[{id:'fz',name:'Z feature'},{id:'fa',name:'A feature'}]});
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const fixtureCatalog=[
+  {key:'races',entries:[{name:'Z ancestry',group:'Races',details:{}},{name:'A ancestry',group:'Races',details:{}}]},
+  {key:'classes',entries:[{name:'Z class',group:'Base class',details:{}},{name:'A class',group:'Base class',details:{}}]},
+  {key:'backgrounds',entries:[{name:'Z background',group:'Backgrounds',details:{}},{name:'A background',group:'Backgrounds',details:{}}]},
+  {key:'conditions',entries:[{name:'Z condition',group:'Conditions',details:{}},{name:'A condition',group:'Conditions',details:{}}]}
+ ];
+ const h=boot({catalog:fixtureCatalog});
+ assert.deepEqual(h.q('#owned-gear-groups').querySelectorAll('.list-card-title').map(node=>node.textContent),['A rope','Z rope']);
+ assert.deepEqual(h.q('#print-inventory').querySelectorAll('.gear-print-name').map(node=>node.textContent),['A rope','Z rope']);
+ assert.deepEqual(h.q('#pane-features').querySelectorAll('.list-card-title').map(node=>node.textContent),['A feature','Z feature']);
+ const first=h.q('#owned-gear-groups').querySelector('.gear-item');assert.equal(first.querySelector('[data-path="inventory.1.quantity"]').value,'1');
+ h.set(first.querySelector('[data-path="inventory.1.quantity"]'),'3');h.flush();
+ assert.deepEqual(saved().characters[0].inventory.map(row=>[row.id,row.quantity]),[['z',1],['a',3]]);
+ h.action('identity').click();
+ for(const [id,expected] of [['ancestry-options',['A ancestry','Z ancestry']],['class-options',['A class','Z class']],['background-options',['A background','Z background']]])assert.deepEqual(h.q('#'+id).querySelectorAll('option').map(node=>node.value),expected);
+ h.action('done').click();h.action('condition').click();
+ assert.deepEqual(h.q('#condition-options').querySelectorAll('option').map(node=>node.value),['A condition','Z condition']);
  storage.clear();
 });
 
@@ -601,6 +645,26 @@ test('hosted inventory lazily loads all magic items before its category filter i
  storage.clear();
 });
 
+test('Read spell rules formats authored bold labels and preserves literal markup in personal spell notes',()=>{
+ storage.clear();
+ const base=boot(), fixtureCatalog=JSON.parse(JSON.stringify(catalog));
+ const spell={name:'Fixture reader spell',group:'Arcane spells',entryId:'reader-bold',source:'spells/fixture.yaml',
+   details:{level:'1',effect:'* <b>First & Second</b> - Choose. <b title="tip">Literal</b> <i>Italic</i>.'}};
+ fixtureCatalog.find(section=>section.key==='spells').entries.push(spell);
+ const seed=base.context.CharacterState.normalizeCharacter({id:'bold-reader',spells:[{
+   id:'known-bold',entryId:spell.entryId,name:spell.name,prepared:true,onBar:true,notes:'<b>Personal</b>',
+ }]});
+ storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));
+ const h=boot({catalog:fixtureCatalog}),row=h.q('#pane-spells').querySelector('.list-card');
+ assert.match(row.textContent,/<b>Personal<\/b>/);
+ assert.equal(row.querySelectorAll('b').length,0);
+ h.action('read-rule','[data-entry-id="reader-bold"]').click();
+ const body=h.q('#dialog-body');
+ assert.deepEqual(body.querySelectorAll('b').map(node=>node.textContent),['First & Second']);
+ assert.match(body.textContent,/<b title="tip">Literal<\/b> <i>Italic<\/i>/);
+ assert.equal(body.querySelectorAll('i').length,0);
+});
+
 test('spell groups agree with the reader and zero-level hexes are not labelled cantrips',()=>{
  storage.clear();const base=boot();const spells=catalog.find(section=>section.key==='spells').entries;
  const selected=[spells.find(rule=>rule.group==='Greater hexes'),spells.find(rule=>rule.group==='Arcane cantrips')];assert(selected.every(Boolean));
@@ -619,8 +683,7 @@ test('spell groups agree with the reader and zero-level hexes are not labelled c
 });
 
 test('class summary uses the singular label for one cantrip',()=>{
- storage.clear();const base=boot();const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
- const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));const occultist=metadata.classes.find(row=>row.name==='Occultist');assert(occultist);
+ storage.clear();const base=boot();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;const occultist=metadata.classes.find(row=>row.name==='Occultist');assert(occultist);
  const seed=base.context.CharacterState.normalizeCharacter({id:'one-cantrip',level:1,build:{enabled:true,classId:occultist.id}});
  storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));const h=boot({metadata});
  const summary=h.q('#class-casting').querySelector('.section-note').textContent;assert.match(summary,/\b1 cantrip\b/);assert.doesNotMatch(summary,/\b1 cantrips\b/);
@@ -629,8 +692,7 @@ test('class summary uses the singular label for one cantrip',()=>{
 
 test('class slots are initialized from real progression, spend safely and keep legacy manual rows',()=>{
  storage.clear();const base=boot();
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
- const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+  const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const wizard=metadata.classes.find(c=>c.name==='Wizard');
  const seed=base.context.CharacterState.normalizeCharacter({id:'caster',level:5,build:{enabled:true,classId:wizard.id}});
  storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));let h=boot({metadata});
@@ -649,8 +711,7 @@ test('class slots are initialized from real progression, spend safely and keep l
 
 test('Cleric whole-slot casting respects the chosen spell level and features sort by grant level',()=>{
  storage.clear();const base=boot();
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
- const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+  const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const cleric=metadata.classes.find(c=>c.name==='Cleric');
  const seed=base.context.CharacterState.normalizeCharacter({id:'cleric',level:5,build:{enabled:true,classId:cleric.id,casting:{maxSlotLevel:3}}});
  storage.set(key,JSON.stringify({version:1,activeId:seed.id,characters:[seed]}));const h=boot({metadata});
@@ -660,6 +721,116 @@ test('Cleric whole-slot casting respects the chosen spell level and features sor
  assert.equal(available(),'2');assert.match(h.q('#toast').textContent,/Not enough/);
  const levels=h.q('#pane-features').querySelectorAll('summary').map(n=>n.textContent.match(/· level (\d+)/)?.[1]).filter(Boolean).map(Number);
  assert.ok(levels.length);assert.deepEqual(levels,[...levels].sort((a,b)=>a-b));assert.equal(h.q('#feature-sort').value,'level-asc');
+ storage.clear();
+});
+
+function grantedFixtureCharacter(h,metadata,kind='ancestry') {
+ const rules=h.context.CharacterRules.create(metadata,catalog),State=h.context.CharacterState;
+ let c=rules.enable(State.normalizeCharacter({id:'hosted-'+kind,level:3,abilities:{int:16}}));
+ c.build.classId=metadata.classes.find(cls=>cls.name===(kind==='ancestry'?'Fighter':'Wizard')).id;
+ c.build.raceId=metadata.races.find(race=>race.name===(kind==='ancestry'?'elf':'Human')).id;
+ let d=rules.derive(c),group=kind==='ancestry'?d.choices.find(group=>/elven traits/i.test(group.featureName)):d.choices.find(group=>group.kind==='feat');
+ const selected=group.options.find(option=>new RegExp(kind==='ancestry'?'^Arcane intuition$':'^Arcane insight$','i').test(option.name));
+ assert.ok(selected,'the frozen fixture contains the spell-granting option');c.build.choices[group.id]=[selected.id];
+ d=rules.derive(c);const source=d.featPlan.sources.find(source=>source.name===selected.name),spec=d.featPlan.specs[source.id];
+ c.build.featChoices[source.id]=Object.fromEntries(spec.fields.filter(field=>field.options?.length).map(field=>[field.key,[field.options[0].id]]));
+ c=rules.reconcile(c);assert.ok(c.spells.some(row=>row.featSource===source.id));
+ return {character:c,rules,source};
+}
+
+test('manual sheets add, reload and import upgrade spells with the full fixture metadata',async()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,profile=metadata.spellProgressions.find(profile=>profile.levels?.includes(1) && profile.options?.length);
+ assert.ok(profile);let h=boot({metadata});
+ h.action('catalog','[data-kind="spells"]').click();h.set(h.q('#catalog-query'),profile.name,false);
+ const add=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]').find(node=>node.dataset.entryId===profile.entryId);assert.ok(add);add.click();h.action('close-dialog').click();
+ assert.equal(saved().characters[0].build,undefined);assert.equal(saved().characters[0].spells[0].entryId,profile.entryId);
+ h=boot({metadata});assert.ok(h.q('#pane-spells').textContent.includes(profile.name));assert.match(h.q('#pane-spells').textContent,/Current upgrades/);
+ h.action('export').click();const text=await h.downloads.at(-1).blob.text(),backup=h.q('#backup-input');backup.files=[{size:text.length,text:async()=>text}];h.fire(backup,'change');await delay(0);
+ assert.equal(saved().characters.length,2);const imported=saved().characters.find(character=>character.id===saved().activeId);
+ assert.equal(imported.build,undefined);assert.equal(imported.spells[0].entryId,profile.entryId);assert.ok(h.q('#pane-spells').textContent.includes(profile.name));
+ h=boot({metadata});assert.ok(h.q('#pane-spells').textContent.includes(profile.name));storage.clear();
+});
+
+test('hosted reconciliation waits for ancestry and feat grants, including choices with no saved spell rows',async()=>{
+ const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
+ for(const kind of ['ancestry','feat'])for(const savedRows of [true,false]){
+  storage.clear();const seed=boot({metadata}),{character:c}=grantedFixtureCharacter(seed,metadata,kind),names=c.spells.map(row=>row.name);
+  if(!savedRows)c.spells=[];
+  storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+  let release;const pending=new Promise(resolve=>{release=resolve;});
+  const h=boot({metadata,lazy:true,delay:key=>key==='spells'?pending:Promise.resolve()});await delay(0);
+  assert.ok(h.requests.includes('spells'),'builder spell choices require the spell section even without saved projection rows');
+  assert.equal(h.q('.sheet-shell').inert,true,'the sheet stays unavailable while required rules load');
+  release();await delay(0);assert.equal(h.q('.sheet-shell').inert,false);
+  for(const name of names)assert.ok(h.q('#pane-spells').textContent.includes(name),kind+' grants appear on the first render');
+ }
+ storage.clear();
+});
+
+test('failed hosted spell references preserve the save and retry before reconciliation',async()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,seed=boot({metadata}),{character:c}=grantedFixtureCharacter(seed,metadata);
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const before=storage.get(key);
+ const failed=boot({metadata,lazy:true,delay:key=>key==='spells'?Promise.reject(new Error('Spell download failed')):Promise.resolve()});await delay(0);
+ assert.match(failed.q('.sheet-shell').textContent,/Character rules could not load.*Spell download failed/s);
+ assert.ok(failed.q('#retry-rules'));assert.equal(storage.get(key),before);
+ const retry=boot({metadata,lazy:true});await delay(0);
+ assert.equal(retry.q('.sheet-shell').inert,false);assert.ok(retry.q('#pane-spells').textContent.includes(c.spells[0].name));
+ storage.clear();
+});
+
+test('Review reports every casting class and independently granted spells without requiring completion to save',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({metadata}),{character:c,rules}=grantedFixtureCharacter(h,metadata);
+ const sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer'),druid=metadata.classes.find(cls=>cls.name==='Druid'),Casting=h.context.CharacterCasting;
+ c.level=2;c.build.classId=sorcerer.id;c.build.classOrder=[sorcerer.id,druid.id];
+ const d=rules.derive(c),selection=Casting.spellSelection(c,Casting.classView(d,sorcerer.id),catalog);
+ const chosen=[...selection.eligible.filter(entry=>Casting.spellInfo(entry).cantrip).slice(0,selection.cantripLimit),...selection.eligible.filter(entry=>!Casting.spellInfo(entry).cantrip).slice(0,selection.spellLimit)];
+ c.spells.push(...chosen.map((entry,index)=>({id:'class-spell-'+index,entryId:Casting.spellId(entry),name:entry.name,classId:sorcerer.id,prepared:true})));
+ const grantName=c.spells.find(row=>row.featSource).name;
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const ui=boot({metadata});ui.action('builder').click();ui.q('[data-builder-step="Review"]').click();
+ const text=ui.q('#dialog-body').textContent;
+ assert.match(text,/Druid: Choose \d+ more spells/);assert.match(text,/Druid: Choose \d+ more cantrips/);assert.doesNotMatch(text,/Sorcerer: Choose \d+ more (?:spells|cantrips)/);
+ assert.match(text,/Sorcerer.*casting capacity/);assert.match(text,/Druid.*casting capacity/);assert.ok(text.includes(grantName));
+ const first=text;ui.q('[data-builder-step="Spells"]').click();ui.set(ui.q('[data-builder-casting-class]'),druid.id);ui.q('[data-builder-step="Review"]').click();assert.equal(ui.q('#dialog-body').textContent,first,'Review is independent of the selected casting workspace');
+ ui.action('builder-finish').click();assert.equal(saved().characters[0].build.classId,sorcerer.id);
+ storage.clear();
+});
+
+test('builder rerenders preserve the focused control and selection while navigation focuses its heading',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({metadata});h.action('builder').click();
+ const ancestry=h.q('[data-builder-path="build.raceId"]');ancestry.focus();h.set(ancestry,metadata.races.find(race=>race.name==='elf').id);
+ assert.equal(ancestry.isConnected,false);assert.ok(h.document.activeElement===h.q('[data-builder-path="build.raceId"]'),'restore the focused ancestry select');
+ const name=h.q('[data-builder-path="name"]');name.focus();name.value='A selected name';name.setSelectionRange(2,7,'backward');h.fire(name,'change');
+ const replacement=h.q('[data-builder-path="name"]');assert.ok(h.document.activeElement===replacement,'restore the focused name input');assert.equal(replacement.value,'A selected name');
+ assert.deepEqual([replacement.selectionStart,replacement.selectionEnd,replacement.selectionDirection],[2,7,'backward']);
+ h.q('[data-builder-step="Class"]').click();assert.ok(h.document.activeElement===h.q('[data-builder-stage-heading]'),'stage navigation focuses the stage heading');
+ assert.equal(h.document.activeElement.textContent,'Class');
+ h.set(h.q('[data-builder-path="build.classId"]'),metadata.classes.find(cls=>cls.name==='Bard').id);
+ h.q('[data-builder-step="Features"]').click();const task=h.q('[data-action="builder-task"]');task.click();assert.ok(h.document.activeElement===h.q('[data-builder-task-heading]'),'task navigation focuses the task heading');
+ h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>/Elven traits/i.test(node.textContent)).click();
+ const search=h.q('[data-builder-feature-query]');search.focus();search.value='trait';search.setSelectionRange(1,4,'backward');h.fire(search,'input');
+ assert.deepEqual([h.document.activeElement.selectionStart,h.document.activeElement.selectionEnd,h.document.activeElement.selectionDirection],[1,4,'backward']);
+ h.q('[data-action="close-dialog"]').focus();h.set(h.q('[data-builder-feature-query]'),'traits');assert.ok(h.document.activeElement===h.q('[data-action="close-dialog"]'),'pointer changes do not steal focus from outside the replaced content');
+ storage.clear();
+});
+
+test('builder tolerates a native pending select change during replacement and keeps the draft cancellable',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,fighter=metadata.classes.find(cls=>cls.name==='Fighter');
+ const h=boot({metadata,nativeSelectChangeOnRemoval:true,nativeSelectChangeValue:fighter.id});h.flush();const before=storage.get(key);
+ h.action('builder').click();h.q('[data-builder-step="Class"]').click();
+ h.set(h.q('[data-builder-path="build.classId"]'),fighter.id);
+ const startingClass=h.q('[data-builder-path="build.classId"]');startingClass.focus();
+ assert.doesNotThrow(()=>h.set(startingClass,''),'clearing the focused starting class must not recursively replace the dialog');
+ assert.equal(h.nativeSelectChanges.length,1,'deliver exactly one pending native change while removing the focused select');
+ assert.equal(h.nativeSelectChanges[0].connected,true,'the native event reaches the real delegated dispatcher before detachment');
+ assert.equal(h.nativeSelectChanges[0].value,fighter.id,'the outgoing control reports a stale selection during the outer clear');
+ assert.equal(startingClass.isConnected,false);
+ const cleared=h.q('[data-builder-path="build.classId"]');assert.equal(cleared.value,'','the stale nested change must not reverse the class removal');assert.equal(h.document.activeElement,cleared);
+ h.q('[data-builder-step="Review"]').click();assert.match(h.q('#dialog-body').textContent,/Choose a class/,'Review reads the cleared draft rather than the stale outgoing selection');
+ h.q('[data-builder-step="Class"]').click();const usable=h.q('[data-builder-path="build.classId"]');assert.equal(usable.value,'');usable.focus();
+ assert.doesNotThrow(()=>h.set(usable,fighter.id),'the replacement select remains usable');
+ assert.equal(h.nativeSelectChanges.length,3);assert.ok(h.nativeSelectChanges.every(event=>event.connected));
+ const reselected=h.q('[data-builder-path="build.classId"]');assert.equal(reselected.value,fighter.id);assert.equal(h.document.activeElement,reselected);
+ h.action('builder-cancel').click();assert.equal(h.q('#editor-dialog').open,false);assert.equal(storage.get(key),before,'cancel keeps the original saved library byte-identical');
  storage.clear();
 });
 
@@ -772,7 +943,7 @@ test('character controls, backups and concurrent saves (DOM simulation)', {timeo
 
 
 test('Druid can choose a third cantrip from the level selector, preview the next unchosen option and save it',()=>{
- storage.clear();const base=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),State=base.context.CharacterState,Rules=base.context.CharacterRules.create(metadata,catalog),Casting=base.context.CharacterCasting;
+ storage.clear();const base=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,State=base.context.CharacterState,Rules=base.context.CharacterRules.create(metadata,catalog),Casting=base.context.CharacterCasting;
  let c=Rules.enable(State.normalizeCharacter({id:'druid-third',level:8}));c.build.classId=metadata.classes.find(cls=>cls.name==='Druid').id;c.build.raceId=metadata.races.find(race=>race.name==='Human').id;
  const cantrips=Casting.spellSelection(c,Rules.derive(c),catalog).eligible.filter(entry=>Casting.spellInfo(entry).cantrip);assert.ok(cantrips.length>2);c.spells=cantrips.slice(0,2).map((entry,index)=>({id:'starting'+index,entryId:Casting.spellId(entry),name:entry.name,classId:c.build.classId,prepared:true}));c=Rules.reconcile(c);storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});
  h.action('builder').click();h.q('[data-builder-step="Spells"]').click();assert.ok(h.q('[data-builder-spell-level]').querySelectorAll('option').some(item=>item.value==='0'));
@@ -782,7 +953,7 @@ test('Druid can choose a third cantrip from the level selector, preview the next
 });
 
 test('equipment catalog and owned-item editor stay compact and edit the correct duplicate item',()=>{
- storage.clear();const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),h=boot({metadata});h.action('new').click();h.q('[data-builder-step="Equipment"]').click();h.set(h.q('[data-builder-item-query]'),'Dagger',false);const preview=h.q('[data-action="builder-preview-item"]');preview.click();h.action('builder-add-item').click();h.action('builder-add-item').click();h.q('[data-equipment-view="inventory"]').click();const rows=h.q('[aria-label="Your equipment"]').querySelectorAll('[data-action="builder-edit-item"]');assert.equal(rows.length,2);rows[0].click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-gear="quantity"]').length,1);h.set(h.q('[data-builder-gear="quantity"]'),4);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters.find(c=>c.inventory.length===2).inventory.map(row=>row.quantity),[4,1]);
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({metadata});h.action('new').click();h.q('[data-builder-step="Equipment"]').click();h.set(h.q('[data-builder-item-query]'),'Dagger',false);const preview=h.q('[data-action="builder-preview-item"]');preview.click();h.action('builder-add-item').click();h.action('builder-add-item').click();h.q('[data-equipment-view="inventory"]').click();const rows=h.q('[aria-label="Your equipment"]').querySelectorAll('[data-action="builder-edit-item"]');assert.equal(rows.length,2);rows[0].click();assert.equal(h.q('#dialog-body').querySelectorAll('[data-builder-gear="quantity"]').length,1);h.set(h.q('[data-builder-gear="quantity"]'),4);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters.find(c=>c.inventory.length===2).inventory.map(row=>row.quantity),[4,1]);
 });
 
 
@@ -822,7 +993,7 @@ test('spell rule dialogs and selected upgrades show full named option rules',()=
 });
 
 test('renamed class and feature labels appear in builder controls without changing saved choice IDs',()=>{
- storage.clear();const seed=boot(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+ storage.clear();const seed=boot(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
  const cls=metadata.classes.find(row=>row.name==='Fighter'),feature=cls.features.find(row=>row.name==='Fighting skills'),group=feature.choices[0],option=group.options.find(row=>row.name==='Armor training');
  cls.displayName='Vanguard';feature.displayName='Combat disciplines';group.displayLabel='Training choices';option.displayName='Armored poise';
  const c=seed.context.CharacterState.normalizeCharacter({id:'stable-labels',build:{enabled:true,classId:cls.id,choices:{[group.id]:[option.id]}}});storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));

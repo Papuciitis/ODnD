@@ -1,0 +1,326 @@
+{
+  "active_section": "Fighting Skills",
+  "skills": 85,
+  "declarations": {
+    "Weapon training": {
+      "automation": {
+        "choices": [
+          {
+            "key": "specialized-group",
+            "label": "Specialized weapon group",
+            "type": "weapon-group",
+            "groupSource": "profile",
+            "count": 1,
+            "upgradeable": true
+          }
+        ],
+        "effects": [
+          {
+            "target": "weaponGroupProficiency",
+            "choice": "specialized-group",
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "Weapon expertise": {
+      "automation": {
+        "choices": [
+          {
+            "key": "training-mode",
+            "label": "Weapon expertise benefit",
+            "type": "select",
+            "options": [
+              {
+                "id": "second-group",
+                "name": "Specialize in a second weapon group"
+              },
+              {
+                "id": "block-dc",
+                "name": "Increase a specialized group’s Block DC"
+              }
+            ]
+          },
+          {
+            "key": "specialized-group",
+            "label": "Choose your Weapon Training group for the Block DC bonus",
+            "type": "weapon-group",
+            "groupSource": "profile",
+            "when": {
+              "choice": "training-mode",
+              "includes": "block-dc"
+            }
+          }
+        ],
+        "effects": [
+          {
+            "target": "weaponGroupBlockDC",
+            "choice": "specialized-group",
+            "amount": 1,
+            "when": {
+              "choice": "training-mode",
+              "includes": "block-dc"
+            }
+          }
+        ],
+        "grants": [
+          {
+            "target": {
+              "entry": [
+                "classes",
+                "Base class",
+                "Fighter"
+              ],
+              "feature": "Fighting Skills",
+              "level": 1,
+              "group": "Choose features",
+              "option": "Weapon training",
+              "choice": "specialized-group"
+            },
+            "count": 1,
+            "when": {
+              "choice": "training-mode",
+              "includes": "second-group"
+            }
+          }
+        ]
+      }
+    },
+    "Sharpshooting": {
+      "bonuses": {
+        "rangedBlockDC": 2
+      }
+    },
+    "High ground": {
+      "automation": {
+        "contextRules": [
+          {
+            "label": "High ground",
+            "match": {
+              "all": [
+                {
+                  "field": "roll.kind",
+                  "equals": "attack"
+                },
+                {
+                  "field": "attack.mode",
+                  "in": [
+                    "ranged",
+                    "thrown"
+                  ]
+                },
+                {
+                  "field": "target.tags",
+                  "equals": "enemy at lower elevation"
+                }
+              ]
+            },
+            "effects": {
+              "rollDice": [
+                {
+                  "count": 1,
+                  "sides": 3
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Armor training": {
+      "bonuses": [
+        {
+          "when": "armor",
+          "ac": 1
+        }
+      ]
+    },
+    "Armor expertise": {
+      "bonuses": [
+        {
+          "when": "armor-at-zero-bulk",
+          "blockCheck": 2
+        }
+      ]
+    },
+    "Shield training": {
+      "bonuses": [
+        {
+          "when": "shield-at-zero-bulk",
+          "blockCheck": 2
+        }
+      ]
+    },
+    "Heavy armor training": {
+      "bonuses": [
+        {
+          "when": "medium-or-heavy-armor",
+          "armorBlock": 1
+        }
+      ]
+    },
+    "Weight shifting": {
+      "bonuses": {
+        "armorBulkReduction": 1
+      }
+    },
+    "Armored sprint": {
+      "bonuses": {
+        "armorSlowReduction": 1
+      }
+    },
+    "Survival training": {
+      "bonuses": {
+        "skillBonuses": {
+          "Stealth": 1,
+          "Survival": 1,
+          "Medicine": 1,
+          "Nature": 1
+        }
+      }
+    },
+    "Conditioning": {
+      "bonuses": {
+        "saveBonuses": {
+          "str": 1,
+          "dex": 1,
+          "con": 1
+        }
+      }
+    },
+    "Extended conditioning": {
+      "automation": {
+        "choices": [
+          {
+            "key": "physical-save",
+            "label": "Physical save to improve",
+            "type": "ability",
+            "abilities": [
+              "str",
+              "dex",
+              "con"
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "target": "saveBonuses",
+            "choice": "physical-save",
+            "amount": 2
+          }
+        ]
+      }
+    },
+    "Physical training": {
+      "automation": {
+        "choices": [
+          {
+            "key": "physical-attribute",
+            "label": "Physical attribute to improve",
+            "type": "ability",
+            "abilities": [
+              "str",
+              "dex",
+              "con"
+            ]
+          }
+        ],
+        "effects": [
+          {
+            "target": "abilities",
+            "choice": "physical-attribute",
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "Fortified will": {
+      "bonuses": {
+        "saveBonuses": {
+          "wis": 2
+        }
+      }
+    },
+    "Weight training": {
+      "bonuses": {
+        "armorBulkStrength": 2
+      }
+    },
+    "Extended weight training": {
+      "bonuses": {
+        "armorBulkStrength": 2
+      }
+    },
+    "Self-defence training": {
+      "bonuses": [
+        {
+          "when": "no-weapons-or-shield",
+          "ac": 1,
+          "blockCheck": 1
+        },
+        {
+          "when": "weapons-or-shield",
+          "combatBlock": 1
+        }
+      ]
+    },
+    "Heightened awareness": {
+      "automation": {
+        "contextRules": [
+          {
+            "label": "Heightened awareness — condition saves",
+            "match": {
+              "all": [
+                {
+                  "field": "roll.kind",
+                  "equals": "save"
+                },
+                {
+                  "field": "roll.tags",
+                  "in": [
+                    "against dazed",
+                    "against disoriented",
+                    "against confused"
+                  ]
+                }
+              ]
+            },
+            "effects": {
+              "advantage": true
+            }
+          },
+          {
+            "label": "Heightened awareness — Cartography",
+            "match": {
+              "all": [
+                {
+                  "field": "roll.kind",
+                  "in": [
+                    "ability",
+                    "skill"
+                  ]
+                },
+                {
+                  "field": "roll.tags",
+                  "equals": "cartography"
+                }
+              ]
+            },
+            "effects": {
+              "rollBonus": 1
+            }
+          }
+        ]
+      }
+    },
+    "Strategic reserve": {
+      "bonuses": {
+        "restDice": 1
+      }
+    }
+  },
+  "starting_picks": "The author confirmed the existing two starting picks and later grants.",
+  "bulk_reduction": "Weight shifting uses armorBulkReduction: 1. Custom fitting modifies an individual armor set at a rest and remains a printed rule.",
+  "context": "High ground uses ranged/thrown attack mode plus an explicit lower-enemy fact. Heightened awareness uses the named save circumstances or a Cartography ability/skill check.",
+  "table_managed": "Crafted-item modifications, reaction/action sequencing, damage-die upgrades, critical triggers and carrying capacity remain their printed tabletop rules. Weapon expertise DC mode asks the player to choose an already specialized group."
+}

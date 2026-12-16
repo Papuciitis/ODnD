@@ -1,0 +1,115 @@
+section: spells
+entries:
+  - name: the Ard rune
+    id: mystic_the_ard_rune
+    group: mystic
+    lvl: 1
+    types: [abjuration, evocation]
+    casting: action and bonus action
+    components: verbal, somatic
+    range: 30ft
+    effect: |-
+      As an action and bonus action, sign and speak a rune created by the elven prophet who was put to death
+      for revealing too much. When you do so, attempt to dispell a necromancy, transmutation, illusion, or
+      abjuration spell or effect on a target creature or object within range. if it is a 1st level spell or
+      cantrip effect, dispell it.
+
+      For elf and half-elf casters, the casting time is just an action.
+
+      For fae race casters(elf, half-elf, gnome, and firbolgs) they can attempt to dispell a 2nd level effect,
+      but must make an arcana check vs the spell DC.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '144'
+  - name: heightened vigor
+    id: mystic_heightened_vigor
+    group: mystic
+    lvl: 1
+    types: []
+    casting: action
+    components: none, special
+    range: self
+    duration: 1 hour
+    effect: |-
+      as an action, summon vigor and health, gaining 2d12 temporary health and a +3 bonus to strength based
+      checks for the duration.
+    higher_levels: |-
+      per spell slot level above 1st, increase temp hp by 1d6.
+    upgrades:
+      meta:
+        name: Upgrades
+        id: upgrades
+        desc: |-
+          can attune the spell to a focus, allowing its casting to affect allt creatures in a 10ft cone.
+      items: []
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '145'
+  - name: staff of thorns enchantment
+    id: mystic_staff_of_thorns_enchantment
+    group: mystic
+    lvl: 1
+    types: [transmutation]
+    casting: full round action
+    draft_note: |-
+      Missing effect: Excel row 146 supplies the name, Mystic level 1, the transmutation tag and a full-round
+      casting time, but no rules describing what the staff enchantment does. Supply the intended effect
+      before approving the spell. Components, range, duration and higher-level effects are also unspecified
+      in the source; none have been invented.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '146'
+  - name: heed my call
+    id: mystic_heed_my_call
+    group: mystic
+    lvl: 1
+    types: [evocation, illusion]
+    casting: full round action
+    components: verbal, focus
+    range: 1 mile
+    effect: |-
+      As a full round action, draw magic through your focus and once done, utter a statement, phrase, or word
+      of your choice which then reaches out and becomes clearly audible by all creatures within a 1 mile
+      radius. You can only speak a maximum of 10 words in this manner.
+    higher_levels: |-
+      per spell slot level above 1st, increase the radius by 1 mile.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '147'
+  - name: cloud-burst
+    id: mystic_cloud_burst
+    group: mystic
+    lvl: 1
+    types: []
+    draft_note: |-
+      Missing effect: Excel row 148 supplies only the name and Mystic level 1. It has no effect text, spell
+      types, casting time, components, range or duration. Supply the intended spell rules before approving
+      it; the title alone does not establish what Cloud-burst does.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '148'
+  - name: wilt magics
+    id: mystic_wilt_magics
+    group: mystic
+    lvl: 3
+    types: [abjuration]
+    casting: action + move
+    components: verbal, somatic
+    range: 15ft
+    effect: |-
+      As an action and movement action, sign the rune lf anti-magic and taget a creature or object with range.
+      Make an adcana check vs a target magical effect of the target, causing it to recede in power and
+      untether from its target for 1d8 rounds on a success, appearing in its location as a mild shimmer, and
+      becoming reattached to the nearest valid target in place of the target of this spell after the duration.
+      Weaker magic may simply fizzle if no valid target is within 30ft (Subject to GM.)
+
+      If the caster fails the arcana check, it cannot be made again until the caster finishes a rest.
+    source_workbook:
+      file: dnd-spreadsheet-3ef29978374b.xlsx
+      sheet: spells
+      row: '150'

@@ -3,10 +3,14 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')();
-const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-const published=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const published=require('./helpers/compiled-assets.cjs').fixture().metadata;
 const clone=value=>JSON.parse(JSON.stringify(value));
 const visible=html=>html.replace(/<[^>]*>/g,' ').replace(/&(amp|quot|#39|lt|gt);/g,(_,key)=>({amp:'&',quot:'"','#39':"'",lt:'<',gt:'>'}[key])).replace(/\s+/g,' ');
+function taskHeading(html) {
+  const headings=Array.from(html.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g)).filter(([,attributes])=>/(?:^|\s)data-builder-task-heading(?:\s|=|$)/.test(attributes));
+  assert.equal(headings.length,1,'the focused task has one identified heading');
+  return visible(headings[0][2]).trim();
+}
 
 function setup(metadata,character={}) {
   const context=vm.createContext({crypto:require('node:crypto').webcrypto});
@@ -67,9 +71,9 @@ test('multiple meaningful list labels remain distinct within one feature',()=>{
   assert.match(visible(h.html),/Trail lessons · Costs/);
   assert.match(visible(h.html),/Trail lessons · Benefits/);
   h.ui.handleAction('builder-task',{dataset:{taskId:'costs'}});
-  assert.match(h.html,/<h2>Trail lessons · Costs<\/h2>/);
+  assert.equal(taskHeading(h.html),'Trail lessons · Costs');
   h.ui.handleAction('builder-task',{dataset:{taskId:'benefits'}});
-  assert.match(h.html,/<h2>Trail lessons · Benefits<\/h2>/);
+  assert.equal(taskHeading(h.html),'Trail lessons · Benefits');
   const warnings=h.rules.derive(h.c).warnings.join(' ');
   assert.match(warnings,/choose 2 for Costs/);assert.match(warnings,/choose 2 for Benefits/);
 });
@@ -114,7 +118,7 @@ test('a feature display title reaches the focused task heading and its allowance
   const metadata=local([choices('routes','route_picks')]);
   metadata.classes[0].features[0].displayName='Wayfinding lessons';
   const h=setup(metadata);h.ui.start(h.c);h.step('Features');
-  assert.match(h.html,/<h2>Wayfinding lessons<\/h2>/);
+  assert.equal(taskHeading(h.html),'Wayfinding lessons');
   assert.match(visible(h.html),/grants 2 choices for Wayfinding lessons/);
   assert.doesNotMatch(visible(h.html),/Trail lessons|route_picks|Wayfinding lessons · Wayfinding lessons/);
 });
@@ -123,12 +127,12 @@ test('an explicit Choose features label is shown while the implicit default stay
   const explicit=setup(local([choices('routes','route_picks',{displayLabel:'Choose features'})]));
   explicit.ui.start(explicit.c);explicit.step('Features');
   assert.match(visible(explicit.html),/Trail lessons · Choose features/);
-  assert.match(explicit.html,/<h2>Trail lessons · Choose features<\/h2>/);
+  assert.equal(taskHeading(explicit.html),'Trail lessons · Choose features');
   assert.match(explicit.rules.derive(explicit.c).warnings.join(' '),/choose 2 for Choose features/);
   const implicit=setup(local([choices('routes','Choose features')]));
   implicit.ui.start(implicit.c);implicit.step('Features');
   assert.doesNotMatch(visible(implicit.html),/Trail lessons · Choose features/);
-  assert.match(implicit.html,/<h2>Trail lessons<\/h2>/);
+  assert.equal(taskHeading(implicit.html),'Trail lessons');
 });
 
 test('feat task headings keep the granting feature while navigation names the owner',()=>{
@@ -136,8 +140,8 @@ test('feat task headings keep the granting feature while navigation names the ow
   const h=setup(metadata,{build:{classId:fighter.id,raceId:human.id}});
   h.ui.start(h.c);h.step('Feats');
   assert.match(visible(h.html),/Human: Bonus feat/);
-  assert.match(h.html,/<h2>Extra Feat<\/h2>/);
-  assert.doesNotMatch(h.html,/<h2>Human: Bonus feat<\/h2>/);
+  assert.equal(taskHeading(h.html),'Extra Feat');
+  assert.notEqual(taskHeading(h.html),'Human: Bonus feat');
 });
 
 for(const fixture of [
@@ -163,7 +167,7 @@ for(const fixture of [
   assert.deepEqual(Array.from(borrowed.selected),['foreign-listen']);
   h.ui.start(h.c);h.step('Features');
   assert.ok(h.html.includes('<span>'+fixture.title+'</span>'),visible(h.html));
-  assert.ok(h.html.includes('<h2>'+fixture.title+'</h2>'),visible(h.html));
+  assert.equal(taskHeading(h.html),fixture.title);
   assert.doesNotMatch(visible(h.html),/Foreign lessons · (?=Optional|Foreign lessons|Next unfinished)/);
   h.step('Review');h.ui.handleAction('builder-finish',{});
   assert.equal(h.rules.derive(h.saved).hpMaximum,d.hpMaximum);

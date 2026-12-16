@@ -48,7 +48,7 @@ test('condition validation and permissions are authoritative and failed commands
   await assert.rejects(service.command(key,{type:'token.condition',id:other,condition:{id:'snared'},action:'add'}),/DM/);
   await assert.rejects(service.command(key,{type:'token.conditions.sync',id:other,expectedRevision:0,conditions:[]}),/owner/i);
   const before=await service.view(dm.key);
-  for(const condition of [{id:'snared',stacks:-1},{id:'snared',stacks:1.5},{id:'fatigue',stacks:11},{id:'not-a-rule'}]){
+  for(const condition of [{id:'snared',stacks:-1},{id:'snared',stacks:1.5},{id:'fatigue',stacks:9},{id:'not-a-rule'}]){
     await assert.rejects(service.command(dm.key,{type:'token.condition',id:own.id,condition,action:'set'}));
   }
   assert.deepEqual(await service.view(dm.key),before);
@@ -74,4 +74,17 @@ test('player pointer, keyboard and compendium permissions use the same movement 
   const token={id:'hero',ownerId:'player',conditionState:{blocked:true,reason:'Snared'}};
   const board=Object.assign(Object.create(MapBoard.prototype),{enabled:true,view:{self:{id:'player',role:'player'}}});
   assert.equal(board.canMove(token),false);board.view.self.role='dm';assert.equal(board.canMove(token),true);
+});
+
+test('standalone tabletop Fatigue defaults match the current built rules configuration',async()=>{
+  const {default:fs}=await import('node:fs/promises');
+  const manifest=JSON.parse(await fs.readFile(new URL('../site/data/catalog-manifest.json',import.meta.url),'utf8'));
+  const configuration=JSON.parse(await fs.readFile(new URL('../site/'+manifest.definitions,import.meta.url),'utf8'));
+  const fatigue=configuration.conditions.fatigue;
+  assert.equal(Conditions.lookup('fatigue').maxStacks,fatigue.maximum);
+  for(const [level,penalty] of Object.entries(fatigue.penalties)){
+    const plan=Conditions.rollPolicy([{id:'fatigue',stacks:Number(level)}],{kind:'save',ability:'con'});
+    assert.equal(plan.unresolvedFatigue,false);
+    assert.deepEqual(plan.penalties,[{label:fatigue.name,...(penalty.die?{sides:penalty.die}:{flat:penalty.flat})}]);
+  }
 });

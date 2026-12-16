@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/context.cjs');
 const root=path.resolve(__dirname,'..'),catalog=require('./helpers/catalog.cjs')(),plain=value=>JSON.parse(JSON.stringify(value));
-const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),built=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const built=require('./helpers/compiled-assets.cjs').fixture().metadata;
 const present=choice=>({choice,minimumSelected:1}),ready=()=>({all:[present('sacrificed-cantrip'),present('sacrificed-upgrades')]}),upgrade=id=>({choice:'mana-upgrades',includes:id});
 function refusalRule(){return {repeatLimit:1,abilityIncrease:false,choices:[
   {key:'sacrificed-cantrip',label:'Sacrificed cantrip',type:'spell',count:1,level:0,traditions:['arcane','occult'],knownOnly:true},

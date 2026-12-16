@@ -74,10 +74,11 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'site'),output=pa
   try{
     const dmContext=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});await attach(dmContext);
     const dm=await dmContext.newPage();await dm.goto('http://127.0.0.1:8787/tabletop/');
-    await dm.getByRole('button',{name:'Create your table'}).waitFor();
+    await dm.getByRole('button',{name:'Create table'}).waitFor();
     await dm.screenshot({path:path.join(output,'tabletop-lobby.png')});
-    await dm.getByLabel('Your nickname').fill('Nauris');
-    await dm.getByRole('button',{name:'Create your table'}).click();
+    await dm.getByLabel('Nickname',{exact:true}).fill('Nauris');
+    await dm.locator('#new-game-name').fill('The old watchtower');
+    await dm.getByRole('button',{name:'Create table'}).click();
     await dm.locator('#game-status').filter({hasText:'Local preview connected'}).waitFor();
     await require('./encounter-ui-qa.cjs')({dm,service:[...rooms.values()][0],broadcast,output});
     // All desktop panels collapse independently. A dragged/keyboard-adjusted
@@ -143,8 +144,8 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'site'),output=pa
     await dm.getByRole('button',{name:'Close invitation'}).click();
     const playerContext=await browser.newContext({viewport:{width:1440,height:1000}});await attach(playerContext);
     const player=await playerContext.newPage();await player.goto(invitation);
-    await player.getByLabel('Your nickname').fill('Daniels');
-    await player.getByRole('button',{name:'Join the party'}).click();
+    await player.getByLabel('Nickname',{exact:true}).fill('Daniels');
+    await player.getByRole('button',{name:'Join table'}).click();
     await player.locator('#game-status').filter({hasText:'Local preview connected'}).waitFor();
     assert.equal(await player.locator('#delete-token').isVisible(),false);
     assert.equal(await player.getByRole('button',{name:'Reveal fog',exact:true}).isVisible(),false);
@@ -650,7 +651,7 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'site'),output=pa
     const healthRequest=dm.waitForRequest(request=>new URL(request.url()).pathname==='/api/health');
     await dm.locator('#game-settings').click();await dm.locator('#leave-game').click();
     await healthRequest;
-    const createTable=dm.getByRole('button',{name:'Create your table'});await createTable.waitFor();
+    const createTable=dm.getByRole('button',{name:'Create table'});await createTable.waitFor();
     assert(await createTable.isDisabled());assert(await dm.locator('#join-game').isDisabled());
     releaseLobbyHealth();lobbyHealthHold=null;
     await dm.locator('#create-game:enabled').waitFor();

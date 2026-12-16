@@ -7,8 +7,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('./helpers/cont
 const root=path.join(__dirname,'..');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const magic=(name,id,details={})=>({name,group:'Rare',source:'magic-items/rare.yaml',details:{id,type:'Weapon',rarity:'Rare',desc:'Gain the stated effect.',original_5e:'Obsolete spell slot rule.',...details}});
-function boot(storage=new Map()){
-  const context=vm.createContext({localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)}});
+function boot(storage=new Map(),storageApi){
+  const context=vm.createContext({localStorage:storageApi||{getItem:key=>storage.get(key)||null,setItem:(key,value)=>storage.set(key,value)}});
   for(const name of ['magic-categories.js','magic-items.js','character-equipment.js'])vm.runInContext(fs.readFileSync(path.join(root,'web',name),'utf8'),context);
   return context;
 }
@@ -55,6 +55,56 @@ test('backup imports validate the whole batch before changing existing edits',()
   ]}),/missing/);
   assert.deepEqual(copy(context.MagicItems.backup()),before);
   assert.throws(()=>context.MagicItems.save(one,{...one,details:{id:'changed'}}),/ID cannot change/);
+});
+
+test('stale magic item saves keep the other tab edits and the local backup intact',()=>{
+  for(const editedId of ['one','two']){
+    const storage=new Map(),first=boot(storage),stale=boot(storage),entries=[magic('One','one'),magic('Two','two')];
+    for(const context of [first,stale])context.MagicItems.apply({key:'magic-items',entries:copy(entries)});
+    assert.equal(first.MagicItems.save(entries[0],{...copy(entries[0]),name:'First tab edit'}),true);
+    const before=storage.get('vara.magic-items.v1'),backup=copy(stale.MagicItems.backup()),original=entries.find(item=>item.details.id===editedId);
+    assert.throws(()=>stale.MagicItems.save(original,{...copy(original),name:'Stale tab edit'}),/another tab.*reload/i);
+    assert.equal(storage.get('vara.magic-items.v1'),before);
+    assert.deepEqual(copy(stale.MagicItems.backup()),backup);
+    const fresh={key:'magic-items',entries:copy(entries)};boot(storage).MagicItems.apply(fresh);
+    assert.deepEqual(fresh.entries.map(item=>item.name),['First tab edit','Two']);
+  }
+});
+
+test('stale magic item reset and backup imports cannot replace persisted edits',()=>{
+  for(const operation of ['reset','import']){
+    const storage=new Map(),entries=[magic('One','one'),magic('Two','two')],initial=boot(storage);
+    initial.MagicItems.apply({key:'magic-items',entries:copy(entries)});
+    initial.MagicItems.save(entries[0],{...copy(entries[0]),name:'Initial edit'});
+    const first=boot(storage),stale=boot(storage);
+    for(const context of [first,stale])context.MagicItems.apply({key:'magic-items',entries:copy(entries)});
+    first.MagicItems.save(entries[1],{...copy(entries[1]),name:'Other tab edit'});
+    const before=storage.get('vara.magic-items.v1'),backup=copy(stale.MagicItems.backup());
+    assert.throws(()=>operation==='reset'?stale.MagicItems.reset(entries[0]):stale.MagicItems.importBackup({
+      kind:'vara.magic-items',version:1,entries:[{id:'one',entry:{...copy(entries[0]),name:'Imported edit'}}]
+    }),/another tab.*reload/i);
+    assert.equal(storage.get('vara.magic-items.v1'),before);
+    assert.deepEqual(copy(stale.MagicItems.backup()),backup);
+  }
+});
+
+test('magic item storage failures retain an exportable draft and never write after a failed read',()=>{
+  for(const failure of ['read','write']){
+    const storage=new Map(),original=magic('One','one');let fail=false,writes=0;
+    const context=boot(storage,{getItem(key){if(fail&&failure==='read')throw new Error('Unavailable');return storage.get(key)||null;},
+      setItem(key,value){writes++;if(fail&&failure==='write')throw new Error('Full');storage.set(key,value);}});
+    context.MagicItems.apply({key:'magic-items',entries:[copy(original)]});
+    context.MagicItems.save(original,{...copy(original),name:'Saved edit'});
+    const before=storage.get('vara.magic-items.v1');writes=0;fail=true;
+    assert.equal(context.MagicItems.save(original,{...copy(original),name:'Unsaved draft'}),false);
+    assert.equal(storage.get('vara.magic-items.v1'),before);
+    assert.equal(writes,failure==='read'?0:1);
+    assert.equal(context.MagicItems.backup().entries[0].entry.name,'Unsaved draft');
+    assert.match(context.MagicItems.storageError,/Export a backup/i);
+    fail=false;
+    assert.equal(context.MagicItems.save(original,{...copy(original),name:'Recovered draft'}),true);
+    assert.equal(context.MagicItems.storageError,'');
+  }
 });
 
 test('source export contains every item from only the selected source and flattens the YAML shape',()=>{

@@ -1,0 +1,71 @@
+section: monsters
+entries:
+- name: Half-Elf Vigilant Monk
+  group: Vigilant martial adepts
+  reference: Elven resource batch / 2026-12-03 / Half-Elf Vigilant Monk
+  encounter_theme: Forests
+  description: A watchful half-elf martial artist turns measured steps and open-hand strikes into brief openings
+    for allies. These statistics are authored from a card's role and imagery.
+  meta: Medium humanoid (half-elf), any alignment
+  size: Medium
+  type: humanoid (half-elf)
+  alignment: any alignment
+  cr: '3'
+  ac: '14'
+  hp: '60'
+  speed: 40 ft.
+  block: 4 rested; +2 at combat start / +7 check
+  abilities:
+    str: '12'
+    dex: '18'
+    con: '14'
+    int: '11'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 17
+  languages: Common, Elvish
+  traits:
+  - name: Talented
+    description: 'Has three distinct talent dice: one d3, one d4 and one d6. As a free action, expend one die to
+      add its rolled result to a roll the monk performs; at most one talent die per roll. Expended dice return after
+      every short or long rest (normally one day or one week respectively). These are not rest dice.'
+  - name: Flow and Unarmored Training
+    description: Current monk Flow adds Wisdom +3 to Block checks and, while wearing no armor, grants 2 additional
+      Block at combat start; both are included in the Block rules. AC is ordinary unarmored 10 + Dexterity = 14;
+      Wisdom is not added to AC. Authored martial conditioning gives 40-ft. walking speed over the 30-ft. Half-elf
+      base. This grants no armor proficiency.
+  - name: Vigilance
+    description: Has advantage on initiative and cannot be surprised while conscious and able to perceive the threat.
+      This grants no extra turn or reaction.
+  - name: Discipline pool
+    description: 3 discipline points, restored after a long rest. Stunning Palm and Patient Guard share this pool;
+      neither restores points during combat.
+  actions:
+  - name: Multiattack
+    description: Make two Unarmed Strikes. Resolve each attack and Block separately.
+  - name: Unarmed Strike
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 bludgeoning
+      damage. Uses Dexterity through martial training. Once per turn on an unblocked strike, it may spend 1 discipline
+      point for Stunning Palm: target makes a DC 13 Constitution save or is Stunned until the end of the monk''s
+      next turn. This duration expires without requiring a recovery save.'
+  block_rules: Rested maximum Block is max(0, Dexterity modifier), plus only listed equipment Block. Natural armor
+    and innate defenses grant neither equipment Block nor armor training. Spend one Block after an attack hits,
+    before damage, and make the listed Block check; success negates its blockable damage and unblocked-strike riders.
+    Temporary Block is spent first and does not stack; keep the higher grant. Saving-throw-only and automatic damage
+    cannot be Blocked. Rested maximum is 4 from Dexterity. Flow adds Wisdom +3 to Dexterity +4 for a +7 Block check;
+    no armor-training PB is added. While unarmored, gain 2 additional combat-only Block at the start of combat,
+    once for that combat, expiring when combat ends.
+  equipment: Training clothes; calligrapher's supplies; no armor, shield or weapon.
+  ability_score_status: reconstructed
+  saving_throws: Dex +6, Wis +5
+  skills: Acrobatics +6, Insight +5, Perception +7
+  bonus_actions:
+  - name: Patient Guard (1 discipline point)
+    description: Until the start of its next turn, attack rolls against it have disadvantage. Consumes its bonus
+      action and one point from the shared pool.
+  reactions:
+  - name: Intercepting Palm
+    description: When a visible adjacent creature leaves its reach without Disengaging, make one Unarmed Strike
+      as an opportunity attack. It may use Stunning Palm only if its once-per-turn limit and points permit; no extra
+      reaction is granted.

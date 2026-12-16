@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from monster_themes import normalize_theme
+from odnd.monsters.monster_themes import normalize_theme
 
 REFERENCE = ROOT / "reference/monsters"
 SOURCE = REFERENCE / "source/chronica-monsters.json"
@@ -109,7 +109,7 @@ def spell_catalog(data_dir):
     # Keep the ordinary source parser available when this script runs outside the repository.
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
-    from spell_source import catalog_spell_records
+    from odnd.sources.spell_source import catalog_spell_records
 
     catalog = {}
     for source, group, name, details in catalog_spell_records(data_dir):
@@ -281,6 +281,8 @@ def current_spell_rule(reference, catalog):
     for key in ("effect", "description", "desc"):
         if record.get(key):
             parts.append(current_text(record[key]))
+    if record.get("passive"):
+        parts.append("Passive: " + current_text(record["passive"]))
     if not parts:
         raise ValueError("Replacement spell has no playable rule: " + reference["name"])
     return "\n\n".join(parts)

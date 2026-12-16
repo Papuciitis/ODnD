@@ -18,7 +18,7 @@ function setup() {
     races: [{id:'dwarf',name:'Dwarf',speed:25,size:'medium',abilityBonuses:{con:2},abilityChoices:[],traits:[{id:'hearty',name:'Test hearty trait',level:1,details:'',choices:[]}],proficiencies:[]},
       {id:'human',name:'Human',speed:30,size:'medium',abilityBonuses:{},abilityChoices:[{id:'human-score',count:1,amount:2,options:['str','dex'],repeat:false,label:'Ability bonus',alternatives:[{count:2,amount:1,options:['str','dex'],repeat:false,label:'Two scores'}]}],traits:[],proficiencies:[]}],
     classes:[{id:'fighter',name:'Fighter',hitDie:'d10',saves:['str','dex'],proficiencies:{weapons:'simple weapons',armor:'all armor, all shields',tools:''},skillChoice:{count:2,options:['Athletics','Perception']},castingAbilities:[],archetypeLevels:[4,7,10],features:[{id:'f1',name:'First feature',level:1,details:'',choices:[]},{id:'f4',name:'Later feature',level:4,details:'',choices:[]}]}],
-    archetypes:[{id:'arch',name:'Veteran',className:'Fighter',minLevel:4,features:[{id:'a4',name:'Veteran feature',level:4,details:'',choices:[]}]},{id:'wrong',name:'Wrong class',className:'Wizard',minLevel:1,features:[]}],
+    archetypes:[{id:'arch',name:'Veteran',className:'Fighter',archetypeLevel:4,features:[{id:'a4',name:'Veteran feature',level:4,details:'',choices:[]}]},{id:'wrong',name:'Wrong class',className:'Wizard',archetypeLevel:1,features:[]}],
   };
   const rules = context.CharacterRules.create(metadata, catalog);
   return {State:context.CharacterState,rules,context};
@@ -59,14 +59,13 @@ test('level and parent class gate archetype features without deleting stored sel
 
 test('real later archetypes expose effective feature unlocks without replacing source levels or stable IDs',()=>{
   const {State,context}=setup();
-  const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+    const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
   const before=JSON.stringify(metadata);
   const rules=context.CharacterRules.create(metadata,require('./helpers/catalog.cjs')());
   for(const [className,archetypeName,featureName] of [['Sorcerer','Evoker','Evoker dice'],['Barbarian','Fury','Strife']]){
     const cls=metadata.classes.find(item=>item.name===className),arch=metadata.archetypes.find(item=>item.name===archetypeName);
     const source=arch.features.find(item=>item.name===featureName);
-    assert.equal(arch.minLevel,9);assert.equal(source.level,5);
+    assert.equal(arch.archetypeLevel,9);assert.equal(source.level,5);
     const c=rules.enable(State.normalizeCharacter({level:9}));c.build.classId=cls.id;c.build.archetypes=['',arch.id];
     const feature=rules.derive(c).features.find(item=>item.id===source.id);
     assert.ok(feature,featureName+' is available when its archetype unlocks');

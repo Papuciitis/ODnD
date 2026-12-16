@@ -263,3 +263,21 @@ test('continuous intersections catch thin crossed lines, cone edges and altitude
   const cone={...trap,shape:'cone',x:500,y:500,angle:0,size:20};assert(areaInterval(cone,{x:100,y:500},{x:900,y:500},scene));
   const covered=routeCells({x:25,y:25},{x:125,y:125},scene);for(const cell of [0,1,20,21,22,41,42])assert(covered.includes(cell));
 });
+
+test('event saving throws apply the current Fatigue 6, 7 and 8 penalties',async()=>{
+  for(const [stacks,sides] of [[6,8],[7,10],[8,12]]){
+    const f=await fixture();
+    await f.service.command(f.dm.key,{type:'token.condition',id:f.own.id,condition:{id:'fatigue',stacks},action:'set'});
+    await f.trap(375,{action:{type:'message',text:'Fatigue save resolved.',save:{ability:'con',dc:5}}});
+    await f.service.command(f.key,{type:'token.move',id:f.own.id,x:625,y:525});
+    const event=(await f.service.read()).scene.events.find(row=>row.status==='pending');
+    const original=crypto.getRandomValues,faces=[19,sides-1];
+    crypto.getRandomValues=values=>{assert.equal(values.length,1);assert(faces.length);values[0]=faces.shift();return values;};
+    try{await f.service.command(f.key,{type:'event.resolve',id:event.id,resolution:'roll',continue:false});}
+    finally{crypto.getRandomValues=original;}
+    const room=await f.service.read();
+    assert.equal(room.scene.events.find(row=>row.id===event.id).status,'resolved');
+    assert(room.log.some(row=>row.text.includes((22-sides)+' vs DC 5')));
+    assert.equal(faces.length,0);
+  }
+});

@@ -1,0 +1,78 @@
+{
+  "catalog_version": "catalog-f33e427e12a4",
+  "client_version": "client-a9a29badecde",
+  "submitted": {
+    "records": 44,
+    "approved": 16,
+    "rejected": 8,
+    "more-review": 20,
+    "notes": 26
+  },
+  "spells": 619,
+  "pending_reviews": 362,
+  "all_24_resolved_submitted_cards_removed": true,
+  "all_20_more_review_cards_and_exact_notes_retained": true,
+  "review_links_verified": 103,
+  "worksheet_rows": 364,
+  "new_spell_ids": [
+    "[\"spells\",\"id\",\"mystic_bloomguard\"]",
+    "[\"spells\",\"id\",\"mystic_cleanse\"]",
+    "[\"spells\",\"id\",\"oath_oath_and_blessing_of_the_shieldbearer\"]",
+    "[\"spells\",\"id\",\"occult_brief_vanishing\"]",
+    "[\"spells\",\"id\",\"occult_death_omen\"]",
+    "[\"spells\",\"id\",\"occult_warping_circle\"]",
+    "[\"spells\",\"id\",\"occult_withering_gaze\"]"
+  ],
+  "retired_spell_ids": [
+    "[\"spells\",\"id\",\"oath_thunder_god_s_wrath\"]"
+  ],
+  "updated_spell_ids": [
+    "[\"spells\",\"id\",\"arcane_arcfire\"]",
+    "[\"spells\",\"id\",\"arcane_force_field\"]",
+    "[\"spells\",\"id\",\"arcane_miasma_cloud\"]",
+    "[\"spells\",\"id\",\"oath_abyssal_curse\"]",
+    "[\"spells\",\"id\",\"oath_cleanse\"]",
+    "[\"spells\",\"id\",\"oath_last_stand\"]",
+    "[\"spells\",\"id\",\"oath_wrathful_thunder\"]",
+    "[\"spells\",\"id\",\"occult_adder_s_kiss\"]",
+    "[\"spells\",\"id\",\"occult_ritual_blade\"]",
+    "[\"spells\",\"id\",\"occult_shadowwarp\"]"
+  ],
+  "unrelated_classes_races_and_archetypes_unchanged": true,
+  "automation_changes": [
+    "[\"feats\",\"\",\"Expanded Alchemy\"]",
+    "[\"races\",\"\",\"Firbolg\"]/trait/Firbolg Traits/0/choice/minitrait_list/Animal Cant/0"
+  ],
+  "expanded_alchemy_changes_are_prose_only": true,
+  "alchemist_third_archetype_level": 10,
+  "source_backups_verified": 24,
+  "submitted_sha256": "6bd10eb493df8e050c40d3b505ac8440464f4bd5cdf21d1a8bd6d41b34aee213",
+  "feedback_filter": {
+    "approved": 31,
+    "rejected": 263,
+    "more-review": 22,
+    "cleared": 0,
+    "unmatched": 2
+  },
+  "focused_checks": {
+    "python_tests": 29,
+    "node_tests": 150,
+    "full_checks": "Run by the repository GitHub workflow before deployment; interrupted local full suites are not counted."
+  },
+  "integration_corrections": [
+    "Keep the Forcefield target in the prior row243 comparison after the spell rename.",
+    "Hungering Blade heals the caster when the weapon slays a Medium or smaller creature, including with another wielder.",
+    "Preserve Cleanse’s original final or conjunction.",
+    "Use current Miasma rounds duration and completed geometry text while retaining the creature’s stationary-cloud ruling.",
+    "Retain proposed school information on rewritten drafts.",
+    "Use third rather than3rd in Alchemist prose so only level10 becomes a level note.",
+    "Name the new Bloomguard QA card distinctly from its resolved source card."
+  ],
+  "notes_on_phase_reports": "The copied implementer reports preserve their initial verification stage. Final source and application-summary reflect the integration corrections above.",
+  "pending_author_details": [
+    "Private Phantasm creature statistics and actions were not supplied; only the specified Phantasm property is staged outside the site.",
+    "Wotan’s reaction charges, duplicated3d6 phrase, timing and resistance duration remain questions.",
+    "Alchemist third-archetype choices remain unspecified.",
+    "Warping Circle retains approved unchanged above-3 scaling, so a level-3 slot adds no explicit benefit."
+  ]
+}

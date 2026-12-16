@@ -1,0 +1,59 @@
+{
+  "baseline": "5671467b93c98854e38680031f71d147f6deb677",
+  "status": "Cleared after source, renderer and emitted output inspection",
+  "feedback": {
+    "nowStored": 408,
+    "incoming": 50,
+    "onlyRawOverride": "Animal Companion, approved by chat clarification",
+    "changed": 20,
+    "unselected": 3,
+    "moreReview": 9,
+    "skipped": 30,
+    "effectiveApproved": 8,
+    "previouslyStored": 398
+  },
+  "verified": [
+    "Compared the tracked pending-review store with the baseline Git blob and incoming JSON by source, group and name. No changes outside the twenty records, duplicates or lost keys.",
+    "Checked source edits against the incoming notes, including approved and open rules, both Cleanse traditions and the dwarf builder version, Wisp spell/profile, scroll failure, and the unchanged one-hour golem ritual.",
+    "Confirmed all 14 Lesser Eidolon source choices, spell and creature links, grant timing, base stats, and Rapid Growth spell identity and matching plant profile.",
+    "Ordinary compendium statblocks have no roll launcher. Many Dudes computes its own templates. Monster editor and exports persist base data plus selection IDs without applying bonuses twice."
+  ],
+  "findings": [
+    {
+      "area": "Lesser Eidolon",
+      "issue": "The primary statblock displays base scores, speed, flight, size, HP, and attack with no base label even when the separate selected-upgrade summary gives different values.",
+      "requested": "Clearly distinguish base fields/actions from adjusted totals/rules, including when a saved selection is loaded, or project supported values consistently.",
+      "severity": "important",
+      "status": "resolved",
+      "resolution": "Scoped Base form, Base Statistics, and Base Actions and Traits labels distinguish canonical values from adjusted statistics and rules. Tests exercise selection changes and reload without rewriting base data."
+    },
+    {
+      "area": "Character spell reader",
+      "issue": "The rules dialog passes text through HTML escaping so the new bold label tags appear literally in character spell descriptions.",
+      "requested": "Use safe allowlisted formatting while preserving text escaping. Check editor preview spell snapshots as well.",
+      "severity": "important",
+      "status": "resolved",
+      "resolution": "Character rule dialog and monster editor spell references use paired, attribute-free bold labels with escaped text. DOM regression tests cover literal extra tags and personal notes."
+    }
+  ],
+  "emitted": {
+    "catalog": "catalog-baaf8550b0b3",
+    "client": "client-e3210332ff88",
+    "spells": 594,
+    "monsters": 586,
+    "pendingReviews": 227,
+    "changedReviewStatusesMatched": 20,
+    "approvedAbsent": 8,
+    "moreReviewPresent": 9,
+    "blankPresent": 3,
+    "checkedEidolonLabels": 14,
+    "allCorrectedSpellPathsAndBothSummonLinks": "verified",
+    "reviewedMetadataFields": 20,
+    "bundlesMatchedReviewedSource": {
+      "app": "assets/app.0d61ddd2415f.js",
+      "monster-views": "assets/monster-views.a5401658ccae.js",
+      "rule-presentation": "assets/rule-presentation.a07d54a4bc6f.js",
+      "character": "assets/character.0258a95563ff.js"
+    }
+  }
+}

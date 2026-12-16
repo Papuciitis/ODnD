@@ -1,0 +1,47 @@
+{
+  "baseline": "1e0312e87783653aa266b4b880e8858edee98a0f",
+  "verification": {
+    "scope": [
+      "data/classes/fighter/base.yaml",
+      "data/races.yml",
+      "data/rules-config.yaml"
+    ],
+    "diff": "2 files changed, 7 insertions(+)",
+    "whitespaceCheckExitCode": 0,
+    "sourceInvariants": "Removing each new YAML block gives the exact baseline source after normalizing line endings.",
+    "compiledInvariants": "After removing the two new options and restoring their parent display text, scoped character metadata equals the baseline, including all existing choice IDs, progression counts and automation."
+  },
+  "combatMomentum": {
+    "path": "data/classes/fighter/base.yaml",
+    "feature": "Fighting Skills",
+    "optionId": "[\"classes\",\"Base class\",\"Fighter\"]/feature/Fighting Skills/0/1/choice/Choose features/Combat Momentum/0",
+    "weaponTrainingPrerequisiteId": "[\"classes\",\"Base class\",\"Fighter\"]/feature/Fighting Skills/0/1/choice/Choose features/Weapon training/0",
+    "sibling": "Power attack",
+    "depth": 1,
+    "repeatLimit": 1,
+    "choiceCountAtLevel1": 2,
+    "fightingSkillOptions": {
+      "baseline": 86,
+      "current": 87
+    },
+    "overcomeFearId": "[\"classes\",\"Base class\",\"Fighter\"]/feature/Fighting Skills/0/1/choice/Choose features/Overcome Fear/0",
+    "rules": "Combat Momentum - After you move at least 20 feet on your turn, your weapon attacks deal an extra 1d6 damage for the rest of that turn.",
+    "manualResolution": "Track the Fighter’s movement on their turn and add 1d6 to qualifying weapon damage rolls at the table."
+  },
+  "cultivatedTrees": {
+    "path": "data/races.yml",
+    "feature": "Firbolg Traits",
+    "optionId": "[\"races\",\"\",\"Firbolg\"]/trait/Firbolg Traits/0/choice/minitrait_list/Cultivated Trees/0",
+    "groupId": "[\"races\",\"\",\"Firbolg\"]/trait/Firbolg Traits/0/choice/minitrait_list",
+    "groupPickCount": 1,
+    "repeatLimit": 1,
+    "firbolgTraitOptions": {
+      "baseline": 5,
+      "current": 6
+    },
+    "animalCantId": "[\"races\",\"\",\"Firbolg\"]/trait/Firbolg Traits/0/choice/minitrait_list/Animal Cant/0",
+    "rules": "With woodcarver’s tools and 8 hours of work, you can shape an existing living sapling or flexible branch into a simple wooden object, weapon, or tool.\nYou can also shape it into the frame or wall of a simple wooden shelter, creating up to a 30-foot surface.",
+    "manualResolution": "Resolve use of the tools, time spent and the resulting shaping at the table.",
+    "unspecifiedDimensions": "The feedback says 30-foot surface and gives no area units, orientation, height or thickness."
+  }
+}

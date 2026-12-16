@@ -1,5 +1,168 @@
 # Patch notes
 
+## 2026-12-16 - Tabletop refresh
+
+- Updated the tabletop branch with the current compendium, character client and build tooling.
+- Matched the tabletop to the website's ODnD branding, green-and-cream palette and typography. Simplified the main screen and replaced promotional copy with direct labels.
+- Added saved-table actions on the main screen: DMs can delete a table and its server data; anyone can remove their saved access from this browser. Deletion requires confirmation and leaves the saved entry intact if the server rejects it.
+- Updated tabletop Fatigue handling to the current eight-level track and corrected the Frostbite reminder to use its printed hourly damage.
+
+## 2026-12-16 - Audit repairs
+
+- Fixed manual sheets failing on spells with upgrade choices, and builder drafts failing when the starting class is cleared after editing class levels.
+- Kept ancestry and feat spells available after hosted reloads, preserved independent casting routes for the same spell, and made Review include every casting class's spell choices and capacity.
+- Corrected Throw weapon proficiency checks and made Relic's skill, tool or weapon-group training a single choice using its printed alternatives.
+- Preserved keyboard focus while builder controls refresh, with clear focus on the new stage or task during navigation.
+- Protected local magic-item edits from stale-tab saves, resets and imports. Distinct creature actions retain their action category, costs and other fields even when their prose matches.
+- Matched publication inventory checks to source review rejections and explicit reopening decisions.
+
+## 2026-12-15 - Resilient test inputs
+
+- Removed remaining pagination assumptions from comparison tests and shared the creature-rendering browser fixture across related checks.
+- Isolated synthetic rule examples from live configuration changes while keeping live inventory and reference validation tied to current sources.
+
+## 2026-12-15 - Browser regression fixtures
+
+- Updated creature-choice checks to find options by name after alphabetical sorting, while retaining effect, exclusivity, save and export checks.
+- Completed missing attribute reads in three browser test fixtures. Result-list checks now use the menu's offered sizes, including the updated 50 and 100 choices.
+
+## 2026-12-15 - Longer searchable lists
+
+- Added Results per page choices of 24, 48, 96 and All to paginated compendium lists and global search.
+- Larger lists retain their filters, sorting and layout, and the selected size is included in bookmarks and pagination links.
+
+## 2026-12-15 - Alphabetical lists
+
+- Alphabetized named source lists, including class options, skill-tree siblings and spell upgrades, keeping each entry's complete rules and nested choices together.
+- Made class, feature and equipment menus use A–Z order, including choices inside large subsections. Subclasses sort by level, then A–Z within each level. Spell levels, feature progression, prerequisites and numbered steps retain their sequence.
+- Kept general list instructions after the full option list when sorting its entries.
+
+## 2026-12-14 - Remove rejected proposals
+
+- Removed 45 rejected proposal records from the active review YAML and two questions tied to rejected hex drafts.
+- Fixed Pending reviews to exclude source-marked rejections even without a feedback export. An explicit More review decision reopens a source-marked rejection as a question for further design.
+- Removed the three remaining visible rejected cards: Giant-Owl Bond, Mounted Training, and Natural Armor: Bone or Scales.
+
+## 2026-12-14 - Review feedback 6
+
+- Applied 48 revised or new review records. Eighteen approvals include Binding's wording confirmed in chat; two rejected comparisons leave Pending reviews. Open cards retain their notes and remaining questions.
+- Published Aether Collapse, corrected Blood Spell Invocation's name, and applied the supplied spell targeting, components, inscription and protection rules. Pending rune, phantasm, Living Wraps and nature proposals remain review-only spell or item cards.
+- Clarified class, ancestry, condition, item and creature rules. Fatigue's eight consecutive penalties now match the shared calculations. Creature damage uses existing dice where supplied.
+- Made Critter and Dire Eidolon mutually exclusive. Pending spell cards support native upgrade lists and an explicit unspecified level without adding incomplete drafts to the spell list.
+
+## 2026-12-13 - Monster field dossiers
+
+- Refreshed monster pages, expandable statblocks, summons and editor previews with the forest-green field dossier style, neutral paper, clearer headings and a prominent combat-statistics strip.
+- Gave spellcasting and ordinary actions a wider reading column. Legendary, mythic, lair and regional rules have their own sections below the main block, with layouts that stack on narrow screens.
+- Kept complete authored statistics, rule text, spell links, configuration controls and source notes. Caster instructions and innate spell lists now remain visible with their casting profile.
+- Bundled Literata and Source Sans 3 for the monster presentation, including portable pages, without requiring an external font request.
+- Corrected excessive scrolling on trait-heavy creatures: dominant property text uses the wider reading column, while balanced profiles retain their arrangement. Tighter rule spacing applies throughout the shared monster display.
+
+## 2026-12-12 - Review feedback 5
+
+- Skipped thirty unchanged records and applied twenty new or revised records. Eight approvals leave Pending reviews, including Animal Companion's punctuation fix confirmed in chat; other requested corrections keep their open review status.
+- Renamed Bloomguard to Rapid Growth and Baseline Eidolon to Lesser Eidolon. Added the Eidolon's fourteen checkbox upgrades with an adjusted-stat summary, retaining the spell's upgrade list and the creature's base statistics.
+- Revised both Cleanse cantrips and the specified spell costs, components, durations, targeting, commands and scroll failure rules. Remaining uncertainties stay in Pending reviews.
+- Capitalized and bolded named spell-list labels, normalized GM parentheses, and corrected twenty metadata fields where the spell prose explicitly supplies the rule. Matching creature spell snapshots follow those corrections.
+
+## 2026-12-10 - Review feedback 4
+
+- Skipped all fourteen unchanged records from the previous export and applied sixteen new decisions.
+- Replaced Eldritch Blast's Cumulative Attack Bonus upgrade with Seeking Bolts, requiring Additional Spell Attack.
+- Added Combat Momentum beside Power attack in Fighter's tree and Cultivated Trees to Firbolg's trait choices.
+- Removed nine newly rejected review cards and expanded Enrich the Soil's pending Mystic spell proposal without inventing its missing level or casting rules.
+
+## 2026-12-10 - Review feedback 3
+
+- Added Wind-slice Art as an Oath 3 Evocation spell with its approved weapon-based upgrades.
+- Added Overcome Fear under Fighter's Survival training and the once-only, 50-foot Cloudvision option to Druid's ability-score extra upgrades.
+- Removed the rejected imported Frostsworn blessing while retaining the current Frostsworn Oath. Eight rejected cards and three approved cards leave Pending reviews.
+- Revised Aether Collapse's pending Occult 4 blast and Living Wraps' pending piercing fist-weapon proposal, including its proposed Bleeding interaction.
+
+## 2026-12-10 - Shadow follow-up and faster publishing
+
+- Cleaned Shadow's reading layout and spell selections. It occupies the level-4 Rogue archetype slot, with its existing level-5 and level-6 progression; archetypes fill their specific class slots.
+- Restored the selected historical Shadowwarp with its dark warp, sigil and refund mechanic, retaining the confirmed higher-level ranges. The smoke and repeated-blink alternatives are not modes of that spell.
+- Left Engineer and Smuggler's uncertain archetype placement in Pending reviews, retaining their current earliest slot until decided.
+- Publishing now waits for one build and fast source/artifact validation. Full engine and browser regressions run separately for implementation changes. Content checks derive their inventories from YAML rather than fixed game totals.
+
+## 2026-12-10 - Apply feedback, Shadow rework and ODnD logo
+
+- Applied 17 approvals, removed 2 rejected cards, and incorporated the explicit corrections in the 37-record Dev JSON export. Combined Shadowwarp's three versions as modes of the existing Occult 3 spell.
+- Integrated V's Shadow rework with editable local rules and effects. Retired the global hex system and its exclusive grants while keeping independent abilities and class resources. Historical hex rules remain review-only source material.
+- Added missing schools and made component headers reflect requirements already present in the rules. Seven unresolved component questions join Pending reviews; missing workbook material stays visibly incomplete.
+- Added the requested provisional Lesser Phantasm to the pending Private Phantasm review. Updated Wind-slice Slash's proposed upgrades and the clarified spell, item, condition and plant rules.
+- Added V's cleaned book-and-six-dice logo and book favicon, including self-contained portable copies. Original sources, feedback and artwork are backed up outside the site.
+
+## 2026-12-10 - Rebuild Fighter's Fighting Skills
+
+- Replaced the old tree and separate concept preview with V's connected 85-skill remake. All four branches use editable name-first entries with rules, effects and prerequisites together.
+- Kept the existing starting and later skill allowances. Applied the confirmed Bulk reductions, specialized weapon choices, ranged Block DC, zero-Bulk defenses and the new physical/survival benefits. High ground and Heightened awareness use the existing roll dialog for their circumstances.
+- Updated affected pending ability comparisons and added four remaining Fighter rule questions to Pending reviews. Item modifications and event-driven rules keep their full printed instructions. Previous sources, V's concept and conversion evidence are saved outside the site.
+
+## 2026-12-09 - Apply Dev JSON rule feedback
+
+- Applied six approvals and seven rejections, published Sanguine Blade, and incorporated the explicit spell, class and creature corrections supplied with undecided reviews.
+- Removed the selected class hex abilities and references while keeping other choices and their stat effects. Adversary’s extra Pursuant choice now excludes the removed hex path without changing ordinary Monk choices.
+- Rewrote the pending rune and sweep proposals as The Great Infernal Rune and Wind-slice Slash, with proposed upgrade menus and visible questions. Updated the other reviewed drafts and kept them pending.
+- Monster rule questions now display the normal creature statblock. Ability reviews can show a proposed spell card alongside their original source ability. Original sources and the feedback export are archived outside the site.
+
+## 2026-12-08 - Reset Dev JSON
+
+- Added Reset beside the global Dev JSON download and Reset Dev JSON in Pending reviews. Both confirm before clearing this browser's saved decisions, review requests and notes.
+- Refresh open controls after reset, retain downloaded backups for import, and preserve character saves and published rules. A failed reset keeps feedback available and reports the storage problem.
+
+## 2026-12-07 — Apply follow-up review decisions
+
+- Applied 16 author approvals and removed 8 rejected cards while retaining 20 More review decisions with their notes. Earlier decisions remain recorded.
+- Published the approved spells, added Animal Cant as a Firbolg option with two uses per rest, clarified the reviewed spell/equipment rules, and replaced Thunder God’s Wrath with Wrathful Thunder.
+- Applied the requested Cleanse, Shadowwarp and Alchemist corrections. Rewrote pending hex/creature drafts, added the Aether Collapse spell comparison, and enabled dual-tradition Lifesight review filters.
+- Kept unresolved mechanics in Pending reviews and saved original sources and exports outside the site.
+
+## 2026-12-07 - Request entry reviews and export Dev JSON
+
+- Added a Bring into review checkbox to every individual compendium entry, including Pending reviews. Checking opens a dialog for an optional note; requests and notes persist in this browser and can be edited or cleared.
+- Added a small Dev JSON download at the top right. It includes all saved entry requests plus existing Pending reviews decisions and notes, from every page. The review section's backup download exports the same notebook, and imports still accept older feedback files.
+- Included exact section, entry ID, source, group and name with each request so future review applications can locate the intended rule directly. Published rules, trees and calculations are unchanged.
+
+## 2026-12-07 - Apply author decisions from Pending reviews
+
+- Published ten approved hex conversions as ordinary spells/cantrips and applied seven approved spreadsheet versions, including Shocking Grasp's higher-level text only and Savat's Desperate Rune at Occult 4.
+- Removed 255 rejected and 17 completed cards from Pending reviews. Kept 37 More review decisions and their notes, preserved cleared decisions and worksheet coverage, and prevented resolved generated cards from returning on rebuild.
+- Applied nine direct site corrections from rejected-comparison notes. Added the requested spell-overlap findings, restored Bloomguard's canonical plant display, and formatted the Summoned Blade upgrade comparison.
+- Updated linked creature spell text, resolved the old Slow/Override Undead questions, retained Corrode's remaining incomplete upgrade, and recorded the approved Darkness range conflict for review. Original exports and affected sources remain outside the site.
+
+## 2026-12-07 - Rule questions and compendium proofreading
+
+- Added all 68 spell questions to Pending reviews with explanatory notes, full current-rule context, source links and the existing decision/notes controls. Added another 83 cards covering 97 distinct questions from the other compendiums, including previously documented issues that had no review card.
+- Reviewed 1,802 other current entries, including the 15 creatures added during this work. Corrected titles, spelling, paragraph/list breaks and non-rule editorial text. Preserved rule values, restrictions, unfinished source evidence, tree structure and calculated effects; unresolved rules remain author decisions.
+- Kept original sources outside the site. Corrected current references alongside renamed titles, preserved internal choice values, and fixed named class options so nested rule bullets cannot become sibling choices.
+
+## 2026-12-06 - Polish confirmed spell names and rules
+
+- Reviewed all 568 active spells and cantrips, including upgrades. Corrected spelling and title capitalization, cleaned paragraphs and lists, and removed two editorial notes from ability text.
+- Kept authored mechanics, numeric values and IDs; updated current spell links to the cleaned titles. Source evidence, unfinished spells and pending decisions remain available.
+- Saved the originals outside the site and recorded substantive rule questions in the AI notes of interest.
+
+## 2026-12-06 - Track incomplete workbook spells in Pending reviews
+
+- Added missing-source review cards for Staff of thorns enchantment and Cloud-burst, explaining their absent effects and other unspecified fields.
+- Expanded the existing Jackal spirits TODO review with the copied Offer intelligence placeholder and the author decisions still needed. It remains one review, with its possible counterparts retained.
+- Source-issue notes stay visible on the review pages and worksheet coverage. All three keep their normal spell-list entries, decision checkboxes and editable reviewer notes. Game rules and character calculations are unchanged.
+
+## 2026-12-06 - Add the missing Excel spells and cantrips
+
+- Added all 117 previously unrepresented named worksheet entries to the normal spell list: 5 cantrips and 112 levelled spells. Their rules, levels, tags, passives, higher-level effects and upgrades are authored in five readable YAML collections under `data/spells/`.
+- Kept existing spell versions and their pending comparisons. Worksheet coverage now links the added spells and reports no named entries missing from the spell list, without opening new comparisons against a spell's own imported source.
+- Retained the workbook's two missing-effect entries and copied Jackal TODO as visibly incomplete source material. No missing rules were invented. Four creature references use existing canonical profiles.
+- Spell upgrade choices now recognize the final plain number in an explicit level list and a single choice when learning a spell. Existing character metadata and existing upgrade profiles are preserved.
+
+## 2026-12-06 - Complete spreadsheet spell comparisons and review notes
+
+- Checked all 364 named spells and the incomplete unnamed row in the supplied workbook. Pending reviews now compares 247 supported overlaps and 15 explicitly marked possible overlaps with complete current site versions, including upgrades, passive rules and higher-level effects. The coverage list accounts for all rows, including those without a confirmed counterpart.
+- Added Approved, Rejected and More review checkboxes with editable notes to every pending spell and ability review. Feedback saves in the browser; JSON backup export/import supports sharing and recovery.
+- Kept the original workbook and complete spell-row evidence outside the published site. No current spells, abilities or character calculations were replaced or approved by these additions.
+
 ## 2026-12-06 - Refresh the separate tabletop branch
 
 - Brought the prototype up to the current rules and character client while retaining its rooms, private sheets, encounters, conditions, travel and event tools.

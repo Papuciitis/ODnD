@@ -1,0 +1,133 @@
+{
+  "new_component_cards": [
+    {
+      "name": "Adapt — Casting Components",
+      "id": "question-components-mystic_adapt",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "mystic_adapt"
+      ],
+      "review_decision": "The metadata audit preserved the current component requirements. The source does not support a more specific declaration, so the spell’s effects and costs are unchanged.",
+      "review_questions": [
+        "The current rule supplies no component field. Does it require verbal, somatic, material or focus components?"
+      ]
+    },
+    {
+      "name": "Empower — Casting Components",
+      "id": "question-components-mystic_empower",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "mystic_empower"
+      ],
+      "review_decision": "The metadata audit preserved the current component requirements. The source does not support a more specific declaration, so the spell’s effects and costs are unchanged.",
+      "review_questions": [
+        "The current rule supplies no component field. Does it require verbal, somatic, material or focus components?"
+      ]
+    },
+    {
+      "name": "Shroud — Casting Components",
+      "id": "question-components-mystic_shroud",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "mystic_shroud"
+      ],
+      "review_decision": "The metadata audit preserved the current component requirements. The source does not support a more specific declaration, so the spell’s effects and costs are unchanged.",
+      "review_questions": [
+        "The current rule supplies no component field. Does it require verbal, somatic, material or focus components?"
+      ]
+    },
+    {
+      "name": "Cold Presence — Casting Components",
+      "id": "question-components-oath_cold_presence",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "oath_cold_presence"
+      ],
+      "review_decision": "The metadata audit preserved the current component requirements. The source does not support a more specific declaration, so the spell’s effects and costs are unchanged.",
+      "review_questions": [
+        "The component field says “special” without identifying a casting requirement. Does it mean the existing extinguished-fire effects, or another requirement?"
+      ]
+    },
+    {
+      "name": "Behold, the Eidolon — Casting Components",
+      "id": "question-components-oath_behold_the_eidolon",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "oath_behold_the_eidolon"
+      ],
+      "review_decision": "The metadata audit preserved the current component requirements. The source does not support a more specific declaration, so the spell’s effects and costs are unchanged.",
+      "review_questions": [
+        "The source component field says “Special”, but does not name a concrete casting component. What is required?"
+      ]
+    },
+    {
+      "name": "Geomancy — Casting Components",
+      "id": "question-components-arcane_geomancy",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "arcane_geomancy"
+      ],
+      "review_decision": "The metadata audit preserved the current component requirements. The source does not support a more specific declaration, so the spell’s effects and costs are unchanged.",
+      "review_questions": [
+        "The component field says verbal, somatic and special. Do the printed ground and mode requirements fully define “special”, or is another casting component required?"
+      ]
+    },
+    {
+      "name": "Wild Hair — Casting Components",
+      "id": "question-components-mystic_wild_hair",
+      "group": "Spell rule questions",
+      "review_kind": "rule-question",
+      "review_target": [
+        "spells",
+        "id",
+        "mystic_wild_hair"
+      ],
+      "review_decision": "The metadata audit preserved the current component requirements. The source does not support a more specific declaration, so the spell’s effects and costs are unchanged.",
+      "review_questions": [
+        "The component field requires a material but does not identify it. What material is required, and is it consumed?"
+      ]
+    }
+  ],
+  "updated_existing_source_issue_cards": [
+    {
+      "file": "data/spells/workbook-mystic.yaml",
+      "name": "Cloud-Burst",
+      "removed": false,
+      "before": {
+        "draft_note": "Missing effect: Excel row 148 supplies only the name and Mystic level 1. It has no effect text, spell\ntypes, casting time, components, range or duration. Supply the intended spell rules before approving\nit; the title alone does not establish what Cloud-burst does."
+      },
+      "after": {
+        "draft_note": "Missing effect: Excel row 148 supplies only the name and Mystic level 1. It has no effect text, spell\ntypes, casting time, components, range or duration. Supply the intended spell rules before approving\nit; the title alone does not establish what Cloud-burst does. The worksheet also leaves its school/type and casting components blank."
+      }
+    },
+    {
+      "file": "data/spells/workbook-mystic.yaml",
+      "name": "Staff of Thorns Enchantment",
+      "removed": false,
+      "before": {
+        "draft_note": "Missing effect: Excel row 146 supplies the name, Mystic level 1, the transmutation tag and a full-round\ncasting time, but no rules describing what the staff enchantment does. Supply the intended effect\nbefore approving the spell. Components, range, duration and higher-level effects are also unspecified\nin the source; none have been invented."
+      },
+      "after": {
+        "draft_note": "Missing effect: Excel row 146 supplies the name, Mystic level 1, the transmutation tag and a full-round\ncasting time, but no rules describing what the staff enchantment does. Supply the intended effect\nbefore approving the spell. Components, range, duration and higher-level effects are also unspecified\nin the source; none have been invented. The worksheet also leaves its casting components blank."
+      }
+    }
+  ]
+}

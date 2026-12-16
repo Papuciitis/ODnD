@@ -1,0 +1,48 @@
+historical_source: .task-tools/review-ca35872/checkout/data/draft-spells/lvl-1-arcane-spells.yaml
+entry:
+  name: Animate skull
+  group: Arcane spells
+  lvl: '1'
+  types: Necromancy, Arcane 1
+  casting: action
+  components: verbal, somatic, material(1 skull, a drop of blood worth 1 hp)
+  range: touch
+  effect: 'As an action, touch a dead medium or small creature''s skull, and animate it as a sentient floating servant.
+
+
+    A skull servant lasts until destroyed, dispelled, or dismissed. It understands the casters commands, and is
+    loyal to them. It cannot speak, but it can spend a bonus action to mentally message the caster. You are limited
+    to as many skull servants as your casting bonus. A skull servant has the following stats (MOD represents the
+    casting modifier. min 1):
+
+
+    Type: small undead
+
+
+    HP: 1d4+1
+
+    AC: 12, no block
+
+    Speed: 30 feet, float up to 10 feet.
+
+
+    PROFICIENCY BONUS: 2
+
+
+    SAVES: charisma
+
+
+    STR: 7, DEX: 12, CON: 10, INT: 12, WIS: 10, CHA: 10
+
+
+    Skills: 1 skill of choice, using the casters arcana bonus for it.
+
+
+    Perks: Darkvision(60 feet)
+
+
+    Attacks:
+
+
+    * Bite (dex) +3 : 1d4 + 3 piercing damage'
+  higher_levels: Per spell slot level above 1st, grant the skull the ability to cast 1 cantrip you know.

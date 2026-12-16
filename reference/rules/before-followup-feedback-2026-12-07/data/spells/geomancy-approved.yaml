@@ -1,0 +1,577 @@
+section: spells
+entries:
+- name: Votive Gem
+  id: oath_votive_gem
+  group: oath
+  lvl: '0'
+  types: [oath]
+  casting: 1 action
+  components: Verbal, somatic, material (a gemstone, which is not consumed)
+  range: Touch
+  duration: 1 hour
+  effect: |-
+    Bless a gemstone you touch. It sheds bright light in a 20-foot radius and dim light for a further 20 feet, in a colour you choose. Covering the gemstone with an opaque object covers its light.
+
+    A creature holding the blessed gemstone can use an action to touch it to a surface and trace a luminous sign no larger than a handspan: a simple arrow, warning symbol, or up to five written words. The sign glows visibly in darkness but does not illuminate its surroundings. Up to three signs made by this casting can exist at once; making another erases the oldest. They last until the spell ends and confer no automatic understanding, protection, check bonus or other magical effect. A gemstone with this enchantment can function as a spellcasting focus akin to a crystal ball while held, and does not require attunement. Only one gem can be enchanted in this manner by you at a time. Casting the cantrip again ends your previous casting and its signs. You can also end your casting as a bonus action while touching its gemstone.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: |-
+        At 5th and 9th character level, increase both the bright-light radius and the additional dim-light distance by 10 feet, and increase the number of simultaneous signs by one.
+    items: []
+- name: Compass
+  id: mystic_compass
+  group: mystic
+  lvl: '1'
+  types: [mystic, concentration]
+  casting: 1 minute
+  components: Verbal, somatic, material (a small iron needle, which is not consumed)
+  range: Self; destination within 100 miles
+  duration: Concentration, up to 10 minutes
+  effect: |-
+    While touching the ground, name one stationary place on your current plane that you have personally visited or directly observed well enough to distinguish it from other places. A name, rumour, or imagined description alone is insufficient. Spend a spell slot and attune the needle to that one destination.
+
+    If the destination lies within 100 miles, the needle points along the direct horizontal bearing from you to it. It updates as you travel for the duration, but gives no distance, elevation, safe route, information about obstacles, or information about what is at the destination. It does not point to a person, creature, portable object, or a place defined by the presence of one.
+
+    If the destination is invalid, outside the spell's sensing range, on another plane, or protected from this divination, the needle gives no bearing. These failures are indistinguishable. The destination cannot be changed during the casting; choosing another place requires another casting and another slot. The spell ends if the destination moves or you cease touching the ground.
+  higher_levels: |-
+    With a spell slot of 3rd level or higher, the sensing range is 1,000 miles. With a spell slot of 5th level or higher, it is 5,000 miles. The casting time, duration and one-destination limit remain unchanged.
+- name: Lithoresonance
+  id: mystic_lithoresonance
+  group: mystic
+  lvl: '1'
+  types: [mystic, ritual]
+  casting: 10 minutes (ritual)
+  components: Verbal, somatic, material (a natural stone or crystal suitable for the chosen mode, which is
+    not consumed)
+  range: Touch; sound ranges vary by mode
+  duration: 1 hour, or until discharged
+  effect: |-
+    Spend a spell slot and attune one stone or crystal by touching it throughout the ritual. Choose one mode permitted by the slot used. Only one object can carry your Lithoresonance at a time; completing another casting ends your previous one. An object whose mode requires it to remain in place loses its enchantment if moved.
+
+    * Whisper Pebble. Place a pebble on a solid surface. The first Small or larger creature to move across the same connected surface within 10 feet of it causes the pebble to ring for one round, audible within 60 feet, then become inert. Creatures that touched the pebble during the ritual do not trigger it. It detects movement through the surface, not thoughts, identities, flight, or creatures standing still.
+    * Noise Stone. Record one sound or spoken message of up to twenty-five words during the ritual. A creature touching the stone can use an action to tap it thrice, making it sound out the recorded sound. It comes out as crackling, deep, and with an earthy timbre (Subject to the GM.)
+    * Thunder Rock. Prepare one pebble or piece of stone ammunition. The first time it strikes a creature or solid surface after being thrown or launched, it gives off a crack audible within 300 feet and becomes inert. Creatures within 5 feet of the impact must make a Constitution save against your spell DC, becoming deafened until the start of your next turn on a failure. Resolve any weapon attack and its damage normally; this mode grants no extra impact damage.
+
+    All sounds are audible warnings or signals, not mental messages. Sound-blocking effects prevent a sound from crossing their boundary. The spell cannot force a creature to notice or interpret a sound when it could not normally hear it.
+  higher_levels: |-
+    Higher slots retain all lower-level choices and add the following modes:
+
+    * 2nd level: Stone Gong. Enchant a stationary boulder at least 3 feet across. Set up to three distinct tones during the ritual. A creature touching it can use an action to sound one tone, audible in the open air within 1 mile. It transmits no words or private information.
+    * 3rd level: Crystal Resonance. Enchant a stationary natural crystal formation at least 2 feet across. Structures the crystal is part of or attached to gain a +1 bonus to saves and resistance to damage.
+    * 4th level: Mountain Saga. Enchant a stationary natural stone outcrop at least 10 feet across. While touching it, you can use an action to make it sound a signal or repeat up to twenty-five words you speak aloud. The sound can be heard in the open air within 5 miles. A 5th-level slot increases this distance to 20 miles; a 6th-level slot increases it to 100 miles. Ordinary enclosed spaces and magical sound barriers can still prevent a creature from hearing the broadcast.
+- name: Wind Slash
+  id: mystic_wind_slash
+  group: mystic
+  lvl: '0'
+  types: [mystic]
+  casting: 1 action
+  components: Verbal, somatic, material (a slashing weapon, staff or wand held in one hand)
+  range: 60 feet
+  duration: Instantaneous
+  effect: |-
+    Sweep your held slashing weapon or focus through the air and make one ranged spell attack against a creature or object you can see within range. On a hit, the cutting gust deals 1d8 + your casting bonus slashing damage. Resolve blocking as for a normal ranged spell attack.
+
+    This is a spell attack, not a weapon attack. It does not add the held weapon's damage, weapon attack bonus, or weapon maneuvers. The gust does not remain after the attack and cannot be used as a persistent cutting tool.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: |-
+        At 2nd, 6th and 10th character level, choose one upgrade:
+    items:
+      - name: "More Damage"
+        id: upgrade_1
+        desc: |-
+          Increase the damage by 1d8. This upgrade can be chosen twice.
+        type: multi-2
+      - name: "Longer Range"
+        id: upgrade_2
+        desc: |-
+          Increase the range by 30 feet. This upgrade can be chosen twice.
+        type: multi-2
+      - name: "Push on Hit"
+        id: upgrade_3
+        desc: |-
+          The target is pushed back 5 feet if the attack hits and is not blocked.
+        type: solo
+- name: "Rebuke Thy Name"
+  id: oath_rebuke_thy_name
+  group: oath
+  lvl: '1'
+  types: [oath]
+  casting: 1 action
+  components: Verbal
+  range: 30 feet
+  duration: Until the start of your next turn; add 1d3 rounds if the target rolls 5 or lower
+  effect: |-
+    Speak an oath of arrest in a ringing voice, addressing one creature within range by its actual name or by the name of its kind. The addressed creature does not need to be in your line of sight and may be behind you. It must be able to hear you. It makes a Wisdom save against your spell DC; if you address it by its actual name, increase the DC by 2. On a failure, it is stunned until the start of your next turn. If the target rolls 5 or lower on its saving throw, add 1d3 rounds to the stun's duration. On a successful save, it is unaffected. A creature that cannot hear you is unaffected.
+
+    The spell deals no damage. It has no effect on a creature already stunned by Rebuke thy Name, so repeated castings cannot extend that creature's current stun.
+  higher_levels: |-
+    Each spell-slot level above 1st increases the range by 5 feet. Each spell-slot level above 2nd allows you to target one additional creature. When addressing multiple creatures, you must address them by the name of their kind (such as elves, bandits, witches, gnolls or King Hadvard's sons); creatures that are not of that kind are ignored. The +2 DC bonus for an actual name does not apply when targeting multiple creatures.
+- name: Gemstone Keenness
+  id: oath_gemstone_keenness
+  group: oath
+  lvl: '1'
+  types: [oath, concentration]
+  casting: 1 action
+  components: Verbal, somatic, material (a gemstone worth at least 5 gold, which is consumed)
+  range: Touch
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Crush the gemstone against one weapon you are wielding that deals slashing or piercing damage. For the duration, attacks made with that weapon gain a +1 bonus to their attack rolls and damage rolls.
+
+    This is a separate sharpening blessing and adds to the weapon's existing magical attack and damage bonus. Multiple castings of Gemstone Keenness on the same weapon do not stack. The spell ends if you cease wielding the weapon or cast Gemstone Keenness again.
+  higher_levels: |-
+    A 2nd-level slot increases the maximum duration to 10 minutes. A slot of 3rd level or higher increases it to 1 hour and removes the concentration requirement. Higher slots do not increase the +1 bonus.
+- name: Geomantic Awareness
+  id: mystic_geomantic_awareness
+  group: mystic
+  lvl: '1'
+  types: [mystic, ritual]
+  casting: 10 minutes (ritual)
+  components: Verbal, somatic, material (a fragment of a map, which is not consumed)
+  range: Self; 1-mile sensing radius
+  duration: Instantaneous
+  effect: |-
+    Spend a spell slot while touching natural ground. Sense the broad natural geography in a 1-mile radius around your position: dominant terrain, major rivers and lakes, coastlines, mountain ranges, and the relative directions of these features. The GM describes a rough mental overview appropriate to the scale of the area.
+
+    This is an overview of the land, not a detailed survey. It does not reveal creatures, ownership, buildings, traps, hidden rooms, valuable mineral deposits, individual underground passages, or a safe route. Larger sensing areas give a broader overview rather than proportionally finer detail. The information concerns the land as it is when the ritual finishes and does not update afterwards.
+  higher_levels: |-
+    The sensing radius is 10 miles with a 2nd-level slot, 100 miles with a 3rd-level slot, 500 miles with a 4th-level slot, 1,000 miles with a 5th-level slot, and 5,000 miles with a 6th-level slot.
+- name: Granite Gaze
+  id: mystic_granite_gaze
+  group: mystic
+  lvl: '1'
+  types: [mystic, concentration]
+  casting: 1 action
+  components: Verbal, somatic
+  range: Touch
+  duration: Concentration, up to 10 minutes
+  effect: |-
+    Touch a nonliving natural or worked stone surface no more than 2 feet thick. While you maintain contact with that surface and concentration, you can see through that thickness of stone as though it were transparent. Only your vision is affected; other creatures do not gain the benefit.
+
+    This grants no light source, darkvision, greater viewing distance, hearing through the stone, or vision through additional materials behind it. The stone remains physically solid and continues to block movement, attacks and other spell effects normally. The spell ends when you cease touching the chosen surface.
+  higher_levels: |-
+    Each spell-slot level above 1st adds 10 minutes to the maximum duration. The maximum stone thickness remains 2 feet.
+- name: Barkskin
+  id: mystic_barkskin
+  group: mystic
+  lvl: '1'
+  types: [mystic]
+  casting: 1 action
+  components: Verbal, somatic, material (an oak leaf, which is not consumed)
+  range: Touch
+  duration: 1 hour
+  effect: |-
+    Touch a willing creature and bless its skin with the resilience of bark. It gains a +1 bonus to AC for the duration. The blessing provides no benefit while the creature wears heavy armor; removing the heavy armor restores the benefit if the duration has not expired.
+
+    This spell grants no additional Block or temporary health. Multiple castings of Barkskin on the same creature do not stack.
+  higher_levels: |-
+    Each spell-slot level above 1st lets you bless one additional willing creature that you touch as part of the same casting.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
+- name: Bestow Comfort
+  id: oath_bestow_comfort
+  group: oath
+  lvl: '1'
+  types: [oath]
+  casting: 1 bonus action
+  components: Verbal, somatic
+  range: 20 feet
+  duration: 10 minutes
+  effect: |-
+    Grant 1d3 + casting bonus temporary health to allies within 20 feet. The number of allies affected cannot exceed your casting bonus + 1 (minimum 2). These temporary health points last for 10 minutes.
+  higher_levels: |-
+    When you cast this spell using a spell slot of 2nd level or higher, the temporary hit points double for each slot level above 1st.
+- name: Thornmantle
+  id: occult_thornmantle
+  group: occult
+  lvl: '1'
+  types: [occult, concentration]
+  casting: 1 action
+  components: Verbal, somatic, material (petals and thorns worth 15 gold, not consumed)
+  range: Self
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Wrap yourself in a mantle of spectral thorns. For the duration, gain a +2 bonus to AC. Whenever a creature within 5 feet deals damage to you with a melee attack, the mantle deals 1d6 piercing damage to that creature. This retaliation requires no action and is resolved after the attack's damage.
+
+    Casting this spell again ends your previous Thornmantle.
+  higher_levels: |-
+    When cast with a 3rd-level or higher slot, retaliation damage becomes 2d6. With a 5th-level or higher slot, it becomes 3d6. The AC bonus remains +2. At 2nd spell level, duration becomes 10 minutes. At 4th spell level, the spell no longer requires concentration.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
+- name: Crystal Blight
+  id: occult_crystal_blight
+  group: occult
+  lvl: '2'
+  types: [occult]
+  casting: 1 action
+  components: Verbal, somatic
+  range: 60 feet
+  duration: Up to 1 minute
+  effect: |-
+    Cause brittle crystals to spread over a creature you can see within range. The creature makes a Constitution save against your spell DC. On a failure, it takes 2d8 + casting bonus piercing damage and becomes Hobbled for up to 1 minute. On a success, it takes half damage and is not Hobbled.
+
+    At the end of each of its turns, an affected creature repeats the Constitution save, ending the Hobbled effect on a success. Ending or removing Hobbled also causes the crystals to crumble. They have no value and cannot be harvested.
+
+    This spell does not petrify a creature or permanently injure its limbs.
+  higher_levels: |-
+    Each slot level above 2nd adds 1d8 initial damage. Duration and the Hobbled condition do not increase.
+- name: Earthen Bonds
+  id: oath_earthen_bonds
+  group: oath
+  lvl: '1'
+  types: [oath, concentration]
+  casting: 1 action
+  components: Verbal, somatic, material (a fistful of dirt, not consumed)
+  range: 60 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Choose a 10-foot square of earth or stone you can see within range. Earth rises around the feet of each creature touching that surface in the square. Each such creature makes a Strength save against your spell DC. On a failure, it is Snared for the duration.
+
+    A Snared creature can spend an action to make a Strength check against your spell DC, freeing itself on a success. Teleporting or being moved out of the chosen square by another effect also frees it. Creatures that enter the square after the casting are not bound.
+
+    When the spell ends, the bindings fall apart and all creatures bound by this casting are freed.
+  higher_levels: |-
+    Each slot level above 1st increases the square's side length by 5 feet. The save DC and duration do not change. At 3rd slot level or higher, this spell no longer requires concentration.
+- name: Landmemory
+  id: mystic_landmemory
+  group: mystic
+  lvl: '2'
+  types: [mystic, ritual]
+  casting: 10 minutes (ritual; spends a spell slot)
+  components: Verbal, somatic, material (a naturally occurring piece of the chosen feature, not consumed)
+  range: Touch
+  duration: Instantaneous
+  effect: |-
+    Complete the ritual and spend a spell slot of 2nd level or higher. Touch a natural geographical feature, or a naturally fallen fragment of it, and contemplate its history. Choose one connected feature no more than 1 mile across, such as a stretch of river, a grove, a cliff or part of a mountain.
+
+    Receive up to three broad impressions of significant natural changes that affected that feature within the past century. Examples include a river changing course, a major fire, a landslide or a forest dying back. The GM describes impressions and their approximate order, rather than exact dates.
+
+    The spell does not reveal the identities, conversations or individual actions of people who visited the feature, expose hidden creatures or treasure, or answer arbitrary questions about nearby events. Recasting it on the same feature within a day repeats the same impressions.
+  higher_levels: |-
+    If cast using a 3rd level spell slot, the duration one can look back is increased to 300 years. If cast using a 4th level spell slot, the duration one can look back is increased to 500 years. If cast using a 5th level spell slot, the duration one can look back is increased to 1000 years. If cast using a 6th level spell slot, the duration one can look back is increased by 10000 years.
+- name: Binding Smite
+  id: oath_binding_smite
+  group: oath
+  lvl: '2'
+  types: [oath]
+  casting: 1 bonus action
+  components: Verbal, somatic
+  range: Self; next melee weapon attack
+  duration: Until the end of your next turn; binding up to 1 minute
+  effect: |-
+    Enchant a melee weapon you wield. The next unblocked hit you land with that weapon before the end of your next turn deals an extra 1d8 radiant damage. The struck creature also makes a Strength save against your spell DC. On a failure, oath-forged bands bind it and it becomes Snared for up to 1 minute.
+
+    A bound creature can spend an action to make a Strength check against your spell DC, ending the binding on a success. Teleporting also ends its binding. This spell requires no concentration, but you can maintain only one binding from it at a time: casting Binding Smite again releases a creature bound by your previous casting and replaces any unused charge.
+
+    If the charged weapon leaves your hand before the hit, the unused charge ends.
+  higher_levels: |-
+    Each slot level above 2nd adds 1d8 extra damage, and the duration increases by 1 minute.
+- name: Stoneshell
+  id: oath_stoneshell
+  group: oath
+  lvl: '2'
+  types: [oath]
+  casting: 1 action
+  components: Verbal, somatic, material (at least 50 pounds of loose nonmagical stone within reach)
+  range: Self; touch the stone
+  duration: Up to 1 minute, while its temporary health remains
+  effect: |-
+    Touch loose stone and bind it around your body as a protective shell. Gain 3d6 + casting bonus temporary health (min 3d8 + 1.) While any temporary health from this casting remains, gain a +2 bonus to AC and block checks.
+
+    If its temporary health is replenished by another spell (you gain a larger amount than you currently have) it is treated as healing and restoring the stoneshell.
+
+    When the spell ends, the material falls harmlessly at your body as ordinary loose stone bits. It is moved by the spell, not created.
+  higher_levels: |-
+    Each slot level above 2nd adds 1d8 temporary health. The AC and block-check bonuses remain +2.
+  AC_bonus_stacking: If another spell grants the affected creature a numerical bonus to AC, use the largest of those
+    spell bonuses rather than adding them together. The spells' other effects still apply.
+- name: Earthwalk
+  id: mystic_earthwalk
+  group: mystic
+  lvl: '3'
+  types: [mystic, concentration]
+  casting: 1 action
+  components: Verbal, somatic
+  range: Self
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Move through nonmagical, unworked earth and stone at your normal walking speed without disturbing the material. Worked masonry, metal, magical stone and other materials remain barriers. Your worn and carried equipment travels with you, but you cannot take another creature through solid terrain with this spell.
+
+    While touching connected earth or stone, sense the location of creatures moving in contact with that material within 30 feet. This sense does not let you see through solids, read, detect airborne creatures or hear conversations. The spell does not supply air while you are submerged in terrain.
+
+    You can end a turn inside permitted terrain. If the spell ends while you occupy solid material, you and your equipment are forced along the shortest route through permitted material to the nearest unoccupied space that can hold you. Apply fall damage as though you had fallen twice the distance you were forced to travel. If equally near spaces exist, return toward the space where you entered the terrain.
+  higher_levels: |-
+    Each slot level above 3rd extends the maximum duration by 1 minute. It does not permit passage through additional materials or increase the sensing range.
+- name: Siege Stone
+  id: oath_siege_stone
+  group: oath
+  lvl: '3'
+  types: [oath]
+  casting: 1 action
+  components: Verbal, somatic, material (one loose nonmagical boulder between 100 and 1,000 pounds, within
+    reach)
+  range: Touch the boulder; launch up to 120 feet
+  duration: Instantaneous
+  effect: |-
+    Touch a loose boulder and launch it toward a point you can see within 120 feet. It follows a direct path and strikes the first substantial obstruction in that path; it cannot travel through a solid barrier to reach your chosen point.
+
+    At impact, the stone shatters. Each creature within 10 feet of the impact makes a Dexterity save against your spell DC, taking 5d6 + casting bonus bludgeoning damage on a failure or half on a success. A creature may instead attempt a block check against your spell DC, taking half damage on a successful block. It chooses one defense and cannot attempt both.
+
+    The impact deals double damage to unattended structures in the area. The stone remains as ordinary debris; the spell creates no additional stone.
+  higher_levels: |-
+    Each slot level above 3rd adds 1d6 impact damage. The impact radius and maximum boulder weight remain unchanged.
+- name: "One with the Land"
+  id: mystic_one_with_the_land
+  group: mystic
+  lvl: '3'
+  types: [mystic, concentration, ritual]
+  casting: 10 minutes (ritual; spends a spell slot)
+  components: Verbal, somatic, material (a handful of local earth or stone, not consumed)
+  range: Self; sensing radius 500 feet
+  duration: Concentration, up to 1 hour
+  effect: |-
+    Complete the ritual and spend a spell slot of 3rd level or higher. Attune your senses to movement carried through earth and stone. While you remain in contact with a connected mass of either material, you can sense the location of creatures moving in contact with that same mass within 500 feet. For the duration of the casting, you must willingly become blinded and close your other senses off from the world. Airborne creatures, creatures separated from the connected material, and completely motionless creatures produce no location for this sense. It does not provide sight, reveal a creature's identity, translate conversations, read writing or engravings, but it can give you an accurate idea of maps and caverns within it, as well as solid blobs and pockets of other material. Losing contact with the ground suspends the sense until contact is restored; it does not by itself end concentration. Ending concentration ends the sense.
+  higher_levels: |-
+    The sensing radius is 750 feet with a 4th-level slot, 1000 feet with a 5th-level slot, and 5000 feet with a 6th-level slot. The maximum duration remains 1 hour.
+- name: Grasping Green
+  id: mystic_grasping_green
+  group: mystic
+  lvl: '2'
+  types: [mystic, concentration]
+  casting: 1 action
+  components: Verbal, somatic
+  range: 90 feet
+  duration: Concentration, up to 10 minutes
+  effect: |-
+    Choose a point you can see within range where living roots, vines, grass or similar vegetation already grows. Animate that vegetation within a 20-foot radius. Planted ground in the chosen area becomes difficult terrain for the duration; the spell does not create vegetation on bare surfaces.
+
+    Each grounded creature standing in that vegetation when you cast makes a Strength save against your spell DC. On a failure, it becomes Snared. An affected creature can spend an action to make a Strength check against your spell DC, freeing itself on a success. A creature within 5 feet of it can instead spend an action with a slashing weapon or suitable cutting tool to cut it free.
+
+    Creatures entering later encounter the difficult terrain but are not automatically Snared. Teleporting or being moved out of the animated vegetation frees a bound creature. When concentration ends, the plants return to their ordinary state and all bindings end.
+  higher_levels: |-
+    Each slot level above 2nd increases the area's radius by 5 feet. The maximum duration remains 10 minutes.
+- name: Crystal Shard
+  id: mystic_crystal_shard
+  group: mystic
+  lvl: '3'
+  types: [mystic, concentration]
+  casting: 1 action
+  components: Verbal, somatic
+  range: 60 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    You conjure a large crystal shard at a point you can see within range. The shard has an AC of 15 and 10 hit points. When the shard is hit by a spell of 1st level or higher that targets only a single creature, the spell instead targets all creatures in a 15-foot cone originating from the shard in the direction of the spell's origin. The spell's effect is halved for these new targets.
+  higher_levels: |-
+    When you cast this spell using a spell slot of 5th level or higher, the length of the cone increases by 5 feet, AC increases by 1 and hit points increase by 5 for each slot level above 4th.
+- name: Quake Hammer
+  id: oath_quake_hammer
+  group: oath
+  lvl: '2'
+  types: [oath]
+  casting: 1 action
+  components: Verbal, Somatic, Material (a melee weapon held by the caster)
+  range: Self (10-foot radius)
+  duration: Instantaneous
+  effect: |-
+    Strike the ground with the held weapon. Each other creature touching the same continuous ground within 10 feet makes a Dexterity save against your spell DC. On a failure, it takes 3d6 + casting bonus bludgeoning damage and is knocked prone. On a success, it takes half damage and is not knocked prone. Creatures not touching the ground are unaffected. This casting replaces a weapon attack; it does not also deal the weapon's damage. If done on loose ground, sand, or dust, it also fills the area with dust for 1 round which obscures vision past 5ft. Deals double damage to the structure underneath the caster.
+  higher_levels: |-
+    Each spell slot level above 2nd adds 1d6 damage. At 3rd level or higher, you may increase the radius to 15 feet; at 5th level or higher, you may increase it to 20 feet.
+- name: "Seal of Protection"
+  id: oath_seal_of_protection
+  group: oath
+  lvl: '5'
+  types: [oath, concentration]
+  casting: 1 action
+  components: Verbal, Somatic, Material (a piece of unworked stone touched to the target)
+  range: Touch
+  duration: Concentration, up to 1 hour
+  effect: |-
+    Touch one willing creature and attune its flesh to the steadiness of stone. It is granted 3 temporary block, and for the duration, it gains a fixed +3 bonus to AC. If another spell grants it a numerical bonus to AC, it uses the largest of those spell bonuses rather than adding them together. Its ordinary armor, shield and class AC rules still apply.
+- name: Stoneskin
+  id: mystic_stoneskin
+  group: mystic
+  lvl: '3'
+  types: [mystic, concentration]
+  casting: 1 action
+  components: "Verbal, Somatic, Material (A gemstone or higher metal dust worth 100gp, which is consumed.)"
+  range: Touch
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Touch one willing creature, covering it in a heavy stone shell. For the duration, it is immune to bludgeoning, piercing and slashing damage from nonmagical attacks. Magical attacks and other damage types affect it normally. The shell halves its movement speed, and it cannot fly or jump while the shell remains. The shell grants no bonus to AC, but does grant a +3 bonus to block checks. The creature may shed it as an action, ending the spell on itself.
+  higher_levels: |-
+    When cast using a 6th-level spell slot, you may affect two willing creatures touched as part of the same casting. Concentration maintains both shells, and either creature may end only its own shell.
+- name: Breeze Whisper
+  id: mystic_breeze_whisper
+  group: mystic
+  lvl: '0'
+  types: [mystic]
+  casting: 1 action
+  components: Verbal, somatic
+  range: 120 feet
+  duration: Instantaneous
+  effect: |-
+    Whisper a message of up to twenty-five words to a creature whose voice you know. The creature must be within range, but you do not need to see it. A faint current of air carries your words around corners and through openings to the recipient, which hears them as a whisper. It can immediately whisper one reply of up to twenty-five words along the same route. The spell does not translate either message.
+
+    An open route through air must connect you and the recipient. The current cannot pass through a solid barrier or an area that prevents sound. A creature that cannot hear receives no message. If the recipient is absent, out of range, unreachable, or chooses not to reply, you receive no reply and learn no reason for the silence.
+- name: Clay Simulacra
+  id: occult_clay_simulacra
+  group: occult
+  lvl: '4'
+  types: [occult]
+  casting: 1 hour
+  components: Verbal, somatic, material (enough clay to shape a body your size, mixed with powdered silver worth
+    500 gold and a drop of your blood; consumed)
+  range: Touch; unlimited control range
+  duration: 1 day
+  effect: |-
+    Shape the clay into one living likeness of yourself throughout the casting. On completion, spend the spell slot and lose health equal to one-third of your maximum health, rounded up. This cost cannot be reduced, redirected or paid with temporary health, and you must have enough current health to pay it while retaining at least 1 health. The clay then becomes your simulacrum.
+
+    It copies your permanent creature statistics, proficiencies, memories, known spells and class features at the completion of casting, before temporary modifiers. Its maximum and starting health are one-third of your maximum health at that time, rounded up. Choose two different attributes: it gains +2 to one and +1 to the other. These bonuses do not change its fixed maximum health. Later changes to your statistics do not update the copy.
+
+    The simulacrum has its own turn, actions, bonus actions and reactions. It can perform the actions available to you when it was created, using its own statistics and resources and meeting their normal requirements. You can give it mental instructions at any distance, with no control-range limit; distance does not end the spell. This command link does not share senses or let either of you originate actions or spells from the other's body.
+
+    After you pay this casting's costs, separately count each remaining class resource pool, including each spell-slot level and each rest-die type. The simulacrum receives its own pool equal to half that remaining amount, rounded down. These are independent resources: its use does not spend yours, and yours does not spend its resources. A copied pool's maximum is its starting amount. It copies only spell slots of levels 1 through 3 and cannot cast a spell above 3rd level by any means, including a ritual or an item. It therefore cannot cast Clay Simulacra itself.
+
+    The simulacrum cannot recover or replenish copied class resources or spell slots through rests, restoration effects, conversion of other resources, or any other means. Its remaining resources cannot be transferred back to you. Its health can be restored normally up to its fixed maximum; this does not restore any other resource. It learns no new spells or features.
+
+    Equipment and magic items are not duplicated. Any apparent clothing or belongings formed from its clay are part of its body, have no independent value or item function, and cannot supply material components. Provide real equipment and components for actions that require them; consumed components are consumed normally. Real items given to it remain when the spell ends.
+
+    The simulacrum collapses into ordinary clay when reduced to 0 health or when the duration ends. More than one of your clay simulacra can exist at once, subject to the GM: they are known to conspire.
+  higher_levels: |-
+    A 5th-level slot gives a duration of 3 days; a 6th-level slot gives a duration of 7 days. Higher slots do not increase its health, copied resources or maximum spell level, and do not refresh its resources.
+- name: Dunedash
+  id: occult_dunedash
+  group: occult
+  lvl: '3'
+  types: [occult, polymorph]
+  casting: 1 bonus action
+  components: Verbal, somatic
+  range: Self
+  duration: 1 minute
+  effect: |-
+    You transform into a whirlwind of sand. You gain a flying speed of 60 feet, and you can enter and occupy the space of another creature. At the start of each of your rounds, and at the start of the turns of creatures that occupy the same area as you, you can deal 2d8 + casting bonus slashing damage to any creature whose space you occupy.
+
+    This is a polymorph effect. For the duration of the effect, you are immune to non-magical damage and cannot perform actions other than interacting or carrying an object, moving, dashing, and pushing.
+
+    When you transform, you gain 2d8 temporary health. When you lose all temporary health, you are forced out of the transformation and the spell ends.
+  higher_levels: |-
+    When you cast this spell using a spell slot of 6th level or higher, the flying speed increases by 10 feet and the damage increases by 1d10 for each slot level above 5th.
+- name: Rockrise
+  id: mystic_rockrise
+  group: mystic
+  lvl: '3'
+  types: [mystic]
+  casting: 1 action
+  components: Verbal, Somatic, Material (an existing stone object or stone surface that is touched)
+  range: Touch
+  duration: permanent
+  effect: |-
+    Touch a nonmagical stone object or continuous stone surface. Grow one attached extension fitting inside a 5-foot cube, such as a step, support, simple barrier, bridge segment or blunt tool. The extension must remain attached to the touched stone when formed, must fit in unoccupied space and cannot grow inside a creature or object. It cannot create machinery, writing, precious minerals or a magically enhanced weapon. Its AC is 10 + your casting bonus and its HP is 10 times the sum of your character level and casting bonus, with a minimum of 10 HP. Damage affects the extension rather than the original stone unless an effect also reaches that stone.
+  higher_levels: |-
+    Each spell slot level above 3rd adds one adjacent 5-foot cube to the maximum extension and increases the extension's total HP by 10. The entire extension must be one connected simple shape.
+- name: Bloomheal
+  id: mystic_bloomheal
+  group: mystic
+  lvl: '4'
+  types: [mystic, concentration]
+  casting: 1 action
+  components: Verbal, Somatic, Material (an emerald worth at least 500 gold, held against the target)
+  range: Touch
+  duration: Concentration, up to 2 minutes
+  effect: |-
+    Touch a willing living creature and stimulate its natural healing. It immediately regains 4d8 + casting bonus HP, then regains 1 HP at the start of each of its turns while the spell continues. If you maintain concentration for the full 2 minutes, the target regrows any limbs, digits or other ordinary body parts lost before the casting. A severed part held against its matching wound instead reattaches when the spell is cast. The spell cannot revive a dead creature, replace a missing soul, or remove a disease or curse. If the target creature is below half HP and is undead, you may instead force them to make a constitution save, becoming maimed and hobbled for 2d4 + 1 rounds on a failure. The spell also deals 4d6 necrotic damage to the undead on a failure, and half the damage on a success.
+  higher_levels: |-
+    Each spell slot level above 4th adds 1d8 + 5 to the initial healing. A higher-level casting does not reduce the time needed to regrow a missing part.
+- name: Crystal Prison
+  id: arcane_crystal_prison
+  group: arcane
+  lvl: '5'
+  types: [arcane, concentration]
+  casting: 1 action
+  components: Verbal, Somatic
+  range: 60 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Choose one Large or smaller creature you can see within range. It makes a Dexterity save against your spell DC. On a failure, a cage of sharp crystal forms around it: it is Snared, and takes 4d6 piercing damage at the start of each of its turns. It can use an action to attempt a Strength check against your spell DC, breaking the cage and ending the spell on a success. The cage can also be attacked; it has AC 15 and 40 HP. Destroying it ends the spell without dealing extra damage to the prisoner. The cage permits air and sight and does not block spells or attacks that otherwise have a clear path through its gaps. A creature that teleports out of the cage escapes and ends the spell. On a successful initial save, no cage forms and the creature takes no damage. You may choose to reinforce the crystals instead when casting the spell, removing the damage effect, but increasing the DC by 3.
+  higher_levels: |-
+    When cast using a 6th-level spell slot, the ongoing damage increases to 5d6 piercing damage and the cage has 60 HP.
+- name: Raise Highland
+  id: mystic_raise_highland
+  group: mystic
+  lvl: '5'
+  types: [mystic]
+  casting: 1 minute
+  components: Verbal, Somatic, Focus (a piece of mountain rock worth at least 500 gold)
+  range: 500 feet
+  duration: Instantaneous; the resulting landform is permanent
+  effect: |-
+    Choose a continuous area of natural earth or stone you can see within range, up to 100 feet across. Reshape its upper surface into one broad hill, ridge, terrace or plateau up to 100 feet higher than its original surface. The new surface must remain attached to and supported by the surrounding ground. Creatures on it are carried with the surface into unoccupied space without falling or taking damage from the reshaping itself; if no such arrangement is possible, that part of the ground is unchanged. The spell cannot be centered inside a constructed building, move manufactured structures, crush buried creatures, or grow through an existing solid barrier. It creates no ore, gems, finished masonry or machinery. Once formed, the landform is ordinary terrain: dispelling does not remove it, and excavation, erosion or later magic can alter it normally.
+  higher_levels: |-
+    When cast using a 6th-level spell slot, the chosen area may be up to 200 feet across and its surface may rise up to 200 feet above its original height.
+- name: "Brethren Unite"
+  id: oath_brethren_unite
+  group: oath
+  lvl: '4'
+  types: [oath]
+  casting: 1 action
+  components: Verbal, Somatic
+  range: Self (30-foot radius)
+  duration: Until the end of your next turn
+  effect: |-
+    Speak an invocation that draws nearby companions into common purpose. Choose yourself and up to five other willing creatures within 30 feet that can hear you. Each chosen creature gains advantage on attack rolls, saving throws and ability checks until the end of your next turn. A creature retains the benefit after leaving the radius. Additional castings overlap in duration but grant no further advantage to the same roll.
+  higher_levels: |-
+    Each spell slot level above 4th increases the initial selection radius by 10 feet and allows two additional creatures to be chosen.
+- name: Malefic Mirror
+  id: occult_malefic_mirror
+  group: occult
+  lvl: '5'
+  types: [occult, concentration]
+  casting: 1 action
+  components: Verbal, Somatic, Material (a hand-held polished mirror)
+  range: Self
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Enchant a mirror held in one of your hands. While holding it, you may spend your reaction when a creature you can see casts a spell of 4th level or lower that directly targets you. Turn the mirror toward the caster: you cease to be the target, and the original caster becomes the target instead if it is a legal target within that spell's range measured from you. Resolve the spell using its original caster's spell DC and other casting values. If the caster is not a legal target, the effect against you is negated. This reflection cannot affect an area spell, a continuing effect already on you, or a spell that has already been reflected. The enchantment ends if you stop holding the mirror, the mirror is destroyed, or you cast this spell again. When reflecting a spell's sub-effect (for example, when you are one of many specific targets of a spell), you may only reflect that sub-effect and not completely recast the entire spell.
+  higher_levels: |-
+    When cast using a 6th-level spell slot, the mirror may reflect a spell of 5th level or lower.
+- name: Seismic Echo
+  id: mystic_seismic_echo
+  group: mystic
+  lvl: '4'
+  types: [mystic, concentration]
+  casting: 1 action
+  components: Verbal, somatic, material (a shard of obsidian worth at least 500 gold and a focus, staff, or polearm)
+  range: 150 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    You create a seismic wave at a point within range. All creatures in a 20-foot radius must make a Dexterity save. On a failure, they take 4d8 bludgeoning damage and are knocked prone, or half damage on a successful save. The ground becomes difficult terrain.
+
+    The seismic wave emits a loud echo, audible up to 600 feet away. While concentrating, you can use a bonus action on your turn to cause a secondary tremor, forcing creatures in the area to make the saving throw again.
+  higher_levels: |-
+    When cast at 9th level, the radius, damage, and echo range increase by 50%.
+- name: Geomantic Ascendancy
+  id: mystic_geomantic_ascendancy
+  group: mystic
+  lvl: '6'
+  types: [mystic, concentration]
+  casting: 10 minutes
+  components: Verbal, Somatic, Material (an earth-encrusted diamond worth at least 5,000 gold, which is consumed)
+  range: Self
+  duration: Concentration, up to 1 hour
+  effect: |-
+    Attune your body to the primordial forces of the earth, transmuting into a half-elemental form. For the duration you gain the following effects:
+
+    * You can understand and speak with earth and water elementals.
+    * You are immune to non-magical weapon damage.
+    * You gain resistance to physical damage, as well as resistance to non-magical fire, lightning, force, and cold damage.
+    * You are considered an elemental for the purposes of spells.
+    * You gain a swim speed of 60ft, and a burrow speed of 20ft, and you do not leave behind a tunnel when burrowing.
+    * Your burrowing movement does not allow you to pass through solid metal, worked stone, or magical barriers.
+    * You must still breathe, and as such cannot stay burrowed or underwater for longer than your constitution total in rounds.
+    * You gain tremorsense and aurasight at a range of 60ft.
+    * If the spell ends while you are in a solid space, you are thrown towards the nearest empty space as your form decays, treating it as though you had taken fall damage and fallen for twice the distance of forced movement.

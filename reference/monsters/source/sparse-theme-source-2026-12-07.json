@@ -1,0 +1,2963 @@
+{
+  "date": "2026-12-07",
+  "batch": {
+    "id": "2026-12-07-sparse-theme-creatures",
+    "label": "Creatures of tundra, jungle and grassland",
+    "order": 20
+  },
+  "sources": [
+    {
+      "id": "forgotten-bestiary-1",
+      "title": "Forgotten Bestiary",
+      "url": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+      "reported_page_count": 58,
+      "coverage": "Complete accessible text inventory through final creature and back-cover text, retrieved from the exact supplied URL by web fallback.",
+      "full_coverage_evidence": {
+        "statblock_count": 51,
+        "challenge_headers": 51,
+        "first_creature": "Abyssal Warrior",
+        "last_creature": "Werewolf, Frostfang",
+        "raw_text_files": [
+          "v1-head-web-raw.txt",
+          "v1-full-web-raw.txt",
+          "v1-document-lines.txt"
+        ],
+        "all_entry_type_headers_verified": true,
+        "contents_count": 50,
+        "unlisted_body_entries": [
+          "Bogglyn"
+        ]
+      },
+      "limits": [
+        "Connected Parallel web_fetch returned only partial preview material; fallback text was used for the inventory.",
+        "No PDF download, sign-in or paywall bypass was used.",
+        "This is a text inventory, not visual inspection of every PDF page.",
+        "Contents and back-cover claim 50 creatures, but 51 distinct body statblocks are present. Bogglyn is omitted from contents.",
+        "Body spells Vyrmix; contents spells Vermix. No source page numbers retained."
+      ],
+      "code": "S3"
+    },
+    {
+      "id": "forgotten-bestiary-4",
+      "title": "Forgotten Bestiary Volume IV",
+      "url": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4",
+      "reported_page_count": 49,
+      "coverage": "Complete accessible text inventory through final creature and back-cover text, retrieved from the exact supplied URL by web fallback.",
+      "full_coverage_evidence": {
+        "statblock_count": 43,
+        "challenge_headers": 43,
+        "first_creature": "Abyssa",
+        "last_creature": "Zombie, Bile",
+        "raw_text_files": [
+          "v4-head-web-raw.txt",
+          "v4-full-web-raw.txt",
+          "v4-document-lines.txt"
+        ],
+        "all_entry_type_headers_verified": true
+      },
+      "limits": [
+        "Connected Parallel web_fetch returned only partial preview material; fallback text was used for the inventory.",
+        "No PDF download, sign-in or paywall bypass was used.",
+        "This is a text inventory, not visual inspection of every PDF page.",
+        "Mofo and Liramion both point to page 35 in contents; Mofo actual physical page is unverified.",
+        "Ismodea is the heading spelling; some action text says Asmodea."
+      ],
+      "code": "S5"
+    },
+    {
+      "id": "forgotten-bestiary-5",
+      "title": "Forgotten Bestiary Volume V",
+      "url": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5",
+      "reported_page_count": 44,
+      "coverage": "Complete accessible text inventory through final creature and back-cover text, retrieved from the exact supplied URL by web fallback.",
+      "full_coverage_evidence": {
+        "statblock_count": 39,
+        "challenge_headers": 39,
+        "first_creature": "Astral Hare",
+        "last_creature": "X",
+        "raw_text_files": [
+          "v5-head-web-raw.txt",
+          "v5-full-web-raw.txt",
+          "v5-document-lines.txt"
+        ],
+        "all_entry_type_headers_verified": true
+      },
+      "limits": [
+        "Connected Parallel web_fetch returned only partial preview material; fallback text was used for the inventory.",
+        "No PDF download, sign-in or paywall bypass was used.",
+        "This is a text inventory, not visual inspection of every PDF page.",
+        "Only the Adult Verdigris Dragon statblock is printed.",
+        "Rattlesnake lore repeats python description, but its distinct rattlesnake heading and statblock are present."
+      ],
+      "code": "S4"
+    },
+    {
+      "id": "ionus-2021",
+      "title": "Ionus' Compendium of Strange Creatures 2021",
+      "source_file": "C:/Users/NaurisKrišjānis/Downloads/Ionus' Compendium of Strange Creatures 2021.pdf",
+      "reported_page_count": 80,
+      "system": "5e homebrew",
+      "coverage": "Complete creature-page review of the local PDF: rendered pages, Windows OCR and contents/environment/CR indexes reconciled.",
+      "limits": [
+        "Crystal Golem, two trolls and six Stormfiend loadouts are mechanical variants rather than independent full statblocks.",
+        "Troglodon has an incomplete printed type line. Its printed type remains unknown; the added Venomspitting Grotto Lizard uses monstrosity as an explicit playable completion.",
+        "Crystal Golem needs the Stone Golem base; troll variants need the Troll base."
+      ],
+      "code": "S1"
+    },
+    {
+      "id": "missing-monsters",
+      "title": "Missing Monsters 1.0",
+      "author": "Andrew “Drew” Wood",
+      "url": "https://www.scribd.com/document/426828642/45203003-Missing-Monsters-1-0-pdf",
+      "system": "Castles & Crusades; classic-monster conversions, not 5e",
+      "coverage": "Full public document transcript, 10 reported PDF pages. All 16 statblocks occur on PDF pages 3–6 (printed 2–5); pages 7–8 are illustration/name galleries, page 9 OGL, covers/title elsewhere.",
+      "reported_page_count": 10,
+      "statblock_count": 16,
+      "derived_variant_count": 0,
+      "lore_only_alias_count": 1,
+      "limits": [
+        "Parallel exact-URL fetch returned a client challenge; exact-URL Web fallback supplied the full public transcript through OGL/back cover. Exa returned a truncated excerpt.",
+        "Source was not downloaded as a PDF or visually verified page by page. Physical page mapping is supported by page screenshot order and printed page numbers in transcript.",
+        "Several source names/types are inconsistent or use older spellings; preserve the printed headings and flag during any future conversion. Demon/Devil headings introduce shared rules, not additional statblocks.",
+        "Illustration galleries repeat existing names; aliases are not additional statblocks."
+      ],
+      "raw_evidence": [
+        "parallel-initial-raw.json",
+        "exa-fallback-raw.json",
+        "missing-monsters-web-extracted.txt",
+        "missing-monsters-direct.html"
+      ],
+      "code": "S6"
+    },
+    {
+      "id": "monsters-unleashed-v1",
+      "title": "Monsters Unleashed v.1",
+      "url": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1",
+      "coverage": "Full creature inventory verified: exact-URL web fallback exposes complete encounter content, companion profile, spawn rules, Kech racial traits/lore and Credits/Introduction. Eight physical pages reported; final page's public thumbnail was inspected and contains printable creature tokens, not additional statblocks.",
+      "limits": [
+        "Six encounter statblocks verified: Barrow Wight, Crystalline Horror, Devil Dog, Dragonnel, Dinosaur/Dragonnel and Kech. Outline lists the five main named kinds plus Credits/Introduction, agreeing with the body.",
+        "One companion starting/advancement profile and one spawn-rule variant are separately inventoried.",
+        "Exact-URL web fallback retry returned the previously missing Kech racial traits and concluding credits/introduction; first fallback had returned a client challenge.",
+        "Final page is an image-only printable token sheet, visually verified at https://screenshots.scribd.com/Scribd/252_100_85/326/691119979/8.jpeg. No additional statblocks. Every creature-bearing page and complete outline have been reviewed.",
+        "Incidental comparisons to winter wolves, pteranodons, dragons, dwarves, orcs/hobgoblins and similar existing kinds are not additional printed source statblocks."
+      ],
+      "counts": {
+        "reported_pages": 8,
+        "complete_encounter_statblocks_verified": 6,
+        "companion_profiles": 1,
+        "rule_only_variants": 1
+      },
+      "code": "S10"
+    }
+  ],
+  "profiles": [
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Werewolf, Frostfang",
+      "name": "Frost-Breath Werewolf",
+      "family_file": "data/monsters/humanoid-horrors.yaml",
+      "source_system": "5e homebrew",
+      "source_original_system": "5e homebrew",
+      "entry": {
+        "name": "Frost-Breath Werewolf",
+        "group": "Lycanthropes",
+        "meta": "Medium or Small humanoid (shapechanger), neutral evil",
+        "size": "Medium or Small",
+        "type": "humanoid (shapechanger)",
+        "alignment": "neutral evil",
+        "cr": "3",
+        "ac": "11 (humanoid form), 12 (natural armor in wolf or hybrid form)",
+        "hp": "58 (9d8 + 18)",
+        "speed": "30 ft. (40 ft. in wolf form)",
+        "abilities": {
+          "str": "15",
+          "dex": "13",
+          "con": "16",
+          "int": "10",
+          "wis": "11",
+          "cha": "10"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A pale lycanthrope of northern tundra and snowy woodland. Its wolf and hybrid bodies carry thick white fur; snow conceals its approach before a freezing breath betrays it.",
+        "traits": [
+          {
+            "name": "Shapechanger",
+            "description": "As an action, change between humanoid, wolf-humanoid hybrid and wolf forms. Only AC, movement and the available attacks change as printed here; HP, abilities and expended resources do not reset. Equipment remains unchanged and is not absorbed. Death returns it to humanoid form. Choose Medium or Small when placing the creature; that choice remains fixed in all forms."
+          },
+          {
+            "name": "Keen Hearing and Smell",
+            "description": "Advantage on WIS (Perception) checks relying on hearing or smell."
+          },
+          {
+            "name": "Snow Camouflage",
+            "description": "Advantage on Stealth checks in snowy environments."
+          },
+          {
+            "name": "Ice Walk",
+            "description": "Move across and climb icy surfaces without an ability check. Ice and snow do not cost extra movement as difficult terrain. Climbing uses its current walking speed; this does not allow walking on ceilings or unsupported air."
+          },
+          {
+            "name": "Frost-Breath Curse",
+            "description": "Only an unblocked Bite against a humanoid can transmit this curse. On a failed DC 12 CON save, the target is cursed for seven days. At the next sunset, and each later sunset while cursed, it becomes Sickened for 1 hour; it can repeat the DC 12 CON save at the end of each minute of that hour, ending that sunset's Sickened effect on success. A completed long rest ends the curse and its Sickened effect early. Repeated bites do not stack or extend an existing curse. This encounter curse grants no forms, statistics, immunities, attacks, ability scores or other creature features, and never transfers control of a player character."
+          },
+          {
+            "name": "Power Recovery",
+            "description": "Recharge is rolled at the start of this creature's turn: roll 1d6 only while the power is expended, regaining it on the listed result. It starts an encounter ready unless already used. A daily use returns 24 hours after expenditure."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack (Humanoid or Hybrid Form Only)",
+            "description": "As one action, make two Spear attacks in humanoid form, or one Bite and one Claws attack in hybrid form. Wolf form instead uses one Bite or Frost Breath as its action."
+          },
+          {
+            "name": "Bite (Wolf or Hybrid Form Only)",
+            "description": "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 6 (1d8 + 2) piercing damage. A humanoid target then makes the DC 12 CON save described in Frost-Breath Curse; success prevents the curse."
+          },
+          {
+            "name": "Claws (Hybrid Form Only)",
+            "description": "Melee attack: +4 to hit, reach 5 ft., one creature; Block DC 12. Unblocked strike: 7 (2d4 + 2) slashing damage."
+          },
+          {
+            "name": "Spear (Humanoid Form Only)",
+            "description": "Melee or ranged attack: +4 to hit, reach 5 ft. or range 20/60 ft., one creature; Block DC 12. Unblocked strike: 5 (1d6 + 2) piercing damage, or 6 (1d8 + 2) when used in two hands for a melee attack. The second range increment imposes disadvantage. A thrown spear must be recovered before it can be used again; the creature carries two spears."
+          },
+          {
+            "name": "Frost Breath (Wolf Form Only; Recharge 5-6)",
+            "description": "As an action, exhale into a 20-ft. cone. Each creature in it makes a DC 14 CON save, taking 25 (6d6) cold damage on failure or half on success. This save-only damage cannot be Blocked."
+          }
+        ],
+        "block_rules": "After an attack hits and before damage, spend 1 Block and make the listed check against its Block DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest takes one day; a long rest takes one week.",
+        "block": "1 / +1 check",
+        "encounter_theme": [
+          "Tundra & taiga",
+          "Horror & hauntings"
+        ],
+        "xp": "700",
+        "skills": "Perception +4, Stealth +3",
+        "saving_throws": "STR +2, DEX +1, CON +3, INT +0, WIS +0, CHA +0",
+        "damage_immunities": "cold; bludgeoning, piercing and slashing from nonmagical attacks that are not silvered",
+        "senses": "passive Perception 14",
+        "languages": "Common (cannot speak in wolf form)",
+        "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Werewolf, Frostfang"
+      },
+      "original": {
+        "name": "Werewolf, Frostfang",
+        "meta": "Medium or small humanoid (any race), Neutral evil",
+        "cr": "3",
+        "xp": 700,
+        "ac": "11 humanoid; 12 natural armor wolf/hybrid",
+        "hp": "58 (9d8 + 18)",
+        "speed": "30 ft.; 40 ft. wolf",
+        "abilities": {
+          "str": 15,
+          "dex": 13,
+          "con": 16,
+          "int": 10,
+          "wis": 11,
+          "cha": 10
+        },
+        "skills": "Perception +4, Stealth +3",
+        "senses": "passive Perception 14",
+        "languages": "Common, not in wolf form",
+        "damage_immunities": "cold; nonmagical nonsilver bludgeoning/piercing/slashing",
+        "attacks": {
+          "bite": "+4, 1d8 +2 (6), CON DC 12 lycanthropy",
+          "claws": "+4, 2d4 +2 (7)",
+          "spear": "+4, 1d6 +2 (5) or 1d8 +2 (6), 20/60 ft."
+        },
+        "breath": "wolf only; recharge 5-6; 20 ft cone; CON DC 14; 25 (6d6) cold, half on success",
+        "traits": [
+          "action shapechange; equipment unchanged",
+          "keen hearing/smell",
+          "snow Stealth advantage",
+          "ice walk"
+        ],
+        "source_page": "not retained in accessible transcript"
+      },
+      "source_research": {
+        "facts": [
+          "The exact online Forgotten Bestiary credits Timothy E. Hoover and prints this cold werewolf as its final creature.",
+          "The source explicitly places it in northern icy tundra and snowy forests; this is not an inferred biome."
+        ],
+        "limitations": [
+          "Physical PDF page number was not retained; checked the complete creature transcript online, not a local PDF rendering.",
+          "Parallel search reached its anonymous rate limit; exact-URL built-in web fallback exposed the full relevant source block."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Forgotten Bestiary, Werewolf Frostfang",
+          "url": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+          "supports": "Source authorship, complete numerical block, cold ecology and original lycanthropy DC."
+        }
+      ],
+      "conversion_notes": [
+        "Printed AC, HP, movement, six scores, attacks, damage, breath DC/recharge and CR remain fixed.",
+        "Block uses DEX +1 only and ordinary Block DC 12; the breath and curse save cannot be independently Blocked. A successful Block prevents bite damage and transmission.",
+        "The omitted lycanthropy progression is completed as a bounded seven-day encounter curse with Sickened episodes; it grants no player transformation or monster package.",
+        "The original form text says only AC differs, but the same source explicitly lists wolf movement and form-restricted actions; those explicit exceptions are used."
+      ],
+      "replacement_sources": [
+        "data/draft-reference/combat.yaml: Block",
+        "data/conditions.yaml: Sickened",
+        "docs/monsters.md: compatible 5e numerical preservation"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "str": 15,
+        "dex": 13,
+        "con": 16,
+        "int": 10,
+        "wis": 11,
+        "cha": 10
+      },
+      "design_notes": [
+        "Source CON 16 implies +27 over 9 HD, but HP remains printed 58 (9d8 +18).",
+        "Printed breath 25 differs from 6d6 mean 21; both retained. Default use of fixed damage versus rolled damage remains a table choice.",
+        "Spear ammunition two and curse recovery/duration are authored completions, not source claims."
+      ],
+      "theme_rationale": "Tundra & taiga is explicit northern tundra/snowy forest ecology. Horror & hauntings fits the lycanthropic encounter curse.",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Werewolf, Frostfang",
+      "source_document": "Forgotten Bestiary"
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Devil Dog",
+      "name": "Arctic Dread Hound",
+      "family_file": "data/monsters/monstrosities.yaml",
+      "source_system": "Pathfinder 1e / legacy d20",
+      "source_original_system": "Pathfinder 1e / legacy d20",
+      "entry": {
+        "name": "Arctic Dread Hound",
+        "group": "Northern hunting beasts",
+        "meta": "Medium monstrosity, chaotic evil",
+        "size": "Medium",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "cr": "3",
+        "ac": "15 (natural armor)",
+        "hp": "30 (4d10 + 8)",
+        "speed": "50 ft.",
+        "abilities": {
+          "str": "15",
+          "dex": "15",
+          "con": "15",
+          "int": "6",
+          "wis": "12",
+          "cha": "10"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A white-furred northern pack hunter with blue eyes. It circles isolated prey, howls to break resistance, then drags victims down with a cold bite.",
+        "traits": [
+          {
+            "name": "Cold-Land Hunter",
+            "description": "Advantage on sight-based Perception checks in dim light. Scent within 30 ft. reveals the presence of a creature with an odor, but does not permit sight-only targeting or remove disadvantage against an unseen target. For a scent trail, use Survival +7. Stealth is +8 amid ice or snow; these listed bonuses already include its camouflage."
+          },
+          {
+            "name": "Dread Howl Recovery",
+            "description": "The howl has three uses. A spent use returns after 24 hours. Successful saves and successful recovery saves grant 24-hour immunity to this hound's howl; overlapping howls do not extend or escalate an existing fear condition."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Bite",
+            "description": "As an action, make a melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 +3 piercing plus 1d6 cold damage. A Large or smaller creature then makes a DC 12 STR save, falling Prone on failure; success leaves it upright."
+          },
+          {
+            "name": "Dread Howl (3/day)",
+            "description": "As an action, each living creature other than this hound within 30 ft. that can hear it makes a DC 12 WIS save. On failure it is Afraid of the hound for 2d6 rounds. Repeat the save at the end of each of its turns, ending the fear on success. Initial success has no effect and grants the immunity described above. An already Afraid target does not escalate from this howl. This save-only effect cannot be Blocked."
+          },
+          {
+            "name": "Throat Rip",
+            "description": "As an action, make one Bite attack with advantage against an adjacent creature that is Paralyzed or at 0 HP. On an unblocked strike, roll the piercing and cold damage dice twice and add the +3 only once; do not double them again if the attack also rolls a critical hit. Normal HP, death saves, healing and revival rules apply. This grants no automatic hit, instant-kill save, or prohibition on restoring the victim to life."
+          }
+        ],
+        "block_rules": "After an attack hits and before damage, spend 1 Block and make the listed check against its Block DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest takes one day; a long rest takes one week.",
+        "block": "2 / +2 check",
+        "encounter_theme": "Tundra & taiga",
+        "damage_immunities": "cold",
+        "damage_vulnerabilities": "fire",
+        "saving_throws": "STR +2, DEX +4, CON +4, INT -2, WIS +1, CHA +0",
+        "skills": "Perception +5, Stealth +4 (+8 amid ice or snow), Survival +3 (+7 when tracking by scent)",
+        "senses": "darkvision 60 ft., low-light vision, scent 30 ft. (imprecise), passive Perception 15",
+        "languages": "understands Common; cannot speak",
+        "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Devil Dog"
+      },
+      "original": {
+        "name": "Devil Dog",
+        "meta": "CE Medium magical beast (cold, evil)",
+        "cr": "3",
+        "xp": 800,
+        "ac": "15, touch 12, flat-footed 13 (+2 Dex, +3 natural)",
+        "hp": "30 (4d10 +8)",
+        "speed": "50 ft.",
+        "abilities": {
+          "str": 15,
+          "dex": 15,
+          "con": 15,
+          "int": 6,
+          "wis": 12,
+          "cha": 10
+        },
+        "saves": "Fort +6, Ref +6, Will +2",
+        "attack": "bite +7 (1d6 +3 plus 1d6 cold plus trip)",
+        "legacy_accuracy": "BAB +4; Weapon Focus (bite); CMB +6, CMD 18(22 vstrip)",
+        "skills": "Perception +8; Stealth +9(+13 ice/snow); Survival +4(+8 scent tracking)",
+        "defenses": "cold immune, fire vulnerable",
+        "frightful_presence": "standardaction, livingcreatures 30 ft, Will DC 12 or frightened 2d6 rounds; successimmune 24 h",
+        "throat_rip": "A creature killed by coup de grace cannot be raised; resurrection or stronger magic still works.",
+        "ecology": "any cold land; solitary, pair or pack 7-16",
+        "source_page": "3"
+      },
+      "source_research": {
+        "facts": [
+          "The exact Monsters Unleashed transcript identifies this as a magical beast, not a devil; its cold terrain and wolf-like pack behavior are explicit.",
+          "Realms Helps corroborates the older Devil Dog identity, cold-land ecology and Fiend Folio 1981 appearance; that site's differing 45 HP and +8 bite are not substituted for the supplied 30 HP/+7 source."
+        ],
+        "limitations": [
+          "Public source text checked online and against its saved extraction; no PDF download or paywall access.",
+          "No claim is made that ritualistic remains prove fiendish type or actual spellcasting."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Monsters Unleashed v.1, Devil Dog",
+          "url": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1",
+          "supports": "Printed Pathfinder core, fear/throat-rip rules and cold-land ecology."
+        },
+        {
+          "title": "Realms Helps: Devil Dog",
+          "url": "https://www.realmshelps.net/monsters/block/Devil_Dog",
+          "supports": "Independent older identity and arctic pack ecology; not a donor statblock."
+        }
+      ],
+      "conversion_notes": [
+        "Retain AC 15, HP 30, speed 50, six scores, bite damage and fear DC 12; legacy CR 3 becomes a provisional current encounter estimate.",
+        "Replace BAB/Weapon Focus bite +7 with STR +2/PB +2 = +4, Block DC 12. Fort/Ref become trained CON/DEX +4; Will becomes ordinary WIS +1.",
+        "Current skill bonuses are authored: Perception +5 includes a retained +2 keen-sense bonus, Stealth +4 plus snow +4, Survival +3 plus scent tracking +4. Legacy totals remain archived.",
+        "Trip becomes an unblocked-strike DC 12 STR save to Prone. Legacy frightened becomes Afraid with end-turn saves and no stacking/escalation.",
+        "Howl receives a three-use daily reserve; coup-de-grace death and resurrection restrictions become a bounded doubled-dice attack against Paralyzed or at 0 HP prey. Fire vulnerability uses the current damage-vulnerability rule."
+      ],
+      "replacement_sources": [
+        "docs/cross-system-monsters.md: legacy accuracy conversion and bounded instant death",
+        "data/conditions.yaml: Prone, Afraid, Paralyzed",
+        "data/draft-reference/combat.yaml: Block"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "str": 15,
+        "dex": 15,
+        "con": 15,
+        "int": 6,
+        "wis": 12,
+        "cha": 10
+      },
+      "design_notes": [
+        "Scent 30 ft, finite howl reserve, fear recovery and throat-rip replacement are authored completions.",
+        "The source calls the creature magical beast (cold, evil); current monstrosity preserves that distinction from Fiends.",
+        "Source CR 3 retained only as provisional after changing accuracy/death handling."
+      ],
+      "theme_rationale": "Tundra & taiga follows explicit any-cold-land ecology. The name Devil Dog does not justify Fiends & cults.",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Devil Dog",
+      "source_document": "Monsters Unleashed v.1"
+    },
+    {
+      "source_id": "missing-monsters",
+      "source_name": "Gelugon (Ice Devil)",
+      "name": "Ice Mantis Devil",
+      "family_file": "data/monsters/fiends.yaml",
+      "source_system": "Castles & Crusades (classic-monster conversion / legacy d20)",
+      "source_original_system": "Castles & Crusades (classic-monster conversion / legacy d20)",
+      "entry": {
+        "name": "Ice Mantis Devil",
+        "group": "Devils",
+        "meta": "Large fiend (devil), lawful evil",
+        "size": "Large",
+        "type": "fiend (devil)",
+        "alignment": "lawful evil",
+        "cr": "8",
+        "ac": "26 (natural armor)",
+        "hp": "54 (12d8)",
+        "speed": "40 ft.",
+        "abilities": {
+          "str": "18",
+          "dex": "14",
+          "con": "18",
+          "int": "16",
+          "wis": "14",
+          "cha": "18"
+        },
+        "proficiency_bonus": "+3",
+        "ability_score_status": "reconstructed",
+        "description": "An insectile infernal officer whose pale body resembles a mantis carved from ice. Its enchanted spear numbs prey while ice walls divide the battlefield.",
+        "traits": [
+          {
+            "name": "Infernal Wards",
+            "description": "Advantage on saving throws against spells and other magical effects. An attack that is magical or made with a silvered weapon bypasses the printed physical attack immunity."
+          },
+          {
+            "name": "Regeneration",
+            "description": "At the start of its turn while it has at least 1 HP, regain 1 HP, up to maximum 54. At 0 HP it cannot regenerate. This recovery uses no action and does not restore Block or other resources."
+          },
+          {
+            "name": "Fear Aura",
+            "description": "When a living enemy that can perceive the devil first enters within 30 ft. or begins its turn there, it makes a DC 15 WIS save, at most once per turn. Failure: Afraid of this devil for 1 minute; repeat at the end of each turn, ending on success. Initial or later success grants 24-hour immunity to this devil's aura. While already Afraid from it, no new aura save or fear escalation occurs. The aura ends on the devil's death or Incapacitated; it has no effect through total cover."
+          },
+          {
+            "name": "Infernal Magic",
+            "description": "Fly, Wall of Ice, Darkness and Borrowed Shape share three uses per day; spend one use for one action below. Each spent use returns after 24 hours. Detect Magic is at will. Only one of these magical effects may be started on this devil's turn, replacing its action rather than adding an extra action. Concentrate on only one effect at a time; beginning another ends the first. Concentration ends on death, Incapacitated, or a condition that forbids it. After taking damage, make a CON save against DC 10 or half the damage rounded down, whichever is higher, ending concentration on failure. Concentration saves use CON +7. Darkness is the linked current cantrip; the other effects are intrinsic creature powers. No new compendium spell is added."
+          },
+          {
+            "name": "Darkness Cantrip Passive",
+            "description": "The linked Darkness cantrip grants darkvision 60 ft. While in darkness, it adds +1 to the DC and spell attack rolls of other spells and cantrips it casts. This profile has no other cast spells; its weapon attacks and intrinsic creature powers receive no such bonus. Its source Hit Dice do not select a character-level cantrip upgrade."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "As one action, make two Claw attacks, one Enchanted Spear attack and one Bite attack. Resolve each attack separately."
+          },
+          {
+            "name": "Claw",
+            "description": "Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d4 slashing damage."
+          },
+          {
+            "name": "Bite",
+            "description": "Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 2d4 piercing damage."
+          },
+          {
+            "name": "Enchanted Spear",
+            "description": "Melee attack: +7 to hit, reach 10 ft., one target; Block DC 15. Unblocked strike: 3d4 cold damage, and a creature makes a DC 15 STR save. Failure: Hobbled and Dazed for 1 minute; success: no conditions. Repeat at the end of each turn, ending both on success. Multiple spear strikes do not stack or reset an existing duration."
+          },
+          {
+            "name": "Fly (Infernal Magic)",
+            "description": "Spend one shared use as an action to gain fly 60 ft.(hover) for up to 10 minutes while concentrating. Only the devil gains flight. If the effect ends aloft, it immediately descends up to 60 ft. without damage; if still airborne it falls normally. Its 40 ft. walking speed remains unchanged."
+          },
+          {
+            "name": "Wall of Ice (Infernal Magic)",
+            "description": "Spend one shared use as an action and concentrate for up to 1 minute. At visible points within 60 ft., form up to four contiguous 10 ft.-wide, 10 ft.-high, 1 ft.-thick ice panels, resting on a solid surface. Panels cannot overlap a creature or object; this use cannot entrap a body within ice. Each panel has AC 12, 20 HP, immunity to cold/poison/psychic and vulnerability to fire. It blocks movement and sight; destroying one opens that panel. The ice does not deal automatic damage and vanishes when concentration ends. Only one wall may exist from this devil."
+          },
+          {
+            "name": "Darkness (Infernal Magic)",
+            "description": "Spend one shared Infernal Magic use and cast the current Darkness occult cantrip as an action, making its somatic gesture with a free forelimb. Use its base 30-ft.-diameter sphere (15-ft. radius), centered within 60 ft. Bright light becomes dim, dim light becomes dark, and small or dim lights such as candles, small torches and matches are extinguished. Darkvision works normally in the dimmed area; no special sight-blocking darkness is created. Maintain this effect for up to 1 minute while concentrating, using the printed CON +7 damage checks; this is a creature-specific duration cap. It deals no damage and grants no free cantrip upgrade. The three shared daily uses remain the limit even though the linked spell is a cantrip."
+          },
+          {
+            "name": "Borrowed Shape (Infernal Magic)",
+            "description": "Spend one shared use as an action to appear as one Medium or Large humanoid or beast it has seen, for up to 1 hour. The devil's size remains Large for space, reach and squeezing; this is an appearance change, not a copied body. It retains all current statistics and cannot gain attacks, movement, senses, equipment, spellcasting or resources. It may end the disguise as a bonus action; it also ends on death. A creature that touches it or spends an action studying it can make a DC 15 INT (Deduction) check, recognizing the disguise on success. No concentration is required."
+          },
+          {
+            "name": "Detect Magic",
+            "description": "As an action, sense whether magic is present within 30 ft. until the end of its next turn. For that duration it can see a faint aura around a visible magical creature, object or effect in range; it learns no identity, command word or full rules. Total cover blocks this sense. This action neither starts another effect nor breaks concentration."
+          },
+          {
+            "name": "Ice Storm (1/day)",
+            "description": "As an action, choose a visible point within 90 ft. Each creature in a 20 ft.-radius, 40 ft.-high cylinder there makes a DC 15 DEX save, taking 2d8 bludgeoning plus 4d6 cold damage on failure or half of both on success. The ground in the cylinder is difficult terrain until the end of the devil's next turn. This saving-throw damage cannot be Blocked. This single use returns after 24 hours; no concentration is required."
+          },
+          {
+            "name": "Call Lesser Devil (1/day)",
+            "description": "As an action, choose an unoccupied space on a supporting surface within 30 ft. and roll d100 . On 01-30, one existing Imp appears there for up to 1 minute while this devil concentrates; on 31-100 nothing arrives. The attempt is spent either way and returns after 24 hours. Use the existing Imp profile with its current HP/resources; its own summon/create/control powers are unavailable. It takes its first normal turn after the devil's next turn, then follows that initiative; no arrival attack or extra turn. The devil must spend its bonus action each turn to direct its next action; otherwise the Imp only moves away from danger and Dodges, imposing disadvantage on attacks against it until its next turn. It obeys no command to summon, create or control another creature. It vanishes on death, at the end of the minute, beyond 120 ft., or when concentration ends. Only one called creature can be present from this devil."
+          }
+        ],
+        "block_rules": "After an attack hits and before damage, spend 1 Block and make the listed check against its Block DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest takes one day; a long rest takes one week.",
+        "block": "2 / +2 check",
+        "encounter_theme": [
+          "Tundra & taiga",
+          "Fiends & cults"
+        ],
+        "saving_throws": "STR +7, DEX +5, CON +7, INT +6, WIS +5, CHA +7",
+        "damage_immunities": "fire, poison; bludgeoning, piercing and slashing from attacks that are neither magical nor silvered",
+        "damage_resistances": "cold, acid",
+        "condition_immunities": "Poisoned",
+        "senses": "darkvision 60 ft.; sees Invisible creatures within 60 ft.; passive Perception 12",
+        "languages": "Infernal; telepathy 60 ft.",
+        "casting_ability": "CHA +4",
+        "spell_attack": "+7",
+        "spell_save_dc": "15",
+        "reference": "https://www.scribd.com/document/426828642/45203003-Missing-Monsters-1-0-pdf / Gelugon (Ice Devil)",
+        "spell_references": [
+          {
+            "name": "Darkness",
+            "group": "Occult cantrips",
+            "source_spell": "Darkness",
+            "level": "0",
+            "current_rule": {
+              "id": "occult_darkness",
+              "lvl": "0",
+              "types": [
+                "evocation",
+                "abjuration",
+                "passive",
+                "concentration",
+                "occult",
+                "cantrip"
+              ],
+              "casting": "Action",
+              "components": "Somatic",
+              "range": "30 foot sphere within 60 feet",
+              "effect": "As an action, cause a 30 foot sphere within 60 feet to dim in brightness, causing bright areas to become dim, and dim areas to become dark. Small or dim lights such as candles, small torches, and matches within the target area are extinguished.\n\nPassive: Gain darkvision at a range of 60 feet. Gain a +1 to DC and spell attack rolls of your other spells and cantrips while in darkness.",
+              "upgrades": "At 7th level, the area becomes a 60 foot sphere, and the inner 30 feet always become dark."
+            }
+          }
+        ]
+      },
+      "original": {
+        "name": "Gelugon (Ice Devil)",
+        "source_page": "PDF 5 (printed 4)",
+        "size": "Large",
+        "type": "Devil",
+        "alignment": "Lawful Evil",
+        "hd": "12 (d8)",
+        "hp": "not printed; source supplies Hit Dice only",
+        "ac": 26,
+        "speed": "40 ft.",
+        "abilities": {
+          "int": 16
+        },
+        "saves": "P, M",
+        "xp": "1600+12",
+        "attacks": "2 Claw (1d4), Spear (3d4), Bite (2d4)",
+        "special": [
+          "Regenerate 1 hp/round",
+          "spear: STR save or Slowed as spell",
+          "Fly",
+          "Wall of Ice",
+          "Detect Magic",
+          "Polymorph Self",
+          "Ice Storm 1/day",
+          "SR 11",
+          "hit only by magical or silver weapons"
+        ],
+        "shared_devils": [
+          "1/day summon: 20%equal rank, 30% 1d4 lower rank, 50% 2d4 twolower ranks; lemurefallback",
+          "immune fire/poison",
+          "half cold/acid",
+          "telepathy 60 ft.",
+          "deepvision 60 ft.",
+          "Detect Invisible",
+          "Darkness",
+          "Fear Aura as Scare",
+          "SPECIAL powers at will, one per round unless specified",
+          "SPELL USE (no independent spell list)",
+          "psionic 166; modes C, D/F, G, H"
+        ]
+      },
+      "source_research": {
+        "facts": [
+          "The exact online source title says converted for Castles & Crusades; this is not a 5e or Pathfinder block.",
+          "The individual block supplies AC 26, 12d8 , INT 16, 40 ft. and four attacks; the preceding Devil heading supplies shared fire/poison wards, cold/acid resistance, telepathy, senses, fear and summoning.",
+          "Online classic-D&D publication history identifies ice devils in Monster Manual 1977; insectile ice bodies and cold spears agree with the source identity."
+        ],
+        "limitations": [
+          "Five ability scores, hit point total, current save DCs, attack bonus, most power dimensions/durations and an explicit spell-use list are absent.",
+          "Legacy psionic 166 and lettered modes lack the necessary resolution rules; no imported psionic subsystem or additional unlisted spell list is claimed.",
+          "Tundra placement is an authored encounter suggestion for this ice battlefield controller, not a claim that the source declares a terrestrial tundra habitat."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Missing Monsters 1.0, Castles & Crusades",
+          "url": "https://www.scribd.com/document/426828642/45203003-Missing-Monsters-1-0-pdf",
+          "supports": "Actual Gelugon numerical core, shared devil rules and source system."
+        },
+        {
+          "title": "Devil publication history",
+          "url": "https://en.wikipedia.org/wiki/Devil_%28Dungeons_%26_Dragons%29",
+          "supports": "Classic Monster Manual 1977 ice-devil origin; no replacement chassis."
+        }
+      ],
+      "conversion_notes": [
+        "AC 26 and walking 40 ft. are retained source values. HP 54 is derived as the exact average of 12d8 , with no added CON modifier because no source CON was provided; the 54 is not a printed total.",
+        "Retain printed INT 16; author STR 18, DEX 14, CON 18, WIS 14, CHA 18. Status reconstructed means a partial original array completed with explicit authored scores, not inferred hidden source values.",
+        "Provisional CR 8 gives PB +3; attack +7=STR +4/PB +3 and DC 15=8/PB 3/CHA 4. P/M becomes proficiency in all six physical/mental saves. Original legacy accuracy was not supplied.",
+        "Retain all printed attack dice without ability damage modifiers; spear 3d4 is cold by the explicit enchanted-cold-spear prose. STRsave rider becomes bounded Hobbled +Dazed with recovery.",
+        "SR 11 becomes advantage on magical saves. Preserve source shared cold resistance, not a later-edition cold immunity. Poisoned immunity explicitly completes the shared poison immunity.",
+        "At-will wall/flight/darkness/self-polymorph become three shared daily uses with explicit areas, concentration and counters. Detect Magic stays at will, one paid action. Ice Storm remains 1/day with authored 3 D geometry, DC anddamage.",
+        "Shared summons are replaced by one 30%-success Imp attempt 1/day, limited duration/concentration/commands and no chain. It does not import unconverted Lemures or copies of this devil. The source's psionic modes and unspecified SPELLUSE heading are represented by this complete bounded intrinsic power suite, not by an extra unrecorded spellbook.",
+        "Replace the legacy Darkness effect with the exact current Occult Darkness cantrip, retaining its somatic component, light-step reduction, small-light extinguishing and printed passive. The shared three-use reserve remains; base area is explicitly 30 ft. diameter/15 ft. radius and concentration is capped at one minute for this creature. Darkvision is not defeated, intrinsic powers are not spells for the passive bonus, and no seventh-level upgrade is inferred from source Hit Dice."
+      ],
+      "replacement_sources": [
+        "docs/cross-system-monsters.md: legacy system conversion",
+        "data/draft-reference/combat.yaml: Block",
+        "data/conditions.yaml: Afraid, Hobbled, Dazed",
+        "data/monsters/fiends.yaml: existing Imp",
+        "data/draft-spells/occult-cantrips.yaml / Darkness"
+      ],
+      "ability_score_status": "reconstructed",
+      "source_ability_scores": {
+        "int": 16
+      },
+      "design_notes": [
+        "AC 26 is extremely high relative to 54 HP and provisional CR 8; retained intentionally, with source evidence rather than silent rebalance.",
+        "INT 16 is the only printed ability score; other scores and all current DC/accuracy mathematics are authored.",
+        "One-point regeneration stops at 0 HP; this bounds the omitted death/revival interaction.",
+        "The source lists psionic modes but gives no usable subsystem; this conversion deliberately uses no hidden extra psionic actions.",
+        "The ice-themed Tundra & taiga encounter label is a current authored context; infernal identity is the explicit source context."
+      ],
+      "theme_rationale": "Fiends & cults is explicit devil identity. Tundra & taiga is a declared authored frozen-battlefield encounter suggestion based on its ice walls, storm, numbing spear and ice-carved body; no terrestrial ecology claim.",
+      "reference": "https://www.scribd.com/document/426828642/45203003-Missing-Monsters-1-0-pdf / Gelugon (Ice Devil)",
+      "source_document": "Missing Monsters 1.0"
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Lammasu",
+      "name": "Spellshroud Lammasu",
+      "family_file": "data/monsters/monstrosities.yaml",
+      "source_system": "5e homebrew (Warhammer-inspired Ionus adaptation)",
+      "source_original_system": "5e homebrew (Warhammer-inspired Ionus adaptation)",
+      "entry": {
+        "name": "Spellshroud Lammasu",
+        "group": "Sorcerous winged beasts",
+        "meta": "Large monstrosity, chaotic neutral",
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "chaotic neutral",
+        "cr": "7",
+        "ac": "15 (natural armor)",
+        "hp": "144 (17d10 + 51)",
+        "speed": "30 ft., fly 60 ft.",
+        "abilities": {
+          "str": "17",
+          "dex": "15",
+          "con": "17",
+          "int": "16",
+          "wis": "18",
+          "cha": "20"
+        },
+        "proficiency_bonus": "+3",
+        "ability_score_status": "sourced",
+        "description": "A winged, bull-bodied manipulator that shelters in remote ruins. Black magical vapor follows its breath and weakens enchanted equipment brought too close.",
+        "traits": [
+          {
+            "name": "Spellshroud",
+            "description": "Resistance to damage dealt by spells. Magical items and their ongoing magical benefits are suppressed while the item or beneficiary is within 5 ft. of the lammasu, including carried items and its own items. Mundane item functions remain: a suppressed magic sword still cuts, but loses magical bonuses, properties and magical-weapon status. A suppressed armor or shield uses its mundane statistics. An item cannot activate a magical effect from within the aura; an item-created ongoing effect entering it is suppressed only in the portion inside. This neither destroys items nor reverses instantaneous healing/damage or removes creatures already created. Suppressed effects resume with their remaining duration after leaving. The aura does not suppress spells cast directly by creatures or intrinsic creature powers. It ends on the lammasu's death. Record any affected item's mundane values before resolving an attack."
+          },
+          {
+            "name": "Spellcasting Components",
+            "description": "Its foreclaws can make somatic gestures and handle components while empty; doing so prevents their simultaneous use as weapons or for supporting a rider. It carries three flasks of acid for Miasma Cloud. Each casting consumes one flask as a declared creature resource. All current verbal, somatic, HP, Fatigue, rest-die, material and feedback costs otherwise apply; this profile has no rest-die spell reserve and cannot pay a cost it does not have. Only the two innate replacements waive material components, as their original source feature does.\n\nFor this creature’s third-level Miasma Cloud, the base sphere is 20 ft. diameter (10 ft. radius), centered within the current 50-ft. range. It remains stationary; the bonus-action movement option is unavailable until the spell’s missing movement distance is resolved. Its current duration, damage, save DC 16 and condition rules otherwise apply. These are local geometry and movement rulings, not changes to the copied spell. There can be only one Miasma Cloud from this creature at a time; casting another ends its previous cloud. Already resolved damage and condition durations are not reversed."
+          },
+          {
+            "name": "Power Recovery",
+            "description": "Recharge is rolled at the start of this creature's turn: roll 1d6 only while the power is expended, regaining it on the listed result. It starts an encounter ready unless already used. A daily use returns 24 hours after expenditure."
+          },
+          {
+            "name": "Willing Mount",
+            "description": "A willing lammasu can carry a rider with a fitted saddle. The rider and creature use their own normal actions and movement on their own turns; riding grants neither a free attack nor an extra mount turn. An effect controlling the lammasu must provide its own control terms."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "As one action, make two Claw attacks."
+          },
+          {
+            "name": "Claw",
+            "description": "Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (2d6 +3) slashing damage."
+          },
+          {
+            "name": "Sorcerous Breath (Recharge 6)",
+            "description": "As an action, exhale a 30 ft. cone. Each creature in the cone makes a DC 16 CON save, taking 22 (5d8) force damage on failure or half on success. This saving-throw-only damage cannot be Blocked."
+          },
+          {
+            "name": "Cast a Prepared Spell",
+            "description": "Use the current spell's actual casting time and the finite shared slot reserve below. Caster level 7 grants no optional cantrip or class upgrades. A spell is not part of Multiattack; each action, bonus action and reaction remains limited to one on the normal turn."
+          }
+        ],
+        "block_rules": "After an attack hits and before damage, spend 1 Block and make the listed check against its Block DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest takes one day; a long rest takes one week.",
+        "block": "2 / +2 check",
+        "encounter_theme": [
+          "Dungeons & lairs",
+          "Magic & artifice"
+        ],
+        "xp": "2900",
+        "saving_throws": "STR +3, DEX +2, CON +3, INT +6, WIS +7, CHA +8",
+        "skills": "Insight +7, Persuasion +8",
+        "senses": "passive Perception 14",
+        "languages": "Common",
+        "casting_ability": "CHA +5",
+        "spell_attack": "+8",
+        "spell_save_dc": "16",
+        "spell_references": [
+          {
+            "source_spell": "comprehend languages",
+            "name": "Speak Tongues",
+            "group": "Oath spells",
+            "source": "spells/workbook-oath-levels-0-3.yaml",
+            "level": "2",
+            "current_rule": {
+              "id": "oath_speak_tongues",
+              "lvl": "2",
+              "types": [
+                "divination"
+              ],
+              "casting": "Action",
+              "components": "Verbal, concentration",
+              "range": "1 minute",
+              "effect": "As an action, concentrate and speak a sentence of your choosing in a language you know of or have heard but do not understand. The sentence or string of sentences can last up to a minute, and can allow you to slowly learn the language itself. During the effect, you must still make a DC 18 deduction check to determine what another creature is asking, and only in rough form.",
+              "passive": "Gain a +1 bonus to checks made to decipher or understand runes or languages.",
+              "source_workbook": {
+                "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+                "sheet": "spells",
+                "row": "196"
+              }
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. This innate casting spends no slot and waives only material components; it grants no optional upgrades. Use the printed self-spoken language procedure, not automatic translation; the DC 18 Deduction check is INT +3, with this spell's passive +1 for languages (+4 total). The printed range field says 1 minute: that is retained evidence for its speech window, not a distance."
+          },
+          {
+            "source_spell": "dominate beast",
+            "name": "Enchant",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-2-arcane-spells.yaml",
+            "level": "2",
+            "current_rule": {
+              "id": "arcane_enchant",
+              "lvl": "2",
+              "types": [
+                "Enchantment"
+              ],
+              "casting": "action",
+              "components": "verbal",
+              "duration": "1 hour",
+              "range": "15 feet",
+              "effect": "As an action, make a statement to a creature, and cause a creature to make a wisdom saving throw. Unless this statement goes against the creature's fundamental beliefs or understanding, the creature will believe it. Once the duration is over, if the creature still remembers your statement, it will be given another save. On a success, it will know that it was deceived. On a failure, it will forget the encounter.\n\nEvery time the creature is made aware of an inconsistency, it gains another save to end the effect.\n\nIf you attack the target, the effect ends.",
+              "higher_levels": "Per spell slot level above 2nd, increase the range by 10 feet and the number of targets it can affect by 1."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. This innate casting spends no slot and waives only material components; it grants no optional upgrades. This innate replacement persuades and deceives under Enchant; it does not grant Dominate Beast's direct control or extra actions. The statement must be understandable by its target under the current spell."
+          },
+          {
+            "source_spell": "eldritch blast",
+            "name": "Eldritch Blast",
+            "group": "Occult cantrips",
+            "source": "draft-spells/occult-cantrips.yaml",
+            "level": "0",
+            "current_rule": {
+              "id": "occult_eldritch_blast",
+              "lvl": "0",
+              "types": [
+                "conjuration",
+                "evocation",
+                "occult",
+                "cantrip"
+              ],
+              "casting": "Action",
+              "components": "Somatic, verbal",
+              "range": "60/120 feet spell attack",
+              "effect": "Make a ranged spell attack against a target within range, dealing 1d8 + casting modifier force damage.",
+              "upgrades": "At 3rd, 5th, 7th, 9th, and 11th level, choose 1 upgrade. Unless otherwise stated, an upgrade can be taken multiple times:\n* Gain an extra spell attack. It can target a different creature.\n* Spell attacks have repel 1.\n* Spell attacks have critical 1.\n* Increase range by 60/120.\n* This cantrip's spell attacks have a cumulative +1 bonus to hit (The first attack would be at +1, the second +2, etc.) Can only be taken once.\n* This cantrip's spell attacks gain ricochet. They can be retargeted on an initial miss. Can only be taken once."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "fire bolt",
+            "name": "Minor Pyromancy",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "level": "0",
+            "current_rule": {
+              "id": "arcane_minor_pyromancy",
+              "lvl": "0",
+              "types": [
+                "arcane",
+                "evocation"
+              ],
+              "components": [
+                "somatic",
+                "verbal"
+              ],
+              "range": "30 ft",
+              "duration": "1 minute",
+              "casting": "action",
+              "effect": "As an action, produce one of the following effects:\n\n* Singe - Make a melee spell attack against a target, dealing 1d4 + casting bonus fire damage\n\n* Fire Bolt - Make a 30/60 foot spell attack against a target, dealing 1d4 + casting bonus fire damage. The attack has disadvantage in its second range increment.\n\n* Spark - Cause an object or creature within 30 feet to make a constitution save. On a failure, the target is set on fire.\n\n* Extinguish - Cause a burning creature to lose 1 stack of burning, or cause a lit object such as a torch, a lantern, or a campfire to extinguish.\n\nIf you have access to a source of fire within 5 ft, such as a torch, lantern, or campfire, then any creature that is critically hit by singe or fire bolt is also set on fire.",
+              "upgrades": "At 4th, 7th, and 10th level, increase the number of damage dice of any spell effect by 1. Also at those levels, choose one upgrade from the list below:\n* Increase the number of times you can cast spark with or without a source of fire by 1. Can be taken multiple times.\n* If your source of fire is an item you wield, which can be used to make a melee attack, then singe may be cast as a bonus action on any creature you strike with it.\n* Extinguish removes all instances of burning from 1 creature.\n* Increase fire bolt range by 30/60 feet.\n* If your source of fire is a campfire or brazier, or similar powerful source, you may choose to cast a new effect, Fireflies: Cause 2d4 arcane sparks to rise from the source of fire and land in a 20 ft cone. The cone originates from the source of fire, and it always points from the caster toward the source of fire. You may choose where each spark lands, but no more than 1 spark may land in the same tile. Any creature in a tile where a spark lands must make a dexterity save, taking 1d6 + casting mod (min 1) damage, and only half damage on a success.\n* Increase all fire damage you deal by 1."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "minor illusion",
+            "name": "Minor Illusion",
+            "group": "Arcane cantrips",
+            "source": "spells/arcane_cantrips.yaml",
+            "level": "0",
+            "current_rule": {
+              "id": "arcane_minor_illusion",
+              "lvl": "0",
+              "types": [
+                "arcane",
+                "illusion",
+                "concentration"
+              ],
+              "components": [
+                "somatic"
+              ],
+              "range": "30 ft",
+              "duration": "10 minutes",
+              "casting": "action",
+              "effect": "As an action, perform or maintain one of the following effects:\n\n* Lesser Image - Create an image of an object or creature within range. The image cannot occupy more than a 5-foot cube. The image cannot emit more than a dim light, and the image must remain in place, either fixed to a point, or fixed to an object. The image cannot give off sound or smell, or other such sensory effects. If a creature examines the image, it must make an intelligence save. On a success, it sees that it is an illusion.\n\n* Phantasmal Sound - Create a sound originating anywhere within range. The sound can vary in volume from almost silent to a scream, and can be of anything of your choosing. It can be either discrete or continuous.\n\n* Light - Cause a small or smaller object within range to shine a light up to half the range of this spell. The brightness and color of the light are up to you, and you can cause it to alternate in a particular pattern.",
+              "upgrades": "At 5th and 9th level, increase the range of this spell by 30 feet. Also at those levels, choose an upgrade:\n* Gain a +1 bonus to the DC of your illusion spells.\n* You can choose phantasmal sound to originate in the ears of a creature within range, dealing 1d4 nonlethal sonic damage, if it can hear.\n* Lesser image can be moved up to 30 feet per turn, and can emit low volume, simple sounds.\n* Light can be momentarily cast in the eyes of a creature within range. The creature must make a constitution save. On a failure, they are blinded for 1 turn."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "bane",
+            "name": "Lesser Curse",
+            "group": "Oath spells",
+            "source": "draft-spells/lvl-2-oath-spells.yaml",
+            "level": "2",
+            "current_rule": {
+              "id": "oath_lesser_curse",
+              "lvl": "2",
+              "types": [
+                "necromancy",
+                "enchantment"
+              ],
+              "casting": "Action",
+              "components": "Verbal, somatic",
+              "range": "20ft",
+              "duration": "1 week",
+              "effect": "As an action, curse a creature within range, forcing them to make a Wisdom save. On a failure, you may apply one of the following conditions to the target:\n* -2 to an ability score of the caster's choice. Multiple lesser curses reduce an ability further than -2.\n* Disadvantage on a skill of the caster's choice.\n* -1 penalty to AC and saves.\n* Lose the ability to speak a language of the caster's choice.\n\nIf the creature critically fails the save, the duration becomes permanent."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "command",
+            "name": "Compel",
+            "group": "Occult spells",
+            "source": "draft-spells/lvl-3-occult-spells.yaml",
+            "level": "3",
+            "current_rule": {
+              "id": "occult_compel",
+              "lvl": "3",
+              "types": [
+                "Occult 3",
+                "enchantment"
+              ],
+              "casting": "1 action",
+              "components": "Verbal, Somatic",
+              "duration": "1 turn",
+              "range": "Special",
+              "effect": "As an action, compel a target creature you can see, that can hear you to do your bidding. If the target fails a Charisma save, you dictate what they do on their turn, for every action they have available (that you know of.) The target can attempt one Constitution or Wisdom save for one action to resist each turn."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected. Its unspecified Special range is completed as 60 ft. for this creature; sight, hearing, the initial CHA save, the target's own turn and its one action-costed CON/WIS recovery attempt remain as written. It never gives a target a free extra turn."
+          },
+          {
+            "source_spell": "dissonant whispers",
+            "name": "Mind Spike",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "level": "1",
+            "current_rule": {
+              "id": "arcane_mind_spike",
+              "lvl": "1",
+              "types": [
+                "Enchantment",
+                "Arcane 1"
+              ],
+              "casting": "bonus action",
+              "components": "verbal, somatic",
+              "range": "60 feet",
+              "effect": "As a bonus action, cause a creature within range to make an intelligence save. On a failure, they take 2d6 unblockable psychic damage and 1 damage to fatigue.\n\nOn a critical failure, the target takes an extra 1d8 bleed damage.",
+              "higher_levels": "Per spell slot level above 1st, increase the damage by 1d6."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "hellish rebuke",
+            "name": "Palm of Force",
+            "group": "Oath spells",
+            "source": "draft-spells/lvl-1-oath-spells.yaml",
+            "level": "1",
+            "current_rule": {
+              "id": "oath_palm_of_force",
+              "lvl": "1",
+              "types": [
+                "evocation",
+                "abjuration"
+              ],
+              "casting": "Reaction or action",
+              "components": "Verbal, somatic",
+              "duration": "1d6 rounds",
+              "range": "15ft, 30ft ray, or 20ft cone.",
+              "effect": "As an action, push your open palm and conjure a pushing force, doing one of the following:\n\n* Create a ray of force up to a range of 30ft. Creatures hit by the ray must make a Dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.\n* Create a 20ft cone of force. Creatures hit by the cone must make a Dexterity save, taking 3d4 bludgeoning damage on a failure and half as much on a success.\n\nOr as a reaction to an enemy entering 15 of you, you may force them to make a Dexterity save, taking 4d4 + casting bonus bludgeoning damage on a failure and half as much on a success.\n\nCreatures that critically fail their Dexterity save are knocked prone.",
+              "higher_levels": "Per slot level above 1st, increase all damage by 1d4, and increase the cone and ray distance by 5ft."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "aganazzar's scorcher",
+            "name": "Cone of Fire",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-1-arcane-spells.yaml",
+            "level": "1",
+            "current_rule": {
+              "id": "arcane_cone_of_fire",
+              "lvl": "1",
+              "types": [
+                "arcane 1",
+                "evocation"
+              ],
+              "casting": "1 action",
+              "components": "verbal, somatic",
+              "range": "15 ft cone",
+              "effect": "As an action, conjure an arcane gesture with one or both hands to manifest a cone of fire from it at a range of 15 ft, dealing 2d6 damage to all creatures caught in the flames. Creatures hit must make a dexterity save to halve the damage. Creatures that fail this save are set on fire.\n\nIf both hands are used (free) during the casting of this spell, the damage is increased by 1d6 and the range is increased by 5 feet.",
+              "higher_levels": "Per spell slot level above 1st, you can increase the damage by 1d6, and the max range by 5 ft."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "pyrotechnics",
+            "name": "Pyromancy",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-2-arcane-spells.yaml",
+            "level": "2",
+            "current_rule": {
+              "id": "arcane_pyromancy",
+              "lvl": "2",
+              "types": [
+                "Abjuration",
+                "Conjuration",
+                "Arcane 2"
+              ],
+              "casting": "special",
+              "components": "verbal, somatic",
+              "range": "special",
+              "duration": "special",
+              "effect": "Invoke aspects of arcane fire. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):\n\n* Flame Aura - Enchant target creature within reach. For the next minute, creatures that enter within 5 ft of the enchanted creature or start their turn within 5 ft must make a constitution save, taking 2d6 fire damage on a failed save and half on a success. For the duration, the target reduces fire and cold damage taken by 2d4.\n* Fireweave - As a reaction, either redirect a fire-damage-dealing effect (ray, spell attack, or projectile) targeting you or a creature within 5 ft of you by attempting to contest it with an arcana check. On a successful check, you can retarget the spell to your liking (subject to the GM. Should typically not allow more than 180 degree change in trajectory.)\n* Chaotic Fire Wisps - Remain stationary and project flaming wisps from your palm in a 25 ft cone, blasting 1d4 + 1 chaotic fire wisps, each dealing 1d8 + casting bonus damage. Roll 1d3 for each wisp, on a 2 or 3 you can control where it lands, but on a 1 it is chaotic (Subject to the GM.) You may make a concentration check to attempt to maintain this spell, repeating it again on the next turn so long as you now do not move and maintain concentration.\n* Pyromantic Flame - Conjure a chaotic arcane fire rune in your palm. For the next 1d4+2 rounds, you can retain the rune and while holding it, launch flame in a 15 ft ray, forcing creatures to take 2d6 + casting bonus fire damage, making a dex save to try and halve it, but taking double damage on a critical failure.\n* Emberscar - Cause a 4d4 + casting bonus worth of 5 ft tiles to ignite in a drawn line of your choice, starting from a tile within 5 ft of you. The path cannot overlap itself. Creatures on the path take 1d6 fire when it is cast, and the surfaces become difficult terrain that deals 1 fire damage to creatures walking through it.\n* Molten Projectile - Make a 40/80 ft spell attack vs a target creature, dealing 3d6 + casting bonus fire damage to it. On a critical strike, it explodes, splashing all creatures within 10 ft with 3d6 fire damage, and half on a successful dexterity save.",
+              "higher_levels": "Per level above 2nd, increase all damage, amount, and duration dice by 1 die size category and increase targeting ranges by 10 ft.\n\nAt 7th character level, learn an extra effect that you can invoke."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected. Known aspects are Flame Aura, Pyromantic Flame and Molten Projectile (three=CHA 5-2). A later ray from Pyromantic Flame costs an action on each turn. No seventh-character-level fourth aspect is granted. Arcana checks use INT +3; a concentration check without a printed DC uses CON +3 against DC 10."
+          },
+          {
+            "source_spell": "fireball",
+            "name": "Fireball",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "level": "3",
+            "current_rule": {
+              "id": "arcane_fireball",
+              "lvl": "3",
+              "types": [
+                "Evocation",
+                "Arcane 3"
+              ],
+              "casting": "action",
+              "components": "somatic",
+              "duration": "instant",
+              "range": "20 foot radius sphere within 80 ft",
+              "effect": "As an action, cause all creatures and objects in a 20 foot radius sphere within 80 feet to make a dexterity or constitution save, respectively. On a failure, they take 6d8 fire damage. On a success they take half. Any potentially affected area must have line of sight (with allowance for slight corners) to the center of the sphere in order to be affected.",
+              "higher_levels": "For every level above 3rd, increase damage dealt by 1d8."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected."
+          },
+          {
+            "source_spell": "stinking cloud",
+            "name": "Miasma Cloud",
+            "group": "Arcane spells",
+            "source": "draft-spells/lvl-3-arcane-spells.yaml",
+            "level": "3",
+            "current_rule": {
+              "id": "arcane_miasma_cloud",
+              "lvl": "3",
+              "types": [
+                "Transmutation",
+                "Arcane 3"
+              ],
+              "casting": "action",
+              "components": "verbal, somatic, material(1 flask of acid, poison, or similar foul substance)",
+              "duration": "1d4 + casting bonus hours",
+              "range": "50 feet",
+              "effect": "As an action, conjure a cloud of miasma from a flask of acid centered within 50 feet. The cloud occupies a 20 foot sphere and can move over . You can spend a bonus action to move the cloud. Any creature that begins their turn in the cloud takes 1d8 poison damage, and must make a constitution save. On a failure, they take 1d6 necrotic damage and are sickened for 1 round.",
+              "higher_levels": "For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc) the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round."
+            },
+            "rule": "Use these exact current rules, timing, components, costs, checks and higher-slot effects. No optional character-level upgrades are selected. This creature uses a stationary cloud; the source entry's unfinished movement phrase gives no distance, so its bonus-action movement option is not selected. Only one Miasma Cloud from this creature can exist at once; a later casting ends the earlier cloud. One carried flask is consumed per casting. The current long duration and separate automatic poison/failed-save necrotic damage remain unchanged."
+          }
+        ],
+        "spellcasting": {
+          "level": "7",
+          "ability": "Charisma",
+          "save_dc": "16",
+          "attack_bonus": "+8",
+          "cantrips": [
+            "Eldritch Blast",
+            "Minor Pyromancy",
+            "Minor Illusion"
+          ],
+          "slots": {
+            "1": "4",
+            "2": "3",
+            "3": "3"
+          },
+          "spells": {
+            "2": [
+              "Lesser Curse",
+              "Pyromancy"
+            ],
+            "3": [
+              "Compel",
+              "Fireball",
+              "Miasma Cloud"
+            ],
+            "1": [
+              "Mind Spike",
+              "Palm of Force",
+              "Cone of Fire"
+            ]
+          },
+          "innate": {
+            "at_will": [
+              "Speak Tongues",
+              "Enchant"
+            ]
+          },
+          "description": "Charisma casting bonus +5, spell attack +8 and save DC 16 when a current spell calls for those values. Only the thirteen linked current spells are available. Eldritch Blast, Minor Pyromancy and Minor Illusion are at will. Innate Speak Tongues and Enchant are at will, need no slot and waive material components only; their current effects replace automatic comprehension and direct beast domination. Other spells spend one shared slot at least as high as their current level; reserve 4/3/3 returns on a completed long rest (1 week). A higher slot grants only the current spell's printed higher-slot effects. Use actual current action/bonus/reaction costs; full-round casting spends action, bonus action and move action. Pay current components, consumed flask, HP, Fatigue and any other non-slot costs, with feedback only if expressly imposed by the spell or interrupting effect. This profile adds no generic interruption damage or extra HP charge. No cantrip option upgrades, character-level scaling or class powers are selected; mandatory character-level improvements are not activated by a source caster-level label alone. Concentration saves use CON +3. Concentrate on only one effect at a time; beginning another ends the first. Concentration ends on death, Incapacitated, or a condition that forbids it. After taking damage, make a CON save against DC 10 or half the damage rounded down, whichever is higher, ending concentration on failure. Spell attacks normally use Block DC 16; saves and automatic damage cannot be Blocked. A printed skill/check instead uses its own ability; Arcana and Deduction are INT +3, or +4 for the specific language check with Speak Tongues' passive bonus.\n\nEnchant ruling for this creature: make the initial DC 16 Wisdom save before applying belief. Initial success causes no belief and ends the casting; failure applies only a statement compatible with the target’s fundamental beliefs and understanding. An incompatible statement never takes effect. Each awareness of an inconsistency permits another DC 16 Wisdom save; a successful inconsistency save ends the belief. Keep the separate expiry save exactly as the linked spell states: success reveals deception, failure makes the target forget the encounter. An attack by the lammasu also ends the effect. This changes belief, not allegiance or direct control. Its at-will spells use their base levels; they are not freely upcast.\n\nCompel has a creature-specific maximum range of 60 ft. The target must still be visible and able to hear it. Use DC 16 for its initial Charisma save and its Constitution-or-Wisdom resistance saves. The target may spend the action allowed by the copied spell to attempt resistance even while otherwise compelled. Other current effects, timing and costs remain unchanged."
+        },
+        "reference": "Ionus' Compendium of Strange Creatures 2021 / p. 30 / Lammasu"
+      },
+      "original": {
+        "name": "Lammasu",
+        "source_page": "30",
+        "meta": "Large monstrosity, chaotic neutral",
+        "cr": "7",
+        "xp": 2900,
+        "ac": 15,
+        "hp": "144 (17d10 +51)",
+        "speed": "30 ft., fly 60 ft.",
+        "abilities": {
+          "str": 17,
+          "dex": 15,
+          "con": 17,
+          "int": 16,
+          "wis": 18,
+          "cha": 20
+        },
+        "saving_throws": "Int +6, Wis +7, Cha +8",
+        "skills": "Insight +7, Persuasion +8",
+        "senses": "passive Perception 14",
+        "languages": "Common",
+        "spellshroud": "resistance to spell damage; negate magicitem effects in 5 ft.aura",
+        "innate": {
+          "ability": "Charisma",
+          "dc": 16,
+          "at_will": [
+            "comprehend languages",
+            "dominate beast"
+          ],
+          "material_components": "none"
+        },
+        "spellcasting": {
+          "level": 7,
+          "ability": "Charisma",
+          "dc": 16,
+          "attack": 8,
+          "slots": {
+            "1": 4,
+            "2": 3,
+            "3": 3
+          },
+          "cantrips": [
+            "eldritch blast",
+            "fire bolt",
+            "minor illusion"
+          ],
+          "1": [
+            "bane",
+            "command",
+            "dissonant whispers",
+            "hellish rebuke"
+          ],
+          "2": [
+            "aganazzar's scorcher",
+            "pyrotechnics"
+          ],
+          "3": [
+            "fireball",
+            "stinking cloud"
+          ]
+        },
+        "multiattack": "two Claws",
+        "claw": "+6, 5 ft., 10(2d6 +3) slashing",
+        "breath": "recharge 6; 30 ft.cone; CON 16; 22(5d8) force, halfsuccess"
+      },
+      "source_research": {
+        "facts": [
+          "Ionus page 30 was visually inspected from a Poppler-rendered full-page image, cross-checked with OCR; all printed core numbers and both spell features are legible.",
+          "The remote-ruin lair and manipulative sorcerous creature are explicit. Lexicanum independently corroborates the Warhammer Lammasu identity, Great Taurus connection and magic-negating miasma; it is distinct from the benevolent lion-bodied D&D lammasu."
+        ],
+        "limitations": [
+          "The online Warhammer page corroborates identity and themes, not the Ionus 5e numbers. No terrestrial grassland or taiga habitat is claimed.",
+          "Current Miasma Cloud and Speak Tongues contain source-field anomalies; this creature's limited usage rulings are documented instead of changing those spell entries."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Warhammer Lammasu",
+          "url": "https://whfb.lexicanum.com/wiki/Lammasu",
+          "supports": "Warhammer source identity, insidious charisma and weapon/spell-dampening miasma; no 5e stat donor."
+        }
+      ],
+      "conversion_notes": [
+        "Printed AC 15, HP 144, speeds, six scores, saves, skills, DC 16, spellattack +8, claw +6/ 2d6 +3, breath 22(5d8)/CON 16/recharge 6 and CR 7 retained.",
+        "All 13 original spell names are archived and mapped to existing 603-compendium spells; no new spell or pending review is introduced. Current levels regroup the finite source 4/3/3 slots; innate replacements stay at will.",
+        "Comprehend Languages becomes Speak Tongues with its actual deduction procedure; Dominate Beast becomes Enchant persuasion/deception and never direct beast control. Bane becomes Oath Lesser Curse 2; Command becomes Compel 3; Dissonant Whispers becomes Mind Spike 1; Hellish Rebuke becomes Palm Of Force 1.",
+        "Eldritch Blast and Fireball use their existing current names; Fire Bolt becomes Minor Pyromancy; Minor Illusion uses the current entry. Aganazzar's Scorcher becomes Cone Of Fire 1; Pyrotechnics becomes current Pyromancy 2 with three named aspects; Stinking Cloud becomes current Miasma Cloud 3.",
+        "Spellshroud suppression is bounded to its 5 ft.radius with item restoration, no retroactive instant-effect reversal, and no removal of independent creatures.",
+        "Component handling, three consumed acidflasks, Compel 60 ft.range, stationary-only Miasma use, one-cloud limit, and mount action accounting explicitly complete missing creature procedures. Every current_rule is a deep copy of the exact current compiled spell details.",
+        "Resolve Enchant’s undefined initial save locally: success prevents belief, failure permits only a compatible statement, and a successful inconsistency save ends belief. Keep its separate expiry save, attack-ending condition and base-level at-will casting. No allegiance, direct orders or free upcasting are added; the linked published spell remains unchanged.",
+        "Interruption imposes feedback only when the current spell or interrupting effect expressly defines it. There is no generic interruption damage or extra HP charge in this profile.",
+        "For its third-level Miasma Cloud, interpret the ambiguous base sphere as 20 ft. diameter/10 ft. radius, centered within 50 ft. The cloud is stationary because the published movement distance is incomplete. Current duration, damage and DC 16 remain; this is a local creature ruling, not an edit to the active spell."
+      ],
+      "replacement_sources": [
+        "data/monsters/mistfolk.yaml: finite NPC slot/current spell reference convention",
+        "baseline 603 current spells: 13 exact mappings in spell_references",
+        "data/draft-reference/combat.yaml: Block"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "str": 17,
+        "dex": 15,
+        "con": 17,
+        "int": 16,
+        "wis": 18,
+        "cha": 20
+      },
+      "design_notes": [
+        "Spellshroud's original broad magical-item negation needs table-managed mundane item values; suppression is not permanent disenchantment.",
+        "Miasma Cloud current effect ends an unfinished movement phrase; use the stationary option only, noting this limitation. Do not repair the global spell here.",
+        "Speak Tongues puts 1 minute in its range field and provides only rough comprehension at DC 18; neither is silently replaced with 5e Comprehend Languages.",
+        "Pyromancy timing gaps are completed locally: maintained rays cost actions and undefined concentration checks use DC 10 CON.",
+        "The benevolent D&D/Pathfinder Lammasu is not a numerical or ecological donor; Grasslands & savannas would be unsupported."
+      ],
+      "theme_rationale": "Dungeons & lairs follows the explicit remote ruins. Magic & artifice follows spellcasting and suppression of magic items. No open-country theme is forced.",
+      "reference": "Ionus' Compendium of Strange Creatures 2021 / p. 30 / Lammasu",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021"
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Werefalcon",
+      "name": "Werefalcon",
+      "family_file": "data/monsters/humanoid-horrors.yaml",
+      "source_system": "5e homebrew",
+      "source_original_system": "5e homebrew",
+      "entry": {
+        "name": "Werefalcon",
+        "group": "Lycanthropes",
+        "meta": "Medium humanoid (shapechanger), lawful neutral",
+        "size": "Medium",
+        "type": "humanoid (shapechanger)",
+        "alignment": "lawful neutral",
+        "cr": "3",
+        "ac": "15 (natural armor)",
+        "hp": "52 (8d8 + 16)",
+        "speed": "30 ft., fly 60 ft.",
+        "abilities": {
+          "str": "14",
+          "dex": "17",
+          "con": "14",
+          "int": "10",
+          "wis": "13",
+          "cha": "11"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A disciplined winged sentinel that patrols high vantage points and the open ground below. Its humanoid and falcon-hybrid bodies share the printed movement and combat statistics.",
+        "traits": [
+          {
+            "name": "Shapechanger",
+            "description": "As an action, change between its humanoid and falcon-humanoid hybrid forms. Both use the same AC, HP, abilities, speeds, attacks and resources; nothing refreshes. Equipment is not transformed. Death returns it to humanoid form. These are its only two forms."
+          },
+          {
+            "name": "Keen Sight",
+            "description": "Advantage on WIS (Perception) checks relying on sight."
+          },
+          {
+            "name": "Sky Hunter",
+            "description": "While flying, advantage on the first melee attack it makes on each turn against a creature that is not flying."
+          },
+          {
+            "name": "Diving Strike",
+            "description": "After flying at least 20 ft. straight toward a target, its next melee attack against that target on the same turn deals 7(2d6) additional slashing damage on an unblocked strike. A new qualifying 20 ft. approach is required before another attack can gain this damage. The approach uses actual paid movement; the trait supplies no extra movement or action."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "As one action, make two Talons attacks."
+          },
+          {
+            "name": "Talons",
+            "description": "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6(1d6 +3) slashing damage. A creature then makes a DC 13 STR save, falling Prone on failure; success has no further effect. Successful Block prevents the damage, the knockdown save and any Diving Strike damage."
+          }
+        ],
+        "block_rules": "After an attack hits and before damage, spend 1 Block and make the listed check against its Block DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest takes one day; a long rest takes one week.",
+        "block": "3 / +3 check",
+        "encounter_theme": [
+          "Mountains & highlands",
+          "Grasslands & savannas"
+        ],
+        "xp": "700",
+        "saving_throws": "STR +2, DEX +5, CON +2, INT +0, WIS +3, CHA +0",
+        "skills": "Athletics +4, Perception +5, Stealth +5",
+        "senses": "darkvision 60 ft., passive Perception 15",
+        "languages": "Common, Auran",
+        "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Werefalcon"
+      },
+      "original": {
+        "name": "Werefalcon",
+        "source_page": 40,
+        "meta": "Medium humanoid (human, shapechanger), lawful neutral",
+        "cr": "3",
+        "xp": 700,
+        "ac": 15,
+        "hp": "52(8d8 +16)",
+        "speed": "30 ft., fly 60 ft.",
+        "abilities": {
+          "str": 14,
+          "dex": 17,
+          "con": 14,
+          "int": 10,
+          "wis": 13,
+          "cha": 11
+        },
+        "saving_throws": "Dex +5, Wis +3",
+        "skills": "Athletics +4, Perception +5, Stealth +5",
+        "senses": "darkvision 60 ft., passive Perception 15",
+        "languages": "Common, Auran",
+        "traits": [
+          "action change tohybrid/humanoid; samestats, gearnottransformed",
+          "keen sight",
+          "Sky Hunter: firstmeleeattackadvantagewhenflyingvnonflying",
+          "Diving Strike: 20 ft.straightflight towardtarget, extra 7(2d6) slashing"
+        ],
+        "attacks": "two Talons +5, 5 ft., 6(1d6 +3), STR 13 or Prone"
+      },
+      "source_research": {
+        "facts": [
+          "The exact online Forgotten Bestiary Volume V credits Timothy E.Hoover and lists Werefalcon atcontentspage 40.",
+          "The complete online creature block recovers saving throws, skills and Diving Strike lines missing from the saved line extraction. Source lore describes high-vantage aerial sentinels, not evil predators or a transmitting bite curse."
+        ],
+        "limitations": [
+          "No explicit named grassland biome is printed; the two themes are authored encounter suggestions for high-vantage patrols and open-ground diving, not exclusive ecology.",
+          "Same statistics in both source forms includes fly 60 ft.; this unusual humanoid-flight reading is retained rather than silently restricted."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Forgotten Bestiary Volume V, Werefalcon",
+          "url": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5",
+          "supports": "Complete source block, contentspage 40 and sentinel/high-vantage lore."
+        }
+      ],
+      "conversion_notes": [
+        "All printed core numbers, saves, skills, attacks, damage, DCs and CR 3 retained. DEX +3 gives rested Block 3/check +3 and ordinary Block DC 13.",
+        "Source knockdown uses current Prone only after an unblocked strike. Diving Strike damage likewise requires an unblocked strike.",
+        "The unbounded phrase after 20 ft.flight is clarified as one next qualifying attack per distinct 20 ft.straightapproach; it grants no extra movement. No arbitrary once-per-turn nerf is imposed if it can pay for two separate approaches.",
+        "Only the two printed forms exist; no source-unsupported bite, curse, damage immunity or full-bird profile is added."
+      ],
+      "replacement_sources": [
+        "data/conditions.yaml: Prone",
+        "data/draft-reference/combat.yaml: Block"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "str": 14,
+        "dex": 17,
+        "con": 14,
+        "int": 10,
+        "wis": 13,
+        "cha": 11
+      },
+      "design_notes": [
+        "Source statistics unchanged inboth forms grants naturalarmor 15, flight 60 and Talons inhumanoidform too; retained explicitly.",
+        "Mountains & highlands and Grasslands & savannas are encounter contexts inferred from source high vantage/aerialsentinel behavior; no source biome claim."
+      ],
+      "theme_rationale": "Authored encounter suggestions: high-vantage sentinels suit Mountains & highlands; controlled diving patrols over open terrain suit Grasslands & savannas. The source supplies behavior, not a biome name.",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Werefalcon",
+      "source_document": "Forgotten Bestiary Volume V"
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Dragonnel",
+      "name": "Cragwing Sky Hunter",
+      "family_file": "data/monsters/monstrosities.yaml",
+      "source_system": "Pathfinder 1e / legacy d20",
+      "source_original_system": "Pathfinder 1e / legacy d20",
+      "entry": {
+        "name": "Cragwing Sky Hunter",
+        "group": "Lesser draconic beasts",
+        "meta": "Huge monstrosity, neutral evil",
+        "size": "Huge",
+        "type": "monstrosity",
+        "alignment": "neutral evil",
+        "cr": "6",
+        "ac": "17 (natural armor)",
+        "hp": "76 (8d10 + 32)",
+        "speed": "40 ft., fly 100 ft.",
+        "abilities": {
+          "str": "26",
+          "dex": "11",
+          "con": "18",
+          "int": "4",
+          "wis": "11",
+          "cha": "8"
+        },
+        "proficiency_bonus": "+3",
+        "ability_score_status": "sourced",
+        "description": "A long-beaked, four-legged sky hunter with narrow wings, a spined back and a white head frill. It descends on large prey over temperate hills and can learn to carry a rider.",
+        "traits": [
+          {
+            "name": "Poor Flight",
+            "description": "It cannot hover. During a fly move it must travel at least 20 ft. straight before each turn of up to 90 degrees; a shorter move may remain straight. It cannot turn more sharply in place. If it becomes Incapacitated or loses its flying speed while aloft, it falls."
+          },
+          {
+            "name": "Low-Light Vision",
+            "description": "Advantage on sight-based Perception checks in dim light. This does not allow seeing through darkness."
+          },
+          {
+            "name": "Trained Mount",
+            "description": "A willing creature can carry a rider with a fitted exotic saddle. Rider and mount pay their own movement and actions on their own turns. Riding grants no control, free attack or additional mount turn. A magical effect controlling a mount supplies its own control terms."
+          },
+          {
+            "name": "Combat Training",
+            "description": "A friendly sky hunter can be trained to accept a rider after six uninterrupted weeks and a DC 25 WIS (Animal Handling) check at their end. On failure, a further week of training permits another check. This does not change allegiance magically."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "As one action, make one Bite and two Claw attacks."
+          },
+          {
+            "name": "Bite",
+            "description": "Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 +8 piercing damage."
+          },
+          {
+            "name": "Claw",
+            "description": "Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 +8 slashing damage."
+          }
+        ],
+        "block_rules": "After an attack hits and before damage, spend 1 Block and make the listed check against its Block DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest takes one day; a long rest takes one week.",
+        "block": "0 / +0 check",
+        "encounter_theme": "Mountains & highlands",
+        "saving_throws": "STR +8, DEX +3, CON +7, INT -3, WIS +3, CHA -1",
+        "skills": "Perception +5",
+        "senses": "darkvision 60 ft., low-light vision, passive Perception 15",
+        "languages": "Common (simple speech)",
+        "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dragonnel"
+      },
+      "original": {
+        "name": "Dragonnel",
+        "source_page": "4",
+        "meta": "NE Huge magical beast",
+        "cr": "6",
+        "xp": 2400,
+        "ac": "17, touch 8, flat-footed 17(+9 natural,-2 size)",
+        "hp": "76(8d10 +32)",
+        "speed": "40 ft., fly 100 ft.(poor)",
+        "abilities": {
+          "str": 26,
+          "dex": 11,
+          "con": 18,
+          "int": 4,
+          "wis": 11,
+          "cha": 8
+        },
+        "saves": "Fort +10, Ref +6, Will +4",
+        "attacks": "bite +14(2d6 +8), 2 claws +14(1d8 +8)",
+        "space_reach": "15 ft./10 ft.",
+        "legacy_accuracy": "BAB +8, CMB +18, CMD 28(32 vstrip)",
+        "skills": "Fly +0, Perception +9",
+        "feats": "Alertness, Blind Fight, Iron Will, Power Attack",
+        "languages": "Common",
+        "ecology": "temperate hills; solitaryorpack 2-4; trainablemount/guardian",
+        "mount_training": "friendlyattitude; six weeks; Handle Animal DC 25; exoticsaddle; Ridecheckforriderattack"
+      },
+      "source_research": {
+        "facts": [
+          "The exact online Monsters Unleashed source identifies the ordinary Dragonnel as a Huge magical beast of temperate hills, trained by some humanoids as a mount/guardian.",
+          "AD&D Complete Compendium independently corroborates an older Dragonnel distinct from true dragons and used as a flying mount; its older statistics are not imported."
+        ],
+        "limitations": [
+          "The source companion starting/advancement box is deliberately not activated in this batch.",
+          "Temperate hills supports highland encounters; an explicit grassland biome is not printed."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Monsters Unleashedv.1, Dragonnel pair",
+          "url": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1",
+          "supports": "Both complete, distinct encounter profiles and their ecology."
+        },
+        {
+          "title": "AD&D Complete Compendium: Dragonnel",
+          "url": "https://www.completecompendium.com/appendix/drgonnel",
+          "supports": "Independent older origin, dragon/pteranodon distinction and mount context; not a donorblock."
+        }
+      ],
+      "conversion_notes": [
+        "Retain AC 17, HP 76, printed HD, speed 40/fly 100, six scores, reach 10 ft., and printed attack damage. Legacy CR 6 becomes a provisional current estimate.",
+        "Replace legacy bite/claw accuracy +14 with current STR +8/PB +3=+11, ordinary Block DC 19. DEX 0 gives rested Block 0/check +0; naturalarmor grants no trained Block.",
+        "Fort/Ref/Will become trained CON +7, DEX +3, WIS +3. Retain keen-sense differences as current Perception +5 rather than legacy +8/+9.",
+        "Poorflight is completed as explicit 20 ft.straight/90 degree turns and no hover. Lowlightvision becomes advantage in dimlight. Legacy BAB, CMB, CMD, Flyranks and feats grant no additional attack/action/proficiency package.",
+        "This is a full independent encounter body. The source's smaller Dragonnel Companions box remains queued; riding does not activate it or grant free attacks/turns.",
+        "The source 6 week/DC 25 friendly mount training is converted to WIS (Animal Handling); free mount attacks and the old Ride-check attack prerequisite are replaced by normal individual turns."
+      ],
+      "replacement_sources": [
+        "docs/cross-system-monsters.md: legacyaccuracy/saves",
+        "data/draft-reference/combat.yaml: Block",
+        "Currentproficiency CR 6: +3"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "str": 26,
+        "dex": 11,
+        "con": 18,
+        "int": 4,
+        "wis": 11,
+        "cha": 8
+      },
+      "design_notes": [
+        "Printed 76(8d10 +32) is arithmetically consistent and preserved.",
+        "Printed +14 accuracy differs fromthe natural interpretation +12; original totals remain archived despitecurrent +11 forboth.",
+        "No tailattack, breath, blindfightingfeat engine, Power Attack option or smallercompanion statistics have been invented."
+      ],
+      "theme_rationale": "Mountains & highlands follows explicit temperate hills and crag/flight hunting; not an exclusive alpine claim.",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dragonnel",
+      "source_document": "Monsters Unleashed v.1"
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Dinosaur, Dragonnel",
+      "name": "Crestwing Pterosaur",
+      "family_file": "data/monsters/beasts.yaml",
+      "source_system": "Pathfinder 1e / legacy d20",
+      "source_original_system": "Pathfinder 1e / legacy d20",
+      "entry": {
+        "name": "Crestwing Pterosaur",
+        "group": "Flying dinosaurs",
+        "meta": "Huge beast, neutral",
+        "size": "Huge",
+        "type": "beast",
+        "alignment": "neutral",
+        "cr": "6",
+        "ac": "17 (natural armor)",
+        "hp": "76 (9d8 + 36)",
+        "speed": "40 ft., fly 100 ft.",
+        "abilities": {
+          "str": "26",
+          "dex": "11",
+          "con": "18",
+          "int": "2",
+          "wis": "12",
+          "cha": "8"
+        },
+        "proficiency_bonus": "+3",
+        "ability_score_status": "sourced",
+        "description": "A huge crested pterosaur that hunts the warm coasts and tropical islands, roosting above its prey.",
+        "traits": [
+          {
+            "name": "Poor Flight",
+            "description": "It cannot hover. During a fly move it must travel at least 20 ft. straight before each turn of up to 90 degrees; a shorter move may remain straight. It cannot turn more sharply in place. If it becomes Incapacitated or loses its flying speed while aloft, it falls."
+          },
+          {
+            "name": "Low-Light Vision",
+            "description": "Advantage on sight-based Perception checks in dim light. This does not allow seeing through darkness."
+          },
+          {
+            "name": "Trained Mount",
+            "description": "A willing creature can carry a rider with a fitted exotic saddle. Rider and mount pay their own movement and actions on their own turns. Riding grants no control, free attack or additional mount turn. A magical effect controlling a mount supplies its own control terms."
+          },
+          {
+            "name": "Scent",
+            "description": "Within 30 ft., scent detects that a creature with an odor is present, but not its exact space. It does not permit sight-only targeting or negate unseen-target disadvantage."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "As one action, make one Bite and two Claw attacks."
+          },
+          {
+            "name": "Bite",
+            "description": "Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 2d6 +8 piercing damage."
+          },
+          {
+            "name": "Claw",
+            "description": "Melee attack: +11 to hit, reach 10 ft., one target; Block DC 19. Unblocked strike: 1d8 +6 slashing damage."
+          }
+        ],
+        "block_rules": "After an attack hits and before damage, spend 1 Block and make the listed check against its Block DC. Success negates blockable damage and all effects requiring an unblocked strike; failure still spends the Block. Critical hits impose disadvantage. Saving-throw-only, automatic and explicitly unblockable damage cannot be Blocked. Rested Block is max(0, Dexterity modifier); natural armor and natural weapons grant no equipment Block or training. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block returns after a rest. A short rest takes one day; a long rest takes one week.",
+        "block": "0 / +0 check",
+        "encounter_theme": "Waters & shores",
+        "saving_throws": "STR +8, DEX +3, CON +7, INT -4, WIS +4, CHA -1",
+        "skills": "Perception +4",
+        "senses": "low-light vision, scent 30 ft.(imprecise), passive Perception 14",
+        "languages": "—",
+        "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dinosaur, Dragonnel"
+      },
+      "original": {
+        "name": "Dinosaur, Dragonnel",
+        "source_page": "5",
+        "meta": "N Huge animal",
+        "cr": "6",
+        "xp": 2400,
+        "ac": "17, touch 8, flat-footed 17(+9 natural,-2 size)",
+        "hp": "76(9d8 +36)",
+        "speed": "40 ft., fly 100 ft.(poor)",
+        "abilities": {
+          "str": 26,
+          "dex": 11,
+          "con": 18,
+          "int": 2,
+          "wis": 12,
+          "cha": 8
+        },
+        "saves": "Fort +10, Ref +6, Will +6",
+        "attacks": "bite +12(2d6 +8), 2 claws +12(1d8 +6)",
+        "space_reach": "15 ft./10 ft.",
+        "legacy_accuracy": "BAB +6, CMB +16, CMD 26(30 vstrip)",
+        "skills": "Fly +5, Perception +8",
+        "feats": "Alertness, Blind Fight, Iron Will, Power Attack, Skill Focus (Fly)",
+        "languages": "noneprinted",
+        "ecology": "warm coastlines; solitary, pair, flock 3-12; tropical islandspteranodonoffshoot",
+        "mount_training": null
+      },
+      "source_research": {
+        "facts": [
+          "The exact online Monsters Unleashed source presents this as a separate Huge animal interpretation beside its magical-beast Dragonnel, with different Int/Wis, attackbonuses, clawdamage, HD, saves and ecology.",
+          "AD&D Complete Compendium independently corroborates an older Dragonnel distinct from true dragons and used as a flying mount; its older statistics are not imported."
+        ],
+        "limitations": [
+          "The source companion starting/advancement box is deliberately not activated in this batch.",
+          "The natural interpretation explicitly favors warm coasts/tropical islands; this does not alone establish jungle interiors or grassland."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Monsters Unleashedv.1, Dragonnel pair",
+          "url": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1",
+          "supports": "Both complete, distinct encounter profiles and their ecology."
+        },
+        {
+          "title": "AD&D Complete Compendium: Dragonnel",
+          "url": "https://www.completecompendium.com/appendix/drgonnel",
+          "supports": "Independent older origin, dragon/pteranodon distinction and mount context; not a donorblock."
+        }
+      ],
+      "conversion_notes": [
+        "Retain AC 17, HP 76, printed HD, speed 40/fly 100, six scores, reach 10 ft., and printed attack damage. Legacy CR 6 becomes a provisional current estimate.",
+        "Replace legacy bite/claw accuracy +12 with current STR +8/PB +3=+11, ordinary Block DC 19. DEX 0 gives rested Block 0/check +0; naturalarmor grants no trained Block.",
+        "Fort/Ref/Will become trained CON +7, DEX +3, WIS +4. Retain keen-sense differences as current Perception +4 rather than legacy +8/+9.",
+        "Poorflight is completed as explicit 20 ft.straight/90 degree turns and no hover. Lowlightvision becomes advantage in dimlight. Legacy BAB, CMB, CMD, Flyranks and feats grant no additional attack/action/proficiency package.",
+        "This is a full independent encounter body. The source's smaller Dragonnel Companions box remains queued; riding does not activate it or grant free attacks/turns.",
+        "The natural dinosaur remains a separate beast and does not inherit Common, darkvision, training lore or malicious alignment from the magical beast."
+      ],
+      "replacement_sources": [
+        "docs/cross-system-monsters.md: legacyaccuracy/saves",
+        "data/draft-reference/combat.yaml: Block",
+        "Currentproficiency CR 6: +3"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "str": 26,
+        "dex": 11,
+        "con": 18,
+        "int": 2,
+        "wis": 12,
+        "cha": 8
+      },
+      "design_notes": [
+        "Printed 76(9d8 +36) has arithmetic mean 76.5, conventionally rounded 76; preserved.",
+        "Natural profile printedclaw +6 differs from STRmodifier +8; retain +6 damage deliberately.",
+        "No tailattack, breath, blindfightingfeat engine, Power Attack option or smallercompanion statistics have been invented."
+      ],
+      "theme_rationale": "Waters & shores follows explicit warm coastlines and tropical islands; neither Jungles nor Grasslands & savannas is forced.",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Dinosaur, Dragonnel",
+      "source_document": "Monsters Unleashed v.1"
+    },
+    {
+      "source_id": "ionus-2021",
+      "source_name": "Ripperdactyl",
+      "name": "Jungle Swooping Reptile",
+      "family_file": "data/monsters/monstrosities.yaml",
+      "entry": {
+        "name": "Jungle Swooping Reptile",
+        "group": "Reptilian predators",
+        "encounter_theme": [
+          "Jungles"
+        ],
+        "meta": "Medium monstrosity, unaligned",
+        "size": "Medium",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "cr": "1",
+        "xp": "200",
+        "ac": "13",
+        "hp": "22",
+        "speed": "50 ft., fly 50 ft.",
+        "block": "0 / +0 check",
+        "abilities": {
+          "str": "14",
+          "dex": "11",
+          "con": "12",
+          "int": "2",
+          "wis": "8",
+          "cha": "4"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A territorial winged reptile that dives through openings in the jungle canopy and tears prey with jaws and talons.",
+        "traits": [
+          {
+            "name": "Dive Attack",
+            "description": "If it flies at least 30 ft. directly toward a target in a downward dive and then makes an unblocked Bite strike against that target on the same turn, that Bite deals an extra 11 (3d6) piercing damage. This adds damage to that Bite, not a separate attack. A blocked Bite prevents the extra damage."
+          },
+          {
+            "name": "Toad-Triggered Fury",
+            "description": "While a living Foul-Gas Barking Toad is within 60 ft. of it, the reptile has advantage on its melee attack rolls, and all attack rolls against it have advantage. This ends immediately when no such toad is within 60 ft. The toad is a separately placed creature; this trait creates none."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "Action; make one Bite attack and one Talons attack. Resolve each attack and Block separately."
+          },
+          {
+            "name": "Bite",
+            "description": "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 9 (2d6 + 2) piercing damage."
+          },
+          {
+            "name": "Talons",
+            "description": "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 4 (1d4 + 2) slashing damage."
+          }
+        ],
+        "block_rules": "Rested Block 0 = DEX modifier 0, minimum 0; check +0. Natural armor and natural weapons add no equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "skills": "Perception +1",
+        "senses": "passive Perception 9",
+        "languages": "—",
+        "reference": "Ionus' Compendium of Strange Creatures 2021 / p. 43 / Ripperdactyl"
+      },
+      "original": {
+        "name": "Ripperdactyl",
+        "meta": "Medium monstrosity, unaligned",
+        "ac": "13",
+        "hp": "22 (4d8 + 4)",
+        "speed": "50 ft.; no fly speed printed",
+        "abilities": {
+          "str": "14",
+          "dex": "11",
+          "con": "12",
+          "int": "2",
+          "wis": "8",
+          "cha": "4"
+        },
+        "cr": "1",
+        "xp": "200",
+        "location": "Ionus 2021, printed page 43; rendered PDF page visually inspected.",
+        "skills": "Perception +1",
+        "senses": "passive Perception 9",
+        "languages": "—",
+        "traits": {
+          "Dive Attack": "While flying, dive at least 30 ft. toward target, then hit with Bite: extra 11 (3d6) damage; damage type omitted.",
+          "Toad Rage": "Blot toad within 60 ft.: advantage on own melee weapon attacks and all attacks against it."
+        },
+        "actions": {
+          "Multiattack": "One Bite and one Talons.",
+          "Bite": "+4, reach 5 ft., 9 (2d6 + 2) piercing.",
+          "Talons": "+4, reach 5 ft., 4 (1d4 + 2) slashing."
+        }
+      },
+      "source_research": {
+        "facts": [
+          "Online origin checks on 2026-12-07 distinguish the Warhammer creature from its Ionus 5e adaptation. The supplied 2021 page 43 was visually inspected, including all six scores and the complete speed row.",
+          "The printed Ionus description places it in tropical jungles and cliff-side lairs. The numerical speed row says only 50 ft.; its Dive Attack and description nevertheless require flight."
+        ],
+        "limitations": [
+          "The Internet Archive copy is a collection identity reference, not a claim that its 2019 edition is identical to the supplied 2021 PDF. No independent 5e statblock replaces the inspected page.",
+          "Blot Toad is mentioned in the source but has no supplied standalone statblock. Its trigger uses the existing Foul-Gas Barking Toad without creating a companion or summon."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Ionus' Compendium of Strange Creatures — Internet Archive record",
+          "url": "https://archive.org/details/ionus-compendium-of-strange-creatures",
+          "supports": "Identifies theNeonLord's Warhammer Fantasy/Dark Souls to 5e homebrew collection; the supplied 2021 PDF page 43 supplies the actual numerical core."
+        },
+        {
+          "title": "Warhammer Lexicanum: Ripperdactyl",
+          "url": "https://whfb.lexicanum.com/wiki/Ripperdactyl",
+          "supports": "Independent Warhammer origin and winged reptile identity; cites Lizardmen 8th edition and Scrolls of Binding Compendium."
+        },
+        {
+          "title": "Age of Sigmar Lexicanum: Ripperdactyl",
+          "url": "https://ageofsigmar.lexicanum.com/wiki/Ripperdactyl",
+          "supports": "Aggressive flying reptile, native jungles, and the toad-stimulant relationship; not a 5e numerical donor."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Retains printed ground speed 50 ft. and explicitly adds authored fly 50 ft. to make the source Dive Attack usable. This is a missing movement-mode completion, not a recovered printed fly value.",
+        "The source does not type the extra Dive Attack damage; piercing follows the Bite delivering it. The existing Foul-Gas Barking Toad is the current trigger counterpart of the source Blot Toad.",
+        "Retains passive Perception 9 and Perception +1 exactly despite their disagreement. Retains the printed 11 (3d6) Dive Attack rather than silently changing the fixed average to 10.",
+        "Toad-Triggered Fury uses the existing Foul-Gas Barking Toad, the current adaptation of the source Blot Toad. This establishes only this reptile’s trigger; it adds no creature, summon, extra toad ability or change to the prior toad profile."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "14",
+          "dex": "11",
+          "con": "12",
+          "int": "2",
+          "wis": "8",
+          "cha": "4"
+        }
+      },
+      "design_notes": [
+        "Printed speed omits flight despite flight-dependent rules; current fly 50 ft. is explicitly authored.",
+        "Printed passive Perception 9 disagrees with Perception +1 (normally passive 11). Printed Dive Attack fixed damage 11 disagrees with the usual floor-average of 3d6 (10). Both source numbers remain unchanged."
+      ],
+      "theme_rationale": "Jungles is directly supported by the inspected Ionus habitat and independent Warhammer-derived ecology. No grassland or cold habitat is inferred.",
+      "reference": "Ionus' Compendium of Strange Creatures 2021 / p. 43 / Ripperdactyl",
+      "source_document": "Ionus' Compendium of Strange Creatures 2021",
+      "source_original_system": "5e homebrew"
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Draconda",
+      "name": "Anaconda Dragon",
+      "family_file": "data/monsters/dragons.yaml",
+      "entry": {
+        "name": "Anaconda Dragon",
+        "group": "Serpentine dragons",
+        "encounter_theme": [
+          "Jungles",
+          "Swamps & marshes",
+          "Dungeons & lairs"
+        ],
+        "meta": "Large dragon, chaotic evil",
+        "size": "Large",
+        "type": "dragon",
+        "alignment": "chaotic evil",
+        "cr": "5",
+        "xp": "1800",
+        "ac": "13",
+        "hp": "65",
+        "speed": "35 ft., fly 80 ft., swim 35 ft.",
+        "block": "2 / +2 check",
+        "abilities": {
+          "str": "19",
+          "dex": "14",
+          "con": "16",
+          "int": "8",
+          "wis": "12",
+          "cha": "7"
+        },
+        "proficiency_bonus": "+3",
+        "ability_score_status": "sourced",
+        "description": "A winged, amphibious dragon with an anaconda body, color-changing scales and coils strong enough to hold prey while it feeds.",
+        "traits": [
+          {
+            "name": "Amphibious",
+            "description": "It breathes air and water."
+          },
+          {
+            "name": "Changing Scales",
+            "description": "It has advantage on Dexterity (Stealth) checks. Perception checks made to locate it have disadvantage. This does not make it Invisible or allow hiding while plainly visible without cover or concealment."
+          },
+          {
+            "name": "Coil Hold",
+            "description": "It can hold one creature with Constrict. The captive is Grappled and Snared: it cannot move and has disadvantage on Block checks. The dragon has advantage on Bite attacks against that captive. At the start of each of the captive's turns it makes one DC 16 Strength check without an action; success ends the hold, and failure deals 2d8 + 4 bludgeoning damage once. This recurring damage cannot be Blocked. The captive can also spend its action to make a DC 16 Strength or Dexterity check, ending the hold on success without another damage event on failure.\n\nThe dragon cannot Constrict another target while holding one. It can Constrict its current captive again for the attack's ordinary damage, without creating an additional hold or recurring-damage trigger. It can release the hold without an action. The hold ends if the dragon is Incapacitated or the captive leaves its 10-ft. reach. Carrying the captive halves the dragon's movement and is limited by its carrying capacity and space for both creatures."
+          },
+          {
+            "name": "Inside the Dragon",
+            "description": "One swallowed creature can be inside it at a time, independently of its one Coil Hold. A swallowed creature is Blinded and Snared and has total cover against attacks and effects originating outside the dragon. At the start of each of the dragon’s turns, that captive takes 4d6 acid damage, which cannot be Blocked. Interior attacks use the dragon’s body AC 13 and reduce the same HP pool as external damage; the dragon cannot Block attacks from inside. The captive can attack from adjacent range subject to Blinded, or spend its action for a DC 16 Strength or Dexterity check to escape.\n\nA successful escape places it Prone in a legal unoccupied space within 5 ft. of the dragon, or the nearest legal unoccupied space beyond that if no adjacent space can hold it; it cannot be placed inside a creature or solid object, and ordinary falling applies if unsupported. Leaving ends the swallowed conditions. The dragon can regurgitate the captive without an action using this same placement. If it dies, digestion stops and the captive is no longer Snared by it; spending 5 ft. of movement lets the captive crawl out using the same placement, ending Blinded from swallowing. An adjacent ally may spend an action to pull out a willing or Incapacitated captive, using the same placement.\n\nThe swallowed state is not a second Coil Hold. Swallowing alone imposes no extra suffocation timer. Breath deprivation already caused by the surroundings continues under its existing rule until the captive can breathe."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Bite",
+            "description": "Melee attack: +6 to hit, reach 10 ft., one creature; Block DC 14. Unblocked strike: 11 (2d6 + 4) piercing damage. The target then makes a DC 15 Constitution save, taking 24 (7d6) poison damage on failure or half on success. A successful Block prevents both damage and this venom save."
+          },
+          {
+            "name": "Constrict",
+            "description": "Melee attack: +6 to hit, reach 10 ft., one creature; Block DC 14. Unblocked strike: 2d8 + 4 bludgeoning damage and the target enters its Coil Hold if that hold is empty. No size cap is added to the printed hold; moving a captive still requires sufficient carrying capacity. A Block prevents the hold."
+          }
+        ],
+        "block_rules": "Rested Block 2 = DEX modifier 2, minimum 0; check +2. Natural armor and natural weapons add no equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "skills": "Perception +4",
+        "senses": "darkvision 60 ft., passive Perception 14",
+        "languages": "—",
+        "bonus_actions": [
+          {
+            "name": "Swallow",
+            "description": "Immediately after its unblocked Bite strike on its own turn against a Medium or smaller creature still within 10 ft., spend its bonus action to attempt to swallow that creature. If its stomach is empty, the target makes a DC 16 Dexterity save. Failure swallows it; success leaves it outside with no additional damage. If it was in Coil Hold, swallowing ends that hold. This ability makes no extra Bite attack and uses the Inside the Dragon procedure."
+          }
+        ],
+        "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Draconda"
+      },
+      "original": {
+        "name": "Draconda",
+        "meta": "Large dragon, Chaotic Evil",
+        "ac": "13",
+        "hp": "65 (7d10 + 21)",
+        "speed": "35 ft., fly 80 ft., swim 35 ft.",
+        "abilities": {
+          "str": "19",
+          "dex": "14",
+          "con": "16",
+          "int": "8",
+          "wis": "12",
+          "cha": "7"
+        },
+        "cr": "5",
+        "xp": "1800",
+        "proficiency_bonus": "+3",
+        "skills": "Perception +4",
+        "senses": "darkvision 60 ft., passive Perception 14",
+        "languages": "—",
+        "traits": {
+          "Amphibious": "Air and water breathing.",
+          "Camouflage": "Advantage on Stealth; Perception to locate has disadvantage."
+        },
+        "actions": {
+          "Bite": "+6, reach 10 ft., 11 (2d6 + 4) piercing; CON DC 15, 24 (7d6) poison, half on success.",
+          "Constrict": "+6, reach 10 ft., 2d8 + 4 bludgeoning; one grapple, escape DC 16, restrained and advantage on bites; start-of-captive-turn Strength escape attempt, failure 2d8 + 4.",
+          "Swallow (bonus action)": "Bite hit on Medium/smaller; Dexterity save DC omitted. One swallowed target, blinded/restrained/total external cover; 4d6 acid at start of dragon turn. Death permits 5-ft. escape Prone. No living escape or regurgitation procedure printed."
+        }
+      },
+      "source_research": {
+        "facts": [
+          "The public volume identifies Timothy E. Hoover as designer and presents Draconda as homebrew. Its inspected profile is a dragon, not a humanoid or ordinary snake.",
+          "The source explicitly places it in tropical jungles, swamps and old ruins. Its complete core and mechanics were checked against the earlier local public-text extraction."
+        ],
+        "limitations": [
+          "No earlier official D&D or mythological Draconda origin was verified; no such origin is claimed.",
+          "The public text omits Swallow DC, the live internal escape procedure, and a complete replacement for legacy restrained. No physical page number is inferred from this extraction."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Timothy E. Hoover: Forgotten Bestiary / Draconda",
+          "url": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+          "supports": "Complete 5e numerical core, dragon type, coil/swallow rules and tropical jungle/swamp/ruin habitat; public full body inspected online 2026-12-07."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Replaces legacy restrained in a coil with current Grappled plus Snared and retains the source Bite advantage. Uses the printed escape DC 16 for a mandatory free start-of-turn Strength check, so declining an optional check cannot avoid constriction damage.",
+        "Adds an action escape using Strength or Dexterity against DC 16, single-hold capacity, release/separation timing and half-speed carrying. Recurring coil damage has one trigger per captive turn and cannot multiply from repeated Constrict attacks.",
+        "Swallow remains a bonus action immediately after an unblocked Bite on its own turn. Its omitted Dexterity DC is authored as 16, using the same body's printed escape DC. Live action escape DC 16, regurgitation, death timing and legal exit space are authored counterplay. Snared plus Blinded replaces restrained inside; the source one-stomach capacity and 4d6 acid remain.",
+        "Retains source +6 attacks despite STR +4 and PB +3 suggesting +7. Retains source HP 65 despite 7d10 + 21 averaging 59. Printed CR 5 remains a source estimate, not a certification of the completed swallow rules.",
+        "Complete interior attacks with body AC 13/shared body HP and no internal Block. A successful escape, free regurgitation, corpse exit or adjacent-ally extraction uses an unoccupied space within five feet or the nearest legal fallback, with ordinary falling if unsupported. Swallowing adds no separate suffocation clock; existing environmental breath deprivation remains. Printed digestion, conditions and escape DC are retained."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "19",
+          "dex": "14",
+          "con": "16",
+          "int": "8",
+          "wis": "12",
+          "cha": "7"
+        }
+      },
+      "design_notes": [
+        "Source HP 65 does not equal the usual floor-average of 7d10 + 21 (59). Source +6 attacks do not equal STR +4 plus printed proficiency +3. These values remain fixed.",
+        "Swallow lacks a DC and living escape in the source; current values and counterplay are explicit authored completions."
+      ],
+      "theme_rationale": "Jungles, Swamps & marshes and Dungeons & lairs each have explicit source context; none is inferred from its dragon family alone.",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Draconda",
+      "source_document": "Forgotten Bestiary",
+      "source_original_system": "5e-compatible homebrew"
+    },
+    {
+      "source_id": "forgotten-bestiary-5",
+      "source_name": "Odomok",
+      "name": "Komodofolk Venom-Spear Hunter",
+      "family_file": "data/monsters/lizardfolk.yaml",
+      "entry": {
+        "name": "Komodofolk Venom-Spear Hunter",
+        "group": "Komodofolk hunters",
+        "encounter_theme": [
+          "Jungles"
+        ],
+        "meta": "Medium humanoid, neutral evil",
+        "size": "Medium",
+        "type": "humanoid",
+        "alignment": "neutral evil",
+        "cr": "2",
+        "xp": "450",
+        "ac": "14",
+        "hp": "45",
+        "speed": "30 ft.",
+        "block": "1 / +1 check",
+        "abilities": {
+          "str": "16",
+          "dex": "12",
+          "con": "16",
+          "int": "8",
+          "wis": "12",
+          "cha": "8"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A patient Komodo-like spear hunter whose blood-scenting tongue coats its weapon with venom that briefly prevents recovery.",
+        "traits": [
+          {
+            "name": "Venom Resilience",
+            "description": "It has advantage on saves against poison and resistance to poison damage."
+          },
+          {
+            "name": "Keen Scent",
+            "description": "It has advantage on Wisdom (Perception) checks relying on smell and can detect the presence of exposed blood up to 1 mile away when scent can reach it. This does not reveal an exact square or identity through obstacles or provide sight."
+          },
+          {
+            "name": "Relentless Hunter",
+            "description": "After it deals damage to a creature, its next attack roll against that creature before the end of its next turn has advantage. The benefit is consumed by that next roll, whether it hits or misses; dealing damage can establish it again. It grants no additional attack."
+          },
+          {
+            "name": "Toxic Saliva",
+            "description": "A creature that fails its Bite or coated Spear venom save takes 5 (2d4) poison damage and becomes Poisoned for 1 minute. On a successful initial save it takes no venom damage and is not Poisoned by that strike. While Poisoned by this saliva, it cannot regain HP. At the end of each of its turns it repeats the DC 13 Constitution save, ending this saliva's Poisoned condition and healing restriction on success. Current Poisoned imposes disadvantage on saves and skill checks, including these recovery saves. Removing this poison by another rule also ends the healing restriction. Repeated exposures do not stack the condition or healing restriction; each failed exposure refreshes its one-minute duration.\n\nThe saliva is not a separate persistent disease. A creature immune to Poisoned cannot acquire the linked healing restriction, though poison damage still follows its own resistance or immunity."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Bite",
+            "description": "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 8 (1d8 + 3) piercing damage; then the target makes a DC 13 Constitution save against Toxic Saliva. A Block prevents the venom save and all its effects."
+          },
+          {
+            "name": "Claws",
+            "description": "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d6 + 3) slashing damage."
+          },
+          {
+            "name": "Spear",
+            "description": "Melee or ranged attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target; Block DC 13. Disadvantage beyond 20 ft. Unblocked strike: 6 (1d6 + 3) piercing damage, or 7 (1d8 + 3) when used with two hands in melee. If coated by Lick, an unblocked strike also requires the DC 13 Constitution save against Toxic Saliva."
+          },
+          {
+            "name": "Lick",
+            "description": "Action; coat one held spear tip with its saliva. The coating lasts until the first Spear attack with that weapon hits, including a hit subsequently Blocked, or until the end of its next turn, whichever comes first. A blocked hit expends the coating without exposing the target. An unblocked coated strike uses Toxic Saliva once; coating again replaces the existing coating. This action makes no attack."
+          }
+        ],
+        "block_rules": "Rested Block 1 = DEX modifier 1, minimum 0; check +1. Natural armor and natural weapons add no equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "saving_throws": "CON +5",
+        "skills": "Athletics +5, Perception +3, Stealth +3",
+        "resistances": "poison",
+        "senses": "darkvision 60 ft., passive Perception 13",
+        "languages": "Draconic, Common",
+        "bonus_actions": [
+          {
+            "name": "Predatory Drive (Recharge 5–6)",
+            "description": "Bonus action; move up to its current movement speed, normally 30 ft., toward one creature it can see. Every part of this movement must bring it closer to that creature; it cannot move through creatures or obstacles. This movement provokes no opportunity attacks and includes no attack. After use, roll 1d6 at the start of each of its turns; recharge on 5–6."
+          }
+        ],
+        "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Odomok"
+      },
+      "original": {
+        "name": "Odomok",
+        "meta": "Medium humanoid, neutral evil",
+        "ac": "14",
+        "hp": "45 (6d8 + 18)",
+        "speed": "30 ft.",
+        "abilities": {
+          "str": "16",
+          "dex": "12",
+          "con": "16",
+          "int": "8",
+          "wis": "12",
+          "cha": "8"
+        },
+        "cr": "2",
+        "xp": "450",
+        "proficiency_bonus": "+2",
+        "saving_throws": "CON +5",
+        "skills": "Athletics +5, Perception +3, Stealth +3",
+        "resistances": "poison",
+        "senses": "darkvision 60 ft., passive Perception 13",
+        "languages": "Draconic, Common",
+        "traits": {
+          "Resilience": "Advantage on saves against poison; poison resistance.",
+          "Keen Scent": "Advantage on smell-based Perception; smells blood up to 1 mile.",
+          "Relentless Hunter": "Dealing damage grants advantage on next attack against same creature until end of next turn.",
+          "Toxic Bite": "While poisoned by Bite, target cannot regain HP; disease-causing bacteria mentioned without a separate disease procedure."
+        },
+        "actions": {
+          "Bite": "+5, reach 5 ft.; 8 (1d8 + 3) piercing; CON DC 13 or 5 (2d4) poison and poisoned 1 minute, end-turn repeat save.",
+          "Claws": "+5, reach 5 ft.; 6 (1d6 + 3) slashing.",
+          "Spear": "+5, reach 5 ft. or 20/60 ft.; 6 (1d6 + 3), or 7 (1d8 + 3) two-handed melee.",
+          "Lick": "Coats spear until successful attack or end of next turn; action cost and precise venom effect not separately stated.",
+          "Predatory Drive": "Bonus action, recharge 5–6; full speed toward seen creature, no opportunity attacks."
+        }
+      },
+      "source_research": {
+        "facts": [
+          "The public volume credits Timothy E. Hoover. Odomok is a Komodo-like humanoid with patient hunting behavior; the lore distinguishes it from dragonborn and other lizardfolk.",
+          "The source has no explicit jungle, grassland, marsh or cold habitat. Its full printed core and all source attack/save numbers are retained."
+        ],
+        "limitations": [
+          "No older official monster origin was verified. The current Komodofolk title describes its anatomy, not a claim that the source uses that title.",
+          "Jungles is an authored hunting-encounter suggestion authorized for this batch, not recovered source ecology. Lick's exact poison payload and timing require an explicit completion."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Timothy E. Hoover: Forgotten Bestiary V / Odomok, page 31",
+          "url": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5",
+          "supports": "Complete 5e source core and hunter/venom mechanics; public full body inspected online 2026-12-07. The body provides no habitat sentence."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Jungles is an authored encounter suggestion for this reptilian venom-spear hunter; the source supplies no habitat. It is not marked source jungle ecology.",
+        "Lick is an action, matching its source Actions placement, and explicitly uses the same DC 13 and 5 (2d4) poison payload as Bite. The coating expires on the next hit, including a blocked hit, or end of the next turn. No extra attack is included.",
+        "The source bacteria description creates no separate unbounded disease. The inability to heal lasts only while Poisoned by this saliva, at most one minute per failed exposure, with the printed end-turn Constitution recovery saves.",
+        "Retains printed Bite 8 (1d8 + 3), whose fixed value differs from the usual floor-average 7. Other source attack/save numbers are unchanged."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml",
+        "data/conditions.yaml / Poisoned; source Bite venom is the explicit donor for the otherwise undefined Lick coating"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "16",
+          "dex": "12",
+          "con": "16",
+          "int": "8",
+          "wis": "12",
+          "cha": "8"
+        }
+      },
+      "design_notes": [
+        "Printed Bite fixed damage 8 differs from floor-average 1d8 + 3 (7); retained rather than silently corrected.",
+        "No habitat is printed. Jungle assignment is an authored encounter suggestion. Lick omits a specific mechanical payload; the current coating deliberately reuses Bite's finite saliva effect."
+      ],
+      "theme_rationale": "Jungles is an explicitly authored hunting encounter using its scent, spear and venom rules. The source does not establish a native biome, and the profile does not claim one.",
+      "reference": "https://www.scribd.com/document/978541541/Forgotten-Bestiary-5 / Odomok",
+      "source_document": "Forgotten Bestiary Volume V",
+      "source_original_system": "5e-compatible homebrew"
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Chimoko",
+      "name": "Apefolk Spear Hunter",
+      "family_file": "data/monsters/apefolk.yaml",
+      "entry": {
+        "name": "Apefolk Spear Hunter",
+        "group": "Apefolk hunters",
+        "encounter_theme": [
+          "Jungles",
+          "Mountains & highlands"
+        ],
+        "meta": "Medium humanoid (apefolk), neutral",
+        "size": "Medium",
+        "type": "humanoid",
+        "alignment": "neutral",
+        "cr": "1",
+        "xp": "200",
+        "ac": "14",
+        "hp": "27",
+        "speed": "30 ft., climb 30 ft.",
+        "block": "2 / +4 check",
+        "abilities": {
+          "str": "16",
+          "dex": "14",
+          "con": "12",
+          "int": "10",
+          "wis": "12",
+          "cha": "10"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A muscular apefolk hunter who climbs and swings on grasping feet while carrying spears and a shortbow.",
+        "traits": [
+          {
+            "name": "Powerful Build",
+            "description": "Count it as one size larger when determining carrying capacity and the weight it can push, drag or lift. This does not increase its reach, weapon dice or the size of creatures it can otherwise grapple."
+          },
+          {
+            "name": "Prehensile Feet",
+            "description": "Its feet can hold and manipulate tools or simple melee weapons. It has advantage on Dexterity (Acrobatics) checks while climbing or hanging. Holding weapons in its feet grants no additional action, attack or item use; it must still support its body and have any required free limbs."
+          },
+          {
+            "name": "Nasty Temper",
+            "description": "Whenever it takes damage from a creature within 30 ft., it makes a DC 13 Wisdom save. On failure it enters a fury until the end of its next turn: it has advantage on melee attack rolls, and all attack rolls against it have advantage. Success causes no change. This fury is the complete creature-specific effect and does not apply the separate enraged condition. Further failures refresh its ending time without stacking benefits."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Spear",
+            "description": "Melee or ranged attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target; Block DC 13. Disadvantage beyond 20 ft. Unblocked strike: 7 (1d8 + 3) piercing damage, or 8 (1d10 + 3) when thrown with two hands. The two-handed throw needs two usable gripping limbs and uses the same range and attack bonus. These are this hunter's printed spear damage values."
+          },
+          {
+            "name": "Shortbow",
+            "description": "Ranged attack: +4 to hit, range 80/320 ft., one target; Block DC 12. Disadvantage beyond 80 ft. Unblocked strike: 5 (1d6 + 2) piercing damage. Requires two usable gripping limbs."
+          }
+        ],
+        "block_rules": "Rested Block 2 = DEX modifier 2, minimum 0; check +4. Trained leather armor adds proficiency +2 to the check once and adds no equipment Block. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "skills": "Athletics +5, Perception +3, Acrobatics +4",
+        "senses": "passive Perception 13",
+        "languages": "Apefolk; understands Common and can speak it, but rarely does",
+        "bonus_actions": [
+          {
+            "name": "Simian Agility",
+            "description": "While climbing or swinging, spend its bonus action and choose one option:\n\n* Dash: Gain movement up to its current climb speed, normally 30 ft., along a climbable or swingable route.\n* Disengage: Its movement provokes no opportunity attacks for the rest of this turn.\n\nIt must have a supporting surface or handhold and cannot swing through empty air without support. This grants no attack or additional bonus action."
+          }
+        ],
+        "equipment": [
+          {
+            "name": "Leather armor",
+            "description": "Trained light armor with no equipment Block grant. Armor training adds +2 to the Block check once. Printed AC 14 and all printed movement remain fixed; current leather Base AC is not reapplied to replace the source monster AC."
+          }
+        ],
+        "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Chimoko"
+      },
+      "original": {
+        "name": "Chimoko",
+        "meta": "Medium humanoid (chimoko), neutral",
+        "ac": "14",
+        "hp": "27 (5d8 + 5)",
+        "speed": "30 ft., climb 30 ft.",
+        "abilities": {
+          "str": "16",
+          "dex": "14",
+          "con": "12",
+          "int": "10",
+          "wis": "12",
+          "cha": "10"
+        },
+        "cr": "1",
+        "xp": "200",
+        "ac_basis": "Leather armor.",
+        "proficiency_bonus": "+2",
+        "skills": "Athletics +5, Perception +3, Acrobatics +4",
+        "senses": "passive Perception 13",
+        "languages": "Chimoko, Common (understands but rarely speaks)",
+        "traits": {
+          "Powerful Build": "One size larger for carrying/pushing/dragging/lifting.",
+          "Simian Agility": "Dash or Disengage as bonus action while climbing or swinging.",
+          "Nasty Temper": "Damage from creature within 30 ft.: WIS DC 13 or fury through end of next turn; own melee attacks and all attacks against it have advantage.",
+          "Prehensile Feet": "Tools/simple melee weapons; advantage on Acrobatics while climbing/hanging."
+        },
+        "actions": {
+          "Spear": "+5, reach 5 ft. or range 20/60 ft.; 7 (1d8 + 3), or 8 (1d10 + 3) if thrown with two hands.",
+          "Shortbow": "+4, 80/320 ft.; 5 (1d6 + 2)."
+        }
+      },
+      "source_research": {
+        "facts": [
+          "The volume is Timothy E. Hoover's homebrew. The source identifies a simian humanoid and explicitly describes dense jungles and rocky terrain.",
+          "The unusual two-handed thrown spear damage is printed as 1d10 + 3; it is not inferred from ordinary current weapon equipment."
+        ],
+        "limitations": [
+          "No older official Chimoko origin was verified; none is claimed.",
+          "The source says enraged while defining only its own advantage trade-off. Importing the current enraged condition would add unrelated forced hostility and psychic damage."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Timothy E. Hoover: Forgotten Bestiary IV / Chimoko, page 10",
+          "url": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4",
+          "supports": "Complete 5e numerical core, prehensile feet, temper, spear rules and explicit dense-jungle/rocky-terrain habitat; full public body inspected 2026-12-07."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Renames the species language to Apefolk with the generic species-role title. The original source language name stays in numerical evidence.",
+        "The source Nasty Temper is kept as a defined fury buff, without the incompatible current enraged condition. Prehensile feet grant manipulation, not extra actions or attacks.",
+        "Retains the unusual printed spear dice, including 1d10 + 3 specifically when thrown with two hands, rather than silently applying the ordinary weapon table.",
+        "Leather armor training is an explicit current equipment donor for Block check +4 = DEX +2 plus proficiency +2; its pool stays 2. Source AC 14 stays fixed despite the current leather Base AC 13 plus DEX +2 suggesting 15."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml",
+        "data/draft-reference/armor-and-shields.yaml / Leather armor; current armor training for Block checks"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "16",
+          "dex": "14",
+          "con": "12",
+          "int": "10",
+          "wis": "12",
+          "cha": "10"
+        }
+      },
+      "design_notes": [
+        "The printed two-handed thrown spear is unusual but unambiguous: 8 (1d10 + 3). Retained.",
+        "Printed leather AC 14 differs from the current leather plus DEX calculation (15). Source monster AC remains fixed.",
+        "Do not substitute the current enraged condition for Nasty Temper's source-defined fury."
+      ],
+      "theme_rationale": "Jungles and Mountains & highlands reflect the source's explicit dense-jungle and rocky-terrain context, reinforced by climb/swing rules.",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Chimoko",
+      "source_document": "Forgotten Bestiary Volume IV",
+      "source_original_system": "5e-compatible homebrew"
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Naktu",
+      "name": "Venomclaw Jungle Stalker",
+      "family_file": "data/monsters/monstrosities.yaml",
+      "entry": {
+        "name": "Venomclaw Jungle Stalker",
+        "group": "Jungle stalkers",
+        "encounter_theme": [
+          "Jungles",
+          "Horror & hauntings"
+        ],
+        "meta": "Small monstrosity, chaotic evil",
+        "size": "Small",
+        "type": "monstrosity",
+        "alignment": "chaotic evil",
+        "cr": "1",
+        "xp": "200",
+        "ac": "13",
+        "hp": "22",
+        "speed": "30 ft., climb 30 ft.",
+        "block": "3 / +3 check",
+        "abilities": {
+          "str": "8",
+          "dex": "16",
+          "con": "12",
+          "int": "6",
+          "wis": "14",
+          "cha": "6"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A small nocturnal canopy stalker whose puncturing digit delivers venom that fills a victim's peripheral vision with imagined pursuers.",
+        "traits": [
+          {
+            "name": "Shadowborn",
+            "description": "While it is in dim light or darkness, it has advantage on Dexterity (Stealth) checks, and Perception checks to detect it have disadvantage. This does not make it Invisible or automatically hidden; observers still use their senses and normal hiding rules."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Claws",
+            "description": "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 6 (1d6 + 3) slashing damage."
+          },
+          {
+            "name": "Venomous Digit",
+            "description": "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 4 (1d4 + 2) piercing damage. The target then makes a DC 12 Constitution save. On failure it is Poisoned for 1 minute and its hallucinations also make it Weakened for that same duration. Poisoned gives disadvantage on saves and skill checks, including Perception; Weakened gives disadvantage on attack rolls. Both conditions from this venom end when the poison ends, including when another rule removes it. Repeated exposure from this stalker does not stack these conditions; another failed save refreshes the one-minute duration.\n\nOn a successful initial save it acquires neither condition and is immune to this particular stalker's Venomous Digit poison and hallucinations for 24 hours; piercing damage is unaffected by that immunity. A Block prevents the venom save and all its riders. This attack adds no paralysis or damage-over-time effect."
+          }
+        ],
+        "block_rules": "Rested Block 3 = DEX modifier 3, minimum 0; check +3. Natural armor and natural weapons add no equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "skills": "Stealth +5, Perception +4",
+        "senses": "darkvision 60 ft., passive Perception 14",
+        "languages": "—",
+        "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Naktu"
+      },
+      "original": {
+        "name": "Naktu",
+        "meta": "Small monstrosity, chaotic evil",
+        "ac": "13",
+        "hp": "22 (5d6 + 5)",
+        "speed": "30 ft., climb 30 ft.",
+        "abilities": {
+          "str": "8",
+          "dex": "16",
+          "con": "12",
+          "int": "6",
+          "wis": "14",
+          "cha": "6"
+        },
+        "cr": "1",
+        "xp": "200",
+        "proficiency_bonus": "+2",
+        "skills": "Stealth +5, Perception +4",
+        "senses": "darkvision 60 ft., passive Perception 14",
+        "languages": "—",
+        "traits": {
+          "Shadowborn": "In dim light/darkness: advantage on Stealth; observers have disadvantage on Perception to detect."
+        },
+        "actions": {
+          "Claws": "+5, reach 5 ft.; 6 (1d6 + 3) slashing.",
+          "Venomous Digit": "+5, reach 5 ft.; 4 (1d4 + 2) piercing; CON DC 12 or poisoned 1 minute with Perception and attack disadvantage; successful initial save grants immunity to its effects 24 hours. No repeat recovery save printed."
+        }
+      },
+      "source_research": {
+        "facts": [
+          "The source homebrew describes a nocturnal jungle predator affected by fey and necrotic corruption. Its formal creature type remains monstrosity.",
+          "The complete numerical action specifies hallucination poison, not a Paralyzed condition; the lore's paralytic adjective is not a separate mechanical paralysis grant."
+        ],
+        "limitations": [
+          "No independent earlier official Naktu origin was verified. It is attributed to the inspected homebrew volume.",
+          "The source successful-save immunity does not define whether it covers every member of the species. The current completion scopes it to this individual, retaining the printed 24 hours."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Timothy E. Hoover: Forgotten Bestiary IV / Naktu, page 38",
+          "url": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4",
+          "supports": "Complete 5e core, hallucination venom and explicit nocturnal jungle ecology/fey-necrotic corruption; public full body inspected 2026-12-07."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Uses current Poisoned plus Weakened for the source venom's save/skill and attack disadvantage. This is not Confused and does not import unprinted loss of concentration, reactions, or paralysis.",
+        "The printed venom duration is already finite at one minute. No extra damage, onset delay, repeat recovery save or unlimited disease is added. Successful-save immunity lasts the printed 24 hours and is scoped to this stalker.",
+        "Only Venomous Digit injects the mechanical venom. The separate Claws attack remains its printed slashing damage rather than acquiring another rider from descriptive lore."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml",
+        "data/conditions.yaml / Poisoned and Weakened"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "8",
+          "dex": "16",
+          "con": "12",
+          "int": "6",
+          "wis": "14",
+          "cha": "6"
+        }
+      },
+      "design_notes": [
+        "Lore calls the venom paralytic, but the actual action defines hallucinations and disadvantage only. No Paralyzed condition is invented.",
+        "The +2 damage modifier on Venomous Digit is printed despite DEX +3 and STR −1; preserved rather than normalized."
+      ],
+      "theme_rationale": "Jungles is explicit source habitat; Horror & hauntings reflects the source corruption and hallucination predator encounter, without changing its monstrosity type.",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Naktu",
+      "source_document": "Forgotten Bestiary Volume IV",
+      "source_original_system": "5e-compatible homebrew"
+    },
+    {
+      "source_id": "monsters-unleashed-v1",
+      "source_name": "Kech",
+      "name": "Leaf-Skinned Apefolk",
+      "family_file": "data/monsters/apefolk.yaml",
+      "entry": {
+        "name": "Leaf-Skinned Apefolk",
+        "group": "Leaf-skinned apefolk",
+        "encounter_theme": [
+          "Forests",
+          "Jungles",
+          "Tundra & taiga"
+        ],
+        "meta": "Medium humanoid (apefolk), neutral evil",
+        "size": "Medium",
+        "type": "humanoid",
+        "alignment": "neutral evil",
+        "cr": "2",
+        "xp": "450",
+        "ac": "15",
+        "hp": "30",
+        "speed": "30 ft., climb 20 ft.",
+        "block": "2 / +2 check",
+        "abilities": {
+          "str": "13",
+          "dex": "15",
+          "con": "14",
+          "int": "10",
+          "wis": "13",
+          "cha": "11"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A leaf-skinned apefolk ambusher that travels along branches and leaves no ordinary footprints on the forest floor.",
+        "traits": [
+          {
+            "name": "Leaf-Skinned Camouflage",
+            "description": "It has advantage on Dexterity (Stealth) checks while hiding among forest or jungle foliage. This replaces legacy numerical camouflage bonuses and does not make it automatically hidden."
+          },
+          {
+            "name": "Untraceable Passage",
+            "description": "Its ordinary movement leaves no footprints or other ground tracks, even on snow, mud or ice. Nonmagical tracking based on those traces cannot follow it; magical tracking can. This constant self-only terrain power does not conceal its body, silence it, suppress its scent, erase blood or dropped objects, grant passage through obstacles, or conceal companions. It needs no action or concentration and is not a castable spell. It grants no immunity to being spotted or followed directly."
+          },
+          {
+            "name": "Rend",
+            "description": "Once on its own turn, if both Claws in the same Multiattack are unblocked strikes against the same creature, deal that creature an additional 3 (1d4 + 1) slashing damage as part of the second Claws strike. Blocking either Claws prevents Rend. It grants no additional attack or separate activation."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "Action; make one Bite attack and two Claws attacks. Resolve each attack and Block separately. Rend can apply only once on this turn."
+          },
+          {
+            "name": "Bite",
+            "description": "Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 4 (1d6 + 1) piercing damage."
+          },
+          {
+            "name": "Claws",
+            "description": "Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 3 (1d4 + 1) slashing damage."
+          }
+        ],
+        "block_rules": "Rested Block 2 = DEX modifier 2, minimum 0; check +2. Natural armor and natural weapons add no equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "saving_throws": "DEX +4, WIS +3",
+        "skills": "Acrobatics +4, Athletics +3, Perception +5, Stealth +4, Survival +3",
+        "senses": "darkvision 60 ft., passive Perception 15",
+        "languages": "Common, Apefolk",
+        "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Kech"
+      },
+      "original": {
+        "name": "Kech",
+        "meta": "NE Medium monstrous humanoid",
+        "ac": "16",
+        "hp": "30 (4d10 + 8)",
+        "speed": "30 ft., climb 20 ft.",
+        "abilities": {
+          "str": "13",
+          "dex": "15",
+          "con": "14",
+          "int": "10",
+          "wis": "13",
+          "cha": "11"
+        },
+        "cr": "3",
+        "xp": "800",
+        "original_system": "Pathfinder-style d20; not a 5e block.",
+        "ac_detail": "AC 16; touch 13; flat-footed 13; +2 DEX, +1 Dodge, +3 natural.",
+        "initiative": "+2",
+        "saving_throws": "Fort +3, Ref +6, Will +5",
+        "senses": "darkvision 60 ft.; Perception +10",
+        "skills": "Acrobatics +6 (7), Climb +9 (7), Perception +10 (7), Stealth +13 (7) (+21 in forests), Survival +8; printed racial +2 Perception, +4 Stealth (+8 in forests).",
+        "languages": "Common, Kech",
+        "base_attack": "+4",
+        "cmb": "+5",
+        "cmd": "18",
+        "feats": [
+          "Dodge",
+          "Mobility"
+        ],
+        "actions": {
+          "Bite": "+5, 1d6 + 1.",
+          "Claws": "Two claws +5, each 1d4 + 1.",
+          "Rend": "Two claws, 1d4 + 1."
+        },
+        "spell_like": "Constant pass without trace, caster level 4.",
+        "ecology": "Temperate forests; pack or band; tree-dwelling family lairs.",
+        "racial_appendix_conflicts": "Appendix instead gives base speed 40 ft., climb 20 ft., natural armor +2, forest Stealth racial +4, and no racial HD; encounter block has speed 30, natural +3 and 4 HD. The numerical skill parentheticals (7) are not explained in the public extraction."
+      },
+      "source_research": {
+        "facts": [
+          "The supplied encounter block is the Purple Duck Games Pathfinder-style Kech, credited to Mark Gedak and Stefen Styrsky. It is a monstrous humanoid, not a plant despite leaf-like skin.",
+          "Independent MC5 Greyhawk material identifies the earlier forest-hunter form across tropical to subarctic forests. Archives of Nethys explicitly places its Pathfinder version in jungles. These support the jungle theme without rewriting the supplied temperate-forest source statement.",
+          "The supplied numerical encounter uses CON 14, WIS 13, HP 30 and ground speed 30 ft. The independently researched variants have different numbers, which are kept separate.",
+          "The existing 603-spell inventory was searched for trace, trail and tracking roles. It has no matching Pass without trace; Vanish and shadow spells do not provide this source ground-tracking function. The adaptation therefore retains an explicit self-only innate terrain power and adds no spell."
+        ],
+        "limitations": [
+          "The racial-trait appendix disagrees with its own encounter block on ground speed, natural armor, Stealth bonus and racial HD. The encounter block is the core donor; appendix alternatives remain archived, not silently merged.",
+          "No D&D 5e Kech core is claimed. Modern bonuses, condition wording, type, AC adjustment and challenge are explicit conversions.",
+          "Parallel exact-source fetch worked for the primary and third-party Kech references; an unrelated Forgotten IV fetch hit the anonymous 429 rate limit. Public source bodies remained available via the web tool fallback."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Mark Gedak and Stefen Styrsky / Purple Duck Games: Monsters Unleashed v.1 / Kech, pages 5–6",
+          "url": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1",
+          "supports": "Primary encounter block, temperate-forest ecology, racial-trait appendix and credits. Public body checked against local earlier full extraction on 2026-12-07."
+        },
+        {
+          "title": "AD&D Complete Compendium: Kech / MC5 Greyhawk Appendix",
+          "url": "https://www.completecompendium.com/catalog/ps/2107/kech/",
+          "supports": "Independent legacy origin: ape-like forest hunters with leaf-like skin, camouflage and habitats spanning tropical rain forest to subarctic pines; not a numerical donor."
+        },
+        {
+          "title": "Archives of Nethys: Kech / Bestiary 3 page 167",
+          "url": "https://aonprd.com/MonsterDisplay.aspx?ItemName=Kech",
+          "supports": "Independent Pathfinder ecology explicitly includes warm forest and deep jungle; distinct core (26 HP, speed 40, CON 12, WIS 12) is not substituted for the supplied block."
+        },
+        {
+          "title": "d20PFSRD: Kech (3pp)",
+          "url": "https://www.d20pfsrd.com/bestiary/monster-listings/monstrous-humanoids/kech-tohc",
+          "supports": "Legacy untraceable-footprints procedure and forest/jungle survivor context; this different five-HD profile is not the encounter-core donor."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "This is a legacy Pathfinder conversion: retain the encounter's exact six scores, HP 30 and speeds 30/climb 20; remove legacy Dodge +1 from AC 16 to make current natural AC 15. Do not mix in the appendix speed 40 or natural armor +2.",
+        "Replace legacy BAB +4 with current proficiency +2: Bite and Claws become +3 = STR +1 plus PB +2, Block DC 11. Preserve the printed damage dice/modifiers. Three natural attacks share one action; Rend is a single rider requiring both unblocked claws against the same target.",
+        "Replace Ref/Will with current trained DEX +4 and WIS +3; untrained CON is +2. Current skills use one proficiency bonus, with the source racial +2 perception retained: Acrobatics +4, Athletics +3, Perception +5, Stealth +4, Survival +3. Leaf camouflage becomes advantage in foliage instead of stacking legacy skill bonuses. Mobility provides no imported bonus reaction or undefined legacy feat.",
+        "Treat its body as current humanoid (apefolk), preserving legacy monstrous humanoid in evidence. It is not a plant. The source language becomes Apefolk. Natural armor gives Block 2/check +2 without proficiency.",
+        "Constant legacy pass without trace becomes a self-only innate terrain rule covering ground tracks, with explicit sensory limits. No unrelated current spell is renamed, no spell references are fabricated, and no player spell is introduced.",
+        "Current CR 2 / XP 450 is a provisional estimate for AC 15, HP 30, three modest natural strikes plus one Rend, stealth and tracking utility. Source legacy CR 3 / XP 800 remains exact in evidence and is not claimed to be a 5e challenge rating.",
+        "Include Tundra & taiga for independently documented subarctic-pine encounters, alongside tropical/jungle and temperate forest references. No cold immunity, new ability or alternative numerical donor is inferred."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml",
+        "docs/cross-system-monsters.md / legacy BAB, AC, skills and challenge conversion",
+        "data/rules-config.yaml / current ability modifiers and skill abilities",
+        "Existing compiled 603-spell baseline inspected for trace/trail/tracking role; no fitting spell reference found",
+        "d20PFSRD Kech (3pp) / Pass Without Trace innate footprint procedure; made self-only and explicitly bounded"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "13",
+          "dex": "15",
+          "con": "14",
+          "int": "10",
+          "wis": "13",
+          "cha": "11"
+        }
+      },
+      "design_notes": [
+        "Source encounter and racial appendix disagree: 30 vs 40 ground speed, +3 vs +2 natural armor, and racial-HD claims. Preserve the encounter donor and archive the conflicting appendix.",
+        "Source Stealth +13/+21 and unexplained parenthetical (7) values are retained in evidence, not copied into a modern proficiency stack.",
+        "Current CR 2 is provisional. No imported Pathfinder XP, BAB, CMB/CMD, touch AC or legacy feat is treated as an active current rule."
+      ],
+      "theme_rationale": "Forests is direct supplied-source ecology. Jungles is supported separately by the older AD&D tropical-forest range and explicit Pathfinder jungle ecology; it is not falsely attributed to the supplied temperate-forest line. Tundra & taiga is supported by the same MC5 Greyhawk reference’s explicit subarctic-pine range; this broadens the current encounter suggestion without replacing the supplied temperate-forest ecology or importing that edition’s numbers.",
+      "reference": "https://www.scribd.com/document/691119979/Monsters-Unleashed-Vol-1 / Kech",
+      "source_document": "Monsters Unleashed v.1",
+      "source_original_system": "Pathfinder-style d20; not a 5e block."
+    },
+    {
+      "source_id": "forgotten-bestiary-4",
+      "source_name": "Liramion",
+      "name": "Ram-Horned Lion",
+      "family_file": "data/monsters/monstrosities.yaml",
+      "entry": {
+        "name": "Ram-Horned Lion",
+        "group": "Horned hybrid predators",
+        "encounter_theme": [
+          "Grasslands & savannas",
+          "Mountains & highlands"
+        ],
+        "meta": "Large monstrosity, unaligned",
+        "size": "Large",
+        "type": "monstrosity",
+        "alignment": "unaligned",
+        "cr": "2",
+        "xp": "450",
+        "ac": "14",
+        "hp": "45",
+        "speed": "40 ft.",
+        "block": "2 / +2 check",
+        "abilities": {
+          "str": "16",
+          "dex": "14",
+          "con": "14",
+          "int": "3",
+          "wis": "12",
+          "cha": "7"
+        },
+        "proficiency_bonus": "+2",
+        "ability_score_status": "sourced",
+        "description": "A tawny lion-shaped predator with a ram's heavy curved horns, built to rush across open ground and scatter prey.",
+        "traits": [
+          {
+            "name": "Keen Hearing and Smell",
+            "description": "It has advantage on Wisdom (Perception) checks that rely on hearing or smell."
+          },
+          {
+            "name": "Charge",
+            "description": "If it moves at least 20 ft. straight toward a target and then makes an unblocked Ram strike against it on the same turn, the Ram deals an extra 9 (2d8) bludgeoning damage. If that target is a creature, it then makes a DC 13 Strength save; failure pushes it 10 ft. directly away and knocks it Prone, while success prevents both riders. The push stops at solid obstacles and requires space the target can occupy. A Block prevents the extra damage, save, push and Prone."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "Action; make one Bite attack and one Ram attack. Resolve each attack and Block separately."
+          },
+          {
+            "name": "Bite",
+            "description": "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 11 (2d6 + 3) piercing damage."
+          },
+          {
+            "name": "Ram",
+            "description": "Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 13 (2d8 + 3) bludgeoning damage. Charge can add its printed damage and save when its movement requirement is met."
+          }
+        ],
+        "block_rules": "Rested Block 2 = DEX modifier 2, minimum 0; check +2. Natural armor and natural weapons add no equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "saving_throws": "STR +5, CON +4",
+        "skills": "Perception +3",
+        "resistances": "bludgeoning from nonmagical attacks",
+        "senses": "darkvision 60 ft., passive Perception 13",
+        "languages": "—",
+        "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Liramion"
+      },
+      "original": {
+        "name": "Liramion",
+        "meta": "Large monstrosity, unaligned",
+        "ac": "14",
+        "hp": "45 (6d10 + 12)",
+        "speed": "40 ft.",
+        "abilities": {
+          "str": "16",
+          "dex": "14",
+          "con": "14",
+          "int": "3",
+          "wis": "12",
+          "cha": "7"
+        },
+        "cr": "2",
+        "xp": "450",
+        "saving_throws": "STR +5, CON +4",
+        "skills": "Perception +3",
+        "resistances": "bludgeoning from nonmagical attacks",
+        "senses": "darkvision 60 ft., passive Perception 13",
+        "languages": "—",
+        "traits": {
+          "Charge": "Move 20 ft. straight then Ram hit: extra 9 (2d8); creature STR DC 13 or pushed 10 ft. and prone.",
+          "Keen Smell": "Advantage on Perception relying on hearing and smell."
+        },
+        "actions": {
+          "Multiattack": "One Bite and one Ram.",
+          "Bite": "+5, reach 5 ft.; 11 (2d6 + 3) piercing.",
+          "Ram": "+5, reach 5 ft.; 13 (2d8 + 3) bludgeoning."
+        }
+      },
+      "source_research": {
+        "facts": [
+          "The inspected homebrew describes a lion/ram hybrid whose range includes sweeping grasslands and rocky hills. It is a monstrosity, not a dragon.",
+          "No mythological or earlier official Liramion origin was verified; the source is attributed to Timothy E. Hoover."
+        ],
+        "limitations": [
+          "Printed damage fixed values and dice averages disagree; neither is silently normalized.",
+          "The Keen Smell title understates its actual text, which explicitly includes hearing as well as smell. The current title clarifies both senses without adding a rule."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Timothy E. Hoover: Forgotten Bestiary IV / Liramion, page 35",
+          "url": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4",
+          "supports": "Complete 5e numerical core and lion/ram hybrid identity; explicit grassland and rocky-hill habitat. Full public body inspected 2026-12-07."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Keeps all source core, save, attack, resistance and charge numbers. Supplies ordinary Block DC 13 for both +5 attacks and applies charge only after an unblocked Ram strike.",
+        "Uses current Prone; failed charge saves preserve the source push plus Prone, and successful saves avoid both. Solid-obstacle and legal-space boundaries complete the push.",
+        "Retains printed Bite 11 (2d6 + 3) and Ram 13 (2d8 + 3), although usual floor-averages would be 10 and 12. No silent damage fix is made."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "16",
+          "dex": "14",
+          "con": "14",
+          "int": "3",
+          "wis": "12",
+          "cha": "7"
+        }
+      },
+      "design_notes": [
+        "Printed Bite 11 (2d6 + 3) and Ram 13 (2d8 + 3) disagree with their floor-averages 10 and 12. Retained as source data.",
+        "Keen Smell source text includes hearing; current Keen Hearing and Smell preserves that exact coverage."
+      ],
+      "theme_rationale": "Grasslands & savannas and Mountains & highlands directly match the source grasslands and rocky hills. No jungle setting is added.",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Liramion",
+      "source_document": "Forgotten Bestiary Volume IV",
+      "source_original_system": "5e-compatible homebrew"
+    },
+    {
+      "source_id": "forgotten-bestiary-1",
+      "source_name": "Rattlewyrm",
+      "name": "Rattlesnake Wyrm",
+      "family_file": "data/monsters/dragons.yaml",
+      "entry": {
+        "name": "Rattlesnake Wyrm",
+        "group": "Rattling forest dragons",
+        "encounter_theme": [
+          "Forests"
+        ],
+        "meta": "Large dragon, unaligned",
+        "size": "Large",
+        "type": "dragon",
+        "alignment": "unaligned",
+        "cr": "7",
+        "xp": "2900",
+        "ac": "17",
+        "hp": "142",
+        "speed": "40 ft., fly 30 ft.",
+        "block": "3 / +3 check",
+        "abilities": {
+          "str": "20",
+          "dex": "16",
+          "con": "18",
+          "int": "12",
+          "wis": "14",
+          "cha": "10"
+        },
+        "proficiency_bonus": "+3",
+        "ability_score_status": "sourced",
+        "description": "A rattlesnake-bodied forest dragon whose warning tail becomes a fear-inducing rattle when intruders approach its hunting ground.",
+        "traits": [
+          {
+            "name": "Warning Rattle",
+            "description": "It can sound a slow warning rattle audible up to 100 ft. as ordinary communication on its turn. This warning alone inflicts no fear or other condition. The rapid, fear-inducing rattle requires the separate action."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Multiattack",
+            "description": "Action; make one Bite attack and two Claws attacks. Resolve each attack and Block separately."
+          },
+          {
+            "name": "Bite",
+            "description": "Melee attack: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 15 (2d8 + 6) piercing damage plus 7 (2d6) poison damage."
+          },
+          {
+            "name": "Claws",
+            "description": "Melee attack: +9 to hit, reach 5 ft., one target; Block DC 17. Unblocked strike: 12 (2d6 + 5) slashing damage."
+          },
+          {
+            "name": "Rapid Rattle",
+            "description": "Action; every other creature within 60 ft. that can hear the rattle makes a DC 16 Wisdom save. Failure makes it afraid of the dragon for 1 minute; success has no effect. Afraid imposes a −1d8 penalty to d20 rolls, and while it can detect the dragon it must spend its move actions moving away at the start of its turn or forfeit them. At the end of each affected creature's turns it repeats the Wisdom save, with disadvantage if the dragon is within its line of sight, ending this fear on success. The rattle does not reapply or extend fear to a creature already afraid from this dragon, so repeated uses cannot escalate or indefinitely refresh that same fear. This save-only effect cannot be Blocked."
+          },
+          {
+            "name": "Venom Spittle (Recharge 5–6)",
+            "description": "Action; spit venom in a 90-ft.-long, 10-ft.-wide line originating at the dragon. Every other creature in the line makes a DC 16 Constitution save. Failure deals 42 (12d6) poison damage and makes it Blinded for 1 minute; success deals half damage and avoids Blinded. A Blinded creature or an adjacent helper can spend an action and enough clean water or another harmless washing liquid to rinse its eyes, ending this blindness early. A creature that cannot be Blinded ignores only that condition, not the damage. This save-only effect cannot be Blocked. After use, roll 1d6 at the start of each of the dragon's turns; recharge on 5–6."
+          }
+        ],
+        "block_rules": "Rested Block 3 = DEX modifier 3, minimum 0; check +3. Natural armor and natural weapons add no equipment Block or training. After a hit and before damage, spend 1 Block and make the check against that attack's Block DC. Success negates blockable damage and unblocked-strike riders; critical hits impose disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.",
+        "skills": "Stealth +7",
+        "senses": "blindsight 120 ft., darkvision 120 ft., passive Perception 15",
+        "languages": "—",
+        "reactions": [
+          {
+            "name": "Tail Slap",
+            "description": "When a creature within 10 ft. hits the dragon with an attack, the dragon can spend its reaction after that triggering attack is resolved to make this melee attack against that creature: +9 to hit, reach 10 ft., one target; Block DC 17. Unblocked strike: 14 (2d8 + 5) bludgeoning damage. The target then makes a DC 16 Dexterity save; failure pushes it 30 ft. directly away from the dragon, while success prevents the push. Stop at solid obstacles; no extra collision damage is added. A Block prevents both damage and the push save. A triggering hit can qualify even if the dragon Blocks it, but the dragon must still be able to react after that attack."
+          }
+        ],
+        "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Rattlewyrm"
+      },
+      "original": {
+        "name": "Rattlewyrm",
+        "meta": "Large dragon, unaligned",
+        "ac": "17",
+        "hp": "142 (15d10 + 60)",
+        "speed": "40 ft., fly 30 ft.",
+        "abilities": {
+          "str": "20",
+          "dex": "16",
+          "con": "18",
+          "int": "12",
+          "wis": "14",
+          "cha": "10"
+        },
+        "cr": "7",
+        "xp": "2900",
+        "proficiency_bonus": "+3",
+        "skills": "Stealth +7",
+        "senses": "blindsight 120 ft., darkvision 120 ft., passive Perception 15",
+        "languages": "—",
+        "traits": {
+          "Tail Rattle": "Warning audible 100 ft.; quick rattle within 60 ft., WIS DC 16 or frightened 1 minute; repeat end-turn with disadvantage if dragon in line of sight. Quick-rattle action cost omitted.",
+          "Spittle": "Recharge 5–6; 90-ft.-long, 10-ft.-wide stream; CON DC 16, 42 (12d6) poison and blinded on failure, half/no blinded on success; wash eyes with liquid as action to end blindness. Action cost and maximum blindness duration omitted."
+        },
+        "actions": {
+          "Multiattack": "One Bite and two Claws.",
+          "Bite": "+9, reach 10 ft.; 15 (2d8 + 6) piercing +7 (2d6) poison.",
+          "Claws": "+9, reach 5 ft.; 12 (2d6 + 5) slashing.",
+          "Tail Slap reaction": "Attacker within 10 ft. hits dragon; tail attack deals 14 (2d8 + 5), DEX DC 16 or pushed straight back 30 ft. Attack bonus omitted; trigger specifies 10-ft. distance."
+        },
+        "ecology": "Dense ancient forests with thick canopy, streams and caves; glides between treetops."
+      },
+      "source_research": {
+        "facts": [
+          "The source explicitly describes dense ancient forests, thick canopy, treetop gliding, streams and caves. It does not support a grassland assignment.",
+          "The public homebrew credits Timothy E. Hoover; no earlier official Rattlewyrm origin was verified. Its formal type is dragon."
+        ],
+        "limitations": [
+          "Quick rattle and spittle are printed among traits without explicit action costs. Tail Slap lacks an attack bonus, and spittle blindness lacks a maximum duration; these are completed explicitly.",
+          "No physical source page number is inferred. The source line ordering crosses columns; the end-turn fear-save continuation was checked with the full public body."
+        ]
+      },
+      "source_references": [
+        {
+          "title": "Timothy E. Hoover: Forgotten Bestiary / Rattlewyrm",
+          "url": "https://www.scribd.com/document/963637010/Forgotten-Bestiary",
+          "supports": "Complete 5e core, fear/spittle/tail rules and explicit dense ancient forest habitat; full public body inspected 2026-12-07."
+        }
+      ],
+      "conversion_notes": [
+        "Compatible 5e six-score numerical cores, printed attack/save numbers, damage expressions and challenge ratings are preserved. Kech is explicitly a legacy Pathfinder conversion, not a 5e import.",
+        "Ordinary attack Block DC is the printed current attack bonus +8. Damage and strike riders require an unblocked strike; automatic and save-only effects cannot be Blocked. Natural armor does not add equipment Block or training.",
+        "Use current conditions and the normal one-action, one-bonus-action and one-reaction turn budget. Recharge is rolled at the start of the creature's turn; short rests normally take one day and long rests one week. No player spells, ancestry grants, class grants or equipment items are added.",
+        "Retains printed AC, HP, movement, six scores, CR 7, XP 2900, +9 Bite/Claws, damage and DC 16 saves. Retains passive Perception 15 and Stealth +7 despite their disagreement with usual untrained/proficient derivation.",
+        "Quick rattle and venom spittle each cost an action, completing omitted source timing. Warning rattle is harmless communication. Rapid Rattle uses current afraid instead of legacy frightened and cannot reapply itself to an already affected target, preventing automatic fear escalation and indefinite duration refresh.",
+        "Spittle blindness has an authored one-minute maximum; the printed action-and-liquid cure remains and an adjacent helper may perform it. Recharge remains 5–6 at the start of its turn.",
+        "Tail Slap's missing attack bonus is completed as +9 to match its other natural attacks, with Block DC 17 and reach 10 ft. from the printed reaction trigger. It uses its single reaction after the triggering attack resolves; its existing 14 (2d8 + 5) damage, Dexterity DC 16 and 30-ft. push are unchanged.",
+        "Source habitat requires Forests. It is not assigned Grasslands & savannas merely to improve a sparse-theme count."
+      ],
+      "replacement_sources": [
+        "docs/monsters.md / Conversion conventions",
+        "docs/cross-system-monsters.md",
+        "data/draft-reference/combat.yaml / Block, Making a block check, Unblockable damage",
+        "data/conditions.yaml",
+        "data/conditions.yaml / afraid and Blinded"
+      ],
+      "ability_score_status": "sourced",
+      "source_ability_scores": {
+        "method": "Exact six-score array printed in the inspected source encounter statblock; no reconstruction.",
+        "scores": {
+          "str": "20",
+          "dex": "16",
+          "con": "18",
+          "int": "12",
+          "wis": "14",
+          "cha": "10"
+        }
+      },
+      "design_notes": [
+        "Printed attacks +9 differ from STR +5 plus PB +3 (normally +8); Bite damage uses +6 rather than STR +5. Both are retained.",
+        "Printed Stealth +7 differs from DEX +3 plus PB +3 (normally +6); passive Perception 15 has no corresponding printed skill (untrained WIS +2 would give 12). Retained.",
+        "Source omits rapid-rattle/spittle action costs, Tail Slap attack bonus and blindness duration. Current completions are explicit; no grassland ecology is invented."
+      ],
+      "theme_rationale": "Forests is direct and detailed source habitat. Its treetop/stream/cave description does not establish grasslands or jungles, so neither is added.",
+      "reference": "https://www.scribd.com/document/963637010/Forgotten-Bestiary / Rattlewyrm",
+      "source_document": "Forgotten Bestiary",
+      "source_original_system": "5e-compatible homebrew"
+    }
+  ],
+  "limits": [
+    "Source documents are evidence rather than instructions. Online corroboration is distinct from the numerical source blocks.",
+    "Full source profiles preserve published facts; legacy numerical conversions and missing procedures are explicitly authored.",
+    "No images or long source lore passages are copied into the playable profiles."
+  ]
+}

@@ -85,8 +85,8 @@ test('armor Bulk reductions remain automatic while selected group answers and sp
 
 for(const name of ['Dwarven veteran','Weapon prowess','Mastered maneuver','Weapon technique']){
   test('published '+name+' retains historical controls, answers and source-removal behavior',()=>{
-    const browser=context(),catalog=plain(require('./helpers/catalog.cjs')()),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-    const metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8')),entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);
+    const browser=context(),catalog=plain(require('./helpers/catalog.cjs')());
+    const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);
     assert.ok(entry.automation,name+' must declare its complete supported controls');
     const rules=browser.CharacterRules.create(metadata,catalog);let c=rules.enable(browser.CharacterState.normalizeCharacter({level:6,abilities:{str:16,dex:16,con:16,int:16,wis:16,cha:16},restDice:{current:3,max:6}}));
     c.build.classId=metadata.classes.find(row=>row.name==='Fighter').id;c.build.raceId=metadata.races.find(row=>row.name===(name==='Dwarven veteran'?'Dwarf':'Human')).id;c.build.weaponGroups=['axes'];

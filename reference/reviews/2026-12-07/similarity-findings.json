@@ -1,0 +1,193 @@
+{
+  "findings": {
+    "Hex of Death": "Existing-rule comparison: Mystic 4 Primordial Roar already forces a death save on a critical failure. Occult 5 Power Word: Contract has a conditional forced death save; Occult 2 Necrotic Curse overlaps on one-target necrotic damage and a critical-failure payoff. Death Omen also combines poison and Fatigue damage. Review those differences before adding another spell.",
+    "Rune of the Snare": "Existing-rule comparison: Earthen Bonds (Oath 1) and Grasping Green (Mystic 2) are concentration area effects. Binding Smite (Oath 2), Command Nature's Entangle (Mystic 1), and Druidic Staff's Snare (Mystic 2) provide nearby non-concentration options. This pending proposal marks one 5-foot tile. Its concentration and one-rune restrictions remain under review with the author's note.",
+    "Vanish": "Existing-rule comparison: Minor Invisibility (Arcane 1) and Illusory Decoy (Arcane 3) supply short self-invisibility. Concealment Rune (Arcane 4) and Go Unseen (Mystic 6) also cover magical nondetection. Compare their targeting, timing and detection limits before choosing Vanish's role.",
+    "Revealing Glow": "Existing-rule comparison: Prismatic Shards (Arcane 2) illuminates concealed or invisible creatures. Third Eye is caster-only anti-invisibility; Faefire applies an area light mark and improves critical range; Soulfire supplies illumination and damage. Revealing Glow proposes revelation plus attack advantage for any attacker who sees the outline. Its distinction still needs a decision.",
+    "Private Phantasm": "Existing-rule comparison: The name Phantasmal Force already belongs to an Occult 2 area force-damage and knockdown spell. Minor Illusion provides nearby sensory effects and upgrades. Private Phantasm's proposed single-observer multisensory illusion has no physical body, so the existing name alone does not establish an equivalent summon.",
+    "Lightning Line": "Existing-rule comparison: Energy Beam (Arcane 3) is a direct same-level alternative: a 60-foot ray, Dexterity save, 3d6 fire and 3d6 lightning, with only lightning damage on a success. This proposal instead uses a 100-foot line and lightning only. Compare the damage, geometry and successful-save results before adding it."
+  },
+  "review_metadata_changes": [
+    {
+      "file": "data/draft-spells/hex-magic.yaml",
+      "path": [
+        "entries",
+        11,
+        "spell_review",
+        "questions"
+      ],
+      "value": [
+        "Approve, revise, merge or reject Brief vanishing as Arcane 1?",
+        "Approve the brief random duration and concentration, or merge into the existing invisibility family?",
+        "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive.",
+        "Existing-rule comparison: Minor Invisibility (Arcane 1) and Illusory Decoy (Arcane 3) supply short self-invisibility. Concealment Rune (Arcane 4) and Go Unseen (Mystic 6) also cover magical nondetection. Compare their targeting, timing and detection limits before choosing Vanish's role."
+      ]
+    },
+    {
+      "file": "data/draft-spells/hex-magic.yaml",
+      "path": [
+        "entries",
+        18,
+        "spell_review",
+        "questions"
+      ],
+      "value": [
+        "Approve, revise, merge or reject Snaring rune as Arcane 1?",
+        "Is the rune consumed after activation, can it snare more than one creature, and what is the alert/activation distance?",
+        "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive.",
+        "Existing-rule comparison: Earthen Bonds (Oath 1) and Grasping Green (Mystic 2) are concentration area effects. Binding Smite (Oath 2), Command Nature's Entangle (Mystic 1), and Druidic Staff's Snare (Mystic 2) provide nearby non-concentration options. This pending proposal marks one 5-foot tile. Its concentration and one-rune restrictions remain under review with the author's note."
+      ]
+    },
+    {
+      "file": "data/draft-spells/hex-magic.yaml",
+      "path": [
+        "entries",
+        24,
+        "spell_review",
+        "questions"
+      ],
+      "value": [
+        "Approve, revise, merge or reject Death omen as Occult 3?",
+        "Should the forced death save work on otherwise healthy creatures and NPCs without death-save slots, or should it become a different critical-failure effect?",
+        "Approve the proposed spell-slot/cantrip progression and removal of the separate hex cooldown and feat-based upgrade system; decide which original upgrades should survive.",
+        "Existing-rule comparison: Mystic 4 Primordial Roar already forces a death save on a critical failure. Occult 5 Power Word: Contract has a conditional forced death save; Occult 2 Necrotic Curse overlaps on one-target necrotic damage and a critical-failure payoff. Death Omen also combines poison and Fatigue damage. Review those differences before adding another spell."
+      ]
+    },
+    {
+      "file": "data/spell-review/creature-source-spells.yaml",
+      "path": [
+        "entries",
+        5,
+        "review",
+        "related_spells"
+      ],
+      "value": [
+        {
+          "name": "Minor Illusion",
+          "group": "Arcane cantrips",
+          "notes": "Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a whole multisensory scene with a dedicated save and escape check."
+        },
+        {
+          "name": "False Image",
+          "group": "Occult cantrips",
+          "notes": "Changes the appearance of an actual creature or object for observers."
+        },
+        {
+          "name": "Phantasmal Force",
+          "group": "Occult spells",
+          "notes": "Existing-rule comparison requested in the author feedback."
+        }
+      ]
+    },
+    {
+      "file": "data/spell-review/creature-source-spells.yaml",
+      "path": [
+        "entries",
+        5,
+        "review",
+        "questions"
+      ],
+      "value": [
+        "Is the single-target, fixed-space effect worth a 2nd-level slot?",
+        "Could a harmless personalized effect join minor illusion, leaving only the dangerous effect here?",
+        "Existing-rule comparison: The name Phantasmal Force already belongs to an Occult 2 area force-damage and knockdown spell. Minor Illusion provides nearby sensory effects and upgrades. Private Phantasm's proposed single-observer multisensory illusion has no physical body, so the existing name alone does not establish an equivalent summon."
+      ]
+    },
+    {
+      "file": "data/spell-review/creature-source-spells.yaml",
+      "path": [
+        "entries",
+        6,
+        "review",
+        "related_spells"
+      ],
+      "value": [
+        {
+          "name": "Fireball",
+          "group": "Arcane spells",
+          "notes": "Current Arcane 3 deals 6d8 in a wide sphere. Lightning Line covers a narrower shape, with more reach and lightning instead of fire."
+        },
+        {
+          "name": "Wield the Lightning",
+          "group": "Mystic spells",
+          "notes": "Charges a later single-target attack and can capture natural lightning."
+        },
+        {
+          "name": "Warp Lightning",
+          "group": "Occult spells",
+          "notes": "Starts from a designated target and arcs under conditions."
+        },
+        {
+          "name": "Energy Beam",
+          "group": "Arcane spells",
+          "notes": "Existing-rule comparison requested in the author feedback."
+        }
+      ]
+    },
+    {
+      "file": "data/spell-review/creature-source-spells.yaml",
+      "path": [
+        "entries",
+        6,
+        "review",
+        "questions"
+      ],
+      "value": [
+        "Are 100 feet and 7d6 appropriate in corridor-heavy play?",
+        "Should Mystic carry the weather-shaped line to avoid giving Arcane both the line and Fireball?",
+        "Existing-rule comparison: Energy Beam (Arcane 3) is a direct same-level alternative: a 60-foot ray, Dexterity save, 3d6 fire and 3d6 lightning, with only lightning damage on a success. This proposal instead uses a 100-foot line and lightning only. Compare the damage, geometry and successful-save results before adding it."
+      ]
+    },
+    {
+      "file": "data/spell-review/creature-source-spells.yaml",
+      "path": [
+        "entries",
+        8,
+        "review",
+        "related_spells"
+      ],
+      "value": [
+        {
+          "name": "Faefire",
+          "group": "Mystic spells",
+          "notes": "Already marks a blast area for psychic damage and improved critical range. Strong consolidation candidate if V. wants one spell with alternative modes."
+        },
+        {
+          "name": "Illumination",
+          "group": "Mystic spells",
+          "notes": "Broader exploratory light without area revelation or attack advantage."
+        },
+        {
+          "name": "Third Eye",
+          "group": "Mystic cantrips",
+          "notes": "Reveals invisible creatures to the caster only. Revealing Glow can reveal a group to allies."
+        },
+        {
+          "name": "Prismatic Shards",
+          "group": "Arcane spells",
+          "notes": "Existing-rule comparison requested in the author feedback."
+        },
+        {
+          "name": "Soulfire",
+          "group": "Mystic cantrips",
+          "notes": "Existing-rule comparison requested in the author feedback."
+        }
+      ]
+    },
+    {
+      "file": "data/spell-review/creature-source-spells.yaml",
+      "path": [
+        "entries",
+        8,
+        "review",
+        "questions"
+      ],
+      "value": [
+        "Could this become the revelation mode of Faefire?",
+        "Should the cube remain 20 feet with advantage limited to the first qualifying attack each round?",
+        "Existing-rule comparison: Prismatic Shards (Arcane 2) illuminates concealed or invisible creatures. Third Eye is caster-only anti-invisibility; Faefire applies an area light mark and improves critical range; Soulfire supplies illumination and damage. Revealing Glow proposes revelation plus attack advantage for any attacker who sees the outline. Its distinction still needs a decision."
+      ]
+    }
+  ],
+  "rule_effects_changed": false
+}

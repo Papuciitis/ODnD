@@ -1,0 +1,414 @@
+[
+  {
+    "file": "data/draft-spells/hex-magic.yaml",
+    "name": "Disruption",
+    "before": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Disruption",
+          "magic_class": "Arcane",
+          "level": "1",
+          "casting": "Bonus action",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "15 feet",
+          "duration": "Concentration, up to the suppression duration",
+          "effect": "Choose one target within range.\n\nA concentrating creature makes a concentration check. On a failure, end a level-1 spell it is concentrating on or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.\n\nTo disrupt an ongoing spell effect on a tile or object, make a concentration check against the spell's DC. On a success, end a level-1 spell or suppress a level-2 or level-3 spell for 1d3 rounds.\n\nTo disrupt a curse affecting a creature, make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse or suppress a higher-level curse for 1d10 minutes.\n\nYou must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes.",
+          "design_notes": "Arcane 1 dispelling draft based on the earlier author review. The target determines who rolls, which effects can end, and how long suppression can last."
+        },
+        "questions": [
+          "What DC does the concentrating creature check against?",
+          "Does suppression cover the entire spell or only its effect on the chosen creature, object or tile?",
+          "Does the original caster have to maintain concentration during suppression, and does that spell's duration continue to elapse?"
+        ]
+      }
+    },
+    "after": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Disruption",
+          "magic_class": "Arcane",
+          "level": "1",
+          "casting": "Bonus action",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "15 feet",
+          "duration": "Concentration, up to the suppression duration",
+          "effect": "Choose one of the following effects against a target within reach.\n\nBreak Concentration. Choose a creature concentrating on a spell. It makes a concentration check. On a failure, end a level-1 spell it is concentrating on, or suppress the effect of a higher-level spell it is concentrating on for up to 1d3 rounds.\n\nDisrupt an Effect. Choose an ongoing spell effect on a tile or object. Make a concentration check against that spell's DC. On a success, end a level-1 spell, or suppress a level-2 or level-3 spell for 1d3 rounds.\n\nDisrupt a Curse. Choose a curse affecting a creature. Make a concentration check against the curse's spell DC. On a success, dispel a level-1 curse, or suppress a higher-level curse for 1d10 minutes.\n\nYou must maintain concentration on Disruption while it suppresses an effect. When suppression ends, any effect that is still in force resumes.",
+          "design_notes": "Arcane 1 dispelling draft. The three target-dependent modes retain their existing rolls, limits and suppression durations; the layout now matches a choose-one multi-effect spell."
+        },
+        "questions": [
+          "What DC does the concentrating creature check against?",
+          "Does suppression cover the entire spell or only its effect on the chosen creature, object or tile?",
+          "Does the original caster have to maintain concentration during suppression, and does that spell's duration continue to elapse?"
+        ]
+      }
+    }
+  },
+  {
+    "file": "data/draft-spells/hex-magic.yaml",
+    "name": "Hex of Wotan",
+    "before": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Wotan's Charge",
+          "magic_class": "Oath",
+          "level": "1",
+          "casting": "Bonus action or reaction to taking lightning damage",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "Self",
+          "duration": "One round per damage die in the weapon's charge",
+          "effect": "You must be holding a metal weapon. Charge it with 3d6 lightning damage.\n\nIf you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.\n\nThe charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage.\n\nThe next attack that hits with the weapon deals the charge as extra lightning damage. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage.",
+          "design_notes": "Oath 1 Evocation draft. The author note states the 3d6 weapon charge twice and leaves the value of reaction charges open."
+        },
+        "questions": [
+          "Does the repeated 3d6 describe the same base charge or a second load? What damage dice does an added charge contribute?",
+          "At what step of damage resolution does the reaction trigger? How do odd numbers of incoming dice count, and how long does the lightning resistance last?",
+          "Does a creature take electrified-area damage on every entry, and can the area damage its caster?",
+          "Does the first successful attack discharge the weapon and end the electrified area?",
+          "If every attack misses before the charge expires, do you take the backlash? How should a ranged or thrown attack resolve losing hold of the weapon?"
+        ]
+      }
+    },
+    "after": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Wotan's Charge",
+          "magic_class": "Oath",
+          "level": "1",
+          "casting": "Bonus action or reaction to taking lightning damage",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "Self",
+          "duration": "One round per damage die in the weapon's charge",
+          "effect": "You must be holding a metal weapon. Charge it with three charges. Each charge is worth 1d6 lightning damage.\n\nIf you cast this spell as a reaction to taking lightning damage, roll 1d6 for every two damage dice of lightning damage taken, with a minimum of 1d6. Reduce that damage by the total rolled, then gain resistance to lightning damage. Add one charge to the weapon for each d6 rolled.\n\nThe charge lasts for as many rounds as there are damage dice in it. While it lasts, the area within 10 feet of you is electrified. Creatures that start their turn there or enter the area take 1d6 lightning damage. A creature can take this electrification damage only once per round.\n\nThe next attack that hits with the weapon deals the charge as extra lightning damage, then discharges the weapon and ends the spell. This lightning damage applies even if the attack is Blocked and is multiplied on a critical hit. If the spell ends before you make an attack, or if you lose hold of the charged weapon, you take the charge as lightning damage.",
+          "design_notes": "Oath 1 Evocation draft. One charge now explicitly means 1d6 lightning damage; the initial three charges retain the 3d6 base. A hit ends the spell and electrification can damage a creature only once per round."
+        },
+        "questions": [
+          "At what step of damage resolution does the reaction trigger? How do odd numbers of incoming dice count, and how long does the lightning resistance last?",
+          "Can the electrified area damage its caster?",
+          "If every attack misses before the charge expires, do you take the backlash? How should a ranged or thrown attack resolve losing hold of the weapon?"
+        ]
+      }
+    }
+  },
+  {
+    "file": "data/draft-spells/hex-magic.yaml",
+    "name": "Lifesight",
+    "before": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Lifesight",
+          "magic_class": [
+            "Mystic",
+            "Occult"
+          ],
+          "level": "0",
+          "casting": "Bonus action",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "Self",
+          "duration": "Until the end of your next turn",
+          "effect": "You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.\n\nWhen you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.",
+          "upgrades": "Longer Duration increases the duration by 1 round. You can choose this upgrade more than once.\n\nGreater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.\n\nPermanent Darkvision grants permanent darkvision to 60 feet. You can choose this upgrade more than once.",
+          "design_notes": "Divination cantrip proposed for both Mystic and Occult. The original three upgrades are restored for review."
+        },
+        "questions": [
+          "When should characters choose the restored upgrades?",
+          "What does a second pick of Permanent Darkvision grant?",
+          "What happens if a character learns Lifesight from both traditions?"
+        ]
+      }
+    },
+    "after": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Lifesight",
+          "magic_class": [
+            "Mystic",
+            "Occult"
+          ],
+          "level": "0",
+          "casting": "Bonus action",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "Self",
+          "duration": "Until the end of your next turn",
+          "effect": "You gain darkvision to 60 feet and can tell which creatures you can see have heartbeats. For the duration, increase the critical range of your melee attacks by 1 against creatures without heartbeats if you learned this as a Mystic cantrip, or against creatures with heartbeats if you learned it as an Occult cantrip.\n\nWhen you slay a creature while this effect lasts, permanently increase your maximum HP by 1, up to a total bonus of +2 from this cantrip.",
+          "upgrades": "At character levels 4 and 8, choose one of the following upgrades.\n\nLonger Duration increases the duration by 1 round. You can choose this upgrade more than once.\n\nGreater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.\n\nPermanent Darkvision grants permanent darkvision to 60 feet. You can choose this upgrade more than once.",
+          "design_notes": "Divination cantrip proposed for both Mystic and Occult. The original three upgrades are restored for review."
+        },
+        "questions": [
+          "What does a second pick of Permanent Darkvision grant?",
+          "What happens if a character learns Lifesight from both traditions?"
+        ]
+      }
+    }
+  },
+  {
+    "file": "data/draft-spells/hex-magic.yaml",
+    "name": "Rune of Yjs",
+    "before": {
+      "spell_review": {
+        "decision": "Author-directed draft combining Rune of Yjs with Temperance for further review.",
+        "conversion": {
+          "name": "Rune of Yjs",
+          "magic_class": "Oath",
+          "level": "1",
+          "casting": "Action",
+          "components": "Verbal, somatic",
+          "range": "Reach",
+          "duration": "3d4 rounds",
+          "effect": "Bless a creature within reach for 3d4 rounds. If it has less than 1 temporary HP during that time, it gains 2 temporary HP. While the spell lasts, it gains +1 on saves against necromancy spells and spells cast by undead or eldritch creatures.",
+          "design_notes": "Oath 1 Abjuration. This proposed replacement for Temperance uses its temporary HP rule together with the Rune of Yjs saving-throw bonus."
+        },
+        "questions": [
+          "At what point is the temporary HP threshold checked, and does any remaining temporary HP expire with the spell?"
+        ]
+      }
+    },
+    "after": {
+      "spell_review": {
+        "decision": "Author-directed draft combining Rune of Yjs with Temperance for further review.",
+        "conversion": {
+          "name": "Rune of Yjs",
+          "magic_class": "Oath",
+          "level": "1",
+          "casting": "Action",
+          "components": "Verbal, somatic",
+          "range": "Reach",
+          "duration": "3d4 rounds",
+          "effect": "Bless a creature within reach for 3d4 rounds. At the start of each of its turns, if it has less than 1 temporary HP, it gains 2 temporary HP. Any temporary HP granted by this spell disappears when the spell ends. While the spell lasts, the creature gains +1 on saves against necromancy spells and spells cast by undead or eldritch creatures.",
+          "design_notes": "Oath 1 Abjuration. This proposed replacement for Temperance uses its temporary HP rule together with the Rune of Yjs saving-throw bonus."
+        },
+        "questions": []
+      }
+    }
+  },
+  {
+    "file": "data/draft-spells/hex-magic.yaml",
+    "name": "Ward Hex",
+    "before": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Foretelling Ward",
+          "magic_class": "Mystic",
+          "level": "2",
+          "casting": "Bonus action",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "Self",
+          "duration": "1d6+1 rounds",
+          "effect": "Automatically Block the first attack that hits you before the spell ends without expending Block. The spell ends after you Block that attack.",
+          "design_notes": "Mystic 2 Abjuration draft with the previous bonus-action casting and self target."
+        },
+        "questions": [
+          "Can the ward Block an attack that normally cannot be Blocked, and does it use a reaction?"
+        ]
+      }
+    },
+    "after": {
+      "spell_review": {
+        "decision": "Author-directed rewrite for further review.",
+        "conversion": {
+          "name": "Foretelling Ward",
+          "magic_class": "Mystic",
+          "level": "2",
+          "casting": "Bonus action",
+          "components": "Verbal, Somatic; one free casting hand",
+          "range": "Self",
+          "duration": "1d6+1 rounds",
+          "effect": "For the duration, automatically Block the first attack that hits you each round without expending Block.",
+          "design_notes": "Mystic 2 Abjuration draft. The author clarified that protection refreshes each round during the existing 1d6+1-round duration; using a Block no longer ends the ward."
+        },
+        "questions": [
+          "Can the ward Block an attack that normally cannot be Blocked, and does it use a reaction?"
+        ]
+      }
+    }
+  },
+  {
+    "file": "data/spell-review/creature-source-spells.yaml",
+    "name": "Searing Retort",
+    "before": {
+      "review": {
+        "status": "draft",
+        "decision": "Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not been added to the normal spell list.",
+        "conversion": {
+          "name": "Searing Retort",
+          "magic_class": "Occult",
+          "level": "3",
+          "casting": "Reaction to a spell or magical ability being cast on you or targeting you",
+          "range": "Self; the responding spell retains its own range",
+          "components": "Verbal, somatic",
+          "duration": "Instantaneous",
+          "effect": "When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2 spell you know whose normal casting time is an action or bonus action. Your responding spell is delivered at the same time as the incoming effect is received.",
+          "design_notes": "Proposed school: unresolved for the revised spell-response mechanism; the former fire-retaliation draft used Evocation. The author replaced the fire-damage retaliation with a simultaneous spell response. Its payment and targeting details remain below for review."
+        },
+        "related_spells": [
+          {
+            "name": "Hellfire",
+            "group": "Occult spells",
+            "notes": "A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would still need separate slot costs and triggers."
+          }
+        ],
+        "questions": [
+          "Does Searing Retort’s level-3 slot also pay for the responding level-2 spell, or is a second slot required?",
+          "Must the responding spell target the incoming caster or may it use any normally legal target, including yourself?",
+          "Which components of the responding spell must be supplied, and how are simultaneous effects resolved if one would incapacitate its caster?",
+          "Which spell type or school should the revised spell-response mechanism use?"
+        ]
+      }
+    },
+    "after": {
+      "review": {
+        "status": "draft",
+        "decision": "Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not been added to the normal spell list.",
+        "conversion": {
+          "name": "Searing Retort",
+          "magic_class": "Occult",
+          "level": "3",
+          "casting": "Reaction to a spell or magical ability being cast on you or targeting you",
+          "range": "Self; the responding spell retains its own range",
+          "components": "Verbal, somatic",
+          "duration": "Instantaneous",
+          "effect": "When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2 spell you know whose normal casting time is an action or bonus action. Your responding spell is delivered at the same time as the incoming effect is received. The responding spell must target either yourself or the source of the incoming spell or magical effect, and must otherwise have a legal target within its normal range.",
+          "design_notes": "Proposed school: unresolved for the revised spell-response mechanism; the former fire-retaliation draft used Evocation. The author replaced the fire-damage retaliation with a simultaneous spell response. Its payment and targeting details remain below for review."
+        },
+        "related_spells": [
+          {
+            "name": "Hellfire",
+            "group": "Occult spells",
+            "notes": "A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would still need separate slot costs and triggers."
+          }
+        ],
+        "questions": [
+          "Does Searing Retort’s level-3 slot also pay for the responding level-2 spell, or is a second slot required?",
+          "Which components of the responding spell must be supplied, and how are simultaneous effects resolved if one would incapacitate its caster?",
+          "Which spell type or school should the revised spell-response mechanism use?"
+        ]
+      }
+    }
+  },
+  {
+    "file": "data/spell-review/creature-source-spells.yaml",
+    "name": "Heat Clamp",
+    "before": {
+      "review": {
+        "status": "draft",
+        "decision": "Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has not been added to the normal spell list.",
+        "conversion": {
+          "name": "Heat Clamp",
+          "magic_class": "Occult",
+          "level": "3",
+          "casting": "Action",
+          "range": "60 feet",
+          "components": "Verbal, somatic, material (an iron filing and a live flame)",
+          "duration": "Concentration, up to 1 hour",
+          "effect": "Choose one manufactured metal object you can see within range. Each creature touching its metal surface takes 1d6 fire damage. The pulse damage increases by 1d6 each round, to a maximum of 3d6. On each later turn, you may spend a bonus action to repeat the current pulse damage if the object is within range and you can see it. Contact between pulses causes no damage. The magic cools the object when concentration ends and never damages the object itself.\n\nA creature damaged while holding or wearing the object makes a Constitution save against your spell DC. On failure it immediately drops the object if it can simply let go of it. If it cannot drop the object, it has disadvantage on attacks and skill checks until the start of your next turn. A successful save still leaves the fire damage. The spell makes no attack and cannot be Blocked. If multiple versions heat the same object, only the one most recently cast can deal damage or impose the associated penalty. Spend a 3rd-level or higher spell slot.",
+          "design_notes": "Proposed type: Transmutation, concentration. The author requested Occult 3, damage that ramps from 1d6 to 3d6 by 1d6 per round, and longer concentration with higher slots. The other object-contact, pulse, save and range restrictions are retained.",
+          "higher_levels": "The maximum concentration duration is 2 hours with a level-4 slot, 4 hours with a level-5 slot, or 8 hours with a level-6 slot."
+        },
+        "related_spells": [
+          {
+            "name": "Power Word: Rust",
+            "group": "Mystic spells",
+            "notes": "High-level equipment-damage area spell. Heat Clamp instead affects creatures contacting one intact object."
+          }
+        ],
+        "questions": [
+          "Does the damage ramp follow elapsed rounds even when the caster skips a bonus-action pulse, or only rounds in which a pulse is used?",
+          "Confirm retaining the existing range, sight, dropping-the-object save and attack/skill disadvantage rules with the new duration."
+        ]
+      }
+    },
+    "after": {
+      "review": {
+        "status": "draft",
+        "decision": "Rewritten as The Great Infernal Rune from the author’s new specification. The upgrade options and remaining procedures are proposals for further review; no active spell is added.",
+        "conversion": {
+          "name": "The Great Infernal Rune",
+          "magic_class": "Occult",
+          "level": "3",
+          "casting": "Action",
+          "range": "60 feet",
+          "components": "Verbal, somatic, material (an iron filing and a live flame)",
+          "duration": "Concentration, up to 1 hour",
+          "effect": "Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.\n\nThe affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.\n\nYou can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.",
+          "higher_levels": "With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell slot, it is 1 day. A level-6 casting may apply one additional upgrade to that casting beyond the upgrades you have learned through the resting procedure.",
+          "upgrades": "Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels. The extra upgrade on a level-6 casting can bring that casting to four upgrades after all three learning procedures.\n\nChosen Hands. When you create the rune, choose one creature that is not harmed by its heat. You may learn this upgrade more than once; each pick lets you choose one additional creature.\n\nDistant Brand. Increase the rune's casting range by 30 feet. You may learn this upgrade more than once.\n\nGentle Forge. When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose a different cap for each casting. Choose this upgrade only once.",
+          "design_notes": "Proposed type: Transmutation, concentration. The author requested continuous heating, an owner’s initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations and sacrifice-based upgrade learning. Constitution is retained from the former draft as the proposed save ability. Chosen Hands, Distant Brand and Gentle Forge are newly proposed options for the requested three-option menu. Once-per-round contact timing, rounding the level-6 duration to the level-5 duration, and applying its extra upgrade only to that casting are drafting choices that require confirmation; they are not established rules. The former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed."
+        },
+        "related_spells": [
+          {
+            "name": "Power Word: Rust",
+            "group": "Mystic spells",
+            "notes": "High-level equipment-damage area spell. The Great Infernal Rune instead heats one intact object continuously."
+          }
+        ],
+        "questions": [
+          "Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?",
+          "Which saving throw should the owner make? The draft retains Constitution from the previous version; what establishes ownership, and how is an object with multiple owners handled?",
+          "Does the level-6 extra upgrade apply only to that casting, or permanently add a fourth learned upgrade? Should level 6 retain the level-5 one-day duration?",
+          "Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice must meet any power threshold.",
+          "How is the spell level of a sacrificed wizard’s spellbook determined?"
+        ]
+      }
+    }
+  },
+  {
+    "file": "data/ability-review/elves.yaml",
+    "name": "Arcane Sweep",
+    "before": {
+      "proposed_destination": "Mystic spell proposal; existing Arcane spell comparison",
+      "findings": "Cone of fire already occupies this effect area in Arcane; the source NPC's fixed damage and daily uses are not a spell specification.",
+      "review": {
+        "status": "needs-design",
+        "author_response": "mystic spell (sweep mechanic)",
+        "decision": "Review the sweep delivery idea against the existing fire-cone spell before making a Mystic version.",
+        "questions": [
+          "Does the proposal need a new tradition or a different delivery mechanic?"
+        ]
+      }
+    },
+    "after": {
+      "proposed_destination": "Mystic 3 spell proposal: Wind-slice Slash",
+      "findings": "The proposed spell changes the source fire cone into a weapon-based flat slice. The normal NPC Arcane Sweep and its daily uses remain unchanged. The new rules and additional upgrades need author review.",
+      "review": {
+        "status": "draft",
+        "author_response": "mystic spell (sweep mechanic)",
+        "decision": "Rewritten as the requested Mystic 3 Wind-slice Slash proposal. Its native spell card and seven upgrade options remain in Pending reviews for further decisions; the original creature ability stays unchanged.",
+        "questions": [
+          "How is the first half of the flat cone chosen: by distance, by a half of its area, or by selecting half of the affected creatures?",
+          "What damage does a successful Dexterity save or Block avoid, and what Block DC does the spell use?",
+          "Does weapon damage mean only the weapon’s base damage dice or its full normal attack damage, including attribute bonuses?",
+          "Confirm Long Arc’s proposed formula of adding reach beyond 5 feet to the base 15-foot arc.",
+          "Confirm the three additional proposed upgrades and whether upgrade picks change immediately when weapon-group proficiency changes."
+        ],
+        "conversion": {
+          "name": "Wind-slice Slash",
+          "magic_class": "Mystic",
+          "level": "3",
+          "casting": "Action",
+          "components": "Verbal, somatic, material (a slashing weapon you wield)",
+          "range": "Self, 15-foot flat cone",
+          "duration": "Instantaneous",
+          "effect": "Sweep a slashing weapon you wield to send a slice through a flat 15-foot cone. The arc is flat rather than a three-dimensional volume. Creatures in the first half of the cone, chosen by you, can only make a Dexterity save against your spell DC. Creatures in the second half may make that save or Block.\n\nThe slice deals 3d10 + the weapon's damage + your casting bonus, using the weapon's damage type. The attack counts as magical.",
+          "upgrades": "Gain one upgrade for each distinct weapon group you are proficient with that contains at least one slashing weapon. The following options are proposals; this schedule uses weapon-group proficiency, not character level.\n\nRuinous Edge. A critical failure on a save or Block check against this spell is treated as a critical hit against that creature.\n\nLong Arc. Increase the cone's length by the amount that the weapon's reach exceeds 5 feet. Choose this upgrade only once.\n\nWounding Sweep. Apply all of the weapon's on-hit effects to each target that fails its save or Block check.\n\nGreater Cleave. Increase the spell's damage by 1d10. You may choose this upgrade more than once.\n\nGuarded Sweep. Choose one creature in the cone to be unaffected by the slice. Choose this upgrade only once.\n\nDriving Cut. Each target that fails its save or Block check is pushed 5 feet directly away from you. Choose this upgrade only once.\n\nStaggering Cut. Each target that fails its save or Block check has its movement speed reduced by 5 feet until the start of your next turn. Choose this upgrade only once.",
+          "design_notes": "Proposed type: Evocation. The author supplied the Mystic 3 flat-cone, slashing-weapon delivery, damage and four upgrade concepts. Guarded Sweep, Driving Cut and Staggering Cut are the three additional requested proposals. Long Arc’s reach formula is a proposed interpretation and remains a question. The base successful-save/Block outcomes and the geometry of the chosen first half have not been settled."
+        }
+      }
+    }
+  },
+  {
+    "file": "data/ability-review/elves.yaml",
+    "name": "Threshold Climb",
+    "before": {
+      "findings": "The source requires concentration and support at expiry; existing transformations bundle additional benefits."
+    },
+    "after": {
+      "findings": "Similar current spells exist: Aspect of the Weaver supplies wall/ceiling movement through its Wall-crawler option, and Lesser Gift of the Spider Queen also grants wall-walking within a broader buff. Neither is identical to the standalone hands-free 35-foot climb for 10 minutes. The author rejected this separate proposal; the existing spells and source creature ability remain unchanged."
+    }
+  }
+]

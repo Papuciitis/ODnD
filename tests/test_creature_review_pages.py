@@ -1,4 +1,6 @@
 """Archived extraction documents retain their complete rules and source links."""
+
+from tests.fixture_data import FixtureTestCase
 from html.parser import HTMLParser
 import importlib
 from pathlib import Path
@@ -22,9 +24,9 @@ class ReviewHTML(HTMLParser):
         if 'id' in attrs: self.ids.append(attrs['id'])
 
 
-class CreatureReviewPageTests(unittest.TestCase):
+class CreatureReviewPageTests(FixtureTestCase):
     def renderer(self):
-        return importlib.import_module('creature_review_pages')
+        return importlib.import_module('odnd.reviews.creature_review_pages')
 
     def test_ability_details_keep_nested_versions_and_use_working_reader_links(self):
         source = '''# Review

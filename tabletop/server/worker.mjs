@@ -61,7 +61,11 @@ export class TabletopRoom {
       }
       const actor=request.headers.get('Authorization') || request.headers.get('CF-Connecting-IP') || 'guest';
       this.rate(actor);
-      return await roomRequest(this.service,request,match[2],()=>this.broadcast());
+      return await roomRequest(this.service,request,match[2],change=>{
+        if (change?.deleted) {
+          for (const ws of this.ctx.getWebSockets()) {try {ws.close(1008,'The DM deleted this table.');} catch {}}
+        } else return this.broadcast();
+      });
     } catch (error) {return failure(error);}
   }
   async webSocketMessage(ws,message) {
@@ -96,7 +100,7 @@ export default {
     if(!url.pathname.startsWith('/api/'))return env.ASSETS ? env.ASSETS.fetch(request) : json({error:'Endpoint not found.'},404);
     const origin=request.headers.get('Origin');
     if (!originAllowed(origin,env,url.origin)) return json({error:'This website is not enabled for the tabletop server.'},403);
-    const headers={'Vary':'Origin','Access-Control-Allow-Methods':'GET, POST, OPTIONS',
+    const headers={'Vary':'Origin','Access-Control-Allow-Methods':'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers':'Content-Type, Authorization','Access-Control-Max-Age':'600'};
     if (origin) headers['Access-Control-Allow-Origin']=origin;
     if (request.method==='OPTIONS') return new Response(null,{status:204,headers});

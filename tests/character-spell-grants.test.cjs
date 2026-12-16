@@ -50,7 +50,7 @@ test('an explicitly manual cantrip offers its rule cost and never a free cast',(
   assert.deepEqual(plain(options.map(row=>row.poolId)),['feat:manual']);
 });
 
-const catalog=require('./helpers/catalog.cjs')(),manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8')),metadata=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+const catalog=require('./helpers/catalog.cjs')(),metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
 test('the five migrated feats use declarations and their saved spell choice keys',()=>{
   for(const [name,keys] of [['Innate magic',['ability','learn-cantrip','casting-ability']],['Invoke dark powers',['learn-cantrip']],['Veil-magic',['learn-cantrip','learn-first','learn-third']],['Waeld-soul',['learn-second']],['Forbidden magic',['learn-forbidden']]]){
     const entry=catalog.find(section=>section.key==='feats').entries.find(entry=>entry.name===name);

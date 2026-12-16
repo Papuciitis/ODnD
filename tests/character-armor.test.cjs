@@ -7,13 +7,12 @@ const path = require('node:path');
 const vm = require('./helpers/context.cjs');
 const root = path.resolve(__dirname, '..');
 const catalog = require('./helpers/catalog.cjs')();
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site/data/catalog-manifest.json'), 'utf8'));
-const metadata = JSON.parse(fs.readFileSync(path.join(root, 'site', manifest.builder), 'utf8'));
+const metadata = require('./helpers/compiled-assets.cjs').fixture().metadata;
 const plain = value => JSON.parse(JSON.stringify(value));
 
 function setup(className = 'Fighter', raceName = '', level = 1) {
   const context = vm.createContext({crypto: require('node:crypto').webcrypto});
-  for (const name of ['magic-items', 'character-state', 'character-effects', 'character-equipment',
+  for (const name of ['entry-order', 'magic-items', 'character-state', 'character-effects', 'character-equipment',
     'character-casting', 'character-prerequisites', 'character-automation', 'character-feats', 'character-rules', 'character-builder']) {
     vm.runInContext(fs.readFileSync(path.join(root, 'web', name + '.js'), 'utf8'), context);
   }

@@ -1,0 +1,202 @@
+section: spells
+entries:
+- name: Runic Blink
+  id: arcane_runic_blink
+  group: arcane
+  lvl: '2'
+  types: [conjuration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 30 feet
+  duration: Instantaneous
+  effect: |-
+    Teleport to an unoccupied space within range that you can see.
+  higher_levels: |-
+    For each spell-slot level above 2, increase the range by 20 feet.
+- name: Force-Marked Shot
+  id: arcane_force_marked_shot
+  group: arcane
+  lvl: '2'
+  types: [conjuration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Self
+  duration: 2d3 rounds
+  effect: |-
+    Mark a ranged weapon you wield. While wielding it for the duration, gain +1 to Block checks and Perception checks. The next attack you make with it gains +2d8 force damage, +2 Block DC and +1 critical range. The spell ends after that attack.
+  higher_levels: |-
+    For each spell-slot level above 2, add 1d8 to the bonus damage and extend the duration by 2d3 rounds. With a slot of level 4 or higher, the Block DC bonus becomes +3.
+- name: Njorn's Frost Rune
+  id: arcane_njorns_frost_rune
+  group: arcane
+  lvl: '3'
+  types: [necromancy, evocation, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 30 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Mark one 10-foot-square surface area within range with a frost rune. A creature that enters the marked area for the first time on a turn or starts its turn there takes 1d8 cold damage and has disadvantage on Dexterity saves while in the area.
+
+    You can break the rune as a bonus action or reaction. Creatures then in the marked area make a Dexterity save. On a failure, they take 2d10 cold damage and have disadvantage on saves against spells for 1d10 rounds. The rune then ends. You can maintain only one rune at a time.
+  higher_levels: |-
+    For each spell-slot level above 3, add 1d8 to the ongoing damage and 1d10 to the breaking damage. With a slot of level 5 or higher, the marked square may be 15 feet on each side.
+- name: Runelight
+  id: oath_runelight
+  group: oath
+  lvl: '0'
+  types: [evocation]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Touch
+  duration: 1 minute
+  effect: |-
+    Touch an object and make it shed light of a color you choose in a 30-foot radius for the duration. If the object is a projectile, its next hit before the spell ends deals an extra 1d3 radiant damage, then the light ends. Only one object can carry your Runelight at a time.
+  upgrades:
+    meta:
+      name: Upgrades
+      id: upgrades
+      desc: At character levels 3, 7 and 11, choose one upgrade.
+    items:
+    - name: Greater Radiance and Duration
+      id: radiance_and_duration
+      desc: Increase the radiant die one size and the duration by 1 minute. You can choose this upgrade more than once.
+      type: multi
+    - name: Melee Spell Attack
+      id: melee_spell_attack
+      desc: You can cast Runelight as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.
+      type: solo
+- name: Yjs's Returning Rune
+  id: oath_yjss_returning_rune
+  group: oath
+  lvl: '5'
+  types: [abjuration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 30 feet
+  duration: Instantaneous
+  effect: |-
+    Mark a 10-foot-square area within range. Creatures in it that died within the past round return to life at 0 HP. Then heal all creatures in the area for 2d10 HP. Each affected creature may also remake one save against one ongoing effect on it.
+  higher_levels: |-
+    With a level-6 spell slot, increase healing by 1d10 and extend the revival window by 1 round.
+- name: Distracting Curse
+  id: occult_distracting_curse
+  group: occult
+  lvl: '1'
+  types: [enchantment, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 15 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    One creature within range must make a Wisdom save. On a failure, it takes a 1d3 penalty to attack rolls and skill checks for the duration. You can affect only one creature with this spell at a time. A new successful casting ends your previous casting. This penalty cannot stack with another casting of this spell.
+  higher_levels: |-
+    For each spell-slot level above 1, increase the range by 15 feet.
+- name: Noth's Malediction
+  id: occult_noths_malediction
+  group: occult
+  lvl: '2'
+  types: [abjuration, necromancy, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 15 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    One creature within range must make a Charisma save. On a failure, reduce its spell, ability, maneuver and Block DCs by 1d3 for the duration. Roll the penalty once when the spell takes effect. Only one creature can be affected by your casting at a time, and multiple castings cannot stack on it.
+  higher_levels: |-
+    With a slot of level 3 or higher, the range is 60 feet. With a slot of level 4 or higher, the penalty is 1d4.
+- name: Paralyzing Sigil
+  id: occult_paralyzing_sigil
+  group: occult
+  lvl: '2'
+  types: [necromancy, concentration]
+  casting: Action and bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 25 feet
+  duration: Concentration, up to 1 minute
+  effect: |-
+    One creature within range makes a Constitution or Wisdom save, choosing which to use. On a failure, it is Paralyzed for the duration. At the start of each of its turns, it repeats the save, ending the spell on a success.
+  higher_levels: |-
+    For each spell-slot level above 2, increase the range by 15 feet.
+- name: Savat's Desperate Rune
+  id: occult_savats_desperate_rune
+  group: occult
+  lvl: '4'
+  types: [evocation, necromancy]
+  casting: Action
+  components: Verbal, Somatic; one free casting hand
+  range: Self
+  duration: 1 minute or until all power dice are spent
+  effect: |-
+    Make a death save and lock that death save slot on a failure. Restore 2d20 HP, remake one save against each ongoing negative effect or condition that permits a save, and gain five d4 power dice for the duration.
+
+    Before a melee or thrown weapon damage roll, a spell damage roll, or an Athletics check, you may expend one power die. If you do, roll all power dice you currently have, add their total to that roll, then remove the expended die. Unused power dice disappear when the spell ends. A new casting replaces the old pool.
+  higher_levels: |-
+    With a level-6 spell slot, begin with six d4 power dice instead.
+- name: Shadow Decoy
+  id: occult_shadow_decoy
+  group: occult
+  lvl: '4'
+  types: [illusion, concentration]
+  casting: Action
+  components: Verbal, Somatic; one free casting hand
+  range: 25 feet
+  duration: Concentration, up to 2d6 rounds
+  effect: |-
+    Create a semi-illusory copy of yourself in an unoccupied space within range. It has your current HP when created, takes a -3 penalty to skill checks and saves, deals half your damage, takes triple damage, and has no rest dice. It cannot cast spells above level 2 or spend your resources.
+
+    It acts as you direct on your turn, using your action and movement allowances instead of gaining an independent turn, and does not share its senses with you. It vanishes at 0 HP or when this spell ends.
+  higher_levels: |-
+    For each spell-slot level above 4, grant the decoy 20 additional maximum and current HP and increase the duration by 2d6 rounds. With a slot of level 6, it also shares its senses with you.
+- name: Death Omen
+  id: occult_death_omen
+  group: occult
+  lvl: '1'
+  types: [necromancy]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: 30 feet
+  duration: Instantaneous
+  effect: |-
+    One creature within range makes a Constitution save. On a failure, it takes 1d10 poison damage and 1d10 necrotic damage. On a critical failure, it must also make a death save and takes 1 damage to Fatigue. On a successful save, the spell has no effect.
+  higher_levels: |-
+    For each spell-slot level above 1, add an extra 1d10 to one of the damage types.
+- name: Brief Vanishing
+  id: occult_brief_vanishing
+  group: occult
+  lvl: '1'
+  types: [illusion, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic
+  range: Self
+  duration: Concentration, up to 1d3 rounds
+  effect: |-
+    Become invisible for 1d3 rounds. Attacking, casting another spell, or using an object from your person or inventory ends the spell. Disturbing objects, leaving tracks, smells and noise can still reveal your presence as the GM decides. Casting this spell again briefly makes you visible before the new invisibility begins.
+  higher_levels: |-
+    For each spell-slot level above 1, increase the duration by 1 round.
+- name: Sanguine Blade
+  id: occult_sanguine_blade
+  group: occult
+  lvl: '1'
+  types: [transmutation]
+  casting: Action
+  components: Verbal, Somatic; one free casting hand
+  range: The weapon's range
+  duration: Instantaneous
+  effect: |-
+    Enchant a piercing or slashing weapon and make an attack with it against a target within its range. The attack gains a +1 bonus to hit and deals an extra 1d10 damage of the same type as the attack, piercing or slashing. The target has disadvantage on its Block check against this attack.
+
+    If the attack hits and is not Blocked, the target makes a Constitution save. On a failure, it gains Bleed. On a critical failure, the attack instead becomes a critical hit. Multiply the extra damage on a critical hit. If the attack was already a critical hit and the target critically fails the save, stack the critical multipliers. For example, a ×2 critical hit becomes ×3.
+- name: Warping Circle
+  id: occult_warping_circle
+  group: occult
+  lvl: '2'
+  types: [abjuration, concentration]
+  casting: Bonus action
+  components: Verbal, Somatic; one free casting hand
+  range: Touch
+  duration: Concentration, up to 1 minute
+  effect: |-
+    Mark a 10-foot-diameter circle on a surface adjacent to or beneath you. Ethereal creatures in the circle lose immunity and resistance to physical damage, and lose resistance to cold, acid and lightning damage, while they remain inside it.
+  higher_levels: |-
+    For each spell-slot level above 3, increase the diameter by 5 feet. With a slot of level 4 or higher, undead in the circle also lose poison and acid resistance and immunity. With a slot of level 5 or higher, eldritch creatures in it lose psychic resistance, while psychic immunity becomes resistance instead.

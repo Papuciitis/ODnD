@@ -1,0 +1,1687 @@
+{
+  "kind": "shadowwarp-reviewed-version-history-recovery",
+  "repository_head_at_investigation": "22286755f8ea7718b1f48d6b9fa11342baa1a342",
+  "conclusion": "The third reviewed version is the existing Shadowwarp entry (occult_shadowwarp), not a newly synthesized three-mode spell. Restore the 1c66d93/d4d431b source entry, retaining Dec 7 level/range/refund changes and Dec 9 higher-level progression.",
+  "identification_evidence": [
+    "The initial review compares workbook row332 shadow warp against both existing entries because title_key removes spaces. Thus it visibly contains workbook smoke form, level1 Shadow Warp repeated blinks, and Shadowwarp long-distance warp with sigils/refund.",
+    "The saved Dec7 follow-up identifies the accepted combined spell as (the shawwarp one), asks for level3/500ft/refund-on-4, and says the rest should stay. 0e8fb0c changes exactly that existing entry.",
+    "The saved Dec9 feedback changes only higher_levels. 1c66d93 preserves all other Shadowwarp fields.",
+    "The renderer labels the source side Spreadsheet version and the other side Current site version, then renders each of the two current-spell references independently. It has no synthesized combined-card branch.",
+    "0a15748 is the first of these snapshots with the appended Shadow Steps and Smoke Form modes; those did not belong to the earlier reviewed Shadowwarp option."
+  ],
+  "terminology_limit": "The historical UI did not literally label a card Combined. The user and preserved feedback call the third displayed existing entry combined and identify it by its unspaced name; the content is recoverable without inventing a merge.",
+  "recommended_entry_source": {
+    "commit": "1c66d93c14829456cd7fe0adad36d313df3f722f",
+    "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+    "line_start": 85,
+    "blob": "f200a92e99039f82b84801cfcb8cb2b5b4f4a479",
+    "entry": {
+      "name": "Shadowwarp",
+      "id": "occult_shadowwarp",
+      "group": "occult",
+      "lvl": "3",
+      "types": [
+        "conjuration"
+      ],
+      "casting": "Full round action",
+      "components": "Somatic",
+      "duration": "Instant",
+      "range": "Self, 500 ft",
+      "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+      "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+    }
+  },
+  "recovered_yaml": "C:\\Users\\NaurisKrišjānis\\Documents\\Vara-DnD\\.task-tools\\shadow-followup-2026-12-10\\recovered-shadowwarp.yaml",
+  "feedback": [
+    {
+      "commit": "0a15748bf08f0c0407b44e778e40f00c1f4a28cd",
+      "path": "reference/reviews/2026-12-07/pending-review-feedback.json",
+      "json_pointer": "$.records[108]",
+      "record": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "more-review",
+        "notes": "combined version is actually quite neat. we will discuss this IRL when we meet."
+      }
+    },
+    {
+      "commit": "0a15748bf08f0c0407b44e778e40f00c1f4a28cd",
+      "path": "reference/reviews/2026-12-07-followup-feedback/pending-review-feedback.json",
+      "json_pointer": "$.records[15]",
+      "record": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "more-review",
+        "notes": "the combined spell should be accepted(the shawwarp one) but it should be changed to level 3, with the initial range being 500, eventually reaching 5 miles at lvl 6. The 1d4 chance dice should say \"On a 4\" instea of 1 so it fits the normal crit stuff(biggest number = best) the rest should stay."
+      }
+    },
+    {
+      "commit": "0a15748bf08f0c0407b44e778e40f00c1f4a28cd",
+      "path": "reference/reviews/2026-12-09/odnd-dev-feedback.json",
+      "json_pointer": "$.records[32]",
+      "record": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "more-review",
+        "notes": "changer higher level to:\nAt 4th level, increase range to 1000ft\nAt 5th level, increase range to 1 mile\nAt 6th level, increase range to 5 miles"
+      }
+    },
+    {
+      "commit": "0a15748bf08f0c0407b44e778e40f00c1f4a28cd",
+      "path": "reference/reviews/2026-12-10/odnd-dev-feedback.json",
+      "json_pointer": "$.records[8]",
+      "record": {
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "group": "Spreadsheet · Occult",
+        "name": "shadow warp",
+        "decision": "approved",
+        "notes": "combined version is approved and should be made main site version."
+      }
+    }
+  ],
+  "history": [
+    {
+      "short_commit": "03a2edc",
+      "commit": "03a2edcedbc407b7690fd82772d5127ca4d5e126",
+      "commit_description": "2026-12-06 21:44:56 +0200 Compare workbook spells and add editable pending review notes",
+      "sources": [
+        {
+          "commit": "03a2edcedbc407b7690fd82772d5127ca4d5e126",
+          "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+          "line_start": 192,
+          "blob": "215fdf2dc823858b3cda2a5a23f7227b43b36679",
+          "entry": {
+            "name": "Shadow warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          },
+          "source_excerpt": "- name: Shadow warp\n  id: occult_shadow_warp\n  group: occult\n  lvl: '1'\n  types: [Occult 1, Teleportation]\n  casting: 1 action\n  components: Somatic\n  range: conditional, 60 ft.\n  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,\n    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus\n    action spent. For the duration, you can blink between two shadows or dark areas as a free action,\n    once per turn. The distance between the two can be up to 60 feet.\n"
+        },
+        {
+          "commit": "03a2edcedbc407b7690fd82772d5127ca4d5e126",
+          "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+          "line_start": 86,
+          "blob": "a51d2068df56a3093b8ea2653c63af487683e2d9",
+          "entry": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "5",
+            "types": [
+              "Conjuration",
+              "Occult 5"
+            ],
+            "casting": "full round action",
+            "components": "Somatic",
+            "duration": "instant",
+            "range": "self, 1000 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 6th, range is extended to 5 miles."
+          },
+          "source_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '5'\n  types: [Conjuration, Occult 5]\n  casting: full round action\n  components: Somatic\n  duration: instant\n  range: self, 1000 ft\n  effect: |-\n    As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\n    When not observed by other creatures, can be done as a reaction.\n\n    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\n    When cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.\n  higher_levels: At 6th, range is extended to 5 miles.\n"
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 332,
+          "cells": {
+            "A": "occult",
+            "B": "1",
+            "C": "shadow warp",
+            "D": "conjuration, transmutation, evocation",
+            "E": "action",
+            "F": "somatic",
+            "G": "self",
+            "H": "1 round",
+            "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+            "J": "Per spell slot above 1st, increase duration by 1 round."
+          }
+        },
+        {
+          "row": 353,
+          "cells": {
+            "A": "occult",
+            "B": "2",
+            "C": "shadow blink",
+            "D": "illusion, conjuration",
+            "E": "action",
+            "F": "somatic, focus",
+            "G": "60ft",
+            "I": "As an action, while in shadow or darkness, warp and blink to another dark or shadowy point within range. It can be a point you are aware of, but the spell fizzles if the target point is illuminated in bright light.",
+            "J": "Per spell slot lvl above 2nd, increase range by 60ft."
+          }
+        }
+      ],
+      "explicit_aliases": [
+        {
+          "row": 353,
+          "name": "shadow blink",
+          "certainty": "possible",
+          "targets": [
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadow warp",
+              "group": "Occult spells"
+            }
+          ],
+          "reason": "Possible counterparts; confirm identity before choosing a version. Shadowwarp: Both blink to an aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site is level5 1000-ft full-round warp with sigils and refund chance. Could be related separate tiers. Shadow warp: Both blink between shadows, but site level1 channels repeated free-action blinks and already has same-name source row332 (whose rules instead become smoke). Requires author choice; do not silently remap."
+        }
+      ],
+      "reconstructed_review": {
+        "name": "shadow warp",
+        "group": "Spreadsheet · Occult",
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "details": {
+          "review_kind": "spreadsheet-comparison",
+          "review_status": "needs-design",
+          "review_decision": "Choose the spreadsheet version, the current site version, or a revision combining them. No replacement has been approved.",
+          "level": "1",
+          "review_spreadsheet": {
+            "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+            "original_file": "dnd spreadsheet (1).xlsx",
+            "sha256": "3ef29978374b6fba3d3748bcdbe5b7010cfa418571f643d42e0c75966da737da",
+            "sheet": "spells",
+            "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A332:M332",
+            "row": 332,
+            "headers": {
+              "A": "class of magic",
+              "B": "level",
+              "C": "name",
+              "D": "type",
+              "E": "casting",
+              "F": "components",
+              "G": "range",
+              "H": "duration",
+              "I": "effect text",
+              "J": "higher level",
+              "K": "passive",
+              "L": "upgrades",
+              "M": "creatures_displayed"
+            },
+            "cells": {
+              "A": "occult",
+              "B": "1",
+              "C": "shadow warp",
+              "D": "conjuration, transmutation, evocation",
+              "E": "action",
+              "F": "somatic",
+              "G": "self",
+              "H": "1 round",
+              "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "J": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          "review_current_spells": [
+            {
+              "name": "Shadow warp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            }
+          ]
+        }
+      },
+      "generator_note": "Executed the original historical apply_spreadsheet_review on its preserved full worksheet and aliases, with the two relevant authored source entries projected as Occult spells. This reconstructs candidate selection; no build or live source mutation.",
+      "renderable_spells": [
+        {
+          "name": "Shadow warp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+          "details": {
+            "name": "Shadow warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          }
+        },
+        {
+          "name": "Shadowwarp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+          "details": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "5",
+            "types": [
+              "Conjuration",
+              "Occult 5"
+            ],
+            "casting": "full round action",
+            "components": "Somatic",
+            "duration": "instant",
+            "range": "self, 1000 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 6th, range is extended to 5 miles."
+          }
+        }
+      ],
+      "data_name_search": "03a2edc:data/draft-spells/lvl-1-occult-spells.yaml:192:- name: Shadow warp\n03a2edc:data/draft-spells/lvl-5-occult-spells.yaml:86:- name: Shadowwarp\n",
+      "historical_renderer_output": {
+        "source": "03a2edcedbc407b7690fd82772d5127ca4d5e126:web/geomancy-review.js",
+        "method": "Executed historical GeomancyReview.renderEntry with literal original-field payload capture; no browser, live build, or server.",
+        "headings": [
+          "Spreadsheet version",
+          "shadow warp",
+          "Current site version",
+          "Shadow warp · Occult spells",
+          "Shadowwarp · Occult spells"
+        ],
+        "rendered_versions": [
+          {
+            "name": "shadow warp",
+            "group": "Spreadsheet · Occult",
+            "source": "../reference/spells/workbook/spells.json#spells!C332",
+            "details": {
+              "magic_class": "occult",
+              "level": "1",
+              "type": "conjuration, transmutation, evocation",
+              "casting": "action",
+              "components": "somatic",
+              "range": "self",
+              "duration": "1 round",
+              "effect": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "higher_levels": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          {
+            "name": "Shadow warp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+            "details": {
+              "name": "Shadow warp",
+              "id": "occult_shadow_warp",
+              "group": "occult",
+              "lvl": "1",
+              "types": [
+                "Occult 1",
+                "Teleportation"
+              ],
+              "casting": "1 action",
+              "components": "Somatic",
+              "range": "conditional, 60 ft.",
+              "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+            }
+          },
+          {
+            "name": "Shadowwarp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+            "details": {
+              "name": "Shadowwarp",
+              "id": "occult_shadowwarp",
+              "group": "occult",
+              "lvl": "5",
+              "types": [
+                "Conjuration",
+                "Occult 5"
+              ],
+              "casting": "full round action",
+              "components": "Somatic",
+              "duration": "instant",
+              "range": "self, 1000 ft",
+              "effect": "As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.",
+              "higher_levels": "At 6th, range is extended to 5 miles."
+            }
+          }
+        ],
+        "visible_original_version_count": 3,
+        "combined_label_present": false
+      }
+    },
+    {
+      "short_commit": "9cce7d8",
+      "commit": "9cce7d8cece3ffebdccfee45bf150ea596927fb3",
+      "commit_description": "2026-12-07 19:38:42 +0200 Apply author spell approvals and resolve pending reviews",
+      "sources": [
+        {
+          "commit": "9cce7d8cece3ffebdccfee45bf150ea596927fb3",
+          "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+          "line_start": 189,
+          "blob": "52410689779db4fcce526a1090051d87e8cb6622",
+          "entry": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          },
+          "source_excerpt": "- name: \"Shadow Warp\"\n  id: occult_shadow_warp\n  group: occult\n  lvl: '1'\n  types: [Occult 1, Teleportation]\n  casting: 1 action\n  components: Somatic\n  range: \"Conditional, 60 ft.\"\n  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,\n    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus\n    action spent. For the duration, you can blink between two shadows or dark areas as a free action,\n    once per turn. The distance between the two can be up to 60 feet.\n"
+        },
+        {
+          "commit": "9cce7d8cece3ffebdccfee45bf150ea596927fb3",
+          "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+          "line_start": 85,
+          "blob": "429bb22d2bf18db8c9caf843f8939b8f7ea4349a",
+          "entry": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "5",
+            "types": [
+              "Conjuration",
+              "Occult 5"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 1000 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 6th, range is extended to 5 miles."
+          },
+          "source_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '5'\n  types: [Conjuration, Occult 5]\n  casting: \"Full round action\"\n  components: Somatic\n  duration: \"Instant\"\n  range: \"Self, 1000 ft\"\n  effect: |-\n    As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\n    When not observed by other creatures, can be done as a reaction.\n\n    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\n    When cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.\n  higher_levels: At 6th, range is extended to 5 miles.\n"
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 332,
+          "cells": {
+            "A": "occult",
+            "B": "1",
+            "C": "shadow warp",
+            "D": "conjuration, transmutation, evocation",
+            "E": "action",
+            "F": "somatic",
+            "G": "self",
+            "H": "1 round",
+            "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+            "J": "Per spell slot above 1st, increase duration by 1 round."
+          }
+        },
+        {
+          "row": 353,
+          "cells": {
+            "A": "occult",
+            "B": "2",
+            "C": "shadow blink",
+            "D": "illusion, conjuration",
+            "E": "action",
+            "F": "somatic, focus",
+            "G": "60ft",
+            "I": "As an action, while in shadow or darkness, warp and blink to another dark or shadowy point within range. It can be a point you are aware of, but the spell fizzles if the target point is illuminated in bright light.",
+            "J": "Per spell slot lvl above 2nd, increase range by 60ft."
+          }
+        }
+      ],
+      "explicit_aliases": [
+        {
+          "row": 353,
+          "name": "shadow blink",
+          "certainty": "possible",
+          "targets": [
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            }
+          ],
+          "reason": "Possible counterparts; confirm identity before choosing a version. Shadowwarp: Both blink to an aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site is level5 1000-ft full-round warp with sigils and refund chance. Could be related separate tiers. Shadow warp: Both blink between shadows, but site level1 channels repeated free-action blinks and already has same-name source row332 (whose rules instead become smoke). Requires author choice; do not silently remap."
+        }
+      ],
+      "reconstructed_review": {
+        "name": "shadow warp",
+        "group": "Spreadsheet · Occult",
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "details": {
+          "review_kind": "spreadsheet-comparison",
+          "review_status": "needs-design",
+          "review_decision": "Choose the spreadsheet version, the current site version, or a revision combining them. No replacement has been approved.",
+          "level": "1",
+          "review_spreadsheet": {
+            "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+            "original_file": "dnd spreadsheet (1).xlsx",
+            "sha256": "3ef29978374b6fba3d3748bcdbe5b7010cfa418571f643d42e0c75966da737da",
+            "sheet": "spells",
+            "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A332:M332",
+            "row": 332,
+            "headers": {
+              "A": "class of magic",
+              "B": "level",
+              "C": "name",
+              "D": "type",
+              "E": "casting",
+              "F": "components",
+              "G": "range",
+              "H": "duration",
+              "I": "effect text",
+              "J": "higher level",
+              "K": "passive",
+              "L": "upgrades",
+              "M": "creatures_displayed"
+            },
+            "cells": {
+              "A": "occult",
+              "B": "1",
+              "C": "shadow warp",
+              "D": "conjuration, transmutation, evocation",
+              "E": "action",
+              "F": "somatic",
+              "G": "self",
+              "H": "1 round",
+              "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "J": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          "review_current_spells": [
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            }
+          ]
+        }
+      },
+      "generator_note": "Executed the original historical apply_spreadsheet_review on its preserved full worksheet and aliases, with the two relevant authored source entries projected as Occult spells. This reconstructs candidate selection; no build or live source mutation.",
+      "renderable_spells": [
+        {
+          "name": "Shadow Warp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+          "details": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          }
+        },
+        {
+          "name": "Shadowwarp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+          "details": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "5",
+            "types": [
+              "Conjuration",
+              "Occult 5"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 1000 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 6th, range is extended to 5 miles."
+          }
+        }
+      ],
+      "data_name_search": "9cce7d8:data/draft-spells/lvl-1-occult-spells.yaml:189:- name: \"Shadow Warp\"\n9cce7d8:data/draft-spells/lvl-5-occult-spells.yaml:85:- name: Shadowwarp\n",
+      "historical_renderer_output": {
+        "source": "9cce7d8cece3ffebdccfee45bf150ea596927fb3:web/geomancy-review.js",
+        "method": "Executed historical GeomancyReview.renderEntry with literal original-field payload capture; no browser, live build, or server.",
+        "headings": [
+          "Spreadsheet version",
+          "shadow warp",
+          "Current site version",
+          "Shadow Warp · Occult spells",
+          "Shadowwarp · Occult spells"
+        ],
+        "rendered_versions": [
+          {
+            "name": "shadow warp",
+            "group": "Spreadsheet · Occult",
+            "source": "../reference/spells/workbook/spells.json#spells!C332",
+            "details": {
+              "magic_class": "occult",
+              "level": "1",
+              "type": "conjuration, transmutation, evocation",
+              "casting": "action",
+              "components": "somatic",
+              "range": "self",
+              "duration": "1 round",
+              "effect": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "higher_levels": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          {
+            "name": "Shadow Warp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+            "details": {
+              "name": "Shadow Warp",
+              "id": "occult_shadow_warp",
+              "group": "occult",
+              "lvl": "1",
+              "types": [
+                "Occult 1",
+                "Teleportation"
+              ],
+              "casting": "1 action",
+              "components": "Somatic",
+              "range": "Conditional, 60 ft.",
+              "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+            }
+          },
+          {
+            "name": "Shadowwarp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+            "details": {
+              "name": "Shadowwarp",
+              "id": "occult_shadowwarp",
+              "group": "occult",
+              "lvl": "5",
+              "types": [
+                "Conjuration",
+                "Occult 5"
+              ],
+              "casting": "Full round action",
+              "components": "Somatic",
+              "duration": "Instant",
+              "range": "Self, 1000 ft",
+              "effect": "As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.",
+              "higher_levels": "At 6th, range is extended to 5 miles."
+            }
+          }
+        ],
+        "visible_original_version_count": 3,
+        "combined_label_present": false
+      }
+    },
+    {
+      "short_commit": "0e8fb0c",
+      "commit": "0e8fb0c5f3d623092c02088d05759701f38ef9ec",
+      "commit_description": "2026-12-07 23:51:25 +0200 Apply follow-up review decisions and revise pending drafts",
+      "sources": [
+        {
+          "commit": "0e8fb0c5f3d623092c02088d05759701f38ef9ec",
+          "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+          "line_start": 189,
+          "blob": "52410689779db4fcce526a1090051d87e8cb6622",
+          "entry": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          },
+          "source_excerpt": "- name: \"Shadow Warp\"\n  id: occult_shadow_warp\n  group: occult\n  lvl: '1'\n  types: [Occult 1, Teleportation]\n  casting: 1 action\n  components: Somatic\n  range: \"Conditional, 60 ft.\"\n  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,\n    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus\n    action spent. For the duration, you can blink between two shadows or dark areas as a free action,\n    once per turn. The distance between the two can be up to 60 feet.\n"
+        },
+        {
+          "commit": "0e8fb0c5f3d623092c02088d05759701f38ef9ec",
+          "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+          "line_start": 85,
+          "blob": "01d0b430b86cb643edbbe5c88cfeba8f43d1ec1a",
+          "entry": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "conjuration"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 500 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 6th, range is extended to 5 miles."
+          },
+          "source_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '3'\n  types:\n  - conjuration\n  casting: Full round action\n  components: Somatic\n  duration: Instant\n  range: Self, 500 ft\n  effect: |-\n    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\n    When not observed by other creatures, can be done as a reaction.\n\n    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\n    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.\n  higher_levels: At 6th, range is extended to 5 miles.\n"
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 332,
+          "cells": {
+            "A": "occult",
+            "B": "1",
+            "C": "shadow warp",
+            "D": "conjuration, transmutation, evocation",
+            "E": "action",
+            "F": "somatic",
+            "G": "self",
+            "H": "1 round",
+            "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+            "J": "Per spell slot above 1st, increase duration by 1 round."
+          }
+        },
+        {
+          "row": 353,
+          "cells": {
+            "A": "occult",
+            "B": "2",
+            "C": "shadow blink",
+            "D": "illusion, conjuration",
+            "E": "action",
+            "F": "somatic, focus",
+            "G": "60ft",
+            "I": "As an action, while in shadow or darkness, warp and blink to another dark or shadowy point within range. It can be a point you are aware of, but the spell fizzles if the target point is illuminated in bright light.",
+            "J": "Per spell slot lvl above 2nd, increase range by 60ft."
+          }
+        }
+      ],
+      "explicit_aliases": [
+        {
+          "row": 353,
+          "name": "shadow blink",
+          "certainty": "possible",
+          "targets": [
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            }
+          ],
+          "reason": "Possible counterparts; confirm identity before choosing a version. Shadowwarp: Both blink to an aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site is level5 1000-ft full-round warp with sigils and refund chance. Could be related separate tiers. Shadow warp: Both blink between shadows, but site level1 channels repeated free-action blinks and already has same-name source row332 (whose rules instead become smoke). Requires author choice; do not silently remap."
+        }
+      ],
+      "reconstructed_review": {
+        "name": "shadow warp",
+        "group": "Spreadsheet · Occult",
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "details": {
+          "review_kind": "spreadsheet-comparison",
+          "review_status": "needs-design",
+          "review_decision": "Choose the spreadsheet version, the current site version, or a revision combining them. No replacement has been approved.",
+          "level": "1",
+          "review_spreadsheet": {
+            "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+            "original_file": "dnd spreadsheet (1).xlsx",
+            "sha256": "3ef29978374b6fba3d3748bcdbe5b7010cfa418571f643d42e0c75966da737da",
+            "sheet": "spells",
+            "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A332:M332",
+            "row": 332,
+            "headers": {
+              "A": "class of magic",
+              "B": "level",
+              "C": "name",
+              "D": "type",
+              "E": "casting",
+              "F": "components",
+              "G": "range",
+              "H": "duration",
+              "I": "effect text",
+              "J": "higher level",
+              "K": "passive",
+              "L": "upgrades",
+              "M": "creatures_displayed"
+            },
+            "cells": {
+              "A": "occult",
+              "B": "1",
+              "C": "shadow warp",
+              "D": "conjuration, transmutation, evocation",
+              "E": "action",
+              "F": "somatic",
+              "G": "self",
+              "H": "1 round",
+              "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "J": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          "review_current_spells": [
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            }
+          ]
+        }
+      },
+      "generator_note": "Executed the original historical apply_spreadsheet_review on its preserved full worksheet and aliases, with the two relevant authored source entries projected as Occult spells. This reconstructs candidate selection; no build or live source mutation.",
+      "renderable_spells": [
+        {
+          "name": "Shadow Warp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+          "details": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          }
+        },
+        {
+          "name": "Shadowwarp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+          "details": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "conjuration"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 500 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 6th, range is extended to 5 miles."
+          }
+        }
+      ],
+      "data_name_search": "0e8fb0c:data/draft-spells/lvl-1-occult-spells.yaml:189:- name: \"Shadow Warp\"\n0e8fb0c:data/draft-spells/lvl-5-occult-spells.yaml:85:- name: Shadowwarp\n",
+      "historical_renderer_output": {
+        "source": "0e8fb0c5f3d623092c02088d05759701f38ef9ec:web/geomancy-review.js",
+        "method": "Executed historical GeomancyReview.renderEntry with literal original-field payload capture; no browser, live build, or server.",
+        "headings": [
+          "Spreadsheet version",
+          "shadow warp",
+          "Current site version",
+          "Shadow Warp · Occult spells",
+          "Shadowwarp · Occult spells"
+        ],
+        "rendered_versions": [
+          {
+            "name": "shadow warp",
+            "group": "Spreadsheet · Occult",
+            "source": "../reference/spells/workbook/spells.json#spells!C332",
+            "details": {
+              "magic_class": "occult",
+              "level": "1",
+              "type": "conjuration, transmutation, evocation",
+              "casting": "action",
+              "components": "somatic",
+              "range": "self",
+              "duration": "1 round",
+              "effect": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "higher_levels": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          {
+            "name": "Shadow Warp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+            "details": {
+              "name": "Shadow Warp",
+              "id": "occult_shadow_warp",
+              "group": "occult",
+              "lvl": "1",
+              "types": [
+                "Occult 1",
+                "Teleportation"
+              ],
+              "casting": "1 action",
+              "components": "Somatic",
+              "range": "Conditional, 60 ft.",
+              "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+            }
+          },
+          {
+            "name": "Shadowwarp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+            "details": {
+              "name": "Shadowwarp",
+              "id": "occult_shadowwarp",
+              "group": "occult",
+              "lvl": "3",
+              "types": [
+                "conjuration"
+              ],
+              "casting": "Full round action",
+              "components": "Somatic",
+              "duration": "Instant",
+              "range": "Self, 500 ft",
+              "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+              "higher_levels": "At 6th, range is extended to 5 miles."
+            }
+          }
+        ],
+        "visible_original_version_count": 3,
+        "combined_label_present": false
+      }
+    },
+    {
+      "short_commit": "1c66d93",
+      "commit": "1c66d93c14829456cd7fe0adad36d313df3f722f",
+      "commit_description": "2026-12-09 22:27:35 +0200 Apply Dev JSON rule corrections and revise pending spell drafts",
+      "sources": [
+        {
+          "commit": "1c66d93c14829456cd7fe0adad36d313df3f722f",
+          "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+          "line_start": 189,
+          "blob": "52410689779db4fcce526a1090051d87e8cb6622",
+          "entry": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          },
+          "source_excerpt": "- name: \"Shadow Warp\"\n  id: occult_shadow_warp\n  group: occult\n  lvl: '1'\n  types: [Occult 1, Teleportation]\n  casting: 1 action\n  components: Somatic\n  range: \"Conditional, 60 ft.\"\n  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,\n    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus\n    action spent. For the duration, you can blink between two shadows or dark areas as a free action,\n    once per turn. The distance between the two can be up to 60 feet.\n"
+        },
+        {
+          "commit": "1c66d93c14829456cd7fe0adad36d313df3f722f",
+          "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+          "line_start": 85,
+          "blob": "f200a92e99039f82b84801cfcb8cb2b5b4f4a479",
+          "entry": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "conjuration"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 500 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+          },
+          "source_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '3'\n  types:\n  - conjuration\n  casting: Full round action\n  components: Somatic\n  duration: Instant\n  range: Self, 500 ft\n  effect: |-\n    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\n    When not observed by other creatures, can be done as a reaction.\n\n    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\n    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.\n  higher_levels: |-\n    At 4th level, increase the range to 1,000 feet.\n    At 5th level, increase the range to 1 mile.\n    At 6th level, increase the range to 5 miles.\n"
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 332,
+          "cells": {
+            "A": "occult",
+            "B": "1",
+            "C": "shadow warp",
+            "D": "conjuration, transmutation, evocation",
+            "E": "action",
+            "F": "somatic",
+            "G": "self",
+            "H": "1 round",
+            "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+            "J": "Per spell slot above 1st, increase duration by 1 round."
+          }
+        },
+        {
+          "row": 353,
+          "cells": {
+            "A": "occult",
+            "B": "2",
+            "C": "shadow blink",
+            "D": "illusion, conjuration",
+            "E": "action",
+            "F": "somatic, focus",
+            "G": "60ft",
+            "I": "As an action, while in shadow or darkness, warp and blink to another dark or shadowy point within range. It can be a point you are aware of, but the spell fizzles if the target point is illuminated in bright light.",
+            "J": "Per spell slot lvl above 2nd, increase range by 60ft."
+          }
+        }
+      ],
+      "explicit_aliases": [
+        {
+          "row": 353,
+          "name": "shadow blink",
+          "certainty": "possible",
+          "targets": [
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            }
+          ],
+          "reason": "Possible counterparts; confirm identity before choosing a version. Shadowwarp: Both blink to an aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site is level5 1000-ft full-round warp with sigils and refund chance. Could be related separate tiers. Shadow warp: Both blink between shadows, but site level1 channels repeated free-action blinks and already has same-name source row332 (whose rules instead become smoke). Requires author choice; do not silently remap."
+        }
+      ],
+      "reconstructed_review": {
+        "name": "shadow warp",
+        "group": "Spreadsheet · Occult",
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "details": {
+          "review_kind": "spreadsheet-comparison",
+          "review_status": "needs-design",
+          "review_decision": "Choose the spreadsheet version, the current site version, or a revision combining them. No replacement has been approved.",
+          "level": "1",
+          "review_spreadsheet": {
+            "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+            "original_file": "dnd spreadsheet (1).xlsx",
+            "sha256": "3ef29978374b6fba3d3748bcdbe5b7010cfa418571f643d42e0c75966da737da",
+            "sheet": "spells",
+            "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A332:M332",
+            "row": 332,
+            "headers": {
+              "A": "class of magic",
+              "B": "level",
+              "C": "name",
+              "D": "type",
+              "E": "casting",
+              "F": "components",
+              "G": "range",
+              "H": "duration",
+              "I": "effect text",
+              "J": "higher level",
+              "K": "passive",
+              "L": "upgrades",
+              "M": "creatures_displayed"
+            },
+            "cells": {
+              "A": "occult",
+              "B": "1",
+              "C": "shadow warp",
+              "D": "conjuration, transmutation, evocation",
+              "E": "action",
+              "F": "somatic",
+              "G": "self",
+              "H": "1 round",
+              "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "J": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          "review_current_spells": [
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            }
+          ]
+        }
+      },
+      "generator_note": "Executed the original historical apply_spreadsheet_review on its preserved full worksheet and aliases, with the two relevant authored source entries projected as Occult spells. This reconstructs candidate selection; no build or live source mutation.",
+      "renderable_spells": [
+        {
+          "name": "Shadow Warp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+          "details": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          }
+        },
+        {
+          "name": "Shadowwarp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+          "details": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "conjuration"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 500 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+          }
+        }
+      ],
+      "data_name_search": "1c66d93:data/draft-spells/lvl-1-occult-spells.yaml:189:- name: \"Shadow Warp\"\n1c66d93:data/draft-spells/lvl-5-occult-spells.yaml:85:- name: Shadowwarp\n",
+      "historical_renderer_output": {
+        "source": "1c66d93c14829456cd7fe0adad36d313df3f722f:web/geomancy-review.js",
+        "method": "Executed historical GeomancyReview.renderEntry with literal original-field payload capture; no browser, live build, or server.",
+        "headings": [
+          "Spreadsheet version",
+          "shadow warp",
+          "Current site version",
+          "Shadow Warp · Occult spells",
+          "Shadowwarp · Occult spells"
+        ],
+        "rendered_versions": [
+          {
+            "name": "shadow warp",
+            "group": "Spreadsheet · Occult",
+            "source": "../reference/spells/workbook/spells.json#spells!C332",
+            "details": {
+              "magic_class": "occult",
+              "level": "1",
+              "type": "conjuration, transmutation, evocation",
+              "casting": "action",
+              "components": "somatic",
+              "range": "self",
+              "duration": "1 round",
+              "effect": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "higher_levels": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          {
+            "name": "Shadow Warp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+            "details": {
+              "name": "Shadow Warp",
+              "id": "occult_shadow_warp",
+              "group": "occult",
+              "lvl": "1",
+              "types": [
+                "Occult 1",
+                "Teleportation"
+              ],
+              "casting": "1 action",
+              "components": "Somatic",
+              "range": "Conditional, 60 ft.",
+              "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+            }
+          },
+          {
+            "name": "Shadowwarp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+            "details": {
+              "name": "Shadowwarp",
+              "id": "occult_shadowwarp",
+              "group": "occult",
+              "lvl": "3",
+              "types": [
+                "conjuration"
+              ],
+              "casting": "Full round action",
+              "components": "Somatic",
+              "duration": "Instant",
+              "range": "Self, 500 ft",
+              "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+              "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+            }
+          }
+        ],
+        "visible_original_version_count": 3,
+        "combined_label_present": false
+      }
+    },
+    {
+      "short_commit": "d4d431b",
+      "commit": "d4d431b9b5b18a13abeb4961618654d0fe7d7b14",
+      "commit_description": "2026-12-10 18:25:34 +0200 add shadow rework for rogue",
+      "sources": [
+        {
+          "commit": "d4d431b9b5b18a13abeb4961618654d0fe7d7b14",
+          "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+          "line_start": 189,
+          "blob": "52410689779db4fcce526a1090051d87e8cb6622",
+          "entry": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          },
+          "source_excerpt": "- name: \"Shadow Warp\"\n  id: occult_shadow_warp\n  group: occult\n  lvl: '1'\n  types: [Occult 1, Teleportation]\n  casting: 1 action\n  components: Somatic\n  range: \"Conditional, 60 ft.\"\n  effect: Channel the spell, spending your action, and any number of move and bonus actions. Afterwards,\n    for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus\n    action spent. For the duration, you can blink between two shadows or dark areas as a free action,\n    once per turn. The distance between the two can be up to 60 feet.\n"
+        },
+        {
+          "commit": "d4d431b9b5b18a13abeb4961618654d0fe7d7b14",
+          "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+          "line_start": 85,
+          "blob": "f200a92e99039f82b84801cfcb8cb2b5b4f4a479",
+          "entry": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "conjuration"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 500 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+          },
+          "source_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '3'\n  types:\n  - conjuration\n  casting: Full round action\n  components: Somatic\n  duration: Instant\n  range: Self, 500 ft\n  effect: |-\n    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\n    When not observed by other creatures, can be done as a reaction.\n\n    You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\n    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.\n  higher_levels: |-\n    At 4th level, increase the range to 1,000 feet.\n    At 5th level, increase the range to 1 mile.\n    At 6th level, increase the range to 5 miles.\n"
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 332,
+          "cells": {
+            "A": "occult",
+            "B": "1",
+            "C": "shadow warp",
+            "D": "conjuration, transmutation, evocation",
+            "E": "action",
+            "F": "somatic",
+            "G": "self",
+            "H": "1 round",
+            "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+            "J": "Per spell slot above 1st, increase duration by 1 round."
+          }
+        },
+        {
+          "row": 353,
+          "cells": {
+            "A": "occult",
+            "B": "2",
+            "C": "shadow blink",
+            "D": "illusion, conjuration",
+            "E": "action",
+            "F": "somatic, focus",
+            "G": "60ft",
+            "I": "As an action, while in shadow or darkness, warp and blink to another dark or shadowy point within range. It can be a point you are aware of, but the spell fizzles if the target point is illuminated in bright light.",
+            "J": "Per spell slot lvl above 2nd, increase range by 60ft."
+          }
+        }
+      ],
+      "explicit_aliases": [
+        {
+          "row": 353,
+          "name": "shadow blink",
+          "certainty": "possible",
+          "targets": [
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            }
+          ],
+          "reason": "Possible counterparts; confirm identity before choosing a version. Shadowwarp: Both blink to an aware point of darkness with a Somatic-only teleportation, but source is level2 short-range action, site is level5 1000-ft full-round warp with sigils and refund chance. Could be related separate tiers. Shadow warp: Both blink between shadows, but site level1 channels repeated free-action blinks and already has same-name source row332 (whose rules instead become smoke). Requires author choice; do not silently remap."
+        }
+      ],
+      "reconstructed_review": {
+        "name": "shadow warp",
+        "group": "Spreadsheet · Occult",
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "details": {
+          "review_kind": "spreadsheet-comparison",
+          "review_status": "needs-design",
+          "review_decision": "Choose the spreadsheet version, the current site version, or a revision combining them. No replacement has been approved.",
+          "level": "1",
+          "review_spreadsheet": {
+            "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+            "original_file": "dnd spreadsheet (1).xlsx",
+            "sha256": "3ef29978374b6fba3d3748bcdbe5b7010cfa418571f643d42e0c75966da737da",
+            "sheet": "spells",
+            "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A332:M332",
+            "row": 332,
+            "headers": {
+              "A": "class of magic",
+              "B": "level",
+              "C": "name",
+              "D": "type",
+              "E": "casting",
+              "F": "components",
+              "G": "range",
+              "H": "duration",
+              "I": "effect text",
+              "J": "higher level",
+              "K": "passive",
+              "L": "upgrades",
+              "M": "creatures_displayed"
+            },
+            "cells": {
+              "A": "occult",
+              "B": "1",
+              "C": "shadow warp",
+              "D": "conjuration, transmutation, evocation",
+              "E": "action",
+              "F": "somatic",
+              "G": "self",
+              "H": "1 round",
+              "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "J": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          "review_current_spells": [
+            {
+              "name": "Shadow Warp",
+              "group": "Occult spells"
+            },
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            }
+          ]
+        }
+      },
+      "generator_note": "Executed the original historical apply_spreadsheet_review on its preserved full worksheet and aliases, with the two relevant authored source entries projected as Occult spells. This reconstructs candidate selection; no build or live source mutation.",
+      "renderable_spells": [
+        {
+          "name": "Shadow Warp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+          "details": {
+            "name": "Shadow Warp",
+            "id": "occult_shadow_warp",
+            "group": "occult",
+            "lvl": "1",
+            "types": [
+              "Occult 1",
+              "Teleportation"
+            ],
+            "casting": "1 action",
+            "components": "Somatic",
+            "range": "Conditional, 60 ft.",
+            "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+          }
+        },
+        {
+          "name": "Shadowwarp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+          "details": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "conjuration"
+            ],
+            "casting": "Full round action",
+            "components": "Somatic",
+            "duration": "Instant",
+            "range": "Self, 500 ft",
+            "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+            "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+          }
+        }
+      ],
+      "data_name_search": "d4d431b:data/draft-spells/lvl-1-occult-spells.yaml:189:- name: \"Shadow Warp\"\nd4d431b:data/draft-spells/lvl-5-occult-spells.yaml:85:- name: Shadowwarp\n",
+      "historical_renderer_output": {
+        "source": "d4d431b9b5b18a13abeb4961618654d0fe7d7b14:web/geomancy-review.js",
+        "method": "Executed historical GeomancyReview.renderEntry with literal original-field payload capture; no browser, live build, or server.",
+        "headings": [
+          "Spreadsheet version",
+          "shadow warp",
+          "Current site version",
+          "Shadow Warp · Occult spells",
+          "Shadowwarp · Occult spells"
+        ],
+        "rendered_versions": [
+          {
+            "name": "shadow warp",
+            "group": "Spreadsheet · Occult",
+            "source": "../reference/spells/workbook/spells.json#spells!C332",
+            "details": {
+              "magic_class": "occult",
+              "level": "1",
+              "type": "conjuration, transmutation, evocation",
+              "casting": "action",
+              "components": "somatic",
+              "range": "self",
+              "duration": "1 round",
+              "effect": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "higher_levels": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          {
+            "name": "Shadow Warp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-1-occult-spells.yaml",
+            "details": {
+              "name": "Shadow Warp",
+              "id": "occult_shadow_warp",
+              "group": "occult",
+              "lvl": "1",
+              "types": [
+                "Occult 1",
+                "Teleportation"
+              ],
+              "casting": "1 action",
+              "components": "Somatic",
+              "range": "Conditional, 60 ft.",
+              "effect": "Channel the spell, spending your action, and any number of move and bonus actions. Afterwards, for the next 1d6 rounds you gain the ability to shadow warp. The duration increases per move and bonus action spent. For the duration, you can blink between two shadows or dark areas as a free action, once per turn. The distance between the two can be up to 60 feet."
+            }
+          },
+          {
+            "name": "Shadowwarp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+            "details": {
+              "name": "Shadowwarp",
+              "id": "occult_shadowwarp",
+              "group": "occult",
+              "lvl": "3",
+              "types": [
+                "conjuration"
+              ],
+              "casting": "Full round action",
+              "components": "Somatic",
+              "duration": "Instant",
+              "range": "Self, 500 ft",
+              "effect": "As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n\nWhen not observed by other creatures, can be done as a reaction.\n\nYou can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n\nWhen cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.",
+              "higher_levels": "At 4th level, increase the range to 1,000 feet.\nAt 5th level, increase the range to 1 mile.\nAt 6th level, increase the range to 5 miles."
+            }
+          }
+        ],
+        "visible_original_version_count": 3,
+        "combined_label_present": false
+      }
+    },
+    {
+      "short_commit": "0a15748",
+      "commit": "0a15748bf08f0c0407b44e778e40f00c1f4a28cd",
+      "commit_description": "2026-12-10 19:38:45 +0200 Apply author feedback, rebuild Shadow and add the ODnD logo",
+      "sources": [
+        {
+          "commit": "0a15748bf08f0c0407b44e778e40f00c1f4a28cd",
+          "path": "data/draft-spells/lvl-5-occult-spells.yaml",
+          "line_start": 85,
+          "blob": "d0c5bf79afc63a011dfa2b8761b4977f474c104a",
+          "entry": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "Conjuration",
+              "Transmutation",
+              "Evocation",
+              "Teleportation"
+            ],
+            "casting": "Full-round action, action, or conditional reaction; see modes",
+            "components": "Somatic",
+            "duration": "Instantaneous, 1d6 rounds, or 3 rounds; see modes",
+            "range": "Self; 500 feet for Distant Warp or 60 feet per Shadow Steps blink",
+            "effect": "Choose one mode when you cast this spell.\n\nDistant Warp. As a full-round action, warp to a point of darkness within 500 feet. You must be aware of the target location. When not observed by other creatures, you can cast this mode as a reaction instead. You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice; you can warp to it instead regardless of range. When you cast this mode, roll 1d4. On a 4, refund the spell points or spell slot spent casting it.\n\nShadow Steps. Channel the spell, spending your action and any number of move and bonus actions. Afterwards, for the next 1d6 rounds, you can blink between two shadows or dark areas as a free action once per turn. The distance between them can be up to 60 feet. The duration increases per move and bonus action spent.\n\nSmoke Form. As an action, transform yourself and your belongings into smoke for 3 rounds, taking an ethereal perspective of the smoke as a disembodied spirit. You have a fly speed and can mesh walk. You cannot cast spells, use items or attack. When the spell ends, you recongeal in a slight flash. If you recongeal in a solid space, you are thrown out to the nearest possible space and take 3d8 force damage.",
+            "higher_levels": "For Distant Warp, increase the range to 1,000 feet with a 4th-level slot, 1 mile with a 5th-level slot, or 5 miles with a 6th-level slot.\n\nFor Smoke Form, increase the duration by 1 round per spell-slot level above 3rd."
+          },
+          "source_excerpt": "- name: Shadowwarp\n  id: occult_shadowwarp\n  group: occult\n  lvl: '3'\n  types:\n  - Conjuration\n  - Transmutation\n  - Evocation\n  - Teleportation\n  casting: Full-round action, action, or conditional reaction; see modes\n  components: Somatic\n  duration: Instantaneous, 1d6 rounds, or 3 rounds; see modes\n  range: Self; 500 feet for Distant Warp or 60 feet per Shadow Steps blink\n  effect: |-\n    Choose one mode when you cast this spell.\n\n    Distant Warp. As a full-round action, warp to a point of darkness within 500 feet. You must be aware of the target location. When not observed by other creatures, you can cast this mode as a reaction instead. You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice; you can warp to it instead regardless of range. When you cast this mode, roll 1d4. On a 4, refund the spell points or spell slot spent casting it.\n\n    Shadow Steps. Channel the spell, spending your action and any number of move and bonus actions. Afterwards, for the next 1d6 rounds, you can blink between two shadows or dark areas as a free action once per turn. The distance between them can be up to 60 feet. The duration increases per move and bonus action spent.\n\n    Smoke Form. As an action, transform yourself and your belongings into smoke for 3 rounds, taking an ethereal perspective of the smoke as a disembodied spirit. You have a fly speed and can mesh walk. You cannot cast spells, use items or attack. When the spell ends, you recongeal in a slight flash. If you recongeal in a solid space, you are thrown out to the nearest possible space and take 3d8 force damage.\n  higher_levels: |-\n    For Distant Warp, increase the range to 1,000 feet with a 4th-level slot, 1 mile with a 5th-level slot, or 5 miles with a 6th-level slot.\n\n    For Smoke Form, increase the duration by 1 round per spell-slot level above 3rd.\n"
+        }
+      ],
+      "source_rows": [
+        {
+          "row": 332,
+          "cells": {
+            "A": "occult",
+            "B": "1",
+            "C": "shadow warp",
+            "D": "conjuration, transmutation, evocation",
+            "E": "action",
+            "F": "somatic",
+            "G": "self",
+            "H": "1 round",
+            "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+            "J": "Per spell slot above 1st, increase duration by 1 round."
+          }
+        },
+        {
+          "row": 353,
+          "cells": {
+            "A": "occult",
+            "B": "2",
+            "C": "shadow blink",
+            "D": "illusion, conjuration",
+            "E": "action",
+            "F": "somatic, focus",
+            "G": "60ft",
+            "I": "As an action, while in shadow or darkness, warp and blink to another dark or shadowy point within range. It can be a point you are aware of, but the spell fizzles if the target point is illuminated in bright light.",
+            "J": "Per spell slot lvl above 2nd, increase range by 60ft."
+          }
+        }
+      ],
+      "explicit_aliases": [
+        {
+          "row": 353,
+          "name": "shadow blink",
+          "certainty": "possible",
+          "targets": [
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            }
+          ],
+          "reason": "Possible counterpart: compare the worksheet’s short-range shadow teleport with the merged Occult 3 Shadowwarp, including its Distant Warp and Shadow Steps modes. The former Shadow Warp is now one mode of that spell. This comparison does not merge the worksheet Shadow Blink into it."
+        }
+      ],
+      "reconstructed_review": {
+        "name": "shadow warp",
+        "group": "Spreadsheet · Occult",
+        "source": "../reference/spells/workbook/spells.json#spells!C332",
+        "details": {
+          "review_kind": "spreadsheet-comparison",
+          "review_status": "needs-design",
+          "review_decision": "Choose the spreadsheet version, the current site version, or a revision combining them. No replacement has been approved.",
+          "level": "1",
+          "review_spreadsheet": {
+            "file": "dnd-spreadsheet-3ef29978374b.xlsx",
+            "original_file": "dnd spreadsheet (1).xlsx",
+            "sha256": "3ef29978374b6fba3d3748bcdbe5b7010cfa418571f643d42e0c75966da737da",
+            "sheet": "spells",
+            "url": "https://docs.google.com/spreadsheets/d/1FvMqrnt5MnwbhKFfjVkT7HFT3fC8yKnyvrQnPtjxrPQ/edit#gid=7929475&range=A332:M332",
+            "row": 332,
+            "headers": {
+              "A": "class of magic",
+              "B": "level",
+              "C": "name",
+              "D": "type",
+              "E": "casting",
+              "F": "components",
+              "G": "range",
+              "H": "duration",
+              "I": "effect text",
+              "J": "higher level",
+              "K": "passive",
+              "L": "upgrades",
+              "M": "creatures_displayed"
+            },
+            "cells": {
+              "A": "occult",
+              "B": "1",
+              "C": "shadow warp",
+              "D": "conjuration, transmutation, evocation",
+              "E": "action",
+              "F": "somatic",
+              "G": "self",
+              "H": "1 round",
+              "I": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "J": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          "review_current_spells": [
+            {
+              "name": "Shadowwarp",
+              "group": "Occult spells"
+            }
+          ]
+        }
+      },
+      "generator_note": "Executed the original historical apply_spreadsheet_review on its preserved full worksheet and aliases, with the two relevant authored source entries projected as Occult spells. This reconstructs candidate selection; no build or live source mutation.",
+      "renderable_spells": [
+        {
+          "name": "Shadowwarp",
+          "group": "Occult spells",
+          "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+          "details": {
+            "name": "Shadowwarp",
+            "id": "occult_shadowwarp",
+            "group": "occult",
+            "lvl": "3",
+            "types": [
+              "Conjuration",
+              "Transmutation",
+              "Evocation",
+              "Teleportation"
+            ],
+            "casting": "Full-round action, action, or conditional reaction; see modes",
+            "components": "Somatic",
+            "duration": "Instantaneous, 1d6 rounds, or 3 rounds; see modes",
+            "range": "Self; 500 feet for Distant Warp or 60 feet per Shadow Steps blink",
+            "effect": "Choose one mode when you cast this spell.\n\nDistant Warp. As a full-round action, warp to a point of darkness within 500 feet. You must be aware of the target location. When not observed by other creatures, you can cast this mode as a reaction instead. You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice; you can warp to it instead regardless of range. When you cast this mode, roll 1d4. On a 4, refund the spell points or spell slot spent casting it.\n\nShadow Steps. Channel the spell, spending your action and any number of move and bonus actions. Afterwards, for the next 1d6 rounds, you can blink between two shadows or dark areas as a free action once per turn. The distance between them can be up to 60 feet. The duration increases per move and bonus action spent.\n\nSmoke Form. As an action, transform yourself and your belongings into smoke for 3 rounds, taking an ethereal perspective of the smoke as a disembodied spirit. You have a fly speed and can mesh walk. You cannot cast spells, use items or attack. When the spell ends, you recongeal in a slight flash. If you recongeal in a solid space, you are thrown out to the nearest possible space and take 3d8 force damage.",
+            "higher_levels": "For Distant Warp, increase the range to 1,000 feet with a 4th-level slot, 1 mile with a 5th-level slot, or 5 miles with a 6th-level slot.\n\nFor Smoke Form, increase the duration by 1 round per spell-slot level above 3rd."
+          }
+        }
+      ],
+      "data_name_search": "0a15748:data/classes/rogue/shadow.yaml:163:    - name: Shadow-warp\n0a15748:data/classes/rogue/shadow.yaml:179:            name: Shadowwarp\n0a15748:data/draft-spells/lvl-5-occult-spells.yaml:85:- name: Shadowwarp\n",
+      "historical_renderer_output": {
+        "source": "0a15748bf08f0c0407b44e778e40f00c1f4a28cd:web/geomancy-review.js",
+        "method": "Executed historical GeomancyReview.renderEntry with literal original-field payload capture; no browser, live build, or server.",
+        "headings": [
+          "Spreadsheet version",
+          "shadow warp",
+          "Current site version",
+          "Shadowwarp · Occult spells"
+        ],
+        "rendered_versions": [
+          {
+            "name": "shadow warp",
+            "group": "Spreadsheet · Occult",
+            "source": "../reference/spells/workbook/spells.json#spells!C332",
+            "details": {
+              "magic_class": "occult",
+              "level": "1",
+              "type": "conjuration, transmutation, evocation",
+              "casting": "action",
+              "components": "somatic",
+              "range": "self",
+              "duration": "1 round",
+              "effect": "as an action, transmogrify your person and belongings into smoke, taking on an ethereal perspective of the smoke as a disembodied spirit until the spell ands, at which point it reconcjeals in a slight flash. during the spell, you have a fly speed, can mesh walking, but reconcjealing in a solid space will throw you out at the nearest possible spot, taking 3d8 force damage in the process. during this time you cannot cast, use items, or attack.",
+              "higher_levels": "Per spell slot above 1st, increase duration by 1 round."
+            }
+          },
+          {
+            "name": "Shadowwarp",
+            "group": "Occult spells",
+            "source": "../data/draft-spells/lvl-5-occult-spells.yaml",
+            "details": {
+              "name": "Shadowwarp",
+              "id": "occult_shadowwarp",
+              "group": "occult",
+              "lvl": "3",
+              "types": [
+                "Conjuration",
+                "Transmutation",
+                "Evocation",
+                "Teleportation"
+              ],
+              "casting": "Full-round action, action, or conditional reaction; see modes",
+              "components": "Somatic",
+              "duration": "Instantaneous, 1d6 rounds, or 3 rounds; see modes",
+              "range": "Self; 500 feet for Distant Warp or 60 feet per Shadow Steps blink",
+              "effect": "Choose one mode when you cast this spell.\n\nDistant Warp. As a full-round action, warp to a point of darkness within 500 feet. You must be aware of the target location. When not observed by other creatures, you can cast this mode as a reaction instead. You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice; you can warp to it instead regardless of range. When you cast this mode, roll 1d4. On a 4, refund the spell points or spell slot spent casting it.\n\nShadow Steps. Channel the spell, spending your action and any number of move and bonus actions. Afterwards, for the next 1d6 rounds, you can blink between two shadows or dark areas as a free action once per turn. The distance between them can be up to 60 feet. The duration increases per move and bonus action spent.\n\nSmoke Form. As an action, transform yourself and your belongings into smoke for 3 rounds, taking an ethereal perspective of the smoke as a disembodied spirit. You have a fly speed and can mesh walk. You cannot cast spells, use items or attack. When the spell ends, you recongeal in a slight flash. If you recongeal in a solid space, you are thrown out to the nearest possible space and take 3d8 force damage.",
+              "higher_levels": "For Distant Warp, increase the range to 1,000 feet with a 4th-level slot, 1 mile with a 5th-level slot, or 5 miles with a 6th-level slot.\n\nFor Smoke Form, increase the duration by 1 round per spell-slot level above 3rd."
+            }
+          }
+        ],
+        "visible_original_version_count": 2,
+        "combined_label_present": false
+      }
+    }
+  ],
+  "historical_patches": [
+    {
+      "commit": "0e8fb0c",
+      "patch": "commit 0e8fb0c5f3d623092c02088d05759701f38ef9ec\nAuthor:     Nauris Krišjānis <haiduchigiggle@gmail.com>\nAuthorDate: Mon Dec 7 23:51:25 2026 +0200\nCommit:     Nauris Krišjānis <haiduchigiggle@gmail.com>\nCommitDate: Mon Dec 7 23:51:25 2026 +0200\n\n    Apply follow-up review decisions and revise pending drafts\n\ndiff --git a/data/draft-spells/lvl-5-occult-spells.yaml b/data/draft-spells/lvl-5-occult-spells.yaml\nindex 429bb22..01d0b43 100644\n--- a/data/draft-spells/lvl-5-occult-spells.yaml\n+++ b/data/draft-spells/lvl-5-occult-spells.yaml\n@@ -85,21 +85,23 @@ entries:\n - name: Shadowwarp\n   id: occult_shadowwarp\n   group: occult\n-  lvl: '5'\n-  types: [Conjuration, Occult 5]\n-  casting: \"Full round action\"\n+  lvl: '3'\n+  types:\n+  - conjuration\n+  casting: Full round action\n   components: Somatic\n-  duration: \"Instant\"\n-  range: \"Self, 1000 ft\"\n+  duration: Instant\n+  range: Self, 500 ft\n   effect: |-\n-    As a full round action, warp between here and a point of darkness within 1000 ft. You must be aware of the target location.\n+    As a full round action, warp between here and a point of darkness within 500 ft. You must be aware of the target location.\n \n     When not observed by other creatures, can be done as a reaction.\n \n     You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n \n-    When cast, roll 1d4. On a 1, spell points or spell slots spent casting this are refunded.\n+    When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.\n   higher_levels: At 6th, range is extended to 5 miles.\n+\n - name: Hemomancy\n   id: occult_hemomancy\n   group: occult\n"
+    },
+    {
+      "commit": "1c66d93",
+      "patch": "commit 1c66d93c14829456cd7fe0adad36d313df3f722f\nAuthor:     Nauris Krišjānis <haiduchigiggle@gmail.com>\nAuthorDate: Wed Dec 9 22:27:35 2026 +0200\nCommit:     Nauris Krišjānis <haiduchigiggle@gmail.com>\nCommitDate: Wed Dec 9 22:27:35 2026 +0200\n\n    Apply Dev JSON rule corrections and revise pending spell drafts\n\ndiff --git a/data/draft-spells/lvl-5-occult-spells.yaml b/data/draft-spells/lvl-5-occult-spells.yaml\nindex 01d0b43..f200a92 100644\n--- a/data/draft-spells/lvl-5-occult-spells.yaml\n+++ b/data/draft-spells/lvl-5-occult-spells.yaml\n@@ -100,7 +100,10 @@ entries:\n     You can lock 1 rest die during a rest to create a warp sigil in a darkened area of choice. You can blink to it instead regardless of range.\n \n     When cast, roll 1d4. On a 4, spell points or spell slots spent casting this are refunded.\n-  higher_levels: At 6th, range is extended to 5 miles.\n+  higher_levels: |-\n+    At 4th level, increase the range to 1,000 feet.\n+    At 5th level, increase the range to 1 mile.\n+    At 6th level, increase the range to 5 miles.\n \n - name: Hemomancy\n   id: occult_hemomancy\n"
+    }
+  ],
+  "school_scope": "Exact recovered reviewed card school is conjuration only. Smoke-form worksheet schools (conjuration, transmutation, evocation) and level1 Shadow Warp Teleportation belong to different displayed versions; do not union them when restoring this card.",
+  "feedback_line_references": [
+    {
+      "path": "reference/reviews/2026-12-07/pending-review-feedback.json",
+      "line": 766
+    },
+    {
+      "path": "reference/reviews/2026-12-07-followup-feedback/pending-review-feedback.json",
+      "line": 115
+    },
+    {
+      "path": "reference/reviews/2026-12-09/odnd-dev-feedback.json",
+      "line": 234
+    },
+    {
+      "path": "reference/reviews/2026-12-10/odnd-dev-feedback.json",
+      "line": 66
+    }
+  ],
+  "original_entry_history": [
+    "0a15748 Apply author feedback, rebuild Shadow and add the ODnD logo",
+    "1c66d93 Apply Dev JSON rule corrections and revise pending spell drafts",
+    "0e8fb0c Apply follow-up review decisions and revise pending drafts",
+    "f7e6126 Polish confirmed spell names and rules",
+    "d31993a Keep spell rules and upgrades self-contained in YAML",
+    "96cbee2 Split compendium data and add monster references",
+    "0220eba Reconcile the full Vara rules draft with Git and reorganize the compendium"
+  ],
+  "validation": {
+    "recovered_entry_matches_1c66d93_and_d4d431b": true,
+    "pre_three_mode_snapshots_render_exactly_three_original_versions": true,
+    "pre_three_mode_third_version_is_existing_occult_shadowwarp": true,
+    "no_tracked_files_changed_by_recovery": true,
+    "full_build_tests_or_servers_run": false
+  }
+}

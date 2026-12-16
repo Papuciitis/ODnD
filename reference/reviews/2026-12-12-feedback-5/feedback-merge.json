@@ -1,0 +1,904 @@
+{
+  "baseline": "5671467b93c98854e38680031f71d147f6deb677",
+  "incomingRecords": 50,
+  "skippedOverlaps": 30,
+  "changedRecords": 20,
+  "before": 398,
+  "after": 408,
+  "previousRecordsUnchanged": 388,
+  "appliedDecisions": {
+    "approved": 8,
+    "more-review": 9,
+    "": 3
+  },
+  "animalCompanionClarification": {
+    "decision": "approved",
+    "source": "User clarification in chat",
+    "answer": "fix punctuation and publish that",
+    "interpretation": "Publish the corrected version as approved, consistent with the incoming approval note."
+  },
+  "skipped": [
+    {
+      "incoming": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "rejected",
+        "notes": "Remove the sheet version, keep the current version. is bizzare but whatever."
+      },
+      "preserved": {
+        "source": "../reference/spells/workbook/spells.json#spells!C249",
+        "group": "Spreadsheet · Oath",
+        "name": "oath and blessing of the frostsworn",
+        "decision": "rejected",
+        "notes": "Remove the sheet version, keep the current version. is bizzare but whatever."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "",
+        "notes": "I think it should be an occult blast spell. We can keep the 8d8 + casting bonus damage and set it as a lvl 4. Keep the push effect, require a focus as a component. Change range to \"90ft (88ft)\", and change radius to \"25ft (8m)\" (this is a joke. 8ther blast. just leave it in its fine.) and keep the 10ft push. and make it an action. types are pure evocation. It would be an occult 4 spell. "
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Aether Collapse",
+        "decision": "",
+        "notes": "I think it should be an occult blast spell. We can keep the 8d8 + casting bonus damage and set it as a lvl 4. Keep the push effect, require a focus as a component. Change range to \"90ft (88ft)\", and change radius to \"25ft (8m)\" (this is a joke. 8ther blast. just leave it in its fine.) and keep the 10ft push. and make it an action. types are pure evocation. It would be an occult 4 spell. "
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Arcane Sweep",
+        "decision": "approved",
+        "notes": "approved, maybe change the name to \"Wind-slice art\" otherwise approved as the oath 3 spell."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Arcane Sweep",
+        "decision": "approved",
+        "notes": "approved, maybe change the name to \"Wind-slice art\" otherwise approved as the oath 3 spell."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brace the Pass",
+        "decision": "rejected",
+        "notes": "already in use. remove this."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brace the Pass",
+        "decision": "rejected",
+        "notes": "already in use. remove this."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Bramble Fists / Living Wraps",
+        "decision": "more-review",
+        "notes": "rebuild it as a magic item which is a fist weapon modeled after metal knuckles but uses piercing damage and has some unique bleed interaction."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Bramble Fists / Living Wraps",
+        "decision": "more-review",
+        "notes": "rebuild it as a magic item which is a fist weapon modeled after metal knuckles but uses piercing damage and has some unique bleed interaction."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Branchgold Quarterstaff",
+        "decision": "",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Branchgold Quarterstaff",
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brave",
+        "decision": "approved",
+        "notes": "Add as a fighting skill upgrade to survival training called \"Overcome fear\" where you have advantage on saves vs being shaken, and you add your terrified effect penalty to damage rolls as a bonus when terrified(-1d12 to d20 rolls, but +1d12 to melee and thrown weapon damage.)"
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brave",
+        "decision": "approved",
+        "notes": "Add as a fighting skill upgrade to survival training called \"Overcome fear\" where you have advantage on saves vs being shaken, and you add your terrified effect penalty to damage rolls as a bonus when terrified(-1d12 to d20 rolls, but +1d12 to melee and thrown weapon damage.)"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brute Short Sword",
+        "decision": "rejected",
+        "notes": "nah. i dont want blade song. remove"
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Brute Short Sword",
+        "decision": "rejected",
+        "notes": "nah. i dont want blade song. remove"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canine Speech",
+        "decision": "rejected",
+        "notes": "remove. rejected. skamoosh."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canine Speech",
+        "decision": "rejected",
+        "notes": "remove. rejected. skamoosh."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy and Ruin Training",
+        "decision": "rejected",
+        "notes": "no. remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy and Ruin Training",
+        "decision": "rejected",
+        "notes": "no. remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy’s Shroud",
+        "decision": "rejected",
+        "notes": "reject for now. just remove this."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Canopy’s Shroud",
+        "decision": "rejected",
+        "notes": "reject for now. just remove this."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Charmwright’s Chime",
+        "decision": "rejected",
+        "notes": "no. remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Charmwright’s Chime",
+        "decision": "rejected",
+        "notes": "no. remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Claws and Wild Leap",
+        "decision": "rejected",
+        "notes": "remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Claws and Wild Leap",
+        "decision": "rejected",
+        "notes": "remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cloudvision",
+        "decision": "approved",
+        "notes": "add it to druid ability score extra upgrade, where its a one-off upgrade that grants 50ft of mist-sight."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cloudvision",
+        "decision": "approved",
+        "notes": "add it to druid ability score extra upgrade, where its a one-off upgrade that grants 50ft of mist-sight."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Contract Brand",
+        "decision": "approved",
+        "notes": "This could be an upgrade for eldrich blast to replace cummulative attack bonus upgrade. It requires having at least 2 eldrich blast attacks. If you hit a target with the first blast, you may launch all remaining attacks at the target with a +1 bonus to hit and +1d4+1 psychic damage. Call it \"seeking bolts\".\n"
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Contract Brand",
+        "decision": "approved",
+        "notes": "This could be an upgrade for eldrich blast to replace cummulative attack bonus upgrade. It requires having at least 2 eldrich blast attacks. If you hit a target with the first blast, you may launch all remaining attacks at the target with a +1 bonus to hit and +1d4+1 psychic damage. Call it \"seeking bolts\".\n"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Court Access",
+        "decision": "rejected",
+        "notes": "no this is too convoluted."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Court Access",
+        "decision": "rejected",
+        "notes": "no this is too convoluted."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cultivated Trees",
+        "decision": "approved",
+        "notes": "Make it a firbolg racial ability, reword it to permit making simple wooden objects, weapons, tools, or allowing the growing of a frame or wall of a shelter, creating up to a 30ft surface of a simple wooden structure. Remove unnecessary lines like instant cover. ofcc its not instant its 8 hours."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cultivated Trees",
+        "decision": "approved",
+        "notes": "Make it a firbolg racial ability, reword it to permit making simple wooden objects, weapons, tools, or allowing the growing of a frame or wall of a shelter, creating up to a 30ft surface of a simple wooden structure. Remove unnecessary lines like instant cover. ofcc its not instant its 8 hours."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cunning Artisan",
+        "decision": "",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Cunning Artisan",
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Dawn Flare",
+        "decision": "",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Dawn Flare",
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Deathless Fortitude",
+        "decision": "rejected",
+        "notes": "remove"
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Deathless Fortitude",
+        "decision": "rejected",
+        "notes": "remove"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Destined Warrior",
+        "decision": "rejected",
+        "notes": "too specific, remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Destined Warrior",
+        "decision": "rejected",
+        "notes": "too specific, remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Distant Audience",
+        "decision": "rejected",
+        "notes": "nah remove."
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Distant Audience",
+        "decision": "rejected",
+        "notes": "nah remove."
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Diving Thrust",
+        "decision": "approved",
+        "notes": "Add as fighting skill ugprade parallel to power attack, where the weapon gains a +1d6 bonus to damage if you move 20ft or more. call it \"combat momentum\""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Diving Thrust",
+        "decision": "approved",
+        "notes": "Add as fighting skill ugprade parallel to power attack, where the weapon gains a +1d6 bonus to damage if you move 20ft or more. call it \"combat momentum\""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Dryland Navigation",
+        "decision": "rejected",
+        "notes": "nah"
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Dryland Navigation",
+        "decision": "rejected",
+        "notes": "nah"
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ember Adaptation / Heated Blade",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Ember Adaptation / Heated Blade",
+        "decision": "rejected",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Enrich the Soil",
+        "decision": "more-review",
+        "notes": "a mstic spell that requires a focus as an extra component. Deal 5d10 + casting bonus necrotic damage. If it is adjacent to vegetation or difficult terrain that you have enchanted or enhanced in the past hour and is prone, the damage is increased by 3d10.\n\nIf this kills the target, its remains are consumed by the earth, vegetation in a 20ft radius is enhanced, all summoned plant creatures are healed for 3d10 HP, and you may dictate the flow and growth of life in the 40ft area around the place of death for the next 8 hours, being able to guide plant growth at an accelerated pace as an action. "
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Enrich the Soil",
+        "decision": "more-review",
+        "notes": "a mstic spell that requires a focus as an extra component. Deal 5d10 + casting bonus necrotic damage. If it is adjacent to vegetation or difficult terrain that you have enchanted or enhanced in the past hour and is prone, the damage is increased by 3d10.\n\nIf this kills the target, its remains are consumed by the earth, vegetation in a 20ft radius is enhanced, all summoned plant creatures are healed for 3d10 HP, and you may dictate the flow and growth of life in the 40ft area around the place of death for the next 8 hours, being able to guide plant growth at an accelerated pace as an action. "
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Entreat Nature",
+        "decision": "",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Entreat Nature",
+        "decision": "",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Feathered Flight and Bird Speech",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Feathered Flight and Bird Speech",
+        "decision": "rejected",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Fey Leisure",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Fey Leisure",
+        "decision": "rejected",
+        "notes": ""
+      }
+    },
+    {
+      "incoming": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Flurry",
+        "decision": "rejected",
+        "notes": ""
+      },
+      "preserved": {
+        "source": "ability-review/elves.yaml",
+        "group": "Elf ability reuse",
+        "name": "Flurry",
+        "decision": "rejected",
+        "notes": ""
+      }
+    }
+  ],
+  "changes": [
+    {
+      "incoming": {
+        "source": "rule-review/spell-components.yaml",
+        "group": "Spell rule questions",
+        "name": "Adapt — Casting Components",
+        "decision": "approved",
+        "notes": "it has no component. It is a rare exception. It allows you to shift 1 attribute even when tied up and gagged and naked."
+      },
+      "applied": {
+        "source": "rule-review/spell-components.yaml",
+        "group": "Spell rule questions",
+        "name": "Adapt — Casting Components",
+        "decision": "approved",
+        "notes": "it has no component. It is a rare exception. It allows you to shift 1 attribute even when tied up and gagged and naked."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animal Companion",
+        "decision": "",
+        "notes": "approved, but \"Subject to gm.)\" should be the ending, not \").\" Generally most spells should follow the proper parentheses rule."
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animal Companion",
+        "decision": "approved",
+        "notes": "approved, but \"Subject to gm.)\" should be the ending, not \").\" Generally most spells should follow the proper parentheses rule."
+      },
+      "previous": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animal Companion",
+        "decision": "",
+        "notes": "its a mistake. it shouldnt be there."
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Arcane Golem",
+        "decision": "approved",
+        "notes": "approved, implement. This means, that when we are done with a final version of something thats in review and its approved, we replace the data version of it with this. Generally, changes like this dont need more of a backup than a git history, so this is good to go. Capitalization of the names of named bullet list objects (such as upgrade lists or trait or property lists) should be capitalized. A basic <b></b> in the text should suffice, though this rule should also apply to all spells."
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Arcane Golem",
+        "decision": "approved",
+        "notes": "approved, implement. This means, that when we are done with a final version of something thats in review and its approved, we replace the data version of it with this. Generally, changes like this dont need more of a backup than a git history, so this is good to go. Capitalization of the names of named bullet list objects (such as upgrade lists or trait or property lists) should be capitalized. A basic <b></b> in the text should suffice, though this rule should also apply to all spells."
+      },
+      "previous": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Arcane Golem",
+        "decision": "",
+        "notes": "actually, change the wording and casting to be a 1 hour ritual. "
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Item",
+        "decision": "approved",
+        "notes": ""
+      },
+      "applied": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Item",
+        "decision": "approved",
+        "notes": ""
+      },
+      "previous": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Animate Item",
+        "decision": "more-review",
+        "notes": "If the item has a save, as is sometimes the case, that is used. otherwise it uses the casters stats. \n\nmovement is 30ft and levitate up to 5ft. Thats it. charges and weapon damage etc is just whatever it is. if I cant slap you with a napkin then the napkin shouldnt be able to slap you. if its something unconventional like a frying pan thats forced to attack the gm can just pull something out. "
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-components.yaml",
+        "group": "Spell rule questions",
+        "name": "Behold, the Eidolon — Casting Components",
+        "decision": "more-review",
+        "notes": "ah right, this is a mistake. The component field should be verbal and somatic. Would you be able to construct a geochemical golem (the spell that has upgrade checkboxes) style monster card for the eidolon(it has one, but to better reflect the upgrades.) which has the spells upgrades as part of the monster card instead of the spell. Retain the spells list text for now though.\n\n Also, the name should be just \"Lesser Eidolon\" instead of \"baseline eidolon\"."
+      },
+      "applied": {
+        "source": "rule-review/spell-components.yaml",
+        "group": "Spell rule questions",
+        "name": "Behold, the Eidolon — Casting Components",
+        "decision": "more-review",
+        "notes": "ah right, this is a mistake. The component field should be verbal and somatic. Would you be able to construct a geochemical golem (the spell that has upgrade checkboxes) style monster card for the eidolon(it has one, but to better reflect the upgrades.) which has the spells upgrades as part of the monster card instead of the spell. Retain the spells list text for now though.\n\n Also, the name should be just \"Lesser Eidolon\" instead of \"baseline eidolon\"."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Binding",
+        "decision": "more-review",
+        "notes": "it is meant to be wisdom save.\nJust use this wording instead:\n\"The target creature can make a wisdom save. If they succeed the save, the spell fails, but if they fail the save, then they are bound, the spell slot is locked for the duration of their binding, or until they are dismissed or slain.\""
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Binding",
+        "decision": "more-review",
+        "notes": "it is meant to be wisdom save.\nJust use this wording instead:\n\"The target creature can make a wisdom save. If they succeed the save, the spell fails, but if they fail the save, then they are bound, the spell slot is locked for the duration of their binding, or until they are dismissed or slain.\""
+      },
+      "previous": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Binding",
+        "decision": "",
+        "notes": "it is meant to be on a successful binding. If the creature makes its one save, the binding fails. please correct but dont make it too wordy. The spell slot becomes locked, so that holding onto genies is an expensive thing, ynow.,"
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Blood Spell Invocatio",
+        "decision": "more-review",
+        "notes": "change wording to better reflect that the second spell, the upgraded and boosted spell, is the one whose level cost is used to calculate HP.\n\nSo like this \"When the next spell until the end of your next round is cast, it gains an extra 1d4 HP component per level amount, calculated and paid before increasing its level by 1.\""
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Blood Spell Invocatio",
+        "decision": "more-review",
+        "notes": "change wording to better reflect that the second spell, the upgraded and boosted spell, is the one whose level cost is used to calculate HP.\n\nSo like this \"When the next spell until the end of your next round is cast, it gains an extra 1d4 HP component per level amount, calculated and paid before increasing its level by 1.\""
+      },
+      "previous": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Blood Spell Invocatio",
+        "decision": "more-review",
+        "notes": "The idea here is that the blood spell invocation itself should be refunding itself on a success. I think the wording might need some work. "
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/feedback-followup-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bloomguard — Remaining Rule Questions",
+        "decision": "approved",
+        "notes": "Change name to rapid growth and it is approved."
+      },
+      "applied": {
+        "source": "rule-review/feedback-followup-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bloomguard — Remaining Rule Questions",
+        "decision": "approved",
+        "notes": "Change name to rapid growth and it is approved."
+      },
+      "previous": {
+        "source": "rule-review/feedback-followup-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Bloomguard — Remaining Rule Questions",
+        "decision": "",
+        "notes": "1 - yes the bonus action thing gets extra cubes. thats the idea. it rewards.\n2 - fuck idk mate, it instantly fills in the first tile, and then one tile afterwards. the GM is ment to infer and decide themselves. we dont need to overdo rules.\n3 - having it. if I steal it you cant grow the thing. YOU NEED TO HOLD IT. a focus is an object. its not \"maintaining focus\" its \"holding on to a stick.\"\n4 - no it should be per 5ft cube. each ube is a separate statblock. each creature should have their own hp. its a static thing.\n5 - it doesnt matter, just adjacent tiles where there used to be \"the organism\"\n6 - it cant move or attack. its about static shapes not moving bits. Stairs, supports, plant material latches or hooks that hold a valve in place. \n7 - doesnt matter. basically instantly and the GM doesnt need to worry about it, nor do the rules. its up to the gm.\n\nalso the creature statblock shouldnt have the optional controlled whatever stat that doesnt matter."
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Call Order",
+        "decision": "more-review",
+        "notes": "Its meant to simply mean that all dice effects gain an extra dice of their kind."
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Call Order",
+        "decision": "more-review",
+        "notes": "Its meant to simply mean that all dice effects gain an extra dice of their kind."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Casting from Scrolls",
+        "decision": "more-review",
+        "notes": "the scroll is not destroyed on a failed check, but the rest dice are consumed."
+      },
+      "applied": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Casting from Scrolls",
+        "decision": "more-review",
+        "notes": "the scroll is not destroyed on a failed check, but the rest dice are consumed."
+      },
+      "previous": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Casting from Scrolls",
+        "decision": "",
+        "notes": "the dc and rest dice is particular to the scroll. modify rules to reflect this."
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Casting from Wands",
+        "decision": "approved",
+        "notes": ""
+      },
+      "applied": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Casting from Wands",
+        "decision": "approved",
+        "notes": ""
+      },
+      "previous": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Casting from Wands",
+        "decision": "",
+        "notes": "on a failure, the casting fizzles by default, not expending a charge. The DC is inherent to the wand. pls update."
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Chaos Mutation",
+        "decision": "",
+        "notes": "the bonus is meant to be the dice roll result. so like 6d6 rolling into [1,2,3,4,5,6] means 1 to strength, 2 to dex, 3 to con, etc etc. the +1 wording is wrong."
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Chaos Mutation",
+        "decision": "",
+        "notes": "the bonus is meant to be the dice roll result. so like 6d6 rolling into [1,2,3,4,5,6] means 1 to strength, 2 to dex, 3 to con, etc etc. the +1 wording is wrong."
+      },
+      "previous": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Chaos Mutation",
+        "decision": "",
+        "notes": "that is a mistake. it is meant to be 6d6, 1d6 per attribute."
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Charm",
+        "decision": "approved",
+        "notes": ""
+      },
+      "applied": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Charm",
+        "decision": "approved",
+        "notes": ""
+      },
+      "previous": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Charm",
+        "decision": "",
+        "notes": "its meant to be a save not a check."
+      }
+    },
+    {
+      "incoming": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Cleanse",
+        "decision": "more-review",
+        "notes": "thats probably a mistake then. Also fiery cleanse makes no sense. And the way it works is wrong because its meant to be both an oath and a mystic spell. Cus now its just a 3d4 to undead for oath spells.\n\nits meant to be the following: You can burn an ally to automatically remove conditions. the amount shouldnt be all and the ally may make a constitution save if they are unwilling. The max amount of conditions you can remove is equal to your casting modifier. \n\nsince its meant to be an oath or mystic cantrip(two classes of magic) it has two ways you can learn it, as the oath or as the mystic cantrip, so both have to give a benefit. The oath version should ALSO let you burn undead for 3d4, but it shouldnt negate the base effect. Then for the mystic counterpart, if you learn it as a mystic cantrip, you can do the same but to aberrations instead.\n\nthen the upgrades need to be changed too, because fiery cleanse makes no sense now. Merciful should just reduce the damage to just 1d4, not 1d4 per condition for allies, no healing involved. Then fiery cleanse should increase the damage part to undead or aberrations(so it works for both) by an extra 1d4, allowing you to take it multiple times.\n\nAnd then a third, where you can cleanse stunned, shaken, or dazed conditions, called \"cleanse doubt\""
+      },
+      "applied": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Cleanse",
+        "decision": "more-review",
+        "notes": "thats probably a mistake then. Also fiery cleanse makes no sense. And the way it works is wrong because its meant to be both an oath and a mystic spell. Cus now its just a 3d4 to undead for oath spells.\n\nits meant to be the following: You can burn an ally to automatically remove conditions. the amount shouldnt be all and the ally may make a constitution save if they are unwilling. The max amount of conditions you can remove is equal to your casting modifier. \n\nsince its meant to be an oath or mystic cantrip(two classes of magic) it has two ways you can learn it, as the oath or as the mystic cantrip, so both have to give a benefit. The oath version should ALSO let you burn undead for 3d4, but it shouldnt negate the base effect. Then for the mystic counterpart, if you learn it as a mystic cantrip, you can do the same but to aberrations instead.\n\nthen the upgrades need to be changed too, because fiery cleanse makes no sense now. Merciful should just reduce the damage to just 1d4, not 1d4 per condition for allies, no healing involved. Then fiery cleanse should increase the damage part to undead or aberrations(so it works for both) by an extra 1d4, allowing you to take it multiple times.\n\nAnd then a third, where you can cleanse stunned, shaken, or dazed conditions, called \"cleanse doubt\""
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-components.yaml",
+        "group": "Spell rule questions",
+        "name": "Cold Presence — Casting Components",
+        "decision": "approved",
+        "notes": "thats a mistake, fix duration and components. change types to abjuration and necromancy."
+      },
+      "applied": {
+        "source": "rule-review/spell-components.yaml",
+        "group": "Spell rule questions",
+        "name": "Cold Presence — Casting Components",
+        "decision": "approved",
+        "notes": "thats a mistake, fix duration and components. change types to abjuration and necromancy."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Colossal Weapon",
+        "decision": "more-review",
+        "notes": "It is meant to be enlarged by 1 size category. so a small weapon becomes medium, medium becomes large, etc. This means the weapon dice get bigger. "
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Colossal Weapon",
+        "decision": "more-review",
+        "notes": "It is meant to be enlarged by 1 size category. so a small weapon becomes medium, medium becomes large, etc. This means the weapon dice get bigger. "
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Conjure Minor Wisp",
+        "decision": "more-review",
+        "notes": "duration should be 3d20 minutes. Lasts until the wisp ends. the command should be a bonus action, so that if its an active effect it can be invoked as a bonus action, such as the zap command later on. The other commands are done on command. So like if I tell the wisp to go help an ally and grant them a save advantage, the wisp will do it that way only until i either give it another instruction, or the spell ends.\n\nYoure also meant to be limited to just one wisp at a time."
+      },
+      "applied": {
+        "source": "rule-review/compendium-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Conjure Minor Wisp",
+        "decision": "more-review",
+        "notes": "duration should be 3d20 minutes. Lasts until the wisp ends. the command should be a bonus action, so that if its an active effect it can be invoked as a bonus action, such as the zap command later on. The other commands are done on command. So like if I tell the wisp to go help an ally and grant them a save advantage, the wisp will do it that way only until i either give it another instruction, or the spell ends.\n\nYoure also meant to be limited to just one wisp at a time."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Consume",
+        "decision": "",
+        "notes": "just remove the \"on a failure\" text. Obviously the successful arcana check dispells it for 1 round."
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Consume",
+        "decision": "",
+        "notes": "just remove the \"on a failure\" text. Obviously the successful arcana check dispells it for 1 round."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Corrode",
+        "decision": "more-review",
+        "notes": "its not meant to have that + there. thats a mistake."
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Corrode",
+        "decision": "more-review",
+        "notes": "its not meant to have that + there. thats a mistake."
+      },
+      "previous": null
+    },
+    {
+      "incoming": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Darkness",
+        "decision": "",
+        "notes": "use text as guide. modify the metadata to reflect text when the two disagree. Often times, the metadata parts(the casting, components, etc) have undergony copy errors, where they are taken from some other spell and we forgot to modify them. This may apply to several spells, and when such conflicts arise, if the spells text provides the proper data, the metadata should reflect that."
+      },
+      "applied": {
+        "source": "rule-review/spell-questions.yaml",
+        "group": "Spell rule questions",
+        "name": "Darkness",
+        "decision": "",
+        "notes": "use text as guide. modify the metadata to reflect text when the two disagree. Often times, the metadata parts(the casting, components, etc) have undergony copy errors, where they are taken from some other spell and we forgot to modify them. This may apply to several spells, and when such conflicts arise, if the spells text provides the proper data, the metadata should reflect that."
+      },
+      "previous": null
+    }
+  ]
+}

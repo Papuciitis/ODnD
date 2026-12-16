@@ -32,7 +32,7 @@
     return Number.isFinite(result) && result >= 0 ? result : null;
   }
   function level(entry) {
-    const result = number(entry?.requiredLevel ?? entry?.level ?? entry?.minLevel ?? entry?.details?.lvl ?? entry?.details?.level);
+    const result = number(entry?.requiredLevel ?? entry?.level ?? entry?.archetypeLevel ?? entry?.minLevel ?? entry?.details?.lvl ?? entry?.details?.level);
     return result ?? (/\bcantrips?\b/i.test(entry?.group || "") ? 0 : null);
   }
   function challenge(entry) {

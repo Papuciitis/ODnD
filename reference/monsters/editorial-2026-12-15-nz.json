@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-15",
+  "purpose": "Original editorial/import evidence removed from active monster notes during the requested spelling and AI-filler copy audit.",
+  "entries": [
+    {
+      "file": "data/monsters/phantasms.yaml",
+      "monster": "Lesser Phantasm",
+      "field": "notes",
+      "original_value": "Provisional profile for author review. The author supplied the new phantasm creature type, Lesser Phantasm name, psychic-damaging creature concept, disbelief property and disappearance at 0 HP. Medium size, CR 1/4, AC 12, 14 HP, 30 ft. speed, ability scores, proficiency +2, attack +4, Block DC 12, 1d6 + 2 damage, standalone disbelief DC 12, senses and language are proposed playable values. They are not approved numerical rules. The creating spell supplies control, initiative, duration and eligible targets. The author supplied Nightmare Strike's 5d10 psychic damage, two death saves and breakout visibility, plus Phantasm Resistances, perception of reality and disappearance when the creating spell ends. Whether breaking free changes eligible interactions beyond making the phantasm visible remains unspecified.",
+      "reason": "Author attribution and proposed-value bookkeeping preserved outside published rules; active note retains provisional status and rule qualifiers."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Animated Skull",
+      "field": "notes[1]",
+      "original_value": "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.",
+      "reason": "Preserve original Excel date-serial interpretation evidence outside active notes."
+    },
+    {
+      "file": "data/monsters/undead.yaml",
+      "monster": "Animated Skeleton",
+      "field": "notes[1]",
+      "original_value": "CR preserves the displayed d/m fraction; Excel stored this cell as a date serial.",
+      "reason": "Preserve original Excel date-serial interpretation evidence outside active notes."
+    }
+  ]
+}

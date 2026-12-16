@@ -1,0 +1,38 @@
+{
+  "baseline": "2883a2af0da4d3f1cb473955c24694fea19134bd",
+  "scope": "Read-only review of rejected review proposal cleanup and native rejection filtering",
+  "productionBlockers": [],
+  "findings": [
+    {
+      "severity": "Minor",
+      "file": "tests/test_live_catalog.py",
+      "line": 48,
+      "title": "Declared inventory helper does not account for native rejected reviews",
+      "description": "A retained inline review.status=rejected card without a feedback export is excluded by the updated compiler but still counted by declared_inventory. A synthetic one-card source reproduced declared Counter({('geomancy-review', 'declined.yaml', 'Declined review'): 1}) versus compiled Counter(). Current live data has no such retained cards, so current publication is unaffected.",
+      "suggestedFix": "Exclude inline rejected reviews from expected inventory unless an explicit more-review response reopens them; cover both cases with a small synthetic helper check."
+    }
+  ],
+  "verified": {
+    "rejectedSourceProposalsRemoved": 45,
+    "removedSourceRecordsHaveRejectedDecision": true,
+    "retainedPeerRecordsEqualBaselineAST": 186,
+    "dependentQuestionsRemoved": 2,
+    "remainingInlineOrExportRejectedSourceProposals": 0,
+    "staleStructuredReviewLinksToRemovedProposals": 0,
+    "referencesToRemovedHexIDsInData": 0,
+    "archivedOriginalHexRulesEqualBaseline": 10,
+    "feedbackRegistryByteIdenticalToBaseline": true,
+    "canonicalDataOutsideFourReviewCollectionsUnchanged": true,
+    "nativeRejectionUsesExistingLinkPruning": true,
+    "explicitMoreReviewReopensAsNeedsDesign": true,
+    "nativeRejectionsDoNotDecrementFeedbackUnmatchedCount": true,
+    "otherNearbyTestsRequireNoRejectedCardsToPublish": true
+  },
+  "validationLimits": "No full local build, full suite, or actual-data compiler run; parent will run focused checks and CI build/publication validation.",
+  "coordinator_follow_up": {
+    "inventoryHelperFinding": "Fixed after a synthetic test reproduced it. Native rejections are excluded unless explicitly reopened.",
+    "frozenPublicationAssertion": "Reproduced 103 versus 110 failure; expected set now derives from nonrejected frozen records. Raw archive-integrity checks retained.",
+    "focusedTests": 16,
+    "status": "passed"
+  }
+}

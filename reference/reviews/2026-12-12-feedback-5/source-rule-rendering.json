@@ -1,0 +1,26 @@
+{
+  "files": [
+    "web/character.js",
+    "web/rule-presentation.js",
+    "web/monster-views.js",
+    "tests/character-events.test.cjs",
+    "tests/monster-material-options.test.cjs"
+  ],
+  "trace": {
+    "character": "Read spell rules -> readRule -> spellRulesHtml -> ruleContent: previous scalar output escaped the full string including <b>.",
+    "monster": "MonsterEditor.preview -> MonsterViews.statblock -> linked spell snapshot fold -> fallback when the editor provides no renderValue: previous scalar output created a single plain span.",
+    "upgradeHeader": "meta.summary was printed without specifying the base form even for upgrade cards."
+  },
+  "change": "Share a paired, attribute-free <b>text</b> label formatter for source rules. Character HTML escapes the contents of every segment. Monster preview creates textContent-only spans and bold nodes for linked spell snapshots. Personal notes keep the original literal rendering. Upgrade cards qualify the printed header size with Base form.",
+  "red": [
+    "Character fixture: expected one bold label in the Read spell rules dialog, observed zero.",
+    "Monster editor fixture: expected one bold label in a nested spell snapshot, observed zero.",
+    "Upgrade header expected Base form: Small beast, observed Small beast."
+  ],
+  "green": [
+    "node --test --test-name-pattern \"Read spell rules formats|sheet rule views\" tests/character-events.test.cjs: 2 passed",
+    "node --test tests/monster-material-options.test.cjs: 20 passed",
+    "node --test tests/rule-presentation.test.cjs: 7 passed"
+  ],
+  "coverage": "Synthetic fixtures include an ampersand, attribute-bearing b tag, i tag, and bold-looking personal note text; only the one authored plain bold label becomes a bold element. Current full compendium renderer remains unchanged. Integration build belongs to parent."
+}

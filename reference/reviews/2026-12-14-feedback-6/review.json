@@ -1,0 +1,117 @@
+{
+  "task": "Feedback export 6 independent whole-change review",
+  "reviewer": "review_feedback6",
+  "date": "2026-12-14",
+  "baseline": "9aa26ad6adc0ebc38fd7a7d72e5148404524e945",
+  "scope": "Read-only comparison of current source, untracked proposed cards/tests, the exact 48-record export and Binding clarification, and coordinator-built manifest-selected site files. No builds, full compiler, fixture refresh, test suites, Git mutations or agents were run by this reviewer.",
+  "clearance": "Cleared for coordinator final validation and publication; no remaining Critical, Important or Minor findings in the reviewed change.",
+  "findings": {
+    "Critical": [],
+    "Important": [],
+    "Minor": []
+  },
+  "resolved_findings": [
+    {
+      "severity": "Minor",
+      "file": "data/monsters/README.md",
+      "line": 43,
+      "finding": "The guide originally instructed users to clear the active form before choosing the other, while the implementation supports direct replacement.",
+      "resolution": "Coordinator changed the sentence to Selecting one form replaces the other. The updated source was reread and matches the implementation.",
+      "status": "resolved"
+    }
+  ],
+  "independent_source_checks": {
+    "inputs_read": [
+      "FOR_AI.md",
+      "docs/superpowers/plans/2026-12-14-feedback-6.md",
+      "reference/reviews/2026-12-14-feedback-6/odnd-dev-feedback.json",
+      "reference/reviews/2026-12-14-feedback-6/binding-decision.json"
+    ],
+    "feedback_merge": {
+      "raw_records": 48,
+      "raw_decisions": {
+        "approved": 17,
+        "rejected": 2,
+        "more-review": 9,
+        "blank": 20
+      },
+      "effective_decisions": {
+        "approved": 18,
+        "rejected": 2,
+        "more-review": 9,
+        "blank": 19
+      },
+      "merged_unique_records": 434,
+      "unrelated_baseline_records_exactly_preserved": 386,
+      "incoming_decision_or_nonempty_note_mismatches": 0,
+      "format_preserved": "vara.pending-review-feedback version 1"
+    },
+    "native_spell_invariants": {
+      "only_added_entry": "Aether Collapse / occult_aether_collapse",
+      "protected_field_issues": 0,
+      "native_upgrade_headers_checked": 57,
+      "native_upgrade_options_checked": 186,
+      "preserved": "Existing IDs, group, level, type, casting, duration, summon links, source-workbook data, bonuses, automation and native upgrade IDs/types/references/effects; Blood Spell Invocation alone changes its existing spell title."
+    },
+    "creature_baseline_comparison": {
+      "style_only_fields": 419,
+      "redundant_average_expressions_removed": 508,
+      "style_only_creatures": 207,
+      "style_files": 33,
+      "remaining_substantive_changes": "Exactly the eight requested named creatures; all other source/evidence/stat fields match baseline. Existing supplied dice are preserved exactly by the style-only comparison."
+    },
+    "rules_reviewed": "All class/race diffs, conditions plus fatigue configuration, common equipment notation, Dragonite, Brass Door Knob, direct spell edits, pending drafts, all rule-question edits and repeat wording were compared with the export. Previous notes for blank-note approvals were compared with their current emitted rules.",
+    "implementation_reviewed": [
+      "odnd/reviews/geomancy_review.py",
+      "web/geomancy-review.js",
+      "web/monster-views.js",
+      "tests/test_review_conversion_fields.py",
+      "tests/spreadsheet-review.test.cjs",
+      "tests/monster-material-options.test.cjs"
+    ],
+    "implementation_assessment": "Pending conversion support reuses the ordinary upgrade normalizer without relaxing ordinary spell level validation or HTML safety. Eidolon exclusion is local generic metadata; selecting/reloading/clearing/conflicting saved forms use one effective form, remove inactive conflicts on an explicit form choice, and emit the replacement callback. Ordinary material behavior retains the prior path. Tests use synthetic inputs and do not hardcode current live inventory totals."
+  },
+  "independent_emitted_checks": {
+    "manifest": "site/data/catalog-manifest.json",
+    "version": "catalog-2b6fbdea6d53",
+    "clientVersion": "client-b5b13631d395",
+    "counts": {
+      "spells": 595,
+      "monsters": 586,
+      "pending_reviews": 207,
+      "rules": 45
+    },
+    "feedback": {
+      "closed_approvals_and_rejections_absent": 20,
+      "open_records_present_with_exact_notes_and_decisions": 28,
+      "mismatches": 0
+    },
+    "pending_cards": "Heat Clamp, Private Phantasm, Enrich the Soil and Entreat Nature conversion objects exactly equal source; their proposed spells are not published. Living Wraps remains a proposal. Aether Collapse is emitted once with exact native fields; rejected comparisons are absent from Pending reviews.",
+    "eidolon": "Fourteen local options emitted, Critter and Dire share eidolon:size; the normal spell prints their exclusion.",
+    "creature_source_records": {
+      "checked": 586,
+      "canonical_yaml_mismatches": 0
+    },
+    "fatigue": "Maximum 8 and exactly consecutive penalty keys 1 through 8 in emitted definitions.",
+    "assets_equal_source": {
+      "web/monster-views.js": "site/assets/monster-views.5105a3e854c1.js",
+      "web/geomancy-review.js": "site/assets/geomancy-review.d5eb0bd63e0b.js",
+      "web/styles.css": "site/assets/styles.3c1ed8a206d4.css"
+    },
+    "issues": []
+  },
+  "declined_to_judge": [
+    {
+      "topic": "Unanswered game mechanics and balance",
+      "reason": "The author has not supplied further rulings for rune distance/timing/sacrifices, post-breakout phantasm interactions, provisional phantasm numbers, Dire isolated +1, Fatigue overflow, the remaining elemental/Trigon procedures or Graymage balance. They remain documented questions; inventing answers would exceed this feedback."
+    },
+    {
+      "topic": "Full regression outcomes",
+      "reason": "The coordinator explicitly prohibited this reviewer from running suites, compiler, fixtures or another build. Test changes were reviewed; only bounded read-only source and emitted-file checks were executed here."
+    },
+    {
+      "topic": "Interactive browser appearance and hosted deployment",
+      "reason": "This reviewer inspected emitted data and exact JS/CSS assets, not an interactive browser or a hosted deployment. The coordinator owns those release checks."
+    }
+  ]
+}

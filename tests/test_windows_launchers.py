@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import venv
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +33,7 @@ class WindowsLauncherTests(unittest.TestCase):
         # /s strips the outer pair of quotes, preserving spaces in the file path.
         command = f'"{self.env["COMSPEC"]}" /d /s /c ""{launcher}" {subprocess.list2cmdline(arguments)}"'
         return subprocess.run(command, env=self.env, cwd=self.root, input='\n',
-                              capture_output=True, text=True, timeout=20)
+                              capture_output=True, text=True, encoding='utf-8', timeout=20)
 
     def tabletop_script(self, project):
         script = project / 'scripts' / 'open-tabletop.ps1'
@@ -99,6 +100,26 @@ class WindowsLauncherTests(unittest.TestCase):
                 result = self.run_launcher(launcher, '-Label', 'two words', '-ExitCode', str(script_exit))
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
                 self.assertIn('two words', result.stdout)
+
+    def test_local_launcher_runs_packaged_builder_from_another_working_directory(self):
+        script = self.checkout / 'scripts' / 'open-local.ps1'
+        script.parent.mkdir()
+        shutil.copyfile(REPO_ROOT / 'scripts' / 'open-local.ps1', script)
+        (self.checkout / 'requirements.txt').write_text('', encoding='utf-8')
+        venv.EnvBuilder(with_pip=False).create(self.checkout / '.venv')
+        package = self.checkout / 'odnd'
+        package.mkdir()
+        (package / '__init__.py').write_text('', encoding='utf-8')
+        (package / 'build.py').write_text(
+            "from pathlib import Path\n"
+            "print('Packaged build ran')\n"
+            "Path('site').mkdir()\n"
+            "Path('site/character.html').write_text('Built', encoding='utf-8')\n",
+            encoding='utf-8')
+        result = self.run_launcher(self.launcher('Open-ODnD.cmd'), '-NoBrowser')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('Packaged build ran', result.stdout)
+        self.assertEqual((self.checkout / 'site/character.html').read_text(encoding='utf-8'), 'Built')
 
 
 if __name__ == '__main__':

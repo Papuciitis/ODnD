@@ -1,0 +1,1 @@
+"""ODnD odnd monsters implementation."""

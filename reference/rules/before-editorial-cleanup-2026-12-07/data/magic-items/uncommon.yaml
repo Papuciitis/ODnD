@@ -1,0 +1,645 @@
+section: magic-items
+rarity: Uncommon
+attunement: 'No'
+entries:
+- name: Antitoxin
+  reference: Magic item generator.xlsx — Uncommon!A2:D2
+  category: consumables
+  price: 50 GP
+  type: Potion
+  desc: |-
+    As an action, administer one dose to yourself or a creature within reach. End the Poisoned condition and ongoing poison effects on that creature, including a poison's continuing damage, but not unrelated disease, a curse, or damage already suffered. The dose is consumed.
+
+- name: Scroll of Plant Growth
+  reference: Magic item generator.xlsx — Uncommon!A3:D3
+  category: scrolls
+  price: 453 GP
+  type: Scroll
+  desc: |-
+    As an action, read and consume this scroll. Choose ordinary plants in a 100-foot-radius area centered at a point you can see within 150 feet. They become thick growth for 1 hour: each foot of movement through the area costs 4 feet of movement. You may leave paths and spaces unaffected. This does not animate plants, trap creatures outright, or affect creatures made of plants. Alternatively, spend 8 hours reading it over farmland to double the ordinary harvest of plants within a half-mile for one year; this consumes the same scroll.
+
+- name: Cloak of Elvenkind
+  reference: Magic item generator.xlsx — Uncommon!A4:D4
+  category: wearables
+  price: 5000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing this cloak with its hood raised, you have advantage on Stealth checks to hide, and creatures have disadvantage on sight-based Perception checks to find you. Raise or lower the hood as an action. The cloak does not make you Invisible and cannot let you hide while clearly observed without cover or concealment.
+
+- name: Robe of Useful Items
+  reference: Magic item generator.xlsx — Uncommon!A5:D5
+  category: wearables
+  price: 13200 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    This robe bears twelve removable patches: two daggers, two bullseye lanterns, two 10-foot poles, two 50-foot hemp ropes, two 10-foot ladders, one sack, and one wooden door up to 10 feet high and wide. While attuned and wearing the robe, use an action to detach one patch. It becomes the corresponding ordinary object in an unoccupied space within reach, permanently consuming the patch. The door can fill an existing opening but cannot cut through a wall. Weapon patches use the current Dagger rules and grant no proficiency or enhancement. The robe does not regrow patches.
+
+- name: Cactus Mace
+  reference: Magic item generator.xlsx — Uncommon!A6:D6
+  category: weapons
+  price: 500 GP
+  base_item: mace
+  desc: |-
+    Use the mace entry. On the first unblocked strike you make with it on each of your turns, the target takes an extra 1d4 piercing damage from regrowing cactus needles. The weapon is magical but grants no enhancement bonus.
+
+- name: Weaving Wasp Needles (up to 20 darts)
+  reference: Magic item generator.xlsx — Uncommon!A7:D7
+  category: weapons
+  price: 350 GP per Pair
+  base_item: javelin
+  properties:
+  - agile
+  - light
+  - throw 20/60
+  maneuvers: []
+  desc: |-
+    Each needle is a magical throwing weapon using javelin training, 1d4 piercing damage, Agile, Light, and thrown range 20/60 feet. They also function as weaver's tools. A needle that makes an unblocked strike against a Large or smaller creature orbits it for 1 minute or until it falls to 0 HP. If both needles orbit the same creature, that creature becomes Snared, its attacks and block checks have disadvantage, and attacks against it have advantage. The binding ends when either orbit ends, when you release it with a bonus-action command, or when the creature or an adjacent helper uses an action and succeeds on a DC 13 Strength check. After a pair binds a creature, that pair cannot bind again until dawn. As an action, command the pair to mend a simple tear in 1 minute or craft a simple garment during a short rest, given adequate material. Another action ends the task.
+
+- name: Great Owl's Shroud
+  reference: Magic item generator.xlsx — Uncommon!A8:D8
+  category: wearables
+  price: 3000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing this cloak, it has 10 charges and regains all charges at dawn. When taking the Attack action, replace any number of your attacks, spending 1 charge each, with magical feather attacks at +5 to hit, range 30/120 feet, Block DC 13. On an unblocked strike a feather deals 2d4 + 3 force damage and vanishes. Once per dawn, when you fall, use a reaction to slow your descent to 60 feet per round for 1 minute; you take no falling damage if you land during this time. This affects only you.
+
+- name: Ambitious Medic's Box
+  reference: Magic item generator.xlsx — Uncommon!A9:D9
+  category: misc
+  price: 3000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    This 3-pound box can be used without attunement. From dawn to dusk, its sun compartment contains a medical kit with 10 uses. As an action spend a use to stabilize a dying creature within reach, ending the need for death saves until it takes damage or another effect makes it dying again; it gains no HP. The kit refreshes at dusk. From dusk to dawn, the moon compartment contains three steins, a pipe refilled with tobacco at dusk, and a flask. Once per dusk, as an action command the flask to make up to 4 gallons of beer, 1 gallon of wine, or 8 ounces of spirits; it pours at up to 1 gallon per minute. At dawn the compartment shuts and removed box equipment returns; consumed contents do not. While attuned, you may open either half at any time and gain Medicine proficiency, or double proficiency on Medicine checks if already trained. This does not stack with another doubling effect.
+
+- name: Mimicloak
+  reference: Magic item generator.xlsx — Uncommon!A10:D10
+  category: wearables
+  price: 750 GP
+  type: Wondrous item
+  desc: |-
+    While wearing this cloak, speak its command word as a bonus action to change its style, color, and apparent quality. It remains a cloak of the same weight. You have advantage on checks to escape Grappled or physical restraints. Once per turn, when you use an action to attempt such an escape, its toothed fabric deals 1d10 piercing damage to the creature or object holding you, whether the check succeeds or fails. This reactive magical bite cannot be blocked and does not harm restraints you are not actually held by.
+
+- name: Kraken's Whip
+  reference: Magic item generator.xlsx — Uncommon!A11:D11
+  category: weapons
+  price: 1000 GP
+  base_item: whip
+  desc: |-
+    Use the whip entry. As an action, one visible creature within 10 feet makes its choice of a DC 13 Strength or Dexterity save. On failure it takes 1d4 + 2 bludgeoning damage and is Grappled by the tentacle. At the end of each of its turns it takes another 1d4 + 2 bludgeoning damage. It or an adjacent helper may use an action to repeat the save, ending the grapple on success. You cannot attack with this whip while it holds a creature. Release it at any time without an action; dropping the whip also releases it. Moving a held creature costs twice the usual movement, and it must remain within 10 feet. The initial save-based power cannot be blocked.
+
+- name: Eye of the Bookwurm
+  reference: Magic item generator.xlsx — Uncommon!A12:D12
+  category: misc
+  price: 500 GP
+  type: Wondrous item
+  desc: |-
+    As a bonus action while holding this glass sphere, speak its command word and a word or phrase. For the next hour, that exact word or phrase is highlighted green wherever you can already see it in writing. Change the search phrase with another bonus action during that hour. After the hour ends, the eye cannot activate again until dawn. It does not translate, reveal hidden writing, or let you read unseen pages.
+
+- name: Dagger of the Ogre Mage (shortsword)
+  reference: Magic item generator.xlsx — Uncommon!A13:D13
+  category: weapons
+  price: 2000 GP
+  attunement: 'Yes'
+  base_item: Short sword
+  magic_bonus: '1'
+  desc: |-
+    Use the Short sword entry with a +1 bonus to attack rolls, damage, and Block DC. Its hollow hilt holds up to three scrolls recording current cantrips. A scroll installed for 1 minute activates a gem; while attuned, you may cast that cantrip at will, following its printed action, components, concentration, and effect. Use your existing spellcasting ability or Intelligence if you have none; attacks add proficiency and saves use DC 8 + proficiency + that modifier. The weapon serves as its focus and can provide somatic gestures, but does not waive costly components. The scroll survives and removal deactivates the gem. After you cast a damaging cantrip this way, choose one of its damage types to replace the sword's piercing damage for 1 minute; you may end the change freely.
+
+- name: Ring of Volleys
+  reference: Magic item generator.xlsx — Uncommon!A14:D14
+  category: wearables
+  price: 500 GP
+  type: Ring
+  desc: |-
+    While wearing this ring and loading or drawing a bow or crossbow, you may create one magical arrow or bolt in place of ordinary ammunition. It vanishes if not immediately fired or immediately after hitting or missing. It grants no enhancement bonus, extra attack, faster reload, or special ammunition effect.
+
+- name: Camper's Respite
+  reference: Magic item generator.xlsx — Uncommon!A15:D15
+  category: spellcasting
+  price: 800 GP
+  type: Rod
+  desc: |-
+    This 3-pound rod has a brazier and ground spike. Use a bonus-action command to light or extinguish a torch-like magical flame. As an action place it upside down in a clear 5-foot square and command it to unfold over 1 minute into an immobile tent. Its interior is an extradimensional room 15 feet square and 10 feet high, with a comfortable dry atmosphere and a smokeless central fireplace controlled by the first command. The entrance fits Medium or smaller creatures. The tent lasts 12 hours, until dismissed as an action, or until reduced to 0 HP (AC 13, 20 HP, immune to poison and psychic damage). At the end, everything inside is safely moved to the nearest unoccupied spaces and it becomes a rod. It cannot unfold again for 12 hours. It does not shorten the time required for a rest.
+
+- name: Alchemist's Potion Belt
+  reference: Magic item generator.xlsx — Uncommon!A16:D16
+  category: wearables
+  price: 300 GP
+  type: Wondrous item
+  desc: |-
+    This belt holds two potion bottles in resizing stoppers. Attach a bottle as an action. While wearing it, you may drink one attached potion as a bonus action instead of the potion's normal action; all its other rules still apply. This does not allow administering it to another creature. Whenever you roll a natural 1 on a Dexterity save or are struck by a critical hit, roll d20: on a 1, one attached bottle chosen randomly shatters and its contents are lost.
+
+- name: Frostbitten Buckler (shield)
+  reference: Magic item generator.xlsx — Uncommon!A17:D17
+  category: armor-shields
+  price: 1000 GP
+  attunement: 'Yes'
+  base_item: Buckler
+  desc: |-
+    Use the Buckler entry. While attuned, the shield has 3 charges and regains all charges at dawn. When a visible creature hits you with a melee attack, use a reaction and spend 1 charge to deal 2d4 cold damage to it. This magical retaliation cannot be blocked and can trigger even if you successfully block the original hit. After resolving that attack, gain temporary HP equal to the cold damage actually dealt, lasting 1 minute. Temporary HP follow the normal non-stacking rule.
+
+- name: Tub of Churning and Fermentation
+  reference: Magic item generator.xlsx — Uncommon!A18:D18
+  category: misc
+  price: 150 GP
+  type: Wondrous item
+  desc: |-
+    This lidded tub holds 2 gallons of liquid or 1 cubic foot of material. Place suitable ordinary ingredients inside, secure the lid, and name a plausible processed food or drink. The lid locks for 10 minutes, then opens to reveal that product: milk can become butter, cheese, or yogurt; apples can become cider; fruit can become wine; cabbage can become sauerkraut; cucumbers and vinegar can become pickles. No missing ingredient, magical potion, poison, or increased mass is created. It can process one batch per dawn.
+
+- name: Venombane Armor
+  reference: Magic item generator.xlsx — Uncommon!A19:D19
+  category: armor-shields
+  price: 1000 GP
+  attunement: 'Yes'
+  base_item: Leather armor
+  desc: |-
+    Use Leather armor. While attuned and wearing it, webs cannot apply Grappled, Snared, or Pinned to you, and you may move through webbing as difficult terrain. Whenever you take poison damage, you may use your reaction to reduce that instance by 1d8 + your Constitution modifier, minimum reduction 0. This does not remove Poisoned or grant general poison immunity.
+
+- name: Griffon Component Pack
+  reference: Magic item generator.xlsx — Uncommon!A20:D20
+  category: misc
+  price: 500 GP
+  type: Wondrous item
+  desc: |-
+    This component pouch can hold the ordinary material components you carry. Once per dawn, as an action put coins into it equal to 5 GP plus the printed value of one material component for a spell you know, then name that component. The coins become that component if it is an ordinary component available in the campaign. Unique relics, living beings, souls, and components with no stated monetary value cannot be fabricated. For such a request, only the extra 5 GP is consumed and a note identifies the nearest available lead instead. This does not waive components being consumed by casting.
+
+- name: Badge of the Savant
+  reference: Magic item generator.xlsx — Uncommon!A21:D21
+  category: misc
+  price: 200 GP
+  type: Wondrous item
+  desc: |-
+    When created, choose one current spell tradition for this badge. While affixed to a Wizard's spellbook, halve the gold and copying time required to copy spells of that tradition. Multiple badges for the same tradition do not stack. To attach or remove a badge, use an action and expend one spell slot of level 1 plus the number of other badges already on the book, to a maximum of level 6. A book can bear at most six badges. The badge grants no spells known, slot capacity, prepared spells, or access to another tradition.
+
+- name: Ring of Healer's Heroism
+  reference: Magic item generator.xlsx — Uncommon!A22:D22
+  category: wearables
+  price: 300 GP
+  type: Ring
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing this ring, when you spend an action to restore HP to another creature, gain temporary HP equal to your spellcasting ability modifier, minimum 0. If you have no spellcasting ability, choose Intelligence, Wisdom, or Charisma when attuning. Until the end of your next turn you cannot gain Shaken, Afraid, or Terrified from fear effects. Existing fear conditions are suppressed for that time and then resume for their remaining duration. Temporary HP do not stack.
+
+- name: Chromacloth (sling)
+  reference: Magic item generator.xlsx — Uncommon!A23:D23
+  category: weapons
+  price: 500 GP
+  base_item: Sling
+  desc: |-
+    This cloth can be worn or used as a Sling. Change its color as an action: red is fire, yellow lightning, green poison, blue cold. While worn, it grants resistance against one instance of its color's damage; after it reduces damage, that protective property cannot work again until dawn. Changing color does not refresh it. As a Sling, use current training, properties, and maneuvers, but its ammunition deals the color's damage type instead of bludgeoning. It grants no enhancement bonus.
+
+- name: Fine Mustache
+  reference: Magic item generator.xlsx — Uncommon!A24:D24
+  category: wearables
+  price: 5 GP
+  type: Wondrous item
+  desc: |-
+    As an action, attach this glorious false mustache to your upper lip. The first time a creature within 10 feet sees it, that creature makes a DC 10 Wisdom save. On a failure it is compelled to offer one sincere-sounding compliment at its next safe opportunity. This cannot force speech while unable to speak or interrupt a hostile action. The first compliment causes the mustache to fall off and ends the compulsion. A creature that succeeds is unaffected by this mustache for 24 hours. Curse: the falling-off effect always occurs when anyone compliments it, including its wearer.
+
+- name: Gnome Double Bolt
+  reference: Magic item generator.xlsx — Uncommon!A25:D25
+  category: weapons
+  price: 5 GP per bolt
+  type: Ammunition
+  desc: |-
+    Load this folded double bolt using the crossbow's normal reload procedure. It is consumed when fired, splitting into two ordinary bolts. Spend one attack to make two separate attack rolls with that crossbow against one target or two targets within 5 feet of one another. Each bolt resolves its own Block check and normal weapon damage. The pair shares the enhancement bonus of the firing weapon but cannot duplicate another special ammunition effect. The bolts cannot be reassembled.
+
+- name: Bag of Goodberries
+  reference: Magic item generator.xlsx — Uncommon!A26:D26
+  category: misc
+  price: 150 GP
+  type: Wondrous item
+  desc: |-
+    This pouch contains 1d10 + 1 magical berries when found. Eating a berry takes an action and restores 1 HP; one berry also supplies one day of nourishment. At the end of the owner's long rest, all berries created by the pouch vanish, whether inside or outside it, and the pouch refills with 1d10 + 1 berries. Otherwise picked berries lose their magic after 24 hours. Berries cannot restore rest dice or other pools.
+
+- name: Mask of Divoc
+  reference: Magic item generator.xlsx — Uncommon!A27:D27
+  category: wearables
+  price: 20 GP
+  type: Wondrous item
+  desc: |-
+    While properly wearing this mask over nose and mouth, you have resistance to poison damage caused by inhaling gas, smoke, or airborne toxins. It does not protect against swallowed or injected poison, Poisoned without damage, suffocation, or a missing breathable atmosphere.
+
+- name: Shadowglass Daggers
+  reference: Magic item generator.xlsx — Uncommon!A28:D28
+  category: weapons
+  price: 150 GP
+  base_item: Dagger
+  desc: |-
+    Each Shadowglass Dagger uses the current Dagger entry. On an unblocked strike it deals the normal 1d4 piercing damage plus an extra 1d4 necrotic damage; add normal ability modifiers only once. Its blade leaves no visible puncture or cut on cloth or skin, but the attack and damage are otherwise perceptible. This appearance does not bypass armor, Block, resistance, or physical barriers. It is magical and grants no enhancement bonus.
+
+- name: Stone of Healing
+  reference: Magic item generator.xlsx — Uncommon!A29:D29
+  category: misc
+  price: 10 GP
+  type: Wondrous item
+  desc: |-
+    As an action, strike a creature within reach with this stone. Against an unwilling creature, make a Strength-based improvised weapon attack; a willing creature may allow the hit. On an unblocked strike roll 1d4 bludgeoning damage, apply it, then restore 1d4 HP independently, up to the target's maximum. A successful Block prevents both effects. The stone is reusable, but cannot heal a creature immune to the stone's bludgeoning damage or one that took no damage from the strike.
+
+- name: Lockmelter
+  reference: Magic item generator.xlsx — Uncommon!A30:D30
+  category: consumables
+  price: 50 GP
+  type: Wondrous item
+  desc: |-
+    As a bonus action, insert this single-use key into a reachable lock and turn it. Acid destroys the key and damages the lock so its original key no longer opens it. Roll 4d4 once: increase the DC to pick that lock by the result and reduce the DC to force it open by the same result, minimum DC 0. Magical wards and separate bars remain unaffected.
+
+- name: Goodberry sapling
+  reference: Magic item generator.xlsx — Uncommon!A31:D31
+  category: misc
+  price: 50 GP
+  type: Wondrous item
+  desc: |-
+    Plant this sapling in fertile ground. After 1d6 days it becomes a 5-foot-cube bush and starts growing 1d4 magical berries each dawn, to a maximum of 20 on the bush. Eating a picked berry takes an action, restores 1 HP, and supplies one day of nourishment. Picked berries lose magic after 24 hours. Whenever the final berry is picked, roll d20; on a 1 the bush becomes dormant until watered with Feywild water. It needs ordinary plant care and cannot grow while uprooted.
+
+- name: Euphloria (Shield)
+  reference: Magic item generator.xlsx — Uncommon!A32:D32
+  category: armor-shields
+  price: 1000 GP
+  attunement: 'Yes'
+  base_item: Heater shield
+  desc: |-
+    Use the Heater shield entry. While attuned, use a bonus-action command to transform the shield into butterfly wings or back. In wing form it grants no AC or other shield properties. You descend at 30 feet per round, can glide horizontally up to 30 feet each round using movement, and have disadvantage on Dexterity saves. Landing while the wings are active prevents falling damage. They grant no upward flight. When a wind spell you cast would push a creature, you may instead apply that push to yourself in the opposite direction, to a maximum of 30 feet per casting or 60 feet per round for an ongoing levelled wind spell. This uses the spell's printed action and does not create an additional casting.
+
+- name: Coin of Returning
+  reference: Magic item generator.xlsx — Uncommon!A33:D33
+  category: misc
+  price: 5 GP
+  type: Wondrous item
+  desc: |-
+    This marked coin has a face value of 1 GP. As a bonus action, call it into your empty hand from within 20 feet. It teleports only if not worn, held, or carried by an unwilling creature and if no effect prevents teleportation. It cannot pass out of a sealed extradimensional space.
+
+- name: Cutting Chalk
+  reference: Magic item generator.xlsx — Uncommon!A34:D34
+  category: consumables
+  price: 15 GP
+  type: Wondrous item
+  desc: |-
+    One stick draws up to 3 feet of ordinary-strength line on a solid surface. Drawing takes an action per foot. Afterward, a sharp tap triggers the line, cutting through up to 1 inch of stone or softer material, one-quarter inch of glass, or one-eighth inch of steel. It cannot affect living flesh or tougher material. A double-strength line uses twice as much chalk and cuts twice as deep with a pop audible 30 feet away. A half-strength line uses half as much chalk and only etches, except that tempered glass shatters. One box contains 1d4 + 1 sticks; an exhausted stick becomes mundane chalk.
+
+- name: Dragon's Tooth Dagger
+  reference: Magic item generator.xlsx — Uncommon!A35:D35
+  category: weapons
+  price: 1500 GP
+  base_item: Dagger
+  magic_bonus: '1'
+  desc: |-
+    Use the Dagger entry. This magical green-dragon tooth grants +1 to attack rolls, weapon damage, and Block DC. On an unblocked strike it deals an additional 1d4 poison damage. Apply the normal Dagger training, range, and maneuvers.
+
+- name: Cool Rock
+  reference: Magic item generator.xlsx — Uncommon!A36:D36
+  category: misc
+  price: Worth 5 CP (Cost - endless)
+  type: Wondrous item
+  desc: |-
+    The first time a creature touches this ordinary-sized rock, it makes a DC 10 Wisdom save. On failure it believes the rock is exceptionally cool and interesting for 24 hours, even after releasing it. This belief does not compel purchase, obedience, protection of the rock, or self-harm. Success prevents this rock from affecting it for 24 hours. The rock remains worth 5 CP as ordinary stone regardless of its owner's opinion.
+
+- name: Book of Endless Pages
+  reference: Magic item generator.xlsx — Uncommon!A37:D37
+  category: misc
+  price: 300 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned, this book provides as many blank pages as you need without growing thicker or heavier; pages cannot be removed without becoming blank ordinary paper. Spend 10 minutes to choose a command word and seal it. Speaking the word while touching it seals or unseals it without an action. While sealed, it cannot be opened by mundane force; its contents survive and cannot be read through the cover. A successful magic-suppression effect against a level-3 enchantment temporarily allows opening it. It remains subject to destruction, and ending attunement does not erase its contents.
+
+- name: Smoking Pipe of Intention
+  reference: Magic item generator.xlsx — Uncommon!A38:D38
+  category: misc
+  price: 400 GP
+  type: Wondrous item
+  desc: |-
+    This pipe has 3 charges and regains all charges at dawn. As an action while holding it, say "You don't say?" and expend 1 charge to fill and light it with vanilla-scented tobacco. Inhaling grants +2 to Wisdom (Insight) checks for 30 minutes. Additional uses refresh the duration without stacking the bonus. The pipe does not create other drugs or protect against smoke.
+
+- name: Rat Catcher (Javelin) (30/120)
+  reference: Magic item generator.xlsx — Uncommon!A39:D39
+  category: weapons
+  price: 800 GP
+  base_item: javelin
+  damage: 1d6p
+  properties:
+  - balanced
+  - throw 30/120
+  desc: |-
+    Use the javelin entry with thrown range 30/120 feet. On an unblocked thrown strike, the target makes a DC 14 Strength save. On failure its speed is reduced by 10 feet, minimum 0, and it cannot speak for 1d4 rounds. This prevents verbal spell components but does not otherwise prevent actions or apply Snared. The magical binding ends early if a creature within reach spends an action to pull the javelin free.
+
+- name: Porcupine (Mace)
+  reference: Magic item generator.xlsx — Uncommon!A40:D40
+  category: weapons
+  price: 1750 GP
+  base_item: mace
+  magic_bonus: '1'
+  desc: |-
+    Use the mace entry with a +1 bonus to attack rolls, weapon damage, and Block DC. Before each attack choose whether its base 1d6 damage is bludgeoning or piercing. On a critical unblocked strike, replace that base damage with 1d6 bludgeoning plus 1d6 piercing; apply other critical modifiers only once and add the usual flat modifiers once.
+
+- name: Feather of Falling
+  reference: Magic item generator.xlsx — Uncommon!A41:D41
+  category: consumables
+  price: 100 GP
+  type: Wondrous item
+  desc: |-
+    While falling, use your reaction to drop this single-use feather. It is consumed. For up to 1 minute you descend at 60 feet per round and take no falling damage if you land before the effect ends. The feather grants no flight or horizontal movement and affects only you.
+
+- name: Grenade of sacrifice
+  reference: Magic item generator.xlsx — Uncommon!A42:D42
+  category: consumables
+  price: 1250 GP
+  type: Wondrous item
+  desc: |-
+    As an action, arm this single-use grenade by drawing blood with its edge, suffering 1d4 damage directly to HP; this cost cannot be reduced, redirected to another pool, or paid with temporary HP. As part of the same action, throw it to a visible point within 40 feet. It detonates at the start of your next turn. Every creature within 10 feet makes a DC 15 Dexterity save, taking 5d6 fire damage on failure or half on success. This explosion cannot be blocked. Before detonation an adjacent creature can use an action to throw it up to 40 feet again.
+
+- name: Lodestone Tankard
+  reference: Magic item generator.xlsx — Uncommon!A43:D43
+  category: misc
+  price: 50 GP
+  type: Wondrous item
+  desc: |-
+    This stone tankard holds 1 pint. It weighs 1 pound empty and increases proportionally as filled, to 50 pounds when full. Spilling or drinking contents reduces its weight immediately. It grants no extra damage die or forced movement; use ordinary improvised-object rules if wielded.
+
+- name: Wand of Relieved Burdens
+  reference: Magic item generator.xlsx — Uncommon!A44:D44
+  category: spellcasting
+  price: 3500 GP
+  type: Wand
+  desc: |-
+    This wand holds 7 charges and regains 1d6 + 1 charges at dawn, up to 7. As an action, touch a willing creature and spend 1 charge to transfer one of its following conditions to yourself for the remaining duration: Blinded, Charmed, Deafened, Paralyzed, Poisoned, Stunned, Shaken, Afraid, or Terrified. You may instead transfer one level of Fatigue. The transferred effect uses its original remaining duration and recovery rules; it cannot be transferred if you are immune to it. If the final charge is spent, roll d20; on a 1 the wand is destroyed.
+
+- name: Princesse's Flute
+  reference: Magic item generator.xlsx — Uncommon!A45:D45
+  category: misc
+  price: 500 GP
+  type: Wondrous item
+  desc: |-
+    Once per long rest, play this flute as an action. Songbirds and other bird-like creatures that can hear it within 120 feet make a DC 14 Charisma save. On failure they are drawn toward you when safe and have disadvantage on attacks against you for 1 minute. They repeat the save at the end of each of their turns, ending the effect on success. The song does not compel self-harm or prevent attacking others. The long-rest recovery retains the current week-long rest duration.
+
+- name: Boots of Wellfitting
+  reference: Magic item generator.xlsx — Uncommon!A46:D46
+  category: wearables
+  price: 750 GP
+  type: Wondrous item
+  desc: |-
+    While wearing these comfortable fitted boots, you have advantage on Strength and Dexterity saves against effects that would make you Prone. They do not help against a contested check, voluntary movement, or an effect that offers no save.
+
+- name: Gloves of Sign Language
+  reference: Magic item generator.xlsx — Uncommon!A47:D47
+  category: wearables
+  price: 800 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing these gloves, you may replace a spell's verbal components with visible hand signs. You must have one free hand and be able to move it; if the spell already has somatic components, the same free hand can perform both. This bypasses inability to speak and silence but not restraints preventing gestures. Spell actions, material components, slots, and concentration remain unchanged.
+
+- name: Band of the Full Beast
+  reference: Magic item generator.xlsx — Uncommon!A48:D48
+  category: wearables
+  price: 600 GP
+  type: Ring
+  desc: |-
+    While wearing this ring, you have advantage on Animal Handling checks involving an ordinary beast whose behavior is motivated by hunger. It does not feed the beast, stop an attack automatically, affect creatures without animal minds, or compel obedience.
+
+- name: Reading Spectacles
+  reference: Magic item generator.xlsx — Uncommon!A49:D49
+  category: wearables
+  price: 600 GP
+  type: Wondrous item
+  desc: |-
+    While wearing these spectacles, you understand the literal meaning of any visible written language. They do not reveal invisible or obscured text, decipher a cipher, translate symbolic magical diagrams into spell knowledge, or allow you to speak or write the language. Reading takes its normal time.
+
+- name: Circuit Breaker (club)
+  reference: Magic item generator.xlsx — Uncommon!A50:D50
+  category: weapons
+  price: 1200 GP
+  base_item: club
+  magic_bonus: '1'
+  desc: |-
+    Use the club entry with a +1 bonus to attack rolls, damage, and Block DC. Against a construct, double the weapon attack's bludgeoning damage after rolling and adding its normal flat modifiers, before the target applies resistance or reduction. Do not double damage from separate spells, poisons, or other added damage types. A successful Block still prevents its blockable damage.
+
+- name: Arondight (Short-sword)
+  reference: Magic item generator.xlsx — Uncommon!A51:D51
+  category: weapons
+  price: 1200 GP
+  base_item: Short sword
+  magic_bonus: '1'
+  desc: |-
+    Use the Short sword entry. This silver-coated magical weapon grants +1 to attack rolls, damage, and Block DC. Its grim reputation has no mechanical curse unless a separate campaign effect explicitly gives it one.
+
+- name: Ring of Shadows (ring)
+  reference: Magic item generator.xlsx — Uncommon!A52:D52
+  category: wearables
+  price: 3000 GP
+  type: Ring
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing this flat-black ring in dim light or darkness, gain +5 to Stealth checks. The faint mist around you gives no concealment in bright light and does not make you Invisible. You can remove the ring voluntarily. A successful dispelling effect cast at level 5 or 6 against the ring also releases its attachment; it is otherwise difficult to pull off an unwilling wearer.
+
+- name: Grappling Hook Launcher
+  reference: Magic item generator.xlsx — Uncommon!A53:D53
+  category: misc
+  price: 600 GP
+  type: Wondrous item
+  desc: |-
+    Load this launcher with a grappling hook and rope as an action. Fire it as an action to anchor on a visible suitable surface at range 50/150 feet, using Dexterity and adding proficiency if trained with crossbows. The anchoring target has AC 12 if broad and stable, AC 15 if narrow, or AC 18 if small or awkward; long range imposes disadvantage. Success secures the hook if the rope reaches; it does no creature damage and cannot grapple a creature. It supports normal rope climbing but does not reel you in. Reloading requires an action.
+
+- name: Mellow-leaf Wine
+  reference: Magic item generator.xlsx — Uncommon!A54:D54
+  category: consumables
+  price: 80 GP per glass
+  type: Potion
+  desc: |-
+    Drink one glass as an action to gain advantage on Constitution saves for 10 minutes. Drinking additional glasses refreshes the duration without stacking the benefit. It does not itself cure Poisoned or remove poison damage already suffered.
+
+- name: Bladed Cloak
+  reference: Magic item generator.xlsx — Uncommon!A55:D55
+  category: weapons
+  price: 1000 GP
+  type: Weapon
+  desc: |-
+    While worn, this heavy bladed cloak grants +1 AC. Its concealed blade is a magical Light melee weapon dealing 1d6 slashing damage, using Strength for attacks and damage and Club training. It scores critical hits on natural 19-20; Block DC is 8 + applicable proficiency + applicable Strength modifier. As an action plus a bonus action and half your movement for the turn, make one separate blade attack against every other creature within 5 feet. Each attack resolves its own Block check and damage. This sweep cannot be combined with an extra Attack action's attacks.
+
+- name: Angel's Tear amulet
+  reference: Magic item generator.xlsx — Uncommon!A56:D56
+  category: wearables
+  price: 5000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing this glowing amulet, you have advantage on saves against disease and Poisoned, resistance to poison damage, and advantage on death saves that actually require a roll. It does not cancel automatic failed death saves or restore HP.
+
+- name: Gloves of Reciprocity
+  reference: Magic item generator.xlsx — Uncommon!A57:D57
+  category: wearables
+  price: 2500 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing these gloves, after you miss an attack or fail an ability check or save, but before its consequences resolve, add a bonus equal to the number of allies you can see within 30 feet, maximum +5. If the new total succeeds, resolve it as success. You can use this a number of times equal to your proficiency bonus and regain all uses after a long rest. It does not change a natural die result or cancel an automatic failure.
+
+- name: Hidden Spring Sheath
+  reference: Magic item generator.xlsx — Uncommon!A58:D58
+  category: wearables
+  price: 300 GP
+  type: Wondrous item
+  desc: |-
+    Strap this sheath to a forearm and load it with one dagger or similarly sized handheld object. Once on your turn, if your hand is empty, draw that object with a wrist flick without an action. Loading the sheath requires an action. A creature searching your person finds it with a DC 14 Investigation check. It grants no extra attack or concealment after drawing.
+
+- name: Susuk needle
+  reference: Magic item generator.xlsx — Uncommon!A59:D59
+  category: wearables
+  price: 2000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    When attuning to this spirit-enchanted needle, it painlessly embeds in your body. Roll 1d4 once: reduce your maximum HP by that amount, minimum maximum HP 1, while attuned. Gain +1 to Charisma ability checks, skill checks, saves, and Charisma-based attack rolls; it does not increase your Charisma score, damage, spell DC, or proficiency. Ending attunement removes the needle and restores the lost maximum HP without healing current wounds.
+
+- name: Dry Oil
+  reference: Magic item generator.xlsx — Uncommon!A60:D60
+  category: consumables
+  price: 150 GP
+  type: Potion
+  desc: |-
+    One vial dries up to 1 gallon of unattended liquid on contact. Alternatively, as an action coat one weapon or one piece of ammunition. The coating lasts 2 hours or until its next unblocked strike against a creature. That creature makes a Constitution save against 8 + the total attack bonus used for that strike. On failure it gains 1 Fatigue from dehydration; success prevents it. The coating is then consumed. It grants no bonus damage and cannot dry the blood inside a creature without a delivered strike.
+
+- name: Mist Pellet
+  reference: Magic item generator.xlsx — Uncommon!A61:D61
+  category: consumables
+  price: 150 GP for one or 1250 GP for a bag
+  type: Wondrous item
+  desc: |-
+    As an action throw and shatter one pellet at a point within 60 feet. It creates a stationary 20-foot-radius sphere of dense silvery mist for 1 minute. The area is heavily obscured: sight cannot pass through it, sight-based Perception fails, and creatures relying on sight use the current Blinded targeting restrictions while looking through it. Wind strong enough to disperse fog clears it in one round. It deals no damage and does not stop physical movement. A purchased bag contains 2d4 pellets.
+
+- name: Can Trip (consumable)
+  reference: Magic item generator.xlsx — Uncommon!A62:D62
+  category: consumables
+  price: 750 GP
+  type: Potion
+  desc: |-
+    As an action, consume one dose of this green residuum powder. Make a DC 12 Constitution save. On failure you fall unconscious and Incapacitated for 1d6 days while dreaming; success avoids the coma. The coma cannot be ended early by ordinary waking or magic that merely ends sleep, though you can be fed and cared for. At the end of the coma, choose and learn one current cantrip, using Intelligence as your casting ability if you have none and its printed action and components. A successful save grants no cantrip. A creature can gain only one cantrip ever from this powder; later doses can cause the same coma without a benefit.
+
+- name: Gyorm Shell
+  reference: Magic item generator.xlsx — Uncommon!A63:D63
+  category: weapons
+  price: 200 GP
+  type: Wondrous item
+  desc: |-
+    As an action, throw this spiked hovering shell using Dexterity with range 20/60 feet, adding proficiency if trained with thrown weapons. On an unblocked strike it deals 1d6 piercing damage and hovers in front of the target for 1 minute. While hovering, that target's ranged attacks have disadvantage. It can remove the shell with an action and a DC 12 Strength check, or an adjacent creature can grasp it as an action if the target allows it. The shell then falls inert and can be thrown again; only one creature can be affected by this shell at once.
+
+- name: Kab-Ar (dagger)
+  reference: Magic item generator.xlsx — Uncommon!A64:D64
+  category: weapons
+  price: 1000 GP
+  base_item: Dagger
+  desc: |-
+    Use the Dagger entry. On an unblocked strike, the target makes a DC 14 Constitution save. On failure it takes an extra 1d4 slashing damage. Once on your turn after that failed save, you may spend a bonus action to drive the dagger further with one additional melee attack against the same target. That attack uses the same attack bonus and Block DC and deals 1d4 piercing damage plus its normal applicable flat modifiers instead of normal weapon damage. This extra attack cannot trigger another drive attack.
+
+- name: Ring of Healing
+  reference: Magic item generator.xlsx — Uncommon!A65:D65
+  category: wearables
+  price: 1200 GP
+  type: Ring
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing this ring, once per round when you or an ally you can see within 30 feet scores a critical unblocked weapon strike against a hostile creature, that attacker recovers 2d6 HP, up to its maximum. The hostile creature must present a genuine threat; attacks against harmless captives, conjured allies, or objects cannot trigger it. The healing follows current Diseased and Bleeding rules.
+
+- name: Shadecast Ring
+  reference: Magic item generator.xlsx — Uncommon!A66:D66
+  category: wearables
+  price: 5500 GP
+  type: Ring
+  attunement: 'Yes'
+  desc: |-
+    While attuned, this ring holds 4 charges and regains 1d4 charges at midnight, to a maximum of 4. As a bonus action, spend 2 charges to teleport to an unoccupied space you can see within 40 feet. Each extra charge increases range by 10 feet. If this spends the last charge, make a DC 15 Constitution save. On failure take 1d6 necrotic damage; on success your next unblocked strike before the next midnight deals an extra 1d6 necrotic damage. This bonus cannot stack with another depletion of the same ring.
+
+- name: Amulet of Death Sense
+  reference: Magic item generator.xlsx — Uncommon!A67:D67
+  category: wearables
+  price: 3000 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While attuned and wearing this amulet, use an action to sense deaths in a 30-foot radius. You learn whether any creatures died there in the last 24 hours and each dead creature's type, but not identity, location of a moved corpse, cause of death, or current afterlife. You have a number of uses equal to 1 + proficiency bonus + Wisdom modifier, minimum 1, and regain all uses at dawn.
+
+- name: Voodoo Doll
+  reference: Magic item generator.xlsx — Uncommon!A68:D68
+  category: misc
+  price: 6000 GP
+  type: Wondrous item
+  desc: |-
+    As an action, shape this doll to resemble one humanoid you can see within 60 feet. For 1 minute, while that target remains within 60 feet, you may target it with your attacks or spells by targeting the doll. Each effect still consumes its normal action, attack, slot, or other resource and resolves against the real target's AC, Block, saves, resistances, and immunities. A damaging effect deals half its normal damage to the linked creature; it does not damage both. The doll cannot redirect an area effect or bypass a spell's target restrictions. If you incorporate a personal possession of that target while shaping it, the target has disadvantage on saves against effects delivered through the doll. Only one link can exist per doll; breaking sight does not end it, but range or duration does.
+
+- name: Dreamdust
+  reference: Let's call this location _The Shimmering Hollows_.docx / Dust of Drowsy Delights
+  category: consumables
+  price: 30 GP
+  type: Alchemical drug (one dose)
+  desc: |-
+    As an action, inhale and consume one dose of this magical powder. For 1 hour, you have resistance to psychic damage and disadvantage on DEX and WIS saving throws. Both effects last for the full duration. Another dose has no effect while the first is active. The dose does not restore HP, rest dice or Fatigue.
+
+- name: Vest of Many Pockets
+  reference: DnD_Notes_Organized.xlsx / Items & Magic!F9:J9
+  category: wearables
+  price: 2500 GP
+  type: Wondrous item
+  desc: |-
+    This vest has ten separate extradimensional pockets. Each can hold nonliving objects with a combined weight of at most 2 pounds, and each individual object must fit within 6 inches in every dimension. Total capacity is 20 pounds. Stored contents do not add to the vest’s carried weight. A pocket refuses a living creature or another extradimensional container; attempting to insert one creates no portal or destructive reaction.
+
+    Use an action while wearing the vest to stow or retrieve one object. Once every 24 hours, you can instead retrieve one stored object as a bonus action. The pockets preserve no air supply and do not stop time or otherwise change the contents. If the vest is destroyed, all contents fall harmlessly into its space. Turning it inside out similarly empties all ten pockets and does not destroy them.
+
+    This is distinct from Dress of Many Pockets: this vest has ten extradimensional pockets and a daily fast retrieval; the dress has six hidden pockets that retain their contents’ weight. Their capacities are not added to one another or transferred between garments.
+
+- name: Shadow Dancer's Dress
+  reference: DnD_Notes_Organized.xlsx / Items & Magic!F12:J12
+  category: wearables
+  price: 2650 GP
+  type: Wondrous item
+  attunement: 'Yes'
+  desc: |-
+    While wearing this dress, you have advantage on Dexterity (Stealth) checks in dim light or darkness. You must still have a circumstance in which hiding is possible; noise and tracks remain detectable.
+
+    Once per long rest, use a bonus action to become Invisible for 1 minute. Your worn and carried equipment is also invisible while it remains on you. The effect ends immediately when you attack, cast a spell, take any damage, remove the dress or end attunement. This power does not require concentration and grants no resistance or ability to pass through objects.
+
+    The dress remains separate from Cloak of Whispering Shadows: its invisibility has a shorter fixed duration and ends on damage, but it does not require concentration. Wearing both grants no additional advantage on the same Stealth check.
+
+- name: Stormforged Warhammer
+  reference: DnD_Notes_Organized.xlsx / Items & Magic!L10:P10
+  category: weapons
+  price: 1500 gp
+  base_item: war hammer
+  magic_bonus: 0
+  desc: |-
+    Use the current war hammer profile, including its training, properties and maneuvers. This is a magical weapon with no numerical enhancement bonus.
+
+    When its attack roll is a natural 20 and the strike is not successfully Blocked, add 1d6 lightning damage to that attack after determining normal critical damage. Do not double this additional die again for the same critical hit. It is part of the same blockable attack, not a separate attack or area effect.
+
+    While you willingly hold the hammer, it cannot be disarmed or knocked out of your grip by nonmagical force. You can release it normally. A magical effect that specifically removes your grasp, a forced transformation that cannot hold it, or becoming unable to hold objects can separate it from you; it does not remain attached to an unconscious or dead bearer by itself.
+
+- name: Polyglot Elixir
+  reference: DnD_Notes_Organized.xlsx / Phase II - Bar!H26:M26
+  category: consumables
+  price: 10 GP
+  type: Potion
+  desc: |-
+    Drink one dose as an action, consuming it. For 1 hour, you can understand and speak all spoken or signed languages used by creatures you can perceive. Your speech or signing can be understood by a creature that knows a language and can perceive the method you use. This grants language comprehension and expression, not telepathy, long-distance hearing, mind reading, literacy in unknown scripts, or the ability to supply secret command words you do not know.
+
+    It does not decipher codes, reveal meaning deliberately concealed by a cipher, or let a creature without any language understand you. You can voice unfamiliar speech but do not copy another creature’s identity or voice. Another dose while active has no effect and cannot extend the hour.
+
+- name: Quickening Draught
+  reference: DnD_Notes_Organized.xlsx / Phase II - Bar!T26:Y26
+  category: consumables
+  price: 15 GP
+  type: Potion
+  desc: |-
+    Drink one dose as an action, consuming it. For 1 hour, you have advantage on initiative rolls. Apply it when initiative is rolled during that hour; it does not reroll or change an initiative roll already made.
+
+    The draught grants no extra turn, action, reaction, movement or ability-score increase. Another dose while active has no effect and cannot extend the hour.
+
+- name: Wand of Healing
+  reference: dnd-character-sheet-cleric.xlsx / Inventory, Spells!B30; repeated in the Bard copy
+  category: spellcasting
+  price: 1250 GP
+  type: Wand
+  desc: |-
+    This wand has ten charges. As an action while holding it, spend one charge to restore 1d8 +4 HP to one creature you can see within 20 ft. Apply normal healing rules; it grants no rest dice, Fatigue recovery or resurrection. The wand regains 1d6 spent charges at dawn, up to ten. All wielders use the same physical wand's charges; changing hands does not recharge it.

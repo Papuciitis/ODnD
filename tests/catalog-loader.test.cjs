@@ -47,6 +47,17 @@ function changingSite(environment={}) {
 }
 const count=(site,url)=>site.requests.filter(request=>request.url===url).length;
 
+test('hosted review sections retain spreadsheet coverage alongside their entries', async () => {
+  const h = changingSite();
+  h.responses['data/reviews.old.json'] = {key: 'geomancy-review', entries: [{name: 'Paper light'}],
+    spreadsheet_review: {named: 2, matched: 1, unmatched: 1, rows: [{row: 2, name: 'Paper light'}]}};
+  const sections = await h.loader.ready, entries = sections[1].entries;
+  const review = await h.loader.loadSection('geomancy-review');
+  assert.equal(review.entries, entries);
+  assert.ok(review.spreadsheet_review, 'Hosted review data must retain its row coverage metadata');
+  assert.deepEqual(JSON.parse(JSON.stringify(review.spreadsheet_review)), h.responses['data/reviews.old.json'].spreadsheet_review);
+});
+
 test('initial manifests must match the browser client before any rules are published',async()=>{
   for(const actual of ['client-a','client-b',undefined]){
     const h=changingSite({DND_CLIENT_VERSION:'client-a'});h.old.clientVersion=actual;

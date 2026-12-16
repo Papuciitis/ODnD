@@ -1,0 +1,2056 @@
+{
+  "baseline_commit": "9aa26ad6adc0ebc38fd7a7d72e5148404524e945",
+  "scope": "Native spells, assigned source-spell drafts and elf proposals from feedback export 6",
+  "status": "source edits complete; paths released to coordinator",
+  "summary": [
+    "Published approved Occult 4 Aether Collapse with exact approved labels and effect except unnecessary Block clause.",
+    "Applied Binding, Invocation title spelling, both Cleanse cantrips, Colossal Weapon, Consecrate, Consume, Empower, Force Invocation range, Geomancy and Decentralize Karma changes.",
+    "Made Critter and Dire mutually exclusive in the spell text while preserving fourteen options; canonical creature selection implementation belongs to creature worker.",
+    "Retained Heat Clamp/Great Infernal Rune and Private Phantasm as drafts, with structured rune upgrades and linked Lesser Phantasm rules.",
+    "Created pending Enrich the Soil and Entreat Nature spell cards, rebuilt pending Living Wraps maneuvers, and removed rejected Clay-Touched Adaptation reuse card only.",
+    "Normalized unbounded repeat wording and removed redundant once-only upgrade prose, preserving native upgrade contracts and bounded permissions."
+  ],
+  "preservation_notes": [
+    "Invocation is a title-only rename: occult_blood_spell_invocatio ID and all effects/costs/dependencies remain.",
+    "Force Invocation concentration remains because the effect explicitly resolves only the range discrepancy.",
+    "Heat Clamp retains its prior proposed three upgrade choices, sacrifice learning, durations, owner save and contact timing except explicit latest changes.",
+    "Branchgold Quarterstaff remains historical source filtered from the queue by rejected feedback; no live NPC traits removed.",
+    "Coordinator owns data_tweaks_report.md, design questions, review integration and publication notes."
+  ],
+  "checks": [
+    {
+      "name": "Owned YAML files parse with no duplicate mapping keys",
+      "passed": true,
+      "evidence": {
+        "files": 41
+      }
+    },
+    {
+      "name": "One native spell record added; none removed (raw source inventory includes retired review-only hexes)",
+      "passed": true,
+      "evidence": {
+        "before": 625,
+        "after": 626
+      }
+    },
+    {
+      "name": "Existing native upgrade IDs, types, caps, prerequisites, exclusions, effects and schedules preserved",
+      "passed": true,
+      "evidence": {
+        "structured_lists": 57,
+        "prose_lists_numeric_tokens": "unchanged"
+      }
+    },
+    {
+      "name": "Eldritch Blast schedule preserved with explicit repeat sentences on four multi options",
+      "passed": true
+    },
+    {
+      "name": "Already-correct approval unchanged: Call Order",
+      "passed": true
+    },
+    {
+      "name": "Already-correct approval unchanged: Chaos Mutation",
+      "passed": true
+    },
+    {
+      "name": "Already-correct approval unchanged: Conjure Minor Wisp",
+      "passed": true
+    },
+    {
+      "name": "Already-correct approval unchanged: Corrode",
+      "passed": true
+    },
+    {
+      "name": "Already-correct approval unchanged: Essence Leech",
+      "passed": true
+    },
+    {
+      "name": "Invocation title and self-references corrected, existing ID and all mechanics preserved",
+      "passed": true
+    },
+    {
+      "name": "Exact dual-tradition Cleanse alternate paragraph: data/draft-spells/mystic-cantrips.yaml",
+      "passed": true
+    },
+    {
+      "name": "Exact dual-tradition Cleanse alternate paragraph: data/draft-spells/oath-cantrips.yaml",
+      "passed": true
+    },
+    {
+      "name": "All fourteen Eidolon options retained in original order",
+      "passed": true
+    },
+    {
+      "name": "Eidolon effect changed only for reciprocal Critter/Dire exclusion",
+      "passed": true
+    },
+    {
+      "name": "Aether uses exact approved headers and effect except removed Block clause",
+      "passed": true
+    },
+    {
+      "name": "Aether labels preserved",
+      "passed": true
+    },
+    {
+      "name": "Unapproved source spell remains draft: Heat Clamp",
+      "passed": true
+    },
+    {
+      "name": "Unapproved source spell remains draft: Private Phantasm",
+      "passed": true
+    },
+    {
+      "name": "Elf spell proposal remains draft: Enrich the Soil",
+      "passed": true
+    },
+    {
+      "name": "Elf spell proposal remains draft: Entreat Nature",
+      "passed": true
+    },
+    {
+      "name": "Unapproved proposals not published as active spells",
+      "passed": true
+    },
+    {
+      "name": "Entreat is Mystic cantrip without bramble references",
+      "passed": true
+    },
+    {
+      "name": "Enrich unspecified level is explicit",
+      "passed": true
+    },
+    {
+      "name": "Rejected Clay reuse proposal removed; Branchgold retained as source",
+      "passed": true
+    },
+    {
+      "name": "Only assigned elf proposals changed",
+      "passed": true
+    },
+    {
+      "name": "Only Heat Clamp and Private Phantasm changed in source-spell reviews",
+      "passed": true
+    }
+  ],
+  "remaining_questions": {
+    "Heat Clamp": [
+      "Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?",
+      "Which saving throw should the owner make? The draft retains Constitution from the previous version; what establishes ownership, and how is an object with multiple owners handled?",
+      "Should level 6 retain the level-5 one-day duration?",
+      "Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice must meet any power threshold.",
+      "How is the spell level of a sacrificed wizard’s spellbook determined?",
+      "How is twice the caster’s size measured as a distance for the heat centered on the rune after a failed larger-object check?"
+    ],
+    "Private Phantasm": [
+      "Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attacks and challenge rating. Which additional Phantasm profiles should eventually be available?",
+      "After the phantasm breaks free into reality, does it merely become visible, or can creatures other than the failed-save target also interact with it?"
+    ],
+    "Bramble Fists / Living Wraps": [
+      "Confirm the inherited 1d3 base damage die, the retained Quick Punches and Uppercut Punch maneuvers, and the proposed Thorn Reach replacement for Rapid Punch.",
+      "Is one extra Bleeding die per round the right benefit against a target that is already Bleeding?",
+      "What rarity and price should the weapon have, and should it require attunement or have an enchantment bonus?"
+    ],
+    "Enrich the Soil": [
+      "What spell level, school, range, casting time, and other components does the spell use?",
+      "Does the target make a save or face an attack, and what happens on success or failure?",
+      "Which summoned plants does the healing reach, and is it limited by distance or who summoned them?",
+      "What does enhanced vegetation do, how long does it last, and how is the 40-foot growth area measured?"
+    ],
+    "Entreat Nature": [
+      "Which school and components should this cantrip use?",
+      "Should the cantrip have upgrades, and if so, which options and granting schedule?"
+    ]
+  },
+  "verification_limits": "No compiler, build, fixtures or test suite run by this worker, per resource constraints. Checks use direct YAML/source comparison only.",
+  "changed_sources": [
+    "data/ability-review/elves.yaml",
+    "data/draft-spells/hex-magic.yaml",
+    "data/draft-spells/lvl-2-arcane-spells.yaml",
+    "data/draft-spells/lvl-3-mystic-spells.yaml",
+    "data/draft-spells/lvl-3-oath-spells.yaml",
+    "data/draft-spells/lvl-4-oath-spells.yaml",
+    "data/draft-spells/lvl-5-arcane-spells.yaml",
+    "data/draft-spells/lvl-6-oath-spells.yaml",
+    "data/draft-spells/mystic-cantrips.yaml",
+    "data/draft-spells/oath-cantrips.yaml",
+    "data/draft-spells/occult-cantrips.yaml",
+    "data/spell-review/creature-source-spells.yaml",
+    "data/spells/arcane_cantrips.yaml",
+    "data/spells/review-approved-creature-spells.yaml",
+    "data/spells/review-approved-hexes.yaml",
+    "data/spells/workbook-oath-levels-4-6.yaml",
+    "data/spells/workbook-occult.yaml"
+  ],
+  "changed_entries": [
+    {
+      "source": "data/ability-review/elves.yaml",
+      "name": "Aether Collapse",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "review.decision",
+          "before": "Review the Occult 4 spell conversion below.",
+          "after": "Approved and published as the Occult 4 spell Aether Collapse, with the unnecessary cannot-Block clause removed."
+        },
+        {
+          "field": "review.questions",
+          "before": [
+            "Does the spell also require verbal or somatic components?"
+          ],
+          "after": null
+        },
+        {
+          "field": "review.conversion.design_notes",
+          "before": "Type: Evocation only. The draft keeps the source’s Constitution save, force damage, push and Block restriction. The spell uses the caster’s spell DC and ordinary slot rules.",
+          "after": "Type: Evocation only. The approved spell keeps the source’s Constitution save, force damage and push, using the caster’s spell DC and ordinary slot rules."
+        },
+        {
+          "field": "review.conversion.effect",
+          "before": "Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied space. On a success, it takes half damage and stays in place. This area effect cannot be Blocked.",
+          "after": "Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied space. On a success, it takes half damage and stays in place."
+        },
+        {
+          "field": "current_rules",
+          "before": [
+            {
+              "section": "spells",
+              "name": "Phantasmal Force",
+              "group": "Occult spells",
+              "notes": "Occult 2. The 15-foot caster-centered option deals 4d8 + casting modifier force and knocks targets prone on a failed Dexterity or Strength save. Success halves damage. Ray and cone options also exist."
+            },
+            {
+              "section": "spells",
+              "name": "Burst Shards",
+              "group": "Occult spells",
+              "notes": "Occult 2. A 20-foot narrow cone deals 3d10 + casting bonus force. The save ability is unspecified and the text currently halves damage on a failed save."
+            },
+            {
+              "section": "spells",
+              "name": "Dark Barrage",
+              "group": "Occult spells",
+              "notes": "Occult 1. The outer half of a 50-foot cone deals 2d6 + casting modifier each of force and fire, halved by a successful Dexterity save or Block check."
+            },
+            {
+              "section": "spells",
+              "name": "Force Invocation",
+              "group": "Mystic spells",
+              "notes": "Mystic 3. The effect gives a 50-foot cone, while the range field says 20 feet. It deals 3d6 force. A successful Strength save halves damage and prevents a push of 10 tiles. Collisions add 1d6 damage."
+            },
+            {
+              "section": "spells",
+              "name": "Rune of Power",
+              "group": "Mystic spells",
+              "feature": "Rune of light",
+              "notes": "Mystic 3. Spend a rest die for a 10-foot burst around the caster. A failed Constitution save deals 2d8 force and pushes creatures 1d4 × 5 feet. Collisions add 1d8 damage."
+            },
+            {
+              "section": "spells",
+              "name": "Earthshatter",
+              "group": "Oath spells",
+              "notes": "Oath 5. A 50-foot cone deals 5d8 + casting bonus force, halved on a successful Dexterity save. Failure pushes creatures 5 feet and knocks them prone. Collisions and structures take additional damage."
+            },
+            {
+              "section": "spells",
+              "name": "Power Word: Force",
+              "group": "Oath spells",
+              "notes": "Oath 6. A 30-foot cone costs a rest die. A failed Strength or Constitution save deals 4d8 force and pushes up to 50 feet. A successful save still allows a 10-foot push. Collisions add force damage."
+            },
+            {
+              "section": "spells",
+              "name": "Ethermancy",
+              "group": "Arcane spells",
+              "feature": "Whirlburst",
+              "notes": "Arcane 2. A sustained gust within 30 feet fills a cylinder 10 feet across and 10 feet high. A failed Strength save on contact pushes 10 feet. Impact or collision deals 1d6 bludgeoning."
+            },
+            {
+              "section": "spells",
+              "name": "Earth-Claw",
+              "group": "Mystic spells",
+              "notes": "Mystic 2. Shifts a 10-foot-radius patch of unworked stone within 50 feet by 20 feet. Dexterity halves the shift. Forced movement or collisions can trigger a Constitution save against 3d10 bludgeoning."
+            },
+            {
+              "section": "spells",
+              "name": "Quake Hammer",
+              "group": "Oath spells",
+              "notes": "Oath 2. A 10-foot burst along continuous ground deals 3d6 + casting bonus bludgeoning. Dexterity halves damage and avoids prone."
+            },
+            {
+              "section": "spells",
+              "name": "Fireball",
+              "group": "Arcane spells",
+              "notes": "Arcane 3. A 20-foot-radius sphere within 80 feet deals 6d8 fire. Dexterity halves damage for creatures, and Constitution halves it for objects."
+            },
+            {
+              "section": "spells",
+              "name": "Seismic Echo",
+              "group": "Mystic spells",
+              "notes": "Mystic 4. A 20-foot radius within 150 feet deals 4d8 bludgeoning. Dexterity halves damage and avoids prone. The ground becomes difficult terrain and the caster can repeat the tremor while concentrating."
+            },
+            {
+              "section": "spells",
+              "name": "Spirit Bombard",
+              "group": "Oath spells",
+              "notes": "Oath 3. A blast within 120 feet deals 3d10 force and 3d10 fire to creatures within 20 feet of the point. Dexterity halves the damage. Preparing and aiming the cannon takes extra effort."
+            },
+            {
+              "section": "spells",
+              "name": "Shattering Force",
+              "group": "Oath spells",
+              "notes": "Oath 4. A 5-foot-radius sphere deals 4d12 + casting bonus force, halved on a successful Constitution save and doubled on a critical failure. The range header says 40 feet and the effect says 80 feet."
+            },
+            {
+              "section": "spells",
+              "name": "Crush",
+              "group": "Arcane spells",
+              "notes": "Arcane 4. A 10-foot sphere within 70 feet deals 8d6 force on a failed Dexterity save."
+            },
+            {
+              "section": "spells",
+              "name": "Wrathful Thunder",
+              "group": "Oath spells",
+              "notes": "Oath 3. A bolt within 500 feet deals 10d10 lightning at the point and 8d8 nonlethal force within 30 feet. It takes 2 or 3 full-round actions under an open sky with clouds or a storm."
+            },
+            {
+              "section": "spells",
+              "name": "Arcane Bombardment",
+              "group": "Arcane spells",
+              "notes": "Arcane 5. A 40-foot radius within 300 feet deals 6d10 of a chosen damage type. Dexterity halves damage on success and a critical failure doubles it."
+            }
+          ],
+          "after": [
+            {
+              "section": "spells",
+              "name": "Phantasmal Force",
+              "group": "Occult spells",
+              "notes": "Occult 2. The 15-foot caster-centered option deals 4d8 + casting modifier force and knocks targets prone on a failed Dexterity or Strength save. Success halves damage. Ray and cone options also exist."
+            },
+            {
+              "section": "spells",
+              "name": "Burst Shards",
+              "group": "Occult spells",
+              "notes": "Occult 2. A 20-foot narrow cone deals 3d10 + casting bonus force. The save ability is unspecified and the text currently halves damage on a failed save."
+            },
+            {
+              "section": "spells",
+              "name": "Dark Barrage",
+              "group": "Occult spells",
+              "notes": "Occult 1. The outer half of a 50-foot cone deals 2d6 + casting modifier each of force and fire, halved by a successful Dexterity save or Block check."
+            },
+            {
+              "section": "spells",
+              "name": "Force Invocation",
+              "group": "Mystic spells",
+              "notes": "Mystic 3. Its range and effect give a 50-foot cone. It deals 3d6 force. A successful Strength save halves damage and prevents a push of 10 tiles. Collisions add 1d6 damage."
+            },
+            {
+              "section": "spells",
+              "name": "Rune of Power",
+              "group": "Mystic spells",
+              "feature": "Rune of light",
+              "notes": "Mystic 3. Spend a rest die for a 10-foot burst around the caster. A failed Constitution save deals 2d8 force and pushes creatures 1d4 × 5 feet. Collisions add 1d8 damage."
+            },
+            {
+              "section": "spells",
+              "name": "Earthshatter",
+              "group": "Oath spells",
+              "notes": "Oath 5. A 50-foot cone deals 5d8 + casting bonus force, halved on a successful Dexterity save. Failure pushes creatures 5 feet and knocks them prone. Collisions and structures take additional damage."
+            },
+            {
+              "section": "spells",
+              "name": "Power Word: Force",
+              "group": "Oath spells",
+              "notes": "Oath 6. A 30-foot cone costs a rest die. A failed Strength or Constitution save deals 4d8 force and pushes up to 50 feet. A successful save still allows a 10-foot push. Collisions add force damage."
+            },
+            {
+              "section": "spells",
+              "name": "Ethermancy",
+              "group": "Arcane spells",
+              "feature": "Whirlburst",
+              "notes": "Arcane 2. A sustained gust within 30 feet fills a cylinder 10 feet across and 10 feet high. A failed Strength save on contact pushes 10 feet. Impact or collision deals 1d6 bludgeoning."
+            },
+            {
+              "section": "spells",
+              "name": "Earth-Claw",
+              "group": "Mystic spells",
+              "notes": "Mystic 2. Shifts a 10-foot-radius patch of unworked stone within 50 feet by 20 feet. Dexterity halves the shift. Forced movement or collisions can trigger a Constitution save against 3d10 bludgeoning."
+            },
+            {
+              "section": "spells",
+              "name": "Quake Hammer",
+              "group": "Oath spells",
+              "notes": "Oath 2. A 10-foot burst along continuous ground deals 3d6 + casting bonus bludgeoning. Dexterity halves damage and avoids prone."
+            },
+            {
+              "section": "spells",
+              "name": "Fireball",
+              "group": "Arcane spells",
+              "notes": "Arcane 3. A 20-foot-radius sphere within 80 feet deals 6d8 fire. Dexterity halves damage for creatures, and Constitution halves it for objects."
+            },
+            {
+              "section": "spells",
+              "name": "Seismic Echo",
+              "group": "Mystic spells",
+              "notes": "Mystic 4. A 20-foot radius within 150 feet deals 4d8 bludgeoning. Dexterity halves damage and avoids prone. The ground becomes difficult terrain and the caster can repeat the tremor while concentrating."
+            },
+            {
+              "section": "spells",
+              "name": "Spirit Bombard",
+              "group": "Oath spells",
+              "notes": "Oath 3. A blast within 120 feet deals 3d10 force and 3d10 fire to creatures within 20 feet of the point. Dexterity halves the damage. Preparing and aiming the cannon takes extra effort."
+            },
+            {
+              "section": "spells",
+              "name": "Shattering Force",
+              "group": "Oath spells",
+              "notes": "Oath 4. A 5-foot-radius sphere deals 4d12 + casting bonus force, halved on a successful Constitution save and doubled on a critical failure. The range header says 40 feet and the effect says 80 feet."
+            },
+            {
+              "section": "spells",
+              "name": "Crush",
+              "group": "Arcane spells",
+              "notes": "Arcane 4. A 10-foot sphere within 70 feet deals 8d6 force on a failed Dexterity save."
+            },
+            {
+              "section": "spells",
+              "name": "Wrathful Thunder",
+              "group": "Oath spells",
+              "notes": "Oath 3. A bolt within 500 feet deals 10d10 lightning at the point and 8d8 nonlethal force within 30 feet. It takes 2 or 3 full-round actions under an open sky with clouds or a storm."
+            },
+            {
+              "section": "spells",
+              "name": "Arcane Bombardment",
+              "group": "Arcane spells",
+              "notes": "Arcane 5. A 40-foot radius within 300 feet deals 6d10 of a chosen damage type. Dexterity halves damage on success and a critical failure doubles it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/ability-review/elves.yaml",
+      "name": "Bramble Fists / Living Wraps",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "review.author_response",
+          "before": "Rebuild it as a piercing magic fist weapon modeled after Metal Knuckles, with a unique Bleeding interaction.",
+          "after": "Rebuild Living Wraps as a Metal Knuckles remake with a maneuver that uses reach 1, conserving at least one original maneuver."
+        },
+        {
+          "field": "review.decision",
+          "before": "Living Wraps. A martial magic fist weapon with the glove and light properties and the Metal Knuckles maneuvers. Its strikes deal piercing damage.\n\nProposed thorn effect. Once per round when you deal piercing damage with an unblocked Living Wraps strike against a creature that was already Bleeding before the strike, roll one Bleeding damage die for its size and deal the result as extra piercing damage. The creature keeps its existing Bleeding stacks and uses the ordinary timing and removal rules.",
+          "after": "Living Wraps. A martial magic fist weapon modeled after Metal Knuckles, using their 1d3 base damage die as piercing damage and retaining the glove and light properties.\n\nManeuvers:\n\n* <b>Quick Punches</b>: Attack > Attack. If twinned > Attack > Attack. To all > no critical.\n* <b>Uppercut Punch</b>: Attack with unwieldy > If crit > If CON save > apply stun.\n* <b>Thorn Reach</b>: Attack with reach 1.\n\nProposed thorn effect. Once per round when you deal piercing damage with an unblocked Living Wraps strike against a creature that was already Bleeding before the strike, roll one Bleeding damage die for its size and deal the result as extra piercing damage. The creature keeps its existing Bleeding stacks and uses the ordinary timing and removal rules."
+        },
+        {
+          "field": "review.questions",
+          "before": [
+            "Should the base damage use the same 1d3 die as Metal Knuckles?",
+            "Is one extra Bleeding die per round the right benefit against a target that is already Bleeding?",
+            "What rarity and price should the weapon have, and should it require attunement or have an enchantment bonus?"
+          ],
+          "after": [
+            "Confirm the inherited 1d3 base damage die, the retained Quick Punches and Uppercut Punch maneuvers, and the proposed Thorn Reach replacement for Rapid Punch.",
+            "Is one extra Bleeding die per round the right benefit against a target that is already Bleeding?",
+            "What rarity and price should the weapon have, and should it require attunement or have an enchantment bonus?"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/ability-review/elves.yaml",
+      "name": "Clay-Touched Adaptation",
+      "action": "removed",
+      "fields": [
+        {
+          "field": "proposed_destination",
+          "before": "Rejected",
+          "after": null
+        },
+        {
+          "field": "source_ability",
+          "before": "Clay-Touched Adaptation",
+          "after": null
+        },
+        {
+          "field": "name",
+          "before": "Clay-Touched Adaptation",
+          "after": null
+        },
+        {
+          "field": "review",
+          "before": {
+            "status": "rejected",
+            "author_response": "no",
+            "decision": "Do not carry this concept into the reuse shortlist.",
+            "questions": [
+              "None; retain the rejected source for traceability."
+            ]
+          },
+          "after": null
+        },
+        {
+          "field": "group",
+          "before": "Elf ability reuse",
+          "after": null
+        },
+        {
+          "field": "category",
+          "before": "Trait",
+          "after": null
+        },
+        {
+          "field": "source_creatures",
+          "before": [
+            "Alluvium Elf Slinker"
+          ],
+          "after": null
+        },
+        {
+          "field": "findings",
+          "before": "V. explicitly rejected the acid resistance and squeezing package.",
+          "after": null
+        },
+        {
+          "field": "description",
+          "before": "The slinker resists acid damage and can squeeze without the usual penalty through a passage usable by a Small creature. Its softened bones allow only such spaces, with equipment also needing to fit. It cannot pass through cracks, sealed barriers, occupied spaces or solid material; the printed acid resistance repeats this same defense.",
+          "after": null
+        },
+        {
+          "field": "kind",
+          "before": "ability-proposal",
+          "after": null
+        }
+      ]
+    },
+    {
+      "source": "data/ability-review/elves.yaml",
+      "name": "Enrich the Soil",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "review.questions",
+          "before": [
+            "What spell level, range, casting time, and other components does the spell use?",
+            "Does the target make a save, and what happens on success or failure?",
+            "Which summoned plants does the healing reach, and is it limited by distance or who summoned them?",
+            "What does enhanced vegetation do, and how is the 40-foot growth area measured?"
+          ],
+          "after": [
+            "What spell level, school, range, casting time, and other components does the spell use?",
+            "Does the target make a save or face an attack, and what happens on success or failure?",
+            "Which summoned plants does the healing reach, and is it limited by distance or who summoned them?",
+            "What does enhanced vegetation do, how long does it last, and how is the 40-foot growth area measured?"
+          ]
+        },
+        {
+          "field": "review.status",
+          "before": "needs-design",
+          "after": "draft"
+        },
+        {
+          "field": "review.decision",
+          "before": "Enrich the Soil is a Mystic spell that requires a focus as an additional component.\n\nDeal 5d10 + your casting bonus necrotic damage to the target. Deal an extra 3d10 necrotic damage if the target is Prone and adjacent to vegetation or difficult terrain that you enchanted or enhanced within the past hour.\n\nIf this spell kills the target, the earth consumes its remains and vegetation within 20 feet of the place of death is enhanced. All summoned plant creatures regain 3d10 HP. For the next 8 hours, you can direct the flow and growth of life in the 40-foot area around the place of death, using an action to guide and accelerate plant growth.",
+          "after": "Review the Mystic spell card below. The author’s damage, conditional increase and plant effects are preserved; unspecified spell fields remain open."
+        },
+        {
+          "field": "review.author_response",
+          "before": "Mystic spell with a required focus, conditional bonus damage, and plant effects on a kill.",
+          "after": "Present the proposed Mystic spell as a spell card."
+        },
+        {
+          "field": "review.conversion",
+          "before": null,
+          "after": {
+            "name": "Enrich the Soil",
+            "magic_class": "Mystic",
+            "level": "Unspecified",
+            "casting": "Unspecified",
+            "components": "Focus (required); other components unspecified",
+            "range": "Unspecified",
+            "duration": "Unspecified; growth control lasts 8 hours after a kill",
+            "effect": "Deal 5d10 + your casting bonus necrotic damage to the target. Deal an extra 3d10 necrotic damage if the target is Prone and adjacent to vegetation or difficult terrain that you enchanted or enhanced within the past hour.\n\nIf this spell kills the target, the earth consumes its remains and vegetation within 20 feet of the place of death is enhanced. All summoned plant creatures regain 3d10 HP. For the next 8 hours, you can direct the flow and growth of life in the 40-foot area around the place of death, using an action to guide and accelerate plant growth.",
+            "design_notes": "School, spell level, casting time, range, other components, and save or attack procedure were not supplied. The duration of growth control is supplied; the duration of enhanced vegetation is unspecified."
+          }
+        }
+      ]
+    },
+    {
+      "source": "data/ability-review/elves.yaml",
+      "name": "Entreat Nature",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "proposed_destination",
+          "before": "Druid ability / spell proposal",
+          "after": "Mystic cantrip proposal"
+        },
+        {
+          "field": "review.questions",
+          "before": [
+            "How should this fit existing companion action economy?"
+          ],
+          "after": [
+            "Which school and components should this cantrip use?",
+            "Should the cantrip have upgrades, and if so, which options and granting schedule?"
+          ]
+        },
+        {
+          "field": "review.status",
+          "before": "needs-design",
+          "after": "draft"
+        },
+        {
+          "field": "review.decision",
+          "before": "Review a command that lets an allied beast or plant react with movement and one attack.",
+          "after": "Review the Mystic cantrip below. Its command procedure retains the source’s reaction cost, movement and single attack."
+        },
+        {
+          "field": "review.author_response",
+          "before": "druid ability or spell",
+          "after": "Build this as a basic Mystic cantrip for animal companions or friendly beasts."
+        },
+        {
+          "field": "review.conversion",
+          "before": null,
+          "after": {
+            "name": "Entreat Nature",
+            "magic_class": "Mystic",
+            "level": "0",
+            "casting": "Action",
+            "components": "Unspecified",
+            "range": "30 feet, one visible animal companion or friendly beast",
+            "duration": "Immediate movement and one attack",
+            "effect": "Choose one willing animal companion or friendly beast you can see within range that can hear your request or understand a simple gesture. It may spend its own reaction to move up to half its speed and make one of its listed melee attacks, provoking normally. This grants no extra reaction, Multiattack, spell, summon or command. If the companion requires its controller to command it, it is eligible only after its controller has paid that round’s command requirement.",
+            "design_notes": "The proposal uses the source’s action, 30-foot range, willing recipient, reaction cost, half-speed movement and one melee attack. The author specified Mystic cantrip and animal companions or friendly beasts. School, components and upgrades are unspecified."
+          }
+        },
+        {
+          "field": "description",
+          "before": "Choose a willing, visible beast or plant ally within 30 ft. that hears the request or understands a simple gesture. It may spend its own reaction to move half speed and make one listed melee attack, provoking normally. No extra reaction, Multiattack, spell, summon or command is granted. A companion requiring controller commands—including saplings, grove trees and trained riding owls—is eligible only after its controller paid that round’s command requirement. May replace one Bramble Fists attack in Multiattack.",
+          "after": "Choose a willing, visible beast or plant ally within 30 ft. that hears the request or understands a simple gesture. It may spend its own reaction to move half speed and make one listed melee attack, provoking normally. No extra reaction, Multiattack, spell, summon or command is granted. A companion requiring controller commands—including saplings, grove trees and trained riding owls—is eligible only after its controller paid that round’s command requirement."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Blink Hex",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase range by 20 ft. Repeatable.\n* Either increase cooldown chance dice by 1 size category or reduce success requirement by 2.",
+          "after": "* Increase range by 20 ft. Can be taken multiple times.\n* Either increase cooldown chance dice by 1 size category or reduce success requirement by 2."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Bullet Hex",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase duration by 2d3 rounds. Repeatable.\n* Increase bonus damage by 1d8 and block DC by 1. Repeatable.\n* Applies to an extra attack for the duration. Repeatable.",
+          "after": "* Increase duration by 2d3 rounds. Can be taken multiple times.\n* Increase bonus damage by 1d8 and block DC by 1. Can be taken multiple times.\n* Applies to an extra attack for the duration. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Decoy Hex",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Grant the decoy +20 max HP. Repeatable.\n* Increase duration by 2d6 rounds. Repeatable.\n* The decoy shares vision and Perception, and has 1 rest die. Repeatable to grant an extra rest die.",
+          "after": "* Grant the decoy +20 max HP. Can be taken multiple times.\n* Increase duration by 2d6 rounds. Can be taken multiple times.\n* The decoy shares vision and Perception, and has 1 rest die. Can be taken multiple times. Each additional pick grants an extra rest die."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Disruption",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Double range, geometrically. Repeatable.\n* Increase dissipation duration by 1 round.",
+          "after": "* Double range, geometrically. Can be taken multiple times.\n* Increase dissipation duration by 1 round."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Greater Rune of Chaos",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase range by 25 ft. Repeatable.\n* Add 1d8 fire damage to the damage dealt.\n* Add 1d8 psychic damage to the damage dealt.",
+          "after": "* Increase range by 25 ft. Can be taken multiple times.\n* Add 1d8 fire damage to the damage dealt.\n* Add 1d8 psychic damage to the damage dealt."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Greater Rune of Wotan",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase damage by 1d10. Repeatable.\n* Critical failure doubles damage.\n* Increase range by 30 ft and affected square area by 5 ft. Repeatable.\n* You can invoke the rune when casting a lightning damage dealing spell, adding its damage to it instead of manifesting the effect.",
+          "after": "* Increase damage by 1d10. Can be taken multiple times.\n* Critical failure doubles damage.\n* Increase range by 30 ft and affected square area by 5 ft. Can be taken multiple times.\n* You can invoke the rune when casting a lightning damage dealing spell, adding its damage to it instead of manifesting the effect."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Greater Rune of Yjs",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase healing by 1d10, and increase duration within which a target can be revived by 1 turn. Repeatable.",
+          "after": "* Increase healing by 1d10, and increase duration within which a target can be revived by 1 turn. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Hex of Death",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase poison and necrotic damage by 1d6. Repeatable.\n* Increase range by 15 ft. Repeatable.\n* Increase fatigue damage to 1d3.\n* Creatures slain by this hex immediately refresh its cooldown.\n* All poison and necrotic damage you deal is increased by 1.",
+          "after": "* Increase poison and necrotic damage by 1d6. Can be taken multiple times.\n* Increase range by 15 ft. Can be taken multiple times.\n* Increase fatigue damage to 1d3.\n* Creatures slain by this hex immediately refresh its cooldown.\n* All poison and necrotic damage you deal is increased by 1."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Hex of Distraction",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Double range, geometrically. Repeatable.",
+          "after": "* Double range, geometrically. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Hex of Doom",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase damage by 1d6. Repeatable.\n* Increase range by 30 ft. Repeatable.",
+          "after": "* Increase damage by 1d6. Can be taken multiple times.\n* Increase range by 30 ft. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Hex of Force",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase range by 10 ft. Repeatable.\n* Range can be increased from cone to wide cone (half circle)",
+          "after": "* Increase range by 10 ft. Can be taken multiple times.\n* Range can be increased from cone to wide cone (half circle)"
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Hex of Negation",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase limit of creatures that can be doomed by 1. Repeatable.",
+          "after": "* Increase limit of creatures that can be doomed by 1. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Hex of Syndr",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase damage dice by 1 size category. Can be taken twice.\n* Increase range by 5 ft. Repeatable.\n* Allow invoking the hex in reverse: either extinguishing a target tile where you would ignite instead, or dealing cold damage when you would deal fire damage with the spell. Doing so deals double damage to fire elementals.\n* Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other fire or ignite spells or abilities you cast.",
+          "after": "* Increase damage dice by 1 size category. Can be taken twice.\n* Increase range by 5 ft. Can be taken multiple times.\n* Allow invoking the hex in reverse: either extinguishing a target tile where you would ignite instead, or dealing cold damage when you would deal fire damage with the spell. Doing so deals double damage to fire elementals.\n* Allows applying the hex as bonus damage and bonus effect, alongside its upgrades, to other fire or ignite spells or abilities you cast."
+        },
+        {
+          "field": "review.conversion.upgrades",
+          "before": "At character levels 3, 7 and 11, choose one upgrade.\n\nLarger Damage Die increases the damage die by one size. You can choose this upgrade twice.\n\nLonger Range extends the cone by 5 feet. You can choose this upgrade more than once.\n\nWith Reverse Invocation, you can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.\n\nNarrow Cone lets you narrow the cone and extend it by 10 feet.\n\nWith Controlled Flame, when you cast the cone, choose one creature in it. That creature takes no damage from this casting.",
+          "after": "At character levels 3, 7 and 11, choose one upgrade.\n\nLarger Damage Die increases the damage die by one size. You can choose this upgrade twice.\n\nLonger Range extends the cone by 5 feet. Can be taken multiple times.\n\nWith Reverse Invocation, you can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object.\n\nNarrow Cone lets you narrow the cone and extend it by 10 feet.\n\nWith Controlled Flame, when you cast the cone, choose one creature in it. That creature takes no damage from this casting."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Hex of Wotan",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1 size category. Repeatable, up to a maximum cooldown dice of 1d12.",
+          "after": "* You can increase lightning damage by 1d10, but increase the next cooldown chance dice by 1 size category. Can be taken multiple times. The maximum cooldown die is 1d12."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Lifesight",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase duration by 1 round (till the end of your next turn.) Repeatable.\n* Increase total max HP that can be gained by 3. Repeatable.\n* Gain permanent darkvision at 60 ft, repeatable.",
+          "after": "* Increase duration by 1 round (till the end of your next turn.) Can be taken multiple times.\n* Increase total max HP that can be gained by 3. Can be taken multiple times.\n* Gain permanent darkvision at 60 ft. Can be taken multiple times."
+        },
+        {
+          "field": "review.conversion.upgrades",
+          "before": "At character levels 4 and 8, choose one of the following upgrades.\n\nLonger Duration increases the duration by 1 round. You can choose this upgrade more than once.\n\nGreater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.\n\nPermanent Darkvision grants permanent darkvision to 60 feet. You can choose this upgrade more than once.",
+          "after": "At character levels 4 and 8, choose one of the following upgrades.\n\nLonger Duration increases the duration by 1 round. Can be taken multiple times.\n\nGreater Maximum HP Gain increases the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.\n\nPermanent Darkvision grants permanent darkvision to 60 feet. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Light",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "review.conversion.upgrades",
+          "before": "At character levels 3, 7 and 11, choose one upgrade: increase the radiant die one size and the duration by 1 minute (repeatable); or gain the option to cast as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.",
+          "after": "At character levels 3, 7 and 11, choose one upgrade:\n\n* Increase the radiant die one size and the duration by 1 minute. Can be taken multiple times.\n* Gain the option to cast as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked."
+        },
+        {
+          "field": "upgrades",
+          "before": "* Increase radiant damage dealt by 1 die size category and increase duration by 1 minute. Repeatable.\n* You can instead make a melee spell attack, dealing 1d3 radiant damage. The damage cannot be blocked.",
+          "after": "* Increase radiant damage dealt by 1 die size category and increase duration by 1 minute. Can be taken multiple times.\n* You can instead make a melee spell attack, dealing 1d3 radiant damage. The damage cannot be blocked."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Momentum Force",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase extra critical damage by 1d6 and block DC bonus by 1 die size category. Repeatable.\n* If you have another windup/aim/mark bonus action effect, you can merge this hex into it, applying its bonuses, and using the longer duration of the two (permitting for the turns extended by standing still by 1)\n* Make the damage dealt by the attack cursed, meaning it cannot be healed until the creature passes a rest.",
+          "after": "* Increase extra critical damage by 1d6 and block DC bonus by 1 die size category. Can be taken multiple times.\n* If you have another windup/aim/mark bonus action effect, you can merge this hex into it, applying its bonuses, and using the longer duration of the two (permitting for the turns extended by standing still by 1)\n* Make the damage dealt by the attack cursed, meaning it cannot be healed until the creature passes a rest."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Rune of Njorn",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase both instances of damage by 1 die. Repeatable\n* Increase cast range by 15 ft and max rune area size by 5 ft. Repeatable.\n* Increase number of runes/areas you can mark to 2.\n* Allows you to split the rune into smaller 5 ft tiles within range, equivalent to the area covered, but doing so reduces the damage dice used by 1 size category.",
+          "after": "* Increase both instances of damage by 1 die. Can be taken multiple times.\n* Increase cast range by 15 ft and max rune area size by 5 ft. Can be taken multiple times.\n* Increase number of runes/areas you can mark to 2.\n* Allows you to split the rune into smaller 5 ft tiles within range, equivalent to the area covered, but doing so reduces the damage dice used by 1 size category."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Rune of Savat",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Add 1 die. Repeatable.",
+          "after": "* Add 1 die. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Rune of Yjs",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase temporary health by 1d8. Repeatable.\n* Increase the bonus by 1. Repeatable.\n* Increase duration by 1d10 rounds",
+          "after": "* Increase temporary health by 1d8. Can be taken multiple times.\n* Increase the bonus by 1. Can be taken multiple times.\n* Increase duration by 1d10 rounds"
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Rune of the Snare",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase area that a rune can cover to become a 2x2 tile area. Can be taken again to make it be 3x3.\n* Increase number of simultaneous runes you can create by 1. Repeatable.\n* Increase range at which you can create a rune to 30 ft.\n* Cause enemies that fail the save to become blinded for 1d4 rounds.\n* Cause enemies that fail the save to take 1d10 poison damage. Can be taken multiple times to increase poison damage by 1d10.",
+          "after": "* Increase area that a rune can cover to become a 2x2 tile area. Can be taken again to make it be 3x3.\n* Increase number of simultaneous runes you can create by 1. Can be taken multiple times.\n* Increase range at which you can create a rune to 30 ft.\n* Cause enemies that fail the save to become blinded for 1d4 rounds.\n* Cause enemies that fail the save to take 1d10 poison damage. Can be taken multiple times. Each additional pick increases poison damage by 1d10."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Shielding Rune",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase Strength bonus dice by 1 size category. Repeatable (1d8 max.)\n* Can be cast while raising a shield for temporary block, combining the actions as one bonus action. This makes raising the block a hex.\n* Increase duration to 2 rounds instead.",
+          "after": "* Increase Strength bonus dice by 1 size category. Can be taken multiple times. Maximum 1d8.\n* Can be cast while raising a shield for temporary block, combining the actions as one bonus action. This makes raising the block a hex.\n* Increase duration to 2 rounds instead."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Vanish",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* +1 rounds to duration. Repeatable.",
+          "after": "* +1 rounds to duration. Can be taken multiple times."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Ward Hex",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Lower the cooldown threshold by 2 and extend the duration by 1d4 rounds. You can choose this upgrade multiple times.\n* While the ward lasts, you may use a reaction to block projectiles without spending block. You also gain +1 on saves against spells.",
+          "after": "* Lower the cooldown threshold by 2 and extend the duration by 1d4 rounds. Can be taken multiple times.\n* While the ward lasts, you may use a reaction to block projectiles without spending block. You also gain +1 on saves against spells."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/hex-magic.yaml",
+      "name": "Warping Circle",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades",
+          "before": "* Increase diameter by 5 ft, repeatable.\n* Undead creatures within the circle lose poison and acid resistances or immunities.\n* Eldritch creatures within the circle either have their psychic immunity downgraded to a resistance, or lose resistance.",
+          "after": "* Increase diameter by 5 ft. Can be taken multiple times.\n* Undead creatures within the circle lose poison and acid resistances or immunities.\n* Eldritch creatures within the circle either have their psychic immunity downgraded to a resistance, or lose resistance."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "name": "Geomancy",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "Invoke aspects of arcane geomancy. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):\n\n* <b>Pillar Resonance</b> - Assume a resonance with earth for 2d4 rounds, gaining the following:\n  * You can stomp the ground as a bonus action, or as part of casting the spell to force a 5 ft pillar of earth within 15 ft to ascend from the ground, providing full cover in a ray behind it.\n  * You may make a melee attack against a pillar, launching it 10 ft per 5 in the attack roll result (rounded up) + 5 ft per 5 in the damage roll result. The pillar deals 1d8 + the attack damage dealt to it to the first creature it collides with. Creatures can spend a reaction to make a dexterity save, allowing them to relocate 5 ft to avoid the pillar.\n  * Pillars deal double damage to structures.\n* <b>Crystal Resonance</b> - Cause a small quartz pillar to crystallize in an unoccupied space, or enchant a medium/5 ft pillar of stone or crystal. The crystal pillar subtly hums and provides an aura in a 30 ft space so long as you maintain concentration, which grants the following:\n  * Castings of the minor geomancy cantrip gain 1 extra upgrade for the duration of the crystal hum.\n  * Allies gain a +1 bonus to AC, physical saves, and a +1 bonus to arcana checks.\n  * Allies within the aura are undetectable by echosight, aurasight (ability to see the auras and the forms of magical creatures), or darksight (ability to see anything in darkness within range.)\n* <b>Earthshatter</b> - Cause the ground in a narrow 40 ft cone to become difficult terrain and launch it forwards, up to 40 ft further. All creatures in the combined 80 ft narrow cone must make a dexterity save, taking 1d8 + casting bonus damage. Creatures can attempt to either make a save or block check vs the spell's DC, taking half damage instead. The last 40 ft of the narrow 80 ft cone become covered in a dust cloud for 1d4 rounds, obscuring vision.\n* <b>Geomantic Shaping</b> - As a full round action, hum, concentrate, and charge the ground in a 60 ft cone. At the start of your next turn, finish the hum and cause up to 4d8 + casting bonus tiles of 5 ft surface to become altered in any of the following ways:\n  * Move it or elevate it 5 ft. Allows extending a 5 ft pillar further. Cannot push higher than 5 ft per your casting bonus.\n  * Harden or soften it by 1 tier.\n  * Make it assume a simple (subject to the GM) shape of choice.\n  * Make it become difficult terrain, either slowing movement, or dealing 1d3 contact damage.\n* <b>Stonemail</b> - Cause the earth from beneath you to surround you, granting 4d10 temporary health but losing the ability to fly or jump while engulfed in the stone armor. The armor lasts while the temporary health remains, and for the duration, all your melee attacks have heft (can spend 1 bonus action after attack to force a block reroll) and gain +1 bonus to damage per 5 ft traveled since the start of your turn/last attack, whichever was last. Also grants a +1 bonus to AC and extra 1d10 temp HP per ground hardness beyond solid ground.\n* <b>Cragblade</b> - Strike the earth with a melee weapon (or fist) and cause the ground to meld around it for the next 2d4 rounds, changing its base damage type to bludgeoning, granting it an extra die of its base damage, and granting it a +5 to block DC checks.\n\nGround and material have the following hardness categories for this spell: Soft ground > solid ground > earthwork/stony ground > solid stone/brickwork. Geomancy requires solid ground or softer to function.",
+          "after": "Invoke aspects of arcane geomancy. This is typically done as an action unless otherwise stated. When you learn this spell, you may learn up to as many effects of it as your casting modifier -2 (min 1.):\n\n* <b>Pillar Resonance</b> - Assume a resonance with earth for 2d4 rounds, gaining the following:\n  * You can stomp the ground as a bonus action, or as part of casting the spell to force a 5 ft pillar of earth within 15 ft to ascend from the ground, providing full cover in a ray behind it.\n  * You may make a melee attack against a pillar, launching it 10 ft per 5 in the attack roll result (rounded up) + 5 ft per 5 in the damage roll result. The pillar deals 1d8 + the attack damage dealt to it to the first creature it collides with. Creatures can spend a reaction to make a dexterity save, allowing them to relocate 5 ft to avoid the pillar.\n  * Pillars deal double damage to structures.\n* <b>Crystal Resonance</b> - Cause a small quartz pillar to crystallize in an unoccupied space, or enchant a medium/5 ft pillar of stone or crystal. The crystal pillar subtly hums and provides an aura in a 30 ft space so long as you maintain concentration, which grants the following:\n  * Castings of the minor geomancy cantrip gain 1 extra upgrade for the duration of the crystal hum.\n  * Allies gain a +1 bonus to AC, physical saves, and a +1 bonus to arcana checks.\n  * Allies within the aura are undetectable by echosight, aurasight (ability to see the auras and the forms of magical creatures), or darksight (ability to see anything in darkness within range.)\n* <b>Earthshatter</b> - Cause the ground in a narrow 40 ft cone to become difficult terrain and launch it forwards, up to 40 ft further. All creatures in the combined 80 ft narrow cone take 1d8 + casting bonus damage. Each creature can attempt either a Dexterity save or a Block check against your spell DC, taking half damage on a success. The last 40 ft of the narrow 80 ft cone become covered in a dust cloud for 1d4 rounds, obscuring vision.\n* <b>Geomantic Shaping</b> - As a full round action, hum, concentrate, and charge the ground in a 60 ft cone. At the start of your next turn, finish the hum and cause up to 4d8 + casting bonus tiles of 5 ft surface to become altered in any of the following ways:\n  * Move it or elevate it 5 ft. Allows extending a 5 ft pillar further. Cannot push higher than 5 ft per your casting bonus.\n  * Harden or soften it by 1 tier.\n  * Make it assume a simple (subject to the GM) shape of choice.\n  * Make it become difficult terrain, either slowing movement, or dealing 1d3 contact damage.\n* <b>Stonemail</b> - Cause the earth from beneath you to surround you, granting 4d10 temporary health but losing the ability to fly or jump while engulfed in the stone armor. The armor lasts while the temporary health remains, and for the duration, all your melee attacks have heft (can spend 1 bonus action after attack to force a block reroll) and gain +1 bonus to damage per 5 ft traveled since the start of your turn/last attack, whichever was last. Also grants a +1 bonus to AC and extra 1d10 temp HP per ground hardness beyond solid ground.\n* <b>Cragblade</b> - Strike the earth with a melee weapon (or fist) and cause the ground to meld around it for the next 2d4 rounds, changing its base damage type to bludgeoning, granting it an extra die of its base damage, and granting it a +5 to block DC checks.\n\nGround and material have the following hardness categories for this spell: Soft ground > solid ground > earthwork/stony ground > solid stone/brickwork. Geomancy requires solid ground or softer to function."
+        },
+        {
+          "field": "components",
+          "before": "verbal, somatic, special",
+          "after": "Verbal, somatic"
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "name": "Force Invocation",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "range",
+          "before": "Creatures within 20 feet.",
+          "after": "Self, 50-foot cone"
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "name": "Binding",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target creature can make a wisdom save. If they succeed the save, the spell fails, but if they fail the save, then they are bound, the spell slot is locked for the duration of their binding, or until they are dismissed or slain.\n\nA bound creature is under the following effects:\n\n* It cannot attack you or attempt to cause injury to you.\n* It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (Subject to the GM.)\n* The caster can cause the bound target to be still as a free action, or suffer any amount of nonlethal damage.\n* The caster can dismiss the target, in which case they resume the death that was prevented by this spell.",
+          "after": "As a free action when landing a killing blow on a supernatural, elemental, arcane, eldritch, or similar (subject to the GM) creature, or a creature under an enchantment spell, you may bind their will to yours instead, reducing them to 1 HP instead of letting them perish. The target creature can make a wisdom save. If they succeed the save, the spell fails, but if they fail the save, then they are bound, the spell slot is locked for the duration of their binding, or until they are dismissed or slain.\n\nA bound creature is under the following effects:\n\n* It cannot attack you or cause damage to you directly.\n* It can request one task to do so that it can be freed. If so, the caster must name the conditions under which the creature can be freed (Subject to the GM.)\n* The caster can cause the bound target to be still as a free action, or suffer any amount of nonlethal damage.\n* The caster can dismiss the target, in which case they resume the death that was prevented by this spell."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "name": "Colossal Weapon",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "As a full-round action, enchant a weapon to enlarge by one size category. It remains wieldable by magical means by those who can cast this spell and have its rune on their hand or arm.\n\nThe weapon's damage dice are increased by 1 size category. The weapon has a +3 bonus to block DC and gains reach I.\n\nIt gains +1 damage per 5 ft traveled since start of turn or last attack (whichever occurred last)",
+          "after": "As a full-round action, enchant a weapon to enlarge by one size category. It remains wieldable by magical means by those who can cast this spell and have its rune on their hand or arm.\n\nThe weapon's damage dice are increased by 1 size category. The weapon has a +3 bonus to block DC and gains reach I.\n\nIt gains +1 damage per 5 ft traveled since start of turn or last attack (whichever occurred last)\n\nThe caster may inscribe the runes for this spell on the hands of another willing creature by spending 1 minute."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "name": "Decentralize Karma",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "range",
+          "before": "touch",
+          "after": "Self, 40ft area"
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "name": "Consecrate",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "As an action, enchant the surrounding area or structure out to a range of 200 ft and consecrate it. Undead and eldritch creatures cannot enter without permission, or by succeeding on a Wisdom save at disadvantage. A valid undead or eldritch creature can only make this save once, and is expelled for the duration of the spell, taking 3d8 radiant damage from the attempt. This damage cannot be healed for the duration of the spell.\n\nAllies within the area heal 1 extra HP from healing, have a +1 bonus to saves and death saves, have advantage on saves vs diseases, and revive spells cast on allies that die within the area have their time periods extended by 1 time category for the purposes of determining if a creature can be revived (rounds -> minutes -> 10 minutes -> hours -> days)\n\nUndead cannot be raised in the consecrated area.",
+          "after": "As an action, enchant the surrounding area or structure out to a range of 200 ft and consecrate it. An undead creature or aberration attempting to enter without permission can make a Wisdom save at disadvantage against your spell DC. It can make this save only once during this casting. On a success, it can enter. On a failure, it is magically barred from entry for the duration of the spell. Making an entry attempt deals 3d8 radiant damage, regardless of the save result. This damage cannot be healed until the damaged creature rests.\n\nUndead creatures and aberrations cannot blink or teleport into the area. Spells or abilities that would do so simply fizzle.\n\nAllies within the area heal 1 extra HP from healing, have a +1 bonus to saves and death saves, have advantage on saves vs diseases, and revive spells cast on allies that die within the area have their time periods extended by 1 time category for the purposes of determining if a creature can be revived (rounds -> minutes -> 10 minutes -> hours -> days)\n\nUndead cannot be raised in the consecrated area."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "name": "Cleanse",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "As a bonus action, touch an ally and remove a number of conditions up to your casting modifier. You can remove Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, and Dominated. The ally takes 1d4 fire damage for each condition removed. This damage cannot be Blocked. An unwilling ally can make a Constitution save to resist the effect.\n\nAs an alternative to removing conditions, you can touch an aberration as a bonus action to deal 3d4 fire damage.",
+          "after": "As a bonus action, touch an ally and remove a number of conditions up to your casting modifier. You can remove Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, and Dominated. The ally takes 1d4 fire damage for each condition removed. This damage cannot be Blocked. An unwilling ally can make a Constitution save to resist the effect.\n\nThis spell has an alternate effect, depending on if it was learned as an Oath or Mystic cantrip. As an oath cantrip, it may instead be used to touch an undead creature and deal 3d4 fire damage to it. As a mystic cantrip, it may instead be used to touch an aberration and deal 3d4 fire damage to it."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "name": "Empower",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "components",
+          "before": null,
+          "after": "Verbal"
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "name": "Cleanse",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "As a bonus action, touch an ally and remove a number of conditions up to your casting modifier. You can remove Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, and Dominated. The ally takes 1d4 fire damage for each condition removed. This damage cannot be Blocked. An unwilling ally can make a Constitution save to resist the effect.\n\nAs an alternative to removing conditions, you can touch an undead creature as a bonus action to deal 3d4 fire damage.",
+          "after": "As a bonus action, touch an ally and remove a number of conditions up to your casting modifier. You can remove Sickened, Poisoned, Diseased, Staggered, Confused, Blinded, Possessed, Charmed, and Dominated. The ally takes 1d4 fire damage for each condition removed. This damage cannot be Blocked. An unwilling ally can make a Constitution save to resist the effect.\n\nThis spell has an alternate effect, depending on if it was learned as an Oath or Mystic cantrip. As an oath cantrip, it may instead be used to touch an undead creature and deal 3d4 fire damage to it. As a mystic cantrip, it may instead be used to touch an aberration and deal 3d4 fire damage to it."
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "name": "Devitalize",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Greater Range and Area",
+              "id": "upgrade_1",
+              "desc": "Increase range by 10 ft and max sphere size by 5 ft. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Longer Debuff",
+              "id": "upgrade_2",
+              "desc": "Increase debuff duration by 1 turn.",
+              "type": "solo"
+            },
+            {
+              "name": "Sicken on Failure",
+              "id": "upgrade_3",
+              "desc": "Creatures that fail the save are also sickened.",
+              "type": "solo"
+            },
+            {
+              "name": "Quench Lights and Freeze Liquids",
+              "id": "upgrade_4",
+              "desc": "The area affected has its small and medium fires put out, as well as minor magical lights dispelled. You can spend a rest die to freeze liquids solid in the area of effect.",
+              "type": "solo"
+            },
+            {
+              "name": "More Cold Damage",
+              "id": "upgrade_5",
+              "desc": "The cold damage is increased by 2d4 and scales with casting modifier. Can be taken multiple times, increasing the damage by 2d4 extra each time.",
+              "type": "multi"
+            }
+          ],
+          "after": [
+            {
+              "name": "Greater Range and Area",
+              "id": "upgrade_1",
+              "desc": "Increase range by 10 ft and max sphere size by 5 ft. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Longer Debuff",
+              "id": "upgrade_2",
+              "desc": "Increase debuff duration by 1 turn.",
+              "type": "solo"
+            },
+            {
+              "name": "Sicken on Failure",
+              "id": "upgrade_3",
+              "desc": "Creatures that fail the save are also sickened.",
+              "type": "solo"
+            },
+            {
+              "name": "Quench Lights and Freeze Liquids",
+              "id": "upgrade_4",
+              "desc": "The area affected has its small and medium fires put out, as well as minor magical lights dispelled. You can spend a rest die to freeze liquids solid in the area of effect.",
+              "type": "solo"
+            },
+            {
+              "name": "More Cold Damage",
+              "id": "upgrade_5",
+              "desc": "The cold damage is increased by 2d4 and scales with casting modifier. Can be taken multiple times. Each additional pick increases the damage by 2d4.",
+              "type": "multi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "name": "Eldritch Blast",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.meta.desc",
+          "before": "At 3rd, 5th, 7th, 9th, and 11th level, choose 1 upgrade. Unless otherwise stated, an upgrade can be taken multiple times:",
+          "after": "At 3rd, 5th, 7th, 9th, and 11th level, choose 1 upgrade."
+        },
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Additional Spell Attack",
+              "id": "upgrade_1",
+              "desc": "Gain an extra spell attack. It can target a different creature.",
+              "type": "multi"
+            },
+            {
+              "name": "Repelling Blast",
+              "id": "upgrade_2",
+              "desc": "Spell attacks have repel 1.",
+              "type": "multi"
+            },
+            {
+              "name": "Critical Blast",
+              "id": "upgrade_3",
+              "desc": "Spell attacks have critical 1.",
+              "type": "multi"
+            },
+            {
+              "name": "Longer Range",
+              "id": "upgrade_4",
+              "desc": "Increase range by 60/120.",
+              "type": "multi"
+            },
+            {
+              "name": "Seeking Bolts",
+              "id": "upgrade_5",
+              "desc": "Requires at least two Eldritch Blast attacks. If your first blast hits, you may make all remaining attacks against that target. Each of those attacks gains a +1 bonus to hit and deals an extra 1d4 + 1 psychic damage on a hit. You can take this upgrade only once.",
+              "type": "solo",
+              "prerequisite_set": [
+                "upgrade_1"
+              ]
+            },
+            {
+              "name": "Ricochet",
+              "id": "upgrade_6",
+              "desc": "This cantrip's spell attacks gain ricochet. They can be retargeted on an initial miss. Can only be taken once.",
+              "type": "solo"
+            }
+          ],
+          "after": [
+            {
+              "name": "Additional Spell Attack",
+              "id": "upgrade_1",
+              "desc": "Gain an extra spell attack. It can target a different creature. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Repelling Blast",
+              "id": "upgrade_2",
+              "desc": "Spell attacks have repel 1. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Critical Blast",
+              "id": "upgrade_3",
+              "desc": "Spell attacks have critical 1. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Longer Range",
+              "id": "upgrade_4",
+              "desc": "Increase range by 60/120. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Seeking Bolts",
+              "id": "upgrade_5",
+              "desc": "Requires at least two Eldritch Blast attacks. If your first blast hits, you may make all remaining attacks against that target. Each of those attacks gains a +1 bonus to hit and deals an extra 1d4 + 1 psychic damage on a hit.",
+              "type": "solo",
+              "prerequisite_set": [
+                "upgrade_1"
+              ]
+            },
+            {
+              "name": "Ricochet",
+              "id": "upgrade_6",
+              "desc": "This cantrip's spell attacks gain ricochet. They can be retargeted on an initial miss.",
+              "type": "solo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spell-review/creature-source-spells.yaml",
+      "name": "Heat Clamp",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "review.decision",
+          "before": "Rewritten as The Great Infernal Rune from the author’s new specification. The upgrade options and remaining procedures are proposals for further review; no active spell is added.",
+          "after": "The Great Infernal Rune remains a draft. Added the larger-object Arcana check and persistent Burning consequence, and formatted its three proposed upgrades as a native upgrade list. A 6th-level casting grants an extra upgrade; the earlier sacrifice-based learning rule remains in the spell."
+        },
+        {
+          "field": "review.questions",
+          "before": [
+            "Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?",
+            "Which saving throw should the owner make? The draft retains Constitution from the previous version; what establishes ownership, and how is an object with multiple owners handled?",
+            "Does the level-6 extra upgrade apply only to that casting, or permanently add a fourth learned upgrade? Should level 6 retain the level-5 one-day duration?",
+            "Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice must meet any power threshold.",
+            "How is the spell level of a sacrificed wizard’s spellbook determined?"
+          ],
+          "after": [
+            "Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?",
+            "Which saving throw should the owner make? The draft retains Constitution from the previous version; what establishes ownership, and how is an object with multiple owners handled?",
+            "Should level 6 retain the level-5 one-day duration?",
+            "Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice must meet any power threshold.",
+            "How is the spell level of a sacrificed wizard’s spellbook determined?",
+            "How is twice the caster’s size measured as a distance for the heat centered on the rune after a failed larger-object check?"
+          ]
+        },
+        {
+          "field": "review.conversion.design_notes",
+          "before": "Proposed type: Transmutation, concentration. The author requested continuous heating, an owner’s initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations and sacrifice-based upgrade learning. Constitution is retained from the former draft as the proposed save ability. Chosen Hands, Distant Brand and Gentle Forge are newly proposed options for the requested three-option menu. Once-per-round contact timing, rounding the level-6 duration to the level-5 duration, and applying its extra upgrade only to that casting are drafting choices that require confirmation; they are not established rules. The former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed.",
+          "after": "Proposed type: Transmutation, concentration. The author requested continuous heating, an owner’s initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations, sacrifice-based upgrade learning, a 6th-level extra upgrade, and the larger-object Arcana check and Burning risk. Constitution is retained from the former draft as the proposed save ability. Chosen Hands, Distant Brand and Gentle Forge remain proposed options for the requested three-option menu. Once-per-round contact timing, rounding the level-6 duration to the level-5 duration, and the meaning of twice the caster’s size as a heat range require confirmation. The former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed."
+        },
+        {
+          "field": "review.conversion.upgrades",
+          "before": "Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels. The extra upgrade on a level-6 casting can bring that casting to four upgrades after all three learning procedures.\n\nChosen Hands. When you create the rune, choose one creature that is not harmed by its heat. You may learn this upgrade more than once; each pick lets you choose one additional creature.\n\nDistant Brand. Increase the rune's casting range by 30 feet. You may learn this upgrade more than once.\n\nGentle Forge. When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose a different cap for each casting. Choose this upgrade only once.",
+          "after": {
+            "meta": {
+              "name": "Upgrades",
+              "id": "upgrades",
+              "desc": "When cast at 6th level, grant it an extra upgrade."
+            },
+            "items": [
+              {
+                "name": "Chosen Hands",
+                "id": "chosen_hands",
+                "desc": "When you create the rune, choose one creature that is not harmed by its heat. Each pick lets you choose one additional creature. Can be taken multiple times.",
+                "type": "multi"
+              },
+              {
+                "name": "Distant Brand",
+                "id": "distant_brand",
+                "desc": "Increase the rune's casting range by 30 feet. Can be taken multiple times.",
+                "type": "multi"
+              },
+              {
+                "name": "Gentle Forge",
+                "id": "gentle_forge",
+                "desc": "When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose a different cap for each casting."
+              }
+            ]
+          }
+        },
+        {
+          "field": "review.conversion.effect",
+          "before": "Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.\n\nThe affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.\n\nYou can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.",
+          "after": "Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.\n\nIf the object is larger than you, make an Arcana check with DC 15, increased by 2 for each size category by which the object is larger than you. On a failure, the object's heat is centered on the rune at a range of twice your size, and you catch fire, gaining Burning. This fire can be extinguished only by dismissing the spell or by dispelling the fire against the same DC as this spell.\n\nThe affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.\n\nYou can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.\n\nLearn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels."
+        },
+        {
+          "field": "review.conversion.higher_levels",
+          "before": "With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell slot, it is 1 day. A level-6 casting may apply one additional upgrade to that casting beyond the upgrades you have learned through the resting procedure.",
+          "after": "With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell slot, it is 1 day."
+        }
+      ]
+    },
+    {
+      "source": "data/spell-review/creature-source-spells.yaml",
+      "name": "Private Phantasm",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "review.questions",
+          "before": [
+            "Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attack and challenge rating. Which additional Phantasm profiles should eventually be available?"
+          ],
+          "after": [
+            "Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attacks and challenge rating. Which additional Phantasm profiles should eventually be available?",
+            "After the phantasm breaks free into reality, does it merely become visible, or can creatures other than the failed-save target also interact with it?"
+          ]
+        },
+        {
+          "field": "review.conversion.design_notes",
+          "before": "Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell. The author requested a basic psychic-damage Phantasm creature and caster control. The linked Lesser Phantasm’s numerical profile is provisional for author review; the spell limits its interactions to its affected target.",
+          "after": "Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell. The Lesser Phantasm perceives reality, while its interactions are limited to the failed-save target. The linked creature carries its asleep-only psychic attack, breakout visibility and Phantasm Resistances. Its numerical baseline remains provisional for author review."
+        },
+        {
+          "field": "review.conversion.effect",
+          "before": "Choose one creature you can see and one point within range for a Lesser Phantasm. The target makes an Intelligence save against your spell DC. On a failure, the phantasm exists for that creature; on a success, it does not exist for it.\n\nYou control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It can perceive, interact with and harm only the target for which this casting exists. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.\n\nAt 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.",
+          "after": "Choose one creature you can see and one point within range for a Lesser Phantasm. The target makes an Intelligence save against your spell DC. On a failure, the phantasm exists for that creature; on a success, it does not exist for it.\n\nYou control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It perceives the rest of reality, but can interact with and harm only the mind of the target for which this casting exists. Only that target can interact with it. Its statblock describes how it can become visible to other creatures. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.\n\nAt 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends, including when its duration expires. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm."
+        }
+      ]
+    },
+    {
+      "source": "data/spells/arcane_cantrips.yaml",
+      "name": "Arcane Hex",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Greater Spell Attack and DC Bonus",
+              "id": "upgrade_1",
+              "desc": "The bonus for spell attacks and DCs is increased by 1. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Advantage or Save Disadvantage",
+              "id": "upgrade_2",
+              "desc": "The next spell attack you make against the target has advantage, or the next save the target makes against your spells incurs disadvantage, whichever comes first.",
+              "type": "solo"
+            },
+            {
+              "name": "Transmutation Bonus",
+              "id": "upgrade_3",
+              "desc": "The bonus is increased by 2 for transmutation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Evocation Bonus",
+              "id": "upgrade_4",
+              "desc": "The bonus is increased by 2 for evocation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Necromancy Bonus",
+              "id": "upgrade_5",
+              "desc": "The bonus is increased by 2 for necromancy spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Longer Range",
+              "id": "upgrade_6",
+              "desc": "Range is increased by 30ft. Can be taken multiple times..",
+              "type": "multi"
+            }
+          ],
+          "after": [
+            {
+              "name": "Greater Spell Attack and DC Bonus",
+              "id": "upgrade_1",
+              "desc": "The bonus for spell attacks and DCs is increased by 1. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Advantage or Save Disadvantage",
+              "id": "upgrade_2",
+              "desc": "The next spell attack you make against the target has advantage, or the next save the target makes against your spells incurs disadvantage, whichever comes first.",
+              "type": "solo"
+            },
+            {
+              "name": "Transmutation Bonus",
+              "id": "upgrade_3",
+              "desc": "The bonus is increased by 2 for transmutation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Evocation Bonus",
+              "id": "upgrade_4",
+              "desc": "The bonus is increased by 2 for evocation spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Necromancy Bonus",
+              "id": "upgrade_5",
+              "desc": "The bonus is increased by 2 for necromancy spells you cast.",
+              "type": "solo"
+            },
+            {
+              "name": "Longer Range",
+              "id": "upgrade_6",
+              "desc": "Range is increased by 30ft. Can be taken multiple times.",
+              "type": "multi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/arcane_cantrips.yaml",
+      "name": "Arcane Inscription",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Sense Rune Direction",
+              "id": "upgrade_1",
+              "desc": "You always know the direction towards a rune, so long as there is a possible path.",
+              "type": "solo"
+            },
+            {
+              "name": "Larger Inscription",
+              "id": "upgrade_2",
+              "desc": "Allows the maximum size of the inscribed surface to be up to a 5 ft square.",
+              "type": "solo"
+            },
+            {
+              "name": "Listen Through the Rune",
+              "id": "upgrade_3",
+              "desc": "You can listen to the surroundings of a rune, regardless of distance. If you are in another plane, listening will require concentration.",
+              "type": "solo"
+            },
+            {
+              "name": "More Symbols and Selective Visibility",
+              "id": "upgrade_4",
+              "desc": "The maximum number of symbols is increased by 25 and it can be visible to targets of choice with regular sight.",
+              "type": "solo"
+            },
+            {
+              "name": "Intelligence Save Inscription",
+              "id": "upgrade_5",
+              "desc": "Can be inscribed on a willing creature, granting it a +1 bonus to intelligence saves.",
+              "type": "solo"
+            },
+            {
+              "name": "Additional Active Rune",
+              "id": "upgrade_6",
+              "desc": "You can have an extra rune active. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Force Damage Inscription",
+              "id": "upgrade_7",
+              "desc": "When inscribed on a weapon, the weapon deals 1 extra force damage. Repeatable.",
+              "type": "multi"
+            },
+            {
+              "name": "Rune Deciphering Bonus",
+              "id": "upgrade_8",
+              "desc": "You gain a +1 bonus to checks made to decipher runes. Repeatable.",
+              "type": "multi"
+            },
+            {
+              "name": "Touch-Spell Floor Rune",
+              "id": "upgrade_9",
+              "desc": "When inscribed on a floor, allows you to place a touch spell in it, sacrificing a spell slot in the process, and casting it on the next enemy creature that steps on it.",
+              "type": "solo"
+            }
+          ],
+          "after": [
+            {
+              "name": "Sense Rune Direction",
+              "id": "upgrade_1",
+              "desc": "You always know the direction towards a rune, so long as there is a possible path.",
+              "type": "solo"
+            },
+            {
+              "name": "Larger Inscription",
+              "id": "upgrade_2",
+              "desc": "Allows the maximum size of the inscribed surface to be up to a 5 ft square.",
+              "type": "solo"
+            },
+            {
+              "name": "Listen Through the Rune",
+              "id": "upgrade_3",
+              "desc": "You can listen to the surroundings of a rune, regardless of distance. If you are in another plane, listening will require concentration.",
+              "type": "solo"
+            },
+            {
+              "name": "More Symbols and Selective Visibility",
+              "id": "upgrade_4",
+              "desc": "The maximum number of symbols is increased by 25 and it can be visible to targets of choice with regular sight.",
+              "type": "solo"
+            },
+            {
+              "name": "Intelligence Save Inscription",
+              "id": "upgrade_5",
+              "desc": "Can be inscribed on a willing creature, granting it a +1 bonus to intelligence saves.",
+              "type": "solo"
+            },
+            {
+              "name": "Additional Active Rune",
+              "id": "upgrade_6",
+              "desc": "You can have an extra rune active. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Force Damage Inscription",
+              "id": "upgrade_7",
+              "desc": "When inscribed on a weapon, the weapon deals 1 extra force damage. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Rune Deciphering Bonus",
+              "id": "upgrade_8",
+              "desc": "You gain a +1 bonus to checks made to decipher runes. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Touch-Spell Floor Rune",
+              "id": "upgrade_9",
+              "desc": "When inscribed on a floor, allows you to place a touch spell in it, sacrificing a spell slot in the process, and casting it on the next enemy creature that steps on it.",
+              "type": "solo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/arcane_cantrips.yaml",
+      "name": "Counteract",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Longer Duration",
+              "id": "upgrade_1",
+              "desc": "Increase duration by 1 round. May be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Reaction Casting",
+              "id": "upgrade_2",
+              "desc": "May be cast as a reaction instead, but doing so grants the caster 1 point of fatigue.",
+              "type": "solo"
+            },
+            {
+              "name": "Cast on an Ally",
+              "id": "upgrade_3",
+              "desc": "May be cast on an ally within 20 ft.",
+              "type": "solo"
+            },
+            {
+              "name": "Remake Ongoing Saves",
+              "id": "upgrade_4",
+              "desc": "When cast, the spell target must immediately remake saves VS ongoing effects which offer a save that the target may make.",
+              "type": "solo"
+            }
+          ],
+          "after": [
+            {
+              "name": "Longer Duration",
+              "id": "upgrade_1",
+              "desc": "Increase duration by 1 round. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Reaction Casting",
+              "id": "upgrade_2",
+              "desc": "May be cast as a reaction instead, but doing so grants the caster 1 point of fatigue.",
+              "type": "solo"
+            },
+            {
+              "name": "Cast on an Ally",
+              "id": "upgrade_3",
+              "desc": "May be cast on an ally within 20 ft.",
+              "type": "solo"
+            },
+            {
+              "name": "Remake Ongoing Saves",
+              "id": "upgrade_4",
+              "desc": "When cast, the spell target must immediately remake saves VS ongoing effects which offer a save that the target may make.",
+              "type": "solo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/review-approved-creature-spells.yaml",
+      "name": "Aether Collapse",
+      "action": "added",
+      "fields": [
+        {
+          "field": "duration",
+          "before": null,
+          "after": "Instantaneous"
+        },
+        {
+          "field": "name",
+          "before": null,
+          "after": "Aether Collapse"
+        },
+        {
+          "field": "group",
+          "before": null,
+          "after": "occult"
+        },
+        {
+          "field": "effect",
+          "before": null,
+          "after": "Choose a visible point within range. Each creature in a sphere with a radius of 25ft (8m) centered on that point makes a Constitution save against your spell DC. On a failure, it takes 8d8 + your casting bonus force damage and is pushed up to 10 feet directly away from the point. It stops before any obstacle or occupied space. On a success, it takes half damage and stays in place."
+        },
+        {
+          "field": "lvl",
+          "before": null,
+          "after": "4"
+        },
+        {
+          "field": "components",
+          "before": null,
+          "after": "Focus (required)"
+        },
+        {
+          "field": "casting",
+          "before": null,
+          "after": "Action"
+        },
+        {
+          "field": "range",
+          "before": null,
+          "after": "90ft (88ft)"
+        },
+        {
+          "field": "id",
+          "before": null,
+          "after": "occult_aether_collapse"
+        },
+        {
+          "field": "types",
+          "before": null,
+          "after": [
+            "Evocation"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/review-approved-creature-spells.yaml",
+      "name": "Wind-slice Art",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Ruinous Edge",
+              "desc": "A critical failure on a save or Block check against this spell is treated as a critical hit against that creature."
+            },
+            {
+              "name": "Long Arc",
+              "desc": "Increase the cone's length by the amount that the weapon's reach exceeds 5 feet."
+            },
+            {
+              "name": "Wounding Sweep",
+              "desc": "Apply all of the weapon's on-hit effects to each target that fails its save or Block check."
+            },
+            {
+              "name": "Greater Cleave",
+              "type": "multi",
+              "desc": "Increase the spell's damage by 1d10. You may choose this upgrade more than once."
+            },
+            {
+              "name": "Guarded Sweep",
+              "desc": "Choose one creature in the cone to be unaffected by the slice."
+            },
+            {
+              "name": "Driving Cut",
+              "desc": "Each target that fails its save or Block check is pushed 5 feet directly away from you."
+            },
+            {
+              "name": "Wider Sweep",
+              "desc": "Increase the cone's range by 5 feet."
+            },
+            {
+              "name": "Wind Lance Cut",
+              "desc": "Double the range and make the slice a ray instead of a cone."
+            }
+          ],
+          "after": [
+            {
+              "name": "Ruinous Edge",
+              "desc": "A critical failure on a save or Block check against this spell is treated as a critical hit against that creature."
+            },
+            {
+              "name": "Long Arc",
+              "desc": "Increase the cone's length by the amount that the weapon's reach exceeds 5 feet."
+            },
+            {
+              "name": "Wounding Sweep",
+              "desc": "Apply all of the weapon's on-hit effects to each target that fails its save or Block check."
+            },
+            {
+              "name": "Greater Cleave",
+              "type": "multi",
+              "desc": "Increase the spell's damage by 1d10. Can be taken multiple times."
+            },
+            {
+              "name": "Guarded Sweep",
+              "desc": "Choose one creature in the cone to be unaffected by the slice."
+            },
+            {
+              "name": "Driving Cut",
+              "desc": "Each target that fails its save or Block check is pushed 5 feet directly away from you."
+            },
+            {
+              "name": "Wider Sweep",
+              "desc": "Increase the cone's range by 5 feet."
+            },
+            {
+              "name": "Wind Lance Cut",
+              "desc": "Double the range and make the slice a ray instead of a cone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/review-approved-hexes.yaml",
+      "name": "Lifesight",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Longer Duration",
+              "id": "longer_duration",
+              "desc": "Increase the duration by 1 round. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Greater Maximum HP Gain",
+              "id": "greater_maximum_hp_gain",
+              "desc": "Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Permanent Darkvision",
+              "id": "permanent_darkvision",
+              "desc": "Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.",
+              "type": "multi"
+            }
+          ],
+          "after": [
+            {
+              "name": "Longer Duration",
+              "id": "longer_duration",
+              "desc": "Increase the duration by 1 round. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Greater Maximum HP Gain",
+              "id": "greater_maximum_hp_gain",
+              "desc": "Increase the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Permanent Darkvision",
+              "id": "permanent_darkvision",
+              "desc": "Gain permanent darkvision to 60 feet. Can be taken multiple times.",
+              "type": "multi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/review-approved-hexes.yaml",
+      "name": "Lifesight",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Longer Duration",
+              "id": "longer_duration",
+              "desc": "Increase the duration by 1 round. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Greater Maximum HP Gain",
+              "id": "greater_maximum_hp_gain",
+              "desc": "Increase the total maximum HP you can gain from this cantrip by 3. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Permanent Darkvision",
+              "id": "permanent_darkvision",
+              "desc": "Gain permanent darkvision to 60 feet. You can choose this upgrade more than once.",
+              "type": "multi"
+            }
+          ],
+          "after": [
+            {
+              "name": "Longer Duration",
+              "id": "longer_duration",
+              "desc": "Increase the duration by 1 round. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Greater Maximum HP Gain",
+              "id": "greater_maximum_hp_gain",
+              "desc": "Increase the total maximum HP you can gain from this cantrip by 3. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Permanent Darkvision",
+              "id": "permanent_darkvision",
+              "desc": "Gain permanent darkvision to 60 feet. Can be taken multiple times.",
+              "type": "multi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/review-approved-hexes.yaml",
+      "name": "Runelight",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Greater Radiance and Duration",
+              "id": "radiance_and_duration",
+              "desc": "Increase the radiant die one size and the duration by 1 minute. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Melee Spell Attack",
+              "id": "melee_spell_attack",
+              "desc": "You can cast Runelight as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.",
+              "type": "solo"
+            }
+          ],
+          "after": [
+            {
+              "name": "Greater Radiance and Duration",
+              "id": "radiance_and_duration",
+              "desc": "Increase the radiant die one size and the duration by 1 minute. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Melee Spell Attack",
+              "id": "melee_spell_attack",
+              "desc": "You can cast Runelight as a melee spell attack dealing 1d3 radiant damage that cannot be Blocked.",
+              "type": "solo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/review-approved-hexes.yaml",
+      "name": "Syndr's Spark",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Larger Damage Die",
+              "id": "larger_damage_die",
+              "desc": "Increase the damage die by one size. You can choose this upgrade twice.",
+              "type": "multi-2"
+            },
+            {
+              "name": "Longer Range",
+              "id": "longer_range",
+              "desc": "Extend the cone by 5 feet. You can choose this upgrade more than once.",
+              "type": "multi"
+            },
+            {
+              "name": "Reverse Invocation",
+              "id": "reverse_invocation",
+              "desc": "You can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object."
+            },
+            {
+              "name": "Narrow Cone",
+              "id": "narrow_cone",
+              "desc": "You can narrow the cone and extend it by 10 feet."
+            },
+            {
+              "name": "Controlled Flame",
+              "id": "controlled_flame",
+              "desc": "When you cast the cone, choose one creature in it. That creature takes no damage from this casting."
+            }
+          ],
+          "after": [
+            {
+              "name": "Larger Damage Die",
+              "id": "larger_damage_die",
+              "desc": "Increase the damage die by one size. You can choose this upgrade twice.",
+              "type": "multi-2"
+            },
+            {
+              "name": "Longer Range",
+              "id": "longer_range",
+              "desc": "Extend the cone by 5 feet. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Reverse Invocation",
+              "id": "reverse_invocation",
+              "desc": "You can extinguish mundane fire in one 5-foot tile you touch in place of igniting an object."
+            },
+            {
+              "name": "Narrow Cone",
+              "id": "narrow_cone",
+              "desc": "You can narrow the cone and extend it by 10 feet."
+            },
+            {
+              "name": "Controlled Flame",
+              "id": "controlled_flame",
+              "desc": "When you cast the cone, choose one creature in it. That creature takes no damage from this casting."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "name": "Behold, the Eidolon",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "You find the archetypal beast, most in tune with yourself and your oaths.\n\nAs a full round action, conjure one of the fragments of the archetypal beasts. This spell allows the caster to only be closely aligned with one such creature that it can summon, which must be discovered the first time they cast this spell.\n\nAn eidolon is initially friendly and allied towards its summoner, but this relationship can be strained.\n\nWhen first casting this spell, choose 3 upgrades for the eidolon.\n\n* <b>Oracle Eidolon</b> - It can speak, read, and understand a language that the caster can, and can spend 1 block to increase a divination or conjuration spell the summoner casts by 1 level.\n* <b>Trickster Eidolon</b> - Has a +13 to Deception and sleight checks, can blink 50 ft as an action.\n* <b>Collector Eidolon</b> - The eidolon can be given items which it can hold onto in between being desummoned, up to a maximum that it could normally carry.\n* <b>Critter Eidolon</b> - Loses flight, gains +30 movement speed, becomes tiny, gains +2 to dex and poison immunity.\n* <b>Serpent Eidolon</b> - Loses flight, gains slither, gains burrowing, gains a +9 to Stealth, gains a +7 bite attack which deals 2d8+dex piercing damage and triples the damage on a critical strike.\n* <b>Messenger Eidolon</b> - Can blink between far distances as an action, so long as it has visited them before, up to 10000 feet away. Can speak, read, write, and understand a language of the caster's choice.\n* <b>Survivalist Eidolon</b> - Gain resistance to three damage types of choice. Gain 3 block at the start of combat.\n* <b>Hungry Eidolon</b> - Has keen scent, darkvision, infravision 30ft, and tremorsense 30ft. Restores 1d6 HP when consuming the remains of a foe of your oath.\n* <b>Hunter Eidolon</b> - Has an extra attack, +10ft to movement speed, attacks and spell attacks gain a +2 bonus.\n* <b>Sage Eidolon</b> - Can speak understanding and intent telepathically, can cast scrolls, can spend 1 block and take 1 damage to fatigue to transport a creature within 20ft up to another point within 20ft. Both locations must be solid surfaces with roughly the same slope.\n* <b>Abstract Eidolon</b> - The creature can jump onto a surface and occupy it as a living script of runes, either actively displaying itself or concealing this nature. When it resides in an item in this way, the item gains a +1 bonus and restores 1 charge every rest.\n* <b>Dire Eidolon</b> - Increase size by 1 category, grant +3d12 max HP. +1. Grant +1d6 to melee attacks and melee spell attack damage.\n* <b>Enchanted Eidolon</b> - Can see invisibility and has aurasight at range 50ft, can communicate telepathically at a range of 60ft, Learns an extra cantrip.\n* <b>Primal Eidolon</b> - Gains a +6 bonus to handle animal and command checks and a +4 bonus to Strength. Attacks have ram(can spend bonus action to apply 1 damage per 5ft moved to attack.)",
+          "after": "You find the archetypal beast, most in tune with yourself and your oaths.\n\nAs a full round action, conjure one of the fragments of the archetypal beasts. This spell allows the caster to only be closely aligned with one such creature that it can summon, which must be discovered the first time they cast this spell.\n\nAn eidolon is initially friendly and allied towards its summoner, but this relationship can be strained.\n\nWhen first casting this spell, choose 3 upgrades for the eidolon. Critter Eidolon and Dire Eidolon are mutually exclusive.\n\n* <b>Oracle Eidolon</b> - It can speak, read, and understand a language that the caster can, and can spend 1 block to increase a divination or conjuration spell the summoner casts by 1 level.\n* <b>Trickster Eidolon</b> - Has a +13 to Deception and sleight checks, can blink 50 ft as an action.\n* <b>Collector Eidolon</b> - The eidolon can be given items which it can hold onto in between being desummoned, up to a maximum that it could normally carry.\n* <b>Critter Eidolon</b> - Loses flight, gains +30 movement speed, becomes tiny, gains +2 to dex and poison immunity. Cannot be chosen with Dire Eidolon.\n* <b>Serpent Eidolon</b> - Loses flight, gains slither, gains burrowing, gains a +9 to Stealth, gains a +7 bite attack which deals 2d8+dex piercing damage and triples the damage on a critical strike.\n* <b>Messenger Eidolon</b> - Can blink between far distances as an action, so long as it has visited them before, up to 10000 feet away. Can speak, read, write, and understand a language of the caster's choice.\n* <b>Survivalist Eidolon</b> - Gain resistance to three damage types of choice. Gain 3 block at the start of combat.\n* <b>Hungry Eidolon</b> - Has keen scent, darkvision, infravision 30ft, and tremorsense 30ft. Restores 1d6 HP when consuming the remains of a foe of your oath.\n* <b>Hunter Eidolon</b> - Has an extra attack, +10ft to movement speed, attacks and spell attacks gain a +2 bonus.\n* <b>Sage Eidolon</b> - Can speak understanding and intent telepathically, can cast scrolls, can spend 1 block and take 1 damage to fatigue to transport a creature within 20ft up to another point within 20ft. Both locations must be solid surfaces with roughly the same slope.\n* <b>Abstract Eidolon</b> - The creature can jump onto a surface and occupy it as a living script of runes, either actively displaying itself or concealing this nature. When it resides in an item in this way, the item gains a +1 bonus and restores 1 charge every rest.\n* <b>Dire Eidolon</b> - Increase size by 1 category, grant +3d12 max HP. +1. Grant +1d6 to melee attacks and melee spell attack damage. Cannot be chosen with Critter Eidolon.\n* <b>Enchanted Eidolon</b> - Can see invisibility and has aurasight at range 50ft, can communicate telepathically at a range of 60ft, Learns an extra cantrip.\n* <b>Primal Eidolon</b> - Gains a +6 bonus to handle animal and command checks and a +4 bonus to Strength. Attacks have ram(can spend bonus action to apply 1 damage per 5ft moved to attack.)"
+        }
+      ]
+    },
+    {
+      "source": "data/spells/workbook-occult.yaml",
+      "name": "Blood Spell Invocation",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "name",
+          "before": "Blood Spell Invocatio",
+          "after": "Blood Spell Invocation"
+        },
+        {
+          "field": "effect",
+          "before": "As an action and bonus action, grant yourself an enchantment. The next spell you cast by the end of your next round gains a component costing 1d4 HP per level of that spell. Calculate and pay the cost before increasing the next spell's level by 1. Sacrifice phials of blood worth the required HP, or lose that much HP yourself.\n\nWhen casting Blood Spell Invocatio, make a DC 20 Arcana check. On a success, refund the spell slot or points spent to cast Blood Spell Invocatio.",
+          "after": "As an action and bonus action, grant yourself an enchantment. The next spell you cast by the end of your next round gains a component costing 1d4 HP per level of that spell. Calculate and pay the cost before increasing the next spell's level by 1. Sacrifice phials of blood worth the required HP, or lose that much HP yourself.\n\nWhen casting Blood Spell Invocation, make a DC 20 Arcana check. On a success, refund the spell slot or points spent to cast Blood Spell Invocation."
+        }
+      ]
+    },
+    {
+      "source": "data/spells/workbook-occult.yaml",
+      "name": "Consume",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "effect",
+          "before": "As an action, do one of the following:\n\n* Consume a consumable within range, gaining its effects.\n* Extinguish a fire or flame within range, gaining 1d8 temporary health\n* Make an Arcana check against a spell effect within range. On a success, the spell effect flickers and is dispelled for 1 round.\n* Cause up to a 1ft cube of food, or a small corpse to dematerialize, and gain the energy equivalent of a light meal.\n\nYou do not suffer adverse effects from this kind of consumption as it is a conjuration effect.",
+          "after": "As an action, do one of the following:\n\n* Consume a visible consumable within range, gaining its effects.\n* Extinguish a fire or flame within range, gaining 1d8 temporary health\n* Make an Arcana check against a spell effect within range. On a success, the spell effect flickers and is dispelled for 1 round.\n* Cause up to a 1ft cube of food, or a small corpse to dematerialize, and gain the energy equivalent of a light meal.\n\nYou do not suffer adverse effects from this kind of consumption as it is a conjuration effect."
+        }
+      ]
+    },
+    {
+      "source": "data/spells/workbook-occult.yaml",
+      "name": "Rune of Destruction",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "upgrades.items",
+          "before": [
+            {
+              "name": "Damage",
+              "id": "damage",
+              "desc": "Increase damage by 1 die. Repeatable.",
+              "type": "multi"
+            },
+            {
+              "name": "Minute Duration",
+              "id": "minute_duration",
+              "desc": "Allow for duration to be in minutes.",
+              "type": "solo"
+            },
+            {
+              "name": "Premature Detonation",
+              "id": "premature_detonation",
+              "desc": "The caster can command a rune to explode prematurely as a bonus action.",
+              "type": "solo"
+            }
+          ],
+          "after": [
+            {
+              "name": "Damage",
+              "id": "damage",
+              "desc": "Increase damage by 1 die. Can be taken multiple times.",
+              "type": "multi"
+            },
+            {
+              "name": "Minute Duration",
+              "id": "minute_duration",
+              "desc": "Allow for duration to be in minutes.",
+              "type": "solo"
+            },
+            {
+              "name": "Premature Detonation",
+              "id": "premature_detonation",
+              "desc": "The caster can command a rune to explode prematurely as a bonus action.",
+              "type": "solo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "data/spells/workbook-occult.yaml",
+      "name": "Spectral Hands",
+      "action": "changed",
+      "fields": [
+        {
+          "field": "higher_levels",
+          "before": "Per spell slot level above 1st, choose an upgrade:\n\n* Can be cast as a bonus action.\n* Extend range by 20ft\n* Increase damage by 1 die. Repeatable.\n* Increase effective Strength score of hands by 2, applying to damage and ability to lift or grapple(Arcana checks.)\n* Can command all hands to grapple a target within range, forcing them to make a Dexterity or Strength save vs the spells DC and increasing the DC by 2 per hand. Occupies all spectral hands.\n* Attempt to crush a target, requiring a Dexterity or Strength save, taking 1d6 force damage per hand and per spell slot level above 1st. Occupies all hands.\n* Spectral hands can be used to perform the somatic components of spells.",
+          "after": "Per spell slot level above 1st, choose an upgrade:\n\n* Can be cast as a bonus action.\n* Extend range by 20ft\n* Increase damage by 1 die. Can be taken multiple times.\n* Increase effective Strength score of hands by 2, applying to damage and ability to lift or grapple(Arcana checks.)\n* Can command all hands to grapple a target within range, forcing them to make a Dexterity or Strength save vs the spells DC and increasing the DC by 2 per hand. Occupies all spectral hands.\n* Attempt to crush a target, requiring a Dexterity or Strength save, taking 1d6 force damage per hand and per spell slot level above 1st. Occupies all hands.\n* Spectral hands can be used to perform the somatic components of spells."
+        }
+      ]
+    }
+  ]
+}

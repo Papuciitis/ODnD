@@ -1,0 +1,576 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/fighter-x
+- name: Fighter
+  group: Base class
+  description: Be it the wilderness at the outskirts of civilization, the cursed tombs of antiquity, the high seas, or the
+    alleys and halls of the large trade metropolises of the subcontinents, there has never been more need for a man with
+    a good skill with a blade. A fighter is the archetypal warrior, one who knows he has embarked on the path of battle,
+    and the responsibility that this path demands.
+  sections:
+  - name: "Class Progression"
+    rules:
+      columns:
+      - Level
+      - "Proficiency Bonus"
+      - Features
+      rows:
+      - - '1'
+        - '+2'
+        - Fighting skills, second wind
+      - - '2'
+        - '+2'
+        - Ability score improvement, exert
+      - - '3'
+        - '+2'
+        - extra attack
+      - - '4'
+        - '+3'
+        - 1st archetype
+      - - '5'
+        - '+3'
+        - Ability score improvement
+      - - '6'
+        - '+3'
+        - Extra attack
+      - - '7'
+        - '+4'
+        - 2nd archetype
+      - - '8'
+        - '+4'
+        - Ability score improvement
+      - - '9'
+        - '+4'
+        - Extra attack
+      - - '10'
+        - '+5'
+        - 3rd Archetype
+      - - '11'
+        - '+5'
+        - Ability score improvement
+      - - '12'
+        - '+5'
+        - Extra attack
+  - name: "Health and Proficiencies"
+    rules: |-
+      Hit dice: 1d10
+
+      Armor proficiencies: all armor, all shields
+      Weapons: simple weapons, 4 martial weapon groups.
+      Tools: choose 1 from: carpenter's tools, smith's tools, leatherworker's tools, cook's utensils, vehicles (water)
+      Saving throws: Strength, Dexterity
+      Skills: choose two skills from: Acrobatics, Animal handling, Athletics, History, Insight, Intimidation, Perception, Investigation, and Survival
+  - name: Equipment
+    rules: |-
+      You start with the following equipment, in addition to the equipment granted by your background:
+
+      * (a) Ring shirt and buckler, (b) Chain coat and round shield, (c) metal breastplate, or (d) leather armor, longbow and 20 arrows.
+      * two weapons of choice.
+      * (a) a dungeoneer's back or (b) an explorer's pack
+
+  - name: Fighting Skills
+    view: skill-tree
+    # Edit each rule and its actual bonus numbers together. Children set prerequisites.
+    # Guide and old-file backup: docs/fighter-skill-authoring.md
+    # Keep the existing two starting picks and later grants, as confirmed by the author.
+    intro: |-
+      At 1st level, gain access to the fighting skill tree and choose two abilities. Whenever you level up, learn an extra skill. Any DC is equal to 8 + your proficiency bonus + your strength or dexterity bonus, whichever is higher.
+    skills:
+    - name: Weapon training
+      rules: |-
+        Choose a specialized weapon group. Your proficiency bonus is treated as 1 higher for the specialized group.
+      automation:
+        choices:
+        - key: specialized-group
+          label: Specialized weapon group
+          type: weapon-group
+          groupSource: profile
+          count: 1
+          upgradeable: true
+        effects:
+        - target: weaponGroupProficiency
+          choice: specialized-group
+          amount: 1
+      children:
+      - name: Counter
+        rules: |-
+          When a maneuver or attack requires a block check, you may opt to instead make an attack roll with a weapon you are proficient with as a reaction.
+        children:
+        - name: Deadly counter
+          rules: |-
+            If your counter roll succeeds and would also hit the attacking enemy's AC, you may also treat it as a real attack. This attack cannot be turned into a maneuver, but the enemy may still attempt to block it themself.
+        - name: Parry
+          rules: |-
+            When you successfully block a melee attack from a target within range, you may spend a reaction to make an attack against the target.
+        - name: Duelist training
+          rules: |-
+            While retaining one hand free during combat (or unarmed), you have an extra reaction per round.
+      - name: Two-weapon fighting
+        rules: |-
+          Your offhand weapon attacks may become maneuvers.
+        children:
+        - name: Cross-block
+          rules: |-
+            You may attempt to perform a cross-block with two light one-handed weapons as a reaction in place of a regular block check. Make an attack roll with each weapon. If both equal or exceed the block DC, it is treated as a success.
+        - name: Two-weapon maneuvering
+          rules: |-
+            Once per round, you may perform one weapon maneuver free of cost, so long as you are wielding two light one-handed weapons that you are proficient with.
+        - name: All-in
+          rules: |-
+            You may perform one extra attack when making an attack action, so long as you are wielding two light one-handed weapons which have the "swift" property.
+      - name: Weapon expertise
+        rules: |-
+          You may either choose a second weapon group to benefit from <strong>Weapon training</strong>, or you may choose to grant weapons of that group a +1 bonus to block DC.
+        automation:
+          choices:
+          - key: training-mode
+            label: Weapon expertise benefit
+            type: select
+            options:
+            - id: second-group
+              name: Specialize in a second weapon group
+            - id: block-dc
+              name: Increase a specialized group’s Block DC
+          - key: specialized-group
+            label: Choose your Weapon Training group for the Block DC bonus
+            type: weapon-group
+            groupSource: profile
+            when:
+              choice: training-mode
+              includes: block-dc
+          effects:
+          - target: weaponGroupBlockDC
+            choice: specialized-group
+            amount: 1
+            when:
+              choice: training-mode
+              includes: block-dc
+          grants:
+          - target:
+              entry:
+              - classes
+              - Base class
+              - Fighter
+              feature: Fighting Skills
+              level: 1
+              group: Choose features
+              option: Weapon training
+              choice: specialized-group
+            count: 1
+            when:
+              choice: training-mode
+              includes: second-group
+        children:
+        - name: Weapon mastery
+          rules: |-
+            Up to as many times per rest as your highest STR/DEX bonus, you may grant advantage to one attack with your <strong>Weapon training</strong> groups weapons.
+        - name: Weapon customization
+          rules: |-
+            You may sacrifice a weapon during a rest by expending 1 rest dice and making a successful DC 15 smith's tools check to modify another weapon, granting it one maneuver from the sacrificed weapon. A weapon cannot be modified in this manner more than once. Both weapons must be in your <strong>Weapon training</strong> group.
+      - name: Power attack
+        rules: |-
+          While wielding a two-handed weapon, you may make a power-attack in place of a regular attack. This, unlike other maneuvers, has no extra action cost, but instead incurs a -1d3 penalty to hit. A power attack deals an extra 1d8 bonus to damage. A power attack cannot be turned into a maneuver.
+        children:
+        - name: Great-weapon master
+          rules: |-
+            When you critically strike with a two-handed weapon, or while wielding a versatile weapon two-handed, you may spend a maneuver cost to make another attack.
+      - name: Sharpshooting
+        rules: |-
+          Your ranged attacks gain a +2 bonus to block DC.
+        bonuses:
+          rangedBlockDC: 2
+        children:
+        - name: High ground
+          rules: |-
+            You gain a +1d3 bonus to hit when making a ranged attack against an enemy at a lower position than yourself.
+          automation:
+            contextRules:
+            - label: High ground
+              match:
+                all:
+                - {field: roll.kind, equals: attack}
+                - {field: attack.mode, in: [ranged, thrown]}
+                - {field: target.tags, equals: enemy at lower elevation}
+              effects:
+                rollDice: [{count: 1, sides: 3}]
+        - name: Rapid reload
+          rules: |-
+            Treat the reload property of weapons you are proficient with as 1 tier lower.
+          children:
+          - name: Rapid reload 2
+            rules: |-
+              Treat the reload property of weapons you are proficient with as 1 tier lower.
+            children:
+            - name: Rapid reload 3
+              rules: |-
+                Treat the reload property of weapons you are proficient with as 1 tier lower.
+        - name: Point blank shot
+          rules: |-
+            Your ranged attacks against targets within 5 feet no longer have disadvantage.
+          children:
+          - name: Execution
+            rules: |-
+              Your crossbow attacks against targets within 5 feet gain a 1d6 bonus to damage. This damage is multiplied on a critical hit.
+        - name: Snipe
+          rules: |-
+            You can forego your entire turn to make a single ranged attack at advantage. The attack deals an extra 1d6 damage, which is multiplied on a critical hit.
+          children:
+          - name: Improved snipe
+            rules: |-
+              Improve the bonus damage of <strong>Snipe</strong> to 2d6.
+    - name: Armor training
+      rules: |-
+        Gain a +1 bonus to AC while wearing armor.
+      bonuses:
+      - when: armor
+        ac: 1
+      children:
+      - name: Armor expertise
+        rules: |-
+          Gain a +2 bonus to block checks while armored, so long as your bulk (after calculations) is 0.
+        bonuses:
+        - when: armor-at-zero-bulk
+          blockCheck: 2
+        children:
+        - name: Armor specialization
+          rules: |-
+            You may modify a set of armor to perfectly fit you, granting it 1 extra block.
+          children:
+          - name: Armor specialization II
+            rules: |-
+              The extra block is increased to 2.
+      - name: Shield training
+        rules: |-
+          Gain a +2 bonus to block checks while wearing a shield, so long as your bulk (after calculations) is 0.
+        bonuses:
+        - when: shield-at-zero-bulk
+          blockCheck: 2
+        children:
+        - name: Strong shield bash
+          rules: |-
+            The damage dice of shield bashes is increased by 1 size category.
+          children:
+          - name: Shield bash critical
+            rules: |-
+              If a shield bash attack rolls a critical hit, the reaction cost is refunded. If the shield bash had no action cost to begin with, you instead restore 1 rest dice.
+      - name: Heavy armor training
+        rules: |-
+          Gain 1 extra block at the start of combat while wearing medium or heavy armor.
+        bonuses:
+        - when: medium-or-heavy-armor
+          armorBlock: 1
+        children:
+        - name: Weight shifting
+          rules: |-
+            Reduce the Bulk granted by armor by 1.
+          bonuses:
+            armorBulkReduction: 1
+          children:
+          - name: Custom fitting
+            rules: |-
+              You may spend 1 rest dice during a rest (requires access to smiths' and leatherworkers' tools), further reducing the Bulk an armor set grants you by 1.
+        - name: Armor brace
+          rules: |-
+            You may choose to reduce an incoming critical attack's damage by half while wearing medium or heavy armor, but this incurs a -1 penalty to it. This can be repaired with smith's tools.
+      - name: Agile armor training
+        rules: |-
+          While wearing light armor, attacks of opportunity against you incur disadvantage.
+        children:
+        - name: Agile combat training
+          rules: |-
+            While wearing none, light, or medium armor, you may reduce your initiative in place of spending a reaction. You may only do so once per round, and the reduction is 1d3 for no armor, 1d4 for light, and 2d4 for medium. You cannot use this ability when below an initiative of 1. This cannot grant additional turns.
+      - name: Juggernaut
+        rules: |-
+          Add your bulk (before calculations) to the damage of your shield bash and ram attacks.
+        children:
+        - name: Armored sprint
+          rules: |-
+            Reduce the slow property of armor you wear by 1.
+          bonuses:
+            armorSlowReduction: 1
+      - name: Bodyguard
+        rules: |-
+          You may spend a reaction to attempt to block an incoming attack which is targeting an ally within 5ft. Spend 1 block, make a block check vs the incoming attack's DC or attack roll (whichever is lowest). On a success, the attack is negated.
+        children:
+        - name: Hold the line
+          rules: |-
+            You may spend a reaction to prevent an ally's movement, whether being pushed or pulled, reducing it by 10ft.
+        - name: Bodyblock
+          rules: |-
+            You may spend a reaction to attempt to block a nearby enemy's movement, so long as its path intersects a 5ft area around you. Make a contested Athletics check vs the enemy's. The enemy may choose Acrobatics. If you succeed, the enemy's movement ends.
+    - name: Survival training
+      rules: |-
+        Gain a +1 bonus to Stealth, Survival, Medicine, and Nature checks. The <strong>tool</strong> weapon property grants a further +1 bonus to you.
+      bonuses:
+        skillBonuses:
+          Stealth: 1
+          Survival: 1
+          Medicine: 1
+          Nature: 1
+      children:
+      - name: Thrown weapon training
+        rules: |-
+          Double the range of your thrown weapon attacks.
+        children:
+        - name: Pinning throw
+          rules: |-
+            Your thrown weapon attacks can pin grounded targets on a critical hit if they deal piercing damage. The target has to make a strength save as an action or bonus action to break free if it is hit.
+        - name: Concussive throw
+          rules: |-
+            You can opt to make a <strong>Concussive throw</strong> when making a thrown weapon attack which deals bludgeoning or piercing damage. The attack stuns the target for 1 round instead of critically striking. This only applies to direct attacks, and not splash or AoE effects.
+      - name: Conditioning
+        rules: |-
+          Gain a +1 bonus to physical saves.
+        bonuses:
+          saveBonuses:
+            str: 1
+            dex: 1
+            con: 1
+        children:
+        - name: Extended conditioning
+          rules: |-
+            Gain a further +2 bonus to a physical save of choice.
+          automation:
+            choices:
+            - key: physical-save
+              label: Physical save to improve
+              type: ability
+              abilities:
+              - str
+              - dex
+              - con
+            effects:
+            - target: saveBonuses
+              choice: physical-save
+              amount: 2
+        - name: Physical training
+          rules: |-
+            Gain a +1 bonus to a physical attribute of choice.
+          automation:
+            choices:
+            - key: physical-attribute
+              label: Physical attribute to improve
+              type: ability
+              abilities:
+              - str
+              - dex
+              - con
+            effects:
+            - target: abilities
+              choice: physical-attribute
+              amount: 1
+        - name: Fortified will
+          rules: |-
+            Gain a +2 bonus to wisdom saves.
+          bonuses:
+            saveBonuses:
+              wis: 2
+      - name: Field repairs
+        rules: |-
+          Once per rest, you may utilize a resource-costing (rest dice or class resources) ability from <em>smith's tools, leatherworker's tools, thieves' tools, or alchemist's tools</em> to repair or create equipment, free of cost.
+      - name: Weight training
+        rules: |-
+          Treat your strength score as 2 higher for determining bulk reduction and carry capacity.
+        bonuses:
+          armorBulkStrength: 2
+        children:
+        - name: Extended weight training
+          rules: |-
+            Treat your strength score as a further 2 higher for determining bulk reduction and carry capacity.
+          bonuses:
+            armorBulkStrength: 2
+      - name: Self-defence training
+        rules: |-
+          While wielding no weapons or shields, gain a +1 bonus to AC and block checks. Otherwise, gain 1 extra block at the start of combat.
+        bonuses:
+        - when: no-weapons-or-shield
+          ac: 1
+          blockCheck: 1
+        - when: weapons-or-shield
+          combatBlock: 1
+        children:
+        - name: Brawl tactics
+          rules: |-
+            Your unarmed attacks deal an extra 1d4 damage if your previous attack was not an unarmed attack.
+        - name: Footwork
+          rules: |-
+            You can move 5ft as a free action before or after you make an attack. Each attack may only grant one. This allows you to treat an attack's range as 5ft further if the target would be in range, but it commits you to carrying out the action.
+          children:
+          - name: Swift footwork
+            rules: |-
+              When an enemy misses an attack, you may reduce your initiative by 1 to move 5ft without provoking a reaction. This can only happen once per turn.
+      - name: Ruthlessness
+        rules: |-
+          Gain a +1d4 bonus to hit and block DC for your attacks of opportunity.
+        children:
+        - name: Opportunism
+          rules: |-
+            When an attack of opportunity, a shield bash, or a reaction that requires a d20 roll results in a natural 20, the reaction cost is refunded.
+      - name: Endurance training
+        rules: |-
+          Ignore 1 point of fatigue damage once per rest.
+        children:
+        - name: Ignore pain
+          rules: |-
+            Once per rest, you may make a wisdom or constitution save vs the damage taken, reducing it to 1 on a success. Failing the effect does not count towards the per-rest limit.
+      - name: Sprint
+        rules: |-
+          Your movement speed is treated as 5ft higher so long as you commit to spending all possible actions for movement.
+      - name: Overcome Fear
+        rules: |-
+          You have advantage on saving throws against becoming Shaken.
+
+          While Terrified, add your Terrified penalty dice as a bonus to melee and thrown weapon damage rolls. Your d20 rolls still take the Terrified penalty (normally −1d12), while those damage rolls gain the corresponding bonus (+1d12).
+        automation:
+          contextRules:
+          - label: Overcome Fear — Shaken saves
+            match:
+              all:
+              - {field: roll.kind, equals: save}
+              - {field: roll.tags, equals: against shaken}
+            effects:
+              advantage: true
+    - name: Tactics training
+      rules: |-
+        Once per long rest, you can grant an ally within 30 feet advantage on a d20 roll as a reaction to them making the roll. They must be able to at least see or hear you, or you must be able to interact with them or the subject of the roll.
+      children:
+      - name: Rallying call
+        rules: |-
+          Once per rest you can do a rallying call for your allies during combat as a free action. All allies within hearing restore 1 fatigue, and gain a +1 to their next save, attack, ability check, or death save.
+        children:
+        - name: Grant orders
+          rules: |-
+            Once per turn, you may spend a bonus action to issue an order to an ally within 10ft, granting them an extra bonus or move action for their next turn. Can only target allies whose turn comes after yours.
+          children:
+          - name: Vigilant orders
+            rules: |-
+              When you use <strong>Grant orders</strong>, you may instead grant a reaction.
+          - name: Defensive orders
+            rules: |-
+              When you use <strong>Grant orders</strong>, you may instead grant a +1d3 bonus to a strength, dexterity, or wisdom saves until the start of your next turn.
+        - name: Sentinel
+          rules: |-
+            When an ally within 5ft of you would be pushed, moved, or pulled, you may spend a reaction to either contest the pull entirely (may require a contested athletics or weapon attack check) or to simply reduce it by 10ft. This may also be used in reaction to an ally becoming prone, allowing them to immediately stand up, and treating the fall as 5ft of reduced push distance.
+      - name: Reposition
+        rules: |-
+          The first attack of opportunity against you each round has disadvantage.
+        children:
+        - name: Safeshot
+          rules: |-
+            You may disengage up to 10ft as a bonus action. If you wield a ranged weapon, you make an attack against the target of your disengage. The attack has disadvantage.
+          children:
+          - name: Improved safeshot
+            rules: |-
+              The disengage distance is increased to 15ft, and the attack no longer incurs disadvantage.
+        - name: Heightened awareness
+          rules: |-
+            You have advantage on saves vs spells and effects that would cause you to become dazed, disoriented, or confused. Gain a +1 bonus to Cartography checks.
+          automation:
+            contextRules:
+            - label: Heightened awareness — condition saves
+              match:
+                all:
+                - {field: roll.kind, equals: save}
+                - {field: roll.tags, in: [against dazed, against disoriented, against confused]}
+              effects:
+                advantage: true
+            - label: Heightened awareness — Cartography
+              match:
+                all:
+                - {field: roll.kind, in: [ability, skill]}
+                - {field: roll.tags, equals: cartography}
+              effects:
+                rollBonus: 1
+          children:
+          - name: Invisible-target fighting
+            rules: |-
+              When making attacks against invisible targets that are adjacent to you, incur no disadvantage.
+      - name: Flank tactics
+        rules: |-
+          When an ally attacks an enemy within melee weapon reach of you, you may spend your reaction to assist, rolling your own weapon's attack in addition to your ally's. If your ally misses, your attack roll's result is used instead.
+        children:
+        - name: Expose enemy flank
+          rules: |-
+            When critically striking an enemy, you may spend a bonus reaction or move action to make them <strong>exposed</strong>, granting the next attack against them advantage. This applies to all weapons you wield.
+        - name: Team takedown
+          rules: |-
+            When you and an ally are both adjacent to a creature which the ally wishes to use a rest dice costing and damage dealing ability on, you may spend a reaction and 1 rest dice to pay for 1 rest dice worth of the ally's ability cost.
+        - name: Quick swap
+          rules: |-
+            You may swap tiles with a willing ally as a free action when not attacked or targeted, once per round.
+        - name: Strike first
+          rules: |-
+            When an enemy enters your reach, you may spend a reaction to make a melee weapon attack against them.
+      - name: Strategic reserve
+        rules: |-
+          Increase your rest dice maximum by 1.
+        bonuses:
+          restDice: 1
+        children:
+        - name: Attunement training
+          rules: |-
+            When attuning to a magical weapon, you may grant it a +1 bonus to damage. The bonus damage can be force, fire, or psychic. No more than 1 weapon may benefit from this effect.
+          children:
+          - name: Twin attunement
+            rules: |-
+              Your elemental <strong>Attunement training</strong> damage bonus may be applied to up to 2 weapons at once, and is increased by 1 size category (1 > 1d3 > 1d4 > 1d6 > 1d8)
+          - name: Greater attunement
+            rules: |-
+              Your elemental <strong>Attunement training</strong> bonus is increased by 1 dice size category (1 > 1d3 > 1d4 > 1d6 > 1d8)
+            children:
+            - name: Weapon attunement expertise
+              rules: |-
+                You may spend 1 rest dice and a component (a minor soul gem, a mana potion, or silver dust worth 10 gold) during a rest to enhance an <strong>Attunement training</strong>-enhanced weapon, increasing its damage bonus by 2 size categories until rest (1 > 1d3 > 1d4 > 1d6 > 1d8)
+        - name: Warding sign
+          rules: |-
+            As a reaction, you may spend 3 rest dice, or 2 rest dice and 1 damage to fatigue, to gain a +1d4 bonus to a strength, dexterity, or wisdom save vs a spell that is targeting you.
+          children:
+          - name: Improved warding sign
+            rules: |-
+              Increase the <strong>Warding sign</strong> save bonus to 1d6.
+            children:
+            - name: Improved warding sign II
+              rules: |-
+                Increase the <strong>Warding sign</strong> save bonus to 1d8. If you succeed and roll a natural 20 on your save, restore 1 rest dice. If you roll an 8 on the bonus dice, restore 1 rest dice.
+
+  # TODO: Pack tactics. Rules pending from the author.
+  - name: "Second Wind"
+    rules: |-
+      At 1st level, you may spend any number of rest dice (up to your constitution bonus, min 1) as a bonus action to do one of the following per rest die spent
+
+      * heal 2d4 health, gaining overhealing as temporary health
+      * restore 1 point of fatigue
+  - name: "Ability Score Improvement"
+    rules: |-
+      At 2nd, 5th, 8th, and 11th level you gain an ability score improvement. You may increase one ability score of your choice by 2, or two ability scores of your choice by 1. Alternatively, gain a feat.
+
+      Also, a fighter gains an extra fighting skill per feat or ability score increase (from classes only) that they have.
+  - name: Exert
+    rules: |-
+      At 2nd level, you can spend 1 rest die as a free action on your turn to gain an extra turn right after. After the second turn ends, you take 1d3 damage to fatigue.
+
+      You can only use this ability once per round.
+  - name: "Extra Attack"
+    rules: At 3rd level, when making an attack action, you can make an additional attack. This increases to 2 attacks at
+      6th, 3 attacks at 9th level, and 4 attacks at 12th level.
+  - name: "Martial Archetype"
+    rules: |-
+      At 4th level, choose a martial archetype to follow. This archetype grants features at 4th, 5th, and 6th level. The following martial archetypes are available:
+
+      * Marksman
+      * Shieldbearer
+      * Duelist
+  - name: "Veteran Archetype"
+    rules: 'At 7th level, choose a martial archetype to follow. This archetype grants features at 7th, 8th, and 9th level.
+      The following veteran archetypes are available:'
+  - name: "Elite Archetype"
+    rules: At 10th level, choose a martial archetype to follow. This archetype grants a feature at 10th level, as well as
+      a powerful capstone feature at 12th level.
+  class_mechanics:
+    multiclassTraining:
+      armor: light armor, medium armor, shields
+      weapons: simple weapons, martial weapons
+    recurringChoices:
+    - feature: "Fighting Skills"
+      perLevel: 1
+      improvementFeature: "Ability Score Improvement"

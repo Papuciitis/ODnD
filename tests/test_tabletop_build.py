@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import tempfile
 import unittest
-from build import build
+from odnd.build import build
 
 
 class TabletopBuildTests(unittest.TestCase):
@@ -13,7 +13,14 @@ class TabletopBuildTests(unittest.TestCase):
             build(output)
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
-            self.assertTrue((output / "tabletop/watchtower.svg").is_file())
+            fonts = (output / "tabletop/fonts.css").read_text(encoding="utf-8")
+            self.assertIn('@font-face', fonts)
+            self.assertIn('Literata', fonts)
+            self.assertIn('Source Sans 3', fonts)
+            self.assertNotIn('.monster-card', fonts)
+            for name in ("odnd-logo.png", "odnd-icon.png"):
+                self.assertEqual((output / "tabletop/branding" / name).read_bytes(),
+                                 (Path(__file__).resolve().parents[1] / "web/branding" / name).read_bytes())
             manifest = json.loads((output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
             helpers = manifest["tabletopHelpers"]
             self.assertEqual(helpers[0], manifest["configuration"])

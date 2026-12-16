@@ -1,0 +1,766 @@
+{
+  "revision": "f7e6126aa0e485d48ff806736387a5813ef36dc8",
+  "purpose": "Original current non-spell compendium sources before the requested editorial review. Historical evidence only.",
+  "files": [
+    {
+      "path": "data/classes/alchemist/base.yaml",
+      "sha256": "bc6c1a46f7a71fb62990aea5254b3b1b140d2ee08dac215ff060246360eb6e48"
+    },
+    {
+      "path": "data/classes/alchemist/brewer.yaml",
+      "sha256": "2daec5edad7531d79a693552980f16ec8f1d030576c827bb8d934658948b863f"
+    },
+    {
+      "path": "data/classes/alchemist/engineer.yaml",
+      "sha256": "ea17a392fed6950dfbfb8f53ce664fac80b2967965b283cf607ad506304be1a0"
+    },
+    {
+      "path": "data/classes/alchemist/experimenter.yaml",
+      "sha256": "e878396cbc2716a167afaea81019b9c36994444ec236ff398336d50d9296bc25"
+    },
+    {
+      "path": "data/classes/alchemist/mycologist.yaml",
+      "sha256": "4c3e64b7b80ae1c9f2987946d34c4fc99f359e151fb916df3bdb829825404b37"
+    },
+    {
+      "path": "data/classes/alchemist/powder-keeper.yaml",
+      "sha256": "0c685445e278b9d7765fa02f1eba7baa6b0f9248eb4c959880a5e7997da10671"
+    },
+    {
+      "path": "data/classes/alchemist/smuggler.yaml",
+      "sha256": "7f5373193914b77b86aad088fde7fad8a0173180e7463b9f94c2156cf127a5e7"
+    },
+    {
+      "path": "data/classes/alchemist/soulstone-alchemist.yaml",
+      "sha256": "204f89a312bd718c654d010ec507bb5a52536049e9139ab4acc5579b2942dce9"
+    },
+    {
+      "path": "data/classes/barbarian/base.yaml",
+      "sha256": "903ca90e326a2420cb294ed19cb7b40e659774de09495193e9bd780f8ba09391"
+    },
+    {
+      "path": "data/classes/barbarian/berserker.yaml",
+      "sha256": "d281c871dba82b4ec6351941929acace1c731c95277eed3a718e088040ed8dd5"
+    },
+    {
+      "path": "data/classes/barbarian/fury.yaml",
+      "sha256": "efd24393ef3b32a5f91dcd61deb5d1a633a5b6ac38e5d0ff3a8f2929f4c29f1c"
+    },
+    {
+      "path": "data/classes/barbarian/raider.yaml",
+      "sha256": "9d39217f7a25da6a4f926c204ea370950947c47d398e3f8c2dfabb588eda3933"
+    },
+    {
+      "path": "data/classes/barbarian/savage.yaml",
+      "sha256": "ffbaa10af68e827a73a4af01b22ccefe3dbeb5d6921275f2805515fe28fe9862"
+    },
+    {
+      "path": "data/classes/barbarian/shaman.yaml",
+      "sha256": "e9475a700da2c492c2ee6c7f4c1afbc49c0c6b6ef0a1ebb2b375d4ee4388f55f"
+    },
+    {
+      "path": "data/classes/barbarian/stormblade.yaml",
+      "sha256": "4f3f1323fd303f6c2b82970f788dde71178041f458ee2d3e0e36f00d2eae6e8e"
+    },
+    {
+      "path": "data/classes/barbarian/warg.yaml",
+      "sha256": "738debb4c7940ca0586208d6a099e7b0b58131e1363f63a5899950f2eb35c363"
+    },
+    {
+      "path": "data/classes/barbarian/warlord.yaml",
+      "sha256": "0aa430fc4da5c51b5efd744311afeca21479a3e5e02c3a72dcbb19c913845d59"
+    },
+    {
+      "path": "data/classes/bard/aspirant.yaml",
+      "sha256": "73bae51d15897aa50eab2ab40f6471c5a056a04b7cc4edc92242fbc5fb345f2d"
+    },
+    {
+      "path": "data/classes/bard/base.yaml",
+      "sha256": "228231e2b0f713b9468360636ad9e6465388c9bd3e5ea4b86659ff49949bc195"
+    },
+    {
+      "path": "data/classes/bard/empath.yaml",
+      "sha256": "92f84b0863eb94c6da94c0760afa1bfbf860a1f930dfc802a79ed3bdec780474"
+    },
+    {
+      "path": "data/classes/bard/fool.yaml",
+      "sha256": "bd463b8a21bfdee2ffa1ac23583f4881d8cb3bcdde9a7b77a8ec4114de6404af"
+    },
+    {
+      "path": "data/classes/bard/muse-caller.yaml",
+      "sha256": "1a5990126d753c168c4ed1e304a204acbf02e34eb878107c6adb4964e38dbf0d"
+    },
+    {
+      "path": "data/classes/bard/poet.yaml",
+      "sha256": "f259d9296e632255e193191547b36690f4336d754340580cccfd182f0f7f55e7"
+    },
+    {
+      "path": "data/classes/cleric/base.yaml",
+      "sha256": "b4a7c0b3df5c46cead4c0c27b687bbab531351903e961c907a15c01e76c0488a"
+    },
+    {
+      "path": "data/classes/cleric/black-priest.yaml",
+      "sha256": "dc5d929c7f7d88e481dcfde2d0df5f02e2bcb1b373f3ded0e392882c04fff0d3"
+    },
+    {
+      "path": "data/classes/cleric/healer.yaml",
+      "sha256": "51f2d283634e3d8af3466be8fb6a6a31edc5c3fcd2a8af9d0ce0328a1a77dff4"
+    },
+    {
+      "path": "data/classes/cleric/oathspeaker.yaml",
+      "sha256": "c5a94839a726dbf5853f835473bd36be000a1348d3565c027f76d390a888e460"
+    },
+    {
+      "path": "data/classes/cleric/paladin.yaml",
+      "sha256": "820315e4c64d6bb93641f76e13885107af31d43123e70d5d9106cbfc3d0ae1df"
+    },
+    {
+      "path": "data/classes/cleric/pilgrim.yaml",
+      "sha256": "f91fa220f1608aa4aef2007b29c9bd074f35ea8f331e811fe38cbd4a540ab5fc"
+    },
+    {
+      "path": "data/classes/cleric/templar.yaml",
+      "sha256": "8a3c6654f1f9cc4ac72415dd97c01f656b99a3cfc270375e19b039908faef2d4"
+    },
+    {
+      "path": "data/classes/cleric/white-priest.yaml",
+      "sha256": "cc398a0d012fab0de5ff35709f4c7f77fac6bc77b1188692c7e8b09be4240467"
+    },
+    {
+      "path": "data/classes/druid/base.yaml",
+      "sha256": "a8fddfbf76e556dbc6938f238f947693079edad4e29e661fe4d824e21e21b921"
+    },
+    {
+      "path": "data/classes/druid/pyromancer.yaml",
+      "sha256": "13731c28f0165e61293c7d0faeafa6ccadf5f4cfd9a4e9c26c92cbaca91a3d85"
+    },
+    {
+      "path": "data/classes/druid/seer.yaml",
+      "sha256": "2fd4bb696d9be37a4e9b18e58cde495dd9e5e83c5e2c17cd8352bc0e7286e1e3"
+    },
+    {
+      "path": "data/classes/druid/wildshaper.yaml",
+      "sha256": "fdd563d01a2da185f90ca79c5f0b86500d50156e64b254996a9635b5dcba56d5"
+    },
+    {
+      "path": "data/classes/fighter/bannerlord.yaml",
+      "sha256": "9543aa148655ead5e2492d8fc6989c47838513e64079067751e94f64426e052e"
+    },
+    {
+      "path": "data/classes/fighter/base.yaml",
+      "sha256": "a14a5388272ea4115e8e28479b73f0582c39df67b36d92a181822c9c4d198a21"
+    },
+    {
+      "path": "data/classes/fighter/champion.yaml",
+      "sha256": "654544d71ea5a435e39e64642ffd88214ef661b632ac634d923ac753617b7d75"
+    },
+    {
+      "path": "data/classes/fighter/duelist.yaml",
+      "sha256": "2d13505d68307e37928f433cf1e0eaa46c23b50dcc215bdc32b5aff4541de210"
+    },
+    {
+      "path": "data/classes/fighter/guardian.yaml",
+      "sha256": "0f9cf0b0dc8fd632379a32fc7d3802ad9ae538853f71ef9d8c0ba5fca0d46e7d"
+    },
+    {
+      "path": "data/classes/fighter/knight.yaml",
+      "sha256": "0eeeaee8c9e726e9adb0b3953e665a2f84e26c0186cfbe9a0cb22e2d8ada318b"
+    },
+    {
+      "path": "data/classes/fighter/marksman.yaml",
+      "sha256": "89cdde1916baaf7dd01def93306d62b9b821cafe7c5f937bf58d19d2ef3add3b"
+    },
+    {
+      "path": "data/classes/fighter/mercenary.yaml",
+      "sha256": "92dd94cc3fdca0c3c33e4b13f0cf0268f82717457b1f111cd255cf0f4f18ff0d"
+    },
+    {
+      "path": "data/classes/fighter/shield-bearer.yaml",
+      "sha256": "d17f19f830cb9b5653168dee97bbba9ac1debd2f264a2d5c210d6daa1e67176c"
+    },
+    {
+      "path": "data/classes/fighter/slayer.yaml",
+      "sha256": "45f4e8a4b86ed5d63d2cc1de18b19cca0bf6a1b750c10f163a41813826541acd"
+    },
+    {
+      "path": "data/classes/fighter/weapon-master.yaml",
+      "sha256": "879c90f96e4047fb22f44861710a077faa5160892cd538bb0b796155bc5d3f4d"
+    },
+    {
+      "path": "data/classes/monk/adversary.yaml",
+      "sha256": "68d79f05111b94b3ea99bbc02f3134c9ed1a361a9626dfa374fed174fb12f866"
+    },
+    {
+      "path": "data/classes/monk/ascendant.yaml",
+      "sha256": "c02a3541b63d95a106231be182705f7f1039c6ea76dd4be2cafe482fe83c338f"
+    },
+    {
+      "path": "data/classes/monk/base.yaml",
+      "sha256": "875add6050654ca95732bc2ae067f1dbaaa4f34876a2cc25547c380671a0c1c0"
+    },
+    {
+      "path": "data/classes/monk/brawler.yaml",
+      "sha256": "f2dc341839649b90dd4e619e5170ed58b6106605c42f99ff2978ce511d771328"
+    },
+    {
+      "path": "data/classes/monk/disciple.yaml",
+      "sha256": "31d089eaa3e85fd36d0bc881dfa56cb81bf37430757076a572ad67e78a2768a0"
+    },
+    {
+      "path": "data/classes/monk/hex-warrior.yaml",
+      "sha256": "9f2ac78eee557701a67680544eb5efdb1a4069442e42007692a7ec317d676347"
+    },
+    {
+      "path": "data/classes/monk/ki-channeler.yaml",
+      "sha256": "a83b23d805ca97e6a36ce6126b53d3773d5747dcf22a90b2072c8f326b6c7849"
+    },
+    {
+      "path": "data/classes/monk/martial-artist.yaml",
+      "sha256": "38665ee76374860dd5935fbc2402a0c0decd8465e52ac18803aa684265d117a2"
+    },
+    {
+      "path": "data/classes/monk/sensei.yaml",
+      "sha256": "3683e991bcc58c034e1888b3e614b6b0022193993d7d367db59a22423959e088"
+    },
+    {
+      "path": "data/classes/occultist/base.yaml",
+      "sha256": "bf7df9babd9355962dc1b74ff32430de539e114029e6988df1646a55f83a0c76"
+    },
+    {
+      "path": "data/classes/occultist/devotee.yaml",
+      "sha256": "8bd0a6557a42fb6b0ccd9a9cc500145f35fb8eff15b7358c739dfd64c8d9cdee"
+    },
+    {
+      "path": "data/classes/occultist/incanter.yaml",
+      "sha256": "2ff90cce46557b99f6fef8ae0e902dabff9f3dbba1d534743e5868a7a732b7d7"
+    },
+    {
+      "path": "data/classes/occultist/schemer.yaml",
+      "sha256": "ff292c3090f10a8a107a5411b5e7f66f559a35d65d8207421c2216b7d2d06c2a"
+    },
+    {
+      "path": "data/classes/occultist/shadow-mage.yaml",
+      "sha256": "328aa1ea91b3c4c23a433ea59ac186a14873fd7f88f217b92a4e0765bff5f346"
+    },
+    {
+      "path": "data/classes/occultist/soulsealer.yaml",
+      "sha256": "008104f24a37fe1f083999a9ad04af133cce3628d0b7aae37695cd359a77b23d"
+    },
+    {
+      "path": "data/classes/occultist/spellblade.yaml",
+      "sha256": "d822c513b0800713529dc3b9bf33a1d45a8f6d49309543ba9a16bc01eab8b862"
+    },
+    {
+      "path": "data/classes/overview.yaml",
+      "sha256": "2aac463cdd99ba061da83d8dbc012958204d76181983c45b3490a362dbb591ef"
+    },
+    {
+      "path": "data/classes/ranger/base.yaml",
+      "sha256": "ac2e37db813a8eab98911642783c6cdf1ea1929b6660d74c4ee0ed16e26f1007"
+    },
+    {
+      "path": "data/classes/ranger/bounty-hunter.yaml",
+      "sha256": "cf14412b664b44e4539e88b46cc791591ca75ab79a853b041fdb15aad4551d7d"
+    },
+    {
+      "path": "data/classes/ranger/huntsman.yaml",
+      "sha256": "51b7db160449eed7e7deb91441d4778006a0e269229bf3a1057061c6a2b53126"
+    },
+    {
+      "path": "data/classes/ranger/monster-slayer.yaml",
+      "sha256": "9fb1861aafcf4a774dcb9bb457636657478177753e83c46885beb48d0a34dd44"
+    },
+    {
+      "path": "data/classes/ranger/outrider.yaml",
+      "sha256": "5f15fdb0e049565440e7b260ec9a6769b316e1115be232eabd69ecd209c3288f"
+    },
+    {
+      "path": "data/classes/ranger/seeker.yaml",
+      "sha256": "1cf8385921c6097932cba28793be691644657e81a248b7f1c7e385993dd36fed"
+    },
+    {
+      "path": "data/classes/ranger/wanderer.yaml",
+      "sha256": "fd24127c70c5ef15a09bbe510290dc36730ac4c26e33892651284180781feba7"
+    },
+    {
+      "path": "data/classes/rogue/assassin.yaml",
+      "sha256": "766c139869a059c05953b405e53f9ad2fe83ac18c7c180b6cfaf20f62f261021"
+    },
+    {
+      "path": "data/classes/rogue/base.yaml",
+      "sha256": "4e90234223d952f96a2793075546b70ea6cef4bbcabf26edeb4aafc6e7fbd83b"
+    },
+    {
+      "path": "data/classes/rogue/brigand.yaml",
+      "sha256": "e32f4002e7406796139429b892682678de8ff1f2f2c6a022b4e4709180f45959"
+    },
+    {
+      "path": "data/classes/rogue/hexer.yaml",
+      "sha256": "56d157c8c5246a70c6620b4897940a6dabdcd8e662e9a0ffba0562e2554c555b"
+    },
+    {
+      "path": "data/classes/rogue/scoundrel.yaml",
+      "sha256": "1a3b4876c1c3da905e2e0154243120e0ff7081298ad78d321d0a9e6c762f283a"
+    },
+    {
+      "path": "data/classes/rogue/shadow.yaml",
+      "sha256": "5acc72e02ef9dd5f04d0c419bd31c94a31174c196f486289e355f3f4b38f5c4b"
+    },
+    {
+      "path": "data/classes/rogue/swashbuckler.yaml",
+      "sha256": "19f4056d3296ddb81f88a90a34670512f931fd0a80b75b4c9f7bcf8eaba1c2d3"
+    },
+    {
+      "path": "data/classes/rogue/thief.yaml",
+      "sha256": "10a25750a99e6c9968b866702b36d49708987e20cd6f196e9a32a6b61e4f11e1"
+    },
+    {
+      "path": "data/classes/sorcerer/arcanist.yaml",
+      "sha256": "3bc7c54c6cfff85f59a95ce985ceb468e10b540ce59daa347904c1dbe62779fa"
+    },
+    {
+      "path": "data/classes/sorcerer/ascended-sorcerer.yaml",
+      "sha256": "420810e094be765fc544e1b77869d09d9a60715846b1434c3bf594e90058b1ad"
+    },
+    {
+      "path": "data/classes/sorcerer/base.yaml",
+      "sha256": "36fe9a257ac53a7647164916f3ff8bc4511e806b8639d37e1f402091790a277a"
+    },
+    {
+      "path": "data/classes/sorcerer/evoker.yaml",
+      "sha256": "b0f3c7f4a0c04876232465efc140a6dca453c7e896722ff94ef99566a8afd333"
+    },
+    {
+      "path": "data/classes/sorcerer/graymage.yaml",
+      "sha256": "6656477e84ff9ee3ffcae261c5d6e8a8c7e0d37eb702b3e735826bb2ded6450b"
+    },
+    {
+      "path": "data/classes/sorcerer/warmage.yaml",
+      "sha256": "75aae71a7f80c5ebf4cf729bb0017de91e5fc7a9a54136ac8b9ba92e0bd07ba2"
+    },
+    {
+      "path": "data/classes/sorcerer/wildmage.yaml",
+      "sha256": "f1117228f717a17ae0661fe6b2e11b082ebf4d8101f1b7ccbe1a1615c9b6a37a"
+    },
+    {
+      "path": "data/classes/wizard/artificer.yaml",
+      "sha256": "e6237b797392f6254030e206e43e75bad48162339cb428a3eb8c068bd8edc117"
+    },
+    {
+      "path": "data/classes/wizard/base.yaml",
+      "sha256": "546bd94bf79eab116a0fd22505ab8a9664ea0f6c194db26e560327e226c3cca4"
+    },
+    {
+      "path": "data/classes/wizard/court-mage.yaml",
+      "sha256": "588bab4ee1f5609ac807481ba035347847f61549f810cc79f5efcd033539c9f0"
+    },
+    {
+      "path": "data/classes/wizard/scholar.yaml",
+      "sha256": "1c8f4c07eda84179864565bc7c3361a917f1a1ee9e1b2ee1d7c6998b9f43d6c5"
+    },
+    {
+      "path": "data/classes/wizard/scribe.yaml",
+      "sha256": "7054d59188b352e6d361dcb1a9ba8da8e78f7e03b72763c5c835460e9a8f5b96"
+    },
+    {
+      "path": "data/conditions.yaml",
+      "sha256": "925cd9c4458c543205f475d853af8b231b6bb16e839e9c8868040eac4cb8b9c2"
+    },
+    {
+      "path": "data/creature-builders/dwarves.yaml",
+      "sha256": "b0a78ab0049eb7f5d50762252d1be0326252ba6f009704feac280b99aca22215"
+    },
+    {
+      "path": "data/draft-reference/additional-weapon-terms.yaml",
+      "sha256": "78b9649c5aa3a51f3f270bb1c5136e257585916769e86ba1d7f5d11e9540a12f"
+    },
+    {
+      "path": "data/draft-reference/armor-and-shields.yaml",
+      "sha256": "1c960e8c6d5d92b9302f94fd4f8dd14f75f4f2a74d4a175cbaa93beeea5d832e"
+    },
+    {
+      "path": "data/draft-reference/background-options.yaml",
+      "sha256": "683686c9f8be8162f019ae3f9a4e7aa0a950aee6b03f1ace3d9caf46261821f5"
+    },
+    {
+      "path": "data/draft-reference/backgrounds.yaml",
+      "sha256": "ceb351434a237f60a4cb7904e36a7879c605854037a982d92de10b87e08f1d44"
+    },
+    {
+      "path": "data/draft-reference/combat.yaml",
+      "sha256": "833dbc302c43a3194b88dcdba776995d30de206079e50c85ab5f56a1e5d4429b"
+    },
+    {
+      "path": "data/draft-reference/conditions.yaml",
+      "sha256": "6ad0a44c78f8eb7dab29ad7bfedbbe2122d0286e7bab6d6a74de0090f373ad7b"
+    },
+    {
+      "path": "data/draft-reference/defense-properties.yaml",
+      "sha256": "8bcdc8f361cffdf3146e852e5057910556c398ac563ccc791a29e08fe4d4e8fd"
+    },
+    {
+      "path": "data/draft-reference/design.yaml",
+      "sha256": "df681679cf23343884687930425b2fda935cfbf95a5afc2ededc656be71d374a"
+    },
+    {
+      "path": "data/draft-reference/items.yaml",
+      "sha256": "2080bb6064cf9e61bc50449fa2e3dee75393c0972b089344f6cb62bf625dc287"
+    },
+    {
+      "path": "data/draft-reference/misc-magical-items.yaml",
+      "sha256": "12f59234489f2a9b4234937e52d0e65df074ccebf615cd6831188e399f83ad00"
+    },
+    {
+      "path": "data/draft-reference/progression.yaml",
+      "sha256": "6e65400db8f1fe0e578e9aa0563caab4e296ab36092b7c15e2104463a4c86769"
+    },
+    {
+      "path": "data/draft-reference/proposed-skills.yaml",
+      "sha256": "45ad42c784a04aa810a00d301211737576fd4bd1c891d1b9d83e8611cfdca417"
+    },
+    {
+      "path": "data/draft-reference/shadowling.yaml",
+      "sha256": "26dd1d00407965c1d924e99637622b25cdd235eb3f4e425bf923c563d6d038b8"
+    },
+    {
+      "path": "data/draft-reference/tarta-creature-options.yaml",
+      "sha256": "c801291bce7829e4b929105bce31333234b4f0c5092cc2688d7420df15c47c65"
+    },
+    {
+      "path": "data/draft-reference/tarta-materials.yaml",
+      "sha256": "6a1a7d1aab376b0f17bb992f2864735b431b37cb7a781de09ff8d77286e68164"
+    },
+    {
+      "path": "data/draft-reference/weapon-use.yaml",
+      "sha256": "c822800e2f98c6c3cab69b1bbdc33aaea7d0a0300c2d1e94d0d283c59e9a6bb5"
+    },
+    {
+      "path": "data/draft-spells/hex-magic.yaml",
+      "sha256": "f6a3711fa7d80d512df72a7ea024ae2b631dcbdd1dfb38a60884519a54b7f58b"
+    },
+    {
+      "path": "data/draft-spells/spells.yaml",
+      "sha256": "2e2962356ac6de22dc3fc16edf4e56ba181103fd93b8d2a14babdfb197f5f7a0"
+    },
+    {
+      "path": "data/feats.yaml",
+      "sha256": "be68e1644e4938be245d9e1e18d721d8eedf90fb2d157e32068d295eb79b92ac"
+    },
+    {
+      "path": "data/magic-items/artifact.yaml",
+      "sha256": "5cb9f739b959ec0964a1b8975b2a64fa23af39dc8679e870a08a1f51edc85607"
+    },
+    {
+      "path": "data/magic-items/common.yaml",
+      "sha256": "ad4754f49de261d1c3b94193acf99de07787ddb54cf49bd4ca46e7729e359a49"
+    },
+    {
+      "path": "data/magic-items/conversion-rules.yaml",
+      "sha256": "0aefc6c4aedfc5bea0c1af38b49eec358adb56c26909f08101651873e0a10a9d"
+    },
+    {
+      "path": "data/magic-items/legendary.yaml",
+      "sha256": "90ece26954f1d29aa84ca5117110c3e2ded73f0c462e6dae37edb57321786d63"
+    },
+    {
+      "path": "data/magic-items/rare.yaml",
+      "sha256": "c9db7d57062a8a9f6923e4a9680f80f2b56914521ebf73d0f1cf64e020405640"
+    },
+    {
+      "path": "data/magic-items/uncommon.yaml",
+      "sha256": "42a160fc600453d4ab7bba76cc3a7a5285933c1b5fd247bf5322344e6bb4e769"
+    },
+    {
+      "path": "data/magic-items/very-rare.yaml",
+      "sha256": "609903b4f5204a8e63955ba6558fcb0848167072bdfc619cceefb73b773dae3b"
+    },
+    {
+      "path": "data/maneuver-notes.yaml",
+      "sha256": "252c0a4e63007b1f2a5925cdcc6eb243958da1876b5d1e06b6401bda785cb317"
+    },
+    {
+      "path": "data/monsters/aberrations.yaml",
+      "sha256": "e017dbf4b33577b701c1036a5fe107b39d5d5497701949d826762ebc50277e51"
+    },
+    {
+      "path": "data/monsters/bandits.yaml",
+      "sha256": "6836458ef0cffe6f0430ffe20fca9d4ae6ca1c08509350160710a80ae9616bef"
+    },
+    {
+      "path": "data/monsters/beasts.yaml",
+      "sha256": "ec28055eba0ce49215c7e89e729759df38269e9f9386b9a4062b3868c4894071"
+    },
+    {
+      "path": "data/monsters/boars.yaml",
+      "sha256": "e46e2949c21663a86d2a4bfd25556271aae406bdc76bec848b613207fd7fc557"
+    },
+    {
+      "path": "data/monsters/bogfolk.yaml",
+      "sha256": "0b07af4598f8114b7fb151271699767273107d67442b2482288a3973202e005c"
+    },
+    {
+      "path": "data/monsters/centaurs.yaml",
+      "sha256": "3adc871a72f32042bd09e75e8a3878486e72f12e24b7c50df120a262512fd0df"
+    },
+    {
+      "path": "data/monsters/constructs.yaml",
+      "sha256": "de3e0dc4c513007709a45cb8283503aabf7e2ac6b150cbe9b2946344a89cd6f1"
+    },
+    {
+      "path": "data/monsters/conversion-rules.yaml",
+      "sha256": "803909e8c373d3c6f8153bc936381c6c8b6aebac156d76798945a276bbcb03fd"
+    },
+    {
+      "path": "data/monsters/crocodilefolk.yaml",
+      "sha256": "996b77d131bee5062ece3dd5b1b95683aed852b36f2be641b8a58205bc9ffff0"
+    },
+    {
+      "path": "data/monsters/dragonkin.yaml",
+      "sha256": "5755ee4b53ded14ab1f40cdcb3ae04fef8852e8992ef2ace59745c19b2d73272"
+    },
+    {
+      "path": "data/monsters/dragons.yaml",
+      "sha256": "b60b848102621ff63f229447cff1709daed43a8ed6b7f0adcb1f61fb07503604"
+    },
+    {
+      "path": "data/monsters/dwarves.yaml",
+      "sha256": "a355d8f4c335a04914a5c3e45c057c05c88e287ae1874ae1b858e465bfbc343e"
+    },
+    {
+      "path": "data/monsters/earth-elementals.yaml",
+      "sha256": "ab14b2a27bab5e9253d2b7d47c06015b548d39de9ff04b1d4b1eadbd9a5b8ec4"
+    },
+    {
+      "path": "data/monsters/elemental-guardians.yaml",
+      "sha256": "9475cdf0a8530d0b0357b8ed74c79c7f3b17d124c11d53077d468a38e98fb1f9"
+    },
+    {
+      "path": "data/monsters/elementals.yaml",
+      "sha256": "5d2493b97b9b4b7feccd69f9e428af0ed66d881a852b64f3312b8b138a195205"
+    },
+    {
+      "path": "data/monsters/elephantfolk.yaml",
+      "sha256": "513df2e5ef3302258f09ea902f4bebc7d83779edb7d9f6baaf978f428212383f"
+    },
+    {
+      "path": "data/monsters/elves.yaml",
+      "sha256": "0294dc7babe0ff714d22cf6af3ef903a0ecd585cc3eb3a37ec3bd11a76c440e1"
+    },
+    {
+      "path": "data/monsters/fey.yaml",
+      "sha256": "ae1ac3ae0bad63bc390c1507a8f0fe8bc7c7ad77ffefe911b007d69829064284"
+    },
+    {
+      "path": "data/monsters/fiends.yaml",
+      "sha256": "7cb6dfb623489ed3ea437311782093ad563418b2d20b5601afe21e429c819628"
+    },
+    {
+      "path": "data/monsters/folk-of-the-reef.yaml",
+      "sha256": "3c093888f49f2676642eaea8cac8b31a9b00fcb259eaa11e0c816b0997e2132c"
+    },
+    {
+      "path": "data/monsters/fungal-mawbeasts.yaml",
+      "sha256": "c432c3e0f9f27c84a20967d6b569b80d950eee25410ab095ab24acaa1afb3941"
+    },
+    {
+      "path": "data/monsters/giants.yaml",
+      "sha256": "dd9aac92331889076d40f9e6f0ccd8dc7075fa9de548a39bbecdb13545ac2ac2"
+    },
+    {
+      "path": "data/monsters/gnolls.yaml",
+      "sha256": "79fd472739185850d0590db3d1d2357cb21d4c4837c8856eede051c1d7919bd1"
+    },
+    {
+      "path": "data/monsters/gnomes.yaml",
+      "sha256": "0984b56e0b55ec86741637b48dded309c10c7e7ed598429d3a694e126903501f"
+    },
+    {
+      "path": "data/monsters/goblins.yaml",
+      "sha256": "478cb41882d5d5ca28d93eaa521412e5626678ef1f0932559179b6ae16de7417"
+    },
+    {
+      "path": "data/monsters/grovefolk.yaml",
+      "sha256": "c1ca560e1706f33cf473e3c7090b5a54b63c9dd3e426b2251cb1583add8a04b2"
+    },
+    {
+      "path": "data/monsters/guards-and-knights.yaml",
+      "sha256": "aa9c932584390b043e4694fe6e2fe86a4bf0efd4c82b28ad76afc0c2140a4e24"
+    },
+    {
+      "path": "data/monsters/half-elves.yaml",
+      "sha256": "088dcc93b937e1d519eb1fc940d5cf5392dd15e09928a0b241ce63737c165d01"
+    },
+    {
+      "path": "data/monsters/humanoid-horrors.yaml",
+      "sha256": "521b5cc402962e45334ed4898cb91be98c9678c3ee589a401146e14100c9f023"
+    },
+    {
+      "path": "data/monsters/insectfolk.yaml",
+      "sha256": "3de8a4ac236fa99cc451786b4159df72c6e84c40e6d05f7e8b1a7213250ce847"
+    },
+    {
+      "path": "data/monsters/kobolds.yaml",
+      "sha256": "193e064aaaea265eeb36438a42163251fc8dc35ff26bb821c1abb5759bd3c7e6"
+    },
+    {
+      "path": "data/monsters/lionfolk.yaml",
+      "sha256": "5dc6b2068a382faac146950e3d97c121b3ad4dd77f79b7acf67290475270bd97"
+    },
+    {
+      "path": "data/monsters/minotaurs.yaml",
+      "sha256": "04a314d93e80ba3ab5bd37d9c748a7e1a57c2a80cd4e41c19f2d02d848e63d82"
+    },
+    {
+      "path": "data/monsters/mistfolk.yaml",
+      "sha256": "8fcbefba2bd8b230846058ada8bc0be83a0fedfa444430ea6a4a6c1cadf6f9a6"
+    },
+    {
+      "path": "data/monsters/monstrosities.yaml",
+      "sha256": "0576a3a20a13e931c810222007059fd173149cd3aa717d261f86967641ce2750"
+    },
+    {
+      "path": "data/monsters/objects.yaml",
+      "sha256": "8e611036f26ecd41d8050bbdd2c5920790d3c130ee551947ddecfacdda785d26"
+    },
+    {
+      "path": "data/monsters/ogres.yaml",
+      "sha256": "21bf937b2f5a3dbf7d2e0481cd491f3e3cb5e703da651b7b2e76dd8e90418d4b"
+    },
+    {
+      "path": "data/monsters/oozes.yaml",
+      "sha256": "33ad8e0104e1003135977abf3acbcf551f8fa2ea2c8580731d7da42904fc2d61"
+    },
+    {
+      "path": "data/monsters/orcs.yaml",
+      "sha256": "63ff614bc054f36aeba8eba542e5ce9cd76a3788ef118aabcabb1ec8ce032d5d"
+    },
+    {
+      "path": "data/monsters/physicians.yaml",
+      "sha256": "5d98dedb25f890c372de6e8604ac59bd9cc9b4ed9131aa828c4dcc5f58426df0"
+    },
+    {
+      "path": "data/monsters/plants.yaml",
+      "sha256": "949b45decb92f2cf308b2b4f7448621452d197fd14f6c9fe97716011a46d2590"
+    },
+    {
+      "path": "data/monsters/ratfolk.yaml",
+      "sha256": "f871ea01025e961b411be8a3bf337bdea1940560ad90164bbfe2c3bd6f32f529"
+    },
+    {
+      "path": "data/monsters/scorpions.yaml",
+      "sha256": "a99e3e9e879ec16d8cb386fae7c883e5b12960e8ccb7af9879b25c0c43e45d60"
+    },
+    {
+      "path": "data/monsters/sharks.yaml",
+      "sha256": "1a7fa3649be306ad286506cb992a3e2f239cd9a6b1ce5889fef87af3b109037c"
+    },
+    {
+      "path": "data/monsters/spellcasters.yaml",
+      "sha256": "81a4bbfccc5c13752d8e2cdb6952c07f1d79caba674cdbc1f197eb4d7ae22bfb"
+    },
+    {
+      "path": "data/monsters/spiders.yaml",
+      "sha256": "0f7f02e3a476d1a04b1ff76eac9ffd639d907a404611e32835def472b97c75bd"
+    },
+    {
+      "path": "data/monsters/trolls.yaml",
+      "sha256": "6f9f3576e6c89d2dc5d87d7c8c24d43f340e55a8c546886c1f20f17485277e4a"
+    },
+    {
+      "path": "data/monsters/undead.yaml",
+      "sha256": "f0ec4219fffdc3aaaea7aa3b875966c03794981aa411b728e6104b0287170612"
+    },
+    {
+      "path": "data/monsters/warriors.yaml",
+      "sha256": "6c5f06338868238a6b400b1cdf17f37f2cd8c063af965ec3b069784748276878"
+    },
+    {
+      "path": "data/races.yml",
+      "sha256": "a0d8ee69063322799209edc46bbb9bb71a59f5497d64d28e916dc0f99d9f8f56"
+    },
+    {
+      "path": "data/weapons.yaml",
+      "sha256": "c24224e4b3b326938ce1a194319e55275ce2d7fc40eb999762b08e2cffad2c7c"
+    },
+    {
+      "path": "data/ability-review/elves.yaml",
+      "backup": "extra-references/data/ability-review/elves.yaml",
+      "sha256": "7dc642c2bbf4004b9e7db17ade4fe51451896b0faf5f55f5d3aa2fe533c502d1"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-1-arcane-spells.yaml",
+      "sha256": "60f5f9cae803db6940eb7e626bc95cb58abf3a3436dfa842053f9902ac29c73c"
+    },
+    {
+      "path": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-1-occult-spells.yaml",
+      "sha256": "39ec25091042434b161e1e4f0e0b7ea0456231227eacbe5a52abac02f4b869d0"
+    },
+    {
+      "path": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-2-arcane-spells.yaml",
+      "sha256": "79b54aa84cec34c35faf4250819fb82bf518b77bde48683030ecb3d37168209f"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-3-arcane-spells.yaml",
+      "sha256": "38a18c9f0a24f123d700a25d87e2bb2effcb048eaa1e080546c99424a89551ff"
+    },
+    {
+      "path": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-3-occult-spells.yaml",
+      "sha256": "53f92746c6924fbcc4e70ec84c0802441c8b598f15144eee5040e0e328f1dffd"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-4-arcane-spells.yaml",
+      "sha256": "4cda69ca3eaf0a6d2d782f87d7b4b61f7a33be13fb2ae4fe6c3a460281808163"
+    },
+    {
+      "path": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-4-mystic-spells.yaml",
+      "sha256": "4ad28330c250b716a9c2f48550a48f4ad50795106512f812e58b5d6857af6c97"
+    },
+    {
+      "path": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-5-arcane-spells.yaml",
+      "sha256": "008807e9b0ee1b0b7ea282290e1393d74129b4de15888cb6d703a506e66032bd"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-6-arcane-spells.yaml",
+      "sha256": "1b44991822f6083d67c3ca0a0f8a62f3377abb8371d925665c2bae05106f81fd"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-6-mystic-spells.yaml",
+      "sha256": "12a38556cef83eeec22b63d80d876689527126677eeda2cdf1161e88825ba1b6"
+    },
+    {
+      "path": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "backup": "extra-references/data/draft-spells/lvl-6-occult-spells.yaml",
+      "sha256": "aab5dd7f22d673a3cd9e591adda10ef0cf9bcbe1013dedc73f8cda44bd151353"
+    },
+    {
+      "path": "data/draft-spells/occult-cantrips.yaml",
+      "backup": "extra-references/data/draft-spells/occult-cantrips.yaml",
+      "sha256": "c6b93437d38b02155ddccb0d4ab489cec441323ec8e34a41f08b03f81e7a7a6b"
+    },
+    {
+      "path": "data/spells/workbook-arcane.yaml",
+      "backup": "extra-references/data/spells/workbook-arcane.yaml",
+      "sha256": "358b5582db025114e5b85d4a335bcb82cc20d609db99ff53d6ac9b45645a2203"
+    },
+    {
+      "path": "data/spells/workbook-oath-levels-4-6.yaml",
+      "backup": "extra-references/data/spells/workbook-oath-levels-4-6.yaml",
+      "sha256": "82b824701bf63de9dd12e5877b43ea655d16bd054d4cb859a7f5e284e6b11b63"
+    },
+    {
+      "path": "data/spells/workbook-occult.yaml",
+      "backup": "extra-references/data/spells/workbook-occult.yaml",
+      "sha256": "303355424863206c4549d582bd1553520b8cd75ae98c0985e3c696c69d193d33"
+    }
+  ]
+}

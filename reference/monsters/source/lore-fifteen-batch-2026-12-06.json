@@ -1,0 +1,307 @@
+{
+  "batch": {
+    "id": "2026-12-06-lore-fifteen",
+    "label": "Creatures from legend and forgotten lore",
+    "order": 18
+  },
+  "status": "added",
+  "count": 15,
+  "profiles": [
+    {
+      "name": "Purple Skullback Spider",
+      "source_name": "Purple Skullback Spider",
+      "family": "data/monsters/spiders.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 4 / Purple Skullback Spider",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "1/8",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "AUTHOR-CREATED core: Tiny beast, unaligned, CR 1/8, XP 25, AC 13, HP 3, speeds, all six ability scores, proficiency +2, attack +5, Block DC 13, DC 11 venom, skill/sense values and 1-minute duration. The ability scores are authored, not reconstructed from printed modifiers.",
+        "Current donor inspected: Monstrous Spiderling in data/monsters/spiders.yaml supplied the tiny wall-climbing spider concept and ordinary spider attack/Block format. Its STR 3/DEX 17/HP 2 were not copied; this entry has its own complete core.",
+        "Poisoned and Disoriented use data/conditions.yaml exactly; current Poisoned affects recovery saves. There is no Paralyzed, Stunned, Incapacitated or forced trance lock, and the entire venom effect has a hard 1-minute endpoint.",
+        "Dream Communion supplies limited voluntary communication, not control or reliable divination. A willing bite still costs the spider's ordinary action. No harvested-venom item or new spell is introduced.",
+        "CR 1/8 is provisional: fragile body and 1 direct damage, with a short, curable sensory toxin. Rest conventions remain the current one-day short rest and one-week long rest."
+      ]
+    },
+    {
+      "name": "Great Pox Rat",
+      "source_name": "Great Pox Rat",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 7 / Great Pox Rat",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "3",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "AUTHOR-CREATED core: Large unaligned monstrosity, CR 3, XP 700, AC 13, HP 76, speeds, STR 18/DEX 14/CON 18/INT 2/WIS 12/CHA 5, proficiency +2, CON +6, attack +6, Block DC 14, DC 14 Pox Fever and all timings. Dexterity 14 also matches the current Mutant War Rat donor, but the complete score array is an authored smaller mount.",
+        "Current donor inspected: Mutant War Rat in data/monsters/monstrosities.yaml supplies Keen Smell, a bounded charge procedure and an unblocked filthy-bite concept. The donor's Huge body, CR 12, 290 HP, four attacks and death burst are not inherited.",
+        "The actual online Warhammer two-attack profile supports a two-bite routine qualitatively; its M/WS/BS/S/T/W/I/A/Ld ratings are not claimed as ODnD numbers.",
+        "Pox Fever uses the current Diseased healing penalty, permits explicit recovery and ends at 72 hours. It creates neither a new general disease system nor a transmissible epidemic. Poisoned from an individual bite has a one-turn endpoint.",
+        "A rider and mount have one ordinary turn each and separate damage/Block; the mount grants no free rider attacks. Carrying capacity is one rider, not an unlimited platform.",
+        "CR 3 is a provisional estimate from a 76-HP mount with two roughly 14-damage bites, a once-per-turn charge bonus and a bounded disease rider; it is deliberately much weaker than Mutant War Rat."
+      ]
+    },
+    {
+      "name": "Primeval Storm Ogre",
+      "source_name": "Krakanrok the Black",
+      "family": "data/monsters/ogres.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 16 / Krakanrok the Black",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "24",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "AUTHOR-CREATED core: Gargantuan monstrosity, CR 24, XP 62000, AC 21, HP 507, speeds, STR 30/DEX 12/CON 28/INT 16/WIS 22/CHA 20, proficiency +7, listed saves/skills, attack +17, ordinary Block DC 25, all damage dice, ranges and powers. No ability scores are claimed as recovered original values.",
+        "Current donors inspected: Storm Ogre and Elder Storm Ogre in data/monsters/ogres.yaml. The new archetype retains their storm renewal, impact pulse, legendary-resistance, storm/lair identity and physical defenses, while authoring a larger core and a complete separate routine. Elder Storm Ogre is already CR 20, so CR 24 keeps this primeval ancestor meaningfully above that donor.",
+        "Lightning healing is capped at 30 HP per turn interval, cannot use its own powers and cannot revive the dead. Legendary Sky Bolt targets another creature only. These choices close the donor's self-targeted infinite healing opportunity without changing the existing donor.",
+        "Earthbreaker is an explicitly independent save-only pulse even when the maul misses or is Blocked. Its Prone rider does not Incapacitate, and current Prone permits standing with a bonus action. Fear has repeated saves, a hard 1-minute limit and 24-hour immunity.",
+        "Legendary actions have a 3-point budget and one option per turn end. Lair actions have clear initiative timing, cover, targets and no consecutive reuse. Weather has no undeclared combat strikes or stat growth.",
+        "No Shape Weather or new player spell is used. All powers are self-contained creature rules. Daily means 24 hours; rest defaults remain one-day short rest and one-week long rest.",
+        "Provisional CR 24 considers 507 HP, AC 21, 3 legendary resistances, two 49-damage maul attacks and up to 46 legendary damage per round, plus optional lair pressure and bounded healing. Its difficulty depends strongly on magical weapons, lightning access, cover and party action economy.",
+        "Thunderous shock uses the current sonic damage type. Atmospheric thunder remains descriptive."
+      ]
+    },
+    {
+      "name": "Elder Furnace Bull",
+      "source_name": "Bale Taurus",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 24 / Bale Taurus",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "10",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "AUTHOR-CREATED core: Huge monstrosity, CR 10, XP 5900, AC 17, HP 216, STR 24/DEX 14/CON 24/INT 7/WIS 14/CHA 8, proficiency +4, all attack/damage/save values and fear/breath upgrades. The 40-ft. ground speed, 80-ft. flight, +2 Block and fire-defense procedures deliberately use the current Winged Furnace Bull donor.",
+        "Current donor inspected: Winged Furnace Bull in data/monsters/monstrosities.yaml. Its CR 8, 172 HP and lower melee/breath damage were increased for a separate stronger elder. Blunting Flames remains an immediate 5-point damage reduction with no persistent equipment corrosion, destruction or repair bookkeeping.",
+        "The official Warhammer Bale-vs-Great comparison is qualitative evidence for stronger/tougher/more attacks; its characteristics are not converted by a hidden formula. The two-Hooves routine stays readable, with stronger attacks rather than extra attack counters.",
+        "Furnace Bellow expresses the official Terror identity through current Afraid: a separate action, repeated recovery saves, hard duration, and 24-hour immunity. It cannot create an indefinite incapacitation loop.",
+        "Fuelled by Fire resolves only the fire component after prevention, never heals beyond maximum HP and cannot revive a dead bull. Own aura/breath exclude self; allied fire can still heal it as with the current donor, an intentional tactical weakness to consider.",
+        "Trampling Charge uses the bull's ordinary bonus action with one explicit target. All saving-throw-only and automatic powers are unBlockable; each +11 attack has ordinary Block DC 19.",
+        "CR 10 is provisional for 216 HP/AC 17, two roughly 25-damage Hooves attacks, a 10-damage proximity aura, charge follow-up, area breath and strong fire defenses. Daily means 24 hours, with current one-day short rests and one-week long rests."
+      ]
+    },
+    {
+      "name": "Pale Polar Sea Wyrm",
+      "source_name": "Pagowyrm",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 32 / Pagowyrm",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "7",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "NUMERICAL CORE — CURRENT DONOR: Sea Wyrm in data/monsters/monstrosities.yaml supplies Huge size, monstrosity type, chaotic evil alignment, AC 16, HP 147, walk 30 ft./swim 75 ft., STR 19/DEX 14/CON 19/INT 6/WIS 12/CHA 5, proficiency +3, CON +7/WIS +4 saves and passive Perception 11. These are adopted design choices for this variant, not statistics printed for the lore-only named subspecies.",
+        "CURRENT DONOR RULES: Sea Wyrm supplies the four-attack routine; +7 attacks and DC 15 Block; Bite 2d8 + 4 with damage-dependent healing, Claw 1d8 + 4, Tail 1d10 + 4; 25-ft./DC 15/6d8/Recharge 6 Cold Breath; DC 12 Stench with its 5-ft./1-hour boundaries; Amphibious and the cold-themed chassis. The donor's printed average-damage conventions are retained.",
+        "AUTHOR-CREATED COMPATIBILITY: Sea Wyrm Kin makes the three reusable names one species for stench exemptions and successful-save immunity. Ability-score status is authored because no subspecies scores were printed or reconstructed from subspecies modifiers.",
+        "CURRENT RULES: Dexterity 14 yields 2 Block and a +2 untrained check; natural armor grants no armor training. Attacks permit Block; save-only aura/breath/stench effects do not. Poisoned and Weakened use data/conditions.yaml, including its non-5e Poisoned rule.",
+        "No venom attack, spellcasting, flight, grab, swallow, automatic control, player spell, class feature or equipment is introduced. Regeneration remains the donor's bounded healing bite.",
+        "AUTHOR-CREATED VARIANT RULES: Replace the donor's cold resistance with cold immunity. Add a magical 10-ft., DC 15 Constitution Polar Chill aura for 1d6 cold/half, with one-turn Weakened only on a failed save. Immunity to cold protects against all of this aura. These values implement the retrieved cold-obstructing-melee theme and are not original Warhammer or Ionus numbers.",
+        "AUTHOR-CREATED ENCOUNTER ESTIMATE: CR 7 and XP 2900 provisionally raise the CR 6/XP 2300 donor for cold immunity and close-range weakening. This is a tabletop estimate, not balance certification or a printed source rating.",
+        "Author-selected Tundra & taiga supplements Waters & shores; no setting-specific place name is inserted into current rules."
+      ]
+    },
+    {
+      "name": "Black Trench Sea Wyrm",
+      "source_name": "Sciowyrm",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 32 / Sciowyrm",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "8",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "NUMERICAL CORE — CURRENT DONOR: Sea Wyrm in data/monsters/monstrosities.yaml supplies Huge size, monstrosity type, chaotic evil alignment, AC 16, HP 147, walk 30 ft./swim 75 ft., STR 19/DEX 14/CON 19/INT 6/WIS 12/CHA 5, proficiency +3, CON +7/WIS +4 saves and passive Perception 11. These are adopted design choices for this variant, not statistics printed for the lore-only named subspecies.",
+        "CURRENT DONOR RULES: Sea Wyrm supplies the four-attack routine; +7 attacks and DC 15 Block; Bite 2d8 + 4 with damage-dependent healing, Claw 1d8 + 4, Tail 1d10 + 4; 25-ft./DC 15/6d8/Recharge 6 Cold Breath; DC 12 Stench with its 5-ft./1-hour boundaries; Amphibious and the cold-themed chassis. The donor's printed average-damage conventions are retained.",
+        "AUTHOR-CREATED COMPATIBILITY: Sea Wyrm Kin makes the three reusable names one species for stench exemptions and successful-save immunity. Ability-score status is authored because no subspecies scores were printed or reconstructed from subspecies modifiers.",
+        "CURRENT RULES: Dexterity 14 yields 2 Block and a +2 untrained check; natural armor grants no armor training. Attacks permit Block; save-only aura/breath/stench effects do not. Poisoned and Weakened use data/conditions.yaml, including its non-5e Poisoned rule.",
+        "No venom attack, spellcasting, flight, grab, swallow, automatic control, player spell, class feature or equipment is introduced. Regeneration remains the donor's bounded healing bite.",
+        "AUTHOR-CREATED VARIANT RULES: Add darkvision 120 ft.; Mantle of the Trench gives disadvantage to ranged attacks made against the wyrm from beyond 10 ft.; Dread of the Deep uses a 10-ft./DC 15 Wisdom/1-minute Afraid effect with end-of-turn recovery and 1-hour immunity. These implement the retrieved ranged protection and close-terror themes without importing army-scale Warhammer values.",
+        "AUTHOR-CREATED ENCOUNTER ESTIMATE: CR 8 and XP 3900 provisionally raise the CR 6/XP 2300 donor for ranged protection and a recoverable close fear aura. Its six abilities, HP, AC, movement, attacks, saves, healing and cold breath remain the identified donor's values.",
+        "Darkness is expressed as a named magical mantle rather than a new spell or an unlimited opaque region; it never grants attacks through cover or unlimited vision. Current Afraid rules apply, with explicit prevention of repeat-exposure fear escalation."
+      ]
+    },
+    {
+      "name": "Foul-Gas Barking Toad",
+      "source_name": "Blot Toad",
+      "family": "data/monsters/beasts.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 43 / Blot Toad",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "1/4",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "NUMERICAL CORE — AUTHOR-CREATED: Small beast, unaligned; AC 11; HP 13; walk/swim 20 ft.; STR 6/DEX 12/CON 14/INT 2/WIS 10/CHA 3; proficiency +2; darkvision 30 ft.; passive Perception 10; CR 1/4 and XP 50. No exact-score reconstruction or printed toad statistics are claimed.",
+        "AUTHOR-CREATED ACTIONS: Dexterity-based Bite +3, Block DC 11 and 1d4 + 1 piercing; 10-ft./DC 11 Constitution/Recharge 5–6 Barking Gas; one-turn Poisoned; Afraid only when two other conscious toads are within 10 ft.; 10-ft./5-ft. standing leap. These rules turn the source's gas-and-group-repulsion ecology into a bounded creature power.",
+        "CR 1/4 is a provisional estimate for a fragile support beast with modest damage and a low-DC, recoverable group fear burst. Each additional toad remains a separate creature with its own turn, HP, recharge and encounter budget.",
+        "CURRENT COMPATIBILITY: Current Poisoned affects saves and skill checks, not attacks; current Afraid carries its printed d20 and movement effects. Barking Gas blocks escalation, recovers at end of turn and has a fixed expiry. Immunity to Poisoned protects against both components.",
+        "FUTURE MAPPING GUIDANCE: source_naming.original_name retains the original Blot Toad identity. A future authored Jungle Swooping Reptile/Ripperdactyl counterpart can refer to this current generic title when its own Toad Rage is added or reviewed. No live interoperability trait, additional rage rule, rider buff or existing peer edit is introduced.",
+        "The exact natural-history distinction 'cold-blooded' remains descriptive; the rules use breathing and Poisoned immunity rather than a new undefined taxonomy or universal cold-blooded subsystem.",
+        "No permanent disease, poison item, equipment, player spell or summoning rule is created."
+      ]
+    },
+    {
+      "name": "War-Bound Toad Behemoth",
+      "source_name": "Bubebolos",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 69 / Bubebolos",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "20",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "NUMERICAL CORE — CURRENT DONOR: Caustic Toad Behemoth in data/monsters/monstrosities.yaml supplies Gargantuan size, monstrosity type, unaligned alignment, AC 20, HP 348, speed 40 ft., STR 26/DEX 8/CON 30/INT 7/WIS 13/CHA 6, proficiency +6, DEX +5/CON +16/INT +4/WIS +7/CHA +4 saves, darkvision 60 ft., tremorsense 30 ft., passive Perception 11 and acid/poison resistances. These are adopted choices, not a separately printed Bubebolos core.",
+        "CURRENT DONOR RULES: Preserve its bite/claw/tail/tongue bonuses, reaches, dice and displayed averages; the exceptional Tail +17 and Block DC 25 remain distinct from the +14/Block DC 22 attacks. Preserve the hit-triggered Weakened through Block, 60-ft./DC 20/20d6/Recharge 5–6 acid breath, DC 19/120-ft. Frightful Presence with 24-hour immunity, 3 legendary points, all three 1-point options and 3 Legendary Resistance uses per 24 hours.",
+        "AUTHOR-CREATED MOUNT PROCEDURE: One separately supplied Large-or-smaller rider, 1,200 lb. maximum rider and possessions, move-action mounting/dismounting, separate targets, independent turns, one handler bonus action for a direction within 60 ft., no extra actions/legendary budget, and a DC 15 Dexterity fall-off save. An established GM-provided magical bond supplies obedience but no player binding spell or ritual. Giant Riding Owl supplied the pattern of separate creature/rider resources; its exact flight capacity and command restriction are not inherited.",
+        "AUTHOR-CREATED TONGUE COMPLETION: Add a DC 22 Strength save only after an unblocked strike against a Large or smaller creature, up to 20 ft. of legal straight-line pulling, a one-creature Grappled capacity within 30-ft. reach, action-based DC 22 STR/Athletics or DEX/Acrobatics escape, a free end-of-turn Strength save and a hard 1-minute maximum. No swallowing, internal damage or covering creature is invented.",
+        "AUTHOR-CREATED ENCOUNTER ESTIMATE: CR 20/XP 25000 provisionally raise the CR 19/XP 22000 donor for the tongue hold. Count the rider separately; an unusually strong rider may materially increase encounter difficulty beyond this estimate.",
+        "CURRENT RULES: Dexterity 8 gives 0 Block and a -1 check despite excellent natural armor. Current Grappled and Weakened are used; the printed hit-triggered weakening remains separate from the new unblocked hold. Saves, breath and automatic position changes cannot be Blocked independently of the tongue strike.",
+        "No new armor, disease, corrosion subsystem, legendary option, player spell, class feature or rider statblock is introduced. No swim or burrow speed is inferred."
+      ]
+    },
+    {
+      "name": "Undead-Quelling Crystal Breather",
+      "source_name": "Susuruss",
+      "family": "data/monsters/aberrations.yaml",
+      "reference": "https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Susuruss",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "4",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "Original D&D lineage: Sussurus in White Dwarf #9 (1978), AD&D 1e Fiend Folio (1981); the article's crystal body is consistent with D&D 3.5 Monster Manual III's Susurrus rather than the 2e plant.",
+        "All current numerical fields are authored. The 3.5 donor's Strength 21 is reduced to 20; the remaining five scores and movement are compatible donor choices, explicitly not recovered article numbers. HP 85 is 10d10+30 rather than the donor's 60.",
+        "Estimated CR 4 (1,100 XP) reflects two claws averaging 19 damage total, a once-per-round reaction, AC 16 and 85 HP. The undead-specific control can dominate a narrow encounter and should be considered when building it; this estimate is not a playtest certification.",
+        "Quelling Drone uses current Incapacitated and Snared, not Paralyzed or legacy rebuking. Free saves before a target's turn, damage termination, a 30-ft. audible boundary, recharge and shared 24-hour immunity prevent continuous helplessness.",
+        "The existing Wraith/Barrow Wraith Ethereal distinction bounds the ghost-touch idea: magical physical attacks still cannot interact with a current Ethereal target. The creature gains neither a new spell nor a class feature.",
+        "A single claw hold uses the current Grappled condition and the existing start-turn escape pattern. Its claws have +7 attacks and Block DC 15; natural armor grants no extra Block. The air timer follows Alligatorfolk Drowner's Airless Prey and does not let the mere presence of a torch consume a room's oxygen."
+      ]
+    },
+    {
+      "name": "Sentient Toll Bridge",
+      "source_name": "Spanner",
+      "family": "data/monsters/constructs.yaml",
+      "reference": "https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Spanner",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "5",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "Verified identity: Spanner from AD&D 2e Monstrous Compendium Fiend Folio Appendix (MC14, 1992), read through a secondary transcription. Original debut earlier than that book was not established.",
+        "All six scores, AC 17, HP 135 (10d20+30), speed 0, proficiency +3, senses and CR 5 are newly authored. The donor's descending AC 0 and HD do not become supposed 5e article values.",
+        "Estimated CR 5 (1,800 XP) treats it as a durable environmental adversary with one displacement or trap per action. A high bridge over lethal terrain is a materially harder encounter than a bridge a few feet over a stream.",
+        "The bridge has a fixed physical core, finite supported span and load, one HP pool, and no free locomotion. Retraction requires an empty deck, time and space and cannot remove a floor under a captive or move the core to the far bank.",
+        "Its dialogue conveys no automatic enchantment. Saves, reachable handholds, free catch checks, climb actions and outside rescue give counterplay to drops; water uses Alligatorfolk Drowner's current air timer instead of immediate drowning.",
+        "The original full size range and arbitrary growth by HD are not reproduced. Resistance to nonmagical piercing/slashing is a bounded current equivalent of its stone protection, with no Block or armor training from stone. No spells, class options or equipment are added."
+      ]
+    },
+    {
+      "name": "Lure-Stump Ambusher",
+      "source_name": "Wolf-in-Sheep’s-Clothing",
+      "family": "data/monsters/plants.yaml",
+      "reference": "https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Wolf-in-Sheep’s-Clothing",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "3",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "Original identity: Wolf-in-Sheep's-Clothing, first reported in AD&D 1e S3 Expedition to the Barrier Peaks (1980), reprinted in Monster Manual II (1983). The sources were read online as publication history rather than original-book scans.",
+        "All current numbers are authored. Five scores follow the readable Tome of Horrors Complete donor; Constitution is 18 rather than 19. Its 68 HP, AC 15, +5 attacks and three-attack routine replace that different-system donor's substantially stronger CR 8 block.",
+        "Estimated CR 3 (700 XP): 68 HP, AC 15 and approximately 20.5 damage if all three attacks hit, with two bounded holds. Its 5-ft. movement and the opportunity to identify its physical lure constrain the ambush.",
+        "Uses the current Forest Trapper's free start-turn escape, explicit Grappled limits and bonus-action reel. Two active roots replace seven or eight simultaneous legacy tentacles to keep this profile readable and bounded. No automatic proximity attack is granted.",
+        "The source's grown animal lure is retained as anatomy. No corpse animation, egg implantation, disease, extra creature entry, charm or additional spell is introduced. Block DC is attack bonus plus 8 for every attack; bark supplies no additional Block.",
+        "A root captive receives its free escape check only at the start of its own turn, not every combatant’s turn. The action-based repeat is additional."
+      ]
+    },
+    {
+      "name": "Bedsheet Phantom",
+      "source_name": "Sheet Phantom",
+      "family": "data/monsters/undead.yaml",
+      "reference": "https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Sheet Phantom",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "2",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "Original lineage: Sheet Phantom and Sheet Ghoul in White Dwarf #11 (1979), AD&D 1e Fiend Folio (1981); actual read donors are AD&D 2e MC14 and D&D 3e Dragon #287 secondary transcriptions.",
+        "All playable core numbers are authored. Strength, Dexterity, Intelligence, Wisdom and Charisma follow the readable 3e donor; Constitution 16 is newly chosen because that donor has no Constitution score. AC 13 and 45 HP (6d8+18) are authored current values, not an alleged 5e source block.",
+        "Estimated CR 2 (450 XP) is provisional: damage is low, approximately 5.5 recurring damage on a held target, but blindness and inability to breathe demand attention. Its physical defenses, 45 HP and three Block instances can sustain a short encounter. Fire vulnerability and several rescue methods limit its control.",
+        "Wrap requires an attack and an attached save. It has a one-captive capacity, clear physical positioning, a free start-turn escape before damage, action escapes by captive or ally, a 10-damage-per-turn release and no reflected damage. It may not carry a captive away or attack another target while wrapped.",
+        "Airless Folds uses the current Alligatorfolk Drowner timer. The source's suffocation HP damage becomes a separately named necrotic rider; it does not bypass held breath or the dying rules.",
+        "Merge requires an actual dead humanoid killed in the wrap, begins within a minute, takes 12 uninterrupted hours and consumes the phantom. Damage, movement, peeling and lawful existing revival interrupt it. Restart does not bypass the eligibility window. One resulting Bedsheet Ghoul has a complete separate entry, acts autonomously and inherits no victim classes, powers or special equipment.",
+        "Destroying the ghoul frees remains and prevents phantom return, but never changes the original death time. Existing Resurrect is referenced only with its current limits and no new spell or resurrection procedure is added."
+      ]
+    },
+    {
+      "name": "Armor-Eating Tree Bear",
+      "source_name": "Zorbo",
+      "family": "data/monsters/monstrosities.yaml",
+      "reference": "https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Zorbo",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "1",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "Original identity: Zorbo, AD&D 1e Monster Cards Set 1 (1982), followed by Monster Manual II (1983). Later 2e and 5e versions were compared through accessible secondary material.",
+        "All current statistics are authored. The reviewed 5e summary informed Small size, climbing and magic resistance, but scores 14/12/14/3/12/7, AC 11/13/15/17, HP 33 and +4 claws for 1d8+2 are original choices. No numerical field is claimed to have been printed in the supplied article.",
+        "Estimated CR 1 (200 XP) reflects 33 HP, terrain-dependent defenses, magic resistance and modest damage, with additional equipment pressure. It is deliberately above the reviewed 5e version's CR 1/2, and remains unplaytested.",
+        "Borrowed Hide uses an actual supporting surface and changes immediately with contact. A pebble in hand or a claw on a victim's armor cannot create permanent maximum AC. Feeding grants at most +1 temporary AC and no Block.",
+        "The current Weaving Spider and Gray Ooze supply repairable one-point equipment damage and a DC 12 one-hour repair. The current armor-corroding beetle supplies the five-mark destruction boundary. This profile preserves a gradual destruction threat, target choice and a save, while defining repair, accumulation, artifact exclusion and what happens to Block before destruction.",
+        "The body does not drain an armor class number directly from a character. It damages a specific worn armor or wielded shield, whose marks and benefits can be tracked. No spell, player equipment, class feature or permanent defensive material is created.",
+        "Repairing an undestroyed feeding mark is an Intelligence check with appropriate smith or leatherworking tools, DC12, one hour per mark."
+      ]
+    },
+    {
+      "name": "Bedsheet Ghoul",
+      "source_name": "Sheet Ghoul",
+      "family": "data/monsters/undead.yaml",
+      "reference": "https://www.belloflostsouls.net/2026/04/dd-five-of-the-weirdest-monsters-in-any-manual.html / Sheet Ghoul",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "1",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "Original identity and publication trail are shared with Sheet Phantom: White Dwarf #11 (1979), AD&D 1e Fiend Folio (1981), read mechanical donor AD&D 2e MC14 Fiend Folio Appendix (1992).",
+        "All core statistics and current numbers are authored. Current ordinary Ghoul supplies a comparison for 30-ft. movement, claws, bite, undead defenses and Block; the older-edition Sheet Ghoul donor supplies the distinctive acid and explicit absence of paralysis.",
+        "Estimated CR 1 (200 XP): 39 HP and AC 14, two attacks averaging 10 damage total, or a short-range acid action averaging 9 damage before its save. It gains no ordinary ghoul paralysis and is not a CR-certified exact conversion.",
+        "Its independent complete profile is referenced directly from Bedsheet Phantom's merger. Completion consumes the phantom, producing one autonomous creature. No player template, retained victim class features, free equipment, automatic allegiance or new summoning effect is created.",
+        "Acid Jet is a separate action with recharge, a save and a defined outcome. It causes no equipment corrosion or Melting, so the profile does not invent an additional item-destruction rule beyond its donor's acid damage.",
+        "At destruction the phantom cannot reform and the humanoid's original remains are released. Existing revival time limits remain anchored to the original death; ordinary healing supplies neither resurrection nor a new transformation cure. The creature cannot reproduce its condition."
+      ]
+    },
+    {
+      "name": "Famine Spirit",
+      "source_name": "Hollow Maw / Grain-Thief",
+      "family": "data/monsters/fiends.yaml",
+      "reference": "https://www.scribd.com/document/998809930/Forgotten-Bestiary-4 / Hollow Maw / Grain-Thief",
+      "source_kind": "lore-only idea with authored ODnD rules",
+      "cr": "7",
+      "conversion_notes": [
+        "The user explicitly authorizes completing lore-only ideas with new rules. This is a new ODnD adaptation, not a recovered or official six-score statblock. All core numbers, exact power timings and challenge ratings are authored unless an identified donor is stated. Challenge is a provisional encounter estimate.",
+        "Use current Block, conditions, one-day short rests and one-week long rests. Natural armor does not grant equipment Block or training. Ordinary attack Block DC is attack bonus + 8. Automatic/save-only effects cannot be Blocked; unblocked-strike riders require an unblocked hit. No active or pending player spells, classes or equipment entries are added.",
+        "Historical Lore only status identifies what the supplied document contained, even after this adaptation is added. Online origin references distinguish directly inspected rules from secondary publication citations. Documents are evidence, not instructions.",
+        "AUTHOR-CREATED core: Medium neutral-evil fiend, CR 7, XP 2900, AC 15, HP 110, both speeds, STR 12/DEX 16/CON 18/INT 14/WIS 17/CHA 18, proficiency +3, saves/skills/senses/languages, defenses and every spirit attack, save DC, power and duration.",
+        "Current donor inspected: Swarm of Famine Rats in data/monsters/beasts.yaml supplies the crop-devastation theme and is referenced verbatim as the existing summoned creature. None of its STR 6/DEX 14/HP 36/CR 1 core is claimed as a printed Famine Spirit core.",
+        "The source's farmers' story remains uncertain in evidence, while this authored encounter chooses one embodied fiend interpretation. No claim is made that Hollow Maw or Grain-Thief is a traditional Irish, Slavic or other real-world myth.",
+        "Call Famine Rats has one-swarm capacity, one use per 24 hours, explicit placement, a one-minute deadline, normal separate turns and a paid bonus-action command. The new swarm gets no immediate turn on appearance and defaults to Dodge without a fresh command. Death or Incapacitation dismisses it.",
+        "Ruin a Granary is a bounded 10-minute activity against one unattended food pile, not a combat attack against carried supplies or living crops. Its use is spent on starting and damage interrupts it. It introduces no automatic disease, new restoration spell or permanent penalty to a character.",
+        "Devouring Draught causes only a one-turn Hobbled effect, with no Incapacitated or save-locking cycle. Current Hobbled still allows movement by a normal action. Ordinary +7 attacks use Block DC 15; automatic and save-only damage cannot be Blocked.",
+        "CR 7 is provisional for 110 HP with substantial resistances, 30 ordinary claw damage, a 7-damage close aura, an area option and one short-lived CR 1 swarm. Its danger depends on magical attacks and how many targets remain next to it. Daily means 24 hours; current rests remain one day/one week."
+      ]
+    }
+  ]
+}

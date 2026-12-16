@@ -1,0 +1,33 @@
+[
+  {
+    "creature": "Spellshroud Lammasu",
+    "before": {
+      "id": "arcane_miasma_cloud",
+      "lvl": "3",
+      "types": [
+        "Transmutation",
+        "Arcane 3"
+      ],
+      "casting": "action",
+      "components": "verbal, somatic, material(1 flask of acid, poison, or similar foul substance)",
+      "duration": "1d4 + casting bonus hours",
+      "range": "50 feet",
+      "effect": "As an action, conjure a cloud of miasma from a flask of acid centered within 50 feet. The cloud occupies a 20 foot sphere and can move over . You can spend a bonus action to move the cloud. Any creature that begins their turn in the cloud takes 1d8 poison damage, and must make a constitution save. On a failure, they take 1d6 necrotic damage and are sickened for 1 round.",
+      "higher_levels": "For every level above 3rd, the cloud area increases by 5 ft(25 ft cube, 30 ft cube, etc) the necrotic damage increases by 1d6, and the sickened duration is increased by 1 round."
+    },
+    "after": {
+      "id": "arcane_miasma_cloud",
+      "lvl": "3",
+      "types": [
+        "Transmutation",
+        "Necromancy"
+      ],
+      "casting": "Action",
+      "components": "Verbal, somatic, material (1 flask of acid, poison, or a similar foul substance)",
+      "duration": "1d4 + casting bonus rounds",
+      "range": "50 feet",
+      "effect": "As an action, conjure a cloud of miasma from a flask of acid or poison, or a similar foul substance you have contained. Center the cloud at a point within 50 feet.\n\nThe cloud occupies a 20-foot sphere and can move over curves and through small cracks. You can spend a bonus action to move the cloud.\n\nA creature that starts its turn in the cloud takes 1d8 poison damage and makes a Constitution save. On a failure, it also takes 1d6 necrotic damage and becomes Sickened for 1 round.",
+      "higher_levels": "For each slot level above 3rd, increase the size of the sphere by 5 feet, the spell's range by 10 feet, the necrotic damage by 1d6, and the Sickened duration by 1 round."
+    }
+  }
+]

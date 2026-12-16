@@ -1,11 +1,12 @@
 """Human-edited background abilities retain their original rules and sheet source."""
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 from copy import deepcopy
-from pathlib import Path
 import hashlib
 import json
 import unittest
 
-from test_source_local_annotations import compile_entries
+from tests.test_source_local_annotations import compile_entries
 
 
 def compile_background(**fields):
@@ -14,7 +15,7 @@ def compile_background(**fields):
     return entries[0], metadata
 
 
-class BackgroundSourceTests(unittest.TestCase):
+class BackgroundSourceTests(FixtureTestCase):
     def test_local_bonus_preserves_printed_shape_and_edits_change_the_generated_number(self):
         entry, result = compile_background(Reserve={'rules': 'Gain 1 rest die.', 'bonuses': {'restDice': 1}})
         self.assertEqual(entry['details'], {'proficiencies': 'One skill.', 'Reserve': 'Gain 1 rest die.'})
@@ -95,11 +96,10 @@ class BackgroundSourceTests(unittest.TestCase):
             {'add': {'knownSpells': 1}}, {'add': {'castingTradition': 'occult'}}])
 
     def test_original_character_option_files_are_preserved_outside_published_data(self):
-        root = Path(__file__).resolve().parents[1]
-        folder = root / 'reference/character-options/before-local-effects-2026-12-05'
+        folder = FIXTURE_ROOT / 'reference/character-options/before-local-effects-2026-12-05'
         manifest = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
         self.assertEqual(len(manifest['files']), 5)
-        self.assertNotIn(root / 'data', folder.parents)
+        self.assertNotIn(FIXTURE_ROOT / 'data', folder.parents)
         for relative, digest in manifest['files'].items():
             self.assertEqual(hashlib.sha256((folder / relative).read_bytes()).hexdigest(), digest, relative)
 

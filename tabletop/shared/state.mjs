@@ -384,7 +384,7 @@ export function applyCommand(room,actor,command) {
       break;
     }
     case 'token.add': {
-      if (scene.tokens.length>=LIMITS.tokens) throw new RoomError('This prototype supports up to 128 tokens per scene.');
+      if (scene.tokens.length>=LIMITS.tokens) throw new RoomError('A scene supports up to 128 tokens.');
       const t=tokenFrom(command.token || command,scene);
       if (scene.tokens.some(existing=>existing.id === t.id)) t.id=uid();
       if (t.ownerId && !room.players.some(p=>p.id===t.ownerId)) throw new RoomError('Select a player who has joined the game.');
@@ -462,7 +462,7 @@ export function importedScene(raw) {
     distanceUnit:raw.distanceUnit==='m'?'m':'ft',mapAsset:'sample',fog:{enabled:flag(raw.fog.enabled),revealed:[]},tokens:[],
     templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
   if (cellCount(scene)>LIMITS.cells || raw.tokens.length>LIMITS.tokens || !Array.isArray(raw.fog.revealed) || raw.fog.revealed.length>LIMITS.cells) {
-    throw new RoomError('The imported scene exceeds the prototype limits.');
+    throw new RoomError('The imported scene exceeds the table limits.');
   }
   scene.fog.revealed=[...new Set(raw.fog.revealed.map(c=>whole(c,0,cellCount(scene)-1,'Map cell')))];
   scene.tokens=raw.tokens.map(t=>{

@@ -1,0 +1,102 @@
+[
+  {
+    "file": "data/ability-review/elves.yaml",
+    "name": "Great-bow / High-ground Training",
+    "before": {
+      "current_rules": [
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting skills / High-ground",
+          "notes": "V. has now added a +1d3 ranged attack bonus against lower targets; compare that current rule with the source elf's advantage rather than creating a duplicate."
+        }
+      ]
+    },
+    "after": {
+      "current_rules": [
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting Skills / Weapon training / Sharpshooting / High ground",
+          "notes": "V. has now added a +1d3 ranged attack bonus against lower targets; compare that current rule with the source elf's advantage rather than creating a duplicate."
+        }
+      ]
+    }
+  },
+  {
+    "file": "data/ability-review/elves.yaml",
+    "name": "Measured Parry",
+    "before": {
+      "current_rules": [
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting skills / Counter → Parry",
+          "notes": "Current Parry grants a counterattack after Counter, not either proposed AC increase."
+        },
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting skills / Combat roll",
+          "notes": "Actual existing AC-reaction overlap: a die-sized AC bonus and movement, rather than a fixed AC increase."
+        }
+      ],
+      "findings": "The source grants an AC increase; current Fighter Parry instead grants an attack after a successful Counter."
+    },
+    "after": {
+      "current_rules": [
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting Skills / Weapon training / Counter / Parry",
+          "notes": "The remade Parry spends a reaction to attack after successfully Blocking a melee attack from a target in range; it does not grant AC."
+        },
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting Skills / Weapon training / Counter / Deadly counter",
+          "notes": "A successful Counter that also meets the attacker’s AC can count as a real attack; the target can still Block it. The retired Combat Roll is no longer in the tree."
+        }
+      ],
+      "findings": "The source grants an AC increase. The remade Fighter Parry instead grants a reaction attack after a successful melee Block, and Deadly counter can turn a successful Counter into an attack. Neither supplies this source’s AC increase."
+    }
+  },
+  {
+    "file": "data/ability-review/elves.yaml",
+    "name": "Parry",
+    "before": {
+      "current_rules": [
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting skills / Counter → Parry",
+          "notes": "Current Parry grants a counterattack after Counter, not either proposed AC increase."
+        },
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting skills / Combat roll",
+          "notes": "Actual existing AC-reaction overlap: a die-sized AC bonus and movement, rather than a fixed AC increase."
+        }
+      ],
+      "findings": "The source consumes the reaction and grants no free Block; its effect differs from current Fighter Parry."
+    },
+    "after": {
+      "current_rules": [
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting Skills / Weapon training / Counter / Parry",
+          "notes": "The remade Parry spends a reaction to attack after successfully Blocking a melee attack from a target in range; it does not grant AC."
+        },
+        {
+          "section": "classes",
+          "name": "Fighter",
+          "feature": "Fighting Skills / Weapon training / Counter / Deadly counter",
+          "notes": "A successful Counter that also meets the attacker’s AC can count as a real attack; the target can still Block it. The retired Combat Roll is no longer in the tree."
+        }
+      ],
+      "findings": "The source grants an AC increase. The remade Fighter Parry instead grants a reaction attack after a successful melee Block, and Deadly counter can turn a successful Counter into an attack. Neither supplies this source’s AC increase."
+    }
+  }
+]

@@ -171,8 +171,7 @@ test('owned upgradeable cantrips use the existing spell progression grant path',
 
 test('a mixed native target accepts cantrips and hexes and enforces each hex option cap',()=>{
   const h=setup({choices:[{...target('spell','spells','upgradeable-spell'),count:2}],grants:[{from:'spell',count:6}]}),source=h.sources()[0];
-  const manifest=JSON.parse(fs.readFileSync(path.join(root,'site/data/catalog-manifest.json'),'utf8'));
-  const built=JSON.parse(fs.readFileSync(path.join(root,'site',manifest.builder),'utf8'));
+    const built=require('./helpers/compiled-assets.cjs').fixture().metadata;
   h.metadata.spellProgressions=['ward','Hex of Wotan','Shielding rune'].map((name,index)=>({
     ...built.spellProgressions.find(profile=>profile.name===name),entryId:h.spells[index].entryId
   }));

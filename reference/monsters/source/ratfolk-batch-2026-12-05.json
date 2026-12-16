@@ -1,0 +1,209 @@
+{
+  "batch": {
+    "id": "2026-12-05-ratfolk",
+    "label": "Ratfolk warbands and weapon crews",
+    "order": 8
+  },
+  "status": "added",
+  "profiles": [
+    {
+      "name": "Ratfolk Assassin",
+      "source_name": "Skaven Assassin",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        46
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 46 / Skaven Assassin",
+      "cr": "11",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Source Sneak Attack remains once per turn and advantage-dependent, despite different current Rogue timing. Missing bonus damage type uses the delivering weapon’s primary type; non-damaging nets are excluded. Deep Venom is chosen only after a failed blade save, matching the printed failure trigger, and replaces rather than stacks the normal failure. Fixed source paralysis remains current Paralyzed without an impossible retry.",
+        "Smoke has no printed duration, dispersal or ammunition limit. Complete it as an action-created fixed cloud lasting 1 minute, dispersed by strong wind; no invented daily charge cap. Its printed opportunity-attack exemption ends with the activation turn. Opening advantage is the first round of the encounter, not each new arrival."
+      ]
+    },
+    {
+      "name": "Ratfolk Night Scout",
+      "source_name": "Night Runner",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        47
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Night Runner",
+      "cr": "1",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed once-per-turn Sneak Attack cap and actual-advantage requirement. Bonus-action attacks share that cap. Pack Tactics grants advantage only with a qualifying ally. The Night Scout has no printed sling attack; lore does not create one."
+      ]
+    },
+    {
+      "name": "Ratfolk Infiltrator",
+      "source_name": "Gutter Runner",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        47
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 47 / Gutter Runner",
+      "cr": "2",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed once-per-turn Sneak Attack cap and actual-advantage requirement. Bonus-action attacks share that cap. Pack Tactics grants advantage only with a qualifying ally. The Night Scout has no printed sling attack; lore does not create one.",
+        "Snare-Net’s omitted attack bonus uses DEX +5 and PB +2. Source escape DC14 remains; current Snared replaces legacy Restrained. Large-or-smaller capacity, 1-minute endpoint and AC10/5HP slashing destruction use the current Mire Elf Netguard Net donor. Choice of STR/DEX escape, one-net loadout and move-action retrieval are explicit bounded completions. A non-damaging net delivers no Sneak Attack."
+      ]
+    },
+    {
+      "name": "Ratfolk Longrifle Sharpshooter",
+      "source_name": "Jezzail Sharpshooter",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        48
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 48 / Jezzail Sharpshooter",
+      "cr": "1",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The printed language dash remains; no Ratfolk cant or two-person Weapons Crew trait is imported from lore. Longrifle retains fixed range, damage and magical status; its stand supplies +3 to hit, increasing ordinary Block DC by3. The missing half-cover numbers use an explicit local +2 AC/DEX-save completion. Facing, recovery and relocation are bounded completions; stand cover requires a threat it actually intercepts."
+      ]
+    },
+    {
+      "name": "Ratfolk Poison Grenadier",
+      "source_name": "Poison Wind Globadier",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        49
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 49 / Poison Wind Globadier",
+      "cr": "2",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The globe is a save-only action, not an attack roll: Pack Tactics does not improve it. Gas Mask protects from gas-based attacks, not all poison or Poisoned. No lingering cloud, condition, invented ammo limit or recharge is added. Preserve the printed slashing Shortsword."
+      ]
+    },
+    {
+      "name": "Ratfolk Heavy Infantry",
+      "source_name": "Stormvermin",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        53
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 53 / Stormvermin",
+      "cr": "2",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed +5 attack bonus, 10-ft. reach and separate once-per-turn Martial Advantage. Splint armor uses only current Block/training; fixed AC17 is not changed to the current equipment’s AC18 and its reduction is not imported."
+      ]
+    },
+    {
+      "name": "Ratfolk Warlord",
+      "source_name": "Skaven Warlord",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        59
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 59 / Skaven Warlord",
+      "cr": "13",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "CR13 derives current PB+5, but source DEX+9/WIS+8, skills+8, Tail+9, weapon+10, passive14 and HP161(17d10+68) remain unchanged. Current PB only informs completed Block/training rules, not recalculated source attacks/saves/skills.",
+        "Source fear aura includes all skaven, not allies only. Convert its scope to ratfolk humanoids, including enemies, and its condition to all three current fear stages. No hearing requirement or fear immunity is added.",
+        "Unannotated legendary costs are completed as1 each. Command requires the recipient’s reaction to bound repeated off-turn attacks and permits one attack-roll attack, not Multiattack, Spellcasting or save-only crew blasts. Self-command and command chains are excluded. The printed pistol once-per-round limit is anchored between starts of the warlord’s turns.",
+        "The source provides shield, shortglaive and pistol without hand/swap rules. Complete the shortglaive as a compact one-handed NPC weapon and include weapon exchange in its attacks. This preserves the printed attack choices without granting extra hands, an extra attack or player equipment."
+      ]
+    },
+    {
+      "name": "Ratfolk Foot Soldier",
+      "source_name": "Clanrat",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        60
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Clanrat",
+      "cr": "1/2",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed slashing weapon damage and two-attack routine. The source shield is declared a current Kite-shield Block donor; the laborer’s natural armor grants no equipment training. No additional ancestry, class or morale features are inferred from lore."
+      ]
+    },
+    {
+      "name": "Enslaved Ratfolk Laborer",
+      "source_name": "Skavenslave",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        60
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 60 / Skavenslave",
+      "cr": "1/4",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "Keep the printed slashing weapon damage and two-attack routine. The source shield is declared a current Kite-shield Block donor; the laborer’s natural armor grants no equipment training. No additional ancestry, class or morale features are inferred from lore."
+      ]
+    },
+    {
+      "name": "Ratfolk Hellfire Crew",
+      "source_name": "Warpfire Thrower Team",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        61
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 61 / Warpfire Thrower Team",
+      "cr": "4",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The source treats the two-person Weapons Team as one targeted entity in a5x10-ft. space. Complete this as one shared turn, HP, Block, reaction, conditions and one save/damage resolution per area, with an explicit footprint origin and no free split into extra actors. Formal size remains Small. No second loader/gunner turn, two Dagger attacks, automatic half-HP member loss, ammo/reload cycle or extra Multiattack is added."
+      ]
+    },
+    {
+      "name": "Ratfolk Rotary Gun Crew",
+      "source_name": "Ratling Gun Team",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        62
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Ratling Gun Team",
+      "cr": "4",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The source treats the two-person Weapons Team as one targeted entity in a5x10-ft. space. Complete this as one shared turn, HP, Block, reaction, conditions and one save/damage resolution per area, with an explicit footprint origin and no free split into extra actors. Formal size remains Small. No second loader/gunner turn, two Dagger attacks, automatic half-HP member loss, ammo/reload cycle or extra Multiattack is added.",
+        "The source omits line width. Use5ft. from the already converted Ratborn Ogre with Rotary Cannons donor. Printed23(5d8) is retained, not arithmetically corrected."
+      ]
+    },
+    {
+      "name": "Ratfolk Poison Mortar Crew",
+      "source_name": "Poison Wind Mortar Team",
+      "source_kind": "converted full statblock",
+      "source_pages": [
+        62
+      ],
+      "family": "ratfolk",
+      "reference": "Ionus' Compendium of Strange Creatures 2021.pdf / page 62 / Poison Wind Mortar Team",
+      "cr": "4",
+      "conversion_notes": [
+        "Printed cores, fixed HP/dice, six scores, movement, saves, skills and attack bonuses remain. No PB line is printed; current PB is derived from CR and is not used to recalculate source totals. Queekish becomes Ratfolk cant; printed language dashes remain dashes.",
+        "Trained current armor/shield Block assumptions use disclosed equipment donors. Fixed source AC/speed remain; no unprinted reduction, maneuver or player weapon is imported. Source attack bonuses determine ordinary Block DCs (+8); saving-throw-only effects have no Block.",
+        "The source treats the two-person Weapons Team as one targeted entity in a5x10-ft. space. Complete this as one shared turn, HP, Block, reaction, conditions and one save/damage resolution per area, with an explicit footprint origin and no free split into extra actors. Formal size remains Small. No second loader/gunner turn, two Dagger attacks, automatic half-HP member loss, ammo/reload cycle or extra Multiattack is added.",
+        "Printed Dagger+5 and1d4+3 remain despite DEX+2. Gas Mask has its narrow gas scope. Indirect fire appears only in lore, so no numerical accuracy, visibility or cover bypass is invented."
+      ]
+    }
+  ]
+}

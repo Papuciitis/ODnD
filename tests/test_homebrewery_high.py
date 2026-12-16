@@ -1,17 +1,15 @@
 """Coverage for high earth-elemental conversions and their source-specific powers."""
-from pathlib import Path
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 import unittest
 
-from catalog_expectations import authored_relocated_monsters
+from tests.catalog_expectations import authored_relocated_monsters
 
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-class HomebreweryHighTests(unittest.TestCase):
+class HomebreweryHighTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.entries = authored_relocated_monsters(ROOT / 'data', {'monsters/tarta-elementals-high.yaml'})
+        cls.entries = authored_relocated_monsters(FIXTURE_ROOT / 'data', {'monsters/tarta-elementals-high.yaml'})
         cls.by_name = {entry['name']: entry for entry in cls.entries}
 
     def test_all_thirteen_keep_numeric_abilities_and_source(self):

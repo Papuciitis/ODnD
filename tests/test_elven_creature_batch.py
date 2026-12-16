@@ -1,27 +1,26 @@
 """Integrity of the approved source batch, rather than a whole-catalog count."""
+
+from tests.fixture_data import FixtureTestCase, FIXTURE_ROOT
 import json
-from pathlib import Path
 import re
 import unittest
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
 
-
-class ElvenCreatureBatchTests(unittest.TestCase):
+class ElvenCreatureBatchTests(FixtureTestCase):
     @classmethod
     def setUpClass(cls):
-        cls.manifest = json.loads((ROOT / 'reference/monsters/source/elven-batch-2026-12-03.json').read_text(encoding='utf-8'))
+        cls.manifest = json.loads((FIXTURE_ROOT / 'reference/monsters/source/elven-batch-2026-12-03.json').read_text(encoding='utf-8'))
         cls.roster = cls.manifest['creatures']
         cls.catalog = {}
-        for path in (ROOT / 'data/monsters').glob('*.yaml'):
+        for path in (FIXTURE_ROOT / 'data/monsters').glob('*.yaml'):
             document = yaml.safe_load(path.read_text(encoding='utf-8-sig'))
             for collection in document if isinstance(document, list) else [document]:
                 if isinstance(collection, dict) and collection.get('section') == 'monsters':
                     for entry in collection.get('entries', []):
                         cls.catalog.setdefault(entry['name'], []).append((path.stem, entry))
-        archive = json.loads((ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))
+        archive = json.loads((FIXTURE_ROOT / 'reference/monsters/provenance.json').read_text(encoding='utf-8-sig'))
         cls.evidence = {record['reference']: record for record in archive['entries']}
 
     def profile(self, name):

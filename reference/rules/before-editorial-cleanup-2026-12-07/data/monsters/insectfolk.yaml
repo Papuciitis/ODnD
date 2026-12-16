@@ -1,0 +1,95 @@
+section: monsters
+entries:
+- name: Formicid Spear Guard
+  group: 'Chronica · Mercenary group #3'
+  reference: 'Chronica Tales of Custead pt.2 / Mercenary group #3 / entity 15896'
+  encounter_theme: Settlements & roads
+  meta: Medium humanoid (any race), any alignment
+  ac: 16 (chain shirt, shield)
+  hp: 11 (2d8 + 2)
+  speed: 30 ft.
+  abilities:
+    str: '13'
+    dex: '12'
+    con: '12'
+    int: '10'
+    wis: '11'
+    cha: '10'
+  actions:
+  - name: Spear
+    description: |-
+      Block DC 11. +3 to hit; reach 5 ft. or range 20/60 ft.; one target. Unblocked strike: 4 (1d6 + 1) piercing damage.
+  height: 3 feet
+  weight: 41 pounds
+  cr: 1/8
+  senses: passive Perception 12
+  languages: any one language (usually Common)
+  skills: Perception +2
+  ability_score_status: sourced
+  block: 2 pool / +3 check; armor floor 1
+  armor_reference: |-
+    Existing Chain shirt; armor Block 1, Protection 0. Training is evidenced by the named published armor. Fixed source AC/speed are retained as creature statistics.
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  size: Medium
+  type: humanoid
+  source_naming:
+    original_name: Formicid male
+    generic_name: Formicid Spear Guard
+    changed_on: '2026-11-27'
+    note: |-
+      Reusable gender-neutral encounter identity. Original names stay in provenance; statistics, equipment and mechanics are unchanged.
+- name: Cockroach Folk Scavenger
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=43
+  meta: Small humanoid, unaligned
+  size: Small
+  type: humanoid
+  alignment: unaligned
+  cr: '2'
+  ac: '17'
+  hp: '24'
+  speed: 40 ft.
+  block: 4 / +6 check
+  abilities:
+    str: '14'
+    dex: '18'
+    con: '18'
+    int: '10'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Common, Undercommon
+  traits:
+  - name: Ambush Damage
+    description: |-
+      Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
+  - name: Tenacious Survivor (1/day)
+    description: |-
+      The first time it would be reduced to 0 HP without being killed outright, it instead remains at 1 HP and is Dazed for 1 minute. Another hit resolves normally and can reduce it to 0 HP; this does not grant death immunity.
+  actions:
+  - name: Filthy Claw
+    description: "Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 1d6 + 2 slashing\
+      \ damage. The target makes a DC 14 CON save; failure: Weakened for 1 minute; success: unaffected. Repeat at\
+      \ the end of each turn, ending it on success. "
+  - name: Dagger
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 4 piercing damage. Agile, Light, Swift, Throw 20/40.
+  - name: Short Sword
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Balanced, Light, Swift, Versatile 1d8.
+  - name: Fetid Reek (Recharge 5–6)
+    description: |-
+      Creatures within 10 ft. make a DC 14 CON save. Failure: Sickened for 4 rounds; repeat the save at the end of each turn to end it. Success: unaffected.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +6 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +2, DEX +4, CON +4, INT +0, WIS +3, CHA +1
+  equipment: Leather; Dagger; Short sword
+  encounter_theme: Dungeons & lairs
+  source_naming:
+    original_name: Roachling
+    previous_names:
+    - Roachling
+    note: Reusable encounter title; stable identity and combat statistics retained.

@@ -1,0 +1,537 @@
+section: monsters
+entries:
+- name: Antlered Forest Hunter
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=3
+  meta: Medium fey, unaligned
+  size: Medium
+  type: fey
+  alignment: unaligned
+  cr: '1'
+  ac: '16'
+  hp: '21'
+  speed: 50 ft.
+  block: 3 / +5 check
+  abilities:
+    str: '12'
+    dex: '16'
+    con: '12'
+    int: '12'
+    wis: '16'
+    cha: '10'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Sylvan
+  traits:
+  - name: Forest Stride
+    description: Ignores difficult terrain caused by nonmagical undergrowth.
+  actions:
+  - name: Longspear
+    description: |-
+      Melee attack: +3 to hit, reach 10 ft., one target; Block DC 11. Unblocked strike: 1d8 + 1 piercing damage. Two-handed, Reach I. Must set aside a shield; subtract its AC and equipment Block until re-equipped.
+  - name: Short Bow
+    description: |-
+      Ranged attack: +5 to hit, range 60/180 ft., one target; Block DC 13. Unblocked strike: 1d4 + 3 piercing damage. Two-handed, Reload I (any action), critical range +1.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +5 includes proficiency +2 and Protection 0; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +1, DEX +3, CON +1, INT +1, WIS +3, CHA +0
+  equipment: Leather; Longspear; Short bow
+  encounter_theme: Forests
+  source_naming:
+    original_name: Alseid Hunter
+    previous_names:
+    - Alseid Hunter
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Feyblade Exile
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=4
+  encounter_theme: [Forests, Magic & artifice]
+  meta: Medium fey, unaligned
+  size: Medium
+  type: fey
+  alignment: unaligned
+  cr: '4'
+  ac: '13'
+  hp: '54'
+  speed: 35 ft.
+  block: 5 / +8 check
+  abilities:
+    str: '16'
+    dex: '18'
+    con: '12'
+    int: '16'
+    wis: '14'
+    cha: '14'
+  proficiency_bonus: '+2'
+  senses: passive Perception 12
+  languages: Elvish, Sylvan, Common
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 2 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Spellblade Channel
+    description: |-
+      May describe one of its linked spells as traveling through its blade. This changes no range, action, components, concentration, uses or targets; it does not combine a full spell and weapon attack.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes one Longsword and one Short Sword attack. Cannot use Multiattack for a spell, a bow shot or Arcane Lance.
+  - name: Longsword
+    description: 'Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d8 + 3 slashing
+      damage. '
+  - name: Short Sword
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 4 piercing damage. Balanced, Light, Swift, Versatile 1d8.
+  - name: Longbow
+    description: |-
+      Ranged attack: +6 to hit, range 180/340 ft., one target; Block DC 14. Unblocked strike: 1d10 + 3 piercing damage. Two-handed, Reload I, Overdraw (STR damage).
+  - name: Arcane Lance
+    description: 'Ranged attack: +5 to hit, range 60/120 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3
+      force damage. '
+  - name: Innate Spellcasting (3/day total)
+    description: |-
+      Casts one linked spell, using INT and that spell's current casting time, range, components, concentration and effects. The listed uses are shared across the whole list; casting consumes a use in addition to any conditions or resources specified by the current spell. No source Mana or fast-casting action is granted. These are monster-only permissions, not character spell grants.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Lamellar. Rested Block = max(0, DEX modifier) + 1 armor Block. Check +8 includes proficiency +2 and Protection 2; may use STR. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +3, DEX +4, CON +1, INT +3, WIS +2, CHA +2
+  casting_ability: INT
+  spell_attack: '+5'
+  spell_save_dc: '13'
+  equipment: Lamellar; Longsword; Short sword; Longbow
+  spell_references:
+  - name: Shield
+    group: Arcane spells
+  - name: Point lightning
+    group: Arcane spells
+  - name: Healing wish
+    group: Mystic spells
+- name: Death Butterfly Swarm
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=15
+  encounter_theme: [Forests, Horror & hauntings]
+  meta: Medium fey, unaligned
+  size: Medium
+  type: fey
+  alignment: unaligned
+  cr: '2'
+  ac: '13'
+  hp: '21'
+  speed: fly 35 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '6'
+    dex: '18'
+    con: '12'
+    int: '16'
+    wis: '14'
+    cha: '6'
+  proficiency_bonus: '+2'
+  senses: passive Perception 12
+  languages: —
+  traits:
+  - name: Swarm Body
+    description: |-
+      A Medium swarm of Tiny butterflies; can occupy other creatures' spaces and pass 1-inch gaps. Has resistance to bludgeoning, piercing and slashing damage from attacks, except area effects. It cannot grapple or be Grappled.
+  actions:
+  - name: Multiattack
+    description: Makes one Souleaters attack against each creature sharing its space, at most once per target.
+  - name: Souleaters
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 2d6 + 3 necrotic
+      damage. '
+  - name: Weight of Wings (Recharge 5–6)
+    description: |-
+      Creates one 5-ft.-radius swarm zone centered within 10 ft. for up to 1 minute, requiring concentration. A creature starting its turn there takes 3 necrotic damage. A Prone creature must pass a DC 13 CON save to stand; failure wastes only that bonus action, not its whole turn. A bonus action sustains the zone; without it the zone ends at the end of the swarm's turn. The zone is not a second creature and grants no extra attacks.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR -2, DEX +4, CON +1, INT +3, WIS +2, CHA -2
+  casting_ability: INT
+  spell_attack: '+5'
+  spell_save_dc: '13'
+- name: Eel Hound
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=19
+  encounter_theme: Waters & shores
+  meta: Medium fey, unaligned
+  size: Medium
+  type: fey
+  alignment: unaligned
+  cr: '1'
+  ac: '14'
+  hp: '23'
+  speed: 40 ft., swim 35 ft.
+  block: 4 / +4 check
+  abilities:
+    str: '16'
+    dex: '18'
+    con: '12'
+    int: '6'
+    wis: '12'
+    cha: '16'
+  proficiency_bonus: '+2'
+  senses: passive Perception 11
+  languages: understands Sylvan
+  traits:
+  - name: Amphibious
+    description: Breathes air and water.
+  actions:
+  - name: Bite
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d6 + 3 piercing
+      damage. '
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +3, DEX +4, CON +1, INT -2, WIS +1, CHA +3
+  damage_vulnerabilities: damage from cold-iron weapons
+  bonus_actions:
+  - name: Pack Shift
+    description: |-
+      One allied eel hound within 10 ft. can use its reaction to move up to 10 ft. This provokes normal opportunity attacks and grants no strike.
+  - name: Slithering Bite
+    description: |-
+      After an unblocked Bite, one allied eel hound within 10 ft. can use its reaction to Bite the same target if within reach. This granted strike cannot trigger Slithering Bite again.
+- name: Shadow Fey Courtier
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=46
+  encounter_theme: Forests
+  meta: Medium fey, unaligned
+  size: Medium
+  type: fey
+  alignment: unaligned
+  cr: '3'
+  ac: '17'
+  hp: '31'
+  speed: 40 ft.
+  block: 5 / +9 check
+  abilities:
+    str: '16'
+    dex: '20'
+    con: '12'
+    int: '14'
+    wis: '14'
+    cha: '16'
+  proficiency_bonus: '+2'
+  senses: passive Perception 12
+  languages: Common, Elvish, Sylvan
+  traits:
+  - name: Ambush Damage
+    description: |-
+      Once on its turn, an unblocked weapon strike deals 1d6 extra damage of the weapon's type if it has advantage on that attack or an ally threatens the target within 5 ft. It cannot apply this with disadvantage. This is a creature trait, not a Rogue class grant.
+  actions:
+  - name: Rapier
+    description: |-
+      Melee attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 1d6 + 5 piercing damage. Agile, Swift.
+  - name: Longbow
+    description: |-
+      Ranged attack: +7 to hit, range 180/340 ft., one target; Block DC 15. Unblocked strike: 1d10 + 3 piercing damage. Two-handed, Reload I, Overdraw (STR damage).
+  ability_score_status: reconstructed
+  block_rules: |-
+    Trained Studded leather. Rested Block = max(0, DEX modifier) + 0 armor Block. Check +9 includes proficiency +2 and Protection 2; uses DEX. Natural hide grants no extra equipment Block. Successful Block negates blockable damage and strike riders; saves and automatic damage cannot be Blocked. Temporary Block does not stack.
+  saving_throws: STR +3, DEX +5, CON +1, INT +2, WIS +2, CHA +3
+  equipment: Studded leather; Rapier; Longbow
+  bonus_actions:
+  - name: Bloody Reprisal
+    description: |-
+      Teleports to an unoccupied space within 5 ft. of a creature it is adjacent to, then may make a normal DEX (Stealth) check only if the new position allows hiding. Grants no automatic advantage, free attack or second bonus action.
+  - name: Flicker (Recharge 5–6)
+    description: |-
+      Teleports up to 50 ft. to a visible unoccupied space and may attempt Hide if normal requirements are met. This is its bonus action, not a free follow-up Rapier attack.
+- name: Faerie Wisp
+  group: Wisps
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Faerie Wisp
+  encounter_theme:
+  - Forests
+  - Magic & artifice
+  meta: Small fey, chaotic neutral
+  size: Small
+  type: fey
+  alignment: chaotic neutral
+  cr: '3'
+  xp: '700'
+  ac: '15'
+  hp: '27'
+  speed: 0 ft., fly 50 ft. (hover)
+  block: 5 / +5 check
+  abilities:
+    str: '1'
+    dex: '20'
+    con: '12'
+    int: '14'
+    wis: '16'
+    cha: '18'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 17
+  languages: Sylvan, Common
+  source_naming:
+    original_name: Faerie Wisp
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A floating fey light that changes its outline into a humanoid guise.
+  casting_ability: CHA +4
+  spell_save_dc: '14'
+  traits:
+  - name: Magic Resistance
+    description: Advantage on saves against spells and other magical effects.
+  - name: Petrification Ward
+    description: |-
+      Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations.
+  - name: Light Form
+    description: Sheds bright light for 20 ft. and dim light for 20 ft. farther while its light is on.
+  - name: Incorporeal Movement
+    description: |-
+      May move through creatures and objects as difficult terrain. Ending its turn inside an object deals 5 (1d10) force damage automatically, without Block or automatic ejection. Solid matter still blocks ordinary sight and targeting. This movement does not grant the Ethereal condition or additional physical immunity.
+  - name: Innate Magic
+    description: |-
+      Uses the linked existing Faefire and Charm entries at their base current levels with the stated recharge/daily limits, without slots or automatic class upgrades. Casting bonus is Charisma +4; saving throw DC is 14 where the spell asks for a save. Spell checks keep the ability named in the current rule. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration. Each daily use returns 24 hours after expenditure. Shock is a separate magical creature attack, not a cast spell.
+  actions:
+  - name: Shock
+    description: 'Magical melee spell attack: +7 to hit, reach 5 ft., one target; Block DC 15. Unblocked strike: 14 (4d6)
+      lightning damage.'
+  - name: Illusory Appearance
+    description: |-
+      Action; transform into the appearance and size of a Small or Medium humanoid, or back to its Small true form. All other statistics, type, senses, movement, defenses and powers remain unchanged. Worn/carried equipment does not transform. No concentration or timed expiry; death restores its true form.
+  - name: Faerie Fire (Recharge 5–6)
+    description: |-
+      Action; cast the existing Faefire spell, centering its 10-ft. sphere on the wisp itself as this creature’s targeting restriction. Its current psychic damage, Dexterity save, faefire duration and increased critical range apply, including to the wisp/allies in the sphere. The source’s component waiver remains: no components. This does not grant the original spell’s outlining, invisibility reveal or attack advantage. Use CHA +4 and save DC 14; initially available and roll recharge at turn start while unavailable.
+  - name: Glamour (1/24 hours)
+    description: |-
+      Cast the existing Charm spell at its base current Arcane level 3, with its normal action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 14, using the target’s modifier. One daily use; no slot. The original source’s second-level cast does not add another target or preserve the old spell’s effects.
+  bonus_actions:
+  - name: Light Form
+    description: Turns its own Light Form illumination on or off.
+  saving_throws: DEX +7, WIS +5
+  skills: Perception +7, Stealth +9
+  damage_resistances: Bludgeoning, Piercing, and Slashing from Nonmagical Attacks
+  damage_immunities: Poison
+  condition_immunities: Charmed, Fatigue, Exhausted, Grappled, Paralyzed, Petrified, Poisoned, Prone, Snared
+  spell_references:
+  - source_spell: faerie fire
+    name: Faefire
+    group: Mystic spells
+    source: draft-spells/lvl-1-mystic-spells.yaml
+    level: '1'
+    rule: |-
+      Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.
+    current_rule:
+      id: mystic_faefire
+      lvl: '1'
+      types:
+      - transmutation
+      - illusion
+      casting: 1 action
+      components: Verbal, Somatic
+      range: cone
+      effect: |-
+        As an action, cause a bolt of light to spring from your palm to a point within 40 feet and ignite in a 10 ft sphere. All creatures caught in the sphere take 1d4 + casting bonus psychic damage and must make a dexterity save. On a failure, they become ignited by faefire for 3d4 rounds or until dispelled, which deals 1 psychic damage to the affected targets at the start of their turn, and increases the critical range of all attacks made against the target by 1.
+      higher_levels: For every spell slot level above 1st, increase the duration by 1d4 and Increase the diameter of the sphere
+        by 5 feet.
+  - source_spell: charm person
+    name: Charm
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    rule: |-
+      Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.
+    current_rule:
+      id: arcane_charm
+      lvl: '3'
+      types:
+      - Enchantment
+      - Arcane 3
+      casting: action
+      components: somatic, verbal
+      duration: concentration, up to 10 minute.
+      range: 20 feet
+      effect: |-
+        As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
+  block_rules: |-
+    Rested Block 5, check +5. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+- name: Dragonfly Sprite
+  group: Woodland fey
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Flitter
+  encounter_theme:
+  - Forests
+  - Magic & artifice
+  meta: Small fey, chaotic good
+  size: Small
+  type: fey
+  alignment: chaotic good
+  cr: '1'
+  xp: '200'
+  ac: '15'
+  hp: '10'
+  speed: 10 ft., fly 40 ft. (hover)
+  block: 4 / +4 check
+  abilities:
+    str: '3'
+    dex: '18'
+    con: '12'
+    int: '10'
+    wis: '14'
+    cha: '16'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 14
+  languages: Sylvan, understands Common but cannot speak it
+  source_naming:
+    original_name: Flitter
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A delicate winged fey that hides itself and charms intruders.
+  casting_ability: CHA +3
+  spell_save_dc: '13'
+  traits:
+  - name: Magic Resistance
+    description: Advantage on saves against spells and other magical effects.
+  - name: Petrification Ward
+    description: |-
+      Its body cannot be petrified or transformed into stone by a petrifying effect. This is not a general immunity to all transformations.
+  - name: Innate Magic
+    description: |-
+      Its Charm use casts the linked existing Arcane 3 spell, with its current rule and one daily use returning 24 hours after expenditure. Charisma +3 is its casting bonus; Charm has the target make its own Charisma check against DC 13; these are explicit defaults because its source printed neither. It has no spell slots or class upgrades. For a concentration effect, keep only one at a time; it ends on Incapacitation, death or another effect that prevents concentration. After damage make a Constitution save against DC 10 or half the damage rounded down, whichever is higher, or lose concentration.
+  actions:
+  - name: Invisibility (1/short rest)
+    description: |-
+      Action; becomes Invisible for up to 1 minute or until it attacks or casts a spell. It may end this without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. No components or concentration. The use returns after a completed short rest (1 day) or long rest (1 week). The action cost is an explicit completion.
+  - name: Charm (1/24 hours)
+    description: |-
+      Cast the linked existing Charm spell at base current Arcane level 3, using its current action, verbal/somatic components, 20-ft. range, one-target Charisma check, social bonuses, concentration and critical outcomes. The target makes its own Charisma check against DC 13, using the target’s modifier. No original three-humanoid target scaling is retained.
+  - name: Multiattack
+    description: Makes two Dagger attacks.
+  - name: Dagger
+    description: 'Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 1d4 + 2 piercing damage.'
+  saving_throws: DEX +6, WIS +4, CHA +5
+  skills: Perception +4, Stealth +8
+  damage_resistances: Bludgeoning, Piercing, and Slashing from Nonmagical Attacks
+  condition_immunities: Charmed, Fatigue, Exhausted, Grappled, Paralyzed, Petrified, Poisoned, Prone, Snared
+  spell_references:
+  - source_spell: charm person
+    name: Charm
+    group: Arcane spells
+    source: draft-spells/lvl-3-arcane-spells.yaml
+    level: '3'
+    rule: |-
+      Use the linked existing compendium spell at its current level, casting time, components, range, costs and outcomes. Only the stated creature use limit and explicit source exception apply.
+    current_rule:
+      id: arcane_charm
+      lvl: '3'
+      types:
+      - Enchantment
+      - Arcane 3
+      casting: action
+      components: somatic, verbal
+      duration: concentration, up to 10 minute.
+      range: 20 feet
+      effect: |-
+        As an action, cause a creature to make a charisma check. On a failure, you have a +10 bonus to persuasion and deception checks made to influence the creature for the duration. Creatures that critically fail the save are ensnared in your charm and the bonus is permanent, requires no concentration. In either case, the effect is dispelled if you harm the target.
+  block_rules: |-
+    Rested Block 4, check +4. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+- name: Shimmerdust Feybird
+  group: Winged fey
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Glitterwing
+  encounter_theme:
+  - Forests
+  - Magic & artifice
+  meta: Small fey, unaligned
+  size: Small
+  type: fey
+  alignment: unaligned
+  cr: '2'
+  xp: '450'
+  ac: '15'
+  hp: '30'
+  speed: 10 ft., fly 60 ft. (hover)
+  block: 5 / +5 check
+  abilities:
+    str: '3'
+    dex: '20'
+    con: '10'
+    int: '10'
+    wis: '14'
+    cha: '16'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: darkvision 60 ft., passive Perception 14
+  languages: understands Common and Sylvan but cannot speak
+  source_naming:
+    original_name: Glitterwing
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: An iridescent hovering bird whose needlelike beak carries a potent sleeping venom.
+  traits:
+  - name: Magic Resistance
+    description: Advantage on saves against spells and other magical effects.
+  - name: Flyby
+    description: Flying out of an enemy’s reach does not provoke opportunity attacks.
+  - name: Venom Sleep
+    description: |-
+      A creature that fails the Beak’s Constitution save falls asleep for up to 1 minute. It becomes Incapacitated, drops held items, falls Prone, loses concentration and awareness, and cannot move, speak, act, react or Block. It automatically fails STR and DEX saves; attacks against it have advantage and a hit from within 5 ft. is critical. Damage after the applying strike, or an adjacent creature using an action to wake it, ends this sleep. Resolve later Beak damage first (waking an existing sleeper), then its new poison save. This is a nonmagical poison effect causing sleep, not the Poisoned condition; magic-sleep immunity does not prevent this venom.
+  - name: Power Nature
+    description: Beak venom is nonmagical. Glitterdust is a magical creature effect, not a cast spell.
+  actions:
+  - name: Multiattack
+    description: Makes two Beak attacks.
+  - name: Beak
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 5 (1d4 + 5) piercing damage, then the target makes a DC 14 Constitution save or suffers Venom Sleep. A successful Block prevents both strike damage and the venom rider.
+  - name: Glitterdust (Recharge 5–6)
+    description: |-
+      Action; every creature within 10 ft., including the bird and allies, makes a DC 13 Wisdom save. Failure makes it Charmed by the bird for 1 minute. It may repeat the save at the end of each of its turns, ending that charm on success. A Charmed creature cannot attack or use harmful abilities against the charmer; the charmer has advantage on social checks with it. This grants no obedience, forced defense or invisibility-revealing effect. Reapplications from this bird refresh without stacking. Initially available; roll recharge at turn start while unavailable. No concentration, damage, attack or Block.
+  skills: Perception +4, Stealth +7
+  block_rules: |-
+    Rested Block 5, check +5. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.
+- name: Barkskin Grove Guardian
+  group: Forest guardians
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Kaeorn
+  encounter_theme:
+  - Forests
+  - Magic & artifice
+  meta: Large fey, neutral
+  size: Large
+  type: fey
+  alignment: neutral
+  cr: '4'
+  xp: '1100'
+  ac: '15'
+  hp: '60'
+  speed: 40 ft.
+  block: 3 / +3 check
+  abilities:
+    str: '16'
+    dex: '16'
+    con: '14'
+    int: '12'
+    wis: '14'
+    cha: '10'
+  proficiency_bonus: '+2'
+  ability_score_status: sourced
+  senses: passive Perception 14
+  languages: Common, Sylvan
+  source_naming:
+    original_name: Kaeorn
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: A bark-skinned fey guardian wielding a long thorny club.
+  traits:
+  - name: Keen Senses
+    description: Advantage on Wisdom (Perception) checks relying on hearing or sight.
+  - name: Fey Resilience
+    description: Advantage on saves against Charmed, Shaken, Afraid and Terrified. This grants no immunity.
+  actions:
+  - name: Nature’s Veil (2/24 hours)
+    description: |-
+      Action; become Invisible for up to 1 minute or until making an attack. It may end this effect without an action. Use current Invisible: ordinary sight cannot see it, noises/tracks may reveal its position, and attacks against it have disadvantage. Its worn/carried equipment is hidden with it. Casting or using a save-only power does not by itself end this source effect. It has two uses; as a declared reset completion, each returns 24 hours after expenditure. No concentration or components.
+  - name: Multiattack
+    description: Makes two Thorny Club attacks.
+  - name: Thorny Club
+    description: |-
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 11 (2d6 + 4) bludgeoning plus 3 (1d6) piercing damage.
+  - name: Entangling Roots (Recharge 5–6)
+    description: |-
+      Action; magical roots erupt in a 20-ft.-radius sphere centered on itself, including it and allies. Each creature initially in the area makes a DC 14 Strength save, becoming Snared for 1 minute on failure. Snared prevents movement; an affected creature can use an action for a DC 14 Strength check to free itself. No new saves on entry, difficult terrain, damage or Block are added. Further applications from this guardian refresh its own Snared duration without multiplying escape checks. No concentration; initially available and roll recharge at turn start while unavailable.
+  reactions:
+  - name: Fey Dodge
+    description: |-
+      When an attack hits it and the attacker is within 30 ft. and visible to it, it may use its reaction to impose disadvantage on that attack. Resolve this after the hit is determined but before Block or damage. Add disadvantage to that attack using normal cancellation: if it was a normal roll, roll one additional d20 and keep the lower; if it had advantage, cancel that advantage and use the first original die (randomly choose one original die if their order was not recorded); if it already had disadvantage, keep its existing result. Recheck the attack against AC; on a miss none of that attack’s damage or on-hit riders apply. The reaction is spent either way.
+  skills: Stealth +5, Perception +4, Nature +3
+  block_rules: |-
+    Rested Block 3, check +3. Natural armor and weapons add no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage. Automatic and save-only effects cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

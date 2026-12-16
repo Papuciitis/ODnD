@@ -1,0 +1,27 @@
+{
+  "status": "cleared",
+  "baseline": "1e0312e87783653aa266b4b880e8858edee98a0f",
+  "catalog": "catalog-682fe8cc8cca",
+  "findings": [],
+  "decisions": {
+    "before": 382,
+    "unchangedOverlap": 14,
+    "appended": 16,
+    "after": 398,
+    "new": {
+      "approved": 3,
+      "rejected": 9,
+      "more-review": 1,
+      "blank": 3
+    },
+    "verified": "All original dictionaries and top-level fields are intact. The appended records match the export exactly and in order. All 30 reviewed queue dispositions match the active catalog."
+  },
+  "approved": {
+    "Seeking Bolts": "Eldritch Blast retains upgrade_5, now once-only with the native Additional Spell Attack prerequisite. Catalog and builder agree. First-blast hit, same-target follow-up attacks, +1 to hit and +1d4+1 psychic damage match the feedback.",
+    "Combat Momentum": "Same Fighter choice depth and Weapon training prerequisite as Power attack. Adds 1d6 weapon damage after 20 feet of movement on the same turn.",
+    "Cultivated Trees": "Selectable in the existing one-pick Firbolg Traits group. Requires woodcarver’s tools, eight hours and living growth. Allows the requested objects, weapons, tools, shelter frame or wall, up to a 30-foot surface."
+  },
+  "pending": "Enrich the Soil remains a Mystic spell proposal. The focus, base and conditional damage, vegetation, healing and action-based accelerated growth match the export. Spell level, range, casting, saves and healing scope remain review questions.",
+  "invariants": "The only four changed source proposal cards retain their original NPC descriptions. All three promotion links resolve to unique catalog entries. The sole monster-source change is Spellshroud Lammasu’s copied upgrade text, which matches the generated Eldritch Blast text exactly. Overlapping review sources and previously approved mechanics are preserved.",
+  "manualResolution": "Conditional attack, damage, wood-shaping and growth effects use printed rules. Native selection prerequisites use the existing builder."
+}

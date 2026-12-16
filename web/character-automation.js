@@ -6,8 +6,12 @@
   const clone=value=>JSON.parse(JSON.stringify(value));
   const names=globalThis.RulesConfig.abilityNames;
   const effectNames={ac:'AC',block:'maximum Block',combatBlock:'Block at combat start',combatTempBlock:'temporary Block at combat start',blockCheck:'Block checks',dexBlock:'Dexterity Block',hpFlat:'maximum HP',hpPerLevel:'HP per level',restDice:'maximum rest dice',speed:'speed (ft)',initiative:'initiative',weaponAttack:'weapon attacks',weaponDamage:'weapon damage',damage:'damage',spellAttack:'spell attacks',spellSave:'spell save DC',deathSaveSlots:'death save slots',deathSaveBonus:'death saves',knownSpells:'known spells',occultSlots:'maximum occult slots',fullSlots:'maximum full slots',eachSlotLevel:'slots per spell level',metamagicMaximum:'maximum Metamagic points',armorBulkReduction:'armor Bulk reduction',armorSlowReduction:'armor Slow reduction'};
-  Object.assign(effectNames,{armorBlock:'armor Block',strSave:names.str+' saves',dexSave:names.dex+' saves',untrainedSkillBonus:'untrained skill checks'});
-  const equipmentNames={armor:'wearing armor','no-armor':'unarmored','light-or-no-armor':'wearing light or no armor','medium-or-heavy-armor':'wearing medium or heavy armor','heavy-armor':'wearing heavy armor',shield:'wielding a shield','no-weapons-or-shield':'without weapons or a shield','weapons-or-shield':'wielding a weapon or shield','armor-and-rest-dice':'wearing armor with rest dice remaining'};
+  Object.assign(effectNames,{armorBlock:'armor Block',strSave:names.str+' saves',dexSave:names.dex+' saves',untrainedSkillBonus:'untrained skill checks',
+    armorBulkStrength:names.str+' score for armor Bulk',rangedBlockDC:'ranged attack Block DC'});
+  const weaponGroupEffectNames={weaponGroupAttack:'weapon attacks',weaponGroupDamage:'weapon damage',
+    weaponGroupProficiency:'weapon proficiency bonus',weaponGroupBlockDC:'weapon Block DC'};
+  const equipmentNames={armor:'wearing armor','no-armor':'unarmored','light-or-no-armor':'wearing light or no armor','medium-or-heavy-armor':'wearing medium or heavy armor','heavy-armor':'wearing heavy armor',shield:'wielding a shield','no-weapons-or-shield':'without weapons or a shield','weapons-or-shield':'wielding a weapon or shield','armor-and-rest-dice':'wearing armor with rest dice remaining',
+    'armor-at-zero-bulk':'wearing armor at zero Bulk','shield-at-zero-bulk':'wielding a shield at zero Bulk'};
   function effectSummary(effect) {
     const result=[],signed=value=>(value>0?'+':'')+value;
     for(const [key,value] of Object.entries(effect || {})){
@@ -25,7 +29,7 @@
         else if(key==='saves')result.push('Proficiency: '+names[target]+' saves');
         else if(['abilities','saveBonuses','abilitySkillBonuses'].includes(key))result.push(signed(amount)+' '+(names[target] || target)+(key==='saveBonuses'?' saves':key==='abilitySkillBonuses'?' skill checks':''));
         else if(key==='skillBonuses')result.push(signed(amount)+' '+target+' checks');
-        else if(key==='weaponGroupAttack' || key==='weaponGroupDamage')result.push(signed(amount)+' '+target+' weapon '+(key==='weaponGroupAttack'?'attacks':'damage'));
+        else if(Object.hasOwn(weaponGroupEffectNames,key))result.push(signed(amount)+' '+target+' '+weaponGroupEffectNames[key]);
         else if(key==='slots')result.push(signed(amount)+' level '+target+' spell slots');
         else if(key==='reductions')result.push(signed(amount)+' '+target+' damage reduction');
       }

@@ -22,7 +22,9 @@ class TabletopLauncherTests(unittest.TestCase):
             checkout = folder / "Checkout with spaces"
             (checkout / "scripts").mkdir(parents=True)
             shutil.copyfile(ROOT / "scripts/open-tabletop.ps1", checkout / "scripts/open-tabletop.ps1")
-            (checkout / "build.py").write_text("pass\n", encoding="ascii")
+            (checkout / "odnd").mkdir()
+            (checkout / "odnd/__init__.py").write_text("", encoding="ascii")
+            (checkout / "odnd/build.py").write_text("pass\n", encoding="ascii")
             for name in ("local", "room-service", "protocol"):
                 target = checkout / f"tabletop/server/{name}.mjs"
                 target.parent.mkdir(parents=True, exist_ok=True)

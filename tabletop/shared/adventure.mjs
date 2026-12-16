@@ -268,7 +268,7 @@ export function createAdventure(api){
     if(e.save && resolution!=='dismiss'){
       if(resolution==='roll'){
         const plan=Conditions.rollPolicy(token.conditions,{kind:'save',ability:e.save.ability,damageType:e.action?.damageType},token.statblock?.abilities);
-        if(plan.unresolvedFatigue)fail('Fatigue level 6/7 needs a table ruling. Enter a physical roll total instead.');
+        if(plan.unresolvedFatigue)fail('This Fatigue level has no configured penalty. Enter a physical roll total instead.');
         if(token.movementProfile.traits.saveBonuses[e.save.ability]==null && token.statblock?.abilities?.[e.save.ability]==null)fail('Link a sheet, enter this saving-throw ability score, or use a physical roll total.');
         const bonus=(token.movementProfile.traits.saveBonuses[e.save.ability] ?? Math.floor(((token.statblock?.abilities?.[e.save.ability] ?? 10)-10)/2))-(Conditions.has(token.conditions,'madness')?(token.movementProfile.traits.saveProficiencies[e.save.ability] || 0):0);
         const dice=roll('1d20'),second=plan.mode==='normal'?null:roll('1d20');let face=second?(plan.mode==='advantage'?Math.max(dice.total,second.total):Math.min(dice.total,second.total)):dice.total;

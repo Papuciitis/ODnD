@@ -22,6 +22,15 @@ export class FileStore {
     await fs.rename(temp,target);
   }
   async delete(key) {await fs.unlink(this.filename(key)).catch(error=>{if(error.code!=='ENOENT') throw error;});}
+  async deleteAll() {
+    const files=await fs.readdir(this.folder);
+    // Keep the room record until its stored assets have been removed.
+    for (const filename of files.filter(name=>name!=='room.json' &&
+      (name.endsWith('.json') || /^(?:room|asset%3A[a-f0-9-]+)\.json\.[a-f0-9-]{36}\.tmp$/i.test(name)))) {
+      await fs.unlink(path.join(this.folder,filename));
+    }
+    await this.delete('room');
+  }
 }
 export async function loadWebSocketServer() {
   try {return (await import('ws')).WebSocketServer;}
@@ -31,7 +40,7 @@ export async function loadWebSocketServer() {
       const loaded=await import(pathToFileURL(process.env.VARA_TABLETOP_WS_MODULE).href);
       return loaded.WebSocketServer || loaded.wsServer || loaded.default?.wsServer;
     }
-    throw new Error('Install the prototype dependencies first: cd tabletop && npm install');
+    throw new Error('Install the tabletop dependencies first: cd tabletop && npm install');
   }
 }
 export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path.join(root,'.tabletop-data'),
@@ -61,7 +70,11 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
       return json(await room(id).create(id,input.name,input.ownerName),201);
     }
     const match=/^\/api\/rooms\/([a-f0-9]{16})\/(.+)$/.exec(url.pathname);
-    if (match) return roomRequest(room(match[1]),request,match[2],()=>broadcast(match[1]));
+    if (match) return roomRequest(room(match[1]),request,match[2],change=>{
+      if (change?.deleted) {
+        for (const client of clients.get(match[1]) || []) client.ws.close(1008,'The DM deleted this table.');
+      } else return broadcast(match[1]);
+    });
     if (request.method!=='GET' && request.method!=='HEAD') return json({error:'Endpoint not found.'},404);
     let filename;
     try {filename=path.resolve(siteRoot,'.'+decodeURIComponent(url.pathname));} catch {return json({error:'Invalid path.'},400);}
@@ -70,9 +83,9 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
       if ((await fs.stat(filename)).isDirectory()) filename=path.join(filename,'index.html');
       const data=await fs.readFile(filename);
       const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8',
-        '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8'}[path.extname(filename)] || 'application/octet-stream';
+        '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.json':'application/json; charset=utf-8'}[path.extname(filename)] || 'application/octet-stream';
       return new Response(data,{headers:{'Content-Type':mime,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-    } catch {return json({error:'Preview page not built. Run python build.py first.'},404);}
+    } catch {return json({error:'Preview page not built. Run python -m odnd.build first.'},404);}
   }
   const server=http.createServer(async(req,res)=>{
     try {
@@ -118,6 +131,6 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url) {
   const app=await createLocalServer({port:Number(process.env.PORT || 8787)});
-  console.log(`Tabletop prototype: ${app.url}/tabletop/`);
+  console.log(`ODnD Tabletop: ${app.url}/tabletop/`);
   console.log('Local preview only. Saved games stay in .tabletop-data/. Press Ctrl+C to stop.');
 }

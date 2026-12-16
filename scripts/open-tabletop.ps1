@@ -14,7 +14,7 @@ $pythonCommand = Get-Command python -ErrorAction SilentlyContinue
 if ($pythonCommand -and $pythonCommand.Source -notmatch 'WindowsApps') { $pythonCandidates += $pythonCommand.Source }
 $pythonPath = $pythonCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (!$pythonPath) { throw 'Python 3.12 or newer and the project requirements are needed to build the preview.' }
-& $pythonPath build.py
+& $pythonPath -m odnd.build
 if ($LASTEXITCODE -ne 0) { throw 'The site build failed. The tabletop server was not started.' }
 $bundledWs = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright-core\lib\utilsBundle.js'
 if (Test-Path -LiteralPath $bundledWs) { $env:VARA_TABLETOP_WS_MODULE = $bundledWs }

@@ -14,8 +14,12 @@
   const key=value=>String(value ?? "").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
   const clean=value=>String(value ?? "").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,80);
   const slug=name=>key(name).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  // Browser clients use the generated YAML configuration. Standalone room
+  // services use these current defaults, checked against the built configuration.
+  const defaultFatigue={name:"Fatigue",maximum:8,penalties:{1:{flat:1},2:{die:2},3:{die:3},4:{die:4},5:{die:6},6:{die:8},7:{die:10},8:{die:12}}};
+  const fatigueRule=()=>globalThis.RulesConfig?.values.conditions.fatigue || globalThis.DND_RULES_CONFIG?.conditions?.fatigue || defaultFatigue;
   const definitions=Object.entries(groups).flatMap(([color,names])=>names.map(name=>({
-    id:slug(name),name:name[0].toUpperCase()+name.slice(1),sourceName:name,color,maxStacks:name==="Fatigue"?10:99
+    id:slug(name),name:name[0].toUpperCase()+name.slice(1),sourceName:name,color,get maxStacks(){return name==="Fatigue"?fatigueRule().maximum:99;}
   })));
   const byId=new Map(definitions.map(row=>[row.id,row]));
   const byName=new Map(definitions.map(row=>[key(row.name),row]));
@@ -65,7 +69,7 @@
   function forCharacter(character) {
     const manual=normalize(character.conditions || []);
     const fatigue=Number(character.build?.health?.fatigue) || 0,row=manual.find(row=>row.id==="fatigue");
-    if(fatigue>0){if(row)row.stacks=Math.max(row.stacks,Math.min(10,fatigue));else manual.push({id:"fatigue",stacks:Math.min(10,fatigue)});}
+    if(fatigue>0){if(row)row.stacks=Math.max(row.stacks,Math.min(fatigueRule().maximum,fatigue));else manual.push({id:"fatigue",stacks:Math.min(fatigueRule().maximum,fatigue)});}
     return normalize(manual.map(row=>row.id.startsWith("custom:")?{...row,...character.conditionEffects?.[row.id],id:row.id,name:row.name,stacks:row.stacks}:row));
   }
   const signature=rows=>JSON.stringify(normalize(rows).sort((a,b)=>a.id.localeCompare(b.id)));
@@ -110,10 +114,10 @@
       notes.push("End of turn: "+count("bleeding")+"d"+sides+" bleeding damage; DC 15 Constitution save at turn start removes one stack.");
     }
     if(ids.has("acid-exposure"))notes.push("Turn start: "+count("acid-exposure")+"d6 acid damage; lose one stack per round.");
-    if(ids.has("frostbite"))notes.push("Frostbite: DC "+(17+count("frostbite")-1)+" Constitution save per minute; hourly damage is "+count("frostbite")+"d6 per failed save.");
+    if(ids.has("frostbite"))notes.push("Frostbite: DC "+(17+count("frostbite")-1)+" Constitution save per minute (1 cold damage on failure), or per hour (1d6 cold damage on failure). A success removes one stack; a critical failure adds 1 "+fatigueRule().name+".");
     if(ids.has("on-fire-burning"))notes.push("Turn start: burning damage depends on size. Being soaked or a successful drop-and-roll save can end it.");
     if(ids.has("melting"))notes.push("Turn start: 1d10 acid damage, doubled for constructs. Default duration is one round.");
-    if(ids.has("fatigue") && [6,7].includes(count("fatigue")))notes.push("Fatigue levels 6 and 7 have no printed penalty; a GM ruling is required.");
+    if(ids.has("fatigue") && !fatigueRule().penalties[count("fatigue")])notes.push(fatigueRule().name+" level "+count("fatigue")+" has no configured penalty; a GM ruling is required.");
     if(ids.has("diseased"))notes.push("Healing is halved, rounded down.");
     if(ids.has("soaked"))notes.push("Fire damage of 10 or less is resisted; cold/lightning saves have disadvantage.");
     if(ids.has("ethereal"))notes.push("Immune to physical damage; cannot attack or interact materially.");
@@ -150,12 +154,12 @@
     }
     if(kind==="skill" || kind==="check")disadvantage ||= flags.skillDisadvantage || physical && flags.physicalDisadvantage || mental && flags.mentalDisadvantage;
     if(context.skill==="Perception" && ids.has("madness") && (abilities.int ?? 10)<12)automaticFailure=true;
-    const penalties=[],fatigue=state.rows.find(row=>row.id==="fatigue")?.stacks || 0,sides={2:2,3:3,4:4,5:6,8:8,9:10,10:12}[fatigue];
-    if(fatigue===1)penalties.push({label:"Fatigue",flat:1});else if(sides)penalties.push({label:"Fatigue",sides});
+    const penalties=[],fatigue=state.rows.find(row=>row.id==="fatigue")?.stacks || 0,rule=fatigueRule(),penalty=rule.penalties[fatigue];
+    if(penalty)penalties.push({label:"Fatigue",...(penalty.die?{sides:penalty.die}:{flat:penalty.flat || 0})});
     const fear=ids.has("terrified")?12:ids.has("afraid")?8:ids.has("shaken")?4:0;
     if(fear)penalties.push({label:"Fear",sides:fear});
     if(ids.has("chilled") && kind==="skill" && physical)penalties.push({label:"Chilled",sides:4});
-    return {mode:advantage===disadvantage?"normal":advantage?"advantage":"disadvantage",blocked,automaticFailure,penalties,unresolvedFatigue:fatigue===6 || fatigue===7};
+    return {mode:advantage===disadvantage?"normal":advantage?"advantage":"disadvantage",blocked,automaticFailure,penalties,unresolvedFatigue:fatigue>0 && !penalty};
   }
   function spellRestriction(input,details={},abilities={}) {
     const state=status(input,{abilities}),ids=new Set(state.ids),time=String(details.casting_time || details.castingTime || details.time || "").toLowerCase();

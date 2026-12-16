@@ -1,0 +1,243 @@
+section: geomancy-review
+entries:
+- name: Searing Retort
+  group: Creature-source spells
+  level: '1'
+  school: Evocation
+  casting: Reaction after taking damage from a visible creature within 60 feet
+  range: 60 feet
+  components: Verbal, somatic
+  duration: Instantaneous
+  source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=154
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. SRD 5.1 supplies the reaction-spell donor. The active Cursecaster instead uses
+    the existing Palm of force spell. The original counterpart title is retained as source_name; the pending draft
+    uses the requested original ODnD name.
+  description: A creature that has just damaged the caster is engulfed in fire, taking full damage on a failed Dexterity
+    save and half on a success. Higher slots increase damage.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: Rewritten from the author’s follow-up feedback. This proposal remains in Pending reviews; it has
+      not been added to the normal spell list.
+    conversion:
+      name: Searing Retort
+      magic_class: Occult
+      level: '3'
+      casting: Reaction to a spell or magical ability being cast on you or targeting you
+      range: Self; the responding spell retains its own range
+      components: Verbal, somatic
+      duration: Instantaneous
+      effect: When a spell or magical ability is cast on you or targets you, use your reaction to cast a level-2
+        spell you know whose normal casting time is an action or bonus action. Your responding spell is delivered
+        at the same time as the incoming effect is received. The responding spell must target either yourself
+        or the source of the incoming spell or magical effect, and must otherwise have a legal target within its
+        normal range.
+      design_notes: 'Proposed school: unresolved for the revised spell-response mechanism; the former fire-retaliation
+        draft used Evocation. The author replaced the fire-damage retaliation with a simultaneous spell response.
+        Its payment and targeting details remain below for review.'
+    related_spells:
+    - name: Hellfire
+      group: Occult spells
+      notes: A proactive Occult 2 fire spell with cone and single-creature modes. A common spell family would
+        still need separate slot costs and triggers.
+    questions:
+    - Does Searing Retort’s level-3 slot also pay for the responding level-2 spell, or is a second slot required?
+    - Which components of the responding spell must be supplied, and how are simultaneous effects resolved if
+      one would incapacitate its caster?
+    - Which spell type or school should the revised spell-response mechanism use?
+  source_name: Hellish Rebuke
+
+- name: Heat Clamp
+  group: Creature-source spells
+  level: '2'
+  school: Transmutation
+  casting: Action
+  range: 60 feet
+  components: Verbal, somatic, material (a piece of iron and a flame)
+  duration: Concentration, up to 1 minute
+  source_ref: https://5thsrd.com/Spellcasting/spells/heat_metal/
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. This draft uses the full SRD 5.1 object-heating spell. The active Cursecaster
+    instead uses the existing Hellfire spell. The original counterpart title is retained as source_name; the pending
+    draft uses the requested original ODnD name.
+  description: A manufactured metal object burns creatures touching it. The caster can repeat damage as a bonus
+    action. A holder can be forced to drop it or suffer a roll penalty if they keep it. Higher slots add damage.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: The Great Infernal Rune remains a draft. Added the larger-object Arcana check and persistent Burning
+      consequence, and formatted its three proposed upgrades as a native upgrade list. A 6th-level casting grants
+      an extra upgrade; the earlier sacrifice-based learning rule remains in the spell.
+    conversion:
+      name: The Great Infernal Rune
+      magic_class: Occult
+      level: '3'
+      casting: Action
+      range: 60 feet
+      components: Verbal, somatic, material (an iron filing and a live flame)
+      duration: Concentration, up to 1 hour
+      effect: |-
+        Place an infernal rune on one manufactured metal object you can see within range. If the object is worn or held by a creature that owns it, that creature makes a Constitution save against your spell DC. On a success, its will prevents the rune from affecting the object. On a failure, the object is affected as normal.
+
+        If the object is larger than you, make an Arcana check with DC 15, increased by 2 for each size category by which the object is larger than you. On a failure, the object's heat is centered on the rune at a range of twice your size, and you catch fire, gaining Burning. This fire can be extinguished only by dismissing the spell or by dispelling the fire against the same DC as this spell.
+
+        The affected metal becomes continuously hot. Its heat deals 1d6 fire damage at first, increasing by 1d6 each round to a maximum of 3d6. A creature in contact with the hot metal takes the current heat damage when the rune first heats the object, when it first touches the object in a round, or at the start of its turn while contact continues, but no more than once per round. Heating and contact damage require no further actions or bonus actions.
+
+        You can have only one of these runes active at a time. Creating another ends your previous rune. When concentration or the spell ends, the object cools and stops dealing this magical heat damage. The heat does not damage the object itself. This spell makes no attack and cannot be Blocked. Spend a 3rd-level or higher spell slot.
+
+        Learn one upgrade by spending 1 rest die during a rest and sacrificing an elemental's core, heart or essence, or a wizard's spellbook of spell level 2, 3 or 4. You can perform this learning procedure up to three times. Upgrades are learned through these sacrifices, rather than automatically at character levels.
+      higher_levels: With a level-4 spell slot, the maximum duration is 8 hours. With a level-5 or level-6 spell
+        slot, it is 1 day.
+      upgrades:
+        meta:
+          name: Upgrades
+          id: upgrades
+          desc: When cast at 6th level, grant it an extra upgrade.
+        items:
+        - name: Chosen Hands
+          id: chosen_hands
+          desc: When you create the rune, choose one creature that is not harmed by its heat. Each pick lets you
+            choose one additional creature. Can be taken multiple times.
+          type: multi
+        - name: Distant Brand
+          id: distant_brand
+          desc: Increase the rune's casting range by 30 feet. Can be taken multiple times.
+          type: multi
+        - name: Gentle Forge
+          id: gentle_forge
+          desc: When you create the rune, you may cap its heat damage at 1d6 or 2d6 instead of 3d6. You can choose
+            a different cap for each casting.
+      design_notes: 'Proposed type: Transmutation, concentration. The author requested continuous heating, an owner’s
+        initial save, one active rune, the 1d6-to-3d6 warm-up, revised durations, sacrifice-based upgrade learning,
+        a 6th-level extra upgrade, and the larger-object Arcana check and Burning risk. Constitution is retained
+        from the former draft as the proposed save ability. Chosen Hands, Distant Brand and Gentle Forge remain
+        proposed options for the requested three-option menu. Once-per-round contact timing, rounding the level-6
+        duration to the level-5 duration, and the meaning of twice the caster’s size as a heat range require confirmation.
+        The former repeated pulses, bonus actions, forced-drop save and attack/skill disadvantage are removed.'
+    related_spells:
+    - name: 'Power Word: Rust'
+      group: Mystic spells
+      notes: High-level equipment-damage area spell. The Great Infernal Rune instead heats one intact object continuously.
+    questions:
+    - 'Confirm the proposed contact-damage timing: on initial heating, first contact in a round, or the contacting
+      creature’s turn, at most once per round. On whose turn does the 1d6 warm-up increase?'
+    - Which saving throw should the owner make? The draft retains Constitution from the previous version; what establishes
+      ownership, and how is an object with multiple owners handled?
+    - Should level 6 retain the level-5 one-day duration?
+    - Confirm the three proposed upgrade options, their repeat permissions, and whether an elemental sacrifice must
+      meet any power threshold.
+    - How is the spell level of a sacrificed wizard’s spellbook determined?
+    - How is twice the caster’s size measured as a distance for the heat centered on the rune after a failed larger-object
+      check?
+  source_name: Heat Metal
+
+- name: Private Phantasm
+  group: Creature-source spells
+  level: '2'
+  school: Illusion
+  casting: Action
+  range: 60 feet
+  components: Verbal, somatic, material (fleece)
+  duration: Concentration, up to 1 minute
+  source_ref: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=151
+  source_notes: Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate
+    casting statistics and costs. SRD 5.2.1 is the available rules donor. The 2d8 reference damage belongs to this
+    later text. The original counterpart title is retained as source_name; the pending draft uses the requested
+    original ODnD name.
+  description: One creature that fails an Intelligence save perceives a personally convincing multisensory illusion.
+    It can investigate to dismiss it. A dangerous phantasm can cause psychic damage while the target remains close.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: Updated from the author’s requested creature model. The new Lesser Phantasm and the spell remain
+      proposals for further review.
+    conversion:
+      name: Private Phantasm
+      magic_class: Mystic
+      level: '2'
+      casting: Action
+      range: 60 feet, one visible creature and one apparent space within range
+      components: Verbal, somatic, material (fleece, reusable)
+      duration: Concentration, up to 1 minute
+      effect: |-
+        Choose one creature you can see and one point within range for a Lesser Phantasm. The target makes an Intelligence save against your spell DC. On a failure, the phantasm exists for that creature; on a success, it does not exist for it.
+
+        You control the Lesser Phantasm, using its linked statblock and resolving its turns normally. It perceives the rest of reality, but can interact with and harm only the mind of the target for which this casting exists. Only that target can interact with it. Its statblock describes how it can become visible to other creatures. The target can use an action to disbelieve it, making an Intelligence save against your spell DC. On a success, the phantasm disappears and no longer exists for that target.
+
+        At 0 HP, the Lesser Phantasm disappears. It also disappears when this spell ends, including when its duration expires. Other phantasm statblocks can provide different forms and abilities; this proposal summons the linked Lesser Phantasm.
+      design_notes: 'Proposed types: Illusion and Enchantment, concentration. This is not a Conjuration spell. The
+        Lesser Phantasm perceives reality, while its interactions are limited to the failed-save target. The linked
+        creature carries its asleep-only psychic attack, breakout visibility and Phantasm Resistances. Its numerical
+        baseline remains provisional for author review.'
+    related_spells:
+    - name: Minor Illusion
+      group: Arcane cantrips
+      notes: Its upgrades include sound, movement and damage. Private Phantasm instead gives a single target a
+        whole multisensory scene with a dedicated save and escape check.
+    - name: False Image
+      group: Occult cantrips
+      notes: Changes the appearance of an actual creature or object for observers.
+    - name: Phantasmal Force
+      group: Occult spells
+      notes: Existing-rule comparison requested in the author feedback.
+    questions:
+    - Review the provisional Lesser Phantasm statblock, including its HP, defenses, psychic attacks and challenge
+      rating. Which additional Phantasm profiles should eventually be available?
+    - After the phantasm breaks free into reality, does it merely become visible, or can creatures other than the
+      failed-save target also interact with it?
+  source_name: Phantasmal Force
+  summon_links:
+  - Lesser Phantasm
+
+- name: Withering Gaze
+  group: Creature-source spells
+  level: '6'
+  school: Necromancy
+  casting: Action
+  range: Self, choose creatures within 60 feet
+  components: Verbal, somatic
+  duration: Concentration, up to 1 minute
+  source_ref: https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf#page=141
+  source_notes: |-
+    Ionus’ Compendium of Strange Creatures (2021), Fimir Balefiend. Its active creature rule has separate casting statistics and costs. SRD 5.1 supplies the three modes and repeat targeting. The original counterpart title is retained as source_name; the pending draft uses the requested original ODnD name. No V. review or approval has been recorded.
+  description: |-
+    A failed Wisdom save incurs one of a sleep, panic or sickness effect. On future turns the caster can select another creature. A creature that succeeded against the current casting cannot be selected again.
+  review_kind: source-spell
+  review:
+    status: draft
+    decision: |-
+      Prepared at the user’s request for V. to review. V. has not reviewed or approved this proposal. Its ODnD name, magic class, level, type and full rules remain pending; it is not an active character spell or creature-known spell.
+    conversion:
+      name: Withering Gaze
+      magic_class: Occult
+      level: '6'
+      casting: Action
+      range: Self, select one visible creature within 60 feet per activation
+      components: Verbal, somatic
+      duration: Concentration, up to 1 minute
+      effect: |-
+        Choose one visible creature within 60 feet. It makes a Wisdom save against your spell DC. On a failure choose one effect below. On later turns, you may spend your action to choose a different eligible creature within range and repeat the procedure without spending another slot. A creature can be selected only once per casting, regardless of its save result. Each effect ends when your concentration ends or the duration expires. This spell makes no attack and cannot be Blocked. Spend a 6th-level spell slot.
+
+        Sleep. The creature falls Prone and becomes Incapacitated until it wakes. It drops held items, loses concentration and cannot move, perceive its surroundings, speak, act, react or Block. It fails Strength and Dexterity saves automatically. Attacks against it have advantage. It wakes when it takes damage, when an adjacent creature spends an action to wake it, or at the end of its next turn, whichever happens first. Waking ends the effect and leaves it Prone. A creature immune to magical sleep cannot be put to sleep.
+
+        Panic. The creature becomes Afraid of you, with a 1d8 penalty to d20 rolls and the condition’s usual fear escalation rules. At the start of a turn on which it can detect you, it spends its move action moving away by the safest available route and forfeits that movement if no safe route exists. It keeps its other actions. The effect ends early when the creature is at least 60 feet from you and cannot see you.
+
+        Retching. The creature has disadvantage on attack rolls and skill checks. At the end of each of its turns it repeats the Wisdom save against your spell DC, ending this effect on success.
+      design_notes: |-
+        Proposed type: Necromancy, concentration. It retains one-target-per-action control across rounds. Sleep is bounded and adds no adjacent critical hit rule. Panic uses Afraid without forced Dash. The current Sickened condition has a different rule, so Retching states the penalty directly.
+    related_spells:
+    - name: Sleep
+      group: Arcane spells
+      notes: |-
+        An area reaction that risks the caster and uses separate target ordering. Withering Gaze applies a single, short, choice-driven Sleep result.
+    - name: "Power Word: Fear"
+      group: Oath spells
+      notes: Controls a burst of targets immediately. Withering Gaze selects individual creatures over multiple turns.
+    - name: 'Enchant: Fear'
+      group: Arcane spells
+      notes: Dedicated longer-duration fear with a different save and scope.
+    questions:
+    - Is short Sleep strong enough alongside the potentially longer Panic and Retching modes?
+    - Should there be a simultaneous-target cap in addition to the concentration and action limits?
+  source_name: Eyebite

@@ -1,0 +1,3416 @@
+{
+  "baseline_revision": "cca821156f2ada733af184a08b3d0052ed0b4c4d",
+  "reviewed_count": 568,
+  "current_reference_updates": 252,
+  "numeric_differences": [],
+  "entries": [
+    {
+      "id": "arcane_minor_telekinesis",
+      "source": "data/draft-spells/arcane-cantrips.yaml",
+      "before": "Minor telekinesis",
+      "after": "Minor Telekinesis"
+    },
+    {
+      "id": "arcane_minor_telepathy",
+      "source": "data/draft-spells/arcane-cantrips.yaml",
+      "before": "Minor telepathy",
+      "after": "Minor Telepathy"
+    },
+    {
+      "id": "arcane_chaos_arcana",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Chaos arcana",
+      "after": "Chaos Arcana"
+    },
+    {
+      "id": "arcane_enchanted_edge",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Enchanted edge",
+      "after": "Enchanted Edge"
+    },
+    {
+      "id": "arcane_darts",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Arcane darts",
+      "after": "Arcane Darts"
+    },
+    {
+      "id": "arcane_blur",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Blur",
+      "after": "Blur"
+    },
+    {
+      "id": "arcane_cone_of_fire",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Cone of fire",
+      "after": "Cone of Fire"
+    },
+    {
+      "id": "arcane_shield",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Shield",
+      "after": "Shield"
+    },
+    {
+      "id": "arcane_shocking_grasp",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Shocking grasp",
+      "after": "Shocking Grasp"
+    },
+    {
+      "id": "arcane_telekinesis",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Telekinesis",
+      "after": "Telekinesis"
+    },
+    {
+      "id": "arcane_acid_bolt",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Acid bolt",
+      "after": "Acid Bolt"
+    },
+    {
+      "id": "arcane_animate_skull",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Animate skull",
+      "after": "Animate Skull"
+    },
+    {
+      "id": "arcane_arc_lightning",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Arc lightning",
+      "after": "Arc Lightning"
+    },
+    {
+      "id": "arcane_assume_image",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Assume Image",
+      "after": "Assume Image"
+    },
+    {
+      "id": "arcane_banshee_visage",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Banshee visage",
+      "after": "Banshee Visage"
+    },
+    {
+      "id": "arcane_conjure_minor_wisp",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Conjure minor wisp",
+      "after": "Conjure Minor Wisp"
+    },
+    {
+      "id": "arcane_create_skeleton",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Create skeleton",
+      "after": "Create Skeleton"
+    },
+    {
+      "id": "arcane_foretell",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Foretell",
+      "after": "Foretell"
+    },
+    {
+      "id": "arcane_flash_freeze",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Flash freeze",
+      "after": "Flash Freeze"
+    },
+    {
+      "id": "arcane_mind_spike",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Mind spike",
+      "after": "Mind Spike"
+    },
+    {
+      "id": "arcane_minor_invisibility",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Minor invisibility",
+      "after": "Minor Invisibility"
+    },
+    {
+      "id": "arcane_mute",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Mute",
+      "after": "Mute"
+    },
+    {
+      "id": "arcane_sleep",
+      "source": "data/draft-spells/lvl-1-arcane-spells.yaml",
+      "before": "Sleep",
+      "after": "Sleep"
+    },
+    {
+      "id": "mystic_animal_companion",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Animal companion",
+      "after": "Animal Companion"
+    },
+    {
+      "id": "mystic_begone",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Begone",
+      "after": "Begone"
+    },
+    {
+      "id": "mystic_be_unseen",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Be unseen",
+      "after": "Be Unseen"
+    },
+    {
+      "id": "mystic_blessing_of_the_moon",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Blessing of the moon",
+      "after": "Blessing of the Moon"
+    },
+    {
+      "id": "mystic_command_nature",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Command nature",
+      "after": "Command Nature"
+    },
+    {
+      "id": "mystic_druidic_spark",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Druidic spark",
+      "after": "Druidic Spark"
+    },
+    {
+      "id": "mystic_faefire",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Faefire",
+      "after": "Faefire"
+    },
+    {
+      "id": "mystic_feast",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Feast",
+      "after": "Feast"
+    },
+    {
+      "id": "mystic_healing_wish",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Healing wish",
+      "after": "Healing Wish"
+    },
+    {
+      "id": "mystic_heal_nature",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Heal nature",
+      "after": "Heal Nature"
+    },
+    {
+      "id": "mystic_moonbeam",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Moonbeam",
+      "after": "Moonbeam"
+    },
+    {
+      "id": "mystic_hunter_s_prayer",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Hunter's prayer",
+      "after": "Hunter's Prayer"
+    },
+    {
+      "id": "mystic_spore_cloud",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Spore cloud",
+      "after": "Spore Cloud"
+    },
+    {
+      "id": "mystic_illumination",
+      "source": "data/draft-spells/lvl-1-mystic-spells.yaml",
+      "before": "Illumination",
+      "after": "Illumination"
+    },
+    {
+      "id": "oath_bestow_might",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Bestow might",
+      "after": "Bestow Might"
+    },
+    {
+      "id": "oath_bless_abode",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Bless abode",
+      "after": "Bless Abode"
+    },
+    {
+      "id": "oath_harm",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Harm",
+      "after": "Harm"
+    },
+    {
+      "id": "oath_heal",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Heal",
+      "after": "Heal"
+    },
+    {
+      "id": "oath_ignite",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Ignite",
+      "after": "Ignite"
+    },
+    {
+      "id": "oath_know_other",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Know other",
+      "after": "Know Other"
+    },
+    {
+      "id": "oath_piercing_word",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Piercing word",
+      "after": "Piercing Word"
+    },
+    {
+      "id": "oath_promise",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Promise",
+      "after": "Promise"
+    },
+    {
+      "id": "oath_question_evil",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Question evil",
+      "after": "Question Evil"
+    },
+    {
+      "id": "oath_runes_of_devilry",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Runes of devilry",
+      "after": "Runes of Devilry"
+    },
+    {
+      "id": "oath_rune_of_light",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Rune of light",
+      "after": "Rune of Light"
+    },
+    {
+      "id": "oath_sanctuary",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Sanctuary",
+      "after": "Sanctuary"
+    },
+    {
+      "id": "oath_smite",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Smite",
+      "after": "Smite"
+    },
+    {
+      "id": "oath_suppress",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Suppress",
+      "after": "Suppress"
+    },
+    {
+      "id": "oath_temperance",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Temperance",
+      "after": "Temperance"
+    },
+    {
+      "id": "oath_withstand",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Withstand",
+      "after": "Withstand"
+    },
+    {
+      "id": "oath_palm_of_force",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Palm of force",
+      "after": "Palm of Force"
+    },
+    {
+      "id": "oath_firetongue",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Firetongue",
+      "after": "Firetongue"
+    },
+    {
+      "id": "oath_abyssal_curse",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Abyssal curse",
+      "after": "Abyssal Curse"
+    },
+    {
+      "id": "oath_forgerfathers_blessing",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Forgefathers Blessing",
+      "after": "Forgefather's Blessing"
+    },
+    {
+      "id": "oath_golden_spear",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Golden spear",
+      "after": "Golden Spear"
+    },
+    {
+      "id": "oath_seanse_of_prayer",
+      "source": "data/draft-spells/lvl-1-oath-spells.yaml",
+      "before": "Seanse of prayer",
+      "after": "Seance of Prayer"
+    },
+    {
+      "id": "occult_black_speck",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Black speck",
+      "after": "Black Speck"
+    },
+    {
+      "id": "occult_breath_of_death",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Breath of death",
+      "after": "Breath of Death"
+    },
+    {
+      "id": "occult_decay",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Decay",
+      "after": "Decay"
+    },
+    {
+      "id": "occult_fire_speck",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Fire speck",
+      "after": "Fire Speck"
+    },
+    {
+      "id": "occult_foul_rage",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Foul rage",
+      "after": "Foul Rage"
+    },
+    {
+      "id": "occult_evil_hex",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Evil hex",
+      "after": "Evil Hex"
+    },
+    {
+      "id": "occult_mud_servant",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Mud servant",
+      "after": "Mud Servant"
+    },
+    {
+      "id": "occult_shiva_s_scythes",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Shiva's scythes",
+      "after": "Shiva's Scythes"
+    },
+    {
+      "id": "occult_subjugate",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Subjugate",
+      "after": "Subjugate"
+    },
+    {
+      "id": "occult_zaaam",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Zaaam",
+      "after": "Zaaam"
+    },
+    {
+      "id": "occult_infuse_flesh",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Infuse flesh",
+      "after": "Infuse Flesh"
+    },
+    {
+      "id": "occult_shadow_warp",
+      "source": "data/draft-spells/lvl-1-occult-spells.yaml",
+      "before": "Shadow warp",
+      "after": "Shadow Warp"
+    },
+    {
+      "id": "arcane_familiar",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Arcane familiar",
+      "after": "Arcane Familiar"
+    },
+    {
+      "id": "arcane_boost",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Arcane boost",
+      "after": "Arcane Boost"
+    },
+    {
+      "id": "arcane_lesser_weapon_enchantment",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Lesser weapon enchantment",
+      "after": "Lesser Weapon Enchantment"
+    },
+    {
+      "id": "arcane_burning_palm",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Burning palm",
+      "after": "Burning Palm"
+    },
+    {
+      "id": "arcane_create_undead",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Create undead",
+      "after": "Create Undead"
+    },
+    {
+      "id": "arcane_cryomancy",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Cryomancy",
+      "after": "Cryomancy"
+    },
+    {
+      "id": "arcane_pyromancy",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Pyromancy",
+      "after": "Pyromancy"
+    },
+    {
+      "id": "arcane_geomancy",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Geomancy",
+      "after": "Geomancy"
+    },
+    {
+      "id": "arcane_ethermancy",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Ethermancy",
+      "after": "Ethermancy"
+    },
+    {
+      "id": "arcane_detonate_undead",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Detonate undead",
+      "after": "Detonate Undead"
+    },
+    {
+      "id": "arcane_enchant",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Enchant",
+      "after": "Enchant"
+    },
+    {
+      "id": "arcane_lesser_arcane_curse",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Lesser arcane curse",
+      "after": "Lesser Arcane Curse"
+    },
+    {
+      "id": "arcane_lesser_skeleton",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Lesser skeleton",
+      "after": "Lesser Skeleton"
+    },
+    {
+      "id": "arcane_lock_and_chain",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Lock and chain",
+      "after": "Lock and Chain"
+    },
+    {
+      "id": "arcane_moonsickness",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Moonsickness",
+      "after": "Moonsickness"
+    },
+    {
+      "id": "arcane_point_lightning",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Point lightning",
+      "after": "Point Lightning"
+    },
+    {
+      "id": "arcane_prismatic_shards",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Prismatic shards",
+      "after": "Prismatic Shards"
+    },
+    {
+      "id": "arcane_slow",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Slow",
+      "after": "Slow"
+    },
+    {
+      "id": "arcane_weigh_down",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Weigh down",
+      "after": "Weigh Down"
+    },
+    {
+      "id": "arcane_winter_s_breath",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Winter's breath",
+      "after": "Winter's Breath"
+    },
+    {
+      "id": "arcane_wither",
+      "source": "data/draft-spells/lvl-2-arcane-spells.yaml",
+      "before": "Wither",
+      "after": "Wither"
+    },
+    {
+      "id": "mystic_aspect_of_the_cat",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Aspect of the cat",
+      "after": "Aspect of the Cat"
+    },
+    {
+      "id": "mystic_aspect_of_the_hawk",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Aspect of the hawk",
+      "after": "Aspect of the Hawk"
+    },
+    {
+      "id": "mystic_aspect_of_the_ox",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Aspect of the ox",
+      "after": "Aspect of the Ox"
+    },
+    {
+      "id": "mystic_aspect_of_the_wolf",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Aspect of the wolf",
+      "after": "Aspect of the Wolf"
+    },
+    {
+      "id": "mystic_aspect_of_the_serpent",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Aspect of the serpent",
+      "after": "Aspect of the Serpent"
+    },
+    {
+      "id": "mystic_aspect_of_the_owl",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Aspect of the owl",
+      "after": "Aspect of the Owl"
+    },
+    {
+      "id": "mystic_communion_of_violence",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Communion of violence",
+      "after": "Communion of Violence"
+    },
+    {
+      "id": "mystic_druidic_staff",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Druidic staff",
+      "after": "Druidic Staff"
+    },
+    {
+      "id": "mystic_commune_with_nature",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Commune with nature",
+      "after": "Commune with Nature"
+    },
+    {
+      "id": "mystic_elder_runes",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Elder runes",
+      "after": "Elder Runes"
+    },
+    {
+      "id": "mystic_enchanted_seedling",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Enchanted seedling",
+      "after": "Enchanted Seedling"
+    },
+    {
+      "id": "mystic_glimpse",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Glimpse",
+      "after": "Glimpse"
+    },
+    {
+      "id": "mystic_wild_hair",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Wild hair",
+      "after": "Wild Hair"
+    },
+    {
+      "id": "mystic_inner_fire",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Inner fire",
+      "after": "Inner Fire"
+    },
+    {
+      "id": "mystic_lesser_gift_of_the_spider_queen",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Lesser gift of the spider queen",
+      "after": "Lesser Gift of the Spider Queen"
+    },
+    {
+      "id": "mystic_life_shroud",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Life shroud",
+      "after": "Life Shroud"
+    },
+    {
+      "id": "mystic_recycle_spell",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Recycle spell",
+      "after": "Recycle Spell"
+    },
+    {
+      "id": "mystic_void_touch",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Void touch",
+      "after": "Void Touch"
+    },
+    {
+      "id": "mystic_earth_claw",
+      "source": "data/draft-spells/lvl-2-mystic-spells.yaml",
+      "before": "Earth-claw",
+      "after": "Earth-Claw"
+    },
+    {
+      "id": "oath_bestow_greatness",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Bestow greatness",
+      "after": "Bestow Greatness"
+    },
+    {
+      "id": "oath_cloak_of_light",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Cloak of light",
+      "after": "Cloak of Light"
+    },
+    {
+      "id": "oath_cloak_of_mist",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Cloak of mist",
+      "after": "Cloak of Mist"
+    },
+    {
+      "id": "oath_holy_smite",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Holy smite",
+      "after": "Holy Smite"
+    },
+    {
+      "id": "oath_lesser_restoration",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Lesser restoration",
+      "after": "Lesser Restoration"
+    },
+    {
+      "id": "oath_preach_death",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Preach death",
+      "after": "Preach Death"
+    },
+    {
+      "id": "oath_restore_fatigue",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Restore fatigue",
+      "after": "Restore Fatigue"
+    },
+    {
+      "id": "oath_shield_of_dawn",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Shield of dawn",
+      "after": "Shield of Dawn"
+    },
+    {
+      "id": "oath_stand_steadfast",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Stand steadfast",
+      "after": "Stand Steadfast"
+    },
+    {
+      "id": "oath_thunder_god_s_wrath",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Thunder god's wrath",
+      "after": "Thunder God's Wrath"
+    },
+    {
+      "id": "oath_toll_the_bell",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Toll the bell",
+      "after": "Toll the Bell"
+    },
+    {
+      "id": "oath_bellow_flame",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Bellow flame",
+      "after": "Bellow Flame"
+    },
+    {
+      "id": "oath_stillness",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Stillness",
+      "after": "Stillness"
+    },
+    {
+      "id": "oath_war_prayer",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Battle prayer",
+      "after": "Battle Prayer"
+    },
+    {
+      "id": "oath_lesser_curse",
+      "source": "data/draft-spells/lvl-2-oath-spells.yaml",
+      "before": "Lesser curse",
+      "after": "Lesser Curse"
+    },
+    {
+      "id": "occult_adder_s_kiss",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Adder's kiss",
+      "after": "Adder's Kiss"
+    },
+    {
+      "id": "occult_aspect_of_the_jackal",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Aspect of the jackal",
+      "after": "Aspect of the Jackal"
+    },
+    {
+      "id": "occult_bestow_insight",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Bestow insight",
+      "after": "Bestow Insight"
+    },
+    {
+      "id": "occult_call_order",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Call order",
+      "after": "Call Order"
+    },
+    {
+      "id": "occult_cursed_bolt",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Cursed bolt",
+      "after": "Cursed Bolt"
+    },
+    {
+      "id": "occult_disrupt_magic",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Disrupt magic",
+      "after": "Disrupt Magic"
+    },
+    {
+      "id": "occult_essence_leech",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Essence leech",
+      "after": "Essence Leech"
+    },
+    {
+      "id": "occult_fire_flask",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Fire flask",
+      "after": "Fire Flask"
+    },
+    {
+      "id": "occult_hellfire",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Hellfire",
+      "after": "Hellfire"
+    },
+    {
+      "id": "occult_raise_occult_ghoul",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Raise occult ghoul",
+      "after": "Raise Occult Ghoul"
+    },
+    {
+      "id": "occult_sangrila",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Sangrila",
+      "after": "Sangrila"
+    },
+    {
+      "id": "occult_shadow_dance",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Shadow dance",
+      "after": "Shadow Dance"
+    },
+    {
+      "id": "occult_shield_of_pain",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Shield of pain",
+      "after": "Shield of Pain"
+    },
+    {
+      "id": "occult_steal_breath",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Steal breath",
+      "after": "Steal Breath"
+    },
+    {
+      "id": "occult_twisted_charm",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Twisted charm",
+      "after": "Twisted Charm"
+    },
+    {
+      "id": "occult_water_shaping",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Water shaping",
+      "after": "Water Shaping"
+    },
+    {
+      "id": "occult_ritual_blade",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Ritual Blade",
+      "after": "Ritual Blade"
+    },
+    {
+      "id": "occult_dream_warp",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Dream warp",
+      "after": "Dream Warp"
+    },
+    {
+      "id": "occult_draconic_sacrifice_ritual",
+      "source": "data/draft-spells/lvl-2-occult-spells.yaml",
+      "before": "Draconic sacrifice ritual",
+      "after": "Draconic Sacrifice Ritual"
+    },
+    {
+      "id": "arcane_aegis",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Aegis",
+      "after": "Aegis"
+    },
+    {
+      "id": "arcane_animate_arcane_golem",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Animate arcane golem",
+      "after": "Animate Arcane Golem"
+    },
+    {
+      "id": "arcane_runes",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Arcane runes",
+      "after": "Arcane Runes"
+    },
+    {
+      "id": "arcane_blank",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Blank",
+      "after": "Blank"
+    },
+    {
+      "id": "arcane_charm",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Charm",
+      "after": "Charm"
+    },
+    {
+      "id": "arcane_conjuration_circle",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Conjuration circle",
+      "after": "Conjuration Circle"
+    },
+    {
+      "id": "arcane_create_undead_warrior",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Create undead warrior",
+      "after": "Create Undead Warrior"
+    },
+    {
+      "id": "arcane_disregardment",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "disregardment",
+      "after": "Disregardment"
+    },
+    {
+      "id": "arcane_dispel_magic",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Dispel magic",
+      "after": "Dispel Magic"
+    },
+    {
+      "id": "arcane_energy_beam",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Energy beam",
+      "after": "Energy Beam"
+    },
+    {
+      "id": "arcane_fireball",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Fireball",
+      "after": "Fireball"
+    },
+    {
+      "id": "arcane_force_field",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Force field",
+      "after": "Force Field"
+    },
+    {
+      "id": "arcane_geomancer_s_totem",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Geomancer's totem",
+      "after": "Geomancer's Totem"
+    },
+    {
+      "id": "arcane_illusory_decoy",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Illusory decoy",
+      "after": "Illusory Decoy"
+    },
+    {
+      "id": "arcane_miasma_cloud",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Miasma cloud",
+      "after": "Miasma Cloud"
+    },
+    {
+      "id": "arcane_override_undead",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Override undead",
+      "after": "Override Undead"
+    },
+    {
+      "id": "arcane_summon_elemental",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Summon elemental",
+      "after": "Summon Elemental"
+    },
+    {
+      "id": "arcane_waypoint",
+      "source": "data/draft-spells/lvl-3-arcane-spells.yaml",
+      "before": "Waypoint",
+      "after": "Waypoint"
+    },
+    {
+      "id": "mystic_disenchantment_ritual",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Disenchantment ritual",
+      "after": "Disenchantment Ritual"
+    },
+    {
+      "id": "mystic_enchantment_of_the_moon",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Enchantment of the moon",
+      "after": "Enchantment of the Moon"
+    },
+    {
+      "id": "mystic_force_invocation",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Force invocation",
+      "after": "Force Invocation"
+    },
+    {
+      "id": "mystic_lightning_crystal",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Lightning crystal",
+      "after": "Lightning Crystal"
+    },
+    {
+      "id": "mystic_regeneration",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Regeneration",
+      "after": "Regeneration"
+    },
+    {
+      "id": "mystic_rune_of_power",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Rune of power",
+      "after": "Rune of Power"
+    },
+    {
+      "id": "mystic_shroud_of_illusion",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Shroud of illusion",
+      "after": "Shroud of Illusion"
+    },
+    {
+      "id": "mystic_threads_of_magic",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Threads of magic",
+      "after": "Threads of Magic"
+    },
+    {
+      "id": "mystic_wield_the_lightning",
+      "source": "data/draft-spells/lvl-3-mystic-spells.yaml",
+      "before": "Wield the lightning",
+      "after": "Wield the Lightning"
+    },
+    {
+      "id": "oath_binding",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Binding",
+      "after": "Binding"
+    },
+    {
+      "id": "oath_blessing_of_fire",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Blessing of fire",
+      "after": "Blessing of Fire"
+    },
+    {
+      "id": "oath_brimstone_projectile",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Brimstone projectile",
+      "after": "Brimstone Projectile"
+    },
+    {
+      "id": "oath_channel_power",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Channel power",
+      "after": "Channel Power"
+    },
+    {
+      "id": "oath_i_forsake_you",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "I forsake you",
+      "after": "I Forsake You"
+    },
+    {
+      "id": "oath_invoke_elder_magic",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Invoke elder magic",
+      "after": "Invoke Elder Magic"
+    },
+    {
+      "id": "oath_favor_the_gods",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Favor the gods",
+      "after": "Favor the Gods"
+    },
+    {
+      "id": "oath_ritual_of_healing",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Ritual of healing",
+      "after": "Ritual of Healing"
+    },
+    {
+      "id": "oath_sojourn",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Sojourn",
+      "after": "Sojourn"
+    },
+    {
+      "id": "oath_soulpyre",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Soulpyre",
+      "after": "Soulpyre"
+    },
+    {
+      "id": "oath_spirit_bombard",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Spirit bombard",
+      "after": "Spirit Bombard"
+    },
+    {
+      "id": "oath_6th_sense_invocation",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "6th sense invocation",
+      "after": "6th Sense Invocation"
+    },
+    {
+      "id": "oath_warding_rune",
+      "source": "data/draft-spells/lvl-3-oath-spells.yaml",
+      "before": "Warding rune",
+      "after": "Warding Rune"
+    },
+    {
+      "id": "occult_aspect_of_the_weaver",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Aspect of the weaver",
+      "after": "Aspect of the Weaver"
+    },
+    {
+      "id": "occult_bestow_affliction",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Bestow affliction",
+      "after": "Bestow Affliction"
+    },
+    {
+      "id": "occult_curse_of_failure",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Curse of failure",
+      "after": "Curse of Failure"
+    },
+    {
+      "id": "occult_eldritch_bolt",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Eldritch bolt",
+      "after": "Eldritch Bolt"
+    },
+    {
+      "id": "occult_living_chains",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Living chains",
+      "after": "Living Chains"
+    },
+    {
+      "id": "occult_ride_the_lightning",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Ride the lightning",
+      "after": "Ride the Lightning"
+    },
+    {
+      "id": "occult_meld_to_the_void",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Meld to the void",
+      "after": "Meld to the Void"
+    },
+    {
+      "id": "occult_steal_essence",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Steal essence",
+      "after": "Steal Essence"
+    },
+    {
+      "id": "occult_vomit_bees",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Vomit bees",
+      "after": "Vomit Bees"
+    },
+    {
+      "id": "occult_warp_lightning",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Warp lightning",
+      "after": "Warp Lightning"
+    },
+    {
+      "id": "occult_compel",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Compel",
+      "after": "Compel"
+    },
+    {
+      "id": "occult_dragon_aspect_rolling_breath",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Dragon aspect: rolling breath",
+      "after": "Dragon Aspect: Rolling Breath"
+    },
+    {
+      "id": "occult_dragon_aspect_scales",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Dragon aspect: Scales",
+      "after": "Dragon Aspect: Scales"
+    },
+    {
+      "id": "occult_dragon_aspect_wings",
+      "source": "data/draft-spells/lvl-3-occult-spells.yaml",
+      "before": "Dragon aspect: Wings",
+      "after": "Dragon Aspect: Wings"
+    },
+    {
+      "id": "arcane_accelerate",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Accelerate",
+      "after": "Accelerate"
+    },
+    {
+      "id": "arcane_animate_item",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Animate item",
+      "after": "Animate Item"
+    },
+    {
+      "id": "arcane_enervation",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Arcane enervation",
+      "after": "Arcane Enervation"
+    },
+    {
+      "id": "arcane_gauntlet",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Arcane gauntlet",
+      "after": "Arcane Gauntlet"
+    },
+    {
+      "id": "arcane_arcfire",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Arcfire",
+      "after": "Arcfire"
+    },
+    {
+      "id": "arcane_artifate",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Artifate",
+      "after": "Artifate"
+    },
+    {
+      "id": "arcane_cloak_of_masks",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Cloak of masks",
+      "after": "Cloak of Masks"
+    },
+    {
+      "id": "arcane_concealment_rune",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Concealment rune",
+      "after": "Concealment Rune"
+    },
+    {
+      "id": "arcane_conjure_arcane_capture_circle",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Conjure arcane capture circle",
+      "after": "Conjure Arcane Capture Circle"
+    },
+    {
+      "id": "arcane_crush",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Crush",
+      "after": "Crush"
+    },
+    {
+      "id": "arcane_dagger_swarm",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Dagger swarm",
+      "after": "Dagger Swarm"
+    },
+    {
+      "id": "arcane_direfrost",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Direfrost",
+      "after": "Direfrost"
+    },
+    {
+      "id": "arcane_electrify",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Electrify",
+      "after": "Electrify"
+    },
+    {
+      "id": "arcane_levitate",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Levitate",
+      "after": "Levitate"
+    },
+    {
+      "id": "arcane_lull",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Lull",
+      "after": "Lull"
+    },
+    {
+      "id": "arcane_fascination",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Fascination",
+      "after": "Fascination"
+    },
+    {
+      "id": "arcane_necrotic_pulse",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Necrotic pulse",
+      "after": "Necrotic Pulse"
+    },
+    {
+      "id": "arcane_shielding_rune",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Shielding rune",
+      "after": "Shielding Rune"
+    },
+    {
+      "id": "arcane_siphon",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Siphon",
+      "after": "Siphon"
+    },
+    {
+      "id": "arcane_supercharge_projectile",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Supercharge projectile",
+      "after": "Supercharge Projectile"
+    },
+    {
+      "id": "arcane_transpose",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Transpose",
+      "after": "Transpose"
+    },
+    {
+      "id": "arcane_undead_ghoul",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Undead Ghoul",
+      "after": "Undead Ghoul"
+    },
+    {
+      "id": "arcane_weaken",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Weaken",
+      "after": "Weaken"
+    },
+    {
+      "id": "arcane_raise_zombies",
+      "source": "data/draft-spells/lvl-4-arcane-spells.yaml",
+      "before": "Raise zombies",
+      "after": "Raise Zombies"
+    },
+    {
+      "id": "mystic_druidic_shapeshift",
+      "source": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "before": "Druidic shapeshift",
+      "after": "Druidic Shapeshift"
+    },
+    {
+      "id": "mystic_necrofungus",
+      "source": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "before": "Necrofungus",
+      "after": "Necrofungus"
+    },
+    {
+      "id": "mystic_primordial_roar",
+      "source": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "before": "Primordial roar",
+      "after": "Primordial Roar"
+    },
+    {
+      "id": "mystic_spirit_slash",
+      "source": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "before": "Spirit slash",
+      "after": "Spirit Slash"
+    },
+    {
+      "id": "mystic_spirit_wings",
+      "source": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "before": "Spirit wings",
+      "after": "Spirit Wings"
+    },
+    {
+      "id": "mystic_communion_of_the_moon",
+      "source": "data/draft-spells/lvl-4-mystic-spells.yaml",
+      "before": "Communion of the moon",
+      "after": "Communion of the Moon"
+    },
+    {
+      "id": "oath_brand",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Brand",
+      "after": "Brand"
+    },
+    {
+      "id": "oath_clarity",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Clarity",
+      "after": "Clarity"
+    },
+    {
+      "id": "oath_colossal_weapon",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Colossal weapon",
+      "after": "Colossal Weapon"
+    },
+    {
+      "id": "oath_major_blessing",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Major blessing",
+      "after": "Major Blessing"
+    },
+    {
+      "id": "oath_major_curse",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Major Curse",
+      "after": "Major Curse"
+    },
+    {
+      "id": "oath_greater_heal",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Greater heal",
+      "after": "Greater Heal"
+    },
+    {
+      "id": "oath_keening",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Keening",
+      "after": "Keening"
+    },
+    {
+      "id": "oath_weigh_soul",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Weigh soul",
+      "after": "Weigh Soul"
+    },
+    {
+      "id": "oath_power_word_messenger",
+      "source": "data/draft-spells/lvl-4-oath-spells.yaml",
+      "before": "Power word: Messenger",
+      "after": "Power Word: Messenger"
+    },
+    {
+      "id": "occult_command_lesser_being",
+      "source": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "before": "Command lesser being",
+      "after": "Command Lesser Being"
+    },
+    {
+      "id": "occult_overwhelming_recollection",
+      "source": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "before": "Overwhelming recollection",
+      "after": "Overwhelming Recollection"
+    },
+    {
+      "id": "occult_dragon_aspect_great_claw",
+      "source": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "before": "Dragon aspect: Great claw",
+      "after": "Dragon Aspect: Great Claw"
+    },
+    {
+      "id": "occult_harvest",
+      "source": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "before": "Occult Harvest",
+      "after": "Occult Harvest"
+    },
+    {
+      "id": "occult_dragon_aspect_jaws_of_death",
+      "source": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "before": "Dragon aspect: Jaws of death",
+      "after": "Dragon Aspect: Jaws of Death"
+    },
+    {
+      "id": "occult_eldritch_infestation",
+      "source": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "before": "Eldritch infestation",
+      "after": "Eldritch Infestation"
+    },
+    {
+      "id": "occult_draconic_blood_communion_ritual",
+      "source": "data/draft-spells/lvl-4-occult-spells.yaml",
+      "before": "Draconic blood communion ritual",
+      "after": "Draconic Blood Communion Ritual"
+    },
+    {
+      "id": "arcane_bombardment",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Arcane bombardment",
+      "after": "Arcane Bombardment"
+    },
+    {
+      "id": "arcane_chains",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Arcane chains",
+      "after": "Arcane Chains"
+    },
+    {
+      "id": "arcane_crown",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Arcane crown",
+      "after": "Arcane Crown"
+    },
+    {
+      "id": "arcane_reconstruction",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Arcane reconstruction",
+      "after": "Arcane Reconstruction"
+    },
+    {
+      "id": "arcane_decentralize_karma",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Decentralize karma",
+      "after": "Decentralize Karma"
+    },
+    {
+      "id": "arcane_doomcharge",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Doomcharge",
+      "after": "Doomcharge"
+    },
+    {
+      "id": "arcane_enchant_fear",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Enchant: Fear",
+      "after": "Enchant: Fear"
+    },
+    {
+      "id": "arcane_enchant_madness",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Enchant: Madness",
+      "after": "Enchant: Madness"
+    },
+    {
+      "id": "arcane_enchant_rage",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Enchant: Rage",
+      "after": "Enchant: Rage"
+    },
+    {
+      "id": "arcane_ethereal_gate",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Ethereal gate",
+      "after": "Ethereal Gate"
+    },
+    {
+      "id": "arcane_elder_direfrost",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Elder direfrost",
+      "after": "Elder Direfrost"
+    },
+    {
+      "id": "arcane_greater_geomancy",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Greater geomancy",
+      "after": "Greater Geomancy"
+    },
+    {
+      "id": "arcane_greater_windbinding",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Greater windbinding",
+      "after": "Greater Windbinding"
+    },
+    {
+      "id": "arcane_hemomancy_touch",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Hemomancy touch",
+      "after": "Hemomancy Touch"
+    },
+    {
+      "id": "arcane_spectral_blade_array",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Spectral blade array",
+      "after": "Spectral Blade Array"
+    },
+    {
+      "id": "arcane_mage_knight_armor",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Mage knight armor",
+      "after": "Mage Knight Armor"
+    },
+    {
+      "id": "arcane_metamancy_arcana",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Metamancy arcana",
+      "after": "Metamancy Arcana"
+    },
+    {
+      "id": "arcane_necromantic_plague",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Necromantic plague",
+      "after": "Necromantic Plague"
+    },
+    {
+      "id": "arcane_polarize",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Polarize",
+      "after": "Polarize"
+    },
+    {
+      "id": "arcane_scry",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Scry",
+      "after": "Scry"
+    },
+    {
+      "id": "arcane_siege_golem",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Siege golem",
+      "after": "Siege Golem"
+    },
+    {
+      "id": "arcane_shadow_apparition",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Shadow apparition",
+      "after": "Shadow Apparition"
+    },
+    {
+      "id": "arcane_skeletal_servant",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Skeletal servant",
+      "after": "Skeletal Servant"
+    },
+    {
+      "id": "arcane_yterpolate",
+      "source": "data/draft-spells/lvl-5-arcane-spells.yaml",
+      "before": "Yterpolate",
+      "after": "Yterpolate"
+    },
+    {
+      "id": "mystic_resonance",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Mystic resonance",
+      "after": "Mystic Resonance"
+    },
+    {
+      "id": "mystic_primal_bite",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Primal bite",
+      "after": "Primal Bite"
+    },
+    {
+      "id": "mystic_power_word_alchemia",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Power word: Alchemia",
+      "after": "Power Word: Alchemia"
+    },
+    {
+      "id": "mystic_soul_lantern",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Soul lantern",
+      "after": "Soul Lantern"
+    },
+    {
+      "id": "mystic_storm",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Storm",
+      "after": "Storm"
+    },
+    {
+      "id": "mystic_worldtree_root_whispers",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Worldtree Root-whispers",
+      "after": "Worldtree Root-Whispers"
+    },
+    {
+      "id": "mystic_seal",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Mystic seal",
+      "after": "Mystic Seal"
+    },
+    {
+      "id": "mystic_soul_strike",
+      "source": "data/draft-spells/lvl-5-mystic-spells.yaml",
+      "before": "Soul strike",
+      "after": "Soul Strike"
+    },
+    {
+      "id": "oath_earthshatter",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Earthshatter",
+      "after": "Earthshatter"
+    },
+    {
+      "id": "oath_frostsworn_oath",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Frostsworn oath",
+      "after": "Frostsworn Oath"
+    },
+    {
+      "id": "oath_deathlessness",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Deathlessness",
+      "after": "Deathlessness"
+    },
+    {
+      "id": "oath_stormcloak",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Stormcloak",
+      "after": "Stormcloak"
+    },
+    {
+      "id": "oath_summon_infernal_flame",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Summon infernal flame",
+      "after": "Summon Infernal Flame"
+    },
+    {
+      "id": "oath_power_word_might",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Power word: might",
+      "after": "Power Word: Might"
+    },
+    {
+      "id": "oath_power_word_shield",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Power word: shield",
+      "after": "Power Word: Shield"
+    },
+    {
+      "id": "oath_prayer_of_life",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Prayer of life",
+      "after": "Prayer of Life"
+    },
+    {
+      "id": "oath_prayer_of_restoration",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Prayer of restoration",
+      "after": "Prayer of Restoration"
+    },
+    {
+      "id": "oath_wield_sunray",
+      "source": "data/draft-spells/lvl-5-oath-spells.yaml",
+      "before": "Wield sunray",
+      "after": "Wield Sunray"
+    },
+    {
+      "id": "occult_burn_karmic_aura",
+      "source": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "before": "Burn karmic aura",
+      "after": "Burn Karmic Aura"
+    },
+    {
+      "id": "occult_outer_dark_invocation",
+      "source": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "before": "Outer dark invocation",
+      "after": "Outer Dark Invocation"
+    },
+    {
+      "id": "occult_pseudolycanthropy",
+      "source": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "before": "Pseudolycanthropy",
+      "after": "Pseudolycanthropy"
+    },
+    {
+      "id": "occult_power_word_contract",
+      "source": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "before": "Power word: Contract",
+      "after": "Power Word: Contract"
+    },
+    {
+      "id": "occult_shadowwarp",
+      "source": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "before": "Shadowwarp",
+      "after": "Shadowwarp"
+    },
+    {
+      "id": "occult_hemomancy",
+      "source": "data/draft-spells/lvl-5-occult-spells.yaml",
+      "before": "Hemomancy",
+      "after": "Hemomancy"
+    },
+    {
+      "id": "arcane_afterimage",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Afterimage",
+      "after": "Afterimage"
+    },
+    {
+      "id": "arcane_copy",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Arcane copy",
+      "after": "Arcane Copy"
+    },
+    {
+      "id": "arcane_jar",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Arcane jar",
+      "after": "Arcane Jar"
+    },
+    {
+      "id": "arcane_archstone_rune",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Archstone rune",
+      "after": "Archstone Rune"
+    },
+    {
+      "id": "arcane_balefire",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Balefire",
+      "after": "Balefire"
+    },
+    {
+      "id": "arcane_create_greater_undead",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Create greater undead",
+      "after": "Create Greater Undead"
+    },
+    {
+      "id": "arcane_crystallize",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Crystallize",
+      "after": "Crystallize"
+    },
+    {
+      "id": "arcane_greater_divination",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Greater divination",
+      "after": "Greater Divination"
+    },
+    {
+      "id": "arcane_summon_greater_elemental",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Summon greater elemental",
+      "after": "Summon Greater Elemental"
+    },
+    {
+      "id": "arcane_illusory_realm",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Illusory realm",
+      "after": "Illusory Realm"
+    },
+    {
+      "id": "arcane_lesser_chronomancy",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Lesser chronomancy",
+      "after": "Lesser Chronomancy"
+    },
+    {
+      "id": "arcane_mana_prion",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Mana-prion",
+      "after": "Mana-Prion"
+    },
+    {
+      "id": "arcane_master_weapon_enchantment",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Master weapon enchantment",
+      "after": "Master Weapon Enchantment"
+    },
+    {
+      "id": "arcane_mind_override",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Mind override",
+      "after": "Mind Override"
+    },
+    {
+      "id": "arcane_necrofex",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Necrofex",
+      "after": "Necrofex"
+    },
+    {
+      "id": "arcane_obliviate",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Obliviate",
+      "after": "Obliviate"
+    },
+    {
+      "id": "arcane_psychomancy",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Psychomancy",
+      "after": "Psychomancy"
+    },
+    {
+      "id": "arcane_psychometry",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Psychometry",
+      "after": "Psychometry"
+    },
+    {
+      "id": "arcane_rune_of_reflection",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Rune of reflection",
+      "after": "Rune of Reflection"
+    },
+    {
+      "id": "arcane_soulbeam_arcana",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Soulbeam arcana",
+      "after": "Soulbeam Arcana"
+    },
+    {
+      "id": "arcane_structure",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Structure",
+      "after": "Structure"
+    },
+    {
+      "id": "arcane_subdomain",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Subdomain",
+      "after": "Subdomain"
+    },
+    {
+      "id": "arcane_summon_cosmic_trigon",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Summon cosmic trigon",
+      "after": "Summon Cosmic Trigon"
+    },
+    {
+      "id": "arcane_teleportation_circle",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Teleportation circle",
+      "after": "Teleportation Circle"
+    },
+    {
+      "id": "arcane_tap_the_all_mind",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Tap the All-Mind",
+      "after": "Tap the All-Mind"
+    },
+    {
+      "id": "arcane_true_blink",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "True blink",
+      "after": "True Blink"
+    },
+    {
+      "id": "arcane_unravel_arcane_threads",
+      "source": "data/draft-spells/lvl-6-arcane-spells.yaml",
+      "before": "Unravel arcane threads",
+      "after": "Unravel Arcane Threads"
+    },
+    {
+      "id": "mystic_bestow_primordial_spark",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Bestow primordial spark",
+      "after": "Bestow Primordial Spark"
+    },
+    {
+      "id": "mystic_elder_rune_of_binding",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Elder rune of binding",
+      "after": "Elder Rune of Binding"
+    },
+    {
+      "id": "mystic_go_unseen",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Go unseen",
+      "after": "Go Unseen"
+    },
+    {
+      "id": "mystic_power_word_freeze",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Power word: Freeze",
+      "after": "Power Word: Freeze"
+    },
+    {
+      "id": "mystic_power_word_grow",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Power word: Grow",
+      "after": "Power Word: Grow"
+    },
+    {
+      "id": "mystic_power_word_rust",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Power word: Rust",
+      "after": "Power Word: Rust"
+    },
+    {
+      "id": "mystic_channel_the_cosmos",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Channel the cosmos",
+      "after": "Channel the Cosmos"
+    },
+    {
+      "id": "mystic_primordial_strength",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Primordial strength",
+      "after": "Primordial Strength"
+    },
+    {
+      "id": "mystic_sever_fate",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Sever fate",
+      "after": "Sever Fate"
+    },
+    {
+      "id": "mystic_soulrip",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Soulrip",
+      "after": "Soulrip"
+    },
+    {
+      "id": "mystic_the_great_mist",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "The great mist",
+      "after": "The Great Mist"
+    },
+    {
+      "id": "mystic_fae_circle",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Fae circle",
+      "after": "Fae Circle"
+    },
+    {
+      "id": "mystic_ironwood_ceremony",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Ironwood ceremony",
+      "after": "Ironwood Ceremony"
+    },
+    {
+      "id": "mystic_rile_dark_spirits",
+      "source": "data/draft-spells/lvl-6-mystic-spells.yaml",
+      "before": "Rile dark spirits",
+      "after": "Rile Dark Spirits"
+    },
+    {
+      "id": "oath_avatar",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Avatar",
+      "after": "Avatar"
+    },
+    {
+      "id": "oath_consecrate",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Consecrate",
+      "after": "Consecrate"
+    },
+    {
+      "id": "oath_divine_smite",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Divine smite",
+      "after": "Divine Smite"
+    },
+    {
+      "id": "oath_forsake_to_outer_darkness",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Forsake to outer darkness",
+      "after": "Forsake to Outer Darkness"
+    },
+    {
+      "id": "oath_greater_bless",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Greater bless",
+      "after": "Greater Bless"
+    },
+    {
+      "id": "oath_greater_curse",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Greater Curse",
+      "after": "Greater Curse"
+    },
+    {
+      "id": "oath_intervention",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Intervention",
+      "after": "Intervention"
+    },
+    {
+      "id": "oath_last_stand",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Last stand",
+      "after": "Last Stand"
+    },
+    {
+      "id": "oath_negate",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Negate",
+      "after": "Negate"
+    },
+    {
+      "id": "oath_power_word_audience",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Audience",
+      "after": "Power Word: Audience"
+    },
+    {
+      "id": "oath_power_word_banish",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Banish",
+      "after": "Power Word: Banish"
+    },
+    {
+      "id": "oath_power_word_dream",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Dream",
+      "after": "Power Word: Dream"
+    },
+    {
+      "id": "oath_power_word_fear",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Fear",
+      "after": "Power Word: Fear"
+    },
+    {
+      "id": "oath_power_word_force",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Force",
+      "after": "Power Word: Force"
+    },
+    {
+      "id": "oath_power_word_heal",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Heal",
+      "after": "Power Word: Heal"
+    },
+    {
+      "id": "oath_power_word_ignite",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Ignite",
+      "after": "Power Word: Ignite"
+    },
+    {
+      "id": "oath_power_word_order",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Order",
+      "after": "Power Word: Order"
+    },
+    {
+      "id": "oath_power_word_perish",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Power word: Perish",
+      "after": "Power Word: Perish"
+    },
+    {
+      "id": "oath_resurrect",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Resurrect",
+      "after": "Resurrect"
+    },
+    {
+      "id": "oath_today_you_ascend",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Today you ascend!",
+      "after": "Today You Ascend!"
+    },
+    {
+      "id": "oath_wrath",
+      "source": "data/draft-spells/lvl-6-oath-spells.yaml",
+      "before": "Wrath",
+      "after": "Wrath"
+    },
+    {
+      "id": "occult_beacon",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Beacon",
+      "after": "Beacon"
+    },
+    {
+      "id": "occult_bind_wraith",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Bind wraith",
+      "after": "Bind Wraith"
+    },
+    {
+      "id": "occult_chaos_flame",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Chaos flame",
+      "after": "Chaos Flame"
+    },
+    {
+      "id": "occult_chaos_mutation",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Chaos mutation",
+      "after": "Chaos Mutation"
+    },
+    {
+      "id": "occult_power_word_nightmare",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Power word: Nightmare",
+      "after": "Power Word: Nightmare"
+    },
+    {
+      "id": "occult_power_word_reap",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Power word: Reap",
+      "after": "Power Word: Reap"
+    },
+    {
+      "id": "occult_power_word_rot",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Power word: Rot",
+      "after": "Power Word: Rot"
+    },
+    {
+      "id": "occult_power_word_undeath",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Power word: Undeath",
+      "after": "Power Word: Undeath"
+    },
+    {
+      "id": "occult_power_word_charm",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Power word: Charm",
+      "after": "Power Word: Charm"
+    },
+    {
+      "id": "occult_remember_me_when_you_ascend",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Remember me when you ascend",
+      "after": "Remember Me When You Ascend"
+    },
+    {
+      "id": "occult_vermin_form",
+      "source": "data/draft-spells/lvl-6-occult-spells.yaml",
+      "before": "Vermin-form",
+      "after": "Vermin-Form"
+    },
+    {
+      "id": "mystic_adapt",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Adapt",
+      "after": "Adapt"
+    },
+    {
+      "id": "mystic_empower",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Empower",
+      "after": "Empower"
+    },
+    {
+      "id": "mystic_claws",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Claws",
+      "after": "Claws"
+    },
+    {
+      "id": "mystic_enchant_flask",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Enchant flask",
+      "after": "Enchant Flask"
+    },
+    {
+      "id": "mystic_innervate",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Innervate",
+      "after": "Innervate"
+    },
+    {
+      "id": "mystic_rune_of_protection",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Rune of protection",
+      "after": "Rune of Protection"
+    },
+    {
+      "id": "mystic_shroud",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Shroud",
+      "after": "Shroud"
+    },
+    {
+      "id": "mystic_steal_luck",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Steal luck",
+      "after": "Steal Luck"
+    },
+    {
+      "id": "mystic_soulfire",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Soulfire",
+      "after": "Soulfire"
+    },
+    {
+      "id": "mystic_third_eye",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Third eye",
+      "after": "Third Eye"
+    },
+    {
+      "id": "mystic_wind_dash",
+      "source": "data/draft-spells/mystic-cantrips.yaml",
+      "before": "Wind dash",
+      "after": "Wind Dash"
+    },
+    {
+      "id": "oath_bless",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Bless",
+      "after": "Bless"
+    },
+    {
+      "id": "oath_bolster",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Bolster",
+      "after": "Bolster"
+    },
+    {
+      "id": "oath_chant",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Chant",
+      "after": "Chant"
+    },
+    {
+      "id": "oath_cleanse",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Cleanse",
+      "after": "Cleanse"
+    },
+    {
+      "id": "oath_condemn",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Condemn",
+      "after": "Condemn"
+    },
+    {
+      "id": "oath_guidance",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Guidance",
+      "after": "Guidance"
+    },
+    {
+      "id": "oath_strike_true",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Strike true",
+      "after": "Strike True"
+    },
+    {
+      "id": "oath_purifying_fire",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Purifying fire",
+      "after": "Purifying Fire"
+    },
+    {
+      "id": "oath_saving_grace",
+      "source": "data/draft-spells/oath-cantrips.yaml",
+      "before": "Saving grace",
+      "after": "Saving Grace"
+    },
+    {
+      "id": "occult_arc",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Arc",
+      "after": "Arc"
+    },
+    {
+      "id": "occult_bewitched_dagger",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Bewitched dagger",
+      "after": "Bewitched Dagger"
+    },
+    {
+      "id": "occult_corrode",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Corrode",
+      "after": "Corrode"
+    },
+    {
+      "id": "occult_dark_inscriptions",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Dark inscriptions",
+      "after": "Dark Inscriptions"
+    },
+    {
+      "id": "occult_darkness",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Darkness",
+      "after": "Darkness"
+    },
+    {
+      "id": "occult_devitalize",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Devitalize",
+      "after": "Devitalize"
+    },
+    {
+      "id": "occult_eldritch_blast",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Eldritch blast",
+      "after": "Eldritch Blast"
+    },
+    {
+      "id": "occult_false_image",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "False image",
+      "after": "False Image"
+    },
+    {
+      "id": "occult_fell_strike",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Fell strike",
+      "after": "Fell Strike"
+    },
+    {
+      "id": "occult_leech",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Leech",
+      "after": "Leech"
+    },
+    {
+      "id": "occult_lesser_curse",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Lesser curse",
+      "after": "Lesser Curse"
+    },
+    {
+      "id": "occult_mind_spike",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Mind-spike",
+      "after": "Mind-Spike"
+    },
+    {
+      "id": "occult_sacrifice",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Sacrifice",
+      "after": "Sacrifice"
+    },
+    {
+      "id": "occult_spark_sign",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Spark sign",
+      "after": "Spark Sign"
+    },
+    {
+      "id": "occult_spinning_disc",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Spinning disc",
+      "after": "Spinning Disc"
+    },
+    {
+      "id": "occult_spoil",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Spoil",
+      "after": "Spoil"
+    },
+    {
+      "id": "occult_spawn_spiderlings",
+      "source": "data/draft-spells/occult-cantrips.yaml",
+      "before": "Spawn spiderlings",
+      "after": "Spawn Spiderlings"
+    },
+    {
+      "id": "arcane_eye",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "arcane eye",
+      "after": "Arcane Eye"
+    },
+    {
+      "id": "arcane_hex",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "arcane hex",
+      "after": "Arcane Hex"
+    },
+    {
+      "id": "arcane_inscription",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "arcane inscription",
+      "after": "Arcane Inscription"
+    },
+    {
+      "id": "arcane_minor_illusion",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "minor illusion",
+      "after": "Minor Illusion"
+    },
+    {
+      "id": "arcane_minor_necromancy",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "minor necromancy",
+      "after": "Minor Necromancy"
+    },
+    {
+      "id": "arcane_prestidigitation",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "prestidigitation",
+      "after": "Prestidigitation"
+    },
+    {
+      "id": "arcane_ward",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "ward",
+      "after": "Ward"
+    },
+    {
+      "id": "arcane_lesser_cryomancy",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "lesser cryomancy",
+      "after": "Lesser Cryomancy"
+    },
+    {
+      "id": "arcane_lesser_ethurgy",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "lesser ethurgy",
+      "after": "Lesser Ethurgy"
+    },
+    {
+      "id": "arcane_minor_geomancy",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "minor geomancy",
+      "after": "Minor Geomancy"
+    },
+    {
+      "id": "arcane_minor_pyromancy",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "minor pyromancy",
+      "after": "Minor Pyromancy"
+    },
+    {
+      "id": "arcane_dart",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "arcane dart",
+      "after": "Arcane Dart"
+    },
+    {
+      "id": "arcane_counteract",
+      "source": "data/spells/arcane_cantrips.yaml",
+      "before": "counteract",
+      "after": "Counteract"
+    },
+    {
+      "id": "oath_votive_gem",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Votive Gem",
+      "after": "Votive Gem"
+    },
+    {
+      "id": "mystic_compass",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Compass",
+      "after": "Compass"
+    },
+    {
+      "id": "mystic_lithoresonance",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Lithoresonance",
+      "after": "Lithoresonance"
+    },
+    {
+      "id": "mystic_wind_slash",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Wind Slash",
+      "after": "Wind Slash"
+    },
+    {
+      "id": "oath_rebuke_thy_name",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Rebuke thy Name",
+      "after": "Rebuke Thy Name"
+    },
+    {
+      "id": "oath_gemstone_keenness",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Gemstone Keenness",
+      "after": "Gemstone Keenness"
+    },
+    {
+      "id": "mystic_geomantic_awareness",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Geomantic Awareness",
+      "after": "Geomantic Awareness"
+    },
+    {
+      "id": "mystic_granite_gaze",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Granite Gaze",
+      "after": "Granite Gaze"
+    },
+    {
+      "id": "mystic_barkskin",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Barkskin",
+      "after": "Barkskin"
+    },
+    {
+      "id": "oath_bestow_comfort",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Bestow Comfort",
+      "after": "Bestow Comfort"
+    },
+    {
+      "id": "occult_thornmantle",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Thornmantle",
+      "after": "Thornmantle"
+    },
+    {
+      "id": "occult_crystal_blight",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Crystal Blight",
+      "after": "Crystal Blight"
+    },
+    {
+      "id": "oath_earthen_bonds",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Earthen Bonds",
+      "after": "Earthen Bonds"
+    },
+    {
+      "id": "mystic_landmemory",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Landmemory",
+      "after": "Landmemory"
+    },
+    {
+      "id": "oath_binding_smite",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Binding Smite",
+      "after": "Binding Smite"
+    },
+    {
+      "id": "oath_stoneshell",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Stoneshell",
+      "after": "Stoneshell"
+    },
+    {
+      "id": "mystic_earthwalk",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Earthwalk",
+      "after": "Earthwalk"
+    },
+    {
+      "id": "oath_siege_stone",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Siege Stone",
+      "after": "Siege Stone"
+    },
+    {
+      "id": "mystic_one_with_the_land",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "One with the land",
+      "after": "One with the Land"
+    },
+    {
+      "id": "mystic_grasping_green",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Grasping Green",
+      "after": "Grasping Green"
+    },
+    {
+      "id": "mystic_crystal_shard",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Crystal Shard",
+      "after": "Crystal Shard"
+    },
+    {
+      "id": "oath_quake_hammer",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Quake Hammer",
+      "after": "Quake Hammer"
+    },
+    {
+      "id": "oath_seal_of_protection",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Seal of protection",
+      "after": "Seal of Protection"
+    },
+    {
+      "id": "mystic_stoneskin",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Stoneskin",
+      "after": "Stoneskin"
+    },
+    {
+      "id": "mystic_breeze_whisper",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Breeze Whisper",
+      "after": "Breeze Whisper"
+    },
+    {
+      "id": "occult_clay_simulacra",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Clay Simulacra",
+      "after": "Clay Simulacra"
+    },
+    {
+      "id": "occult_dunedash",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Dunedash",
+      "after": "Dunedash"
+    },
+    {
+      "id": "mystic_rockrise",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Rockrise",
+      "after": "Rockrise"
+    },
+    {
+      "id": "mystic_bloomheal",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Bloomheal",
+      "after": "Bloomheal"
+    },
+    {
+      "id": "arcane_crystal_prison",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Crystal Prison",
+      "after": "Crystal Prison"
+    },
+    {
+      "id": "mystic_raise_highland",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Raise Highland",
+      "after": "Raise Highland"
+    },
+    {
+      "id": "oath_brethren_unite",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Brethren unite",
+      "after": "Brethren Unite"
+    },
+    {
+      "id": "occult_malefic_mirror",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Malefic Mirror",
+      "after": "Malefic Mirror"
+    },
+    {
+      "id": "mystic_seismic_echo",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Seismic Echo",
+      "after": "Seismic Echo"
+    },
+    {
+      "id": "mystic_geomantic_ascendancy",
+      "source": "data/spells/geomancy-approved.yaml",
+      "before": "Geomantic Ascendancy",
+      "after": "Geomantic Ascendancy"
+    },
+    {
+      "id": "arcane_animate_zombie",
+      "source": "data/spells/workbook-arcane.yaml",
+      "before": "animate zombie",
+      "after": "Animate Zombie"
+    },
+    {
+      "id": "mystic_the_ard_rune",
+      "source": "data/spells/workbook-mystic.yaml",
+      "before": "the Ard rune",
+      "after": "The Ard Rune"
+    },
+    {
+      "id": "mystic_heightened_vigor",
+      "source": "data/spells/workbook-mystic.yaml",
+      "before": "heightened vigor",
+      "after": "Heightened Vigor"
+    },
+    {
+      "id": "mystic_staff_of_thorns_enchantment",
+      "source": "data/spells/workbook-mystic.yaml",
+      "before": "staff of thorns enchantment",
+      "after": "Staff of Thorns Enchantment"
+    },
+    {
+      "id": "mystic_heed_my_call",
+      "source": "data/spells/workbook-mystic.yaml",
+      "before": "heed my call",
+      "after": "Heed My Call"
+    },
+    {
+      "id": "mystic_cloud_burst",
+      "source": "data/spells/workbook-mystic.yaml",
+      "before": "cloud-burst",
+      "after": "Cloud-Burst"
+    },
+    {
+      "id": "mystic_wilt_magics",
+      "source": "data/spells/workbook-mystic.yaml",
+      "before": "wilt magics",
+      "after": "Wilt Magics"
+    },
+    {
+      "id": "oath_presence",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "presence",
+      "after": "Presence"
+    },
+    {
+      "id": "oath_silence",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "silence",
+      "after": "Silence"
+    },
+    {
+      "id": "oath_enchanted_flame",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "enchanted flame",
+      "after": "Enchanted Flame"
+    },
+    {
+      "id": "oath_rebuke",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "rebuke",
+      "after": "Rebuke"
+    },
+    {
+      "id": "oath_oath_of_the_thunderfather",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "oath of the thunderfather",
+      "after": "Oath of the Thunderfather"
+    },
+    {
+      "id": "oath_oath_of_the_sunking",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "oath of the sunking",
+      "after": "Oath of the Sunking"
+    },
+    {
+      "id": "oath_oath_of_the_penitant_one",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "oath of the penitant one",
+      "after": "Oath of the Penitent One"
+    },
+    {
+      "id": "oath_oath_of_the_burning_one",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "oath of the burning one",
+      "after": "Oath of the Burning One"
+    },
+    {
+      "id": "oath_oath_of_silver",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "oath of silver",
+      "after": "Oath of Silver"
+    },
+    {
+      "id": "oath_oath_of_the_sacrificed_seer",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "oath of the sacrificed seer",
+      "after": "Oath of the Sacrificed Seer"
+    },
+    {
+      "id": "oath_shielding_force",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "shielding force",
+      "after": "Shielding Force"
+    },
+    {
+      "id": "oath_flame_spirit",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "flame spirit",
+      "after": "Flame Spirit"
+    },
+    {
+      "id": "oath_cold_presence",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "cold presence",
+      "after": "Cold Presence"
+    },
+    {
+      "id": "oath_cold_fate_curse",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "cold fate curse",
+      "after": "Cold Fate Curse"
+    },
+    {
+      "id": "oath_hold",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "hold",
+      "after": "Hold"
+    },
+    {
+      "id": "oath_strike_dumb",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "strike dumb",
+      "after": "Strike Dumb"
+    },
+    {
+      "id": "oath_mend",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "mend",
+      "after": "Mend"
+    },
+    {
+      "id": "oath_speak_tongues",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "speak tongues",
+      "after": "Speak Tongues"
+    },
+    {
+      "id": "oath_open_eyes",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "open eyes",
+      "after": "Open Eyes"
+    },
+    {
+      "id": "oath_shield_mind",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "shield mind",
+      "after": "Shield Mind"
+    },
+    {
+      "id": "oath_the_ki_awakening_ritual",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "the Ki awakening ritual",
+      "after": "The Ki Awakening Ritual"
+    },
+    {
+      "id": "oath_deathly_presence",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "deathly presence",
+      "after": "Deathly Presence"
+    },
+    {
+      "id": "oath_power_staff",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "power staff",
+      "after": "Power Staff"
+    },
+    {
+      "id": "oath_sword_prayer",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "sword prayer",
+      "after": "Sword Prayer"
+    },
+    {
+      "id": "oath_counter_magics",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "counter magics",
+      "after": "Counter Magics"
+    },
+    {
+      "id": "oath_wrathful_thunder",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "wrathful thunder",
+      "after": "Wrathful Thunder"
+    },
+    {
+      "id": "oath_burn_magic",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "burn magic",
+      "after": "Burn Magic"
+    },
+    {
+      "id": "oath_bolster_vigor",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "bolster vigor",
+      "after": "Bolster Vigor"
+    },
+    {
+      "id": "oath_blade_blood_and_fire",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "blade blood and fire",
+      "after": "Blade Blood and Fire"
+    },
+    {
+      "id": "oath_rune_of_home",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "rune of home",
+      "after": "Rune of Home"
+    },
+    {
+      "id": "oath_rune_of_battle",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "rune of battle",
+      "after": "Rune of Battle"
+    },
+    {
+      "id": "oath_rune_of_passage",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "rune of passage",
+      "after": "Rune of Passage"
+    },
+    {
+      "id": "oath_sunspear",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "sunspear",
+      "after": "Sunspear"
+    },
+    {
+      "id": "oath_fire_take_you",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "fire take you",
+      "after": "Fire Take You"
+    },
+    {
+      "id": "oath_freeze_spirit",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "freeze spirit",
+      "after": "Freeze Spirit"
+    },
+    {
+      "id": "oath_divine_command",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "divine command",
+      "after": "Divine Command"
+    },
+    {
+      "id": "oath_willed_fist",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "willed fist",
+      "after": "Willed Fist"
+    },
+    {
+      "id": "oath_priest_staff",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "priest staff",
+      "after": "Priest Staff"
+    },
+    {
+      "id": "oath_valkyrie_strike",
+      "source": "data/spells/workbook-oath-levels-0-3.yaml",
+      "before": "valkyrie strike",
+      "after": "Valkyrie Strike"
+    },
+    {
+      "id": "oath_dream_council",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "dream council",
+      "after": "Dream Council"
+    },
+    {
+      "id": "oath_behold_the_eidolon",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "behold, the eidolon",
+      "after": "Behold, the Eidolon"
+    },
+    {
+      "id": "oath_lesser_banish",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "lesser banish",
+      "after": "Lesser Banish"
+    },
+    {
+      "id": "oath_command_element",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "command element",
+      "after": "Command Element"
+    },
+    {
+      "id": "oath_rune_of_discord",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "rune of discord",
+      "after": "Rune of Discord"
+    },
+    {
+      "id": "oath_balance_the_scales",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "balance the scales",
+      "after": "Balance the Scales"
+    },
+    {
+      "id": "oath_shield_of_faith",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "shield of faith",
+      "after": "Shield of Faith"
+    },
+    {
+      "id": "oath_spirit_armor",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "spirit armor",
+      "after": "Spirit Armor"
+    },
+    {
+      "id": "oath_spirit_cloak",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "spirit cloak",
+      "after": "Spirit Cloak"
+    },
+    {
+      "id": "oath_graceful_denial",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "graceful denial",
+      "after": "Graceful Denial"
+    },
+    {
+      "id": "oath_curse_of_spite",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "curse of spite",
+      "after": "Curse of Spite"
+    },
+    {
+      "id": "oath_blessed_strike",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "blessed strike",
+      "after": "Blessed Strike"
+    },
+    {
+      "id": "oath_oath_and_blessing_of_the_frostsworn",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "oath and blessing of the frostsworn",
+      "after": "Oath and Blessing of the Frostsworn"
+    },
+    {
+      "id": "oath_oath_and_blessing_of_the_forgefather",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "oath and blessing of the forgefather",
+      "after": "Oath and Blessing of the Forgefather"
+    },
+    {
+      "id": "oath_oath_and_blessing_of_the_raven",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "oath and blessing of the raven",
+      "after": "Oath and Blessing of the Raven"
+    },
+    {
+      "id": "oath_oath_and_blessing_of_the_mad_saint",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "oath and blessing of the mad saint",
+      "after": "Oath and Blessing of the Mad Saint"
+    },
+    {
+      "id": "oath_oath_and_blessing_of_the_stormcaller",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "oath and blessing of the stormcaller",
+      "after": "Oath and Blessing of the Stormcaller"
+    },
+    {
+      "id": "oath_oath_and_blessing_of_the_world_tree",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "oath and blessing of the world tree",
+      "after": "Oath and Blessing of the World Tree"
+    },
+    {
+      "id": "oath_grimspeak",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "grimspeak",
+      "after": "Grimspeak"
+    },
+    {
+      "id": "oath_shattering_force",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "shattering force",
+      "after": "Shattering Force"
+    },
+    {
+      "id": "oath_spirit_sight",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "spirit sight",
+      "after": "Spirit Sight"
+    },
+    {
+      "id": "oath_rune_of_chains",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "rune of chains",
+      "after": "Rune of Chains"
+    },
+    {
+      "id": "oath_stormstrike",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "stormstrike",
+      "after": "Stormstrike"
+    },
+    {
+      "id": "oath_doom",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "doom",
+      "after": "Doom"
+    },
+    {
+      "id": "oath_holy_blade",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "holy blade",
+      "after": "Holy Blade"
+    },
+    {
+      "id": "oath_brimstone_blade",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "brimstone blade",
+      "after": "Brimstone Blade"
+    },
+    {
+      "id": "oath_dark_blade",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "dark blade",
+      "after": "Dark Blade"
+    },
+    {
+      "id": "oath_spirit_blade",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "spirit blade",
+      "after": "Spirit Blade"
+    },
+    {
+      "id": "oath_wine_ritual",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "wine ritual",
+      "after": "Wine Ritual"
+    },
+    {
+      "id": "oath_sunspike",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "sunspike",
+      "after": "Sunspike"
+    },
+    {
+      "id": "oath_oak_priests_staff",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "oak priests staff",
+      "after": "Oak Priest's Staff"
+    },
+    {
+      "id": "oath_banish",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "banish",
+      "after": "Banish"
+    },
+    {
+      "id": "oath_power_word_halt",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "power word: halt",
+      "after": "Power Word: Halt"
+    },
+    {
+      "id": "oath_channel_energies",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "channel energies",
+      "after": "Channel Energies"
+    },
+    {
+      "id": "oath_deny",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "deny",
+      "after": "Deny"
+    },
+    {
+      "id": "oath_know_thyself",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "know thyself",
+      "after": "Know Thyself"
+    },
+    {
+      "id": "oath_curse_of_plague",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "curse of plague",
+      "after": "Curse of Plague"
+    },
+    {
+      "id": "oath_impose_terrain",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "impose terrain",
+      "after": "Impose Terrain"
+    },
+    {
+      "id": "oath_power_word_truth",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "power word: Truth",
+      "after": "Power Word: Truth"
+    },
+    {
+      "id": "oath_power_word_life",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "power word: Life",
+      "after": "Power Word: Life"
+    },
+    {
+      "id": "oath_blinding_radiant_light",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "blinding radiant light",
+      "after": "Blinding Radiant Light"
+    },
+    {
+      "id": "oath_ring_of_candles",
+      "source": "data/spells/workbook-oath-levels-4-6.yaml",
+      "before": "ring of candles",
+      "after": "Ring of Candles"
+    },
+    {
+      "id": "occult_moon_presence",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "moon presence",
+      "after": "Moon Presence"
+    },
+    {
+      "id": "occult_rune_of_destruction",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "rune of destruction",
+      "after": "Rune of Destruction"
+    },
+    {
+      "id": "occult_consume",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "consume",
+      "after": "Consume"
+    },
+    {
+      "id": "occult_sign_of_magic",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "sign of magic",
+      "after": "Sign of Magic"
+    },
+    {
+      "id": "occult_spectral_hands",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "spectral hands",
+      "after": "Spectral Hands"
+    },
+    {
+      "id": "occult_forbidden_rune_of_insight",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "forbidden rune of insight",
+      "after": "Forbidden Rune of Insight"
+    },
+    {
+      "id": "occult_control_force",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "control force",
+      "after": "Control Force"
+    },
+    {
+      "id": "occult_blood_spell_invocatio",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "blood spell invocatio",
+      "after": "Blood Spell Invocatio"
+    },
+    {
+      "id": "occult_beastly_transmutation",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "beastly transmutation",
+      "after": "Beastly Transmutation"
+    },
+    {
+      "id": "occult_ogs_rune_of_battle",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "ogs rune of battle",
+      "after": "Og's Rune of Battle"
+    },
+    {
+      "id": "occult_warp_wand",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "warp wand",
+      "after": "Warp Wand"
+    },
+    {
+      "id": "occult_seeking_spark",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "seeking spark",
+      "after": "Seeking Spark"
+    },
+    {
+      "id": "occult_dark_barrage",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "dark barrage",
+      "after": "Dark Barrage"
+    },
+    {
+      "id": "occult_conjure_webs",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "conjure webs",
+      "after": "Conjure Webs"
+    },
+    {
+      "id": "occult_black_page_curse",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "black page curse",
+      "after": "Black Page Curse"
+    },
+    {
+      "id": "occult_phantasmal_force",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "phantasmal force",
+      "after": "Phantasmal Force"
+    },
+    {
+      "id": "occult_jackal_spirits_todo",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "jackal spirits. todo",
+      "after": "Jackal Spirits. TODO"
+    },
+    {
+      "id": "occult_burst_shards",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "burst shards",
+      "after": "Burst Shards"
+    },
+    {
+      "id": "occult_shadow_blink",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "shadow blink",
+      "after": "Shadow Blink"
+    },
+    {
+      "id": "occult_necrotic_curse",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "necrotic curse",
+      "after": "Necrotic Curse"
+    },
+    {
+      "id": "occult_occult_curse",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "occult curse",
+      "after": "Occult Curse"
+    },
+    {
+      "id": "occult_raise_occult_skeleton",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "raise occult skeleton",
+      "after": "Raise Occult Skeleton"
+    },
+    {
+      "id": "occult_occult_binding_curse",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "occult binding curse",
+      "after": "Occult Binding Curse"
+    },
+    {
+      "id": "occult_occult_scroll",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "occult scroll",
+      "after": "Occult Scroll"
+    },
+    {
+      "id": "occult_bound_imp",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "bound imp",
+      "after": "Bound Imp"
+    },
+    {
+      "id": "occult_infuse_flask",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "infuse flask",
+      "after": "Infuse Flask"
+    },
+    {
+      "id": "occult_mage_skull_ritual",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "mage skull ritual",
+      "after": "Mage Skull Ritual"
+    },
+    {
+      "id": "occult_diviners_skull_enchantment",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "diviners skull enchantment",
+      "after": "Diviner's Skull Enchantment"
+    },
+    {
+      "id": "occult_power_word_flash",
+      "source": "data/spells/workbook-occult.yaml",
+      "before": "power word: Flash",
+      "after": "Power Word: Flash"
+    }
+  ]
+}

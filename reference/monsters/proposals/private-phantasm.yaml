@@ -1,0 +1,20 @@
+status: Pending author review; not a current creature or approved summon
+owner_review:
+  source: spell-review/creature-source-spells.yaml
+  group: Creature-source spells
+  name: Private Phantasm
+statblock:
+  name: Phantasm
+  meta: null
+  ac: null
+  hp: null
+  block: null
+  speed: null
+  abilities: null
+  traits:
+  - name: Phantasm
+    effect: Any creature that sees the phantasm may attempt to disbelieve it as an action, making an Intelligence
+      save. On a success, the phantasm disappears and no longer exists for that creature.
+  actions: null
+notes: Null fields need author-supplied values. This staging file is outside the site; promote a completed profile
+  into a canonical monster-family YAML only after approval.

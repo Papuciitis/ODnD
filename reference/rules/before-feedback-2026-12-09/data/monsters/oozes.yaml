@@ -1,0 +1,806 @@
+section: monsters
+entries:
+- name: Coalescent Ooze
+  group: Chronica · Creatures/Desert
+  reference: Chronica Tales of Custead pt.2 / Creatures/Desert / entity 30713
+  meta: Medium Ooze
+  ac: '6'
+  hp: '150'
+  speed: 20 ft; climb 20 ft
+  abilities:
+    str: '16'
+    dex: '4'
+    con: '20'
+    int: '1'
+    wis: '8'
+    cha: '1'
+  traits:
+  - name: Arcane Absorption
+    description: |-
+      Whenever the ooze is subjected to damage caused by magic it takes no damage and instead regains a number of hit points equal to the damage dealt.
+  - name: Engulf
+    description: |-
+      The ooze moves up to its speed. While doing so it can enter the spaces of creatures its size or smaller. Whenever the ooze enters a creature's space the creature must make a DC 15 Dexterity saving throw. On a successful save the creature can choose to be pushed 5 feet back or to the side of the ooze. A creature that chooses not to be pushed suffers the consequences of a failed saving throw. On a failed save the ooze enters the creature's space and the creature takes 10 (3d6) acid damage and is engulfed. The engulfed creature is Pinned and takes 21 (6d6) acid damage at the start of each of the ooze's turns. When the ooze moves the engulfed creature moves with it. An engulfed creature can try to escape by taking an action to make a DC 15 Strength check. On a success the creature escapes and enters a space of its choice within 5 feet of the ooze.
+  - name: "Amorphous"
+    description: The ooze can move through a space as narrow as 1 inch wide without squeezing.
+  - name: Transparent
+    description: |-
+      Even when the ooze is in plain sight it takes a successful DC 15 Wisdom (Perception) check to spot a cube that has neither moved nor attacked. A creature that tries to enter the cube's space while unaware of the cube is surprised by the cube.
+  - name: Enlarge
+    description: |-
+      The ooze can use its bonus action to make itself twice as large, becoming a Large creature.
+  actions:
+  - name: Pseudopod (2x)
+    description: 'Attack +6 to hit; Block DC 14. Reach/range: 5 ft. Unblocked strike: 1d6+3 + 3d6 Bludgeoning +
+      Acid.'
+  description: |-
+    Blindsight 60 ft.,
+    Passive Perception 10,
+    Languages ----
+    CR 6
+  languages: —
+  senses: Blindsight 60 ft., Passive perception 10
+  immunities: acid; lightning; slashing; petrification; blinded; charmed; deafened; Fatigue; Afraid; prone
+  saving_throws: STR +3; DEX -3; CON +5; INT -5; WIS -1; CHA -5
+  cr: '6'
+  ability_score_status: reconstructed
+  block: 0 pool / -3 check
+  block_rules: |-
+    Spend 1 Block after an attack hits, before damage. On a successful check against its Block DC, negate blockable damage and unblocked-strike effects. Natural armor alone grants no training or extra Block. Saving-throw-only effects cannot be Blocked.
+  multiattack: |-
+    The source permits repeated physical attacks: Pseudopod (2x). Each listed physical (Nx) option uses its printed number of attacks as one Attack action. Other attacks are alternatives unless a separate Multiattack rule specifies a combination. A spell's (Nx) is its use count, not multiple castings in an action.
+  size: Medium
+  type: ooze
+  encounter_theme: Dungeons & lairs
+  source_naming:
+    original_name: Monooze
+    previous_names:
+    - Monooze
+    note: Reusable encounter title; stable identity and combat statistics retained.
+- name: Gray Ooze
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Gray Ooze
+  encounter_theme: Dungeons & lairs
+  meta: Medium ooze, neutral
+  size: Medium
+  type: ooze
+  alignment: neutral
+  cr: '4'
+  ac: '5'
+  hp: '50'
+  speed: 10 ft.
+  block: 0 / -5 check
+  abilities:
+    str: '16'
+    dex: '1'
+    con: '26'
+    int: '1'
+    wis: '1'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 5
+  languages: —
+  traits:
+  - name: Amorphous and Mindless
+    description: |-
+      Can pass through a 1-inch gap without squeezing. It needs no sleep and cannot speak. It is immune to effects that require understanding language.
+  - name: Transparent
+    description: |-
+      While still, spotting it requires a DC 15 WIS (Perception) check. Moving into its occupied space reveals it and lets it make one Slam as a reaction; resolve the attack and Block normally.
+  - name: Corrosive Contact
+    description: |-
+      Each Slam deals an additional 1d6 acid damage on an unblocked strike. On an unblocked strike, choose one nonmagical metal/wood weapon or worn armor touching the creature; its wielder/wearer makes a CON save against the listed DC. On failure, that item's attack rolls (weapon) or AC (armor) take a -1 penalty, to a maximum -2 from this creature's corrosion. One hour with suitable tools and a DC 12 smithing or woodworking check repairs 1 penalty. This does not destroy items or lower Block, and magical items are unaffected. Corrosion save DC 18. A nonmagical wood or metal object held continuously against it for a whole round takes 12 acid damage; stone is unaffected.
+  actions:
+  - name: Slam
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 4 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 13). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.
+  - name: Constrict
+    description: |-
+      One creature already Grappled by this ooze makes a DC 13 STR save; failure: 1d6 + 1 bludgeoning and 1d6 acid damage; success: no damage. Requires an action and does not add a free Slam.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +3, DEX -5, CON +8, INT -5, WIS -5, CHA -5
+  damage_immunities: cold, fire
+  condition_immunities: Blinded, Charmed, Deafened, Prone, Afraid
+- name: Crystal Ooze
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Crystal Ooze
+  encounter_theme: Waters & shores
+  meta: Medium ooze, neutral
+  size: Medium
+  type: ooze
+  alignment: neutral
+  cr: '4'
+  ac: '5'
+  hp: '50'
+  speed: 10 ft., swim 30 ft.
+  block: 0 / -5 check
+  abilities:
+    str: '16'
+    dex: '1'
+    con: '26'
+    int: '1'
+    wis: '1'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 5
+  languages: —
+  traits:
+  - name: Amorphous and Mindless
+    description: |-
+      Can pass through a 1-inch gap without squeezing. It needs no sleep and cannot speak. It is immune to effects that require understanding language.
+  - name: Transparent
+    description: |-
+      While still, spotting it requires a DC 15 WIS (Perception) check. Moving into its occupied space reveals it and lets it make one Slam as a reaction; resolve the attack and Block normally.
+  - name: Corrosive Contact
+    description: |-
+      Each Slam deals an additional 1d6 acid damage on an unblocked strike. On an unblocked strike, choose one nonmagical metal/wood weapon or worn armor touching the creature; its wielder/wearer makes a CON save against the listed DC. On failure, that item's attack rolls (weapon) or AC (armor) take a -1 penalty, to a maximum -2 from this creature's corrosion. One hour with suitable tools and a DC 12 smithing or woodworking check repairs 1 penalty. This does not destroy items or lower Block, and magical items are unaffected. Corrosion save DC 18. A nonmagical wood or metal object held continuously against it for a whole round takes 12 acid damage; stone is unaffected.
+  - name: Aquatic
+    description: Breathes water, not air; outside water it uses the current suffocation rules.
+  actions:
+  - name: Slam
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 4 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 13). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach. The target also makes a DC 18 CON save; failure: Stunned for 1 minute. Repeat the save at the end of each turn, ending the stun on success. On initial success, no paralysis. A creature freed from paralysis is immune to this ooze's stun for 24 hours.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +3, DEX -5, CON +8, INT -5, WIS -5, CHA -5
+  damage_immunities: cold, fire
+  condition_immunities: Blinded, Charmed, Deafened, Prone, Afraid
+- name: Id Ooze
+  group: Cross-system creature conversions
+  reference: User-supplied statblock screenshot / Id Ooze
+  encounter_theme: Dungeons & lairs
+  meta: Medium ooze, neutral
+  size: Medium
+  type: ooze
+  alignment: neutral
+  cr: '6'
+  ac: '9'
+  hp: '58'
+  speed: 10 ft.
+  block: 0 / -3 check
+  abilities:
+    str: '20'
+    dex: '5'
+    con: '30'
+    int: '2'
+    wis: '5'
+    cha: '5'
+  proficiency_bonus: '+3'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 7
+  languages: empathic telepathy 100 ft. with other id oozes
+  traits:
+  - name: Amorphous and Mindless
+    description: |-
+      Can pass through a 1-inch gap without squeezing. It needs no sleep and cannot speak. It is immune to effects that require understanding language.
+  - name: Transparent
+    description: |-
+      While still, spotting it requires a DC 15 WIS (Perception) check. Moving into its occupied space reveals it and lets it make one Slam as a reaction; resolve the attack and Block normally.
+  - name: Corrosive Contact
+    description: |-
+      Each Slam deals an additional 1d6 acid damage on an unblocked strike. On an unblocked strike, choose one nonmagical metal/wood weapon or worn armor touching the creature; its wielder/wearer makes a CON save against the listed DC. On failure, that item's attack rolls (weapon) or AC (armor) take a -1 penalty, to a maximum -2 from this creature's corrosion. One hour with suitable tools and a DC 12 smithing or woodworking check repairs 1 penalty. This does not destroy items or lower Block, and magical items are unaffected. Corrosion save DC 21. A nonmagical wood or metal object held continuously against it for a whole round takes 12 acid damage; stone is unaffected.
+  actions:
+  - name: Slam
+    description: |-
+      Melee attack: +8 to hit, reach 5 ft., one target; Block DC 16. Unblocked strike: 1d6 + 5 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX check DC 16). Only one creature can be held with this limb. The hold ends if the grappler is incapacitated or the target leaves its reach.
+  - name: Constrict
+    description: 'One Grappled target makes a DC 16 STR save. Failure: 1d6 + 1 bludgeoning and 1d6 acid; success:
+      none.'
+  - name: Mental Pulse (Recharge 5–6)
+    description: |-
+      One creature with a mind within 30 ft. makes a DC 21 WIS save. Failure: Confused until the end of its next turn; success: unaffected. This is a monster-specific CON-based psionic power, with no new player spell.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +5, DEX -3, CON +10, INT -4, WIS -3, CHA -3
+  damage_immunities: cold, fire
+  condition_immunities: Blinded, Charmed, Deafened, Prone, Afraid
+- name: Worldshell Ooze Guardian
+  group: Recovered creature concepts
+  reference: |-
+    GPT discussion / 2024-10-26 / Eubur Colli monocyte defender; recovered summaries in the 2026-11-27 monster conversation
+  encounter_theme: Waters & shores
+  meta: Large ooze, unaligned
+  size: Large
+  type: ooze
+  alignment: unaligned
+  cr: '4'
+  ac: '8'
+  hp: '85'
+  speed: 20 ft., climb 20 ft.
+  block: 0 / -2 check
+  abilities:
+    str: '16'
+    dex: '6'
+    con: '20'
+    int: '1'
+    wis: '8'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft., passive Perception 9
+  languages: —
+  traits:
+  - name: Amorphous
+    description: |-
+      Can pass through a 1-inch gap without squeezing; cannot carry a contained creature through a space that creature cannot fit.
+  actions:
+  - name: Pseudopod
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 2d6 + 3 bludgeoning plus 2d6 acid damage. A Large or smaller target is Grappled (escape DC 13: spend an action to make a Strength (Athletics) or Dexterity (Acrobatics) check). The grapple ends if the grappler is Incapacitated or the target leaves its reach.
+  - name: Contain
+    description: |-
+      Choose a Medium or smaller creature it grapples. The target makes a DC 13 Dexterity save; failure draws it inside and applies Snared. At each contained turn's start take 2d6 acid. Escape: action, DC 13 Strength (Athletics) or Dexterity (Acrobatics), ending both Snared and the grapple. An Incapacitated ooze releases it. Holds one creature.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects.
+  damage_immunities: poison, acid
+  condition_immunities: Charmed, Afraid, Terrified, Poisoned, Prone
+- name: Sap Demon
+  group: Setting creature conversions
+  reference: https://www.scribd.com/document/590183663#page=44
+  encounter_theme: Forests
+  meta: Small ooze, unaligned
+  size: Small
+  type: ooze
+  alignment: unaligned
+  cr: '3'
+  ac: '10'
+  hp: '27'
+  speed: 25 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '16'
+    dex: '10'
+    con: '14'
+    int: '14'
+    wis: '16'
+    cha: '12'
+  proficiency_bonus: '+2'
+  senses: passive Perception 13
+  languages: Sylvan
+  traits:
+  - name: Physical Reduction
+    description: |-
+      Reduce bludgeoning, piercing and slashing damage from each source by 5 (minimum 0). This is natural body protection; it grants no equipment Block.
+  - name: Summer's Step
+    description: |-
+      For 3 rounds after taking fire damage, its speed doubles and it gains +2 AC. Grants no additional attacks or actions. Repeated fire refreshes rather than stacks.
+  - name: Winter's Kiss
+    description: |-
+      For 3 rounds after taking cold damage, speed is 10 ft., Summer's Step is suppressed and it cannot begin Soul Sap. If both effects are present, Winter's Kiss takes priority.
+  actions:
+  - name: Fist
+    description: |-
+      Melee attack: +5 to hit, reach 5 ft., one target; Block DC 13. Unblocked strike: 1d6 + 3 bludgeoning damage. A Medium or smaller target is Grappled (escape action: STR or DEX DC 13). Holds only one target with this limb and releases it if Incapacitated or separated beyond 5 ft.
+  - name: "Soul Sap (1/Day)"
+    description: |-
+      One living creature Grappled by it within 5 ft. makes a DC 13 WIS save. Failure: possessed for up to 1 minute, with concentration; repeat the save at the start of each turn and whenever damaged. The demon merges into the host, and only the host acts: the demon may choose its normal movement and one basic attack, without spells, limited resources or deliberate self-harm. The demon is untargetable inside but gains no separate turn or damage immunity for the host. The host takes 1 necrotic damage at the start of each turn. Ends on a successful save, either creature Incapacitated, magical possession-removal or duration ending; the demon appears adjacent. A creature recovering is immune for 24 hours.
+  ability_score_status: reconstructed
+  block_rules: |-
+    Rested Block is max(0, DEX modifier); natural armor grants neither equipment Block nor armor training. Temporary Block does not stack: keep the higher grant. A successful Block negates blockable damage and attached strike riders. Saving-throw-only and automatic damage cannot be Blocked.
+  saving_throws: STR +3, DEX +0, CON +2, INT +2, WIS +3, CHA +1
+  casting_ability: WIS
+  spell_attack: '+5'
+  spell_save_dc: '13'
+- name: Slimebloom Horror
+  group: Oozes
+  reference: 'Sewers Combat.docx / Name: Slimebloom Horror'
+  meta: Large ooze, unaligned
+  size: Large
+  type: ooze
+  alignment: unaligned
+  cr: '7'
+  xp: 2,900
+  ac: '10'
+  hp: 115 (10d10 + 60)
+  speed: 20 ft., climb 20 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '17'
+    dex: '8'
+    con: '22'
+    int: '3'
+    wis: '10'
+    cha: '1'
+  proficiency_bonus: '+3'
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier), with the printed Dexterity check bonus. No worn equipment or armor training is inferred. Expended Block returns after a rest. Temporary Block is spent first, never stacks, and keeps the larger grant. A successful Block negates the strike damage and every rider requiring an unblocked strike.
+  hp_max_variant: 160
+  skills: Stealth +2
+  damage_resistances: acid; bludgeoning, piercing and slashing from nonmagical attacks
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Shaken, Afraid, Terrified, Prone
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 10
+  languages: —
+  traits:
+  - name: Amorphous
+    description: |-
+      Can move through a gap as narrow as 1 inch without squeezing. It cannot carry an engulfed creature through a gap that creature could not fit through.
+  - name: Acidic Body
+    description: |-
+      A creature touching the horror, or hitting it with a melee attack while within 5 ft., takes 1d10 acid damage after that contact or attack is resolved. This contact damage cannot be Blocked and can affect a particular creature only once per turn, regardless of the number of touches, attacks or horrors involved. A reach weapon used from more than 5 ft. away does not trigger it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Make two Pseudopod attacks, or use Acid Splash once. Infectious Spores and Engulf each require their own action and cannot replace a single Pseudopod in this action.
+  - name: Pseudopod
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 2d10 + 3 bludgeoning plus 2d8 acid damage.
+  - name: "Infectious Spores (Recharge 5-6)"
+    description: |-
+      Other breathing creatures within 15 ft. make a DC 16 Constitution save. Failure: Poisoned and Weakened for 1 minute; success: no effect. An affected creature repeats the save at the end of each of its turns, ending both conditions from these spores on success. A creature immune to poison or Poisoned is unaffected. Repeated exposure refreshes the duration rather than stacking penalties. This saving-throw-only effect cannot be Blocked.
+  - name: Engulf
+    description: |-
+      As an action, move up to its speed and enter spaces of Large or smaller creatures. A creature whose space it enters makes one DC 16 Dexterity save per use. On success it chooses an unoccupied space within 5 ft. of the horror outside its path and is not engulfed; if no such space exists, it remains in place and the horror cannot enter its space with this use. On failure it is engulfed, Pinned, and has disadvantage on Strength and Dexterity saves while inside. It takes 6d6 acid damage at the start of each of the horror's turns; this damage cannot be Blocked. The horror holds at most one Large creature, or two Medium or smaller creatures. It cannot enter a creature's space when full. Contained creatures move with it. An engulfed creature, or an adjacent ally able to pull it free, can spend an action and pass a DC 16 Strength check to place it in an unoccupied space within 5 ft., ending these engulf effects. If the horror is Incapacitated or dies, all occupants are released into the nearest unoccupied spaces. A creature inside can attack the horror and is not granted cover or immunity to outside effects by this feature.
+  - name: Acid Splash
+    description: |-
+      Choose one creature within 60 ft., or two creatures within 60 ft. that are within 5 ft. of one another. Each target makes a DC 16 Dexterity save. Failure: 2d6 acid damage; success: no damage. This is one action and a saving-throw-only effect; make no attack roll and it cannot be Blocked.
+  description: |-
+    A flowerlike mass of sewer vegetation and luminous sludge, with ooze tendrils, corrosive mucus and hallucinatory spores. It ambushes prey while camouflaged among sewer growth; this grants no automatic hiding or surprise bonus.
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+- name: Broodforming Ooze
+  group: Broodforming oozes
+  reference: https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=4 / Biogenic Ooze
+  encounter_theme:
+  - Magic & artifice
+  - Dungeons & lairs
+  description: |-
+    This unstable alchemical organism pulls spare bodies from its own shifting mass. Its buds remain part of a short-lived, coordinated brood.
+  meta: Large ooze, unaligned
+  size: Large
+  type: ooze
+  alignment: unaligned
+  cr: '4'
+  ac: '8'
+  hp: '96'
+  speed: 30 ft., climb 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '16'
+    dex: '8'
+    con: '18'
+    int: '1'
+    wis: '6'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 8
+  languages: None
+  traits:
+  - name: Amorphous
+    description: It passes through gaps as narrow as 1 inch without squeezing.
+  - name: Wall Climber
+    description: It climbs difficult surfaces and hangs beneath ceilings without an ability check.
+  - name: Cold-Suppressed Regeneration
+    description: |-
+      At the start of its turn, it regains 10 HP if it has at least 1 HP. It regains no HP from this trait on a turn if, since the start of its previous turn, an effect would have dealt it cold damage before applying its cold immunity.
+  - name: Shared Brood Turn
+    description: |-
+      The parent and its attached brood act on the parent’s initiative. Each body may move up to its own speed, but together they share one action, one bonus action and one reaction per round. Choose which body spends each. An independently placed bud uses its own turn. The shared action and reaction budgets refresh at the start of the parent’s turn.
+  actions:
+  - name: Pseudopod
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (3d6) acid damage.
+  - name: Brood Budding
+    description: |-
+      As an action, create a Broodforming Ooze Bud in an unoccupied space within 5 ft. Set its current and maximum HP to half the parent’s current hit points, rounded down, with a minimum of 1. It can have at most two active buds. Each bud lasts 1 minute, or until reduced to 0 HP or its parent dies, then becomes inert slime. Buds obey the parent as part of Shared Brood Turn and cannot create further buds. A new bud has no separate action on the round it is created. The printed bud profile uses 48 HP as the full-health-parent example.
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Biogenic Ooze
+    method: Reusable species or role title; original identity retained in evidence.
+  damage_immunities: Acid, cold
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Exhausted, Shaken, Afraid, Terrified, Prone
+  related_entries:
+  - - monsters
+    - Broodforming oozes
+    - Broodforming Ooze Bud
+- name: Broodforming Ooze Bud
+  group: Broodforming oozes
+  reference: |-
+    https://www.scribd.com/document/727374680/More-Monsters-of-Ravnica#page=4 / Biogenic Ooze (replicated offspring)
+  encounter_theme:
+  - Magic & artifice
+  - Dungeons & lairs
+  description: |-
+    A temporary offshoot of a broodforming ooze carries the same corrosive body and regenerative instincts, but cannot produce young of its own.
+  meta: Medium ooze, unaligned
+  size: Medium
+  type: ooze
+  alignment: unaligned
+  cr: '2'
+  ac: '8'
+  hp: '48'
+  speed: 30 ft., climb 30 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '16'
+    dex: '8'
+    con: '18'
+    int: '1'
+    wis: '6'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 8
+  languages: None
+  traits:
+  - name: Amorphous
+    description: It passes through gaps as narrow as 1 inch without squeezing.
+  - name: Wall Climber
+    description: It climbs difficult surfaces and hangs beneath ceilings without an ability check.
+  - name: Cold-Suppressed Regeneration
+    description: |-
+      At the start of its turn, it regains 10 HP if it has at least 1 HP. It regains no HP from this trait on a turn if, since the start of its previous turn, an effect would have dealt it cold damage before applying its cold immunity.
+  - name: Temporary Offshoot
+    description: |-
+      It cannot create more buds. When created by Brood Budding, current and maximum HP equal half the parent’s current HP at creation, rounded down, minimum 1; it expires after 1 minute, at 0 HP or when its parent dies. It follows the parent’s Shared Brood Turn. The printed 48 HP is the default standalone example. An independently placed bud has its own normal turn and still expires 1 minute after the encounter starts.
+  - name: Brood Bond
+    description: |-
+      A parent-created bud shares its parent’s one action, one bonus action and one reaction per round; it may move on that initiative up to its speed.
+  actions:
+  - name: Pseudopod
+    description: |-
+      Melee attack: +6 to hit, reach 5 ft., one target; Block DC 14. Unblocked strike: 10 (3d6) acid damage.
+  ability_score_status: source scores inherited by defined offspring
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no equipment training or extra Block. The printed Block check uses Dexterity only. A successful Block prevents the strike damage and every rider that requires an unblocked strike. Save-only, automatic and area damage cannot be Blocked.
+  source_naming:
+    original_name: Biogenic Ooze (replicated offspring)
+    method: Reusable species or role title; original identity retained in evidence.
+  damage_immunities: Acid, cold
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Exhausted, Shaken, Afraid, Terrified, Prone
+- name: Adaptive Ooze
+  group: Adaptive oozes
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Adaptive Ooze
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Medium ooze, unaligned
+  size: Medium
+  type: ooze
+  alignment: unaligned
+  cr: '6'
+  ac: '7'
+  hp: '90'
+  speed: 20 ft., climb 20 ft.
+  block: 0 / -3 check
+  abilities:
+    str: '15'
+    dex: '5'
+    con: '16'
+    int: '6'
+    wis: '5'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 7
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  damage_immunities: Bludgeoning, Piercing, and Slashing from Nonmagical Attacks
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Shaken, Afraid, Terrified, Prone
+  description: |-
+    A reflective mass of gel that borrows the outline and physical weapons of creatures it touches.
+  traits:
+  - name: Amorphous
+    description: |-
+      Can move through openings as narrow as 1 inch without squeezing.
+  - name: Corrosive Form
+    description: |-
+      After a nonmagical metal or wooden weapon lands a hit on the ooze, resolve the strike and then apply a permanent cumulative −1 penalty to that weapon’s damage rolls. At a total −5 penalty the weapon is destroyed. Nonmagical ammunition that hits is destroyed after the strike resolves. This contact corrosion applies even if immunity prevents the hit’s damage; it does not affect armor.
+  - name: Engulfed Prey
+    description: |-
+      Can engulf one Medium or smaller creature through its Pseudopod. The captive is Snared, cannot breathe, and takes 14 (4d6) acid damage automatically at the start of the ooze’s turn, without Block. At the end of its own turn it may make a DC 15 Strength check without an action, escaping on success. A captive moves with the ooze. Its engulfing effects end when the ooze is Incapacitated or the captive escapes, appearing in an available space within 5 ft. The ooze can use an action to expel a captive or remains into such a space, clearing capacity without healing or changing life state. Teleporting out also escapes.
+  - name: Airless Enclosure
+    description: |-
+      A captive that needs to breathe has grace equal to twice its Constitution score in rounds without air. After that, at each turn’s end it makes a DC 10 Constitution save, increasing DC by 1 for each previous check; failure reduces it to 0 HP and begins dying. It cannot regain HP until it can breathe again. Breathing creatures use this local procedure; creatures needing no breath ignore it.
+  actions:
+  - name: Pseudopod
+    description: |-
+      Melee attack: +6 to hit, reach 10 ft., one target; Block DC 14. Unblocked strike: 13 (2d8 + 4) bludgeoning plus 7 (2d6) acid damage. If engulf capacity is free, a Medium or smaller creature makes a DC 15 Strength save or is engulfed.
+  reactions:
+  - name: Adaptability
+    description: |-
+      When it physically touches a creature, it can spend its reaction to copy that creature’s physical appearance for 1 minute or until another adaptation replaces it. Record the model and its AC, intrinsic damage resistances/immunities and one natural attack. The ooze gains that AC and those damage defenses in addition to its own, and may use that natural attack as one action with the model’s printed bonus, reach, damage dice and damage types; its Block DC is the copied bonus + 8. It copies no attack riders, Multiattack, equipment, spellcasting, breath weapons, regeneration or other special actions/features. Its own HP, scores, speeds, senses, Block pool/check and condition immunities remain. If the model has no natural attack it gains none. Its original Pseudopod remains available and is the only attack that can trigger its Engulf.
+- name: Bloodfed Ooze
+  group: Blood oozes
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Bloodspawn Ooze
+  encounter_theme:
+  - Dungeons & lairs
+  - Horror & hauntings
+  meta: Large ooze, unaligned
+  size: Large
+  type: ooze
+  alignment: unaligned
+  cr: '4'
+  ac: '7'
+  hp: '55'
+  speed: 20 ft., climb 20 ft.
+  block: 0 / -3 check
+  abilities:
+    str: '15'
+    dex: '5'
+    con: '16'
+    int: '1'
+    wis: '5'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 8
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -3. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  damage_resistances: Bludgeoning, Slashing, Piercing from non-magical attacks
+  source_naming:
+    original_name: Bloodspawn Ooze
+    method: Reusable species or role title; original identity retained in evidence.
+  description: |-
+    A dark red pool that feeds on injury and divides as its swollen mass outgrows its skin.
+  traits:
+  - name: Amorphous
+    description: |-
+      Can move through openings as narrow as 1 inch without squeezing.
+  - name: False Appearance
+    description: |-
+      While motionless, is indistinguishable from a pool of blood, bones and its victims’ possessions.
+  - name: Feeding and Split
+    description: |-
+      While it has at least 1 HP, damage it actually deals is added to its current HP. If this would exceed its maximum and fewer than two bodies from this original ooze are alive, replace that body with two bodies, each with half its post-feeding current HP rounded down, minimum 1, and the same maximum HP (normally 55). Place the second in an available adjacent space; if none exists, it does not split and healing stops at maximum HP. Each new body is one size smaller than the dividing body and becomes Large on reaching its HP maximum. Medium is the minimum split size; if a split would create a smaller body, it does not split and healing stops at maximum HP. While two lineage bodies live, feeding cannot raise either above its maximum. Splitting creates no items or additional actions. Assign any existing captive to one eligible body.
+  - name: Shared Split Turn
+    description: |-
+      All living bodies descended from one original share its initiative and one action, one bonus action and one reaction per round. Each may move up to its own speed. Their lineage can make at most four Pseudopods attacks per round in total, including reactions. Split bodies inherit spent resources; any unused attacks from the current Multiattack may be allocated between them, with no new turn or refresh.
+  - name: Engulfed Prey
+    description: |-
+      Each body can engulf one Medium or smaller creature. A captive is Snared and moves with that body; no inability to breathe is imposed. At the start of its turn it may repeat the DC 15 Dexterity save without an action, escaping on success. If still engulfed at its turn’s end, it takes 3d6 necrotic damage automatically, without Block. A captive moves with the ooze. Its engulfing effects end when the ooze is Incapacitated or the captive escapes, appearing in an available space within 5 ft. The ooze can use an action to expel a captive or remains into such a space, clearing capacity without healing or changing life state. Teleporting out also escapes.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes up to four Pseudopods attacks as its action, using the lineage’s shared four-attacks-per-round limit.
+  - name: Pseudopods
+    description: |-
+      Melee attack: +3 to hit, reach 5 ft., one target; Block DC 11. Unblocked strike: 10 (3d6 + 1) necrotic damage. If this body has engulf capacity free, a Medium or smaller creature makes a DC 15 Dexterity save or is engulfed.
+- name: Water Pudding
+  group: Aquatic oozes
+  reference: https://www.scribd.com/document/963637010/Forgotten-Bestiary / Water Pudding
+  encounter_theme:
+  - Waters & shores
+  meta: Large ooze, unaligned
+  size: Large
+  type: ooze
+  alignment: unaligned
+  cr: '3'
+  ac: '8'
+  hp: '45'
+  speed: 20 ft., swim 40 ft.
+  block: 2 / +2 check
+  abilities:
+    str: '16'
+    dex: '15'
+    con: '15'
+    int: '1'
+    wis: '6'
+    cha: '1'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 8
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +2. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  damage_resistances: Acid
+  damage_immunities: Fire, poison
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Shaken, Afraid, Terrified, Prone
+  description: |-
+    A shifting sheet of colored water that catches prey and draws moisture from the body.
+  traits:
+  - name: Amorphous
+    description: |-
+      Can move through openings as narrow as 1 inch without squeezing.
+  - name: Aquatic
+    description: |-
+      Breathes underwater.
+  - name: Water Form
+    description: |-
+      Can enter a hostile creature’s space and remain there.
+  - name: Water Camouflage
+    description: |-
+      Advantage on Dexterity (Stealth) checks while blending with water it inhabits.
+  - name: Pseudopod Holds
+    description: |-
+      Its three pseudopods can each hold one creature. An occupied pseudopod can attack its captive but cannot attack a different target until released. Escape costs an action: DC 13 Strength or Dexterity check. Grappled and Snared from each hold end together when the hold ends, including release without an action, the pudding becoming Incapacitated or separation beyond 10 ft.
+  - name: Dehydrate
+    description: |-
+      When it enters a creature’s space through its own movement, that creature makes a DC 13 Dexterity save if the pudding has free engulf capacity. One creature is tested at most once per turn; forced movement of the pudding does not trigger this. On failure it engulfs the creature, ending any outside pseudopod hold on that captive. Capacity is one Large or smaller creature. A captive is Blinded and Snared, cannot breathe or speak, and moves with the pudding. At the start of the pudding’s turn it takes 4d6 necrotic damage automatically and makes a DC 15 Constitution save; on failure its HP maximum is reduced by the necrotic damage actually taken, to a minimum of 1, with current HP capped accordingly. Reductions from this pudding accumulate and end after a long rest following escape; restoring the maximum does not itself heal HP. At the start of its own turn the captive repeats the DC 13 Dexterity save without an action, escaping on success. A captive moves with the ooze. Its engulfing effects end when the ooze is Incapacitated or the captive escapes, appearing in an available space within 5 ft. The ooze can use an action to expel a captive or remains into such a space, clearing capacity without healing or changing life state. Teleporting out also escapes. No Block against entry saves, recurring damage or maximum-HP reduction.
+  - name: Airless Enclosure
+    description: |-
+      A captive that needs to breathe has grace equal to twice its Constitution score in rounds without air. After that, at each turn’s end it makes a DC 10 Constitution save, increasing DC by 1 for each previous check; failure reduces it to 0 HP and begins dying. It cannot regain HP until it can breathe again. Breathing creatures use this local procedure; creatures needing no breath ignore it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes up to three Pseudopod attacks, subject to occupied pseudopods.
+  - name: Pseudopod
+    description: |-
+      Melee attack: +5 to hit, reach 10 ft., one target; Block DC 13. Unblocked strike: 10 (2d6 + 3) bludgeoning damage. A creature makes a DC 13 Strength save or is Grappled and Snared by that pseudopod.
+- name: Jelly Walker
+  group: Walking oozes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=26 / Jelly Walker
+  encounter_theme:
+  - Dungeons & lairs
+  meta: Medium ooze, neutral evil
+  size: Medium
+  type: ooze
+  alignment: neutral evil
+  cr: '2'
+  ac: '13'
+  hp: '58'
+  speed: 25 ft.
+  block: 0 / +0 check
+  abilities:
+    str: '15'
+    dex: '10'
+    con: '15'
+    int: '6'
+    wis: '11'
+    cha: '7'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check +0. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  skills: Stealth +4
+  saving_throws: Con +4
+  damage_resistances: acid
+  damage_immunities: poison
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Shaken, Afraid, Terrified, Poisoned, Prone
+  description: |-
+    A slow, upright mass of waxy gel that leaves a sticky, corrosive trail behind it.
+  traits:
+  - name: Amorphous
+    description: |-
+      Can move through openings as narrow as 1 inch without squeezing.
+  - name: Slime Trail
+    description: |-
+      Leaves slime in every space it occupies, lasting 1 minute or until washed away by flowing water. A creature that enters a slime-covered space makes a DC 13 Dexterity save, taking 1d8 acid damage and having all movement speeds halved until the start of its next turn on failure; success has no effect. Test each creature at most once per turn, even if it crosses several patches. Older patches retain the effect for their full duration. No Block.
+  - name: Caustic Body
+    description: |-
+      A creature making new direct contact with the walker, or landing a melee hit against it while within 5 ft., takes 4 (1d8) acid damage automatically, even if the walker Blocks that hit. Each distinct melee hit triggers this; incidental non-attack contact can trigger only once per creature per turn. No Block.
+  - name: Relentless Advance
+    description: |-
+      Ignores extra movement costs from difficult terrain made of rubble, debris or organic matter.
+  - name: Engulfed Prey
+    description: |-
+      Can engulf one Medium or smaller creature. It is Snared, cannot breathe, and takes 7 (2d6) acid damage automatically at the start of the walker’s turn, without Block. It can use an action for a DC 12 Strength check to escape. A captive moves with the ooze. Its engulfing effects end when the ooze is Incapacitated or the captive escapes, appearing in an available space within 5 ft. The ooze can use an action to expel a captive or remains into such a space, clearing capacity without healing or changing life state. Teleporting out also escapes.
+  - name: Airless Enclosure
+    description: |-
+      A captive that needs to breathe has grace equal to twice its Constitution score in rounds without air. After that, at each turn’s end it makes a DC 10 Constitution save, increasing DC by 1 for each previous check; failure reduces it to 0 HP and begins dying. It cannot regain HP until it can breathe again. Breathing creatures use this local procedure; creatures needing no breath ignore it.
+  actions:
+  - name: Multiattack
+    description: |-
+      Makes two Pseudopod attacks.
+  - name: Pseudopod
+    description: |-
+      Melee attack: +4 to hit, reach 10 ft., one target; Block DC 12. Unblocked strike: 7 (1d10 + 2) bludgeoning plus 4 (1d8) acid damage.
+  - name: Engulf
+    description: |-
+      As its action, moves up to its speed in addition to ordinary movement and may enter the space of one Medium or smaller creature if engulf capacity is free. That target makes a DC 12 Dexterity save; failure engulfs it, while success leaves it outside and lets it choose an available adjacent space. This save-only action cannot be Blocked.
+  bonus_actions:
+  - name: Viscous Lurch
+    description: |-
+      Moves up to 10 ft. without provoking opportunity attacks, in addition to ordinary movement. This uses its normal one bonus action.
+- name: Static Ooze
+  group: Energized oozes
+  reference: https://www.scribd.com/document/978541541/Forgotten-Bestiary-5#page=37 / Static Ooze
+  encounter_theme:
+  - Magic & artifice
+  - Elemental forces
+  meta: Medium ooze, unaligned
+  size: Medium
+  type: ooze
+  alignment: unaligned
+  cr: '2'
+  ac: '12'
+  hp: '45'
+  speed: 20 ft., climb 20 ft.
+  block: 0 / -1 check
+  abilities:
+    str: '14'
+    dex: '8'
+    con: '16'
+    int: '1'
+    wis: '10'
+    cha: '3'
+  proficiency_bonus: '+2'
+  senses: blindsight 60 ft. (blind beyond this radius), passive Perception 10
+  languages: —
+  ability_score_status: sourced
+  block_rules: |-
+    Rested Block is max(0, Dexterity modifier); natural armor grants no extra Block or equipment training. Check -1. Temporary Block is spent first and does not stack; keep the higher grant. A successful Block negates damage and attached strike effects. Saving-throw-only effects and automatic damage cannot be Blocked.
+  damage_resistances: lightning, bludgeoning, piercing, and slashing from nonmagical attacks
+  damage_immunities: poison
+  condition_immunities: Blinded, Charmed, Deafened, Fatigue, Shaken, Afraid, Terrified, Prone, Poisoned
+  description: |-
+    A cloudy gel shot through with small electric arcs and dark fragments of scavenged metal.
+  traits:
+  - name: Amorphous
+    description: |-
+      Can move through openings as narrow as 1 inch without squeezing.
+  - name: Electrified Body
+    description: |-
+      A creature making new direct contact with the ooze, or landing a melee hit against it while within 5 ft., takes 4 (1d8) lightning damage automatically, even if the ooze Blocks that hit. Each distinct melee hit triggers this; incidental non-attack contact can trigger only once per creature per turn. No Block.
+  - name: Conductive Mass
+    description: |-
+      When it would take lightning damage and has at least 1 HP, first apply its normal damage defenses, including lightning resistance. It takes none of the resulting lightning damage and instead regains HP equal to half that amount rounded down, up to maximum HP. It also stores one charge for 1 minute: its next attack attempt spends that charge and adds 4 (1d8) lightning damage if the strike lands unblocked. A miss or blocked strike also spends it. Further lightning refreshes the duration without stacking charges.
+  actions:
+  - name: Pseudopod
+    description: |-
+      Melee attack: +4 to hit, reach 5 ft., one target; Block DC 12. Unblocked strike: 10 (2d6 + 2) bludgeoning plus 4 (1d8) lightning damage.
+  - name: Static Surge (Recharge 5–6)
+    description: |-
+      Each other creature within 10 ft. makes a DC 13 Dexterity save, taking 13 (3d8) lightning damage on failure or half on success. A creature wearing metal armor has disadvantage on this save. No Block. Roll recharge at the start of its turn.
+- name: Prismatic Ooze
+  group: Prismatic oozes
+  reference: Ionus' Compendium of Strange Creatures 2021.pdf / page 41 / Prismatic Ooze
+  encounter_theme:
+  - Dungeons & lairs
+  - Magic & artifice
+  meta: Huge ooze, unaligned
+  size: Huge
+  type: ooze
+  alignment: unaligned
+  cr: '15'
+  xp: '13000'
+  ac: '7'
+  hp: '379'
+  speed: 20 ft., climb 20 ft., swim 20 ft.
+  block: 0 / -3 check
+  abilities:
+    str: '18'
+    dex: '5'
+    con: '22'
+    int: '8'
+    wis: '18'
+    cha: '4'
+  proficiency_bonus: '+5'
+  ability_score_status: sourced
+  senses: blindsight 60 ft., tremorsense 120 ft., passive Perception 14
+  languages: —
+  source_naming:
+    original_name: Prismatic Ooze
+    method: Reusable species or role title; original source identity remains in evidence.
+  description: An iridescent mass of gel that hardens against successive kinds of damage.
+  damage_immunities: acid
+  saving_throws: INT +4, WIS +9, CHA +2
+  traits:
+  - name: Prismatic Substance
+    description: |-
+      Begin with acid immunity. Track adaptation separately for bludgeoning, piercing, slashing, fire, cold, acid, lightning, sonic, poison, necrotic, radiant, psychic and force; thunder is sonic, not a fourteenth type. Untyped damage and Fatigue are not additional damage types. For each damage event, use the defenses in effect before it began, including applicable defenses from other sources. After resolving its Block, saves, reductions and all damage components, each type that dealt positive damage advances once: no applicable resistance/immunity becomes resistance; applicable resistance becomes immunity. Damage absorbed by temporary HP still counts as damage taken. A blocked or fully prevented component does not advance. Multiple components of the same type in one event advance it only once; separate strikes or recurring damage ticks are separate events. Its own adaptation persists for its lifetime without a rest reset. External defenses keep their own durations; they are not made permanent unless this trait actually grants an adaptation after positive damage.
+  - name: Opal Collapse
+    description: |-
+      At the very start of its turn, before any other start-turn effect or Engulf damage, count its currently active immunities to those thirteen types, including acid and any from other sources. If it has all thirteen, it dies immediately, releases every captive and hardens into a 5-ft. cube of opal worth 100,000 gp. Place the cube within its former space and released creatures in legal unoccupied spaces within 5 ft. of its former body, or the nearest legal spaces. No crushing damage is added. Only death from this trait creates this prize; ordinary death does not.
+  - name: Captive Capacity
+    description: |-
+      It has two shared captive places across outside Pseudopod holds and engulfed creatures, including remains until removed. Each pseudopod can hold one Large or smaller creature. A holding pseudopod may attack only its own captive; the other pseudopod remains usable. A free pseudopod can attack even when both captive places are full, dealing its damage but taking no new hold. Releasing an outside hold needs no action. While carrying at least one outside hold, halve each of the ooze’s current movement speeds once, regardless of how many outside holds it has. All held and engulfed creatures travel with the body at its actual speed; engulfed occupants alone do not halve that speed. It cannot carry a captive through an opening too small for that captive. Capacity does not increase when a captive dies.
+  - name: Enclosed Prey
+    description: |-
+      Engulfed creatures are Snared (cannot move themselves), cannot breathe, cease to be Grappled and have total cover against attacks and effects originating outside the ooze. They gain no added Blinded, Pinned or speech restriction. They may attack the enclosing ooze itself using its ordinary defenses; this exception does not let them target anything else outside. At the start of each ooze turn, after checking Opal Collapse, each engulfed creature takes 21 (6d6) acid damage automatically, unless the ooze chooses separately to withhold that engulfed creature’s damage. No Block. An engulfed creature can spend an action to make a DC 16 Strength check, escaping on success into a legal unoccupied space of its choice within 5 ft., or the nearest legal space if none is available. Teleporting outside also escapes. The ooze may use an action to expel one engulfed creature or its remains into such a space, clearing the place without healing or changing life state. Incapacitation or death of the ooze ends all its holds and engulfments and releases captives into such spaces; it does not erase unrelated conditions.
+  - name: Airless Enclosure
+    description: |-
+      An engulfed creature that needs to breathe has grace equal to twice its Constitution score in rounds without air, counting any uninterrupted time already spent unable to breathe. After that, at each end of its turn it makes a DC 10 Constitution save, increasing DC by 1 for each previous such check. Failure reduces it to 0 HP and begins dying; if it cannot make the save it fails. It cannot regain HP until it can breathe again. Breathing again resets this timer. Creatures that need no breath ignore this procedure.
+  - name: Power Nature
+    description: Prismatic Substance, the resulting opal, Pseudopod and Engulf are bodily effects, not cast spells.
+  actions:
+  - name: Multiattack
+    description: Makes two Pseudopod attacks, then uses Engulf once. Resolve the attacks and their holds before the Engulf
+      transfer.
+  - name: Pseudopod
+    description: |-
+      Melee attack: +9 to hit, reach 15 ft., one creature; Block DC 17. Unblocked strike: 13 (2d8 + 4) bludgeoning plus 10 (3d6) acid damage. If it has a free pseudopod and a free captive place, a Large or smaller target is also Grappled (escape DC 16) and Snared until that hold ends. Grappled gives disadvantage on Block checks and ends if the ooze is Incapacitated or the target leaves its 15-ft. reach. The captive cannot move itself while Snared, but may use an action for a Strength or Dexterity check against DC 16 to escape both holding conditions. Another unblocked strike against the same captive causes damage but does not use a second place. A successful Block prevents the strike damage and this hold.
+  - name: Engulf
+    description: |-
+      Using an action, transfer every creature currently Grappled by its pseudopods into its interior, ending those outside holds and freeing the pseudopods without freeing the occupied captive places. There is no new attack roll, save, size reduction or immediate damage. All already held creatures fit because outside holds and the interior share the two-place capacity. Resolve Enclosed Prey and Airless Enclosure thereafter. It cannot engulf by walking over a creature.
+  block_rules: |-
+    Rested Block 0 = max(0, DEX -3); check -3 uses Dexterity only. Natural armor and weapons supply no equipment Block or training. After a hit and before damage spend 1 Block; success negates blockable damage and unblocked-strike riders. Crits give disadvantage on the check. Automatic and save-only damage cannot be Blocked. Temporary Block does not stack: keep the higher grant and spend it first. Spent Block recovers after a rest.

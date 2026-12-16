@@ -1,0 +1,392 @@
+{
+  "sources": [
+    "reference/classes/fighter-remake-2026-12-10/v-concept.yaml:75-160",
+    "reference/classes/fighter-remake-2026-12-10/before-remake.yaml",
+    "FOR_AI.md",
+    "docs/fighter-skill-authoring.md",
+    "docs/character-automation-reference.md",
+    "docs/character-context-rules.md",
+    "docs/character-resources-and-casting.md"
+  ],
+  "intro": {
+    "dc": "Keep 8 + ordinary proficiency bonus + higher Strength or Dexterity modifier for Fighting Skills' own DC. Equipped weapon Block DC is a separate calculation that uses the attack ability and applicable weapon proficiency.",
+    "allowance": "The author confirmed the existing two starting picks and later grants. Levels 1–12 yield 2/4/5/6/8/9/10/12/13/14/16/17 before external grants. Keep the Fighting Skills heading for recurring and external grants."
+  },
+  "weapon": {
+    "Weapon Training": {
+      "rule": "Choose one specialized weapon group, treat PB as 1 higher for it.",
+      "mapping": "Existing automation weapon-group with groupSource profile. Reuse normal resolved weapon groups and trained check; new selected weaponGroupProficiency map +1 to attacks and outgoing Block DC using PB. No global PB, proficiency grant or damage change. trainedOnly limits the picker to groups already using PB but adds an eligibility restriction; the printed text only says weapon group, so all profile groups with a trained-only applied benefit is the more literal default."
+    },
+    "Counter": {
+      "rule": "Reaction replacing a Block check with an attack roll using a proficient weapon.",
+      "mapping": "Printed. Existing weapon roll may supply the roll; don't spend or replace the check automatically."
+    },
+    "Deadly Counter": {
+      "rule": "Successful Counter that also clears enemy AC counts as an attack; cannot become a maneuver and may be blocked.",
+      "mapping": "Printed; requires both results and reaction sequencing."
+    },
+    "Parry": {
+      "rule": "Reaction attack after successful melee Block against a target in reach.",
+      "mapping": "Printed event."
+    },
+    "Duelist Training": {
+      "rule": "+1 reaction each round with one free hand or unarmed.",
+      "mapping": "Printed; no reaction budget or free-hand fact."
+    },
+    "Two-Weapon Fighting": {
+      "rule": "Offhand attacks may become maneuvers.",
+      "mapping": "Printed; don't turn every offhand attack into a maneuver."
+    },
+    "Cross-Block": {
+      "rule": "Reaction with two light one-handed weapons; both attack rolls meet Block DC.",
+      "mapping": "Printed; existing attack rolls can be made individually. Do not infer additional proficiency requirement."
+    },
+    "Two-Weapon Maneuvering": {
+      "rule": "Once per round one free maneuver with two proficient light one-handed weapons.",
+      "mapping": "Printed; no maneuver-cost or round adapter."
+    },
+    "All-In": {
+      "rule": "+1 attack in an Attack action with two light one-handed Swift weapons.",
+      "mapping": "Printed; no Attack action/hand pairing counter."
+    },
+    "Weapon Expertise": {
+      "rule": "Either a second Weapon Training group or +1 Block DC for weapons of that group.",
+      "mapping": "Existing local select for mode. The second mode's meaning of 'that group' needs the first group's identification if read as the prior specialization. Existing upgradeable weapon-group field on Training plus conditioned fixed grant from Expertise adds a distinct second answer without cross-source code; defaults suppress duplicate group answers. The DC option uses a local weapon-group record labeled to match the required group and new weaponGroupBlockDC map, with manual compliance. The simpler same-source alternative works but must rely on the player to choose a distinct second group."
+    },
+    "Weapon Mastery": {
+      "rule": "Advantage on one specialized-group attack up to highest Strength/Dexterity modifier times per rest.",
+      "mapping": "Printed. Declared uses support a fixed maximum only and context has no dynamic selected weapon group match. Don't assume unlimited advantage."
+    },
+    "Weapon Customization": {
+      "rule": "Rest, sacrifice weapon, spend 1 rest die, DC 15 smith's tools to transfer one maneuver, once per receiving weapon. Both weapons in training group.",
+      "mapping": "Printed; player may record the modified weapon. Do not add a blanket maneuver or spend a die automatically."
+    },
+    "Power Attack": {
+      "rule": "Optional two-handed attack replacement, no extra action cost, -1d3 to hit and +1d8 damage; no maneuver.",
+      "mapping": "Printed as a complete option. Existing signed rollDice could support an explicitly tagged penalty, but current damage resolver lacks bonus dice and nothing tracks two-handed attack mode plus this maneuver's restrictions end to end."
+    },
+    "Great-Weapon Master": {
+      "rule": "Critical two-handed/versatile-two-handed strike may spend a maneuver cost for another attack.",
+      "mapping": "Printed; no crit event or maneuver-cost adapter."
+    },
+    "Sharpshooting": {
+      "rule": "+2 Block DC on ranged attacks.",
+      "mapping": "New scalar rangedBlockDC +2 on generated ranged and thrown attacks only; Throw expressly is ranged in data/weapons.yaml:2040–2042. No to-hit/damage/defender Block-check change. Don't infer from an attack name or affect the melee form of a thrown weapon."
+    },
+    "High Ground": {
+      "rule": "+1d3 to hit for a ranged attack against a lower enemy.",
+      "mapping": "Existing contextRules: roll.kind attack, attack.mode in [ranged, thrown], explicit target.tags such as lower elevation, rollDice 1d3. Elevation remains a supplied fact."
+    },
+    "Rapid Reload": {
+      "rule": "Treat Reload as one tier lower on proficient weapons.",
+      "mapping": "Printed. Reload is displayed properties prose, not simulated ammunition/action state. No tier 0 operation is defined."
+    },
+    "Rapid Reload 2": {
+      "rule": "Treat Reload as another tier lower on proficient weapons.",
+      "mapping": "Printed; same boundary."
+    },
+    "Rapid Reload 3": {
+      "rule": "Treat Reload as another tier lower on proficient weapons.",
+      "mapping": "Printed; same boundary."
+    },
+    "Point Blank Shot": {
+      "rule": "Ranged attacks within 5 feet omit the ordinary point-blank disadvantage.",
+      "mapping": "Printed. The current resolver can add advantage/disadvantage but cannot remove a specific source. Existing ordinary equipment roll does not attach that distance penalty automatically; do not model removal as advantage."
+    },
+    "Execution": {
+      "rule": "Crossbow attacks within 5 feet add 1d6 damage, multiplied on a critical hit.",
+      "mapping": "Printed. Needs bonus damage dice and critical scope, and crossbow target fact."
+    },
+    "Snipe": {
+      "rule": "Entire turn for one ranged attack at advantage and +1d6 damage multiplied on a crit.",
+      "mapping": "Printed. Context can grant explicitly requested advantage, but no turn costing or bonus/critical damage dice."
+    },
+    "Improved Snipe": {
+      "rule": "Snipe bonus damage becomes 2d6.",
+      "mapping": "Printed replacement; do not stack 1d6 and 2d6."
+    }
+  },
+  "armor": {
+    "Armor Training": {
+      "rule": "+1 AC while wearing armor.",
+      "mapping": "Existing conditional bonus when armor, ac: 1."
+    },
+    "Armor Expertise": {
+      "rule": "+2 Block checks while armored and final Bulk is 0.",
+      "mapping": "New bounded equipment predicate armor-at-zero-bulk, blockCheck: 2; evaluate after armor choice and flat Bulk reduction using calculation.bulk. Ordinary Strength currently mitigates Bulk's separate AC penalty and does not change calculation.bulk."
+    },
+    "Armor Specialization": {
+      "rule": "Modify one set to grant 1 additional Block.",
+      "mapping": "Printed item-specific crafting. No passive armorBlock bonus on every set."
+    },
+    "Armor Specialization II": {
+      "rule": "Raise the modified set's extra Block from 1 to 2.",
+      "mapping": "Printed item-specific upgrade; total bonus 2, not +2 to the previous +1."
+    },
+    "Shield Training": {
+      "rule": "+2 Block checks with shield and final Bulk 0.",
+      "mapping": "New shield-at-zero-bulk predicate, blockCheck: 2. Shield alone has effective Bulk 0 in existing character calculation; when both conditions apply the two sibling bonuses add. Drop old bash crit benefit and old Defensive Training's unconditional shield bonus."
+    },
+    "Strong Shield Bash": {
+      "rule": "Increase shield Bash damage die by one size category.",
+      "mapping": "Printed at minimum. Existing generation parses the Bash dice but has no die-step effect or complete progression. An optionally authored bounded Bash-die adapter would need established die progression, no changes to other attacks or fixed damage, and a Bash zero/unsupported-notation case."
+    },
+    "Shield Bash Critical": {
+      "rule": "Critical Bash refunds paid reaction; if it had no cost, restore 1 rest die.",
+      "mapping": "Printed event and cost/refund."
+    },
+    "Heavy Armor Training": {
+      "rule": "+1 combat-start Block with medium/heavy armor.",
+      "mapping": "Existing equipment bonus when medium-or-heavy-armor, armorBlock: 1, same wording and calculation as before. Ordinary combat-start armor Block feeds the rest maximum and combat floor. Named Temp Block is a separate non-stacking pool."
+    },
+    "Weight Shifting": {
+      "rule": "The author confirmed that armor Bulk is reduced by 1.",
+      "mapping": "Use the existing armorBulkReduction: 1. This leaves armor Block unchanged."
+    },
+    "Custom Fitting": {
+      "rule": "At a rest, spend 1 rest die with the stated tools to further reduce a specific armor set’s Bulk by 1.",
+      "mapping": "Printed and item-specific. Never apply to every piece of equipment."
+    },
+    "Armor Brace": {
+      "rule": "Opt to halve one incoming crit in medium/heavy armor, inflicting a repairable -1 penalty to the armor.",
+      "mapping": "Printed; existing Apply half damage is table operated. No exact stat named for the -1; do not infer a permanent blanket effect."
+    },
+    "Agile Armor Training": {
+      "rule": "Incoming attacks of opportunity have disadvantage while wearer has light armor.",
+      "mapping": "Printed; outgoing context cannot inspect attacker's use against a receiving PC, and no reaction/event state."
+    },
+    "Agile Combat Training": {
+      "rule": "Substitute initiative by 1d3 unarmored, 1d4 light or 2d4 medium for a reaction once per round, at initiative at least 1, with no added turns.",
+      "mapping": "Printed; don't grant a static initiative change or extra reactions."
+    },
+    "Juggernaut": {
+      "rule": "Raw Bulk adds damage only to shield Bash and ram.",
+      "mapping": "Printed; no dynamic context damage amount, explicit ram mode or raw total-Bulk actor fact. Do not retain old half-rounded-up broad melee/unarmed bonus."
+    },
+    "Armored Sprint": {
+      "rule": "Armor Slow property reduced by 1.",
+      "mapping": "Existing armorSlowReduction: 1. CharacterEquipment clamps the adjusted rating and applies ordinary Strength."
+    },
+    "Bodyguard": {
+      "rule": "Reaction plus 1 Block, ally within 5 ft, check vs lower incoming roll/DC; success negates attack.",
+      "mapping": "Printed; manually spend Block and roll check. No incoming event or ally target bridge."
+    },
+    "Hold the Line": {
+      "rule": "Reaction reduces ally push/pull movement by 10 ft.",
+      "mapping": "Printed movement event."
+    },
+    "Bodyblock": {
+      "rule": "Reaction when enemy path intersects 5 ft; contested Athletics vs Athletics or Acrobatics; ends movement on success.",
+      "mapping": "Printed movement event; existing skill roll controls are usable."
+    }
+  },
+  "survival": {
+    "Survival Training": {
+      "rule": "+1 Stealth, Survival, Medicine, Nature; further +1 from appropriate Tool weapon use.",
+      "mapping": "Existing skillBonuses with the four canonical keys. Remove Perception. Tool remains printed noncombat check addition (normal +1 becomes +2); no weapon attack or generic proficiency bonus. Existing contextual rollBonus: 1 could be gated on an explicit GM-approved Tool tag and roll.kind ability/skill if desired, without changing ordinary tool checks."
+    },
+    "Thrown Weapon Training": {
+      "rule": "Double thrown attack range.",
+      "mapping": "Potential small scalar thrownRangeMultiplier or equivalent display support because weaponAttacks already parses short/long thrown ranges. No existing modifier API for range; printed is acceptable if scope prioritizes Block DC and passives."
+    },
+    "Pinning Throw": {
+      "rule": "Piercing thrown crit pins grounded target; target uses action or bonus action to make Strength save to break free.",
+      "mapping": "Printed crit/target/condition event with shared Fighting Skill DC where applicable."
+    },
+    "Concussive Throw": {
+      "rule": "Optional direct thrown bludgeoning/piercing attack stuns for 1 round in place of its crit; excludes splash/area.",
+      "mapping": "Printed; no unconditional threat/critical override."
+    },
+    "Conditioning": {
+      "rule": "+1 to physical saves.",
+      "mapping": "Existing saveBonuses {str: 1, dex: 1, con: 1}."
+    },
+    "Extended Conditioning": {
+      "rule": "+2 more to one chosen physical save.",
+      "mapping": "Existing ability choice restricted [str,dex,con] and automation effects target saveBonuses choice amount 2. Preserve parent +1."
+    },
+    "Physical Training": {
+      "rule": "+1 to one chosen physical attribute.",
+      "mapping": "Existing restricted ability choice [str,dex,con], effects target abilities choice amount 1. Reject mental answers. No assumed new cap."
+    },
+    "Fortified Will": {
+      "rule": "+2 Wisdom saves.",
+      "mapping": "Existing saveBonuses {wis: 2}."
+    },
+    "Field Repairs": {
+      "rule": "Once per rest waive an ability's rest die/class resource cost for craft/repair using approved tools.",
+      "mapping": "Printed; crafting, ability payment substitution and alternate class pools not generated here."
+    },
+    "Weight Training": {
+      "rule": "Effective Strength score +2 for Bulk reduction/carry only.",
+      "mapping": "Scoped armorBulkStrength: 2 can feed modifier(effectiveStrength + bonus) only for armor Strength-vs-Bulk AC penalty. Preserve real Strength, Dexterity loss from raw Bulk, calculated Bulk rating, Slow, strength-based Block, saves, attacks and prerequisites. No character carrying-capacity calculation exists, so printed for carry."
+    },
+    "Extended Weight Training": {
+      "rule": "A further effective Strength score +2 under the same restriction.",
+      "mapping": "Same scalar stacks to total +4 for Bulk AC penalty. No flat armorBulkReduction or +4 actual Strength."
+    },
+    "Self-Defence Training": {
+      "rule": "+1 AC and Block checks with neither weapon nor shield; otherwise +1 combat-start Block.",
+      "mapping": "Existing mutually exclusive equipment rows: when no-weapons-or-shield, ac: 1 and blockCheck: 1; when weapons-or-shield, combatBlock: 1. Matches before-remake declaration. Ordinary combat block uses regular maximum/floor and end-combat accounting, distinct from Temp Block."
+    },
+    "Brawl Tactics": {
+      "rule": "+1d4 unarmed damage if previous attack was not unarmed.",
+      "mapping": "Printed; no relevant attack history or damage dice effect."
+    },
+    "Footwork": {
+      "rule": "5 ft free before/after each attack once, can extend effective range by 5 ft if committed.",
+      "mapping": "Printed. No static Speed or range increase."
+    },
+    "Swift Footwork": {
+      "rule": "After enemy misses, spend 1 initiative to move 5 ft freely, once per turn.",
+      "mapping": "Printed incoming event/movement."
+    },
+    "Ruthlessness": {
+      "rule": "+1d4 both to hit and Block DC on AoOs.",
+      "mapping": "Printed together. Existing explicitly tagged rollDice can do to-hit half only, universal +1d4 and static Block DC are incorrect. No synchronized contextual DC roll."
+    },
+    "Opportunism": {
+      "rule": "Natural 20 on qualifying reaction, AoO or Bash refunds reaction.",
+      "mapping": "Printed event/refund."
+    },
+    "Endurance Training": {
+      "rule": "Ignore one point of fatigue damage once per rest.",
+      "mapping": "Printed; fatigue damage event and per-rest access require manual use."
+    },
+    "Ignore Pain": {
+      "rule": "Once per rest on successful WIS or CON save vs damage, reduce damage to 1; failures don't consume use.",
+      "mapping": "Printed. New rule replaces previous check, rest cadence and prerequisites. No passive reduction or automatic spend on failed check."
+    },
+    "Sprint": {
+      "rule": "+5 ft movement only when all possible actions are committed to moving.",
+      "mapping": "Printed; no passive speed: 5."
+    }
+  },
+  "tactics": {
+    "Tactics Training": {
+      "rule": "Once per long rest, react to give ally within 30 ft advantage on a d20 roll under printed visibility/interaction terms.",
+      "mapping": "Printed ally-targeted event; optional use tracker alone provides no roll bridge."
+    },
+    "Rallying Call": {
+      "rule": "Once per rest, free in combat, allies who hear restore 1 fatigue and gain +1 on next save/attack/check/death save.",
+      "mapping": "Printed event and one-shot timed cross-character effects. No passive roll bonus."
+    },
+    "Grant Orders": {
+      "rule": "Once per turn, bonus action for ally within 10 ft later in initiative to gain a bonus or move action on next turn.",
+      "mapping": "Printed ally and turn scheduling."
+    },
+    "Vigilant Orders": {
+      "rule": "Alternative reaction from Grant Orders.",
+      "mapping": "Printed alternative, no recurring action bonus."
+    },
+    "Defensive Orders": {
+      "rule": "Alternative +1d3 Strength/Dexterity/Wisdom saves until the start of your next turn.",
+      "mapping": "Printed ally, duration and orders action."
+    },
+    "Sentinel": {
+      "rule": "Reaction at 5 ft to contest ally displacement or reduce by 10 ft; can stand prone ally and reduce fall push by 5 ft.",
+      "mapping": "Printed movement/reaction event."
+    },
+    "Reposition": {
+      "rule": "First AoO against you each round has disadvantage.",
+      "mapping": "Printed incoming sequence. Don't apply to all rolls against PC."
+    },
+    "Safeshot": {
+      "rule": "Disengage 10 ft for bonus action and attack target with disadvantage if wielding a ranged weapon.",
+      "mapping": "Printed movement/action event. Existing manual roll mode works for the optional attack."
+    },
+    "Improved Safeshot": {
+      "rule": "Upgrade distance to 15 ft and remove Safeshot's disadvantage.",
+      "mapping": "Printed replacement. Do not turn into advantage."
+    },
+    "Heightened Awareness": {
+      "rule": "Advantage on saves against effects that would cause Dazed/Disoriented/Confused; +1 cartography checks; adjacent invisible targets impose no attack disadvantage.",
+      "mapping": "Contextual save advantage for the three named conditions and rollBonus: 1 on tagged Cartography ability/skill checks. The unnamed child is separately named Invisible-target fighting; its removal of a specific disadvantage remains a printed rule."
+    },
+    "Flank Tactics": {
+      "rule": "Reaction on ally attack vs enemy in your melee reach; own roll replaces ally miss.",
+      "mapping": "Printed connected reaction and ally roll."
+    },
+    "Expose Enemy Flank": {
+      "rule": "On crit, spend printed action choice to give next attack against target advantage.",
+      "mapping": "Printed event/target duration. 'Bonus reaction or move action' punctuation is ambiguous; preserve it pending author interpretation."
+    },
+    "Team Takedown": {
+      "rule": "Both adjacent to target; reaction +1 rest die towards ally's qualifying damage ability cost.",
+      "mapping": "Printed cross-character cost transfer."
+    },
+    "Quick Swap": {
+      "rule": "Swap with willing ally as free action once per round when neither attacked nor targeted as printed.",
+      "mapping": "Printed position/event tracker."
+    },
+    "Strike First": {
+      "rule": "Reaction melee attack when enemy enters reach.",
+      "mapping": "Printed movement trigger."
+    },
+    "Strategic Reserve": {
+      "rule": "+1 maximum rest dice.",
+      "mapping": "Existing restDice: 1; same fixed benefit as old Tactical Preparation. Owning Fighter die pool receives this in multiclass."
+    },
+    "Attunement Training": {
+      "rule": "When attuning one chosen magical weapon, +1 Force/Fire/Psychic damage.",
+      "mapping": "Printed item-specific selection. Existing context damageBonus can add flat typed damage for an item source, but this feature has no selected attuned-inventory binding; do not turn into global damage."
+    },
+    "Twin Attunement": {
+      "rule": "Up to two selected weapons; increase bonus one die size (1, 1d3, 1d4, 1d6, 1d8).",
+      "mapping": "Printed item-specific progression."
+    },
+    "Greater Attunement": {
+      "rule": "Increase attunement bonus one more listed die size.",
+      "mapping": "Printed item-specific progression."
+    },
+    "Weapon Attunement Expertise": {
+      "rule": "Rest die plus component at rest, selected enhanced weapon gains two damage die steps until rest.",
+      "mapping": "Printed timing, selected item and component; no global bonus."
+    },
+    "Warding Sign": {
+      "rule": "Reaction, 3 rest dice or 2 dice plus 1 fatigue damage; +1d4 STR/DEX/WIS save against a spell targeting you.",
+      "mapping": "Printed. Existing paid roll can implement 3-die branch with explicit context, but no fatigue cost adapter or reaction/targeting event, and children replace dice/refund. Avoid partial actions that imply full costs/effects."
+    },
+    "Improved Warding Sign": {
+      "rule": "Replace Warding Sign save die with d6.",
+      "mapping": "Printed replacement."
+    },
+    "Improved Warding Sign II": {
+      "rule": "Replace save die with d8; +1 rest die on successful natural 20, and +1 die on bonus die 8.",
+      "mapping": "Printed result-dependent refunds. Preserve both authored triggers."
+    }
+  },
+  "retired_or_changed": [
+    "Remove Defensive Training shield-only +2. Shield Training gains zero-Bulk restriction.",
+    "Remove Survival Training Perception and add Medicine.",
+    "Remove Pack Mule armorBulkReduction: 1, Pain Tolerance reductions.all: 1, Charge Tactics speed: 10 while retaining the author-confirmed Weight shifting armorBulkReduction: 1.",
+    "Do not retain earlier Juggernaut's broad melee/unarmed half-Bulk, Shield Training critical range, Ignore Pain check/rest wording, or other retired branches.",
+    "The active retained/reintroduced declarations are Armor Training AC, Heavy Armor Training armor Block, Armored Sprint Slow, Conditioning three saves, Fortified Will Wisdom save, conditional Self-Defence Training, and Strategic Reserve rest dice in place of Tactical Preparation."
+  ],
+  "implementation_pointers": {
+    "source": "odnd/sources/class_skill_source.py:prepare and class_ability_source.py:local_mechanics already combine adjacent bonuses and automation. CharacterAutomation.apply resolves a feature/group/option/choice grant, then browser safeGrants and fieldSelection own and deduplicate its slot.",
+    "equipment": "Add allowed predicate names to odnd/character/character_automation.py and web/character-automation.js labels. Compute armorCalculation before equipmentBonuses in web/character-equipment.js:derive, then predicate on the resolved Bulk. Preserve other conditional fields.",
+    "weapon": "Add scalar/map fields in odnd/character/character_automation.py, surface in web/character-automation.js effect labels, and use resolved group and trained flag in equipped attacks. web/character-rules.js:derive has existing canonical profile group lookup. web/character-equipment.js:weaponAttacks builds direct and thrown variants and is best source for an explicit mode, which web/character.js:attackContext can also consume. Do not change semantics of old weaponGroupAttack.",
+    "strength": "web/character-equipment.js:armorCalculation already applies Strength only to the per-Bulk AC penalty independently of Dexterity/excess Bulk. Add the scoped modifier as armor input and use it in the defense explanation. No carrying implementation found.",
+    "combat_block": "web/character-rules.js:derive/startCombat/endCombat and web/character-equipment.js:derive. Ordinary armorBlock/combatBlock affect both displayed max and regular Block floor; combatTempBlock is non-stacking named Temp Block and startCombat uses the higher amount, with no endCombat cleanup for that generic resource. Don't use it as a shortcut for ordinary armor Block."
+  },
+  "synthetic_checks": [
+    "Equipped trained specialization raises attack and Block DC by 1 with unchanged damage and global PB. Untrained, unrelated groups and shield bash do not get specialization. Include inherited magic profile and offhand variants.",
+    "Sharpshooting adds 2 DC to a bow and a thrown profile, leaves the same throwable's melee attack and other melee/shield attacks unchanged, and stacks correctly with group PB. DC-only group bonus leaves attack and damage unchanged.",
+    "Expertise grants a unique second training group or DC-only selection and mode switch/deactivation removes the old benefit. Re-selecting/restoring the option follows ordinary saved slots. Existing feats with ordinary weaponGroupAttack retain to-hit-only behavior.",
+    "Armor Expertise at raw/effective Bulk zero and after an ordinary Bulk reduction; nonzero armor no bonus. Shield Training covers no armor + shield, applies at final zero, and drops with nonzero armor or shield removed. Both can add together.",
+    "Weight training +2/+4 effective score changes only strength-vs-Bulk AC penalty; no actual ability/weapon/initiative/save/Block check/Slow or Bulk rating change. Test flooring when armor's strength penalty is already zero.",
+    "Survival includes Medicine +1 and leaves Perception unchanged from unrelated sources, physical choices reject mental keys, chosen Extended Conditioning stacks with Conditioning, physical stat change applies through usual effective-score derivation, and Strategic Reserve belongs to a secondary Fighter pool.",
+    "Heavy Armor Training and armed Self-Defence Training modify regular combat floor in their respective cases, do not add Temp Block, and are inactive with wrong equipment. Unarmed with no shield gives AC and check bonus only. Armor crafting changes no untreated armor.",
+    "Compare reader and builder explicit parent mappings and the confirmed original Fighting Skills allowance, preserving the existing feature spelling and external grants."
+  ],
+  "nodeCounts": {
+    "namedSourceBullets": 84,
+    "unnamedSourceBullets": 1,
+    "activeSkills": 85
+  },
+  "authorClarifications": {
+    "skillAllowance": "Keep the existing amount: two starting picks, recurring levels and class improvements.",
+    "armorReduction": "Weight shifting and Custom fitting both reduce Bulk."
+  }
+}

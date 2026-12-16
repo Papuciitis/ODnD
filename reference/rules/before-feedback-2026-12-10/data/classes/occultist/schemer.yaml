@@ -1,0 +1,113 @@
+section: classes
+entries:
+# https://sites.google.com/view/dnd5plus/home/classes/occultist-x/1-schemer
+- name: Schemer
+  group: Occultist archetypes
+  sections:
+  - name: "Moving People"
+    rules: |-
+      At 5th occultist level, choose one:
+
+      * Gain proficiency with persuasion. If already proficient, gain expertise. If already expert, learn an arcane cantrip.
+      * Gain proficiency with intimidation. If already proficient, gain expertise. If already expert, learn an occult cantrip.
+      * Gain proficiency with deception. If already proficient, gain expertise. If already expert, learn a mystic cantrip.
+  - name: Dark Schemes
+    intro: |+
+      At 5th occultist level, gain an upgrade from the list below:
+
+    options:
+    - name: "Cold Calculation"
+      rules: |
+        You gain a +1 bonus to intelligence. You can use int for persuasion and intimidation checks.
+    - name: "Flesh-Manipulation"
+      rules: |-
+        You can spend 3 rest dice as an action, move action, and bonus action to manipulate a nearby creature’s limb as an action by means of magic, doing one of the following effects:
+          * Healing target for 3d12 + your INT bonus.
+          * Target must make a constitution save (8 + your level + int bonus) and take 4d12 + INT bonus bleed damage on failure.
+          * Regenerate a lost or damaged limb.
+          * Remove poison from a living target, or extract essence or vitals from a dead target.
+    - name: "Grim Aura"
+      rules: |
+        You gain a +1 bonus to intimidation checks. You can learn necromancy spells of any class of magic. Gain resistance to necrotic damage.
+    - name: "Hex Invocations"
+      rules: |
+        Learn 1 minor hex and 1 major hex. At 6th occultist level learn a greater hex. Can be taken again to learn an extra minor and major hex, and another greater hex at 8th character level.
+    - name: "Incite Chaos"
+      rules: |
+        You can spend 1 rest die to enchant a creature within range to make a wisdom save vs a DC of 8 + your level + your charisma modifier. On a failure, the creature is compelled to either attack another as possible, or to do a harmful, disorderly, or unruly action.
+    - name: "Invoke Eldritch Power"
+      rules: |
+        Expand your level 4 dark ritual upgrade to offer the following extra option: Gain an eldritch charge. It can be used to cast a spell you know, but has a chance to fail that scales with the number of eldritch charges you have: 3 - 1d4, 2 - 1d6, 1 - 1d4. On a failure, eldritch magic happens (Subject to GM.)
+    - name: "Magic Manipulation"
+      rules: |
+        Upgrade 2 cantrips you know once. You gain a +1 bonus to saves vs spells.
+      automation:
+        choices:
+        - key: spell-upgrade-target
+          label: Cantrip to upgrade
+          type: owned-target
+          scope: spells
+          filter: upgradeable-cantrip
+          count: 2
+        grants:
+        - from: spell-upgrade-target
+          count: 1
+    - name: "Shadow Walking"
+      rules: |
+        You gain a +1 bonus to stealth. While in darkness, you can shadow walk by spending a rest die as an action. When doing so, you become aware of all unilluminated areas, within a 200 ft range. You can blink to any such area immediately afterwards.
+    - name: "Silver Tongue"
+      rules: |
+        You gain a +3 bonus to persuasion with people who wield power or command over others. Gain a +6 bonus to checks made to mimic other voices that you have heard.
+    - name: "Smoke and Mirrors"
+      rules: |
+        You can learn illusion spells from any class and gain +1 to Deception. The size of the illusion-only casting reserve that refreshes each rest is pending.
+    - name: Steel and Sorcery
+      rules: |
+        Learn a martial weapon group of choice. Gain proficiency with it and your attacks with that class of weapon gain a +1 bonus to hit and damage, and can have their attacks used as part of the touch component of spells. Gain a +1 to arcana checks made to interact with enchanted weapons.
+    - name: "Underling Master"
+      rules: |-
+        Expand your level 4 dark ritual upgrade to offer the following extra option: Increase the max HP of a summon, elemental, construct, or undead by 1d4 and mark it. Can only be done a maximum of 4 times per target, and can only be done once per rest per target. This increases to 1d10 at level 9. When a marked creature dies, you regain 1 rest die.
+
+        At 7th level, gain an extra upgrade.
+    automation:
+      baseGrants:
+      - target:
+          feature: Dark Schemes
+          group: Choose features
+        countByLevel:
+        - level: 5
+          count: 0
+        - level: 7
+          count: 1
+  - name: "Prepare for Trouble"
+    rules: |-
+      At 6th occultist level, dark ritual is upgraded to have the following extra options:
+
+      * Lightning Wand - Gain a wand with 1d4+1 charges, can be used as a bonus action for a 30/60 ft spell attack that deals 1d12 + int bonus lightning damage and cannot be blocked.
+      * Artificer’s Wand - Gain a wand with 1d4+1 charges, can be used as a bonus action to heal an undead, elemental, or construct for 1d12 + int bonus health.
+      * Warping Stone - Gain a warping stone that can be consumed as a reaction to retarget a spell that is targeting you to a creature within 10 ft.
+      * Invisibility Dust - Gain a pouch of invisibility dust that can be sprinkled on yourself or a nearby creature to grant them invisibility. Lasts for up to 1d8 turns, and does not reduce in duration if the target does not move or perform an action.
+
+      All such items expire upon long rest.
+  - name: "Somewhat Unhinged"
+    rules: At 7th occultist level, you are immune to charm, fear, and terror effects.
+  - name: "Greater Scheme"
+    intro: |+
+      At 8th occultist level, choose an ability from the list below:
+
+    options:
+    - name: "Many Schemes"
+      rules: |
+        Learn an extra dark scheme. Gain an extra feat.
+    - name: "Weave Lies"
+      rules: |
+        You can spend 2 rest dice when making a lie. On a success, the target is charmed to believe you as best as possible. Targets are dispelled of their charm upon realizing a clear contradiction or absurdity. Gain a +1 bonus on deception and persuasion checks.
+    - name: "Mind-Reap"
+      rules: |
+        You can spend 4 rest dice to deal 8d8 + int bonus psychic damage to a creature under the effect of your charm spells or cantrips.
+    - name: "Syphon Magic"
+      rules: |
+        You can spend 1 rest die when a magical creature or spellcaster dies within 20 ft to regain 1d10 HP, and restore 1 block. The number of occult slots restored is pending.
+    - name: Communion
+      rules: |-
+        Your max HP is increased by 1 per follower, charmed creature, or subject that you have (max 20.)

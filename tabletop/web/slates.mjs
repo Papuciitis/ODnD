@@ -12,7 +12,7 @@ export class Slates {
   constructor({getView,command,tools,board,selectToken,notify}) {
     Object.assign(this,{getView,command,tools,board,selectToken,notify});this.groups=new Map();this.connected=false;this.limit=40;
     const party=document.querySelector('.party-panel'),table=el('div');
-    table.append(...party.childNodes);party.classList.add('campaign-slate');party.id='campaign-slate';party.setAttribute('aria-label','Campaign lobby slate');
+    table.append(...party.childNodes);party.classList.add('campaign-slate');party.id='campaign-slate';party.setAttribute('aria-label','Campaign');
     const log=document.querySelector('.dice-section'),turns=document.querySelector('.initiative-section');
     const areas=document.querySelector('.placed-areas');if(areas)turns.append(areas);
     const notes=this.mountNotes();
@@ -49,7 +49,7 @@ export class Slates {
     });
   }
   tabs(id,title,host,entries,active) {
-    const header=el('div','slate-heading');header.append(el('span','eyebrow',id==='campaign'?'LOBBY SLATE':'DATA SLATE'),el('h2','',title));
+    const header=el('div','slate-heading');header.append(el('h2','',title));
     const tabs=el('div','slate-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',title+' views');
     const group={active,buttons:new Map(),panels:new Map()};this.groups.set(id,group);
     for(const [key,label,content] of entries){
@@ -75,7 +75,7 @@ export class Slates {
   }
   mountChat(log) {
     const form=el('form','chat-form'),label=el('label','field','Message the table'),input=el('textarea');
-    input.id='chat-message';input.rows=2;input.maxLength=1000;input.placeholder='Speak to your party…';label.htmlFor=input.id;label.append(input);
+    input.id='chat-message';input.rows=2;input.maxLength=1000;input.placeholder='Write a message…';label.htmlFor=input.id;label.append(input);
     log.querySelector('h3').textContent='Dice & messages';
     this.chatSend=el('button','button primary','Send');this.chatSend.type='submit';form.append(label,this.chatSend);log.insertBefore(form,$('game-log'));
     this.chatInput=input;form.onsubmit=async event=>{
