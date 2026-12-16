@@ -2,9 +2,10 @@ import {damagePlan} from '../web/damage.mjs';
 import {snapToken} from '../web/grid.mjs';
 import Conditions from '../../web/character-conditions.js';
 import {createAdventure} from './adventure.mjs';
+import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
 
 export const VERSION = 1;
-export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:2000000,command:70000});
+export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:BACKUP_BYTES,command:70000});
 
 export class RoomError extends Error {
   constructor(message, status = 400) { super(message); this.status = status; }

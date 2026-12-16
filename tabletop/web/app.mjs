@@ -2,6 +2,7 @@ import {GameClient,apiAddress,randomKey,invitation} from './client.mjs';
 import {MapBoard} from './board.mjs';
 import {TokenTools} from './token-tools.mjs';
 import {Slates} from './slates.mjs';
+import {campaignBackupJSON,readCampaignBackup} from './campaign-backup.mjs';
 
 const $=id=>document.getElementById(id);
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
@@ -331,7 +332,7 @@ $('map-upload').onchange=async()=>{
 };
 $('export-campaign').onclick=async()=>{
   try {
-    const backup=await client.room('backup'),url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
+    const backup=await client.room('backup'),url=URL.createObjectURL(new Blob([campaignBackupJSON(backup)],{type:'application/json'}));
     const a=element('a');a.href=url;a.download=(backup.name.replace(/[^\p{L}\p{N}-]+/gu,'_') || 'ODnD')+'-campaign.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify('Campaign backup download started.');
   }catch(error){notify(error.message,true);}
 };
@@ -339,8 +340,7 @@ $('import-campaign').onchange=async()=>{
   const file=$('import-campaign').files[0];if(!file)return;
   const roomId=client.id,roomKey=client.key;
   try {
-    if(file.size>2000000)throw new Error('This backup is too large.');
-    const backup=JSON.parse(await file.text());if(!confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
+    const backup=await readCampaignBackup(file);if(!confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
     receive(await client.request(`/api/rooms/${roomId}/import`,{key:roomKey,body:backup}));notify('Campaign restored. Reassign tokens to your current players.');
   }catch(error){notify(error.message,true);}finally{$('import-campaign').value='';}
 };
