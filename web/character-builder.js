@@ -16,7 +16,7 @@
     values[index] = value;
   };
 
-  function create({rules, show, onFinish, onCancel = () => {}, renderRule = value => `<p>${escape(typeof value === "string" ? value : JSON.stringify(value))}</p>`}) {
+  function create({rules, show, onFinish, onCancel = () => {}, onDraft = () => {}, renderRule = value => `<p>${escape(typeof value === "string" ? value : JSON.stringify(value))}</p>`}) {
     const renderSource=renderRule;renderRule=value=>renderSource(globalThis.CharacterPrerequisites.readableDetails(value));
     let draft = null, stage = "Ancestry", open = false, isNew = false, itemToAdd = "", itemQuery = "", itemCategory = "";
     let spellToAdd = '', spellQuery = '', spellLevel = '', spellKind = 'spells', spellLimit = 48,spellWorkspace='library';
@@ -24,6 +24,7 @@
     let qualificationsOpen=false;
     let rendering=false;
     let equipmentView='catalog',itemLimit=48,focusedItem='',ownedQuery='',lastAdded='';
+    function reportDraft(){if(open && draft)onDraft({character:copy(draft),isNew,stage});}
     const metadata = rules.metadata || {};
     const order = globalThis.EntryOrder;
     const compareNames = (a,b) => order.compare({name:ruleName(a)},{name:ruleName(b)});
@@ -426,6 +427,7 @@
         `<button type="button" data-action="builder-cancel">Cancel</button><button type="button" data-action="builder-back"${step===0?' disabled':''}>Back</button>${step<flow.length-1?'<button type="button" class="primary" data-action="builder-next">Next</button>':'<button type="button" class="primary" data-action="builder-finish">Save character</button>'}`);
       restoreFocus(focus,heading);
       } finally { rendering=false; }
+      reportDraft();
     }
 
     function setPath(path, target) {
@@ -573,7 +575,7 @@
       return false;
     }
 
-    function start(character, fresh = false) {
+    function start(character, fresh = false, position = {}) {
       qualificationsOpen=false;
       spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';optionLimit=36;showLocked=false;
       items=itemEntries();
@@ -583,7 +585,7 @@
         const profile=globalThis.MagicItems?.equipment(entry,rules.catalog) || entry;
         return group && profile.details?.damage && profile.details?.type ? [group] : [];
       }))].sort(compareText);
-      draft = rules.enable(copy(character)); stage = "Ancestry"; open = true; isNew = !!fresh; itemToAdd = ""; itemQuery = ""; itemCategory = "";equipmentView='catalog';itemLimit=48;focusedItem='';ownedQuery='';lastAdded='';spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';showLocked=false;optionLimit=36;globalThis.CharacterFeats?.recordUpgradeSources?.(draft,rules.derive(draft));render(); return true;
+      draft = rules.enable(copy(character)); stage = position.stage || "Ancestry"; open = true; isNew = !!fresh; itemToAdd = ""; itemQuery = ""; itemCategory = "";equipmentView='catalog';itemLimit=48;focusedItem='';ownedQuery='';lastAdded='';spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';showLocked=false;optionLimit=36;globalThis.CharacterFeats?.recordUpgradeSources?.(draft,rules.derive(draft));render(); return true;
     }
     function cancel() { if (!open) return false; open = false; draft = null; onCancel(); return true; }
     function handleInput(target) {
@@ -595,6 +597,7 @@
       if(handled && target.dataset.builderSpellQuery!==undefined) refreshSpellPicker();
       if(handled && target.dataset.builderItemQuery!==undefined)refreshEquipmentPicker();
       if(handled && target.dataset.builderOwnedQuery!==undefined){const host=globalThis.document?.getElementById('builder-owned-results');if(host)host.innerHTML=ownedEquipment();else render();}
+      if(handled)reportDraft();
       return handled;
     }
     function handleChange(target) {
@@ -602,9 +605,10 @@
       // Consume that outgoing event before it can update the draft or render again.
       if(rendering)return true;
       const handled = update(target);
-      if(handled && ['builderSpell','builderSpellQuery'].some(key=>target.dataset[key]!==undefined)) {refreshSpellPicker();return true;}
+      if(handled && ['builderSpell','builderSpellQuery'].some(key=>target.dataset[key]!==undefined)) {refreshSpellPicker();reportDraft();return true;}
       if (handled && ["builderItem", "builderItemQuery", "builderItemCategory"].some(key => target.dataset[key] !== undefined)) refreshEquipmentPicker();
       else if (handled) render();
+      if(handled)reportDraft();
       return handled;
     }
     function handleAction(action, target) {

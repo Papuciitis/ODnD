@@ -7,7 +7,7 @@ const vm = require('./helpers/context.cjs');
 const root = path.resolve(__dirname, '..');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-function setup(extraSections = [], metadataOverrides = {}) {
+function setup(extraSections = [], metadataOverrides = {}, callbacks = {}) {
   const file = path.join(root, 'web/character-builder.js');
   assert.ok(fs.existsSync(file), 'The character creator must provide a six-step draft wizard');
   const context = vm.createContext({crypto:require('node:crypto').webcrypto});
@@ -22,10 +22,32 @@ function setup(extraSections = [], metadataOverrides = {}) {
   Object.assign(metadata,metadataOverrides);
   const catalog=[{key:'items',entries:[{name:'Dagger',group:'Light blades',details:{damage:'1d4',type:'simple',properties:'light, versatile'}}]},...extraSections];
   const rules=context.CharacterRules.create(metadata,catalog),shows=[],finished=[],cancelled=[];
-  const builder=context.CharacterBuilder.create({rules,show:(...args)=>shows.push(args),onFinish:(...args)=>finished.push(args),onCancel:()=>cancelled.push(true),renderRule:value=>'<p>'+String(value).replace(/</g,'&lt;')+'</p>'});
+  const builder=context.CharacterBuilder.create({rules,show:(...args)=>shows.push(args),onFinish:(...args)=>finished.push(args),onCancel:()=>cancelled.push(true),renderRule:value=>'<p>'+String(value).replace(/</g,'&lt;')+'</p>',...callbacks});
   return {builder,rules,State:context.CharacterState,shows,finished,cancelled,catalog,context};
 }
 const input=(builderPath,value,type='text')=>({dataset:{builderPath},value,type});
+
+test('builder reports isolated recovery snapshots for input and navigation and restores a stage',()=>{
+  const snapshots=[],h=setup([],{}, {onDraft:value=>snapshots.push(value)}),original=h.State.createCharacter(),before=plain(original);
+  h.builder.start(original,false,{stage:'Class'});
+  assert.match(h.shows.at(-1)[0],/Class/);
+  assert.equal(snapshots.at(-1).stage,'Class');
+  h.builder.handleInput(input('name','Interrupted input'));
+  assert.equal(snapshots.at(-1).character.name,'Interrupted input','input is captured before a change/blur event');
+  snapshots.at(-1).character.name='External mutation';
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});
+  assert.equal(snapshots.at(-1).character.name,'Interrupted input');
+  assert.equal(snapshots.at(-1).isNew,false);
+  assert.equal(snapshots.at(-1).stage,'Review');
+  h.builder.cancel();assert.deepEqual(plain(original),before);
+});
+
+test('restoring an existing draft preserves spent rest dice when saved as a recovered copy',()=>{
+  const h=setup(),c=h.rules.enable(h.State.createCharacter());c.build.classId='fighter';
+  const draft=h.rules.reconcile(c);draft.restDice.current=0;draft.resources.hp.current=1;
+  h.builder.start(draft,false,{stage:'Review'});h.builder.handleAction('builder-finish',{});
+  assert.equal(h.finished[0][1],false);assert.equal(h.finished[0][0].restDice.current,0);assert.equal(h.finished[0][0].resources.hp.current,1);
+});
 
 test('clearing a starting class after editing levels leaves a valid draft and can be cancelled',()=>{
   const h=setup(),original=h.State.createCharacter(),before=plain(original);
