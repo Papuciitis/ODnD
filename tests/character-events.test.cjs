@@ -14,7 +14,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
 const voids=new Set('img br hr input area base col embed link meta param source track wbr'.split(' '));
 function boot(options={}){
  const fixtureCatalog=options.catalog || catalog;
- let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document;
+ let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document,replacingDialogBody=false;
+ const nativeSelectChanges=[];
  const context={console,crypto:options.crypto || crypto,URLSearchParams,Blob,Date,Uint32Array,
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
@@ -33,7 +34,23 @@ function boot(options={}){
   getAttribute(k){return this.attrs[k]??null;}
   append(n){n.parent=this;this.children.push(n)}
   remove(){if(this.parent)this.parent.children=this.parent.children.filter(n=>n!==this);this.parent=null;}
-  set innerHTML(s){for(const c of this.children)c.parent=null;this.children=[];this._text='';parse(s,this);}
+  set innerHTML(s){
+   const nativeReplacement=options.nativeSelectChangeOnRemoval && this.id==='dialog-body';
+   if(nativeReplacement && replacingDialogBody){const error=new Error("Failed to set 'innerHTML': the child can not be found in the parent during nested replacement.");error.name='NotFoundError';throw error;}
+   const focused=document?.activeElement;
+   const pendingChange=nativeReplacement && focused?.localName==='select' && focused.isConnected && focused.closest('#dialog-body')===this;
+   if(pendingChange)replacingDialogBody=true;
+   try{
+    // Native select removal can commit a pending change before detaching its old
+    // node. Replacing the same body recursively then fails inside the browser.
+    if(pendingChange){
+     const value=focused.value;if(options.nativeSelectChangeValue!==undefined)focused.value=options.nativeSelectChangeValue;
+     nativeSelectChanges.push({connected:focused.isConnected,value:focused.value});
+     try{fire(focused,'change');}finally{focused.value=value;}
+    }
+    for(const c of this.children)c.parent=null;this.children=[];this._text='';parse(s,this);
+   }finally{if(pendingChange)replacingDialogBody=false;}
+  }
   get textContent(){return (this._text||'')+this.children.map(n=>n.textContent).join('');}set textContent(t){this._text=String(t);this.children=[];}
   get value(){if(this._value!==null)return this._value;if(this.localName==='select'){const o=this.children.find(e=>'selected' in e.attrs)||this.children[0];return o?.attrs.value??o?.textContent??'';}return this.localName==='textarea'?this.textContent:'';}set value(v){this._value=String(v);}
   get style(){return this._style??={};}
@@ -68,7 +85,7 @@ function boot(options={}){
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
  function flush(){for(const [k,t] of [...timers])if(t.ms<=500){timers.delete(k);t.fn();}}
- return {q,field,action,fire,set,flush,downloads,document,context,requests};
+ return {q,field,action,fire,set,flush,downloads,document,context,requests,nativeSelectChanges};
 }
 
 test('character naming keeps ODnD in the page title and masthead',()=>{
@@ -793,6 +810,27 @@ test('builder rerenders preserve the focused control and selection while navigat
  const search=h.q('[data-builder-feature-query]');search.focus();search.value='trait';search.setSelectionRange(1,4,'backward');h.fire(search,'input');
  assert.deepEqual([h.document.activeElement.selectionStart,h.document.activeElement.selectionEnd,h.document.activeElement.selectionDirection],[1,4,'backward']);
  h.q('[data-action="close-dialog"]').focus();h.set(h.q('[data-builder-feature-query]'),'traits');assert.ok(h.document.activeElement===h.q('[data-action="close-dialog"]'),'pointer changes do not steal focus from outside the replaced content');
+ storage.clear();
+});
+
+test('builder tolerates a native pending select change during replacement and keeps the draft cancellable',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,fighter=metadata.classes.find(cls=>cls.name==='Fighter');
+ const h=boot({metadata,nativeSelectChangeOnRemoval:true,nativeSelectChangeValue:fighter.id});h.flush();const before=storage.get(key);
+ h.action('builder').click();h.q('[data-builder-step="Class"]').click();
+ h.set(h.q('[data-builder-path="build.classId"]'),fighter.id);
+ const startingClass=h.q('[data-builder-path="build.classId"]');startingClass.focus();
+ assert.doesNotThrow(()=>h.set(startingClass,''),'clearing the focused starting class must not recursively replace the dialog');
+ assert.equal(h.nativeSelectChanges.length,1,'deliver exactly one pending native change while removing the focused select');
+ assert.equal(h.nativeSelectChanges[0].connected,true,'the native event reaches the real delegated dispatcher before detachment');
+ assert.equal(h.nativeSelectChanges[0].value,fighter.id,'the outgoing control reports a stale selection during the outer clear');
+ assert.equal(startingClass.isConnected,false);
+ const cleared=h.q('[data-builder-path="build.classId"]');assert.equal(cleared.value,'','the stale nested change must not reverse the class removal');assert.equal(h.document.activeElement,cleared);
+ h.q('[data-builder-step="Review"]').click();assert.match(h.q('#dialog-body').textContent,/Choose a class/,'Review reads the cleared draft rather than the stale outgoing selection');
+ h.q('[data-builder-step="Class"]').click();const usable=h.q('[data-builder-path="build.classId"]');assert.equal(usable.value,'');usable.focus();
+ assert.doesNotThrow(()=>h.set(usable,fighter.id),'the replacement select remains usable');
+ assert.equal(h.nativeSelectChanges.length,3);assert.ok(h.nativeSelectChanges.every(event=>event.connected));
+ const reselected=h.q('[data-builder-path="build.classId"]');assert.equal(reselected.value,fighter.id);assert.equal(h.document.activeElement,reselected);
+ h.action('builder-cancel').click();assert.equal(h.q('#editor-dialog').open,false);assert.equal(storage.get(key),before,'cancel keeps the original saved library byte-identical');
  storage.clear();
 });
 

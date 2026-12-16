@@ -22,6 +22,7 @@
     let spellToAdd = '', spellQuery = '', spellLevel = '', spellKind = 'spells', spellLimit = 48,spellWorkspace='library';
     let focusedTask = '', focusedOption = '', featureQuery = '', showLocked = false, optionLimit = 36;
     let qualificationsOpen=false;
+    let rendering=false;
     let equipmentView='catalog',itemLimit=48,focusedItem='',ownedQuery='',lastAdded='';
     const metadata = rules.metadata || {};
     const order = globalThis.EntryOrder;
@@ -360,7 +361,9 @@
       if(!heading && saved.scroll!==undefined)doc.getElementById('editor-dialog').scrollTop=saved.scroll;
     }
     function render(heading) {
-      if(!open)return;
+      if(!open || rendering)return;
+      rendering=true;
+      try {
       const focus=focusedControl();
       const derived=rules.derive(draft),flow=stages(derived);
       if(!flow.includes(stage))stage='Features';
@@ -369,6 +372,7 @@
       show(`${step+1} of ${flow.length} · ${stage}`,`<div class="builder-flow">${nav}<progress value="${step+1}" max="${flow.length}" aria-label="Character creation progress">${step+1} of ${flow.length}</progress><h2 tabindex="-1" data-builder-stage-heading>${escape(stage)}</h2>${views[stage](derived)}</div>`,
         `<button type="button" data-action="builder-cancel">Cancel</button><button type="button" data-action="builder-back"${step===0?' disabled':''}>Back</button>${step<flow.length-1?'<button type="button" class="primary" data-action="builder-next">Next</button>':'<button type="button" class="primary" data-action="builder-finish">Save character</button>'}`);
       restoreFocus(focus,heading);
+      } finally { rendering=false; }
     }
 
     function setPath(path, target) {
@@ -530,6 +534,7 @@
     }
     function cancel() { if (!open) return false; open = false; draft = null; onCancel(); return true; }
     function handleInput(target) {
+      if(rendering)return true;
       const handled = update(target);
       if(handled && target.dataset.builderFeatureQuery!==undefined) {
         render();
@@ -540,6 +545,9 @@
       return handled;
     }
     function handleChange(target) {
+      // Replacing a focused control can synchronously commit its pending change.
+      // Consume that outgoing event before it can update the draft or render again.
+      if(rendering)return true;
       const handled = update(target);
       if(handled && ['builderSpell','builderSpellQuery'].some(key=>target.dataset[key]!==undefined)) {refreshSpellPicker();return true;}
       if (handled && ["builderItem", "builderItemQuery", "builderItemCategory"].some(key => target.dataset[key] !== undefined)) refreshEquipmentPicker();

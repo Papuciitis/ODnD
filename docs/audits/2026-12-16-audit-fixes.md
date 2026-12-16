@@ -67,4 +67,14 @@ The live integration test also had an outdated copy of the old source-owner/revi
 
 Supported structured rule fields drive calculations. Changing an unsupported mechanic or only changing its prose still needs the corresponding implementation/declaration work; a test suite cannot infer a new game mechanic from unrestricted text.
 
-Native browser attachment timed out again. The keyboard-focus implementation is verified by DOM interaction tests and independent code review; native browser, screen-reader and visual-layout verification could not be completed. No personal character saves or campaigns were read or modified, and nothing was deployed.
+At the original repair-validation stage, native browser attachment timed out. Focus was checked through DOM interaction tests and code review, and no deployment had been performed. The deployment follow-up below supersedes that browser limitation; screen-reader testing remains outside the completed checks.
+
+## Deployment follow-up
+
+The main repair commit `d469a4f` was pushed to `main`. [Pages run 49834177777](https://github.com/Papuciitis/ODnD/actions/runs/49834177777) succeeded from 15:33:22 to 15:34:12 UTC, about 50 seconds, independently of the full regression workflow. The hosted release passed eight functional smoke scenarios and all 55 fetched assets matched the expected build byte-for-byte.
+
+Native Chrome then exposed an additional focus edge case: replacing a focused starting-class dropdown can synchronously commit a pending change while its old DOM node is being removed. Reentering the dialog render during that replacement raised `NotFoundError`. Builder rendering now guards the entire replacement and focus-restoration operation with `try/finally`; input and change events from outgoing controls are consumed before they can alter the draft or render again.
+
+An opt-in DOM simulation reproduces that browser event ordering through the real delegated change handler. The regression failed before the guard, passes with the repair, and checks that an intentionally stale outgoing value cannot restore the cleared class. A mutation retaining only the render guard still fails that draft-state assertion. All 117 builder, character-event, audit-core and readable-label tests passed after this follow-up. The earlier 2,113-test result above predates this small follow-up and is reported separately.
+
+The clean follow-up build passed publication validation with 13 sections, 2,565 entries and 10 pages, and its eight functional smoke scenarios passed. In native Chrome, typing retained focus, stage navigation focused its heading, keyboard class selection and clearing retained the dropdown focus, Review reflected the cleared class, and cancellation completed without console errors. Existing hosted character records were left unchanged; browser tests used unsaved drafts. Live global search and spell previews, including upgrade rules, also passed without console errors. The final deployed release is checked again after pushing this follow-up.
