@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-16 - Navigation refinements
+
+- Restored bordered homepage menus with person, ring and book icons. Removed the duplicate shortcuts and overview copy.
+- Clearing a global search keeps the search view, selected scope and input focus. An empty query waits for a new term.
+- Patch-note navigation stays at the top while scrolling and remains usable on phones.
+
 ## 2026-12-16 - Continued audit improvements
 
 - Added interrupted builder draft recovery with explicit Resume, Discard and Later choices. Recovery opens a separate copy and preserves the original saved sheet.

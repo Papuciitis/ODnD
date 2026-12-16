@@ -382,40 +382,29 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
 const openReviewCards = h => { for(const card of h.reader.querySelectorAll('.geomancy-comparison-entry'))if(!card.open)card.querySelector('summary').click(); };
 
-test('table companion home keeps manifest browsing light and quick collections open real entry previews in place',async()=>{
-  const data={classes:classData,spells:[entry('Paper ward','Arcane spells',{effect:'Complete ward effect.'}),entry('Paper light','Arcane cantrips',{effect:'Complete light effect.'})],
-    monsters:[entry('Paper guardian','Constructs',{hp:22})],rules:[entry('Paper timing','Reference')],items:[entry('Paper saber','Blades')]};
-  const h=boot(data);await settle();const hash=h.hash;
-  assert.equal(h.calls.length,0);const quick=h.reader.querySelector('.home-quick-access');assert.ok(quick);
-  assert.deepEqual(quick.querySelectorAll('a').map(a=>a.querySelector('.home-quick-name').textContent),['Classes','Spells','Monsters','Rules']);
-  assert.equal(h.reader.querySelectorAll('.shelf').length,3);assert.ok(h.document.getElementById('home-search'));
-  const spells=quick.querySelectorAll('a').find(a=>a.href==='#section=spells');assert.match(spells.textContent,/2 entries/);
+test('table companion home keeps three compact icon menus and direct navigation without duplicate shortcuts or filler',async()=>{
+  const h=boot({classes:classData,spells:[entry('Paper ward','Arcane spells',{effect:'Complete ward effect.'})],
+    monsters:[entry('Paper guardian','Constructs',{hp:22})],rules:[entry('Paper timing','Reference')],items:[entry('Paper saber','Blades')]});
+  await settle();
+  assert.equal(h.calls.length,0);assert.equal(h.reader.querySelector('.home-quick-access'),null);
+  assert.equal(h.reader.querySelector('.home-collection-preview'),null);
+  const menus=h.reader.querySelector('.shelves');assert.ok(menus);
+  assert.deepEqual(menus.querySelectorAll('h2').map(node=>node.textContent),['Characters','Magic & equipment','At the table']);
+  assert.equal(h.reader.querySelectorAll('.shelf').length,3);
+  assert.equal(h.reader.querySelectorAll('.family-emblem').length,3);
+  assert.ok(h.reader.querySelectorAll('.family-emblem').every(icon=>icon.getAttribute('aria-hidden')==='true'));
+  assert.doesNotMatch(h.reader.textContent,/Characters, magic|everything you need at the table/i);
+  const spells=menus.querySelectorAll('a').find(a=>a.href==='#section=spells');
+  assert.equal(spells.querySelector('.panel-count').textContent,'1');
+  assert.equal(spells.querySelector('.panel-count').getAttribute('aria-label'),'1 entry');
   spells.click({ctrlKey:true});assert.deepEqual(h.openedTabs,['#section=spells']);assert.equal(h.calls.length,0);
-  spells.focus();spells.click();await settle();const preview=h.reader.querySelector('.home-collection-preview');assert.equal(preview.hidden,false);
-  assert.deepEqual(h.calls,['spells']);assert.equal(h.hash,hash);assert.match(preview.textContent,/Paper light.*Paper ward/s);
-  const rule=preview.querySelectorAll('a').find(a=>new URLSearchParams(a.href.split('#')[1]).get('entry')==='Paper light');assert.ok(rule);
-  rule.click();await settle();assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light effect/);assert.equal(h.hash,hash);
-  h.document.querySelector('.entry-preview-dialog').dispatch('cancel');assert.equal(h.document.activeElement,rule);
-  preview.querySelector('button').click();assert.equal(preview.hidden,true);assert.equal(h.document.activeElement,spells);
-  spells.click();await settle();preview.dispatch('keydown',{key:'Escape'});assert.equal(preview.hidden,true);assert.equal(h.document.activeElement,spells);
   const search=h.document.getElementById('home-search');h.document.dispatch('keydown',{key:'/'});assert.equal(h.document.activeElement?.id,'home-search');
   search.value='paper ward';search.closest('form').dispatch('submit');
   assert.equal(new URLSearchParams(h.hash.slice(1)).get('q'),'paper ward');
-});
-
-test('home collection requests handle latest selection failure close and navigation without losing the index',async()=>{
-  const gate=deferred(),h=boot({spells:[entry('Paper light')],classes:classData,rules:[entry('Paper timing')],monsters:[]},'',{load:key=>key==='spells'?gate.promise:Promise.resolve()});await settle();
-  const links=h.reader.querySelector('.home-quick-access').querySelectorAll('a'),spells=links.find(a=>a.href==='#section=spells'),classes=links.find(a=>a.href==='#section=classes');
-  spells.click();classes.click();await settle();gate.resolve();await settle();
-  const preview=h.reader.querySelector('.home-collection-preview');assert.match(preview.textContent,/Classes/);assert.doesNotMatch(preview.textContent,/Paper light/);
-  const failure=boot({spells:[entry('Paper light')]},'',{load:()=>Promise.reject(Error('Offline'))});await settle();failure.reader.querySelector('.home-quick-access').querySelector('a').click();await settle();
-  assert.match(failure.reader.querySelector('.home-collection-preview').textContent,/could not load/i);assert.ok(failure.reader.querySelector('.home-collection-preview').querySelector('a'));
-  const pending=deferred(),other=boot({spells:[entry('Paper light')],rules:[entry('Paper timing')]},'',{load:key=>key==='spells'?pending.promise:Promise.resolve()});await settle();
-  other.reader.querySelector('.home-quick-access').querySelector('a').click();const old=other.reader.querySelector('.home-collection-preview');old.querySelector('button').click();pending.resolve();await settle();assert.equal(old.hidden,true);
-  await other.route('#section=rules');assert.equal(other.reader.querySelector('.home-collection-preview'),null);assert.match(other.reader.textContent,/Rules/);
-  const slow=deferred(),navigated=boot({spells:[entry('Paper light')],rules:[entry('Paper timing')]},'',{load:key=>key==='spells'?slow.promise:Promise.resolve()});await settle();
-  navigated.reader.querySelector('.home-quick-access').querySelector('a').click();await navigated.route('#section=rules');slow.resolve();await settle();
-  assert.equal(navigated.reader.querySelector('.home-collection-preview'),null);assert.match(navigated.reader.textContent,/Rules/);
+  await h.route('');
+  h.reader.querySelectorAll('.panel-link').find(a=>a.href==='#section=spells').click();await settle();
+  assert.equal(h.hash,'#section=spells');assert.match(h.reader.textContent,/Paper ward/);
+  assert.equal(h.document.querySelector('.entry-preview-dialog'),null,'Section navigation remains a full collection page');
 });
 
 test('individual entries save review requests with dialog notes and export them beside review decisions from any page',async()=>{
@@ -1619,8 +1608,9 @@ test('a class feature level keeps its ordinary heading and body without technica
 
 test('home uses manifest counts without fetching sections', async () => {
   const h = boot({classes: classData, spells: [entry('Arcane hex')]}); await settle();
-  assert.match(h.reader.textContent, /Classes15 entries/);
-  assert.match(h.reader.textContent, /Spells1 entry/);
+  const links=h.reader.querySelectorAll('.panel-link');
+  assert.equal(links.find(a=>a.href==='#section=classes').querySelector('.panel-count').getAttribute('aria-label'),'15 entries');
+  assert.equal(links.find(a=>a.href==='#section=spells').querySelector('.panel-count').getAttribute('aria-label'),'1 entry');
   assert.deepEqual(h.calls, []);
 });
 
@@ -1682,6 +1672,40 @@ test('search loads only its selected scope and preserves accent matching', async
   await h.route('#q=champion');
   assert(h.reader.querySelectorAll('.result-name').some(n => n.textContent === 'Champion'));
   assert(h.calls.includes('classes'));
+});
+
+test('clearing global search keeps its view focus and scope without loading empty-query results',async()=>{
+  const h=boot({classes:classData,spells:[entry('Paper ward','Arcane spells',{summons:[{monster:'Paper guardian'}]})],monsters:[entry('Paper guardian')]},'#q=ward&scope=spells&sort=name&limit=all');await settle();
+  assert.deepEqual(h.calls,['spells']);
+  const search=h.document.getElementById('search');search.focus();search.value='';search.dispatch('input');await settle();
+  assert.match(h.reader.className,/\bsearch-index\b/);assert.equal(h.document.activeElement,search);
+  assert.equal(h.document.getElementById('home-search'),null);assert.match(h.reader.textContent,/Enter a search term/i);
+  let state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('view'),'search');assert.equal(state.get('q'),null);
+  assert.equal(state.get('scope'),'spells');assert.equal(state.get('sort'),'name');assert.equal(state.get('limit'),'all');
+  assert.deepEqual(names(h),[]);assert.deepEqual(h.calls,['spells']);
+  await h.change('search-scope','classes');assert.deepEqual(h.calls,['spells'],'Empty search scope changes do not fetch catalogs');
+  search.focus();search.value='fighter';search.dispatch('input');await settle();
+  state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('q'),'fighter');assert.equal(state.get('scope'),'classes');
+  assert.ok(names(h).includes('Fighter'));assert.equal(h.document.activeElement,search);
+  search.value='   ';search.dispatch('input');await settle();assert.match(h.reader.className,/\bsearch-index\b/);
+  await h.route('');assert.ok(h.document.getElementById('home-search'),'Explicit home navigation still opens the index');
+  const cold=boot({classes:classData,spells:[entry('Paper ward')]},'#view=search&scope=classes');await settle();
+  assert.match(cold.reader.className,/\bsearch-index\b/);assert.deepEqual(cold.calls,[]);
+  await cold.route('#q=');assert.match(cold.reader.className,/\bsearch-index\b/);assert.deepEqual(cold.calls,[]);
+  await cold.change('search-scope','spells');assert.match(cold.reader.className,/\bsearch-index\b/);assert.deepEqual(cold.calls,[]);
+  await h.route('#section=spells&filter=ward');const scoped=h.document.getElementById('section-search');scoped.focus();scoped.value='';scoped.dispatch('input');await settle();
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('section'),'spells');assert.ok(!h.reader.className.includes('search-index'));
+  assert.equal(h.document.activeElement?.id,'section-search');assert.deepEqual(names(h),['Paper ward']);
+  await h.route('#q=&section=spells&entry=Paper+ward&group=Arcane+spells');
+  assert.match(h.reader.textContent,/Enter a search term/i);assert.ok(!h.calls.includes('monsters'),'Empty search routes never load an entry summon catalog');
+});
+
+test('clearing a pending global search ignores late results and keeps the empty search visible',async()=>{
+  const gate=deferred(),h=boot({spells:[entry('Paper ward')]},'#q=ward&scope=spells',{load:()=>gate.promise});await settle();
+  const search=h.document.getElementById('search');search.focus();search.value='';search.dispatch('input');await settle();
+  assert.match(h.reader.textContent,/Enter a search term/i);assert.equal(h.document.activeElement,search);
+  gate.resolve();await settle();assert.match(h.reader.className,/\bsearch-index\b/);assert.deepEqual(names(h),[]);
+  assert.equal(h.document.getElementById('home-search'),null);assert.deepEqual(h.calls,['spells']);
 });
 
 test('failed section requests show retry and retry the current route', async () => {

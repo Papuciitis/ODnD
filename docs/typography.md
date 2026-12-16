@@ -21,7 +21,7 @@ CSS source: `https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&displ
 - Letter spacing: zero. Weights 400–700 distinguish ordinary text, labels and headings.
 - Desktop shell: maximum 1440px with 28px side gutters. Compendium gutters reduce to 16px through 610px; character gutters reduce to 16px through 640px.
 - Home title: 1.78rem; section labels: .94rem; link labels: 1rem. Directory rows use 6px vertical padding with 40px minimum height on desktop and at least 44px on phones.
-- Home quick access: four columns, then two below 700px. Full directory: three columns, two below 700px and one below 610px. Counts use tabular numbers.
+- Home directory: three bordered groups with tinted headings and person, ring and book emblems; two columns below 700px and one below 610px. Compact section links navigate directly to their collection pages. Counts use tabular numbers. The former four quick-access tiles and descriptive tagline were removed following V's refinement.
 - Keep 44px touch targets for buttons, selects and key navigation controls; compact typography must not shrink their activation area.
 
 The character print layout retains its existing compact 10pt base while using Lexend; the 18px setting applies to on-screen reading.
