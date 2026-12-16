@@ -15,6 +15,9 @@ sheets to their tabletop tokens.
   credentials are excluded from player updates by the server.
 - Game changes save on the server; clients reconnect and request the latest state.
 - Campaign JSON exports provide a backup independent of the hosting provider.
+- Campaign backups support up to 32 MB of compact UTF-8 JSON, including the map.
+  Changes that would exceed restore capacity are rejected before saving. Keep a
+  backup before removing content to make room; exported backups are never truncated.
 - Selected/hovered tokens show a combined health overlay with an AC shield and
   configurable extra bars. The larger utility panel below the map edits the same
   resources used by the linked statblock.

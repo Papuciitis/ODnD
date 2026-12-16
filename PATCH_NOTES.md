@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-16 - Restorable campaign backups
+
+- Aligned campaign export, browser file loading and server restore capacity. Large token collections and custom maps now round-trip through downloaded backups and HTTP imports.
+- Use one 32 MB UTF-8 payload limit, checked before saving a growing campaign, and compact exports so downloadable files match request capacity. Indented backup files remain readable.
+- Failed map saves and imports remove their staged assets while retaining the previously saved campaign and map.
+
 ## 2026-12-06 - Refresh the separate tabletop branch
 
 - Brought the prototype up to the current rules and character client while retaining its rooms, private sheets, encounters, conditions, travel and event tools.

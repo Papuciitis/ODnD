@@ -1,5 +1,6 @@
 import {VERSION,LIMITS,RoomError,copy,uid,secret,label,whole,hashKey,initialScene,
   project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure} from '../shared/state.mjs';
+import {campaignBackupJSON} from '../web/campaign-backup.mjs';
 
 export class MemoryStore {
   constructor() { this.values=new Map(); }
@@ -37,9 +38,26 @@ export class RoomService {
     return {...guest,role:'player'};
   }
   async save(room) {
+    // Reject a growing campaign before committing a state that cannot be restored.
+    this.validateBackup(await this.campaignBackup(room),room);
     room.revision++;
     room.savedAt=new Date().toISOString();
     await this.storage.put('room',room);
+  }
+  async campaignBackup(room) {
+    const mapDataUrl=room.scene.mapAsset==='sample' ? null : await this.storage.get(`asset:${room.scene.mapAsset}`);
+    return {format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
+      scene:project(room,{id:'dm',role:'dm'}).scene,mapDataUrl};
+  }
+  validateBackup(backup,room) {
+    try {
+      campaignBackupJSON(backup);
+      // Private player snapshots become unowned default-stat tokens on restore.
+      // Reserve that normalized size without changing the exported private view.
+      const scene=importedScene(copy(backup.scene));
+      if(backup.mapDataUrl)scene.mapAsset='00000000-0000-0000-0000-000000000000';
+      campaignBackupJSON({...backup,scene:project({...room,scene},{id:'dm',role:'dm'}).scene});
+    }catch(error){throw new RoomError(error.message);}
   }
   create(id,name,ownerName) {
     return this.run(async()=>{
@@ -106,7 +124,7 @@ export class RoomService {
         if(t.size<1)Object.assign(t,tokenFrom(t,room.scene));
       }
       addLog(room,{kind:'system',text:'The DM changed the map. Areas are concealed until revealed.'});
-      await this.save(room);
+      try {await this.save(room);}catch(error){await this.storage.delete(`asset:${assetId}`);throw error;}
       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
       return project(room,actor);
     });
@@ -123,23 +141,21 @@ export class RoomService {
   exportCampaign(key) {
     return this.run(async()=>{
       const room=await this.read();requireDM(await this.actor(room,key));
-      const mapDataUrl=room.scene.mapAsset==='sample' ? null : await this.storage.get(`asset:${room.scene.mapAsset}`);
-      const scene=project(room,{id:'dm',role:'dm'}).scene;
-      return {format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,scene,mapDataUrl};
+      const backup=await this.campaignBackup(room);this.validateBackup(backup,room);return backup;
     });
   }
   importCampaign(key,backup) {
     return this.run(async()=>{
       const room=await this.read(),actor=await this.actor(room,key);requireDM(actor);
       if (!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION) throw new RoomError('Choose a version 1 Vara tabletop campaign backup.');
-      if (JSON.stringify(backup).length>LIMITS.backup) throw new RoomError('This backup is too large.');
+      this.validateBackup(backup,room);
       const scene=importedScene(backup.scene);
       if (backup.mapDataUrl) validateImage(backup.mapDataUrl);
       const oldAsset=room.scene.mapAsset;
       if (backup.mapDataUrl) {scene.mapAsset=uid();await this.storage.put(`asset:${scene.mapAsset}`,backup.mapDataUrl);}
       room.scene=scene;room.name=label(backup.name,'Imported game');room.recent=[];
       addLog(room,{kind:'system',text:'Campaign restored. The DM can reassign tokens to the current players.'});
-      await this.save(room);
+      try {await this.save(room);}catch(error){if(backup.mapDataUrl)await this.storage.delete(`asset:${scene.mapAsset}`);throw error;}
       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
       return project(room,actor);
     });
