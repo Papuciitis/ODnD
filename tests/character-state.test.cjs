@@ -33,6 +33,43 @@ function freeze(value) {
   return value;
 }
 
+const generatorScores={str:15,dex:14,con:13,int:12,wis:10,cha:8};
+function generatorWorkspace(){
+  const codes=Object.keys(generatorScores),pool=Object.values(generatorScores).map((value,index)=>({id:'array-'+index,value}));
+  return {method:'roll',pointBuy:{values:{...generatorScores},recipe:{budget:27,costs:{8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9}}},standardArray:{pool,assignments:Object.fromEntries(codes.map((code,index)=>[code,pool[index].id]))},
+    roll:{pool:codes.map((_,index)=>({id:'roll-'+index,value:14,dice:[6,5,3,1]})),assignments:Object.fromEntries(codes.map((code,index)=>[code,'roll-'+index])),recipe:{dice:4,sides:6,dropLowest:1}},
+    applied:{method:'point-buy',scores:{...generatorScores}}};
+}
+
+test('old manual characters gain no generator field during normalization or backup round trips',()=>{
+  for(const input of [{name:'Manual sheet'},{name:'Old builder',build:{enabled:true}}]){
+    const character=State.normalizeCharacter(input),reopened=State.importCharacter(State.exportCharacter(character));
+    assert.equal(Object.hasOwn(character.build || {},'abilityScoreGeneration'),false);
+    assert.equal(Object.hasOwn(reopened.build || {},'abilityScoreGeneration'),false);
+  }
+});
+
+test('generator work and its last applied snapshot survive backups without applying pending scores or sharing objects',()=>{
+  const work=generatorWorkspace(),before=plain(work),character=State.normalizeCharacter({name:'Generation round trip',abilities:generatorScores,build:{enabled:true,abilityScoreGeneration:freeze(work)}});
+  const reopened=State.importCharacter(State.exportCharacter(character));
+  assert.deepEqual(plain(reopened.build.abilityScoreGeneration),before);assert.deepEqual(plain(reopened.abilities),generatorScores);
+  assert.equal(reopened.build.abilityScoreGeneration.method,'roll');assert.equal(reopened.build.abilityScoreGeneration.applied.method,'point-buy');
+  reopened.build.abilityScoreGeneration.roll.pool[0].dice[0]=1;reopened.build.abilityScoreGeneration.pointBuy.values.str=8;
+  assert.deepEqual(plain(character.build.abilityScoreGeneration),before);assert.deepEqual(plain(work),before);
+});
+
+for(const [label,work] of [
+  ['non-object',null],['unknown method',{method:'random-ish'}],
+  ['fractional point-buy score',{method:'point-buy',pointBuy:{values:{str:10.5}}}],
+  ['duplicate pool IDs',{method:'standard-array',standardArray:{pool:[{id:'same',value:15},{id:'same',value:14}],assignments:{}}}],
+  ['fractional die face',{method:'roll',roll:{pool:[{id:'roll',value:14,dice:[6,5,3,1.5]}],assignments:{},recipe:{dice:4,sides:6,dropLowest:1}}}],
+  ['fractional applied score',{method:'manual',applied:{method:'point-buy',scores:{...generatorScores,con:12.5}}}],
+])test('normalization and import reject malformed generator '+label,()=>{
+  const character={name:'Malformed generation',build:{enabled:true,abilityScoreGeneration:work}};
+  assert.throws(()=>State.normalizeCharacter(character),/ability|score|method|pool|generation|die|dice/i);
+  assert.throws(()=>State.importCharacter(JSON.stringify(envelope(character))),/ability|score|method|pool|generation|die|dice/i);
+});
+
 test('versioned JSON backup round-trips a complete character and rules fingerprint', () => {
   const character = State.normalizeCharacter({
     id: 'naura',

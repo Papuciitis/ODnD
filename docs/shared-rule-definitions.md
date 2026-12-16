@@ -13,10 +13,28 @@
 | `levels.defaultMaximum` | Fallback progression/casting bounds where no source table or explicit class maximum supplies one. Extending an actual source table remains the way to extend its printed progression. |
 | `proficiency` | `base + floor((level - 1) / levelsPerIncrease)` in the sheet, casting and dependent calculations. |
 | `abilityModifiers` | `floor((score - base) / pointsPerModifier)` in the sheet, equipment, casting and monster display. |
+| `abilityScoreGeneration` | Optional point-buy costs/budget, standard array and dice procedure for six base ability scores before bonuses. Manual entry remains available. |
 | `conditions` | The already supported healing factors, fatigue penalties and rest recovery. |
 | `equipment` | Attunement warning threshold, armor parameters, supported weapon-property abilities and reach distances. |
 
 The saved-input level bound is separate from the default supported progression. Unsupported fields, duplicate YAML keys, invalid references, invalid numeric ranges and unsafe property patterns fail compilation. These are declarations of supported operations, not executable scripts or automatic interpretations of arbitrary prose.
+
+## Ability score generation
+
+The optional `abilityScoreGeneration` block supplies the three generated methods. It is absent from the frozen engine corpus, which continues to support Manual entry without importing current game defaults. When present, all three method declarations are required; their values are authored here rather than supplied by browser defaults:
+
+```yaml
+abilityScoreGeneration:
+  pointBuy:
+    budget: 27
+    costs: {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+  standardArray: [15, 14, 13, 12, 10, 8]
+  roll: {dice: 4, sides: 6, dropLowest: 1}
+```
+
+These are base scores, before ancestry and feature bonuses. Point buy declares a nonnegative integer budget and a nonempty mapping from allowed integer scores to nonnegative integer costs. Numeric YAML keys and canonical numeric text keys are accepted and published as text keys; duplicate normalized keys are rejected. There are no implied prices, required score intervals or ordering constraints on the costs. The standard array contains exactly six integer scores; repeated values are allowed.
+
+Roll declares how many dice to roll for each of the six scores, each die's sides, and how many lowest dice to discard. The procedure must keep at least one die. Technical validation permits 1–100 dice, at least two sides, and a maximum kept total within the existing saved-score bound of 1,000,000. Scores, costs and budgets are nonnegative integers within that same bound; these storage bounds are not additional game rules. Unknown method fields, booleans used as numbers, fractional values and duplicate YAML keys fail validation.
 
 ## Existing conditions
 

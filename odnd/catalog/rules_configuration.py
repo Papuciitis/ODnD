@@ -13,6 +13,7 @@ from odnd.paths import ROOT
 # These are the six persisted ability keys supported by the character schema.
 # Names, skills and progression parameters come from the configuration instead.
 ABILITY_IDS = ('str', 'dex', 'con', 'int', 'wis', 'cha')
+ABILITY_SCORE_LIMIT = 1000000  # Existing persisted-score bound, not a game limit.
 DEFAULT_PATH = ROOT / 'data/rules-config.yaml'
 _active = ContextVar('vara_rules_configuration', default=None)
 
@@ -43,7 +44,10 @@ def integer(value, label, minimum, maximum=100):
 
 
 def validate(value):
-    fields(value, {'version', 'abilities', 'skills', 'magicTraditions', 'magicSortOrder', 'levels', 'proficiency', 'abilityModifiers', 'conditions', 'equipment'}, 'rules configuration')
+    expected = {'version', 'abilities', 'skills', 'magicTraditions', 'magicSortOrder', 'levels', 'proficiency', 'abilityModifiers', 'conditions', 'equipment'}
+    if isinstance(value, dict) and 'abilityScoreGeneration' in value:
+        expected.add('abilityScoreGeneration')
+    fields(value, expected, 'rules configuration')
     integer(value['version'], 'configuration version', 1, 1)
     fields(value['abilities'], ABILITY_IDS, 'abilities')
     result = deepcopy(value)
@@ -82,8 +86,47 @@ def validate(value):
     fields(value['abilityModifiers'], {'base', 'pointsPerModifier'}, 'ability modifiers')
     integer(value['abilityModifiers']['base'], 'neutral ability score', 0, 1000000)
     integer(value['abilityModifiers']['pointsPerModifier'], 'ability modifier interval', 1, 1000000)
+    if 'abilityScoreGeneration' in value:
+        result['abilityScoreGeneration'] = ability_generation_settings(value['abilityScoreGeneration'])
     result['conditions'] = condition_settings(value['conditions'])
     result['equipment'] = equipment_settings(value['equipment'])
+    return result
+
+
+def ability_generation_settings(value):
+    fields(value, {'pointBuy', 'standardArray', 'roll'}, 'ability score generation')
+    result = deepcopy(value)
+    point_buy = value['pointBuy']
+    fields(point_buy, {'budget', 'costs'}, 'point buy')
+    integer(point_buy['budget'], 'point-buy budget', 0, ABILITY_SCORE_LIMIT)
+    costs = point_buy['costs']
+    if not isinstance(costs, dict) or not costs:
+        raise ValueError('point-buy costs must be a nonempty score mapping')
+    normalized = {}
+    for score, cost in costs.items():
+        if isinstance(score, bool) or not isinstance(score, (int, str)):
+            raise ValueError('point-buy score keys must be canonical integers')
+        try:
+            number = int(score)
+        except ValueError:
+            raise ValueError('point-buy score keys must be canonical integers') from None
+        if str(number) != str(score) or str(number) in normalized:
+            raise ValueError('point-buy score keys must be unique canonical integers')
+        integer(number, 'point-buy ability score', 0, ABILITY_SCORE_LIMIT)
+        normalized[str(number)] = integer(cost, 'point-buy cost', 0, ABILITY_SCORE_LIMIT)
+    result['pointBuy']['costs'] = normalized
+    scores = value['standardArray']
+    if not isinstance(scores, list) or len(scores) != len(ABILITY_IDS):
+        raise ValueError('standard array must contain exactly six ability scores')
+    for score in scores:
+        integer(score, 'standard-array ability score', 0, ABILITY_SCORE_LIMIT)
+    roll = value['roll']
+    fields(roll, {'dice', 'sides', 'dropLowest'}, 'ability score roll')
+    dice = integer(roll['dice'], 'ability roll dice count', 1)
+    sides = integer(roll['sides'], 'ability roll die sides', 2, ABILITY_SCORE_LIMIT)
+    drop = integer(roll['dropLowest'], 'ability roll dropped dice', 0, dice - 1)
+    if (dice - drop) * sides > ABILITY_SCORE_LIMIT:
+        raise ValueError('ability roll maximum exceeds the supported ability-score bound')
     return result
 
 

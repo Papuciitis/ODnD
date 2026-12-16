@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-16 - Ability score methods
+
+- The character builder offers Manual, Point buy, Standard array and Roll for base ability scores. Point buy uses 27 points; rolls use 4d6, dropping the lowest die.
+- Choose and assign scores as a proposal, then use them explicitly. Switching methods and rerolling keep the current base scores until you apply the proposal. Ancestry and feature bonuses remain separate.
+- Interrupted drafts and character backups retain pending score assignments and individual rolls.
+- Opening the builder and choosing feats is faster when checking weapon requirements. Typing then changing steps or pressing Tab preserves the first click and keyboard focus.
+
 ## 2026-12-16 - Navigation refinements
 
 - Restored bordered homepage menus with person, ring and book icons. Removed the duplicate shortcuts and overview copy.

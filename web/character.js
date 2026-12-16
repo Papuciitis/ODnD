@@ -1277,6 +1277,9 @@
     persist();
   }
 
+  document.addEventListener('pointerdown',event=>Wizard?.handlePointerDown(event),true);
+  for(const type of ['pointerup','pointercancel'])document.addEventListener(type,event=>Wizard?.handlePointerEnd(event),true);
+  document.addEventListener('keydown',event=>Wizard?.handleKeyDown(event),true);
   document.addEventListener("input", event => {
     if(event.target.dataset.checkField!==undefined || event.target.dataset.checkSuggestion!==undefined || ['check-mode','check-damage','check-multiplier'].includes(event.target.id)){updateCheckField(event.target);return;}
     if(Wizard?.handleInput(event.target))return;

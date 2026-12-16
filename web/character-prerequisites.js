@@ -105,10 +105,17 @@
         if(/\bbows?\b/.test(value))return /\bbows?\b/.test(description);
         return /throwing|thrown/.test(description) || /\bthrow\s+\d+(?:\s*\/\s*\d+)?\b/i.test(String(entry.details.properties));
       });
+      const shield=/shield/.test(value),training={proficiencies:facts.derived.proficiencies,weaponGroups:facts.derived.weaponGroups || facts.character.build?.weaponGroups || []};
       const result=candidates.some(entry=>{
-        const probe={...facts.character,inventory:[{id:'prerequisite-probe',entryId:globalThis.RuleIdentity.entryId('items',entry),name:entry.name,quantity:1,equipped:true}]};
-        const gear=globalThis.CharacterEquipment.derive(probe,facts.catalog,{abilities:facts.abilities,proficiencies:facts.derived.proficiencies,weaponGroups:facts.derived.weaponGroups || facts.character.build?.weaponGroups || [],proficiency:facts.derived.proficiency,raceSize:facts.derived.race?.size || 'medium'});
-        return /shield/.test(value)?gear.blockProficient:gear.attacks.some(attack=>attack.trained);
+        const row={id:'prerequisite-probe',entryId:globalThis.RuleIdentity.entryId('items',entry),name:entry.name,quantity:1,equipped:true};
+        // Ordinary attacks use this same predicate. Defensive profiles take
+        // precedence over weapon fields and may attack with shield training.
+        const defensive=entry.details?.['Base AC']!==undefined || entry.details?.['AC bonus']!==undefined
+          || /^(?:(?:light|medium|heavy) armor|(?:light|heavy) shields?)$/i.test(entry.group || '');
+        if(!shield && !defensive)return !!entry.details?.type && globalThis.CharacterEquipment.weaponTrained(entry,row,training);
+        const probe={...facts.character,inventory:[row]};
+        const gear=globalThis.CharacterEquipment.derive(probe,facts.catalog,{abilities:facts.abilities,...training,proficiency:facts.derived.proficiency,raceSize:facts.derived.race?.size || 'medium'});
+        return shield?gear.blockProficient:gear.attacks.some(attack=>attack.trained);
       });
       facts.weaponResults.set(value,result);return result;
     }

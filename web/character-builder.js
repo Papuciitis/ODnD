@@ -23,6 +23,35 @@
     let focusedTask = '', focusedOption = '', featureQuery = '', showLocked = false, optionLimit = 36;
     let qualificationsOpen=false;
     let rendering=false;
+    let activePointer=null,deferredRender=false,pointerRefresh=null,keyboardTransfer=false,focusRefresh=null;
+    function clearPointer(){
+      activePointer=null;deferredRender=false;keyboardTransfer=false;
+      if(pointerRefresh!==null){globalThis.clearTimeout(pointerRefresh);pointerRefresh=null;}
+      if(focusRefresh!==null){globalThis.clearTimeout(focusRefresh);focusRefresh=null;}
+    }
+    function handlePointerDown(event){
+      if(!open || event.button!==0)return false;
+      if(!event.target?.closest?.('#editor-dialog'))return false;
+      activePointer=event.pointerId;return true;
+    }
+    function handlePointerEnd(event){
+      if(activePointer===null || activePointer!==event.pointerId)return false;
+      activePointer=null;
+      if(deferredRender){
+        if(event.type==='pointercancel')render();
+        else pointerRefresh=globalThis.setTimeout(()=>{pointerRefresh=null;if(open && deferredRender)render();},0);
+      }
+      return true;
+    }
+    function handleKeyDown(event){
+      if(!open || event.key!=='Tab' || event.ctrlKey || event.metaKey || event.altKey || !event.target?.closest?.('#editor-dialog'))return false;
+      keyboardTransfer=true;
+      if(focusRefresh!==null)globalThis.clearTimeout(focusRefresh);
+      // Tab's default focus transfer completes before this task. Rendering can
+      // then preserve the incoming control instead of detaching it mid-transfer.
+      focusRefresh=globalThis.setTimeout(()=>{focusRefresh=null;keyboardTransfer=false;if(open && deferredRender && activePointer===null)render();},0);
+      return true;
+    }
     let equipmentView='catalog',itemLimit=48,focusedItem='',ownedQuery='',lastAdded='';
     function reportDraft(){if(open && draft)onDraft({character:copy(draft),isNew,stage});}
     const metadata = rules.metadata || {};
@@ -87,7 +116,33 @@
 
     function abilitiesStep(derived) {
       const race = selectedRace();
-      let html = `<p>Enter your base scores before ancestry and feature bonuses. The total preview includes the bonuses selected below.</p>${grid(Object.keys(names).map(code => field(names[code],textInput(`abilities.${code}`,draft.abilities[code],"number",'min="0" max="1000000" inputmode="numeric"'),`Total ${derived.abilities[code]} (${signed(derived.abilityBonuses[code] || 0)} from rules)`)).join(""))}`;
+      const generator=globalThis.CharacterAbilityScores,config=globalThis.RulesConfig.values.abilityScoreGeneration,work=draft.build.abilityScoreGeneration || {method:'manual'};
+      const labels={'manual':'Manual','point-buy':'Point buy','standard-array':'Standard array','roll':'Roll'};
+      const supported=['manual',...(config?.pointBuy?['point-buy']:[]),...(config?.standardArray?['standard-array']:[]),...(config?.roll?['roll']:[])];
+      const available=supported.includes(work.method)?supported:[...supported,work.method];
+      let html='<p>Choose base scores before ancestry and feature bonuses. Changing the method keeps your current scores. Use the proposal when you are ready to apply it.</p>';
+      if(config || draft.build.abilityScoreGeneration)html+=field('Ability score method',`<select data-builder-score-method>${available.map(method=>option(method,labels[method],work.method===method,!supported.includes(method))).join('')}</select>`);
+      const totals=code=>`Current base ${draft.abilities[code]} · Total ${derived.abilities[code]} (${signed(derived.abilityBonuses[code] || 0)} from rules)`;
+      if(work.method==='manual')html+=grid(Object.keys(names).map(code=>field(names[code],textInput(`abilities.${code}`,draft.abilities[code],'number','min="0" max="1000000" inputmode="numeric"'),totals(code))).join(''));
+      else {
+        const proposal=generator.preview(work,config);
+        html+='<section class="list-card"><h3>Proposed base scores</h3>';
+        if(work.method==='point-buy' && config?.pointBuy){
+          html+=`<p role="status">${escape(proposal.spent)} of ${escape(config.pointBuy.budget)} points used · ${escape(proposal.remaining)} remaining</p>`;
+          html+=grid(Object.keys(names).map(code=>field(names[code]+' proposal',`<select data-builder-score-value="${code}">${Object.entries(config.pointBuy.costs).map(([score,cost])=>option(score,score+' ('+cost+' '+(cost===1?'point':'points')+')',Number(work.pointBuy?.values?.[code])===Number(score))).join('')}</select>`,totals(code))).join(''));
+        } else if(['standard-array','roll'].includes(work.method)) {
+          const pool=proposal.pool || [],assignments=(work.method==='standard-array'?work.standardArray:work.roll)?.assignments || {};
+          if(work.method==='roll' && config?.roll){const drop=config.roll.dropLowest;html+=`<p>Roll ${config.roll.dice}d${config.roll.sides}, ${drop?'dropping the lowest '+(drop===1?'die':drop+' dice'):'keeping every die'}, for each base score.</p><button type="button" data-action="builder-score-roll">${pool.length?'Roll again':'Roll scores'}</button>`;}
+          if(pool.length){
+            html+=`<p>Score pool: ${pool.map((slot,index)=>escape('Score '+(index+1)+': '+slot.value+(slot.dice?' (dice '+slot.dice.join(', ')+')':''))).join(' · ')}</p>`;
+            html+=grid(Object.keys(names).map(code=>field(names[code]+' score',`<select data-builder-score-assignment="${code}">${option('','Choose a score',!assignments[code])}${pool.map((slot,index)=>option(slot.id,'Score '+(index+1)+': '+slot.value,assignments[code]===slot.id,Object.entries(assignments).some(([other,id])=>other!==code && id===slot.id))).join('')}</select>`,totals(code))).join(''));
+          }
+        }
+        if(proposal.errors.length)html+=`<p class="muted" role="status">${proposal.errors.map(escape).join(' ')}</p>`;
+        const canReset=work.method==='point-buy'?config?.pointBuy:work.method==='standard-array'?config?.standardArray:null;
+        html+=`<div class="row"><button type="button" class="primary" data-action="builder-score-apply"${proposal.ready?'':' disabled'}>Use these base scores</button>${canReset?'<button type="button" data-action="builder-score-reset">Reset proposal</button>':''}</div></section>`;
+      }
+      if(work.applied){const current=Object.keys(names).every(code=>work.applied.scores[code]===draft.abilities[code]);html+=`<p class="muted">${escape(labels[work.applied.method])} scores ${current?'applied.':'were applied; the current base scores have since changed.'}</p>`;}
       if (race) {
         const fixed = Object.entries(race.abilityBonuses || {}).map(([code,value]) => `${names[code] || code} ${signed(value)}`);
         if (fixed.length) html += `<p><strong>Fixed ancestry bonuses:</strong> ${escape(fixed.join(", "))}</p>`;
@@ -416,6 +471,10 @@
     }
     function render(heading) {
       if(!open || rendering)return;
+      deferredRender=false;
+      if(pointerRefresh!==null){globalThis.clearTimeout(pointerRefresh);pointerRefresh=null;}
+      keyboardTransfer=false;
+      if(focusRefresh!==null){globalThis.clearTimeout(focusRefresh);focusRefresh=null;}
       rendering=true;
       try {
       const focus=focusedControl();
@@ -472,6 +531,13 @@
     function update(target) {
       if (!open || !target?.dataset) return false;
       const data = target.dataset, index = Number(data.builderChoiceIndex);
+      if(data.builderScoreMethod!==undefined || data.builderScoreValue!==undefined || data.builderScoreAssignment!==undefined){
+        const generator=globalThis.CharacterAbilityScores,config=globalThis.RulesConfig.values.abilityScoreGeneration,work=draft.build.abilityScoreGeneration || {method:'manual'};
+        if(data.builderScoreMethod!==undefined)draft.build.abilityScoreGeneration=generator.select(work,target.value,config);
+        else if(data.builderScoreValue!==undefined)draft.build.abilityScoreGeneration=generator.setPointBuy(work,data.builderScoreValue,Number(target.value),config);
+        else draft.build.abilityScoreGeneration=generator.assign(work,data.builderScoreAssignment,String(target.value || ''),config);
+        return true;
+      }
       if (data.builderPath !== undefined) return setPath(data.builderPath,target);
       if(data.builderClassTool!==undefined){if(rules.derive(draft).classProgressions.some(owner=>owner.id===data.builderClassTool && owner.training?.instrument))draft.build.classTools[data.builderClassTool]=String(target.value || '');return true;}
       if(data.builderAddClass!==undefined){
@@ -576,6 +642,7 @@
     }
 
     function start(character, fresh = false, position = {}) {
+      clearPointer();
       qualificationsOpen=false;
       spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';optionLimit=36;showLocked=false;
       items=itemEntries();
@@ -587,7 +654,7 @@
       }))].sort(compareText);
       draft = rules.enable(copy(character)); stage = position.stage || "Ancestry"; open = true; isNew = !!fresh; itemToAdd = ""; itemQuery = ""; itemCategory = "";equipmentView='catalog';itemLimit=48;focusedItem='';ownedQuery='';lastAdded='';spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';showLocked=false;optionLimit=36;globalThis.CharacterFeats?.recordUpgradeSources?.(draft,rules.derive(draft));render(); return true;
     }
-    function cancel() { if (!open) return false; open = false; draft = null; onCancel(); return true; }
+    function cancel() { if (!open) return false; clearPointer();open = false; draft = null; onCancel(); return true; }
     function handleInput(target) {
       if(rendering)return true;
       const handled = update(target);
@@ -605,6 +672,10 @@
       // Consume that outgoing event before it can update the draft or render again.
       if(rendering)return true;
       const handled = update(target);
+      // Blur can run in the middle of a pointer gesture or Tab focus transfer.
+      // Capture the value now and keep the incoming control attached until the
+      // gesture ends. A button's action consumes the pending refresh itself.
+      if(handled && (activePointer!==null || keyboardTransfer)){deferredRender=true;reportDraft();return true;}
       if(handled && ['builderSpell','builderSpellQuery'].some(key=>target.dataset[key]!==undefined)) {refreshSpellPicker();reportDraft();return true;}
       if (handled && ["builderItem", "builderItemQuery", "builderItemCategory"].some(key => target.dataset[key] !== undefined)) refreshEquipmentPicker();
       else if (handled) render();
@@ -614,6 +685,13 @@
     function handleAction(action, target) {
       if (!open || !action?.startsWith("builder-")) return false;
       if (action === "builder-cancel") return cancel();
+      if(['builder-score-apply','builder-score-roll','builder-score-reset'].includes(action)){
+        const generator=globalThis.CharacterAbilityScores,config=globalThis.RulesConfig.values.abilityScoreGeneration,work=draft.build.abilityScoreGeneration || {method:'manual'};
+        if(action==='builder-score-apply'){if(generator.preview(work,config).ready)draft=generator.apply(draft,work,config);}
+        else if(action==='builder-score-roll')draft.build.abilityScoreGeneration=generator.roll(work,config);
+        else draft.build.abilityScoreGeneration=generator.reset(work,config);
+        render();return true;
+      }
       const flow=stages(rules.derive(draft)),step=flow.indexOf(stage),previousTask=focusedTask;
       if(action==='builder-task') {focusedTask=target.dataset.taskId;focusedOption='';featureQuery='';optionLimit=36;}
       else if(action==='builder-remove-class'){const history=globalThis.CharacterState.classHistory(draft).filter(id=>id!==target.dataset.classId);if(target.dataset.classId!==draft.build.classId && history.length){draft.build.classOrder=history;draft.level=history.length;}}
@@ -694,12 +772,12 @@
         const index = Number(target?.dataset?.builderIndex); if (Number.isInteger(index) && index >= 0 && index < draft.inventory.length) draft.inventory.splice(index,1);
       } else if (action === "builder-finish") {
         if(stage!=='Review')return true;
-        const result = rules.reconcile(copy(draft)); if(isNew){result.restDice.current=result.restDice.max;if(result.restDice.pools.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);}open = false; draft = null; onFinish(result,isNew); return true;
+        const result = rules.reconcile(copy(draft)); if(isNew){result.restDice.current=result.restDice.max;if(result.restDice.pools.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);}clearPointer();open = false; draft = null; onFinish(result,isNew); return true;
       } else return false;
       const heading=['builder-next','builder-back','builder-step'].includes(action)?'[data-builder-stage-heading]':['builder-task','builder-next-choice','builder-review-choice','builder-spell-workspace'].includes(action) || focusedTask!==previousTask?'[data-builder-task-heading]':null;
       render(heading); return true;
     }
-    return Object.freeze({start,handleInput,handleChange,handleAction,isOpen:() => open,cancel});
+    return Object.freeze({start,handleInput,handleChange,handleAction,handlePointerDown,handlePointerEnd,handleKeyDown,isOpen:() => open,cancel});
   }
   globalThis.CharacterBuilder = Object.freeze({create});
 })();

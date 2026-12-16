@@ -881,3 +881,7 @@ Source verification compared every changed YAML file against the pre-change snap
 ## 2026-12-16 — Relic training choice from the system audit
 
 Added a local Training declaration beside Relic's existing proficiencies in data/races.yml. The builder now records one choice of skill, tool or weapon group, activating only the corresponding proficiency field and effect. The separate printed mechanic's/golemancer's/smith's/artificer's tool choice remains as authored. Both proficiency lines, all game-rule text and numeric values are unchanged. This corrects the former compulsory extra ancestry-skill task; it does not grant another training benefit.
+
+## 2026-12-16 — Author-approved ability score generation methods
+
+Added the optional `abilityScoreGeneration` declaration to `data/rules-config.yaml` using the author's approved values: point buy has budget 27 and costs 8:0, 9:1, 10:2, 11:3, 12:4, 13:5, 14:7 and 15:9; the standard array is 15, 14, 13, 12, 10 and 8; rolling uses four six-sided dice and drops the lowest die for each of six base scores. All methods apply before ancestry and feature bonuses, and Manual entry remains available. Existing rule-configuration values and other authored game data are unchanged. Frozen engine inputs remain untouched and valid without this optional declaration.

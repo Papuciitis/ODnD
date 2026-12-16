@@ -43,6 +43,12 @@ proficiency:
 abilityModifiers:
   base: 10
   pointsPerModifier: 2
+abilityScoreGeneration:
+  pointBuy:
+    budget: 27
+    costs: {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
+  standardArray: [15, 14, 13, 12, 10, 8]
+  roll: {dice: 4, sides: 6, dropLowest: 1}
 conditions:
   healing:
     - {name: Diseased, numerator: 1, divisor: 2, rounding: down}
