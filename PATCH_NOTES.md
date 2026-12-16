@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-16 - Navigation refinements
+
+- Restored bordered homepage menus with person, ring and book icons. Removed the duplicate shortcuts and overview copy.
+- Clearing a global search keeps the search view, selected scope and input focus. An empty query waits for a new term.
+- Patch-note navigation stays at the top while scrolling and remains usable on phones.
+
 ## 2026-12-16 - Outside popup dismissal
 
 - Rule previews and character, monster and review-request dialogs now close when clicking their backdrop. Close buttons and Escape remain available; inside clicks and text-selection drags keep the popup open.

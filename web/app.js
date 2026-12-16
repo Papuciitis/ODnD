@@ -251,89 +251,12 @@
     a.append(el("span", "panel-name", name), el("span", "panel-count", countText(n)));
     return a;
   }
-  function homeCollections() {
-    const quick = el("nav", "home-quick-access");
-    quick.setAttribute("aria-label", "Quick access");
-    const preview = el("section", "home-collection-preview");
-    preview.hidden = true;
-    preview.setAttribute("aria-labelledby", "home-collection-title");
-    let request = 0;
-    let activeOpener = null;
-    function closeCollection(opener) {
-      ++request;
-      preview.hidden = true;
-      opener.focus({preventScroll:true});
-    }
-    preview.addEventListener("keydown", event => {
-      if (event.key === "Escape" && activeOpener) { event.preventDefault(); closeCollection(activeOpener); }
-    });
-    async function showCollection(section, opener) {
-      activeOpener = opener;
-      const version = ++request, hash = location.hash;
-      const current = () => version === request && preview.isConnected && !preview.hidden && location.hash === hash;
-      const title = el("h2", "", section.title);
-      title.id = "home-collection-title";
-      title.tabIndex = -1;
-      const close = el("button", "button-link", "Close");
-      close.type = "button";
-      close.setAttribute("aria-label", "Close collection");
-      close.addEventListener("click", () => closeCollection(opener));
-      const top = el("header", "home-collection-heading");
-      top.append(title, close);
-      const body = el("div", "home-collection-body");
-      body.setAttribute("aria-live", "polite");
-      const count = section.count ?? section.entries.length;
-      const browse = link("Browse all " + countText(count), {section:section.key}, "text-link home-browse-all");
-      preview.replaceChildren(top, body, browse);
-      preview.hidden = false;
-      preview.setAttribute("aria-busy", "true");
-      body.append(el("p", "state-message", "Loading entries…"));
-      preview.scrollIntoView({block:"nearest", behavior:"smooth"});
-      title.focus({preventScroll:true});
-      try {
-        const loaded = await loadSection(section.key);
-        if (!current()) return;
-        browse.textContent = "Browse all " + countText(loaded.count ?? loaded.entries.length);
-        const descriptions = {
-          classes:"Choose a class to read its features and archetypes.",
-          spells:"Read complete spell effects, higher levels and upgrades.",
-          monsters:"Creature statistics, actions and magic in one place.",
-          rules:"Find the rules your table needs."
-        };
-        body.replaceChildren(el("p", "", descriptions[section.key] || "Browse this collection."));
-        const entries = loaded.entries.filter(entry => section.key !== "classes" || entry.group === "Base class")
-          .slice().sort((a,b) => collate.compare(a.name,b.name)).slice(0,3);
-        const examples = el("nav", "home-entry-links");
-        examples.setAttribute("aria-label", section.title + " entries");
-        for (const entry of entries) examples.append(link(cap(entry.name), entryRoute(loaded, entry)));
-        if (examples.childElementCount) body.append(examples);
-        else body.append(el("p", "state-message", "No entries are available in this collection yet."));
-      } catch (_error) {
-        if (current()) body.replaceChildren(el("p", "state-message", "We could not load this collection. Try opening its full page."));
-      } finally {
-        if (current()) preview.setAttribute("aria-busy", "false");
-      }
-    }
-    for (const [key, name] of [["classes","Classes"],["spells","Spells"],["monsters","Monsters"],["rules","Rules"]]) {
-      const section = sectionByKey.get(key);
-      if (!section) continue;
-      const anchor = link("", {section:key}, "home-quick-link");
-      anchor.append(el("span", "home-quick-name", name), el("span", "home-quick-count", countText(section.count ?? section.entries.length)));
-      anchor.addEventListener("click", event => {
-        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button != null && event.button !== 0) return;
-        event.preventDefault();
-        void showCollection(section, anchor);
-      });
-      quick.append(anchor);
-    }
-    return {quick, preview};
-  }
   function home() {
     reader.classList.add("reference-index", "compendium-home");
     crumbs([]);
     const header = el("header", "index-heading");
     const identity = el("div", "home-heading-copy");
-    identity.append(heading("Rules compendium"), el("p", "index-intro home-intro", "Characters, magic and everything you need at the table."));
+    identity.append(heading("Rules compendium"));
     const form = el("form", "home-search");
     form.setAttribute("role", "search");
     form.setAttribute("aria-label", "Search rules from the home page");
@@ -354,7 +277,6 @@
       else input.focus();
     });
     header.append(identity, form);
-    const {quick, preview} = homeCollections();
     const grid = el("div", "shelves");
     for (const [family, keys] of families) {
       const members = keys.map(k => sectionByKey.get(k)).filter(Boolean);
@@ -362,7 +284,9 @@
       const shelf = el("section", "shelf");
       shelf.setAttribute("data-family", family);
       const title = el("header", "shelf-heading");
-      title.append(el("h2", "", family));
+      const icon = el("span", "family-emblem");
+      icon.setAttribute("aria-hidden", "true");
+      title.append(icon, el("h2", "", family));
       shelf.append(title);
       for (const s of members) {
         const count = s.count ?? s.entries.length;
@@ -374,7 +298,7 @@
       }
       grid.append(shelf);
     }
-    reader.append(header, quick, grid, preview);
+    reader.append(header, grid);
   }
   function labelledSelect(text, id) {
     const wrapper = el("label", "select-field");
@@ -462,6 +386,7 @@
       location.hash = next;
     }
   }
+  const isGlobalSearch = params => Object.hasOwn(params, "q") || (!params.section && params.view === "search");
   function reviewFilters(section, params) {
     const kind = geomancyReview.selectedKind(params);
     const origin = kind === "questions" ? params.origin || "" : "";
@@ -871,14 +796,19 @@
     for (const s of sections) select.append(new Option(s.title, s.key));
     select.value = params.scope || "";
     select.addEventListener("change", () => {
-      const next = {...params, scope: select.value, page: ""};
+      const next = {...params, scope: select.value, page: "", ...(!params.q?.trim() ? {section:"", view:"search"} : {})};
       const kind = orderKind(sectionByKey.get(select.value));
       if (!sortOptions(kind, params.q).some(([value]) => value === next.sort)) next.sort = "";
       openFilters(next);
     });
     const toolbar = el("div", "filters search-scope");
+    toolbar.append(field);
+    if (!params.q?.trim()) {
+      reader.append(toolbar, el("p", "state-message", "Enter a search term."));
+      return;
+    }
     const kind = orderKind(sectionByKey.get(params.scope));
-    toolbar.append(field, sortControl(params, kind, params.q));
+    toolbar.append(sortControl(params, kind, params.q));
     reader.append(toolbar, resultList(matching(dataBySection.get(params.scope) || all, params.q, selectedSort(params, kind, params.q)), params));
   }
 
@@ -1638,6 +1568,7 @@
     const oldInput = document.activeElement?.id;
     const selection = oldInput === "section-search" ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
     const params = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+    const searching = isGlobalSearch(params);
     let section;
     try {
       if (!initialized) loading("Loading compendium");
@@ -1646,11 +1577,11 @@
       section = sectionByKey.get(params.section);
       picker.value = section?.key || "";
       if (search.value.trim() !== (params.q || "")) search.value = params.q || "";
-      const required = params.q ? (sectionByKey.has(params.scope) ? [params.scope] : sections.map(item => item.key)) : section ? [section.key] : [];
+      const required = searching ? (params.q?.trim() ? (sectionByKey.has(params.scope) ? [params.scope] : sections.map(item => item.key)) : []) : section ? [section.key] : [];
       if (required.includes("geomancy-review") && (params.entry || params.entryId || geomancyReview?.selectedKind(params) !== "questions")
         && sectionByKey.has("spells") && !required.includes("spells")) required.push("spells");
       if (required.some(key => !loadedSections.has(key))) {
-        loading(params.q ? "Loading search" : "Loading " + section.title.toLowerCase());
+        loading(searching ? "Loading search" : "Loading " + section.title.toLowerCase());
         await Promise.all(required.map(loadSection));
         if (version !== drawVersion) return false;
       }
@@ -1661,7 +1592,7 @@
         const unique=new Map(matches.map(record=>[globalThis.RuleIdentity.entryId(section.key,record),record]));
         if(unique.size===1)entry=[...unique.values()][0];
       }
-      if (!params.q && section?.key === "geomancy-review") {
+      if (!searching && section?.key === "geomancy-review") {
         const effective = geomancyReview ? reviewFilters(section, params) : params;
         const group = browseGroup(section, effective.group || "");
         const rows = dataBySection.get(section.key).filter(({entry:card}) =>
@@ -1678,7 +1609,7 @@
           if (version !== drawVersion) return false;
         }
       }
-      if (!params.q && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
+      if (!searching && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");
         await loadSection("monsters");
         if (version !== drawVersion) return false;
@@ -1686,7 +1617,7 @@
       reader.replaceChildren();
       reader.className = "";
       byId("announcement").textContent = "";
-      if (params.q) globalResults(params);
+      if (searching) globalResults(params);
       else if (section && (params.entry || params.entryId)) {
         if (entry) {
           reader.className = "article";
@@ -1716,8 +1647,9 @@
   function searchAll() {
     const query = search.value.trim();
     const current = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
-    if (!query && !current.q) return;
-    openFilters(query ? {q: query, scope: current.scope, sort: current.sort, limit: current.limit} : {}, Object.hasOwn(current, "q"));
+    const searching = isGlobalSearch(current);
+    if (!query && !searching) return;
+    openFilters({q:query, ...(!query ? {view:"search"} : {}), scope:current.scope, sort:current.sort, limit:current.limit}, searching);
   }
   search.addEventListener("input", searchAll);
   byId("search-form").addEventListener("submit", e => { e.preventDefault(); searchAll(); });
