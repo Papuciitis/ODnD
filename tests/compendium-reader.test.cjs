@@ -1716,6 +1716,9 @@ test('ordinary reader search and filters do not block an explicit rules reload',
   const form=h.document.createElement('form'),input=h.document.createElement('input');form.className='filters';form.append(input);h.reader.append(form);
   h.document.dispatch('input',{target:input});h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
   h.document.getElementById('rules-update').querySelector('button').click();assert.equal(h.context.location.reloads,1);
+  const home=boot({classes:classData});await settle();const query=home.document.getElementById('home-search');query.value='fighter';
+  home.document.dispatch('input',{target:query});home.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
+  home.document.getElementById('rules-update').querySelector('button').click();assert.equal(home.context.location.reloads,1,'A homepage search is not an unsaved editor');
 });
 
 test('condition and property summaries follow the shared mechanical values',async()=>{

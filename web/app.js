@@ -40,7 +40,7 @@
   document.addEventListener("input", event => {
     for (const form of dirtyForms) if (!form.isConnected) dirtyForms.delete(form);
     const form = event.target.closest("form");
-    if (form && form.id !== "search-form" && !form.matches(".filters")) dirtyForms.add(form);
+    if (form && form.id !== "search-form" && form.getAttribute("role") !== "search" && !form.matches(".filters")) dirtyForms.add(form);
   });
   function reloadRules(message) {
     if ([...dirtyForms].some(form => form.isConnected && (!form.closest("details") || form.closest("details").open))) {
