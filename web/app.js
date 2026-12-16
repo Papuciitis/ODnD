@@ -366,8 +366,9 @@
   }
   function reviewFilters(section, params) {
     const kind = geomancyReview.selectedKind(params);
-    const entries = section.entries.filter(entry => kind === "all" || geomancyReview.kind(entry) === kind);
-    return {...params, kind, review: geomancyReview.selectedStatus(entries, params),
+    const origin = kind === "questions" ? params.origin || "" : "";
+    const entries = section.entries.filter(entry => geomancyReview.matches(entry, {kind, origin}));
+    return {...params, kind, origin, review: geomancyReview.selectedStatus(entries, params),
       ...(["abilities", "questions"].includes(kind) ? {level: "", proposed: ""} : {})};
   }
   function directory(section, params) {
@@ -381,7 +382,7 @@
       params = reviewFilters(section, params);
     }
     const reviewEntries = review && geomancyReview ? section.entries.filter(entry =>
-      params.kind === "all" || geomancyReview.kind(entry) === params.kind) : [];
+      geomancyReview.matches(entry, {kind: params.kind, origin: params.origin})) : [];
     const base = {section: section.key, limit: params.limit};
     const categoryViews = section.key === "items" ? itemViews : section.key === "magic-items" ? magicCategories : null;
     const category = categoryViews?.categories.find(item => item.key === params.category);
@@ -564,8 +565,20 @@
       }
       kindSelect.value = params.kind;
       kindSelect.addEventListener("change", () => openFilters({...params, kind: kindSelect.value,
-        group: "", level: "", proposed: "", sort: "", page: ""}));
+        group: "", level: "", proposed: "", origin: "", sort: "", page: ""}));
       form.append(kindField);
+      if (params.kind === "questions") {
+        const [originField, originSelect] = labelledSelect("Rule being reviewed", "review-origin");
+        originSelect.append(new Option("All reviewed rules", ""));
+        const origins = geomancyReview.origins(section.entries);
+        for (const source of origins) originSelect.append(new Option(source.label, source.id));
+        if (params.origin && !origins.some(source => source.id === params.origin)) {
+          originSelect.append(new Option("Selected rule (no pending questions)", params.origin));
+        }
+        originSelect.value = params.origin || "";
+        originSelect.addEventListener("change", () => openFilters({...params, origin: originSelect.value, group: "", page: ""}));
+        form.append(originField);
+      }
       const [statusField, statusSelect] = labelledSelect("Review status", "review-status");
       statusSelect.append(new Option("All pending reviews", "all"));
       for (const {key, label} of reviewCounts) statusSelect.append(new Option(label, key));
@@ -1257,6 +1270,10 @@
     const links = relatedLinks(section, entry);
     if (links.childElementCount) header.append(links);
     if (globalThis.ReviewFeedback) header.append(globalThis.ReviewFeedback.renderRequest(section.key, entry, {el}));
+    if (section.key !== "geomancy-review" && sectionByKey.has("geomancy-review")) {
+      header.append(link("Pending rule questions", {section: "geomancy-review", kind: "questions",
+        origin: globalThis.RuleIdentity.entryId(section.key, entry)}, "text-link"));
+    }
     reader.append(header);
     if (section.key === "geomancy-review") reader.append(geomancyNotice(section));
     let itemEditor;
@@ -1423,7 +1440,7 @@
       const required = new Set();
       if (section.key === "geomancy-review") {
         required.add("spells");
-        if (entry.details?.review_kind === "rule-question") required.add(entry.details.review_origin?.section);
+        if (entry.details?.review_kind === "rule-question" && !entry.details.review_target_missing) required.add(entry.details.review_origin?.section);
       }
       if (entry.details?.summons?.length && !hasReviewBuilder(entry)) required.add("monsters");
       // An unavailable linked catalog must not hide this entry's own rules.
@@ -1531,7 +1548,8 @@
       picker.value = section?.key || "";
       if (search.value.trim() !== (params.q || "")) search.value = params.q || "";
       const required = params.q ? (sectionByKey.has(params.scope) ? [params.scope] : sections.map(item => item.key)) : section ? [section.key] : [];
-      if (required.includes("geomancy-review") && sectionByKey.has("spells") && !required.includes("spells")) required.push("spells");
+      if (required.includes("geomancy-review") && (params.entry || params.entryId || geomancyReview?.selectedKind(params) !== "questions")
+        && sectionByKey.has("spells") && !required.includes("spells")) required.push("spells");
       if (required.some(key => !loadedSections.has(key))) {
         loading(params.q ? "Loading search" : "Loading " + section.title.toLowerCase());
         await Promise.all(required.map(loadSection));
@@ -1552,7 +1570,7 @@
           (!effective.level || entryLevel(card) === effective.level) && geomancyReview?.matches(card, effective));
         const cards = entry ? [entry] : effective.view === "pages" ? [] : matching(rows, effective.filter || "").map(row => row.entry);
         const contexts = [...new Set([
-          ...cards.filter(card => card.details?.review_kind === "rule-question").map(card => card.details.review_origin.section),
+          ...cards.filter(card => card.details?.review_kind === "rule-question" && !card.details.review_target_missing).map(card => card.details.review_origin.section),
           ...(cards.some(card => card.details?.summons?.length && !hasReviewBuilder(card)) ? ["monsters"] : [])])]
           .filter(key => sectionByKey.has(key) && !loadedSections.has(key));
         if (contexts.length) {
@@ -1618,6 +1636,7 @@
   });
   let closedForPrint = [];
   window.addEventListener("beforeprint", () => {
+    geomancyReview?.prepareForPrint(reader);
     closedForPrint = [...reader.querySelectorAll("details:not([open])")];
     closedForPrint.forEach(d => { d.open = true; });
   });

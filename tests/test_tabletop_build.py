@@ -24,6 +24,10 @@ class TabletopBuildTests(unittest.TestCase):
             manifest = json.loads((output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
             helpers = manifest["tabletopHelpers"]
             self.assertEqual(helpers[0], manifest["configuration"])
+            self.assertFalse(any(Path(name).name.startswith("character-drafts.") for name in helpers))
+            character = (output / "character.html").read_text(encoding="utf-8")
+            self.assertIn("character-drafts.", character)
+            self.assertLess(character.index("character-drafts."), character.index('src="assets/character.'))
             for name in helpers:
                 self.assertTrue((output / name).is_file(), name)
             for stem in ("rule-identities", "character-state", "character-conditions", "character-selections",

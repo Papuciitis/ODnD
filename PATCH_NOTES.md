@@ -1,5 +1,18 @@
 # Patch notes
 
+## 2026-12-16 - Continued audit improvements
+
+- Added interrupted builder draft recovery with explicit Resume, Discard and Later choices. Recovery opens a separate copy and preserves the original saved sheet.
+- Deferred closed Pending reviews bodies and feedback editors until first opening. Printing prepares the complete content before opening disclosures.
+- Added keyboard access to the named spreadsheet coverage region and exact-source navigation for current rule questions.
+- Staged and validated local builds before replacing the output, with journal recovery and rollback while preserving the existing character-page location.
+- Added an explicit, dry-run-first cleanup command for obsolete generated assets, plus nonblocking payload and review-rendering measurement tools.
+
+## 2026-12-16 - Builder completion checklist
+
+- Review links unfinished feature and feat details back to their owning task and selected option.
+- Feature navigation shows required follow-ups beside completed parent picks. Next unfinished choice includes those details and stops when the current stage has no unfinished choices.
+
 ## 2026-12-16 - Table connection authentication
 
 - Limited pending table connections separately from authenticated players, with a fixed ten-second deadline to join. Pings and delayed or repeated authentication cannot extend that deadline or restore a closed connection.

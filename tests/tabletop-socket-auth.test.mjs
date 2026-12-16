@@ -73,6 +73,27 @@ test('local async hellos enforce the authenticated cap and reject duplicate vali
   assert(!duplicate.messages.some(text=>text.startsWith('{')),'A duplicate hello must not revive its first validation.');
 });
 
+test('local deletion rejects an upgrade whose room read completed before deletion',{timeout:10000},async t=>{
+  const h=await localFixture(t),gate=deferred(),read=h.service.read.bind(h.service);
+  let held=false;
+  h.service.read=async()=>{
+    const snapshot=await read();
+    if(!held){held=true;await gate.promise;}
+    return snapshot;
+  };
+  const connecting=h.connect().then(client=>({client}),error=>({error}));
+  try {
+    await until(()=>held);
+    const response=await fetch(`${h.app.url}/api/rooms/${h.created.view.id}/campaign`,{
+      method:'DELETE',headers:{Authorization:'Bearer '+h.created.key}});
+    assert.equal(response.status,200);
+    gate.resolve();
+    const result=await connecting;
+    assert(result.error,'The delayed upgrade must be refused after the DM deletes its table.');
+    await assert.rejects(read(),error=>error.status===404);
+  } finally {gate.resolve();}
+});
+
 class Socket {
   constructor(){this.readyState=1;this.attachment={};this.sent=[];this.closes=[];}
   serializeAttachment(value){this.attachment=structuredClone(value);}
@@ -200,4 +221,31 @@ test('Cloudflare deletion cannot leave a pending authentication alarm recreated 
   assert.equal(h.sockets[0].attachment.closed,true);
   assert.equal(h.sockets[0].readyState,2);
   assert.equal(await h.storage.get('room'),undefined);
+});
+
+test('Cloudflare deletion rejects an upgrade whose room read completed before deletion',async t=>{
+  const h=cloudFixture(t);
+  h.room.service.read=RoomService.prototype.read.bind(h.room.service);
+  const created=await h.room.service.create(id,'Deleted before acceptance','DM');
+  const gate=deferred(),read=h.room.service.read.bind(h.room.service),deleteAll=h.storage.deleteAll.bind(h.storage);
+  let held=false;
+  h.storage.deleteAll=async()=>{await deleteAll();h.storage.alarmAt=null;};
+  h.room.service.read=async()=>{
+    const snapshot=await read();
+    if(!held){held=true;await gate.promise;}
+    return snapshot;
+  };
+  const accepting=h.connect();
+  try {
+    await until(()=>held);
+    const response=await h.room.fetch(new Request(`https://table.test/api/rooms/${id}/campaign`,{
+      method:'DELETE',headers:{Authorization:'Bearer '+created.key}}));
+    assert.equal(response.status,200);
+    gate.resolve();
+    const accepted=await accepting;
+    assert.equal(accepted.response.status,404,'The stale room read must not allow a new socket after deletion.');
+    assert.equal(h.sockets.length,0);
+    assert.equal(h.storage.alarmAt,null);
+    assert.equal(await h.storage.get('room'),undefined);
+  } finally {gate.resolve();}
 });

@@ -47,7 +47,7 @@ export async function loadWebSocketServer() {
 export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path.join(root,'.tabletop-data'),
   siteRoot=path.join(root,'site'),WebSocketServer}={}) {
   WebSocketServer ||= await loadWebSocketServer();
-  const services=new Map(),clients=new Map();
+  const services=new Map(),clients=new Map(),deletedRooms=new Set();
   const count=(id,authenticated)=>[...(clients.get(id) || [])].filter(client=>Boolean(client.key)===authenticated).length;
   function closeClient(client,reason='Invalid game access.') {
     client.closed=true;clearTimeout(client.helloTimer);
@@ -78,7 +78,8 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
     const match=/^\/api\/rooms\/([a-f0-9]{16})\/(.+)$/.exec(url.pathname);
     if (match) return roomRequest(room(match[1]),request,match[2],change=>{
       if (change?.deleted) {
-        for (const client of clients.get(match[1]) || []) client.ws.close(1008,'The DM deleted this table.');
+        deletedRooms.add(match[1]);
+        for (const client of clients.get(match[1]) || []) closeClient(client,'The DM deleted this table.');
       } else return broadcast(match[1]);
     });
     if (request.method!=='GET' && request.method!=='HEAD') return json({error:'Endpoint not found.'},404);
@@ -109,6 +110,7 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
     const match=/^\/api\/rooms\/([a-f0-9]{16})\/socket$/.exec(new URL(req.url,serverOrigin).pathname);
     if (!match || !allowedOrigin(req.headers.origin)) {socket.destroy();return;}
     try {await room(match[1]).read();} catch {socket.destroy();return;}
+    if (deletedRooms.has(match[1])) {socket.destroy();return;}
     if (count(match[1],false)>=SOCKET_LIMITS.pending || count(match[1],true)>=SOCKET_LIMITS.authenticated) {socket.destroy();return;}
     wss.handleUpgrade(req,socket,head,ws=>{
       const id=match[1],client={ws,key:null,actorId:null,validating:false,closed:false,expiresAt:Date.now()+SOCKET_LIMITS.helloMs};

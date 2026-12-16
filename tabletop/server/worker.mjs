@@ -11,6 +11,7 @@ export class TabletopRoom {
     this.service=new RoomService(ctx.storage);
     this.rates=new Map();
     this.alarmTail=Promise.resolve();
+    this.deleted=false;
     if (ctx.setWebSocketAutoResponse && typeof WebSocketRequestResponsePair!=='undefined') {
       ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping','pong'));
     }
@@ -89,6 +90,7 @@ export class TabletopRoom {
       if (match[2]==='socket') {
         if (request.headers.get('Upgrade')?.toLowerCase()!=='websocket') return json({error:'A WebSocket connection is required.'},426);
         await this.service.read();
+        if (this.deleted) return json({error:'Game not found. Check the invitation link.'},404);
         if (this.connectionCount(false)>=SOCKET_LIMITS.pending || this.connectionCount(true)>=SOCKET_LIMITS.authenticated)
           return json({error:'This room has too many connections.'},429);
         const pair=new WebSocketPair(),client=pair[0],server=pair[1];
@@ -102,6 +104,7 @@ export class TabletopRoom {
       this.rate(actor);
       return await roomRequest(this.service,request,match[2],async change=>{
         if (change?.deleted) {
+          this.deleted=true;
           for (const ws of this.ctx.getWebSockets()) this.closeSocket(ws,1008,'The DM deleted this table.');
           await this.scheduleHelloAlarm();
         } else return this.broadcast();

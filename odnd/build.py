@@ -14,8 +14,10 @@ from urllib.parse import urlsplit
 
 from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
+from odnd.check_site import check_site
 from odnd.monsters.monster_source_data import attach_monster_source_records
 from odnd.paths import ROOT
+from odnd.publication import safe_output_root, staged_publication
 from odnd.reviews.creature_review_pages import DOCUMENTS, pending_review_redirect
 
 
@@ -135,7 +137,7 @@ def patch_notes_html():
     return "\n".join(result)
 
 
-def build(output_dir):
+def _build_into(output_dir):
     data_dir = ROOT / "data"
     sections = compile_data(data_dir)
     configuration = sections.configuration
@@ -184,7 +186,7 @@ def build(output_dir):
                 output_dir, "data", section["key"], "json", json_text(section))})
     pages = (("index.html", "styles.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "class-skill-tree.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "review-feedback.js", "creature-cr.js", "creature-abilities.js", "many-dudes.js", "many-dudes-ui.js", "app.js")),
              ("character.html", "character.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "rule-presentation.js", "character-conditions.js", "character-state.js", "character-effects.js",
-              "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js", "character-builder.js", "character.js")))
+              "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js", "character-builder.js", "character-drafts.js", "character.js")))
     assets = {'rules-config.js': manifest['configuration']}
     for page, stylesheet, scripts in pages:
         normal = (ROOT / "web" / page).read_text(encoding="utf-8")
@@ -219,14 +221,19 @@ def build(output_dir):
         write_page(tabletop_output / 'fonts.css', '\n'.join(fonts) + '\n')
         shutil.copytree(ROOT / 'web/branding', tabletop_output / 'branding', dirs_exist_ok=True)
         # Use the same ordered, versioned runtime as the current character page.
-        # Its builder and page controller own UI that the tabletop does not use.
+        # Builder, draft recovery and page controls are not used by the tabletop.
         manifest["tabletopHelpers"] = [assets[name] for name in pages[1][2]
-                                      if name not in ("character-builder.js", "character.js")]
+                                      if name not in ("character-builder.js", "character-drafts.js", "character.js")]
         manifest["tabletopHelpers"].append(assets["monster-editor.js"])
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
-    print(f"Built {output_dir.name}/ with section data and offline/ portable copies")
-    for section in sections:
-        print(f"  {section['title']}: {len(section['entries'])}")
+
+
+def build(output_dir):
+    """Compile once into a sibling, validate, and publish at the canonical path."""
+    output_dir = safe_output_root(output_dir, ROOT)
+    counts = staged_publication(output_dir, _build_into, lambda stage: check_site(stage, ROOT))
+    print(f"Built {output_dir.name}/ with section data and offline/ portable copies; "
+          f"validated {counts['sections']} sections, {counts['entries']} entries, {counts['pages']} pages")
 
 
 if __name__ == "__main__":

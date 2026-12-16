@@ -16,7 +16,7 @@
     values[index] = value;
   };
 
-  function create({rules, show, onFinish, onCancel = () => {}, renderRule = value => `<p>${escape(typeof value === "string" ? value : JSON.stringify(value))}</p>`}) {
+  function create({rules, show, onFinish, onCancel = () => {}, onDraft = () => {}, renderRule = value => `<p>${escape(typeof value === "string" ? value : JSON.stringify(value))}</p>`}) {
     const renderSource=renderRule;renderRule=value=>renderSource(globalThis.CharacterPrerequisites.readableDetails(value));
     let draft = null, stage = "Ancestry", open = false, isNew = false, itemToAdd = "", itemQuery = "", itemCategory = "";
     let spellToAdd = '', spellQuery = '', spellLevel = '', spellKind = 'spells', spellLimit = 48,spellWorkspace='library';
@@ -24,6 +24,7 @@
     let qualificationsOpen=false;
     let rendering=false;
     let equipmentView='catalog',itemLimit=48,focusedItem='',ownedQuery='',lastAdded='';
+    function reportDraft(){if(open && draft)onDraft({character:copy(draft),isNew,stage});}
     const metadata = rules.metadata || {};
     const order = globalThis.EntryOrder;
     const compareNames = (a,b) => order.compare({name:ruleName(a)},{name:ruleName(b)});
@@ -125,20 +126,36 @@
       if(!controls)return '';
       return `<fieldset class="builder-feat-choices"><legend>${escape(legend)}</legend>${controls}${showStatus?spec.notes.map(note=>`<p class="muted">${escape(note)}</p>`).join(''):''}${showStatus && Object.values(spec.inactive || {}).some(values=>values.length)?'<p class="builder-notice">Saved upgrade choices that are no longer granted stay inactive.</p>':''}${showStatus && spec.missing.length?`<p class="builder-notice">${spec.missing.length} follow-up choice${spec.missing.length===1?'':'s'} remaining.</p>`:''}</fieldset>`;
     }
+    function linkedChoiceFilter(grant,spec) {
+      const key=grant.targetChoice || 'upgrade',value=spec.slots?.[key]?.[grant.slot];
+      return (choice,index)=>choice.key===key?index===grant.slot:choice.parentKey===key?choice.parentSlots[index]===grant.slot:choice.conditionChoices?.some(item=>item.choice===key && item.includes===value) || key==='upgrade' && !!choice.requiresUpgrade && choice.requiresUpgrade===value;
+    }
+    function linkedSources(source,derived) {
+      return (derived.featPlan.extraLists || []).filter(grant=>grant.source===source.id && (grant.targetSource || grant.target.startsWith('feat:'))).flatMap(grant=>{
+        const targetId=grant.targetSource || grant.target.slice(5),target=derived.featPlan.sources.find(source=>source.id===targetId),spec=derived.featPlan.specs[targetId];
+        return target && spec?[{source:target,spec,filter:linkedChoiceFilter(grant,spec)}]:[];
+      });
+    }
     function linkedControls(source,derived,seen=new Set()) {
       if(seen.has(source.id))return '';seen.add(source.id);let html='';
-      for(const grant of derived.featPlan.extraLists || [])if(grant.source===source.id && (grant.targetSource || grant.target.startsWith('feat:'))){
-        const targetId=grant.targetSource || grant.target.slice(5),key=grant.targetChoice || 'upgrade',target=derived.featPlan.sources.find(source=>source.id===targetId),spec=derived.featPlan.specs[targetId];
-        if(target && spec){const value=spec.slots?.[key]?.[grant.slot];html+=sourceControls(target,spec,'Extra upgrade · '+target.name,(choice,index)=>choice.key===key?index===grant.slot:choice.parentKey===key?choice.parentSlots[index]===grant.slot:choice.conditionChoices?.some(item=>item.choice===key && item.includes===value) || key==='upgrade' && !!choice.requiresUpgrade && choice.requiresUpgrade===value,false);html+=linkedControls(target,derived,seen);}
+      for(const linked of linkedSources(source,derived)){
+        html+=sourceControls(linked.source,linked.spec,'Extra upgrade · '+linked.source.name,linked.filter,false);html+=linkedControls(linked.source,derived,seen);
       }
       return html;
     }
+    function taskSources(task,derived) {
+      return (derived.featPlan?.sources || []).filter(source=>task.sourceId?source.id===task.sourceId:source.id===task.featureId && task.options.length>0 || source.groupId===task.id && (task.kind==='feat'?source.parent==='Feat' && task.selected.includes(source.entryId):task.selected.includes(source.optionId)));
+    }
+    function repeatedSource(source,derived) {
+      const selectedId=source.optionId || source.entryId;
+      return source.groupId && selectedId && (derived.featPlan.sources || []).filter(item=>item.groupId===source.groupId && (item.optionId || item.entryId)===selectedId).length>1;
+    }
     function featBenefits(option,task,derived) {
       if(!task.selected.includes(option.id) && !derived.featPlan?.sources.some(source=>source.id===task.featureId))return '';
-      const sources=(derived.featPlan?.sources || []).filter(source=>task.kind==='feat'?source.parent==='Feat' && source.entryId===option.id && source.id.startsWith(task.id+':'):source.groupId===task.id && source.optionId===option.id || source.id===task.featureId);
+      const sources=taskSources(task,derived).filter(source=>source.id===task.featureId || (source.optionId || source.entryId)===option.id);
       let html='';
       for(const feat of sources){const spec=derived.featPlan.specs[feat.id];
-        html+=sourceControls(feat,spec,(task.kind==='feat'?'Finish this feat':'Feature choices')+(sources.length>1?' · Pick '+((feat.occurrence || 0)+1):''));
+        html+=sourceControls(feat,spec,(feat.parent==='Feat'?'Finish this feat':'Feature choices')+(repeatedSource(feat,derived)?' · Pick '+((feat.occurrence || 0)+1):''));
         html+=linkedControls(feat,derived);
       }
       return html;
@@ -154,32 +171,68 @@
       }
       if(!feats && !upgrades)for(const source of derived.featPlan?.sources || []){
         const spec=derived.featPlan.specs[source.id];
-        if(source.parent==='Feat' || !spec?.fields.length || derived.choices.some(group=>group.featureId===source.id || group.id===source.groupId && !group.automatic))continue;
+        if(source.parent==='Feat' || !spec?.fields.length || derived.choices.some(group=>group.count>0 && !group.automatic && (group.featureId===source.id && group.options.length>0 || group.id===source.groupId)))continue;
         const required=spec.fields.filter(field=>!field.optional);
         result.push({id:'source:'+source.id,sourceId:source.id,label:source.name,parent:source.owner || source.parent,level:source.level,optional:!required.length,count:required.reduce((sum,field)=>sum+field.count,0),selected:required.flatMap(field=>spec.values[field.key] || []),options:[]});
       }
       return result;
+    }
+    function taskDetails(task,derived) {
+      const pending=new Map();
+      function collect(source,optionId,filter,seen=new Set()) {
+        const spec=derived.featPlan.specs[source.id];
+        for(const [index,label] of (spec?.missing || []).entries()){
+          // The engine decides what is missing. For a linked preview, only offer
+          // details with an empty slot that this preview actually renders.
+          if(filter && !spec.fields.some(field=>field.label===label && Array.from({length:field.count},(_,slot)=>slot).some(slot=>filter(field,slot) && !spec.slots?.[field.key]?.[slot])))continue;
+          const key=JSON.stringify([source.id,index]),detail={key,source,label,optionId,linked:!!filter};
+          if(!pending.has(key) || pending.get(key).linked && !filter)pending.set(key,detail);
+        }
+        if(seen.has(source.id))return;seen.add(source.id);
+        for(const linked of linkedSources(source,derived))collect(linked.source,optionId,linked.filter,seen);
+      }
+      for(const source of taskSources(task,derived))collect(source,source.groupId===task.id?source.optionId || source.entryId:'');
+      return [...pending.values()];
+    }
+    function completionTasks(derived,feats=false,upgrades=false) {
+      return tasks(derived,feats,upgrades).map(task=>{
+        const details=taskDetails(task,derived),picks=task.optional || task.sourceId?0:Math.max(0,task.count-task.selected.length);
+        return {task,details,picks,pending:picks+details.length,stage:upgrades?'Spells':feats?'Feats':'Features'};
+      });
+    }
+    function reviewChoices(derived) {
+      const entries=[...completionTasks(derived),...completionTasks(derived,false,true),...completionTasks(derived,true)],rows=[],details=new Map();
+      for(const entry of entries){
+        if(entry.picks)rows.push({entry,label:entry.task.label+': '+entry.picks+' choice'+(entry.picks===1?'':'s')+' remaining'});
+        for(const detail of entry.details)if(!details.has(detail.key) || details.get(detail.key).detail.linked && !detail.linked)details.set(detail.key,{entry,detail});
+      }
+      for(const {entry,detail} of details.values()){
+        rows.push({entry,detail,label:ruleName(detail.source)+(repeatedSource(detail.source,derived)?' · Pick '+((detail.source.occurrence || 0)+1):'')+': finish '+detail.label});
+      }
+      if(!rows.length)return '';
+      return `<section class="list-card builder-review-choices"><h3>Unfinished choices</h3><ul>${rows.map(({entry,detail,label})=>`<li><button type="button" class="button button-quiet" data-action="builder-review-choice" data-builder-stage="${entry.stage}" data-task-id="${escape(entry.task.id)}"${detail?.optionId?` data-option-id="${escape(detail.optionId)}"`:''}${detail?` data-source-id="${escape(detail.source.id)}"`:''}>${escape(label)}</button></li>`).join('')}</ul></section>`;
     }
     function stages(derived) {
       return ['Ancestry','Class','Abilities','Features',...(derived.casting?.profile || derived.featPlan?.spells?.length || derived.spellProgressions?.length?['Spells']:[]),...(derived.choices.some(featGroup)?['Feats']:[]),'Equipment','Review'];
     }
     const choiceLevel=(group,derived)=>group.skillUnlock?group.skillUnlock.skill+' bonus':group.classId && derived.classProgressions.length>1?`${classes.find(item=>item.id===group.classId)?.name || group.parent} level ${group.classRequiredLevel ?? group.level} · Character level ${group.level}`:`Level ${group.level}`;
     function taskPane(derived,feats=false,upgrades=false) {
-      const groups=tasks(derived,feats,upgrades);
-      let task=groups.find(group=>group.id===focusedTask) || groups.find(group=>!group.optional && group.selected.length<group.count) || groups[0];
+      const entries=completionTasks(derived,feats,upgrades);
+      const current=entries.find(entry=>entry.task.id===focusedTask) || entries.find(entry=>entry.pending) || entries[0];
+      const task=current?.task;
       if(task) focusedTask=task.id;
-      const followUps=!upgrades?(derived.featPlan?.sources || []).filter(source=>(source.parent==='Feat')===feats).reduce((sum,source)=>sum+(derived.featPlan.specs[source.id]?.missing.length || 0),0):0;
-      const remaining=followUps+groups.reduce((total,group)=>total+(group.optional || group.sourceId?0:Math.max(0,group.count-group.selected.length)),0);
-      const nav=`<nav class="builder-task-nav" aria-label="${feats?'Feat and ability':'Feature'} choices">${groups.map(group=>`<button type="button" data-action="builder-task" data-task-id="${escape(group.id)}" ${group.id===task?.id?'aria-current="true"':''}><span>${escape(group.label)}</span><small>${group.optional?'Optional':`${group.selected.length} / ${group.count}`}${group.level?` · ${escape(choiceLevel(group,derived))}`:''}</small>${group.kind==='feat'&&group.selected.length?`<small>${group.options.filter(option=>group.selected.includes(option.id)).map(option=>escape(ruleName(option))).join(', ')}</small>`:''}</button>`).join('')}</nav>`;
+      const remaining=new Set(entries.flatMap(entry=>entry.details.map(detail=>detail.key))).size+entries.reduce((sum,entry)=>sum+entry.picks,0);
+      const nextButton=`<button type="button" data-action="builder-next-choice"${entries.some(entry=>entry.pending)?'':' disabled'}>Next unfinished choice</button>`;
+      const nav=`<nav class="builder-task-nav" aria-label="${feats?'Feat and ability':'Feature'} choices">${entries.map(({task:group,details})=>`<button type="button" data-action="builder-task" data-task-id="${escape(group.id)}" ${group.id===task?.id?'aria-current="true"':''}><span>${escape(group.label)}</span><small>${group.sourceId?(details.length?`${details.length} detail${details.length===1?'':'s'} remaining`:group.optional?'Optional':'Required details complete'):group.optional?'Optional':`${group.selected.length} / ${group.count}`}${group.level?` · ${escape(choiceLevel(group,derived))}`:''}</small>${!group.sourceId && details.length?`<small>${details.length} detail${details.length===1?'':'s'} remaining</small>`:''}${group.kind==='feat'&&group.selected.length?`<small>${group.options.filter(option=>group.selected.includes(option.id)).map(option=>escape(ruleName(option))).join(', ')}</small>`:''}</button>`).join('')}</nav>`;
       let body='<p class="muted">No choices are required here at this level.</p>';
-      if(task?.skills) body=`<section class="builder-task-content"><h2 tabindex="-1" data-builder-task-heading>${escape(task.label)}</h2><p>Choose ${task.count} proficiencies.</p>${skillChoices(task.skills,task.count,task.options,task.classId)}</section>`;
-      else if(task?.sourceId){const source=derived.featPlan.sources.find(source=>source.id===task.sourceId),spec=derived.featPlan.specs[task.sourceId];body=`<section class="builder-task-content"><h2 tabindex="-1" data-builder-task-heading>${escape(ruleName(source))}</h2>${sourceControls(source,spec,'Feature choices')}${linkedControls(source,derived)}<details class="builder-rule"><summary>Read feature rules</summary>${renderRule(source.details)}</details></section>`;}
+      if(task?.skills) body=`<section class="builder-task-content"><div class="builder-task-heading"><h2 tabindex="-1" data-builder-task-heading>${escape(task.label)}</h2>${nextButton}</div><p>Choose ${task.count} proficiencies.</p>${skillChoices(task.skills,task.count,task.options,task.classId)}</section>`;
+      else if(task?.sourceId){const source=derived.featPlan.sources.find(source=>source.id===task.sourceId),spec=derived.featPlan.specs[task.sourceId];body=`<section class="builder-task-content"><div class="builder-task-heading"><h2 tabindex="-1" data-builder-task-heading>${escape(ruleName(source))}</h2>${nextButton}</div>${sourceControls(source,spec,'Feature choices')}${linkedControls(source,derived)}<details class="builder-rule"><summary>Read feature rules</summary>${renderRule(source.details)}</details></section>`;}
       else if(task) {
         const selected=task.selectedSlots || [],available=task.options.filter(item=>{
           const used=task.selected.filter(id=>id===item.id).length;
           return (showLocked || !item.unavailableReason) && used<(item.repeatLimit || 1) && (!featureQuery || (ruleName(item)+' '+JSON.stringify(optionRules(item))).toLowerCase().includes(featureQuery.toLowerCase()));
         }).sort(compareLevels);
-        const preview=task.options.find(item=>item.id===focusedOption) || task.options.find(item=>task.selected.includes(item.id)) || available[0];
+        const preview=task.options.find(item=>item.id===(focusedOption || current.details[0]?.optionId)) || task.options.find(item=>task.selected.includes(item.id)) || available[0];
         const previewUsed=preview?task.selected.filter(id=>id===preview.id).length:0;
         const canAdd=preview && !preview.unavailableReason && previewUsed<(preview.repeatLimit || 1) && task.selected.length<task.count;
         const chosen=selected.map((id,index)=>({id,index,option:task.options.find(item=>item.id===id)})).filter(row=>row.option);
@@ -189,7 +242,7 @@
             ? task.unavailableSelected.map(item=>`<p class="builder-notice">${escape(item.name)} is inactive. ${escape(item.reason)}. Select it again once eligible.</p>`).join('')
             : `<p class="builder-notice">${task.unavailableSelected.map(item=>escape(ruleName(item))).join(', ')} no longer meets its prerequisites. Choose a replacement.</p>`
           : '';
-        body=`<section class="builder-task-content"><div class="builder-task-heading"><div><h2 tabindex="-1" data-builder-task-heading>${escape(task.kind==='feat'?task.featureDisplayName || task.featureName || task.label:task.label)}</h2><p>${escape(task.parent)}${task.level?` · ${escape(choiceLevel(task,derived))}`:''} · ${task.selected.length} / ${task.count} chosen</p>${allowance}${task.intro?`<div class="rule-body">${renderRule(task.intro)}</div>`:''}</div><button type="button" data-action="builder-next-choice">Next unfinished choice</button></div><div class="builder-chosen" aria-label="Selected options">${chosen.map(({option,index})=>`<span class="builder-chip"><button type="button" data-action="builder-preview-option" data-option-id="${escape(option.id)}">${escape(ruleName(option))}</button><button type="button" data-action="builder-remove-choice" data-choice-id="${escape(task.id)}" data-choice-slot="${index}" aria-label="Remove ${escape(ruleName(option))}">×</button></span>`).join('') || '<p class="muted">Choose an option below.</p>'}</div>${task.pairComplete===false?'<p class="builder-notice">Complete both sets of selections to apply their effects.</p>':''}${unavailable}${field(task.kind==='feat'?'Search eligible feats':'Search options',`<input type="search" data-builder-feature-query value="${escape(featureQuery)}" autocomplete="off">`)}${task.options.some(item=>item.requires?.length || item.excludes?.length)?`<label class="check-label"><input type="checkbox" data-builder-locked ${showLocked?'checked':''}>Show locked upgrades</label>`:''}<div class="builder-library"><div class="builder-option-list" aria-label="Available options">${available.slice(0,optionLimit).map(item=>`<button type="button" class="builder-option-card" data-action="builder-preview-option" data-option-id="${escape(item.id)}" ${item.id===preview?.id?'aria-pressed="true"':''}><strong>${escape(ruleName(item))}</strong>${item.unavailableReason?`<small>${escape(item.unavailableReason)}</small>`:''}</button>`).join('') || '<p class="muted">No eligible options match. Adjust your search or review earlier choices.</p>'}${available.length>optionLimit?'<button type="button" data-action="builder-more-options">Show more options</button>':''}</div><aside class="builder-option-preview" aria-label="Option details">${preview?`<h3>${escape(ruleName(preview))}</h3>${preview.eligibility?.requirements?.length?`<p class="muted">Requires: ${escape(preview.eligibility.requirements.join('; '))}</p>`:''}<div class="rule-body">${renderRule(optionRules(preview))}</div>${featBenefits(preview,task,derived)}${preview.unavailableReason?`<p class="builder-notice">${escape(preview.unavailableReason)}</p>`:''}<button type="button" class="primary" data-action="builder-choose-option" data-choice-id="${escape(task.id)}" data-option-id="${escape(preview.id)}" ${canAdd?'':'disabled'}>${previewUsed>=(preview.repeatLimit || 1)?'Already selected':task.selected.length>=task.count?'Remove a selection to replace it':'Choose '+escape(ruleName(preview))}</button>`:'<p>Select an option to read its rules.</p>'}</aside></div></section>`;
+        body=`<section class="builder-task-content"><div class="builder-task-heading"><div><h2 tabindex="-1" data-builder-task-heading>${escape(task.kind==='feat'?task.featureDisplayName || task.featureName || task.label:task.label)}</h2><p>${escape(task.parent)}${task.level?` · ${escape(choiceLevel(task,derived))}`:''} · ${task.selected.length} / ${task.count} chosen</p>${allowance}${task.intro?`<div class="rule-body">${renderRule(task.intro)}</div>`:''}</div>${nextButton}</div><div class="builder-chosen" aria-label="Selected options">${chosen.map(({option,index})=>`<span class="builder-chip"><button type="button" data-action="builder-preview-option" data-option-id="${escape(option.id)}">${escape(ruleName(option))}</button><button type="button" data-action="builder-remove-choice" data-choice-id="${escape(task.id)}" data-choice-slot="${index}" aria-label="Remove ${escape(ruleName(option))}">×</button></span>`).join('') || '<p class="muted">Choose an option below.</p>'}</div>${task.pairComplete===false?'<p class="builder-notice">Complete both sets of selections to apply their effects.</p>':''}${unavailable}${field(task.kind==='feat'?'Search eligible feats':'Search options',`<input type="search" data-builder-feature-query value="${escape(featureQuery)}" autocomplete="off">`)}${task.options.some(item=>item.requires?.length || item.excludes?.length)?`<label class="check-label"><input type="checkbox" data-builder-locked ${showLocked?'checked':''}>Show locked upgrades</label>`:''}<div class="builder-library"><div class="builder-option-list" aria-label="Available options">${available.slice(0,optionLimit).map(item=>`<button type="button" class="builder-option-card" data-action="builder-preview-option" data-option-id="${escape(item.id)}" ${item.id===preview?.id?'aria-pressed="true"':''}><strong>${escape(ruleName(item))}</strong>${item.unavailableReason?`<small>${escape(item.unavailableReason)}</small>`:''}</button>`).join('') || '<p class="muted">No eligible options match. Adjust your search or review earlier choices.</p>'}${available.length>optionLimit?'<button type="button" data-action="builder-more-options">Show more options</button>':''}</div><aside class="builder-option-preview" aria-label="Option details">${preview?`<h3>${escape(ruleName(preview))}</h3>${preview.eligibility?.requirements?.length?`<p class="muted">Requires: ${escape(preview.eligibility.requirements.join('; '))}</p>`:''}<div class="rule-body">${renderRule(optionRules(preview))}</div>${featBenefits(preview,task,derived)}${preview.unavailableReason?`<p class="builder-notice">${escape(preview.unavailableReason)}</p>`:''}<button type="button" class="primary" data-action="builder-choose-option" data-choice-id="${escape(task.id)}" data-option-id="${escape(preview.id)}" ${canAdd?'':'disabled'}>${previewUsed>=(preview.repeatLimit || 1)?'Already selected':task.selected.length>=task.count?'Remove a selection to replace it':'Choose '+escape(ruleName(preview))}</button>`:'<p>Select an option to read its rules.</p>'}</aside></div></section>`;
       }
       const intro=feats?'<p>Only feats whose prerequisites you meet are offered here. Each grant is checked at its own level. <a href="index.html#section=feats" target="_blank" rel="noopener">Browse every feat in the compendium</a>.</p>':'<p>Work through one choice at a time. Selected options stay in the summary above their list.</p>';
       const qualifications=feats && qualificationLabels.length?`<details class="builder-qualification"${qualificationsOpen?' open':''}><summary>Feat qualifications</summary><p class="muted">Check the requirements your character meets.</p>${qualificationLabels.map(label=>`<label class="check-label"><input type="checkbox" data-builder-qualification="${escape(label)}" ${draft.build.qualifications.includes(label)?'checked':''}>${escape(label)}</label>`).join('')}</details>`:'';
@@ -340,6 +393,7 @@
       html += `<h3>Equipped attacks</h3>${derived.attacks.length ? derived.attacks.map(attack => `<div class="list-card"><strong>${escape(ruleName(attack))}</strong><p>${escape(signed(attack.bonus))} to hit · ${escape(attack.damage)} · Block DC ${escape(attack.blockDC)}</p>${attack.notes ? `<p class="muted">${escape(attack.notes)}</p>` : ""}</div>`).join("") : '<p class="muted">No equipped weapon attacks yet.</p>'}`;
       const raceSkills = new Set((draft.build.raceSkills || []).filter(skill => (derived.raceSkillOptions || allSkills).includes(skill)));
       const castingWarnings=new Set(spellSelections.flatMap(({casting})=>casting.warnings || []));
+      html += reviewChoices(derived);
       const warnings = [...new Set([!derived.race ? "Choose an ancestry." : "",!derived.cls ? "Choose a class." : "",
         raceSkills.size < derived.raceSkillCount ? `${derived.race.name}: choose ${derived.raceSkillCount} ancestry skill${derived.raceSkillCount === 1 ? "" : "s"}.` : "",...derived.warnings.filter(warning=>!castingWarnings.has(warning)),...spellSelections.flatMap(({casting,selection})=>[...casting.warnings || [],...selection.warnings].map(warning=>casting.className+': '+warning))].filter(Boolean))];
       html += `<section class="list-card builder-review-warnings"><h3>${warnings.length ? "Selections to review" : "Before saving"}</h3>${warnings.length ? `<ul>${warnings.map(warning => `<li>${escape(warning)}</li>`).join("")}</ul>` : '<p>No incomplete selections were detected for the currently supported choices.</p>'}<p class="muted">Conditional abilities, active powers, prerequisites and spell costs still follow their rule descriptions. Apply effects that require a manual ruling on the sheet.</p></section>`;
@@ -373,6 +427,7 @@
         `<button type="button" data-action="builder-cancel">Cancel</button><button type="button" data-action="builder-back"${step===0?' disabled':''}>Back</button>${step<flow.length-1?'<button type="button" class="primary" data-action="builder-next">Next</button>':'<button type="button" class="primary" data-action="builder-finish">Save character</button>'}`);
       restoreFocus(focus,heading);
       } finally { rendering=false; }
+      reportDraft();
     }
 
     function setPath(path, target) {
@@ -520,7 +575,7 @@
       return false;
     }
 
-    function start(character, fresh = false) {
+    function start(character, fresh = false, position = {}) {
       qualificationsOpen=false;
       spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';optionLimit=36;showLocked=false;
       items=itemEntries();
@@ -530,7 +585,7 @@
         const profile=globalThis.MagicItems?.equipment(entry,rules.catalog) || entry;
         return group && profile.details?.damage && profile.details?.type ? [group] : [];
       }))].sort(compareText);
-      draft = rules.enable(copy(character)); stage = "Ancestry"; open = true; isNew = !!fresh; itemToAdd = ""; itemQuery = ""; itemCategory = "";equipmentView='catalog';itemLimit=48;focusedItem='';ownedQuery='';lastAdded='';spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';showLocked=false;optionLimit=36;globalThis.CharacterFeats?.recordUpgradeSources?.(draft,rules.derive(draft));render(); return true;
+      draft = rules.enable(copy(character)); stage = position.stage || "Ancestry"; open = true; isNew = !!fresh; itemToAdd = ""; itemQuery = ""; itemCategory = "";equipmentView='catalog';itemLimit=48;focusedItem='';ownedQuery='';lastAdded='';spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';showLocked=false;optionLimit=36;globalThis.CharacterFeats?.recordUpgradeSources?.(draft,rules.derive(draft));render(); return true;
     }
     function cancel() { if (!open) return false; open = false; draft = null; onCancel(); return true; }
     function handleInput(target) {
@@ -542,6 +597,7 @@
       if(handled && target.dataset.builderSpellQuery!==undefined) refreshSpellPicker();
       if(handled && target.dataset.builderItemQuery!==undefined)refreshEquipmentPicker();
       if(handled && target.dataset.builderOwnedQuery!==undefined){const host=globalThis.document?.getElementById('builder-owned-results');if(host)host.innerHTML=ownedEquipment();else render();}
+      if(handled)reportDraft();
       return handled;
     }
     function handleChange(target) {
@@ -549,9 +605,10 @@
       // Consume that outgoing event before it can update the draft or render again.
       if(rendering)return true;
       const handled = update(target);
-      if(handled && ['builderSpell','builderSpellQuery'].some(key=>target.dataset[key]!==undefined)) {refreshSpellPicker();return true;}
+      if(handled && ['builderSpell','builderSpellQuery'].some(key=>target.dataset[key]!==undefined)) {refreshSpellPicker();reportDraft();return true;}
       if (handled && ["builderItem", "builderItemQuery", "builderItemCategory"].some(key => target.dataset[key] !== undefined)) refreshEquipmentPicker();
       else if (handled) render();
+      if(handled)reportDraft();
       return handled;
     }
     function handleAction(action, target) {
@@ -568,8 +625,17 @@
       else if(action==='builder-edit-item')focusedItem=target.dataset.itemId;
       else if(action==='builder-equipment-view')equipmentView=target.dataset.equipmentView==='inventory'?'inventory':'catalog';
       else if(action==='builder-next-choice') {
-        const groups=tasks(rules.derive(draft),stage==='Feats',stage==='Spells' && spellWorkspace==='upgrades'),index=groups.findIndex(group=>group.id===focusedTask),ordered=[...groups.slice(index+1),...groups.slice(0,index+1)];
-        focusedTask=(ordered.find(group=>!group.optional && group.selected.length<group.count) || ordered[0])?.id || '';focusedOption='';featureQuery='';
+        const entries=completionTasks(rules.derive(draft),stage==='Feats',stage==='Spells' && spellWorkspace==='upgrades'),index=entries.findIndex(entry=>entry.task.id===focusedTask),ordered=[...entries.slice(index+1),...entries.slice(0,index+1)],next=ordered.find(entry=>entry.pending);
+        if(!next)return true;
+        focusedTask=next.task.id;focusedOption=next.details[0]?.optionId || '';featureQuery='';optionLimit=36;
+      }
+      else if(action==='builder-review-choice') {
+        const derived=rules.derive(draft),entries=[...completionTasks(derived),...completionTasks(derived,false,true),...completionTasks(derived,true)];
+        const entry=entries.find(entry=>entry.stage===target.dataset.builderStage && entry.task.id===target.dataset.taskId);
+        const detail=target.dataset.sourceId && entry?.details.find(detail=>detail.source.id===target.dataset.sourceId && (detail.optionId || '')===(target.dataset.optionId || ''));
+        if(!entry || target.dataset.sourceId && !detail || !target.dataset.sourceId && !entry.picks)return true;
+        stage=entry.stage;focusedTask=entry.task.id;focusedOption=detail?.optionId || '';featureQuery='';showLocked=false;optionLimit=36;
+        if(stage==='Spells')spellWorkspace='upgrades';
       }
       else if(action==='builder-choose-option') {
         const group=rules.derive(draft).choices.find(group=>group.id===target.dataset.choiceId);
@@ -630,7 +696,7 @@
         if(stage!=='Review')return true;
         const result = rules.reconcile(copy(draft)); if(isNew){result.restDice.current=result.restDice.max;if(result.restDice.pools.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);}open = false; draft = null; onFinish(result,isNew); return true;
       } else return false;
-      const heading=['builder-next','builder-back','builder-step'].includes(action)?'[data-builder-stage-heading]':['builder-task','builder-next-choice','builder-spell-workspace'].includes(action) || focusedTask!==previousTask?'[data-builder-task-heading]':null;
+      const heading=['builder-next','builder-back','builder-step'].includes(action)?'[data-builder-stage-heading]':['builder-task','builder-next-choice','builder-review-choice','builder-spell-workspace'].includes(action) || focusedTask!==previousTask?'[data-builder-task-heading]':null;
       render(heading); return true;
     }
     return Object.freeze({start,handleInput,handleChange,handleAction,isOpen:() => open,cancel});
