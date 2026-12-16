@@ -280,6 +280,10 @@ test('ancestry choice instructions stay before their options after name-first co
 function boot(data = {classes: classData}, initial = '', options = {}) {
   let document;
   const downloads=[],objectUrls=new Map(),openedTabs=[];
+  class FixtureEvent {
+    constructor(type,options={}) { this.type=type;this.cancelable=!!options.cancelable;this.bubbles=!!options.bubbles;this.defaultPrevented=false; }
+    preventDefault() { if(this.cancelable)this.defaultPrevented=true; }
+  }
   class Node {
     constructor(tag = '') { this.localName = tag; this.children = []; this.parentNode = null; this.listeners = {}; this.attributes = {}; this.className = ''; this.value = ''; this._text = ''; this.scrollLeft = 0; this.clientWidth = 500; if(tag==='dialog'&&options.modalUnavailable)this.showModal=undefined; }
     get textContent() { return this._text + this.children.map(node => node.textContent).join(''); }
@@ -291,15 +295,17 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     get classList() { return {add: (...names) => { this.className = [...new Set([...this.className.split(/\s+/).filter(Boolean), ...names])].join(' '); }}; }
     append(...nodes) { for (let node of nodes) { if (typeof node === 'string') { const t = new Node('#text'); t._text = node; node = t; } if (node.localName === '#fragment') { this.append(...node.children); node.children = []; } else { node.remove(); node.parentNode = this; this.children.push(node); } } }
     replaceChildren(...nodes) { for (const child of this.children) child.parentNode = null; this.children = []; this.append(...nodes); }
-    setAttribute(name, value) { this.attributes[name] = String(value); }
+    setAttribute(name, value) { this.attributes[name] = String(value);if(['href','target','rel'].includes(name))this[name]=String(value); }
     getAttribute(name) { return this.attributes[name] ?? null; }
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
     dispatch(type, extra = {}) {
-      const event={target:this,defaultPrevented:false,preventDefault(){this.defaultPrevented=true;},...extra};
-      for(let node=this;node;node=type==='click'?node.parentNode:null)for(const listener of node.listeners[type]||[])listener(event);
+      const event={target:this,defaultPrevented:false,cancelBubble:false,preventDefault(){this.defaultPrevented=true;},stopPropagation(){this.cancelBubble=true;},...extra};
+      for(let node=this;node;node=/^(?:click|pointerdown|pointermove|pointerup|pointercancel)$/.test(type)?node.parentNode:null){for(const listener of node.listeners[type]||[])listener(event);if(event.cancelBubble)break;}
       if(type==='cancel'&&this.localName==='dialog'&&!event.defaultPrevented)this.close();
       return event;
     }
+    dispatchEvent(event) { event.target=this;for(let node=this;node;node=event.bubbles?node.parentNode:null)for(const listener of node.listeners[event.type]||[])listener(event);return !event.defaultPrevented; }
+    getBoundingClientRect() { return this.rect || {left:100,top:100,right:500,bottom:400,width:400,height:300}; }
     click(extra = {}) {
       if (this.disabled) return;
       const checkbox=this.localName==='input'&&this.type==='checkbox';
@@ -359,7 +365,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     async loadSection(key) { calls.push(key); if (options.load) await options.load(key); const section = sections.find(s => s.key === key); section.entries = data[key]; loaded.add(key); return section; },
     async loadAll() { await Promise.all(sections.filter(s => !loaded.has(s.key)).map(s => loader.loadSection(s.key))); return sections; }
   };
-  const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, DndCatalog: loader,DND_RULES_CONFIG:options.configuration,
+  const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, Event:FixtureEvent, DndCatalog: loader,DND_RULES_CONFIG:options.configuration,
     showSaveFilePicker: options.showSaveFilePicker,
     Blob,setTimeout:fn=>fn(),URL:class extends URL {static createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;}static revokeObjectURL(url){objectUrls.delete(url);}},
     localStorage: {getItem:key=>options.storage?.get(key) || null,setItem:(key,value)=>{if(options.storageFailure)throw new Error('Storage unavailable');if(options.storage)options.storage.set(key,value);}},
@@ -369,7 +375,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
   if (options.manifestGlobal) context.DND_CATALOG = sections;
   if (options.portable) { context.DND_CATALOG = sections; sections.forEach(s => { s.entries = data[s.key]; }); delete context.DndCatalog; }
   vm.runInContext(orderSource, context, {filename:'entry-order.js'});
-  for (const name of ['magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js', 'review-feedback.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
+  for (const name of ['popup-dismissal.js', 'magic-categories.js', 'item-views.js', 'browse-views.js', 'rule-presentation.js', 'class-skill-tree.js', 'geomancy-review.js', 'review-feedback.js']) vm.runInContext(fs.readFileSync(path.join(__dirname,'../web',name),'utf8'),context,{filename:name});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/magic-items.js'),'utf8'),context,{filename:'magic-items.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-editor.js'),'utf8'),context,{filename:'monster-editor.js'});
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../web/monster-views.js'),'utf8'),context,{filename:'monster-views.js'});
@@ -984,6 +990,36 @@ test('individual directory and search results preview full entries across all re
   }
   await h.route('#q=Paper+light');const result=h.reader.querySelector('.result');result.click();await settle();
   assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light rules/);assert.equal(h.hash,'#q=Paper+light');assert.equal(JSON.stringify(data),before);
+});
+
+function previewGesture(dialog,start,end=start) {
+  const pointer={pointerId:1,pointerType:'mouse',isPrimary:true,button:0};
+  (start.target || dialog).dispatch('pointerdown',{...pointer,clientX:start.x,clientY:start.y});
+  (end.target || dialog).dispatch('pointerup',{...pointer,clientX:end.x,clientY:end.y});
+  (end.target || dialog).dispatch('click',{button:0,detail:1,clientX:end.x,clientY:end.y});
+}
+
+test('entry preview backdrop dismissal keeps inside padding and drag gestures open and restores its opener',async()=>{
+  const spell=entry('Paper dismissal','Arcane cantrips',{effect:'Complete dismissal fixture rules.'}),h=boot({spells:[spell]});await h.route('#section=spells&view=pages');const opener=h.reader.querySelector('.result');opener.focus();opener.click();await settle();const popup=h.document.querySelector('.entry-preview-dialog'),body=popup.querySelector('.entry-preview-body'),hash=h.hash;
+  previewGesture(popup,{x:110,y:110});assert.equal(popup.open,true,'padding inside the dialog is not backdrop');
+  previewGesture(popup,{x:150,y:150,target:body},{x:50,y:50});assert.equal(popup.open,true,'dragging from content onto backdrop must not dismiss');
+  previewGesture(popup,{x:50,y:50},{x:150,y:150,target:body});assert.equal(popup.open,true,'a gesture released inside is not an outside click');
+  popup.dispatch('click',{button:0,clientX:50,clientY:50});assert.equal(popup.open,true,'a click without an outside pointer gesture is not enough');
+  previewGesture(popup,{x:50,y:50});assert.equal(h.document.querySelector('.entry-preview-dialog'),null);assert.equal(h.document.activeElement,opener);assert.equal(h.hash,hash);assert.equal(opener.isConnected,true);
+});
+
+test('entry preview backdrop dismissal honors cancellation and closes an entire nested reading history',async()=>{
+  const monster=entry('Paper nested mage','Wizards',{hp:22});monster.relatedEntries=[{section:'spells',name:'Paper nested light',group:'Arcane cantrips'}];const h=boot({monsters:[monster],spells:[entry('Paper nested light','Arcane cantrips',{effect:'Complete nested light rules.'})]});await h.route('#q=Paper+nested+mage&scope=monsters');const opener=h.reader.querySelector('.result');opener.focus();opener.click();await settle();const popup=h.document.querySelector('.entry-preview-dialog'),firstBody=popup.querySelector('.entry-preview-body'),nested=firstBody.querySelector('.related').querySelector('a');nested.focus();nested.click();await settle();assert.equal(firstBody.hidden,true);assert.match(popup.textContent,/Complete nested light rules/);
+  let veto=true;popup.addEventListener('cancel',event=>{if(veto)event.preventDefault();});previewGesture(popup,{x:50,y:50});assert.equal(popup.open,true,'cancel handlers can reject outside dismissal');assert.equal(firstBody.isConnected,true);
+  veto=false;previewGesture(popup,{x:50,y:50});assert.equal(h.document.querySelector('.entry-preview-dialog'),null);assert.equal(firstBody.isConnected,false);assert.equal(h.document.activeElement,opener,'outside dismissal returns to the original page opener, not a disconnected nested link');
+});
+
+test('entry preview outside dismissal invalidates late loading without reopening it',async()=>{
+  const gate=deferred(),monster=entry('Paper delayed mage','Wizards',{hp:22,spell_references:[{name:'Paper delayed light',group:'Arcane cantrips'}]}),h=boot({monsters:[monster],spells:[entry('Paper delayed light','Arcane cantrips',{effect:'Late complete spell rules.'})]},'',{load:key=>key==='spells'?gate.promise:Promise.resolve()});await h.route('#section=monsters&entry=Paper+delayed+mage');const opener=h.reader.querySelector('.monster-spell-link');opener.focus();opener.click();const popup=h.document.querySelector('.entry-preview-dialog');assert.match(popup.textContent,/Loading rules/);previewGesture(popup,{x:50,y:50});assert.equal(popup.open,false);assert.equal(h.document.activeElement,opener);gate.resolve();await settle();assert.equal(h.document.querySelector('.entry-preview-dialog'),null);assert.equal(h.reader.textContent.includes('Late complete spell rules.'),false);
+});
+
+test('entry preview outside dismissal preserves the underlying monster editor draft and focus',async()=>{
+  const monster={...entry('Paper editor mage','Wizards',{hp:22,spell_references:[{name:'Paper editor light',group:'Arcane cantrips'}]}),source:'monsters/fixture-mages.yaml'},storage=new Map(),before=[...storage.entries()],h=boot({monsters:[monster],spells:[entry('Paper editor light','Arcane cantrips',{effect:'Complete editor spell rules.'})]},'',{storage});await h.route('#section=monsters&entry=Paper+editor+mage');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();const editor=h.document.querySelector('.monster-editor-dialog'),name=editor.querySelectorAll('label').find(label=>label._text==='Name').querySelector('input');name.value='Unsent editor name';editor.querySelector('form').dispatch('input');editor.querySelectorAll('button').find(button=>button.getAttribute('data-view')==='preview').click();const opener=editor.querySelector('.monster-spell-link');assert.ok(opener,'the editor preview exposes the real reading link');opener.focus();opener.click();await settle();const popup=h.document.querySelector('.entry-preview-dialog');assert.match(popup.textContent,/Complete editor spell rules/);previewGesture(popup,{x:50,y:50});assert.equal(h.document.querySelector('.entry-preview-dialog'),null);assert.equal(editor.open,true);assert.equal(name.value,'Unsent editor name');assert.equal(h.document.activeElement,opener);assert.equal(editor.isConnected,true);assert.deepEqual([...storage.entries()],before,'dismissing a reading popup never saves the underlying editor');
 });
 
 test('nested reference previews restore the previous body tab scroll and focus',async()=>{
