@@ -30,7 +30,7 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `eb394e6`
+movement are supported. The source compendium includes main through `1d4afce`
 (16 December 2026), including the current character client, draft recovery,
 validated publication workflow, shared Lexend website styling and current
 navigation and popup behavior.
@@ -39,6 +39,8 @@ The tabletop loads the same generated rules configuration and ordered, versioned
 character helpers as the full sheet. Linked-sheet conditions use the current
 contextual roll flow, and resting refreshes casting resources after removing
 Fatigue. Character and monster sources retain their normal browser storage.
+Characters created with the full sheet's ability-score methods can be linked or
+imported normally. Score-generation controls stay on the full character page.
 
 The main screen contains create/join controls and tables remembered in this
 browser. Select a table to preview its latest scene, token positions and turn,

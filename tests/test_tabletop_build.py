@@ -43,15 +43,20 @@ class TabletopBuildTests(unittest.TestCase):
             self.assertEqual(helpers[0], manifest["configuration"])
             self.assertFalse(any(Path(name).name.startswith("popup-dismissal.") for name in helpers),
                              'The startup helper must not be loaded again with the rules catalog')
-            self.assertFalse(any(Path(name).name.startswith("character-drafts.") for name in helpers))
+            for stem in ("character-builder", "character-drafts", "character"):
+                self.assertFalse(any(Path(name).name.startswith(stem + ".") for name in helpers),
+                                 f"Tabletop references must not load the {stem} page UI")
             character = (output / "character.html").read_text(encoding="utf-8")
             self.assertIn("character-drafts.", character)
             self.assertLess(character.index("character-drafts."), character.index('src="assets/character.'))
             for name in helpers:
                 self.assertTrue((output / name).is_file(), name)
-            for stem in ("rule-identities", "character-state", "character-conditions", "character-selections",
+            for stem in ("rule-identities", "character-ability-scores", "character-state", "character-conditions", "character-selections",
                          "character-training", "character-automation", "character-rules", "character-actions", "monster-editor"):
                 self.assertTrue(any(Path(name).name.startswith(stem + ".") for name in helpers), stem)
+            helper_names = [Path(name).name.split(".", 1)[0] for name in helpers]
+            self.assertLess(helper_names.index("character-ability-scores"), helper_names.index("character-state"),
+                            "Current score-generation records require their normalizer before character state loads")
             self.assertFalse((output / "tabletop/server").exists())
             self.assertFalse((output / "tabletop/wrangler.jsonc").exists())
             for name in ("index.html", "character.html"):

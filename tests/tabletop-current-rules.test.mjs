@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {characterStats,updateCharacterResources} from '../tabletop/web/resources.mjs';
+import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
 
 test('built tabletop loads current character rules and round-trips linked resources without changing build choices',async()=>{
   const originals=Object.fromEntries(['fetch','document','window','localStorage'].map(key=>[key,globalThis[key]])),storage=new Map();
@@ -39,6 +40,76 @@ test('built tabletop loads current character rules and round-trips linked resour
     window.dispatchEvent(Object.assign(new Event('storage'),{key:'vara.monsters.v2'}));
     await sources.tail;
     assert.equal((await sources.monsters()).find(entry=>entry.name===creature.name).details.hp,444,'compendium edits in another tab refresh the current monster source');
+  }finally{
+    for(const [key,value] of Object.entries(originals)){
+      if(value===undefined)delete globalThis[key];else globalThis[key]=value;
+    }
+  }
+});
+
+test('built tabletop imports generated-score metadata before linking and preserves applied scores through resource sync',async()=>{
+  const keys=['fetch','document','window','localStorage','CharacterAbilityScores','CharacterState','CharacterBuilder','CharacterDrafts'];
+  const originals=Object.fromEntries(keys.map(key=>[key,globalThis[key]])),storage=new Map(),loaded=[];
+  for(const key of ['CharacterAbilityScores','CharacterState','CharacterBuilder','CharacterDrafts'])delete globalThis[key];
+  globalThis.window=new EventTarget();
+  globalThis.localStorage={getItem:key=>storage.get(key) ?? null,setItem:(key,value)=>storage.set(key,value)};
+  globalThis.fetch=async url=>new Response(await fs.readFile(fileURLToPath(url)));
+  globalThis.document={createElement:()=>({}),head:{append(script){
+    fs.readFile(fileURLToPath(script.src),'utf8').then(source=>{
+      try{loaded.push(new URL(script.src).pathname);vm.runInThisContext(source,{filename:fileURLToPath(script.src)});script.onload();}
+      catch(error){script.onerror(error);}
+    },error=>script.onerror(error));
+  }}};
+  try{
+    const built=new URL('../site/tabletop/sources.mjs?generated-score-regression',import.meta.url);
+    const {loadReferences,LocalSources}=await import(built.href);
+    const {rules,catalog}=await loadReferences();
+    const scoreIndex=loaded.findIndex(path=>/\/character-ability-scores\.[^/]+\.js$/.test(path));
+    const stateIndex=loaded.findIndex(path=>/\/character-state\.[^/]+\.js$/.test(path));
+    assert.ok(scoreIndex>=0,'The built tabletop must load the pure ability-score helper.');
+    assert.ok(scoreIndex<stateIndex,'Generator metadata must be understood before character state loads.');
+    assert.equal(globalThis.CharacterBuilder,undefined,'The tabletop must not load the builder UI.');
+    assert.equal(globalThis.CharacterDrafts,undefined,'The tabletop must not load draft-editor UI state.');
+    const scores=globalThis.CharacterAbilityScores,state=globalThis.CharacterState;
+    const config=RulesConfig.values.abilityScoreGeneration,codes=RulesConfig.abilityCodes;
+    assert.equal(config.standardArray.length,codes.length);
+    let proposal=scores.select(undefined,'standard-array',config);
+    for(const [index,code] of codes.entries())proposal=scores.assign(proposal,code,proposal.standardArray.pool[index].id,config);
+    const expectedScores=Object.fromEntries(codes.map((code,index)=>[code,config.standardArray[index]]));
+    let character=rules.enable(state.normalizeCharacter({id:'generator-linked-character',level:1,name:'Generated score character',notes:'Keep the generator workspace.'}));
+    const availableClass=rules.metadata.classes.find(owner=>owner.id);assert.ok(availableClass);
+    character.build.classId=availableClass.id;
+    character=scores.apply(character,proposal,config);
+    // Keep an unapplied second proposal beside the scores already in use.
+    character.build.abilityScoreGeneration=scores.select(character.build.abilityScoreGeneration,'point-buy',config);
+    character=rules.reconcile(state.normalizeCharacter(character));
+    const workspace=structuredClone(character.build.abilityScoreGeneration);
+    assert.equal(workspace.method,'point-buy');assert.equal(workspace.applied.method,'standard-array');
+    const imported=state.importCharacter(state.exportCharacter(character));
+    assert.deepEqual(imported.abilities,expectedScores);
+    assert.deepEqual(imported.build.abilityScoreGeneration,workspace);
+    storage.set('vara.character-sheets.v1',JSON.stringify({version:1,activeId:imported.id,characters:[imported]}));
+    const service=new RoomService(new MemoryStore()),created=await service.create('0123456789abcdef','Generated score sync','DM');
+    let view=created.view;
+    const id=view.scene.tokens.find(token=>token.canEditStats && token.kind==='hero').id;
+    const sources=new LocalSources({getView:()=>view,getServer:()=>'https://generator-table.test',notify:message=>assert.fail(message),
+      onPull:async(tokenId,patch)=>{view=await service.command(created.key,{type:'token.update',id:tokenId,...patch});return view;}});
+    assert.equal(sources.characters()[0].id,imported.id);
+    await sources.link(id,'character',imported.id);
+    const linked=structuredClone(view.scene.tokens.find(token=>token.id===id));
+    assert.deepEqual(linked.statblock.abilities,rules.derive(imported).abilities);
+    assert.equal(linked.hp,imported.resources.hp.current);assert.equal(linked.maxHp,imported.resources.hp.max);
+    assert.ok(linked.hp>0);
+    view=await service.command(created.key,{type:'token.stats',id,hp:linked.hp-1,expectedResourceRevision:linked.resourceRevision});
+    await sources.push(linked,view.scene.tokens.find(token=>token.id===id));
+    const saved=JSON.parse(storage.get('vara.character-sheets.v1')).characters[0];
+    assert.equal(saved.resources.hp.current,imported.resources.hp.current-1);
+    assert.equal(saved.resources.hp.max,imported.resources.hp.max);
+    assert.deepEqual(saved.abilities,expectedScores);
+    assert.deepEqual(saved.build.abilityScoreGeneration,workspace);
+    assert.equal(saved.notes,imported.notes);
+    assert.deepEqual(state.importCharacter(state.exportCharacter(saved)).build.abilityScoreGeneration,workspace);
+    assert.equal(globalThis.CharacterBuilder,undefined);assert.equal(globalThis.CharacterDrafts,undefined);
   }finally{
     for(const [key,value] of Object.entries(originals)){
       if(value===undefined)delete globalThis[key];else globalThis[key]=value;
