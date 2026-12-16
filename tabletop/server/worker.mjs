@@ -1,6 +1,7 @@
 import {RoomService} from './room-service.mjs';
 import {RoomError,secret} from '../shared/state.mjs';
 import {json,failure,readJSON,roomRequest} from './protocol.mjs';
+import {SOCKET_LIMITS} from './socket-limits.mjs';
 
 // An ordinary Durable Object class keeps this adapter importable in Node tests.
 // SQLite storage is selected by new_sqlite_classes in wrangler.jsonc.
@@ -9,19 +10,54 @@ export class TabletopRoom {
     this.ctx=ctx;this.env=env;
     this.service=new RoomService(ctx.storage);
     this.rates=new Map();
+    this.alarmTail=Promise.resolve();
     if (ctx.setWebSocketAutoResponse && typeof WebSocketRequestResponsePair!=='undefined') {
       ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping','pong'));
     }
   }
+  connectionCount(authenticated) {
+    // getWebSockets can retain CLOSING sockets. Count them until disconnected
+    // so incomplete close handshakes cannot grow either connection pool.
+    return this.ctx.getWebSockets().filter(ws=>Boolean(ws.deserializeAttachment()?.key)===authenticated).length;
+  }
+  closeSocket(ws,code=1008,reason='Invalid game access.',expired=false) {
+    const attachment=ws.deserializeAttachment() || {};
+    ws.serializeAttachment({...attachment,closed:true,...(expired ? {expired:true} : {})});
+    try {ws.close(code,reason);} catch {}
+  }
+  expirePending(ws,now=Date.now()) {
+    const attachment=ws.deserializeAttachment();
+    if(!attachment?.key && !attachment?.closed && !attachment?.expired && attachment?.expiresAt<=now){
+      this.closeSocket(ws,1008,'Join the game within 10 seconds.',true);return true;
+    }
+    return false;
+  }
+  scheduleHelloAlarm() {
+    // Alarm storage is async. Re-read attachments when each queued write runs,
+    // rather than allowing an older upgrade/authentication to overwrite it.
+    const next=this.alarmTail.then(async()=>{
+      const deadlines=this.ctx.getWebSockets().map(ws=>ws.deserializeAttachment())
+        .filter(value=>!value?.key && !value?.closed && !value?.expired && Number.isFinite(value?.expiresAt))
+        .map(value=>value.expiresAt);
+      if(deadlines.length)await this.ctx.storage.setAlarm(Math.min(...deadlines));
+      else await this.ctx.storage.deleteAlarm();
+    });
+    this.alarmTail=next.catch(()=>{});return next;
+  }
+  async alarm() {
+    const now=Date.now();
+    for(const ws of this.ctx.getWebSockets())this.expirePending(ws,now);
+    await this.scheduleHelloAlarm();
+  }
   async broadcast() {
-    const sockets=this.ctx.getWebSockets();
+    const sockets=this.ctx.getWebSockets().filter(ws=>!ws.deserializeAttachment()?.closed && ws.readyState!==2 && ws.readyState!==3);
     const online=new Set(sockets.map(ws=>ws.deserializeAttachment()?.actorId).filter(Boolean));
     await Promise.all(sockets.map(async ws=>{
       const attachment=ws.deserializeAttachment();if (!attachment?.key) return;
       try {
         const view=await this.service.view(attachment.key);
         ws.send(JSON.stringify({type:'state',view,online:[...online]}));
-      } catch { try {ws.close(1008,'Game access ended.');} catch {} }
+      } catch {this.closeSocket(ws,1008,'Game access ended.');}
     }));
   }
   rate(key,max=30) {
@@ -53,39 +89,53 @@ export class TabletopRoom {
       if (match[2]==='socket') {
         if (request.headers.get('Upgrade')?.toLowerCase()!=='websocket') return json({error:'A WebSocket connection is required.'},426);
         await this.service.read();
-        if (this.ctx.getWebSockets().length>=32) return json({error:'This room has too many connections.'},429);
+        if (this.connectionCount(false)>=SOCKET_LIMITS.pending || this.connectionCount(true)>=SOCKET_LIMITS.authenticated)
+          return json({error:'This room has too many connections.'},429);
         const pair=new WebSocketPair(),client=pair[0],server=pair[1];
         this.ctx.acceptWebSocket(server);
-        server.serializeAttachment({});
+        server.serializeAttachment({expiresAt:Date.now()+SOCKET_LIMITS.helloMs,validating:false,expired:false});
+        try {await this.scheduleHelloAlarm();}
+        catch(error){this.closeSocket(server,1011,'Reconnect to the game.');throw error;}
         return new Response(null,{status:101,webSocket:client});
       }
       const actor=request.headers.get('Authorization') || request.headers.get('CF-Connecting-IP') || 'guest';
       this.rate(actor);
-      return await roomRequest(this.service,request,match[2],change=>{
+      return await roomRequest(this.service,request,match[2],async change=>{
         if (change?.deleted) {
-          for (const ws of this.ctx.getWebSockets()) {try {ws.close(1008,'The DM deleted this table.');} catch {}}
+          for (const ws of this.ctx.getWebSockets()) this.closeSocket(ws,1008,'The DM deleted this table.');
+          await this.scheduleHelloAlarm();
         } else return this.broadcast();
       });
     } catch (error) {return failure(error);}
   }
   async webSocketMessage(ws,message) {
     try {
+      if(this.expirePending(ws)){await this.scheduleHelloAlarm();return;}
+      const attachment=ws.deserializeAttachment();
+      if(attachment?.closed || attachment?.expired || ws.readyState!==1)return;
       if (message==='ping') {ws.send('pong');return;}
       if (typeof message!=='string' || message.length>1024) throw new RoomError('Invalid connection message.');
-      const attachment=ws.deserializeAttachment();
-      if (attachment?.key) throw new RoomError('This connection is already authenticated.');
+      if (attachment?.key || attachment?.validating) throw new RoomError('This connection is already authenticated.');
+      if(!Number.isFinite(attachment?.expiresAt))throw new RoomError('Join the game first.');
       const input=JSON.parse(message);
       if (input.type!=='hello') throw new RoomError('Join the game first.');
+      ws.serializeAttachment({...attachment,validating:true});
       const view=await this.service.view(input.key);
-      ws.serializeAttachment({key:input.key,actorId:view.self.id});
+      const current=ws.deserializeAttachment();
+      if(current?.closed || current?.expired || ws.readyState!==1 || !this.ctx.getWebSockets().includes(ws))return;
+      if(this.expirePending(ws)){await this.scheduleHelloAlarm();return;}
+      if(this.connectionCount(true)>=SOCKET_LIMITS.authenticated)throw new RoomError('This room has too many connections.');
+      ws.serializeAttachment({...current,key:input.key,actorId:view.self.id,validating:false});
+      await this.scheduleHelloAlarm();
       await this.broadcast();
-    } catch { try {ws.close(1008,'Invalid game access.');} catch {} }
+    } catch {this.closeSocket(ws);await this.scheduleHelloAlarm();}
   }
   async webSocketClose(ws,code) {
-    try {ws.close(code===1000 ? 1000 : 1001);} catch {}
+    this.closeSocket(ws,code===1000 ? 1000 : 1001);
+    await this.scheduleHelloAlarm();
     await this.broadcast();
   }
-  async webSocketError(ws) {try {ws.close(1011,'Reconnect to the game.');} catch {} }
+  async webSocketError(ws) {this.closeSocket(ws,1011,'Reconnect to the game.');await this.scheduleHelloAlarm();}
 }
 
 export function originAllowed(origin,env,selfOrigin='') {

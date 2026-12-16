@@ -6,6 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {RoomService} from './room-service.mjs';
 import {secret} from '../shared/state.mjs';
 import {json,failure,readJSON,roomRequest} from './protocol.mjs';
+import {SOCKET_LIMITS} from './socket-limits.mjs';
 
 const root=fileURLToPath(new URL('../../',import.meta.url));
 export class FileStore {
@@ -47,16 +48,21 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
   siteRoot=path.join(root,'site'),WebSocketServer}={}) {
   WebSocketServer ||= await loadWebSocketServer();
   const services=new Map(),clients=new Map();
+  const count=(id,authenticated)=>[...(clients.get(id) || [])].filter(client=>Boolean(client.key)===authenticated).length;
+  function closeClient(client,reason='Invalid game access.') {
+    client.closed=true;clearTimeout(client.helloTimer);
+    client.ws.close(1008,reason);
+  }
   function room(id) {
     if (!services.has(id)) services.set(id,new RoomService(new FileStore(path.join(dataDir,id))));
     return services.get(id);
   }
   async function broadcast(id) {
-    const sockets=[...(clients.get(id) || [])].filter(c=>c.key);
+    const sockets=[...(clients.get(id) || [])].filter(c=>c.key && !c.closed && c.ws.readyState===1);
     const online=[...new Set(sockets.map(c=>c.actorId))];
     await Promise.all(sockets.map(async c=>{
       try {c.ws.send(JSON.stringify({type:'state',view:await room(id).view(c.key),online}));}
-      catch {c.ws.close(1008,'Game access ended.');}
+      catch {closeClient(c,'Game access ended.');}
     }));
   }
   let serverOrigin='';
@@ -103,28 +109,37 @@ export async function createLocalServer({port=8787,host='127.0.0.1',dataDir=path
     const match=/^\/api\/rooms\/([a-f0-9]{16})\/socket$/.exec(new URL(req.url,serverOrigin).pathname);
     if (!match || !allowedOrigin(req.headers.origin)) {socket.destroy();return;}
     try {await room(match[1]).read();} catch {socket.destroy();return;}
-    if ((clients.get(match[1])?.size || 0)>=32) {socket.destroy();return;}
+    if (count(match[1],false)>=SOCKET_LIMITS.pending || count(match[1],true)>=SOCKET_LIMITS.authenticated) {socket.destroy();return;}
     wss.handleUpgrade(req,socket,head,ws=>{
-      const id=match[1],client={ws,key:null,actorId:null};
+      const id=match[1],client={ws,key:null,actorId:null,validating:false,closed:false,expiresAt:Date.now()+SOCKET_LIMITS.helloMs};
       if (!clients.has(id)) clients.set(id,new Set());clients.get(id).add(client);
+      client.helloTimer=setTimeout(()=>closeClient(client,'Join the game within 10 seconds.'),SOCKET_LIMITS.helloMs);
+      client.helloTimer.unref();
       ws.on('message',async raw=>{
         try {
+          if(client.closed || ws.readyState!==1)return;
+          if(!client.key && Date.now()>=client.expiresAt){closeClient(client,'Join the game within 10 seconds.');return;}
           const text=raw.toString();if (text==='ping') {ws.send('pong');return;}
-          if (client.key) throw new Error('Already joined.');
+          if (client.key || client.validating) throw new Error('Already joined.');
           const input=JSON.parse(text);
           if (input.type!=='hello') throw new Error('Join first.');
+          client.validating=true;
           const view=await room(id).view(input.key);
-          client.key=input.key;client.actorId=view.self.id;await broadcast(id);
-        } catch {ws.close(1008,'Invalid game access.');}
+          if(client.closed || ws.readyState!==1 || !clients.get(id)?.has(client))return;
+          if(Date.now()>=client.expiresAt){closeClient(client,'Join the game within 10 seconds.');return;}
+          if(count(id,true)>=SOCKET_LIMITS.authenticated){closeClient(client,'This room has too many connections.');return;}
+          client.key=input.key;client.actorId=view.self.id;client.validating=false;clearTimeout(client.helloTimer);
+          await broadcast(id);
+        } catch {closeClient(client);}
       });
       ws.on('error',()=>{});
-      ws.on('close',()=>{clients.get(id).delete(client);broadcast(id).catch(()=>{});});
+      ws.on('close',()=>{client.closed=true;clearTimeout(client.helloTimer);clients.get(id).delete(client);broadcast(id).catch(()=>{});});
     });
   });
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,resolve);});
   serverOrigin=`http://${host}:${server.address().port}`;
   return {url:serverOrigin,server,services,async close(){
-    for(const set of clients.values()) for(const c of set)c.ws.terminate();
+    for(const set of clients.values()) for(const c of set){c.closed=true;clearTimeout(c.helloTimer);c.ws.terminate();}
     await new Promise(resolve=>wss.close(resolve));await new Promise(resolve=>server.close(resolve));
   }};
 }

@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-16 - Table connection authentication
+
+- Limited pending table connections separately from authenticated players, with a fixed ten-second deadline to join. Pings and delayed or repeated authentication cannot extend that deadline or restore a closed connection.
+- Preserved pending deadlines through Cloudflare hibernation and prevented older alarm writes from surviving campaign deletion.
+- Made the local launcher detect changes to the socket limits when deciding whether to restart its verified preview process.
+
 ## 2026-12-16 - Saved-table scene previews
 
 - Selecting a saved table now opens a compact preview of its latest map, token positions and current turn before entering the game. Use **Open table** to resume.

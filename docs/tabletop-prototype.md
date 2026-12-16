@@ -320,15 +320,33 @@ keys travel in an Authorization header or the initial WebSocket authentication
 message, and private recovery links keep the key in the URL fragment.
 
 Free-tier quotas still apply. The prototype caps new games at 40/day for the whole
-installation, 12 guest players/game, 32 socket connections/game, 128 tokens/scene,
+installation, 12 guest players/game, 32 authenticated socket connections/game,
+4 sockets awaiting authentication/game, 128 tokens/scene,
 and 10,000 fog cells. Uploaded maps are compressed in the browser to at most 2,048
 pixels on their longest side, with a maximum encoded payload of 1.5 MB. Replacing
 maps removes the old asset. There is no periodic keep-alive job.
+
+A new socket must complete its initial `hello` authentication within 10 seconds
+of acceptance. Pings do not restart that deadline. Only one authentication attempt
+can run on a socket, and validation finishing after closure or expiry cannot join
+the game. The authenticated limit is checked again after asynchronous validation.
+Connections completing a close handshake still occupy their pool until disconnected.
+
+The local server clears its unreferenced deadline timer on authentication, close
+and shutdown. Cloudflare stores the fixed deadline in the hibernating socket
+attachment and uses a Durable Object alarm for the earliest pending deadline.
+Alarm updates are ordered across overlapping upgrades and authentication; expired
+closing sockets do not repeatedly schedule an alarm. Existing authenticated
+players remain connected when pending sockets expire. Deleting a table marks its
+sockets closed and cancels pending authentication alarms after any older queued
+alarm writes finish.
 
 Cloudflare references: [Durable Object pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/),
 [hibernation](https://developers.cloudflare.com/durable-objects/best-practices/websockets/),
 [static-asset configuration](https://developers.cloudflare.com/workers/static-assets/binding/),
 and [asset billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
+The connection deadline uses the documented [hibernating socket state](https://developers.cloudflare.com/durable-objects/api/state/)
+and [Durable Object alarms](https://developers.cloudflare.com/durable-objects/api/alarms/).
 
 ## Checks and current limits
 

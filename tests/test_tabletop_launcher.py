@@ -25,7 +25,7 @@ class TabletopLauncherTests(unittest.TestCase):
             (checkout / "odnd").mkdir()
             (checkout / "odnd/__init__.py").write_text("", encoding="ascii")
             (checkout / "odnd/build.py").write_text("pass\n", encoding="ascii")
-            for name in ("local", "room-service", "protocol"):
+            for name in ("local", "room-service", "protocol", "socket-limits"):
                 target = checkout / f"tabletop/server/{name}.mjs"
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text("// startup fixture\n", encoding="ascii")
@@ -63,7 +63,7 @@ function Get-Command {
 }
 function Invoke-RestMethod {
   param($Uri,$TimeoutSec)
-  $build = if ($global:varaTestStarted -or $env:VARA_TEST_MODE -eq 'current') { $env:VARA_TABLETOP_SERVER_VERSION } else { 'previous-build' }
+  $build = if ($global:varaTestStarted -or $env:VARA_TEST_MODE -eq 'current') { $env:VARA_TABLETOP_SERVER_VERSION } elseif ($env:VARA_TEST_MODE -eq 'limits-changed') { $global:varaTestPreviousBuild } else { 'previous-build' }
   return [pscustomobject]@{service='vara-tabletop';mode='local';build=$build}
 }
 function Get-NetTCPConnection {
@@ -97,6 +97,13 @@ function Start-Process {
   $global:varaTestStarted=$true
   return [pscustomobject]@{Id=5432;HasExited=$false}
 }
+if ($env:VARA_TEST_MODE -eq 'limits-changed') {
+  $env:VARA_TEST_MODE = 'current'
+  & (Join-Path $env:VARA_TEST_CHECKOUT 'scripts\open-tabletop.ps1') -NoBrowser
+  $global:varaTestPreviousBuild = $env:VARA_TABLETOP_SERVER_VERSION
+  [System.IO.File]::AppendAllText((Join-Path $env:VARA_TEST_CHECKOUT 'tabletop\server\socket-limits.mjs'), '// edited socket authentication limit')
+  $env:VARA_TEST_MODE = 'limits-changed'
+}
 $startupError = $null
 try { & (Join-Path $env:VARA_TEST_CHECKOUT 'scripts\open-tabletop.ps1') -NoBrowser }
 catch { $startupError=$_.Exception.Message }
@@ -117,6 +124,14 @@ catch { $startupError=$_.Exception.Message }
 
     def test_stale_pid_file_recovers_the_verified_process_listening_on_the_port(self):
         result = self.run_restart_fixture("stale")
+        self.assertIsNone(result["error"], result["error"])
+        self.assertTrue(result["started"])
+        self.assertEqual(result["stopped"], [4321])
+        self.assertEqual(result["savedProcess"], "5432")
+        self.assertEqual(result["campaignPreserved"], {"preserve": "the campaign"})
+
+    def test_editing_socket_limits_restarts_the_verified_preview(self):
+        result = self.run_restart_fixture("limits-changed")
         self.assertIsNone(result["error"], result["error"])
         self.assertTrue(result["started"])
         self.assertEqual(result["stopped"], [4321])

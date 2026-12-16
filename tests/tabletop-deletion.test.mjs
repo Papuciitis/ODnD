@@ -87,7 +87,13 @@ test('local deletion closes room sockets and remains deleted when the server res
 
 test('Cloudflare deletion clears durable storage, closes all sockets and permits DELETE from an allowed origin',async()=>{
   const {storage,created}=await fixture(),closed=[];
-  const sockets=[{close:(...args)=>closed.push(args)},{close:(...args)=>closed.push(args)}];
+  storage.alarmAt=null;
+  storage.setAlarm=async at=>{storage.alarmAt=at;};
+  storage.deleteAlarm=async()=>{storage.alarmAt=null;};
+  const sockets=Array.from({length:2},()=>({readyState:1,attachment:{},
+    deserializeAttachment(){return structuredClone(this.attachment);},
+    serializeAttachment(value){this.attachment=structuredClone(value);},
+    close(...args){closed.push(args);this.readyState=2;}}));
   const env={ALLOWED_ORIGINS:'https://table.test',ROOMS:{getByName:()=>new TabletopRoom({storage,getWebSockets:()=>sockets},{})}};
   const preflight=await worker.fetch(new Request(`https://worker.test/api/rooms/${id}/campaign`,{
     method:'OPTIONS',headers:{Origin:'https://table.test','Access-Control-Request-Method':'DELETE'}}),env);
@@ -96,6 +102,7 @@ test('Cloudflare deletion clears durable storage, closes all sockets and permits
     method:'DELETE',headers:{Origin:'https://table.test',Authorization:`Bearer ${created.key}`}}),env);
   assert.equal(response.status,200);assert.equal(storage.values.size,0);
   assert.equal(closed.length,2);assert(closed.every(([code])=>code===1008));
+  assert(sockets.every(ws=>ws.attachment.closed));assert.equal(storage.alarmAt,null);
   const fresh=new TabletopRoom({storage,getWebSockets:()=>[]},{});
   assert.equal((await fresh.fetch(new Request(`https://worker.test/api/rooms/${id}/view`,{headers:{Authorization:`Bearer ${created.key}`}}))).status,404);
 });
