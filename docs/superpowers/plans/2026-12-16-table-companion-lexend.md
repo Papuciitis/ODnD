@@ -11,8 +11,10 @@
 - [x] Implement the homepage with keyboard, modified-click and ordinary directory navigation.
 - [x] Bundle licensed Lexend fonts and apply the chosen typography to compendium and character styles.
 - [x] Run reader/presentation checks; build and validate actual hosted and portable outputs; inspect desktop, phone, popup and sheet views.
-- [ ] Independent review, commit, push main and verify published deployment.
+- [x] Complete independent review, commit the UI batch and integrate audit fixes for publication.
 
 **Pre-integration evidence:** New behavior failed before implementation, then passed. Reader, monster view and rule presentation suites passed 204/204. Actual build/site validation passed (13 sections, 2,565 entries). Browser checks confirmed embedded Lexend at 18px/23.4px reading line height, homepage counts/collection loading, full spell popup and Actions-first monster dossier. Sheet and menu checked at 320/360/640/760px with scroll width equal to viewport client width after narrow HP/Inspiration fixes. Homepage and monster dossier fit at 320px. Review findings for Search contrast and inherited arrow styling were fixed and visually rechecked. The browser permits only HTTP/HTTPS, so direct file:// inspection was blocked; portable output was checked by the build validator and embedded-font contract instead.
 
-**Integration:** Combine the finished audit main revision before final verification and push. Preserve review-origin filtering, the prepareForPrint hook, character draft recovery and staged publication assets/tests. Font/client contract: docs/typography.md.
+**Final combined verification:** Integrated audit revisions `65bad19` and `e08df2e`, preserving review-origin filtering, the `prepareForPrint` hook, draft recovery and staged publication. The corrected frozen browser fixture build passed. Combined reader, monster, rule presentation, draft and review suites passed 237/237; publication, clean-site, validation and build checks completed 78 tests with one platform-specific skip. The actual build and site validator passed (13 sections, 2,565 entries, 10 pages). A final merged browser check confirmed the Interrupted drafts menu remains contained at 320px with no horizontal scrolling and Lexend loaded. Independent review found no remaining blockers.
+
+**Publication:** Push the combined verified revision to main, then confirm deployment and the live homepage. Font/client contract: docs/typography.md.
