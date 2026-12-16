@@ -98,6 +98,8 @@ Use **Add and equip** to wear an armor or wield a shield immediately, or **Add t
 
 The builder works on a separate draft. **Cancel** discards its changes; nothing is applied to the saved character before **Save character**. Reopen **Edit build** to change choices or raise the level and select newly available features. Existing manual characters remain manual until you open **Build character** and save its changes. Fighter's fighting skills include two starting picks, one per later level and the class improvement bonuses. Tree upgrades unlock after their prerequisite is selected. Other recurring class choices and supported extra archetype grants expand the earlier picker. Existing choices retain their saved identities; lowering a level temporarily deactivates later selections, and restoring it makes them available again.
 
+Interrupted builder drafts are kept separately on this device. After a reload, choose **Resume**, **Discard** or **Later**; you can also open **More → Interrupted drafts**. Resume opens a recovered copy, so an existing saved character is not overwritten. Saving that copy or cancelling clears its recovery snapshot. Recovery keeps up to eight drafts, with 512 KiB per snapshot and 2 MiB total; it never evicts another draft automatically. If storage is unavailable or full, keep the editor open until you save or export your work.
+
 Use the character picker to keep multiple characters. Saved-sheet edits autosave in the current browser on the current device. Storage depends on the page location and browser profile: a hosted page, a local file, a moved file, or another device may have separate saves. There is no account or automatic cross-device sync. Clearing browser data can remove saves.
 
 Open **More** for **Save backup** and **Load backup**. Save backup downloads the selected character as JSON; keep backups outside the repository. Load backup moves a character between page locations, browsers, or devices, including an optional move to a standalone copy. The launcher keeps the existing `site/character.html` location, so this update does not require moving local saves. Backups include a format version and rules fingerprint. Invalid or unsupported backups leave the current character intact; a different rules fingerprint prompts a rules review. If the browser cannot save, keep the page open and use Save backup to preserve your work.
@@ -191,6 +193,10 @@ python -m odnd.build
 ```
 
 Refresh the open pages after rebuilding. To add an entry collection, put a `.yaml` or `.yml` file under `data/` with a `section` key and an `entries` list. Each entry needs a `name` and can have a `group`, stats and rule text. Use `sections` with `heading` and `body` for long entries. A table uses `columns` and `rows`. The valid section keys are listed in `odnd/catalog/compiler.py`. Keep an entry's optional client fields with its rules, and use `summon_links` for spell creature references. Build directly after editing; pre-version-1 references may change when content is renamed or reorganized.
+
+Builds generate and validate a sibling staging directory before replacing `site/`. A publication journal lets the next build recover an interrupted replacement. Existing extra files and preview pages are preserved. Windows replacement uses two directory renames with a brief interval between them; it does not change the character page's saved-data location.
+
+To inspect obsolete generated assets, run `python -m odnd.clean_site`. This defaults to a dry run and a seven-day grace period. Review its output, then use `python -m odnd.clean_site --apply` to remove those assets. Cleanup retains HTML, extra files, current references and dependencies used by nested preview pages. It refuses source directories, linked output trees and an unfinished publication journal. See [performance measurements](docs/performance/README.md) for optional payload and rendering reports.
 
 ## Update and contribute with Git
 

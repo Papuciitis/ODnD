@@ -111,12 +111,16 @@
   const baselines = new Map();
   let computed;
   const values = () => computed ||= Rules.derive(character);
+  const Recovery = globalThis.CharacterDrafts?.create({rulesVersion:currentRules});
+  let ownedDraft = null, resumeSource = null, draftFingerprint = "", recoveryWarning = "", recoveredCopy = false;
+  let recoveryCandidates = [];
   const Wizard = globalThis.CharacterBuilder?.create({rules:Rules,show:openDialog,renderRule:ruleContent,
-    onCancel:() => { byId("editor-dialog").close(); },
+    onDraft:saveDraftRecovery,
+    onCancel:() => { finishDraftRecovery(true); byId("editor-dialog").close(); },
     onFinish:(draft,isNew) => {
       character=Rules.reconcile(draft);computed=null;
-      if(isNew)library.push(character);
-      healthAdjustment.pool="auto";commit();byId("editor-dialog").close();render();
+      if(isNew || recoveredCopy)library.push(character);
+      healthAdjustment.pool="auto";commit();finishDraftRecovery(!dirty);byId("editor-dialog").close();render();
     }});
   loader?.onUpdate?.(() => {
     const notice = byId("rules-update");
@@ -130,6 +134,62 @@
     if (dialogMessage) dialogMessage.textContent = message;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { byId("toast").hidden = true; }, 6500);
+  }
+
+  function warnDraftRecovery(error) {
+    const message=error==='capacity' ? 'Draft recovery is full. Use More → Interrupted drafts to discard unused drafts. Keep this editor open until you save or cancel.'
+      : error==='too-large' ? 'This draft is too large for recovery. Keep this editor open until you save or cancel.'
+      : 'Draft recovery is unavailable. Keep this editor open until you save or cancel.';
+    if(recoveryWarning!==message){recoveryWarning=message;notify(message);}
+    else if(byId('dialog-message'))byId('dialog-message').textContent=message;
+  }
+
+  function saveDraftRecovery(snapshot) {
+    if(!Recovery)return;
+    const fingerprint=JSON.stringify(snapshot);
+    if(fingerprint===draftFingerprint)return;
+    const result=Recovery.write(snapshot,ownedDraft || resumeSource);
+    if(!result.entry){warnDraftRecovery(result.error);return;}
+    ownedDraft=result.entry;draftFingerprint=fingerprint;
+    if(resumeSource){const removed=Recovery.remove(resumeSource);if(!removed.error)resumeSource=null;}
+    recoveryWarning='';
+  }
+
+  function finishDraftRecovery(remove) {
+    let failed=false;
+    if(remove)for(const entry of [ownedDraft,resumeSource])if(entry && Recovery?.remove(entry).error)failed=true;
+    ownedDraft=null;resumeSource=null;draftFingerprint='';recoveryWarning='';recoveredCopy=false;
+    if(failed)notify('The interrupted draft could not be cleared from this device. You can discard it from More → Interrupted drafts.');
+  }
+
+  function showDraftRecovery(automatic = false) {
+    if(!Recovery || !Wizard)return;
+    if(Wizard.isOpen())return notify('Save or cancel your open builder before reviewing interrupted drafts.');
+    const result=Recovery.list();recoveryCandidates=result.entries;
+    if(result.error){if(!automatic)notify('Draft recovery is unavailable on this device.');return;}
+    if(!recoveryCandidates.length){if(!automatic){if(byId('editor-dialog').open)byId('editor-dialog').close();notify('There are no interrupted builder drafts on this device.');}return;}
+    const cards=recoveryCandidates.map((entry,index)=>{
+      const record=entry.record,name=record?.character.name || 'Unnamed character';
+      return `<article class="list-card"><h3>${escape(record?name:'Unreadable draft')}</h3>${record?`<p>${escape(record.stage)} · ${escape(record.updatedAt)}</p>${record.rulesVersion!==currentRules?'<p class="source-warning">This draft was saved with earlier rules. Review its choices with the current rules before saving.</p>':''}`:'<p>This draft cannot be read or uses an unsupported format. You can discard its recovery data.</p>'}<div class="row">${record?button('Resume','resume-builder-draft',`data-draft-index="${index}" aria-label="Resume ${escape(name)}"`):''}${button('Discard','discard-builder-draft',`data-draft-index="${index}" aria-label="Discard ${escape(record?name:'unreadable draft')}"`)}</div></article>`;
+    }).join('');
+    openDialog('Interrupted builder drafts',`<p>Resume opens a recovered copy. Your original saved sheet stays unchanged. Discard removes only the interrupted draft.</p><div class="list">${cards}</div>`,button('Later','later-builder-drafts'));
+  }
+
+  function resumeDraftRecovery(target) {
+    const entry=recoveryCandidates[Number(target.dataset.draftIndex)];
+    if(!entry?.record || !Wizard || Wizard.isOpen())return;
+    return withSections([...new Set(['spells',...referenceSections([entry.record.character]),...(globalThis.DND_CATALOG || []).filter(section=>section.key==='magic-items').map(section=>section.key)])],()=>{
+      try {
+        // A recovery always gets a new saved-sheet identity. Its original new/edit
+        // flag still controls fresh-character resource initialization.
+        const restored=Rules.reconcile(State.normalizeCharacter({...entry.record.character,id:uid()}));
+        ownedDraft=null;resumeSource=entry;draftFingerprint='';recoveryWarning='';recoveredCopy=true;
+        Wizard.start(restored,entry.record.isNew,{stage:entry.record.stage});
+      } catch {
+        ownedDraft=null;resumeSource=null;draftFingerprint='';recoveredCopy=false;
+        notify('This draft could not be resumed with the current rules. Its recovery data has been kept.');
+      }
+    },true);
   }
 
   function load() {
@@ -998,6 +1058,16 @@
     "casting-spend"(target){try{const level=Number(target.closest('.casting-pool').querySelector('[data-cast-level]')?.value||0)||undefined;character=globalThis.CharacterCasting.spend(character,values().casting,target.dataset.poolId,{level});commit();render();}catch(error){notify(error.message);}},
     "casting-whole"(target){try{const level=Number(target.closest('.casting-pool').querySelector('[data-cast-level]')?.value||0)||undefined;character=globalThis.CharacterCasting.spend(character,values().casting,target.dataset.poolId,{level,whole:true});commit();render();}catch(error){notify(error.message);}},
     "casting-restore"(target){try{character=globalThis.CharacterCasting.change(character,values().casting,target.dataset.poolId,1);commit();render();}catch(error){notify(error.message);}},
+    'recover-builder-drafts'(){showDraftRecovery();},
+    'resume-builder-draft':resumeDraftRecovery,
+    'discard-builder-draft'(target){
+      const entry=recoveryCandidates[Number(target.dataset.draftIndex)];if(!entry)return;
+      const result=Recovery.remove(entry);
+      if(result.error)return notify('This draft could not be discarded. Its recovery data has been kept.');
+      showDraftRecovery();
+      if(!result.removed)notify('This draft changed in another tab. Review its latest recovery data before discarding it.');
+    },
+    'later-builder-drafts'(){byId('editor-dialog').close();},
     builder() { if(Wizard)return withSections(['spells',...(globalThis.DND_CATALOG || []).filter(section=>section.key==="magic-items").map(section=>section.key)],()=>Wizard.start(character,false),true); },
     identity() {if(character.build?.enabled && Wizard)return actions.builder();else identityDialog();},
     combat: combatDialog,
@@ -1202,4 +1272,5 @@
     document.querySelector(".sheet-shell").inert = false;
     document.querySelector(".app-header").inert = false;
   }
+  showDraftRecovery(true);
 })();

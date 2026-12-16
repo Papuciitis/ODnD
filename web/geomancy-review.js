@@ -12,6 +12,7 @@
   ]);
   const classes = globalThis.RulesConfig.magicClasses;
   const authorDecisions = Object.freeze({"approved": "Approved", "rejected": "Rejected", "more-review": "More review"});
+  const cardPreparers = new WeakMap();
   const status = entry => statuses.some(([key]) => key === entry.details?.review_status)
     ? entry.details.review_status : "unreviewed";
   const title = entry => statuses.find(([key]) => key === status(entry))[2];
@@ -27,9 +28,20 @@
   function selectedStatus(entries, params) {
     return entries.some(entry => status(entry) === params.review) ? params.review : "all";
   }
+  function origins(entries) {
+    const sources = new Map();
+    for (const entry of entries) {
+      const source = entry.details?.review_origin;
+      if (kind(entry) !== "questions" || !source?.entryId || sources.has(source.entryId)) continue;
+      sources.set(source.entryId, {id: source.entryId,
+        label: [source.collection || source.section, source.entry, source.group].filter(Boolean).join(" · ")});
+    }
+    return [...sources.values()].sort((left, right) => left.label.localeCompare(right.label, undefined, {numeric: true, sensitivity: "base"}));
+  }
   function matches(entry, params) {
     return (params.review === "all" || !params.review || status(entry) === params.review)
       && (selectedKind(params) === "all" || kind(entry) === params.kind)
+      && (!params.origin || kind(entry) === "questions" && entry.details.review_origin?.entryId === params.origin)
       && (!params.proposed || proposedClasses(entry).includes(params.proposed));
   }
   function counts(entries) {
@@ -262,7 +274,11 @@
     if (report.possible) body.append(el("p", "geomancy-copy", report.possible + " worksheet rows have possible counterparts in the spell list."));
     body.append(el("p", "geomancy-copy", "The table lists every named worksheet row, with links to current spells and comparisons still in Pending reviews."));
     const scroll = el("div", "geomancy-reference-scroll");
+    scroll.setAttribute("tabindex", "0");
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", "Spreadsheet spell coverage");
     const table = el("table", "geomancy-reference-table spreadsheet-coverage-table");
+    table.append(el("caption", "geomancy-reference-caption", "Spreadsheet spell coverage"));
     const head = el("thead"), headings = el("tr");
     for (const label of ["Worksheet row", "Spell", "Class / level", "Current site match"]) {
       const cell = el("th", "", label); cell.setAttribute("scope", "col"); headings.append(cell);
@@ -469,15 +485,27 @@
         : draftLabel(entry) || (entry.details?.review_kind === "hex-dependency"
         ? "★ " + entry.details.review_origin.entry : "Source " + levelText(entry.details?.level ?? entry.details?.lvl ?? "?"))));
       summary.append(names, meta);
-      const body = el("div", "comparison-body");
-      body.append(link(entry.details?.review_kind === "rule-question" ? "Open rule questions" : isAbility(entry) ? "Open proposal page" : entry.details?.review_kind === "hex-dependency"
-        ? "Open ability review" : "Open spell page", entryRoute(section, entry), "comparison-open text-link"));
-      renderDetails(entry, body);
-      block.append(summary, body);
+      let prepared = false;
+      const prepare = () => {
+        if (prepared) return;
+        const body = el("div", "comparison-body");
+        body.append(link(entry.details?.review_kind === "rule-question" ? "Open rule questions" : isAbility(entry) ? "Open proposal page" : entry.details?.review_kind === "hex-dependency"
+          ? "Open ability review" : "Open spell page", entryRoute(section, entry), "comparison-open text-link"));
+        renderDetails(entry, body);
+        block.append(body);
+        prepared = true;
+      };
+      cardPreparers.set(block, prepare);
+      block.addEventListener("toggle", () => { if (block.open) prepare(); });
+      block.append(summary);
       list.append(block);
     }
     return list;
   }
+  function prepareForPrint(root) {
+    cardPreparers.get(root)?.();
+    for (const card of root?.querySelectorAll?.(".geomancy-comparison-entry") || []) cardPreparers.get(card)?.();
+  }
   globalThis.GeomancyReview = Object.freeze({statuses, classes, status, title, isReview, conversion, sourceFlags, isAbility, kind, selectedKind, abilityLabel,
-    selectedStatus, matches, counts, badge, draftLabel, renderEntry, expandableList, coverage});
+    selectedStatus, origins, matches, counts, badge, draftLabel, renderEntry, expandableList, prepareForPrint, coverage});
 })();

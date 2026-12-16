@@ -20,7 +20,7 @@ function boot(options={}){
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
   clearTimeout(id){timers.delete(id);},
-  localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
+  localStorage:{get length(){return storage.size;},key:index=>[...storage.keys()][index]??null,getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
   DND_CATALOG:fixtureCatalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules',DND_RULES_CONFIG:options.configuration};
  function fire(target,type,extra={}){const e={target,type,preventDefault(){},...extra};for(let n=target;n;n=n.parent)for(const l of n.listeners?.[type]||[])l(e);}
  function camel(s){return s.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());}
@@ -80,7 +80,7 @@ function boot(options={}){
    async loadSection(key){return catalog.find(section=>section.key===key);},
    async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
  }
- const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character-drafts.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
@@ -311,6 +311,94 @@ test('rules reload is blocked when a pending character edit cannot be stored',as
  h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});h.action('reload-rules').click();
  assert.equal(h.context.location.reloads,0);assert.equal(storage.get(key),before);assert.equal(h.field('name').value,'Retain this unsaved character');
  assert.match(h.q('#toast').textContent,/backup/i);
+});
+
+const recoveryDrafts=()=>[...storage].filter(([key])=>key.startsWith('vara.character-draft.v1.'));
+const recoveryMetadata=()=>({classes:[{id:'recovery-owner',name:'Recovery fixture class',hitDie:'d8',features:[],archetypeLevels:[],castingAbilities:[],proficiencies:{},skillChoice:{count:0,options:[]}}]});
+
+test('interrupted new builder drafts require explicit recovery and resume their stage as a separate saved character',()=>{
+ storage.clear();const metadata=recoveryMetadata(),first=boot({metadata}),before=storage.get(key);
+ first.action('new').click();first.set(first.q('[data-builder-path="name"]'),'Interrupted new character',false);first.q('[data-builder-step="Class"]').click();
+ assert.equal(storage.get(key),before,'draft edits never save a sheet');assert.equal(recoveryDrafts().length,1);
+ const reopened=boot({metadata});assert.match(reopened.q('#dialog-title').textContent,/interrupted|draft/i);assert.match(reopened.q('#dialog-body').textContent,/recovered copy|separate copy/i);
+ assert.notEqual(reopened.q('#character-name').value,'Interrupted new character');assert.equal(storage.get(key),before);
+ reopened.action('resume-builder-draft').click();assert.match(reopened.q('#dialog-title').textContent,/Class/);assert.equal(recoveryDrafts().length,1);
+ reopened.q('[data-builder-step="Ancestry"]').click();assert.equal(reopened.q('[data-builder-path="name"]').value,'Interrupted new character');
+ reopened.q('[data-builder-step="Review"]').click();reopened.action('builder-finish').click();
+ assert.equal(saved().characters.length,2);assert.equal(saved().characters.find(c=>c.id===saved().activeId).name,'Interrupted new character');assert.equal(recoveryDrafts().length,0);
+});
+
+test('recovered existing drafts preserve wounds and rest spending and never overwrite a newer saved sheet',()=>{
+ storage.clear();const metadata=recoveryMetadata(),seed=boot({metadata}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,catalog);
+ let c=rules.enable(State.normalizeCharacter({id:'recovery-original',name:'Original sheet'}));c.build.classId='recovery-owner';c=rules.reconcile(c);c.resources.hp.current=1;c.restDice.current=0;
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const first=boot({metadata});first.action('builder').click();first.set(first.q('[data-builder-path="name"]'),'Recovered edits',false);
+ c.notes='Newer edit in another tab';storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ const reopened=boot({metadata});reopened.action('resume-builder-draft').click();reopened.q('[data-builder-step="Review"]').click();reopened.action('builder-finish').click();
+ const result=saved(),original=result.characters.find(item=>item.id===c.id),copy=result.characters.find(item=>item.id===result.activeId);
+ assert.equal(original.name,'Original sheet');assert.equal(original.notes,'Newer edit in another tab');assert.notEqual(copy.id,c.id);assert.equal(copy.name,'Recovered edits');assert.equal(copy.resources.hp.current,1);assert.equal(copy.restDice.current,0);assert.equal(result.characters.length,2);
+});
+
+test('two tabs resuming one recovery snapshot create independent drafts and cancel removes only its owned draft',()=>{
+ storage.clear();const metadata=recoveryMetadata(),seed=boot({metadata});seed.action('new').click();seed.set(seed.q('[data-builder-path="name"]'),'Shared interrupted draft',false);
+ const left=boot({metadata}),right=boot({metadata});left.action('resume-builder-draft').click();right.action('resume-builder-draft').click();assert.equal(recoveryDrafts().length,2);
+ left.set(left.q('[data-builder-path="name"]'),'Left recovery',false);right.set(right.q('[data-builder-path="name"]'),'Right recovery',false);
+ left.action('builder-cancel').click();assert.equal(recoveryDrafts().length,1);assert.equal(JSON.parse(recoveryDrafts()[0][1]).character.name,'Right recovery');
+ right.q('[data-builder-step="Review"]').click();right.action('builder-finish').click();assert.equal(recoveryDrafts().length,0);assert.equal(saved().characters.find(c=>c.id===saved().activeId).name,'Right recovery');
+});
+
+for(const action of ['resume-builder-draft','discard-builder-draft'])test(`recovery ${action} preserves a source owner's simultaneous newer snapshot`,()=>{
+ storage.clear();const metadata=recoveryMetadata(),owner=boot({metadata});owner.action('new').click();owner.set(owner.q('[data-builder-path="name"]'),'Original snapshot',false);
+ const [sourceKey]=recoveryDrafts()[0],other=boot({metadata}),get=other.context.localStorage.getItem;let changed=false;
+ other.context.localStorage.getItem=name=>{const raw=get(name);if(name===sourceKey && !changed){changed=true;owner.set(owner.q('[data-builder-path="name"]'),'Newer owner snapshot',false);}return raw;};
+ other.action(action).click();assert.equal(changed,true);const latest=recoveryDrafts().find(([,raw])=>JSON.parse(raw).character.name==='Newer owner snapshot');assert.ok(latest,'the original tab recovery survives an interleaved read/remove');assert.notEqual(latest[0],sourceKey);
+ if(action==='resume-builder-draft')other.action('builder-cancel').click();
+ assert.deepEqual(recoveryDrafts(),[latest]);owner.action('builder-cancel').click();assert.equal(recoveryDrafts().length,0);
+});
+
+test('resuming a draft at the recovery count limit replaces only its immutable source slot',()=>{
+ storage.clear();const metadata=recoveryMetadata(),owner=boot({metadata});owner.action('new').click();owner.set(owner.q('[data-builder-path="name"]'),'At capacity recovery',false);
+ const [sourceKey,raw]=recoveryDrafts()[0],record=JSON.parse(raw),store=owner.context.CharacterDrafts.create({storage:()=>owner.context.localStorage,rulesVersion:'test-rules'}),others=[];
+ for(let index=1;index<owner.context.CharacterDrafts.limits.records;index++)others.push(store.write({...record,character:{...record.character,name:'Unrelated recovery '+index}}).entry);
+ assert.ok(others.every(Boolean));const h=boot({metadata});h.action('resume-builder-draft','[aria-label="Resume At capacity recovery"]').click();assert.equal(recoveryDrafts().length,owner.context.CharacterDrafts.limits.records);assert.equal(storage.has(sourceKey),false);
+ h.action('builder-cancel').click();assert.equal(recoveryDrafts().length,others.length);for(const entry of others)assert.equal(storage.get(entry.key),entry.raw);
+});
+
+test('corrupt recovery drafts can only be explicitly discarded and Later retains recovery data',()=>{
+ storage.clear();const metadata=recoveryMetadata(),seed=boot({metadata}),prefix=seed.context.CharacterDrafts.prefix;
+ storage.set(prefix+'broken','{bad');storage.set(prefix+'future',JSON.stringify({version:99}));const before=storage.get(key),h=boot({metadata});
+ assert.equal(h.document.querySelector('[data-action="resume-builder-draft"]'),null);assert.match(h.q('#dialog-body').textContent,/cannot be read|unsupported/i);
+ h.action('later-builder-drafts').click();assert.equal(recoveryDrafts().length,2);assert.equal(h.q('#editor-dialog').open,false);
+ const reopened=boot({metadata});reopened.action('discard-builder-draft').click();assert.equal(recoveryDrafts().length,1);reopened.action('discard-builder-draft').click();assert.equal(recoveryDrafts().length,0);assert.equal(storage.get(key),before);
+});
+
+test('recovery storage failure keeps builder edits usable and cancellation preserves unrelated recovery drafts',()=>{
+ storage.clear();const metadata=recoveryMetadata(),other=boot({metadata});other.action('new').click();other.set(other.q('[data-builder-path="name"]'),'Unrelated tab draft',false);const prior=recoveryDrafts()[0];
+ const h=boot({metadata});h.action('later-builder-drafts').click();h.context.localStorage.setItem=()=>{throw new Error('Quota');};h.action('new').click();
+ h.set(h.q('[data-builder-path="name"]'),'Unstored draft',false);assert.match(h.q('#toast').textContent,/draft recovery.*unavailable|cannot.*recover/i);
+ h.action('builder-cancel').click();assert.deepEqual(recoveryDrafts(),[prior]);
+});
+
+test('a failed sheet save retains its recovery draft and can be resumed after reloading',()=>{
+ storage.clear();const metadata=recoveryMetadata(),h=boot({metadata}),before=storage.get(key);h.action('new').click();h.set(h.q('[data-builder-path="name"]'),'Keep after failed save',false);h.q('[data-builder-step="Review"]').click();
+ h.context.localStorage.setItem=(name,value)=>{if(name===key)throw new Error('Sheet quota');storage.set(name,value);};h.action('builder-finish').click();
+ assert.equal(storage.get(key),before);assert.equal(recoveryDrafts().length,1);assert.equal(h.q('#editor-dialog').open,false);assert.equal(h.q('#character-name').value,'Keep after failed save');
+ const reopened=boot({metadata});reopened.action('resume-builder-draft').click();reopened.action('builder-finish').click();assert.equal(recoveryDrafts().length,0);assert.equal(saved().characters.find(c=>c.id===saved().activeId).name,'Keep after failed save');
+});
+
+test('removed rules leave recovery choices dormant without preventing a separate incomplete save',()=>{
+ storage.clear();const metadata=recoveryMetadata(),h=boot({metadata});h.action('new').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),'recovery-owner');h.q('[data-builder-step="Review"]').click();
+ const [draftKey,raw]=recoveryDrafts()[0],record=JSON.parse(raw);record.rulesVersion='earlier-rules';storage.set(draftKey,JSON.stringify(record));
+ const reopened=boot({metadata:{classes:[]}});reopened.action('resume-builder-draft').click();assert.match(reopened.q('#dialog-body').textContent,/Choose a class/);reopened.action('builder-finish').click();
+ const result=saved().characters.find(c=>c.id===saved().activeId);assert.equal(result.build.classId,'recovery-owner');assert.equal(recoveryDrafts().length,0);assert.equal(saved().characters.length,2);
+});
+
+test('older-rule recovery loads its referenced rules before opening and permits retry after a failed download',async()=>{
+ storage.clear();const metadata=recoveryMetadata(),seed=boot({metadata});seed.action('new').click();seed.q('[data-builder-step="Review"]').click();
+ const [draftKey,raw]=recoveryDrafts()[0],record=JSON.parse(raw);record.rulesVersion='earlier-rules';storage.set(draftKey,JSON.stringify(record));
+ let fail=true;const h=boot({metadata,lazy:true,delay:key=>key==='spells' && fail?Promise.reject(new Error('Recovery spell download failed')):Promise.resolve()});await delay(0);
+ assert.match(h.q('#dialog-body').textContent,/earlier rules|rules changed/i);h.action('resume-builder-draft').click();await delay(0);
+ assert.match(h.q('#toast').textContent,/Recovery spell download failed/);assert.equal(recoveryDrafts()[0][0],draftKey);assert.ok(h.action('resume-builder-draft'));
+ fail=false;h.action('resume-builder-draft').click();await delay(0);assert.match(h.q('#dialog-title').textContent,/Review/);assert.ok(h.requests.includes('spells'));assert.notEqual(recoveryDrafts()[0][0],draftKey);h.action('builder-cancel').click();
 });
 
 test('configured skills, ability labels and condition recovery appear in the actual sheet controls',()=>{

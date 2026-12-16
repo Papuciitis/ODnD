@@ -26,6 +26,29 @@ function card() { return {name: 'Paper light', group: 'Spreadsheet · Arcane', d
 const link = (text, route) => { const node = el('a', '', text); node.route = route; return node; };
 const collect = root => [root, ...root.children.flatMap(collect)];
 
+test('collapsed review cards defer comparison bodies and preserve one editor across reopen', () => {
+  const api=boot(),{Node:RenderNode}=require('./helpers/render-dom.cjs')();
+  const factory=(tag,cls,text)=>new RenderNode(tag,cls,text),rows=['First review','Second review'].map(name=>({section:'geomancy-review',entry:{...card(),name}})),rendered=[];
+  const list=api.expandableList(rows,{el:factory,link:(text,route)=>Object.assign(factory('a','',text),{route}),entryRoute:(section,entry)=>({section,entry:entry.name}),renderDetails(entry,target){rendered.push(entry.name);target.append(factory('p','',entry.name+' complete source'),factory('textarea','review-feedback'));}});
+  const cards=list.byClass('geomancy-comparison-entry');assert.equal(cards.length,2);assert.deepEqual(rendered,[],'closed cards do not construct comparison content');assert.equal(list.byClass('comparison-body').length,0);assert.equal(list.byClass('review-feedback').length,0);assert.match(list.textContent,/First review/);assert.match(list.textContent,/Second review/);
+  cards[0].toggle(false);assert.deepEqual(rendered,[]);cards[0].toggle(true);assert.deepEqual(rendered,['First review']);
+  const body=cards[0].byClass('comparison-body')[0],editor=body.byClass('review-feedback')[0];editor.value='Unsent local text';assert.equal(body.all('a')[0].route.entry,'First review');assert.match(body.textContent,/First review complete source/);
+  cards[0].toggle(false);cards[0].toggle(true);assert.equal(cards[0].byClass('comparison-body')[0],body);assert.equal(body.byClass('review-feedback')[0],editor);assert.equal(editor.value,'Unsent local text');assert.deepEqual(rendered,['First review'],'reopening must reuse the comparison and editor');assert.equal(cards[1].byClass('comparison-body').length,0);
+});
+
+test('review print preparation synchronously builds a closed card without changing its open state', () => {
+  const api=boot(),{Node:RenderNode}=require('./helpers/render-dom.cjs')(),factory=(tag,cls,text)=>new RenderNode(tag,cls,text);let calls=0;
+  const list=api.expandableList([{section:'geomancy-review',entry:card()}],{el:factory,link:(text,route)=>Object.assign(factory('a','',text),{route}),entryRoute:()=>({section:'geomancy-review',entry:'Paper light'}),renderDetails(_entry,target){calls++;target.append(factory('details','nested-source', 'Full source for printing.'));}}),block=list.byClass('geomancy-comparison-entry')[0];
+  assert.equal(calls,0);api.prepareForPrint(block);assert.equal(calls,1);assert.equal(block.open,false,'preparation only constructs content; the print lifecycle owns open state');assert.match(block.textContent,/Full source for printing/);assert.equal(block.all('details')[0].open,false);api.prepareForPrint(block);assert.equal(calls,1,'repeated preparation is idempotent');
+});
+
+test('rule question origins use exact compiled identities and deduplicate only the same reviewed rule',()=>{
+  const api=boot(),question=(id,collection,group)=>({name:'Question',details:{review_kind:'rule-question',review_status:'needs-design',review_origin:{entryId:id,entry:'Shared <title>',collection,group}}});
+  const first=question('class-id','Classes','Base class'),second=question('item-id','Items','Equipment'),removed=question('removed-id','Classes','');removed.details.review_target_missing=true;
+  const origins=api.origins([first,{...first,name:'Another question'},second,removed,card()]);assert.equal(origins.length,3);assert.equal(new Set(origins.map(origin=>origin.id)).size,3);assert.ok(origins.some(origin=>origin.id==='class-id' && origin.label.includes('Classes') && origin.label.includes('Shared <title>')));assert.ok(origins.some(origin=>origin.id==='removed-id'));
+  assert.equal(api.matches(first,{kind:'questions',origin:'class-id'}),true);assert.equal(api.matches(second,{kind:'questions',origin:'class-id'}),false,'same titles in different collections are not the same source');assert.equal(api.matches(card(),{origin:'class-id'}),false);assert.equal(api.matches(removed,{kind:'questions',origin:'removed-id'}),true,'removed source questions remain discoverable');
+});
+
 test('pending spell cards show an unspecified level and native upgrade names without object coercion',()=>{
   const api=boot(),host=el('div'),entry={name:'Fixture source',details:{review_status:'draft',review_conversion:{
     name:'Fixture draft',magic_class:'Arcane',level:'Unspecified',casting:'Unspecified',range:'Touch',
@@ -111,6 +134,30 @@ test('coverage shows every workbook spell including unmatched and incomplete row
       {row: 3, name: 'Source-only spell', magic_class: 'oath', level: '1', url: 'https://example.com', matches: []}]};
   const node = api.coverage(report, {el, link});
   for (const text of ['2 named spells', '1 overlap', '1 spreadsheet-only', 'Paper light', 'Source-only spell', 'Row 9']) assert.ok(node.textContent.includes(text), text);
+});
+
+test('coverage exposes a named keyboard-focusable region around its native table and links', () => {
+  const {Node: RenderNode, focused} = require('./helpers/render-dom.cjs')();
+  const create = (tag, cls, text) => new RenderNode(tag, cls, text);
+  const routeLink = (text, route) => { const node = create('a', '', text); node.route = route; return node; };
+  const node = boot().coverage({named: 1, matched: 1, unmatched: 0, incomplete_rows: [], rows: [
+    {row: 2, name: 'Paper light', magic_class: 'arcane', level: '0',
+      url: 'https://example.com/worksheet', matches: [{name: 'Paper light', group: 'Arcane cantrips'}]}
+  ]}, {el: create, link: routeLink});
+  const region = node.byClass('geomancy-reference-scroll')[0];
+  assert.equal(region.getAttribute('tabindex'), '0', 'The overflow container participates in keyboard navigation');
+  assert.equal(region.getAttribute('role'), 'region');
+  assert.equal(region.getAttribute('aria-label'), 'Spreadsheet spell coverage');
+  region.focus();
+  assert.equal(focused(), region);
+  const table = region.all('table')[0];
+  assert.ok(table, 'Retain the native table inside the focusable container');
+  assert.equal(table.all('caption')[0].textContent, region.getAttribute('aria-label'));
+  assert.deepEqual(table.all('th').map(cell => [cell.textContent, cell.getAttribute('scope')]), [
+    ['Worksheet row', 'col'], ['Spell', 'col'], ['Class / level', 'col'], ['Current site match', 'col']
+  ]);
+  assert.equal(table.all('tbody')[0].all('tr').length, 1);
+  assert.equal(table.all('a').find(link => link.route?.section === 'spells').route.entry, 'Paper light');
 });
 
 test('unavailable current version is explicit instead of rendering an empty comparison', () => {

@@ -93,6 +93,17 @@ test('named rule links find current titles regardless of capitalization', async 
   assert.match(h.reader.textContent,/Entry unavailable/);
 });
 
+test('review cards populate on opening and print prepares unopened cards before collecting nested disclosures',async()=>{
+  const data={'geomancy-review':['First draft','Second draft'].map(name=>entry(name,'Fixture drafts',{lvl:'0',review_status:'draft',effect:name+' complete printed rules.'}))};
+  const storage=new Map(),h=boot(data,'',{storage});await h.route('#section=geomancy-review&view=list');
+  const cards=h.reader.querySelectorAll('.geomancy-comparison-entry');assert.equal(cards.length,2);assert.equal(h.reader.querySelectorAll('.comparison-body').length,0,'closed review bodies stay unrendered');assert.equal(h.reader.querySelectorAll('.review-feedback').length,0);
+  cards[0].querySelector('summary').click();const body=cards[0].querySelector('.comparison-body'),editor=body.querySelector('.review-feedback');assert.ok(body);assert.match(body.textContent,/First draft complete printed rules/);assert.ok(editor);editor.querySelector('textarea').value='Keep this author note.';editor.querySelector('textarea').dispatch('input');
+  cards[0].querySelector('summary').click();cards[0].querySelector('summary').click();assert.equal(cards[0].querySelector('.comparison-body'),body);assert.equal(cards[0].querySelector('.review-feedback'),editor);assert.equal(editor.querySelector('textarea').value,'Keep this author note.');assert.equal(cards[1].querySelector('.comparison-body'),null);
+  const wasOpen=new Set(h.reader.querySelectorAll('details').filter(node=>node.open));h.context.window.dispatch('beforeprint');
+  assert.equal(h.reader.querySelectorAll('.comparison-body').length,2,'beforeprint renders cold review bodies synchronously without a toggle event');assert.match(h.reader.textContent,/Second draft complete printed rules/);const disclosures=h.reader.querySelectorAll('details');assert.ok(disclosures.length>cards.length,'print preparation creates nested source disclosures');assert.ok(disclosures.every(node=>node.open),'nested details created during preparation are included in the opening pass');
+  h.context.window.dispatch('afterprint');for(const disclosure of disclosures)assert.equal(!!disclosure.open,wasOpen.has(disclosure),'afterprint restores previous and newly introduced disclosure states');assert.equal(editor.querySelector('textarea').value,'Keep this author note.');assert.equal(cards[0].querySelector('.review-feedback'),editor,'printing keeps the live editor');
+});
+
 test('spreadsheet reviews load current rules, show coverage and save decisions in list and page views', async () => {
   const comparison = entry('Paper light', 'Spreadsheet · Arcane', {
     review_kind: 'spreadsheet-comparison', review_status: 'needs-design',
@@ -105,7 +116,7 @@ test('spreadsheet reviews load current rules, show coverage and save decisions i
   h.sections.find(section => section.key === 'geomancy-review').spreadsheet_review = {named: 1, matched: 1, unmatched: 0,
     source: {file: 'example.xlsx'}, incomplete_rows: [], rows: [{row: 2, name: 'Paper light', magic_class: 'arcane', level: '0',
       matches: [{name: 'Paper light', group: 'Arcane cantrips'}], review: {name: 'Paper light', group: 'Spreadsheet · Arcane'}}]};
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   assert.ok(h.calls.includes('spells'), 'Current spell data is required before rendering comparisons');
   assert.ok(h.reader.querySelector('.spreadsheet-coverage'));
   assert.match(h.reader.textContent, /Complete workbook rules/);
@@ -115,7 +126,7 @@ test('spreadsheet reviews load current rules, show coverage and save decisions i
   editor.querySelector('textarea').value = 'Prefer the current casting time.';
   editor.querySelector('textarea').dispatch('input');
   editor.querySelectorAll('input')[2].click();
-  await h.route('#section=geomancy-review&entry=Paper+light&group=Spreadsheet+%C2%B7+Arcane');
+  await h.route('#section=geomancy-review&entry=Paper+light&group=Spreadsheet+%C2%B7+Arcane');openReviewCards(h);
   editor = h.reader.querySelector('.review-feedback');
   assert.equal(editor.querySelector('textarea').value, 'Prefer the current casting time.');
   assert.equal(editor.querySelectorAll('input')[2].checked, true);
@@ -131,7 +142,7 @@ test('rule questions load nonspell context and keep decisions across list and pa
     review_origin:{section:'items',entry:'Paper Shield',group:'Test equipment',entryId:identity,source:'items.yaml',collection:'Items'},
     review_questions:['Which <shield type> is intended?']});
   const h=boot({'geomancy-review':[question],items:[current],classes:classData},'',{storage:new Map()});
-  await h.route('#section=geomancy-review&kind=questions');
+  await h.route('#section=geomancy-review&kind=questions');openReviewCards(h);
   assert.ok(h.calls.includes('items'),'Load question context before rendering');
   assert.ok(!h.calls.includes('classes'),'Unrelated compendiums remain lazy');
   assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
@@ -140,11 +151,39 @@ test('rule questions load nonspell context and keep decisions across list and pa
   assert.equal(h.document.getElementById('spell-level'),null);
   assert.equal(h.document.getElementById('review-magic-class'),null);
   let editor=h.reader.querySelector('.review-feedback');editor.querySelector('textarea').value='Keep the rule; explain the shield.';editor.querySelector('textarea').dispatch('input');editor.querySelectorAll('input')[2].click();
-  await h.route('#section=geomancy-review&entry=Shield+question&group=Equipment+rule+questions');
+  await h.route('#section=geomancy-review&entry=Shield+question&group=Equipment+rule+questions');openReviewCards(h);
   editor=h.reader.querySelector('.review-feedback');
   assert.equal(editor.querySelector('textarea').value,'Keep the rule; explain the shield.');
   assert.equal(editor.querySelectorAll('input')[2].checked,true);
   assert.match(h.reader.textContent,/Full shield rule: gain 1 AC/);
+});
+
+function originQuestionFixture() {
+  const classId=JSON.stringify(['classes','id','shared-class']),itemId=JSON.stringify(['items','id','shared-item']),missingId=JSON.stringify(['classes','id','removed-source']);
+  const question=(name,section,id,group,missing=false)=>entry(name,'Fixture rule questions',{review_kind:'rule-question',review_status:'needs-design',review_target_missing:missing,review_questions:['Decide '+name+' <literally>.'],review_origin:{section,entry:missing?'Removed source':'Shared title',entryId:id,group,source:'fixture.yaml',collection:section==='classes'?'Classes':'Items'}});
+  const data={classes:[{...entry('Shared title','Base class',{description:'Complete class source rules.'}),entryId:classId}],items:[{...entry('Shared title','Fixture equipment',{description:'Complete item source rules.'}),entryId:itemId}],'geomancy-review':[question('Class question','classes',classId,'Base class'),question('Item question','items',itemId,'Fixture equipment'),question('Removed question','classes',missingId,'',true),entry('Draft review','Fixture drafts',{review_status:'draft',effect:'Draft rules retained.'})]};
+  return {data,classId,itemId,missingId};
+}
+
+test('exact reviewed-source filter isolates context loads and persists through view and kind controls',async()=>{
+  const {data,classId,missingId}=originQuestionFixture();data.spells=[entry('Unrelated fixture spell','Arcane cantrips',{lvl:'0',effect:'Unchanged spell rules.'})];const before=JSON.stringify(data),h=boot(data,'',{load:key=>{assert.notEqual(key,'items','Unrelated source data must not block an exact-source queue');}});
+  await h.route('#'+new URLSearchParams({section:'geomancy-review',kind:'questions',origin:classId}));assert.deepEqual(names(h),['Class question']);assert.ok(h.calls.includes('classes'));assert.ok(!h.calls.includes('items'));assert.ok(!h.calls.includes('spells'),'a class question does not load unrelated spell data');const source=h.document.getElementById('review-origin');assert.ok(source,'questions offer an exact reviewed-rule picker');assert.equal(source.value,classId);assert.equal(source.children.length,4,'all distinct source identities remain selectable');
+  openReviewCards(h);assert.match(h.reader.textContent,/Complete class source rules/);assert.doesNotMatch(h.reader.textContent,/Complete item source rules/);await h.change('entry-view','pages');assert.equal(new URLSearchParams(h.hash.slice(1)).get('origin'),classId);assert.deepEqual(names(h),['Class question']);
+  await h.change('review-origin',missingId);assert.deepEqual(names(h),['Removed question']);assert.match(h.reader.querySelector('.geomancy-review-statuses').textContent,/All pending reviews \(1\)/);await h.change('review-kind','spells');assert.equal(new URLSearchParams(h.hash.slice(1)).get('origin'),null);assert.equal(h.document.getElementById('review-origin'),null);assert.deepEqual(names(h),['Draft review']);assert.equal(JSON.stringify(data),before,'discovery filters never edit current rules or decisions');
+});
+
+test('canonical rule pages link their exact pending questions without eager review loads',async()=>{
+  const {data,classId}=originQuestionFixture(),h=boot(data);await h.route('#'+new URLSearchParams({section:'classes',entryId:classId}));const queue=h.link('Pending rule questions');assert.ok(queue,'class pages link their current decision queue');const route=new URLSearchParams(queue.href.slice(1));assert.equal(route.get('kind'),'questions');assert.equal(route.get('origin'),classId);assert.ok(!h.calls.includes('geomancy-review'),'the link does not require loading all reviews in advance');queue.click();await settle();assert.deepEqual(names(h),['Class question']);assert.equal(h.document.getElementById('review-origin').value,classId);
+});
+
+test('canonical rule question links stay scoped when that rule has no pending decisions',async()=>{
+  const {data}=originQuestionFixture(),id=JSON.stringify(['classes','id','quiet-class']);data.classes.push({...entry('Quiet fixture class','Base class',{description:'An unchanged complete rule.'}),entryId:id});const h=boot(data);await h.route('#'+new URLSearchParams({section:'classes',entryId:id}));h.link('Pending rule questions').click();await settle();assert.deepEqual(names(h),[],'a source without questions must not display unrelated rule decisions');assert.equal(h.document.getElementById('review-origin').value,id);assert.match(h.document.getElementById('review-origin').textContent,/no pending questions/i);
+  const direct=boot(data,'',{load:key=>{assert.notEqual(key,'classes','A source with no questions needs no context fetch');assert.notEqual(key,'items');}});await direct.route('#'+new URLSearchParams({section:'geomancy-review',kind:'questions',origin:id}));assert.deepEqual(names(direct),[]);
+});
+
+test('removed-source questions stay reachable and unknown source filters remain explicitly scoped',async()=>{
+  const {data,missingId}=originQuestionFixture(),missing=boot(data,'',{load:key=>{assert.notEqual(key,'classes','A declared missing source needs no context fetch');assert.notEqual(key,'items');}});await missing.route('#'+new URLSearchParams({section:'geomancy-review',kind:'questions',origin:missingId}));assert.deepEqual(names(missing),['Removed question']);openReviewCards(missing);assert.match(missing.reader.textContent,/no longer in the current compendium/);assert.match(missing.reader.textContent,/Decide Removed question <literally>/);
+  const unknown=boot(data);await unknown.route('#section=geomancy-review&kind=questions&origin=unknown-source');assert.equal(unknown.document.getElementById('review-origin').value,'unknown-source');assert.deepEqual(names(unknown),[]);assert.match(unknown.document.getElementById('review-origin').textContent,/no pending questions/i);
 });
 
 test('monster rule questions show the current statblock card in list and page views',async()=>{
@@ -157,7 +196,7 @@ test('monster rule questions show the current statblock card in list and page vi
     review_questions:['Confirm the captive-turn timing.']});
   const h=boot({'geomancy-review':[question],monsters:[current]});
   for(const route of ['#section=geomancy-review&kind=questions','#section=geomancy-review&entry=Guardian+question&group=Monster+rule+questions']){
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     const card=h.reader.querySelector('.geomancy-rule-context')?.querySelector('.monster-parchment');
     assert.ok(card,'Reviewed creatures should use the readable monster statblock card');
     assert.match(card.textContent,/Wax Guardian/);assert.match(card.textContent,/14/);assert.match(card.textContent,/22/);
@@ -174,14 +213,14 @@ test('rule questions normalize stale draft filters before loading their current 
   const draft=entry('Draft Spark','Spell drafts',{lvl:'0',review_status:'draft',description:'A test draft.'});
   const data={'geomancy-review':[question,draft],items:[current]};
   const h=boot(data);
-  await h.route('#section=geomancy-review&kind=spells&review=draft');
+  await h.route('#section=geomancy-review&kind=spells&review=draft');openReviewCards(h);
   assert.ok(!h.calls.includes('items'));
-  await h.change('review-kind','questions');
+  await h.change('review-kind','questions');openReviewCards(h);
   assert.equal(h.document.getElementById('review-status').value,'all');
   assert.ok(h.calls.includes('items'));
   assert.match(h.reader.textContent,/Full shield rule remains current/);
   const direct=boot(data);
-  await direct.route('#section=geomancy-review&kind=questions&review=draft&proposed=Arcane');
+  await direct.route('#section=geomancy-review&kind=questions&review=draft&proposed=Arcane');openReviewCards(direct);
   assert.ok(direct.calls.includes('items'),'Normalize invalid status and stale magic filter on direct links too');
   assert.match(direct.reader.textContent,/Full shield rule remains current/);
 });
@@ -196,7 +235,7 @@ test('rule questions load context only for text and source-level matching cards'
     classes:[{...entry('Wizard','Base class',{description:'Unrelated wizard rules.'}),entryId:wizardId}]};
   for(const hash of ['#section=geomancy-review&kind=questions&filter=Shield','#section=geomancy-review&level=1']){
     const h=boot(data,'',{load:key=>{if(key==='classes')throw Error('Unrelated data unavailable');}});
-    await h.route(hash);
+    await h.route(hash);openReviewCards(h);
     assert.ok(h.calls.includes('items'));
     assert.ok(!h.calls.includes('classes'),'Do not let unrelated context block a filtered review');
     assert.match(h.reader.textContent,/The matching shield rules/);
@@ -341,6 +380,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
+const openReviewCards = h => { for(const card of h.reader.querySelectorAll('.geomancy-comparison-entry'))if(!card.open)card.querySelector('summary').click(); };
 
 test('table companion home keeps manifest browsing light and quick collections open real entry previews in place',async()=>{
   const data={classes:classData,spells:[entry('Paper ward','Arcane spells',{effect:'Complete ward effect.'}),entry('Paper light','Arcane cantrips',{effect:'Complete light effect.'})],
@@ -1904,7 +1944,7 @@ test('ability proposals show the full source and editorial fields openly without
   const proposal=abilityProposalFixture(),before=JSON.stringify(proposal);
   const h=boot({'geomancy-review':[proposal]});
   for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Fey+step&group=Elf+ability+proposals']){
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     const wrap=h.reader.querySelector('.geomancy-review-entry');
     const description=wrap.querySelector('.geomancy-ability-description');
     assert(description,'The full ability source must be visible in the review body');
@@ -1934,7 +1974,7 @@ test('ability proposals retain original title frequency when the proposal name i
   proposal.details.description='The chime recovers at dawn.';
   const h=boot({'geomancy-review':[proposal]});
   for(const route of ['#section=geomancy-review','#'+new URLSearchParams({section:'geomancy-review',entry:proposal.name,group:proposal.group})]){
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     const wrap=h.reader.querySelector('.geomancy-review-entry'),source=wrap.querySelector('.geomancy-source-ability');
     assert(source,'The original source ability title must remain visible beside its description');
     assert.equal(source.textContent,'Source ability: Charmwright’s Chime (3/day) <source>');
@@ -1949,7 +1989,7 @@ test('ability proposals link source creatures and current rules to their own cat
   const h=boot({'geomancy-review':[proposal],monsters:[entry('Moon elf','Elves',{meta:'Medium humanoid',cr:1,hp:20}),entry('Wood elf','Elves',{meta:'Medium humanoid',cr:1,hp:18})],
     spells:[entry('Travel step','Mystic spells',{lvl:2,description:'Current travel rule.'})],
     classes:[entry('Ranger','Base class',{description:'Current Ranger rules.'})]});
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   assert(h.reader.querySelector('.geomancy-source-creatures'),'A proposal must offer source-creature links');
   const creatures=h.reader.querySelector('.geomancy-source-creatures').querySelectorAll('a');
   assert.deepEqual(creatures.map(node=>node.textContent),['Moon elf','Wood elf']);
@@ -1959,7 +1999,7 @@ test('ability proposals link source creatures and current rules to their own cat
   for(const [node,section,name,group] of [[creatures[0],'monsters','Moon elf',null],[rules[0],'spells','Travel step','Mystic spells'],[rules[1],'classes','Ranger','Base class']]){
     const route=new URLSearchParams(node.href.slice(1));
     assert.equal(route.get('section'),section);assert.equal(route.get('entry'),name);assert.equal(route.get('group'),group);
-    await h.route(node.href);
+    await h.route(node.href);openReviewCards(h);
     assert.doesNotMatch(h.reader.textContent,/Entry unavailable/);
     assert.match(h.reader.querySelector('h1').textContent,new RegExp(name));
   }
@@ -2013,7 +2053,7 @@ test('the monster manual and spells link to the same unfiltered pending reviews 
 
 test('Geomancy opens with all pending reviews while drafts remain outside the active spell lists', async () => {
   const h=boot({'geomancy-review':geomancyFixture(),spells:[entry('Geomancy','Arcane spells',{lvl:'2',effect:'Current rules.'})]});
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   assert.equal(h.document.getElementById('review-status').value,'all');
   assert(h.document.getElementById('entry-sort').children.some(option=>option.textContent==='Source level: low to high'));
   assert.deepEqual(names(h),["Earth's Guidance",'Geomorpher compass','Stone light','Stone mail','Bloomguard','Unfinished prism']);
@@ -2024,20 +2064,20 @@ test('Geomancy opens with all pending reviews while drafts remain outside the ac
   assert.doesNotMatch(progress.textContent,/Rejected/);
   const all=progress.querySelectorAll('a').find(link=>link.textContent==='All pending reviews (6)');
   assert.equal(all.getAttribute('aria-current'),'true');
-  await h.change('review-status','draft');
+  await h.change('review-status','draft');openReviewCards(h);
   assert.deepEqual(names(h),['Geomorpher compass','Stone light']);
-  await h.route(all.href);
+  await h.route(all.href);openReviewCards(h);
   assert.equal(names(h).length,6);
-  await h.change('review-status','merge');
+  await h.change('review-status','merge');openReviewCards(h);
   assert.deepEqual(names(h),['Stone mail']);
   const related=h.reader.querySelector('.geomancy-related-spells').querySelector('a');
   assert.equal(new URLSearchParams(related.href.slice(1)).get('entry'),'Geomancy');
   assert.equal(new URLSearchParams(related.href.slice(1)).get('group'),'Arcane spells');
-  await h.route('#section=spells');
+  await h.route('#section=spells');openReviewCards(h);
   assert.deepEqual(names(h),['Geomancy']);
   assert.equal(h.reader.querySelectorAll('.geomancy-conversion').length,0);
   assert.deepEqual(h.document.getElementById('group').children.map(option=>option.value),['','Arcane','Oath','Occult','Mystic']);
-  await h.route('#q=compass&scope=spells');
+  await h.route('#q=compass&scope=spells');openReviewCards(h);
   assert.deepEqual(names(h),[]);
 });
 
@@ -2116,7 +2156,7 @@ test('pending spell creatures show their canonical statblocks once in list and p
   const plant={...entry('Fixture Plant','Test plants',{meta:'Huge plant',ac:17,hp:88,speed:'0 ft.',traits:[{name:'Rooted',description:'Cannot move.'}]}),entryId:'fixture-plant'};
   for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
     const h=boot({'geomancy-review':[bloom],monsters:[plant]});
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     assert.ok(h.calls.includes('monsters'),'Load the creature before rendering its review');
     assert.equal(h.reader.querySelectorAll('.summon-picker').length,1,'One canonical creature picker in either view');
     const picker=h.reader.querySelector('.summon-picker');
@@ -2131,7 +2171,7 @@ test('Geomancy latest incomplete author follow-up is separate from the original 
   bloom.details.review_author_response+=' Keep <img src=x onerror=alert(1)> and <strong>literal</strong>.\n\nDo not complete <placeholder>.';
   const before=JSON.stringify(records),h=boot({'geomancy-review':records});
   for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     const response=h.reader.querySelector('.geomancy-author-response');
     assert(response);assert.equal(response.localName,'aside');
     assert.equal(response.querySelector('h3').textContent,"V.'s latest follow-up");
@@ -2159,7 +2199,7 @@ test('Geomancy latest review coexists with supplied spell wording in page and li
   });
   const before=JSON.stringify(records),h=boot({'geomancy-review':records});
   for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Bloomguard&group=5th+level']){
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     const wrap=h.reader.querySelectorAll('.geomancy-review-entry').find(node=>node.querySelector('.geomancy-author-verdict'));
     const verdict=wrap.querySelector('.geomancy-author-verdict'),wording=wrap.querySelector('.geomancy-author-response');
     assert.equal(verdict.querySelector('h3').textContent,"V.'s latest review");
@@ -2207,7 +2247,7 @@ test('review references expose all source blocks and material rows in page and l
     review_author_verdict:'Leave this project pending.',review_reference:reference,review_questions:['Which material rules should survive?']});
   const before=JSON.stringify(source),h=boot({'geomancy-review':[source],spells:[entry('Current spell','Mystic spells',{lvl:'1'})]});
   for(const route of ['#section=geomancy-review','#section=geomancy-review&entry=Construct+project&group=5th+level']){
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     const section=h.reader.querySelector('.geomancy-reference');
     assert(section);assert.equal(section.localName,'section','The reference must be expanded rather than hidden in a disclosure');
     assert.equal(section.querySelector('h2').textContent,reference.title);
@@ -2229,7 +2269,7 @@ test('review references expose all source blocks and material rows in page and l
     assert.equal(wrap.querySelectorAll('.geomancy-conversion').length,0);
   }
   assert.equal(JSON.stringify(source),before,'Reference rendering must preserve source material and manual review status');
-  await h.route('#section=spells');
+  await h.route('#section=spells');openReviewCards(h);
   assert.deepEqual(names(h),['Current spell']);
   assert.equal(h.reader.querySelectorAll('.geomancy-reference').length,0);
 });
@@ -2240,7 +2280,7 @@ test('review references support either narrative blocks or material tables witho
     const source=entry('Unrelated review project','1st level',{level:'1',description:'Original source.',review_status:'needs-design',
       review_reference:{title:'Source reference',source_ref:'Another source',...content}});
     const h=boot({'geomancy-review':[source]});
-    await h.route('#section=geomancy-review');
+    await h.route('#section=geomancy-review');openReviewCards(h);
     const section=h.reader.querySelector('.geomancy-reference');
     assert(section);assert.match(section.textContent,/A complete source/);
     assert.equal(section.querySelectorAll('.geomancy-reference-block').length,content.blocks?.length||0);
@@ -2253,7 +2293,7 @@ test('Geomancy page and list share the proposed rules, collapsed source and lite
   source.details.review='Literal <img src=x onerror=alert(1)> and <strong>review</strong>.\nKeep <placeholder> unchanged.';
   source.details.review_questions.push('Should <script>literal</script> be retained?');
   const h=boot({'geomancy-review':records});
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   let draft=h.reader.querySelector('.geomancy-conversion');
   assert.equal(draft.querySelector('.geomancy-conversion-name').textContent,'Compass');
   assert.match(draft.textContent,/Mystic · Level 1/);
@@ -2263,7 +2303,7 @@ test('Geomancy page and list share the proposed rules, collapsed source and lite
   assert(!review.open);assert.equal(review.querySelector('p').textContent,source.details.review);
   assert.equal(draft.parentNode.querySelectorAll('img,script,strong').length,0,'Author comments and questions must stay literal text');
   assert.match(h.reader.querySelector('.geomancy-questions').textContent,/<script>literal<\/script>/);
-  await h.route('#section=geomancy-review&entry=Geomorpher+compass&group=Cantrips');
+  await h.route('#section=geomancy-review&entry=Geomorpher+compass&group=Cantrips');openReviewCards(h);
   draft=h.reader.querySelector('.geomancy-conversion');
   assert.equal(draft.querySelector('.geomancy-conversion-name').textContent,'Compass');
   assert.equal(h.reader.querySelectorAll('.geomancy-review-entry').length,1);
@@ -2279,7 +2319,7 @@ test('Geomancy page and list share the proposed rules, collapsed source and lite
 test('Geomancy missing source text is visible without opening its preserved source record', async () => {
   const missing=entry("Earth's Guidance",'Cantrips',{level:'0',review_status:'source-missing',draft_note:'Original description missing from the supplied PDF.'});
   const h=boot({'geomancy-review':[missing]});
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   assert.equal(h.document.getElementById('review-status').value,'all');
   assert.match(h.reader.querySelector('.geomancy-decision').textContent,/Original description missing/);
   const source=h.reader.querySelector('.geomancy-source');
@@ -2341,7 +2381,7 @@ function exerciseGolemBuilder(h,fixture) {
   const builder=h.reader.querySelector('.geomancy-review-builder');
   assert(builder,'The live builder must be available in the reader');
   const outer=builder.closest('.comparison-entry');
-  if(outer){outer.querySelector('.comparison-heading').click();assert.equal(outer.open,true);}
+  if(outer){if(!outer.open)outer.querySelector('.comparison-heading').click();assert.equal(outer.open,true);}
   assert.equal(builder.querySelector('.monster-infusion-picker').open,true,'Materials are directly accessible in review');
   assert.deepEqual(builder.querySelectorAll('.monster-infusion-choice').map(node=>node.getAttribute('aria-label')).sort(),
     fixture.profile.details.material_options.map(option=>'Add '+option.name+' infusion').sort());
@@ -2402,7 +2442,7 @@ for(const layout of ['index','single-entry']){
     const h=boot(fixture.data,'',{load:key=>{assert.notEqual(key,'monsters','No separate monster-section fetch is needed');}});
     const route=layout==='index'?'#section=geomancy-review':'#'+new URLSearchParams({
       section:'geomancy-review',entry:fixture.golem.name,group:fixture.golem.group});
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     assert.equal(Boolean(h.reader.querySelector('.comparison-list')),layout==='index');
     exerciseGolemBuilder(h,fixture);
     assert.equal(JSON.stringify(fixture.data),before,'Selections must never mutate review or monster source data');
@@ -2416,7 +2456,7 @@ test('independent review builders do not share selections even when they share o
   fixture.data['geomancy-review'].push(second);
   const before=JSON.stringify(fixture.data);
   const h=boot(fixture.data,'',{load:key=>{assert.notEqual(key,'monsters');}});
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   const builders=h.reader.querySelectorAll('.geomancy-review-builder');
   assert.equal(builders.length,fixture.data['geomancy-review'].filter(record=>record.details.review_builder).length);
   const firstSelection=new Set(['Lanthara Crystal']),secondSelection=new Set(['Holmara Rock']);
@@ -2502,7 +2542,7 @@ test('hex dependency review shows source context, decisions and complete origina
     review_questions:['Keep, rewrite, replace, or delete this ability?']
   });
   const h=boot({'geomancy-review':[source]});
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   assert.match(h.reader.querySelector('.hex-review-origin').textContent,/Hex magic/);
   assert.match(h.reader.querySelector('.hex-review-origin').querySelector('a').href,/section=classes/);
   const original=h.reader.querySelector('.geomancy-source');
@@ -2534,20 +2574,20 @@ test('elf proposals coexist with hex reviews and offer groups from the selected 
   });
   const spell=entry('Blink hex','Hex spell drafts',{lvl:'0',review_status:'needs-design'});
   const h=boot({'geomancy-review':[proposal,dependency,spell]});
-  await h.route('#section=geomancy-review');
+  await h.route('#section=geomancy-review');openReviewCards(h);
   assert.equal(names(h).length,3);
-  await h.change('review-kind','abilities');
+  await h.change('review-kind','abilities');openReviewCards(h);
   assert.deepEqual(names(h).sort(),['Fey step','Hexer — Hex magic']);
   assert.deepEqual(h.document.getElementById('group').children.map(option=>option.value),['','Elf ability proposals','Hex-dependent abilities']);
   const hex=h.reader.querySelectorAll('.geomancy-review-entry').find(node=>node.querySelector('.hex-review-origin'));
   assert.match(hex.textContent,/★ Hex-dependent ability/);
   assert.match(hex.querySelector('.geomancy-source').textContent,/Original ability.*Learn a major hex/);
-  await h.change('group','Hex-dependent abilities');
+  await h.change('group','Hex-dependent abilities');openReviewCards(h);
   assert.deepEqual(names(h),['Hexer — Hex magic']);
-  await h.change('review-kind','spells');
+  await h.change('review-kind','spells');openReviewCards(h);
   assert.deepEqual(names(h),['Blink hex']);
   assert(!h.document.getElementById('group'),'The sole spell group needs no group filter');
-  await h.change('review-kind','all');
+  await h.change('review-kind','all');openReviewCards(h);
   assert.equal(names(h).length,3);
   assert.equal(new Set(names(h)).size,3);
 });
@@ -2563,12 +2603,12 @@ test('ability proposal with a spell conversion shows both in list and page views
     upgrades:'Reed shelter grants cover.',design_notes:'The duration still needs review.'
   };
   const h=boot({'geomancy-review':[proposal,geomancyFixture()[0]]});
-  await h.route('#section=geomancy-review&kind=abilities');
+  await h.route('#section=geomancy-review&kind=abilities');openReviewCards(h);
   assert.deepEqual(names(h),['Fey step']);
   const openProposal=h.reader.querySelector('.comparison-open');
 
   for(const route of [h.hash,openProposal.href]){
-    await h.route(route);
+    await h.route(route);openReviewCards(h);
     const wrap=h.reader.querySelector('.geomancy-ability-proposal');
     const draft=wrap.querySelector('.geomancy-conversion');
     assert.ok(draft,'The converted spell must appear on its ability review card');
