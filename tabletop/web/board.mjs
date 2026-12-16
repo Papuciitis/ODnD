@@ -11,7 +11,13 @@ export class MapBoard {
     this.templateConfig={shape:'circle',size:20,width:5,coneAngle:60,unit:'ft'};
     this.tool='select';this.brush=1;this.enabled=false;this.camera=null;this.selected=null;
     this.conditionNodes=new Map();this.travelNodes=new Map();this.pingNodes=new Map();this.animations=new Map();
-    this.interactive=interactive;
+    this.interactive=interactive;this.destroyed=false;
+    const styles=canvas.ownerDocument?.defaultView?.getComputedStyle?.(canvas);
+    this.fontFamily=styles?.fontFamily || 'system-ui, sans-serif';
+    this.fonts=canvas.ownerDocument?.fonts;
+    this.redrawWithFonts=()=>{if(!this.destroyed && canvas.isConnected)this.draw();};
+    this.fonts?.ready?.then(this.redrawWithFonts);
+    this.fonts?.addEventListener?.('loadingdone',this.redrawWithFonts);
     if(!interactive)return;
     if(canvas.parentElement && canvas.ownerDocument){
       this.conditionHost=canvas.ownerDocument.createElement('div');this.conditionHost.className='map-conditions';
@@ -33,6 +39,14 @@ export class MapBoard {
       const [x,y]=vectors[e.key],s=this.view.scene,step=tokenGridStep(s,t);
       this.onMove(t.id,Math.max(0,Math.min(s.width-1,t.x+x*step)),Math.max(0,Math.min(s.height-1,t.y+y*step)));
     });
+  }
+  destroy() {
+    this.destroyed=true;this.enabled=false;this.observer?.disconnect();
+    this.fonts?.removeEventListener?.('loadingdone',this.redrawWithFonts);
+    if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;
+    clearTimeout(this.longPress);this.animations.clear();
+    this.conditionHost?.remove();this.conditionNodes.clear();this.travelNodes.clear();this.pingNodes.clear();
+    this.view=null;this.image=null;
   }
   setView(view) {
     const old=this.view?.scene;
@@ -178,6 +192,7 @@ export class MapBoard {
     this.draw();
   }
   draw() {
+    if(this.destroyed)return;
     const ctx=this.ctx;if(!this.width || !this.height)return;
     ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.width,this.height);
     if(!this.view || !this.camera){this.conditionHost?.replaceChildren();this.conditionNodes?.clear();return;}
@@ -210,10 +225,9 @@ export class MapBoard {
         const ring=r+Math.min(4/c.z,r*.22),step=Math.PI*2/t.conditions.length,gap=t.conditions.length>1?Math.min(.12,step*.15):0;
         t.conditions.forEach((condition,index)=>{ctx.beginPath();ctx.arc(t.x,t.y,ring,-Math.PI/2+index*step+gap/2,-Math.PI/2+(index+1)*step-gap/2);ctx.strokeStyle=conditionColor(condition);ctx.lineWidth=Math.min(3/c.z,r*.25);ctx.stroke();});
       }
-      ctx.fillStyle='#fff5d9';ctx.font=`bold ${Math.max(s.gridSize*.36*t.size,13/c.z)}px Georgia`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t.name.slice(0,1).toUpperCase(),t.x,t.y+1/c.z);
+      ctx.fillStyle='#fff5d9';ctx.font=`bold ${Math.max(s.gridSize*.36*t.size,13/c.z)}px ${this.fontFamily}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t.name.slice(0,1).toUpperCase(),t.x,t.y+1/c.z);
       if(t.id===this.selected || t.id===this.hovered || t.id===s.combat.activeId){
-        const label=t.name+(t.hidden?' · hidden':'');ctx.font=`${10/c.z}px 'Segoe UI',sans-serif`;
-        ctx.font=13/c.z+"px 'Segoe UI',sans-serif";
+        const label=t.name+(t.hidden?' · hidden':'');ctx.font=`${13/c.z}px ${this.fontFamily}`;
         const width=ctx.measureText(label).width+12/c.z,y=t.y-r-16/c.z;
         ctx.fillStyle='#14251cf0';ctx.fillRect(t.x-width/2,y-11/c.z,width,22/c.z);ctx.fillStyle='#f6f2dc';ctx.fillText(label,t.x,y);
       }
@@ -224,10 +238,10 @@ export class MapBoard {
       if(token){const state=token.travelState || {},pixels=s.gridSize/(s.distancePerSquare ?? 5)/(s.distanceUnit==='m'?1/.3048:1),dx=Math.abs(target.x-token.x)/pixels,dy=Math.abs(target.y-token.y)/pixels;
         const cost=(s.adventure?.metric==='grid'?Math.max(dx,dy):Math.hypot(dx,dy))*(state.multiplier || 1),limited=s.combat.active && s.adventure?.limitDistance!==false && state.remaining!=null && cost>state.remaining && !this.forceMovement;
         ctx.save();ctx.strokeStyle=limited?'#f2a16f':'#a4dcdf';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2/c.z;ctx.setLineDash([5/c.z,5/c.z]);ctx.beginPath();ctx.moveTo(token.x,token.y);ctx.lineTo(target.x,target.y);ctx.stroke();ctx.beginPath();ctx.arc(target.x,target.y,tokenRadius(s,token),0,Math.PI*2);ctx.stroke();
-        ctx.font='600 '+12/c.z+'px Segoe UI';ctx.textAlign='center';ctx.fillText((Math.round(cost*10)/10)+' ft'+(limited?' · exceeds remaining movement':''),target.x,target.y-tokenRadius(s,token)-12/c.z);ctx.restore();}
+        ctx.font=`600 ${12/c.z}px ${this.fontFamily}`;ctx.textAlign='center';ctx.fillText((Math.round(cost*10)/10)+' ft'+(limited?' · exceeds remaining movement':''),target.x,target.y-tokenRadius(s,token)-12/c.z);ctx.restore();}
     }
     if(this.measure){const {start,end}=this.measure;ctx.strokeStyle='#e8d194';ctx.lineWidth=2/c.z;ctx.setLineDash([5/c.z,4/c.z]);ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();ctx.setLineDash([]);
-      const text=distanceLabel(s,start,end,this.measureUnit);ctx.font=`bold ${12/c.z}px 'Segoe UI'`;ctx.textAlign='center';ctx.fillStyle='#f0dfae';ctx.fillText(text,(start.x+end.x)/2,(start.y+end.y)/2-10/c.z);}
+      const text=distanceLabel(s,start,end,this.measureUnit);ctx.font=`bold ${12/c.z}px ${this.fontFamily}`;ctx.textAlign='center';ctx.fillStyle='#f0dfae';ctx.fillText(text,(start.x+end.x)/2,(start.y+end.y)/2-10/c.z);}
     ctx.restore();
     this.drawConditionMarkers();
     this.drawTravelMarkers();
@@ -300,13 +314,13 @@ export class MapBoard {
       ctx.save();ctx.globalAlpha=token.hidden ? .6 : 1;
       ctx.strokeStyle='#d4c18c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x,y);ctx.stroke();
       ctx.fillStyle='#183227';ctx.strokeStyle='#d4c18c';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+26,y);ctx.lineTo(left+26,y+16);ctx.lineTo(left+13,y+26);ctx.lineTo(left,y+16);ctx.closePath();ctx.fill();ctx.stroke();
-      ctx.fillStyle='#fffce9';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font="700 13px 'Segoe UI'";ctx.fillText(health.armorClass,left+13,y+9);
-      ctx.font="8px 'Segoe UI'";ctx.fillText('AC',left+13,y+20);
+      ctx.fillStyle='#fffce9';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 13px ${this.fontFamily}`;ctx.fillText(health.armorClass,left+13,y+9);
+      ctx.font=`8px ${this.fontFamily}`;ctx.fillText('AC',left+13,y+20);
       const trackLeft=left+30,trackWidth=width-30;ctx.fillStyle='#102019';ctx.fillRect(trackLeft,y,trackWidth,21);
       let offset=0;
       for(const segment of health.segments){const size=trackWidth*segment.fraction;ctx.fillStyle=segment.color;ctx.fillRect(trackLeft+offset,y,size,21);offset+=size;}
       ctx.strokeStyle='#d3d9bd';ctx.strokeRect(trackLeft,y,trackWidth,21);
-      ctx.font="600 12px 'Segoe UI'";ctx.lineWidth=3;ctx.strokeStyle='#102019';ctx.fillStyle='#fffce9';
+      ctx.font=`600 12px ${this.fontFamily}`;ctx.lineWidth=3;ctx.strokeStyle='#102019';ctx.fillStyle='#fffce9';
       const total=health.current+' / '+health.max;ctx.strokeText(total,trackLeft+trackWidth/2,y+10.5);ctx.fillText(total,trackLeft+trackWidth/2,y+10.5);ctx.lineWidth=1;
       bars.forEach((bar,index)=>{
         const top=y+29+index*23;
@@ -316,7 +330,7 @@ export class MapBoard {
         ctx.globalAlpha=token.hidden ? .4 : .75;ctx.fillRect(left+1,top+1,(width-2)*ratio,17);
         ctx.globalAlpha=token.hidden ? .6 : 1;ctx.strokeStyle='#d3d9bd88';ctx.strokeRect(left,top,width,19);
         const value=bar.max===null?String(bar.current):bar.current+' / '+bar.max;
-        ctx.font="600 12px 'Segoe UI',sans-serif";ctx.textBaseline='middle';ctx.textAlign='left';
+        ctx.font=`600 12px ${this.fontFamily}`;ctx.textBaseline='middle';ctx.textAlign='left';
         let label=bar.label;
         while(label && ctx.measureText(label+'…').width>width-ctx.measureText(value).width-14)label=label.slice(0,-1);
         if(label!==bar.label)label+='…';
@@ -339,7 +353,7 @@ export class MapBoard {
     if(trap && !template.armed)ctx.globalAlpha=.5;
     ctx.lineWidth=2/c.z;if(preview || trap && (template.hidden || !template.armed))ctx.setLineDash([6/c.z,4/c.z]);ctx.fill();ctx.stroke();ctx.setLineDash([]);
     ctx.restore();ctx.save();
-    ctx.font='600 '+13/c.z+"px 'Segoe UI',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font=`600 ${13/c.z}px ${this.fontFamily}`;ctx.textAlign='center';ctx.textBaseline='middle';
     const text=trap?template.name+(template.pending?' · proposed':!template.armed?' · disarmed':''):templateLabel(template),width=ctx.measureText(text).width+14/c.z;
     const y=template.y-(template.shape==='circle'?geometry.length:0)-16/c.z;
     ctx.fillStyle='#13251bed';ctx.fillRect(template.x-width/2,y-11/c.z,width,22/c.z);

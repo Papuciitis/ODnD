@@ -214,11 +214,13 @@ def _build_into(output_dir):
     if prototype.is_dir():
         tabletop_output = output_dir / "tabletop"
         shutil.copytree(prototype, tabletop_output, dirs_exist_ok=True)
-        # Share the main site's bundled typography without its page layout rules.
-        fonts = re.findall(r'@font-face\s*\{[^}]*\}', (ROOT / 'web/styles.css').read_text(encoding='utf-8'))
-        if not fonts:
-            raise ValueError('The main website must provide bundled fonts for the tabletop')
-        write_page(tabletop_output / 'fonts.css', '\n'.join(fonts) + '\n')
+        # Share the canonical font/license header and foundation tokens, without
+        # importing reader layout rules or maintaining another theme source.
+        website_styles = (ROOT / 'web/styles.css').read_text(encoding='utf-8')
+        foundation = re.search(r'(?m)^:root\s*\{[^}]*\}', website_styles)
+        if not foundation or '@font-face' not in website_styles[:foundation.start()]:
+            raise ValueError('The main website must provide bundled fonts and foundation tokens for the tabletop')
+        write_page(tabletop_output / 'fonts.css', website_styles[:foundation.end()].rstrip() + '\n')
         shutil.copytree(ROOT / 'web/branding', tabletop_output / 'branding', dirs_exist_ok=True)
         # Use the same ordered, versioned runtime as the current character page.
         # Builder, draft recovery and page controls are not used by the tabletop.

@@ -382,6 +382,42 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
 const openReviewCards = h => { for(const card of h.reader.querySelectorAll('.geomancy-comparison-entry'))if(!card.open)card.querySelector('summary').click(); };
 
+test('table companion home keeps manifest browsing light and quick collections open real entry previews in place',async()=>{
+  const data={classes:classData,spells:[entry('Paper ward','Arcane spells',{effect:'Complete ward effect.'}),entry('Paper light','Arcane cantrips',{effect:'Complete light effect.'})],
+    monsters:[entry('Paper guardian','Constructs',{hp:22})],rules:[entry('Paper timing','Reference')],items:[entry('Paper saber','Blades')]};
+  const h=boot(data);await settle();const hash=h.hash;
+  assert.equal(h.calls.length,0);const quick=h.reader.querySelector('.home-quick-access');assert.ok(quick);
+  assert.deepEqual(quick.querySelectorAll('a').map(a=>a.querySelector('.home-quick-name').textContent),['Classes','Spells','Monsters','Rules']);
+  assert.equal(h.reader.querySelectorAll('.shelf').length,3);assert.ok(h.document.getElementById('home-search'));
+  const spells=quick.querySelectorAll('a').find(a=>a.href==='#section=spells');assert.match(spells.textContent,/2 entries/);
+  spells.click({ctrlKey:true});assert.deepEqual(h.openedTabs,['#section=spells']);assert.equal(h.calls.length,0);
+  spells.focus();spells.click();await settle();const preview=h.reader.querySelector('.home-collection-preview');assert.equal(preview.hidden,false);
+  assert.deepEqual(h.calls,['spells']);assert.equal(h.hash,hash);assert.match(preview.textContent,/Paper light.*Paper ward/s);
+  const rule=preview.querySelectorAll('a').find(a=>new URLSearchParams(a.href.split('#')[1]).get('entry')==='Paper light');assert.ok(rule);
+  rule.click();await settle();assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light effect/);assert.equal(h.hash,hash);
+  h.document.querySelector('.entry-preview-dialog').dispatch('cancel');assert.equal(h.document.activeElement,rule);
+  preview.querySelector('button').click();assert.equal(preview.hidden,true);assert.equal(h.document.activeElement,spells);
+  spells.click();await settle();preview.dispatch('keydown',{key:'Escape'});assert.equal(preview.hidden,true);assert.equal(h.document.activeElement,spells);
+  const search=h.document.getElementById('home-search');h.document.dispatch('keydown',{key:'/'});assert.equal(h.document.activeElement?.id,'home-search');
+  search.value='paper ward';search.closest('form').dispatch('submit');
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('q'),'paper ward');
+});
+
+test('home collection requests handle latest selection failure close and navigation without losing the index',async()=>{
+  const gate=deferred(),h=boot({spells:[entry('Paper light')],classes:classData,rules:[entry('Paper timing')],monsters:[]},'',{load:key=>key==='spells'?gate.promise:Promise.resolve()});await settle();
+  const links=h.reader.querySelector('.home-quick-access').querySelectorAll('a'),spells=links.find(a=>a.href==='#section=spells'),classes=links.find(a=>a.href==='#section=classes');
+  spells.click();classes.click();await settle();gate.resolve();await settle();
+  const preview=h.reader.querySelector('.home-collection-preview');assert.match(preview.textContent,/Classes/);assert.doesNotMatch(preview.textContent,/Paper light/);
+  const failure=boot({spells:[entry('Paper light')]},'',{load:()=>Promise.reject(Error('Offline'))});await settle();failure.reader.querySelector('.home-quick-access').querySelector('a').click();await settle();
+  assert.match(failure.reader.querySelector('.home-collection-preview').textContent,/could not load/i);assert.ok(failure.reader.querySelector('.home-collection-preview').querySelector('a'));
+  const pending=deferred(),other=boot({spells:[entry('Paper light')],rules:[entry('Paper timing')]},'',{load:key=>key==='spells'?pending.promise:Promise.resolve()});await settle();
+  other.reader.querySelector('.home-quick-access').querySelector('a').click();const old=other.reader.querySelector('.home-collection-preview');old.querySelector('button').click();pending.resolve();await settle();assert.equal(old.hidden,true);
+  await other.route('#section=rules');assert.equal(other.reader.querySelector('.home-collection-preview'),null);assert.match(other.reader.textContent,/Rules/);
+  const slow=deferred(),navigated=boot({spells:[entry('Paper light')],rules:[entry('Paper timing')]},'',{load:key=>key==='spells'?slow.promise:Promise.resolve()});await settle();
+  navigated.reader.querySelector('.home-quick-access').querySelector('a').click();await navigated.route('#section=rules');slow.resolve();await settle();
+  assert.equal(navigated.reader.querySelector('.home-collection-preview'),null);assert.match(navigated.reader.textContent,/Rules/);
+});
+
 test('individual entries save review requests with dialog notes and export them beside review decisions from any page',async()=>{
   const storage=new Map();
   const shield={...entry('Paper Shield','Gear',{id:'paper_shield',description:'Original shield rules.'}),source:'items/shields.yaml',entryId:'["items","id","paper_shield"]'};
@@ -1680,6 +1716,9 @@ test('ordinary reader search and filters do not block an explicit rules reload',
   const form=h.document.createElement('form'),input=h.document.createElement('input');form.className='filters';form.append(input);h.reader.append(form);
   h.document.dispatch('input',{target:input});h.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
   h.document.getElementById('rules-update').querySelector('button').click();assert.equal(h.context.location.reloads,1);
+  const home=boot({classes:classData});await settle();const query=home.document.getElementById('home-search');query.value='fighter';
+  home.document.dispatch('input',{target:query});home.context.DndCatalog.announceUpdate({version:'new',requiresReload:true});
+  home.document.getElementById('rules-update').querySelector('button').click();assert.equal(home.context.location.reloads,1,'A homepage search is not an unsaved editor');
 });
 
 test('condition and property summaries follow the shared mechanical values',async()=>{

@@ -1,6 +1,7 @@
 """The experiment must not publish backend files or alter main navigation."""
 from pathlib import Path
 import json
+import re
 import tempfile
 import unittest
 from odnd.build import build
@@ -14,9 +15,16 @@ class TabletopBuildTests(unittest.TestCase):
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
             fonts = (output / "tabletop/fonts.css").read_text(encoding="utf-8")
-            self.assertIn('@font-face', fonts)
-            self.assertIn('Literata', fonts)
-            self.assertIn('Source Sans 3', fonts)
+            website_styles = (Path(__file__).resolve().parents[1] / 'web/styles.css').read_text(encoding='utf-8')
+            faces = re.findall(r'@font-face\s*\{[^}]*\}', website_styles)
+            self.assertTrue(faces, 'The canonical website must bundle its fonts')
+            for face in faces:
+                self.assertIn(face, fonts)
+            foundation = re.search(r'(?m)^:root\s*\{[^}]*\}', website_styles)
+            self.assertIsNotNone(foundation)
+            self.assertIn(foundation.group(0), fonts)
+            self.assertIn('SIL OPEN FONT LICENSE', fonts)
+            self.assertNotIn('@import', fonts)
             self.assertNotIn('.monster-card', fonts)
             for name in ("odnd-logo.png", "odnd-icon.png"):
                 self.assertEqual((output / "tabletop/branding" / name).read_bytes(),

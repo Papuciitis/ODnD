@@ -52,7 +52,7 @@ export class SavedTablePreview {
   }
   hide() {
     this.generation++;this.element.hidden=true;this.trigger.setAttribute('aria-expanded','false');
-    this.observer?.disconnect();this.observer=null;this.board=null;
+    this.observer?.disconnect();this.observer=null;this.board?.destroy();this.board=null;
     if(this.mapUrl)URL.revokeObjectURL(this.mapUrl);this.mapUrl=null;
     this.canvas.hidden=true;this.canvas.width=1;this.canvas.height=1;
   }

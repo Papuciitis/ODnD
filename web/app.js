@@ -40,7 +40,7 @@
   document.addEventListener("input", event => {
     for (const form of dirtyForms) if (!form.isConnected) dirtyForms.delete(form);
     const form = event.target.closest("form");
-    if (form && form.id !== "search-form" && !form.matches(".filters")) dirtyForms.add(form);
+    if (form && form.id !== "search-form" && form.getAttribute("role") !== "search" && !form.matches(".filters")) dirtyForms.add(form);
   });
   function reloadRules(message) {
     if ([...dirtyForms].some(form => form.isConnected && (!form.closest("details") || form.closest("details").open))) {
@@ -251,32 +251,130 @@
     a.append(el("span", "panel-name", name), el("span", "panel-count", countText(n)));
     return a;
   }
+  function homeCollections() {
+    const quick = el("nav", "home-quick-access");
+    quick.setAttribute("aria-label", "Quick access");
+    const preview = el("section", "home-collection-preview");
+    preview.hidden = true;
+    preview.setAttribute("aria-labelledby", "home-collection-title");
+    let request = 0;
+    let activeOpener = null;
+    function closeCollection(opener) {
+      ++request;
+      preview.hidden = true;
+      opener.focus({preventScroll:true});
+    }
+    preview.addEventListener("keydown", event => {
+      if (event.key === "Escape" && activeOpener) { event.preventDefault(); closeCollection(activeOpener); }
+    });
+    async function showCollection(section, opener) {
+      activeOpener = opener;
+      const version = ++request, hash = location.hash;
+      const current = () => version === request && preview.isConnected && !preview.hidden && location.hash === hash;
+      const title = el("h2", "", section.title);
+      title.id = "home-collection-title";
+      title.tabIndex = -1;
+      const close = el("button", "button-link", "Close");
+      close.type = "button";
+      close.setAttribute("aria-label", "Close collection");
+      close.addEventListener("click", () => closeCollection(opener));
+      const top = el("header", "home-collection-heading");
+      top.append(title, close);
+      const body = el("div", "home-collection-body");
+      body.setAttribute("aria-live", "polite");
+      const count = section.count ?? section.entries.length;
+      const browse = link("Browse all " + countText(count), {section:section.key}, "text-link home-browse-all");
+      preview.replaceChildren(top, body, browse);
+      preview.hidden = false;
+      preview.setAttribute("aria-busy", "true");
+      body.append(el("p", "state-message", "Loading entries…"));
+      preview.scrollIntoView({block:"nearest", behavior:"smooth"});
+      title.focus({preventScroll:true});
+      try {
+        const loaded = await loadSection(section.key);
+        if (!current()) return;
+        browse.textContent = "Browse all " + countText(loaded.count ?? loaded.entries.length);
+        const descriptions = {
+          classes:"Choose a class to read its features and archetypes.",
+          spells:"Read complete spell effects, higher levels and upgrades.",
+          monsters:"Creature statistics, actions and magic in one place.",
+          rules:"Find the rules your table needs."
+        };
+        body.replaceChildren(el("p", "", descriptions[section.key] || "Browse this collection."));
+        const entries = loaded.entries.filter(entry => section.key !== "classes" || entry.group === "Base class")
+          .slice().sort((a,b) => collate.compare(a.name,b.name)).slice(0,3);
+        const examples = el("nav", "home-entry-links");
+        examples.setAttribute("aria-label", section.title + " entries");
+        for (const entry of entries) examples.append(link(cap(entry.name), entryRoute(loaded, entry)));
+        if (examples.childElementCount) body.append(examples);
+        else body.append(el("p", "state-message", "No entries are available in this collection yet."));
+      } catch (_error) {
+        if (current()) body.replaceChildren(el("p", "state-message", "We could not load this collection. Try opening its full page."));
+      } finally {
+        if (current()) preview.setAttribute("aria-busy", "false");
+      }
+    }
+    for (const [key, name] of [["classes","Classes"],["spells","Spells"],["monsters","Monsters"],["rules","Rules"]]) {
+      const section = sectionByKey.get(key);
+      if (!section) continue;
+      const anchor = link("", {section:key}, "home-quick-link");
+      anchor.append(el("span", "home-quick-name", name), el("span", "home-quick-count", countText(section.count ?? section.entries.length)));
+      anchor.addEventListener("click", event => {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button != null && event.button !== 0) return;
+        event.preventDefault();
+        void showCollection(section, anchor);
+      });
+      quick.append(anchor);
+    }
+    return {quick, preview};
+  }
   function home() {
     reader.classList.add("reference-index", "compendium-home");
     crumbs([]);
     const header = el("header", "index-heading");
-    header.append(heading("Rules compendium"));
-    header.append(el("p", "index-intro home-intro", "Build a character, discover your next spell, or find the rule your table needs."));
+    const identity = el("div", "home-heading-copy");
+    identity.append(heading("Rules compendium"), el("p", "index-intro home-intro", "Characters, magic and everything you need at the table."));
+    const form = el("form", "home-search");
+    form.setAttribute("role", "search");
+    form.setAttribute("aria-label", "Search rules from the home page");
+    const label = el("label", "sr-only", "Search all rules");
+    label.setAttribute("for", "home-search");
+    const input = el("input");
+    input.id = "home-search";
+    input.type = "search";
+    input.placeholder = "Search all rules…";
+    input.autocomplete = "off";
+    const submit = el("button", "button-link button-primary", "Search");
+    submit.type = "submit";
+    form.append(label, input, submit);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const query = input.value.trim();
+      if (query) openFilters({q:query});
+      else input.focus();
+    });
+    header.append(identity, form);
+    const {quick, preview} = homeCollections();
     const grid = el("div", "shelves");
-    const familyCopy = {
-      "Characters": "Find your ancestry, calling, and the talents that make them yours.",
-      "Magic & equipment": "Spells, treasured finds, and the tools of an adventurer.",
-      "At the table": "Keep the story moving with rules and creatures close at hand."
-    };
     for (const [family, keys] of families) {
       const members = keys.map(k => sectionByKey.get(k)).filter(Boolean);
       if (!members.length) continue;
       const shelf = el("section", "shelf");
       shelf.setAttribute("data-family", family);
       const title = el("header", "shelf-heading");
-      title.append(el("span", "family-emblem"), el("h2", "", family));
-      title.firstElementChild.setAttribute("aria-hidden", "true");
-      if (familyCopy[family]) title.append(el("p", "", familyCopy[family]));
+      title.append(el("h2", "", family));
       shelf.append(title);
-      for (const s of members) shelf.append(panelLink(s.title, s.count ?? s.entries.length, {section: s.key}));
+      for (const s of members) {
+        const count = s.count ?? s.entries.length;
+        const anchor = panelLink(s.title, count, {section:s.key});
+        const countLabel = anchor.querySelector(".panel-count");
+        countLabel.textContent = count.toLocaleString("en");
+        countLabel.setAttribute("aria-label", countText(count));
+        shelf.append(anchor);
+      }
       grid.append(shelf);
     }
-    reader.append(header, grid);
+    reader.append(header, quick, grid, preview);
   }
   function labelledSelect(text, id) {
     const wrapper = el("label", "select-field");
@@ -1624,9 +1722,11 @@
   byId("search-form").addEventListener("submit", e => { e.preventDefault(); searchAll(); });
   byId("skip").addEventListener("click", e => { e.preventDefault(); reader.focus(); });
   document.addEventListener("keydown", e => {
-    const editing = e.target.closest("input,select,textarea,[contenteditable=true]");
+    const editing = e.target.closest('input,select,textarea,[contenteditable="true"]');
     if (e.key === "/" && !editing && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      e.preventDefault(); search.focus(); search.select();
+      e.preventDefault();
+      const input = byId("home-search") || search;
+      input.focus(); input.select();
     }
   });
   window.addEventListener("hashchange", () => {

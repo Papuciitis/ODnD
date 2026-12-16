@@ -1,6 +1,6 @@
 # Tabletop prototype
 
-This is an experimental, separate tabletop for the Vara project. It lives on
+This is an experimental, separate tabletop for ODnD. It lives on
 `codex/tabletop-prototype`; nothing is merged or deployed to the main site.
 The compendium remains separate. Players can optionally link saved character
 sheets to their tabletop tokens.
@@ -30,9 +30,9 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `1482205`
-(16 December 2026), including the current rules, character-client fixes, shared
-entry previews, expanded creature catalog and ODnD website styling.
+movement are supported. The source compendium includes main through `3507b7f`
+(16 December 2026), including the current character client, draft recovery,
+validated publication workflow and shared Lexend website styling.
 
 The tabletop loads the same generated rules configuration and ordered, versioned
 character helpers as the full sheet. Linked-sheet conditions use the current
@@ -47,8 +47,11 @@ change the campaign. The DM's **Delete table** permanently removes the campaign
 and its uploaded map from the server after confirmation. Save a campaign backup
 first if you want to keep a copy. Failed server deletions keep the saved entry.
 
-The tabletop uses the same ODnD logo, local fonts and green-and-cream palette as
-the compendium. The map-centered desktop layout and mobile drawers remain.
+The tabletop uses the compendium's ODnD logo, embedded Lexend fonts and shared
+green-and-cream theme tokens. Primary text uses 18px at 1.3 line height, with
+compact secondary controls. The font license and Latvian character subset are
+included. See [Typography](typography.md) for the shared contract. The
+map-centered desktop layout and mobile drawers remain.
 
 Dynamic lighting, wall tracing, full combat adjudication, a fully synchronized
 multi-device character library, and public hosting at scale are later work. Manual fog conceals the
