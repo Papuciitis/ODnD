@@ -14,6 +14,15 @@ class TabletopBuildTests(unittest.TestCase):
             build(output)
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
+            tabletop = (output / "tabletop/index.html").read_text(encoding="utf-8")
+            self.assertNotIn('__TABLETOP_POPUP_DISMISSAL__', tabletop)
+            head = tabletop.split('</head>', 1)[0]
+            popup = re.findall(r'<script\s+src="(\.\./assets/popup-dismissal\.[a-f0-9]{12}\.js)"></script>', head)
+            self.assertEqual(len(popup), 1, 'Load the shared helper once as a classic startup script')
+            self.assertEqual(len(re.findall(r'\bsrc="[^"]*popup-dismissal\.', tabletop)), 1)
+            self.assertLess(head.index(popup[0]), head.index('src="app.mjs"'))
+            self.assertEqual((output / 'tabletop' / popup[0]).read_bytes(),
+                             (Path(__file__).resolve().parents[1] / 'web/popup-dismissal.js').read_bytes())
             fonts = (output / "tabletop/fonts.css").read_text(encoding="utf-8")
             website_styles = (Path(__file__).resolve().parents[1] / 'web/styles.css').read_text(encoding='utf-8')
             faces = re.findall(r'@font-face\s*\{[^}]*\}', website_styles)
@@ -32,6 +41,8 @@ class TabletopBuildTests(unittest.TestCase):
             manifest = json.loads((output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
             helpers = manifest["tabletopHelpers"]
             self.assertEqual(helpers[0], manifest["configuration"])
+            self.assertFalse(any(Path(name).name.startswith("popup-dismissal.") for name in helpers),
+                             'The startup helper must not be loaded again with the rules catalog')
             self.assertFalse(any(Path(name).name.startswith("character-drafts.") for name in helpers))
             character = (output / "character.html").read_text(encoding="utf-8")
             self.assertIn("character-drafts.", character)

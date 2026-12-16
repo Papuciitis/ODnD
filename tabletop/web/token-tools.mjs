@@ -22,7 +22,7 @@ function check(parent,title,id) {
 function dialog(title,id) {
   const node=el('dialog');node.id=id;
   const heading=el('div','dialog-heading');heading.append(el('h2','',title),button('Close',()=>node.close(),'text-button'));
-  const body=el('div','dialog-body');node.append(heading,body);document.body.append(node);return {node,body};
+  const body=el('div','dialog-body');node.append(heading,body);document.body.append(node);globalThis.PopupDismissal?.bind(node);return {node,body};
 }
 
 export class TokenTools {
@@ -514,10 +514,10 @@ export class TokenTools {
   }
   mountMenu() {
     this.menu=el('div','token-menu');this.menu.id='token-context-menu';this.menu.hidden=true;this.menu.setAttribute('role','menu');this.menu.setAttribute('aria-label','Map and token actions');document.body.append(this.menu);
-    document.addEventListener('pointerdown',event=>{if(!this.menu.contains(event.target))this.menu.hidden=true;});
+    document.addEventListener('pointerdown',event=>{if(!this.menu.contains(event.target))this.hideMenu();});
     document.addEventListener('keydown',event=>{
       if(this.menu.hidden)return;
-      if(event.key==='Escape'){this.menu.hidden=true;this.board.canvas.focus();return;}
+      if(event.key==='Escape'){this.hideMenu();this.board.canvas.focus();return;}
       if(['ArrowDown','ArrowUp','Home','End'].includes(event.key)){
         event.preventDefault();const buttons=[...this.menu.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);
         const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;
@@ -525,10 +525,16 @@ export class TokenTools {
       }
     });
   }
+  hideMenu() {this.menuGeneration=(this.menuGeneration || 0)+1;this.menu.hidden=true;this.menu.replaceChildren();}
   showMenu({tokenId,templateIds=[],trapIds=[],preview=false,x,y,point}) {
-    const view=this.getView();if(!view)return;
+    this.hideMenu();const view=this.getView();if(!view)return;
+    const generation=this.menuGeneration;
     const token=this.token(tokenId),items=[],dm=view.self.role==='dm';
-    const action=(text,callback,danger=false)=>{const node=button(text,()=>{this.menu.hidden=true;callback();},'menu-action');if(danger)node.classList.add('danger');node.setAttribute('role','menuitem');items.push(node);};
+    const action=(text,callback,danger=false)=>{const node=button(text,()=>{
+      const current=this.getView();
+      if(this.menu.hidden || this.menuGeneration!==generation || current?.id!==view.id || current?.self.id!==view.self.id || tokenId && !this.token(tokenId))return;
+      this.hideMenu();callback();
+    },'menu-action');if(danger)node.classList.add('danger');node.setAttribute('role','menuitem');items.push(node);};
     if(this.connected)action('Ping map here (Shift + click)',()=>this.onPing?.(point));
     if(preview)action('Clear spell preview',()=>{this.board.templatePreview=null;this.board.draw();this.updateTemplateControls();});
     const areas=templateIds.map(id=>view.scene.templates.find(area=>area.id===id)).filter(Boolean);
@@ -544,7 +550,7 @@ export class TokenTools {
       if(dm || token.canEditStats){action('Travel & height',()=>this.onTravel?.());action('Automatic effects',()=>this.onAutomaticEffects?.());}
       if(token.canEditStats){
         if(dm)action('Apply damage',()=>this.openDamage(token.id));
-        action('Adjust HP',()=>{this.adjustToken=token.id;this.adjustDialog.showModal();this.adjustAmount.focus();this.adjustAmount.select();});
+        action('Adjust HP',()=>{if(!this.token(token.id)?.canEditStats)return;this.adjustToken=token.id;this.adjustDialog.showModal();this.adjustAmount.focus();this.adjustAmount.select();});
         action('Configure resource bars',()=>{this.tokenSettings.open=true;this.barDetails.open=true;document.body.classList.add('panels-open');this.resourceSection.scrollIntoView({block:'nearest'});});
         action('Link character',()=>this.openLinker('character',token.id));
         action('Link monster',()=>this.openLinker('monster',token.id));

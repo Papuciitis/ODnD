@@ -214,6 +214,14 @@ def _build_into(output_dir):
     if prototype.is_dir():
         tabletop_output = output_dir / "tabletop"
         shutil.copytree(prototype, tabletop_output, dirs_exist_ok=True)
+        # Load the canonical shared helper before tabletop startup, including
+        # lobby dialogs that open before the rules catalog is requested.
+        tabletop_template = (prototype / 'index.html').read_text(encoding='utf-8')
+        popup_placeholder = '__TABLETOP_POPUP_DISMISSAL__'
+        if tabletop_template.count(popup_placeholder) != 1:
+            raise ValueError('Expected one shared popup helper placeholder in tabletop/web/index.html')
+        write_page(tabletop_output / 'index.html', tabletop_template.replace(
+            popup_placeholder, '../' + assets['popup-dismissal.js']))
         # Share the canonical font/license header and foundation tokens, without
         # importing reader layout rules or maintaining another theme source.
         website_styles = (ROOT / 'web/styles.css').read_text(encoding='utf-8')
@@ -225,7 +233,7 @@ def _build_into(output_dir):
         # Use the same ordered, versioned runtime as the current character page.
         # Builder, draft recovery and page controls are not used by the tabletop.
         manifest["tabletopHelpers"] = [assets[name] for name in pages[1][2]
-                                      if name not in ("character-builder.js", "character-drafts.js", "character.js")]
+                                      if name not in ("character-builder.js", "character-drafts.js", "character.js", "popup-dismissal.js")]
         manifest["tabletopHelpers"].append(assets["monster-editor.js"])
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
 

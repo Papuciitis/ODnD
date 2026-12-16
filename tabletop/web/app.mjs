@@ -6,6 +6,7 @@ import {campaignBackupJSON,readCampaignBackup} from './campaign-backup.mjs';
 import {SavedTablePreview} from './saved-table-preview.mjs';
 
 const $=id=>document.getElementById(id);
+for(const id of ['invite-dialog','add-dialog','settings-dialog'])globalThis.PopupDismissal?.bind($(id));
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const SESSION_KEY='vara.tabletop.sessions.v1';
 let tokenTools,slates,tokenPlacement=null,activePreview=null,lobbyGeneration=0;
@@ -52,6 +53,7 @@ tokenTools=new TokenTools({
   onAdd:point=>{tokenPlacement=point;$('add-dialog').showModal();}
 });
 slates=new Slates({getView:()=>view,command,tools:tokenTools,board,selectToken,notify});
+for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',restoreDialogFocus);
 
 async function checkServer() {
   $('create-game').disabled=true;$('join-game').disabled=true;$('server-dot').className='status-dot';
@@ -88,10 +90,11 @@ function receive(next,presence) {
   if(client.key)remember();
 }
 async function enter(next,key) {
+  slates?.adventure?.cancelPendingDialog();
   lobbyGeneration++;
   activePreview?.hide();activePreview=null;
   client.disconnect();client.id=next.id;client.key=key;view=null;selected=null;loadedAsset='';
-  board.templatePreview=null;board.measure=null;board.measureAnchor=null;board.templateAnchor=null;tokenTools.menu.hidden=true;
+  board.templatePreview=null;board.measure=null;board.measureAnchor=null;board.templateAnchor=null;tokenTools.hideMenu();
   $('lobby').hidden=true;$('game').hidden=false;
   for(const id of ['session-heading','game-settings','mobile-tools','mobile-campaign'])$(id).hidden=false;
   receive(next);board.resize();
@@ -101,13 +104,25 @@ async function enter(next,key) {
 }
 async function command(action) {
   if(!client.ready){notify('Wait for the table to reconnect before making changes.',true);return null;}
+  const session={id:client.id,key:client.key,api:client.api,generation:client.generation,actor:view?.self.id};
+  const current=()=>client.id===session.id && client.key===session.key && client.api===session.api && client.generation===session.generation && view?.self.id===session.actor;
   pending++;saveStatus();
-  try {const next=await client.room('command',{body:{...action,requestId:crypto.randomUUID()}});receive(next);return next;}
-  catch(error) {notify(error.message,true);return null;}
+  try {const next=await client.room('command',{body:{...action,requestId:crypto.randomUUID()}});
+    if(!current() || next.id!==session.id || next.self.id!==session.actor)return null;
+    receive(next);return view;}
+  catch(error) {if(current())notify(error.message,true);return null;}
   finally {pending--;saveStatus();}
 }
 function avatar(token) {const el=element('span','token-avatar '+token.kind,token.name.slice(0,1).toUpperCase());el.style.backgroundColor=token.color;return el;}
-function selectToken(id) {selected=id;board.selected=id;board.draw();renderTokens();renderInspector();tokenTools.render();slates?.show('data','token');}
+function restoreDialogFocus() {
+  if(!view || $('game').hidden)return;
+  const active=document.activeElement;
+  if(active && active!==document.body && active.isConnected && active.getClientRects().length)return;
+  const parent=[...document.querySelectorAll('dialog[open]')].at(-1);
+  const target=parent?.querySelector('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])') || parent || board.canvas;
+  target.focus({preventScroll:true});
+}
+function selectToken(id) {if(!view || id!==null && !view.scene.tokens.some(token=>token.id===id))return;selected=id;board.selected=id;board.draw();renderTokens();renderInspector();tokenTools.render();slates?.show('data','token');}
 function renderTokens() {
   for(const id of ['tokens-list','mobile-tokens']){
     const rows=view.scene.tokens.map(t=>{
@@ -327,6 +342,8 @@ $('game-settings').onclick=()=>{$('rename-game').value=view.name;$('settings-dia
 $('copy-dm-link').onclick=()=>{let input=$('private-link');if(!input){input=element('input');input.id='private-link';input.readOnly=true;input.hidden=true;input.setAttribute('aria-label','Private DM access link');$('copy-dm-link').after(input);}copyLink(gameLink(true),input);};
 $('rename-form').onsubmit=async event=>{event.preventDefault();if(await command({type:'room.rename',name:$('rename-game').value}))notify('Game renamed.');};
 $('leave-game').onclick=()=>{
+  slates?.adventure?.cancelPendingDialog();
+  tokenTools.hideMenu();
   client.disconnect();client.id=null;client.key=null;view=null;selected=null;board.view=null;document.body.classList.remove('panels-open','campaign-open');
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
   $('game').hidden=true;$('lobby').hidden=false;for(const id of ['session-heading','game-settings','invite-open','mobile-tools','mobile-campaign'])$(id).hidden=true;

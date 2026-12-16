@@ -11,7 +11,7 @@ function field(parent,name,id,{type='text',value='',min,max}={}){
 }
 function select(parent,name,id,choices){const label=el('label','field',name),input=el('select');input.id=id;input.append(...choices.map(([value,text])=>new Option(text,value)));label.append(input);parent.append(label);return input;}
 function check(parent,name,id,value=false){const label=el('label','check-field'),input=el('input');input.id=id;input.type='checkbox';input.checked=value;label.append(input,document.createTextNode(name));parent.append(label);return input;}
-function dialog(title,id){const node=el('dialog','adventure-dialog');node.id=id;const head=el('div','dialog-heading'),body=el('div','dialog-body');head.append(el('h2','',title),button('Close',()=>node.close(),'text-button'));node.append(head,body);document.body.append(node);return {node,body};}
+function dialog(title,id){const node=el('dialog','adventure-dialog');node.id=id;const head=el('div','dialog-heading'),body=el('div','dialog-body');head.append(el('h2','',title),button('Close',()=>node.close(),'text-button'));node.append(head,body);document.body.append(node);globalThis.PopupDismissal?.bind(node);return {node,body};}
 const triggerChoices=[['turn-start','Start of this token’s turn'],['turn-end','End of this token’s turn'],['round-start','Start of each round'],['move','After movement'],['damage','After taking damage'],['heal','After gaining HP'],['hp-zero','When HP reaches zero'],['condition-added','When a condition is applied'],['condition-removed','When a condition ends']];
 
 export class AdventureTools {
@@ -31,6 +31,19 @@ export class AdventureTools {
     $('game-log').addEventListener('click',event=>{const row=event.target.closest('[data-event-id]');if(row)this.showEvents();});
   }
   token(){return this.getView()?.scene.tokens.find(token=>token.id===this.getSelected());}
+  cancelPendingDialog(){
+    this.dialogGeneration=(this.dialogGeneration || 0)+1;this.pendingDialog?.dispose();
+  }
+  beginDialogRequest(dialog){
+    this.cancelPendingDialog();const view=this.getView();if(!view)return null;
+    const generation=this.dialogGeneration,doc=dialog.ownerDocument || globalThis.document;
+    const current=()=>{const next=this.getView();return this.dialogGeneration===generation && next?.id===view.id && next?.self.id===view.self.id;};
+    const opened=event=>{if(event.target?.localName==='dialog' && event.newState==='open' && event.target!==dialog)this.cancelPendingDialog();};
+    const escape=event=>{if(event.key==='Escape')this.cancelPendingDialog();};
+    const dispose=()=>{doc?.removeEventListener('beforetoggle',opened,true);doc?.removeEventListener('keydown',escape,true);if(this.pendingDialog===request)this.pendingDialog=null;};
+    const request={current,dispose};this.pendingDialog=request;
+    doc?.addEventListener('beforetoggle',opened,true);doc?.addEventListener('keydown',escape,true);return request;
+  }
   async send(command){const result=await this.command(command);if(result)this.render(this.connected);return result;}
   mountTravel(){
     const panel=el('details','travel-controls');panel.id='token-travel';const summary=el('summary');this.travelSummary=el('span');summary.append(el('strong','','Travel'),this.travelSummary);panel.append(summary);
@@ -103,8 +116,10 @@ export class AdventureTools {
       if(await this.send({type:'effect.save',effect:{tokenId:this.effectTarget.value,name:this.effectName.value,sourceName:this.effectSource.value,trigger:this.effectTrigger.value,conditionId:definition?.id || filter,uses:this.effectUses.value?Number(this.effectUses.value):null,action:this.effectAction.value()}})){this.effectName.value='';this.effectAction.load({type:'message'});this.renderEffects();}
     }catch(error){this.notify(error.message,true);}};
   }
-  async openEffects(){try{await loadReferences();}catch(error){this.notify(error.message,true);return;}this.fillTargets(this.effectTarget);this.effectName.value='';this.effectAction.load({type:'message'});this.renderEffects();
-    this.effectsDialog.showModal();}
+  async openEffects(){const request=this.beginDialogRequest(this.effectsDialog);if(!request)return;
+    try{await loadReferences();if(!request.current())return;request.dispose();
+      this.fillTargets(this.effectTarget);this.effectName.value='';this.effectAction.load({type:'message'});this.renderEffects();this.effectsDialog.showModal();
+    }catch(error){if(request.current())this.notify(error.message,true);}finally{request.dispose();}}
   renderEffects(){const view=this.getView();if(!view)return;this.effectRows.replaceChildren(...(view.scene.effects || []).map(effect=>{
     const row=el('article','automatic-effect-row');row.append(el('strong','',effect.name),el('p','',effect.trigger+' · '+effect.action.type+(effect.uses!==null?' · '+effect.uses+' applications left':'')),button('Remove',()=>this.send({type:'effect.remove',id:effect.id}),'text-button danger'));return row;
   }));if(!this.effectRows.children.length)this.effectRows.append(el('p','field-note','No automatic effects configured.'));
@@ -129,8 +144,9 @@ export class AdventureTools {
     this.trapRows=el('div','placed-trigger-list');
   }
   fillTrapSources(){const token=this.getView().scene.tokens.find(token=>token.id===this.trapTarget.value);this.trapSource.replaceChildren(new Option('Manual / table-approved source',''),...(token?.movementProfile?.sources || []).map(source=>new Option(source.name,source.id)));}
-  async openTrap(id){const view=this.getView(),existing=(view.scene.traps || []).find(trap=>trap.id===id),draft=existing || this.board.templatePreview;if(!draft)return this.notify('Draw a spell area on the map first.');
-    try{await loadReferences();}catch(error){this.notify(error.message,true);return;}this.trapDraft={...draft};if(!existing)delete this.trapDraft.id;
+  async openTrap(id){const request=this.beginDialogRequest(this.trapDialog);if(!request)return;
+    const view=this.getView(),existing=(view.scene.traps || []).find(trap=>trap.id===id),draft=existing || this.board.templatePreview;if(!draft){request.dispose();return this.notify('Draw a spell area on the map first.');}
+    try{await loadReferences();if(!request.current())return;request.dispose();this.trapDraft={...draft};if(!existing)delete this.trapDraft.id;
     this.fillTargets(this.trapTarget,view.self.role==='dm');if(existing?.tokenId)this.trapTarget.value=existing.tokenId;this.fillTrapSources();
     this.trapName.value=existing?.name || '';this.trapSource.value=existing?.sourceId || '';this.trapSourceName.value=existing?.sourceName || '';
     this.trapMin.value=existing?.minHeight ?? 0;this.trapMax.value=existing?.maxHeight ?? 5;
@@ -140,6 +156,7 @@ export class AdventureTools {
     this.trapAction.load(existing?.action || {type:'message',text:'Resolve this trigger using its source rule.'});
     this.trapApproval.textContent=view.self.role==='dm'?'Movement pauses at a trigger until its event is resolved.':'Your trap or spell area is proposed to the GM and becomes active after approval. Apply item and spell costs using their source rules.';
     this.trapSave.textContent=view.self.role==='dm'?'Place trigger':'Submit trigger';this.trapDialog.showModal();
+    }catch(error){if(request.current())this.notify(error.message,true);}finally{request.dispose();}
   }
   mountDuration(){const {node,body}=dialog('Condition duration','condition-duration-dialog');this.durationDialog=node;const form=el('form');this.durationTitle=el('p');form.append(this.durationTitle);
     this.durationTurns=field(form,'Turns remaining (blank = no timer)','duration-turns',{type:'number',min:1,max:1000});this.durationTiming=select(form,'Tick at','duration-timing',[['turn-end','End of the anchor’s turn'],['turn-start','Start of the anchor’s turn']]);this.durationAnchor=select(form,'Whose turn advances this duration?','duration-anchor',[]);
