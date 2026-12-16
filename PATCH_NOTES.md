@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-16 - Builder completion checklist
+
+- Review links unfinished feature and feat details back to their owning task and selected option.
+- Feature navigation shows required follow-ups beside completed parent picks. Next unfinished choice includes those details and stops when the current stage has no unfinished choices.
+
 ## 2026-12-16 - Audit repairs
 
 - Fixed manual sheets failing on spells with upgrade choices, and builder drafts failing when the starting class is cleared after editing class levels.

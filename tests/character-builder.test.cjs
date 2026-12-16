@@ -286,6 +286,143 @@ test('feature step presents engine-generated ability score improvement selection
 const localOwner=(id,name,features=[],extra={})=>({id,name,hitDie:'d8',saves:[],proficiencies:{},archetypeLevels:[],features,...extra});
 const selectValues=(html,attributes)=>Array.from(html.match(new RegExp('<select '+attributes+'[^>]*>(.*?)</select>','s'))[1].matchAll(/<option value="([^"]*)"/g),match=>match[1]);
 
+const checklistText=html=>html.replace(/<[^>]*>/g,' ').replace(/&(amp|quot|#39|lt|gt);/g,(_,key)=>({amp:'&',quot:'"','#39':"'",lt:'<',gt:'>'}[key])).replace(/\s+/g,' ').trim();
+function checklistHeading(html) {
+  const headings=Array.from(html.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g)).filter(([,attributes])=>/(?:^|\s)data-builder-task-heading(?:\s|=|$)/.test(attributes));
+  assert.equal(headings.length,1,'the focused task has one identified heading');return checklistText(headings[0][2]);
+}
+function checklistActions(html) {
+  return Array.from(html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g),match=>{
+    const data=Object.fromEntries(Array.from(match[1].matchAll(/data-([\w-]+)="([^"]*)"/g),([,key,value])=>[key.replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase()),checklistText(value)]));
+    return {dataset:data,text:checklistText(match[2])};
+  }).filter(button=>button.dataset.action==='builder-review-choice');
+}
+function checklistFixture(repeated=false) {
+  const first={id:'first-feature',name:'First fixture feature',level:1,details:'Choose the printed options.',choices:[{id:'first-picks',label:'Choices',count:2,options:[
+    {id:'ready',name:'A ready option',details:'Already complete.'},
+    {id:'pending',name:'Z pending option',details:'Choose its required detail.',repeatLimit:repeated?2:1}
+  ]}]};
+  const second={id:'second-feature',name:'Second fixture feature',level:1,details:'A separate completed choice.',choices:[{id:'second-picks',label:'Choices',count:1,options:[{id:'done',name:'Done option',details:'Complete.'}]}]};
+  const h=setup([],{races:[],classes:[localOwner('owner','Fixture owner',[first,second])],automation:{sources:{pending:{choices:[{key:'detail',label:'Required detail',type:'text',count:1}]}}}});
+  const c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';c.build.choices={'first-picks':repeated?['pending','pending']:['ready','pending'],'second-picks':['done']};
+  return {...h,c,html:()=>h.shows.at(-1)[1],step:stage=>h.builder.handleAction('builder-step',{dataset:{builderStep:stage}})};
+}
+
+test('completion checklist Next returns to a full parent and previews its unfinished selected option',()=>{
+  const h=checklistFixture(),source=h.rules.derive(h.c).featPlan.sources.find(source=>source.optionId==='pending');
+  assert.deepEqual(plain(h.rules.derive(h.c).featPlan.specs[source.id].missing),['Required detail']);
+  h.builder.start(h.c);h.step('Features');
+  const parent=h.html().match(/<button\b[^>]*data-task-id="first-picks"[^>]*>[\s\S]*?<\/button>/)[0];
+  assert.match(checklistText(parent),/2 \/ 2.*1 detail remaining/,'full parent counts must expose their pending detail');
+  h.builder.handleAction('builder-next-choice',{});
+  assert.equal(checklistHeading(h.html()),'First fixture feature · Choices','the only unfinished task is the current parent');
+  assert.ok(h.html().includes('data-feat-id="'+source.id+'"'),'show the selected nonfirst option that can finish the task');
+  h.builder.handleAction('builder-task',{dataset:{taskId:'second-picks'}});h.builder.handleAction('builder-next-choice',{});
+  assert.equal(checklistHeading(h.html()),'First fixture feature · Choices');
+  assert.ok(h.html().includes('data-feat-id="'+source.id+'"'));
+});
+
+test('completion checklist Review opens the owning option and clears after its detail is completed',()=>{
+  const h=checklistFixture(),before=plain(h.c),source=h.rules.derive(h.c).featPlan.sources.find(source=>source.optionId==='pending');
+  h.builder.start(h.c);h.step('Review');
+  const link=checklistActions(h.html()).find(button=>button.dataset.sourceId===source.id);assert.ok(link,'Review exposes a route for the missing source detail');
+  assert.match(link.text,/Required detail/);assert.equal(link.dataset.builderStage,'Features');assert.equal(link.dataset.taskId,'first-picks');assert.equal(link.dataset.optionId,'pending');
+  assert.equal(h.builder.handleAction(link.dataset.action,link),true);
+  assert.equal(checklistHeading(h.html()),'First fixture feature · Choices');assert.ok(h.html().includes('data-feat-id="'+source.id+'"'));
+  h.builder.handleChange({dataset:{builderFeatChoice:'',featId:source.id,choiceKey:'detail',choiceSlot:'0'},value:'Resolved fixture detail'});
+  h.step('Review');assert.ok(!checklistActions(h.html()).some(button=>button.dataset.sourceId===source.id));assert.doesNotMatch(checklistText(h.html()),/finish Required detail/);
+  h.builder.handleAction('builder-finish',{});assert.equal(h.finished[0][0].build.featChoices[source.id].detail[0],'Resolved fixture detail');assert.deepEqual(plain(h.c),before,'editing uses an isolated draft');
+});
+
+test('completion checklist keeps repeated selected-option sources distinct and still permits incomplete save',()=>{
+  const h=checklistFixture(true),sources=h.rules.derive(h.c).featPlan.sources.filter(source=>source.optionId==='pending');assert.equal(sources.length,2);
+  h.c.build.featChoices[sources[0].id]={detail:['First occurrence complete']};
+  h.builder.start(h.c);h.step('Review');const links=checklistActions(h.html());
+  assert.ok(!links.some(button=>button.dataset.sourceId===sources[0].id));const link=links.find(button=>button.dataset.sourceId===sources[1].id);assert.ok(link,'route the exact incomplete occurrence');
+  h.builder.handleAction(link.dataset.action,link);assert.ok(h.html().includes('data-feat-id="'+sources[1].id+'"'));
+  h.step('Review');h.builder.handleAction('builder-finish',{});assert.equal(h.finished.length,1);assert.deepEqual(plain(h.rules.derive(h.finished[0][0]).featPlan.specs[sources[1].id].missing),['Required detail']);
+});
+
+test('completion checklist standalone ancestry sources honor conditional optional and alternative fields',()=>{
+  const source={id:'origin-training',name:'Fixture origin training',level:1,details:'Choose the applicable printed details.',choices:[],automation:{choices:[
+    {key:'route',label:'Route',type:'select',count:1,options:[{id:'plain',name:'Plain'},{id:'special',name:'Special'}]},
+    {key:'conditional',label:'Special detail',type:'text',count:1,when:{choice:'route',includes:'special'}},
+    {key:'note',label:'Optional note',type:'text',count:1,optional:true},
+    {key:'left',label:'First alternative',type:'text',count:1,satisfiedBy:['right']},
+    {key:'right',label:'Second alternative',type:'text',count:1,satisfiedBy:['left']}
+  ]}};
+  const h=setup([],{races:[{id:'origin',name:'Fixture origin',size:'medium',speed:30,traits:[source]}],classes:[localOwner('owner','Fixture owner')]}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';c.build.raceId='origin';c.build.featChoices[source.id]={route:['plain'],right:['Existing alternative']};
+  assert.deepEqual(plain(h.rules.derive(c).featPlan.specs[source.id].missing),[]);
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});assert.ok(!checklistActions(h.shows.at(-1)[1]).some(button=>button.dataset.sourceId===source.id));
+  h.builder.handleChange({dataset:{builderFeatChoice:'',featId:source.id,choiceKey:'route',choiceSlot:'0'},value:'special'});
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});const link=checklistActions(h.shows.at(-1)[1]).find(button=>button.dataset.sourceId===source.id);assert.ok(link);assert.match(link.text,/Special detail/);assert.doesNotMatch(link.text,/Optional note|First alternative/);assert.equal(link.dataset.taskId,'source:'+source.id);
+  h.builder.handleAction(link.dataset.action,link);assert.equal(checklistHeading(h.shows.at(-1)[1]),'Fixture origin training');assert.match(h.shows.at(-1)[1],/data-action="builder-next-choice"/,'standalone sources expose the same navigation');h.builder.cancel();assert.equal(h.finished.length,0);
+});
+
+test('completion checklist sends a selected feat detail to its own Feats task',()=>{
+  const entry={name:'Fixture selected feat',entryId:'fixture-selected-feat',group:'Fixture feats',details:{description:'Choose the printed detail.',requirements:[]},automation:{repeatLimit:1,abilityIncrease:false,choices:[{key:'detail',label:'Feat detail',type:'text',count:1}]}};
+  const h=setup([{key:'feats',entries:[entry]}],{races:[],classes:[localOwner('owner','Fixture owner',[{id:'bonus-feat',name:'Fixture feat grant',level:1,details:'Choose one feat.',grantsFeat:1,choices:[]}])]}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';
+  const group=h.rules.derive(c).choices.find(group=>group.kind==='feat');assert.ok(group);c.build.choices[group.id]=[entry.entryId];
+  const source=h.rules.derive(c).featPlan.sources.find(source=>source.entryId===entry.entryId);assert.ok(source);
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});const link=checklistActions(h.shows.at(-1)[1]).find(button=>button.dataset.sourceId===source.id);assert.ok(link);assert.equal(link.dataset.builderStage,'Feats');assert.equal(link.dataset.taskId,group.id);assert.equal(link.dataset.optionId,entry.entryId);
+  h.builder.handleAction(link.dataset.action,link);assert.ok(h.shows.at(-1)[1].includes('data-feat-id="'+source.id+'"'));assert.match(h.shows.at(-1)[0],/Feats/);
+  h.builder.handleChange({dataset:{builderFeatChoice:'',featId:source.id,choiceKey:'detail',choiceSlot:'0'},value:'Completed feat detail'});h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});assert.ok(!checklistActions(h.shows.at(-1)[1]).some(button=>button.dataset.sourceId===source.id));h.builder.cancel();
+});
+
+test('completion checklist selected optional parents still require their active follow-up details',()=>{
+  const h=checklistFixture();h.rules.metadata.classes[0].features[0].choices[0].optional=true;h.c.build.choices['first-picks']=[];
+  h.builder.start(h.c);h.step('Review');assert.ok(!checklistActions(h.html()).some(button=>button.dataset.taskId==='first-picks'),'an unselected optional parent is not pending');h.builder.cancel();
+  h.c.build.choices['first-picks']=['pending'];const source=h.rules.derive(h.c).featPlan.sources.find(source=>source.optionId==='pending');h.builder.start(h.c);h.step('Review');assert.ok(checklistActions(h.html()).some(button=>button.dataset.sourceId===source.id),'choosing the optional parent activates its required detail');
+  h.step('Features');h.builder.handleAction('builder-task',{dataset:{taskId:'second-picks'}});h.builder.handleAction('builder-next-choice',{});assert.equal(checklistHeading(h.html()),'First fixture feature · Choices');assert.ok(h.html().includes('data-feat-id="'+source.id+'"'));h.builder.cancel();
+});
+
+test('completion checklist linked extra upgrades route a missing base detail to its complete owner controls',()=>{
+  const target={id:'target-training',name:'Target fixture training',level:1,details:'Choose the base and granted details.',choices:[],automation:{choices:[{key:'paths',label:'Target upgrade',type:'text',count:1,upgradeable:true}]}};
+  const grantor={id:'bonus-training',name:'Bonus fixture training',level:1,details:'Grant an extra choice.',choices:[],automation:{choices:[{key:'reason',label:'Reason',type:'text',count:1}],grants:[{targetSource:target.id,targetChoice:'paths',count:1}]}};
+  const h=setup([],{races:[],classes:[localOwner('owner','Fixture owner',[target,grantor])]}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';c.build.featChoices[target.id]={paths:['','Extra detail complete']};c.build.featChoices[grantor.id]={reason:['Grant chosen']};
+  const derived=h.rules.derive(c);assert.equal(derived.featPlan.extraLists.length,1);assert.deepEqual(plain(derived.featPlan.specs[target.id].slots.paths),['','Extra detail complete']);assert.deepEqual(plain(derived.featPlan.specs[target.id].missing),['Target upgrade']);assert.deepEqual(plain(derived.featPlan.specs[grantor.id].missing),[]);
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});const links=checklistActions(h.shows.at(-1)[1]).filter(button=>button.dataset.sourceId===target.id);assert.equal(links.length,1,'linked presentations do not duplicate the missing source in Review');assert.equal(links[0].dataset.taskId,'source:'+target.id,'the target task exposes the missing base slot');
+  h.builder.handleAction(links[0].dataset.action,links[0]);assert.equal(checklistHeading(h.shows.at(-1)[1]),target.name);
+  assert.ok(Array.from(h.shows.at(-1)[1].matchAll(/<(?:input|select)\b([^>]*)>/g),match=>match[1]).some(attributes=>/data-choice-key="paths"/.test(attributes) && /data-choice-slot="0"/.test(attributes)),'the missing base control is visible regardless of attribute order');h.builder.cancel();
+});
+
+test('completion checklist reports a root feature detail once when several parent lists render its controls',()=>{
+  const feature={id:'root-feature',name:'Root fixture feature',level:1,details:'Both lists share the printed root detail.',choices:['first-root-list','second-root-list'].map((id,index)=>({id,label:'List '+(index+1),count:1,options:[{id:id+'-selected',name:'Chosen '+(index+1),details:'Complete.'}]})),automation:{choices:[{key:'root-detail',label:'Root detail',type:'text',count:1}]}};
+  const h=setup([],{races:[],classes:[localOwner('owner','Fixture owner',[feature])]}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';for(const group of feature.choices)c.build.choices[group.id]=[group.options[0].id];
+  assert.deepEqual(plain(h.rules.derive(c).featPlan.specs[feature.id].missing),['Root detail']);h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});
+  const links=checklistActions(h.shows.at(-1)[1]).filter(button=>button.dataset.sourceId===feature.id);assert.equal(links.length,1,'one required source remains one checklist entry despite multiple rendered owners');assert.ok(feature.choices.some(group=>group.id===links[0].dataset.taskId));
+  h.builder.handleAction(links[0].dataset.action,links[0]);assert.ok(h.shows.at(-1)[1].includes('data-feat-id="'+feature.id+'"'));h.builder.cancel();
+});
+
+test('completion checklist disables Next and keeps its current preview when all required choices are complete',()=>{
+  const h=checklistFixture(),source=h.rules.derive(h.c).featPlan.sources.find(source=>source.optionId==='pending');h.c.build.featChoices[source.id]={detail:['Completed detail']};h.builder.start(h.c);h.step('Features');
+  const before=h.html(),next=Array.from(before.matchAll(/<button\b([^>]*)>/g),match=>match[1]).find(attributes=>/data-action="builder-next-choice"/.test(attributes));assert.ok(next);assert.match(next,/(?:^|\s)disabled(?:\s|=|$)/);assert.match(checklistText(before),/Required selections complete/);
+  h.builder.handleAction('builder-next-choice',{});assert.equal(h.html(),before,'programmatic Next also leaves the complete workspace unchanged');h.builder.cancel();
+});
+
+for(const stage of ['Feats','Spells'])test('completion checklist routes a non-feat '+stage+' upgrade source to the task that actually renders it',()=>{
+  const option={id:'fixture-upgrade',name:'Fixture selected upgrade',details:'Choose one printed detail.',repeatLimit:1};
+  const feature={id:'fixture-asi',name:'Ability score improvement',level:1,details:'Choose the printed improvement.',choices:[{id:'fixture-asi-picks',label:'Ability score improvement',count:1,options:[option]}]};
+  const profile={id:'fixture-spell-picks',entryId:'fixture-spell',name:'Fixture spell',label:'Fixture spell upgrades',kind:'cantrip',levels:[1],options:[option],automatic:[],source:'Printed fixture spell rules.'};
+  const h=setup(stage==='Spells'?[{key:'spells',entries:[{entryId:profile.entryId,name:profile.name,group:'Arcane cantrips',details:{level:0,types:'conjuration, cantrip',description:profile.source}}]}]:[],{races:[],classes:[localOwner('owner','Fixture owner',stage==='Feats'?[feature]:[])],spellProgressions:stage==='Spells'?[profile]:[],automation:{sources:{[option.id]:{choices:[{key:'detail',label:'Upgrade detail',type:'text',count:1}]}}}}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';
+  const groupId=stage==='Spells'?profile.id:feature.choices[0].id;c.build.choices[groupId]=[option.id];if(stage==='Spells')c.spells=[{id:'owned-fixture-spell',entryId:profile.entryId,name:profile.name,prepared:true}];
+  const derived=h.rules.derive(c),source=derived.featPlan.sources.find(source=>source.optionId===option.id);assert.ok(source);assert.notEqual(source.parent,'Feat','stage classification cannot rely on feat source type');assert.deepEqual(plain(derived.featPlan.specs[source.id].missing),['Upgrade detail']);
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});const link=checklistActions(h.shows.at(-1)[1]).find(button=>button.dataset.sourceId===source.id);assert.ok(link);assert.equal(link.dataset.builderStage,stage);assert.equal(link.dataset.taskId,groupId);h.builder.handleAction(link.dataset.action,link);assert.match(h.shows.at(-1)[0],new RegExp(stage));assert.ok(h.shows.at(-1)[1].includes('data-feat-id="'+source.id+'"'));h.builder.cancel();
+});
+
+test('completion checklist labels distinct standalone roots without inventing repeated-pick numbers',()=>{
+  const features=['first-root','second-root'].map((id,index)=>({id,name:'Standalone fixture '+(index+1),level:1,details:'Supply its detail.',choices:[],automation:{choices:[{key:'detail',label:'Root detail '+(index+1),type:'text',count:1}]}}));
+  const h=setup([],{races:[],classes:[localOwner('owner','Fixture owner',features)]}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});
+  const links=checklistActions(h.shows.at(-1)[1]);assert.equal(links.length,features.length);for(const feature of features){const link=links.find(button=>button.dataset.sourceId===feature.id);assert.ok(link);assert.doesNotMatch(link.text,/\bPick \d+/,'unrelated roots have no occurrence label');assert.equal(link.dataset.taskId,'source:'+feature.id);}h.builder.cancel();
+});
+
+test('completion checklist keeps a feat-granting root detail reachable beside its completed granted feat',()=>{
+  const rootFeature={id:'root-bonus',name:'Fixture bonus feat source',level:1,details:'Choose the root detail and a feat.',grantsFeat:1,choices:[],automation:{choices:[{key:'root-detail',label:'Root grant detail',type:'text',count:1}]}};
+  const feat={entryId:'complete-fixture-feat',name:'Complete fixture feat',group:'Fixture feats',details:{description:'No decisions required.',requirements:[]},automation:{repeatLimit:1,abilityIncrease:false,choices:[]}};
+  const h=setup([{key:'feats',entries:[feat]}],{races:[],classes:[localOwner('owner','Fixture owner',[rootFeature])]}),c=h.rules.enable(h.State.createCharacter());c.build.classId='owner';const featGroup=h.rules.derive(c).choices.find(group=>group.kind==='feat');assert.ok(featGroup);c.build.choices[featGroup.id]=[feat.entryId];assert.deepEqual(plain(h.rules.derive(c).featPlan.specs[rootFeature.id].missing),['Root grant detail']);
+  h.builder.start(c);h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});const link=checklistActions(h.shows.at(-1)[1]).find(button=>button.dataset.sourceId===rootFeature.id);assert.ok(link,'the root detail is reachable even though its granted feat group uses a different source type');assert.equal(link.dataset.builderStage,'Feats');assert.equal(link.dataset.taskId,featGroup.id);h.builder.handleAction(link.dataset.action,link);assert.ok(h.shows.at(-1)[1].includes('data-feat-id="'+rootFeature.id+'"'));h.builder.cancel();
+});
+
 test('named builder catalogs sort displayed names and archetypes retain level order with natural name ties',()=>{
   const classes=[localOwner('z','A source',[],{displayName:'Zulu',archetypeLevels:[4,7]}),localOwner('a','Z source',[],{displayName:'Alpha'})];
   const races=[{id:'rz',name:'Z ancestry',traits:[]},{id:'ra',name:'A ancestry',traits:[]}];

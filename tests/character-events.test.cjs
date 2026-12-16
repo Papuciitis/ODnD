@@ -834,6 +834,22 @@ test('builder tolerates a native pending select change during replacement and ke
  storage.clear();
 });
 
+test('completion checklist Review navigation reaches the missing option with keyboard focus and preserves cancel and incomplete save',()=>{
+ storage.clear();
+ const metadata={races:[],archetypes:[],classes:[{id:'checklist-owner',name:'Checklist fixture owner',hitDie:'d8',saves:[],proficiencies:{},archetypeLevels:[],features:[{id:'checklist-feature',name:'Checklist fixture feature',level:1,details:'Choose the printed options.',choices:[{id:'checklist-picks',label:'Choices',count:2,options:[{id:'ready-choice',name:'A ready choice',details:'Ready.'},{id:'pending-choice',name:'Z pending choice',details:'Choose its detail.'}]}]}]}],automation:{sources:{'pending-choice':{choices:[{key:'detail',label:'Pending fixture detail',type:'text',count:1}]}}}};
+ const seed=boot({metadata}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,catalog),c=rules.enable(State.createCharacter());c.id='checklist-event-fixture';c.name='Checklist event fixture';c.build.classId='checklist-owner';c.build.choices['checklist-picks']=['ready-choice','pending-choice'];
+ const source=rules.derive(c).featPlan.sources.find(source=>source.optionId==='pending-choice');assert.deepEqual(Array.from(rules.derive(c).featPlan.specs[source.id].missing),['Pending fixture detail']);
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const h=boot({metadata});h.flush();const before=storage.get(key);
+ h.action('builder').click();h.q('[data-builder-step="Review"]').click();
+ const link=h.q('[data-action="builder-review-choice"][data-source-id="'+source.id+'"]');assert.match(link.textContent,/Pending fixture detail/);link.click();
+ assert.match(h.q('[data-builder-task-heading]').textContent,/Checklist fixture feature/);assert.equal(h.document.activeElement,h.q('[data-builder-task-heading]'),'Review navigation focuses the owning task heading');
+ const detail=h.q('[data-builder-feat-choice][data-feat-id="'+source.id+'"][data-choice-key="detail"]');detail.focus();h.set(detail,'Completed fixture detail');assert.equal(h.document.activeElement,h.q('[data-builder-feat-choice][data-feat-id="'+source.id+'"][data-choice-key="detail"]'),'editing the detail preserves its control focus');
+ h.q('[data-builder-step="Review"]').click();assert.equal(h.document.querySelector('[data-action="builder-review-choice"][data-source-id="'+source.id+'"]'),null);
+ h.action('builder-cancel').click();assert.equal(storage.get(key),before,'cancel leaves saved bytes unchanged');
+ h.action('builder').click();h.q('[data-builder-step="Review"]').click();assert.ok(h.q('[data-action="builder-review-choice"][data-source-id="'+source.id+'"]'),'cancelled edits do not mark the saved choice complete');h.action('builder-finish').click();
+ const persisted=saved().characters.find(character=>character.id===c.id);assert.deepEqual(Array.from(rules.derive(persisted).featPlan.specs[source.id].missing),['Pending fixture detail'],'an incomplete supported build can still be saved');storage.clear();
+});
+
 test('hosted character starts with core rules, lazily opens spells, and restores saved rule references',async()=>{
  storage.clear();
  const h=boot({lazy:true});await delay(0);
