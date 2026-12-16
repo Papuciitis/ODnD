@@ -5,12 +5,14 @@ import {conditionMarkerLayout,conditionColor,conditionAbbreviation} from './cond
 import {travelLabel} from './travel.mjs';
 
 export class MapBoard {
-  constructor(canvas,{onSelect,onMove,onFog,onError,onContext}) {
+  constructor(canvas,{onSelect,onMove,onFog,onError,onContext,interactive=true}) {
     this.canvas=canvas;this.ctx=canvas.getContext('2d');Object.assign(this,{onSelect,onMove,onFog,onError,onContext});
     this.measureUnit='ft';
     this.templateConfig={shape:'circle',size:20,width:5,coneAngle:60,unit:'ft'};
     this.tool='select';this.brush=1;this.enabled=false;this.camera=null;this.selected=null;
     this.conditionNodes=new Map();this.travelNodes=new Map();this.pingNodes=new Map();this.animations=new Map();
+    this.interactive=interactive;
+    if(!interactive)return;
     if(canvas.parentElement && canvas.ownerDocument){
       this.conditionHost=canvas.ownerDocument.createElement('div');this.conditionHost.className='map-conditions';
       this.conditionHost.setAttribute('aria-label','Token conditions');canvas.parentElement.append(this.conditionHost);
@@ -73,8 +75,9 @@ export class MapBoard {
   }
   fit() {
     if(!this.view || !this.width || !this.height)return;
-    const s=this.view.scene,z=Math.max(.08,Math.min((this.width-40)/s.width,(this.height-110)/s.height));
-    this.camera={z,x:(this.width-s.width*z)/2,y:(this.height-s.height*z)/2+10};this.draw();
+    const s=this.view.scene,preview=this.interactive===false;
+    const z=preview?Math.min((this.width-24)/s.width,(this.height-24)/s.height):Math.max(.08,Math.min((this.width-40)/s.width,(this.height-110)/s.height));
+    this.camera={z,x:(this.width-s.width*z)/2,y:(this.height-s.height*z)/2+(preview?0:10)};this.draw();
   }
   zoom(factor,x=this.width/2,y=this.height/2) {
     if(!this.camera)return;

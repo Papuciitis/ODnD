@@ -3,11 +3,12 @@ import {MapBoard} from './board.mjs';
 import {TokenTools} from './token-tools.mjs';
 import {Slates} from './slates.mjs';
 import {campaignBackupJSON,readCampaignBackup} from './campaign-backup.mjs';
+import {SavedTablePreview} from './saved-table-preview.mjs';
 
 const $=id=>document.getElementById(id);
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const SESSION_KEY='vara.tabletop.sessions.v1';
-let tokenTools,slates,tokenPlacement=null;
+let tokenTools,slates,tokenPlacement=null,activePreview=null,lobbyGeneration=0;
 let view=null,selected=null,online=[],connected=false,pending=0,serverMode='',loadedAsset='',mapUrl=null,toastTimer,inspectorToken=null;
 function read(key,fallback) {try{return JSON.parse(localStorage.getItem(key)) ?? fallback;}catch{return fallback;}}
 function write(key,value) {try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
@@ -87,6 +88,8 @@ function receive(next,presence) {
   if(client.key)remember();
 }
 async function enter(next,key) {
+  lobbyGeneration++;
+  activePreview?.hide();activePreview=null;
   client.disconnect();client.id=next.id;client.key=key;view=null;selected=null;loadedAsset='';
   board.templatePreview=null;board.measure=null;board.measureAnchor=null;board.templateAnchor=null;tokenTools.menu.hidden=true;
   $('lobby').hidden=true;$('game').hidden=false;
@@ -224,12 +227,26 @@ async function copyLink(text,input) {
   catch {input.value=text;input.hidden=false;input.focus();input.select();notify('Select and copy the link from the field.');}
 }
 function savedTables() {
+  lobbyGeneration++;
+  activePreview?.destroy();activePreview=null;
   const records=sessions();$('saved-section').hidden=!records.length;
   $('saved-games').replaceChildren(...records.map(record=>{
     const name=record.name || 'Saved table',row=element('div','saved-table-row');
     const button=element('button','saved-table'),text=element('span'),actions=element('div','saved-table-actions');
     button.type='button';text.append(element('strong','',name),element('small','',record.role==='dm'?'Dungeon master':'Player'));button.append(text);
-    button.onclick=async()=>{try {client.setServer(record.server);if(await checkServer())await enter(await client.request(`/api/rooms/${record.id}/view`,{key:record.key}),record.key);}catch(error){lobbyError(error);}};
+    const preview=new SavedTablePreview(record,button,async()=>{
+      const generation=++lobbyGeneration;preview.open.disabled=true;
+      try {
+        const opening=new GameClient({});opening.setServer(record.server);
+        const health=await opening.request('/api/health');
+        if(health.service!=='vara-tabletop')throw new Error('This address is not an ODnD tabletop server.');
+        const next=await opening.request(`/api/rooms/${record.id}/view`,{key:record.key});
+        if(generation!==lobbyGeneration || !$('game').hidden)return;
+        client.setServer(opening.api);serverMode=health.mode;await enter(next,record.key);
+      }catch(error){if(generation===lobbyGeneration)lobbyError(error);}
+      finally {preview.open.disabled=false;}
+    });
+    button.onclick=()=>{lobbyGeneration++;const wasOpen=activePreview===preview;activePreview?.hide();activePreview=wasOpen?null:preview;if(!wasOpen)preview.show();};
     function forget() {
       const remaining=sessions().filter(saved=>!(saved.id===record.id && saved.server===record.server));
       if(!write(SESSION_KEY,remaining))throw new Error('This browser could not update your saved tables.');
@@ -256,10 +273,11 @@ function savedTables() {
       if(!confirm(`Remove “${name}” from this browser’s saved tables? The table stays on the server.${access}`))return;
       try {forget();} catch(error) {lobbyError(error);}
     };
-    actions.append(forgetButton);row.append(button,actions);return row;
+    actions.append(forgetButton);row.append(button,preview.element,actions);return row;
   }));
 }
 async function lobbyAction(callback) {
+  lobbyGeneration++;
   $('lobby-error').hidden=true;const name=$('nickname').value.trim();
   if(!name){$('nickname').reportValidity();return;}
   $('create-game').disabled=true;$('join-game').disabled=true;write('vara.tabletop.nickname',name);

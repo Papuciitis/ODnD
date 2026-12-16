@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-16 - Saved-table scene previews
+
+- Selecting a saved table now opens a compact preview of its latest map, token positions and current turn before entering the game. Use **Open table** to resume.
+- Previews use the saved player's access, including fog and hidden-token permissions, and refresh when reopened.
+
 ## 2026-12-16 - Restorable campaign backups
 
 - Aligned campaign export, browser file loading and server restore capacity. Large token collections and custom maps now round-trip through downloaded backups and HTTP imports.

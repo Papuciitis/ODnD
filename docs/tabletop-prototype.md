@@ -40,7 +40,9 @@ contextual roll flow, and resting refreshes casting resources after removing
 Fatigue. Character and monster sources retain their normal browser storage.
 
 The main screen contains create/join controls and tables remembered in this
-browser. **Remove from list** forgets this browser's saved access; it does not
+browser. Select a table to preview its latest scene, token positions and turn,
+then choose **Open table** to resume. Previews use that saved player's access
+and refresh from the server each time they open. **Remove from list** forgets this browser's saved access; it does not
 change the campaign. The DM's **Delete table** permanently removes the campaign
 and its uploaded map from the server after confirmation. Save a campaign backup
 first if you want to keep a copy. Failed server deletions keep the saved entry.
