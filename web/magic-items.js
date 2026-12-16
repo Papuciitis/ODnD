@@ -9,6 +9,7 @@
   const provenanceKey = key => /^(?:source_|original_|conversion_notes$)/.test(key);
   let overrides = new Map();
   let storageError = "";
+  let persistedSnapshot;
   const id = entry => String(entry.details?.id || JSON.stringify([entry.source || "", entry.group || "", entry.name]));
   function entryId(section, entry) {
     return globalThis.RuleIdentity.entryId(section,entry);
@@ -62,6 +63,7 @@
   }
   try {
     const saved = globalThis.localStorage?.getItem(storageKey);
+    persistedSnapshot = saved ?? null;
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed.version !== 1 || !Array.isArray(parsed.entries)) throw new Error("Unsupported item save.");
@@ -69,12 +71,25 @@
     }
   } catch (_) { storageError = "Saved item edits could not be loaded. Import a backup to recover them."; }
   function persist(next) {
+    let current;
     try {
       if (!globalThis.localStorage) throw new Error("Storage unavailable");
-      globalThis.localStorage.setItem(storageKey, JSON.stringify({version:1, entries:[...next].map(([id,entry]) => ({id,entry}))}));
+      current = globalThis.localStorage.getItem(storageKey);
+    } catch (_) {
+      overrides = next;
+      storageError = "This browser could not save item edits. Export a backup before closing this page.";
+      return false;
+    }
+    if (persistedSnapshot === undefined || current !== persistedSnapshot) {
+      throw new Error("Item saves changed in another tab. Copy your unsaved changes if needed, then reload this page before saving; the other tab's changes have been kept.");
+    }
+    overrides = next;
+    try {
+      const serialized = JSON.stringify({version:1, entries:[...next].map(([id,entry]) => ({id,entry}))});
+      globalThis.localStorage.setItem(storageKey, serialized);
+      persistedSnapshot = serialized;
       storageError = "";
     } catch (_) { storageError = "This browser could not save item edits. Export a backup before closing this page."; }
-    overrides = next;
     return !storageError;
   }
   function apply(section) {
@@ -289,7 +304,11 @@
     const sourceActions=node("div",undefined,"magic-actions");
     const restore=button("Restore source version",() => {
       if(!globalThis.confirm("Restore this item's original converted rules?"))return;
-      reset(entry);apply(section);changed();
+      try {
+        reset(entry);apply(section);
+        if(storageError){status.textContent=storageError;return;}
+        changed();
+      }catch(error){status.textContent=error.message;}
     });
     restore.className="button-link button-danger";
     sourceActions.append(button("Export source file",() => {

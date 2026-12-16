@@ -13,6 +13,24 @@ const panel=(block,key)=>block.byClass('monster-tab-panel').find(node=>node.attr
 const attr=(node,key)=>node.attributes[key]??node[key];
 const rulesText=block=>['traits','actions','magic','items'].map(key=>panel(block,key)?.textContent||'').join('');
 
+test('presentation preserves identical named rules in distinct action categories',()=>{
+  const {views,helpers}=setup(),strike={name:'Strike',description:'Deal 2d6 damage.'};
+  const source=entry(Object.fromEntries(['traits','actions','bonus_actions','reactions','legendary_actions','lair_actions'].map(key=>[key,[copy(strike)]])));
+  const before=JSON.stringify(source),shown=views.presentation(source.details);
+  for(const key of ['traits','actions','bonus_actions','reactions','legendary_actions','lair_actions'])assert.deepEqual(copy(shown[key]),[strike],key);
+  assert.equal(views.statblock(source,helpers).byClass('monster-rule-name').filter(node=>node.textContent==='Strike').length,6);
+  assert.equal(JSON.stringify(source),before);
+});
+
+test('presentation deduplicates complete records only within their own category',()=>{
+  const {views}=setup(),strike={name:'Strike',description:'Deal 2d6 damage.',cost:1,block_dc:12,options:{range:5,targets:1}};
+  const reordered={options:{targets:1,range:5},block_dc:12,cost:1,description:strike.description,name:strike.name};
+  const actions=[strike,reordered,{...strike,cost:2},{...strike,block_dc:14},{...strike,options:{range:10,targets:1}}],source=entry({actions});
+  const before=JSON.stringify(source),shown=views.presentation(source.details);
+  assert.deepEqual(copy(shown.actions),[strike,actions[2],actions[3],actions[4]]);
+  assert.equal(JSON.stringify(source),before);
+});
+
 test('Actions opens first when present and Traits is the next default',()=>{
   const {views,helpers}=setup();
   for(const [details,expected]of [[{traits:[{name:'Guard',description:'Protects its ground.'}],actions:[{name:'Claw',description:'Attack +4.'}]},'actions'],[{traits:[{name:'Guard',description:'Protects its ground.'}],spellcasting:{rules:'Cast Spark.'}},'traits'],[{spellcasting:{rules:'Cast Spark.'}},'magic']]){

@@ -1,5 +1,14 @@
 # Patch notes
 
+## 2026-12-16 - Audit repairs
+
+- Fixed manual sheets failing on spells with upgrade choices, and builder drafts failing when the starting class is cleared after editing class levels.
+- Kept ancestry and feat spells available after hosted reloads, preserved independent casting routes for the same spell, and made Review include every casting class's spell choices and capacity.
+- Corrected Throw weapon proficiency checks and made Relic's skill, tool or weapon-group training a single choice using its printed alternatives.
+- Preserved keyboard focus while builder controls refresh, with clear focus on the new stage or task during navigation.
+- Protected local magic-item edits from stale-tab saves, resets and imports. Distinct creature actions retain their action category, costs and other fields even when their prose matches.
+- Matched publication inventory checks to source review rejections and explicit reopening decisions.
+
 ## 2026-12-15 - Resilient test inputs
 
 - Removed remaining pagination assumptions from comparison tests and shared the creature-rendering browser fixture across related checks.

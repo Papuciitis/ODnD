@@ -232,6 +232,41 @@ class SiteValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'automationId.*missing-automation'):
             self.check()
 
+    def bind_ancestry_automation(self):
+        entry = self.sections[1]['entries'][0]
+        source = entry['entryId'] + ':automation'
+        definition = {'effects': [{'add': {'speed': 5}}]}
+        entry['automation'] = deepcopy(definition)
+        self.metadata['races'][0]['traits'] = [{'id': source, 'automationId': source,
+            'name': entry['name'], 'level': 1, 'details': '', 'choices': []}]
+        self.metadata['automation']['sources'][source] = definition
+        return source
+
+    def test_owner_level_ancestry_automation_source_resolves_its_generated_trait(self):
+        self.bind_ancestry_automation()
+        checker.check_owners(self.sections, self.metadata)
+
+    def test_ancestry_automation_suffix_requires_its_exact_declared_owner_binding(self):
+        source = self.bind_ancestry_automation()
+        sections, metadata = deepcopy(self.sections), deepcopy(self.metadata)
+        for invalid in ('suffix', 'nested', 'missing-declaration', 'missing-binding', 'wrong-trait', 'wrong-owner'):
+            with self.subTest(invalid=invalid):
+                self.sections, self.metadata = deepcopy(sections), deepcopy(metadata)
+                trait = self.metadata['races'][0]['traits'][0]
+                if invalid in {'suffix', 'nested', 'wrong-owner'}:
+                    replacement = {'suffix': source + '-extra', 'nested': source + '/choice',
+                                   'wrong-owner': 'class-lamp:automation'}[invalid]
+                    self.metadata['automation']['sources'][replacement] = self.metadata['automation']['sources'].pop(source)
+                    trait['id'] = trait['automationId'] = replacement
+                elif invalid == 'missing-declaration':
+                    del self.sections[1]['entries'][0]['automation']
+                elif invalid == 'missing-binding':
+                    del trait['automationId']
+                else:
+                    trait['id'] = source + '-other'
+                with self.assertRaisesRegex(ValueError, 'automation source has no current entry owner'):
+                    checker.check_owners(self.sections, self.metadata)
+
     def test_spell_slot_scaling_is_not_a_permanent_progression_owner(self):
         entry = {'entryId': 'spell-scaling', 'name': 'Scaling light', 'group': 'Practice spells',
                  'source': 'rules.yaml', 'details': {'effect': 'A test light.'},

@@ -1224,3 +1224,42 @@ entries:
     proficiencies:
     - 1 skill, tool, or weapon group of choice
     - "1 of mechanic’s, golemancer’s, smith’s, or artificer’s tools."
+    automation:
+      label: Training
+      choices:
+      - key: training-kind
+        label: Training kind
+        type: select
+        options:
+        - id: skill
+          name: Skill
+        - id: tool
+          name: Tool
+        - id: weapon-group
+          name: Weapon group
+      - key: training
+        label: Training proficiency
+        type: text
+        typeByChoice:
+          choice: training-kind
+          types:
+            skill: skill
+            tool: text
+            weapon-group: weapon-group
+      effects:
+      - choice: training
+        target: skills
+        amount: 1
+        when:
+          choice: training-kind
+          includes: skill
+      - choice: training
+        target: proficiencies.tools
+        when:
+          choice: training-kind
+          includes: tool
+      - choice: training
+        target: weaponGroups
+        when:
+          choice: training-kind
+          includes: weapon-group

@@ -1,0 +1,339 @@
+diff --git a/PATCH_NOTES.md b/PATCH_NOTES.md
+index e6e885c..6d9d0b6 100644
+--- a/PATCH_NOTES.md
++++ b/PATCH_NOTES.md
+@@ -1,5 +1,11 @@
+ # Patch notes
+ 
++## 2026-12-16 - Restorable campaign backups
++
++- Aligned campaign export, browser file loading and server restore capacity. Large token collections and custom maps now round-trip through downloaded backups and HTTP imports.
++- Use one 32 MB UTF-8 payload limit, checked before saving a growing campaign, and compact exports so downloadable files match request capacity. Indented backup files remain readable.
++- Failed map saves and imports remove their staged assets while retaining the previously saved campaign and map.
++
+ ## 2026-12-06 - Refresh the separate tabletop branch
+ 
+ - Brought the prototype up to the current rules and character client while retaining its rooms, private sheets, encounters, conditions, travel and event tools.
+diff --git a/docs/tabletop-prototype.md b/docs/tabletop-prototype.md
+index 5def471..b45b595 100644
+--- a/docs/tabletop-prototype.md
++++ b/docs/tabletop-prototype.md
+@@ -15,6 +15,9 @@ sheets to their tabletop tokens.
+   credentials are excluded from player updates by the server.
+ - Game changes save on the server; clients reconnect and request the latest state.
+ - Campaign JSON exports provide a backup independent of the hosting provider.
++- Campaign backups support up to 32 MB of compact UTF-8 JSON, including the map.
++  Changes that would exceed restore capacity are rejected before saving. Keep a
++  backup before removing content to make room; exported backups are never truncated.
+ - Selected/hovered tokens show a combined health overlay with an AC shield and
+   configurable extra bars. The larger utility panel below the map edits the same
+   resources used by the linked statblock.
+diff --git a/tabletop/server/room-service.mjs b/tabletop/server/room-service.mjs
+index 7e40ef8..392c993 100644
+--- a/tabletop/server/room-service.mjs
++++ b/tabletop/server/room-service.mjs
+@@ -1,5 +1,6 @@
+ import {VERSION,LIMITS,RoomError,copy,uid,secret,label,whole,hashKey,initialScene,
+   project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure} from '../shared/state.mjs';
++import {campaignBackupJSON} from '../web/campaign-backup.mjs';
+ 
+ export class MemoryStore {
+   constructor() { this.values=new Map(); }
+@@ -37,10 +38,27 @@ export class RoomService {
+     return {...guest,role:'player'};
+   }
+   async save(room) {
++    // Reject a growing campaign before committing a state that cannot be restored.
++    this.validateBackup(await this.campaignBackup(room),room);
+     room.revision++;
+     room.savedAt=new Date().toISOString();
+     await this.storage.put('room',room);
+   }
++  async campaignBackup(room) {
++    const mapDataUrl=room.scene.mapAsset==='sample' ? null : await this.storage.get(`asset:${room.scene.mapAsset}`);
++    return {format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
++      scene:project(room,{id:'dm',role:'dm'}).scene,mapDataUrl};
++  }
++  validateBackup(backup,room) {
++    try {
++      campaignBackupJSON(backup);
++      // Private player snapshots become unowned default-stat tokens on restore.
++      // Reserve that normalized size without changing the exported private view.
++      const scene=importedScene(copy(backup.scene));
++      if(backup.mapDataUrl)scene.mapAsset='00000000-0000-0000-0000-000000000000';
++      campaignBackupJSON({...backup,scene:project({...room,scene},{id:'dm',role:'dm'}).scene});
++    }catch(error){throw new RoomError(error.message);}
++  }
+   create(id,name,ownerName) {
+     return this.run(async()=>{
+       if (await this.storage.get('room')) throw new RoomError('This game already exists.',409);
+@@ -106,7 +124,7 @@ export class RoomService {
+         if(t.size<1)Object.assign(t,tokenFrom(t,room.scene));
+       }
+       addLog(room,{kind:'system',text:'The DM changed the map. Areas are concealed until revealed.'});
+-      await this.save(room);
++      try {await this.save(room);}catch(error){await this.storage.delete(`asset:${assetId}`);throw error;}
+       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
+       return project(room,actor);
+     });
+@@ -123,23 +141,21 @@ export class RoomService {
+   exportCampaign(key) {
+     return this.run(async()=>{
+       const room=await this.read();requireDM(await this.actor(room,key));
+-      const mapDataUrl=room.scene.mapAsset==='sample' ? null : await this.storage.get(`asset:${room.scene.mapAsset}`);
+-      const scene=project(room,{id:'dm',role:'dm'}).scene;
+-      return {format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,scene,mapDataUrl};
++      const backup=await this.campaignBackup(room);this.validateBackup(backup,room);return backup;
+     });
+   }
+   importCampaign(key,backup) {
+     return this.run(async()=>{
+       const room=await this.read(),actor=await this.actor(room,key);requireDM(actor);
+       if (!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION) throw new RoomError('Choose a version 1 Vara tabletop campaign backup.');
+-      if (JSON.stringify(backup).length>LIMITS.backup) throw new RoomError('This backup is too large.');
++      this.validateBackup(backup,room);
+       const scene=importedScene(backup.scene);
+       if (backup.mapDataUrl) validateImage(backup.mapDataUrl);
+       const oldAsset=room.scene.mapAsset;
+       if (backup.mapDataUrl) {scene.mapAsset=uid();await this.storage.put(`asset:${scene.mapAsset}`,backup.mapDataUrl);}
+       room.scene=scene;room.name=label(backup.name,'Imported game');room.recent=[];
+       addLog(room,{kind:'system',text:'Campaign restored. The DM can reassign tokens to the current players.'});
+-      await this.save(room);
++      try {await this.save(room);}catch(error){if(backup.mapDataUrl)await this.storage.delete(`asset:${scene.mapAsset}`);throw error;}
+       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
+       return project(room,actor);
+     });
+diff --git a/tabletop/shared/state.mjs b/tabletop/shared/state.mjs
+index 31778ba..31c6f0e 100644
+--- a/tabletop/shared/state.mjs
++++ b/tabletop/shared/state.mjs
+@@ -2,9 +2,10 @@ import {damagePlan} from '../web/damage.mjs';
+ import {snapToken} from '../web/grid.mjs';
+ import Conditions from '../../web/character-conditions.js';
+ import {createAdventure} from './adventure.mjs';
++import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
+ 
+ export const VERSION = 1;
+-export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:2000000,command:70000});
++export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:BACKUP_BYTES,command:70000});
+ 
+ export class RoomError extends Error {
+   constructor(message, status = 400) { super(message); this.status = status; }
+diff --git a/tabletop/web/app.mjs b/tabletop/web/app.mjs
+index 0df3b77..23495df 100644
+--- a/tabletop/web/app.mjs
++++ b/tabletop/web/app.mjs
+@@ -2,6 +2,7 @@ import {GameClient,apiAddress,randomKey,invitation} from './client.mjs';
+ import {MapBoard} from './board.mjs';
+ import {TokenTools} from './token-tools.mjs';
+ import {Slates} from './slates.mjs';
++import {campaignBackupJSON,readCampaignBackup} from './campaign-backup.mjs';
+ 
+ const $=id=>document.getElementById(id);
+ const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
+@@ -302,7 +303,7 @@ $('map-upload').onchange=async()=>{
+ };
+ $('export-campaign').onclick=async()=>{
+   try {
+-    const backup=await client.room('backup'),url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
++    const backup=await client.room('backup'),url=URL.createObjectURL(new Blob([campaignBackupJSON(backup)],{type:'application/json'}));
+     const a=element('a');a.href=url;a.download=(backup.name.replace(/[^\p{L}\p{N}-]+/gu,'_') || 'Vara')+'-campaign.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify('Campaign backup download started.');
+   }catch(error){notify(error.message,true);}
+ };
+@@ -310,8 +311,7 @@ $('import-campaign').onchange=async()=>{
+   const file=$('import-campaign').files[0];if(!file)return;
+   const roomId=client.id,roomKey=client.key;
+   try {
+-    if(file.size>2000000)throw new Error('This backup is too large for the prototype.');
+-    const backup=JSON.parse(await file.text());if(!confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
++    const backup=await readCampaignBackup(file);if(!confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
+     receive(await client.request(`/api/rooms/${roomId}/import`,{key:roomKey,body:backup}));notify('Campaign restored. Reassign tokens to your current players.');
+   }catch(error){notify(error.message,true);}finally{$('import-campaign').value='';}
+ };
+diff --git a/tabletop/web/campaign-backup.mjs b/tabletop/web/campaign-backup.mjs
+new file mode 100644
+--- /dev/null
++++ b/tabletop/web/campaign-backup.mjs
+@@ -0,0 +1,17 @@
++// Compact UTF-8 payloads share one capacity across the browser and both servers.
++export const BACKUP_BYTES=32000000;
++export const BACKUP_FILE_BYTES=BACKUP_BYTES*2;
++
++export function campaignBackupJSON(backup) {
++  const text=JSON.stringify(backup);
++  if(new TextEncoder().encode(text).byteLength>BACKUP_BYTES)throw new Error('This campaign exceeds the 32 MB backup limit.');
++  return text;
++}
++
++export async function readCampaignBackup(file) {
++  // Allow whitespace in older, indented exports; the request uses compact JSON.
++  if(file.size>BACKUP_FILE_BYTES)throw new Error('This backup file is too large.');
++  const backup=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
++  campaignBackupJSON(backup);
++  return backup;
++}
+diff --git a/tests/tabletop-backup-capacity.test.mjs b/tests/tabletop-backup-capacity.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/tabletop-backup-capacity.test.mjs
+@@ -0,0 +1,88 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
++import {roomRequest} from '../tabletop/server/protocol.mjs';
++import {LIMITS,tokenFrom} from '../tabletop/shared/state.mjs';
++import {campaignBackupJSON,readCampaignBackup} from '../tabletop/web/campaign-backup.mjs';
++
++async function largeCampaign() {
++  const service=new RoomService(new MemoryStore());
++  const dm=await service.create('0123456789abcdef','Large campaign','DM');
++  const statblock={type:'monster',rules:'R'.repeat(12000),notes:'N'.repeat(4000),
++    attacks:Array.from({length:48},(_,index)=>({name:'Attack '+index,damage:'1d6',notes:'A'.repeat(800)}))};
++  const command={type:'token.add',token:{name:'Full creature',kind:'monster',statblock}};
++  assert.ok(Buffer.byteLength(JSON.stringify(command))<70000);
++  for(let index=0;index<36;index++)await service.command(dm.key,command);
++  await service.uploadMap(dm.key,{dataUrl:'data:image/png;base64,'+'YWFh'.repeat(200000),width:800,height:600});
++  return {service,dm};
++}
++
++test('campaigns larger than the former import cap restore all exported tokens and map data',async()=>{
++  const {service,dm}=await largeCampaign();
++  const backup=await service.exportCampaign(dm.key);
++  assert.ok(Buffer.byteLength(JSON.stringify(backup))>2000000);
++  assert.equal(backup.scene.tokens.length,39);
++  const restored=await service.importCampaign(dm.key,backup);
++  const after=await service.exportCampaign(dm.key);
++  assert.equal(restored.scene.tokens.length,39);
++  assert.deepEqual(after.scene.tokens.map(token=>token.statblock),backup.scene.tokens.map(token=>token.statblock));
++  assert.equal(after.mapDataUrl,backup.mapDataUrl);
++  assert.equal(after.name,'Large campaign');
++});
++
++test('the HTTP backup route accepts its own large exported payload',async()=>{
++  const {service,dm}=await largeCampaign();
++  const request=(method,body)=>new Request('https://table.test/api/rooms/0123456789abcdef/'+(body?'import':'backup'),{
++    method,headers:{Authorization:'Bearer '+dm.key,'Content-Type':'application/json'},
++    ...(body?{body:JSON.stringify(body)}:{})});
++  const exported=await roomRequest(service,request('GET'),'backup');
++  assert.equal(exported.status,200);
++  const backup=await exported.json();
++  const restored=await roomRequest(service,request('POST',backup),'import');
++  assert.equal(restored.status,200,await restored.clone().text());
++  assert.equal((await restored.json()).scene.tokens.length,39);
++});
++
++test('downloaded and indented backup files above two megabytes reach the restore request intact',async()=>{
++  const {service,dm}=await largeCampaign();
++  const backup=await service.exportCampaign(dm.key);
++  for(const text of [campaignBackupJSON(backup),'\uFEFF'+JSON.stringify(backup,null,2)]){
++    const file=new Blob([text],{type:'application/json'});
++    assert.ok(file.size>2000000);
++    const parsed=await readCampaignBackup(file);
++    assert.deepEqual(parsed,backup);
++    assert.equal((await service.importCampaign(dm.key,parsed)).scene.tokens.length,39);
++  }
++});
++
++test('a scene exceeding restore capacity in UTF-8 bytes is rejected before persistence',async()=>{
++  const storage=new MemoryStore(),service=new RoomService(storage);
++  await service.create('0123456789abcdef','Capacity test','DM');
++  const before=await storage.get('room'),room=structuredClone(before),text='界';
++  const token=tokenFrom({name:'Full creature',kind:'monster',statblock:{type:'monster',
++    rules:text.repeat(12000),notes:text.repeat(4000),attacks:Array.from({length:64},()=>({
++      name:text.repeat(80),damage:text.repeat(240),notes:text.repeat(800)}))},
++    conditions:Array.from({length:64},(_,i)=>({custom:true,name:'Effect '+i,notes:text.repeat(600)}))},room.scene);
++  room.scene.tokens=Array.from({length:128},(_,i)=>({...structuredClone(token),id:'full-creature-'+i}));
++  const json=JSON.stringify(room.scene);
++  assert.ok(json.length<LIMITS.backup,'character count alone must not reject this fixture');
++  assert.ok(Buffer.byteLength(json)>LIMITS.backup,'UTF-8 request bytes exceed restore capacity');
++  await assert.rejects(service.save(room),/backup limit/);
++  assert.deepEqual(await storage.get('room'),before);
++});
++
++test('failed map saves and imports remove their staged assets and retain the saved campaign',async()=>{
++  class FailingStore extends MemoryStore {
++    async put(key,value){if(this.fail && key==='room')throw new Error('Storage write failed');return super.put(key,value);}
++  }
++  const storage=new FailingStore(),service=new RoomService(storage);
++  const dm=await service.create('0123456789abcdef','Atomic map','DM');
++  await service.uploadMap(dm.key,{dataUrl:'data:image/png;base64,YQ==',width:800,height:600});
++  const backup=await service.exportCampaign(dm.key),before=await storage.get('room'),keys=[...storage.values.keys()];
++  storage.fail=true;
++  await assert.rejects(service.uploadMap(dm.key,{dataUrl:'data:image/png;base64,Yg==',width:800,height:600}),/Storage write failed/);
++  assert.deepEqual([...storage.values.keys()],keys);
++  await assert.rejects(service.importCampaign(dm.key,backup),/Storage write failed/);
++  assert.deepEqual([...storage.values.keys()],keys);
++  assert.deepEqual(await storage.get('room'),before);
++});
+diff --git a/tests/tabletop-backup-restored-capacity.test.mjs b/tests/tabletop-backup-restored-capacity.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/tabletop-backup-restored-capacity.test.mjs
+@@ -0,0 +1,67 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
++import {LIMITS,tokenFrom,importedScene} from '../tabletop/shared/state.mjs';
++
++const byteLength=value=>Buffer.byteLength(JSON.stringify(value));
++
++async function nearCapacityCampaign() {
++  const storage=new MemoryStore(),service=new RoomService(storage);
++  const dm=await service.create('0123456789abcdef','Near capacity','DM');
++  const guest=await service.join('b'.repeat(64),'Player');
++  const own=guest.scene.tokens.find(token=>token.ownerId===guest.self.id);
++  await service.command('b'.repeat(64),{type:'token.stats',id:own.id,
++    statblock:{type:'character',sourceId:'PRIVATE-SHEET-REFERENCE',notes:'PRIVATE-PLAYER-NOTES',rules:'PRIVATE-PLAYER-RULES'}});
++  const mapDataUrl='data:image/png;base64,YQ==';
++  await service.uploadMap(dm.key,{dataUrl:mapDataUrl,width:800,height:600});
++  const room=await service.read(),privateToken=room.scene.tokens.find(token=>token.id===own.id),count=40;
++  const raw={name:'Full creature',kind:'monster',statblock:{type:'monster',rules:'界'.repeat(12000),notes:'界'.repeat(4000),
++    attacks:Array.from({length:64},()=>({name:'界'.repeat(80),damage:'界'.repeat(240),notes:''}))},
++    conditions:Array.from({length:64},(_,i)=>({custom:true,name:'Effect '+i,notes:'界'.repeat(600)}))};
++  function setTokens(attackNotesLength) {
++    const source=structuredClone(raw);
++    for(const attack of source.statblock.attacks)attack.notes='界'.repeat(attackNotesLength);
++    const token=tokenFrom(source,room.scene);
++    room.scene.tokens=[...Array.from({length:count},(_,i)=>({...structuredClone(token),id:'full-creature-'+i})),privateToken];
++  }
++  setTokens(0);
++  room.scene.notes=Array.from({length:4},(_,i)=>({id:'filler-note-'+i,title:'Capacity filler',text:'',shared:false}));
++  const initial=byteLength(await service.campaignBackup(room)),target=LIMITS.backup-1;
++  const step=count*64*Buffer.byteLength('界'),attackNotesLength=Math.floor((target-8192-initial)/step);
++  assert.ok(attackNotesLength>=0&&attackNotesLength<=800,'all attack notes stay within their supported bound');
++  setTokens(attackNotesLength);
++  let remaining=target-byteLength(await service.campaignBackup(room));
++  for(const note of room.scene.notes){const count=Math.min(8000,remaining);note.text='A'.repeat(count);remaining-=count;}
++  assert.equal(remaining,0,'four legal campaign notes fill the boundary exactly');
++  return {storage,service,dm,room,privateToken,mapDataUrl};
++}
++
++test('capacity includes restored private-token defaults before persistence and smaller backups still roundtrip privately',async()=>{
++  const {storage,service,dm,room,privateToken,mapDataUrl}=await nearCapacityCampaign();
++  const candidate=await service.campaignBackup(room);
++  assert.equal(byteLength(candidate),LIMITS.backup-1);
++  const normalized=importedScene(candidate.scene);
++  // Custom maps receive a fresh UUID during the actual restore.
++  normalized.mapAsset=room.scene.mapAsset;
++  const restoredCandidate=await service.campaignBackup({...room,scene:normalized});
++  assert.ok(byteLength(restoredCandidate)>LIMITS.backup,'restored default stats enlarge the redacted projection');
++  const before=await storage.get('room');
++  await assert.rejects(service.save(room),/backup limit/);
++  assert.deepEqual(await storage.get('room'),before,'an unrestorable candidate must not replace the saved campaign');
++
++  room.scene.notes[0].text=room.scene.notes[0].text.slice(0,-4096);
++  await service.save(room);
++  const backup=await service.exportCampaign(dm.key);
++  assert.ok(byteLength(backup)>LIMITS.backup-8192,'the valid roundtrip remains near capacity');
++  assert.equal(backup.scene.tokens.length,41);
++  assert.equal(backup.scene.tokens.find(token=>token.id===privateToken.id).statblock,null);
++  assert.doesNotMatch(JSON.stringify(backup),/PRIVATE-SHEET-REFERENCE|PRIVATE-PLAYER-NOTES|PRIVATE-PLAYER-RULES/);
++  const restored=await service.importCampaign(dm.key,backup);
++  assert.equal(restored.scene.tokens.length,41);
++  assert.deepEqual(restored.scene.tokens.filter(token=>token.id!==privateToken.id).map(token=>token.statblock),
++    backup.scene.tokens.filter(token=>token.id!==privateToken.id).map(token=>token.statblock));
++  assert.equal(restored.scene.tokens.find(token=>token.id===privateToken.id).statblock,null);
++  assert.doesNotMatch(JSON.stringify(restored),/PRIVATE-SHEET-REFERENCE|PRIVATE-PLAYER-NOTES|PRIVATE-PLAYER-RULES/);
++  assert.deepEqual(restored.scene.notes,backup.scene.notes);
++  assert.equal(await service.mapAsset(dm.key,restored.scene.mapAsset),mapDataUrl);
++});

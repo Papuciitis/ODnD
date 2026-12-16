@@ -171,12 +171,13 @@
     if(typeof d.additional_rules==="string"&&(!extra.length||/Human names:|Dwarf names:/i.test(extra.join(" "))))delete d.additional_rules;
     if(/^\d+$/.test(String(d.speed||"")))d.speed+=" ft.";
     if(typeof d.senses==="string")d.senses=d.senses.replace(/ \(untrained default; special senses not recorded\)/g,"");
-    const seen=new Set();
+    const ordered=value=>Array.isArray(value)?value.map(ordered):object(value)?Object.fromEntries(Object.keys(value).sort().map(key=>[key,ordered(value[key])])):value;
     for(const key of ["traits","actions","bonus_actions","reactions","legendary_actions","lair_actions"]){
       if(!d[key])continue;
+      const seen=new Set();
       d[key]=records(d[key]).filter(row=>{if(typeof row.description==="string")row.description=row.description.replace(/Existing SRD [^.]+ supplies [^.]+\./g,"").trim();
         row.name=String(row.name||"").replace(/\s*[–—-]\s*(?:existing )?[^–—]+ alternative$/i,"");
-        const signature=normalize(row.name)+"|"+normalize(row.description);if(seen.has(signature))return false;seen.add(signature);return true;});
+        const signature=JSON.stringify(ordered({...row,name:normalize(row.name),description:normalize(row.description)}));if(seen.has(signature))return false;seen.add(signature);return true;});
     }
     return d;
   }

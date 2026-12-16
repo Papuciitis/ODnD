@@ -1,0 +1,64 @@
+{
+  "verified_at": "2026-12-16T15:19:57.518938+00:00",
+  "status": "passed",
+  "main_branch": "codex/fix-audit-2026-12-16",
+  "main_base_commit": "e41aec62fa84dadbef4c6e3f1bdef44075f14971",
+  "prototype_branch": "codex/fix-tabletop-backup-2026-12-16",
+  "prototype_base_commit": "84c7759192a5d12602c324887626d5aa8c561a4a",
+  "catalog_version": "catalog-824d6d3b1f65",
+  "client_version": "client-c8dab0833c75",
+  "total_tests_passed": 2113,
+  "suites": [
+    {
+      "name": "Python regressions",
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests",
+      "tests": 790,
+      "passed": 790,
+      "failed": 0,
+      "exit_code": 0,
+      "seconds": 861.835
+    },
+    {
+      "name": "JavaScript regressions",
+      "command": "node --test tests/*.test.cjs",
+      "working_directory": ".",
+      "tests": 1216,
+      "passed": 1216,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 1110.2359842
+    },
+    {
+      "name": "Tabletop regressions",
+      "command": "node --test --test-concurrency=1 tests/tabletop-*.test.mjs",
+      "working_directory": ".task-tools/tabletop-prototype",
+      "tests": 107,
+      "passed": 107,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 36.8140315
+    }
+  ],
+  "publication": "Validated built site: 13 sections, 2565 entries, 28 pages",
+  "main_and_prototype_builds": "passed",
+  "live_class_level_cases_passed": 144,
+  "original_engine_scenarios_passed": 3,
+  "previous_ancestry_rule_values_preserved": true,
+  "independent_reviews": "approved",
+  "ci_workflows_changed": false,
+  "deployed_current_repairs": false,
+  "native_browser_verification": "Blocked: browser webview attachment timed out; DOM focus interactions and source review passed.",
+  "timing_evidence": "deployment-timing.json",
+  "prototype_patch": "tabletop-backup-fix.patch",
+  "notes": [
+    "Controlled regressions reproduced failures before implementation.",
+    "Legacy exact-heading assertions and duplicate live ownership/review policy were aligned without relaxing their behavioral checks.",
+    "Ordinary content publication remains independent of long regression suites.",
+    "Earlier Python runs were stopped after identifying stale policy; final Python run passed all790.",
+    "An initial parallel tabletop run timed out one transport test; final107 tests passed with sequential file scheduling and unchanged timeouts."
+  ]
+}

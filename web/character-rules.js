@@ -150,7 +150,7 @@
     }
 
     function deriveCore(input,featPlan={},spellUnlocks={}) {
-      const c = normalizeCharacter(input), build = c.build || {}, enabled = !!build.enabled;
+      const c = normalizeCharacter(input), build = {choices:{},...c.build}, enabled = !!build.enabled;
       const race = enabled ? races.find(r=>r.id===build.raceId) : null;
       const cls = enabled ? classes.find(r=>r.id===build.classId) : null;
       const classProgressions=enabled?State.classLevels(c).map(row=>({...row,cls:classes.find(item=>item.id===row.id)})).filter(row=>row.cls):[];
@@ -483,10 +483,12 @@
       }
       for (const [key,rank] of Object.entries(combined.skills)) skillRanks[key]=Math.max(rank,skillRanks[key] || 0);
       // Ancestry skill choices are independent of class skills and manual training.
-      const raceSkillText=(race?.proficiencies || []).join(' ');
+      // Mixed training alternatives are source-owned choices, not an extra skill.
+      const raceSkillTexts=(race?.proficiencies || []).filter(text=>!/\bskills?\s*,\s*tools?\s*,?\s*or\s+weapon groups?\b/i.test(text));
+      const raceSkillText=raceSkillTexts.join(' ');
       const countMatch=raceSkillText.match(/(\d+|one|two|three)\s+skills?\b/i) || raceSkillText.match(/\b(\d+)\s+of\s+(?:athletics|survival|intimidation|religion|deception)/i);
       const raceSkillCount=countMatch ? ({one:1,two:2,three:3}[countMatch[1].toLowerCase()] || Number(countMatch[1])) : 0;
-      const skillText=(race?.proficiencies || []).find(t=>/\bskills?\b/i.test(t) || /\b\d+\s+of\s+(?:athletics|survival)/i.test(t)) || '';
+      const skillText=raceSkillTexts.find(t=>/\bskills?\b/i.test(t) || /\b\d+\s+of\s+(?:athletics|survival)/i.test(t)) || '';
       const raceSkillOptions=/\bfrom\b|^\d+\s+of\b/i.test(skillText)?Object.keys(skillAbilities).filter(k=>skillText.toLowerCase().replace('handle-animal','animal handling').includes(k.toLowerCase())):Object.keys(skillAbilities);
       const raceSkillRank=/\bexpertise\b/i.test(skillText)?2:1;
       for (const skill of unique(build.raceSkills || []).filter(k=>raceSkillOptions.includes(k)).slice(0,raceSkillCount)) skillRanks[skill]=Math.max(raceSkillRank,skillRanks[skill] || 0);
@@ -683,7 +685,7 @@ if(plan.signature===signature || !plan.sources.length){result.featPlan=plan;resu
       if(d.background)c.background=globalThis.RuleIdentity.label(d.background);
       c.subclass=d.eligibleArchetypes.map(a=>globalThis.RuleIdentity.label(a)).join(', ');
       const granted=d.featPlan?.spells || [];c.spells=c.spells.filter(row=>!row.featSource || granted.some(item=>item.id===row.id));
-      for(const row of granted){const existing=c.spells.find(item=>item.id===row.id);if(existing)Object.assign(existing,{entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility});else if(!c.spells.some(item=>item.entryId===row.entryId))c.spells.push({...row});}
+      for(const row of granted){const existing=c.spells.find(item=>item.id===row.id);if(existing)Object.assign(existing,{entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility});else c.spells.push({...row});}
       if(!d.restPools.length && d.cls?.hitDie)c.restDice.die=d.cls.hitDie;
       c=(d.castings?.length?d.castings:d.casting?[d.casting]:[]).reduce((saved,casting)=>globalThis.CharacterCasting.reconcile(saved,casting),c);
       return globalThis.CharacterActions?globalThis.CharacterActions.reconcile(c,globalThis.CharacterActions.derive(c,d)):c;

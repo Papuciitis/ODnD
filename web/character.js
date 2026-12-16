@@ -3,6 +3,13 @@
 (async () => {
   const ruleName=globalThis.RuleIdentity.label;
   const loader = globalThis.DndCatalog;
+  function showLoadFailure(error) {
+    const main = document.querySelector(".sheet-shell");
+    main.inert = false;
+    main.innerHTML = '<section class="panel"><h1>Character rules could not load</h1><p id="load-error"></p><p><a id="retry-rules" class="button" href="character.html">Retry</a> <a class="button" href="offline/character.html">Open portable copy</a></p></section>';
+    document.getElementById("load-error").textContent = error.message;
+    if (error.code === "RULES_UPDATED") document.getElementById("retry-rules").textContent = "Reload latest rules";
+  }
   if (loader) {
     document.querySelector(".sheet-shell").inert = true;
     document.querySelector(".app-header").inert = true;
@@ -14,11 +21,7 @@
       globalThis.DND_RULES_VERSION = loader.version;
       loader.pinVersion?.();
     } catch (error) {
-      const main = document.querySelector(".sheet-shell");
-      main.inert = false;
-      main.innerHTML = '<section class="panel"><h1>Character rules could not load</h1><p id="load-error"></p><p><a id="retry-rules" class="button" href="character.html">Retry</a> <a class="button" href="offline/character.html">Open portable copy</a></p></section>';
-      document.getElementById("load-error").textContent = error.message;
-      if (error.code === "RULES_UPDATED") document.getElementById("retry-rules").textContent = "Reload latest rules";
+      showLoadFailure(error);
       return;
     }
     document.getElementById("save-status").textContent = "Autosaves on this device";
@@ -70,6 +73,8 @@
   function referenceSections(characters) {
     const keys = new Set();
     if(characters.some(sheet=>sheet.conditions?.length))keys.add('conditions');
+    // Builder choices can project spells even when no spell row has been saved yet.
+    if(characters.some(sheet=>sheet.build?.enabled) && globalThis.DND_CATALOG.some(section=>section.key==='spells'))keys.add('spells');
     for (const sheet of characters) for (const list of [sheet.spells, sheet.features, sheet.inventory]) {
       for (const item of list || []) {
         try { const key = JSON.parse(item.entryId)[0]; if (globalThis.DND_CATALOG.some(section => section.key === key)) keys.add(key); } catch {}
@@ -1180,8 +1185,16 @@
   window.addEventListener("pagehide", flushAndPersist);
   document.addEventListener("visibilitychange", () => { if (document.hidden) flushAndPersist(); });
   load();
+  if (loader) {
+    try {
+      await Promise.all(referenceSections(library).map(key => loader.loadSection(key)));
+      refreshCatalog();
+    } catch (error) {
+      showLoadFailure(error);
+      return;
+    }
+  }
   character = Rules.reconcile(character);
-  if (loader) await withSections(referenceSections(library), () => {});
   if(character.build?.enabled)healthAdjustment.pool='auto';
   render();
   persist();

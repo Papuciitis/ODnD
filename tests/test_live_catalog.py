@@ -1,5 +1,5 @@
 """Current authored content is validated by its declarations, not old examples."""
-from collections import Counter, defaultdict
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -10,51 +10,8 @@ import yaml
 
 from odnd.catalog.compiler import compile_data
 from odnd.character.character_rules import compile_character_rules
+from odnd.check_site import check_owners, declared_inventory
 from tests.fixture_data import DATA_ROOT, REPO_ROOT
-from odnd.reviews.review_feedback import load_feedback
-
-
-def declared_inventory(data_root):
-    result = Counter()
-    feedback = load_feedback(data_root.parent) or {}
-    folded = defaultdict(list)
-    for (source, group, name), response in feedback.items():
-        folded[source, group, name.lower()].append(response)
-
-    def embedded(value):
-        if isinstance(value, dict):
-            for summon in value.get('summons', []):
-                if isinstance(summon, dict) and isinstance(summon.get('monster'), dict):
-                    yield summon['monster']['name'].strip()
-            for child in value.values():
-                yield from embedded(child)
-        elif isinstance(value, list):
-            for child in value:
-                yield from embedded(child)
-
-    for path in sorted(data_root.rglob('*')):
-        if not path.is_file() or path.suffix.lower() not in {'.yaml', '.yml'}:
-            continue
-        raw = yaml.load(path.read_text(encoding='utf-8-sig'), Loader=yaml.BaseLoader)
-        for document in raw if isinstance(raw, list) else [raw]:
-            if not isinstance(document, dict) or not isinstance(document.get('entries'), list):
-                continue
-            for entry in document['entries']:
-                if document['section'] == 'geomancy-review':
-                    source = path.relative_to(data_root).as_posix()
-                    identity = (source, entry.get('group', document.get('group', '')).strip(), entry['name'].strip())
-                    candidates = folded[identity[0], identity[1], identity[2].lower()]
-                    response = feedback.get(identity) or (candidates[0] if len(candidates) == 1 else {})
-                    if response.get('decision') in {'approved', 'rejected'}:
-                        continue  # Explicitly resolved reviews remain source evidence.
-                    review = entry.get('review')
-                    if (isinstance(review, dict) and review.get('status') == 'rejected'
-                            and response.get('decision') != 'more-review'):
-                        continue
-                result[document['section'], path.relative_to(data_root).as_posix(), entry['name'].strip()] += 1
-                for name in embedded(entry):
-                    result['monsters', path.relative_to(data_root).as_posix(), name] += 1
-    return result
 
 
 def compiled_inventory(sections):
@@ -118,10 +75,7 @@ class LiveCatalogTests(unittest.TestCase):
                     self.assertEqual(current['name'], owner['name'])
 
     def test_all_current_automatic_effects_belong_to_existing_entries_or_options(self):
-        entries = [entry['entryId'] for section in self.sections for entry in section['entries']]
-        for source in self.metadata['automation']['sources']:
-            with self.subTest(source=source):
-                self.assertTrue(any(source == entry or source.startswith(entry + '/') for entry in entries))
+        check_owners(self.sections, self.metadata)
 
     def test_current_workbook_alias_targets_resolve_after_spell_renames(self):
         spells = {(entry['group'], entry['name']) for section in self.sections

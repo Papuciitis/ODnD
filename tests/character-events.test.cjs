@@ -44,18 +44,18 @@ function boot(options={}){
   querySelector(s){return this.find(n=>n.matches(s));}
   querySelectorAll(s){const all=[];for(const c of this.children){if(c.matches(s))all.push(c);all.push(...c.querySelectorAll(s));}return all;}
   getElementById(id){return this.find(n=>n.id===id);}
-  focus(){document.activeElement=this;}showModal(){this.open=true;}close(){this.open=false;fire(this,'close');}
+  focus(){document.activeElement=this;}setSelectionRange(start,end,direction='none'){this.selectionStart=start;this.selectionEnd=end;this.selectionDirection=direction;}showModal(){this.open=true;}close(){this.open=false;fire(this,'close');}
   click(){if(this.localName==='a')downloads.push({name:this.download,blob:blobData.get(this.href)});fire(this,'click');}
  }
  function parse(src,root){const stack=[root];for(const match of src.matchAll(/<[^>]+>|[^<]+/gs)){const v=match[0];if(v.startsWith('<!'))continue;if(v.startsWith('</')){stack.pop();continue;}if(v[0]!=='<'){stack.at(-1)._text=(stack.at(-1)._text||'')+decode(v);continue;}const tag=v.match(/^<([\w-]+)/)[1].toLowerCase(),attrs={};for(const m of v.slice(tag.length+1,-1).matchAll(/([-\w:]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/g)){attrs[m[1]]=decode(m[2]??m[3]??m[4]??'');}const n=new E(tag,attrs);stack.at(-1).append(n);if(!voids.has(tag)&&!v.endsWith('/>'))stack.push(n);}}
  document=new E('document');parse(source,document);document.body=document.querySelector('body');document.createElement=t=>new E(t);document.activeElement=document.body;context.document=document;context.window=new E('window');context.window.print=()=>{};
  const requests=[];
  if(options.lazy){
-  const sections=catalog.map(section=>({...section,entries:[]}));const loaded=new Set();
+  const sections=fixtureCatalog.map(section=>({...section,entries:[]}));const loaded=new Set();
   context.DND_CATALOG=sections;
   context.DndCatalog={ready:Promise.resolve(sections),version:'test-rules',isLoaded:key=>loaded.has(key),
-   async loadBuilder(){requests.push('builder');return {};},
-   async loadSection(key){requests.push(key);if(options.delay)await options.delay(key);const section=sections.find(item=>item.key===key);section.entries=catalog.find(item=>item.key===key).entries;loaded.add(key);return section;}};
+   async loadBuilder(){requests.push('builder');return options.metadata||{};},
+   async loadSection(key){requests.push(key);if(options.delay)await options.delay(key);const section=sections.find(item=>item.key===key);section.entries=fixtureCatalog.find(item=>item.key===key).entries;loaded.add(key);return section;}};
  }
  if(options.updates){
   context.location={reloads:0,reload(){this.reloads++;}};
@@ -704,6 +704,95 @@ test('Cleric whole-slot casting respects the chosen spell level and features sor
  assert.equal(available(),'2');assert.match(h.q('#toast').textContent,/Not enough/);
  const levels=h.q('#pane-features').querySelectorAll('summary').map(n=>n.textContent.match(/· level (\d+)/)?.[1]).filter(Boolean).map(Number);
  assert.ok(levels.length);assert.deepEqual(levels,[...levels].sort((a,b)=>a-b));assert.equal(h.q('#feature-sort').value,'level-asc');
+ storage.clear();
+});
+
+function grantedFixtureCharacter(h,metadata,kind='ancestry') {
+ const rules=h.context.CharacterRules.create(metadata,catalog),State=h.context.CharacterState;
+ let c=rules.enable(State.normalizeCharacter({id:'hosted-'+kind,level:3,abilities:{int:16}}));
+ c.build.classId=metadata.classes.find(cls=>cls.name===(kind==='ancestry'?'Fighter':'Wizard')).id;
+ c.build.raceId=metadata.races.find(race=>race.name===(kind==='ancestry'?'elf':'Human')).id;
+ let d=rules.derive(c),group=kind==='ancestry'?d.choices.find(group=>/elven traits/i.test(group.featureName)):d.choices.find(group=>group.kind==='feat');
+ const selected=group.options.find(option=>new RegExp(kind==='ancestry'?'^Arcane intuition$':'^Arcane insight$','i').test(option.name));
+ assert.ok(selected,'the frozen fixture contains the spell-granting option');c.build.choices[group.id]=[selected.id];
+ d=rules.derive(c);const source=d.featPlan.sources.find(source=>source.name===selected.name),spec=d.featPlan.specs[source.id];
+ c.build.featChoices[source.id]=Object.fromEntries(spec.fields.filter(field=>field.options?.length).map(field=>[field.key,[field.options[0].id]]));
+ c=rules.reconcile(c);assert.ok(c.spells.some(row=>row.featSource===source.id));
+ return {character:c,rules,source};
+}
+
+test('manual sheets add, reload and import upgrade spells with the full fixture metadata',async()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,profile=metadata.spellProgressions.find(profile=>profile.levels?.includes(1) && profile.options?.length);
+ assert.ok(profile);let h=boot({metadata});
+ h.action('catalog','[data-kind="spells"]').click();h.set(h.q('#catalog-query'),profile.name,false);
+ const add=h.q('#catalog-results').querySelectorAll('[data-action="add-catalog"]').find(node=>node.dataset.entryId===profile.entryId);assert.ok(add);add.click();h.action('close-dialog').click();
+ assert.equal(saved().characters[0].build,undefined);assert.equal(saved().characters[0].spells[0].entryId,profile.entryId);
+ h=boot({metadata});assert.ok(h.q('#pane-spells').textContent.includes(profile.name));assert.match(h.q('#pane-spells').textContent,/Current upgrades/);
+ h.action('export').click();const text=await h.downloads.at(-1).blob.text(),backup=h.q('#backup-input');backup.files=[{size:text.length,text:async()=>text}];h.fire(backup,'change');await delay(0);
+ assert.equal(saved().characters.length,2);const imported=saved().characters.find(character=>character.id===saved().activeId);
+ assert.equal(imported.build,undefined);assert.equal(imported.spells[0].entryId,profile.entryId);assert.ok(h.q('#pane-spells').textContent.includes(profile.name));
+ h=boot({metadata});assert.ok(h.q('#pane-spells').textContent.includes(profile.name));storage.clear();
+});
+
+test('hosted reconciliation waits for ancestry and feat grants, including choices with no saved spell rows',async()=>{
+ const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata;
+ for(const kind of ['ancestry','feat'])for(const savedRows of [true,false]){
+  storage.clear();const seed=boot({metadata}),{character:c}=grantedFixtureCharacter(seed,metadata,kind),names=c.spells.map(row=>row.name);
+  if(!savedRows)c.spells=[];
+  storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+  let release;const pending=new Promise(resolve=>{release=resolve;});
+  const h=boot({metadata,lazy:true,delay:key=>key==='spells'?pending:Promise.resolve()});await delay(0);
+  assert.ok(h.requests.includes('spells'),'builder spell choices require the spell section even without saved projection rows');
+  assert.equal(h.q('.sheet-shell').inert,true,'the sheet stays unavailable while required rules load');
+  release();await delay(0);assert.equal(h.q('.sheet-shell').inert,false);
+  for(const name of names)assert.ok(h.q('#pane-spells').textContent.includes(name),kind+' grants appear on the first render');
+ }
+ storage.clear();
+});
+
+test('failed hosted spell references preserve the save and retry before reconciliation',async()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,seed=boot({metadata}),{character:c}=grantedFixtureCharacter(seed,metadata);
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const before=storage.get(key);
+ const failed=boot({metadata,lazy:true,delay:key=>key==='spells'?Promise.reject(new Error('Spell download failed')):Promise.resolve()});await delay(0);
+ assert.match(failed.q('.sheet-shell').textContent,/Character rules could not load.*Spell download failed/s);
+ assert.ok(failed.q('#retry-rules'));assert.equal(storage.get(key),before);
+ const retry=boot({metadata,lazy:true});await delay(0);
+ assert.equal(retry.q('.sheet-shell').inert,false);assert.ok(retry.q('#pane-spells').textContent.includes(c.spells[0].name));
+ storage.clear();
+});
+
+test('Review reports every casting class and independently granted spells without requiring completion to save',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({metadata}),{character:c,rules}=grantedFixtureCharacter(h,metadata);
+ const sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer'),druid=metadata.classes.find(cls=>cls.name==='Druid'),Casting=h.context.CharacterCasting;
+ c.level=2;c.build.classId=sorcerer.id;c.build.classOrder=[sorcerer.id,druid.id];
+ const d=rules.derive(c),selection=Casting.spellSelection(c,Casting.classView(d,sorcerer.id),catalog);
+ const chosen=[...selection.eligible.filter(entry=>Casting.spellInfo(entry).cantrip).slice(0,selection.cantripLimit),...selection.eligible.filter(entry=>!Casting.spellInfo(entry).cantrip).slice(0,selection.spellLimit)];
+ c.spells.push(...chosen.map((entry,index)=>({id:'class-spell-'+index,entryId:Casting.spellId(entry),name:entry.name,classId:sorcerer.id,prepared:true})));
+ const grantName=c.spells.find(row=>row.featSource).name;
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));const ui=boot({metadata});ui.action('builder').click();ui.q('[data-builder-step="Review"]').click();
+ const text=ui.q('#dialog-body').textContent;
+ assert.match(text,/Druid: Choose \d+ more spells/);assert.match(text,/Druid: Choose \d+ more cantrips/);assert.doesNotMatch(text,/Sorcerer: Choose \d+ more (?:spells|cantrips)/);
+ assert.match(text,/Sorcerer.*casting capacity/);assert.match(text,/Druid.*casting capacity/);assert.ok(text.includes(grantName));
+ const first=text;ui.q('[data-builder-step="Spells"]').click();ui.set(ui.q('[data-builder-casting-class]'),druid.id);ui.q('[data-builder-step="Review"]').click();assert.equal(ui.q('#dialog-body').textContent,first,'Review is independent of the selected casting workspace');
+ ui.action('builder-finish').click();assert.equal(saved().characters[0].build.classId,sorcerer.id);
+ storage.clear();
+});
+
+test('builder rerenders preserve the focused control and selection while navigation focuses its heading',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({metadata});h.action('builder').click();
+ const ancestry=h.q('[data-builder-path="build.raceId"]');ancestry.focus();h.set(ancestry,metadata.races.find(race=>race.name==='elf').id);
+ assert.equal(ancestry.isConnected,false);assert.ok(h.document.activeElement===h.q('[data-builder-path="build.raceId"]'),'restore the focused ancestry select');
+ const name=h.q('[data-builder-path="name"]');name.focus();name.value='A selected name';name.setSelectionRange(2,7,'backward');h.fire(name,'change');
+ const replacement=h.q('[data-builder-path="name"]');assert.ok(h.document.activeElement===replacement,'restore the focused name input');assert.equal(replacement.value,'A selected name');
+ assert.deepEqual([replacement.selectionStart,replacement.selectionEnd,replacement.selectionDirection],[2,7,'backward']);
+ h.q('[data-builder-step="Class"]').click();assert.ok(h.document.activeElement===h.q('[data-builder-stage-heading]'),'stage navigation focuses the stage heading');
+ assert.equal(h.document.activeElement.textContent,'Class');
+ h.set(h.q('[data-builder-path="build.classId"]'),metadata.classes.find(cls=>cls.name==='Bard').id);
+ h.q('[data-builder-step="Features"]').click();const task=h.q('[data-action="builder-task"]');task.click();assert.ok(h.document.activeElement===h.q('[data-builder-task-heading]'),'task navigation focuses the task heading');
+ h.q('#dialog-body').querySelectorAll('[data-action="builder-task"]').find(node=>/Elven traits/i.test(node.textContent)).click();
+ const search=h.q('[data-builder-feature-query]');search.focus();search.value='trait';search.setSelectionRange(1,4,'backward');h.fire(search,'input');
+ assert.deepEqual([h.document.activeElement.selectionStart,h.document.activeElement.selectionEnd,h.document.activeElement.selectionDirection],[1,4,'backward']);
+ h.q('[data-action="close-dialog"]').focus();h.set(h.q('[data-builder-feature-query]'),'traits');assert.ok(h.document.activeElement===h.q('[data-action="close-dialog"]'),'pointer changes do not steal focus from outside the replaced content');
  storage.clear();
 });
 

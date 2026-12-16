@@ -1,0 +1,53 @@
+{
+  "audit_date": "2026-12-16",
+  "repository_commit": "e41aec62fa84dadbef4c6e3f1bdef44075f14971",
+  "catalog_version": "catalog-c0870443d765",
+  "client_version": "client-fa11536d725f",
+  "main_inventory": {
+    "sections": 13,
+    "entries": 2565
+  },
+  "suites": [
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests",
+      "passed": 784,
+      "failed": 0,
+      "exit_code": 0,
+      "seconds": 1196.63
+    },
+    {
+      "command": "node --test tests/*.test.cjs",
+      "passed": 1189,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exit_code": 0,
+      "seconds": 955.0989681
+    },
+    {
+      "command": "node --test tests/tabletop-*.test.mjs",
+      "working_directory": ".task-tools/tabletop-prototype",
+      "commit": "84c7759192a5d12602c324887626d5aa8c561a4a",
+      "passed": 101,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exit_code": 0,
+      "seconds": 3.9008114
+    }
+  ],
+  "diagnostics": {
+    "functional_defects": 11,
+    "main_project_defects": 10,
+    "prototype_defects": 1,
+    "dom_focus_issue": 1,
+    "live_class_level_cases_passed": 144,
+    "engine_repro_expected_exit": 1
+  },
+  "limitations": [
+    "Browser webview failed to attach; no visual, native focus, printing or screen-reader verification.",
+    "No deployment or real campaign access.",
+    "No dependency vulnerability scan.",
+    "Runtime figures include concurrent local tasks, not isolated benchmarks."
+  ]
+}

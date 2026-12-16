@@ -1,6 +1,6 @@
 """Validate already-built publication files without compiling the rules again."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 import yaml
 
 from odnd.paths import ROOT
-from odnd.reviews.review_feedback import load_feedback
+from odnd.reviews.review_feedback import apply_feedback, load_feedback
 from odnd.character.character_rules import _spell_progressions
 
 
@@ -60,9 +60,8 @@ def declared_inventory(data_root):
     """Count author-owned records, independent of compiler expansion and old totals."""
     require(data_root.is_dir(), f'missing source directory {data_root}')
     feedback = load_feedback(data_root.parent) or {}
-    folded = defaultdict(list)
-    for (source, group, name), response in feedback.items():
-        folded[source, group, name.lower()].append(response)
+    reviews = {'entries': []}
+    review_inventory = {}
 
     def embedded(value):
         if isinstance(value, dict):
@@ -86,15 +85,24 @@ def declared_inventory(data_root):
                 continue  # Shared configuration is not a published collection.
             for entry in document['entries']:
                 name = entry['name'].strip()
-                if document['section'] == 'geomancy-review':
-                    identity = (source, entry.get('group', document.get('group', '')).strip(), name)
-                    candidates = folded[identity[0], identity[1], identity[2].lower()]
-                    response = feedback.get(identity) or (candidates[0] if len(candidates) == 1 else {})
-                    if response.get('decision') in {'approved', 'rejected'}:
-                        continue
-                result[document['section'], source, name] += 1
+                inventory = Counter({(document['section'], source, name): 1})
                 for summon_name in embedded(entry):
-                    result['monsters', source, summon_name] += 1
+                    inventory['monsters', source, summon_name] += 1
+                if document['section'] == 'geomancy-review':
+                    details = entry.get('details', entry)
+                    inline = details.get('review') if isinstance(details, dict) else None
+                    card = {'source': source, 'group': entry.get('group', document.get('group', '')).strip(),
+                            'name': name, 'details': {'review_status': inline.get('status')
+                                                    if isinstance(inline, dict) else None}}
+                    reviews['entries'].append(card)
+                    review_inventory[id(card)] = inventory
+                else:
+                    result.update(inventory)
+    # Use compilation's rejection/reopening and unambiguous identity matching policy.
+    # These cards contain only source identity and status; no rules are compiled here.
+    apply_feedback({'geomancy-review': reviews}, feedback)
+    for card in reviews['entries']:
+        result.update(review_inventory[id(card)])
     return result
 
 
@@ -132,6 +140,7 @@ def check_owners(sections, metadata):
                     expected_owners['archetypes'].add(entry_id)
             elif section['key'] == 'races':
                 expected_owners['races'].add(entry_id)
+    ancestry_automation = set()
     for kind, expected in (('classes', 'classes'), ('archetypes', 'classes'),
                            ('races', 'races'), ('spellProgressions', 'spells')):
         actual = []
@@ -141,6 +150,13 @@ def check_owners(sections, metadata):
             require(current is not None and current[0] == expected
                     and current[1]['name'] == owner.get('name'), f'{kind} owner does not resolve: {owner!r}')
             actual.append(owner['entryId'])
+            if kind == 'races':
+                source = owner['entryId'] + ':automation'
+                traits = owner.get('traits', [])
+                if (isinstance(current[1].get('automation'), dict) and isinstance(traits, list)
+                        and any(isinstance(trait, dict) and trait.get('id') == source
+                                and trait.get('automationId') == source for trait in traits)):
+                    ancestry_automation.add(source)
         require(len(actual) == len(set(actual)) and set(actual) == expected_owners[kind],
                 f'metadata {kind} owner inventory mismatch; '
                 f'missing={sorted(expected_owners[kind] - set(actual))!r}; '
@@ -148,7 +164,8 @@ def check_owners(sections, metadata):
     automation = mapping(metadata.get('automation'), 'metadata automation')
     sources = mapping(automation.get('sources'), 'automation sources')
     for source in sources:
-        require(any(source == entry or source.startswith(entry + '/') for entry in entries),
+        require(source in ancestry_automation
+                or any(source == entry or source.startswith(entry + '/') for entry in entries),
                 f'automation source has no current entry owner: {source!r}')
 
     def references(value):

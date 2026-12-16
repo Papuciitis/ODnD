@@ -205,16 +205,22 @@ git pull --ff-only
 
 Commit or stash unfinished work before pulling or changing branches. `git pull --ff-only` updates the current branch; it does not switch branches. The character sheet was merged in PR #2 at `d7090bc`, character automation in PR #3 at `f7869b2`, the compendium data and monster foundation in PR #4 at `419fc5b`, the character presentation update in PR #5 at `57f4d99`, and casting resources and ordering in PR #6 at `5002bf2`.
 
-For a new source change, create a branch from the version you want to change, edit the relevant `data/` or `web/` files, run the launcher and inspect the result:
+For an ordinary rules/content change, create a branch, edit the owning `data/` files, rebuild and validate the current publication:
 
 ```powershell
 git switch -c codex/my-rule-change
 .\scripts\open-local.ps1 -NoBrowser
+.\.venv\Scripts\python.exe -m odnd.check_site
+git diff --check
+git diff
+```
+
+Changes to the engine, interface, compiler or tests also need the full regression checks. These use separate stable engine inputs so correct live-content edits do not rewrite their examples:
+
+```powershell
 .\.venv\Scripts\python.exe -m tests.build_browser_fixture
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 node --test tests/*.test.cjs
-git diff --check
-git diff
 ```
 
 The JavaScript checks use Node 24. Build the actual site and prepare the separate engine test inputs before running them. Mechanics and named rendering examples use frozen test-owned YAML compiled by the current engine; live integration checks read the actual built catalog and independently compare it with the current YAML. See [test input policy](tests/fixtures/README.md). Valid changes to names, rules, options, bonuses and collection membership do not require editing these examples. Broken YAML, unsupported declarations and dangling references still fail.
@@ -229,4 +235,6 @@ Add the specific source files you changed with `git add`, commit them with `git 
 
 The phone addresses are [the character sheet on GitHub Pages](https://papuciitis.github.io/ODnD/character.html) and the [compendium alongside it](https://papuciitis.github.io/ODnD/). Pages updates after changes reach `main` and its deployment succeeds. Publishing a feature branch alone does not update the hosted page.
 
-Select **GitHub Actions** under the repository's Pages settings. The workflow installs Python 3.12 and Node 24, runs the Python checks, builds the site, and runs the JavaScript checks against that build. A successful run uploads a downloadable **vara-dnd-site** artifact containing the root pages, generated data and assets, and optional standalone copies. Extract the whole artifact and open `character.html` or `index.html` for direct disk use. Alternatively, the two pages in `offline/` can be used on their own. Keep the root pages, `assets/`, and `data/` together for either direct disk use or HTTP hosting. Pages deployment is limited to `main`; pull requests are validated without deployment.
+Select **GitHub Actions** under the repository's Pages settings. **Build and deploy rules** installs Python 3.12, runs the small publication-validator tests, builds the current site once and validates its data, links and assets. A successful run uploads a downloadable **vara-dnd-site** artifact containing the root pages, generated data and assets, and optional standalone copies. Extract the whole artifact and open `character.html` or `index.html` for direct disk use. Alternatively, the two pages in `offline/` can be used on their own. Keep the root pages, `assets/`, and `data/` together for either direct disk use or HTTP hosting. Pages deployment is limited to `main`; pull requests are validated without deployment.
+
+**Engine and browser regressions** runs the full Python and Node 24 suites independently for implementation changes. Ordinary content YAML edits use the fast publication workflow; shared `data/rules-config.yaml` changes also run regressions. Pages does not wait for that separate full-suite result. See [deployment checks](docs/deployment.md) for workflow triggers and verification details.

@@ -27,6 +27,31 @@ function setup(extraSections = [], metadataOverrides = {}) {
 }
 const input=(builderPath,value,type='text')=>({dataset:{builderPath},value,type});
 
+test('clearing a starting class after editing levels leaves a valid draft and can be cancelled',()=>{
+  const h=setup(),original=h.State.createCharacter(),before=plain(original);
+  h.builder.start(original);h.builder.handleChange(input('build.classId','fighter'));
+  h.builder.handleChange({dataset:{builderClassLevel:'fighter'},value:'2'});
+  assert.doesNotThrow(()=>h.builder.handleChange(input('build.classId','')));
+  assert.doesNotThrow(()=>h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}}));
+  assert.match(h.shows.at(-1)[1],/Choose a class/);
+  h.builder.cancel();assert.deepEqual(plain(original),before);
+  h.builder.start(original);h.builder.handleChange(input('build.classId','fighter'));
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.deepEqual(Array.from(h.State.classHistory(h.finished[0][0])),['fighter']);
+});
+
+test('replacing a starting multiclass owner preserves level order and clearing keeps remaining classes',()=>{
+  const h=setup([],{classes:['fighter','mage','scout'].map(id=>({id,name:id,hitDie:'d8',features:[],archetypeLevels:[],castingAbilities:[],proficiencies:{},skillChoice:{count:0,options:[]}}))});
+  const c=h.rules.enable(h.State.createCharacter());c.level=3;c.build.classId='fighter';c.build.classOrder=['fighter','mage','fighter'];
+  h.builder.start(c);h.builder.handleChange(input('build.classId','scout'));
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  const replaced=h.finished[0][0];assert.deepEqual(Array.from(h.State.classHistory(replaced)),['scout','mage','scout']);
+  h.builder.start(replaced);assert.doesNotThrow(()=>h.builder.handleChange(input('build.classId','')));
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.equal(h.finished[1][0].build.classId,'mage');assert.equal(h.finished[1][0].level,1);
+  assert.deepEqual(Array.from(h.State.classHistory(h.finished[1][0])),['mage']);
+});
+
 test('owned equipment exposes source inheritance and an explicit editable bonus',()=>{
   const entry={name:'Declared blade',group:'Rare',source:'magic-items/test.yaml',details:{id:'declared-blade',base_item:'Dagger',magic_bonus:3}};
   const h=setup([{key:'magic-items',entries:[entry]}]),c=h.rules.enable(h.State.createCharacter());

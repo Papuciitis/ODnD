@@ -103,7 +103,7 @@
         if(/martial/.test(value))return /martial/.test(String(entry.details.type));
         if(/crossbow/.test(value))return /crossbow/.test(description) || /similar/.test(value) && /firearm|pistol|rifle|gun/.test(description);
         if(/\bbows?\b/.test(value))return /\bbows?\b/.test(description);
-        return /throwing|thrown/.test(description+' '+String(entry.details.properties));
+        return /throwing|thrown/.test(description) || /\bthrow\s+\d+(?:\s*\/\s*\d+)?\b/i.test(String(entry.details.properties));
       });
       const result=candidates.some(entry=>{
         const probe={...facts.character,inventory:[{id:'prerequisite-probe',entryId:globalThis.RuleIdentity.entryId('items',entry),name:entry.name,quantity:1,equipped:true}]};
