@@ -15,18 +15,24 @@ const record = (item, decision, notes) => ({source: item.source, group: item.gro
 // represented; the production module owns all decisions, persistence and validation.
 function boot(storage = new Map(), options = {}) {
   const downloads = [], urls = new Map(), events = new Map(), confirmations = [];
+  let document;
   class Node {
     constructor(tag) { this.localName = tag; this.children = []; this.attributes = {}; this.listeners = {}; this.value = ''; this.checked = false; this.className = ''; this._text = ''; }
-    append(...nodes) { this.children.push(...nodes); }
+    append(...nodes) { for(const node of nodes)node.parentNode=this;this.children.push(...nodes); }
     set textContent(value) { this._text = String(value); this.children = []; }
     get textContent() { return this._text + this.children.map(node => node.textContent).join(''); }
     set innerHTML(_) { throw new Error('Review feedback must never insert HTML.'); }
     setAttribute(name, value) { this.attributes[name] = String(value); }
     getAttribute(name) { return this.attributes[name] ?? null; }
     addEventListener(type, handler) { (this.listeners[type] ||= []).push(handler); }
-    async dispatch(type) { for (const handler of this.listeners[type] || []) await handler({target: this}); }
-    showModal() { this.open = true; }
-    close() { this.open = false; this.dispatch('close'); }
+    removeEventListener(type,handler){this.listeners[type]=(this.listeners[type] || []).filter(value=>value!==handler);}
+    async dispatch(type, extra = {}) { const event={target:this,type,preventDefault(){this.defaultPrevented=true;},stopPropagation(){},...extra};for (const handler of this.listeners[type] || []) await handler(event); }
+    dispatchEvent(event) { Object.defineProperty(event,'target',{value:this,configurable:true});for(const handler of this.listeners[event.type] || [])handler(event);return !event.defaultPrevented; }
+    getBoundingClientRect() { return {left:10,top:10,right:210,bottom:210}; }
+    contains(target) { return target===this || this.children.some(child=>child.contains(target)); }
+    focus() { document.activeElement=this; }
+    showModal() { this.opener=document.activeElement;this.open = true; }
+    close() { this.open = false; this.dispatch('close');this.opener?.focus(); }
     async click() {
       if (this.localName === 'input' && this.type === 'checkbox') { this.checked = !this.checked; await this.dispatch('change'); }
       if (this.localName === 'a') downloads.push({name: this.download, blob: urls.get(this.href)});
@@ -35,17 +41,20 @@ function boot(storage = new Map(), options = {}) {
     all(tag) { return this.children.flatMap(node => [...(node.localName === tag ? [node] : []), ...node.all(tag)]); }
   }
   const el = (tag, className = '', content) => { const node = new Node(tag); node.className = className; if (content !== undefined) node.textContent = content; return node; };
+  document = {activeElement:null,createElement:tag=>el(tag)};document.body=el('body');
   const localStorage = {getItem: key => { if (options.readFailure) throw new Error('Unavailable'); return storage.get(key) ?? null; },
     setItem: (key, value) => { if (options.writeFailure) throw new Error('Quota'); storage.set(key, value); }};
-  const context = vm.createContext({localStorage: options.noStorage ? undefined : localStorage, Blob, setTimeout: fn => fn(),
+  const context = vm.createContext({localStorage: options.noStorage ? undefined : localStorage, Blob, Event, setTimeout: fn => fn(),
     confirm: message => { confirmations.push(message); return options.confirm !== false; },
     addEventListener: (type, handler) => events.set(type, handler),
-    URL: {createObjectURL(blob) { const url = 'blob:feedback-' + urls.size; urls.set(url, blob); return url; }, revokeObjectURL(url) { urls.delete(url); }}, document: {createElement: tag => el(tag)}});
+    URL: {createObjectURL(blob) { const url = 'blob:feedback-' + urls.size; urls.set(url, blob); return url; }, revokeObjectURL(url) { urls.delete(url); }}, document});
+  const dismissal = path.join(__dirname, '../web/popup-dismissal.js');
+  if(fs.existsSync(dismissal))vm.runInContext(fs.readFileSync(dismissal,'utf8'),context,{filename:'popup-dismissal.js'});
   const file = path.join(__dirname, '../web/review-feedback.js');
   if (fs.existsSync(file)) vm.runInContext(fs.readFileSync(file, 'utf8'), context, {filename: 'review-feedback.js'});
   assert.ok(context.ReviewFeedback, 'Pending review feedback must expose its browser API');
   const api = context.ReviewFeedback;
-  return {api, storage, downloads, confirmations, el, events, render: item => api.render(item, {el}), toolbar: entries => api.toolbar(entries, {el}),
+  return {api, storage, downloads, confirmations, el, events, document, render: item => api.render(item, {el}), toolbar: entries => api.toolbar(entries, {el}),
     request: (section, item) => api.renderRequest(section, item, {el}), dev: () => api.devToolbar({el})};
 }
 const checks = node => node.all('input').filter(input => input.type === 'checkbox');
@@ -235,6 +244,27 @@ test('cancel and Escape discard request notes while a blank saved note still req
   await button(root, 'Edit note').click(); await write(root, 'Discard Escape edit');
   await dialog.dispatch('cancel'); dialog.close();
   assert.equal(h.api.backup().requests[0].notes, ''); assert.equal(box.checked, true);
+});
+
+async function outsideRequest(dialog) {
+  for(const type of ['pointerdown','pointerup','click'])await dialog.dispatch(type,{button:0,pointerId:1,clientX:0,clientY:0});
+}
+test('review-request backdrop dismissal cancels an unsaved request and restores its opener',async()=>{
+  const h=boot(),root=h.request('items',requestItem()),box=checks(root)[0],dialog=root.all('dialog')[0];h.document.body.append(root);
+  box.focus();await box.click();await write(root,'Discard this unsaved note');await outsideRequest(dialog);
+  assert.equal(dialog.open,false);assert.equal(box.checked,false);assert.equal(h.document.activeElement,box);
+  assert.deepEqual(plain(h.api.backup().requests),[]);
+});
+test('review-request outside dismissal retains a saved note and honors prevented cancellation',async()=>{
+  const h=boot(),root=h.request('items',requestItem()),dialog=root.all('dialog')[0];h.document.body.append(root);
+  await checks(root)[0].click();await write(root,'Previously saved note');await button(root,'Save request').click();
+  const edit=button(root,'Edit note');edit.focus();await edit.click();await write(root,'Unsaved replacement');
+  const prevent=event=>event.preventDefault();dialog.addEventListener('cancel',prevent);
+  await outsideRequest(dialog);assert.equal(dialog.open,true);assert.equal(notes(root).value,'Unsaved replacement');
+  dialog.listeners.cancel=dialog.listeners.cancel.filter(handler=>handler!==prevent);
+  await outsideRequest(dialog);assert.equal(dialog.open,false);assert.equal(h.document.activeElement,edit);
+  assert.equal(h.api.backup().requests[0].notes,'Previously saved note');assert.equal(checks(root)[0].checked,true);
+  await edit.click();assert.equal(notes(root).value,'Previously saved note');await button(root,'Cancel').click();
 });
 
 test('Dev JSON combines off-page requests, decisions and notes and restores both notebooks', async () => {

@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-16 - Outside popup dismissal
+
+- Rule previews and character, monster and review-request dialogs now close when clicking their backdrop. Close buttons and Escape remain available; inside clicks and text-selection drags keep the popup open.
+- The floating character More menu closes on an outside click or Escape and preserves focus on the control you clicked.
+
 ## 2026-12-16 - Continued audit improvements
 
 - Added interrupted builder draft recovery with explicit Resume, Discard and Later choices. Recovery opens a separate copy and preserves the original saved sheet.

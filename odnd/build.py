@@ -184,8 +184,8 @@ def _build_into(output_dir):
             "count": len(section["entries"]), "url": hashed_file(
                 output_dir, "data", section["key"], "json", json_text(section))})
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
-    pages = (("index.html", "styles.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "class-skill-tree.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "review-feedback.js", "creature-cr.js", "creature-abilities.js", "many-dudes.js", "many-dudes-ui.js", "app.js")),
-             ("character.html", "character.css", ("rules-config.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "rule-presentation.js", "character-state.js", "character-effects.js",
+    pages = (("index.html", "styles.css", ("rules-config.js", "popup-dismissal.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "browse-views.js", "magic-items.js", "rule-presentation.js", "class-skill-tree.js", "monster-editor.js", "monster-views.js", "geomancy-review.js", "review-feedback.js", "creature-cr.js", "creature-abilities.js", "many-dudes.js", "many-dudes-ui.js", "app.js")),
+             ("character.html", "character.css", ("rules-config.js", "popup-dismissal.js", "rule-identities.js", "entry-order.js", "magic-categories.js", "item-views.js", "magic-items.js", "rule-presentation.js", "character-state.js", "character-effects.js",
               "character-equipment.js", "character-casting.js", "character-prerequisites.js", "character-selections.js", "character-training.js", "character-automation.js", "character-feats.js", "character-rules.js", "character-checks.js", "character-actions.js", "character-builder.js", "character-drafts.js", "character.js")))
     assets = {'rules-config.js': manifest['configuration']}
     for page, stylesheet, scripts in pages:

@@ -451,6 +451,7 @@
     document.querySelector("dialog.monster-editor-dialog")?.remove();const seed=original?clone(original):{name:"",group:"Custom monsters",source:newSource,details:{meta:"Medium humanoid",cr:"1",ac:"12",hp:"20 (3d8 + 6)",block:"2 / +2",speed:"30 ft.",abilities:{str:"10",dex:"14",con:"14",int:"10",wis:"10",cha:"10"},actions:[]}};
     if(duplicate){seed.name+=" (copy)";delete seed.details.id;}
     const dialog=node("dialog",undefined,"monster-editor-dialog");dialog.setAttribute("aria-labelledby","monster-editor-title");dialog.setAttribute("data-view","edit");const heading=node("header",undefined,"monster-editor-heading");heading.append(node("h2",original&&!duplicate?"Edit monster":"Create monster"));heading.firstChild.id="monster-editor-title";heading.append(button("Close",()=>dialog.close()));dialog.append(heading);
+    globalThis.PopupDismissal?.bind(dialog,{dismiss:()=>dialog.close()});
     const body=node("div",undefined,"monster-editor-body"),form=node("form",undefined,"monster-editor-form"),previewHost=node("section",undefined,"monster-editor-preview-host");form.id="monster-statblock-form";previewHost.setAttribute("aria-label","Live statblock preview");const fields=new Map(),rowLists=new Map();
     const viewbar=node("div",undefined,"monster-editor-viewbar");viewbar.setAttribute("role","group");viewbar.setAttribute("aria-label","Editor view");
     function setView(view){dialog.setAttribute("data-view",view);for(const control of views)control.setAttribute("aria-pressed",String(control.getAttribute("data-view")===view));}
