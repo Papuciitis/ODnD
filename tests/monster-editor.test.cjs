@@ -13,6 +13,68 @@ function compactCreature(){
     sourceRecord:{name:'Guard',group:'Humanoids',reference:'archive:guard',hp:20,ac:12,abilities:{str:16,dex:12},actions:[{name:'Spear',description:'Digs in.',block_dc:12}]}};
 }
 
+// Small native-dialog boundary; the real editor owns draft collection and save.
+function popupEditor(){
+  let document;const storage=new Map();
+  class Node{
+    constructor(tag){this.localName=tag;this.children=[];this.listeners={};this.attributes={};this.className='';this.value='';this.open=false;this._text='';}
+    get ownerDocument(){return document;}get firstChild(){return this.children[0];}get isConnected(){return this===document || !!this.parentNode?.isConnected;}
+    append(...nodes){for(const node of nodes){node.parentNode=this;this.children.push(node);}}
+    replaceChildren(...nodes){this.children=[];this.append(...nodes);}set textContent(value){this._text=String(value);this.children=[];}get textContent(){return this._text+this.children.map(node=>node.textContent).join('');}
+    setAttribute(key,value){this.attributes[key]=String(value);}getAttribute(key){return this.attributes[key]??null;}
+    get classList(){return {add:name=>{this.className+=' '+name;},contains:name=>this.className.split(/\s+/).includes(name)};}
+    matches(selector){const tag=selector.match(/^[\w-]+/)?.[0];return (!tag || tag===this.localName) && [...selector.matchAll(/\.([\w-]+)/g)].every(match=>this.classList.contains(match[1])) && (!selector.includes('[open]') || this.open);}
+    querySelectorAll(selector){return this.children.flatMap(node=>[...(node.matches(selector)?[node]:[]),...node.querySelectorAll(selector)]);}querySelector(selector){return this.querySelectorAll(selector)[0]??null;}
+    contains(target){return target===this || this.children.some(child=>child.contains(target));}
+    closest(selector){for(let node=this;node;node=node.parentNode)if(node.matches(selector))return node;return null;}
+    addEventListener(type,handler){(this.listeners[type]??=[]).push(handler);}
+    removeEventListener(type,handler){this.listeners[type]=(this.listeners[type] || []).filter(value=>value!==handler);}
+    dispatchEvent(event){Object.defineProperty(event,'target',{value:this,configurable:true});for(const handler of this.listeners[event.type] || [])handler(event);return !event.defaultPrevented;}
+    dispatch(type,extra={}){const event={type,target:this,preventDefault(){this.defaultPrevented=true;},stopPropagation(){this.stopped=true;},...extra};for(const handler of document.listeners[type] || [])handler(event);for(let current=this;current && current!==document && !event.stopped;current=current.parentNode)for(const handler of current.listeners[type] || [])handler(event);return event;}
+    click(){this.dispatch('click');}focus(){document.activeElement=this;}
+    getBoundingClientRect(){return {left:10,top:10,right:210,bottom:210};}
+    remove(){if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(node=>node!==this);this.parentNode=null;}
+    showModal(){this.opener=document.activeElement;this.open=true;}close(){this.open=false;this.dispatchEvent(new Event('close'));this.opener?.focus();}
+  }
+  document=new Node('document');document.body=new Node('body');document.append(document.body);document.createElement=tag=>new Node(tag);document.createTextNode=text=>{const node=new Node('#text');node.textContent=text;return node;};
+  const context=vm.createContext({document,Event,localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}});
+  for(const name of ['popup-dismissal.js','monster-editor.js']){const file=path.join(__dirname,'..','web',name);if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:name});}
+  const section={key:'monsters',entries:[creature()]},editor=context.MonsterEditor;editor.apply(section);
+  const opener=document.createElement('button');opener.textContent='Edit statblock';document.body.append(opener);opener.focus();let changes=0;
+  const open=()=>{editor.open(section,section.entries[0],()=>changes++);return document.querySelector('dialog.monster-editor-dialog');};
+  return {context,document,storage,section,editor,opener,open,changes:()=>changes};
+}
+function popupGesture(target,start={clientX:0,clientY:0},end=start){target.dispatch('pointerdown',{button:0,pointerId:1,...start});target.dispatch('pointerup',{button:0,pointerId:1,...end});target.dispatch('click',{button:0,...end});}
+
+test('monster-editor backdrop dismissal discards edits through Close and restores its opener',()=>{
+  const h=popupEditor(),before=copy(h.section.entries),dialog=h.open(),basics=dialog.querySelectorAll('fieldset').find(node=>node.firstChild.textContent==='Basics'),name=basics.querySelectorAll('label').find(node=>node.textContent==='Name').querySelector('input');
+  name.value='Unsaved new name';name.dispatch('input');popupGesture(dialog);
+  assert.equal(dialog.open,false);assert.equal(dialog.isConnected,false);assert.equal(h.document.activeElement,h.opener);
+  assert.deepEqual(copy(h.section.entries),before);assert.equal(h.storage.size,0);assert.equal(h.changes(),0);
+});
+test('monster-editor inside and drag-across gestures retain edits and cancellation can be prevented',()=>{
+  const h=popupEditor(),dialog=h.open();popupGesture(dialog,{clientX:50,clientY:50});assert.equal(dialog.open,true);
+  popupGesture(dialog,{clientX:50,clientY:50},{clientX:0,clientY:0});assert.equal(dialog.open,true);
+  const prevent=event=>event.preventDefault();dialog.addEventListener('cancel',prevent);popupGesture(dialog);assert.equal(dialog.open,true);
+  dialog.listeners.cancel=dialog.listeners.cancel.filter(handler=>handler!==prevent);popupGesture(dialog);assert.equal(dialog.open,false);assert.equal(h.changes(),0);
+});
+test('inline monster tool disclosures stay open after outside clicks and Escape',()=>{
+  const h=popupEditor(),outside=h.document.createElement('button');outside.textContent='Other page action';h.document.body.append(outside);
+  const toolbar=h.editor.toolbar(h.section,()=>{}),tools=h.editor.editor(h.section,h.section.entries[0],()=>{});h.document.body.append(toolbar,tools);
+  const menus=h.document.querySelectorAll('details.utility-menu');assert.equal(menus.length,2);
+  for(const menu of menus){
+    const inside=menu.querySelector('button');menu.open=true;inside.focus();popupGesture(menu.querySelector('div.utility-menu-content'),{clientX:50,clientY:50});assert.equal(menu.open,true);
+    outside.focus();popupGesture(outside);assert.equal(menu.open,true);assert.equal(h.document.activeElement,outside);
+    inside.focus();const escape=inside.dispatch('keydown',{key:'Escape'});assert.ok(!escape.defaultPrevented);assert.equal(menu.open,true);assert.equal(h.document.activeElement,inside);
+  }
+});
+test('inline monster tools stay open beneath their modal editor',()=>{
+  const h=popupEditor(),tools=h.editor.editor(h.section,h.section.entries[0],()=>{});h.document.body.append(tools);
+  const menu=tools.querySelector('details.utility-menu');menu.open=true;const inside=menu.querySelector('button');inside.focus();
+  popupGesture(h.opener);assert.equal(menu.open,true);
+  const dialog=h.open();popupGesture(dialog);assert.equal(dialog.open,false);assert.equal(menu.open,true,'dismissing the covering editor must not dismiss its underlying menu');assert.equal(h.changes(),0);
+});
+
 test('a stale tab cannot overwrite another tabs creature additions or removals',()=>{
   const storage=new Map(),a=boot(storage),b=boot(storage),sa={key:'monsters',entries:[creature()]},sb=copy(sa);a.apply(sa);b.apply(sb);
   b.save(sb,null,{name:'Other tab creature',group:'Custom monsters',details:{hp:10}});

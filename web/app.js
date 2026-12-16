@@ -1481,6 +1481,7 @@
       dialog.remove();
       if (opener.isConnected) opener.focus({preventScroll:true});
     });
+    globalThis.PopupDismissal.bind(dialog, {dismiss: () => dialog.close()});
     document.body.append(dialog);
     try { dialog.showModal(); }
     catch (_error) { dialog.remove(); return null; }

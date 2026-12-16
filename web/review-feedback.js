@@ -284,6 +284,7 @@
       if (dialog.close) dialog.close(); else dialog.open = false;
       input.checked = getRequest(section, entry).requested;
     };
+    globalThis.PopupDismissal?.bind(dialog,{dismiss:close});
     const open = () => {
       try { synchronize(); } catch (_) { storageError = saveWarning; }
       requestGeneration = resetGeneration;

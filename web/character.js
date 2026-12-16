@@ -42,6 +42,7 @@
   const resourceNames = {hp: "Hit points", arcaneHealth: "Arcane Health", tempHP: "Temporary HP", block: "Block", tempBlock: "Temp Block"};
   let catalog;
   let dialogGeneration = 0;
+  let dialogReturnFocus = null;
   const entries = new Map();
   function refreshCatalog() {
     for(const section of globalThis.DND_CATALOG || [])globalThis.MagicItems?.apply(section);
@@ -726,10 +727,21 @@
 
   function openDialog(title, content, footer = "") {
     dialogGeneration++;
+    const dialog=byId("editor-dialog"),opener=document.activeElement;
+    if(!dialog.open)dialogReturnFocus=opener && !dialog.contains(opener)
+      ? {node:opener,id:opener.id,tag:opener.localName,data:{...opener.dataset}} : null;
     byId("dialog-title").textContent = title;
     byId("dialog-body").innerHTML = content;
     byId("dialog-footer").innerHTML = '<p class="dialog-message" id="dialog-message" role="status" aria-live="polite"></p>' + footer;
     if (!byId("editor-dialog").open) byId("editor-dialog").showModal();
+  }
+
+  function restoreDialogFocus(previous) {
+    const saved=dialogReturnFocus;dialogReturnFocus=null;
+    if(!saved || saved.node.isConnected || previous!==saved.node && previous!==document.body && !byId('editor-dialog').contains(previous))return;
+    const replacement=(saved.id && byId(saved.id)) || (Object.keys(saved.data).length && [...document.querySelectorAll(saved.tag)]
+      .find(node=>Object.entries(saved.data).every(([key,value])=>node.dataset[key]===value)));
+    if(replacement?.isConnected && !replacement.hidden)replacement.focus({preventScroll:true});
   }
 
   function closeDialog() {
@@ -1314,7 +1326,15 @@
     if (Object.hasOwn(keys, event.key)) { event.preventDefault(); switchTab(tabs[keys[event.key]].dataset.tab, true); }
   });
   byId("editor-dialog").addEventListener("cancel", () => {if(Wizard?.isOpen())Wizard.cancel();else flushAndPersist();});
-  byId("editor-dialog").addEventListener("close", () => { dialogGeneration++; if(activeCheck){activeCheck=null;armedAction=null;}flushAndPersist(); render(); });
+  byId("editor-dialog").addEventListener("close", () => {
+    const previous=document.activeElement;
+    dialogGeneration++;if(activeCheck){activeCheck=null;armedAction=null;}flushAndPersist();render();restoreDialogFocus(previous);
+  });
+  globalThis.PopupDismissal?.bind(byId('editor-dialog'),{dismiss:closeDialog});
+  document.querySelectorAll('.sheet-menu').forEach(menu=>globalThis.PopupDismissal?.bindMenu(menu,{dismiss:()=>{
+    const focusedInside=menu.contains(document.activeElement);menu.open=false;
+    if(focusedInside)menu.querySelector('summary')?.focus();
+  }}));
   let printDetails = [];
   window.addEventListener("beforeprint", () => {
     flushAndPersist();

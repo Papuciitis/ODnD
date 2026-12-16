@@ -17,19 +17,34 @@ function boot(options={}){
  let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document,replacingDialogBody=false;
  const nativeSelectChanges=[];
  const context={console,crypto:options.crypto || crypto,URLSearchParams,Blob,Date,Uint32Array,
+  Event:class {constructor(type,options={}){this.type=type;this.bubbles=!!options.bubbles;this.cancelable=!!options.cancelable;this.defaultPrevented=false;}},
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
   clearTimeout(id){timers.delete(id);},
   localStorage:{get length(){return storage.size;},key:index=>[...storage.keys()][index]??null,getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
   DND_CATALOG:fixtureCatalog,DND_CHARACTER_RULES:options.metadata||{},DND_RULES_VERSION:'test-rules',DND_RULES_CONFIG:options.configuration};
- function fire(target,type,extra={}){const e={target,type,preventDefault(){},...extra};for(let n=target;n;n=n.parent)for(const l of n.listeners?.[type]||[])l(e);}
+ function fire(target,type,extra={}){
+  const path=[];for(let node=target;node;node=node.parent)path.push(node);
+  const e={target,type,bubbles:true,cancelable:true,defaultPrevented:false,preventDefault(){if(this.cancelable)this.defaultPrevented=true;},stopPropagation(){this.propagationStopped=true;},stopImmediatePropagation(){this.propagationStopped=true;this.immediateStopped=true;},composedPath:()=>path,...extra};
+  const invoke=(node,capture)=>{e.currentTarget=node;for(const listener of node.listeners?.[type] || [])if(listener.capture===capture){listener.fn.call(node,e);if(e.immediateStopped)break;}};
+  for(const node of path.slice(1).reverse()){invoke(node,true);if(e.propagationStopped)return e;}
+  invoke(target,true);if(!e.immediateStopped)invoke(target,false);
+  if(e.bubbles && !e.propagationStopped)for(const node of path.slice(1)){invoke(node,false);if(e.propagationStopped)break;}
+  return e;
+ }
  function camel(s){return s.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());}
  class E{
   constructor(tag,a={}){this.localName=tag;this.tagName=tag.toUpperCase();this.attrs=a;this.children=[];this.listeners={};this.parent=null;this.dataset={};
    for(const[k,v]of Object.entries(a))if(k.startsWith('data-'))this.dataset[camel(k.slice(5))]=v;
    this.id=a.id||'';this.checked='checked' in a;this.hidden='hidden' in a;this.open='open' in a;this.min=a.min??'';this.max=a.max??'';this.type=a.type??'';this._value=a.value??null;this.className=a.class??'';}
   get parentNode(){return this.parent}get parentElement(){return this.parent}get isConnected(){return this===document||!!this.parent?.isConnected}
-  addEventListener(k,f){(this.listeners[k]??=[]).push(f)}
+  get open(){return 'open' in this.attrs;}set open(value){if(value)this.attrs.open='';else delete this.attrs.open;}
+  addEventListener(k,f,options=false){(this.listeners[k]??=[]).push({fn:f,capture:typeof options==='boolean'?options:!!options.capture})}
+  removeEventListener(k,f,options=false){const capture=typeof options==='boolean'?options:!!options.capture;this.listeners[k]=(this.listeners[k] || []).filter(listener=>listener.fn!==f || listener.capture!==capture);}
+  dispatchEvent(event){return !fire(this,event.type,event).defaultPrevented;}
+  get ownerDocument(){return document;}
+  contains(node){for(let current=node;current;current=current.parent)if(current===this)return true;return false;}
+  getBoundingClientRect(){return this.rect || {left:100,top:100,right:700,bottom:500,width:600,height:400};}
   setAttribute(k,v){this.attrs[k]=String(v);if(k.startsWith('data-'))this.dataset[camel(k.slice(5))]=String(v);}
   getAttribute(k){return this.attrs[k]??null;}
   append(n){n.parent=this;this.children.push(n)}
@@ -61,11 +76,13 @@ function boot(options={}){
   querySelector(s){return this.find(n=>n.matches(s));}
   querySelectorAll(s){const all=[];for(const c of this.children){if(c.matches(s))all.push(c);all.push(...c.querySelectorAll(s));}return all;}
   getElementById(id){return this.find(n=>n.id===id);}
-  focus(){document.activeElement=this;}setSelectionRange(start,end,direction='none'){this.selectionStart=start;this.selectionEnd=end;this.selectionDirection=direction;}showModal(){this.open=true;}close(){this.open=false;fire(this,'close');}
+  focus(){document.activeElement=this;}setSelectionRange(start,end,direction='none'){this.selectionStart=start;this.selectionEnd=end;this.selectionDirection=direction;}
+  showModal(){this.returnFocus=document.activeElement;this.open=true;}
+  close(){this.open=false;if(this.returnFocus?.isConnected)this.returnFocus.focus();fire(this,'close',{bubbles:false});}
   click(){if(this.localName==='a')downloads.push({name:this.download,blob:blobData.get(this.href)});fire(this,'click');}
  }
  function parse(src,root){const stack=[root];for(const match of src.matchAll(/<[^>]+>|[^<]+/gs)){const v=match[0];if(v.startsWith('<!'))continue;if(v.startsWith('</')){stack.pop();continue;}if(v[0]!=='<'){stack.at(-1)._text=(stack.at(-1)._text||'')+decode(v);continue;}const tag=v.match(/^<([\w-]+)/)[1].toLowerCase(),attrs={};for(const m of v.slice(tag.length+1,-1).matchAll(/([-\w:]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/g)){attrs[m[1]]=decode(m[2]??m[3]??m[4]??'');}const n=new E(tag,attrs);stack.at(-1).append(n);if(!voids.has(tag)&&!v.endsWith('/>'))stack.push(n);}}
- document=new E('document');parse(source,document);document.body=document.querySelector('body');document.createElement=t=>new E(t);document.activeElement=document.body;context.document=document;context.window=new E('window');context.window.print=()=>{};
+ document=new E('document');parse(source,document);document.body=document.querySelector('body');document.createElement=t=>new E(t);document.activeElement=document.body;context.document=document;context.window=new E('window');context.window.print=()=>{};context.window.Event=context.Event;document.defaultView=context.window;
  const requests=[];
  if(options.lazy){
   const sections=fixtureCatalog.map(section=>({...section,entries:[]}));const loaded=new Set();
@@ -80,7 +97,7 @@ function boot(options={}){
    async loadSection(key){return catalog.find(section=>section.key===key);},
    async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
  }
- const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character-drafts.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character-drafts.js','popup-dismissal.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
@@ -315,6 +332,60 @@ test('rules reload is blocked when a pending character edit cannot be stored',as
 
 const recoveryDrafts=()=>[...storage].filter(([key])=>key.startsWith('vara.character-draft.v1.'));
 const recoveryMetadata=()=>({classes:[{id:'recovery-owner',name:'Recovery fixture class',hitDie:'d8',features:[],archetypeLevels:[],castingAbilities:[],proficiencies:{},skillChoice:{count:0,options:[]}}]});
+
+function pointerGesture(h,downTarget,from=[20,20],upTarget=downTarget,to=from){
+ const pointer={pointerId:1,pointerType:'mouse',isPrimary:true,button:0};
+ h.fire(downTarget,'pointerdown',{...pointer,buttons:1,clientX:from[0],clientY:from[1]});
+ h.fire(upTarget,'pointerup',{...pointer,buttons:0,clientX:to[0],clientY:to[1]});
+ h.fire(upTarget,'click',{...pointer,detail:1,clientX:to[0],clientY:to[1]});
+}
+
+for(const action of ['builder','new'])test(`outside dismissal cancels ${action} through its draft route and preserves unrelated recovery`,()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata()}),before=storage.get(key),store=h.context.CharacterDrafts.create({storage:()=>h.context.localStorage}),unrelated=store.write({character:h.context.CharacterState.createCharacter(),isNew:true,stage:'Class'}).entry;
+ const opener=h.action(action);opener.focus();opener.click();h.set(h.q('[data-builder-path="name"]'),'Only an isolated draft',false);assert.equal(recoveryDrafts().length,2);
+ const dialog=h.q('#editor-dialog');pointerGesture(h,dialog,[150,150]);assert.equal(dialog.open,true,'dialog padding is inside');
+ pointerGesture(h,h.q('[data-builder-path="name"]'),[200,200],dialog,[20,20]);assert.equal(dialog.open,true,'selection dragging from inside does not dismiss');
+ pointerGesture(h,dialog);assert.equal(dialog.open,false);assert.equal(storage.get(key),before);assert.deepEqual(recoveryDrafts(),[[unrelated.key,unrelated.raw]]);
+ assert.equal(h.document.activeElement,action==='new'?h.q('.sheet-menu').querySelector('summary'):opener);
+});
+
+test('outside dismissal commits ordinary pending numeric edits and returns focus to their trigger',()=>{
+ storage.clear();const h=boot(),opener=h.action('identity');opener.focus();opener.click();const level=h.field('level');level.focus();h.set(level,'4',false);assert.equal(saved().characters[0].level,1);
+ pointerGesture(h,h.q('#editor-dialog'));assert.equal(h.q('#editor-dialog').open,false);assert.equal(saved().characters[0].level,4);assert.equal(h.document.activeElement,opener);
+});
+
+test('outside dismissal keeps recovery candidates and cancels an unfinished asynchronous Resume',async()=>{
+ storage.clear();const metadata=recoveryMetadata(),owner=boot({metadata});owner.action('new').click();owner.set(owner.q('[data-builder-path="name"]'),'Recover later',false);const before=recoveryDrafts();let resolve;
+ const pending=new Promise(done=>{resolve=done;}),h=boot({metadata,lazy:true,delay:key=>key==='spells'?pending:Promise.resolve()});await delay(0);
+ assert.match(h.q('#dialog-title').textContent,/Interrupted/);h.action('resume-builder-draft').click();pointerGesture(h,h.q('#editor-dialog'));assert.equal(h.q('#editor-dialog').open,false);assert.deepEqual(recoveryDrafts(),before);
+ resolve();await delay(0);assert.equal(h.q('#editor-dialog').open,false,'the dismissed Resume request cannot reopen the builder');assert.deepEqual(recoveryDrafts(),before);
+});
+
+test('outside dismissal of paid roll context keeps resources and restores a replacement trigger after render',()=>{
+ const h=actionSheet({match:{all:[{field:'roll.kind',equals:'ability'},{field:'target.magical',equals:false}]}}),before=saved().characters[0].restDice.current;
+ h.action('use-declared-action').click();const opener=h.q('[data-ability-roll="str"]');opener.focus();opener.click();const stale=h.action('resolve-check');
+ pointerGesture(h,h.q('#editor-dialog'));assert.equal(h.q('#editor-dialog').open,false);assert.equal(saved().characters[0].restDice.current,before);assert.equal(h.document.activeElement,h.q('[data-ability-roll="str"]'));assert.equal(opener.isConnected,false);
+ stale.click();assert.equal(saved().characters[0].restDice.current,before);h.q('[data-ability-roll="str"]').click();assert.equal(h.q('#editor-dialog').open,false,'the abandoned paid selection is cleared');
+});
+
+test('More outside dismissal keeps inside clicks and drag selection open and returns hidden menu focus to summary',()=>{
+ storage.clear();const h=boot(),menu=h.q('.sheet-menu'),summary=menu.querySelector('summary');menu.open=true;summary.focus();
+ pointerGesture(h,h.q('.sheet-menu-content'),[800,200]);assert.equal(menu.open,true,'absolute-positioned menu content belongs to the menu');
+ pointerGesture(h,h.q('.sheet-menu-content'),[800,200],h.document.body,[20,20]);assert.equal(menu.open,true,'a gesture that started inside is retained');
+ h.action('new').focus();pointerGesture(h,h.document.body);assert.equal(menu.open,false);assert.equal(h.document.activeElement,summary);
+});
+
+test('More outside dismissal preserves external button focus and its normal click action',()=>{
+ storage.clear();const h=boot(),menu=h.q('.sheet-menu'),opener=h.action('identity');menu.open=true;opener.focus();pointerGesture(h,opener);
+ assert.equal(menu.open,false);assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('#dialog-title').textContent,'Edit character');pointerGesture(h,h.q('#editor-dialog'));assert.equal(h.document.activeElement,opener);
+});
+
+test('More dismissal leaves a covering native modal alone and Escape returns menu focus to summary',()=>{
+ storage.clear();const h=boot(),menu=h.q('.sheet-menu'),summary=menu.querySelector('summary');menu.open=true;h.action('identity').click();
+ pointerGesture(h,h.q('#dialog-body'),[150,150]);assert.equal(menu.open,true);assert.equal(h.q('#editor-dialog').open,true);
+ pointerGesture(h,h.q('#editor-dialog'));assert.equal(menu.open,true,'dismissing the covering modal leaves the underlying menu');assert.equal(h.q('#editor-dialog').open,false);
+ const item=h.action('new');item.focus();h.fire(item,'keydown',{key:'Escape'});assert.equal(menu.open,false);assert.equal(h.document.activeElement,summary);
+});
 
 test('interrupted new builder drafts require explicit recovery and resume their stage as a separate saved character',()=>{
  storage.clear();const metadata=recoveryMetadata(),first=boot({metadata}),before=storage.get(key);
