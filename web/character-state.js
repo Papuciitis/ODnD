@@ -199,6 +199,7 @@
     if (source.build !== undefined) {
       const build = source.build = record(source.build, "Character builder");
       build.enabled = boolean(build.enabled, "Builder enabled");
+      if(build.abilityScoreGeneration!==undefined)build.abilityScoreGeneration=globalThis.CharacterAbilityScores.normalize(build.abilityScoreGeneration);
       build.combatActive = boolean(build.combatActive, "Combat active");
       build.combatFloor = integer(build.combatFloor, "Combat Block grant");
       build.actions=record(build.actions,'Declared actions');build.actions.spent=record(build.actions.spent,'Declared resource spending');

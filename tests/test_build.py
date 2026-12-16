@@ -318,6 +318,17 @@ class BuildTests(unittest.TestCase):
         self.assertLess(portable.index('globalThis.CharacterSelections='), portable.index('globalThis.CharacterAutomation='))
         self.assertLess(portable.index('globalThis.CharacterTraining='), portable.index('globalThis.CharacterFeats='))
 
+    def test_ability_score_workspace_precedes_state_and_builder_in_both_outputs(self):
+        html = (self.output / 'character.html').read_text(encoding='utf-8')
+        assets = Assets(html).external
+        generation = next(index for index, asset in enumerate(assets) if 'character-ability-scores.' in asset)
+        for module in ('character-state.', 'character-builder.'):
+            self.assertLess(generation, next(index for index, asset in enumerate(assets) if module in asset))
+        portable = (self.output / 'offline/character.html').read_text(encoding='utf-8')
+        generation = portable.index('globalThis.CharacterAbilityScores')
+        self.assertLess(generation, portable.index('globalThis.CharacterState ='))
+        self.assertLess(generation, portable.index('globalThis.CharacterBuilder ='))
+
 
 if __name__ == "__main__":
     unittest.main()
