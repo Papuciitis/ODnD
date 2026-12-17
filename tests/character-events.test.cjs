@@ -39,6 +39,7 @@ function boot(options={}){
    this.id=a.id||'';this.checked='checked' in a;this.hidden='hidden' in a;this.open='open' in a;this.min=a.min??'';this.max=a.max??'';this.type=a.type??'';this._value=a.value??null;this.className=a.class??'';}
   get parentNode(){return this.parent}get parentElement(){return this.parent}get isConnected(){return this===document||!!this.parent?.isConnected}
   get open(){return 'open' in this.attrs;}set open(value){if(value)this.attrs.open='';else delete this.attrs.open;}
+  get disabled(){return 'disabled' in this.attrs;}set disabled(value){if(value)this.attrs.disabled='';else delete this.attrs.disabled;}
   addEventListener(k,f,options=false){(this.listeners[k]??=[]).push({fn:f,capture:typeof options==='boolean'?options:!!options.capture})}
   removeEventListener(k,f,options=false){const capture=typeof options==='boolean'?options:!!options.capture;this.listeners[k]=(this.listeners[k] || []).filter(listener=>listener.fn!==f || listener.capture!==capture);}
   dispatchEvent(event){return !fire(this,event.type,event).defaultPrevented;}
@@ -99,6 +100,11 @@ function boot(options={}){
  }
  const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character-drafts.js','popup-dismissal.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
  const ruleCalculations={derive:0,reconcile:0};
+ const proficiencyChecks={weapon:0,armor:0};
+ if(options.trackProficiencyChecks){
+  const module=g.CharacterEquipment,chooser=context=>context && Object.keys(context).length===1 && context.proficiencies && Object.keys(context.proficiencies).length===1;
+  g.CharacterEquipment={...module,weaponTrained(entry,row,context){if(chooser(context))proficiencyChecks.weapon++;return module.weaponTrained(entry,row,context);},defenseTrained(entry,context){if(chooser(context))proficiencyChecks.armor++;return module.defenseTrained(entry,context);}};
+ }
  if(options.trackRuleCalculations){
   const module=g.CharacterRules;
   g.CharacterRules={...module,create(...args){const rules=module.create(...args);return {...rules,
@@ -110,7 +116,7 @@ function boot(options={}){
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
  function flush(){for(const [k,t] of [...timers])if(t.ms<=500){timers.delete(k);t.fn();}}
- return {q,field,action,fire,set,flush,downloads,document,context,requests,nativeSelectChanges,ruleCalculations};
+ return {q,field,action,fire,set,flush,downloads,document,context,requests,nativeSelectChanges,ruleCalculations,proficiencyChecks};
 }
 
 function descriptiveTypingSheet(){
@@ -1499,4 +1505,204 @@ test('a vetoed native cancel leaves no close record for a later actual native ca
  h.action('identity').click();const before=storage.get(key),rejected=State.normalizeCharacter({id:'veto-later',name:'Must remain canceled'}),rejectedText=State.exportCharacter(rejected);let finishRejected;const later=new Promise(resolve=>{finishRejected=resolve;});input.files=[{size:rejectedText.length,text:()=>later}];h.fire(input,'change');
  const actual=h.fire(dialog,'cancel',{isTrusted:true});assert.equal(actual.defaultPrevented,false);dialog.close();h.flush();assert.equal(dialog.open,false,'perform the native default close after the unvetoed cancel');finishRejected(rejectedText);await delay(0);
  assert.equal(storage.get(key),before,'the actual newer cancel must invalidate its pending import');assert.equal(h.q('#character-name').value,accepted.name);storage.clear();
+});
+
+test('a pinned spell from an active secondary class appears on the sheet and spends its own casting pool',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,seed=boot({metadata}),State=seed.context.CharacterState,Casting=seed.context.CharacterCasting,rules=seed.context.CharacterRules.create(metadata,catalog);
+ const fighter=metadata.classes.find(cls=>cls.name==='Fighter'),sorcerer=metadata.classes.find(cls=>cls.name==='Sorcerer'),wizard=metadata.classes.find(cls=>cls.name==='Wizard'),entry=catalog.find(section=>section.key==='spells').entries.find(entry=>Casting.spellInfo(entry).tradition==='arcane' && Casting.spellInfo(entry).level===1 && Casting.spellInfo(entry).simpleAttack);
+ let character=rules.enable(State.normalizeCharacter({id:'daily-secondary-pin',level:3}));character.build.classId=fighter.id;character.build.classOrder=[fighter.id,sorcerer.id,sorcerer.id];
+ character.spells=[{id:'secondary-pin',entryId:Casting.spellId(entry),name:entry.name,classId:sorcerer.id,prepared:true,onBar:false},{id:'inactive-pin',entryId:Casting.spellId(entry),name:entry.name,classId:wizard.id,prepared:true,onBar:true},{id:'manual-pin',entryId:Casting.spellId(entry),name:entry.name,prepared:true,onBar:true}];character=rules.reconcile(character);
+ storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));let h=boot({metadata});h.q('[data-tab="spells"]').click();
+ const secondary=h.q('#pane-spells').querySelector('[data-spell-card="secondary-pin"]');assert.ok(secondary);assert.equal(secondary.querySelector('[data-action="cast-known-spell"]').getAttribute('disabled'),null);
+ h.set(secondary.querySelector('[data-path="spells.0.onBar"]'),true);h.q('[data-tab="sheet"]').click();
+ const quick=h.q('#pane-sheet').querySelector('[data-spell-card="secondary-pin"]');assert.ok(quick,'an explicitly pinned spell belongs on the main sheet for every active class');
+ assert.ok(h.q('#pane-sheet').querySelector('[data-spell-card="manual-pin"]'));assert.equal(h.q('#pane-sheet').querySelector('[data-spell-card="inactive-pin"]'),null,'inactive prior-class spells stay hidden');
+ const before=rules.derive(saved().characters[0]).castings.find(owner=>owner.classId===sorcerer.id).pools.find(pool=>pool.level===1).current;quick.querySelector('[data-action="cast-known-spell"]').click();
+ const after=saved().characters[0];assert.equal(rules.derive(after).castings.find(owner=>owner.classId===sorcerer.id).pools.find(pool=>pool.level===1).current,before-1);assert.equal(after.spells[0].onBar,true);
+ h=boot({metadata});assert.ok(h.q('#pane-sheet').querySelector('[data-spell-card="secondary-pin"]'));assert.equal(h.q('#pane-sheet').querySelector('[data-spell-card="inactive-pin"]'),null);storage.clear();
+});
+
+function dailyGearSheet(items){
+ storage.clear();const metadata={races:[],archetypes:[],classes:[{id:'daily-owner',name:'Daily fixture class',hitDie:'d8',saves:[],proficiencies:{armor:'all armor; all shields'},skillChoice:{count:0,options:[]},archetypeLevels:[],features:[]}]},fixture=lifecycleCatalog(),shield={name:'Daily shield',group:'Light shields',details:{'AC bonus':2}};fixture.find(section=>section.key==='items').entries=[shield];
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture),entryId=seed.context.RuleIdentity.entryId('items',shield);
+ const inventory=items || [{id:'zebra',name:'Zebra rope',quantity:1},{id:'alpha',name:'Alpha rope',quantity:1},{id:'middle',name:'Middle rope',quantity:1}];
+ let character=rules.enable(State.normalizeCharacter({id:'daily-gear',abilities:{dex:14},inventory:inventory.map(item=>({...item,...item.shield?{entryId,name:shield.name,equipped:true}:{}}))}));character.build.classId='daily-owner';character=rules.reconcile(character);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
+ const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();return {h,metadata,fixture,rules};
+}
+function openDailyGear(h,id){const row=h.q('[data-expanded="gear-'+id+'"]');row.open=true;h.fire(row,'toggle');return row;}
+
+test('committing gear quantity during a pointer press keeps the first Edit click and updated quantity badge',()=>{
+ const {h,metadata,fixture}=dailyGearSheet(),row=openDailyGear(h,'alpha'),quantity=row.querySelector('[data-path="inventory.1.quantity"]'),edit=row.querySelector('[data-action="edit-item"]');quantity.focus();h.set(quantity,'3',false);
+ h.fire(edit,'pointerdown',{pointerId:1,button:0});h.fire(quantity,'change');
+ assert.equal(edit.isConnected,true,'numeric blur must not detach the already pressed Edit button');assert.equal(quantity.isConnected,true);assert.equal(row.querySelector('.gear-quantity').textContent,'×3');assert.equal(row.querySelector('.gear-quantity').getAttribute('aria-label'),'Quantity 3');
+ h.fire(edit,'pointerup',{pointerId:1,button:0});edit.click();assert.equal(h.q('#editor-dialog').open,true);assert.match(h.q('#dialog-title').textContent,/Alpha rope/);assert.equal(h.field('inventory.1.quantity').value,'3');h.action('close-dialog').click();
+ const reloaded=boot({metadata,catalog:fixture});reloaded.q('[data-tab="gear"]').click();assert.equal(reloaded.q('[data-expanded="gear-alpha"]').querySelector('.gear-quantity').textContent,'×3');assert.equal(saved().characters[0].inventory[1].quantity,3);storage.clear();
+});
+
+test('committing gear quantity preserves the incoming keyboard Tab target and pending value',()=>{
+ const {h}=dailyGearSheet(),row=openDailyGear(h,'alpha'),quantity=row.querySelector('[data-path="inventory.1.quantity"]'),edit=row.querySelector('[data-action="edit-item"]');quantity.focus();h.set(quantity,'4',false);h.fire(quantity,'keydown',{key:'Tab'});h.fire(quantity,'change');
+ assert.equal(edit.isConnected,true,'the next native Tab target must remain attached through blur');edit.focus();h.flush();assert.equal(h.document.activeElement,edit);assert.equal(edit.isConnected,true);assert.equal(quantity.isConnected,true);assert.equal(row.querySelector('.gear-quantity').textContent,'×4');assert.equal(saved().characters[0].inventory[1].quantity,4);
+ edit.click();assert.equal(h.q('#editor-dialog').open,true);assert.match(h.q('#dialog-title').textContent,/Alpha rope/);h.action('close-dialog').click();storage.clear();
+});
+
+test('direct gear Delete removes the sorted displayed row and keeps focus on a usable nearby control after reload',()=>{
+ const {h,metadata,fixture}=dailyGearSheet(),row=openDailyGear(h,'alpha'),remove=row.querySelector('[data-action="remove"][data-list="inventory"]');
+ assert.ok(remove,'gear rows provide Delete beside their Read/Edit actions');assert.equal(remove.textContent,'Delete');assert.equal(remove.dataset.index,'1','displayed alphabetical order must not replace the storage index');remove.focus();remove.click();
+ assert.deepEqual(saved().characters[0].inventory.map(item=>item.id),['zebra','middle']);assert.equal(h.q('#editor-dialog').open,false);assert.equal(h.document.querySelector('[data-expanded="gear-alpha"]'),null);
+ const focused=h.document.activeElement;assert.equal(focused.isConnected,true);assert.equal(focused.getAttribute('disabled'),null);assert.ok(focused.closest('[data-expanded="gear-middle"]'),'keyboard deletion continues with the next displayed item');
+ const reloaded=boot({metadata,catalog:fixture});reloaded.q('[data-tab="gear"]').click();assert.equal(reloaded.document.querySelector('[data-expanded="gear-alpha"]'),null);assert.ok(reloaded.q('[data-expanded="gear-middle"]'));assert.ok(reloaded.q('[data-expanded="gear-zebra"]'));storage.clear();
+});
+
+test('direct gear Delete reconciles equipped defence and focuses Add custom when the pack becomes empty',()=>{
+ const {h}=dailyGearSheet([{id:'shield',name:'Shield placeholder',quantity:1,shield:true}]),row=openDailyGear(h,'shield');assert.equal(h.q('[data-combat-value="armorClass"]').textContent,'14');const remove=row.querySelector('[data-action="remove"][data-list="inventory"]');assert.ok(remove);remove.focus();remove.click();
+ assert.equal(saved().characters[0].inventory.length,0);assert.equal(h.q('[data-combat-value="armorClass"]').textContent,'12');assert.match(h.q('#owned-gear-groups').textContent,/Your pack is empty/);assert.equal(h.document.activeElement,h.action('add-item','[data-list="inventory"]'));assert.equal(h.document.activeElement.isConnected,true);storage.clear();
+});
+
+const approvedDeathSettings={successThreshold:10,successesOnSuccess:1,failuresOnFailure:1,naturalOneFailures:2,naturalTwentyHealing:1};
+function dailyDeathSheet({faces=[10],bonus=0,fatigue=0,hp=5,successes=1,failures=1,configured=true}={}){
+ storage.clear();const configuration=JSON.parse(JSON.stringify(require('./helpers/compiled-assets.cjs').fixture().configuration));
+ if(configured)configuration.deathSaves={...approvedDeathSettings};else delete configuration.deathSaves;
+ const feature={id:'daily-death-feature',name:'Controlled endurance',level:1,choices:[]},metadata={races:[],archetypes:[],classes:[{id:'daily-death-owner',name:'Death fixture class',hitDie:'d8',saves:[],proficiencies:{},skillChoice:{count:0,options:[]},archetypeLevels:[],features:[feature]}],automation:{sources:{[feature.id]:{effects:[{add:{deathSaveSlots:1,deathSaveBonus:bonus}}]}}}},fixture=lifecycleCatalog();
+ metadata.classes.push({...metadata.classes[0],id:'daily-death-plain',name:'Plain fixture class',features:[]});
+ const seed=boot({configuration,metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);let character=rules.enable(State.normalizeCharacter({id:'daily-death',resources:{hp:{current:hp,max:10}},deathSaves:{successes,failures}}));
+ character.build.classId='daily-death-owner';character.build.health.hpMode='manual';character.build.health.baseHP=10;character.build.health.fatigue=fatigue;character=rules.reconcile(character);assert.equal(rules.derive(character).deathSaveSlots,4);
+ storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));let used=0;const random={randomUUID:()=>crypto.randomUUID(),getRandomValues:array=>{assert.ok(used<faces.length,'only the intended roll may draw a die');array.fill(faces[used++]-1);return array;}};
+ const h=boot({configuration,metadata,catalog:fixture,crypto:random});return {h,configuration,metadata,fixture,rules,used:()=>used};
+}
+
+test('a configured death save applies its final bonus and fatigue total once and persists at positive HP',()=>{
+ const {h,configuration,metadata,fixture,used}=dailyDeathSheet({faces:[9],bonus:2,fatigue:1,hp:5});h.q('[data-roll-kind="death-save"]').click();
+ assert.deepEqual(saved().characters[0].deathSaves,{successes:2,failures:1});assert.equal(saved().characters[0].resources.hp.current,5);assert.equal(used(),1);assert.match(h.q('#toast').textContent,/\+ 2.*− 1.*= 10/);
+ const reloaded=boot({configuration,metadata,catalog:fixture});assert.equal(reloaded.q('[data-save-kind="successes"][data-save-count="2"]').getAttribute('aria-pressed'),'true');assert.equal(reloaded.q('[data-save-kind="failures"][data-save-count="1"]').getAttribute('aria-pressed'),'true');assert.equal(reloaded.q('[data-save-kind="successes"][data-save-count="4"]').getAttribute('aria-pressed'),'false');storage.clear();
+});
+
+test('a selected natural one under disadvantage records two failures despite a passing modified total and uses derived slots',()=>{
+ const {h,used}=dailyDeathSheet({faces:[20,1],bonus:20,successes:2,failures:3});h.action('roll-options').click();h.q('[data-roll-kind="death-save"]').click();h.set(h.q('#check-mode'),'disadvantage');h.action('resolve-check').click();
+ assert.deepEqual(saved().characters[0].deathSaves,{successes:2,failures:4});assert.equal(saved().characters[0].resources.hp.current,5);assert.equal(used(),2);assert.match(h.q('#toast').textContent,/20, 1 → 1/);assert.equal(h.q('[data-save-kind="failures"][data-save-count="4"]').getAttribute('aria-pressed'),'true');storage.clear();
+});
+
+test('a selected natural twenty under advantage heals to the derived maximum and clears both death-save tracks',()=>{
+ const {h,configuration,metadata,fixture,used}=dailyDeathSheet({faces:[1,20],hp:9,successes:2,failures:3});h.action('roll-options').click();h.q('[data-roll-kind="death-save"]').click();h.set(h.q('#check-mode'),'advantage');h.action('resolve-check').click();
+ assert.deepEqual(saved().characters[0].deathSaves,{successes:0,failures:0});assert.equal(saved().characters[0].resources.hp.current,10);assert.equal(used(),2);assert.match(h.q('#toast').textContent,/1, 20 → 20/);
+ const reloaded=boot({configuration,metadata,catalog:fixture});assert.equal(reloaded.q('[data-save-kind="successes"][data-save-count="1"]').getAttribute('aria-pressed'),'false');assert.equal(reloaded.q('[data-save-kind="failures"][data-save-count="1"]').getAttribute('aria-pressed'),'false');storage.clear();
+});
+
+test('cancelled and stale death-save requests change no counters and a resolved request cannot apply twice',()=>{
+ const {h,used}=dailyDeathSheet({faces:[12]});const before=storage.get(key);h.action('roll-options').click();h.q('[data-roll-kind="death-save"]').click();const canceled=h.action('resolve-check');h.action('close-dialog').click();canceled.click();assert.equal(storage.get(key),before);assert.equal(used(),0);
+ h.action('roll-options').click();h.q('[data-roll-kind="death-save"]').click();h.action('death-save-dot','[data-save-kind="successes"][data-save-count="2"]').click();const corrected=storage.get(key);h.action('resolve-check').click();assert.equal(storage.get(key),corrected);assert.equal(used(),0);assert.match(h.q('#dialog-message').textContent,/stale/i);h.action('close-dialog').click();
+ h.action('roll-options').click();h.q('[data-roll-kind="death-save"]').click();const resolve=h.action('resolve-check');resolve.click();assert.deepEqual(saved().characters[0].deathSaves,{successes:3,failures:1});const after=storage.get(key);resolve.click();assert.equal(storage.get(key),after);assert.equal(used(),1);storage.clear();
+});
+
+test('a frozen rules configuration without death settings keeps rolls manual and preserves editable death-save dots',()=>{
+ const {h,configuration,metadata,fixture,used}=dailyDeathSheet({configured:false,faces:[20],hp:5,successes:1,failures:2});h.q('[data-roll-kind="death-save"]').click();assert.deepEqual(saved().characters[0].deathSaves,{successes:1,failures:2});assert.equal(saved().characters[0].resources.hp.current,5);assert.equal(used(),1);assert.match(h.q('#toast').textContent,/manual|not configured/i);
+ h.action('death-save-dot','[data-save-kind="successes"][data-save-count="4"]').click();assert.deepEqual(saved().characters[0].deathSaves,{successes:4,failures:2});const reloaded=boot({configuration,metadata,catalog:fixture});assert.equal(reloaded.q('[data-save-kind="successes"][data-save-count="4"]').getAttribute('aria-pressed'),'true');storage.clear();
+});
+
+test('death-save rolls use the current derived slots after class-source loss and gain through Save and reload',()=>{
+ const {h,configuration,metadata,fixture,used}=dailyDeathSheet({faces:[12],successes:3,failures:3});h.action('death-save-dot','[data-save-kind="successes"][data-save-count="4"]').click();h.action('death-save-dot','[data-save-kind="failures"][data-save-count="4"]').click();assert.deepEqual(saved().characters[0].deathSaves,{successes:4,failures:4});
+ const chooseClass=id=>{h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),id);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();};
+ chooseClass('daily-death-plain');assert.deepEqual(saved().characters[0].deathSaves,{successes:3,failures:3});const lower=boot({configuration,metadata,catalog:fixture});assert.equal(lower.document.querySelector('[data-save-kind="successes"][data-save-count="4"]'),null);
+ chooseClass('daily-death-owner');assert.deepEqual(saved().characters[0].deathSaves,{successes:3,failures:3});assert.equal(h.q('[data-save-kind="successes"][data-save-count="4"]').getAttribute('aria-pressed'),'false');h.q('[data-roll-kind="death-save"]').click();assert.deepEqual(saved().characters[0].deathSaves,{successes:4,failures:3});assert.equal(used(),1);
+ const higher=boot({configuration,metadata,catalog:fixture});assert.equal(higher.q('[data-save-kind="successes"][data-save-count="4"]').getAttribute('aria-pressed'),'true');storage.clear();
+});
+
+function dailyProficiencySheet(){
+ storage.clear();const cls=(id,name,proficiencies)=>({id,name,hitDie:'d8',saves:[],proficiencies,skillChoice:{count:0,options:[]},archetypeLevels:[],features:[]}),metadata={races:[],archetypes:[],classes:[cls('armored','Armored fixture',{weapons:'simple weapons',armor:'light armor; light shields',tools:"Smith's tools"}),cls('studious','Studious fixture',{weapons:'dagger',armor:'',tools:"Calligrapher's supplies"})]},fixture=lifecycleCatalog();fixture.find(section=>section.key==='items').entries=[{name:'Practice blade',group:'Light blades',details:{damage:'1d4',type:'simple'}}];
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);let character=rules.enable(State.normalizeCharacter({id:'daily-training',proficiencies:{weapons:'Custom blade training',armor:'Custom quilt training',tools:'Custom glass tools',languages:'Common; Elvish'}}));character.build.classId='armored';character.build.weaponGroups=['Light blades'];character=rules.reconcile(character);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
+ const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();const disclosure=h.q('[data-expanded="gear-training"]');disclosure.open=true;h.fire(disclosure,'toggle');return {h,metadata,fixture,rules};
+}
+
+test('proficiencies show current canonical training read-only beside editable additional text and unchanged languages',()=>{
+ const {h}=dailyProficiencySheet();
+ for(const [key,derived,custom] of [['weapons','simple weapons','Custom blade training'],['armor','light armor','Custom quilt training'],['tools',"Smith's tools",'Custom glass tools']]){
+  const current=h.q('[data-proficiency-current="'+key+'"]');assert.ok(current.textContent.includes(derived));assert.ok(current.textContent.includes(custom));assert.equal(current.dataset.path,undefined,'derived training is not saved through the manual additions field');assert.equal(current.querySelector('[data-path]'),null);
+  const additional=h.field('proficiencies.'+key);assert.equal(additional.value,custom);assert.match(additional.closest('label').querySelector('span').textContent,/additional|custom/i);
+ }
+ assert.match(h.q('[data-proficiency-current="weapons"]').textContent,/Light blades/);assert.equal(h.field('proficiencies.languages').value,'Common; Elvish');assert.equal(h.field('proficiencies.languages').closest('label').querySelector('span').textContent,'Languages');storage.clear();
+});
+
+test('proficiency class gain and loss reflect Save while Cancel and reload preserve only manual additions',()=>{
+ const {h,metadata,fixture}=dailyProficiencySheet(),before=storage.get(key);const choose=id=>{h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),id);};
+ choose('studious');h.action('builder-cancel').click();assert.equal(storage.get(key),before);assert.match(h.q('[data-proficiency-current="weapons"]').textContent,/simple weapons/);assert.equal(h.field('proficiencies.weapons').value,'Custom blade training');
+ choose('studious');h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.match(h.q('[data-proficiency-current="weapons"]').textContent,/dagger/);assert.doesNotMatch(h.q('[data-proficiency-current="weapons"]').textContent,/simple weapons/);assert.doesNotMatch(h.q('[data-proficiency-current="tools"]').textContent,/Smith/);assert.match(h.q('[data-proficiency-current="tools"]').textContent,/Calligrapher/);
+ assert.deepEqual(saved().characters[0].proficiencies,{weapons:'Custom blade training',armor:'Custom quilt training',tools:'Custom glass tools',languages:'Common; Elvish'});
+ const reloaded=boot({metadata,catalog:fixture});reloaded.q('[data-tab="gear"]').click();assert.match(reloaded.q('[data-proficiency-current="weapons"]').textContent,/dagger/);assert.doesNotMatch(reloaded.q('[data-proficiency-current="weapons"]').textContent,/simple weapons/);assert.equal(reloaded.field('proficiencies.weapons').value,'Custom blade training');storage.clear();
+});
+
+test('additional proficiency edits retain typing focus and display literal custom text in the read-only summary',()=>{
+ const {h,metadata,fixture}=dailyProficiencySheet(),input=h.field('proficiencies.tools'),literal='<img src=x onerror="fixture"> & custom training';input.focus();h.set(input,literal);
+ assert.equal(input.isConnected,true);assert.equal(h.document.activeElement,input);assert.equal(input.value,literal);const current=h.q('[data-proficiency-current="tools"]');assert.ok(current.textContent.includes(literal));assert.equal(current.querySelector('img'),null);h.flush();assert.equal(saved().characters[0].proficiencies.tools,literal);
+ const reloaded=boot({metadata,catalog:fixture});assert.equal(reloaded.field('proficiencies.tools').value,literal);assert.ok(reloaded.q('[data-proficiency-current="tools"]').textContent.includes(literal));assert.equal(reloaded.q('[data-proficiency-current="tools"]').querySelector('img'),null);storage.clear();
+});
+
+test('current proficiency summaries support a manual sheet without build state',()=>{
+ storage.clear();const seed=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog()}),character=seed.context.CharacterState.normalizeCharacter({id:'manual-training',proficiencies:{weapons:'A manual weapon',armor:'A manual armor',tools:'A manual tool',languages:'Common'}});assert.equal(character.build,undefined);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
+ const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog()});for(const [key,text] of [['weapons','A manual weapon'],['armor','A manual armor'],['tools','A manual tool']])assert.ok(h.q('[data-proficiency-current="'+key+'"]').textContent.includes(text));assert.equal(h.field('proficiencies.languages').value,'Common');storage.clear();
+});
+
+function dailyProficiencyChooser({automatic=false,compounds=false}={}){
+ storage.clear();const cls=(id,weapons)=>({id,name:id,hitDie:'d8',saves:[],proficiencies:{weapons,armor:'',tools:''},skillChoice:{count:0,options:[]},archetypeLevels:[],features:[]}),metadata={races:[],archetypes:[],classes:[cls('untrained',''),cls('automatic','All weapons')]},fixture=lifecycleCatalog(),items=[
+  {name:'Dagger',group:'Light blades',details:{type:'simple',damage:'1d4',properties:'light, throw'}},{name:'Longsword',group:'Heavy blades',details:{type:'martial',damage:'1d8'}},{name:'Shortbow',group:'Bows',details:{type:'simple',damage:'1d6',properties:'range 80'}},
+  {name:'Quilt armor',group:'Light armor',details:{'Base AC':12}},{name:'Training shield',group:'Light shields',details:{'AC bonus':2}},{name:'Glass <img src=x> tools',group:'Tools',details:{}},{name:'Decorative tool',group:'Supplies',details:{}},{name:'Pebbles',group:'Ammunition',details:{type:'ammunition',damage:'1'}}];
+ if(compounds)items.push({name:'Dagger and Axe',group:'Heavy blades',details:{type:'martial',damage:'1d8'}},{name:'Light armor and shield',group:'Unusual armor',details:{'Base AC':12}});fixture.find(section=>section.key==='items').entries=items;
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);for(const item of items)item.entryId=seed.context.RuleIdentity.entryId('items',item);
+ let character=rules.enable(State.normalizeCharacter({id:'daily-proficiency-chooser',inventory:[{id:'dagger',name:items[0].name,entryId:items[0].entryId,quantity:1,equipped:true}]}));character.build.classId=automatic?'automatic':'untrained';character=rules.reconcile(character);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
+ const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();const disclosure=h.q('[data-expanded="gear-training"]');disclosure.open=true;h.fire(disclosure,'toggle');return {h,metadata,fixture,rules,items};
+}
+function selectProficiency(h,key,term){const picker=h.q('[data-proficiency-picker="'+key+'"]'),option=picker.querySelectorAll('option').find(option=>option.value.toLowerCase()===term.toLowerCase());assert.ok(option,'missing canonical '+key+' option '+term);assert.equal(option.disabled,false);h.set(picker,option.value);return picker;}
+const addProficiency=(h,key)=>h.action('add-proficiency','[data-proficiency-kind="'+key+'"]');
+
+test('weapon proficiency choices contain canonical broad groups and named items and immediately train equipped weapons',()=>{
+ const {h,rules}=dailyProficiencyChooser(),picker=h.q('[data-proficiency-picker="weapons"]'),add=addProficiency(h,'weapons');assert.equal(add.disabled,true);
+ const terms=picker.querySelectorAll('option').filter(option=>!option.disabled).map(option=>option.value.toLowerCase());for(const term of ['all weapons','simple weapons','martial weapons','thrown weapons','light blades','heavy blades','bows','dagger','longsword'])assert.ok(terms.includes(term),term);
+ assert.ok(!terms.includes('melee') && !terms.includes('ranged') && !terms.includes('pebbles'),'headings and ammunition are not weapon-training grants');assert.equal(rules.derive(saved().characters[0]).attacks[0].trained,false);
+ selectProficiency(h,'weapons','Simple weapons');assert.equal(add.disabled,false);add.click();const savedCharacter=saved().characters[0];assert.match(savedCharacter.proficiencies.weapons,/^simple weapons$/i);assert.equal(rules.derive(savedCharacter).attacks[0].trained,true);assert.match(h.q('[data-proficiency-current="weapons"]').textContent,/simple weapons/i);assert.equal(h.q('[data-proficiency-picker="weapons"]').value,'');assert.equal(addProficiency(h,'weapons').disabled,true);assert.equal(h.document.activeElement,h.q('[data-proficiency-picker="weapons"]'));storage.clear();
+});
+
+test('armor chooser canonical groups and broad grants reach the existing defense matcher',()=>{
+ const {h,rules,items}=dailyProficiencyChooser(),Equipment=h.context.CharacterEquipment,picker=h.q('[data-proficiency-picker="armor"]');const terms=picker.querySelectorAll('option').map(option=>option.value.toLowerCase());for(const term of ['all armor','all shields','light armor','light shields','quilt armor','training shield'])assert.ok(terms.includes(term),term);
+ assert.equal(Equipment.defenseTrained(items[3],rules.derive(saved().characters[0])),false);selectProficiency(h,'armor','Light armor');addProficiency(h,'armor').click();assert.equal(Equipment.defenseTrained(items[3],rules.derive(saved().characters[0])),true);assert.equal(Equipment.defenseTrained(items[4],rules.derive(saved().characters[0])),false);
+ selectProficiency(h,'armor','All shields');addProficiency(h,'armor').click();assert.equal(Equipment.defenseTrained(items[4],rules.derive(saved().characters[0])),true);assert.equal(typeof saved().characters[0].proficiencies.armor,'string');storage.clear();
+});
+
+test('tool chooser offers exact ordinary Tools names and escapes their literal text',()=>{
+ const {h,rules,items}=dailyProficiencyChooser(),picker=h.q('[data-proficiency-picker="tools"]'),terms=picker.querySelectorAll('option').filter(option=>option.value).map(option=>option.value);assert.deepEqual(terms,[items[5].name]);assert.ok(!terms.some(term=>/all tools|decorative tool/i.test(term)));assert.equal(picker.querySelector('img'),null);
+ selectProficiency(h,'tools',items[5].name);addProficiency(h,'tools').click();assert.equal(saved().characters[0].proficiencies.tools,items[5].name);assert.equal(rules.derive(saved().characters[0]).proficiencies.tools,items[5].name);assert.ok(h.q('[data-proficiency-current="tools"]').textContent.includes(items[5].name));assert.equal(h.q('[data-proficiency-current="tools"]').querySelector('img'),null);storage.clear();
+});
+
+test('a narrow custom weapon choice is retained despite automatic broad training and remains after class loss',()=>{
+ const {h,metadata,fixture,rules}=dailyProficiencyChooser({automatic:true});selectProficiency(h,'weapons','Dagger');addProficiency(h,'weapons').click();assert.equal(saved().characters[0].proficiencies.weapons,'Dagger','automatic All weapons must not suppress an explicit manual addition');
+ h.set(h.field('proficiencies.weapons'),'dAgGeR, Longsword and Thrown weapons');const before=saved().characters[0].proficiencies.weapons;selectProficiency(h,'weapons','Dagger');addProficiency(h,'weapons').click();assert.equal(saved().characters[0].proficiencies.weapons,before,'existing manual clauses deduplicate case-insensitively without rewriting their text');
+ h.set(h.field('proficiencies.weapons'),'Dagger');h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),'untrained');h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.equal(saved().characters[0].proficiencies.weapons,'Dagger');assert.doesNotMatch(rules.derive(saved().characters[0]).proficiencies.weapons,/all weapons/i);assert.equal(rules.derive(saved().characters[0]).attacks[0].trained,true);
+ const reloaded=boot({metadata,catalog:fixture});assert.equal(reloaded.field('proficiencies.weapons').value,'Dagger');assert.equal(reloaded.context.CharacterEquipment.weaponTrained({name:'Longsword',group:'Heavy blades',details:{type:'martial',damage:'1d8'}},{},rules.derive(saved().characters[0])),false);storage.clear();
+});
+
+for(const target of ['picker','add','delete','tab'])test('custom proficiency blur preserves the first '+target+' target and additional text',()=>{
+ const {h}=dailyProficiencyChooser();selectProficiency(h,'weapons','Dagger');const picker=h.q('[data-proficiency-picker="weapons"]'),add=addProficiency(h,'weapons'),row=openDailyGear(h,'dagger'),remove=row.querySelector('[data-action="remove"][data-list="inventory"]'),input=h.field('proficiencies.weapons');input.focus();h.set(input,'Custom blade',false);
+ const incoming=target==='add'?add:target==='delete'?remove:picker;if(target==='tab')h.fire(input,'keydown',{key:'Tab'});else h.fire(incoming,'pointerdown',{pointerId:1,button:0});h.fire(input,'change');assert.equal(incoming.isConnected,true,target+' must stay attached during custom-text blur');
+ if(target==='tab'){incoming.focus();h.flush();assert.equal(h.document.activeElement,picker);assert.equal(picker.isConnected,true);}
+ else {h.fire(incoming,'pointerup',{pointerId:1,button:0});if(target==='picker'){incoming.focus();h.set(picker,'');selectProficiency(h,'weapons','Dagger');add.click();}else incoming.click();}
+ if(target==='add' || target==='picker'){assert.match(saved().characters[0].proficiencies.weapons,/Custom blade.*Dagger/);assert.equal(h.document.activeElement,h.q('[data-proficiency-picker="weapons"]'));}
+ else {h.flush();assert.equal(saved().characters[0].proficiencies.weapons,'Custom blade');if(target==='delete')assert.equal(saved().characters[0].inventory.length,0);}
+ storage.clear();
+});
+
+test('proficiency chooser validation work grows linearly with supplied weapon and armor names',()=>{
+ const letters=index=>{let result='';do{result=String.fromCharCode(97+index%26)+result;index=Math.floor(index/26)-1;}while(index>=0);return result;};
+ const measure=count=>{
+  storage.clear();const fixture=lifecycleCatalog(),weapons=Array.from({length:count},(_,index)=>({name:'Practice '+letters(index)+' blade',group:'Training '+letters(index)+' blades',details:{type:'simple',damage:'1d4'}})),armor=Array.from({length:count},(_,index)=>({name:'Quilt '+letters(index)+' armor',group:'Light armor',details:{'Base AC':12}}));fixture.find(section=>section.key==='items').entries=[...weapons,...armor];
+  const h=boot({metadata:recoveryMetadata(),catalog:fixture,trackProficiencyChecks:true});
+  for(const [kind,entries] of [['weapons',weapons],['armor',armor]]){const options=new Set(h.q('[data-proficiency-picker="'+kind+'"]').querySelectorAll('option').map(option=>option.value));for(const entry of entries)assert.ok(options.has(entry.name),'every valid supplied '+kind+' name remains selectable');}
+  const result={...h.proficiencyChecks};storage.clear();return result;
+ };
+ const small=measure(100),large=measure(200);for(const key of ['weapon','armor']){assert.ok(small[key]>0,'the guard must observe actual '+key+' chooser checks');assert.ok(large[key]<=small[key]*2.5,`${key} chooser checks must scale with entries, not entry pairs: ${small[key]} → ${large[key]}`);}
+});
+
+test('offered individual proficiency names train their own item rather than only a different matching item',()=>{
+ const {h,items}=dailyProficiencyChooser({compounds:true}),Equipment=h.context.CharacterEquipment;
+ for(const [key,accepted,excluded] of [['weapons','Dagger','Dagger and Axe'],['armor','Quilt armor','Light armor and shield']]){
+  const options=new Set(h.q('[data-proficiency-picker="'+key+'"]').querySelectorAll('option').map(option=>option.value));assert.ok(options.has(accepted));assert.equal(options.has(excluded),false,'a compound name that only trains another item is not an individual grant');
+  for(const entry of items.filter(entry=>options.has(entry.name)))assert.equal(key==='weapons'?Equipment.weaponTrained(entry,{}, {proficiencies:{weapons:entry.name}}):Equipment.defenseTrained(entry,{proficiencies:{armor:entry.name}}),true,entry.name+' must train itself');
+ }
+ storage.clear();
 });

@@ -20,6 +20,42 @@ class RulesConfigurationTests(FixtureTestCase):
         return {'pointBuy': {'budget': 27, 'costs': {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}},
                 'standardArray': [15, 14, 13, 12, 10, 8], 'roll': {'dice': 4, 'sides': 6, 'dropLowest': 1}}
 
+    def death_saves(self):
+        return {'successThreshold': 13, 'successesOnSuccess': 2, 'failuresOnFailure': 3,
+                'naturalOneFailures': 4, 'naturalTwentyHealing': 2}
+
+    def test_optional_death_saves_remain_absent_from_frozen_configuration(self):
+        from odnd.catalog.rules_configuration import validate
+        config = self.defaults()
+        self.assertNotIn('deathSaves', config)
+        self.assertEqual(validate(config), config)
+
+    def test_death_save_configuration_preserves_explicit_values_without_sharing_inputs(self):
+        from odnd.catalog.rules_configuration import validate
+        config = self.defaults(); config['deathSaves'] = self.death_saves()
+        before = deepcopy(config); result = validate(config)
+        self.assertEqual(result['deathSaves'], self.death_saves())
+        result['deathSaves']['successThreshold'] = 1
+        self.assertEqual(config, before)
+
+    def test_death_save_configuration_rejects_unknown_shapes_and_invalid_numbers(self):
+        from odnd.catalog.rules_configuration import validate
+        invalid = [None, {}, [], {**self.death_saves(), 'execute': 'anything'}]
+        for field in self.death_saves():
+            missing = self.death_saves(); missing.pop(field); invalid.append(missing)
+            for value in (True, '1', 1.5, -1, 1000001):
+                invalid.append({**self.death_saves(), field: value})
+        for field in ('successesOnSuccess', 'failuresOnFailure', 'naturalOneFailures'):
+            invalid.append({**self.death_saves(), field: 0})
+        for settings in invalid:
+            with self.subTest(settings=settings), self.assertRaises(ValueError):
+                validate({**self.defaults(), 'deathSaves': settings})
+
+    def test_death_save_configuration_allows_zero_threshold_and_zero_healing(self):
+        from odnd.catalog.rules_configuration import validate
+        settings = {**self.death_saves(), 'successThreshold': 0, 'naturalTwentyHealing': 0}
+        self.assertEqual(validate({**self.defaults(), 'deathSaves': settings})['deathSaves'], settings)
+
     def test_optional_ability_generation_remains_absent_from_frozen_configuration(self):
         from odnd.catalog.rules_configuration import validate
         config = self.defaults()
@@ -95,6 +131,7 @@ class RulesConfigurationTests(FixtureTestCase):
         config['magicTraditions'].append({'id': 'astral', 'name': 'Astral'})
         config['magicSortOrder'].append('astral')
         config['abilityScoreGeneration'] = self.generation()
+        config['deathSaves'] = self.death_saves()
         data = document()
         data['entries'][0]['class_mechanics']['casting']['tradition'] = 'astral'
         data['entries'][0]['sections'].append({'heading': 'Starting proficiencies', 'body': 'Skills: Choose 1 from Astronomy, Nature'})
@@ -109,6 +146,7 @@ class RulesConfigurationTests(FixtureTestCase):
             self.assertEqual(sections.configuration['skills']['Astronomy'], 'int')
             self.assertEqual(json.loads(json.dumps(sections.configuration))['abilityScoreGeneration'],
                              json.loads(json.dumps(config))['abilityScoreGeneration'])
+            self.assertEqual(sections.configuration['deathSaves'], config['deathSaves'])
             self.assertIsInstance(json.loads(json.dumps(sections)), list)
         from odnd.reviews.geomancy_review import validate_conversion
         from odnd.catalog.rules_configuration import configuration, using
@@ -120,6 +158,7 @@ class RulesConfigurationTests(FixtureTestCase):
             validate_conversion(conversion, 'test source')
         self.assertNotIn('Astronomy', configuration()['skills'], 'configuration scopes must not leak into later builds')
         self.assertNotIn('abilityScoreGeneration', configuration(), 'optional generation settings must remain catalog-scoped')
+        self.assertNotIn('deathSaves', configuration(), 'optional death-save settings must remain catalog-scoped')
 
     def test_unsupported_fields_and_invalid_parameters_fail_early(self):
         from odnd.catalog.rules_configuration import validate
