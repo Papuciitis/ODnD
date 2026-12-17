@@ -90,7 +90,7 @@
         if(item){
           const origin=group.slotOrigins?.[selectedSlot],base=group.id+':'+id,owned=(item.repeatLimit || 1)>1&&origin?.owner;
           const sourceId=base+(owned?':grant:'+JSON.stringify(origin.owner):(item.repeatLimit || 1)>1&&slot?':slot:'+slot:occurrence?':occurrence:'+occurrence:'');
-          found.push({id:sourceId,...(origin?.source?{grantedBy:origin.source}:{}),entryId:id,automationId:item.automationId,name:item.name,...(item.displayName?{displayName:item.displayName}:{}),parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,groupId:group.id,optionId:id,occurrence,slot:owned?selectedSlot:slot,level:origin?.level ?? group.level,details:item.ownDetails ?? item.details});
+          found.push({id:sourceId,...(origin?.source?{grantedBy:origin.source}:{}),entryId:id,automationId:item.automationId,name:item.name,...(item.displayName?{displayName:item.displayName}:{}),parent:'Feature',owner:group.parent,classId:group.classId,classLevel:group.classLevel,groupId:group.id,optionId:id,occurrence,slot:owned?selectedSlot:slot,level:origin?.level ?? group.level,details:item.ownDetails ?? item.details,...(group.spellEntryId?{spellEntryId:group.spellEntryId}:{})});
         }
       }
     }
@@ -132,7 +132,7 @@
     return declared?trainingSpecification(source,declared,ctx):null;
   }
   function plan(c,d,catalog,metadata) {
-    const ctx=context(c,d,catalog,metadata),effects=[],grants=[],proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],notes={},spells=[],specs={},sacrificedSpells=[],sacrifices=[],training=[],features=[],contextRules=[],resources=[],actions=[];
+    const ctx=context(c,d,catalog,metadata),effects=[],grants=[],proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],notes={},spells=[],specs={},sacrificedSpells=[],sacrifices=[],training=[],features=[],contextRules=[],vision=[],resources=[],actions=[];
     const feats=(d.features || []).filter(feature=>feature.parent==='Feat'),sources=[...feats];
     sources.push(...d.features.filter(feature=>feature.parent!=='Feat' && globalThis.CharacterAutomation?.ruleFor(feature,ctx)).map(feature=>({...feature,owner:feature.parent,parent:feature.parent==='Background'?'Background':'Feature',level:feature.requiredLevel ?? feature.level})));
     sources.push(...choiceSources(d).filter(source=>globalThis.CharacterAutomation?.ruleFor(source,ctx)));
@@ -173,7 +173,7 @@
       spec.notes.push(...summary);notes[feat.id].push(...summary);
       for(const [key,values] of Object.entries(projected.proficiencies))proficiencies[key].push(...values);
       weaponGroups.push(...projected.weaponGroups);removedSkills.push(...projected.removedSkills);
-      sacrificedSpells.push(...projected.sacrificedSpells);contextRules.push(...projected.contextRules || []);resources.push(...projected.resources || []);actions.push(...projected.actions || []);
+      sacrificedSpells.push(...projected.sacrificedSpells);contextRules.push(...projected.contextRules || []);vision.push(...projected.vision || []);resources.push(...projected.resources || []);actions.push(...projected.actions || []);
       sacrifices.push(...projected.sacrificedSpells.map(entryId=>({entryId,source:feat.id,level:feat.level || 1})));
       grants.push(...projected.grants);finalLists.push(...projected.extraLists);spells.push(...projected.spells);features.push(...projected.features);
       effects.push({effect:projected.effect,level:feat.level || 1,sourceFeat:feat.id,sourceName:feat.name,classId:feat.classId,...(projected.castingClassId?{castingClassId:projected.castingClassId}:{}),automation:true});
@@ -181,8 +181,8 @@
     }
     const finalSafe=globalThis.CharacterAutomation?.safeGrants(finalLists.filter(grant=>!blocked.has(grantKey(grant))),grants.filter(grant=>!blocked.has(grantKey(grant))),sources,d.choices) || {extraLists,grants,warnings:[]};
     const finalSlots=new Map();for(const grant of finalSafe.extraLists){grant.slot=(specs[grant.targetSource]?.fields.find(field=>field.key===grant.targetChoice)?.baseCount ?? 1)+(finalSlots.get(grant.target) || 0);finalSlots.set(grant.target,(finalSlots.get(grant.target) || 0)+1);}
-    const result={effects,grants:finalSafe.grants,proficiencies,weaponGroups,removedSkills,notes,spells,specs,extraLists:finalSafe.extraLists,sources,sacrificedSpells,sacrifices,training,features,contextRules,resources,actions,warnings:[...new Set([...grantWarnings,...finalSafe.warnings])]};
-    result.signature=JSON.stringify({effects,grants:result.grants,proficiencies,training,weaponGroups,removedSkills,notes,spells,sacrificedSpells,extraLists:result.extraLists,features,contextRules,resources,actions,warnings:result.warnings});return result;
+    const result={effects,grants:finalSafe.grants,proficiencies,weaponGroups,removedSkills,notes,spells,specs,extraLists:finalSafe.extraLists,sources,sacrificedSpells,sacrifices,training,features,contextRules,vision,resources,actions,warnings:[...new Set([...grantWarnings,...finalSafe.warnings])]};
+    result.signature=JSON.stringify({effects,grants:result.grants,proficiencies,training,weaponGroups,removedSkills,notes,spells,sacrificedSpells,extraLists:result.extraLists,features,contextRules,vision,resources,actions,warnings:result.warnings});return result;
   }
   function spellModifiers(c,d,entry) {
     const entryId=idOf(entry),result={attack:0,save:0,notes:[]},modifierContext={c,d,spells:[entry],knownSpellRows:[...c.spells,...(d.featPlan?.spells || [])],metadata:{},catalog:[]};

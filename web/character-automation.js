@@ -241,11 +241,16 @@
     return spells;
   }
   function project(source,spec,ctx,helpers) {
-    const definition=ruleFor(source,ctx),castingClassId=definition.castingClassId,effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[],resources=[],actions=[];
-    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,resources,actions,castingClassId};
-    const definitions=[definition,...globalThis.CharacterSelections?.projections(spec,source,ctx,facetFor,condition) || []];
+    const definition=ruleFor(source,ctx),castingClassId=definition.castingClassId,effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[],vision=[],resources=[],actions=[];
+    if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,vision,resources,actions,castingClassId};
+    const declarationId=target=>target.automationId || target.optionId || target.entryId || target.id;
+    const projectedFacet=(target,name,context,projection)=>{const facet=facetFor(target,name,context);return facet?{...facet,declarationEntryId:declarationId(target),projection}:null;};
+    const definitions=[{...definition,declarationEntryId:declarationId(source)},...globalThis.CharacterSelections?.projections(spec,source,ctx,projectedFacet,condition) || []];
     for(const rule of definitions.flatMap(item=>item.contextRules || []))if(condition(rule.when,source,ctx,spec.values)){
       const {when,...active}=clone(rule);contextRules.push({...active,source:source.id,sourceName:source.name});
+    }
+    for(const declaration of definitions)for(const rule of declaration.vision || [])if(condition(rule.when,source,ctx,spec.values)){
+      const {when,...active}=clone(rule);vision.push({...active,source:source.id,sourceName:source.name,declarationEntryId:declaration.declarationEntryId,...(declaration.projection?{projection:clone(declaration.projection)}:{}),...(source.spellEntryId?{spellEntryId:source.spellEntryId}:{})});
     }
     for(const [key,destination,suffix] of [['resources',resources,'resource'],['actions',actions,'action']])for(const rule of definition[key] || [])if(condition(rule.when,source,ctx,spec.values)){
       const {when,...active}=clone(rule);destination.push({...active,id:source.id+':'+suffix+':'+rule.key,source:source.id,sourceName:source.name});
@@ -293,7 +298,7 @@
       const options=ctx.catalog.filter(section=>section.key==='feats').flatMap(section=>(section.entries || []).map(entry=>({id:entryId(section,entry),name:entry.name,details:entry.details,automation:entry.automation}))).filter(entry=>!item.noAbilityIncrease || !globalThis.CharacterFeats.grantsAbility(entry)).map(entry=>({...entry,repeatLimit:globalThis.CharacterFeats.repeatLimit(entry)}));
       features.push({id,name:item.label || 'Bonus feat from '+source.name,parent:source.name,classId:source.classId,classLevel:source.classLevel,level:source.level || 1,requiredLevel:source.level || 1,details:'',grantedBy:source.id,choices:[{id:groupId,label:item.label || 'Bonus feat',kind:'feat',count,options}]});
     }
-    return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,resources,actions,castingClassId};
+    return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,vision,resources,actions,castingClassId};
   }
   function safeGrants(extraLists,grants,sources,groups=[]) {
     const graph=new Map(),edges=[...extraLists.map(item=>({item,target:item.targetSource || item.target?.slice(5)})),...grants.map(item=>({item,target:item.groupId}))];

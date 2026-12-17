@@ -3,7 +3,7 @@ from copy import deepcopy
 
 
 CHOICE_FIELDS = {"query", "availability", "excludeOwned", "excludeOptions", "allowFeatGrants", "project", "projectWhen"}
-FACET_FIELDS = {"label", "notes", "effects", "contextRules"}
+FACET_FIELDS = {"label", "notes", "effects", "contextRules", "vision"}
 
 
 def choice(row, label, selector, flag, text, items):

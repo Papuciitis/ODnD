@@ -111,21 +111,13 @@
     const bonus=bonuses.reduce((sum,item)=>sum+finite(item.amount,'Damage bonus'),0),subtotal=Math.max(0,amount+bonus),total=subtotal*factor;
     return {amount,bonus,subtotal,factor,total,bonuses,multipliers,breakdown:[{label:'Normal damage',amount},...bonuses.map(item=>({label:item.source,type:item.type,amount:item.amount})),{label:'Total damage multiplier',factor}]};
   }
-  function rulesFor(character,derived,catalog=[],metadata={}) {
-    const collected=(derived.featPlan?.contextRules || []).filter(rule=>rule.scope!=='item').map(rule=>({...rule})),sources=metadata.automation?.sources || {},seen=new Set();
+  function activeSources(character,catalog=[]) {
+    const result=[],seen=new Set(),clone=value=>JSON.parse(JSON.stringify(value));
     const entryId=(section,entry)=>globalThis.RuleIdentity?.entryId(section,entry) || entry.entryId || JSON.stringify([section,entry.group,entry.name]);
     const entries=catalog.flatMap(section=>(section.entries || []).map(entry=>({...entry,section:section.key,entryId:entryId(section.key,entry)})));
     const normalized=value=>String(value || '').normalize('NFC').trim().toLowerCase();
     const append=(entry,binding)=>{
-      const definition=sources[entry.automationId] || sources[entry.entryId] || entry.automation;if(!definition)return;
-      const source={id:binding?.id || entry.entryId,entryId:entry.entryId,name:entry.name,level:1},ctx={c:character,d:derived,catalog,metadata,spells:entries.filter(item=>item.section==='spells'),knownSpellRows:character.spells || []};
-      const active=test=>!test || !!globalThis.CharacterAutomation?.condition(test,source,ctx,character.build?.featChoices?.[source.id] || {});
-      if(!active(definition.prerequisites))return;
-      for(const rule of definition.contextRules || []){
-        if(!active(rule.when) || rule.scope==='item' && !binding)continue;
-        const match=rule.scope==='item'?{all:[{field:'attack.inventoryId',equals:binding.id},rule.match]}:rule.match;
-        collected.push({...rule,match,itemBound:rule.scope==='item',source:entry.displayName || entry.name,sourceId:source.id,label:rule.label || entry.displayName || entry.name});
-      }
+      result.push({entry:clone(entry),...(binding?{binding:clone(binding)}:{}),declarationEntryId:entry.entryId,source:{id:binding?.id || entry.entryId,entryId:entry.entryId,name:entry.name,level:1}});
     };
     for(const condition of character.conditions || []){
       const entry=entries.find(item=>item.section==='conditions' && [item.entryId,item.name].filter(Boolean).some(value=>normalized(value)===normalized(condition)));
@@ -141,7 +133,22 @@
       }
       append(globalThis.MagicItems?.equipment(entry,catalog,row) || entry,row);
     }
+    return result;
+  }
+  function rulesFor(character,derived,catalog=[],metadata={}) {
+    const collected=(derived.featPlan?.contextRules || []).filter(rule=>rule.scope!=='item').map(rule=>({...rule})),sources=metadata.automation?.sources || {};
+    const ctx={c:character,d:derived,catalog,metadata,spells:catalog.filter(section=>section.key==='spells').flatMap(section=>section.entries || []),knownSpellRows:character.spells || []};
+    for(const {entry,binding,source} of activeSources(character,catalog)){
+      const definition=sources[entry.automationId] || sources[entry.entryId] || entry.automation;if(!definition)continue;
+      const active=test=>!test || !!globalThis.CharacterAutomation?.condition(test,source,ctx,character.build?.featChoices?.[source.id] || {});
+      if(!active(definition.prerequisites))continue;
+      for(const rule of definition.contextRules || []){
+        if(!active(rule.when) || rule.scope==='item' && !binding)continue;
+        const match=rule.scope==='item'?{all:[{field:'attack.inventoryId',equals:binding.id},rule.match]}:rule.match;
+        collected.push({...rule,match,itemBound:rule.scope==='item',source:entry.displayName || entry.name,sourceId:source.id,label:rule.label || entry.displayName || entry.name});
+      }
+    }
     return collected;
   }
-  globalThis.CharacterChecks=Object.freeze({fields,match,resolve,d20,deathSaveOutcome,damage,rulesFor,randomFace});
+  globalThis.CharacterChecks=Object.freeze({fields,match,resolve,d20,deathSaveOutcome,damage,activeSources,rulesFor,randomFace});
 })();
