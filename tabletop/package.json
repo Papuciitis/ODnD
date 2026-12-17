@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server/local.mjs",
     "test": "node --test ../tests/tabletop-*.test.mjs",
-    "test:browser": "node qa/browser-qa.cjs && node qa/saved-tables-qa.cjs && node qa/saved-preview-qa.cjs && node qa/dialog-dismiss-qa.cjs && node qa/transitions-qa.cjs",
+    "test:browser": "node qa/browser-qa.cjs && node qa/saved-tables-qa.cjs && node qa/saved-preview-qa.cjs && node qa/dialog-dismiss-qa.cjs && node qa/transitions-qa.cjs && node qa/spatial-qa.cjs",
     "dev:cloudflare": "wrangler dev",
     "check:cloudflare": "wrangler deploy --dry-run --outdir .wrangler/check",
     "deploy:prototype": "wrangler deploy"

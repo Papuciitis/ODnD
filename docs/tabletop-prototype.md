@@ -5,14 +5,15 @@ This is an experimental, separate tabletop for ODnD. It lives on
 The compendium remains separate. Players can optionally link saved character
 sheets to their tabletop tokens.
 
-## First version
+## Current prototype
 
 - A DM creates a room, receives a private access key, and shares a player link.
 - Players join with a nickname. No registration or external accounts.
 - The DM uploads a map, creates and assigns tokens, tracks their creatures and
   reveals fog. Players edit the stats of their own characters and summons.
-- Players move their assigned tokens in revealed areas. Hidden tokens and DM
-  credentials are excluded from player updates by the server.
+- Players preview routes and move their assigned tokens within the permitted map.
+  Opaque walls block movement and ordinary sight. Hidden tokens and DM credentials
+  are excluded from player updates by the server.
 - Game changes save on the server; clients reconnect and request the latest state.
 - Campaign JSON exports provide a backup independent of the hosting provider.
 - Campaign backups support up to 32 MB of compact UTF-8 JSON, including the map.
@@ -30,10 +31,12 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `af8038a`
-(17 December 2026), including the current character client, draft recovery,
+movement are supported. The source compendium includes main through
+`b4b79d871cfe518ec7218870ceb1dd9286cb147f` (17 December 2026), including the
+current character client, draft recovery,
 validated publication workflow, shared Lexend website styling and current
-navigation, popup behavior and shared character, builder and reader improvements.
+navigation, popup behavior, typed light/sense sources and shared character,
+builder and reader improvements. This remains a separate prototype branch.
 
 The tabletop loads the same generated rules configuration and ordered, versioned
 character helpers as the full sheet. Linked-sheet conditions use the current
@@ -67,10 +70,11 @@ saved-character details wait until opened before calculating their full sheet.
 See [Tabletop responsiveness checks](audits/2026-12-17-tabletop-performance.md)
 for the measured work and delayed-request regressions.
 
-Dynamic lighting, wall tracing, full combat adjudication, a fully synchronized
-multi-device character library, and public hosting at scale are later work. Manual fog conceals the
-map on screen; it does not prevent a player from inspecting the underlying map
-image in browser tools. Hidden creature data is filtered separately on the server.
+Full combat adjudication, a fully synchronized multi-device character library,
+and public hosting at scale remain outside this prototype. Walls, lighting and
+manual fog conceal the map on screen; they do not prevent a player from inspecting
+the underlying map image in browser tools. Entity visibility and private creature
+data are filtered separately on the server.
 
 ## Layout and isolation
 
@@ -143,6 +147,82 @@ The ruler supports **Feet**, **Meters** and **Squares**. The default map scale
 is 5 ft per square; the DM can change it under **Map & visibility**. Meter/feet
 conversions use 1 ft = 0.3048 m, rather than treating 5 ft as exactly 1.5 m.
 Phones start zoomed into the party; **Fit map** shows the whole scene.
+
+### Routes and walls
+
+Drag a token to preview its route and movement cost before releasing to move it.
+Press **Escape** before releasing to cancel. For a route around corners, choose
+**Plan route** below the map or in the token's context menu, click the waypoints,
+then choose **Move** or **Cancel**. Routes follow the points you enter; there is no
+automatic pathfinding. A route supports up to 256 points, including its start.
+
+The GM opens **Scene → Walls** and chooses **Line** or **Room**, then drags on the
+map. **Polyline** adds corners with clicks and saves them with **Finish**. Placement
+snaps to the grid unless **Free placement (or Alt)** is selected. Walls stay locked
+in ordinary selection mode. Choose **Edit**, select an edge and drag an endpoint
+to adjust it or leave a doorway; **Delete selected edge** removes that edge.
+Each scene supports 512 wall edges, with at most 32 edges in one drawing batch.
+
+Walls are opaque, full-height barriers in the 2D map: they block normal sight,
+light and ordinary movement, including at a token's displayed elevation. A
+supported wall-passage condition changes wall collision only; movement cost,
+fog and triggers still apply. The GM's separate **GM reposition: ignore triggers
+and movement cost** control provides an explicit movement exception; it does not
+grant another player's sight.
+
+### Individual vision and lighting
+
+Each player sees from their own controlled, nonhidden tokens at their committed
+positions. Drag previews do not scout ahead. The GM has a separate overview.
+Manual fog remains an extra concealment mask; use **Reveal all** when you want
+walls and lighting alone to determine the visible map. If a player has no token
+providing sight, the map stays concealed and shows an assignment hint. The GM can
+add a token and assign it using **Controlled by**.
+
+For a selected token whose stats you can edit, open **Token → Lights & senses**.
+Eligible automatic senses apply directly; **Activate** and **Deactivate** control
+manual light or sense sources. The linked character's current equipment,
+quantity, attunement and selected options determine eligibility. Removing a source
+or transferring ownership removes its activation. Known temporary capabilities
+are available controls, not automatically cast spells. Shared player stats remain
+read-only for the GM, including these source controls.
+
+An equipped inventory **Torch** illuminates a **20 ft radius** and follows its
+carrier's committed position. No 40 ft dim outer radius is assumed. Sources with
+authored bright/dim bands retain those cumulative boundaries; this display adds
+no dim-light roll modifier. Lighting does not spend inventory quantity or advance
+fuel, attack-duration or exploration clocks; track those costs manually.
+
+The GM uses **Scene → Scene lighting → Ambient light** to choose **Daylight** or
+**Darkness**, and **Place a scene light** to enter a free light's position and an
+explicit range. Existing lights have **Update light** and **Delete light** controls.
+A scene permits 64 active lights in total, including carried lights.
+
+A known sense with an unknown or "perfect" range requires an agreed finite value
+using **Set range**; **Clear range** restores its unresolved state. Unsupported
+sources keep a reminder rather than gaining an inferred range or new modality.
+Opaque walls still block the supported senses. Nonvisual sensing does not reveal
+terrain, and current conditions constrain the supported sight/sensing subset.
+Private inventory is supplied by its owning browser; the server enforces token
+ownership and bounded claims rather than independently auditing that inventory.
+
+### Party markers and pings
+
+Right-click a map point and choose **Mark for party**, select a kind and short
+label, then **Save marker**. **Campaign → Table → Party markers** lists these
+reported locations. Jumping to a marker moves only your camera. Select a marker
+there, then use **Move selected marker here** at a new map point to update its
+location. Players can edit or remove their own markers; the GM can manage any.
+Label edits and deletion remain possible after the author loses sight, while a
+new position must be currently visible to the acting player. Shift-click sends
+a temporary quick ping under the same placement rule; the GM can report any point.
+
+Markers and pings remain visible through a teammate's individual darkness, walls
+and manual fog, including when that teammate has no observer. They share only a
+reported location and label: they reveal no terrain, hidden body or private stats.
+A creature marker does not track the creature when it moves. Each scene supports
+64 static markers with labels up to 120 characters. Replacing the map clears its
+map-anchored walls, free lights and markers.
 
 ### Token resources, statblocks and privacy
 
@@ -414,24 +494,28 @@ Build the site, then run the existing Python and JavaScript suites and:
 
 ```sh
 node --test tests/tabletop-*.test.mjs
-node tabletop/qa/browser-qa.cjs
+npm --prefix tabletop run test:browser
 ```
 
-Browser QA uses two separate browser contexts and the actual room service through
-in-process HTTP/WebSocket routes. It checks guest joining, ownership, fog filtering,
+Browser QA uses separate DM/player contexts and the actual room service through
+intercepted routes or a disposable local HTTP/WebSocket server. It checks guest joining, ownership, fog filtering,
 private stats, read-only sharing/revocation, optional bars, character resource
 updates in both directions, monster links, right-click menus, ruler units, all
 four shared spell shapes, dice, map upload, backups, restore, refresh, reconnect
-and mobile width.
+and mobile width. The spatial script adds native route/wall controls, carried
+and free lights, source/range changes, individual vision, static party reports,
+read-only previews and 390px layouts. Run it only after the completed integrated
+site build; preparing the script alone is not native acceptance.
 It records screenshots and an explicit result for native browser downloads under
 `.qa/`. On Windows application sandboxes, loopback sockets and browser download
 writes can be blocked; those limitations are recorded rather than reported as
 passing network/download tests. The CI workflow additionally installs Wrangler
 and checks a Cloudflare dry-run bundle without deploying it.
 
-Cloudflare account login, a real deployment, and a remote multi-device session
-remain necessary before treating this as ready for a scheduled game. This first
-version has one scene per room, manual fog, and no wall-based lighting. Guest
-access is tied to the browser; the DM can reassign tokens if a player changes
-devices. The sample watchtower is an original SVG demonstration map, not rules
-data or a map imported from a commercial source.
+Cloudflare account login, a real deployment, and physical-device/remote
+multi-device checks remain necessary before treating this as ready for a scheduled
+game. Online service load and unsupported rule prose remain validation boundaries;
+local checks do not establish a universal frame-rate or hosting guarantee. The
+prototype has one scene per room. Guest access is tied to the browser; the DM can
+reassign tokens if a player changes devices. The sample watchtower is an original
+SVG demonstration map, not rules data or a map imported from a commercial source.

@@ -1,0 +1,492 @@
+// Native spatial acceptance. Run only after the final site build completes:
+//   node tabletop/qa/spatial-qa.cjs
+// All rooms, access records, characters and screenshots belong to a fresh QA
+// directory/context. This never connects to the installed tabletop server.
+const fs=require('node:fs');
+const fsp=require('node:fs/promises');
+const path=require('node:path');
+const os=require('node:os');
+const assert=require('node:assert/strict');
+let chromium;
+try {({chromium}=require('playwright'));}
+catch {({chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')));}
+
+const root=path.resolve(__dirname,'../..'),output=path.join(root,'.qa','spatial');
+const completed=[],pageErrors=[],consoleErrors=[],missingAssets=[],issues=[];
+// Every declared family is coded from the controller/component contracts.
+// If a later handoff leaves a family unfinished, list it here: pending families
+// force failure rather than silently turning a partial run into acceptance.
+const pendingFamilies=[];
+const clone=value=>JSON.parse(JSON.stringify(value));
+
+(async()=>{
+  const {createLocalServer}=await import('../server/local.mjs');
+  const {socketServer}=await import('../../tests/helpers/tabletop-runtime.mjs');
+  assert(fs.existsSync(path.join(root,'site','tabletop','app.mjs')),'Complete the final site build before running spatial QA.');
+  await fsp.mkdir(output,{recursive:true});
+  const directory=await fsp.mkdtemp(path.join(output,'storage-'));
+  let browser,app;
+  try {
+    app=await createLocalServer({port:0,dataDir:directory,WebSocketServer:socketServer()});
+    const options={headless:true};
+    if(!fs.existsSync(chromium.executablePath())){
+      options.executablePath=['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(file=>fs.existsSync(file));
+      if(!options.executablePath)throw new Error('Install a Playwright browser with npx playwright install chromium.');
+    }
+    browser=await chromium.launch(options);
+    const setup=await browser.newPage();
+    const dataUrl=await setup.evaluate(()=>{
+      const canvas=document.createElement('canvas');canvas.width=800;canvas.height=600;
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#4b9cbb';ctx.fillRect(0,0,800,600);
+      return canvas.toDataURL('image/png');
+    });
+    await setup.close();
+
+    async function request(url,{key,method='GET',body}={}){
+      const response=await fetch(app.url+url,{method,headers:{...(key?{Authorization:'Bearer '+key}:{}),...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+      const value=await response.json();assert(response.ok,`${method} ${url}: ${response.status} ${JSON.stringify(value)}`);return value;
+    }
+    const command=(room,key,body)=>request(`/api/rooms/${room.view.id}/command`,{key,method:'POST',body});
+    const state=room=>app.services.get(room.view.id).read();
+    const record=(room,key=room.key,role='dm')=>({id:room.view.id,key,server:app.url,name:room.view.name,role});
+    async function create(name){
+      const room=await request('/api/rooms',{method:'POST',body:{name,ownerName:'Spatial QA DM'}});
+      await request(`/api/rooms/${room.view.id}/map`,{key:room.key,method:'POST',body:{dataUrl,width:800,height:600}});
+      for(const token of (await state(room)).scene.tokens)await command(room,room.key,{type:'token.delete',id:token.id});
+      await command(room,room.key,{type:'scene.grid',showGrid:false});
+      await command(room,room.key,{type:'fog.set',enabled:false});
+      const key='e'.repeat(64),player=await request(`/api/rooms/${room.view.id}/join`,{method:'POST',body:{key,name:'Spatial QA player'}});
+      const token=player.scene.tokens.find(row=>row.ownerId===player.self.id);
+      await command(room,room.key,{type:'token.move',id:token.id,x:125,y:325,force:true});
+      return {...room,playerKey:key,playerId:player.self.id,tokenId:token.id};
+    }
+    function observe(page){
+      page.on('pageerror',error=>pageErrors.push(error.message));
+      page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});
+      page.on('response',response=>{
+        const url=new URL(response.url());
+        if(url.origin===app.url && !url.pathname.startsWith('/api/') && response.status()>=400)missingAssets.push({path:url.pathname,status:response.status()});
+      });
+    }
+    async function exposeBoard(page){
+      // The response-only seam is also used by transitions-qa.cjs. It exposes
+      // the actual built Board for coordinates and read-only state assertions.
+      await page.route('**/tabletop/app.mjs',async route=>{
+        const response=await route.fetch(),code=await response.text(),needle='const board=new MapBoard(';
+        assert.equal(code.split(needle).length,2,'The built app must expose exactly one main MapBoard construction.');
+        await route.fulfill({response,body:code.replace(needle,'const board=globalThis.qaMainBoard=new MapBoard(')});
+      });
+    }
+    async function pageFor(room,key=room.key,role='dm',viewport={width:1440,height:1000}){
+      const context=await browser.newContext({viewport});
+      await context.addInitScript(saved=>localStorage.setItem('vara.tabletop.sessions.v1',JSON.stringify([saved])),record(room,key,role));
+      const page=await context.newPage();observe(page);await exposeBoard(page);
+      await page.goto(app.url+'/tabletop/#room='+room.view.id);
+      await page.locator('#game-status').filter({hasText:'Local preview connected'}).waitFor();
+      await page.waitForFunction(()=>globalThis.qaMainBoard?.camera && globalThis.qaMainBoard.image?.complete && globalThis.qaMainBoard.visionLayer.current);
+      return {page,context};
+    }
+    async function settled(page,revision){
+      await page.waitForFunction(revision=>globalThis.qaMainBoard.view.revision>=revision,revision);
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    }
+    const motionSettled=page=>page.waitForFunction(()=>globalThis.qaMainBoard.animations.size===0);
+    async function point(page,x,y){
+      return page.locator('#map-canvas').evaluate((canvas,point)=>{
+        const {camera}=globalThis.qaMainBoard,rect=canvas.getBoundingClientRect();
+        return {x:rect.x+camera.x+point.x*camera.z,y:rect.y+camera.y+point.y*camera.z};
+      },{x,y});
+    }
+    async function clickMap(page,x,y){const at=await point(page,x,y);await page.mouse.click(at.x,at.y);}
+    async function contextMap(page,x,y){const at=await point(page,x,y);await page.mouse.click(at.x,at.y,{button:'right'});}
+    async function drag(page,from,to,{release=true}={}){
+      const a=await point(page,from.x,from.y),b=await point(page,to.x,to.y);
+      await page.mouse.move(a.x,a.y);await page.mouse.down();await page.mouse.move(b.x,b.y,{steps:8});if(release)await page.mouse.up();
+    }
+    async function canvasPixel(page,x,y){
+      return page.locator('#map-canvas').evaluate((canvas,point)=>{
+        const board=globalThis.qaMainBoard,ratio=canvas.width/canvas.clientWidth;
+        return [...canvas.getContext('2d').getImageData(Math.round((board.camera.x+point.x*board.camera.z)*ratio),Math.round((board.camera.y+point.y*board.camera.z)*ratio),1,1).data];
+      },{x,y});
+    }
+    async function visibleTagOverlay(page,id,label,scope='#game'){
+      const marker=page.locator(scope+' .map-party-marker[data-tag-id="'+id+'"]');await marker.waitFor({state:'visible'});
+      assert.equal(await marker.innerText(),label);
+      const layout=await marker.evaluate(node=>{
+        const host=node.closest('.map-conditions'),canvas=host?.parentElement.querySelector('canvas'),rect=node.getBoundingClientRect(),hostRect=host?.getBoundingClientRect();
+        return {pointerEvents:getComputedStyle(node).pointerEvents,hostPointerEvents:host && getComputedStyle(host).pointerEvents,hostZ:host && Number(getComputedStyle(host).zIndex),canvasZ:canvas && (Number(getComputedStyle(canvas).zIndex) || 0),width:rect.width,height:rect.height,inHost:!!hostRect && rect.right>hostRect.left && rect.left<hostRect.right && rect.bottom>hostRect.top && rect.top<hostRect.bottom};
+      });
+      assert.equal(layout.pointerEvents,'none');assert.equal(layout.hostPointerEvents,'none');assert(layout.hostZ>layout.canvasZ && layout.width>0 && layout.height>0 && layout.inHost,'A report must remain a visible noninteractive overlay above the mask canvas.');
+    }
+    const blue=[75,156,187,255];
+    const position=(room,id)=>state(room).then(room=>{const token=room.scene.tokens.find(row=>row.id===id);return {x:token.x,y:token.y};});
+    async function panel(page,name){
+      if(await page.locator('#mobile-tools').isVisible() && !await page.locator('body').evaluate(body=>body.classList.contains('panels-open')))await page.locator('#mobile-tools').click();
+      await page.locator('#data-tab-'+name).click();
+    }
+    async function details(page,selector){if(!await page.locator(selector).evaluate(node=>node.open))await page.locator(selector+' > summary').click();}
+    async function closeDrawer(page){if(await page.locator('#drawer-close').isVisible())await page.locator('#drawer-close').click();}
+    async function select(page,id){
+      // The canvas body is the native selection surface on desktop and mobile.
+      const token=await page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.id===id),id);assert(token,'Expected a currently visible selection token.');
+      await clickMap(page,token.x,token.y);await page.locator('#selected-name').filter({hasText:token.name}).waitFor();
+    }
+    async function family(name,run){await run();completed.push(name);}
+    function captureCommands(page){
+      const rows=[];page.on('request',request=>{if(request.method()==='POST' && new URL(request.url()).pathname.endsWith('/command'))rows.push(request.postDataJSON());});return rows;
+    }
+
+    await family('Desktop native drag preview, Escape cancellation and one committed route',async()=>{
+      const room=await create('Spatial drag acceptance'),{page,context}=await pageFor(room,room.playerKey,'player'),sent=captureCommands(page);
+      const before=await position(room,room.tokenId),revision=(await state(room)).revision;
+      const maskBefore=await page.evaluate(()=>globalThis.qaMainBoard.visionLayer.stats().maskBuilds);
+      await drag(page,before,{x:225,y:325},{release:false});
+      const draft=await page.evaluate(()=>globalThis.qaMainBoard.getRouteState());
+      assert(draft.active && draft.points.length===2 && draft.canSubmit,'Dragging must show an evaluable draft before committing.');
+      assert.deepEqual(await position(room,room.tokenId),before,'Pointer movement must not commit a token or reveal from a ghost position.');
+      assert.equal((await state(room)).revision,revision);assert.equal(sent.filter(row=>row.type==='token.move').length,0);
+      assert.equal(await page.evaluate(()=>globalThis.qaMainBoard.visionLayer.stats().maskBuilds),maskBefore,'A ghost drag must reuse the committed-position mask.');
+      await page.screenshot({path:path.join(output,'drag-preview.png')});
+      await page.keyboard.press('Escape');await page.mouse.up();
+      assert.equal(await page.evaluate(()=>globalThis.qaMainBoard.getRouteState().active),false);
+      assert.deepEqual(await position(room,room.tokenId),before);assert.equal(sent.filter(row=>row.type==='token.move').length,0);
+      await drag(page,before,{x:225,y:325});
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.ownerId===globalThis.qaMainBoard.view.self.id)?.x===225);
+      await motionSettled(page);
+      assert.deepEqual(await position(room,room.tokenId),{x:225,y:325});
+      const moves=sent.filter(row=>row.type==='token.move');assert.equal(moves.length,1);assert.equal(moves[0].points.length,2);
+      assert.deepEqual(moves[0].expectedStart,{x:125,y:325,z:0});
+      await context.close();
+    });
+
+    await family('Explicit waypoints, native Move/Cancel, and walls blocking committed movement',async()=>{
+      const room=await create('Spatial waypoint acceptance'),{page,context}=await pageFor(room,room.playerKey,'player'),sent=captureCommands(page);
+      await select(page,room.tokenId);
+      await page.locator('#token-dock').getByRole('button',{name:'Plan route',exact:true}).click();
+      await clickMap(page,125,225);await clickMap(page,225,225);
+      assert.deepEqual(await position(room,room.tokenId),{x:125,y:325});
+      const strip=page.locator('.route-strip');await strip.waitFor({state:'visible'});
+      assert(await strip.getByRole('button',{name:'Move',exact:true}).isEnabled());
+      await strip.getByRole('button',{name:'Cancel',exact:true}).click();await strip.waitFor({state:'hidden'});
+      assert.equal(sent.filter(row=>row.type==='token.move').length,0);
+      await page.locator('#token-dock').getByRole('button',{name:'Plan route',exact:true}).click();
+      await clickMap(page,125,225);await clickMap(page,225,225);
+      await strip.getByRole('button',{name:'Move',exact:true}).click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.ownerId===globalThis.qaMainBoard.view.self.id)?.x===225);
+      await motionSettled(page);
+      const move=sent.filter(row=>row.type==='token.move');assert.equal(move.length,1);
+      assert.deepEqual(move[0].points,[{x:125,y:325,z:0},{x:125,y:225,z:0},{x:225,y:225,z:0}]);
+      const next=await command(room,room.key,{type:'walls.add',segments:[{a:{x:300,y:150},b:{x:300,y:350}}]});await settled(page,next.revision);
+      await drag(page,{x:225,y:225},{x:425,y:225},{release:false});
+      assert.match((await page.evaluate(()=>globalThis.qaMainBoard.getRouteState())).label,/wall/i);
+      await page.mouse.up();assert.deepEqual(await position(room,room.tokenId),{x:225,y:225},'A blocking wall must prevent the drafted route commit.');
+      await context.close();
+    });
+
+    await family('Native GM line/room/polyline, locked walls, doorway endpoint edit and delete',async()=>{
+      const room=await create('Spatial wall acceptance'),{page,context}=await pageFor(room);
+      await panel(page,'scene');await details(page,'details.wall-controls');
+      const controls=page.locator('details.wall-controls');
+      await page.locator('#wall-mode').selectOption('line');await drag(page,{x:300,y:100},{x:300,y:300});
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.length===1);
+      let walls=(await state(room)).scene.walls;assert.deepEqual(walls.map(({a,b})=>({a,b})),[{a:{x:300,y:100},b:{x:300,y:300}}]);
+      const edge=clone(walls[0]);
+      await page.locator('#wall-mode').selectOption('room');await drag(page,{x:450,y:100},{x:650,y:250});
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.length===5);
+      await page.locator('#wall-mode').selectOption('polyline');await clickMap(page,450,400);await clickMap(page,550,450);await clickMap(page,650,400);
+      assert.equal((await state(room)).scene.walls.length,5,'Polyline corners remain a preview until Finish.');
+      await controls.getByRole('button',{name:'Finish',exact:true}).click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.length===7);
+      await page.locator('#wall-mode').selectOption('');
+      await drag(page,{x:300,y:100},{x:350,y:100});
+      assert.deepEqual((await state(room)).scene.walls.find(row=>row.id===edge.id),edge,'Walls must remain immovable in ordinary select mode.');
+      await page.locator('#wall-mode').selectOption('edit');await drag(page,{x:300,y:100},{x:300,y:150});
+      await page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.walls.find(row=>row.id===id)?.a.y===150,edge.id);
+      assert.deepEqual((await state(room)).scene.walls.find(row=>row.id===edge.id).a,{x:300,y:150},'Endpoint editing must open only the requested doorway gap.');
+      await clickMap(page,300,200);await controls.getByRole('button',{name:'Delete selected edge',exact:true}).click();
+      await page.waitForFunction(id=>!globalThis.qaMainBoard.view.scene.walls.some(row=>row.id===id),edge.id);
+      assert.equal((await state(room)).scene.walls.length,6);
+      await controls.getByRole('button',{name:'Cancel',exact:true}).click();assert.equal(await page.locator('#wall-mode').inputValue(),'');
+      await page.screenshot({path:path.join(output,'wall-tools-desktop.png')});
+      const player=await pageFor(room,room.playerKey,'player');
+      assert.equal(await player.page.locator('details.wall-controls').isVisible(),false,'Players cannot receive usable GM wall editing controls.');
+      await player.context.close();await context.close();
+    });
+
+    await family('Native GM ambient/free-light create, update and removal',async()=>{
+      const room=await create('Spatial scene lighting'),{page,context}=await pageFor(room);
+      await panel(page,'scene');await details(page,'#scene-light-controls');
+      await page.locator('#light-ambient').selectOption('darkness');
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.ambient==='darkness');
+      const form=page.locator('#add-light-form');
+      await form.getByLabel('New light X (px)',{exact:true}).fill('125');await form.getByLabel('New light Y (px)',{exact:true}).fill('325');
+      assert.equal(await form.getByLabel('New light range (ft)',{exact:true}).inputValue(),'','A GM light must require an explicit range.');
+      await form.getByLabel('New light range (ft)',{exact:true}).fill('20');await form.getByRole('button',{name:'Place light',exact:true}).click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.lights.length===1);
+      let lights=(await state(room)).scene.lights;assert.deepEqual(lights.map(({x,y,range})=>({x,y,range})),[{x:125,y:325,range:20}]);
+      const row=page.locator('.scene-light-form[data-light-id]');
+      await row.getByLabel('Light 1 range (ft)',{exact:true}).fill('30');await row.getByRole('button',{name:'Update light',exact:true}).click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.lights[0]?.range===30);
+      await row.getByRole('button',{name:'Delete light',exact:true}).click();await page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.lights.length);
+      await page.locator('#light-ambient').selectOption('daylight');await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.ambient==='daylight');
+      await context.close();
+    });
+
+    await family('Real linked inventory Torch20 activation and source removal',async()=>{
+      const room=await create('Spatial carried inventory'),dark=await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});
+      const {page,context}=await pageFor(room,room.playerKey,'player');await settled(page,dark.revision);
+      const sheet=await context.newPage();observe(sheet);await sheet.goto(app.url+'/character.html');
+      await sheet.locator('[data-path="resources.hp.current"]').waitFor();
+      const fixture=await page.evaluate(async()=>{
+        const {loadReferences}=await import(new URL('sources.mjs',location.href).href),{catalog}=await loadReferences();
+        // The current authored Torch row is selected by its canonical entry ID
+        // and typed declaration, then the real character linker derives it.
+        const entries=catalog.flatMap(section=>section.entries || []),torch=entries.find(entry=>entry.name==='Torch' && (entry.automation?.vision || entry.details?.automation?.vision || []).some(row=>row.key==='lit' && row.kind==='light' && row.range?.mode==='feet' && row.range.feet===20 && row.activation==='manual' && !row.bands));
+        if(!torch?.entryId)throw new Error('The authored inventory Torch20 declaration is absent from the current catalog.');
+        const character=globalThis.CharacterState.createCharacter();character.name='Spatial inventory owner';character.inventory=[{id:'spatial-qa-torch',entryId:torch.entryId,name:torch.name,equipped:true,quantity:1}];
+        const saved={version:globalThis.CharacterState.version,activeId:character.id,characters:[character]};
+        return {characterId:character.id,torchId:torch.entryId,saved};
+      });
+      // A different same-origin document supplies a genuine storage event to
+      // the tabletop, as an edited full character sheet does in normal use.
+      await sheet.evaluate(saved=>localStorage.setItem('vara.character-sheets.v1',JSON.stringify(saved)),fixture.saved);
+      await panel(page,'token');await page.locator('#sidebar-link-character').click();
+      await page.locator('#link-character option').filter({hasText:'Spatial inventory owner'}).waitFor({state:'attached'});
+      await page.locator('#link-character').selectOption(fixture.characterId);await page.getByRole('button',{name:'Use this character',exact:true}).click();
+      await page.locator('#sheet-link-status').filter({hasText:'Character linked'}).waitFor();
+      const dialog=page.locator('#statblock-dialog');if(await dialog.isVisible())await dialog.locator('.dialog-heading').getByRole('button',{name:'Close',exact:true}).click();
+      await details(page,'#token-light-controls');
+      const activate=page.locator('#token-light-controls').getByRole('button',{name:'Activate Torch',exact:true});await activate.waitFor();await activate.click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.lights.length===1 && globalThis.qaMainBoard.view.scene.tokens.some(token=>token.activeSpatialSources?.length===1));
+      const vision=await page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision),light=vision.lights[0];
+      assert.equal(light.radius,200,'Torch20 must convert to exactly four 50px/5ft squares.');assert.equal(light.bands,undefined,'Torch must not invent a 40ft or bright/dim band.');
+      for(const key of ['sourceId','sourceName','binding','activationId','tokenId','ownerId'])assert.equal(light[key],undefined,'Public illumination must not expose '+key+'.');
+      assert.deepEqual(Object.keys(light).sort(),['id','x','y','radius'].sort());
+      await closeDrawer(page);await page.locator('#zoom-fit').click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.visionLayer.current?.canvas);
+      assert.deepEqual(await canvasPixel(page,225,275),blue,'The lit region inside the Torch radius must remain visible.');
+      assert.notDeepEqual(await canvasPixel(page,425,275),blue,'Torch20 must not illuminate an invented outer40ft band.');
+      const masks=await page.evaluate(()=>globalThis.qaMainBoard.visionLayer.stats().maskBuilds);
+      await drag(page,{x:125,y:325},{x:175,y:325},{release:false});
+      assert.equal(await page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.lights[0].x),125,'A carried light must remain at its committed carrier position during ghost dragging.');
+      assert.equal(await page.evaluate(()=>globalThis.qaMainBoard.visionLayer.stats().maskBuilds),masks);
+      await page.mouse.up();await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.lights[0]?.x===175);await motionSettled(page);
+      assert.deepEqual(await position(room,room.tokenId),{x:175,y:325},'The carried light follows the acknowledged carrier movement.');
+      await sheet.evaluate(()=>{const saved=JSON.parse(localStorage.getItem('vara.character-sheets.v1'));saved.characters[0].inventory[0].equipped=false;localStorage.setItem('vara.character-sheets.v1',JSON.stringify(saved));});
+      await page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.vision.lights.length && !globalThis.qaMainBoard.view.scene.tokens.find(row=>row.ownerId===globalThis.qaMainBoard.view.self.id).activeSpatialSources.length);
+      assert.equal((await state(room)).scene.tokens.find(row=>row.id===room.tokenId).spatialProfile.lightSources.length,0,'The real follow-up source pull must remove the unequipped inventory capability.');
+      await page.screenshot({path:path.join(output,'torch-source-removed.png')});await context.close();
+    });
+
+    await family('Current canonical monster darkvision source link and native unlink revocation',async()=>{
+      const room=await create('Spatial linked sense removal');await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});
+      const {page,context}=await pageFor(room,room.playerKey,'player');
+      const source=await page.evaluate(async()=>{
+        const {loadReferences}=await import(new URL('sources.mjs',location.href).href),{monsterSpatialProfile}=await import(new URL('spatial-sources.mjs',location.href).href),{monsterId,monsterHP}=await import(new URL('resources.mjs',location.href).href);
+        const {monsters}=await loadReferences();
+        for(const entry of monsters){
+          const profile=monsterSpatialProfile(entry),sense=profile.automaticSenses.find(row=>row.kind==='darkvision' && row.range.feet>0);
+          if(profile.normalVision && sense && monsterHP(entry.details?.hp))return {id:monsterId(entry),name:entry.name,range:sense.range.feet};
+        }
+        throw new Error('No current canonical monster has a finite ordinary darkvision source and usable encounter HP.');
+      });
+      await panel(page,'token');await page.locator('#sidebar-link-monster').click();
+      await page.waitForFunction(id=>[...document.querySelector('#link-monster').options].some(option=>option.value===id),source.id);
+      await page.locator('#link-monster').selectOption(source.id);await page.getByRole('button',{name:'Use this monster',exact:true}).click();
+      await page.locator('#sheet-link-status').filter({hasText:'Monster linked'}).waitFor();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.senses.length>0);
+      assert((await page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.senses)).some(row=>row.radius===source.range*10));
+      await page.locator('.source-controls > summary').click();await page.getByRole('button',{name:'Unlink source',exact:true}).click();
+      await page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.vision.senses.length);
+      const token=(await state(room)).scene.tokens.find(row=>row.id===room.tokenId);
+      assert.equal(token.spatialProfile.automaticSenses.length,0);assert.deepEqual(token.activeSpatialSources,[]);
+      assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem('vara.tabletop.links.v1') || '{}')).length),0);
+      await context.close();
+    });
+
+    await family('Finite/unknown sense range entry, activation, clear and ownership revocation',async()=>{
+      const room=await create('Spatial explicit source range');
+      const module=await import('../web/spatial-sources.mjs');
+      const profile=module.monsterSpatialProfile({details:{senses:'perfect darkvision; truesight unlimited'}});
+      assert(profile.unresolved.some(row=>row.kind==='darkvision' && row.activationId),'The actual monster adapter must expose a known unresolved modality.');
+      const initial=await state(room),token=initial.scene.tokens.find(row=>row.id===room.tokenId);
+      await command(room,room.playerKey,{type:'token.update',id:room.tokenId,spatialProfile:profile,expectedSpatialProfileRevision:token.spatialProfileRevision});
+      await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});
+      const {page,context}=await pageFor(room,room.playerKey,'player');await panel(page,'token');await details(page,'#token-light-controls');
+      // Locate the exact adapter-provided label rather than a guessed rule name.
+      const source=profile.unresolved.find(row=>row.kind==='darkvision' && row.activationId),form=page.locator('.spatial-range-form').filter({has:page.getByLabel('Range for '+source.label+' (ft)',{exact:true})});
+      await form.waitFor();assert.equal(await form.getByRole('spinbutton').inputValue(),'');
+      await form.getByRole('spinbutton').fill('30');await form.getByRole('button',{name:'Set range',exact:true}).click();
+      await page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.ownerId===globalThis.qaMainBoard.view.self.id)?.spatialRangeOverrides[id]===30,source.activationId);
+      assert((await page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.senses)).some(row=>row.radius===300));
+      await form.getByRole('button',{name:'Clear range',exact:true}).click();
+      await page.waitForFunction(id=>!Object.hasOwn(globalThis.qaMainBoard.view.scene.tokens.find(row=>row.ownerId===globalThis.qaMainBoard.view.self.id).spatialRangeOverrides,id),source.activationId);
+      assert.equal(await form.getByRole('spinbutton').inputValue(),'','Clearing an agreed range must restore unresolved state.');
+      const current=(await state(room)).scene.tokens.find(row=>row.id===room.tokenId),finite={...profile,unresolved:[],activatableSenses:[{id:'qa-manual-sense',activationId:'qa-manual-sense',kind:'truesight',range:{mode:'feet',feet:30},operation:'grant',activation:'manual',sourceName:'QA finite manual sense',sourceType:'feature',revealsTerrain:true}]};
+      const changed=await command(room,room.playerKey,{type:'token.update',id:room.tokenId,spatialProfile:finite,expectedSpatialProfileRevision:current.spatialProfileRevision});await settled(page,changed.revision);
+      await page.locator('#token-light-controls').getByRole('button',{name:'Activate QA finite manual sense',exact:true}).click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.senses.length===1);
+      await page.locator('#token-light-controls').getByRole('button',{name:'Deactivate QA finite manual sense',exact:true}).click();
+      await page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.vision.senses.length);
+      const revoked=await command(room,room.key,{type:'token.update',id:room.tokenId,ownerId:null});await settled(page,revoked.revision);
+      const publicToken=await page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.id===id),room.tokenId);
+      assert(!publicToken || publicToken.canEditStats===false);assert.equal(await page.getByRole('button',{name:'Activate QA finite manual sense',exact:true}).count(),0);
+      assert.equal(await page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.observers.length),0);
+      assert.match(await page.locator('#board-hint').innerText(),/token.*control|control.*token/i,'A player without an observer needs an actionable, nonprivate hint.');
+      await page.waitForFunction(()=>globalThis.qaMainBoard.visionLayer.current?.canvas);assert.deepEqual(await canvasPixel(page,225,275),[0,0,0,255],'No observer must remain restrictive even when a prior token profile existed.');
+      await context.close();
+    });
+
+    await family('Opaque room/player entity filtering and saved preview remains read-only',async()=>{
+      const room=await create('Spatial opaque preview');
+      await command(room,room.key,{type:'walls.add',segments:[{a:{x:350,y:200},b:{x:550,y:200}},{a:{x:550,y:200},b:{x:550,y:400}},{a:{x:550,y:400},b:{x:350,y:400}},{a:{x:350,y:400},b:{x:350,y:200}}]});
+      const hiddenView=await command(room,room.key,{type:'token.add',token:{name:'Room concealed occupant',kind:'monster',x:425,y:325}});
+      const hiddenId=hiddenView.scene.tokens.find(row=>row.name==='Room concealed occupant').id;
+      const {page,context}=await pageFor(room,room.playerKey,'player');await page.locator('#zoom-fit').click();
+      assert.equal(await page.locator('#tokens-list [data-token-id="'+hiddenId+'"]').count(),0);
+      assert.notDeepEqual(await canvasPixel(page,475,275),blue,'Opaque room walls must conceal ordinary terrain behind them.');
+      assert.deepEqual(await canvasPixel(page,225,275),blue,'Ordinary daylight outside the room remains visible to its own observer.');
+      await page.locator('#game-settings').click();await page.locator('#leave-game').click();await page.locator('#lobby').waitFor({state:'visible'});
+      const requests=[];let sockets=0;page.on('request',request=>{if(new URL(request.url()).pathname.startsWith('/api/'))requests.push({method:request.method(),path:new URL(request.url()).pathname});});page.on('websocket',()=>sockets++);
+      const before=await state(room),row=page.locator('.saved-table-row').filter({has:page.locator('.saved-table strong',{hasText:room.view.name})});
+      await row.locator('.saved-table').click();await row.locator('.saved-preview-canvas').waitFor({state:'visible'});await row.locator('.saved-preview-status').waitFor({state:'hidden'});
+      const label=await row.locator('.saved-preview-canvas').getAttribute('aria-label');assert(!label.includes('Room concealed occupant'));assert(!JSON.stringify(await request(`/api/rooms/${room.view.id}/view`,{key:room.playerKey})).includes(hiddenId));
+      const canvas=row.locator('.saved-preview-canvas'),box=await canvas.boundingBox();
+      await page.mouse.move(box.x+box.width*.3,box.y+box.height*.4);await page.mouse.down();await page.mouse.move(box.x+box.width*.6,box.y+box.height*.6);await page.mouse.up();await page.mouse.wheel(0,-120);await page.keyboard.press('ArrowRight');
+      assert.deepEqual(await state(room),before,'Saved spatial previews must not mutate tokens, walls, sources or campaign state.');assert(requests.every(row=>row.method==='GET'));assert.equal(sockets,0);
+      await context.close();
+    });
+
+    await family('Static shared party reports/pings, camera-only jump, current-point authority and author controls',async()=>{
+      const room=await create('Spatial static party reports');
+      const bKey='f'.repeat(64),bView=await request(`/api/rooms/${room.view.id}/join`,{method:'POST',body:{key:bKey,name:'Spatial QA teammate'}}),bToken=bView.scene.tokens.find(row=>row.ownerId===bView.self.id);
+      await command(room,room.key,{type:'token.move',id:room.tokenId,x:425,y:325,force:true});
+      await command(room,room.key,{type:'token.move',id:bToken.id,x:125,y:325,force:true});
+      await command(room,room.key,{type:'walls.add',segments:[{a:{x:300,y:0},b:{x:300,y:600}}]});
+      const added=await command(room,room.key,{type:'token.add',token:{name:'Reported moving creature',kind:'monster',x:525,y:325}}),targetId=added.scene.tokens.find(row=>row.name==='Reported moving creature').id;
+      const a=await pageFor(room,room.playerKey,'player'),b=await pageFor(room,bKey,'player'),dm=await pageFor(room),sentA=captureCommands(a.page),sentB=captureCommands(b.page);
+      await a.page.locator('#zoom-fit').click();await b.page.locator('#zoom-fit').click();
+      assert(await a.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      assert(!await b.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      assert.notDeepEqual(await canvasPixel(b.page,525,325),blue,'The teammate has no terrain vision of the reported point.');
+      const counts=async page=>page.evaluate(()=>{const {geometryBuilds,maskBuilds}=globalThis.qaMainBoard.visionLayer.stats();return {geometryBuilds,maskBuilds};});
+      const aBefore=await counts(a.page),bBefore=await counts(b.page);
+      await contextMap(a.page,525,325);await a.page.getByRole('menuitem',{name:'Mark for party',exact:true}).click();
+      await a.page.locator('#party-marker-kind').selectOption('creature');await a.page.locator('#party-marker-label').fill('Guard last seen');await a.page.locator('#party-marker-save').click();
+      await a.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
+      await b.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.tags?.length===1);
+      let tag=(await state(room)).scene.tags[0];assert.equal(tag.authorId,room.playerId);assert.equal(tag.kind,'creature');assert.equal(tag.label,'Guard last seen');
+      assert(Math.abs(tag.x-525)<.00001 && Math.abs(tag.y-325)<.00001);
+      assert.deepEqual(Object.keys(tag).sort(),['id','authorId','x','y','kind','label'].sort(),'A shared report must carry no token/trap/source binding.');
+      const row=(page,id=tag.id)=>page.locator('.party-marker-row[data-marker-id="'+id+'"]');
+      await row(a.page).waitFor();await row(b.page).waitFor();await row(dm.page).waitFor();assert.equal(await row(b.page).locator('.party-marker-edit,.party-marker-remove').count(),0,'Another author receives no edit/delete controls.');
+      assert.equal(await row(a.page).locator('.party-marker-edit,.party-marker-remove').count(),2);assert.equal(await row(dm.page).locator('.party-marker-edit,.party-marker-remove').count(),2);
+      await visibleTagOverlay(b.page,tag.id,'Guard last seen');
+      assert(!JSON.stringify(await b.page.evaluate(()=>globalThis.qaMainBoard.view)).includes(targetId),'A static report must not expose the concealed target ID indirectly.');
+      // Shift-click is the existing native quick-ping gesture. Its location is
+      // shared awareness only, not a transfer of A's wall-clipped vision to B.
+      const pingPoint=await point(a.page,525,275);await a.page.keyboard.down('Shift');await a.page.mouse.click(pingPoint.x,pingPoint.y);await a.page.keyboard.up('Shift');
+      await b.page.locator('.map-ping-marker').waitFor();
+      assert.equal(await b.page.evaluate(()=>globalThis.qaMainBoard.view.scene.pings.length),1);
+      assert.deepEqual(await counts(a.page),aBefore,'Tag/ping updates must reuse A’s unchanged mask and geometry.');assert.deepEqual(await counts(b.page),bBefore,'Tag/ping updates must reuse B’s unchanged mask and geometry.');
+      const snapshot=await state(room),selectedBefore=await b.page.evaluate(()=>globalThis.qaMainBoard.selected),bCommands=sentB.length;
+      await row(b.page).locator('.party-marker-jump').click();
+      assert.equal(sentB.length,bCommands);assert.deepEqual(await state(room),snapshot,'Jump to a party marker must move the camera only.');assert.equal(await b.page.evaluate(()=>globalThis.qaMainBoard.selected),selectedBefore);
+      const centered=await b.page.evaluate(()=>{const board=globalThis.qaMainBoard;return {x:(board.width/2-board.camera.x)/board.camera.z,y:(board.height/2-board.camera.y)/board.camera.z};});
+      assert(Math.abs(centered.x-tag.x)<.001 && Math.abs(centered.y-tag.y)<.001);
+      const dark=await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});await settled(b.page,dark.revision);await row(b.page).waitFor();
+      assert.notDeepEqual(await canvasPixel(b.page,475,275),blue);assert(!await b.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      await visibleTagOverlay(b.page,tag.id,'Guard last seen');
+      await b.page.screenshot({path:path.join(output,'party-report-through-darkness.png')});
+      const day=await command(room,room.key,{type:'scene.ambient',ambient:'daylight'});await settled(a.page,day.revision);await settled(b.page,day.revision);
+      const moved=await command(room,room.key,{type:'token.move',id:targetId,x:625,y:325,force:true});await settled(b.page,moved.revision);
+      const afterMove=(await state(room)).scene.tags[0];assert.deepEqual(afterMove,tag,'Moving the reported creature must never move its static report.');
+      assert(!await b.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      // A marker on an owned token cannot steal its native drag hit target.
+      const own=await command(room,room.playerKey,{type:'tag.add',x:425,y:325,kind:'interest',label:'Token overlap marker'});await settled(a.page,own.revision);
+      await drag(a.page,{x:425,y:325},{x:475,y:325});await a.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.ownerId===globalThis.qaMainBoard.view.self.id)?.x===475);await motionSettled(a.page);
+      assert(sentA.some(command=>command.type==='token.move' && command.id===room.tokenId),'A marker overlap must preserve token-body drag priority.');
+      const overlap=(await state(room)).scene.tags.find(row=>row.label==='Token overlap marker');assert(Math.abs(overlap.x-425)<.00001);
+      // Move the author away so the original reported point is no longer in
+      // its own sight. Label-only edit and removal retain author authority.
+      const outOfSight=await command(room,room.key,{type:'token.move',id:room.tokenId,x:125,y:425,force:true});await settled(a.page,outOfSight.revision);
+      assert(!await a.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      await row(a.page).locator('.party-marker-edit').click();await a.page.locator('#party-marker-label').fill('Guard reported earlier');await a.page.locator('#party-marker-save').click();await a.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
+      assert.equal((await state(room)).scene.tags.find(row=>row.id===tag.id).label,'Guard reported earlier');
+      // A selected authored report can move to a newly visible point through
+      // the explicit context action. An unseen destination is rejected by the
+      // actual server without changing the saved marker.
+      await row(a.page).locator('.party-marker-jump').click();await a.page.locator('#zoom-fit').click();
+      await contextMap(a.page,225,425);await a.page.getByRole('menuitem',{name:'Move selected marker here',exact:true}).click();await a.page.locator('#party-marker-save').click();await a.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
+      tag=(await state(room)).scene.tags.find(row=>row.id===tag.id);assert(Math.abs(tag.x-225)<.00001 && Math.abs(tag.y-425)<.00001);
+      // Exercise rejection through the real HTTP service outside the browser;
+      // its expected403 is distinct from unexpected browser console errors.
+      const unseen=await fetch(app.url+`/api/rooms/${room.view.id}/command`,{method:'POST',headers:{Authorization:'Bearer '+room.playerKey,'Content-Type':'application/json'},body:JSON.stringify({type:'tag.update',id:tag.id,x:525,y:325,kind:tag.kind,label:tag.label})});
+      assert.equal(unseen.status,403);assert.deepEqual((await state(room)).scene.tags.find(row=>row.id===tag.id),tag,'An unseen movement destination must fail unchanged.');
+      const foreignBefore=await state(room),foreign=await fetch(app.url+`/api/rooms/${room.view.id}/command`,{method:'POST',headers:{Authorization:'Bearer '+bKey,'Content-Type':'application/json'},body:JSON.stringify({type:'tag.update',id:tag.id,label:'Foreign edit'})});
+      assert.equal(foreign.status,403);assert.deepEqual(await state(room),foreignBefore,'A forged nonauthor edit must fail unchanged.');
+      await row(a.page,overlap.id).locator('.party-marker-remove').click();await a.page.waitForFunction(id=>!globalThis.qaMainBoard.view.scene.tags.some(row=>row.id===id),overlap.id);
+      await row(dm.page).locator('.party-marker-edit').click();await dm.page.locator('#party-marker-kind').selectOption('danger');await dm.page.locator('#party-marker-save').click();await dm.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
+      assert.equal((await state(room)).scene.tags.find(row=>row.id===tag.id).kind,'danger');
+      // Manual fog and the lack of an own observer do not erase separately
+      // authorized static reports. Neither grants new terrain/entity data.
+      await command(room,room.key,{type:'fog.set',enabled:true});await command(room,room.key,{type:'fog.all',reveal:false});
+      const revoke=await command(room,room.key,{type:'token.delete',id:bToken.id});await settled(b.page,revoke.revision);await row(b.page).waitFor();assert.equal(await b.page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.observers.length),0);
+      await visibleTagOverlay(b.page,tag.id,'Guard reported earlier');
+      const mobile=await pageFor(room,bKey,'player',{width:390,height:844});await mobile.page.locator('#mobile-campaign').click();await mobile.page.locator('#campaign-tab-table').click();await row(mobile.page).waitFor();
+      await row(mobile.page).locator('.party-marker-jump').click();assert.equal(await row(mobile.page).locator('.party-marker-edit,.party-marker-remove').count(),0);
+      assert(await mobile.page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));await mobile.page.screenshot({path:path.join(output,'party-report-no-observer-390.png'),fullPage:true});
+      await mobile.page.getByRole('button',{name:'Close campaign',exact:true}).click();await visibleTagOverlay(mobile.page,tag.id,'Guard reported earlier');
+      await mobile.page.locator('#game-settings').click();await mobile.page.locator('#leave-game').click();await mobile.page.locator('#lobby').waitFor({state:'visible'});
+      const previewBefore=await state(room),previewRequests=[];let previewSockets=0;
+      mobile.page.on('request',request=>{if(new URL(request.url()).pathname.startsWith('/api/'))previewRequests.push(request.method());});mobile.page.on('websocket',()=>previewSockets++);
+      const saved=mobile.page.locator('.saved-table-row').filter({has:mobile.page.locator('.saved-table strong',{hasText:room.view.name})});await saved.locator('.saved-table').click();
+      await saved.locator('.saved-preview-canvas').waitFor({state:'visible'});await saved.locator('.saved-preview-status').waitFor({state:'hidden'});
+      await visibleTagOverlay(mobile.page,tag.id,'Guard reported earlier','.saved-table-preview');assert(!String(await saved.locator('.saved-preview-canvas').getAttribute('aria-label')).includes('Reported moving creature'));
+      assert(previewRequests.length>0 && previewRequests.every(method=>method==='GET'));assert.equal(previewSockets,0);assert.deepEqual(await state(room),previewBefore,'A static marker in saved preview remains read-only.');
+      await row(dm.page).locator('.party-marker-remove').click();await b.page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.tags.length);
+      await mobile.context.close();await dm.context.close();await b.context.close();await a.context.close();
+    });
+
+    await family('390px light/wall controls and no-observer/Add assignment flow',async()=>{
+      const room=await create('Spatial mobile controls'),{page,context}=await pageFor(room,room.key,'dm',{width:390,height:844});
+      await panel(page,'scene');await details(page,'details.wall-controls');await page.locator('#wall-mode').selectOption('polyline');
+      assert(await page.locator('details.wall-controls').getByRole('button',{name:'Finish',exact:true}).isVisible());
+      await page.locator('details.wall-controls').getByRole('button',{name:'Cancel',exact:true}).click();
+      await details(page,'#scene-light-controls');await page.locator('#light-ambient').selectOption('darkness');
+      const form=page.locator('#add-light-form');await form.getByLabel('New light X (px)',{exact:true}).fill('125');await form.getByLabel('New light Y (px)',{exact:true}).fill('325');await form.getByLabel('New light range (ft)',{exact:true}).fill('20');await form.getByRole('button',{name:'Place light',exact:true}).click();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.lights.length===1);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'390px spatial controls must not overflow the page.');
+      await page.screenshot({path:path.join(output,'spatial-controls-390.png'),fullPage:true});
+      const noToken=await command(room,room.key,{type:'token.delete',id:room.tokenId});await settled(page,noToken.revision);
+      const player=await pageFor(room,room.playerKey,'player',{width:390,height:844});
+      assert.match(await player.page.locator('#board-hint').innerText(),/token.*control|control.*token/i);
+      assert.equal(await player.page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.observers.length),0);
+      await closeDrawer(page);await page.locator('#mobile-campaign').click();await page.locator('#campaign-tab-table').click();
+      await page.locator('#campaign-slate #add-token').click();await page.locator('#new-token-name').fill('New mobile observer');await page.getByRole('button',{name:'Place token',exact:true}).click();
+      await panel(page,'token');await page.locator('#selected-name').filter({hasText:'New mobile observer'}).waitFor();
+      const added=(await state(room)).scene.tokens.find(row=>row.name==='New mobile observer');assert(added);
+      // The existing GM assignment form is the supported path; no player-only
+      // Add capability or new endpoint is introduced for a no-observer state.
+      if(!await page.locator('#token-settings').evaluate(node=>node.open))await page.locator('#token-settings > summary').click();
+      await page.locator('#token-owner').selectOption(room.playerId);await page.locator('#token-form').getByRole('button',{name:'Update token',exact:true}).click();
+      await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.observers.length===1);
+      assert((await player.page.locator('#board-hint').innerText()).length>0);
+      await player.context.close();await context.close();
+    });
+
+    assert.deepEqual(pageErrors,[],'Native spatial pages must have no page errors.');
+    assert.deepEqual(consoleErrors,[],'Native spatial pages must have no console errors.');
+    assert.deepEqual(missingAssets,[],'The completed build must publish every requested spatial asset.');
+    if(pendingFamilies.length)throw new Error('Spatial QA preparation is incomplete: '+pendingFamilies.join('; '));
+  } catch(error) {
+    issues.push(error.message);
+    if(browser)for(const context of browser.contexts())for(const page of context.pages())if(!page.isClosed())await page.screenshot({path:path.join(output,'failure-'+Date.now()+'.png'),fullPage:true}).catch(()=>{});
+    throw error;
+  } finally {
+    const result={completed,pendingFamilies,pageErrors,consoleErrors,missingAssets,issues};
+    await fsp.writeFile(path.join(output,'results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+    if(browser)await browser.close();if(app)await app.close();
+    assert(path.resolve(directory).startsWith(path.resolve(output)+path.sep));await fsp.rm(directory,{recursive:true,force:true});
+  }
+})().catch(error=>{console.error(error);process.exitCode=1;});
