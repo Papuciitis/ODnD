@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
+import {campaignBackupJSON} from '../tabletop/web/campaign-backup.mjs';
 const source=await fs.readFile(new URL('../tabletop/web/app.mjs',import.meta.url),'utf8');
 const deferred=()=>{let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});return {promise,resolve,reject};};
 function fixture(){
@@ -15,6 +16,46 @@ function fixture(){
   vm.createContext(scope);vm.runInContext(source.slice(source.indexOf('function currentSession('),source.indexOf('function saveStatus(')),scope);
   return {scope,notifications,requests,confirmations,input};
 }
+
+function exportFixture(){
+  const h=fixture(),downloads=[],blobs=[],revoked=[],timers=[];
+  Object.assign(h.scope,{Blob,campaignBackupJSON,setTimeout:callback=>timers.push(callback),
+    document:{body:{append(){}}},element:()=>({click(){downloads.push({url:this.href,name:this.download});},remove(){}}),
+    URL:{createObjectURL:blob=>{blobs.push(blob);return 'blob:campaign-backup';},revokeObjectURL:url=>revoked.push(url)}});
+  vm.runInContext(source.slice(source.indexOf("$('export-campaign').onclick="),source.indexOf("$('import-campaign').onchange=")),h.scope);
+  return {...h,downloads,blobs,revoked,timers};
+}
+function abandonExport(scope,transition){
+  if(transition==='Back'){scope.client.id=null;scope.client.key=null;scope.client.generation++;scope.view=null;}
+  if(transition==='switch'){scope.client.id='second';scope.client.key='second-key';scope.client.generation++;scope.view={id:'second',self:{id:'other-dm'}};}
+  if(transition==='reopen')scope.client.generation++;
+  if(transition==='actor')scope.view.self={id:'other-dm'};
+  if(transition==='server')scope.client.api='https://second.example';
+  if(transition==='key')scope.client.key='replacement-key';
+}
+for(const transition of ['Back','switch','reopen','actor','server','key'])for(const result of ['success','failure'])
+  test(`an export ${result} after ${transition} cannot download or notify in the replacement session`,async()=>{
+    const h=exportFixture(),response=deferred();h.scope.client.room=()=>response.promise;
+    const exporting=h.input.onclick();abandonExport(h.scope,transition);
+    if(result==='success')response.resolve({name:'Abandoned table'});else response.reject(new Error('Abandoned export failed'));
+    await exporting;
+    assert.deepEqual(h.downloads,[]);assert.deepEqual(h.blobs,[]);assert.deepEqual(h.notifications,[]);assert.deepEqual(h.timers,[]);
+  });
+
+test('an active export downloads its own backup, reports completion and releases its URL',async()=>{
+  const h=exportFixture(),backup={name:'Current table',format:'vara-tabletop',scene:{tokens:[]}};
+  h.scope.client.room=async route=>{assert.equal(route,'backup');return backup;};
+  await h.input.onclick();
+  assert.deepEqual(h.downloads,[{url:'blob:campaign-backup',name:'Current_table-campaign.json'}]);
+  assert.equal(await h.blobs[0].text(),campaignBackupJSON(backup));
+  assert.deepEqual(h.notifications,['Campaign backup download started.']);
+  assert.equal(h.timers.length,1);h.timers[0]();assert.deepEqual(h.revoked,['blob:campaign-backup']);
+});
+
+test('an active export failure still reports its server error without creating a download',async()=>{
+  const h=exportFixture();h.scope.client.room=async()=>{throw new Error('Current export failed');};
+  await h.input.onclick();assert.deepEqual(h.notifications,['Current export failed']);assert.deepEqual(h.downloads,[]);assert.deepEqual(h.blobs,[]);
+});
 test('a map fetch failure from an abandoned scene does not reset or notify the replacement map',async()=>{
   const h=fixture(),response=deferred();h.scope.client.room=()=>response.promise;
   vm.runInContext(source.slice(source.indexOf('async function loadMap('),source.indexOf('function gameLink(')),h.scope);

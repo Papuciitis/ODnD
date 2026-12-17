@@ -398,10 +398,12 @@ $('map-upload').onchange=async()=>{
   }catch(error){if(current())notify(error.message,true);}finally{if(intent===mapIntent)$('map-upload').value='';finish();}
 };
 $('export-campaign').onclick=async()=>{
+  const session=currentSession();
   try {
-    const backup=await client.room('backup'),url=URL.createObjectURL(new Blob([campaignBackupJSON(backup)],{type:'application/json'}));
+    const backup=await client.room('backup');if(!sessionCurrent(session))return;
+    const url=URL.createObjectURL(new Blob([campaignBackupJSON(backup)],{type:'application/json'}));
     const a=element('a');a.href=url;a.download=(backup.name.replace(/[^\p{L}\p{N}-]+/gu,'_') || 'ODnD')+'-campaign.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify('Campaign backup download started.');
-  }catch(error){notify(error.message,true);}
+  }catch(error){if(sessionCurrent(session))notify(error.message,true);}
 };
 $('import-campaign').onchange=async()=>{
   const file=$('import-campaign').files[0];if(!file)return;
