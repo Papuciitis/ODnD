@@ -5,6 +5,13 @@
 - Smoothed map panning, zooming and fog painting, and reduced repeated work in large token scenes.
 - Saved-character searches prepare full details when opened. HP updates retain the open sheet's rule lists and controls.
 - Fixed delayed actions crossing table changes, duplicate token submissions, stale map images and repeated keyboard moves while waiting for the server.
+- Campaign exports ignore responses from an abandoned table, preventing unexpected downloads and notifications in another table.
+
+## 2026-12-17 - Import ownership
+
+- Delayed character imports preserve a newer sheet or editor instead of applying to it.
+- Monster editors keep conflicting drafts open when an import has replaced the same creature.
+- Resetting Dev JSON cancels older pending feedback imports; a fresh import still works.
 
 ## 2026-12-17 - Printing and builder validation
 

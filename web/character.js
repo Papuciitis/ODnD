@@ -42,6 +42,8 @@
   const resourceNames = {hp: "Hit points", arcaneHealth: "Arcane Health", tempHP: "Temporary HP", block: "Block", tempBlock: "Temp Block"};
   let catalog;
   let dialogGeneration = 0;
+  let importRequest = 0, importClosingEditor = false;
+  const dialogCloses = [];
   let dialogReturnFocus = null;
   const entries = new Map();
   function refreshCatalog() {
@@ -61,15 +63,16 @@
     for (const entry of catalog) entries.set(entry.entryId, entry);
   }
   refreshCatalog();
-  function withSections(keys, continuation, dialogRequest = false, {required = false} = {}) {
+  function withSections(keys, continuation, dialogRequest = false, {required = false, isCurrent = () => true} = {}) {
     if (!loader || keys.every(key => loader.isLoaded(key))) return continuation();
     const generation = dialogRequest ? ++dialogGeneration : null;
     notify("Loading rules…");
-    return Promise.all(keys.map(key => loader.loadSection(key))).then(() => {
-      refreshCatalog();
+    return Promise.all(keys.map(key => Promise.resolve(loader.loadSection(key)).then(() => refreshCatalog()))).then(() => {
+      if (!isCurrent()) return;
       notify("Rules loaded.");
       if (!dialogRequest || generation === dialogGeneration) return continuation();
     }).catch(error => {
+      if (!isCurrent()) return;
       if(required)throw error;
       notify(error.message + (error.code === "RULES_UPDATED" ? " Use Reload latest rules when ready." : " Try the action again to retry."));
     });
@@ -120,11 +123,11 @@
   let recoveryCandidates = [];
   const Wizard = globalThis.CharacterBuilder?.create({rules:Rules,show:openDialog,renderRule:ruleContent,
     onDraft:saveDraftRecovery,
-    onCancel:() => { finishDraftRecovery(true); byId("editor-dialog").close(); },
+    onCancel:() => { finishDraftRecovery(true); closeEditorDialog(); },
     onFinish:(draft,isNew) => {
       character=Rules.reconcile(draft);computed=null;
       if(isNew || recoveredCopy)library.push(character);
-      healthAdjustment.pool="auto";commit();finishDraftRecovery(!dirty);byId("editor-dialog").close();render();
+      healthAdjustment.pool="auto";commit();finishDraftRecovery(!dirty);closeEditorDialog();render();
       if(dirty)notify("These changes were not saved on this device. Use Save backup to keep them.");
     }});
   loader?.onUpdate?.(() => {
@@ -172,7 +175,7 @@
     if(Wizard.isOpen())return notify('Save or cancel your open builder before reviewing interrupted drafts.');
     const result=Recovery.list();recoveryCandidates=result.entries;
     if(result.error){if(!automatic)notify('Draft recovery is unavailable on this device.');return;}
-    if(!recoveryCandidates.length){if(!automatic){if(byId('editor-dialog').open)byId('editor-dialog').close();notify('There are no interrupted builder drafts on this device.');}return;}
+    if(!recoveryCandidates.length){if(!automatic){if(byId('editor-dialog').open)closeEditorDialog();notify('There are no interrupted builder drafts on this device.');}return;}
     const cards=recoveryCandidates.map((entry,index)=>{
       const record=entry.record,name=record?.character.name || 'Unnamed character';
       return `<article class="list-card"><h3>${escape(record?name:'Unreadable draft')}</h3>${record?`<p>${escape(record.stage)} · ${escape(record.updatedAt)}</p>${record.rulesVersion!==currentRules?'<p class="source-warning">This draft was saved with earlier rules. Review its choices with the current rules before saving.</p>':''}`:'<p>This draft cannot be read or uses an unsupported format. You can discard its recovery data.</p>'}<div class="row">${record?button('Resume','resume-builder-draft',`data-draft-index="${index}" aria-label="Resume ${escape(name)}"`):''}${button('Discard','discard-builder-draft',`data-draft-index="${index}" aria-label="Discard ${escape(record?name:'unreadable draft')}"`)}</div></article>`;
@@ -750,10 +753,23 @@
     if(replacement?.isConnected && !replacement.hidden)replacement.focus({preventScroll:true});
   }
 
+  function recordDialogClose(importOwned = false) {
+    const record = {generation:dialogGeneration, activeId:character.id, importOwned};
+    dialogCloses.push(record);
+    return record;
+  }
+
+  function closeEditorDialog() {
+    const dialog = byId("editor-dialog");
+    if (!dialog.open) return;
+    recordDialogClose(importClosingEditor);
+    dialog.close();
+  }
+
   function closeDialog() {
     dialogGeneration++;
     if(Wizard?.isOpen()){Wizard.cancel();return;}
-    byId("editor-dialog").close();
+    closeEditorDialog();
   }
 
   function identityDialog() {
@@ -873,23 +889,44 @@
 
   async function importBackup(file) {
     if (!file) return;
+    const request = ++importRequest, generation = ++dialogGeneration, owner = character.id;
+    const isCurrent = () => request === importRequest && generation === dialogGeneration && owner === character.id;
+    // The File is already captured. Consume the selection now so a canceled
+    // request can be retried without an old completion clearing a newer file.
+    byId("backup-input").value = "";
+    let adopting = false, closedEditor = false, returnFocus;
     try {
       if (file.size > 5 * 1024 * 1024) throw new Error("This file is too large. Choose a character JSON backup smaller than 5 MB.");
       const imported = State.importCharacter(await file.text());
-      if (loader) await withSections(referenceSections([imported]), () => {}, false, {required:true});
-      persist();
+      if (!isCurrent()) return;
+      if (loader) await withSections(referenceSections([imported]), () => {}, false, {required:true,isCurrent});
+      if (!isCurrent() || Wizard?.isOpen()) return;
+      // Flush while the outgoing sheet still owns its fields. Native close and
+      // removal can dispatch pending changes, so dispose of that editor before
+      // adopting the imported identity.
+      adopting = true;
+      flushAndPersist();
+      if (byId("editor-dialog").open) {
+        importClosingEditor = true;
+        try {
+          activeCheck = null; armedAction = null;
+          closeDialog();
+          closedEditor = true; returnFocus = document.activeElement;
+          byId("dialog-body").innerHTML = "";
+          byId("dialog-footer").innerHTML = "";
+        } finally { importClosingEditor = false; }
+      }
       imported.id = uid();
       library.push(imported);
       dialogGeneration++;
       character = imported;
       commit();
       render();
+      if (closedEditor) restoreDialogFocus(returnFocus);
       const mismatch = imported.rulesVersion && imported.rulesVersion !== currentRules;
       notify(mismatch ? "Backup loaded with a different rules snapshot. Check your saved choices and bonuses." : "Backup loaded as a separate character.");
     } catch (error) {
-      notify(error.message || "This backup could not be read. Your current character is unchanged.");
-    } finally {
-      byId("backup-input").value = "";
+      if (request === importRequest && (adopting || isCurrent())) notify(error.message || "This backup could not be read. Your current character is unchanged.");
     }
   }
 
@@ -1151,7 +1188,7 @@
       showDraftRecovery();
       if(!result.removed)notify('This draft changed in another tab. Review its latest recovery data before discarding it.');
     },
-    'later-builder-drafts'(){byId('editor-dialog').close();},
+    'later-builder-drafts'(){closeEditorDialog();},
     builder() { if(Wizard)return withSections(['spells',...(globalThis.DND_CATALOG || []).filter(section=>section.key==="magic-items").map(section=>section.key)],()=>Wizard.start(character,false),true); },
     identity() {if(character.build?.enabled && Wizard)return actions.builder();else identityDialog();},
     combat: combatDialog,
@@ -1299,6 +1336,7 @@
   for(const type of ['pointerup','pointercancel'])document.addEventListener(type,event=>Wizard?.handlePointerEnd(event),true);
   document.addEventListener('keydown',event=>Wizard?.handleKeyDown(event),true);
   document.addEventListener("input", event => {
+    if(importClosingEditor || event.target.isConnected === false)return;
     if(event.target.dataset.checkField!==undefined || event.target.dataset.checkSuggestion!==undefined || ['check-mode','check-damage','check-multiplier'].includes(event.target.id)){updateCheckField(event.target);return;}
     if(Wizard?.handleInput(event.target))return;
     if (event.target.id === "catalog-query") { catalogLimit = 30; renderCatalogResults(); return; }
@@ -1307,6 +1345,7 @@
     applyInput(event.target);
   });
   document.addEventListener("change", event => {
+    if(importClosingEditor || event.target.isConnected === false)return;
     if(event.target.dataset.checkField!==undefined || event.target.dataset.checkSuggestion!==undefined || ['check-mode','check-damage','check-multiplier'].includes(event.target.id)){updateCheckField(event.target);return;}
     if(event.target.matches('[data-rest-dice-pool]')){const pool=character.restDice.pools.find(pool=>pool.id===event.target.value);if(pool){character.restDice.selectedPool=pool.id;character.restDice.die=pool.die;commit();render();}return;}
     if(event.target.matches('[data-casting-class]')){if(values().castings.some(item=>item.classId===event.target.value)){(character.build.casting ||= {}).classId=event.target.value;commit();render();}return;}
@@ -1328,6 +1367,7 @@
     }
   });
   document.addEventListener("click", event => {
+    if(importClosingEditor || event.target.isConnected === false)return;
     const tab = event.target.closest("[data-tab]");
     if (tab) { switchTab(tab.dataset.tab, false); return; }
     const action = event.target.closest("[data-action]");
@@ -1346,8 +1386,26 @@
     const keys = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1};
     if (Object.hasOwn(keys, event.key)) { event.preventDefault(); switchTab(tabs[keys[event.key]].dataset.tab, true); }
   });
-  byId("editor-dialog").addEventListener("cancel", () => {if(Wizard?.isOpen())Wizard.cancel();else flushAndPersist();});
+  byId("editor-dialog").addEventListener("cancel", event => {
+    if(Wizard?.isOpen())Wizard.cancel();
+    else {
+      flushAndPersist();
+      // Trusted Escape closes through the browser rather than our close helper.
+      // A veto must leave no marker for an unrelated future close to consume.
+      if(event.isTrusted && !event.defaultPrevented && byId("editor-dialog").open) {
+        const closing = recordDialogClose();
+        Promise.resolve().then(() => {
+          if(event.defaultPrevented) {
+            const index = dialogCloses.indexOf(closing);
+            if(index >= 0)dialogCloses.splice(index, 1);
+          }
+        });
+      }
+    }
+  });
   byId("editor-dialog").addEventListener("close", () => {
+    const closing = dialogCloses.shift();
+    if(closing && (closing.importOwned || closing.generation !== dialogGeneration || closing.activeId !== character.id))return;
     const previous=document.activeElement;
     dialogGeneration++;if(activeCheck){activeCheck=null;armedAction=null;}flushAndPersist();render();restoreDialogFocus(previous);
   });

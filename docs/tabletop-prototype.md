@@ -30,7 +30,7 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `b7d9186`
+movement are supported. The source compendium includes main through `af8038a`
 (17 December 2026), including the current character client, draft recovery,
 validated publication workflow, shared Lexend website styling and current
 navigation, popup behavior and shared character, builder and reader improvements.

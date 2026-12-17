@@ -78,7 +78,7 @@ function boot(options={}){
   getElementById(id){return this.find(n=>n.id===id);}
   focus(){document.activeElement=this;}setSelectionRange(start,end,direction='none'){this.selectionStart=start;this.selectionEnd=end;this.selectionDirection=direction;}
   showModal(){this.returnFocus=document.activeElement;this.open=true;}
-  close(){this.open=false;if(this.returnFocus?.isConnected)this.returnFocus.focus();fire(this,'close',{bubbles:false});}
+  close(){const wasOpen=this.open;this.open=false;if(this.returnFocus?.isConnected)this.returnFocus.focus();if(options.queuedDialogClose){if(wasOpen)context.setTimeout(()=>fire(this,'close',{bubbles:false}),0);}else fire(this,'close',{bubbles:false});}
   click(){if(this.localName==='a')downloads.push({name:this.download,blob:blobData.get(this.href)});fire(this,'click');}
  }
  function parse(src,root){const stack=[root];for(const match of src.matchAll(/<[^>]+>|[^<]+/gs)){const v=match[0];if(v.startsWith('<!'))continue;if(v.startsWith('</')){stack.pop();continue;}if(v[0]!=='<'){stack.at(-1)._text=(stack.at(-1)._text||'')+decode(v);continue;}const tag=v.match(/^<([\w-]+)/)[1].toLowerCase(),attrs={};for(const m of v.slice(tag.length+1,-1).matchAll(/([-\w:]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/g)){attrs[m[1]]=decode(m[2]??m[3]??m[4]??'');}const n=new E(tag,attrs);stack.at(-1).append(n);if(!voids.has(tag)&&!v.endsWith('/>'))stack.push(n);}}
@@ -1361,4 +1361,142 @@ test('invalid recorded roll blur preserves the first navigation click and Tab tr
  h.fire(roll,'keydown',{key:'Tab'});h.fire(roll,'change');assert.equal(roll.isConnected,true);next.focus();h.flush();
  assert.equal(h.document.activeElement,h.q('[data-builder-path="build.health.restAdjustment"]'));assert.equal(h.document.activeElement.isConnected,true);
  h.action('builder-cancel').click();storage.clear();
+});
+
+async function deferredOwnedImport(barrier='file',start=true){
+ storage.clear();const metadata=recoveryMetadata(),fixture=lifecycleCatalog(),spell={name:'Ownership fixture light',group:'Arcane cantrips',details:{lvl:'0',description:'Controlled import reference.'}};
+ spell.entryId=JSON.stringify(['spells',spell.group,spell.name]);fixture.find(section=>section.key==='spells').entries=[spell];
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState;
+ const original=State.normalizeCharacter({id:'import-owner-original',name:'Original sheet',inventory:[{id:'original-rope',name:'Original rope',quantity:1,notes:'Original note'}]}),other=State.normalizeCharacter({id:'import-owner-other',name:'Other sheet'});
+ const imported=State.normalizeCharacter({id:'import-owner-backup',name:'Backup sheet',inventory:[{id:'backup-lantern',name:'Backup lantern',quantity:1,notes:'Backup note'}],spells:[{id:'backup-light',entryId:spell.entryId,name:spell.name,prepared:true}]}),text=State.exportCharacter(imported);
+ storage.set(key,JSON.stringify({version:1,activeId:original.id,characters:[original,other]}));let release,rejectLoad,fileRead=false;const pending=new Promise((resolve,reject)=>{release=resolve;rejectLoad=reject;});
+ const h=boot({metadata,catalog:fixture,lazy:true,delay:key=>key==='spells' && barrier==='section'?pending:Promise.resolve()});await delay(0);
+ const input=h.q('#backup-input'),before=storage.get(key);input.files=[{size:text.length,text:()=>{fileRead=true;return barrier==='file'?pending.then(()=>text):Promise.resolve(text);}}];
+ const begin=()=>h.fire(input,'change');if(start){begin();await delay(0);assert.equal(fileRead,true);if(barrier==='section'){assert.ok(h.requests.includes('spells'));assert.equal(h.context.DndCatalog.isLoaded('spells'),false);}assert.equal(storage.get(key),before,'neither await barrier changes the saved library');}
+ return {h,before,original,other,imported,input,begin,release:async()=>{release();await delay(0);},fail:async()=>{rejectLoad(new Error('Stale ownership download failed'));await delay(0);}};
+}
+
+for(const barrier of ['file','section'])test(`an import waiting for ${barrier} completion cannot take ownership from a newer row editor`,async()=>{
+ const {h,before,original,release}=await deferredOwnedImport(barrier);h.action('edit-item','[data-list="inventory"][data-index="0"]').click();const name=h.field('inventory.0.name'),title=h.q('#dialog-title').textContent;
+ assert.equal(name.value,'Original rope');await release();
+ assert.equal(h.q('#character-name').value,original.name,'the stale import must not activate its backup behind the editor');assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('#dialog-title').textContent,title);assert.equal(name.isConnected,true);assert.equal(storage.get(key),before);
+ h.set(name,'Original rope edited in its own dialog');h.flush();
+ assert.equal(saved().characters.length,2);assert.equal(saved().characters.find(character=>character.id===original.id).inventory[0].name,'Original rope edited in its own dialog');assert.equal(saved().activeId,original.id);
+ h.action('close-dialog').click();storage.clear();
+});
+
+test('switching sheets while a backup file is being read cancels its pending activation',async()=>{
+ const {h,other,release}=await deferredOwnedImport();h.set(h.q('#character-picker'),other.id);const switched=storage.get(key);await release();
+ assert.equal(saved().activeId,other.id);assert.equal(h.q('#character-name').value,other.name);assert.equal(storage.get(key),switched);assert.equal(h.q('#editor-dialog').open,false);assert.equal(recoveryDrafts().length,0);
+ storage.clear();
+});
+
+for(const barrier of ['file','section'])test(`a newer builder request owns the workflow while an import waits for ${barrier}`,async()=>{
+ const {h,before,original,release}=await deferredOwnedImport(barrier);h.action('builder').click();await delay(0);
+ if(barrier==='file'){assert.equal(h.q('#editor-dialog').open,true);h.set(h.q('[data-builder-path="name"]'),'Keep the active builder draft',false);}
+ else assert.equal(h.q('#editor-dialog').open,false,'the newer builder can still be waiting for its own rules');
+ const drafts=recoveryDrafts();await release();assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('[data-builder-path="name"]').value,barrier==='file'?'Keep the active builder draft':original.name);assert.equal(h.q('#character-name').value,original.name);assert.equal(storage.get(key),before);
+ if(barrier==='file')assert.deepEqual(recoveryDrafts(),drafts,'import completion cannot replace or retire the active draft');
+ h.action('builder-cancel').click();assert.equal(recoveryDrafts().length,0);assert.equal(storage.get(key),before);storage.clear();
+});
+
+test('a newer New request supersedes an import even while both wait for the same required section',async()=>{
+ const {h,before,original,release}=await deferredOwnedImport('section');h.action('new').click();await delay(0);assert.equal(h.q('#editor-dialog').open,false);await release();
+ assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('[data-builder-path="name"]').value,'');assert.equal(h.q('#character-name').value,original.name);assert.equal(storage.get(key),before);assert.equal(recoveryDrafts().length,1);assert.equal(JSON.parse(recoveryDrafts()[0][1]).isNew,true);
+ h.action('builder-cancel').click();assert.equal(storage.get(key),before);assert.equal(recoveryDrafts().length,0);storage.clear();
+});
+
+test('an owned import closes and flushes its existing editor before swapping and ignores late old-row events',async()=>{
+ const {h,original,imported,begin,release}=await deferredOwnedImport('file',false);h.action('edit-item','[data-list="inventory"][data-index="0"]').click();
+ const oldName=h.field('inventory.0.name'),quantity=h.field('inventory.0.quantity'),remove=h.action('remove','[data-list="inventory"][data-index="0"]');quantity.focus();h.set(quantity,'3',false);begin();await release();
+ assert.equal(h.q('#editor-dialog').open,false,'the ordinary editor closes through its normal route before the active sheet changes');
+ const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);assert.notEqual(copy.id,imported.id);assert.notEqual(copy.id,original.id);assert.equal(copy.name,imported.name);assert.equal(copy.inventory[0].name,'Backup lantern');assert.equal(result.characters.find(character=>character.id===original.id).inventory[0].quantity,3,'normal close flushes the old focused numeric edit');
+ const after=storage.get(key);oldName.value='Late original editor text';
+ // Deliver an already-bubbling outgoing event at the real delegated listener,
+ // even if closing the dialog detached its old target in the meantime.
+ h.fire(h.document,'input',{target:oldName});h.fire(h.document,'change',{target:oldName});h.fire(h.document,'click',{target:remove});h.flush();
+ assert.equal(storage.get(key),after,'outgoing old-editor input and Remove cannot mutate the imported sheet');assert.equal(saved().characters.find(character=>character.id===copy.id).inventory[0].name,'Backup lantern');storage.clear();
+});
+
+test('an import resets its consumed file selection immediately and permits the same file after cancellation',async()=>{
+ const {h,before,imported,input,begin,release}=await deferredOwnedImport('file',false);input.value='chosen-backup.json';begin();
+ assert.equal(input.value,'','the File object is captured before its consumed selection is reset');
+ h.action('edit-item','[data-list="inventory"][data-index="0"]').click();await release();assert.equal(storage.get(key),before);h.action('close-dialog').click();
+ input.value='chosen-backup.json';begin();assert.equal(input.value,'','the same native file can trigger a fresh selection');await delay(0);
+ const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);assert.equal(copy.name,imported.name);assert.notEqual(copy.id,imported.id);assert.equal(result.characters.length,3);assert.equal(h.q('#editor-dialog').open,false);storage.clear();
+});
+
+for(const outcome of ['success','failure'])test(`a stale import section ${outcome} leaves newer dialog and toast status untouched`,async()=>{
+ const {h,before,release,fail}=await deferredOwnedImport('section');h.action('edit-item','[data-list="inventory"][data-index="0"]').click();
+ const message=h.q('#dialog-message'),toast=h.q('#toast');message.textContent='Newer editor status';toast.textContent='Newer visible status';toast.hidden=false;
+ await (outcome==='success'?release():fail());
+ assert.equal(message.isConnected,true);assert.equal(message.textContent,'Newer editor status');assert.equal(toast.textContent,'Newer visible status');assert.equal(toast.hidden,false);assert.equal(storage.get(key),before);assert.equal(h.q('#dialog-title').textContent,'Edit Original rope');h.action('close-dialog').click();storage.clear();
+});
+
+test('an older import completion cannot erase a newer queued selection or supersede its pending import',async()=>{
+ const {h,before,imported,input,begin,release}=await deferredOwnedImport('file',false);input.value='older-backup.json';begin();
+ const State=h.context.CharacterState,newer=State.normalizeCharacter({...imported,id:'newer-backup-source',name:'Newer backup',inventory:[{id:'newer-backup-item',name:'Newer backpack',quantity:1}]}),text=State.exportCharacter(newer);
+ let finishNewer;const pending=new Promise(resolve=>{finishNewer=resolve;});input.files=[{size:text.length,text:()=>pending}];input.value='newer-backup.json';h.fire(input,'change');assert.equal(input.value,'');
+ // Model the next native selection waiting for its change handler. Completion
+ // of an already-consumed import must never reset this newer input value.
+ input.value='queued-next-selection.json';await release();assert.equal(input.value,'queued-next-selection.json');assert.equal(storage.get(key),before,'the older request cannot apply while the newer one reads');
+ finishNewer(text);await delay(0);
+ const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);assert.equal(result.characters.length,3);assert.equal(copy.name,newer.name);assert.equal(copy.inventory[0].name,'Newer backpack');assert.equal(input.value,'queued-next-selection.json');storage.clear();
+});
+
+test('a fresh spell picker sees a section loaded by a stale import without another download',async()=>{
+ const {h,before,original,release}=await deferredOwnedImport('section');h.action('edit-item','[data-list="inventory"][data-index="0"]').click();const name=h.field('inventory.0.name');await release();
+ assert.equal(h.q('#character-name').value,original.name);assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('#dialog-title').textContent,'Edit Original rope');assert.equal(name.isConnected,true);assert.equal(storage.get(key),before);
+ const section=h.context.DND_CATALOG.find(section=>section.key==='spells'),spell=section.entries[0],requests=h.requests.filter(key=>key==='spells').length;assert.equal(h.context.DndCatalog.isLoaded('spells'),true);assert.ok(spell);
+ h.action('close-dialog').click();h.action('catalog','[data-kind="spells"]').click();
+ assert.ok(h.q('#catalog-results').textContent.includes(spell.name),'the legitimate picker indexes the newly loaded section');assert.equal(h.q('#catalog-count').textContent,'1 matching rule');assert.equal(h.requests.filter(key=>key==='spells').length,requests,'already-loaded rules need no second download');
+ const read=h.q('#catalog-results').querySelectorAll('[data-action="catalog-read"]').find(node=>node.dataset.entryId===spell.entryId);assert.ok(read);read.click();assert.equal(h.q('#dialog-title').textContent,spell.name,'the entry lookup is synchronized with its catalog row');assert.equal(storage.get(key),before);h.action('close-dialog').click();storage.clear();
+});
+
+for(const order of ['item-first','failure-first'])test(`partial import sections refresh each successful model when ${order}`,async()=>{
+ storage.clear();const metadata=recoveryMetadata(),fixture=lifecycleCatalog(),spell={name:'Partial fixture spell',group:'Arcane cantrips',details:{lvl:'0',description:'Controlled partial spell.'}},item={name:'Partial fixture lantern',group:'Fixture magic',details:{id:'partial-lantern',category:'misc',description:'Controlled partial item.'}};
+ spell.entryId=JSON.stringify(['spells',spell.group,spell.name]);fixture.find(section=>section.key==='spells').entries=[spell];fixture.push({key:'magic-items',title:'Fixture magic',entries:[item]});
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,itemId=seed.context.RuleIdentity.entryId('magic-items',item),original=State.normalizeCharacter({id:'partial-original',name:'Partial original',inventory:[{id:'original-rope',name:'Original rope',quantity:1}]}),imported=State.normalizeCharacter({id:'partial-backup',name:'Partial backup',spells:[{id:'partial-spell',entryId:spell.entryId,name:spell.name}],inventory:[{id:'partial-item',entryId:itemId,name:item.name,quantity:1}]}),text=State.exportCharacter(imported);
+ storage.set(key,JSON.stringify({version:1,activeId:original.id,characters:[original]}));let rejectSpell,finishItem;const spellWait=new Promise((_,reject)=>{rejectSpell=reject;}),itemWait=new Promise(resolve=>{finishItem=resolve;});
+ const h=boot({metadata,catalog:fixture,lazy:true,delay:key=>key==='spells'?spellWait:key==='magic-items'?itemWait:Promise.resolve()});await delay(0);const before=storage.get(key),input=h.q('#backup-input');input.files=[{size:text.length,text:async()=>text}];h.fire(input,'change');await delay(0);
+ assert.ok(h.requests.includes('spells'));assert.ok(h.requests.includes('magic-items'));
+ if(order==='item-first'){finishItem();await delay(0);assert.equal(h.context.DndCatalog.isLoaded('spells'),false);}
+ else {rejectSpell(new Error('Controlled partial spell failure'));await delay(0);assert.match(h.q('#toast').textContent,/Controlled partial spell failure/,'failed imports report promptly while another section is still pending');assert.equal(h.context.DndCatalog.isLoaded('magic-items'),false);}
+ h.action('edit-item','[data-list="inventory"][data-index="0"]').click();const name=h.field('inventory.0.name');h.q('#dialog-message').textContent='Newer partial-load editor';
+ if(order==='failure-first'){finishItem();await delay(0);}
+ assert.equal(h.context.DndCatalog.isLoaded('magic-items'),true);assert.equal(name.isConnected,true);assert.equal(h.q('#dialog-message').textContent,'Newer partial-load editor');assert.equal(storage.get(key),before);
+ h.action('close-dialog').click();h.action('catalog','[data-kind="inventory"]').click();assert.ok(h.q('#catalog-results').textContent.includes(item.name),'each fulfilled section is indexed without waiting for the whole import');assert.equal(h.requests.filter(key=>key==='magic-items').length,1);
+ if(order==='item-first'){h.q('#dialog-message').textContent='Newer equipment picker';h.q('#toast').textContent='Newer picker status';rejectSpell(new Error('Controlled late spell failure'));await delay(0);assert.equal(h.q('#dialog-message').textContent,'Newer equipment picker');assert.equal(h.q('#toast').textContent,'Newer picker status');}
+ const read=h.q('#catalog-results').querySelectorAll('[data-action="catalog-read"]').find(node=>node.dataset.entryId===itemId);assert.ok(read);read.click();assert.equal(h.q('#dialog-title').textContent,item.name);assert.equal(storage.get(key),before);h.action('close-dialog').click();storage.clear();
+});
+
+for(const queued of [false,true])test(`an import-owned ${queued?'queued':'synchronous'} close cannot cancel the next delayed import or disturb its editor`,async()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog(),queuedDialogClose:queued}),State=h.context.CharacterState;h.set(h.field('name'),'Close-event original');h.flush();const originalId=saved().activeId;
+ const first=State.normalizeCharacter({id:'close-backup-a',name:'Close backup A'}),second=State.normalizeCharacter({id:'close-backup-b',name:'Close backup B'}),firstText=State.exportCharacter(first),secondText=State.exportCharacter(second),input=h.q('#backup-input');
+ h.action('identity').click();input.files=[{size:firstText.length,text:async()=>firstText}];h.fire(input,'change');await delay(0);assert.equal(h.q('#editor-dialog').open,false);assert.equal(h.q('#character-name').value,first.name);const firstId=saved().activeId;
+ h.action('identity').click();const name=h.field('name');name.focus();h.set(name,'Close backup A revised',false);h.q('#dialog-message').textContent='Newer import editor';
+ let finishSecond;const pending=new Promise(resolve=>{finishSecond=resolve;});input.files=[{size:secondText.length,text:()=>pending}];h.fire(input,'change');h.flush();
+ assert.equal(h.q('#editor-dialog').open,true);assert.equal(name.isConnected,true);assert.equal(h.document.activeElement,name);assert.equal(h.q('#dialog-message').textContent,'Newer import editor');
+ finishSecond(secondText);await delay(0);
+ const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);assert.equal(copy.name,second.name,'an old native close event cannot cancel a later import');assert.equal(h.q('#editor-dialog').open,false);assert.equal(result.characters.find(character=>character.id===firstId).name,'Close backup A revised');assert.ok(result.characters.some(character=>character.id===originalId));assert.equal(result.characters.length,3);h.flush();assert.equal(saved().activeId,copy.id);storage.clear();
+});
+
+test('an earlier ordinary queued close cannot consume an import-owned close record',async()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog(),queuedDialogClose:true}),State=h.context.CharacterState,input=h.q('#backup-input');h.set(h.field('name'),'FIFO original');h.flush();
+ h.action('identity').click();h.action('close-dialog').click();assert.equal(h.q('#editor-dialog').open,false);
+ h.action('identity').click();const first=State.normalizeCharacter({id:'fifo-a',name:'FIFO backup A'}),firstText=State.exportCharacter(first);input.files=[{size:firstText.length,text:async()=>firstText}];h.fire(input,'change');await delay(0);assert.equal(h.q('#character-name').value,first.name);
+ h.action('identity').click();const name=h.field('name');name.focus();h.q('#dialog-message').textContent='FIFO newer editor';
+ const second=State.normalizeCharacter({id:'fifo-b',name:'FIFO backup B'}),secondText=State.exportCharacter(second);let release;const pending=new Promise(resolve=>{release=resolve;});input.files=[{size:secondText.length,text:()=>pending}];h.fire(input,'change');h.flush();
+ assert.equal(h.q('#editor-dialog').open,true);assert.equal(name.isConnected,true);assert.equal(h.document.activeElement,name);assert.equal(h.q('#dialog-message').textContent,'FIFO newer editor');
+ release(secondText);await delay(0);const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);assert.equal(copy.name,second.name,'both earlier close events belong to their original owners');assert.equal(result.characters.length,3);h.flush();assert.equal(saved().activeId,copy.id);storage.clear();
+});
+
+test('a vetoed native cancel leaves no close record for a later actual native cancel to consume',async()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog(),queuedDialogClose:true}),State=h.context.CharacterState,input=h.q('#backup-input'),dialog=h.q('#editor-dialog');h.set(h.field('name'),'Veto original');h.flush();h.action('identity').click();
+ const accepted=State.normalizeCharacter({id:'veto-accepted',name:'Backup after veto'}),acceptedText=State.exportCharacter(accepted);let finishAccepted;const pending=new Promise(resolve=>{finishAccepted=resolve;});input.files=[{size:acceptedText.length,text:()=>pending}];h.fire(input,'change');
+ const veto=event=>event.preventDefault();dialog.addEventListener('cancel',veto);const canceled=h.fire(dialog,'cancel',{isTrusted:true});assert.equal(canceled.defaultPrevented,true);await delay(0);h.flush();assert.equal(dialog.open,true,'a veto has no native close event to queue');
+ finishAccepted(acceptedText);await delay(0);assert.equal(h.q('#character-name').value,accepted.name);h.flush();dialog.removeEventListener('cancel',veto);
+ h.action('identity').click();const before=storage.get(key),rejected=State.normalizeCharacter({id:'veto-later',name:'Must remain canceled'}),rejectedText=State.exportCharacter(rejected);let finishRejected;const later=new Promise(resolve=>{finishRejected=resolve;});input.files=[{size:rejectedText.length,text:()=>later}];h.fire(input,'change');
+ const actual=h.fire(dialog,'cancel',{isTrusted:true});assert.equal(actual.defaultPrevented,false);dialog.close();h.flush();assert.equal(dialog.open,false,'perform the native default close after the unvetoed cancel');finishRejected(rejectedText);await delay(0);
+ assert.equal(storage.get(key),before,'the actual newer cancel must invalidate its pending import');assert.equal(h.q('#character-name').value,accepted.name);storage.clear();
 });

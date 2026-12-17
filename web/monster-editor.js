@@ -449,6 +449,8 @@
   }
   function open(section,original,changed,duplicate=false){
     document.querySelector("dialog.monster-editor-dialog")?.remove();const seed=original?clone(original):{name:"",group:"Custom monsters",source:newSource,details:{meta:"Medium humanoid",cr:"1",ac:"12",hp:"20 (3d8 + 6)",block:"2 / +2",speed:"30 ft.",abilities:{str:"10",dex:"14",con:"14",int:"10",wis:"10",cha:"10"},actions:[]}};
+    // The source form treats an unchanged typed reimport as the same monster.
+    const baseline=original&&!duplicate?{key:id(original),value:flatten(original)}:null;
     if(duplicate){seed.name+=" (copy)";delete seed.details.id;}
     const dialog=node("dialog",undefined,"monster-editor-dialog");dialog.setAttribute("aria-labelledby","monster-editor-title");dialog.setAttribute("data-view","edit");const heading=node("header",undefined,"monster-editor-heading");heading.append(node("h2",original&&!duplicate?"Edit monster":"Create monster"));heading.firstChild.id="monster-editor-title";heading.append(button("Close",()=>dialog.close()));dialog.append(heading);
     globalThis.PopupDismissal?.bind(dialog,{dismiss:()=>dialog.close()});
@@ -510,7 +512,16 @@
       return {...seed,name:fields.get("name").value,group:fields.get("group").value,source:fields.get("source")?.value??seed.source,details};
     }
     function update(){if(!fields.has("extras"))return;try{previewHost.replaceChildren(preview(collect(),{onConfigurationChange:configured=>{const extra=JSON.parse(fields.get("extras").value||"{}");extra.material_selection=configured.details.material_selection;fields.get("extras").value=JSON.stringify(extra,null,2);}}));message.textContent="";}catch(error){message.textContent=error.message;}}
-    form.addEventListener("input",update);form.addEventListener("invalid",()=>setView("edit"),true);form.addEventListener("submit",event=>{event.preventDefault();try{const result=save(section,original,collect(),duplicate);dialog.close();changed(result);}catch(error){message.textContent=error.message;}});for(const fieldset of form.querySelectorAll("fieldset"))fieldset._populate?.();update();dialog.addEventListener("close",()=>dialog.remove());document.body.append(dialog);dialog.showModal();fields.get("name").focus();
+    form.addEventListener("input",update);form.addEventListener("invalid",()=>setView("edit"),true);form.addEventListener("submit",event=>{
+      event.preventDefault();try{
+        const draft=collect();
+        if(baseline){
+          const current=section.entries.find(entry=>id(entry)===baseline.key);
+          if(!current||!equal(flatten(current),baseline.value))throw new Error("This monster changed after the editor was opened. Your draft is still here, and the latest saved version has been kept. Close and reopen the editor before saving.");
+        }
+        const result=save(section,original,draft,duplicate);dialog.close();changed(result);
+      }catch(error){message.textContent=error.message;}
+    });for(const fieldset of form.querySelectorAll("fieldset"))fieldset._populate?.();update();dialog.addEventListener("close",()=>dialog.remove());document.body.append(dialog);dialog.showModal();fields.get("name").focus();
   }
   globalThis.MonsterEditor={apply,save,reset,validate,id,originalName,toolbar,editor,open,searchable,sourceChoices,sourceCollection,importCollection,backup,importBackup,inlineFragment,stringifyYaml,parseYaml,preview,get storageError(){return storageError;}};
 })();

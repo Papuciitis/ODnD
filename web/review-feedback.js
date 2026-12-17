@@ -123,12 +123,13 @@
   function markUnsaved(pending, id, patch) {
     pending.set(id, new Set([...(pending.get(id) || []), ...Object.keys(patch)]));
   }
-  function commit(change, allowAfterReset = false) {
+  function commit(change, allowAfterReset = false, expectedGeneration) {
     let storage;
     const generation = resetGeneration;
     try { storage = synchronize(); } catch (_) { storage = null; }
     // Ignore a pending DOM edit made against the notebook that was just reset.
-    if (!allowAfterReset && generation !== resetGeneration) { publish(); return; }
+    if (expectedGeneration !== undefined && expectedGeneration !== resetGeneration
+      || !allowAfterReset && generation !== resetGeneration) { publish(); return false; }
     change();
     try {
       if (!storage) throw new Error("Browser storage unavailable");
@@ -139,6 +140,7 @@
       unsavedRecords.clear(); unsavedRequests.clear();
     } catch (_) { storageError = saveWarning; }
     publish();
+    return true;
   }
   function update(entry, patch) {
     commit(() => { records.set(key(entry), {...get(entry), ...patch}); markUnsaved(unsavedRecords, key(entry), patch); });
@@ -149,13 +151,13 @@
       requests.set(requestKey(row), row); markUnsaved(unsavedRequests, requestKey(row), patch);
     });
   }
-  function importBackup(value) {
+  function importBackup(value, expectedGeneration) {
     const incoming = validateBackup(value); // Validate every row before any change.
-    commit(() => {
+    const applied = commit(() => {
       for (const [id, row] of incoming.records) { records.set(id, row); markUnsaved(unsavedRecords, id, row); }
       for (const [id, row] of incoming.requests) { requests.set(id, row); markUnsaved(unsavedRequests, id, row); }
-    }, true);
-    return {imported: incoming.records.size + incoming.requests.size, saved: !storageError};
+    }, true, expectedGeneration);
+    return {imported: applied ? incoming.records.size + incoming.requests.size : 0, saved: !storageError};
   }
   function resetNotebook() {
     if (!globalThis.confirm("Reset Dev JSON? This clears all saved review decisions, requests and notes in this browser. Download Dev JSON first if you want a backup.")) return null;
@@ -339,7 +341,7 @@
     importLabel.setAttribute("for", file.id);
     const policy = el("p", "review-feedback-hint", "Import merges feedback. Matching review decisions use source, group and name; matching requests use section and entry ID. Imported values replace this browser’s version. Other records are kept.");
     const status = statusNode(el, "review-feedback-backup-status");
-    let message = "";
+    let message = "", importRequest = 0, importGeneration = resetGeneration;
     reset.addEventListener("click", () => {
       const result = resetNotebook();
       if (result === null) return;
@@ -352,19 +354,41 @@
       publish();
     });
     file.addEventListener("change", async () => {
+      try { synchronize(); } catch (_) { /* Import keeps its existing unsaved-backup path. */ }
+      importGeneration = resetGeneration;
+      const request = ++importRequest, generation = resetGeneration;
       const selected = file.files?.[0];
       if (!selected) return;
+      const current = () => request === importRequest && generation === resetGeneration;
+      const eligible = () => {
+        if (!current()) return false;
+        try { synchronize(); } catch (_) { /* The import reports storage failures. */ }
+        if (!current()) { publish(); return false; }
+        return true;
+      };
       try {
-        const result = importBackup(JSON.parse(await selected.text()));
+        const text = await selected.text();
+        if (!eligible()) return;
+        const result = importBackup(JSON.parse(text), generation);
+        if (!current()) return;
         message = "Imported " + result.imported + " feedback record" + (result.imported === 1 ? "." : "s.");
-      } catch (error) { message = "Could not import backup: " + error.message; }
-      file.value = "";
-      publish();
+      } catch (error) { if (eligible()) message = "Could not import backup: " + error.message; }
+      finally {
+        if (current()) {
+          if (file.files?.[0] === selected) file.value = "";
+          publish();
+        }
+      }
     });
     actions.append(exportButton, reset, importLabel, file);
     root.append(actions, policy, status);
     const known = new Set(entries.map(key));
     observe(root, () => {
+      if (importGeneration !== resetGeneration) {
+        importGeneration = resetGeneration;
+        ++importRequest;
+        file.value = "";
+      }
       const unknown = [...records.keys()].filter(id => !known.has(id)).length;
       const retained = unknown ? unknown + " record" + (unknown === 1 ? " is" : "s are") + " not on this page and will be kept in exports." : "";
       status.textContent = [message, storageError, retained].filter(Boolean).join(" ");
