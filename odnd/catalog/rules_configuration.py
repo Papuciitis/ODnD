@@ -47,6 +47,8 @@ def validate(value):
     expected = {'version', 'abilities', 'skills', 'magicTraditions', 'magicSortOrder', 'levels', 'proficiency', 'abilityModifiers', 'conditions', 'equipment'}
     if isinstance(value, dict) and 'abilityScoreGeneration' in value:
         expected.add('abilityScoreGeneration')
+    if isinstance(value, dict) and 'deathSaves' in value:
+        expected.add('deathSaves')
     fields(value, expected, 'rules configuration')
     integer(value['version'], 'configuration version', 1, 1)
     fields(value['abilities'], ABILITY_IDS, 'abilities')
@@ -88,9 +90,19 @@ def validate(value):
     integer(value['abilityModifiers']['pointsPerModifier'], 'ability modifier interval', 1, 1000000)
     if 'abilityScoreGeneration' in value:
         result['abilityScoreGeneration'] = ability_generation_settings(value['abilityScoreGeneration'])
+    if 'deathSaves' in value:
+        result['deathSaves'] = death_save_settings(value['deathSaves'])
     result['conditions'] = condition_settings(value['conditions'])
     result['equipment'] = equipment_settings(value['equipment'])
     return result
+
+
+def death_save_settings(value):
+    fields(value, {'successThreshold', 'successesOnSuccess', 'failuresOnFailure',
+                   'naturalOneFailures', 'naturalTwentyHealing'}, 'death saves')
+    for key, amount in value.items():
+        integer(amount, 'death-save ' + key, 0 if key in {'successThreshold', 'naturalTwentyHealing'} else 1, 1000000)
+    return deepcopy(value)
 
 
 def ability_generation_settings(value):

@@ -36,6 +36,23 @@ entries:
     - name: "Iron Vanguard"
       rules: |
         Heavy armor provides an additional instance of block at the start of combat. Your max HP is increased by 8. Gain a +1 bonus to AC.
+      automation:
+        choices:
+        - key: commander-upgrade
+          label: Iron Vanguard commander upgrade
+          type: select
+          count: 1
+          when:
+            level: 9
+          options:
+          - id: indomitable
+            name: Indomitable
+            effects:
+              deathSaveSlots: 1
+          - id: iron-giant
+            name: Iron Giant
+        notes:
+        - Only the chosen commander's death-save-slot benefit is automated; apply its other printed benefits manually.
     - name: "Knight Errant"
       rules: |
         Your second wind heals 1 extra dice of health. Choose a martial weapon type, it deals 1d4 extra damage. You gain a +1 bonus to physical saves.

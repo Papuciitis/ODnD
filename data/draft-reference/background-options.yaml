@@ -150,6 +150,8 @@ entries:
     abilities:
     - name: "Giant"
       rules: Gain +1 max HP per level. +1 death save slot.
+      bonuses:
+        deathSaveSlots: 1
   - name: Builder
     group: Backgrounds
     proficiencies: "Athletics, light hammer, smith’s hammer, mallet, 1 of Carpenter's tools, stoneworker’s tools, or Mechanic's tools."
