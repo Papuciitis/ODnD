@@ -104,6 +104,77 @@ test('review cards populate on opening and print prepares unopened cards before 
   h.context.window.dispatch('afterprint');for(const disclosure of disclosures)assert.equal(!!disclosure.open,wasOpen.has(disclosure),'afterprint restores previous and newly introduced disclosure states');assert.equal(editor.querySelector('textarea').value,'Keep this author note.');assert.equal(cards[0].querySelector('.review-feedback'),editor,'printing keeps the live editor');
 });
 
+function monsterPrintFixture() {
+  return {monsters:[
+    entry('Print guard','Print fixtures',{meta:'Medium construct',cr:'1',hp:'11',
+      traits:[{name:'Paper ward',description:'Complete guardian trait.'}],actions:[{name:'Paper strike',description:'Complete guardian action.'}],
+      spellcasting:{rules:'Complete guardian casting.'},equipment:['Guardian print key'],description:'Complete guardian lore.',notes:'Complete guardian note.',
+      source_original:{statistics:'Complete original guardian profile.'},source_addition_batch:{id:'later-print',label:'Later print fixtures',order:2}}),
+    entry('Print owl','Print fixtures',{meta:'Small beast',cr:'1/4',hp:'7',actions:[{name:'Paper talon',description:'Complete owl action.'}],
+      notes:'Complete owl note.',source_original:{statistics:'Complete original owl profile.'},source_addition_batch:{id:'earlier-print',label:'Earlier print fixtures',order:1}}),
+    entry('Unrelated sentinel','Other fixtures',{meta:'Medium construct',cr:'2',hp:'19',actions:[{name:'Other strike',description:'Excluded sentinel action.'}]})
+  ]};
+}
+
+for(const [mode,route] of [['filtered','#section=monsters&view=list&filter=Print'],['newest','#section=monsters&newest=1&filter=Print']]){
+  test('cold monster printing prepares '+mode+' profiles before opening their nested disclosures',async()=>{
+    const data=monsterPrintFixture(),before=JSON.stringify(data),h=boot(data);await h.route(route);
+    const cards=h.reader.querySelectorAll('.monster-disclosure');assert.equal(cards.length,2);
+    assert.equal(h.reader.querySelectorAll('.monster-parchment').length,0,'ordinary closed monster lists remain lazy');
+    if(route.includes('newest=1'))assert.deepEqual(h.reader.querySelectorAll('.monster-batch-heading').map(node=>node.textContent),['Later print fixtures','Earlier print fixtures']);
+    h.context.window.dispatch('beforeprint');
+    const profiles=h.reader.querySelectorAll('.monster-parchment');
+    assert.equal(profiles.length,2,'beforeprint renders cold monster profiles synchronously without waiting for toggle delivery');
+    for(const text of ['Complete guardian trait.','Complete guardian action.','Complete guardian casting.','Guardian print key','Complete guardian lore.','Complete guardian note.','Complete original guardian profile.','Complete owl action.','Complete owl note.','Complete original owl profile.'])assert.ok(h.reader.textContent.includes(text),text);
+    assert.doesNotMatch(h.reader.textContent,/Excluded sentinel action/);
+    const disclosures=h.reader.querySelectorAll('details');assert.ok(disclosures.length>cards.length,'print preparation creates nested lore and source disclosures');
+    assert.ok(disclosures.every(node=>node.open),'nested disclosures must exist before the opening pass');
+    h.context.window.dispatch('afterprint');assert.ok(disclosures.every(node=>!node.open),'cold cards and their newly created disclosures return to closed');
+    h.context.window.dispatch('beforeprint');
+    assert.deepEqual(h.reader.querySelectorAll('.monster-parchment'),profiles,'repeated printing reuses complete profiles');
+    assert.equal(h.reader.querySelectorAll('details').length,disclosures.length,'repeated printing adds no duplicate disclosures');
+    assert.ok(disclosures.every(node=>node.open));h.context.window.dispatch('afterprint');assert.ok(disclosures.every(node=>!node.open));
+    assert.equal(JSON.stringify(data),before,'printing never edits the creature rules');
+  });
+}
+
+test('monster printing restores manual disclosure and tab state while later screens retain lazy current data',async()=>{
+  const data=monsterPrintFixture(),storage=new Map(),h=boot(data,'',{storage}),route='#section=monsters&view=list&filter=Print';await h.route(route);
+  const cards=h.reader.querySelectorAll('.monster-disclosure'),guard=cards.find(card=>card.querySelector('.monster-list-name').textContent==='Print guard');
+  guard.querySelector('summary').click();
+  const profile=guard.querySelector('.monster-parchment');
+  profile.querySelectorAll('.monster-tab').find(tab=>tab.getAttribute('data-monster-tab')==='lore').click();
+  profile.querySelectorAll('details').find(disclosure=>disclosure.querySelector('summary').textContent==='Description and lore').querySelector('summary').click();
+  const wasOpen=new Set(h.reader.querySelectorAll('details').filter(node=>node.open)),panels=profile.querySelectorAll('.monster-tab-panel'),hidden=panels.map(panel=>!!panel.hidden);
+  assert.equal(h.reader.querySelectorAll('.monster-parchment').length,1,'the untouched card is still cold');
+  h.context.window.dispatch('beforeprint');
+  assert.equal(h.reader.querySelectorAll('.monster-parchment').length,2,'printing prepares the untouched card alongside the open card');
+  const disclosures=h.reader.querySelectorAll('details');assert.ok(disclosures.every(node=>node.open));
+  h.context.window.dispatch('afterprint');
+  for(const disclosure of disclosures)assert.equal(!!disclosure.open,wasOpen.has(disclosure),'afterprint restores each manual or newly introduced disclosure state');
+  assert.equal(guard.querySelector('.monster-parchment'),profile,'the manually opened profile keeps its live nodes');
+  assert.deepEqual(panels.map(panel=>!!panel.hidden),hidden,'printing does not change the selected screen tab');
+  assert.equal(profile.querySelectorAll('.monster-tab').find(tab=>tab.getAttribute('aria-selected')==='true').getAttribute('data-monster-tab'),'lore');
+  for(const card of cards)card.dispatch('toggle');
+  await h.route(route);
+  const redrawn=h.reader.querySelectorAll('.monster-disclosure'),owl=redrawn.find(card=>card.querySelector('.monster-list-name').textContent==='Print owl');
+  assert.equal(h.reader.querySelectorAll('.monster-parchment').length,1,'printing must not make previously cold cards eager on the next screen');
+  assert.equal(!!owl.open,false);assert.equal(owl.querySelector('.monster-parchment'),null);
+  await h.route('#section=monsters&entry=Print+owl&group=Print+fixtures');
+  h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
+  const dialog=h.document.querySelector('.monster-editor-dialog'),additional=dialog.querySelectorAll('label').find(label=>label._text==='Preserved source fields and additional statistics').querySelector('textarea');
+  additional.value=JSON.stringify({...JSON.parse(additional.value),notes:'Updated owl note after printing.'});
+  dialog.querySelector('form').dispatch('input');dialog.querySelector('form').dispatch('submit');
+  assert.equal(h.document.querySelector('.monster-editor-dialog'),null,'the actual editor save completes');
+  await h.route(route);
+  const savedOwl=h.reader.querySelectorAll('.monster-disclosure').find(card=>card.querySelector('.monster-list-name').textContent==='Print owl');
+  assert.equal(!!savedOwl.open,false);assert.equal(savedOwl.querySelector('.monster-parchment'),null,'editing a separate page does not eagerly render the closed list card');
+  savedOwl.querySelector('summary').click();const current=savedOwl.querySelector('.monster-parchment');assert.ok(current);
+  assert.match(current.textContent,/Updated owl note after printing/);assert.doesNotMatch(current.textContent,/Complete owl note/);
+  savedOwl.querySelector('summary').click();savedOwl.querySelector('summary').click();
+  assert.equal(savedOwl.querySelector('.monster-parchment'),current);assert.equal(savedOwl.querySelectorAll('.monster-parchment').length,1,'ordinary toggles remain idempotent after printing');
+});
+
 test('spreadsheet reviews load current rules, show coverage and save decisions in list and page views', async () => {
   const comparison = entry('Paper light', 'Spreadsheet · Arcane', {
     review_kind: 'spreadsheet-comparison', review_status: 'needs-design',

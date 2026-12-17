@@ -569,14 +569,20 @@
     replace(block,core,body,...configurations);return block;
   }
   const expanded=new Set();
+  const printPreparers=new WeakMap();
   function expandableList(rows,helpers){
     const{el,link,entryRoute}=helpers,list=el("div","monster-directory"),readMetadata=helpers.metadata||metadata;
     for(const{section,entry}of rows){const meta=readMetadata(entry),key=JSON.stringify([section.key,entry.details?.id||entry.source||"",entry.group,entry.name]),item=el("details","monster-disclosure"),summary=el("summary","monster-disclosure-heading");
       summary.append(el("span","monster-list-name",cap(entry.name)),el("span","monster-list-cr",meta.cr?"CR "+meta.cr:"CR —"),el("span","monster-list-type",[meta.size,meta.type].filter(Boolean).join(" ")));
       const body=el("div","monster-disclosure-body");let rendered=false;
       function render(){if(rendered)return;rendered=true;const tools=el("div","monster-disclosure-tools");if(link&&entryRoute){const open=link("Open monster page",entryRoute(section,entry),"text-link");open.setAttribute("aria-label","Open "+entry.name+" monster page");tools.append(open);}if(helpers.editor){const edit=helpers.editor(section,entry);if(edit)tools.append(edit);}body.append(tools);if(helpers.renderDetails)helpers.renderDetails(entry,body);else body.append(statblock(entry,helpers));}
+      printPreparers.set(item,render);
       item.addEventListener("toggle",()=>{if(item.open){expanded.add(key);render();}else expanded.delete(key);});item.append(summary,body);if(expanded.has(key)){item.open=true;render();}list.append(item);
     }return list;
   }
-  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,configuredEntry,types,titles,metadata,matches,challenge,ability,statblock,expandableList,additionGroups,additionList,themes,theme,themesFor,family,familiesFor,familyDirectory,isFamilyOverview});
+  function prepareForPrint(root){
+    printPreparers.get(root)?.();
+    for(const card of root?.querySelectorAll?.(".monster-disclosure")||[])printPreparers.get(card)?.();
+  }
+  globalThis.MonsterViews=Object.freeze({presentation,materialConfiguration,configuredEntry,types,titles,metadata,matches,challenge,ability,statblock,expandableList,prepareForPrint,additionGroups,additionList,themes,theme,themesFor,family,familiesFor,familyDirectory,isFamilyOverview});
 })();
