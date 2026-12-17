@@ -1,7 +1,8 @@
 import {templateGeometry} from '../web/templates.mjs';
+import {routePoint} from '../web/route-preview.mjs';
+export {routePoint,routeDistance} from '../web/route-preview.mjs';
 
-const EPS=1e-8,lerp=(a,b,t)=>a+(b-a)*t;
-export const routePoint=(a,b,t)=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),z:lerp(a.z || 0,b.z || 0,t)});
+const EPS=1e-8;
 const overlap=(a,b)=>a && b && Math.max(a[0],b[0])<=Math.min(a[1],b[1])+EPS?[Math.max(a[0],b[0]),Math.min(a[1],b[1])]:null;
 const union=rows=>{const valid=rows.filter(Boolean);return valid.length?[Math.min(...valid.map(r=>r[0])),Math.max(...valid.map(r=>r[1]))]:null;};
 function planes(a,b,rows){
@@ -45,11 +46,6 @@ export function altitudeInterval(a,b,min,max){
 export function trapInterval(trap,a,b,scene,token){
   const radius=trap.touchFootprint?scene.gridSize*token.size/2:0;
   return overlap(areaInterval(trap,a,b,scene,radius),altitudeInterval(a,b,trap.minHeight,trap.maxHeight));
-}
-export function routeDistance(a,b,scene,metric='straight'){
-  const feet=(scene.distancePerSquare ?? 5)*(scene.distanceUnit==='m'?1/.3048:1)/scene.gridSize;
-  const x=Math.abs(b.x-a.x)*feet,y=Math.abs(b.y-a.y)*feet,z=Math.abs((b.z || 0)-(a.z || 0));
-  return metric==='grid'?Math.max(x,y,z):Math.hypot(x,y,z);
 }
 // Traverse every grid boundary crossed by the route. Supercover corner checks
 // prevent a player dragging across a concealed tile between visible endpoints.
