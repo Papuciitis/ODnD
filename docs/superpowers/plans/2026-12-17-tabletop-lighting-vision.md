@@ -36,11 +36,11 @@
 
 **Interfaces:** Strict `automation.vision` records have a local `key`; `kind` is a named sense or `light`; `range` is `{mode:'feet',feet:number}`, `{mode:'unbounded'}` or `{mode:'unknown'}`; `operation` is `grant`, `extend` or explicitly printed `gain-or-extend`; `activation` is `automatic` or `manual`. Optional existing `when`, hearing/grounded constraints and authored band details preserve source meaning. Provenance is attached during projection. Extend actual `mechanics(...)`, `apply(...)`, `CharacterAutomation.project(...)` and `CharacterFeats.plan(...)`. Add `CharacterChecks.activeSources(character,catalog)` by extracting existing source gates, reused by rulesFor and `CharacterVision.derive(character,derived,catalog,metadata={}) -> {automaticSenses,activatableSenses,lightSources,unresolved}`. Light capabilities include explicit sourceType/activation and inventory binding only for inventory; the unreleased old inventoryLights name has no compatibility alias.
 
-- [ ] Write controlled tests for selected/inactive leaves, prerequisites, equipped/positive quantity, mundane base versus unattuned magic, current conditions, known temporary spells and input immutability. Assert two 60-foot grants remain 60, an explicit 30-foot extension makes 90, a 120-foot gain-or-extend alone makes 120 and added to 30 makes 150, and extension-only with no base stays unresolved.
-- [ ] Run the new Python/Node tests and confirm missing typed projection fails.
-- [ ] Implement only the vision channel, including selected-option/facet projection and signatures. Keep item/condition allowance narrow; do not unlock generic effects. Combine grants with MAX and explicit extensions once per source. Preserve existing Checks source behavior through shared traversal. Register CharacterVision after Checks in both the source HTML template and build/portable/compact lists.
-- [ ] Run configuration/automation/checks and new vision tests plus hosted/portable/compact script-order tests. Frozen corpus stays frozen; synthetic tests supply new source records explicitly.
-- [ ] Commit and independently review shared source support before its main release.
+- [x] Write controlled tests for selected/inactive leaves, prerequisites, equipped/positive quantity, mundane base versus unattuned magic, current conditions, known temporary spells and input immutability. Assert two 60-foot grants remain 60, an explicit 30-foot extension makes 90, a 120-foot gain-or-extend alone makes 120 and added to 30 makes 150, and extension-only with no base stays unresolved.
+- [x] Run the new Python/Node tests and confirm missing typed projection fails.
+- [x] Implement only the vision channel, including selected-option/facet projection and signatures. Keep item/condition allowance narrow; do not unlock generic effects. Combine grants with MAX and explicit extensions once per source. Preserve existing Checks source behavior through shared traversal. Register CharacterVision after Checks in both the source HTML template and build/portable/compact lists.
+- [x] Run configuration/automation/checks and new vision tests plus hosted/portable/compact script-order tests. Frozen corpus stays frozen; synthetic tests supply new source records explicitly.
+- [x] Commit and independently review shared source support before its main release.
 
 ### Task 2: Canonical source declarations and manual activation boundaries
 
@@ -48,11 +48,11 @@
 
 **Interfaces:** Torch emits a manual-activation, 20-foot light record with unspecified intensity. Unambiguous permanent selected numeric senses emit automatic records. Temporary/transformation/conditional capabilities remain activatable with constraints. Explicit “gain or extend” sources carry their printed fallback. Unknown-range/nonvisual sources remain represented as unresolved or constrained rather than terrain-revealing defaults.
 
-- [ ] Write source tests using synthetic declared records for Torch-like light, selected 30-foot darkvision, a 120-foot gain/extension, hearing/ground constraints and an unknown perfect range.
-- [ ] Run the tests and confirm missing metadata/gates fail.
-- [ ] Add minimal declarations beside unchanged printed rules. Do not infer light emission from the weapon property named `light`; do not activate all parent prose or infer a 40-foot Torch band.
-- [ ] Build/validate current data and record a current compiled inventory of supported/unresolved records. Native-check a selected finite sense, its removal and a temporary capability remaining inactive.
-- [ ] Commit the canonical declarations and report; no save migrations or new author rulings.
+- [x] Write source tests using synthetic declared records for Torch-like light, selected 30-foot darkvision, a 120-foot gain/extension, hearing/ground constraints and an unknown perfect range.
+- [x] Run the tests and confirm missing metadata/gates fail.
+- [x] Add minimal declarations beside unchanged printed rules. Do not infer light emission from the weapon property named `light`; do not activate all parent prose or infer a 40-foot Torch band.
+- [x] Build/validate current data and record a current compiled inventory of supported/unresolved records. Native-check a selected finite sense, its removal and a temporary capability remaining inactive.
+- [x] Commit the canonical declarations and report; no save migrations or new author rulings.
 
 ### Task 3: Bounded tabletop profiles and owned light controls
 
