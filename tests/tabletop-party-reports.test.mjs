@@ -23,6 +23,7 @@ function fixture(t,{dispatch=async()=>({accepted:true}),queuedClose=true}={}){
     get parentElement(){return this.parentNode;}
     get isConnected(){return this===doc.body || !!this.parentNode?.isConnected;}
     get childNodes(){return this.children;}
+    querySelectorAll(selector){assert.equal(selector,'.party-marker-jump');return walk(this).filter(node=>node.className.split(/\s+/).includes('party-marker-jump'));}
     append(...nodes){for(const node of nodes){node.parentNode=this;this.children.push(node);}}
     replaceChildren(...nodes){for(const node of this.children)node.parentNode=null;this.children=[];this.text='';this.append(...nodes);}
     remove(){if(this.parentNode){this.parentNode.children=this.parentNode.children.filter(node=>node!==this);this.parentNode=null;}}
@@ -89,6 +90,21 @@ test('HP and chat retain focused marker rows while marker and action state chang
   h.tools.select('own');assert.equal(h.button('party-marker-jump','own').getAttribute('aria-pressed'),'true');
   h.render(false);assert.equal(h.button('party-marker-edit','own').disabled,true);
   h.setView({...next,self:{id:'other',role:'player'}});h.render(true);assert.equal(h.button('party-marker-edit','own'),undefined);
+});
+
+for(const activation of ['keyboard','pointer'])test(`first ${activation} marker Jump retains its focused button and updates pressed state without a command`,t=>{
+  const h=fixture(t),jump=h.button('party-marker-jump','own'),other=h.button('party-marker-jump','other');
+  jump.focus();
+  // Native keyboard activation dispatches click on the focused button; a
+  // pointer activation focuses that button before its click handler runs.
+  if(activation==='keyboard')h.doc.activeElement.click();else jump.click();
+  assert.equal(h.button('party-marker-jump','own'),jump,'Selection must update the existing action target.');
+  assert.equal(h.doc.activeElement,jump);assert.equal(jump.isConnected,true);
+  assert.equal(jump.getAttribute('aria-pressed'),'true');assert.equal(other.getAttribute('aria-pressed'),'false');
+  assert.deepEqual(h.centers,[{x:75,y:125}]);assert.deepEqual(h.commands,[]);assert.equal(h.tools.getSelected().marker.id,'own');
+  h.tools.select('other');assert.equal(h.button('party-marker-jump','other'),other);assert.equal(jump.getAttribute('aria-pressed'),'false');assert.equal(other.getAttribute('aria-pressed'),'true');
+  assert.equal(h.doc.activeElement,jump);assert.equal(jump.isConnected,true);assert.equal(h.centers.length,2);assert.deepEqual(h.commands,[]);
+  h.tools.select(null);assert.equal(jump.getAttribute('aria-pressed'),'false');assert.equal(other.getAttribute('aria-pressed'),'false');assert.equal(h.centers.length,2);
 });
 
 // Break: another player's marker becomes editable or a GM cannot manage public reports.
