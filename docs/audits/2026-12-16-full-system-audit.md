@@ -2,6 +2,8 @@
 
 Implementation follow-up: [audit repairs and verification](2026-12-16-audit-fixes.md). The findings below retain the original audit evidence.
 
+For the delivered findings, remaining verification and accepted boundaries, use the [current audit status](2026-12-17-audit-status.md).
+
 Four agents reviewed the repository, with dedicated reviews for the character builder, character calculations, compendium and creature tools, and publication pipeline. The parent independently ran every supplied defect reproduction. This is an audit and proposed work order; production code and game rules have not been changed.
 
 Audited commit: `e41aec62fa84dadbef4c6e3f1bdef44075f14971` on `main`. Live catalog: `catalog-c0870443d765`; client: `client-fa11536d725f`.

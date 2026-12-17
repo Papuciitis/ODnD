@@ -82,8 +82,9 @@ class PublicationTests(unittest.TestCase):
             original(path, document)
             (self.output / 'author-backup.json').write_text('latest authored edit', encoding='utf-8')
         with patch.object(publication, '_write_journal', side_effect=write):
-            with self.assertRaisesRegex(ValueError, 'changed immediately'):
+            with self.assertRaisesRegex(ValueError, 'changed immediately') as caught:
                 publication.staged_publication(self.output, self.generate, lambda stage: None)
+        self.assertIn('"author-backup.json" (added)', str(caught.exception))
         self.assertEqual((self.output / 'character.html').read_text(), 'previous sheet')
         self.assertEqual((self.output / 'author-backup.json').read_text(), 'latest authored edit')
 
@@ -295,6 +296,87 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'changed'):
             publication.staged_publication(self.output, self.generate, validate)
         self.assertEqual((self.output / 'character.html').read_text(), 'concurrent edit')
+
+    def test_mtime_only_change_reports_relative_path_and_field_without_overwriting_bytes(self):
+        sheet = self.output / 'character.html'
+        before = sheet.read_bytes()
+        stamp = sheet.stat()
+        def validate(stage):
+            os.utime(sheet, ns=(stamp.st_atime_ns, stamp.st_mtime_ns + 1_000_000_000))
+        with self.assertRaisesRegex(ValueError, 'Output changed during staged publication; retry:') as caught:
+            publication.staged_publication(self.output, self.generate, validate)
+        message = str(caught.exception)
+        self.assertIn('"character.html" (mtime_ns:', message)
+        self.assertIn(f'{stamp.st_mtime_ns} -> {stamp.st_mtime_ns + 1_000_000_000}', message)
+        self.assertEqual(sheet.read_bytes(), before)
+        self.assertEqual(sorted(path.name for path in self.output.parent.iterdir()), ['site'])
+
+    def test_metadata_change_after_backup_rename_is_reported_and_rolled_back(self):
+        original = publication.os.replace
+        def replace(source, target):
+            result = original(source, target)
+            if Path(source) == self.output:
+                sheet = Path(target) / 'character.html'
+                stamp = sheet.stat()
+                os.utime(sheet, ns=(stamp.st_atime_ns, stamp.st_mtime_ns + 1_000_000_000))
+            return result
+        with patch.object(publication.os, 'replace', side_effect=replace):
+            with self.assertRaisesRegex(ValueError, 'Previous output changed during publication') as caught:
+                publication.staged_publication(self.output, self.generate, lambda stage: None)
+        self.assertIn('"character.html" (mtime_ns:', str(caught.exception))
+        self.assertNotIn('"." (', str(caught.exception))
+        self.assertEqual((self.output / 'character.html').read_text(), 'previous sheet')
+        self.assertEqual(sorted(path.name for path in self.output.parent.iterdir()), ['site'])
+
+    def test_snapshot_diagnostic_truncates_long_relative_paths(self):
+        note = self.output / 'long-history' / ('a' * 70) / ('b' * 50 + '.txt')
+        note.parent.mkdir(parents=True)
+        note.write_text('private content', encoding='utf-8')
+        def validate(stage):
+            stamp = note.stat()
+            os.utime(note, ns=(stamp.st_atime_ns, stamp.st_mtime_ns + 1_000_000_000))
+        with self.assertRaisesRegex(ValueError, 'Output changed during staged publication') as caught:
+            publication.staged_publication(self.output, self.generate, validate)
+        message = str(caught.exception)
+        self.assertIn('"long-history/', message)
+        self.assertIn('..." (mtime_ns:', message)
+        self.assertNotIn(note.relative_to(self.output).as_posix(), message)
+        self.assertLess(len(message), 900)
+        self.assertEqual(note.read_text(), 'private content')
+
+    def test_added_and_removed_paths_are_reported_without_file_contents(self):
+        (self.output / 'removed.txt').write_text('private removed content', encoding='utf-8')
+        def validate(stage):
+            (self.output / 'removed.txt').unlink()
+            (self.output / 'added.txt').write_text('private added content', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Output changed during staged publication') as caught:
+            publication.staged_publication(self.output, self.generate, validate)
+        message = str(caught.exception)
+        self.assertIn('"added.txt" (added)', message)
+        self.assertIn('"removed.txt" (removed)', message)
+        self.assertNotIn('private added content', message)
+        self.assertNotIn('private removed content', message)
+        self.assertEqual((self.output / 'added.txt').read_text(), 'private added content')
+        self.assertFalse((self.output / 'removed.txt').exists())
+        self.assertEqual((self.output / 'character.html').read_text(), 'previous sheet')
+
+    def test_many_snapshot_changes_report_a_bounded_sample_and_omitted_count(self):
+        notes = [self.output / f'note-{index:02}.txt' for index in range(20)]
+        for note in notes:
+            note.write_text('keep my notes', encoding='utf-8')
+        def validate(stage):
+            for note in notes:
+                stamp = note.stat()
+                os.utime(note, ns=(stamp.st_atime_ns, stamp.st_mtime_ns + 1_000_000_000))
+        with self.assertRaisesRegex(ValueError, 'Output changed during staged publication') as caught:
+            publication.staged_publication(self.output, self.generate, validate)
+        message = str(caught.exception)
+        self.assertIn('20 changed paths:', message)
+        self.assertIn('"note-00.txt" (mtime_ns:', message)
+        self.assertIn('12 more paths', message)
+        self.assertNotIn('note-08.txt', message)
+        self.assertLess(len(message), 3000)
+        self.assertEqual([note.read_text() for note in notes], ['keep my notes'] * 20)
 
     def test_file_directory_collision_preserves_old_tree(self):
         (self.output / 'data').write_text('authored file', encoding='utf-8')

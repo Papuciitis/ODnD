@@ -6,6 +6,12 @@
 - Saved-character searches prepare full details when opened. HP updates retain the open sheet's rule lists and controls.
 - Fixed delayed actions crossing table changes, duplicate token submissions, stale map images and repeated keyboard moves while waiting for the server.
 
+## 2026-12-17 - Printing and builder validation
+
+- Unopened monster cards print their full statblocks.
+- Recorded HP rolls validate whole numbers against the current class's hit die.
+- Saving while device storage is unavailable repeats the backup reminder.
+
 ## 2026-12-17 - Compendium responsiveness
 
 - Faster monster lists, spell sorting and monster-editor opening.

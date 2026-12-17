@@ -125,6 +125,7 @@
       character=Rules.reconcile(draft);computed=null;
       if(isNew || recoveredCopy)library.push(character);
       healthAdjustment.pool="auto";commit();finishDraftRecovery(!dirty);byId("editor-dialog").close();render();
+      if(dirty)notify("These changes were not saved on this device. Use Save backup to keep them.");
     }});
   loader?.onUpdate?.(() => {
     const notice = byId("rules-update");

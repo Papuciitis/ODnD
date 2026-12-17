@@ -30,7 +30,7 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `c7c6510`
+movement are supported. The source compendium includes main through `b7d9186`
 (17 December 2026), including the current character client, draft recovery,
 validated publication workflow, shared Lexend website styling and current
 navigation, popup behavior and shared character, builder and reader improvements.
@@ -394,9 +394,11 @@ Frostbite does not independently reduce speed.
 
 The main character sheet handles supported condition advantage/disadvantage,
 penalty dice, automatic save failures, casting restrictions, healing and damage
-adjustments. Free-form tabletop dice are still manual. Timed damage, durations,
-contextual targets, saving throws to remove or escalate conditions, and ending
-triggers remain manual. Their source text and reminders are available in the
+adjustments. The tabletop supports an explicit subset of printed turn-based
+condition rules, configured turn durations and explicit event triggers; see
+[Tabletop events](tabletop-events.md). Pending saves and ambiguous source cases
+require a player or GM decision. Free-form tabletop dice, real-world timed checks
+and unrepresented contextual rules remain manual. Source text and reminders are available in the
 condition controls. Only explicitly stacked rules multiply; repeated Hobbled or
 Chilled does not repeatedly reduce speed. Fatigue follows the current eight-level
 track, including the printed penalty dice at levels 6 and 7.
