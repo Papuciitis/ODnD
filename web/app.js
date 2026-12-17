@@ -1677,6 +1677,7 @@
   let closedForPrint = [];
   window.addEventListener("beforeprint", () => {
     geomancyReview?.prepareForPrint(reader);
+    monsterViews?.prepareForPrint(reader);
     closedForPrint = [...reader.querySelectorAll("details:not([open])")];
     closedForPrint.forEach(d => { d.open = true; });
   });
