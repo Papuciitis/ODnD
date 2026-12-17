@@ -4476,7 +4476,8 @@ entries:
       automation:
         proficiencies:
           weapons:
-          - Simple axes
+          - Hand-Axe
+          - Woodsman's Axe
           - Simple bows
         choices:
         - key: skills
@@ -4492,6 +4493,9 @@ entries:
         - choice: skills
           target: skills
           amount: 1
+        notes:
+        - Simple-axe training is bound to the current Hand-Axe and Woodsman's Axe. Review this fixed set
+          when another simple axe is added to the weapon catalog; it does not grant their whole weapon groups.
     abilities:
     - name: "Elbow Grease"
       rules: Gain a +2 bonus to Strength and Constitution based checks during rests.

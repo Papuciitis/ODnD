@@ -33,7 +33,7 @@ let c=rules.enable(State.normalizeCharacter({level:3,proficiencies:input.custom 
 c.build.classId='controlled-class';c.build.backgroundId=JSON.stringify(['backgrounds','Controlled source','Unregistered origin']);
 const source=rules.derive(c).featPlan.sources.find(source=>source.name==='Unregistered origin');
 if(source)c.build.featChoices[source.id]=input.choices || {};
-function snapshot(){const d=rules.derive(c),spec=source && d.featPlan.specs[source.id];return {proficiencies:d.proficiencies,skills:d.skillRanks,saves:d.saves,fields:spec?.fields || [],values:spec?.values || {},missing:spec?.missing || [],trained:Object.fromEntries((input.items || []).map(item=>[item.name,ctx.CharacterEquipment.weaponTrained(item,{},d)]))};}
+function snapshot(){const d=rules.derive(c),spec=source && d.featPlan.specs[source.id];return {proficiencies:d.proficiencies,skills:d.skillRanks,saves:d.saves,hpMaximum:d.hpMaximum,deathSaveSlots:d.deathSaveSlots,fields:spec?.fields || [],values:spec?.values || {},missing:spec?.missing || [],trained:Object.fromEntries((input.items || []).map(item=>[item.name,ctx.CharacterEquipment.weaponTrained(item,{},d)]))};}
 const active=snapshot();c=rules.reconcile(c);c=State.importCharacter(State.exportCharacter(c));
 const reloaded=snapshot(),backgroundId=c.build.backgroundId;c.build.backgroundId='';
 const removed=snapshot();c.build.backgroundId=backgroundId;
@@ -49,7 +49,10 @@ class BackgroundTrainingSourceTests(unittest.TestCase):
 
     def run_source(self, name, choices=None, items=None, custom=None):
         field = self.entries[name]["proficiencies"]
-        payload = {"configuration": self.configuration, "automation": field.get("automation", {}) if isinstance(field, dict) else {},
+        return self.run_automation(field.get("automation", {}) if isinstance(field, dict) else {}, choices, items, custom)
+
+    def run_automation(self, automation, choices=None, items=None, custom=None):
+        payload = {"configuration": self.configuration, "automation": automation,
                    "choices": choices or {}, "items": items or [], "custom": custom or {}}
         result = subprocess.run(["node", "-e", DRIVER], input=json.dumps(payload), text=True, capture_output=True, cwd=ROOT, timeout=30)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -86,6 +89,31 @@ class BackgroundTrainingSourceTests(unittest.TestCase):
                 self.assertTrue(entry.get("automation"))
                 self.assertNotIn("automation", entry["details"])
                 self.assertEqual(entry["details"]["proficiencies"], self.entries[entry["name"]]["proficiencies"]["rules"])
+
+    def test_compiled_training_field_preserves_the_same_background_ability_bonuses(self):
+        printed = "Light armor and Controlled tools."
+        for wrapped in (False, True):
+            with self.subTest(training_field_wrapped=wrapped), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory)
+                training = {"rules": printed, "automation": {"proficiencies": {
+                    "armor": ["Light armor"], "tools": ["Controlled tools"]}}} if wrapped else printed
+                document = {"section": "backgrounds", "entries": [{
+                    "name": "Controlled survivor", "group": "Controlled backgrounds", "proficiencies": training,
+                    "abilities": [{"name": "Staying power", "rules": "Gain 2 maximum HP and 1 death-save slot.",
+                                   "bonuses": {"hpFlat": 2, "deathSaveSlots": 1}}]}]}
+                (path / "backgrounds.yaml").write_text(yaml.safe_dump(document, sort_keys=False), encoding="utf-8")
+                shutil.copyfile(ROOT / "data/rules-config.yaml", path / "rules-config.yaml")
+                catalog = compile_data(path)
+                entry = next(section for section in catalog if section["key"] == "backgrounds")["entries"][0]
+                self.assertEqual(entry["details"]["proficiencies"], printed)
+                result = self.run_automation(entry["automation"])
+                for stage in ("active", "reloaded", "restored"):
+                    self.assertEqual(result[stage]["hpMaximum"], 20)
+                    self.assertEqual(result[stage]["deathSaveSlots"], 4)
+                self.assertEqual(result["removed"]["hpMaximum"], 18)
+                self.assertEqual(result["removed"]["deathSaveSlots"], 3)
+                self.assertEqual("Light armor" in result["active"]["proficiencies"]["armor"], wrapped)
+                self.assertEqual("Controlled tools" in result["active"]["proficiencies"]["tools"], wrapped)
 
     def test_fixed_armor_and_weapon_group_training_reaches_equipment_predicates(self):
         result = self.run_source("Bounty Hunter", items=[self.weapon("Controlled crossbow", group="crossbows"), self.weapon("Controlled axe")], custom={"weapons": "Custom spear", "armor": "Custom quilt"})
@@ -158,6 +186,26 @@ class BackgroundTrainingSourceTests(unittest.TestCase):
         self.assertTrue(subject["active"]["saves"]["wis"])
         self.assertFalse(subject["active"]["saves"]["str"])
         self.assertFalse(subject["removed"]["saves"]["wis"])
+
+    def test_woodsman_binds_only_current_simple_axe_names_without_broadening_their_groups(self):
+        published = yaml.safe_load((ROOT / "data/weapons.yaml").read_text(encoding="utf-8"))[0]["entries"]
+        names = {"Hand-Axe", "Woodsman's Axe", "Pick", "Two-Handed Pickaxe", "Battle Axe"}
+        items = [entry for entry in published if entry["name"] in names]
+        self.assertEqual({entry["name"] for entry in items}, names)
+        items += [self.weapon("Controlled light arm", group="light arms"),
+                  self.weapon("Controlled medium arm", group="medium arms"),
+                  self.weapon("Controlled simple bow", group="bows")]
+        result = self.run_source("Woodsman", items=items)
+        for stage in ("active", "reloaded", "restored"):
+            self.assertTrue(result[stage]["trained"]["Hand-Axe"])
+            self.assertTrue(result[stage]["trained"]["Woodsman's Axe"])
+            self.assertTrue(result[stage]["trained"]["Controlled simple bow"])
+            for name in ("Pick", "Two-Handed Pickaxe", "Battle Axe", "Controlled light arm", "Controlled medium arm"):
+                self.assertFalse(result[stage]["trained"][name], name)
+            self.assertNotIn("Simple axes", result[stage]["proficiencies"]["weapons"])
+            self.assertNotIn("Pickaxe", result[stage]["proficiencies"]["weapons"])
+        self.assertFalse(result["removed"]["trained"]["Hand-Axe"])
+        self.assertFalse(result["removed"]["trained"]["Woodsman's Axe"])
 
 
 if __name__ == "__main__":
