@@ -1302,3 +1302,63 @@ test('learning and removing a builder spell keep keyboard focus on that spell',(
  focused=h.document.activeElement;assert.equal(focused.isConnected,true);assert.equal(focused.getAttribute('disabled'),null);assert.equal(focused.dataset.action,'builder-preview-spell');assert.equal(focused.dataset.entryId,entryId);assert.ok(focused.closest('.builder-option-list'));
  h.action('builder-cancel').click();storage.clear();
 });
+
+test('each explicit builder Save reports unavailable device storage after the previous failure toast expires',()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog()}),before=storage.get(key),setTimer=h.context.setTimeout;
+ let expireToast,attempts=0;
+ h.context.setTimeout=(callback,ms)=>{if(ms===6500)expireToast=callback;return setTimer(callback,ms);};
+ h.action('new').click();h.set(h.q('[data-builder-path="name"]'),'First unsaved draft',false);h.q('[data-builder-step="Review"]').click();
+ h.context.localStorage.setItem=(name,value)=>{if(name===key){attempts++;throw new Error('Controlled sheet quota');}storage.set(name,value);};
+ h.action('builder-finish').click();
+ assert.equal(attempts,1);assert.equal(storage.get(key),before);assert.equal(h.q('#editor-dialog').open,false);assert.equal(h.q('#character-name').value,'First unsaved draft');
+ assert.equal(h.q('#toast').hidden,false);assert.match(h.q('#toast').textContent,/not saved|could not save/i);assert.match(h.q('#toast').textContent,/backup/i);assert.match(h.q('#save-status').textContent,/Use Save backup/);
+ const first=recoveryDrafts();assert.equal(first.length,1);assert.equal(JSON.parse(first[0][1]).character.name,'First unsaved draft');
+ assert.equal(typeof expireToast,'function');expireToast();assert.equal(h.q('#toast').hidden,true,'run the real toast expiry callback');
+ h.action('builder').click();h.set(h.q('[data-builder-path="name"]'),'Second unsaved draft',false);h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();
+ assert.equal(attempts,1,'known-unavailable storage keeps its existing no-retry behavior');assert.equal(storage.get(key),before);assert.equal(h.q('#editor-dialog').open,false);assert.equal(h.q('#character-name').value,'Second unsaved draft');
+ assert.equal(h.q('#toast').hidden,false,'this explicit Save must show a fresh failure notice');assert.match(h.q('#toast').textContent,/not saved|could not save/i);assert.match(h.q('#toast').textContent,/backup/i);assert.match(h.q('#save-status').textContent,/Use Save backup/);
+ assert.equal(recoveryDrafts().length,2);assert.equal(storage.get(first[0][0]),first[0][1]);assert.ok(recoveryDrafts().some(([,raw])=>JSON.parse(raw).character.name==='Second unsaved draft'));
+ storage.clear();
+});
+
+test('a successful explicit builder Save clears recovery without reporting a device-save failure',()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog()});h.action('new').click();h.set(h.q('[data-builder-path="name"]'),'Saved feedback control',false);h.q('[data-builder-step="Review"]').click();assert.equal(recoveryDrafts().length,1);
+ h.action('builder-finish').click();
+ assert.equal(saved().characters.find(character=>character.id===saved().activeId).name,'Saved feedback control');assert.equal(h.q('#editor-dialog').open,false);assert.equal(recoveryDrafts().length,0);assert.equal(h.q('#save-status').textContent,'Saved on this device');
+ assert.doesNotMatch(h.q('#toast').textContent,/not saved|could not save|backup/i);assert.equal(h.q('#toast').hidden,true);
+ storage.clear();
+});
+
+function recordedRollSheet(roll=5){
+ storage.clear();const metadata=recoveryMetadata(),fixture=lifecycleCatalog(),seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);
+ let character=rules.enable(State.normalizeCharacter({id:'recorded-roll',name:'Recorded HP fixture',level:2}));character.build.classId='recovery-owner';character.build.classOrder=['recovery-owner','recovery-owner'];character.build.health.hpMode='rolled';character.build.health.rolls=[roll];character=rules.reconcile(character);
+ storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));const h=boot({metadata,catalog:fixture,trackRuleCalculations:true});h.action('builder').click();h.q('[data-builder-step="Review"]').click();return h;
+}
+
+test('invalid recorded roll feedback is associated and live, protects recovery, and Save focuses the connected field',()=>{
+ const h=recordedRollSheet(),before=storage.get(key),input=h.q('[data-builder-path="build.health.rolls.0"]');input.focus();h.ruleCalculations.derive=0;h.set(input,'0',false);
+ assert.equal(input.isConnected,true);assert.equal(h.document.activeElement,input);assert.equal(input.value,'0');assert.equal(input.getAttribute('aria-invalid'),'true');assert.equal(h.ruleCalculations.derive,0,'typing errors adds no rule calculation');
+ const error=h.q('#'+input.getAttribute('aria-describedby'));assert.equal(error.hidden,false);assert.match(error.textContent,/whole number from 1 to 8/);assert.match(error.textContent,/last accepted roll of 5/);
+ const live=h.q('#builder-hp-roll-status');assert.equal(live.getAttribute('role'),'status');assert.equal(live.getAttribute('aria-live'),'polite');assert.match(live.textContent,/last accepted roll of 5/);
+ assert.equal(JSON.parse(recoveryDrafts()[0][1]).character.build.health.rolls[0],5);
+ const save=h.action('builder-finish');save.focus();save.click();
+ const focused=h.document.activeElement;assert.equal(h.q('#editor-dialog').open,true);assert.equal(focused,h.q('[data-builder-path="build.health.rolls.0"]'));assert.equal(focused.isConnected,true);assert.equal(focused.value,'0');assert.equal(storage.get(key),before);assert.equal(h.ruleCalculations.derive,1,'failed Save reuses its action snapshot');
+ h.set(focused,'6');assert.equal(h.q('[data-builder-path="build.health.rolls.0"]').getAttribute('aria-invalid'),null);h.action('builder-finish').click();
+ assert.equal(h.q('#editor-dialog').open,false);assert.equal(saved().characters[0].build.health.rolls[0],6);assert.equal(saved().characters[0].resources.hp.max,14);assert.equal(recoveryDrafts().length,0);storage.clear();
+});
+
+test('clearing an invalid recorded roll remains an incomplete save with its fixed average',()=>{
+ const h=recordedRollSheet(4);h.set(h.q('[data-builder-path="build.health.rolls.0"]'),'0');h.action('builder-finish').click();
+ h.set(h.q('[data-builder-path="build.health.rolls.0"]'),'');assert.match(h.q('#dialog-body').textContent,/Record the level 2 HP roll/);assert.equal(h.q('[data-builder-path="build.health.rolls.0"]').getAttribute('aria-invalid'),null);
+ h.action('builder-finish').click();assert.equal(h.q('#editor-dialog').open,false);assert.equal(saved().characters[0].build.health.rolls[0],null);assert.equal(saved().characters[0].resources.hp.max,13);storage.clear();
+});
+
+test('invalid recorded roll blur preserves the first navigation click and Tab transfer',()=>{
+ const h=recordedRollSheet(),input=h.q('[data-builder-path="build.health.rolls.0"]');input.focus();h.set(input,'0',false);
+ const ancestry=h.q('[data-builder-step="Ancestry"]');h.fire(ancestry,'pointerdown',{pointerId:1,button:0});h.fire(input,'change');
+ assert.equal(ancestry.isConnected,true);h.fire(ancestry,'pointerup',{pointerId:1,type:'pointerup'});ancestry.click();h.flush();assert.equal(h.q('[data-builder-stage-heading]').textContent,'Ancestry');
+ h.q('[data-builder-step="Review"]').click();const roll=h.q('[data-builder-path="build.health.rolls.0"]'),next=h.q('[data-builder-path="build.health.restAdjustment"]');roll.focus();
+ h.fire(roll,'keydown',{key:'Tab'});h.fire(roll,'change');assert.equal(roll.isConnected,true);next.focus();h.flush();
+ assert.equal(h.document.activeElement,h.q('[data-builder-path="build.health.restAdjustment"]'));assert.equal(h.document.activeElement.isConnected,true);
+ h.action('builder-cancel').click();storage.clear();
+});
