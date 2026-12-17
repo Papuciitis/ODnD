@@ -78,7 +78,7 @@ function boot(options={}){
   getElementById(id){return this.find(n=>n.id===id);}
   focus(){document.activeElement=this;}setSelectionRange(start,end,direction='none'){this.selectionStart=start;this.selectionEnd=end;this.selectionDirection=direction;}
   showModal(){this.returnFocus=document.activeElement;this.open=true;}
-  close(){this.open=false;if(this.returnFocus?.isConnected)this.returnFocus.focus();fire(this,'close',{bubbles:false});}
+  close(){const wasOpen=this.open;this.open=false;if(this.returnFocus?.isConnected)this.returnFocus.focus();if(options.queuedDialogClose){if(wasOpen)context.setTimeout(()=>fire(this,'close',{bubbles:false}),0);}else fire(this,'close',{bubbles:false});}
   click(){if(this.localName==='a')downloads.push({name:this.download,blob:blobData.get(this.href)});fire(this,'click');}
  }
  function parse(src,root){const stack=[root];for(const match of src.matchAll(/<[^>]+>|[^<]+/gs)){const v=match[0];if(v.startsWith('<!'))continue;if(v.startsWith('</')){stack.pop();continue;}if(v[0]!=='<'){stack.at(-1)._text=(stack.at(-1)._text||'')+decode(v);continue;}const tag=v.match(/^<([\w-]+)/)[1].toLowerCase(),attrs={};for(const m of v.slice(tag.length+1,-1).matchAll(/([-\w:]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s]+)))?/g)){attrs[m[1]]=decode(m[2]??m[3]??m[4]??'');}const n=new E(tag,attrs);stack.at(-1).append(n);if(!voids.has(tag)&&!v.endsWith('/>'))stack.push(n);}}
@@ -1451,4 +1451,52 @@ test('a fresh spell picker sees a section loaded by a stale import without anoth
  h.action('close-dialog').click();h.action('catalog','[data-kind="spells"]').click();
  assert.ok(h.q('#catalog-results').textContent.includes(spell.name),'the legitimate picker indexes the newly loaded section');assert.equal(h.q('#catalog-count').textContent,'1 matching rule');assert.equal(h.requests.filter(key=>key==='spells').length,requests,'already-loaded rules need no second download');
  const read=h.q('#catalog-results').querySelectorAll('[data-action="catalog-read"]').find(node=>node.dataset.entryId===spell.entryId);assert.ok(read);read.click();assert.equal(h.q('#dialog-title').textContent,spell.name,'the entry lookup is synchronized with its catalog row');assert.equal(storage.get(key),before);h.action('close-dialog').click();storage.clear();
+});
+
+for(const order of ['item-first','failure-first'])test(`partial import sections refresh each successful model when ${order}`,async()=>{
+ storage.clear();const metadata=recoveryMetadata(),fixture=lifecycleCatalog(),spell={name:'Partial fixture spell',group:'Arcane cantrips',details:{lvl:'0',description:'Controlled partial spell.'}},item={name:'Partial fixture lantern',group:'Fixture magic',details:{id:'partial-lantern',category:'misc',description:'Controlled partial item.'}};
+ spell.entryId=JSON.stringify(['spells',spell.group,spell.name]);fixture.find(section=>section.key==='spells').entries=[spell];fixture.push({key:'magic-items',title:'Fixture magic',entries:[item]});
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,itemId=seed.context.RuleIdentity.entryId('magic-items',item),original=State.normalizeCharacter({id:'partial-original',name:'Partial original',inventory:[{id:'original-rope',name:'Original rope',quantity:1}]}),imported=State.normalizeCharacter({id:'partial-backup',name:'Partial backup',spells:[{id:'partial-spell',entryId:spell.entryId,name:spell.name}],inventory:[{id:'partial-item',entryId:itemId,name:item.name,quantity:1}]}),text=State.exportCharacter(imported);
+ storage.set(key,JSON.stringify({version:1,activeId:original.id,characters:[original]}));let rejectSpell,finishItem;const spellWait=new Promise((_,reject)=>{rejectSpell=reject;}),itemWait=new Promise(resolve=>{finishItem=resolve;});
+ const h=boot({metadata,catalog:fixture,lazy:true,delay:key=>key==='spells'?spellWait:key==='magic-items'?itemWait:Promise.resolve()});await delay(0);const before=storage.get(key),input=h.q('#backup-input');input.files=[{size:text.length,text:async()=>text}];h.fire(input,'change');await delay(0);
+ assert.ok(h.requests.includes('spells'));assert.ok(h.requests.includes('magic-items'));
+ if(order==='item-first'){finishItem();await delay(0);assert.equal(h.context.DndCatalog.isLoaded('spells'),false);}
+ else {rejectSpell(new Error('Controlled partial spell failure'));await delay(0);assert.match(h.q('#toast').textContent,/Controlled partial spell failure/,'failed imports report promptly while another section is still pending');assert.equal(h.context.DndCatalog.isLoaded('magic-items'),false);}
+ h.action('edit-item','[data-list="inventory"][data-index="0"]').click();const name=h.field('inventory.0.name');h.q('#dialog-message').textContent='Newer partial-load editor';
+ if(order==='failure-first'){finishItem();await delay(0);}
+ assert.equal(h.context.DndCatalog.isLoaded('magic-items'),true);assert.equal(name.isConnected,true);assert.equal(h.q('#dialog-message').textContent,'Newer partial-load editor');assert.equal(storage.get(key),before);
+ h.action('close-dialog').click();h.action('catalog','[data-kind="inventory"]').click();assert.ok(h.q('#catalog-results').textContent.includes(item.name),'each fulfilled section is indexed without waiting for the whole import');assert.equal(h.requests.filter(key=>key==='magic-items').length,1);
+ if(order==='item-first'){h.q('#dialog-message').textContent='Newer equipment picker';h.q('#toast').textContent='Newer picker status';rejectSpell(new Error('Controlled late spell failure'));await delay(0);assert.equal(h.q('#dialog-message').textContent,'Newer equipment picker');assert.equal(h.q('#toast').textContent,'Newer picker status');}
+ const read=h.q('#catalog-results').querySelectorAll('[data-action="catalog-read"]').find(node=>node.dataset.entryId===itemId);assert.ok(read);read.click();assert.equal(h.q('#dialog-title').textContent,item.name);assert.equal(storage.get(key),before);h.action('close-dialog').click();storage.clear();
+});
+
+for(const queued of [false,true])test(`an import-owned ${queued?'queued':'synchronous'} close cannot cancel the next delayed import or disturb its editor`,async()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog(),queuedDialogClose:queued}),State=h.context.CharacterState;h.set(h.field('name'),'Close-event original');h.flush();const originalId=saved().activeId;
+ const first=State.normalizeCharacter({id:'close-backup-a',name:'Close backup A'}),second=State.normalizeCharacter({id:'close-backup-b',name:'Close backup B'}),firstText=State.exportCharacter(first),secondText=State.exportCharacter(second),input=h.q('#backup-input');
+ h.action('identity').click();input.files=[{size:firstText.length,text:async()=>firstText}];h.fire(input,'change');await delay(0);assert.equal(h.q('#editor-dialog').open,false);assert.equal(h.q('#character-name').value,first.name);const firstId=saved().activeId;
+ h.action('identity').click();const name=h.field('name');name.focus();h.set(name,'Close backup A revised',false);h.q('#dialog-message').textContent='Newer import editor';
+ let finishSecond;const pending=new Promise(resolve=>{finishSecond=resolve;});input.files=[{size:secondText.length,text:()=>pending}];h.fire(input,'change');h.flush();
+ assert.equal(h.q('#editor-dialog').open,true);assert.equal(name.isConnected,true);assert.equal(h.document.activeElement,name);assert.equal(h.q('#dialog-message').textContent,'Newer import editor');
+ finishSecond(secondText);await delay(0);
+ const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);assert.equal(copy.name,second.name,'an old native close event cannot cancel a later import');assert.equal(h.q('#editor-dialog').open,false);assert.equal(result.characters.find(character=>character.id===firstId).name,'Close backup A revised');assert.ok(result.characters.some(character=>character.id===originalId));assert.equal(result.characters.length,3);h.flush();assert.equal(saved().activeId,copy.id);storage.clear();
+});
+
+test('an earlier ordinary queued close cannot consume an import-owned close record',async()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog(),queuedDialogClose:true}),State=h.context.CharacterState,input=h.q('#backup-input');h.set(h.field('name'),'FIFO original');h.flush();
+ h.action('identity').click();h.action('close-dialog').click();assert.equal(h.q('#editor-dialog').open,false);
+ h.action('identity').click();const first=State.normalizeCharacter({id:'fifo-a',name:'FIFO backup A'}),firstText=State.exportCharacter(first);input.files=[{size:firstText.length,text:async()=>firstText}];h.fire(input,'change');await delay(0);assert.equal(h.q('#character-name').value,first.name);
+ h.action('identity').click();const name=h.field('name');name.focus();h.q('#dialog-message').textContent='FIFO newer editor';
+ const second=State.normalizeCharacter({id:'fifo-b',name:'FIFO backup B'}),secondText=State.exportCharacter(second);let release;const pending=new Promise(resolve=>{release=resolve;});input.files=[{size:secondText.length,text:()=>pending}];h.fire(input,'change');h.flush();
+ assert.equal(h.q('#editor-dialog').open,true);assert.equal(name.isConnected,true);assert.equal(h.document.activeElement,name);assert.equal(h.q('#dialog-message').textContent,'FIFO newer editor');
+ release(secondText);await delay(0);const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);assert.equal(copy.name,second.name,'both earlier close events belong to their original owners');assert.equal(result.characters.length,3);h.flush();assert.equal(saved().activeId,copy.id);storage.clear();
+});
+
+test('a vetoed native cancel leaves no close record for a later actual native cancel to consume',async()=>{
+ storage.clear();const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog(),queuedDialogClose:true}),State=h.context.CharacterState,input=h.q('#backup-input'),dialog=h.q('#editor-dialog');h.set(h.field('name'),'Veto original');h.flush();h.action('identity').click();
+ const accepted=State.normalizeCharacter({id:'veto-accepted',name:'Backup after veto'}),acceptedText=State.exportCharacter(accepted);let finishAccepted;const pending=new Promise(resolve=>{finishAccepted=resolve;});input.files=[{size:acceptedText.length,text:()=>pending}];h.fire(input,'change');
+ const veto=event=>event.preventDefault();dialog.addEventListener('cancel',veto);const canceled=h.fire(dialog,'cancel',{isTrusted:true});assert.equal(canceled.defaultPrevented,true);await delay(0);h.flush();assert.equal(dialog.open,true,'a veto has no native close event to queue');
+ finishAccepted(acceptedText);await delay(0);assert.equal(h.q('#character-name').value,accepted.name);h.flush();dialog.removeEventListener('cancel',veto);
+ h.action('identity').click();const before=storage.get(key),rejected=State.normalizeCharacter({id:'veto-later',name:'Must remain canceled'}),rejectedText=State.exportCharacter(rejected);let finishRejected;const later=new Promise(resolve=>{finishRejected=resolve;});input.files=[{size:rejectedText.length,text:()=>later}];h.fire(input,'change');
+ const actual=h.fire(dialog,'cancel',{isTrusted:true});assert.equal(actual.defaultPrevented,false);dialog.close();h.flush();assert.equal(dialog.open,false,'perform the native default close after the unvetoed cancel');finishRejected(rejectedText);await delay(0);
+ assert.equal(storage.get(key),before,'the actual newer cancel must invalidate its pending import');assert.equal(h.q('#character-name').value,accepted.name);storage.clear();
 });
