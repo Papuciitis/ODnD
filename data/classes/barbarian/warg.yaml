@@ -16,6 +16,13 @@ entries:
       * +10 ft bonus to jump distance
       * climb speed equal to movement speed
       * regeneration 1d3
+    automation:
+      vision:
+      - key: transformed-darkvision
+        kind: darkvision
+        range: {mode: feet, feet: 200}
+        operation: grant
+        activation: manual
   - name: "Primal Traits"
     intro: |+
       At 10th barbarian level, choose an upgrade:
@@ -36,6 +43,13 @@ entries:
     - name: "Eyes of a Hunter"
       rules: |
         While transformed, gain perfect darkvision and a +4 bonus to perception and investigation. You can examine a creature for 3 rounds, granting you a 1d8 bonus on your next stealth or deception check made against them.
+      automation:
+        vision:
+        - key: transformed-perfect-darkvision
+          kind: darkvision
+          range: {mode: unknown}
+          operation: grant
+          activation: manual
     - name: "False Deer Cult"
       rules: |
         While transformed, you can consume a medium or smaller corpse as a full round action to heal 3d10 health. You gain a +3 bonus to saves vs diseases and curses while transformed, and a +1 bonus when not.
@@ -51,6 +65,18 @@ entries:
     - name: "Superenhanced Senses"
       rules: |-
         While transformed, you gain 200 ft of echosight, 100 ft of tremorsense, and a +3 bonus to medicine and nature checks.
+      automation:
+        vision:
+        - key: transformed-echosight
+          kind: echosight
+          range: {mode: feet, feet: 200}
+          operation: grant
+          activation: manual
+        - key: transformed-tremorsense
+          kind: tremorsense
+          range: {mode: feet, feet: 100}
+          operation: grant
+          activation: manual
     - name: "Swamp Creature"
       rules: |
         While transformed, you gain waterbreathing, you gain a swim speed of 80 ft, your jump distance is increased by 10 ft, and you gain immunity to poison damage.

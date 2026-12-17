@@ -34,6 +34,13 @@ entries:
     options:
     - name: Darksight
       rules: Gain 300 ft of darkvision.
+      automation:
+        vision:
+        - key: darkvision
+          kind: darkvision
+          range: {mode: feet, feet: 300}
+          operation: grant
+          activation: automatic
     - name: Extra Hex Cantrip
       rules: Learn an extra hex cantrip. May be taken multiple times.
       automation:

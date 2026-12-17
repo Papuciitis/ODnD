@@ -190,6 +190,13 @@ entries:
     group: Common objects
     description: |-
       Illuminates a 30 ft radius. Can hold up to 6 hours of illumination from oil, and gains +8 hours per quality bonus.
+    automation:
+      vision:
+      - key: lit
+        kind: light
+        range: {mode: feet, feet: 30}
+        operation: grant
+        activation: manual
   - name: "Mage-Ash Phial"
     group: Arcane consumables and magical components
     description: Can be consumed to increase the lightning, cold, or force damage dealt by a spell by 1 die.

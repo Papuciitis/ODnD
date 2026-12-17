@@ -36,6 +36,13 @@ entries:
     - name: "Shamanic Visions"
       rules: |
         You can spend 1 battle die or rest dice to gain true sight for 1 turn. During this time, you gain advantage on insight, religion, intimidation, and perception checks. During a rest, you can spend 1 rest die to gain a shamanic premonition. A shamanic premonition can be used to gain advantage on an initiative check or to gain advantage on a knowledge or investigation skill check.
+      automation:
+        vision:
+        - key: shamanic-truesight
+          kind: truesight
+          range: {mode: unknown}
+          operation: grant
+          activation: manual
     - name: "Shaman’s Hex"
       rules: |-
         You can spend 1 rest die or battle dice to hex a creature within 40 ft. The target must make a wisdom save vs a DC 10 + your total level / 2 + your wisdom bonus. On a failure the target takes 2 x your battle dice damage and causes the target to take 1 extra damage from all sources. This is doubled against elemental, ethereal, fae, and fiendish creatures. Lasts 1 hour and cannot affect more than 1 creature at a time. The remains of a hexed creature can be turned into a lesser elixir during a short rest. A lesser elixir does one of the following:

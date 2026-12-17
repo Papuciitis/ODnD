@@ -57,6 +57,13 @@ entries:
         bonuses:
           skillBonuses:
             Perception: 2
+        automation:
+          vision:
+          - key: perfect-darkvision
+            kind: darkvision
+            range: {mode: unknown}
+            operation: grant
+            activation: automatic
       - name: "Wyvern Shriek"
         rules: You can use fire-breath to deal sonic damage to all creatures within a radius equal
           to fire breath's range + 10 ft. The save for it is changed to con instead.
@@ -155,6 +162,13 @@ entries:
       - name: "Tunnel-Sighted"
         rules: Gain darkvision at a range of 30 feet. Gain a +1d4 bonus to checks made to find
           hidden passages and doors.
+        automation:
+          vision:
+          - key: darkvision
+            kind: darkvision
+            range: {mode: feet, feet: 30}
+            operation: grant
+            activation: automatic
     proficiencies:
     - light armor
     - light shields
@@ -286,6 +300,13 @@ entries:
         rules: You can see perfectly in the dark, and your rest dice maximum is increased by 1.
         bonuses:
           restDice: 1
+        automation:
+          vision:
+          - key: perfect-darkvision
+            kind: darkvision
+            range: {mode: unknown}
+            operation: grant
+            activation: automatic
       - name: "Noble-Line"
         rules: Gain proficiency with two weapon groups of choice. Learn an extra language. Gain proficiency
           with a tool, game set, and instrument of choice. Gain a +1 bonus to persuasion. Learn a divination,
@@ -357,6 +378,13 @@ entries:
         rules: You gain proficiency with all agile weapons. You can use dexterity as the casting
           modifier in place of charisma or intelligence for cantrips, spells, scrolls, and wands. Gain 160
           ft of darkvision.
+        automation:
+          vision:
+          - key: darkvision
+            kind: darkvision
+            range: {mode: feet, feet: 160}
+            operation: grant
+            activation: automatic
       - name: "Sun-Blooded"
         rules: |-
           You gain +4 max HP. The DC of your spells and the block dc of your attacks are increased by 1. Healing you give and receive is increased by 1.
@@ -1035,6 +1063,13 @@ entries:
         rules: Gain proficiency with a skill and language of choice.
       - name: "Dark Sight"
         rules: You gain 120 ft of darkvision.
+        automation:
+          vision:
+          - key: darkvision
+            kind: darkvision
+            range: {mode: feet, feet: 120}
+            operation: grant
+            activation: automatic
       - name: "Fearless"
         rules: You gain advantage on all saves made against fear and terror effects. If another effect
           would also grant you advantage against a fear effect, roll an extra d20.

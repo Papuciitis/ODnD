@@ -328,6 +328,50 @@ entries:
       At 5th level, choose a druid archetype from the list below:
 
       * Seer
+  # This printed menu belongs to three separate ASI occurrences.
+  automation_rules:
+  - feature: Ability Score Improvement
+    level: 2
+    group: Choose features
+    option: Cloudvision
+    mechanics: &cloudvision
+      vision:
+      - key: mist-sight
+        kind: mistsight
+        range: {mode: feet, feet: 50}
+        operation: grant
+        activation: automatic
+  - feature: Ability Score Improvement
+    level: 6
+    group: Choose features
+    option: Cloudvision
+    mechanics: *cloudvision
+  - feature: Ability Score Improvement
+    level: 10
+    group: Choose features
+    option: Cloudvision
+    mechanics: *cloudvision
+  - feature: Ability Score Improvement
+    level: 2
+    group: Choose features
+    option: Gain darkvision at a range of 120 feet or extend it by 120 feet
+    mechanics: &druid-darkvision
+      vision:
+      - key: darkvision
+        kind: darkvision
+        range: {mode: feet, feet: 120}
+        operation: gain-or-extend
+        activation: automatic
+  - feature: Ability Score Improvement
+    level: 6
+    group: Choose features
+    option: Gain darkvision at a range of 120 feet or extend it by 120 feet
+    mechanics: *druid-darkvision
+  - feature: Ability Score Improvement
+    level: 10
+    group: Choose features
+    option: Gain darkvision at a range of 120 feet or extend it by 120 feet
+    mechanics: *druid-darkvision
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields

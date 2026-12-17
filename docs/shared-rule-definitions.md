@@ -104,6 +104,29 @@ Supported numeric contributions are `ac`, `armorBlock`, `combatBlock`, `blockChe
 
 Eleven existing sources now use these declarations: Barbarian king, Martial skill, Armor training, Heavy armor training, Defensive training, Self defense training, Shifting step discipline, Bulwark, Dwarven sturdiness, Heavy hauling and Ironbeard. Their original selectors, option IDs and choice keys are unchanged. Existing adapters remain fallbacks for undeclared sources; a declaration bypasses its adapter to prevent double application.
 
+## Selected sight and light sources
+
+Source-local `automation.vision` records declare spatial facts without interpreting rule prose. Attach a permanent benefit to its actual selected trait, feature or upgrade; a declaration on a parent does not select its children. Structured spell-upgrade items accept a narrow `vision` field beside their existing fixed effects. Repeated level-owned options can use existing level-qualified `automation_rules` selectors, reusing local YAML anchors for the same printed benefit.
+
+```yaml
+vision:
+- key: darkvision
+  kind: darkvision
+  range: {mode: feet, feet: 30}
+  operation: grant
+  activation: automatic
+```
+
+Every record requires a unique local `key`, a named `kind`, an explicit `range`, an `operation` and `activation`. Ranges are finite nonnegative feet, `unknown` or `unbounded`; missing and perfect ranges never imply infinity. Ordinary grants combine by maximum. `extend` adds only to an existing base; `gain-or-extend` supplies its printed fallback if no base exists, or extends an existing base. Distinct selected occurrences contribute once each; repeated traversal of one occurrence does not duplicate its benefit.
+
+`manual` makes a capability available for explicit activation. Knowing a temporary spell, owning a transformation, or carrying a light does not activate it. Equipment sources require equipped positive quantity and retain the existing magical attunement gate. Costs, fuel, duration, transformation timing and opaque coverings remain manual. Torch, Lantern and Searing Lantern declare their printed total radii without an invented intensity split; a weapon property named `light` is not light emission.
+
+Optional light `bands` are strictly increasing **outer radii**, contained by the total radius. Votive Gem's printed bright20 plus a further dim20 is total40, with bright20/dim40 boundaries; its level5 and level9 boundaries are30/60 and40/80. Its mutually exclusive tier records use ordinary character-level `when` predicates and one explicit manual `activationKey`. The emitted `activationId` then remains stable while the current tier's range changes. Other sources, selected occurrences and inventory copies retain separate activation identities.
+
+`CharacterVision.derive(character, derived, catalog, metadata)` returns `automaticSenses`, `activatableSenses`, `lightSources` and `unresolved`. Current eligibility and selected answers govern projection; dormant answers grant nothing. Selected Permanent Darkvision upgrades grant60 feet by maximum, while the base Lifesight casts remain manual. Explicit unknown/perfect records and Cloudvision's unsupported `mistsight` remain unresolved for table entry. Nonvisual echosight/tremorsense retain their own kind and do not authorize terrain revelation. Explicit `hearing`/`grounded` constraints are supported without inferring them from names; no weather interpretation or manual-fog bypass is supplied.
+
+Capability provenance identifies the owning source, declaration and local key, plus the inventory binding where applicable. Compiled metadata is the current inventory; there is no separate authored source registry. This channel does not activate sources, spend resources or simulate time.
+
 ## Publication and limits
 
 Python's list-compatible `CompiledCatalog` carries its validated `.configuration`, with scoped parsing/validation so one build's settings cannot leak into another. In the browser, `RulesConfig` exposes frozen values and the shared supported calculations. Both normal pages load it before their consumers; portable pages embed the same values and interpreter.
