@@ -84,15 +84,23 @@ export class MapBoard {
   }
   setView(view) {
     const old=this.view?.scene;
-    if(this.view?.id!==view.id || this.view?.self.id!==view.self.id)this.cancelKeyboardMoves(true);
+    const changedSession=this.view?.id!==view.id || this.view?.self.id!==view.self.id;
+    if(changedSession)this.cancelKeyboardMoves(true);
     const currentIds=new Set(view.scene.tokens.map(token=>token.id));
-    if(this.view?.id!==view.id)this.animations.clear();
+    if(changedSession || old?.mapAsset!==view.scene.mapAsset)this.animations.clear();
     else {
       const previousById=new Map(old.tokens.map(token=>[token.id,token]));
       for(const token of view.scene.tokens){
         const previous=previousById.get(token.id);
         if(previous && token.motion?.id!==previous.motion?.id){
-          if(token.motion?.duration>0){const from=this.displayToken(previous);this.animations.set(token.id,{from:{x:from.x,y:from.y,z:from.mobility?.z || 0},to:{x:token.x,y:token.y,z:token.mobility?.z || 0},start:performance.now(),duration:token.motion.duration});}
+          if(token.motion?.duration>0){
+            // A replacement begins at its authoritative origin, never at an old
+            // in-flight point whose chord could cut through a wall.
+            const from=token.motion.from || {x:previous.x,y:previous.y,z:previous.mobility?.z || 0},to=token.motion.to || {x:token.x,y:token.y,z:token.mobility?.z || 0};
+            const points=token.motion.points || [from,to],feet=(view.scene.distancePerSquare ?? 5)*(view.scene.distanceUnit==='m'?1/.3048:1)/(view.scene.gridSize || 50);
+            const lengths=points.slice(1).map((point,i)=>Math.hypot((point.x-points[i].x)*feet,(point.y-points[i].y)*feet,(point.z || 0)-(points[i].z || 0)));
+            this.animations.set(token.id,{from,to,points,lengths,length:lengths.reduce((sum,value)=>sum+value,0),start:performance.now(),duration:token.motion.duration});
+          }
           else this.animations.delete(token.id);
         }
       }
@@ -106,7 +114,10 @@ export class MapBoard {
     const animation=this.animations?.get(token.id);if(!animation)return token;
     const fraction=Math.min(1,Math.max(0,(performance.now()-animation.start)/animation.duration));
     if(fraction>=1){this.animations.delete(token.id);return token;}
-    const point={};for(const key of ['x','y','z'])point[key]=animation.from[key]+(animation.to[key]-animation.from[key])*fraction;
+    let remaining=animation.length*fraction,index=0;
+    while(index<animation.lengths.length-1 && remaining>animation.lengths[index])remaining-=animation.lengths[index++];
+    const from=animation.points[index],to=animation.points[index+1] || from,portion=animation.lengths[index]?remaining/animation.lengths[index]:1,point={};
+    for(const key of ['x','y','z'])point[key]=(from[key] || 0)+((to[key] || 0)-(from[key] || 0))*portion;
     return {...token,x:point.x,y:point.y,mobility:{...token.mobility,z:point.z}};
   }
   setImage(url) {

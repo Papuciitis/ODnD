@@ -263,10 +263,10 @@ export const Adventure=createAdventure({RoomError,numeric,whole,label,flag,uid,a
 function checkResourceRevision(token,command){
   if(['hp','maxHp','resources'].some(key=>key in command) && (command.expectedResourceRevision ?? 0)!==token.resourceRevision)throw new RoomError('Health changed at the table. Apply the newer resource revision first.',409);
 }
-export function applyCommand(room,actor,command) {
+export function applyCommand(room,actor,command,runtime={}) {
   if (!command || typeof command !== 'object' || Array.isArray(command)) throw new RoomError('Invalid game action.');
   const scene=room.scene;
-  if(Adventure.handle(room,actor,command))return;
+  if(Adventure.handle(room,actor,command,runtime))return;
   if(command.type==='chat.send'){
     if(typeof command.text!=='string' || !command.text.trim() || command.text.length>1000)throw new RoomError('Enter a message of 1-1,000 characters.');
     const text=command.text.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').trim();
@@ -274,7 +274,7 @@ export function applyCommand(room,actor,command) {
     addLog(room,{kind:'chat',name:actor.name,actorId:actor.id,text});return;
   }
   if (command.type === 'token.move') {
-    Adventure.move(room,actor,command);
+    Adventure.move(room,actor,command,false,runtime);
     return;
   }
   if (command.type === 'dice.roll') {
@@ -338,6 +338,7 @@ export function applyCommand(room,actor,command) {
     if('speed' in fields && !fields.movementProfile)next.movementProfile={...t.movementProfile,speeds:{...t.movementProfile.speeds,walk:fields.speed}};
     if('size' in fields && !('sizeCategory' in fields))delete next.sizeCategory;
     if (t.ownerId && 'ownerId' in fields && fields.ownerId!==t.ownerId) clearPrivateStats(next);
+    if('ownerId' in fields && fields.ownerId!==t.ownerId){next.pendingMove=null;next.motion=null;}
     Object.assign(t,tokenFrom(next,scene));Adventure.afterStats(room,t,before);orderCombat(scene);return;
   }
   if(command.type==='token.conditions.sync'){

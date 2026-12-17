@@ -132,12 +132,13 @@ test('players propose owned item/spell traps; the GM arms them and other players
   const otherKey='f'.repeat(64);await f.service.join(otherKey,'Other player');
   await assert.rejects(f.service.command(otherKey,{type:'trap.remove',id:trap.id}),/GM|own/i);
 });
-test('saving a campaign while paused preserves pending events and routes across restore',async()=>{
+test('restoring an owned token preserves its pending event but clears the former owner’s private route',async()=>{
   const f=await fixture();await f.trap(375);await f.service.command(f.key,{type:'token.move',id:f.own.id,x:525,y:525});
+  const paused=await f.read(),eventId=paused.pendingMove.eventId;
   const backup=await f.service.exportCampaign(f.dm.key),restored=await f.service.importCampaign(f.dm.key,backup),token=restored.scene.tokens.find(t=>t.id===f.own.id);
-  assert(token.pendingMove);assert(restored.scene.events.some(e=>e.id===token.pendingMove.eventId));
-  await f.service.command(f.dm.key,{type:'event.resolve',id:token.pendingMove.eventId,resolution:'apply'});
-  assert.equal((await f.read()).x,525);
+  assert.equal(token.ownerId,null);assert.equal(token.pendingMove,null);assert(restored.scene.events.some(e=>e.id===eventId && e.status==='pending'));
+  assert.equal(token.x,paused.x);await f.service.command(f.dm.key,{type:'event.resolve',id:eventId,resolution:'apply'});
+  assert.equal((await f.read()).x,paused.x);assert.equal((await f.service.read()).scene.events.find(e=>e.id===eventId).status,'resolved');
 });
 test('healing triggers and condition triggers are bounded rather than recursively running forever',async()=>{
   const f=await fixture();await f.service.command(f.key,{type:'token.stats',id:f.own.id,hp:50});
@@ -167,9 +168,11 @@ test('editing and restoring a reusable trap preserves its identity and the exact
   await f.service.command(f.key,{type:'token.stats',id:f.own.id,size:.5,sizeCategory:'Tiny'});
   await f.service.command(f.key,{type:'token.move',id:f.own.id,x:625,y:525});let token=await f.read();const stopped=token.x;
   assert.notEqual(stopped%25,12.5);assert(token.positionFree);
+  const eventId=token.pendingMove.eventId;
   await f.service.importCampaign(f.dm.key,await f.service.exportCampaign(f.dm.key));token=await f.read();
   assert.equal(token.x,stopped);assert.equal((await f.service.read()).scene.traps[0].id,trap.id);
-  await f.service.command(f.dm.key,{type:'event.resolve',id:token.pendingMove.eventId,resolution:'apply',continue:false});
+  assert.equal(token.pendingMove,null);
+  await f.service.command(f.dm.key,{type:'event.resolve',id:eventId,resolution:'apply',continue:false});
   await f.service.command(f.dm.key,{type:'token.mobility',id:token.id,profile:{speeds:{fly:30}}});
   await f.service.command(f.dm.key,{type:'token.travel',id:token.id,mode:'fly',z:10});assert.equal((await f.read()).x,stopped);
 });

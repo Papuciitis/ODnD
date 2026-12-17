@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
 import {createLocalServer} from '../tabletop/server/local.mjs';
 import {socketServer} from './helpers/tabletop-runtime.mjs';
 import worker,{TabletopRoom} from '../tabletop/server/worker.mjs';
 import {MemoryStore} from '../tabletop/server/room-service.mjs';
+import {SavedTablePreview} from '../tabletop/web/saved-table-preview.mjs';
 
 const root=fileURLToPath(new URL('../.test-temp/',import.meta.url));
 async function api(base,route,{key,body}={}) {
@@ -88,6 +90,40 @@ test('Cloudflare adapter restores stored state in a fresh object and enforces al
   const noKey=await worker.fetch(make(`/api/rooms/${created.view.id}/view`),env);
   assert.equal(noKey.status,401);
   assert.equal((await worker.fetch(make('/api/health','GET',null,null,'https://worker.test'),env)).status,200);
+});
+
+// Break: a token entering revealed space discloses its concealed origin/remainder
+// through one adapter or through the saved preview's ordinary view request.
+test('HTTP, real WebSocket and saved preview redact an entering token’s hidden motion and private continuation',{timeout:20000},async t=>{
+  await fs.mkdir(root,{recursive:true});const directory=await fs.mkdtemp(path.join(root,'tabletop-route-'));
+  let app,preview;const saved={document:globalThis.document,Image:globalThis.Image,ResizeObserver:globalThis.ResizeObserver};
+  try{
+    app=await createLocalServer({port:0,dataDir:directory,WebSocketServer:socketServer()});
+    const created=await (await api(app.url,'/api/rooms',{body:{name:'Synthetic privacy',ownerName:'DM'}})).json(),id=created.view.id,key=created.key,guestKey='d'.repeat(64);
+    await api(app.url,`/api/rooms/${id}/join`,{body:{key:guestKey,name:'Scout'}});
+    const command=async body=>{const response=await api(app.url,`/api/rooms/${id}/command`,{key,body});assert.equal(response.status,200);return response.json();};
+    const npc=created.view.scene.tokens.find(token=>token.y===625),point=(x,y)=>({x,y,z:0});
+    await command({type:'fog.all',reveal:true});await command({type:'fog.paint',cells:[12*32+9],reveal:false});
+    const trapped=await command({type:'trap.save',trap:{shape:'circle',x:675,y:625,size:2.5,unit:'ft',name:'Private route hazard',hidden:true,revealOnTrigger:false,action:{type:'message',text:'Resolved'}}});
+    const trapId=trapped.scene.traps[0].id,socket=await connect(app.url,id,guestKey);
+    assert(!socket.messages[0].view.scene.tokens.some(token=>token.id===npc.id));
+    const moved=await command({type:'token.move',id:npc.id,points:[point(475,625),point(775,625),point(775,525)],expectedStart:point(475,625),expectedSpatialRevision:0});
+    const broadcast=await socket.until(message=>message.view?.revision===moved.revision),http=await (await api(app.url,`/api/rooms/${id}/view`,{key:guestKey})).json();
+    const {Node}=createRequire(import.meta.url)('./helpers/render-dom.cjs')();
+    globalThis.document={createElement(tag){const node=new Node(tag);node.getContext=()=>({});node.getBoundingClientRect=()=>({width:0,height:0});node.remove=()=>{};return node;}};
+    globalThis.Image=class {set src(value){queueMicrotask(()=>this.onload?.());}};
+    globalThis.ResizeObserver=class {observe(){}disconnect(){}};
+    preview=new SavedTablePreview({id,key:guestKey,server:app.url,name:'Synthetic privacy'},new Node('button'),()=>{});await preview.show();
+    assert(preview.board,'The actual saved-preview request must finish successfully.');
+    for(const view of [http,broadcast.view,preview.board.view]){
+      const token=view.scene.tokens.find(token=>token.id===npc.id);assert.equal(token.x,625);assert.equal(token.motion,null);
+      assert.equal(token.pendingMove.paused,true);assert.equal(token.pendingMove.points,undefined);assert.equal(token.pendingMove.destination,undefined);assert.equal(token.pendingMove.ignored,undefined);
+      assert(!JSON.stringify(view).includes(trapId));assert(!JSON.stringify(view).includes('Private route hazard'));
+    }
+    assert.deepEqual(moved.scene.tokens.find(token=>token.id===npc.id).motion.points,[point(475,625),point(625,625)]);
+  }finally{
+    preview?.destroy();Object.assign(globalThis,saved);if(app)await app.close();assert(directory.startsWith(root));await fs.rm(directory,{recursive:true,force:true});
+  }
 });
 
 test('Cloudflare hibernation restores authenticated per-player views from socket attachments',async()=>{

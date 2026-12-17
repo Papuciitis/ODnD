@@ -1,6 +1,7 @@
 import {VERSION,LIMITS,RoomError,copy,uid,secret,label,whole,hashKey,initialScene,
   project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure,spatialDefaults,advanceSpatialRevision} from '../shared/state.mjs';
 import {campaignBackupJSON} from '../web/campaign-backup.mjs';
+import {createSpatialIndex} from '../web/spatial-geometry.mjs';
 
 export class MemoryStore {
   constructor() { this.values=new Map(); }
@@ -14,6 +15,11 @@ export class MemoryStore {
 // persistence form one ordered operation even when several players act together.
 export class RoomService {
   constructor(storage) { this.storage=storage; this.tail=Promise.resolve(); }
+  spatialIndex(scene) {
+    const key=JSON.stringify([scene.mapAsset,scene.width,scene.height,scene.gridSize,scene.distancePerSquare,scene.distanceUnit,scene.spatialRevision,scene.walls]);
+    if(this.geometry?.key!==key)this.geometry={key,index:createSpatialIndex({walls:scene.walls,bounds:scene,revision:scene.spatialRevision})};
+    return this.geometry.index;
+  }
   run(fn) {
     const next=this.tail.then(fn);
     this.tail=next.catch(()=>{});
@@ -108,7 +114,7 @@ export class RoomService {
       const requestId=command?.requestId;
       if (requestId!==undefined && (typeof requestId!=='string' || !/^[a-z0-9-]{6,64}$/i.test(requestId))) throw new RoomError('Invalid action ID.');
       if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return project(room,actor);
-      applyCommand(room,actor,command);
+      applyCommand(room,actor,command,{spatialIndex:scene=>this.spatialIndex(scene)});
       if (requestId) room.recent=[...room.recent,{id:requestId,actor:actor.id}].slice(-80);
       await this.save(room);
       return project(room,actor);

@@ -1,6 +1,7 @@
 import Conditions from '../../web/character-conditions.js';
-import {snapToken} from '../web/grid.mjs';
-import {routePoint,routeDistance,routeCells,trapInterval} from './route-geometry.mjs';
+import {routeDistance,routeCells,trapInterval} from './route-geometry.mjs';
+import {normalizeRoute,evaluateRoute} from '../web/route-preview.mjs';
+import {clipPath} from '../web/spatial-geometry.mjs';
 
 export const TRAVEL_MODES=['walk','fly','hover','swim','climb','burrow'];
 export const TRAVEL_NAMES={walk:'Walking',fly:'Flying',hover:'Hovering',swim:'Swimming',climb:'Climbing',burrow:'Burrowing'};
@@ -57,12 +58,13 @@ export function createAdventure(api){
     const pending=raw.pendingMove;
     if(pending){obj(pending,'Pending route');if(pending.ignored!==undefined && !Array.isArray(pending.ignored))fail('Ignored triggers must be a list.');}
     const point=p=>{obj(p,'Route point');return {x:n(p.x,0,4096,'Route X'),y:n(p.y,0,4096,'Route Y'),z:n(p.z ?? 0,-5000,5000,'Route height')};};
+    const points=rows=>{if(!Array.isArray(rows) || !rows.length || rows.length>256)fail('Use between 1 and 256 route points.');return rows.map(point);};
     return {positionFree:raw.positionFree===true,resourceRevision:w(raw.resourceRevision ?? 0,0,999999999,'Resource revision'),
       mobility:{mode:m.mode || 'walk',z:n(m.z ?? 0,-5000,5000,'Height'),spent:n(m.spent ?? 0,0,999999,'Movement spent'),extra:n(m.extra ?? 0,0,999999,'Extra movement'),dashed:m.dashed===true},
       movementProfile:profileFrom(raw.movementProfile || {}),movementOverrides:profileFrom(raw.movementOverrides || {}),conditionTimers:timers,
       mobilityGrantTimer:raw.mobilityGrantTimer?{remaining:w(raw.mobilityGrantTimer.remaining,1,1000,'Grant duration'),anchorId:text(raw.mobilityGrantTimer.anchorId || raw.id,80)}:null,
-      pendingMove:pending?{eventId:text(pending.eventId,80),destination:point(pending.destination),mode:TRAVEL_MODES.includes(pending.mode)?pending.mode:'walk',ignored:(pending.ignored || []).slice(0,32).map(id=>text(id,80)),resume:pending.resume!==false}:null,
-      motion:raw.motion?{id:text(raw.motion.id,80),from:point(raw.motion.from),to:point(raw.motion.to),cost:n(raw.motion.cost ?? 0,0,999999,'Move cost'),duration:n(raw.motion.duration ?? 300,0,1500,'Animation duration')}:null};
+      pendingMove:pending?{eventId:text(pending.eventId,80),destination:point(pending.destination),points:points(pending.points),ownerIdAtStart:pending.ownerIdAtStart===null?null:text(pending.ownerIdAtStart,80),mode:TRAVEL_MODES.includes(pending.mode)?pending.mode:'walk',ignored:(pending.ignored || []).slice(0,32).map(id=>text(id,80)),resume:pending.resume!==false}:null,
+      motion:raw.motion?{id:text(raw.motion.id,80),from:point(raw.motion.from),to:point(raw.motion.to),points:points(raw.motion.points),cost:n(raw.motion.cost ?? 0,0,999999,'Move cost'),duration:n(raw.motion.duration ?? 300,0,1500,'Animation duration')}:null};
   }
   function actionFrom(raw={}){
     obj(raw,'Effect');const type=raw.type || 'message';if(!['message','damage','heal','resource','condition','remove-condition'].includes(type))fail('Choose an effect action.');
@@ -168,51 +170,70 @@ export function createAdventure(api){
     }
   }
   function trapMatches(trap,token,mode){return trap.armed && !trap.pending && trap.modes.includes(mode) && !(trap.ignoreOwner && trap.tokenId===token.id);}
-  function triggerTrap(room,trap,token,destination,mode,ignored,resume=true){
+  function triggerTrap(room,trap,token,destination,mode,ignored,resume=true,points=[{x:token.x,y:token.y,z:token.mobility.z}]){
     if(trap.once)trap.armed=false;if(trap.revealOnTrigger)trap.hidden=false;
     const e=event(room,{kind:'trap',tokenId:token.id,trapId:trap.id,label:trap.hidden?'Triggered hazard':trap.name,action:structuredClone(trap.action),sourceName:trap.hidden?'Triggered hazard':trap.name,save:trap.action.save,
       publicText:token.name+' triggered '+(trap.hidden?'a hidden hazard':trap.name)+'. Movement paused.'});
-    token.pendingMove={eventId:e.id,destination,mode,ignored:[...new Set([...ignored,trap.id])],resume};return e;
+    token.pendingMove={eventId:e.id,destination,points,ownerIdAtStart:token.ownerId,mode,ignored:[...new Set([...ignored,trap.id])],resume};return e;
   }
-  function move(room,actor,command,continuing=false){
+  // Preparation is read-only: expected continuation failures can end the route
+  // without undoing an already-resolved event or swallowing errors in hooks/save.
+  function prepareMove(room,actor,command,continuing,runtime){
     const scene=room.scene,token=tokenById(room,command.id);if(actor.role!=='dm' && token.ownerId!==actor.id)fail('You can only move your own tokens.',403);
     if(token.pendingMove && !continuing && !(actor.role==='dm' && command.force===true))fail('Resolve the pending event before moving again.',409);
     const mode=command.mode || token.mobility.mode;if(!TRAVEL_MODES.includes(mode))fail('Choose a travel mode.');
-    const z=n(command.z ?? (mode==='walk'?0:token.mobility.z),-5000,5000,'Height');
-    if(mode==='walk' && Math.abs(z)>1e-8)fail('Walking is at ground level. Choose another travel mode.');
-    if(['fly','hover'].includes(mode) && z<0)fail('Use a nonnegative flying height.');if(mode==='burrow' && z>0)fail('Burrowing depth must be zero or below.');
     const force=command.force===true;if(force && actor.role!=='dm')fail('Only the GM can reposition without triggers.',403);
     if(!force && mode==='burrow' && token.mobility.z>0)fail('Land at ground level before burrowing.');
     if(!force && ['fly','hover'].includes(mode) && token.mobility.z<0)fail('Return to ground level before taking flight.');
     const pathMode=mode==='walk' && token.mobility.z!==0?token.mobility.mode:mode,status=movementStatus(token,scene,pathMode);
     if(actor.role!=='dm' && status.turnLocked)fail('Movement is limited to this token’s initiative turn. The GM can move it for an exception.',403);
     if(status.paused && !force && !continuing)fail('Cannot move: '+status.reason+'.',409);
-    if(actor.role!=='dm' && (status.blocked && !continuing || !status.capable))fail('Cannot move: '+status.reason+'.',403);
-    const target={x:n(command.x,0,scene.width-1,'Token X'),y:n(command.y,0,scene.height-1,'Token Y')},sameXY=target.x===token.x && target.y===token.y;
-    const destination={...(sameXY?target:snapToken(scene,token,target)),z};
+    if(actor.role!=='dm' && (status.blocked || !status.capable))fail('Cannot move: '+status.reason+'.',403);
     const from={x:token.x,y:token.y,z:token.mobility.z};
-    if(actor.role!=='dm' && (token.hidden || scene.fog.enabled && routeCells(from,destination,scene).some(cell=>!scene.fog.revealed.includes(cell))))fail('Keep the whole route within the revealed map.',403);
-    const distance=routeDistance(from,destination,scene,scene.adventure.metric),cost=distance*status.multiplier;
-    let fraction=scene.adventure.limitDistance && scene.combat.active && !force && status.remaining!==null && cost>0?Math.min(1,status.remaining/cost):1;
-    if(fraction<=1e-8 && cost>0 && !force)fail('No movement remains for this turn.',409);
-    let hit=null;const ignored=[...(command.ignored || [])];
-    if(scene.adventure.enabled && !force)for(const trap of scene.traps){
-      if(!trapMatches(trap,token,pathMode) || !trap.triggers.includes('enter') || ignored.includes(trap.id))continue;
-      const interval=trapInterval(trap,from,destination,scene,token),inside=trapInterval(trap,from,from,scene,token);
-      if(!interval)continue;if(inside && !continuing){ignored.push(trap.id);continue;}
-      if(interval[0]<=fraction+1e-8 && (!hit || interval[0]<hit.at)){hit={trap,at:interval[0]};}
+    const planned=command.points!==undefined;
+    if(planned && !continuing && (command.expectedSpatialRevision!==scene.spatialRevision || !command.expectedStart || ['x','y','z'].some(key=>command.expectedStart[key]!==from[key])))fail('The token or map geometry changed. Plan the route again.',409);
+    const requested=planned?command.points:[{x:n(command.x,0,scene.width-1,'Token X'),y:n(command.y,0,scene.height-1,'Token Y'),z:n(command.z ?? (mode==='walk'?0:from.z),-5000,5000,'Height')}];
+    let path;
+    try{path=normalizeRoute({scene,token,start:from,points:requested});}
+    catch(error){if(error instanceof TypeError || error instanceof RangeError)fail(error.message);throw error;}
+    for(const point of path.slice(1)){
+      n(point.z,-5000,5000,'Height');
+      if(mode==='walk' && Math.abs(point.z)>1e-8)fail('Walking is at ground level. Choose another travel mode.');
+      if(['fly','hover'].includes(mode) && point.z<0)fail('Use a nonnegative flying height.');if(mode==='burrow' && point.z>0)fail('Burrowing depth must be zero or below.');
     }
-    if(hit)fraction=Math.max(0,hit.at);const to=routePoint(from,destination,fraction);
+    const revealed=new Set(scene.fog.revealed);
+    if(actor.role!=='dm' && (token.hidden || scene.fog.enabled && path.some((point,i)=>routeCells(i?path[i-1]:point,point,scene).some(cell=>!revealed.has(cell)))))fail('Keep the whole route within the revealed map.',403);
+    const remaining=scene.adventure.limitDistance && scene.combat.active && !force?status.remaining:null,wallPassage=Conditions.has(token.conditions,'ethereal');
+    const evaluated=evaluateRoute({scene,token,start:from,points:path,metric:scene.adventure.metric,multiplier:status.multiplier,remaining,force,wallPassage,index:!force && !wallPassage?runtime.spatialIndex?.(scene):undefined});
+    if(evaluated.stop?.reason==='wall')fail('A wall blocks this route.',409);
+    if(evaluated.stop?.reason==='range' && evaluated.cost<=1e-8)fail('No movement remains for this turn.',409);
+    let accepted=evaluated.points,hit=null;const ignored=continuing?[...(command.ignored || [])]:[];
+    if(scene.adventure.enabled && !force)for(let segmentIndex=0;segmentIndex<accepted.length-1 && !hit;segmentIndex++){
+      const a=accepted[segmentIndex],b=accepted[segmentIndex+1];let first=null;
+      for(const trap of scene.traps){
+        if(!trapMatches(trap,token,pathMode) || !trap.triggers.includes('enter') || ignored.includes(trap.id))continue;
+        const interval=trapInterval(trap,a,b,scene,token);if(!interval)continue;
+        if(segmentIndex===0 && !continuing && trapInterval(trap,from,from,scene,token)){ignored.push(trap.id);continue;}
+        if(!first || interval[0]<first.at)first={trap,at:interval[0],segmentIndex};
+      }hit=first;
+    }
+    if(hit)accepted=clipPath(accepted,{segmentIndex:hit.segmentIndex,t:Math.max(0,hit.at)});
+    const to=accepted.at(-1),destination=path.at(-1),distance=accepted.reduce((sum,point,i)=>sum+(i?routeDistance(accepted[i-1],point,scene,scene.adventure.metric):0),0),cost=force?0:distance*status.multiplier;
+    const rest=hit?[to,...path.slice(hit.segmentIndex+1).filter((point,i)=>i || point.x!==to.x || point.y!==to.y || point.z!==to.z)]:null;
+    return {scene,token,force,pathMode,mode,from,to,destination,accepted,rest,hit,ignored,distance,cost,complete:!hit && !evaluated.stop,keepFree:token.positionFree && path.every(point=>point.x===from.x && point.y===from.y)};
+  }
+  function commitMove(room,plan){
+    const {scene,token,force,pathMode,mode,from,to,destination,accepted,rest,hit,ignored,distance,cost,complete,keepFree}=plan;
     token.x=to.x;token.y=to.y;token.mobility.z=to.z;token.mobility.mode=pathMode;
-    const keepFree=token.positionFree && sameXY;
-    token.positionFree=fraction<1 || keepFree;token.mobility.spent=Math.min(999999,token.mobility.spent+(force?0:cost*fraction));token.pendingMove=null;
-    token.motion={id:uid(),from,to,cost:force?0:Math.min(999999,cost*fraction),duration:force?0:Math.min(1200,Math.max(150,distance*fraction*22))};
-    if(!force && distance*fraction>1e-8){hooks(room,'move',token,{distance:distance*fraction});for(const id of ['exposed','tricked']){const row=token.conditions.find(r=>r.id===id);if(row)changeCondition(room,token,row,true);}}
-    if(hit)triggerTrap(room,hit.trap,token,destination,mode,ignored);
-    else if(fraction>=1){token.mobility.mode=mode;token.positionFree=keepFree;
+    token.positionFree=!complete || keepFree;token.mobility.spent=Math.min(999999,token.mobility.spent+cost);token.pendingMove=null;
+    token.motion={id:uid(),from,to,points:accepted,cost:Math.min(999999,cost),duration:force?0:Math.min(1200,Math.max(150,distance*22))};
+    if(!force && distance>1e-8){hooks(room,'move',token,{distance});for(const id of ['exposed','tricked']){const row=token.conditions.find(r=>r.id===id);if(row)changeCondition(room,token,row,true);}}
+    if(hit)triggerTrap(room,hit.trap,token,destination,mode,ignored,true,rest);
+    else if(complete){token.mobility.mode=mode;token.positionFree=keepFree;
       if(pathMode!==mode && !force && scene.adventure.enabled)for(const trap of scene.traps)if(trapMatches(trap,token,mode) && trap.triggers.includes('enter') && !ignored.includes(trap.id) && trapInterval(trap,to,to,scene,token)){triggerTrap(room,trap,token,destination,mode,ignored);break;}}
     if(force)publicLog(room,token,'The GM repositioned '+token.name+'.');
   }
+  function move(room,actor,command,continuing=false,runtime={}){commitMove(room,prepareMove(room,actor,command,continuing,runtime));}
   function pendingFor(room,id){return room.scene.events.some(e=>e.status==='pending' && e.tokenId===id && e.blockMovement);}
   function turnPhase(room,token,phase){
     if(!room.scene.adventure.enabled)return;
@@ -253,7 +274,7 @@ export function createAdventure(api){
     scene.combat.index++;if(scene.combat.index>=scene.combat.order.length){scene.combat.index=0;scene.combat.round++;publicLog(room,null,'Round '+scene.combat.round+' begins.');for(const token of scene.tokens)hooks(room,'round-start',token);}
     startTurn(room);
   }
-  function resolveEvent(room,actor,command){
+  function resolveEvent(room,actor,command,runtime){
     const e=room.scene.events.find(event=>event.id===command.id);if(!e || e.status!=='pending')fail('This event has already been resolved.',409);
     const token=tokenById(room,e.tokenId),owner=token.ownerId===actor.id;
     if(actor.role!=='dm' && (!owner || !e.save))fail('The GM resolves this event.',403);
@@ -289,13 +310,18 @@ export function createAdventure(api){
     if(pending?.eventId===e.id){
       const followup=room.scene.events.find(row=>row.tokenId===token.id && row.status==='pending' && row.blockMovement);
       if(followup){pending.eventId=followup.id;pending.resume=pending.resume && command.continue!==false;}
-      else{token.pendingMove=null;const status=movementStatus(token,room.scene,pending.mode),fogBlocks=token.ownerId && room.scene.fog.enabled && routeCells(token,pending.destination,room.scene).some(cell=>!room.scene.fog.revealed.includes(cell));
-        if(pending.resume && command.continue!==false && !status.blocked && !(token.ownerId && status.turnLocked) && !fogBlocks && (!room.scene.adventure.limitDistance || !room.scene.combat.active || status.remaining===null || status.remaining>1e-8))move(room,token.ownerId?{id:token.ownerId,role:'player'}:{id:'dm',role:'dm'},{id:token.id,...pending.destination,mode:pending.mode,ignored:pending.ignored},true);
+      else{token.pendingMove=null;const status=movementStatus(token,room.scene,pending.mode);
+        if(pending.ownerIdAtStart===token.ownerId && pending.resume && command.continue!==false && !status.blocked && !(token.ownerId && status.turnLocked)){
+          let plan;
+          try{plan=prepareMove(room,token.ownerId?{id:token.ownerId,role:'player'}:{id:'dm',role:'dm'},{id:token.id,points:pending.points,mode:pending.mode,ignored:pending.ignored},true,runtime);}
+          catch(error){if(!(error instanceof RoomError))throw error;}
+          if(plan)commitMove(room,plan);
+        }
       }
     }
     if(room.scene.combat.active && room.scene.combat.phase==='ending' && !pendingFor(room,room.scene.combat.order[room.scene.combat.index]))nextTurn(room);
   }
-  function handle(room,actor,command){
+  function handle(room,actor,command,runtime={}){
     sceneDefaults(room.scene);const scene=room.scene,type=command.type;
     if(type==='map.ping'){
       const x=n(command.x,0,scene.width-1,'Ping X'),y=n(command.y,0,scene.height-1,'Ping Y'),now=Date.now();
@@ -304,7 +330,7 @@ export function createAdventure(api){
       if(scene.pings.some(ping=>ping.actorId===actor.id && now-ping.at<800))fail('Wait a moment before pinging again.',429);
       scene.pings.push({id:uid(),actorId:actor.id,name:actor.name || (actor.role==='dm'?'GM':'Player'),x,y,at:now,expires:now+6000});scene.pings=scene.pings.slice(-8);return true;
     }
-    if(type==='token.travel'){move(room,actor,{...command,x:tokenById(room,command.id).x,y:tokenById(room,command.id).y});return true;}
+    if(type==='token.travel'){move(room,actor,{...command,x:tokenById(room,command.id).x,y:tokenById(room,command.id).y},false,runtime);return true;}
     if(type==='token.mobility'){
       const token=tokenById(room,command.id);if(!canEditStats(token,actor))fail('Only the token owner can edit granted movement speeds.',403);
       token.movementOverrides=profileFrom(command.profile);token.mobilityGrantTimer=command.turns==null?null:{remaining:w(command.turns,1,1000,'Grant duration'),anchorId:token.id};privateLog(room,token,'Movement grants updated: '+text(command.sourceName || 'Manual table entry',100)+'.');return true;
@@ -347,7 +373,7 @@ export function createAdventure(api){
       if(type==='trap.remove'){scene.traps=scene.traps.filter(t=>t.id!==trap.id);for(const e of scene.events)if(e.trapId===trap.id && e.status==='pending'){e.status='dismissed';for(const token of scene.tokens)if(token.pendingMove?.eventId===e.id)token.pendingMove=null;}}
       else{trap.armed=flag(command.armed);trap.pending=false;}return true;
     }
-    if(type==='event.resolve'){resolveEvent(room,actor,command);return true;}
+    if(type==='event.resolve'){resolveEvent(room,actor,command,runtime);return true;}
     if(type==='event.cancel-route'){const token=tokenById(room,command.id);checkEdit(token,actor);if(token.pendingMove)token.pendingMove.resume=false;return true;}
     if(type==='scene.adventure'){
       if(actor.role!=='dm')fail('Only the GM changes encounter automation.',403);
@@ -359,8 +385,11 @@ export function createAdventure(api){
   function projectToken(token,actor,visible,scene){
     const status=movementStatus(token,scene);token.travelState=status;
     if(!visible){token.movementProfile=null;token.movementOverrides=null;token.mobilityGrantTimer=null;token.travelState={mode:status.mode,z:status.z,paused:status.paused,blocked:status.blocked,reason:status.reason,turnLocked:status.turnLocked,spent:status.spent,remaining:null,capacity:null,speed:null};}
-    if(actor.role!=='dm' && token.ownerId!==actor.id){if(token.pendingMove)token.pendingMove={eventId:token.pendingMove.eventId,paused:true};
-      if(token.motion && scene.fog.enabled && routeCells(token.motion.from,token.motion.to,scene).some(cell=>!scene.fog.revealed.includes(cell)))token.motion=null;
+    if(actor.role!=='dm'){
+      const revealed=new Set(scene.fog.revealed),routeVisible=points=>!scene.fog.enabled || points.every((point,i)=>routeCells(i?points[i-1]:point,point,scene).every(cell=>revealed.has(cell)));
+      if(token.pendingMove && (token.ownerId!==actor.id || token.pendingMove.ownerIdAtStart!==actor.id || !routeVisible(token.pendingMove.points)))token.pendingMove={eventId:token.pendingMove.eventId,paused:true};
+      if(token.pendingMove)delete token.pendingMove.ignored;
+      if(token.motion && !routeVisible(token.motion.points))token.motion=null;
     }
     token.conditionState.blocked=status.blocked;token.conditionState.reason=status.reason;token.conditionState.speed=visible?status.speed:null;
   }
@@ -412,7 +441,7 @@ export function createAdventure(api){
       if(!Array.isArray(order) || order.some(id=>!scene.tokens.some(token=>token.id===id)) || new Set(order).size!==order.length)fail('Invalid initiative order.');
       scene.combat={active:raw.combat.active===true && order.length>0,order,index:w(raw.combat.index ?? 0,0,Math.max(0,order.length-1),'Active turn'),round:w(raw.combat.round ?? 1,1,999999999,'Round'),turnSerial:w(raw.combat.turnSerial ?? 0,0,999999999,'Turn counter'),phase:raw.combat.phase==='ending'?'ending':'active'};
     }
-    for(const token of scene.tokens)if(token.pendingMove && !scene.events.some(e=>e.id===token.pendingMove.eventId))token.pendingMove=null;
+    for(const token of scene.tokens)if(token.pendingMove && (token.pendingMove.ownerIdAtStart!==token.ownerId || !scene.events.some(e=>e.id===token.pendingMove.eventId)))token.pendingMove=null;
   }
   return {tokenFields,sceneDefaults,profileFrom,move,handle,startTurn,nextTurn,turnPhase,hooks,projectToken,projectScene,importScene,afterConditions,afterStats};
 }
