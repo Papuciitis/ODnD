@@ -42,6 +42,7 @@
   const resourceNames = {hp: "Hit points", arcaneHealth: "Arcane Health", tempHP: "Temporary HP", block: "Block", tempBlock: "Temp Block"};
   let catalog;
   let dialogGeneration = 0;
+  let importRequest = 0, importClosingEditor = false;
   let dialogReturnFocus = null;
   const entries = new Map();
   function refreshCatalog() {
@@ -61,15 +62,17 @@
     for (const entry of catalog) entries.set(entry.entryId, entry);
   }
   refreshCatalog();
-  function withSections(keys, continuation, dialogRequest = false, {required = false} = {}) {
+  function withSections(keys, continuation, dialogRequest = false, {required = false, isCurrent = () => true} = {}) {
     if (!loader || keys.every(key => loader.isLoaded(key))) return continuation();
     const generation = dialogRequest ? ++dialogGeneration : null;
     notify("Loading rules…");
     return Promise.all(keys.map(key => loader.loadSection(key))).then(() => {
       refreshCatalog();
+      if (!isCurrent()) return;
       notify("Rules loaded.");
       if (!dialogRequest || generation === dialogGeneration) return continuation();
     }).catch(error => {
+      if (!isCurrent()) return;
       if(required)throw error;
       notify(error.message + (error.code === "RULES_UPDATED" ? " Use Reload latest rules when ready." : " Try the action again to retry."));
     });
@@ -872,11 +875,31 @@
 
   async function importBackup(file) {
     if (!file) return;
+    const request = ++importRequest, generation = ++dialogGeneration, owner = character.id;
+    const isCurrent = () => request === importRequest && generation === dialogGeneration && owner === character.id;
+    // The File is already captured. Consume the selection now so a canceled
+    // request can be retried without an old completion clearing a newer file.
+    byId("backup-input").value = "";
+    let adopting = false;
     try {
       if (file.size > 5 * 1024 * 1024) throw new Error("This file is too large. Choose a character JSON backup smaller than 5 MB.");
       const imported = State.importCharacter(await file.text());
-      if (loader) await withSections(referenceSections([imported]), () => {}, false, {required:true});
-      persist();
+      if (!isCurrent()) return;
+      if (loader) await withSections(referenceSections([imported]), () => {}, false, {required:true,isCurrent});
+      if (!isCurrent() || Wizard?.isOpen()) return;
+      // Flush while the outgoing sheet still owns its fields. Native close and
+      // removal can dispatch pending changes, so dispose of that editor before
+      // adopting the imported identity.
+      adopting = true;
+      flushAndPersist();
+      if (byId("editor-dialog").open) {
+        importClosingEditor = true;
+        try {
+          closeDialog();
+          byId("dialog-body").innerHTML = "";
+          byId("dialog-footer").innerHTML = "";
+        } finally { importClosingEditor = false; }
+      }
       imported.id = uid();
       library.push(imported);
       dialogGeneration++;
@@ -886,9 +909,7 @@
       const mismatch = imported.rulesVersion && imported.rulesVersion !== currentRules;
       notify(mismatch ? "Backup loaded with a different rules snapshot. Check your saved choices and bonuses." : "Backup loaded as a separate character.");
     } catch (error) {
-      notify(error.message || "This backup could not be read. Your current character is unchanged.");
-    } finally {
-      byId("backup-input").value = "";
+      if (request === importRequest && (adopting || isCurrent())) notify(error.message || "This backup could not be read. Your current character is unchanged.");
     }
   }
 
@@ -1225,6 +1246,7 @@
   for(const type of ['pointerup','pointercancel'])document.addEventListener(type,event=>Wizard?.handlePointerEnd(event),true);
   document.addEventListener('keydown',event=>Wizard?.handleKeyDown(event),true);
   document.addEventListener("input", event => {
+    if(importClosingEditor || event.target.isConnected === false)return;
     if(event.target.dataset.checkField!==undefined || event.target.dataset.checkSuggestion!==undefined || ['check-mode','check-damage','check-multiplier'].includes(event.target.id)){updateCheckField(event.target);return;}
     if(Wizard?.handleInput(event.target))return;
     if (event.target.id === "catalog-query") { catalogLimit = 30; renderCatalogResults(); return; }
@@ -1233,6 +1255,7 @@
     applyInput(event.target);
   });
   document.addEventListener("change", event => {
+    if(importClosingEditor || event.target.isConnected === false)return;
     if(event.target.dataset.checkField!==undefined || event.target.dataset.checkSuggestion!==undefined || ['check-mode','check-damage','check-multiplier'].includes(event.target.id)){updateCheckField(event.target);return;}
     if(event.target.matches('[data-rest-dice-pool]')){const pool=character.restDice.pools.find(pool=>pool.id===event.target.value);if(pool){character.restDice.selectedPool=pool.id;character.restDice.die=pool.die;commit();render();}return;}
     if(event.target.matches('[data-casting-class]')){if(values().castings.some(item=>item.classId===event.target.value)){(character.build.casting ||= {}).classId=event.target.value;commit();render();}return;}
@@ -1254,6 +1277,7 @@
     }
   });
   document.addEventListener("click", event => {
+    if(importClosingEditor || event.target.isConnected === false)return;
     const tab = event.target.closest("[data-tab]");
     if (tab) { switchTab(tab.dataset.tab, false); return; }
     const action = event.target.closest("[data-action]");
