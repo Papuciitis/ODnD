@@ -39,7 +39,7 @@ function lightingFixture(t,{dm=false,dispatch=async()=>({accepted:true})}={}){
   const commands=[],notices=[],token=new Element('section'),scene=new Element('section');
   const slate=Object.assign(Object.create(Slates.prototype),{getView:()=>view,connected:true,board:{scope:{server:'local',generation:1},scopeKey:'local-A-1'},tools:{getSelected:()=>selected},notify:(...args)=>notices.push(args),command:async action=>{commands.push(action);return dispatch(action);}});
   slate.mountLightControls(token,scene);
-  function sync(){slate.lightTools.setView(view,slate.board.scope);slate.lightTools.setConnected(slate.connected);slate.lightTools.selectToken(selected);}
+  function sync(){slate.updateLightControls();}
   sync();t.after(()=>{slate.lightTools.destroy();globalThis.document=previous;});
   return {slate,token,scene,commands,notices,sync,get view(){return view;},setView(next){view=next;},select(id){selected=id;sync();},replace(){view=structuredClone(view);view.id='B';slate.board.scope={server:'other',generation:2};slate.board.scopeKey='other-B-2';sync();},rangeInput:()=>token.all('input').find(row=>row.getAttribute('aria-label')==='Range for Unknown sight (ft)'),rangeForm:()=>token.all('form')[0]};
 }
@@ -75,6 +75,19 @@ test('detached light rows cannot target another selection or replacement room an
   held[0].reject(new Error('Abandoned light request'));await first;assert.equal(f.slate.lightTools.getState().pending,true);assert.deepEqual(f.notices,[]);
   held[1].resolve({accepted:true});await second;assert.equal(f.slate.lightTools.getState().pending,false);
   f.select(null);await current.onclick();assert.equal(f.commands.length,2,'A row captured for another selection cannot dispatch.');
+});
+
+for(const boundary of ['map replacement','geometry revision'])test(`same-room ${boundary} invalidates the old light form and refreshes a usable current form`,async t=>{
+  const f=lightingFixture(t,{dm:true}),old=f.scene.all('form').find(row=>row.id==='add-light-form');
+  old.all('input')[0].value='100';old.all('input')[1].value='150';old.all('input')[2].value='20';
+  const context=f.slate.lightContext();f.view.revision=2;f.view.log=[{text:'HP/chat only'}];f.view.scene.tokens[0].hp=4;f.sync();
+  assert.equal(f.scene.all('form').find(row=>row.id==='add-light-form'),old,'HP/chat preserves current placement input.');assert.equal(f.slate.lightContext(),context);
+  const next=structuredClone(f.view);if(boundary==='map replacement')next.scene.mapAsset='replacement-map';next.scene.spatialRevision++;f.setView(next);f.sync();
+  const current=f.scene.all('form').find(row=>row.id==='add-light-form');
+  await old.onsubmit({preventDefault(){}});assert.deepEqual(f.commands,[],'A retained old callback cannot place its old coordinates into current geometry.');
+  assert.notEqual(f.slate.lightContext(),context);assert.notEqual(current,old,'An otherwise identical empty map must still refresh its connected form.');
+  assert.equal(current.all('input')[2].value,'');current.all('input')[0].value='200';current.all('input')[1].value='250';current.all('input')[2].value='30';
+  await current.onsubmit({preventDefault(){}});assert.deepEqual(f.commands,[{type:'light.add',x:200,y:250,range:30}]);
 });
 
 for(const kind of ['chat','note']) {

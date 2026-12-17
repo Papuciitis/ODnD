@@ -112,7 +112,14 @@ export class Slates {
     if(!this.routeStrip)return;this.routeStrip.hidden=!state?.planning && !state?.pending;this.routeStatus.textContent=state?.pending?'Moving…':state?.label || 'Click the map to add waypoints.';
     this.routeMove.disabled=!this.connected || !state?.canSubmit;this.routeCancel.disabled=!!state?.pending;
   }
-  lightContext(){return JSON.stringify([this.board?.scopeKey,this.getView()?.id,this.getView()?.self.id,this.tools.getSelected()]);}
+  lightContext(){const view=this.getView(),scene=view?.scene;return JSON.stringify([this.board?.scopeKey,view?.id,view?.self.id,this.tools.getSelected(),scene?.mapAsset,scene?.width,scene?.height,scene?.gridSize,scene?.distancePerSquare,scene?.distanceUnit,scene?.spatialRevision]);}
+  updateLightControls(){
+    if(!this.lightTools)return;
+    this.lightTools.setView(this.getView(),this.board?.scope);this.lightTools.setConnected(this.connected);this.lightTools.selectToken(this.tools.getSelected());
+    // The controller intentionally deduplicates copied control state. Geometry
+    // still owns form coordinates even when empty-light state looks identical.
+    if(this.lightRenderedContext!==this.lightContext())this.renderLightControls();
+  }
   async lightAction(context,action){
     if(context!==this.lightContext() || !this.connected)return;
     try{return await action();}catch(error){if(context===this.lightContext())this.notify(error.message,true);}
@@ -126,6 +133,7 @@ export class Slates {
   }
   renderLightControls(state=this.lightTools.getState()){
     const disabled=!state.connected || state.pending,context=this.lightContext();
+    this.lightRenderedContext=context;
     const number=(parent,title,value,{min=0,max=999999}={})=>{
       const label=el('label','field',title),input=el('input');input.type='number';input.min=min;input.max=max;input.step='any';input.value=value==null?'':String(value);input.required=true;
       input.setAttribute('aria-label',title);input.disabled=disabled;label.append(input);parent.append(label);return input;
@@ -321,7 +329,7 @@ export class Slates {
     const view=this.getView();this.connected=connected;if(!view){this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);return;}
     const scope=view.id+'|'+view.self.id;
     if(this.notesRoom!==scope){this.resetSession();this.notesRoom=scope;this.editNote(null);this.chatInput.value='';}
-    this.lightTools?.setView(view,this.board?.scope);this.lightTools?.setConnected(connected);this.lightTools?.selectToken(this.tools.getSelected());
+    this.updateLightControls();
     const dm=view.self.role==='dm';this.chatInput.disabled=!connected;this.chatSend.disabled=!connected || !!this.chatBusy;
     this.renderWallControls();this.renderRouteControls();
     this.noteEditor.hidden=!dm;this.noteSave.disabled=!connected || !!this.noteBusy;

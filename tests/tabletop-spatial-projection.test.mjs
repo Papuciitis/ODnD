@@ -167,6 +167,55 @@ test('actual events, combat, logs, point areas and entering motion obey the same
   await assert.rejects(h.service.command(h.aKey,{type:'token.move',id:h.bToken,x:1125,y:225}),{status:403});
 });
 
+// Break: a visible public area reintroduces an absent source body or private binding through its trap metadata.
+test('visible nonowner traps omit withheld source references while GM, owner-known and visible-source controls retain them',async()=>{
+  const h=await fixture(),hidden=await add(h,'Controlled hidden trap source',425,225,{hidden:true});
+  const fields={name:'Public controlled area',shape:'circle',x:325,y:225,size:5,unit:'ft',hidden:false,tokenId:hidden,
+    sourceId:'PRIVATE-SOURCE-CANARY',sourceName:'PRIVATE-SOURCE-NAME',action:{type:'message',text:'Public area description'}};
+  const saved=await h.service.command(h.dmKey,{type:'trap.save',trap:fields}),trap=saved.scene.traps[0];
+  const a=await h.service.view(h.aKey),area=a.scene.traps.find(row=>row.id===trap.id);assert.ok(area,'The public area remains visible and usable.');
+  assert.equal(area.name,fields.name);assert.equal(area.action.text,fields.action.text);
+  for(const secret of [hidden,fields.sourceId,fields.sourceName])assert.equal(JSON.stringify(a).includes(secret),false,'The full nonowner view must omit withheld source metadata.');
+  const dm=await h.service.view(h.dmKey);for(const field of ['tokenId','sourceId','sourceName'])assert.equal(dm.scene.traps[0][field],fields[field]);
+  await h.service.command(h.dmKey,{type:'token.update',id:hidden,hidden:false});
+  const visible=(await h.service.view(h.aKey)).scene.traps.find(row=>row.id===trap.id);for(const field of ['tokenId','sourceId','sourceName'])assert.equal(visible[field],fields[field],'A legitimately visible source retains its existing public relationship.');
+  const ownFields={...fields,id:undefined,tokenId:h.aToken,name:'Owner-known controlled area'};
+  const own=await h.service.command(h.aKey,{type:'trap.save',trap:ownFields}),ownTrap=own.scene.traps.find(row=>row.name===ownFields.name);assert.ok(ownTrap);
+  await h.service.command(h.dmKey,{type:'token.update',id:h.aToken,hidden:true});
+  const ownerKnown=(await h.service.view(h.aKey)).scene.traps.find(row=>row.id===ownTrap.id);assert.ok(ownerKnown,'Explicit owner-known data remains available without revealing a hidden body.');
+  for(const field of ['tokenId','sourceId','sourceName'])assert.equal(ownerKnown[field],ownFields[field]);
+});
+
+// Break: one fog Set per visible token consumes CPU even for idle snapshots, instead of one lazy per-read membership.
+test('fog membership is lazy and shared across actual multiple motions and an owned pending route in one projection',async()=>{
+  const storage=new MemoryStore(),service=new RoomService(storage),created=await service.create('0123456789abcdef','Controlled fog allocation','GM'),key='f'.repeat(64);
+  const player=await service.join(key,'Controlled route owner'),actor={id:player.self.id,role:'player'},own=player.scene.tokens.find(row=>row.ownerId===actor.id).id;
+  await service.command(created.key,{type:'fog.all',reveal:true});
+  function measured(room,who=actor){
+    const NativeSet=globalThis.Set;let allocations=0;
+    globalThis.Set=class extends NativeSet {constructor(iterable){super(iterable);if(iterable===room.scene.fog.revealed)allocations++;}};
+    try{return {view:service.project(room,who),get allocations(){return allocations;}};}finally{globalThis.Set=NativeSet;}
+  }
+  let room=await service.read();assert.ok(room.scene.tokens.every(row=>!row.motion && !row.pendingMove));
+  assert.equal(measured(room).allocations,0,'An idle player projection must allocate no route fog membership.');
+  const npc=room.scene.tokens.find(row=>!row.hidden && !row.ownerId);
+  await service.command(created.key,{type:'token.move',id:npc.id,x:425,y:525});
+  for(let i=0;i<8;i++){
+    const added=await service.command(created.key,{type:'token.add',token:{name:'Controlled allocation mover '+i,x:225+i*50,y:725}}),mover=added.scene.tokens.at(-1);
+    await service.command(created.key,{type:'token.move',id:mover.id,x:mover.x,y:775});
+  }
+  await service.command(key,{type:'token.move',id:own,x:325,y:525});
+  await service.command(created.key,{type:'trap.save',trap:{shape:'circle',x:625,y:525,size:2.5,unit:'ft',hidden:true,revealOnTrigger:false,action:{type:'message',text:'Controlled pending route'}}});
+  await service.command(key,{type:'token.move',id:own,x:825,y:525});room=await service.read();
+  assert.ok(room.scene.tokens.filter(row=>row.motion).length>=10);assert.ok(room.scene.tokens.find(row=>row.id===own).pendingMove);
+  const expected=service.project(room,actor),actual=measured(room);assert.equal(actual.allocations,1,'All real motion and continuation checks in one view share one lazy fog Set.');assert.deepEqual(actual.view,expected);
+  const projected=body(actual.view,own);assert.ok(projected.motion);assert.ok(projected.pendingMove.points);assert.equal(projected.pendingMove.destination.x,825);
+  assert.equal(measured(room,{id:'dm',role:'dm'}).allocations,0);
+  room=structuredClone(room);room.scene.fog.enabled=false;assert.equal(measured(room).allocations,0,'Fog-disabled paths need no membership allocation.');
+  room.scene.fog.enabled=true;room.scene.fog.revealed=[];const concealed=measured(room).view;
+  assert.equal(body(concealed,own).motion,null);assert.equal(body(concealed,own).pendingMove.paused,true);assert.equal(body(concealed,own).pendingMove.points,undefined);
+});
+
 // Break: projection creates a cache per read, backups serialize the DTO, or HP/chat rebuild the immutable index.
 test('RoomService owns one bounded visibility cache and reuses geometry and warm physical answers without persistence',async()=>{
   const h=await fixture({wall:true});await add(h,'Controlled same-side memo target',425,225);

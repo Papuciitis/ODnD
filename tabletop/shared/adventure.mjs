@@ -382,15 +382,24 @@ export function createAdventure(api){
     }
     return false;
   }
-  function projectToken(token,actor,visible,scene,visibility){
+  function routeVisibility(scene,visibility){
+    let revealed;
+    // One ephemeral route predicate per projection. Idle tokens, disabled fog
+    // and conservatively omitted routes never allocate fog membership.
+    return points=>{
+      if(scene.ambient==='darkness' || scene.walls?.length || !visibility.dto.observers.length || !points.every(point=>visibility.canSeePoint(point)))return false;
+      if(!scene.fog.enabled)return true;
+      revealed ??= new Set(scene.fog.revealed);
+      return points.every((point,i)=>routeCells(i?points[i-1]:point,point,scene).every(cell=>revealed.has(cell)));
+    };
+  }
+  function projectToken(token,actor,visible,scene,routeVisible){
     const status=movementStatus(token,scene);token.travelState=status;
     if(!visible){token.movementProfile=null;token.movementOverrides=null;token.mobilityGrantTimer=null;token.travelState={mode:status.mode,z:status.z,paused:status.paused,blocked:status.blocked,reason:status.reason,turnLocked:status.turnLocked,spent:status.spent,remaining:null,capacity:null,speed:null};}
     if(actor.role!=='dm'){
       // Animation/continuation metadata is optional. Only retain continuous paths
       // in the cheaply provable ordinary daylight domain; endpoint checks cannot
       // prove a segment through disjoint light pools or wall shadows.
-      const revealed=new Set(scene.fog.revealed),routeVisible=points=>scene.ambient!=='darkness' && !scene.walls?.length && !!visibility?.dto.observers.length &&
-        points.every(point=>visibility.canSeePoint(point)) && (!scene.fog.enabled || points.every((point,i)=>routeCells(i?points[i-1]:point,point,scene).every(cell=>revealed.has(cell))));
       if(token.pendingMove && (token.ownerId!==actor.id || token.pendingMove.ownerIdAtStart!==actor.id || !routeVisible([...token.pendingMove.points,token.pendingMove.destination])))token.pendingMove={eventId:token.pendingMove.eventId,paused:true};
       if(token.pendingMove)delete token.pendingMove.ignored;
       if(token.motion && !routeVisible(token.motion.points))token.motion=null;
@@ -413,6 +422,7 @@ export function createAdventure(api){
   }
   function projectScene(scene,actor,visibleIds,visibility){
     const dm=actor.role==='dm';scene.traps=scene.traps.filter(trap=>dm || trap.ownerId===actor.id || !trap.hidden && !trap.pending && visibility.canSeePoint(trap));
+    for(const trap of scene.traps)if(!dm && trap.ownerId!==actor.id && trap.tokenId && !visibleIds.has(trap.tokenId))for(const field of ['tokenId','sourceId','sourceName'])delete trap[field];
     scene.pings=scene.pings.filter(ping=>ping.expires>Date.now() && (dm || api.isRevealed(scene,ping.x,ping.y)));
     scene.effects=scene.effects.filter(effect=>dm || scene.tokens.some(t=>t.id===effect.tokenId && t.ownerId===actor.id));
     scene.events=scene.events.filter(e=>dm || visibleIds.has(e.tokenId)).map(e=>{
@@ -447,5 +457,5 @@ export function createAdventure(api){
     }
     for(const token of scene.tokens)if(token.pendingMove && (token.pendingMove.ownerIdAtStart!==token.ownerId || !scene.events.some(e=>e.id===token.pendingMove.eventId)))token.pendingMove=null;
   }
-  return {tokenFields,sceneDefaults,profileFrom,move,handle,startTurn,nextTurn,turnPhase,hooks,projectToken,projectScene,importScene,afterConditions,afterStats};
+  return {tokenFields,sceneDefaults,profileFrom,move,handle,startTurn,nextTurn,turnPhase,hooks,routeVisibility,projectToken,projectScene,importScene,afterConditions,afterStats};
 }

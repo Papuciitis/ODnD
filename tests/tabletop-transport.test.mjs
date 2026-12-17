@@ -138,6 +138,8 @@ test('HTTP, real WebSocket and saved preview redact an entering token’s hidden
     await command({type:'token.move',id:far.id,x:1425,y:725});
     const lamp={id:'transport-private-record',activationId:'transport-private-activation',kind:'light',range:{mode:'feet',feet:20},operation:'grant',activation:'automatic',sourceName:'Transport private lamp',sourceType:'inventory',binding:{id:'transport-private-item',entryId:'transport-private-entry'}};
     const carrierAdded=await command({type:'token.add',token:{name:'Transport invisible carrier',x:325,y:425,conditions:[{id:'invisible'}],spatialProfile:{lightSources:[lamp]}}}),carrier=carrierAdded.scene.tokens.at(-1);
+    const hiddenAdded=await command({type:'token.add',token:{name:'Transport withheld area source',x:425,y:225,hidden:true}}),withheldSource=hiddenAdded.scene.tokens.at(-1);
+    const publicAdded=await command({type:'trap.save',trap:{name:'Transport public area',shape:'circle',x:325,y:225,size:5,unit:'ft',hidden:false,tokenId:withheldSource.id,sourceId:'TRANSPORT-PRIVATE-SOURCE',sourceName:'TRANSPORT-PRIVATE-SOURCE-NAME',action:{type:'message',text:'Transport public area description'}}}),publicArea=publicAdded.scene.traps.at(-1);
     const entryHazard=await command({type:'trap.save',trap:{shape:'circle',x:625,y:425,size:2.5,unit:'ft',hidden:true,revealOnTrigger:false,name:'Transport hidden entry hazard',action:{type:'message',text:'Private entry'}}}),entryTrap=entryHazard.scene.traps.at(-1);
     const entered=await command({type:'token.move',id:npc.id,x:525,y:425});
     const wsEntered=await socket.until(message=>message.view?.revision===entered.revision),httpEntered=await (await api(app.url,`/api/rooms/${id}/view`,{key:guestKey})).json();
@@ -147,7 +149,8 @@ test('HTTP, real WebSocket and saved preview redact an entering token’s hidden
       assert.equal(result.scene.vision.overview,false);assert.equal(result.scene.vision.ambient,'darkness');
       const visible=result.scene.tokens.find(row=>row.id===npc.id);assert(visible);assert.equal(visible.motion,null);assert.equal(visible.pendingMove.paused,true);assert.equal(visible.pendingMove.points,undefined);
       assert(!result.scene.tokens.some(row=>row.id===carrier.id || row.id===far.id));assert(!result.scene.templates.some(row=>row.x>800));
-      const text=JSON.stringify(result);for(const secret of [far.id,carrier.id,entryTrap.id,'Transport hidden entry hazard'])assert(!text.includes(secret),secret);
+      const text=JSON.stringify(result);for(const secret of [far.id,carrier.id,entryTrap.id,withheldSource.id,'TRANSPORT-PRIVATE-SOURCE','TRANSPORT-PRIVATE-SOURCE-NAME','Transport hidden entry hazard'])assert(!text.includes(secret),secret);
+      const area=result.scene.traps.find(row=>row.id===publicArea.id);assert(area);assert.equal(area.name,'Transport public area');assert.equal(area.action.text,'Transport public area description');
       const dto=JSON.stringify(result.scene.vision);for(const secret of [carrier.id,lamp.id,lamp.activationId,lamp.binding.id,lamp.binding.entryId,lamp.sourceName])assert(!dto.includes(secret),secret);
       assert(result.scene.vision.lights.some(row=>row.x===325 && row.y===425 && row.radius===200));
     }
