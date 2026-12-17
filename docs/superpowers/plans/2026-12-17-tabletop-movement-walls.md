@@ -59,11 +59,11 @@
 
 **Interfaces:** Extend `token.move` with bounded `points` and `expectedSpatialRevision`; legacy destination callers become one-leg routes. Extend `pendingMove` with its remaining route and `motion` with accepted route points. Server permissions precede force handling.
 
-- [ ] Write tests proving every leg receives current fog/footprint/collision/cost/trap checks, player-forged force fails, Ethereal/DM force retain their explicit exceptions, and resumed routes stop safely after a wall edit without losing a resolved event.
-- [ ] Run `node --test tests/tabletop-wall-movement.test.mjs`; confirm missing polyline/collision behavior fails.
-- [ ] Replay legs through existing Adventure movement/events and retain ordered remaining segments. Animate accepted segments only; redact motion that exposes unseen areas to its recipient.
-- [ ] Run movement, event and privacy tests, including a changed wall between preview and commit and a changed owner during a pending route. An entity entering sight from unseen space must not disclose its old origin, hidden waypoints or pending route through HTTP, WebSocket or saved-preview motion.
-- [ ] Commit authoritative route replay.
+- [x] Write tests proving every leg receives current fog/footprint/collision/cost/trap checks, player-forged force fails, Ethereal/DM force retain their explicit exceptions, and resumed routes stop safely after a wall edit without losing a resolved event.
+- [x] Run `node --test tests/tabletop-wall-movement.test.mjs`; confirm missing polyline/collision behavior fails.
+- [x] Replay legs through existing Adventure movement/events and retain ordered remaining segments. Animate accepted segments only; redact motion that exposes unseen areas to its recipient.
+- [x] Run movement, event and privacy tests, including a changed wall between preview and commit and a changed owner during a pending route. An entity entering sight from unseen space must not disclose its old origin, hidden waypoints or pending route through HTTP, WebSocket or saved-preview motion.
+- [x] Commit authoritative route replay.
 
 ### Task 4: GM wall tools, route drafts and normal occlusion
 
