@@ -35,11 +35,11 @@
 
 **Interfaces:** `createSpatialIndex({walls,bounds,revision})`; `firstWallContact(index,{from,to,radius})`; `rayHit(index,{origin,direction,maxDistance})`; `lineOfSight(index,from,to)`; `clipPath(points,{segmentIndex,t})`; `normalizeRoute({scene,token,start,points,altitudeOnly})`; `evaluateRoute({scene,token,start,points,footprint,metric,multiplier,remaining,force,wallPassage}) -> {points,cost,stop}`. `token.size` selects the existing full/half-grid snapping policy; never derive snapping from a decorative radius. `stop` is null or `{segmentIndex,t,point,reason}`. Geometry has no DOM, storage, actor or event effects. The server derives force/wallPassage from current authority/capabilities.
 
-- [ ] Write tests for a wall from `(20,0)` to `(20,40)`: a route `(10,10)→(30,10)` is blocked, normal LOS is false, and a route parallel at footprint-radius clearance is allowed. Cover joined corners, exact-width gaps, Tiny/Large bodies, zero-length legs and metric/unit conversion.
-- [ ] Run `node --test tests/tabletop-spatial-geometry.test.mjs tests/tabletop-route-preview.test.mjs`; confirm missing APIs fail.
-- [ ] Implement the indexed primitives and pure leg-by-leg evaluator, preserving current distance math. Bound indices and reject nonfinite geometry.
-- [ ] Run the two files; require all cases to pass and candidate-segment counts to remain bounded under 512 walls.
-- [ ] Commit this independently testable geometry unit.
+- [x] Write tests for a wall from `(20,0)` to `(20,40)`: a route `(10,10)→(30,10)` is blocked, normal LOS is false, and a route parallel at footprint-radius clearance is allowed. Cover joined corners, exact-width gaps, Tiny/Large bodies, zero-length legs and metric/unit conversion.
+- [x] Run `node --test tests/tabletop-spatial-geometry.test.mjs tests/tabletop-route-preview.test.mjs`; confirm missing APIs fail.
+- [x] Implement the indexed primitives and pure leg-by-leg evaluator, preserving current distance math. Bound indices and reject nonfinite geometry.
+- [x] Run the two files; require all cases to pass and candidate-segment counts to remain bounded under 512 walls.
+- [x] Commit this independently testable geometry unit.
 
 ### Task 2: Wall state, permissions and persistence
 
