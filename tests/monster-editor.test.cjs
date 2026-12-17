@@ -41,10 +41,76 @@ function popupEditor(entry=creature(),withViews=false){
   for(const name of ['popup-dismissal.js',...(withViews?['monster-views.js']:[]),'monster-editor.js']){const file=path.join(__dirname,'..','web',name);if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:name});}
   const section={key:'monsters',entries:[entry]},editor=context.MonsterEditor;editor.apply(section);
   const opener=document.createElement('button');opener.textContent='Edit statblock';document.body.append(opener);opener.focus();let changes=0;
-  const open=()=>{editor.open(section,section.entries[0],()=>changes++);return document.querySelector('dialog.monster-editor-dialog');};
+  const open=(original=section.entries[0],duplicate=false)=>{editor.open(section,original,()=>changes++,duplicate);return document.querySelector('dialog.monster-editor-dialog');};
   return {context,document,storage,section,editor,opener,open,created,changes:()=>changes};
 }
 function popupGesture(target,start={clientX:0,clientY:0},end=start){target.dispatch('pointerdown',{button:0,pointerId:1,...start});target.dispatch('pointerup',{button:0,pointerId:1,...end});target.dispatch('click',{button:0,...end});}
+const editorField=(dialog,title)=>dialog.querySelectorAll('label').find(node=>node._text===title).querySelector('input');
+function assertStaleEditorRejected(h,dialog,draftHp){
+  const entries=copy(h.section.entries),backup=copy(h.editor.backup()),stored=[...h.storage];
+  dialog.querySelector('form').dispatch('submit');
+  assert.equal(dialog.open,true,'a conflicting save keeps the draft dialog open');assert.equal(dialog.isConnected,true);
+  assert.equal(editorField(dialog,'Hit points').value,draftHp,'the unsaved field stays available');
+  assert.deepEqual(copy(h.section.entries),entries,'a stale draft must not replace the current monster');
+  assert.deepEqual(copy(h.editor.backup()),backup);assert.deepEqual([...h.storage],stored,'the latest persisted edits remain intact');
+  assert.equal(h.changes(),0,'a rejected save does not publish an editor change');
+  assert.match(dialog.querySelector('.monster-editor-message').textContent,/changed|newer/i);
+  assert.match(dialog.querySelector('.monster-editor-message').textContent,/draft|kept/i);
+}
+
+for(const kind of ['source','backup'])test('monster editor rejects a same-entry '+kind+' import completed after opening',()=>{
+  const h=popupEditor(),dialog=h.open();editorField(dialog,'Hit points').value='30';
+  if(kind==='source')h.editor.importCollection({section:'monsters',entries:[{id:'guard',name:'Guard',group:'Humanoids',hp:99,ac:18,notes:'New imported rule.'}]},h.section,guards);
+  else h.editor.importBackup({kind:'vara.monster-browser-edits',version:1,changes:[{key:'id:guard',mode:'override',entry:{...creature(),details:{...creature().details,hp:99,ac:18,notes:'New imported rule.'}}}]},h.section);
+  assert.equal(h.section.entries[0].details.ac,18);assert.equal(h.section.entries[0].details.notes,'New imported rule.');
+  assertStaleEditorRejected(h,dialog,'30');
+});
+
+test('monster editor rejects a same-entry reset after opening an edited version',()=>{
+  const h=popupEditor();h.editor.save(h.section,h.section.entries[0],{...creature(),details:{...creature().details,hp:'55',ac:'16'}});
+  const dialog=h.open();editorField(dialog,'Hit points').value='30';h.editor.reset(h.section,h.section.entries[0]);
+  assert.equal(h.section.entries[0].details.hp,'20 (3d8 + 6)');assertStaleEditorRejected(h,dialog,'30');
+});
+
+test('monster editor cannot recreate a browser monster removed after opening',()=>{
+  const h=popupEditor(),added=h.editor.save(h.section,null,{name:'Local wisp',group:'Custom monsters',details:{hp:'8'}}),dialog=h.open(added);
+  editorField(dialog,'Hit points').value='30';h.editor.reset(h.section,added);
+  assert.equal(h.section.entries.some(row=>row.name==='Local wisp'),false);assertStaleEditorRejected(h,dialog,'30');
+});
+
+test('monster editor accepts an entry restored to its opening values after an import',()=>{
+  const h=popupEditor(),opening=copy(h.editor.sourceCollection(h.section,guards)),dialog=h.open();editorField(dialog,'Hit points').value='30';
+  h.editor.importCollection({section:'monsters',entries:[{id:'guard',name:'Guard',group:'Humanoids',hp:99}]},h.section,guards);
+  h.editor.importCollection(opening,h.section,guards);dialog.querySelector('form').dispatch('submit');
+  assert.equal(dialog.open,false);assert.equal(h.changes(),1);assert.equal(h.section.entries[0].details.hp,'30');assert.equal(h.section.entries[0].details.ac,'12');
+});
+
+test('monster editor accepts a semantic no-op compact source reimport with reordered properties',()=>{
+  const h=popupEditor(compactCreature()),dialog=h.open();editorField(dialog,'Hit points').value='30';
+  const reverse=value=>Array.isArray(value)?value.map(reverse):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).reverse().map(([key,row])=>[key,reverse(row)])):value;
+  h.editor.importCollection(reverse(copy(h.editor.sourceCollection(h.section,guards))),h.section,guards);
+  dialog.querySelector('form').dispatch('submit');
+  assert.equal(dialog.open,false,'unchanged source semantics must not cause an editor conflict');assert.equal(h.changes(),1);
+  const raw=copy(h.editor.sourceCollection(h.section,guards).entries[0]);assert.equal(raw.hp,'30');assert.equal(raw.ac,12);assert.equal(raw.abilities.str,16);
+});
+
+for(const kind of ['import','reset'])test('monster editor accepts an unrelated peer '+kind+' while its own draft is open',()=>{
+  const h=popupEditor();h.section.entries.push(copy(peer));h.editor.apply(h.section);
+  if(kind==='reset')h.editor.save(h.section,h.section.entries[1],{...peer,details:{...peer.details,hp:55}});
+  const dialog=h.open();editorField(dialog,'Hit points').value='30';
+  if(kind==='import')h.editor.importCollection({section:'monsters',entries:[{id:'captain',name:'Watch captain',group:'Humanoids',hp:55}]},h.section,guards);
+  else h.editor.reset(h.section,h.section.entries[1]);
+  dialog.querySelector('form').dispatch('submit');
+  assert.equal(dialog.open,false);assert.equal(h.changes(),1);assert.equal(h.section.entries[0].details.hp,'30');assert.equal(h.section.entries[1].details.hp,kind==='import'?55:25);
+});
+
+for(const duplicate of [false,true])test('monster editor '+(duplicate?'duplicate':'new')+' drafts survive an existing entry import',()=>{
+  const h=popupEditor(),dialog=h.open(duplicate?h.section.entries[0]:null,duplicate);editorField(dialog,'Name').value=duplicate?'Guard copy':'New watcher';editorField(dialog,'Hit points').value='30';
+  h.editor.importCollection({section:'monsters',entries:[{id:'guard',name:'Guard',group:'Humanoids',hp:99,ac:18}]},h.section,guards);
+  dialog.querySelector('form').dispatch('submit');
+  assert.equal(dialog.open,false);assert.equal(h.changes(),1);assert.equal(h.section.entries[0].details.hp,99);assert.equal(h.section.entries[0].details.ac,18);
+  assert.equal(h.section.entries.find(row=>row.name===(duplicate?'Guard copy':'New watcher')).details.hp,'30');
+});
 
 test('monster-editor renders one complete initial preview after populating every action field',()=>{
   const source=creature();Object.assign(source.details,{cr:'7',traits:[{name:'Alert',description:'Cannot be surprised.'},{name:'Steady',description:'Holds the line.'}],reactions:[{name:'Parry',description:'Raises its shield.'}],legendary_actions:[{name:'Advance',description:'Moves 10 feet.'}]});

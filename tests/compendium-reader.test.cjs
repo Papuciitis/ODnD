@@ -1278,6 +1278,49 @@ test('monster authoring refreshes the catalog, persists, exports YAML, and leave
   assert.doesNotMatch(h.reader.textContent, /Discard this/);
 });
 
+test('a source import finishing after navigation cannot be overwritten by an older open monster draft',async()=>{
+  const original={...entry('Import guard','Import fixtures',{id:'reader_import_guard',meta:'Medium humanoid',hp:'20',ac:'12',notes:'Original note.'}),source:'monsters/guards.yaml'};
+  const before=JSON.stringify(original),storage=new Map(),h=boot({monsters:[original]},'',{storage});
+  await h.route('#section=monsters&view=list');
+  const file=h.reader.querySelector('.monster-tools').querySelectorAll('input').find(node=>node.type==='file'&&node.accept.includes('yaml'));
+  const reading=deferred();file.files=[{name:'guards.yaml',text:()=>reading.promise}];file.dispatch('change');
+  await h.route('#section=monsters&entry=Import+guard&group=Import+fixtures');
+  h.reader.querySelector('.monster-entry-menu').querySelector('summary').click();
+  h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
+  const dialog=h.document.querySelector('.monster-editor-dialog'),hp=dialog.querySelectorAll('label').find(label=>label._text==='Hit points').querySelector('input');
+  hp.value='30';dialog.querySelector('form').dispatch('input');
+  reading.resolve(h.context.MonsterEditor.stringifyYaml({section:'monsters',entries:[{name:'Import guard',group:'Import fixtures',id:'reader_import_guard',meta:'Medium humanoid',hp:'99',ac:'18',notes:'Imported note.'}]}));
+  await settle();await settle();
+  const current=()=>h.sections.find(section=>section.key==='monsters').entries.find(row=>row.name==='Import guard').details;
+  assert.equal(current().hp,'99');assert.equal(current().ac,'18');assert.equal(current().notes,'Imported note.');
+  const importedStorage=[...storage],importedBackup=JSON.stringify(h.context.MonsterEditor.backup());
+  dialog.querySelector('form').dispatch('submit');await settle();
+  assert.equal(dialog.isConnected,true,'the stale editor stays open with its unsaved draft');assert.equal(dialog.open,true);assert.equal(hp.value,'30');
+  assert.match(dialog.querySelector('.monster-editor-message').textContent,/changed|newer/i);
+  assert.deepEqual([...storage],importedStorage,'submitting a stale draft cannot rewrite the successful import');
+  assert.equal(JSON.stringify(h.context.MonsterEditor.backup()),importedBackup);assert.equal(current().hp,'99');assert.equal(current().ac,'18');assert.equal(current().notes,'Imported note.');
+  assert.equal(JSON.stringify(original),before,'browser edits never mutate the published fixture');
+});
+
+test('a confirmed global feedback reset after navigation invalidates the earlier toolbar file read',async()=>{
+  const draft={...entry('Pending import probe','Fixture drafts',{review_status:'draft',effect:'Complete rules.'}),source:'reviews/probe.yaml'};
+  const storage=new Map(),h=boot({'geomancy-review':[draft],items:[entry('Probe rope','Gear')]},'',{storage});
+  let confirmations=0;h.context.confirm=()=>{confirmations++;return true;};
+  await h.route('#section=geomancy-review');
+  const file=h.reader.querySelector('.review-feedback-toolbar').querySelectorAll('input').find(node=>node.type==='file'),reading=deferred();
+  const backup={kind:'vara.pending-review-feedback',version:2,records:[{source:draft.source,group:draft.group,name:draft.name,decision:'approved',notes:'Pre-reset imported note'}],requests:[]};
+  h.context.ReviewFeedback.importBackup(backup);
+  file.files=[{name:'feedback.json',text:()=>reading.promise}];file.dispatch('change');
+  await h.route('#section=items');
+  h.document.getElementById('dev-feedback').querySelectorAll('button').find(button=>button.textContent==='Reset').click();
+  assert.equal(confirmations,1);assert.equal(h.context.ReviewFeedback.backup().records.length,0);
+  const resetStorage=[...storage],resetStatus=h.document.getElementById('dev-feedback').textContent;
+  reading.resolve(JSON.stringify(backup));await settle();await settle();
+  assert.equal(h.context.ReviewFeedback.backup().records.length,0,'the detached old toolbar cannot undo a later global reset');
+  assert.deepEqual([...storage],resetStorage);assert.equal(h.document.getElementById('dev-feedback').textContent,resetStatus);
+  assert.equal(h.hash,'#section=items');assert.equal(h.reader.querySelector('h1').textContent,'Items');
+});
+
 test('editing one browser statblock field leaves untouched numeric and authored details intact in its family export',async()=>{
   const creature={...entry('Watch captain','Guard',{id:'watch-captain',ac:14,hp:20,abilities:{str:12},desc:'Stands watch.',
     actions:[{name:'Spear',description:'Deals damage.',block_dc:0,attack_bonus:3}],material_options:[{id:'one',name:'Stone',cost_gp:10}],
