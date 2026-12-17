@@ -88,7 +88,12 @@
     const light = has(properties(entry), "light");
     return trainingClauses(context.proficiencies?.weapons).some(declaration => {
       const clause = declaration.replace(/^all\s+/, "");
-      if (names.some(name => singular(name) === singular(clause)) || groups.includes(clause)) return true;
+      if (names.some(name => singular(name) === singular(clause))) return true;
+      const qualified=clause.match(/^(simple|martial)\s+(.+)$/);
+      if (qualified && !/^(?:light )?weapons$/.test(qualified[2]) && groups.some(group=>group===clause || group===qualified[2])) {
+        return lower(entry.details?.type)===qualified[1];
+      }
+      if (groups.includes(clause)) return true;
       if (/^thrown weapons?$/.test(clause)) {
         return has(properties(entry), "throw") || groups.some(group => /^thrown\b/.test(group));
       }

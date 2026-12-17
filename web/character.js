@@ -427,6 +427,7 @@
     document.querySelectorAll("[data-effective-score]").forEach(node=>{node.textContent=d.abilities[node.dataset.effectiveScore];});
     document.querySelectorAll("[data-pool-maximum]").forEach(node=>{node.textContent=character.resources[node.dataset.poolMaximum].max;});
     document.querySelectorAll('[data-proficiency-current]').forEach(node=>{node.innerHTML=proficiencySummary(node.dataset.proficiencyCurrent,d);});
+    refreshProficiencyPickers(d);
     document.querySelectorAll("[data-training-save], [data-training-skill]").forEach(node=>{
       const rank=node.dataset.trainingSave?Number(!!d.saves[node.dataset.trainingSave]):d.skillRanks[node.dataset.trainingSkill]||0;
       node.className="training-mark"+(rank?" trained":"")+(rank===2?" expert":"");
@@ -680,47 +681,89 @@
     }).join("");
   }
 
-  function proficiencyChoices(key) {
-    const equipment=globalThis.CharacterEquipment,items=catalog.filter(entry=>entry.section==='items'),groups=[],seen=new Set();
-    const add=(label,terms,accept=()=>true)=>{
-      const values=terms.filter(term=>{
-        const id=String(term || '').normalize('NFC').trim().toLowerCase();
-        if(!id || seen.has(id) || !accept(term))return false;
-        seen.add(id);return true;
-      });
-      if(values.length)groups.push({label,values});
+  function proficiencyTerm(value) {
+    return String(value || '').normalize('NFC').trim().toLowerCase().replace(/\barmour\b/g,'armor');
+  }
+
+  function proficiencyChoices(key,derived=values()) {
+    const equipment=globalThis.CharacterEquipment,items=catalog.filter(entry=>entry.section==='items'),groups=new Map(),seen=new Set(),trained=new Map();
+    const add=(label,term,members,accepted=true)=>{
+      const id=proficiencyTerm(term);
+      if(!id || seen.has(id) || !accepted || !members.length)return;
+      seen.add(id);
+      const custom=!members.every(entry=>trained.get(entry)),groupId=(custom?'custom:':'current:')+label;
+      if(!groups.has(groupId))groups.set(groupId,{label:(custom?'Custom exception':'Current training')+' — '+label,values:[],custom});
+      groups.get(groupId).values.push(term);
     };
+    const collect=(map,term,entry,path)=>{
+      const id=proficiencyTerm(term);
+      if(!map.has(id))map.set(id,{term,members:[],paths:new Set()});
+      const row=map.get(id);row.members.push(entry);row.paths.add(path);
+    };
+    const ordered=map=>[...map.values()].sort((a,b)=>compareText(a.term,b.term));
     if(key==='weapons'){
-      const tree=globalThis.ItemViews.weaponTree(items),families=tree.flatMap(kind=>kind.children.flatMap(range=>range.children)),weapons=families.flatMap(group=>group.entries);
-      const byGroup=new Map(families.map(group=>[group.title,group.entries[0]])),byName=new Map(weapons.map(entry=>[entry.name,entry]));
-      const supports=term=>weapons.some(entry=>equipment.weaponTrained(entry,{}, {proficiencies:{weapons:term}}));
+      const tree=globalThis.ItemViews.weaponTree(items),weapons=[],byGroup=new Map(),byName=new Map();
       const trains=(entry,term)=>equipment.weaponTrained(entry,{}, {proficiencies:{weapons:term}});
-      add('Weapon categories',['All weapons',...tree.filter(kind=>['simple','martial'].includes(kind.key)).map(kind=>kind.title),'Thrown weapons'],supports);
-      add('Weapon groups',[...byGroup.keys()].sort(compareText),term=>trains(byGroup.get(term),term));
-      add('Individual weapons',weapons.map(entry=>entry.name).sort(compareText),term=>trains(byName.get(term),term));
+      for(const kind of tree)for(const range of kind.children)for(const family of range.children)for(const entry of family.entries){
+        const scope=kind.title+' / '+range.title;
+        weapons.push(entry);trained.set(entry,equipment.weaponTrained(entry,{},derived));
+        collect(byGroup,family.title,entry,scope);
+        collect(byName,entry.name,entry,scope+' / '+family.title);
+      }
+      add('Weapon categories','All weapons',weapons,weapons.length>0&&trains(weapons[0],'All weapons'));
+      for(const kind of tree.filter(kind=>['simple','martial'].includes(kind.key))){
+        const members=kind.children.flatMap(range=>range.children.flatMap(family=>family.entries));
+        add('Weapon categories',kind.title,members,trains(members[0],kind.title));
+      }
+      add('Weapon categories','Thrown weapons',weapons.filter(entry=>trains(entry,'Thrown weapons')));
+      for(const row of ordered(byGroup))add('Weapon groups / '+[...row.paths].join(' + '),row.term,row.members,trains(row.members[0],row.term));
+      for(const row of ordered(byName))add([...row.paths].join(' + '),row.term,row.members,trains(row.members[0],row.term));
     }else if(key==='armor'){
-      const armor=items.filter(entry=>globalThis.ItemViews.category(entry)==='armor-shields');
-      const byGroup=new Map(armor.map(entry=>[entry.group,entry])),byName=new Map(armor.map(entry=>[entry.name,entry]));
-      const supports=term=>armor.some(entry=>equipment.defenseTrained(entry,{proficiencies:{armor:term}}));
-      add('Armor and shield categories',['All armor','All shields',...[...byGroup.keys()].sort(compareText)],term=>['All armor','All shields'].includes(term)?supports(term):equipment.defenseTrained(byGroup.get(term),{proficiencies:{armor:term}}));
-      add('Individual armor and shields',armor.map(entry=>entry.name).sort(compareText),term=>equipment.defenseTrained(byName.get(term),{proficiencies:{armor:term}}));
-    }else if(key==='tools')add('Tools',items.filter(entry=>/^tools$/i.test(entry.group || '')).map(entry=>entry.name).sort(compareText));
-    return groups;
+      const armor=items.filter(entry=>globalThis.ItemViews.category(entry)==='armor-shields'),byGroup=new Map(),byName=new Map();
+      const trains=(entry,term)=>equipment.defenseTrained(entry,{proficiencies:{armor:term}});
+      for(const entry of armor){
+        trained.set(entry,equipment.defenseTrained(entry,derived));
+        collect(byGroup,entry.group,entry,entry.group);
+        collect(byName,entry.name,entry,'Armor & shields / '+(entry.group || 'Other armor and shields'));
+      }
+      for(const term of ['All armor','All shields'])add('Armor and shield categories',term,armor.filter(entry=>trains(entry,term)));
+      for(const row of ordered(byGroup))add('Armor and shield categories',row.term,row.members,trains(row.members[0],row.term));
+      for(const row of ordered(byName))add([...row.paths].join(' + '),row.term,row.members,trains(row.members[0],row.term));
+    }else if(key==='tools'){
+      const current=String(derived.proficiencies.tools || ''),known=new Set([...equipment.trainingClauses(current),...current.split(/[;\n]+/)].map(term=>proficiencyTerm(term).replace(/\s+\(expertise\)$/,'')));
+      for(const entry of items.filter(entry=>/^tools$/i.test(entry.group || '')).sort(compareNames)){
+        trained.set(entry,known.has(proficiencyTerm(entry.name)));add('Tools',entry.name,[entry]);
+      }
+    }
+    return [...groups.values()].filter(group=>!group.custom).concat([...groups.values()].filter(group=>group.custom));
+  }
+
+  function proficiencyOptions(key,derived=values()) {
+    return `<option value="">Choose…</option>${proficiencyChoices(key,derived).map(group=>`<optgroup label="${escape(group.label)}"${group.custom?' class="proficiency-exception"':''}>${group.values.map(value=>`<option value="${escape(value)}"${group.custom?' class="proficiency-exception"':''}>${escape(value)}</option>`).join('')}</optgroup>`).join('')}`;
+  }
+
+  function refreshProficiencyPickers(derived) {
+    document.querySelectorAll('[data-proficiency-picker]').forEach(select=>{
+      const selected=select.value;
+      select.innerHTML=proficiencyOptions(select.dataset.proficiencyPicker,derived);
+      select.value=[...select.querySelectorAll('option')].some(option=>option.value===selected)?selected:'';
+      select.closest('[data-proficiency-editor]').querySelector('[data-action="add-proficiency"]').disabled=!select.value;
+    });
   }
 
   function proficiencyPicker(key) {
     const label={weapons:'weapon',armor:'armor',tools:'tool'}[key];
-    return `<label class="field"><span>Add proficiency</span><select data-proficiency-picker="${key}" aria-label="Choose ${label} proficiency"><option value="">Choose…</option>${proficiencyChoices(key).map(group=>`<optgroup label="${escape(group.label)}">${group.values.map(value=>`<option value="${escape(value)}">${escape(value)}</option>`).join('')}</optgroup>`).join('')}</select></label>${button('Add proficiency','add-proficiency',`data-proficiency-kind="${key}" aria-label="Add ${label} proficiency" disabled`,'button-small')}`;
+    return `<label class="field"><span>Add additional proficiency</span><select data-proficiency-picker="${key}" aria-label="Choose ${label} proficiency">${proficiencyOptions(key)}</select></label>${button('Add proficiency','add-proficiency',`data-proficiency-kind="${key}" aria-label="Add ${label} proficiency" disabled`,'button-small')}`;
   }
 
   function proficiencySummary(key,derived) {
     const current=derived.proficiencies[key],groups=key==='weapons'?[...new Set([...(derived.weaponGroups || []),...(character.build?.weaponGroups || []),...(derived.featPlan?.weaponGroups || [])])]:[];
-    return `<p class="preserve-lines">${escape(current || 'No training recorded.')}</p>${groups.length?`<p class="section-note">Weapon groups: ${groups.map(escape).join(', ')}</p>`:''}`;
+    return `<p class="preserve-lines">${escape(current || (key==='languages'?'No languages recorded.':'No training recorded.'))}</p>${groups.length?`<p class="section-note">Weapon groups: ${groups.map(escape).join(', ')}</p>`:''}`;
   }
 
   function renderGear() {
     const money = `<div class="currency-grid">${numberField("Gold", "coins.gold")}${numberField("Silver", "coins.silver")}${numberField("Copper", "coins.copper")}</div>`;
-    const training = `<div class="form-grid">${[['Weapons','weapons'],['Armor','armor'],['Tools','tools']].map(([label,key])=>`<section data-proficiency-editor="${key}"><h3>${label}</h3><div data-proficiency-current="${key}">${proficiencySummary(key,values())}</div>${proficiencyPicker(key)}${textArea('Custom '+label.toLowerCase(),'proficiencies.'+key,2)}</section>`).join('')}${textArea('Languages','proficiencies.languages',2)}</div>`;
+    const training = `<p class="section-note">Current training includes your build and custom additions. These controls add additional training; complete pending class or feature choices in the builder. Custom exceptions remain selectable and ask for confirmation.</p><div class="form-grid">${[['Weapons','weapons'],['Armor','armor'],['Tools','tools']].map(([label,key])=>`<section data-proficiency-editor="${key}"><h3>${label}</h3><div data-proficiency-current="${key}">${proficiencySummary(key,values())}</div>${proficiencyPicker(key)}${textArea('Custom '+label.toLowerCase(),'proficiencies.'+key,2)}</section>`).join('')}<section data-proficiency-editor="languages"><h3>Languages</h3><div data-proficiency-current="languages">${proficiencySummary('languages',values())}</div>${textArea('Custom languages','proficiencies.languages',2)}</section></div>`;
     const tools=button("Add from rules","catalog",'data-kind="inventory"',"button-primary button-small")+button("Add custom","add-item",'data-list="inventory"',"button-quiet button-small");
     byId("pane-gear").innerHTML = panel("Equipment",`<label class="field gear-search"><span class="sr-only">Find owned equipment</span><input type="search" id="owned-gear-search" placeholder="Find equipment in your pack" value="${escape(gearQuery)}" autocomplete="off"></label><div id="owned-gear-groups">${gearRows()}</div><div class="inventory-print" id="print-inventory">${printInventoryRows()}</div>`,tools,"gear-panel") + panel("Coin purse", money) + `<details class="panel disclosure" data-expanded="gear-training" ${expanded.has("gear-training")?'open':''}><summary>Proficiencies & languages</summary>${training}</details>`;
   }
@@ -1287,10 +1330,19 @@
       const key=target.dataset.proficiencyKind;
       if(!['weapons','armor','tools'].includes(key))return;
       const select=byId('pane-gear').querySelector(`[data-proficiency-picker="${key}"]`),term=select.value;
-      if(!term || !proficiencyChoices(key).some(group=>group.values.includes(term)))return;
-      const raw=character.proficiencies[key],normalize=value=>value.normalize('NFC').trim().toLowerCase().replace(/\barmour\b/g,'armor');
-      const own=[...globalThis.CharacterEquipment.trainingClauses(raw),...raw.split(/[;\n]+/)].map(normalize);
-      if(!own.includes(normalize(term))){
+      const derived=values(),owner=character,group=proficiencyChoices(key,derived).find(group=>group.values.includes(term));
+      if(!term || !group)return;
+      const raw=character.proficiencies[key];
+      const own=[...globalThis.CharacterEquipment.trainingClauses(raw),...raw.split(/[;\n]+/)].map(proficiencyTerm);
+      if(!own.includes(proficiencyTerm(term))){
+        if(group.custom){
+          const focused=document.activeElement;
+          if(!globalThis.confirm('Add “'+term+'” as a custom exception? It is outside your current training. Make sure a rule or your table allows it.')){
+            if(focused?.isConnected)focused.focus({preventScroll:true});
+            return;
+          }
+          if(character!==owner || values()!==derived || !select.isConnected || select.value!==term)return;
+        }
         character.proficiencies[key]=raw+(raw.trim()?'; ':'')+term;computed=null;commit();refreshCalculations();
         byId('pane-gear').querySelector(`[data-path="proficiencies.${key}"]`).value=character.proficiencies[key];
       }

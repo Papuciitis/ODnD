@@ -32,7 +32,7 @@ EQUIPMENT_PREDICATES = {
 }
 EQUIPMENT_BONUSES = {'ac', 'armorBlock', 'combatBlock', 'blockCheck', 'speed', 'strSave', 'dexSave'}
 PROFICIENCIES = {"armor", "weapons", "tools", "languages"}
-CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "hex", "owned-target", "weapon-group", "maneuver", "derived-count", "core-option"}
+CHOICE_TYPES = {"select", "text", "ability", "skill", "spell", "hex", "owned-target", "weapon-group", "weapon", "tool", "maneuver", "derived-count", "core-option"}
 HEX_TIERS = {"minor", "major", "greater"}
 NATIVE_UPGRADE_CAPABILITIES = {"upgradeable-cantrip", "upgradeable-hex", "upgradeable-spell"}
 TARGET_CAPABILITIES = NATIVE_UPGRADE_CAPABILITIES
@@ -82,6 +82,11 @@ def flag(value, label):
     if value is False or value == "false":
         return False
     raise ValueError(f"{label} must be true or false")
+
+
+def proficiency_grants(value, label):
+    keys(value, PROFICIENCIES, label)
+    return {key: [text(item, label) for item in items(values, label)] for key, values in value.items()}
 
 
 def target_filter(value, label):
@@ -402,11 +407,10 @@ def mechanics(value, label):
     if "label" in result:
         text(result["label"], label + ".label")
     if "proficiencies" in result:
-        keys(result["proficiencies"], PROFICIENCIES, label + ".proficiencies")
-        result["proficiencies"] = {key: [text(item, label) for item in items(values, label)] for key, values in result["proficiencies"].items()}
+        result["proficiencies"] = proficiency_grants(result["proficiencies"], label + ".proficiencies")
     choices = []
     for raw in items(result.get("choices", []), label + ".choices"):
-        keys(raw, {"key", "label", "type", "typeByChoice", "count", "countByLevel", "countFrom", "countByChoice", "includeChoices", "excludeChoices", "satisfiedBy", "slotLabels", "levelBasis", "options", "abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities", "rankBelow", "rankAtLeast", "basis", "divisor", "rounding", "when", "perChoice", "optional", "upgradeable", "repeat", "level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "tier", "scope", "filter", "groupSource", "trainedOnly", "weaponTypes", "excludeGroupTerms", "allowGroupTerms", "grantSpell"} | character_selections.CHOICE_FIELDS, label + ".choice")
+        keys(raw, {"key", "label", "type", "typeByChoice", "count", "countByLevel", "countFrom", "countByChoice", "includeChoices", "excludeChoices", "satisfiedBy", "slotLabels", "levelBasis", "options", "abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities", "rankBelow", "rankAtLeast", "basis", "divisor", "rounding", "when", "perChoice", "optional", "upgradeable", "repeat", "level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "tier", "scope", "filter", "groupSource", "trainedOnly", "weaponTypes", "weaponScopes", "weaponGroups", "weaponProperties", "excludeGroupTerms", "allowGroupTerms", "grantSpell"} | character_selections.CHOICE_FIELDS, label + ".choice")
         row = deepcopy(raw)
         text(row.get("key"), label + ".choice.key")
         if not row["key"].replace("-", "").replace("_", "").isalnum() or row["key"].endswith("-sources"):
@@ -416,7 +420,7 @@ def mechanics(value, label):
         if not isinstance(row["type"], str) or row["type"] not in CHOICE_TYPES:
             raise ValueError(f"{label}: unsupported choice type {row['type']!r}")
         common = {"key", "label", "type", "count", "countByLevel", "countFrom", "countByChoice", "includeChoices", "excludeChoices", "satisfiedBy", "slotLabels", "levelBasis", "when", "perChoice", "optional", "upgradeable", "repeat"}
-        specific = {"select": {"options", "includeCastingAbilities"}, "text": {"typeByChoice"}, "ability": {"abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities"}, "skill": {"rankBelow", "rankAtLeast"}, "spell": {"level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "grantSpell"}, "hex": {"tier", "grantSpell"}, "owned-target": {"scope", "filter"}, "weapon-group": {"groupSource", "trainedOnly", "weaponTypes", "excludeGroupTerms", "allowGroupTerms"}, "maneuver": {"trainedOnly"}, "derived-count": {"basis", "divisor", "rounding"}}
+        specific = {"select": {"options", "includeCastingAbilities"}, "text": {"typeByChoice"}, "ability": {"abilities", "includeCastingAbilities", "includeCombatAbility", "fallbackAbilities"}, "skill": {"rankBelow", "rankAtLeast"}, "spell": {"level", "levelByChoice", "maximumLevel", "traditions", "excludeSchools", "knownOnly", "grantSpell"}, "hex": {"tier", "grantSpell"}, "owned-target": {"scope", "filter"}, "weapon-group": {"groupSource", "trainedOnly", "weaponTypes", "excludeGroupTerms", "allowGroupTerms"}, "weapon": {"weaponTypes", "weaponScopes", "weaponGroups", "weaponProperties"}, "tool": set(), "maneuver": {"trainedOnly"}, "derived-count": {"basis", "divisor", "rounding"}}
         specific["core-option"] = character_selections.CHOICE_FIELDS
         unexpected = row.keys() - common - specific[row["type"]]
         if unexpected:
@@ -456,9 +460,18 @@ def mechanics(value, label):
             rule = row["typeByChoice"]
             keys(rule, {"choice", "types"}, label + ".typeByChoice")
             variants = obj(rule.get("types"), label)
-            if not variants or any(not isinstance(value, str) or value not in {"skill", "weapon-group", "text"} for value in variants.values()):
-                raise ValueError(f"{label}: typeByChoice requires literal skill, weapon-group or text types")
+            if not variants or any(not isinstance(value, str) or value not in {"skill", "weapon-group", "weapon", "tool", "text"} for value in variants.values()):
+                raise ValueError(f"{label}: typeByChoice requires literal skill, weapon-group, weapon, tool or text types")
             row["typeByChoice"] = {"choice": text(rule.get("choice"), label), "types": {text(key, label): value for key, value in variants.items()}}
+        if row["type"] == "weapon":
+            for key, allowed in (("weaponTypes", {"simple", "martial"}), ("weaponScopes", {"melee", "ranged", "thrown"}),
+                                 ("weaponProperties", {"agile", "balanced"}), ("weaponGroups", None)):
+                if key not in row:
+                    continue
+                values = [text(value, label + "." + key).strip().casefold() for value in items(row[key], label + "." + key)]
+                if not values or len(values) != len(set(values)) or allowed is not None and set(values) - allowed:
+                    raise ValueError(f"{label}: {key} must contain distinct supported scopes")
+                row[key] = values
         if row["type"] in {"weapon-group", "maneuver"} and "trainedOnly" in row:
             row["trainedOnly"] = flag(row["trainedOnly"], label)
         if row["type"] == "weapon-group":
@@ -719,9 +732,13 @@ def mechanics(value, label):
             check_condition(option.get("when"))
     declared = []
     for raw in items(result.get("effects", []), label + ".effects"):
-        keys(raw, {"add", "target", "choice", "countFrom", "amountFrom", "amount", "when", "suffix", "slot"}, label + ".effect")
+        keys(raw, {"add", "proficiencies", "target", "choice", "countFrom", "amountFrom", "amount", "when", "suffix", "slot"}, label + ".effect")
         row = deepcopy(raw)
-        if "add" in row:
+        if "proficiencies" in row:
+            if row.keys() != {"proficiencies", "when"}:
+                raise ValueError(f"{label}: fixed training bundles require only proficiencies and a condition")
+            row["proficiencies"] = proficiency_grants(row["proficiencies"], label + ".effect.proficiencies")
+        elif "add" in row:
             if row.keys() - {"add", "when"}:
                 raise ValueError(f"{label}: fixed and selected effects cannot be mixed")
             row["add"] = effects(row["add"], label)

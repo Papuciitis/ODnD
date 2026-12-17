@@ -7,6 +7,12 @@
 - Fixed delayed actions crossing table changes, duplicate token submissions, stale map images and repeated keyboard moves while waiting for the server.
 - Campaign exports ignore responses from an abandoned table, preventing unexpected downloads and notifications in another table.
 
+## 2026-12-17 - Training choices
+
+- Background and ancestry training follows selected choices, including languages, tools and named weapons. Removing a source removes its grants and preserves custom additions.
+- Weapon and armour choices show their categories. Current training appears first; other choices remain selectable with a custom-exception confirmation.
+- Languages show rule-granted selections beside separate custom text.
+
 ## 2026-12-17 - Sheet actions and proficiencies
 
 - In-app death saves record successes and failures. Natural 1 records two failures; natural 20 restores 1 HP and clears both counters. Slot totals follow active abilities and choices.

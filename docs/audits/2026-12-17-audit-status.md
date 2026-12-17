@@ -1,5 +1,7 @@
 # Audit status and continuation
 
+The latest [training and sight-source integration](2026-12-17-training-and-vision-sources.md) records the subsequent proficiency calculation repair, chooser/languages changes and shared source metadata. The separate tabletop spatial feature has its own release gates.
+
 The latest [daily actions and death-save continuation](2026-12-17-daily-actions.md) records the subsequent workflow review and requested character improvements.
 
 The subsequent [import/export workflow continuation](2026-12-17-import-workflows.md) records the next bounded review and its release acceptance. The revisions below describe this earlier completed release.

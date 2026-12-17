@@ -748,6 +748,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .gear-item .list-card-title { font: 600 1.03rem/1.3 var(--serif); }
 .gear-item-status { font: 400 .78rem/1.4 var(--sans); color: var(--quiet); }
 .gear-quantity { margin-left: auto; flex-shrink: 0; color: var(--quiet); font-size: .85rem; font-variant-numeric: tabular-nums; }
+[data-proficiency-picker] .proficiency-exception { color: var(--quiet); }
 .gear-item-body { padding: .1rem 1.4rem .7rem; }
 .gear-item-body .inline-fields { align-items: center; }
 .gear-item-body .field { flex: 0 1 6rem; }
