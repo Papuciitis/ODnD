@@ -73,6 +73,19 @@ test('built tabletop imports generated-score metadata before linking and preserv
     assert.ok(castingIndex>=0 && castingIndex<automationIndex,'Automation needs the casting metadata API loaded first.');
     assert.equal(typeof CharacterCasting.spellMetadata,'function','The built runtime must expose cheap spell metadata to automation.');
     assert.equal(typeof CharacterEquipment.defenseTrained,'function','The built runtime must expose shield training to prerequisites.');
+    assert.equal(typeof CharacterChecks.deathSaveOutcome,'function','The compact runtime must expose the shared death-save outcome API.');
+    const deathRule=RulesConfig.values.deathSaves;assert.ok(deathRule,'Current authored death-save settings must reach the compact runtime.');
+    for(const slots of [1,5]){
+      const state={successes:0,failures:0,slots,hp:0,hpMaximum:12},before=JSON.stringify([state,deathRule]);
+      const success=CharacterChecks.deathSaveOutcome({face:8,total:deathRule.successThreshold},state,deathRule);
+      assert.equal(success.kind,'success');assert.equal(success.successes,Math.min(slots,deathRule.successesOnSuccess));
+      const one=CharacterChecks.deathSaveOutcome({face:1,total:deathRule.successThreshold+100},state,deathRule);
+      assert.equal(one.kind,'natural-one');assert.equal(one.failures,Math.min(slots,deathRule.naturalOneFailures));
+      const twenty=CharacterChecks.deathSaveOutcome({face:20,total:deathRule.successThreshold-100},{...state,successes:slots,failures:slots},deathRule);
+      assert.equal(twenty.kind,'natural-twenty');assert.equal(twenty.successes,0);assert.equal(twenty.failures,0);
+      assert.equal(twenty.hp,Math.min(state.hpMaximum,deathRule.naturalTwentyHealing));
+      assert.equal(JSON.stringify([state,deathRule]),before,'The shared helper must not mutate character inputs or the compiled rules.');
+    }
     assert.equal(globalThis.CharacterBuilder,undefined,'The tabletop must not load the builder UI.');
     assert.equal(globalThis.CharacterDrafts,undefined,'The tabletop must not load draft-editor UI state.');
     const scores=globalThis.CharacterAbilityScores,state=globalThis.CharacterState;
