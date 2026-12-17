@@ -37,6 +37,7 @@ function resetAddSubmission(){addingToken=null;addIntent++;$('new-token-form').q
 function showAddDialog(point=null){tokenPlacement=point;addIntent++;$('add-dialog').showModal();}
 function status(state) {
   connected=state==='ready';board.enabled=connected;
+  if(connected && view)board.setScope({server:client.api,room:view.id,actor:view.self.id,generation:client.generation});
   $('game-status').textContent=connected?(serverMode==='local'?'Local preview connected':'Connected to the table'):state==='blocked'?'Access not verified. Rejoin the game.':state==='offline'?'Reconnecting…':'Connecting…';
   $('game-status-dot').className='status-dot '+(connected?'ready':'offline');
   $('connection-overlay').hidden=connected;
@@ -52,6 +53,8 @@ const client=new GameClient({onState:receive,onStatus:status});
 const board=new MapBoard($('map-canvas'),{
   onSelect:id=>selectToken(id),
   onMove:(id,x,y)=>command({type:'token.move',id,x,y,...(board.forceMovement && view?.self.role==='dm'?{force:true}:{})}),
+  onRouteMove:({id,points,expectedSpatialRevision,expectedStart})=>command({type:'token.move',id,points,expectedSpatialRevision,expectedStart,...(board.forceMovement && view?.self.role==='dm'?{force:true}:{})}),
+  onWallCommand:action=>command(action),
   onFog:(cells,reveal)=>command({type:'fog.paint',cells,reveal}),
   onError:text=>notify(text,true),
   onContext:context=>tokenTools?.showMenu(context)
@@ -88,6 +91,7 @@ function receive(next,presence) {
   view=next;if(presence)online=presence;
   if(!next.scene.tokens.some(t=>t.id===selected))selected=next.scene.tokens.find(t=>t.ownerId===next.self.id)?.id || next.scene.tokens[0]?.id || null;
   if(next.scene.mapAsset!==loadedAsset)clearMap();
+  board.setScope({server:client.api,room:next.id,actor:next.self.id,generation:client.generation});
   board.selected=selected;board.setView(next);
   $('session-title').textContent=next.name;$('session-role').textContent=next.self.role==='dm'?'DUNGEON MASTER':'PLAYER · '+next.self.name;
   $('view-label').textContent=next.self.role==='dm'?'DM view · concealed areas dimmed':'Player view';
@@ -105,7 +109,7 @@ function receive(next,presence) {
   if(client.key)remember();
 }
 async function enter(next,key) {
-  board.cancelKeyboardMoves?.(true);slates?.resetSession?.();
+  board.setScope(null);board.cancelKeyboardMoves?.(true);slates?.resetSession?.();
   slates?.adventure?.cancelPendingDialog();
   newLobbyIntent();resetAddSubmission();
   activePreview?.hide();activePreview=null;
@@ -349,10 +353,11 @@ $('new-token-form').onsubmit=async event=>{event.preventDefault();if(addingToken
   try{if(await command({type:'token.add',token}) && operation.intent===addIntent && $('add-dialog').open){$('add-dialog').close();selectToken(id);}}
   finally{if(addingToken===operation){addingToken=null;submit.disabled=false;}}
 };
-for(const button of document.querySelectorAll('[data-tool]'))button.onclick=()=>{
-  board.tool=button.dataset.tool;board.measure=null;board.measureAnchor=null;board.templateAnchor=null;tokenTools.onTool(board.tool);
-  for(const el of document.querySelectorAll('[data-tool]')){el.classList.toggle('active',el===button);el.setAttribute('aria-pressed',String(el===button));}board.draw();
+board.onToolChange=tool=>{
+  board.measure=null;board.measureAnchor=null;board.templateAnchor=null;tokenTools.onTool(tool);
+  for(const el of document.querySelectorAll('[data-tool]')){const active=el.dataset.tool===tool;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));}board.draw();
 };
+for(const button of document.querySelectorAll('[data-tool]'))button.onclick=()=>{board.tool=button.dataset.tool;};
 $('brush-size').onchange=()=>board.brush=Number($('brush-size').value);
 $('zoom-in').onclick=()=>board.zoom(1.25);$('zoom-out').onclick=()=>board.zoom(.8);$('zoom-fit').onclick=()=>board.fit();
 $('apply-grid').onclick=()=>command({type:'scene.grid',gridSize:Number($('grid-size').value)});
@@ -370,7 +375,7 @@ $('game-settings').onclick=()=>{$('rename-game').value=view.name;$('settings-dia
 $('copy-dm-link').onclick=()=>{let input=$('private-link');if(!input){input=element('input');input.id='private-link';input.readOnly=true;input.hidden=true;input.setAttribute('aria-label','Private DM access link');$('copy-dm-link').after(input);}copyLink(gameLink(true),input);};
 $('rename-form').onsubmit=async event=>{event.preventDefault();if(await command({type:'room.rename',name:$('rename-game').value}))notify('Game renamed.');};
 $('leave-game').onclick=()=>{
-  board.cancelKeyboardMoves?.(true);slates?.resetSession?.();
+  board.setScope(null);board.cancelKeyboardMoves?.(true);slates?.resetSession?.();
   slates?.adventure?.cancelPendingDialog();
   tokenTools.hideMenu();
   resetAddSubmission();

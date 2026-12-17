@@ -23,6 +23,7 @@ export class Slates {
     inspector.querySelector('.mobile-party').hidden=true;
     this.compendium=this.mountCompendium();
     this.tabs('data','Reference',inspector,[['token','Token',token],['compendium','Compendium',this.compendium],['scene','Scene',scene]],'token');
+    this.mountSpatialControls(this.groups.get('data').panels.get('scene'));
     this.groups.get('data').buttons.get('scene').setAttribute('data-dm','');
     this.campaignTrigger=button('Campaign',()=>{
       document.body.classList.toggle('campaign-open');document.body.classList.remove('panels-open');
@@ -76,6 +77,37 @@ export class Slates {
   resetSession({preserveDrafts=false}={}) {
     this.chatBusy=null;this.noteBusy=null;this.notesSignature='';
     if(!preserveDrafts)this.notesRoom=null;
+  }
+  mountSpatialControls(scene){
+    const walls=el('details','inspector-section wall-controls');walls.setAttribute('data-dm','');this.wallsSection=walls;
+    walls.append(el('summary','','Walls'));
+    const label=el('label','field','Wall tool');this.wallMode=el('select');this.wallMode.id='wall-mode';
+    for(const [value,title] of [['','Select (locked)'],['line','Line'],['room','Room'],['polyline','Polyline'],['edit','Edit']]){const option=el('option','',title);option.value=value;this.wallMode.append(option);}label.append(this.wallMode);walls.append(label);
+    this.wallMode.onchange=()=>{this.board.setWallMode(this.wallMode.value || null);};
+    const free=el('label','check-field');this.wallFree=el('input');this.wallFree.type='checkbox';this.wallFree.id='wall-free';free.append(this.wallFree,document.createTextNode('Free placement (or Alt)'));walls.append(free);
+    this.wallFree.onchange=()=>{this.board.wallFree=this.wallFree.checked;};
+    const actions=el('div','button-row');this.wallFinish=button('Finish',()=>this.board.wallResult(this.board.wallTools.finish()));this.wallCancel=button('Cancel',()=>this.board.setWallMode(null));
+    actions.append(this.wallFinish,this.wallCancel);walls.append(actions);this.wallSelection=el('p','field-note');this.wallStatus=el('p','field-note');this.wallStatus.setAttribute('role','status');
+    this.wallDelete=button('Delete selected edge',()=>this.board.wallResult(this.board.wallTools.deleteSelected()),'text-button danger');walls.append(this.wallSelection,this.wallDelete,this.wallStatus);scene.append(walls);
+    walls.addEventListener('toggle',()=>{if(!walls.open)this.board.setWallMode(null);});
+    this.board.onWallChange=state=>this.renderWallControls(state);
+    this.routeStrip=el('div','route-strip');this.routeStrip.hidden=true;this.routeStrip.setAttribute('aria-label','Planned route');
+    this.routeStatus=el('span');this.routeStatus.setAttribute('role','status');this.routeMove=button('Move',()=>this.board.submitRoute(),'button primary');this.routeCancel=button('Cancel',()=>{this.board.cancelRoute();this.board.canvas.focus();});
+    this.routeStrip.append(this.routeStatus,this.routeMove,this.routeCancel);this.board.canvas.parentElement.append(this.routeStrip);
+    this.routeStrip.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();this.board.cancelRoute();this.board.canvas.focus();}});
+    this.board.onRouteChange=state=>this.renderRouteControls(state);this.renderWallControls();this.renderRouteControls();
+  }
+  renderWallControls(state=this.board?.wallTools?.getState()){
+    if(!this.wallsSection)return;const dm=this.getView()?.self.role==='dm',disabled=!dm || !this.connected || !!state?.pending;
+    this.wallsSection.hidden=!dm;this.wallMode.value=state?.mode || '';this.wallMode.disabled=disabled;this.wallFree.disabled=disabled;
+    this.wallFinish.hidden=state?.mode!=='polyline';this.wallFinish.disabled=disabled || !state?.canFinish;this.wallCancel.disabled=disabled || !state?.mode;
+    const wall=state?.selectedWall;this.wallSelection.textContent=wall?'Selected edge: '+wall.a.x+', '+wall.a.y+' → '+wall.b.x+', '+wall.b.y:'';
+    this.wallDelete.hidden=!wall;this.wallDelete.disabled=disabled || state?.mode!=='edit';
+    this.wallStatus.textContent=state?.pending?'Saving wall…':state?.draft?.reason || (state?.mode==='edit'?'Select an edge, then drag an endpoint.':state?.mode==='polyline'?'Click to add corners, then Finish.':'');
+  }
+  renderRouteControls(state=this.board?.getRouteState?.()){
+    if(!this.routeStrip)return;this.routeStrip.hidden=!state?.planning && !state?.pending;this.routeStatus.textContent=state?.pending?'Moving…':state?.label || 'Click the map to add waypoints.';
+    this.routeMove.disabled=!this.connected || !state?.canSubmit;this.routeCancel.disabled=!!state?.pending;
   }
   mountChat(log) {
     const form=el('form','chat-form'),label=el('label','field','Message the table'),input=el('textarea');
@@ -228,6 +260,7 @@ export class Slates {
     const scope=view.id+'|'+view.self.id;
     if(this.notesRoom!==scope){this.resetSession();this.notesRoom=scope;this.editNote(null);this.chatInput.value='';}
     const dm=view.self.role==='dm';this.chatInput.disabled=!connected;this.chatSend.disabled=!connected || !!this.chatBusy;
+    this.renderWallControls();this.renderRouteControls();
     this.noteEditor.hidden=!dm;this.noteSave.disabled=!connected || !!this.noteBusy;
     for(const node of this.noteEditor.querySelectorAll('input,textarea,button'))node.disabled=!connected || !!this.noteBusy;
     const signature=JSON.stringify([dm,connected,this.noteBusy,view.scene.notes]);

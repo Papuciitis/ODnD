@@ -217,3 +217,6 @@
 @media(max-width:900px){.campaign-slate .panel-toggle{display:none}}
 @media(max-width:700px){.inspector-panel .panel-toggle,.reference-resizer{display:none}}
 .map-viewport .board-toolbar,.map-viewport .zoom-tools,.map-viewport .measure-options,.map-viewport .spell-options{z-index:3}
+.route-strip{position:absolute;z-index:3;left:50%;bottom:64px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--forest);box-shadow:0 3px 12px #102b2233}
+.route-strip>span{font-size:13px;min-width:0}.route-strip .button{padding:7px 12px;flex-shrink:0}.wall-controls .field-note:empty{display:none}
+@media(max-width:600px){.route-strip{bottom:70px;flex-wrap:wrap;width:max-content}.route-strip>span{flex-basis:100%}.wall-controls .button-row{flex-wrap:wrap}}

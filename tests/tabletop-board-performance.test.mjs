@@ -8,7 +8,7 @@ function fixture(t) {
   globalThis.cancelAnimationFrame=id=>frames.delete(id);
   t.after(()=>{globalThis.requestAnimationFrame=savedRAF;globalThis.cancelAnimationFrame=savedCancel;});
   const ctx=new Proxy({clearRect(){paints++;},measureText:()=>({width:10})},{get:(target,key)=>target[key] || (()=>{})});
-  const canvas={style:{},getContext:()=>ctx,hasPointerCapture:()=>false};
+  const canvas={style:{},getContext:()=>ctx,hasPointerCapture:()=>false,focus(){},setPointerCapture(){}};
   const board=new MapBoard(canvas,{interactive:false});
   Object.assign(board,{width:800,height:600,dpr:1,camera:{x:0,y:0,z:1},point:event=>event.position});
   board.view={id:'room',self:{role:'dm',id:'dm'},scene:{width:1600,height:1000,gridSize:50,showGrid:false,tokens:[],fog:{enabled:false,revealed:[]},combat:{}}};
@@ -30,8 +30,10 @@ test('zoom bursts keep the cursor anchor and combine their paints',t=>{
 test('drag release flushes its final preview and sends one move without changing saved coordinates',t=>{
   const f=fixture(t),b=f.board,moves=[];
   const token={id:'tiny',name:'Scout',x:12.5,y:12.5,size:.5,sizeCategory:'Tiny',kind:'hero',color:'#fff',conditions:[],canViewStats:false,hp:null};
-  b.view.scene.tokens=[token];b.drag={kind:'token',id:token.id,offsetX:0,offsetY:0};b.onMove=(...args)=>moves.push(args);
-  for(let i=0;i<120;i++)b.move({position:{x:100+i,y:100+i}});
+  b.view.scene.tokens=[token];b.interactive=true;b.enabled=true;b.onSelect=()=>{};b.onMove=(...args)=>moves.push(args);
+  b.down({position:{x:token.x,y:token.y},clientX:token.x,clientY:token.y,pointerId:1,button:0});
+  f.flush();f.reset();
+  for(let i=0;i<120;i++)b.move({position:{x:100+i,y:100+i},clientX:100+i,clientY:100+i});
   assert.deepEqual({x:token.x,y:token.y},{x:12.5,y:12.5});assert.equal(moves.length,0);
   const {x,y}=b.drag;b.up({pointerId:1});
   assert.deepEqual(moves,[[token.id,x,y]]);assert.equal(f.paints(),1);assert.equal(f.frames.size,0);

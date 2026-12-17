@@ -62,7 +62,8 @@ export class TokenTools {
     const dock=el('section','token-dock');dock.id='token-dock';dock.setAttribute('aria-label','Selected token resources');
     const heading=el('div','dock-heading'),identity=el('div','dock-identity');
     this.dockName=el('strong');this.dockAccess=el('span','access-label');identity.append(this.dockName,this.dockAccess);
-    heading.append(identity,button('Statblock',()=>this.openStatblock()),button('Actions',event=>{
+    this.planRoute=button('Plan route',()=>{if(this.connected)this.board.beginRoute(this.getSelected());});
+    heading.append(identity,button('Statblock',()=>this.openStatblock()),this.planRoute,button('Actions',event=>{
       const rect=dock.getBoundingClientRect(),token=this.token();
       this.showMenu({tokenId:token?.id,x:rect.right-200,y:rect.top-180,point:token || {x:0,y:0}});
     }));
@@ -546,6 +547,7 @@ export class TokenTools {
     }
     if(token){
       this.selectToken(token.id);
+      if(this.connected && this.board.canMove(token))action('Plan route',()=>this.board.beginRoute(token.id));
       action(token.canViewStats?'Open statblock':'Character privacy',()=>this.openStatblock(token.id));
       if(dm || token.canEditStats){action('Travel & height',()=>this.onTravel?.());action('Automatic effects',()=>this.onAutomaticEffects?.());}
       if(token.canEditStats){
@@ -591,6 +593,7 @@ export class TokenTools {
     this.sidebar.render(token,this.connected);this.tokenSettings.hidden=!token;
     this.tokenQuickActions.hidden=!token || view?.self.role!=='dm';
     this.removeButton.disabled=!this.connected || !!this.removingToken;
+    this.planRoute.disabled=!this.connected || !token || !this.board.canMove(token) || !!this.board.routePending;
     this.sidebar.abilities.hidden=!token?.canViewStats || !token.statblock;
     if(token){
       if(this.sourceTokenId!==token.id){this.sourceTokenId=token.id;this.sourceControls.open=false;}

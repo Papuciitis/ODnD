@@ -55,3 +55,19 @@ export function evaluateRoute({scene,token,start,points,footprint=scene?.gridSiz
     cost=finite(cost+legCost,'Route cost');
   }return {points:path,cost,stop:null};
 }
+
+const EPS=1e-8;
+// Traverse every grid boundary crossed by the route. Supercover corner checks
+// prevent a player dragging across a concealed tile between visible endpoints.
+export function routeCells(a,b,scene){
+  const grid=scene.gridSize,dx=b.x-a.x,dy=b.y-a.y,times=[0,1];
+  for(const [start,delta] of [[a.x,dx],[a.y,dy]])if(Math.abs(delta)>EPS){
+    const low=Math.min(start,start+delta),high=Math.max(start,start+delta);
+    for(let edge=(Math.floor(low/grid)+1)*grid;edge<high;edge+=grid)times.push((edge-start)/delta);
+  }
+  times.sort((x,y)=>x-y);const cells=new Set(),cols=Math.ceil(scene.width/grid);
+  const add=p=>{const x=Math.floor(p.x/grid),y=Math.floor(p.y/grid);if(x>=0 && y>=0 && x<cols && y<Math.ceil(scene.height/grid))cells.add(y*cols+x);};
+  for(let i=0;i<times.length;i++){const p=routePoint(a,b,times[i]);add(p);if(i) add(routePoint(a,b,(times[i]+times[i-1])/2));
+    if(i && i<times.length-1){add({x:p.x-EPS,y:p.y+EPS});add({x:p.x+EPS,y:p.y-EPS});}
+  }return [...cells];
+}
