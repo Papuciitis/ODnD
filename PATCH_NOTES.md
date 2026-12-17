@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-17 - Import ownership
+
+- Delayed character imports preserve a newer sheet or editor instead of applying to it.
+- Monster editors keep conflicting drafts open when an import has replaced the same creature.
+- Resetting Dev JSON cancels older pending feedback imports; a fresh import still works.
+
 ## 2026-12-17 - Printing and builder validation
 
 - Unopened monster cards print their full statblocks.
