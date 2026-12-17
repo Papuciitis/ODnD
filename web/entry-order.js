@@ -41,15 +41,17 @@
     if (fraction) return Number(fraction[2]) ? Number(fraction[1])/Number(fraction[2]) : null;
     return number(value);
   }
-  function compare(a, b, mode="name") {
+  function magicFacts(entry) {
+    const index = magicClasses.indexOf(magicClass(entry));
+    return {rank:index < 0 ? magicClasses.length : index};
+  }
+  const magicLevel = (entry, facts) => Object.hasOwn(facts, "level") ? facts.level : (facts.level = level(entry));
+  function compare(a, b, mode="name", readMagic=magicFacts) {
     if (mode === "magic-asc") {
-      const rank = entry => {
-        const index = magicClasses.indexOf(magicClass(entry));
-        return index < 0 ? magicClasses.length : index;
-      };
-      const difference = rank(a) - rank(b);
+      const leftMagic = readMagic(a), rightMagic = readMagic(b);
+      const difference = leftMagic.rank - rightMagic.rank;
       if (difference) return difference;
-      const left = level(a), right = level(b);
+      const left = magicLevel(a, leftMagic), right = magicLevel(b, rightMagic);
       if (left === null && right !== null) return 1;
       if (right === null && left !== null) return -1;
       if (left !== null && right !== null && left !== right) return left - right;
@@ -67,5 +69,17 @@
     }
     return collate.compare(a?.name || "",b?.name || "") || collate.compare(a?.group || "",b?.group || "");
   }
-  globalThis.EntryOrder = Object.freeze({level,challenge,compare,compareGroups,magicClass,magicClasses});
+  // Keep this comparator within one sort so edits and catalog replacements are
+  // read by the next invocation. Entry objects, including duplicates, stay distinct.
+  function comparator(mode="name") {
+    if (mode === "name") return compare;
+    if (mode !== "magic-asc") return (a, b) => compare(a, b, mode);
+    const facts = new Map();
+    const read = entry => {
+      if (!facts.has(entry)) facts.set(entry, magicFacts(entry));
+      return facts.get(entry);
+    };
+    return (a, b) => compare(a, b, mode, read);
+  }
+  globalThis.EntryOrder = Object.freeze({level,challenge,compare,comparator,compareGroups,magicClass,magicClasses});
 })();

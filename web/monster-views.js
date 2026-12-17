@@ -32,8 +32,8 @@
     const summary=explicitSummary?[[size,summaryType||type!=="Unknown"&&type].filter(Boolean).join(" "),alignment].filter(Boolean).join(", "):meta||[size,type!=="Unknown"?type:"",alignment].filter(Boolean).join(", ");
     return{size,type,types:matches.length?matches:["unknown"],alignment,cr,challenge:challenge(rawCR),summary};
   }
-  function matches(entry,filters={}){
-    const meta=metadata(entry),type=normalize(filters.type);
+  function matches(entry,filters={},meta=metadata(entry)){
+    const type=normalize(filters.type);
     if(filters.family&&normalize(family(entry))!==normalize(filters.family))return false;
     if(filters.theme&&!themes(entry).some(title=>normalize(title)===normalize(filters.theme)))return false;
     if(type&&type!=="all"&&!meta.types.includes(type)&&normalize(meta.type)!==type)return false;
@@ -570,8 +570,8 @@
   }
   const expanded=new Set();
   function expandableList(rows,helpers){
-    const{el,link,entryRoute}=helpers,list=el("div","monster-directory");
-    for(const{section,entry}of rows){const meta=metadata(entry),key=JSON.stringify([section.key,entry.details?.id||entry.source||"",entry.group,entry.name]),item=el("details","monster-disclosure"),summary=el("summary","monster-disclosure-heading");
+    const{el,link,entryRoute}=helpers,list=el("div","monster-directory"),readMetadata=helpers.metadata||metadata;
+    for(const{section,entry}of rows){const meta=readMetadata(entry),key=JSON.stringify([section.key,entry.details?.id||entry.source||"",entry.group,entry.name]),item=el("details","monster-disclosure"),summary=el("summary","monster-disclosure-heading");
       summary.append(el("span","monster-list-name",cap(entry.name)),el("span","monster-list-cr",meta.cr?"CR "+meta.cr:"CR —"),el("span","monster-list-type",[meta.size,meta.type].filter(Boolean).join(" ")));
       const body=el("div","monster-disclosure-body");let rendered=false;
       function render(){if(rendered)return;rendered=true;const tools=el("div","monster-disclosure-tools");if(link&&entryRoute){const open=link("Open monster page",entryRoute(section,entry),"text-link");open.setAttribute("aria-label","Open "+entry.name+" monster page");tools.append(open);}if(helpers.editor){const edit=helpers.editor(section,entry);if(edit)tools.append(edit);}body.append(tools);if(helpers.renderDetails)helpers.renderDetails(entry,body);else body.append(statblock(entry,helpers));}

@@ -6,6 +6,18 @@
 - Saved-character searches prepare full details when opened. HP updates retain the open sheet's rule lists and controls.
 - Fixed delayed actions crossing table changes, duplicate token submissions, stale map images and repeated keyboard moves while waiting for the server.
 
+## 2026-12-17 - Compendium responsiveness
+
+- Faster monster lists, spell sorting and monster-editor opening.
+- Class skill-tree connectors draw without repeated layout work.
+- The Characters menu uses a human silhouette.
+
+## 2026-12-17 - Builder follow-up
+
+- Review shows pending ability-score proposals. Choosing, removing and paging options keeps usable keyboard focus.
+- Failed rule downloads stop character imports; delayed builder requests are cancelled when switching characters.
+- Existing manual spells cannot be learned twice. Starting-class options label unsupported replacements.
+
 ## 2026-12-17 - Character responsiveness
 
 - Faster notes typing, builder navigation, spell and feat menus, and equipment previews. Saves and character calculations retain their existing behavior.

@@ -391,6 +391,22 @@ test('type and challenge filters intersect, include exact zero and fractions, an
   assert.deepEqual(copy(views.metadata(entry({type:'Object'})).types),['object']);
 });
 
+test('prepared metadata preserves filters and collapsed summaries without reparsing duplicate labels or IDs',()=>{
+  const {views,helpers}=setup(),section={key:'monsters'};
+  const creatures=[entry({id:'shared',meta:'Small humanoid beast',cr:'1/4',encounter_theme:['Woodlands','Night encounters']}),entry({id:'shared',meta:'Large dragon, lawful good',cr:'7',encounter_theme:'Woodlands'})];
+  const filters=[{}, {type:'beast'}, {type:'humanoid',cr:'0-1'}, {type:'dragon',cr:'6-10'}, {crMin:'1/2'}, {crMax:0}, {cr:'unknown'}, {family:'Steel dragons',theme:'Night encounters'}];
+  const expected=creatures.map(creature=>filters.map(filter=>views.matches(creature,filter)));
+  const rows=creatures.map(creature=>({section,entry:creature}));
+  const summaries=views.expandableList(rows,helpers).children.map(item=>item.children[0].textContent);
+  const prepared=new Map(creatures.map(creature=>[creature,views.metadata(creature)]));
+  for(const creature of creatures)Object.defineProperty(creature.details,'meta',{get(){throw new Error('Provided metadata must avoid reparsing.');}});
+  assert.deepEqual(creatures.map(creature=>filters.map(filter=>views.matches(creature,filter,prepared.get(creature)))),expected);
+  const supplied=[];
+  const list=views.expandableList(rows,{...helpers,metadata(creature){supplied.push(creature);return prepared.get(creature);}});
+  assert.deepEqual(supplied,creatures);assert.deepEqual(list.children.map(item=>item.children[0].textContent),summaries);
+  assert.match(summaries[0],/CR 1\/4/);assert.match(summaries[1],/CR 7/);assert.match(summaries[1],/Large Dragon/);
+});
+
 test('completed spell creatures show one combat profile and keep printed history in closed source notes',()=>{
   const {views,helpers}=setup(),section=require('./helpers/catalog.cjs')().find(section=>section.key==='monsters');
   const names=['Animated item','Bound wraith','Dark spirit','Greater elemental','Lesser skeleton','Minor wisp','Necrofungus undead','Poisoned spiderling','Servant wisp','Shadow apparition','Siege golem'];

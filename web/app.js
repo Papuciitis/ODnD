@@ -179,8 +179,10 @@
     const words = q.split(/\s+/).filter(Boolean);
     const rank = row => row.name === q ? 0 : row.name.startsWith(q) ? 1 : row.name.includes(q) ? 2 :
       words.every(w => row.lead.includes(w)) ? 3 : 4;
-    return items.filter(row => words.every(w => row.text.includes(w))).sort((a, b) =>
-      (q && sort === "relevance" ? rank(a) - rank(b) : 0) || order.compare(a.entry, b.entry, sort === "relevance" ? "name" : sort) ||
+    const rows = items.filter(row => words.every(w => row.text.includes(w)));
+    const compare = order.comparator(sort === "relevance" ? "name" : sort);
+    return rows.sort((a, b) =>
+      (q && sort === "relevance" ? rank(a) - rank(b) : 0) || compare(a.entry, b.entry) ||
       collate.compare(a.entry.group, b.entry.group) || collate.compare(a.section.title, b.section.title));
   }
   function orderKind(section, group = "") {
@@ -395,6 +397,11 @@
       ...(["abilities", "questions"].includes(kind) ? {level: "", proposed: ""} : {})};
   }
   function directory(section, params) {
+    const metadata = new Map();
+    const monsterMetadata = entry => {
+      if (!metadata.has(entry)) metadata.set(entry, monsterViews.metadata(entry));
+      return metadata.get(entry);
+    };
     if (section.key === "monsters") reader.className = "monster-manual";
     if (section.key === "classes") reader.classList.add("reference-index", "class-index");
     else if (["items", "magic-items"].includes(section.key)) reader.classList.add("reference-index", "item-index");
@@ -499,7 +506,7 @@
     if (section.key === "monsters" && monsterViews) {
       const types = el("nav", "monster-type-nav");
       types.setAttribute("aria-label", "Creature types");
-      const available = new Set(section.entries.flatMap(entry => monsterViews.metadata(entry).types));
+      const available = new Set(section.entries.flatMap(entry => monsterMetadata(entry).types));
       for (const [value, title] of [["", "All monsters"], ...[...new Set([...monsterViews.types, "object", "unknown"])].filter(type => available.has(type)).map(type => [type, monsterViews.titles[type] || cap(type)])]) {
         const control = link("", {...params, type:value, page:"", browse:"all"}, "monster-type-chip");
         control.append(el("span", "", title));
@@ -658,7 +665,7 @@
       const [crField, crSelect] = labelledSelect("Challenge rating", "monster-cr");
       crSelect.append(new Option("All CRs", ""));
       const values = new Map();
-      for (const entry of section.entries) { const meta = monsterViews.metadata(entry); if (meta.challenge !== null && !values.has(meta.challenge)) values.set(meta.challenge, meta.cr); }
+      for (const entry of section.entries) { const meta = monsterMetadata(entry); if (meta.challenge !== null && !values.has(meta.challenge)) values.set(meta.challenge, meta.cr); }
       for (const [, cr] of [...values].sort(([a],[b])=>a-b)) crSelect.append(new Option("CR " + cr, cr));
       for (const [value, title] of [["0-1","CR 0–1"],["2-5","CR 2–5"],["6-10","CR 6–10"],["11-16","CR 11–16"],["17+","CR 17+"],["unknown","Unrated / unknown"]]) crSelect.append(new Option(title, value));
       crSelect.value = params.cr || "";
@@ -742,13 +749,13 @@
         (!group || (magicClass ? order.magicClass(entry) === magicClass : browseGroup(section, entry.group) === group)) && (!level || entryLevel(entry) === level) &&
         (!category || categoryViews.category(entry) === category.key) &&
         (section.key !== "magic-items" || ((!params.rarity || entry.details?.rarity === params.rarity) && (!params.type || entry.details?.type === params.type))) &&
-        (section.key !== "monsters" || !monsterViews || monsterViews.matches(entry, params)) &&
+        (section.key !== "monsters" || !monsterViews || monsterViews.matches(entry, params, monsterMetadata(entry))) &&
         (!review || !geomancyReview || geomancyReview.matches(entry, params)));
       const matches = matching(rows, filter, sort);
       if (matches.length && monsterList) {
         const count = countText(matches.length); byId("announcement").textContent = count;
         reader.append(el("p", "result-count", count), (monsterNewest ? monsterViews.additionList : monsterViews.expandableList)(matches, {
-          el, link, entryRoute, renderDetails:(entry, body)=>body.append(monsterBlock(entry)),
+          el, link, entryRoute, metadata:monsterMetadata, renderDetails:(entry, body)=>body.append(monsterBlock(entry)),
           editor:(currentSection, entry)=>globalThis.MonsterEditor?.editor(currentSection, entry, updated=>{
             indexSection(currentSection); if (updated) openFilters(entryRoute(currentSection, updated)); else draw();
           })
