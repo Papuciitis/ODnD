@@ -18,6 +18,8 @@ function boot(storage = new Map(), options = {}) {
   let document;
   class Node {
     constructor(tag) { this.localName = tag; this.children = []; this.attributes = {}; this.listeners = {}; this.value = ''; this.checked = false; this.className = ''; this._text = ''; }
+    set value(value) { this._value = String(value); if (this.type === 'file' && this._value === '') this.files = []; }
+    get value() { return this._value || ''; }
     append(...nodes) { for(const node of nodes)node.parentNode=this;this.children.push(...nodes); }
     set textContent(value) { this._text = String(value); this.children = []; }
     get textContent() { return this._text + this.children.map(node => node.textContent).join(''); }
@@ -42,7 +44,7 @@ function boot(storage = new Map(), options = {}) {
   }
   const el = (tag, className = '', content) => { const node = new Node(tag); node.className = className; if (content !== undefined) node.textContent = content; return node; };
   document = {activeElement:null,createElement:tag=>el(tag)};document.body=el('body');
-  const localStorage = {getItem: key => { if (options.readFailure) throw new Error('Unavailable'); return storage.get(key) ?? null; },
+  const localStorage = {getItem: key => { options.beforeRead?.(key); if (options.readFailure) throw new Error('Unavailable'); return storage.get(key) ?? null; },
     setItem: (key, value) => { if (options.writeFailure) throw new Error('Quota'); storage.set(key, value); }};
   const context = vm.createContext({localStorage: options.noStorage ? undefined : localStorage, Blob, Event, setTimeout: fn => fn(),
     confirm: message => { confirmations.push(message); return options.confirm !== false; },
@@ -492,4 +494,138 @@ test('a later download or successful save replaces old reset status', async () =
   options.writeFailure = true; await button(bar, 'Reset').click(); assert.match(bar.textContent, /could not.*reset/i);
   options.writeFailure = false; await write(h.render(entry()), 'New saved feedback');
   assert.doesNotMatch(bar.textContent, /could not.*reset/i);
+});
+
+function pendingFileImport(input, name = 'feedback.json') {
+  let resolve, reject;
+  const reading = new Promise((yes, no) => { resolve = yes; reject = no; });
+  const file = {name, text: () => reading};
+  input.files = [file]; input.value = 'C:\\fakepath\\' + name;
+  return {resolve, reject, done: input.dispatch('change')};
+}
+const importInput = bar => bar.all('input').find(node => node.type === 'file');
+
+for (const outcome of ['success', 'failure']) test('successful reset invalidates a pending feedback import ' + outcome, async () => {
+  const h = boot(), item = entry(), bar = h.toolbar([item]), input = importInput(bar);
+  await write(h.render(item), 'Before resetting');
+  const pending = pendingFileImport(input);
+  await button(bar, 'Reset Dev JSON').click();
+  const resetStatus = bar.textContent, resetValue = input.value, resetStorage = [...h.storage];
+  if (outcome === 'success') pending.resolve(JSON.stringify(format([record(item, 'approved', 'Stale imported note')])));
+  else pending.reject(new Error('Stale file read failed'));
+  await pending.done;
+  assert.deepEqual(JSON.parse(h.api.exportJson()), format([]), 'An older read cannot restore reset feedback');
+  assert.deepEqual([...h.storage], resetStorage);
+  assert.equal(bar.textContent, resetStatus, 'An older result cannot replace reset feedback');
+  assert.equal(resetValue, '', 'Reset permits immediately selecting the same file again');
+});
+
+for (const outcome of ['success', 'failure']) test('a remote reset invalidates an import ' + outcome + ' before its storage event arrives', async () => {
+  const storage = new Map(), h = boot(storage), item = entry(), bar = h.toolbar([item]), input = importInput(bar);
+  const pending = pendingFileImport(input), status = bar.textContent, other = boot(storage);
+  await button(other.dev(), 'Reset').click();
+  if (outcome === 'success') pending.resolve(JSON.stringify(format([record(item, 'approved', 'Stale imported note')])));
+  else pending.reject(new Error('Stale file read failed'));
+  await pending.done;
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([]));
+  assert.equal(bar.textContent, status, 'A stale read cannot publish a success or error after the remote reset');
+  assert.equal(input.value, ''); assert.equal(input.files.length, 0);
+});
+
+for (const outcome of ['success', 'failure']) test('a pre-reset import ' + outcome + ' cannot disturb newer completed or pending files', async () => {
+  const h = boot(), old = entry('Old round'), fresh = entry('Fresh round'), latest = entry('Latest round');
+  const bar = h.toolbar([old, fresh, latest]), input = importInput(bar), pending = pendingFileImport(input);
+  await button(h.dev(), 'Reset').click();
+  const next = pendingFileImport(input); // Same filename selected again after reset.
+  next.resolve(JSON.stringify(format([record(fresh, 'approved', 'Fresh imported note')]))); await next.done;
+  const freshStatus = bar.textContent, last = pendingFileImport(input, 'latest.json'), latestValue = input.value;
+  if (outcome === 'success') pending.resolve(JSON.stringify(format([record(old, 'rejected', 'Stale imported note')])));
+  else pending.reject(new Error('Stale file read failed'));
+  await pending.done;
+  const statusAfterOld = bar.textContent, valueAfterOld = input.value, filesAfterOld = input.files.length;
+  last.resolve(JSON.stringify(format([record(latest, 'more-review', 'Latest imported note')]))); await last.done;
+  assert.equal(statusAfterOld, freshStatus, 'An older result keeps the newer completed import status');
+  assert.equal(valueAfterOld, latestValue, 'An older cleanup keeps the newer file selection');
+  assert.equal(filesAfterOld, 1, 'Clearing a file input would also remove its newer File');
+  assert.deepEqual(JSON.parse(h.api.exportJson()), format([
+    record(fresh, 'approved', 'Fresh imported note'), record(latest, 'more-review', 'Latest imported note')
+  ]));
+  assert.equal(input.value, ''); assert.equal(input.files.length, 0);
+});
+
+for (const outcome of ['success', 'failure']) test('a superseded feedback import ' + outcome + ' cannot clear a newer selection', async () => {
+  const h = boot(), first = entry('First import'), second = entry('Second import'), bar = h.toolbar([first, second]), input = importInput(bar);
+  const old = pendingFileImport(input, 'first.json'), current = pendingFileImport(input, 'second.json'), selected = input.value, status = bar.textContent;
+  if (outcome === 'success') old.resolve(JSON.stringify(format([record(first, 'approved', 'Superseded note')])));
+  else old.reject(new Error('Superseded file read failed'));
+  await old.done;
+  const valueAfterOld = input.value, statusAfterOld = bar.textContent;
+  current.resolve(JSON.stringify(format([record(second, 'rejected', 'Current note')]))); await current.done;
+  assert.equal(valueAfterOld, selected); assert.equal(statusAfterOld, status);
+  assert.deepEqual(JSON.parse(h.api.exportJson()), format([record(second, 'rejected', 'Current note')]));
+});
+
+test('cancelling reset keeps a pending feedback import valid', async () => {
+  const h = boot(new Map(), {confirm: false}), item = entry(), bar = h.toolbar([item]), input = importInput(bar);
+  const pending = pendingFileImport(input), selected = input.value;
+  await button(bar, 'Reset Dev JSON').click(); const valueAfterCancel = input.value;
+  pending.resolve(JSON.stringify(format([record(item, 'approved', 'Kept pending import')]))); await pending.done;
+  assert.equal(valueAfterCancel, selected);
+  assert.deepEqual(JSON.parse(h.api.exportJson()), format([record(item, 'approved', 'Kept pending import')]));
+  assert.equal(input.value, ''); assert.equal(input.files.length, 0);
+});
+
+test('failed reset preserves existing feedback and a pending import can finish when storage recovers', async () => {
+  const options = {}, h = boot(new Map(), options), old = entry('Existing review'), added = entry('Imported review');
+  await write(h.render(old), 'Keep this existing note');
+  const bar = h.toolbar([old, added]), input = importInput(bar), pending = pendingFileImport(input), selected = input.value;
+  options.writeFailure = true; await button(bar, 'Reset Dev JSON').click();
+  const kept = JSON.parse(h.api.exportJson()), valueAfterFailure = input.value;
+  options.writeFailure = false; pending.resolve(JSON.stringify(format([record(added, 'approved', 'Keep the pending import')]))); await pending.done;
+  assert.equal(valueAfterFailure, selected);
+  assert.deepEqual(kept, format([record(old, '', 'Keep this existing note')]));
+  assert.deepEqual(JSON.parse(boot(h.storage).api.exportJson()), format([
+    record(old, '', 'Keep this existing note'), record(added, 'approved', 'Keep the pending import')
+  ]));
+});
+
+test('a current import failure permits same-file retry and raw imports still merge after reset', async () => {
+  const h = boot(), imported = entry('Imported review'), raw = entry('Raw API review'), bar = h.toolbar([imported, raw]), input = importInput(bar);
+  await button(bar, 'Reset Dev JSON').click();
+  const failed = pendingFileImport(input); failed.reject(new Error('Try this file again')); await failed.done;
+  assert.match(bar.textContent, /could not import.*try this file again/i); assert.equal(input.value, ''); assert.equal(input.files.length, 0);
+  const retry = pendingFileImport(input); retry.resolve(JSON.stringify(format([record(imported, 'approved', 'Retried note')]))); await retry.done;
+  h.api.importBackup(format([record(raw, 'rejected', 'Raw API note')]));
+  assert.deepEqual(JSON.parse(boot(h.storage).api.exportJson()), format([
+    record(imported, 'approved', 'Retried note'), record(raw, 'rejected', 'Raw API note')
+  ]));
+});
+
+test('a fresh import started after a remote reset remains valid before its storage event arrives', async () => {
+  const storage = new Map(), h = boot(storage), item = entry(), bar = h.toolbar([item]), input = importInput(bar);
+  await button(boot(storage).dev(), 'Reset').click();
+  const pending = pendingFileImport(input);
+  pending.resolve(JSON.stringify(format([record(item, 'approved', 'Explicit post-reset import')]))); await pending.done;
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([record(item, 'approved', 'Explicit post-reset import')]));
+  assert.equal(input.value, ''); assert.equal(input.files.length, 0);
+});
+
+test('a remote reset between import eligibility and commit synchronization rejects the older UI read', async () => {
+  const storage = new Map(), options = {}, h = boot(storage, options), old = entry('Old import'), current = entry('New round');
+  const bar = h.toolbar([old, current]), input = importInput(bar), pending = pendingFileImport(input), other = boot(storage);
+  const reset = button(other.dev(), 'Reset'); let reads = 0, resetStorage;
+  options.beforeRead = () => {
+    if (++reads === 2) { reset.click(); resetStorage = [...storage]; }
+  };
+  pending.resolve(JSON.stringify(format([record(old, 'approved', 'Older imported note')]))); await pending.done;
+  options.beforeRead = undefined;
+  const afterImport = JSON.parse(h.api.exportJson()), storedAfterImport = [...storage], statusAfterImport = bar.textContent;
+  await write(h.render(current), 'Only the new round');
+  assert.equal(other.confirmations.length, 1, 'The remote reset completed at the commit read');
+  assert.deepEqual(afterImport, format([]), 'The final synchronized reset must guard the actual import mutation');
+  assert.deepEqual(storedAfterImport, resetStorage, 'A stale UI import cannot write over the new reset marker');
+  assert.doesNotMatch(statusAfterImport, /Imported \d+/i);
+  assert.doesNotMatch(bar.textContent, /Imported \d+/i, 'A skipped import cannot publish stale success on a later refresh');
+  assert.deepEqual(JSON.parse(boot(storage).api.exportJson()), format([record(current, '', 'Only the new round')]));
+  assert.equal(input.value, ''); assert.equal(input.files.length, 0);
 });
