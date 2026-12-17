@@ -127,6 +127,23 @@
       return !matches(choice.excludeGroupTerms) || matches(choice.allowGroupTerms);
     }).map(id=>({id,name:id}));
   }
+  const normalizeItemTerm=value=>String(value ?? '').normalize('NFC').trim().toLowerCase();
+  function namedItemOptions(entries) {
+    const names=new Map();
+    for(const entry of entries)if(!names.has(normalizeItemTerm(entry.name)))names.set(normalizeItemTerm(entry.name),{id:entry.name,name:entry.name});
+    return [...names.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  }
+  function weaponOptions(ctx,choice) {
+    const weapons=[];
+    for(const kind of globalThis.ItemViews.weaponTree(candidateWeapons(ctx,choice)))for(const range of kind.children)for(const group of range.children)for(const entry of group.entries){
+      if(choice.weaponScopes?.length && !choice.weaponScopes.some(scope=>scope===range.key || scope==='thrown' && globalThis.CharacterEquipment.weaponTrained(entry,{}, {proficiencies:{weapons:'Thrown weapons'}})))continue;
+      if(choice.weaponGroups?.length && ![entry.group,entry.details?.group].some(value=>choice.weaponGroups.includes(normalizeItemTerm(value))))continue;
+      const raw=entry.details?.properties,properties=(Array.isArray(raw)?raw:String(raw || '').split(/[,;]/)).map(value=>normalizeItemTerm(value).split(/\s+/)[0]);
+      if(choice.weaponProperties?.length && !choice.weaponProperties.some(value=>properties.includes(value)))continue;
+      weapons.push(entry);
+    }
+    return namedItemOptions(weapons);
+  }
   function specification(source,ctx,helpers) {
     const definition=ruleFor(source,ctx),saved={...ctx.c.build.featChoices[source.id] || {}},fields=[],values={},slots={},inactive={},missing=[];
     if(!definition)return null;
@@ -170,6 +187,8 @@
         return (choice.rankAtLeast===undefined || rank>=choice.rankAtLeast) && (choice.rankBelow===undefined || rank<choice.rankBelow);
       }).map(name=>({id:name,name}));
       if(choice.type==='weapon-group')field.options=weaponGroupOptions(ctx,choice);
+      if(choice.type==='weapon')field.options=weaponOptions(ctx,choice);
+      if(choice.type==='tool')field.options=namedItemOptions((ctx.catalog || []).filter(section=>section.key==='items').flatMap(section=>section.entries || []).filter(entry=>normalizeItemTerm(entry.group)==='tools'));
       if(choice.type==='maneuver'){
         const maneuvers=new Map();
         for(const entry of candidateWeapons(ctx,choice))for(const row of entry.details.maneuvers || [])for(const [name,details] of Object.entries(row))if(!maneuvers.has(name.toLowerCase()))maneuvers.set(name.toLowerCase(),{id:name.toLowerCase(),name,details});
@@ -189,7 +208,7 @@
         if(!field.options.length && definition.grants?.some(grant=>grant.from===choice.key))continue;
       }
       if(choice.type==='core-option'){field.type='select';field.options=globalThis.CharacterSelections?.options(choice,source,ctx,saved) || [];}
-      if(['ability','skill','weapon-group','maneuver'].includes(choice.type))field.type='select';
+      if(['ability','skill','weapon-group','weapon','tool','maneuver'].includes(choice.type))field.type='select';
       if(parentSlots){
         field.parentKey=parent.key;field.parentSlots=parentSlots;
         field.slotSources=parentSlots.map((slot,index)=>'parent:'+parent.key+':'+(parent.slotSources?.[slot] || slot)+':'+index%unit);
@@ -257,7 +276,8 @@
     }
     for(const [key,values] of Object.entries(definition.proficiencies || {}))proficiencies[key].push(...values);
     for(const item of definitions.flatMap(item=>item.effects || []))if(condition(item.when,source,ctx,spec.values)){
-      if(item.add)add(effect,item.add);
+      if(item.proficiencies)for(const [key,values] of Object.entries(item.proficiencies))proficiencies[key].push(...values);
+      else if(item.add)add(effect,item.add);
       else if(item.amountFrom){const score=Number((ctx.d.currentAbilities || ctx.d.abilities)[item.amountFrom.ability]);if(Number.isFinite(score))add(effect,{[item.target]:Math.floor((score-10)/2)});}
       else if(item.countFrom){const count=item.countFrom.basis==='classes'?(ctx.d.classProgressions?.length ?? (ctx.d.cls?1:0)):(ctx.d.eligibleArchetypes || []).length;add(effect,{[item.target]:count*(item.amount ?? 1)});}
       else for(const value of item.slot===undefined?spec.values[item.choice] || []:[spec.slots[item.choice]?.[item.slot]].filter(Boolean)){
