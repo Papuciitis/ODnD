@@ -57,6 +57,9 @@ class TabletopBuildTests(unittest.TestCase):
             helper_names = [Path(name).name.split(".", 1)[0] for name in helpers]
             self.assertLess(helper_names.index("character-ability-scores"), helper_names.index("character-state"),
                             "Current score-generation records require their normalizer before character state loads")
+            for dependency in ("character-equipment", "character-casting"):
+                self.assertLess(helper_names.index(dependency), helper_names.index("character-automation"),
+                                "Automation requires defensive training and spell metadata helpers at startup")
             self.assertFalse((output / "tabletop/server").exists())
             self.assertFalse((output / "tabletop/wrangler.jsonc").exists())
             for name in ("index.html", "character.html"):

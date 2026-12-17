@@ -68,6 +68,11 @@ test('built tabletop imports generated-score metadata before linking and preserv
     const stateIndex=loaded.findIndex(path=>/\/character-state\.[^/]+\.js$/.test(path));
     assert.ok(scoreIndex>=0,'The built tabletop must load the pure ability-score helper.');
     assert.ok(scoreIndex<stateIndex,'Generator metadata must be understood before character state loads.');
+    const castingIndex=loaded.findIndex(path=>/\/character-casting\.[^/]+\.js$/.test(path));
+    const automationIndex=loaded.findIndex(path=>/\/character-automation\.[^/]+\.js$/.test(path));
+    assert.ok(castingIndex>=0 && castingIndex<automationIndex,'Automation needs the casting metadata API loaded first.');
+    assert.equal(typeof CharacterCasting.spellMetadata,'function','The built runtime must expose cheap spell metadata to automation.');
+    assert.equal(typeof CharacterEquipment.defenseTrained,'function','The built runtime must expose shield training to prerequisites.');
     assert.equal(globalThis.CharacterBuilder,undefined,'The tabletop must not load the builder UI.');
     assert.equal(globalThis.CharacterDrafts,undefined,'The tabletop must not load draft-editor UI state.');
     const scores=globalThis.CharacterAbilityScores,state=globalThis.CharacterState;

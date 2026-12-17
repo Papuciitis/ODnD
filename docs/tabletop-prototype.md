@@ -30,10 +30,10 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `1d4afce`
-(16 December 2026), including the current character client, draft recovery,
+movement are supported. The source compendium includes main through `0035845`
+(17 December 2026), including the current character client, draft recovery,
 validated publication workflow, shared Lexend website styling and current
-navigation and popup behavior.
+navigation, popup behavior and shared character-calculation improvements.
 
 The tabletop loads the same generated rules configuration and ordered, versioned
 character helpers as the full sheet. Linked-sheet conditions use the current
