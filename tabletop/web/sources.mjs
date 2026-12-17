@@ -115,13 +115,16 @@ export class LocalSources {
     for(const original of linked){
       const current=this.getView();
       if(!current || current.id!==initial.id || current.self.id!==initial.self.id)return;
-      const token=current.scene.tokens.find(token=>token.id===original.id),link=this.linkFor(original.id);
+      let token=current.scene.tokens.find(token=>token.id===original.id);const link=this.linkFor(original.id);
       if(!token?.canEditStats || !link)continue;
       let patch,name;
       if(link.kind==='character'){
+        const key=this.key(token.id);
         let source=this.characters().find(character=>character.id===link.id);
         if(!source){this.notify('A linked character is missing from this browser. Relink it in the token statblock.',true);continue;}
         source=await this.syncConditions(token,source);if(!source)continue;
+        token=this.getView()?.scene.tokens.find(row=>row.id===original.id);
+        if(!token?.canEditStats || this.key(token.id)!==key)continue;
         source=this.syncServerResources(token,source,rules,catalog);if(!source)continue;
         const normalized=rules.reconcile(source);
         patch=characterStats(normalized,rules.derive(normalized),catalog);name=source.name || token.name;
@@ -145,12 +148,13 @@ export class LocalSources {
   }
   syncServerResources(token,source,rules,catalog){
     if(!Number.isInteger(token.resourceRevision))return source;
-    const links=read(LINKS_KEY,{}),key=this.key(token.id),link=links[key];if(!link || link.id!==source.id)return null;
-    const previous=link.resourceRevision ?? 0;
+    const links=read(LINKS_KEY,{}),key=this.key(token.id),link=links[key];if(link?.kind!=='character' || link.id!==source.id)return null;
+    const previous=link.resourceRevision ?? 0;if(previous>token.resourceRevision)return null;
+    const saved=read(SHEETS_KEY,null),index=saved?.characters?.findIndex(character=>character.id===source.id);if(index===undefined || index<0)return null;
+    source=saved.characters[index];
     if(token.resourceRevision>previous && token.statblock?.type==='character' && token.statblock.sourceId===source.id){
-      const saved=read(SHEETS_KEY,null),index=saved?.characters?.findIndex(character=>character.id===source.id);if(index===undefined || index<0)return null;
-      const latest=saved.characters[index],before=characterStats(latest,rules.derive(latest),catalog);
-      const updated=rules.reconcile(updateCharacterResources(latest,before,token));saved.characters[index]=updated;
+      const before=characterStats(source,rules.derive(source),catalog);
+      const updated=rules.reconcile(updateCharacterResources(source,before,token));saved.characters[index]=updated;
       localStorage.setItem(SHEETS_KEY,JSON.stringify(saved));source=updated;
     }
     links[key]={...link,resourceRevision:token.resourceRevision};localStorage.setItem(LINKS_KEY,JSON.stringify(links));return source;
@@ -162,14 +166,20 @@ export class LocalSources {
     const {rules}=await loadReferences();
     const current=this.getView()?.scene.tokens.find(token=>token.id===after.id);
     if(!current?.canEditStats || this.key(after.id)!==key)return;
-    const latestLink=this.linkFor(after.id);if(latestLink?.kind!=='character' || latestLink.id!==link.id)return;
+    const links=read(LINKS_KEY,{}),latestLink=links[key];if(latestLink?.kind!=='character' || latestLink.id!==link.id)return;
+    if(latestLink.resourceRevision>current.resourceRevision)return;
     if(current.resourceRevision!==after.resourceRevision){await this.pull();return;}
     const saved=read(SHEETS_KEY,null),index=saved?.characters?.findIndex(character=>character.id===link.id);
     if(index===undefined || index<0)return;
     const updated=updateCharacterResources(saved.characters[index],before,after);
-    if(JSON.stringify({...updated,updatedAt:null})===JSON.stringify({...saved.characters[index],updatedAt:null}))return;
-    saved.characters[index]=rules.reconcile(updated);
-    try{localStorage.setItem(SHEETS_KEY,JSON.stringify(saved));}
+    const changed=JSON.stringify({...updated,updatedAt:null})!==JSON.stringify({...saved.characters[index],updatedAt:null}),acknowledge=latestLink.resourceRevision!==after.resourceRevision;
+    if(!changed && !acknowledge)return;
+    if(changed)saved.characters[index]=rules.reconcile(updated);
+    try{
+      if(changed)localStorage.setItem(SHEETS_KEY,JSON.stringify(saved));
+      // The resource diff already applied this revision; do not replay its whole snapshot on pull.
+      if(acknowledge){links[key]={...latestLink,resourceRevision:after.resourceRevision};localStorage.setItem(LINKS_KEY,JSON.stringify(links));}
+    }
     catch{throw new Error('The token saved, but this browser could not update the linked character sheet.');}
     // Re-read derived maxima after changing a manual resource.
     await this.pull();
