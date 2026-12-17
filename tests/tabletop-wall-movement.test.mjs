@@ -249,3 +249,22 @@ test('an owner may inspect their visible planned route without receiving hidden 
   assert.deepEqual((await f.read()).pendingMove.ignored,[trapId]);
   await f.service.command(f.dm.key,{type:'event.resolve',id:token.pendingMove.eventId,resolution:'apply'});assert.equal((await f.read()).x,625);
 });
+
+// Break: collapsing a no-op route skips the requested mode's target-height validation.
+for(const shape of ['empty','start-only'])test(shape+' planned route cannot become Walking at an unchanged flying height',async()=>{
+  const f=await fixture();await f.service.command(f.key,{type:'token.travel',id:f.id,mode:'fly',z:10});
+  const before=await f.storage.get('room'),token=await f.read();assert.deepEqual([token.mobility.mode,token.mobility.z,token.mobility.spent],['fly',10,10]);
+  await assert.rejects(f.route(shape==='empty'?[]:[p(token.x,token.y,10)],{mode:'walk'}),{status:400});
+  assert.deepEqual(await f.storage.get('room'),before);
+});
+
+// Break: validating the original flying height for every route also rejects a legitimate paid descent.
+test('stationary current-mode routes preserve flight while exact altitude changes and descent pay their distance',async()=>{
+  const f=await fixture();await f.service.command(f.key,{type:'token.travel',id:f.id,mode:'fly',z:10});
+  for(const points of [[],[p(225,525,10)]]){
+    await f.route(points,{mode:'fly'});const token=await f.read();assert.deepEqual([token.x,token.y,token.mobility.mode,token.mobility.z,token.mobility.spent],[225,525,'fly',10,10]);
+  }
+  await f.route([p(225,525,20)],{mode:'fly'});let token=await f.read();assert.deepEqual([token.x,token.y,token.mobility.mode,token.mobility.z,token.mobility.spent],[225,525,'fly',20,20]);
+  await f.route([p(225,525,0)],{mode:'walk'});token=await f.read();assert.deepEqual([token.x,token.y,token.mobility.mode,token.mobility.z,token.mobility.spent],[225,525,'walk',0,40]);
+  assert.deepEqual(token.motion.points,[p(225,525,20),p(225,525,0)]);
+});

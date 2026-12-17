@@ -196,7 +196,7 @@ export function createAdventure(api){
     let path;
     try{path=normalizeRoute({scene,token,start:from,points:requested});}
     catch(error){if(error instanceof TypeError || error instanceof RangeError)fail(error.message);throw error;}
-    for(const point of path.slice(1)){
+    for(const point of path.slice(path.length===1?0:1)){
       n(point.z,-5000,5000,'Height');
       if(mode==='walk' && Math.abs(point.z)>1e-8)fail('Walking is at ground level. Choose another travel mode.');
       if(['fly','hover'].includes(mode) && point.z<0)fail('Use a nonnegative flying height.');if(mode==='burrow' && point.z>0)fail('Burrowing depth must be zero or below.');
