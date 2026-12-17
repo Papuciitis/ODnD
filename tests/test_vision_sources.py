@@ -3,7 +3,9 @@ from copy import deepcopy
 import json
 import math
 import unittest
+import yaml
 
+from odnd.catalog.compiler import RulesLoader
 from odnd.character.character_automation import apply, mechanics
 from odnd.sources.spell_source import normalize_upgrades
 
@@ -14,6 +16,44 @@ def vision(**changes):
 
 
 class VisionSourceTests(unittest.TestCase):
+    def test_authored_yaml_ranges_bands_and_constraints_become_typed_output(self):
+        # A validator that only accepts native Python numbers misses the actual
+        # source boundary: RulesLoader deliberately retains YAML scalars as text.
+        raw = yaml.load("""
+vision:
+- key: lamp
+  kind: light
+  range: {mode: feet, feet: 40}
+  operation: grant
+  activation: manual
+  bands:
+  - {key: bright, range: {mode: feet, feet: 20}}
+  - {key: dim, range: {mode: feet, feet: 40}}
+- key: echo
+  kind: echosight
+  range: {mode: feet, feet: 12.5}
+  operation: grant
+  activation: manual
+  constraints: {hearing: true, grounded: false}
+""", Loader=RulesLoader)
+        before = deepcopy(raw)
+        rows = mechanics(raw, "Authored YAML")["vision"]
+        self.assertEqual(rows[0]["range"], {"mode": "feet", "feet": 40})
+        self.assertEqual([band["range"]["feet"] for band in rows[0]["bands"]], [20, 40])
+        self.assertEqual(rows[1]["range"], {"mode": "feet", "feet": 12.5})
+        self.assertEqual(rows[1]["constraints"], {"hearing": True, "grounded": False})
+        self.assertEqual(raw, before)
+
+    def test_authored_yaml_rejects_nonfinite_negative_boolean_and_nonnumeric_ranges(self):
+        for feet in (True, False, None, "", "twenty", "NaN", "inf", math.inf, math.nan, -1, "-0.5", {}, []):
+            raw = yaml.load(yaml.safe_dump({"vision": [vision(range={"mode": "feet", "feet": feet})]}), Loader=RulesLoader)
+            with self.subTest(feet=feet), self.assertRaisesRegex(ValueError, "Authored YAML.*feet"):
+                mechanics(raw, "Authored YAML")
+        for hearing in ("yes", 1, None, {}, []):
+            raw = yaml.load(yaml.safe_dump({"vision": [vision(constraints={"hearing": hearing})]}), Loader=RulesLoader)
+            with self.subTest(hearing=hearing), self.assertRaisesRegex(ValueError, "Authored YAML.*hearing"):
+                mechanics(raw, "Authored YAML")
+
     def test_manual_activation_keys_preserve_a_named_concept_across_tiers(self):
         rows = [vision(key="low", kind="light", activation="manual", activationKey="votive-light"),
                 vision(key="high", kind="light", activation="manual", activationKey="votive-light", range={"mode": "feet", "feet": 80})]

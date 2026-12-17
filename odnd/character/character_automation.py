@@ -302,11 +302,15 @@ def vision_records(value, label, check_condition):
         if mode == "feet":
             feet = value.get("feet")
             try:
-                valid = not isinstance(feet, bool) and isinstance(feet, (int, float)) and math.isfinite(feet) and feet >= 0
-            except OverflowError:
+                if isinstance(feet, bool) or not isinstance(feet, (int, float, str)):
+                    raise ValueError
+                feet = float(feet) if isinstance(feet, str) else feet
+                valid = math.isfinite(feet) and feet >= 0
+            except (ValueError, OverflowError):
                 valid = False
             if not valid:
                 raise ValueError(f"{location}.feet: expected a finite nonnegative number")
+            return {"mode": "feet", "feet": int(feet) if isinstance(feet, float) and feet.is_integer() else feet}
         return deepcopy(value)
 
     result, seen = [], set()
@@ -330,8 +334,8 @@ def vision_records(value, label, check_condition):
                 raise ValueError(f"{location}: activationKey requires manual activation")
         if "constraints" in row:
             keys(row["constraints"], {"hearing", "grounded"}, location + ".constraints")
-            if any(not isinstance(value, bool) for value in row["constraints"].values()):
-                raise ValueError(f"{location}: vision constraints must be true or false")
+            row["constraints"] = {key: flag(value, location + ".constraints." + key)
+                                  for key, value in row["constraints"].items()}
         if "bands" in row:
             if row["kind"] != "light" or row["range"]["mode"] != "feet":
                 raise ValueError(f"{location}: light bands require a finite light radius")
@@ -342,6 +346,7 @@ def vision_records(value, label, check_condition):
                 radius = distance(band.get("range"), location + ".band.range")
                 if name in names or radius["mode"] != "feet" or not previous < radius["feet"] <= row["range"]["feet"]:
                     raise ValueError(f"{location}: band outer radii must be distinct, increasing and within the light range")
+                band["range"] = radius
                 names.add(name)
                 previous = radius["feet"]
         if "when" in row:
