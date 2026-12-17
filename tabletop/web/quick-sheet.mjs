@@ -41,11 +41,16 @@ export class QuickSheet {
     const changed=this.token?.id!==token.id;this.token=token;this.signature=signature;
     if(changed)this.search.value='';
     this.attacks.hidden=!visible || !(token.statblock?.type==='character' || token.statblock?.attacks?.length);
-    this.attackList.replaceChildren();
     for(const node of [this.stats,this.abilities,this.utilities,this.searchLabel,this.ruleList,this.notes])node.hidden=!visible;
     this.empty.hidden=visible && !!token.statblock;
     this.empty.textContent=!visible?'Only the owning player can grant access to these stats.':'Link a sheet to load abilities, actions and spells, or enter a custom statblock.';
-    if(!visible){this.stats.replaceChildren();this.abilities.replaceChildren();this.ruleList.replaceChildren();this.notesText.textContent='';this.rules=[];return;}
+    if(!visible){this.stats.replaceChildren();this.abilities.replaceChildren();this.attackList.replaceChildren();this.ruleList.replaceChildren();this.notesText.textContent='';this.rules=[];this.contentSignature=null;return;}
+    const stats=[['HP',token.hp+' / '+token.maxHp],['AC',token.resources.armorClass?.current ?? '-'],['Block',token.resources.block?.current ?? 0]];
+    if(typeof token.conditionState?.speed==='number')stats.push(['Speed',token.conditionState.speed+' ft']);
+    this.stats.replaceChildren(...stats.map(([label,value])=>{const item=el('div');item.append(el('span','',label),el('strong','',value));return item;}));
+    const contentSignature=JSON.stringify([token.id,token.statblock,token.conditionState?.flags]);
+    if(contentSignature===this.contentSignature){this.searchLabel.hidden=!this.rules.length;this.notes.hidden=!token.statblock?.notes;return;}
+    this.contentSignature=contentSignature;
     this.attackList.replaceChildren(...(token.statblock?.attacks || []).map(attack=>{
       const card=el('article','sheet-attack'),heading=el('div','sheet-attack-heading');
       heading.append(el('strong','',attack.name),el('span','sheet-attack-bonus',(attack.bonus>=0?'+':'')+attack.bonus+' to hit'));
@@ -57,9 +62,6 @@ export class QuickSheet {
       if(attack.notes)card.append(el('p','sheet-attack-notes',attack.notes));return card;
     }));
     if(!this.attackList.childElementCount)this.attackList.append(el('p','field-note','Add attacks or equip a weapon in your character sheet to see them here.'));
-    const stats=[['HP',token.hp+' / '+token.maxHp],['AC',token.resources.armorClass?.current ?? '-'],['Block',token.resources.block?.current ?? 0]];
-    if(typeof token.conditionState?.speed==='number')stats.push(['Speed',token.conditionState.speed+' ft']);
-    this.stats.replaceChildren(...stats.map(([label,value])=>{const item=el('div');item.append(el('span','',label),el('strong','',value));return item;}));
     this.abilities.replaceChildren(...abilities.map(key=>{
       const score=token.statblock?.abilities?.[key],item=el('div','sheet-ability'),modifier=score===undefined?null:Math.floor((score-10)/2);
       item.append(el('span','',key.toUpperCase()),el('strong','',score ?? '-'),el('small','',modifier===null?'':(modifier>=0?'+':'')+modifier));return item;

@@ -30,10 +30,10 @@ sheets to their tabletop tokens.
 
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
-movement are supported. The source compendium includes main through `0035845`
+movement are supported. The source compendium includes main through `c7c6510`
 (17 December 2026), including the current character client, draft recovery,
 validated publication workflow, shared Lexend website styling and current
-navigation, popup behavior and shared character-calculation improvements.
+navigation, popup behavior and shared character, builder and reader improvements.
 
 The tabletop loads the same generated rules configuration and ordered, versioned
 character helpers as the full sheet. Linked-sheet conditions use the current
@@ -61,6 +61,11 @@ Clicks inside, dialog padding and selection drags keep them open. Dismissing an
 unsaved form leaves the campaign unchanged.
 Returning to the table list cancels pending tool openings and clears map actions;
 late responses cannot change the active table.
+Map gestures share the next animation frame. Separate arrow presses wait for the
+previous move's server response before calculating the next position. Closed
+saved-character details wait until opened before calculating their full sheet.
+See [Tabletop responsiveness checks](audits/2026-12-17-tabletop-performance.md)
+for the measured work and delayed-request regressions.
 
 Dynamic lighting, wall tracing, full combat adjudication, a fully synchronized
 multi-device character library, and public hosting at scale are later work. Manual fog conceals the

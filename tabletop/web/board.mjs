@@ -26,22 +26,56 @@ export class MapBoard {
     this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);
     canvas.addEventListener('pointerdown',e=>this.down(e));
     canvas.addEventListener('pointermove',e=>this.move(e));
-    canvas.addEventListener('pointerleave',()=>{if(!this.drag){this.hovered=null;this.draw();}});
+    canvas.addEventListener('pointerleave',()=>{if(!this.drag){this.hovered=null;this.requestDraw();}});
     canvas.addEventListener('pointerup',e=>this.up(e));
     canvas.addEventListener('pointercancel',()=>{clearTimeout(this.longPress);this.drag=null;this.stroke=null;this.draw();});
     canvas.addEventListener('wheel',e=>{e.preventDefault();this.zoom(e.deltaY>0 ? .9 : 1.1,e.offsetX,e.offsetY);},{passive:false});
     canvas.addEventListener('contextmenu',e=>{e.preventDefault();this.context(e);});
-    canvas.addEventListener('keydown',e=>{
-      const vectors={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
-      const t=this.view?.scene.tokens.find(t=>t.id===this.selected);
-      if (!vectors[e.key] || !t)return;
-      e.preventDefault();if(!this.canMove(t)){if(t.ownerId===this.view.self.id && (t.conditionState?.blocked || t.travelState?.turnLocked))this.onError(t.travelState?.turnLocked?'Wait for this token’s initiative turn.':'Cannot move: '+t.conditionState.reason+'.');return;}
-      const [x,y]=vectors[e.key],s=this.view.scene,step=tokenGridStep(s,t);
-      this.onMove(t.id,Math.max(0,Math.min(s.width-1,t.x+x*step)),Math.max(0,Math.min(s.height-1,t.y+y*step)));
-    });
+    canvas.addEventListener('keydown',e=>this.keyboard(e));
+    canvas.addEventListener('keyup',e=>{this.keyboardQueue=this.keyboardQueue.filter(intent=>!intent.repeat || intent.key!==e.key);});
+    canvas.addEventListener('blur',()=>this.cancelKeyboardMoves());
+  }
+  get enabled(){return this._enabled;}
+  set enabled(value){if(!value)this.cancelKeyboardMoves();this._enabled=value;}
+  get selected(){return this._selected;}
+  set selected(value){if(this._selected!==value)this.cancelKeyboardMoves();this._selected=value;}
+  cancelKeyboardMoves(resetSession=false){this.keyboardQueue=[];this.keyboardMove=null;if(resetSession)this.keyboardRequests?.clear();}
+  keyboard(e) {
+    const vectors={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]},vector=vectors[e.key];
+    const token=this.view?.scene.tokens.find(token=>token.id===this.selected);
+    if(!vector || !token)return;
+    e.preventDefault();
+    if(!this.canMove(token)){this.cancelKeyboardMoves();this.movementBlocked(token);return;}
+    if(!e.repeat || !this.keyboardQueue.some(intent=>intent.repeat && intent.key===e.key))this.keyboardQueue.push({key:e.key,vector,repeat:!!e.repeat});
+    this.drainKeyboardMoves();
+  }
+  movementBlocked(token) {
+    if(token.ownerId===this.view?.self.id && (token.conditionState?.blocked || token.travelState?.turnLocked))this.onError?.(token.travelState?.turnLocked?'Wait for this token’s initiative turn.':'Cannot move: '+token.conditionState.reason+'.');
+  }
+  drainKeyboardMoves() {
+    if(!this.keyboardQueue.length || this.destroyed)return;
+    const token=this.view?.scene.tokens.find(token=>token.id===this.selected);
+    if(!token || !this.canMove(token)){this.cancelKeyboardMoves();if(token)this.movementBlocked(token);return;}
+    const requests=this.keyboardRequests ||= new Map(),pending=requests.get(token.id);
+    if(pending && pending.room===this.view.id && pending.actor===this.view.self.id)return;
+    const {vector:[x,y]}=this.keyboardQueue.shift(),scene=this.view.scene,step=tokenGridStep(scene,token);
+    const session={room:this.view.id,actor:this.view.self.id,token:token.id};this.keyboardMove=session;requests.set(token.id,session);
+    const finish=(next,error)=>{
+      const active=requests.get(session.token)===session;
+      if(active)requests.delete(session.token);
+      if(this.keyboardMove===session)this.keyboardMove=null;
+      if(!active || !this.enabled || this.view?.id!==session.room || this.view?.self.id!==session.actor || this.selected!==session.token)return;
+      if(error || !next){this.cancelKeyboardMoves();if(error)this.onError?.(error.message || String(error));return;}
+      this.drainKeyboardMoves();
+    };
+    try {
+      const result=this.onMove(token.id,Math.max(0,Math.min(scene.width-1,token.x+x*step)),Math.max(0,Math.min(scene.height-1,token.y+y*step)));
+      if(result?.then)Promise.resolve(result).then(next=>finish(next),error=>finish(null,error));
+      else {if(requests.get(session.token)===session)requests.delete(session.token);if(this.keyboardMove===session)this.cancelKeyboardMoves();}
+    }catch(error){finish(null,error);}
   }
   destroy() {
-    this.destroyed=true;this.enabled=false;this.observer?.disconnect();
+    this.destroyed=true;this.enabled=false;this.cancelKeyboardMoves(true);this.observer?.disconnect();
     this.fonts?.removeEventListener?.('loadingdone',this.redrawWithFonts);
     if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;
     clearTimeout(this.longPress);this.animations.clear();
@@ -50,15 +84,20 @@ export class MapBoard {
   }
   setView(view) {
     const old=this.view?.scene;
+    if(this.view?.id!==view.id || this.view?.self.id!==view.self.id)this.cancelKeyboardMoves(true);
+    const currentIds=new Set(view.scene.tokens.map(token=>token.id));
     if(this.view?.id!==view.id)this.animations.clear();
-    else for(const token of view.scene.tokens){
-      const previous=old.tokens.find(row=>row.id===token.id);
-      if(previous && token.motion?.id!==previous.motion?.id){
-        if(token.motion?.duration>0){const from=this.displayToken(previous);this.animations.set(token.id,{from:{x:from.x,y:from.y,z:from.mobility?.z || 0},to:{x:token.x,y:token.y,z:token.mobility?.z || 0},start:performance.now(),duration:token.motion.duration});}
-        else this.animations.delete(token.id);
+    else {
+      const previousById=new Map(old.tokens.map(token=>[token.id,token]));
+      for(const token of view.scene.tokens){
+        const previous=previousById.get(token.id);
+        if(previous && token.motion?.id!==previous.motion?.id){
+          if(token.motion?.duration>0){const from=this.displayToken(previous);this.animations.set(token.id,{from:{x:from.x,y:from.y,z:from.mobility?.z || 0},to:{x:token.x,y:token.y,z:token.mobility?.z || 0},start:performance.now(),duration:token.motion.duration});}
+          else this.animations.delete(token.id);
+        }
       }
     }
-    for(const id of this.animations.keys())if(!view.scene.tokens.some(token=>token.id===id))this.animations.delete(id);
+    for(const id of this.animations.keys())if(!currentIds.has(id))this.animations.delete(id);
     this.view=view;
     if(!this.camera || old?.width!==view.scene.width || old?.height!==view.scene.height)this.initialPosition();
     this.draw();
@@ -72,7 +111,8 @@ export class MapBoard {
   }
   setImage(url) {
     const image=new Image();this.image=image;
-    image.onload=()=>this.draw();image.onerror=()=>this.onError('The map image could not be loaded.');image.src=url;
+    const current=()=>!this.destroyed && this.image===image;
+    image.onload=()=>{if(current())this.draw();};image.onerror=()=>{if(current())this.onError('The map image could not be loaded.');};image.src=url;
   }
   resize() {
     const r=this.canvas.getBoundingClientRect();if(!r.width || !r.height)return;
@@ -96,7 +136,7 @@ export class MapBoard {
   zoom(factor,x=this.width/2,y=this.height/2) {
     if(!this.camera)return;
     const c=this.camera,z=Math.min(4,Math.max(.08,c.z*factor)),k=z/c.z;
-    c.x=x-(x-c.x)*k;c.y=y-(y-c.y)*k;c.z=z;this.draw();
+    c.x=x-(x-c.x)*k;c.y=y-(y-c.y)*k;c.z=z;this.requestDraw();
   }
   point(e) {
     const r=this.canvas.getBoundingClientRect(),c=this.camera;
@@ -115,21 +155,27 @@ export class MapBoard {
     this.onContext?.({tokenId:token?.id || null,templateIds,trapIds,preview,x:e.clientX,y:e.clientY,point});this.draw();
   }
   canMove(t) {return this.enabled && (!t.travelState?.paused || this.forceMovement && this.view.self.role==='dm') && (this.view.self.role==='dm' || t.ownerId===this.view.self.id && !t.conditionState?.blocked && !t.travelState?.turnLocked);}
-  bodyAt(p) {return [...this.view.scene.tokens].reverse().find(token=>{const point=this.displayToken(token);return Math.hypot(point.x-p.x,point.y-p.y)<tokenRadius(this.view.scene,token)*1.3;});}
+  bodyAt(p) {
+    const tokens=this.view.scene.tokens;
+    for(let i=tokens.length-1;i>=0;i--){const token=tokens[i],point=this.displayToken(token);if(Math.hypot(point.x-p.x,point.y-p.y)<tokenRadius(this.view.scene,token)*1.3)return token;}
+  }
   hit(p) {
-    const tokens=[...this.view.scene.tokens].reverse();
+    const tokens=this.view.scene.tokens;
     const body=this.bodyAt(p);
     if(body)return body;
-    return tokens.find(original=>{const token=this.displayToken(original);
+    for(let i=tokens.length-1;i>=0;i--){const original=tokens[i];
+      if(!tokenBarsVisible(original,this.selected,this.hovered))continue;
+      const token=this.displayToken(original);
       const r=tokenRadius(this.view.scene,token);
-      const bars=tokenBarsVisible(token,this.selected,this.hovered)?1+auxiliaryReadings(token).length:0,z=this.camera.z;
+      const bars=1+auxiliaryReadings(token).length,z=this.camera.z;
       const offset=conditionMarkerLayout(this.view.scene,token,this.camera)?.offset || 0;
       const halfWidth=(token.id===this.selected?78:72)/z,top=token.y+r+(6+offset)/z;
-      return bars && Math.abs(p.x-token.x)<=halfWidth && p.y>=top && p.y<=top+bars*26/z;
-    });
+      if(Math.abs(p.x-token.x)<=halfWidth && p.y>=top && p.y<=top+bars*26/z)return original;
+    }
   }
   down(e) {
     if(!this.view || !this.camera || e.button>1)return;
+    this.cancelKeyboardMoves();
     this.canvas.focus({preventScroll:true});this.canvas.setPointerCapture(e.pointerId);
     const p=this.point(e);
     if(e.shiftKey && e.button===0 && this.enabled){this.onPing?.(p);return;}
@@ -160,7 +206,7 @@ export class MapBoard {
     if(this.touchStart && Math.hypot(e.clientX-this.touchStart.x,e.clientY-this.touchStart.y)>8)clearTimeout(this.longPress);
     if(this.longPressed)return;
     if(this.stroke){this.paint(this.point(e));return;}
-    if(!this.drag){const hovered=this.hit(this.point(e))?.id;if(hovered!==this.hovered){this.hovered=hovered;this.draw();}return;}
+    if(!this.drag){const hovered=this.hit(this.point(e))?.id;if(hovered!==this.hovered){this.hovered=hovered;this.requestDraw();}return;}
     if(this.drag.kind==='pan'){this.camera.x=this.drag.cx+e.clientX-this.drag.x;this.camera.y=this.drag.cy+e.clientY-this.drag.y;}
     else if(this.drag.kind==='measure')this.measure.end=this.point(e);
     else if(this.drag.kind==='template'){
@@ -172,7 +218,7 @@ export class MapBoard {
       const position={x:Math.max(0,Math.min(s.width-1,p.x-this.drag.offsetX)),y:Math.max(0,Math.min(s.height-1,p.y-this.drag.offsetY))};
       Object.assign(this.drag,token?.size<1?snapToken(s,token,position):position);
     }
-    this.draw();
+    this.requestDraw();
   }
   up(e) {
     clearTimeout(this.longPress);this.touchStart=null;
@@ -185,14 +231,21 @@ export class MapBoard {
   }
   paint(p) {
     const s=this.view.scene,cols=Math.ceil(s.width/s.gridSize),rows=Math.ceil(s.height/s.gridSize),radius=Math.floor(this.brush/2);
+    const previousSize=this.stroke.cells.size;
     const x=Math.floor(p.x/s.gridSize),y=Math.floor(p.y/s.gridSize);
     for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++) {
       const a=x+dx,b=y+dy;if(a>=0 && a<cols && b>=0 && b<rows)this.stroke.cells.add(b*cols+a);
     }
-    this.draw();
+    if(this.stroke.cells.size!==previousSize)this.requestDraw();
+  }
+  requestDraw() {
+    if(this.destroyed || this.frame)return;
+    if(typeof requestAnimationFrame!=='function'){this.draw();return;}
+    this.frame=requestAnimationFrame(()=>{this.frame=null;this.draw();});
   }
   draw() {
     if(this.destroyed)return;
+    if(this.frame){cancelAnimationFrame(this.frame);this.frame=null;}
     const ctx=this.ctx;if(!this.width || !this.height)return;
     ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.width,this.height);
     if(!this.view || !this.camera){this.conditionHost?.replaceChildren();this.conditionNodes?.clear();return;}
@@ -249,7 +302,7 @@ export class MapBoard {
     this.drawResources();
     this.onMeasure?.(this.measure?distanceLabel(s,this.measure.start,this.measure.end,this.measureUnit):'');
     this.canvas.style.cursor=this.tool==='pan'?'grab':['reveal','conceal','measure'].includes(this.tool)?'crosshair':'default';
-    if(this.animations.size && !this.frame)this.frame=requestAnimationFrame(()=>{this.frame=null;this.draw();});
+    if(this.animations.size)this.requestDraw();
   }
   drawConditionMarkers(){
     if(!this.conditionHost)return;

@@ -44,6 +44,7 @@ export class GameClient {
       const socket=new WebSocket(this.api.replace(/^http/,'ws')+`/api/rooms/${id}/socket`);
       this.socket=socket;let lastMessage=Date.now();
       socket.onopen=()=>{
+        if(generation!==this.generation || socket!==this.socket){socket.close();return;}
         socket.send(JSON.stringify({type:'hello',key}));
         clearInterval(this.heartbeat);
         this.heartbeat=setInterval(()=>{
@@ -57,7 +58,7 @@ export class GameClient {
         try {
           const message=JSON.parse(event.data);
           if(message.type==='state' && message.view.id===id){
-            this.ready=true;this.attempt=0;this.onStatus('ready');this.onState(message.view,message.online || []);
+            const resumed=!this.ready;this.ready=true;this.attempt=0;if(resumed)this.onStatus('ready');this.onState(message.view,message.online || []);
           }
         } catch {socket.close();}
       };

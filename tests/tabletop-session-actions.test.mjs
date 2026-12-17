@@ -10,6 +10,7 @@ function fixture() {
   const received=[],notifications=[],scope={view:room(),pending:0,crypto:{randomUUID:()=> 'request-id'},saveStatus(){},notify:text=>notifications.push(text),
     client:{id:'first',key:'key',api:'https://table.example',generation:1,ready:true,room:()=>response}};
   scope.receive=next=>{if(next.id!==scope.client.id || scope.view && next.revision<scope.view.revision)return;received.push(next);scope.view=next;};
+  scope.beginPending=()=>{scope.pending++;return ()=>{scope.pending--;};};
   vm.createContext(scope);vm.runInContext(source.slice(source.indexOf('async function command('),source.indexOf('function avatar(')),scope);
   return {scope,resolve,reject,received,notifications};
 }

@@ -70,7 +70,8 @@ export class LocalSources {
   }
   observeConditions() {
     const view=this.getView();if(!view)return;
-    const linked=view.scene.tokens.filter(token=>token.canEditStats && this.linkFor(token.id)?.kind==='character');
+    const links=read(LINKS_KEY,{});
+    const linked=view.scene.tokens.filter(token=>token.canEditStats && links[this.key(token.id)]?.kind==='character');
     const signature=JSON.stringify([view.id,view.self.id,linked.map(token=>[token.id,token.conditionsRevision,token.resourceRevision])]);
     if(signature!==this.conditionSignature){this.conditionSignature=signature;if(linked.length)this.pull();}
   }
@@ -107,7 +108,8 @@ export class LocalSources {
   }
   async doPull() {
     const initial=this.getView();if(!initial)return;
-    const linked=initial.scene.tokens.filter(token=>token.canEditStats && this.linkFor(token.id));
+    const links=read(LINKS_KEY,{});
+    const linked=initial.scene.tokens.filter(token=>token.canEditStats && links[this.key(token.id)]);
     if(!linked.length)return;
     const {rules,catalog}=await loadReferences();
     for(const original of linked){

@@ -9,8 +9,9 @@ const $=id=>document.getElementById(id);
 for(const id of ['invite-dialog','add-dialog','settings-dialog'])globalThis.PopupDismissal?.bind($(id));
 const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const SESSION_KEY='vara.tabletop.sessions.v1';
-let tokenTools,slates,tokenPlacement=null,activePreview=null,lobbyGeneration=0;
-let view=null,selected=null,online=[],connected=false,pending=0,serverMode='',loadedAsset='',mapUrl=null,toastTimer,inspectorToken=null;
+let tokenTools,slates,tokenPlacement=null,activePreview=null,lobbyGeneration=0,lobbyBusy=null,serverReady=false,serverCheck=0,addingToken=null,addIntent=0,mapIntent=0,importIntent=0;
+let view=null,selected=null,online=[],connected=false,serverMode='',loadedAsset='',mapUrl=null,mapGeneration=0,toastTimer,inspectorToken=null;
+const pendingWork=new Set();
 function read(key,fallback) {try{return JSON.parse(localStorage.getItem(key)) ?? fallback;}catch{return fallback;}}
 function write(key,value) {try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
 function sessions() {return read(SESSION_KEY,[]).filter(s=>s && /^[a-f0-9]{16}$/.test(s.id) && /^[a-f0-9]{64}$/.test(s.key) && typeof s.server==='string');}
@@ -26,7 +27,14 @@ function setTab(join) {
   $('create-form').hidden=join;$('join-form').hidden=!join;
   $('create-tab').setAttribute('aria-selected',String(!join));$('join-tab').setAttribute('aria-selected',String(join));
 }
-function saveStatus() {$('save-status').textContent=pending?'Saving changes…':connected?'All changes saved':'Changes paused until connected';}
+function currentSession(){return {id:client.id,key:client.key,api:client.api,generation:client.generation,actor:view?.self.id};}
+function sessionCurrent(session){return client.id===session.id && client.key===session.key && client.api===session.api && client.generation===session.generation && view?.self.id===session.actor;}
+function saveStatus() {$('save-status').textContent=[...pendingWork].some(sessionCurrent)?'Saving changes…':connected?'All changes saved':'Changes paused until connected';}
+function beginPending(session){pendingWork.add(session);saveStatus();return ()=>{pendingWork.delete(session);saveStatus();};}
+function lobbyControls(){for(const id of ['create-game','join-game'])$(id).disabled=!serverReady || lobbyBusy!==null;}
+function newLobbyIntent(){lobbyGeneration++;lobbyBusy=null;lobbyControls();return lobbyGeneration;}
+function resetAddSubmission(){addingToken=null;addIntent++;$('new-token-form').querySelector('[type="submit"]').disabled=false;}
+function showAddDialog(point=null){tokenPlacement=point;addIntent++;$('add-dialog').showModal();}
 function status(state) {
   connected=state==='ready';board.enabled=connected;
   $('game-status').textContent=connected?(serverMode==='local'?'Local preview connected':'Connected to the table'):state==='blocked'?'Access not verified. Rejoin the game.':state==='offline'?'Reconnecting…':'Connecting…';
@@ -50,29 +58,36 @@ const board=new MapBoard($('map-canvas'),{
 });
 tokenTools=new TokenTools({
   getView:()=>view,getSelected:()=>selected,getServer:()=>client.api,command,selectToken,board,notify,
-  onAdd:point=>{tokenPlacement=point;$('add-dialog').showModal();}
+  onAdd:point=>showAddDialog(point)
 });
 slates=new Slates({getView:()=>view,command,tools:tokenTools,board,selectToken,notify});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',restoreDialogFocus);
 
 async function checkServer() {
-  $('create-game').disabled=true;$('join-game').disabled=true;$('server-dot').className='status-dot';
+  const api=client.api,checking=++serverCheck;serverReady=false;lobbyControls();$('server-dot').className='status-dot';
   $('server-address').value=client.api;
   if(!client.api) {$('server-status').textContent='Start the local preview, or connect a game server.';$('connection-settings').open=true;return false;}
   try {
     const health=await client.request('/api/health');
+    if(checking!==serverCheck || client.api!==api)return false;
     if(health.service!=='vara-tabletop')throw new Error('This address is not an ODnD tabletop server.');
     serverMode=health.mode;$('server-dot').className='status-dot ready';
     $('server-status').textContent=serverMode==='local'?'Local preview · games save on this computer':'Game server connected';
-    $('create-game').disabled=false;$('join-game').disabled=false;return true;
-  } catch(error) {$('server-dot').className='status-dot offline';$('server-status').textContent=error.message;$('connection-settings').open=true;return false;}
+    serverReady=true;lobbyControls();return true;
+  } catch(error) {if(checking===serverCheck && client.api===api){$('server-dot').className='status-dot offline';$('server-status').textContent=error.message;$('connection-settings').open=true;}return false;}
 }
 function receive(next,presence) {
   // Ignore an old HTTP response after leaving or switching to a different room.
   if(!client.id || next.id!==client.id)return;
   if(view && next.id===view.id && next.revision<view.revision)return;
+  if(view && next.revision===view.revision && JSON.stringify(next)===JSON.stringify(view)){
+    if(presence){online=presence;renderPlayers();}
+    if(next.scene.mapAsset!==loadedAsset)loadMap();
+    return;
+  }
   view=next;if(presence)online=presence;
   if(!next.scene.tokens.some(t=>t.id===selected))selected=next.scene.tokens.find(t=>t.ownerId===next.self.id)?.id || next.scene.tokens[0]?.id || null;
+  if(next.scene.mapAsset!==loadedAsset)clearMap();
   board.selected=selected;board.setView(next);
   $('session-title').textContent=next.name;$('session-role').textContent=next.self.role==='dm'?'DUNGEON MASTER':'PLAYER · '+next.self.name;
   $('view-label').textContent=next.self.role==='dm'?'DM view · concealed areas dimmed':'Player view';
@@ -90,10 +105,11 @@ function receive(next,presence) {
   if(client.key)remember();
 }
 async function enter(next,key) {
+  board.cancelKeyboardMoves?.(true);slates?.resetSession?.();
   slates?.adventure?.cancelPendingDialog();
-  lobbyGeneration++;
+  newLobbyIntent();resetAddSubmission();
   activePreview?.hide();activePreview=null;
-  client.disconnect();client.id=next.id;client.key=key;view=null;selected=null;loadedAsset='';
+  client.disconnect();clearMap();client.id=next.id;client.key=key;view=null;selected=null;
   board.templatePreview=null;board.measure=null;board.measureAnchor=null;board.templateAnchor=null;tokenTools.hideMenu();
   $('lobby').hidden=true;$('game').hidden=false;
   for(const id of ['session-heading','game-settings','mobile-tools','mobile-campaign'])$(id).hidden=false;
@@ -106,12 +122,12 @@ async function command(action) {
   if(!client.ready){notify('Wait for the table to reconnect before making changes.',true);return null;}
   const session={id:client.id,key:client.key,api:client.api,generation:client.generation,actor:view?.self.id};
   const current=()=>client.id===session.id && client.key===session.key && client.api===session.api && client.generation===session.generation && view?.self.id===session.actor;
-  pending++;saveStatus();
+  const finish=beginPending(session);
   try {const next=await client.room('command',{body:{...action,requestId:crypto.randomUUID()}});
     if(!current() || next.id!==session.id || next.self.id!==session.actor)return null;
     receive(next);return view;}
   catch(error) {if(current())notify(error.message,true);return null;}
-  finally {pending--;saveStatus();}
+  finally {finish();}
 }
 function avatar(token) {const el=element('span','token-avatar '+token.kind,token.name.slice(0,1).toUpperCase());el.style.backgroundColor=token.color;return el;}
 function restoreDialogFocus() {
@@ -225,14 +241,19 @@ function renderLog() {
     if(entry.eventId){const open=element('button','text-button','Open event');open.type='button';open.dataset.eventId=entry.eventId;el.append(open);}return el;
   }));
 }
+function clearMap() {
+  mapGeneration++;board.image=null;loadedAsset='';
+  if(mapUrl)URL.revokeObjectURL(mapUrl);mapUrl=null;
+}
 async function loadMap() {
   const asset=view.scene.mapAsset;if(asset===loadedAsset)return;loadedAsset=asset;
+  const generation=mapGeneration,current=()=>generation===mapGeneration && loadedAsset===asset;
   try {
     let url='watchtower.svg';
     if(asset!=='sample'){const response=await client.room('assets/'+asset,{raw:true});url=URL.createObjectURL(await response.blob());}
-    if(loadedAsset!==asset){if(url.startsWith('blob:'))URL.revokeObjectURL(url);return;}
+    if(!current()){if(url.startsWith('blob:'))URL.revokeObjectURL(url);return;}
     if(mapUrl)URL.revokeObjectURL(mapUrl);mapUrl=url.startsWith('blob:')?url:null;board.setImage(url);
-  } catch(error) {loadedAsset='';notify(error.message,true);}
+  } catch(error) {if(current()){loadedAsset='';notify(error.message,true);}}
 }
 function gameLink(privateAccess=false) {
   const url=new URL(location.href);url.hash=new URLSearchParams({room:view.id,server:client.api,...(privateAccess?{key:client.key}:{})});return url.href;
@@ -242,7 +263,7 @@ async function copyLink(text,input) {
   catch {input.value=text;input.hidden=false;input.focus();input.select();notify('Select and copy the link from the field.');}
 }
 function savedTables() {
-  lobbyGeneration++;
+  newLobbyIntent();
   activePreview?.destroy();activePreview=null;
   const records=sessions();$('saved-section').hidden=!records.length;
   $('saved-games').replaceChildren(...records.map(record=>{
@@ -250,7 +271,7 @@ function savedTables() {
     const button=element('button','saved-table'),text=element('span'),actions=element('div','saved-table-actions');
     button.type='button';text.append(element('strong','',name),element('small','',record.role==='dm'?'Dungeon master':'Player'));button.append(text);
     const preview=new SavedTablePreview(record,button,async()=>{
-      const generation=++lobbyGeneration;preview.open.disabled=true;
+      const generation=newLobbyIntent();preview.open.disabled=true;
       try {
         const opening=new GameClient({});opening.setServer(record.server);
         const health=await opening.request('/api/health');
@@ -261,7 +282,7 @@ function savedTables() {
       }catch(error){if(generation===lobbyGeneration)lobbyError(error);}
       finally {preview.open.disabled=false;}
     });
-    button.onclick=()=>{lobbyGeneration++;const wasOpen=activePreview===preview;activePreview?.hide();activePreview=wasOpen?null:preview;if(!wasOpen)preview.show();};
+    button.onclick=()=>{newLobbyIntent();const wasOpen=activePreview===preview;activePreview?.hide();activePreview=wasOpen?null:preview;if(!wasOpen)preview.show();};
     function forget() {
       const remaining=sessions().filter(saved=>!(saved.id===record.id && saved.server===record.server));
       if(!write(SESSION_KEY,remaining))throw new Error('This browser could not update your saved tables.');
@@ -292,21 +313,25 @@ function savedTables() {
   }));
 }
 async function lobbyAction(callback) {
-  lobbyGeneration++;
+  if(lobbyBusy!==null)return;
+  const generation=newLobbyIntent(),current=()=>generation===lobbyGeneration && $('game').hidden;
   $('lobby-error').hidden=true;const name=$('nickname').value.trim();
   if(!name){$('nickname').reportValidity();return;}
-  $('create-game').disabled=true;$('join-game').disabled=true;write('vara.tabletop.nickname',name);
-  try {await callback(name);}catch(error){lobbyError(error);}
-  finally {if(!view){$('create-game').disabled=false;$('join-game').disabled=false;}}
+  const opening=new GameClient({});opening.setServer(client.api);
+  lobbyBusy=generation;lobbyControls();write('vara.tabletop.nickname',name);
+  try {const result=await callback(name,opening,current,serverMode);
+    if(result && current()){client.setServer(opening.api);serverMode=result.mode;await enter(result.view,result.key);}
+  }catch(error){if(current())lobbyError(error);}
+  finally {if(lobbyBusy===generation){lobbyBusy=null;lobbyControls();}}
 }
-$('create-tab').onclick=()=>setTab(false);$('join-tab').onclick=()=>setTab(true);
-$('connect-server').onclick=async()=>{try{client.setServer($('server-address').value);if(await checkServer())write('vara.tabletop.server',client.api);}catch(error){lobbyError(error);}};
-$('create-form').onsubmit=event=>{event.preventDefault();lobbyAction(async name=>{const created=await client.request('/api/rooms',{body:{name:$('new-game-name').value,ownerName:name}});await enter(created.view,created.key);});};
-$('join-form').onsubmit=event=>{event.preventDefault();lobbyAction(async name=>{
-  const link=invitation($('join-code').value);if(link.server && link.server!==client.api){client.setServer(link.server);if(!await checkServer())return;}
-  const saved=sessions().find(s=>s.id===link.id && s.server===client.api),key=link.key || saved?.key || randomKey();
-  const next=link.key?await client.request(`/api/rooms/${link.id}/view`,{key}):await client.request(`/api/rooms/${link.id}/join`,{body:{key,name}});
-  await enter(next,key);
+$('create-tab').onclick=()=>{newLobbyIntent();setTab(false);};$('join-tab').onclick=()=>{newLobbyIntent();setTab(true);};
+$('connect-server').onclick=async()=>{newLobbyIntent();try{client.setServer($('server-address').value);if(await checkServer())write('vara.tabletop.server',client.api);}catch(error){lobbyError(error);}};
+$('create-form').onsubmit=event=>{event.preventDefault();lobbyAction(async(name,opening,current,mode)=>({...await opening.request('/api/rooms',{body:{name:$('new-game-name').value,ownerName:name}}),mode}));};
+$('join-form').onsubmit=event=>{event.preventDefault();lobbyAction(async(name,opening,current,mode)=>{
+  const link=invitation($('join-code').value);if(link.server && link.server!==opening.api){opening.setServer(link.server);const health=await opening.request('/api/health');if(!current())return;if(health.service!=='vara-tabletop')throw new Error('This address is not an ODnD tabletop server.');mode=health.mode;}
+  const saved=sessions().find(s=>s.id===link.id && s.server===opening.api),key=link.key || saved?.key || randomKey();
+  const next=link.key?await opening.request(`/api/rooms/${link.id}/view`,{key}):await opening.request(`/api/rooms/${link.id}/join`,{body:{key,name}});
+  return {view:next,key,mode};
 });};
 $('token-form').onsubmit=async event=>{
   event.preventDefault();
@@ -315,11 +340,14 @@ $('token-form').onsubmit=async event=>{
   await command({type:'token.update',id:selected,...fields});
 };
 $('delete-token').onclick=()=>tokenTools.removeToken(selected);
-for(const id of ['add-token','mobile-add-token'])$(id).onclick=()=>{tokenPlacement=null;$('add-dialog').showModal();};
-$('new-token-form').onsubmit=async event=>{event.preventDefault();const id=crypto.randomUUID(),kind=$('new-token-kind').value,hp=Number($('new-token-hp').value),s=view.scene;
+for(const id of ['add-token','mobile-add-token'])$(id).onclick=()=>showAddDialog();
+$('new-token-form').onsubmit=async event=>{event.preventDefault();if(addingToken || !view)return;
+  const operation={intent:addIntent};addingToken=operation;const submit=$('new-token-form').querySelector('[type="submit"]');submit.disabled=true;
+  const id=crypto.randomUUID(),kind=$('new-token-kind').value,hp=Number($('new-token-hp').value),s=view.scene;
   const token={id,name:$('new-token-name').value,kind,maxHp:hp,hp,color:kind==='monster'?'#a35450':'#337c89',x:Math.min(325,s.width-25),y:Math.min(525,s.height-25)};
   if(tokenPlacement){token.x=Math.max(0,Math.min(s.width-1,(Math.floor(tokenPlacement.x/s.gridSize)+.5)*s.gridSize));token.y=Math.max(0,Math.min(s.height-1,(Math.floor(tokenPlacement.y/s.gridSize)+.5)*s.gridSize));}
-  if(await command({type:'token.add',token})){$('add-dialog').close();selectToken(id);}
+  try{if(await command({type:'token.add',token}) && operation.intent===addIntent && $('add-dialog').open){$('add-dialog').close();selectToken(id);}}
+  finally{if(addingToken===operation){addingToken=null;submit.disabled=false;}}
 };
 for(const button of document.querySelectorAll('[data-tool]'))button.onclick=()=>{
   board.tool=button.dataset.tool;board.measure=null;board.measureAnchor=null;board.templateAnchor=null;tokenTools.onTool(board.tool);
@@ -342,9 +370,11 @@ $('game-settings').onclick=()=>{$('rename-game').value=view.name;$('settings-dia
 $('copy-dm-link').onclick=()=>{let input=$('private-link');if(!input){input=element('input');input.id='private-link';input.readOnly=true;input.hidden=true;input.setAttribute('aria-label','Private DM access link');$('copy-dm-link').after(input);}copyLink(gameLink(true),input);};
 $('rename-form').onsubmit=async event=>{event.preventDefault();if(await command({type:'room.rename',name:$('rename-game').value}))notify('Game renamed.');};
 $('leave-game').onclick=()=>{
+  board.cancelKeyboardMoves?.(true);slates?.resetSession?.();
   slates?.adventure?.cancelPendingDialog();
   tokenTools.hideMenu();
-  client.disconnect();client.id=null;client.key=null;view=null;selected=null;board.view=null;document.body.classList.remove('panels-open','campaign-open');
+  resetAddSubmission();
+  client.disconnect();clearMap();client.id=null;client.key=null;view=null;selected=null;board.view=null;document.body.classList.remove('panels-open','campaign-open');
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
   $('game').hidden=true;$('lobby').hidden=false;for(const id of ['session-heading','game-settings','invite-open','mobile-tools','mobile-campaign'])$(id).hidden=true;
   history.replaceState(null,'',location.pathname+location.search);setTab(false);$('lobby-error').hidden=true;savedTables();
@@ -352,18 +382,20 @@ $('leave-game').onclick=()=>{
 };
 $('map-upload').onchange=async()=>{
   const file=$('map-upload').files[0];if(!file)return;
-  const roomId=client.id,roomKey=client.key;
-  pending++;saveStatus();
+  const session=currentSession(),intent=++mapIntent,current=()=>sessionCurrent(session) && intent===mapIntent;
+  const uploading=new GameClient({});uploading.setServer(session.api);const finish=beginPending(session);
   try {
     if(file.size>25000000)throw new Error('Choose an image smaller than 25 MB.');
-    const image=await createImageBitmap(file),factor=Math.min(1,2048/Math.max(image.width,image.height));
+    const image=await createImageBitmap(file);if(!current()){image.close();return;}
+    const factor=Math.min(1,2048/Math.max(image.width,image.height));
     const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*factor);canvas.height=Math.round(image.height*factor);
     if(canvas.width<100 || canvas.height<100){image.close();throw new Error('Choose a map at least 100 pixels wide and tall.');}
     canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
     let dataUrl;for(const quality of [.85,.65,.45]){dataUrl=canvas.toDataURL('image/webp',quality);if(dataUrl.length<1500000)break;}
     if(dataUrl.length>=1500000)throw new Error('This image is too large. Choose a smaller image.');
-    receive(await client.request(`/api/rooms/${roomId}/map`,{key:roomKey,body:{dataUrl,width:canvas.width,height:canvas.height}}));notify('Map uploaded. Use the reveal brush to uncover areas.');
-  }catch(error){notify(error.message,true);}finally{$('map-upload').value='';pending--;saveStatus();}
+    const next=await uploading.request(`/api/rooms/${session.id}/map`,{key:session.key,body:{dataUrl,width:canvas.width,height:canvas.height}});
+    if(current()){receive(next);notify('Map uploaded. Use the reveal brush to uncover areas.');}
+  }catch(error){if(current())notify(error.message,true);}finally{if(intent===mapIntent)$('map-upload').value='';finish();}
 };
 $('export-campaign').onclick=async()=>{
   try {
@@ -373,11 +405,12 @@ $('export-campaign').onclick=async()=>{
 };
 $('import-campaign').onchange=async()=>{
   const file=$('import-campaign').files[0];if(!file)return;
-  const roomId=client.id,roomKey=client.key;
+  const session=currentSession(),intent=++importIntent,current=()=>sessionCurrent(session) && intent===importIntent;
   try {
-    const backup=await readCampaignBackup(file);if(!confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
-    receive(await client.request(`/api/rooms/${roomId}/import`,{key:roomKey,body:backup}));notify('Campaign restored. Reassign tokens to your current players.');
-  }catch(error){notify(error.message,true);}finally{$('import-campaign').value='';}
+    const backup=await readCampaignBackup(file);if(!current() || !confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
+    const next=await client.request(`/api/rooms/${session.id}/import`,{key:session.key,body:backup});
+    if(current()){receive(next);notify('Campaign restored. Reassign tokens to your current players.');}
+  }catch(error){if(current())notify(error.message,true);}finally{if(intent===importIntent)$('import-campaign').value='';}
 };
 document.addEventListener('keydown',event=>{
   if(/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || document.querySelector('dialog[open]'))return;
@@ -385,19 +418,20 @@ document.addEventListener('keydown',event=>{
   const tools={v:'select',h:'pan',m:'measure',r:'reveal',c:'conceal',a:'template'},tool=tools[event.key.toLowerCase()];
   const button=tool && document.querySelector(`[data-tool="${tool}"]`);if(view && button && !button.hidden)button.click();
 });
-window.addEventListener('online',()=>{if(view && !client.ready)client.connect(view.id,client.key);});
+window.addEventListener('online',()=>{if(view && !client.ready){board.cancelKeyboardMoves?.(true);slates?.resetSession?.({preserveDrafts:true});client.connect(view.id,client.key);}});
 window.addEventListener('beforeunload',()=>client.disconnect());
 
 async function start() {
   $('nickname').value=read('vara.tabletop.nickname','');savedTables();
+  const generation=lobbyGeneration;
   let link;try{if(location.hash.includes('room='))link=invitation(location.href);}catch(error){lobbyError(error);}
   const sameOrigin=/^https?:$/.test(location.protocol)?location.origin:'';
   client.setServer(link?.server || globalThis.VARA_TABLETOP_CONFIG?.apiBase || read('vara.tabletop.server','') || sameOrigin);
   const ready=await checkServer();
-  if(link){
+  if(link && generation===lobbyGeneration && $('game').hidden){
     setTab(true);$('join-code').value=link.id;
     const saved=sessions().find(s=>s.id===link.id && s.server===client.api),key=link.key || saved?.key;
-    if(key && ready){try{await enter(await client.request(`/api/rooms/${link.id}/view`,{key}),key);}catch(error){lobbyError(error);}}
+    if(key && ready){try{const next=await client.request(`/api/rooms/${link.id}/view`,{key});if(generation===lobbyGeneration && $('game').hidden)await enter(next,key);}catch(error){if(generation===lobbyGeneration)lobbyError(error);}}
   }
 }
 start().catch(lobbyError);

@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-17 - Tabletop responsiveness
+
+- Smoothed map panning, zooming and fog painting, and reduced repeated work in large token scenes.
+- Saved-character searches prepare full details when opened. HP updates retain the open sheet's rule lists and controls.
+- Fixed delayed actions crossing table changes, duplicate token submissions, stale map images and repeated keyboard moves while waiting for the server.
+
 ## 2026-12-17 - Character responsiveness
 
 - Faster notes typing, builder navigation, spell and feat menus, and equipment previews. Saves and character calculations retain their existing behavior.

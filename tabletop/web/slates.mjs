@@ -73,6 +73,10 @@ export class Slates {
     this.layout?.setCollapsed('left',false);this.show('campaign','events');
     if(window.innerWidth<=900){document.body.classList.add('campaign-open');document.body.classList.remove('panels-open');this.campaignTrigger?.setAttribute('aria-expanded','true');}
   }
+  resetSession({preserveDrafts=false}={}) {
+    this.chatBusy=null;this.noteBusy=null;this.notesSignature='';
+    if(!preserveDrafts)this.notesRoom=null;
+  }
   mountChat(log) {
     const form=el('form','chat-form'),label=el('label','field','Message the table'),input=el('textarea');
     input.id='chat-message';input.rows=2;input.maxLength=1000;input.placeholder='Write a message…';label.htmlFor=input.id;label.append(input);
@@ -80,9 +84,9 @@ export class Slates {
     this.chatSend=el('button','button primary','Send');this.chatSend.type='submit';form.append(label,this.chatSend);log.insertBefore(form,$('game-log'));
     this.chatInput=input;form.onsubmit=async event=>{
       event.preventDefault();if(!input.value.trim() || !this.connected || this.chatBusy)return;
-      const room=this.getView()?.id,text=input.value;this.chatBusy=true;this.chatSend.disabled=true;
-      try{if(await this.command({type:'chat.send',text}) && this.getView()?.id===room && input.value===text)input.value='';}
-      finally{this.chatBusy=false;this.chatSend.disabled=!this.connected;}
+      const request={},room=this.getView()?.id,text=input.value;this.chatBusy=request;this.chatSend.disabled=true;
+      try{if(await this.command({type:'chat.send',text}) && this.chatBusy===request && this.getView()?.id===room && input.value===text)input.value='';}
+      finally{if(this.chatBusy===request){this.chatBusy=null;this.chatSend.disabled=!this.connected;}}
     };
   }
   mountNotes() {
@@ -101,11 +105,11 @@ export class Slates {
     actions.append(this.noteSave,button('New note',()=>this.editNote(null)));this.noteEditor.append(actions);section.append(this.noteEditor);
     this.noteEditor.onsubmit=async event=>{
       event.preventDefault();if(!this.connected || this.noteBusy)return;
-      const room=this.getView()?.id;this.noteBusy=true;this.render(this.connected);
+      const request={},room=this.getView()?.id;this.noteBusy=request;this.render(this.connected);
       try{
         const next=await this.command({type:'note.save',...(this.editingNote?{id:this.editingNote}:{}),title:this.noteTitle.value,text:this.noteText.value,shared:this.noteShare.checked});
-        if(next && this.getView()?.id===room)this.editNote(null);
-      }finally{this.noteBusy=false;this.render(this.connected);}
+        if(next && this.noteBusy===request && this.getView()?.id===room)this.editNote(null);
+      }finally{if(this.noteBusy===request){this.noteBusy=null;this.render(this.connected);}}
     };
     return section;
   }
@@ -141,12 +145,13 @@ export class Slates {
     this.compendiumHint.textContent=dm?'Drag a saved character or monster onto the map, or use Place.':'Your controllable characters and summons. Drag one to move it, or select it to inspect.';
     this.compendiumKind.hidden=!dm;
     if(dm && !this.catalog)return;
+    const characters=dm?this.tools.sources.characters():[];
     const rows=dm?[...this.catalog.map(entry=>({kind:'monster',id:monsterId(entry),name:entry.name,entry})),
-      ...this.tools.sources.characters().map(entry=>({kind:'character',id:entry.id,name:entry.name || 'Unnamed character',entry}))]:
+      ...characters.map(entry=>({kind:'character',id:entry.id,name:entry.name || 'Unnamed character',entry}))]:
       view.scene.tokens.filter(token=>token.ownerId===view.self.id).map(entry=>({kind:'token',id:entry.id,name:entry.name,entry}));
     const query=this.compendiumSearch.value.toLowerCase().trim(),kind=this.compendiumKind.value;
     const signature=JSON.stringify([view.id,view.self.id,this.connected,query,kind,this.limit,this.catalogVersion,
-      dm?this.tools.sources.characters():rows.map(row=>row.entry)]);
+      dm?characters:rows.map(row=>row.entry)]);
     if(signature===this.compendiumSignature)return;this.compendiumSignature=signature;
     const matches=rows.filter(row=>(!dm || kind==='all' || kind===row.kind) && (row.name+' '+(row.entry.details?.meta || '')+' '+(row.entry.details?.type || '')).toLowerCase().includes(query));
     this.compendiumStatus.textContent=matches.length+(matches.length===1?' entry':' entries')+(matches.length>this.limit?' · showing '+this.limit:'');
@@ -160,13 +165,21 @@ export class Slates {
       const meta=row.kind==='monster'?row.entry.details?.meta:row.kind==='character'?'Saved character':row.entry.sizeCategory+' · '+row.entry.kind;
       summary.append(el('span','compendium-meta',meta || 'Creature template'));details.append(summary);
       const body=el('div','compendium-reference');
-      try{
-        const stats=row.kind==='monster'?monsterStats(row.entry):row.kind==='character' && this.references?
-          characterStats(this.references.rules.reconcile(row.entry),this.references.rules.derive(this.references.rules.reconcile(row.entry)),this.references.catalog):row.entry;
-        body.append(el('p','',stats.sizeCategory+' · HP '+stats.hp+' / '+stats.maxHp+' · AC '+(stats.resources?.armorClass?.current ?? 10)));
-        for(const attack of stats.statblock?.attacks || [])body.append(el('p','',attack.name+' · '+(attack.bonus>=0?'+':'')+attack.bonus+' · '+attack.damage));
-        body.append(el('p','',stats.statblock?.rules || stats.statblock?.notes || 'Open the linked sheet for full details.'));
-      }catch(error){body.append(el('p','',row.kind==='monster' && !monsterHP(row.entry.details?.hp)?'HP: '+row.entry.details?.hp+'\nSet maximum HP when placing this creature.':error.message));}
+      let populated=false;
+      details.addEventListener('toggle',()=>{
+        if(!details.open || populated)return;populated=true;
+        try{
+          let stats=row.entry;
+          if(row.kind==='monster')stats=monsterStats(row.entry);
+          else if(row.kind==='character' && this.references){
+            const normalized=this.references.rules.reconcile(row.entry);
+            stats=characterStats(normalized,this.references.rules.derive(normalized),this.references.catalog);
+          }
+          body.append(el('p','',stats.sizeCategory+' · HP '+stats.hp+' / '+stats.maxHp+' · AC '+(stats.resources?.armorClass?.current ?? 10)));
+          for(const attack of stats.statblock?.attacks || [])body.append(el('p','',attack.name+' · '+(attack.bonus>=0?'+':'')+attack.bonus+' · '+attack.damage));
+          body.append(el('p','',stats.statblock?.rules || stats.statblock?.notes || 'Open the linked sheet for full details.'));
+        }catch(error){body.append(el('p','',row.kind==='monster' && !monsterHP(row.entry.details?.hp)?'HP: '+row.entry.details?.hp+'\nSet maximum HP when placing this creature.':error.message));}
+      });
       details.append(body);const action=button(dm?'Place':'Select',()=>dm?this.place(row):this.selectToken(row.id));action.disabled=!this.connected;
       card.append(details,action);return card;
     }));
@@ -212,11 +225,11 @@ export class Slates {
   }
   render(connected) {
     const view=this.getView();this.connected=connected;if(!view)return;
+    const scope=view.id+'|'+view.self.id;
+    if(this.notesRoom!==scope){this.resetSession();this.notesRoom=scope;this.editNote(null);this.chatInput.value='';}
     const dm=view.self.role==='dm';this.chatInput.disabled=!connected;this.chatSend.disabled=!connected || !!this.chatBusy;
     this.noteEditor.hidden=!dm;this.noteSave.disabled=!connected || !!this.noteBusy;
     for(const node of this.noteEditor.querySelectorAll('input,textarea,button'))node.disabled=!connected || !!this.noteBusy;
-    const scope=view.id+'|'+view.self.id;
-    if(this.notesRoom!==scope){this.notesSignature='';this.notesRoom=scope;this.editNote(null);this.chatInput.value='';}
     const signature=JSON.stringify([dm,connected,this.noteBusy,view.scene.notes]);
     if(signature!==this.notesSignature){
       this.notesSignature=signature;this.notesList.replaceChildren(...(view.scene.notes || []).map(note=>{
