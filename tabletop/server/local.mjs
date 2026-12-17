@@ -19,8 +19,20 @@ export class FileStore {
   async put(key,value) {
     await fs.mkdir(this.folder,{recursive:true});
     const target=this.filename(key),temp=target+'.'+crypto.randomUUID()+'.tmp';
-    await fs.writeFile(temp,JSON.stringify(value),{mode:0o600});
-    await fs.rename(temp,target);
+    try {
+      await fs.writeFile(temp,JSON.stringify(value),{mode:0o600});
+      const delays=[15,40,80];
+      for(let attempt=0;;attempt++) {
+        try {await fs.rename(temp,target);return;}
+        catch(error) {
+          if(attempt===delays.length || !['EPERM','EBUSY','EACCES'].includes(error.code))throw error;
+          await new Promise(resolve=>setTimeout(resolve,delays[attempt]));
+        }
+      }
+    } catch(error) {
+      await fs.unlink(temp).catch(()=>{});
+      throw error;
+    }
   }
   async delete(key) {await fs.unlink(this.filename(key)).catch(error=>{if(error.code!=='ENOENT') throw error;});}
   async deleteAll() {

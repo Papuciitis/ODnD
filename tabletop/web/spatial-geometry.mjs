@@ -1,5 +1,7 @@
 // Pure world-pixel geometry shared by browser previews and authoritative replay.
 const EPS=1e-8,MAX_WALLS=512;
+// UUID-sized ASCII identities keep the retained semantic key within 512 bytes/wall.
+const wallIdentity=value=>typeof value==='string' && value.length>0 && value.length<=36 && /^[a-z0-9_-]+$/i.test(value);
 const cross=(ax,ay,bx,by)=>ax*by-ay*bx;
 const finite=(value,name)=>{if(!Number.isFinite(value))throw new TypeError(name+' must be finite.');return value;};
 const point=(value,name='Point')=>({x:finite(value?.x,name+' X'),y:finite(value?.y,name+' Y'),z:finite(value?.z ?? 0,name+' Z')});
@@ -22,8 +24,8 @@ export function normalizeWalls({walls=[],bounds}){
   const width=finite(bounds?.width,'Map width'),height=finite(bounds?.height,'Map height');
   if(width<=0 || height<=0)throw new RangeError('Map bounds must be positive.');
   const ids=new Set(),copied=walls.map(wall=>{
-    if(typeof wall?.id!=='string' || !wall.id || ids.has(wall.id))throw new TypeError('Wall IDs must be unique nonempty strings.');ids.add(wall.id);
-    if(wall.groupId!==undefined && typeof wall.groupId!=='string')throw new TypeError('Wall group IDs must be strings.');
+    if(!wallIdentity(wall?.id) || ids.has(wall.id))throw new TypeError('Wall IDs must be unique, using 1–36 letters, numbers, underscores or hyphens.');ids.add(wall.id);
+    if(wall.groupId!==undefined && !wallIdentity(wall.groupId))throw new TypeError('Wall group IDs must use 1–36 letters, numbers, underscores or hyphens.');
     const a=point(wall.a,'Wall start'),b=point(wall.b,'Wall end');
     if([a,b].some(p=>p.x<0 || p.y<0 || p.x>width || p.y>height))throw new RangeError('Walls must lie within the map.');
     if(a.x===b.x && a.y===b.y)throw new RangeError('Walls must have length.');

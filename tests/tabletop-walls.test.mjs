@@ -99,6 +99,22 @@ test('read and backup roundtrips preserve geometry while each import obtains a f
   }
 });
 
+test('import rejects invalid wall identities atomically and bounds the retained maximum-wall geometry key',async t=>{
+  const {storage,service,key}=await fixture(),backup=await service.exportCampaign(key),before=await storage.get('room');
+  for(const field of ['id','groupId'])for(const identity of ['x'.repeat(37),'quote"','bad\\escape','é','']){
+    const walls=[{id:'valid',groupId:'group',...segment(),[field]:identity}];
+    await assert.rejects(service.importCampaign(key,{...backup,scene:{...backup.scene,walls}}),{status:400});
+    assert.deepEqual(await storage.get('room'),before);
+  }
+  const walls=Array.from({length:512},(_,i)=>({id:String(i).padStart(36,'a'),groupId:'b'.repeat(36),
+    ...segment(1.2345678901234567e-100,1.2345678901234567e-99,1.2345678901234567e-98,1.2345678901234567e-97)}));
+  const imported=await service.importCampaign(key,{...backup,scene:{...backup.scene,walls}});
+  assert.deepEqual(imported.scene.walls,walls);service.spatialIndex((await service.read()).scene);
+  assert.ok(service.geometry.key.length*2<=1024+512*walls.length,'Admitted semantic key must fit the conservative geometry payload reservation.');
+  t.diagnostic(`512-wall retained semantic key: ${service.geometry.key.length*2} bytes; geometry reservation: ${1024+512*walls.length} bytes.`);
+  assert.deepEqual((await service.exportCampaign(key)).scene.walls,walls);
+});
+
 // Break: ordinary room mutations rebuild a semantic key or scale changes leave cached distance/geometry stale.
 test('grid and scale changes retain pixel walls and invalidate only semantic spatial inputs',async()=>{
   const {service,key}=await fixture();

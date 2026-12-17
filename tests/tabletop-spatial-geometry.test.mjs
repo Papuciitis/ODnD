@@ -18,6 +18,16 @@ test('wall normalization alone copies valid geometry and rejects malformed persi
   assert.throws(()=>normalizeWalls({walls:[wall('same',0,0,1,1),wall('same',2,2,3,3)],bounds:{width:100,height:100}}),/unique/);
 });
 
+// Break: imported identity strings escape the charged semantic geometry key,
+// or rejection silently truncates/rebinds valid UUID/group identity.
+test('wall identities have a UUID-sized ASCII boundary without truncation or escaped key growth',()=>{
+  const id='12345678-1234-1234-1234-123456789abc',groupId='G'.repeat(36),bounds={width:100,height:100};
+  assert.deepEqual(normalizeWalls({walls:[{...wall(id,0,0,100,100),groupId}],bounds}),[{id,groupId,a:{x:0,y:0},b:{x:100,y:100}}]);
+  for(const field of ['id','groupId'])for(const invalid of ['', 'x'.repeat(37),'has space','has:colon','quote"','back\\slash','line\nbreak','é']){
+    assert.throws(()=>normalizeWalls({walls:[{...wall('valid',0,0,100,100),[field]:invalid}],bounds}),/Wall.*ID/i,field+' '+JSON.stringify(invalid));
+  }
+});
+
 // Break: centre-only collision would let a body enter the wall before its centre crosses.
 test('a moving circular footprint stops at its first wall clearance',()=>{
   const geometry=index([wall('partition',20,0,20,40)]);

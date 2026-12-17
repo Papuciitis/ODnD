@@ -142,6 +142,46 @@ test('remove uses a current owned ID and stale row handlers cannot affect a repl
   await remove.click();edit.click();jump.click();assert.equal(h.commands.length,1);assert.deepEqual(h.centers,[]);assert.equal(h.q('party-marker-dialog').open,false);
 });
 
+// Break: pending row replacement detaches the Remove control and completion
+// leaves no connected focus, or steals focus after a user/context change.
+for(const remaining of [false,true])test(`current removal restores ${remaining?'a surviving marker action':'the board after the last marker'}`,async t=>{
+  const gate=deferred();let h;
+  h=fixture(t,{dispatch:async()=>{await gate.promise;const next=structuredClone(h.getView());next.scene.tags=remaining?[next.scene.tags[1]]:[];h.setView(next);h.render(true);return {accepted:true};}});
+  const remove=h.button('party-marker-remove','own');remove.focus();const pending=remove.click();assert.equal(remove.isConnected,false);
+  if(!remaining)h.doc.activeElement=h.doc.body; // Native removal commonly leaves focus on the document body.
+  gate.resolve();await pending;
+  assert.equal(h.doc.activeElement,remaining?h.button('party-marker-jump','other'):h.board);
+  assert.equal(h.doc.activeElement.isConnected,true);assert.deepEqual(h.commands,[{type:'tag.delete',id:'own'}]);
+});
+
+test('current failed removal restores its surviving marker action and reports the failure',async t=>{
+  const gate=deferred(),h=fixture(t,{dispatch:()=>gate.promise}),remove=h.button('party-marker-remove','own');
+  remove.focus();const pending=remove.click();gate.reject(new Error('Current remove failed'));await pending;
+  assert.equal(h.doc.activeElement,h.button('party-marker-jump','own'));assert.equal(h.doc.activeElement.isConnected,true);
+  assert.deepEqual(h.notifications,[['Current remove failed',true]]);assert.equal(h.button('party-marker-remove','own').disabled,false);
+});
+
+test('failed removal falls back to the visible board when its surviving marker controls are hidden',async t=>{
+  const gate=deferred(),h=fixture(t,{dispatch:()=>gate.promise}),remove=h.button('party-marker-remove','own');
+  remove.focus();const pending=remove.click();h.tools.element.hidden=true;gate.reject(new Error('Current remove failed'));await pending;
+  assert.equal(h.doc.activeElement,h.board);assert.equal(h.board.isConnected,true);
+});
+
+test('removal completion preserves a visible focus chosen while the request was pending',async t=>{
+  const gate=deferred(),h=fixture(t,{dispatch:()=>gate.promise}),remove=h.button('party-marker-remove','own');
+  remove.focus();const pending=remove.click();h.opener.focus();gate.resolve({accepted:true});await pending;
+  assert.equal(h.doc.activeElement,h.opener);assert.equal(h.opener.isConnected,true);
+});
+
+for(const replacement of ['room','actor','map'])test(`abandoned ${replacement} removal cannot focus over a newer request`,async t=>{
+  const a=deferred(),b=deferred();let calls=0;const h=fixture(t,{dispatch:()=>++calls===1?a.promise:b.promise});
+  const old=h.button('party-marker-remove','own');old.focus();const requestA=old.click();
+  const next=initial();if(replacement==='room')next.id='roomB';if(replacement==='actor'){next.self.id='new-player';next.scene.tags[0].authorId='new-player';}if(replacement==='map')next.scene.mapAsset='mapB';
+  h.setView(next);h.render(true);const current=h.button('party-marker-remove','own');current.focus();const requestB=current.click();
+  a.resolve({accepted:true});await requestA;assert.equal(h.doc.activeElement,current,'Old completion must not focus the new scope.');assert.equal(h.tools.pending!==null,true);
+  b.resolve({accepted:true});await requestB;assert.equal(h.doc.activeElement,h.button('party-marker-jump','own'));assert.equal(h.doc.activeElement.isConnected,true);
+});
+
 // Break: invalid raw input becomes a clipped/rounded legal placement or carries a target association.
 test('malformed points kinds and labels are rejected locally without a command',async t=>{
   const h=fixture(t);

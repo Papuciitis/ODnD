@@ -9,7 +9,7 @@ const markerCopy=marker=>({id:marker.id,authorId:marker.authorId,x:marker.x,y:ma
 export class PartyReports {
   constructor({getView,getScope,command,center,notify}){
     Object.assign(this,{getView,getScope,command,center,notify});
-    this.connected=false;this.destroyed=false;this.context=null;this.epoch=0;this.selected=null;this.editor=null;this.pending=null;this.closeOwners=[];
+    this.connected=false;this.destroyed=false;this.context=null;this.epoch=0;this.selected=null;this.editor=null;this.pending=null;this.focusRequest=null;this.closeOwners=[];
     this.element=el('section','party-markers');this.element.id='party-markers';
     const heading=el('div','slate-heading');this.count=el('span','section-count','0');this.count.id='party-marker-count';
     heading.append(el('h3','','Party markers'),this.count);this.list=el('div','party-marker-list');this.list.id='party-marker-list';this.element.append(heading,this.list);
@@ -68,7 +68,7 @@ export class PartyReports {
   render(connected){
     if(this.destroyed)return;
     this.sync();
-    const next=connected===true;if(next!==this.connected){this.connected=next;this.pending=null;}
+    const next=connected===true;if(next!==this.connected){this.connected=next;this.pending=null;this.focusRequest=null;}
     this.renderRows();this.renderEditor();
   }
   renderRows(){
@@ -150,15 +150,25 @@ export class PartyReports {
     return this.send({type:'tag.delete',id},null);
   }
   async send(payload,editor){
-    const request={context:this.context,epoch:this.epoch,editor,targetId:payload.id || null};this.pending=request;this.renderRows();this.renderEditor();
+    const active=document.activeElement,returnFocus=payload.type==='tag.delete' && typeof active?.className==='string' && active.className.split(/\s+/).includes('party-marker-remove') && active.getAttribute('data-marker-id')===payload.id?active:null;
+    const request={context:this.context,epoch:this.epoch,editor,targetId:payload.id || null,returnFocus};this.pending=request;this.focusRequest=request;this.renderRows();this.renderEditor();
     const current=()=>this.validCapture(request.context,request.epoch) && this.pending===request && (!editor || this.editor===editor);
     try{
       const result=await this.command(payload);if(!current())return null;
       if(result && editor)this.closeEditor();return result || null;
     }catch(error){if(current())this.notify(error?.message || 'The party marker could not be saved.',true);return null;}
-    finally{if(this.pending===request){this.pending=null;this.renderRows();this.renderEditor();}}
+    finally{
+      if(this.pending===request){this.pending=null;this.renderRows();this.renderEditor();}
+      if(this.focusRequest===request){this.focusRequest=null;this.restoreActionFocus(request);}
+    }
   }
-  invalidate(){this.epoch++;this.pending=null;this.selected=null;this.closeEditor();}
+  restoreActionFocus(request){
+    if(!request.returnFocus || !this.validCapture(request.context,request.epoch) || !this.connected || this.editor || this.dialog.open)return;
+    if(document.activeElement!==document.body && this.visible(document.activeElement))return;
+    const jumps=[...this.list.querySelectorAll('.party-marker-jump')],target=jumps.find(node=>node.getAttribute('data-marker-id')===request.targetId && this.visible(node)) || jumps.find(node=>this.visible(node)) || document.getElementById('map-canvas');
+    if(this.visible(target))target.focus();
+  }
+  invalidate(){this.epoch++;this.pending=null;this.focusRequest=null;this.selected=null;this.closeEditor();}
   resetSession(){if(!this.destroyed)this.invalidate();}
   destroy(){
     if(this.destroyed)return;
