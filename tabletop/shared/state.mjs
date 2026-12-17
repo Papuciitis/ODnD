@@ -5,6 +5,7 @@ import {createAdventure} from './adventure.mjs';
 import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
 import {normalizeWalls} from '../web/spatial-geometry.mjs';
 import {normalizeSpatialProfile,normalizeSpatialRangeOverrides,effectiveSpatialProfile} from '../web/spatial-sources.mjs';
+import {createVisibilityContext,visionForActor} from '../web/spatial-visibility.mjs';
 
 export const VERSION = 1;
 export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:BACKUP_BYTES,command:70000});
@@ -247,22 +248,24 @@ export function initialScene() {
   ];
   return scene;
 }
-export function project(room,actor) {
+export function project(room,actor,runtime={}) {
   const scene = copy(room.scene);
   const dm = actor.role === 'dm';
+  const visibility=visionForActor(dm?{scene:room.scene}:createVisibilityContext({scene:room.scene,index:runtime.spatialIndex?.(room.scene),cache:runtime.visibilityCache}),actor);
+  scene.vision=visibility.dto;
   scene.notes=(scene.notes || []).filter(note=>dm || note.shared);
-  scene.templates=(scene.templates || []).filter(area=>dm || area.ownerId===actor.id || isRevealed(scene,area.x,area.y));
-  scene.tokens = scene.tokens.filter(t => dm || (!t.hidden && (t.ownerId === actor.id || isRevealed(scene,t.x,t.y))));
+  scene.templates=(scene.templates || []).filter(area=>dm || area.ownerId===actor.id || visibility.canSeePoint(area));
+  scene.tokens = scene.tokens.filter(t => dm || visibility.canSeeEntity(t));
   scene.tokens = scene.tokens.map(t => {
     const visible=canViewStats(t,actor),editable=canEditStats(t,actor);
     t.conditionState=Conditions.status(t.conditions,{speed:t.speed,abilities:t.statblock?.abilities,size:t.sizeCategory});
-    Adventure.projectToken(t,actor,visible,room.scene);
+    Adventure.projectToken(t,actor,visible,room.scene,visibility);
     if(!editable)for(const field of ['spatialProfile','spatialRangeOverrides','activeSpatialSources','spatialProfileRevision'])delete t[field];
     if (!visible) {Object.assign(t,{hp:null,maxHp:null,speed:null,resources:{},bars:[],barsCustomized:false,statblock:null,shareWithDM:false});t.conditionState.speed=null;}
     return {...t,canViewStats:visible,canEditStats:editable};
   });
   const visibleIds = new Set(scene.tokens.map(t => t.id));
-  Adventure.projectScene(scene,actor,visibleIds);
+  Adventure.projectScene(scene,actor,visibleIds,visibility);
   const activeId = scene.combat.active ? scene.combat.order[scene.combat.index] || null : null;
   scene.combat = {...scene.combat,order:scene.combat.order.filter(id => visibleIds.has(id)),
     activeId:visibleIds.has(activeId) ? activeId : null};

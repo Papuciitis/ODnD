@@ -7,7 +7,7 @@ const room=()=>({id:'room',revision:2,name:'Table',self:{id:'dm',role:'dm',name:
   fog:{enabled:true},tokens:[{id:'token',ownerId:null,canViewStats:true}]}});
 function fixture(){
   const nodes=new Map(),calls={scene:0,players:0,tools:0,slates:0},scope={view:room(),selected:'token',online:['dm'],connected:true,inspectorToken:null,
-    client:{id:'room',key:'key'},board:{setView(){calls.scene++;}},tokenTools:{render(){calls.tools++;}},slates:{render(){calls.slates++;}},
+    client:{id:'room',key:'key'},board:{setScope(){},setView(){calls.scene++;}},tokenTools:{render(){calls.tools++;}},slates:{render(){calls.slates++;}},
     document:{activeElement:null,querySelectorAll:()=>[]},renderTokens(){},renderPlayers(){calls.players++;},renderInspector(){},renderCombat(){},renderLog(){},loadMap(){},clearMap(){},loadedAsset:'sample',remember(){}};
   scope.$=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id);};
   vm.createContext(scope);vm.runInContext(source.slice(source.indexOf('function receive('),source.indexOf('async function enter(')),scope);

@@ -2,6 +2,7 @@ import {VERSION,LIMITS,RoomError,copy,uid,secret,label,whole,hashKey,initialScen
   project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure,spatialDefaults,advanceSpatialRevision} from '../shared/state.mjs';
 import {campaignBackupJSON} from '../web/campaign-backup.mjs';
 import {createSpatialIndex} from '../web/spatial-geometry.mjs';
+import {createVisibilityCache} from '../web/spatial-visibility.mjs';
 
 export class MemoryStore {
   constructor() { this.values=new Map(); }
@@ -15,6 +16,10 @@ export class MemoryStore {
 // persistence form one ordered operation even when several players act together.
 export class RoomService {
   constructor(storage) { this.storage=storage; this.tail=Promise.resolve(); }
+  project(room,actor) {
+    if(actor.role!=='dm')this.visibilityCache ??= createVisibilityCache();
+    return project(room,actor,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
+  }
   spatialIndex(scene) {
     const key=JSON.stringify([scene.mapAsset,scene.width,scene.height,scene.gridSize,scene.distancePerSquare,scene.distanceUnit,scene.spatialRevision,scene.walls]);
     if(this.geometry?.key!==key)this.geometry={key,index:createSpatialIndex({walls:scene.walls,bounds:scene,revision:scene.spatialRevision})};
@@ -55,7 +60,10 @@ export class RoomService {
   async campaignBackup(room) {
     const mapDataUrl=room.scene.mapAsset==='sample' ? null : await this.storage.get(`asset:${room.scene.mapAsset}`);
     return {format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
-      scene:project(room,{id:'dm',role:'dm'}).scene,mapDataUrl};
+      scene:this.backupScene(room),mapDataUrl};
+  }
+  backupScene(room) {
+    const scene=this.project(room,{id:'dm',role:'dm'}).scene;delete scene.vision;return scene;
   }
   validateBackup(backup,room) {
     try {
@@ -64,7 +72,7 @@ export class RoomService {
       // Reserve that normalized size without changing the exported private view.
       const scene=importedScene(copy(backup.scene));
       if(backup.mapDataUrl)scene.mapAsset='00000000-0000-0000-0000-000000000000';
-      campaignBackupJSON({...backup,scene:project({...room,scene},{id:'dm',role:'dm'}).scene});
+      campaignBackupJSON({...backup,scene:this.backupScene({...room,scene})});
     }catch(error){throw new RoomError(error.message);}
   }
   create(id,name,ownerName) {
@@ -77,13 +85,13 @@ export class RoomService {
       room.scene.name=room.name;
       addLog(room,{kind:'system',text:'The table is ready. Invite your party.'});
       await this.storage.put('room',room);
-      return {key,view:project(room,{id:'dm',name:room.auth.ownerName,role:'dm'})};
+      return {key,view:this.project(room,{id:'dm',name:room.auth.ownerName,role:'dm'})};
     });
   }
   join(key,name) {
     return this.run(async()=>{
       const room=await this.read(),hash=await hashKey(room.id,key);
-      if (hash===room.auth.ownerHash) return project(room,await this.actor(room,key));
+      if (hash===room.auth.ownerHash) return this.project(room,await this.actor(room,key));
       let guest=room.auth.guests[hash];
       if (!guest) {
         if (room.players.length>=LIMITS.players) throw new RoomError('A table supports up to 12 players.',409);
@@ -97,10 +105,10 @@ export class RoomService {
         addLog(room,{kind:'system',text:`${guest.name} joined the table.`});
         await this.save(room);
       }
-      return project(room,{...guest,role:'player'});
+      return this.project(room,{...guest,role:'player'});
     });
   }
-  view(key) { return this.run(async()=>{const room=await this.read();return project(room,await this.actor(room,key));}); }
+  view(key) { return this.run(async()=>{const room=await this.read();return this.project(room,await this.actor(room,key));}); }
   deleteCampaign(key) {
     return this.run(async()=>{
       const room=await this.read();requireDM(await this.actor(room,key));
@@ -113,11 +121,11 @@ export class RoomService {
       const room=await this.read(), actor=await this.actor(room,key);
       const requestId=command?.requestId;
       if (requestId!==undefined && (typeof requestId!=='string' || !/^[a-z0-9-]{6,64}$/i.test(requestId))) throw new RoomError('Invalid action ID.');
-      if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return project(room,actor);
+      if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return this.project(room,actor);
       applyCommand(room,actor,command,{spatialIndex:scene=>this.spatialIndex(scene)});
       if (requestId) room.recent=[...room.recent,{id:requestId,actor:actor.id}].slice(-80);
       await this.save(room);
-      return project(room,actor);
+      return this.project(room,actor);
     });
   }
   uploadMap(key,input) {
@@ -142,7 +150,7 @@ export class RoomService {
       addLog(room,{kind:'system',text:'The DM changed the map. Areas are concealed until revealed.'});
       try {await this.save(room);}catch(error){await this.storage.delete(`asset:${assetId}`);throw error;}
       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
-      return project(room,actor);
+      return this.project(room,actor);
     });
   }
   mapAsset(key,id) {
@@ -174,7 +182,7 @@ export class RoomService {
       addLog(room,{kind:'system',text:'Campaign restored. The DM can reassign tokens to the current players.'});
       try {await this.save(room);}catch(error){if(backup.mapDataUrl)await this.storage.delete(`asset:${scene.mapAsset}`);throw error;}
       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
-      return project(room,actor);
+      return this.project(room,actor);
     });
   }
 }

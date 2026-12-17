@@ -224,3 +224,8 @@ dialog{border:1px solid var(--line);border-radius:6px;padding:0;width:min(440px,
 @media(max-width:700px){.quick-sheet-body{max-height:50dvh}.sheet-link-actions .button{font-size:13px}.sheet-stat-strip strong{font-size:18px}}
 
 @media(max-width:610px){.lobby{padding-inline:16px}}
+.spatial-source-row,.scene-light-form{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.spatial-source-row>span{display:block;margin-bottom:7px}.spatial-source-row .field-note{margin:5px 0}
+.spatial-range-form .button-row,.scene-light-form .button-row{flex-wrap:wrap}
+.scene-light-form h4{font-size:1rem;margin:0 0 9px}.scene-light-form>.button{margin-right:8px}
+.light-controls input,.light-controls select{max-width:100%;min-width:0}.light-controls .field-row{grid-template-columns:repeat(2,minmax(0,1fr))}

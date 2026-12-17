@@ -14,7 +14,8 @@ class TabletopBuildTests(unittest.TestCase):
             build(output)
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
-            for name in ("spatial-geometry.mjs", "route-preview.mjs"):
+            for name in ("spatial-geometry.mjs", "route-preview.mjs", "spatial-sources.mjs", "spatial-visibility.mjs",
+                         "light-tools.mjs", "vision-layer.mjs", "wall-tools.mjs"):
                 self.assertEqual((output / "tabletop" / name).read_bytes(),
                                  (Path(__file__).resolve().parents[1] / "tabletop/web" / name).read_bytes(),
                                  "Preview geometry must be published from the canonical server-shared source")
@@ -56,11 +57,13 @@ class TabletopBuildTests(unittest.TestCase):
             for name in helpers:
                 self.assertTrue((output / name).is_file(), name)
             for stem in ("rule-identities", "character-ability-scores", "character-state", "character-conditions", "character-selections",
-                         "character-training", "character-automation", "character-rules", "character-actions", "monster-editor"):
+                         "character-training", "character-automation", "character-rules", "character-checks", "character-vision", "character-actions", "monster-editor"):
                 self.assertTrue(any(Path(name).name.startswith(stem + ".") for name in helpers), stem)
             helper_names = [Path(name).name.split(".", 1)[0] for name in helpers]
             self.assertLess(helper_names.index("character-ability-scores"), helper_names.index("character-state"),
                             "Current score-generation records require their normalizer before character state loads")
+            self.assertLess(helper_names.index("character-checks"), helper_names.index("character-vision"),
+                            "Vision consumes canonical sheet checks before source projection")
             for dependency in ("character-equipment", "character-casting"):
                 self.assertLess(helper_names.index(dependency), helper_names.index("character-automation"),
                                 "Automation requires defensive training and spell metadata helpers at startup")

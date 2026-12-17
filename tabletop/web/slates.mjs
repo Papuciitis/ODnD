@@ -3,6 +3,7 @@ import {characterStats,monsterStats,monsterId,monsterHP,SHEETS_KEY,MONSTERS_KEY}
 import {snapToken} from './grid.mjs';
 import {PanelLayout} from './panel-layout.mjs';
 import {AdventureTools} from './adventure-tools.mjs';
+import {LightTools} from './light-tools.mjs';
 
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
@@ -24,6 +25,7 @@ export class Slates {
     this.compendium=this.mountCompendium();
     this.tabs('data','Reference',inspector,[['token','Token',token],['compendium','Compendium',this.compendium],['scene','Scene',scene]],'token');
     this.mountSpatialControls(this.groups.get('data').panels.get('scene'));
+    this.mountLightControls(token,this.groups.get('data').panels.get('scene'));
     this.groups.get('data').buttons.get('scene').setAttribute('data-dm','');
     this.campaignTrigger=button('Campaign',()=>{
       document.body.classList.toggle('campaign-open');document.body.classList.remove('panels-open');
@@ -76,6 +78,7 @@ export class Slates {
   }
   resetSession({preserveDrafts=false}={}) {
     this.chatBusy=null;this.noteBusy=null;this.notesSignature='';
+    this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);
     if(!preserveDrafts)this.notesRoom=null;
   }
   mountSpatialControls(scene){
@@ -108,6 +111,65 @@ export class Slates {
   renderRouteControls(state=this.board?.getRouteState?.()){
     if(!this.routeStrip)return;this.routeStrip.hidden=!state?.planning && !state?.pending;this.routeStatus.textContent=state?.pending?'Moving…':state?.label || 'Click the map to add waypoints.';
     this.routeMove.disabled=!this.connected || !state?.canSubmit;this.routeCancel.disabled=!!state?.pending;
+  }
+  lightContext(){return JSON.stringify([this.board?.scopeKey,this.getView()?.id,this.getView()?.self.id,this.tools.getSelected()]);}
+  async lightAction(context,action){
+    if(context!==this.lightContext() || !this.connected)return;
+    try{return await action();}catch(error){if(context===this.lightContext())this.notify(error.message,true);}
+  }
+  mountLightControls(token,scene){
+    this.tokenLights=el('details','inspector-section light-controls');this.tokenLights.id='token-light-controls';
+    this.tokenLights.append(el('summary','','Lights & senses'));this.tokenLightRows=el('div');this.tokenLights.append(this.tokenLightRows);token.append(this.tokenLights);
+    this.sceneLights=el('details','inspector-section light-controls');this.sceneLights.id='scene-light-controls';this.sceneLights.setAttribute('data-dm','');
+    this.sceneLights.append(el('summary','','Scene lighting'));this.sceneLightRows=el('div');this.sceneLights.append(this.sceneLightRows);scene.append(this.sceneLights);
+    this.lightTools=new LightTools({command:this.command,onChange:state=>this.renderLightControls(state)});
+  }
+  renderLightControls(state=this.lightTools.getState()){
+    const disabled=!state.connected || state.pending,context=this.lightContext();
+    const number=(parent,title,value,{min=0,max=999999}={})=>{
+      const label=el('label','field',title),input=el('input');input.type='number';input.min=min;input.max=max;input.step='any';input.value=value==null?'':String(value);input.required=true;
+      input.setAttribute('aria-label',title);input.disabled=disabled;label.append(input);parent.append(label);return input;
+    };
+    const owned=[];
+    if(!state.selectedToken)owned.push(el('p','field-note','Select a token you can edit to manage its lights and senses.'));
+    for(const row of state.automaticSenses)owned.push(el('p','field-note',row.label+' · '+row.range.feet+' ft'));
+    for(const row of state.capabilities){
+      const line=el('div','spatial-source-row'),label=el('span','',row.label+' · '+row.kind+' · '+row.range.feet+' ft');line.append(label);
+      if(row.canToggle){const toggle=button(row.active?'Deactivate':'Activate',()=>this.lightAction(context,()=>this.lightTools.activate(row.activationId,!row.active)));
+        toggle.dataset.spatialSource=row.activationId;toggle.setAttribute('aria-label',(row.active?'Deactivate ':'Activate ')+row.label);toggle.disabled=disabled;line.append(toggle);}
+      else line.append(el('small','field-note','Automatic'));
+      owned.push(line);
+    }
+    for(const row of state.unresolved){
+      const section=el('div','spatial-source-row');section.append(el('p','field-note',row.label+' · '+(row.canSetRange?'Enter the range agreed at the table.':'This source needs a table ruling before it can affect vision.')));
+      if(row.canSetRange){
+        const form=el('form','spatial-range-form'),input=number(form,'Range for '+row.label+' (ft)',row.currentRange);
+        const actions=el('div','button-row'),save=el('button','button secondary','Set range');save.type='submit';save.disabled=disabled;
+        const clear=button('Clear range',()=>this.lightAction(context,()=>this.lightTools.setRange(row.activationId,null)),'text-button');clear.disabled=disabled || row.currentRange===null;
+        actions.append(save,clear);form.append(actions);section.append(form);
+        form.onsubmit=event=>{event.preventDefault();if(!input.reportValidity() || input.value.trim()==='')return;return this.lightAction(context,()=>this.lightTools.setRange(row.activationId,Number(input.value)));};
+      }owned.push(section);
+    }
+    if(state.selectedToken && !owned.length)owned.push(el('p','field-note','No declared light or special-sense sources. Link a character or creature with eligible sources.'));
+    this.tokenLightRows.replaceChildren(...owned);this.sceneLights.hidden=!state.canManageScene;
+    if(!state.canManageScene){this.sceneLightRows.replaceChildren();return;}
+    const ambientLabel=el('label','field','Ambient light'),ambient=el('select');ambient.id='light-ambient';ambient.disabled=disabled;
+    for(const [value,title] of [['daylight','Daylight'],['darkness','Darkness']]){const option=el('option','',title);option.value=value;ambient.append(option);}ambient.value=state.ambient;
+    ambient.onchange=()=>{const value=ambient.value;return this.lightAction(context,()=>this.lightTools.setAmbient(value));};ambientLabel.append(ambient);
+    const forms=state.lights.map((light,index)=>{
+      const form=el('form','scene-light-form');form.dataset.lightId=light.id;form.append(el('h4','','Scene light '+(index+1)));
+      const position=el('div','field-row');form.append(position);
+      const x=number(position,'Light '+(index+1)+' X (px)',light.x,{max:this.getView().scene.width-1}),y=number(position,'Light '+(index+1)+' Y (px)',light.y,{max:this.getView().scene.height-1}),range=number(form,'Light '+(index+1)+' range (ft)',light.range,{min:.000001});
+      const save=el('button','button secondary','Update light');save.type='submit';save.disabled=disabled;
+      const remove=button('Delete light',()=>this.lightAction(context,()=>this.lightTools.deleteLight(light.id)),'text-button danger');remove.disabled=disabled;form.append(save,remove);
+      form.onsubmit=event=>{event.preventDefault();if(![x,y,range].every(input=>input.reportValidity() && input.value.trim()!==''))return;return this.lightAction(context,()=>this.lightTools.updateLight(light.id,{x:Number(x.value),y:Number(y.value),range:Number(range.value)}));};return form;
+    });
+    const add=el('form','scene-light-form');add.id='add-light-form';add.append(el('h4','','Place a scene light'));
+    const position=el('div','field-row');add.append(position);const scene=this.getView().scene;
+    const x=number(position,'New light X (px)',Math.floor(scene.width/2),{max:scene.width-1}),y=number(position,'New light Y (px)',Math.floor(scene.height/2),{max:scene.height-1}),range=number(add,'New light range (ft)',null,{min:.000001});
+    const submit=el('button','button secondary','Place light');submit.type='submit';submit.disabled=disabled;add.append(submit);
+    add.onsubmit=event=>{event.preventDefault();if(![x,y,range].every(input=>input.reportValidity() && input.value.trim()!==''))return;return this.lightAction(context,()=>this.lightTools.addLight({x:Number(x.value),y:Number(y.value),range:Number(range.value)}));};
+    this.sceneLightRows.replaceChildren(ambientLabel,...forms,add);
   }
   mountChat(log) {
     const form=el('form','chat-form'),label=el('label','field','Message the table'),input=el('textarea');
@@ -256,9 +318,10 @@ export class Slates {
     }catch(error){this.notify(error.message,true);}
   }
   render(connected) {
-    const view=this.getView();this.connected=connected;if(!view)return;
+    const view=this.getView();this.connected=connected;if(!view){this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);return;}
     const scope=view.id+'|'+view.self.id;
     if(this.notesRoom!==scope){this.resetSession();this.notesRoom=scope;this.editNote(null);this.chatInput.value='';}
+    this.lightTools?.setView(view,this.board?.scope);this.lightTools?.setConnected(connected);this.lightTools?.selectToken(this.tools.getSelected());
     const dm=view.self.role==='dm';this.chatInput.disabled=!connected;this.chatSend.disabled=!connected || !!this.chatBusy;
     this.renderWallControls();this.renderRouteControls();
     this.noteEditor.hidden=!dm;this.noteSave.disabled=!connected || !!this.noteBusy;

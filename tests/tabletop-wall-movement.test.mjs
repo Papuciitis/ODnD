@@ -152,8 +152,9 @@ test('a genuinely unowned paused route retains its remaining polyline across bac
 
 // Break: service normalization rebuilds trees for chat/HP, caches them in persistence, or never invalidates wall edits.
 test('the per-service geometry index is lazy, survives token snapshots, and invalidates on geometry changes',async()=>{
-  const f=await fixture();assert.equal(f.service.geometry,undefined);
-  await f.service.command(f.key,{type:'chat.send',text:'No tree needed'});assert.equal(f.service.geometry,undefined);
+  const overview=new RoomService(new MemoryStore());await overview.create('0123456789abcdef','Controlled GM overview','GM');assert.equal(overview.geometry,undefined);
+  const f=await fixture(),joined=f.service.geometry.index;
+  await f.service.command(f.key,{type:'chat.send',text:'Reuse the player projection tree'});assert.equal(f.service.geometry.index,joined);
   await f.route([p(275,525)]);const index=f.service.geometry.index;
   await f.service.command(f.key,{type:'token.stats',id:f.id,hp:99});await f.service.command(f.key,{type:'chat.send',text:'Same tree'});
   await f.route([p(325,525)]);assert.equal(f.service.geometry.index,index);assert.equal(JSON.stringify(await f.storage.get('room')).includes('"geometry"'),false);

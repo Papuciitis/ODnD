@@ -101,7 +101,7 @@ function receive(next,presence) {
   for(const el of document.querySelectorAll('[data-dm]'))el.hidden=next.self.role!=='dm';
   $('invite-open').hidden=next.self.role!=='dm';
   $('party-tip').textContent=next.self.role==='dm'?'Drag any token. Use the eye brushes to reveal or conceal areas.':'Drag your own tokens inside revealed areas. Your DM controls the scene.';
-  $('board-hint').textContent=next.self.role==='dm'?'Select or drag a token':'Drag your character to move';
+  $('board-hint').textContent=next.self.role==='dm'?'Select or drag a token':!next.scene.tokens.some(token=>token.ownerId===next.self.id && !token.hidden)?'Ask the GM to assign you a token to see the map.':!next.scene.vision?.observers.length && !next.scene.vision?.senses.length?'Your token has no current terrain vision. Check its conditions and senses.':'Drag your character to move';
   if(document.activeElement!==$('grid-size'))$('grid-size').value=next.scene.gridSize;
   $('show-grid').checked=next.scene.showGrid;$('fog-enabled').checked=next.scene.fog.enabled;
   renderTokens();renderPlayers();renderInspector();renderCombat();renderLog();loadMap();tokenTools.render();
@@ -142,7 +142,7 @@ function restoreDialogFocus() {
   const target=parent?.querySelector('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])') || parent || board.canvas;
   target.focus({preventScroll:true});
 }
-function selectToken(id) {if(!view || id!==null && !view.scene.tokens.some(token=>token.id===id))return;selected=id;board.selected=id;board.draw();renderTokens();renderInspector();tokenTools.render();slates?.show('data','token');}
+function selectToken(id) {if(!view || id!==null && !view.scene.tokens.some(token=>token.id===id))return;selected=id;board.selected=id;board.draw();renderTokens();renderInspector();tokenTools.render();slates?.lightTools?.selectToken(id);slates?.show('data','token');}
 function renderTokens() {
   for(const id of ['tokens-list','mobile-tokens']){
     const rows=view.scene.tokens.map(t=>{

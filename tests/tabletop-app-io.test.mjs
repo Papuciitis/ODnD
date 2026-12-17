@@ -87,6 +87,7 @@ test('a scene replacement clears the prior image and owned blob before the new s
   h.scope.URL.revokeObjectURL=url=>revoked.push(url);
   h.scope.view={id:'first',revision:1,self:{id:'dm'},scene:{mapAsset:'old-asset'}};
   h.scope.client.id='first';h.scope.selected=null;
+  h.scope.board.setScope=()=>{};
   h.scope.board.setView=()=>{assert.equal(h.scope.board.image,null);assert.equal(h.scope.mapUrl,null);assert.deepEqual(revoked,['blob:previous-map']);};
   // Stop after the real receive boundary has assigned the board's new scene.
   h.scope.$=()=>{throw new Error('scene assigned');};

@@ -6,6 +6,7 @@ import {travelLabel} from './travel.mjs';
 import {normalizeRoute,evaluateRoute,routeCells} from './route-preview.mjs';
 import {createSpatialIndex} from './spatial-geometry.mjs';
 import {WallTools} from './wall-tools.mjs';
+import {VisionLayer} from './vision-layer.mjs';
 
 export class MapBoard {
   constructor(canvas,{onSelect,onMove,onRouteMove,onWallCommand,onFog,onError,onContext,interactive=true}) {
@@ -15,6 +16,7 @@ export class MapBoard {
     this.tool='select';this.brush=1;this.enabled=false;this.camera=null;this.selected=null;
     this.conditionNodes=new Map();this.travelNodes=new Map();this.pingNodes=new Map();this.animations=new Map();
     this.interactive=interactive;this.destroyed=false;
+    this.visionLayer=new VisionLayer({onReady:()=>this.requestDraw()});
     const styles=canvas.ownerDocument?.defaultView?.getComputedStyle?.(canvas);
     this.fontFamily=styles?.fontFamily || 'system-ui, sans-serif';
     this.fonts=canvas.ownerDocument?.fonts;
@@ -49,6 +51,7 @@ export class MapBoard {
   get forceMovement(){return this._forceMovement;}
   set forceMovement(value){this._forceMovement=value;this.routeChanged();}
   setScope(scope=null){
+    this.visionLayer.setScope(scope);
     const key=JSON.stringify(scope);if(this.scopeKey!==key){this.scopeKey=key;this.scope=scope;this.routePending=null;this.cancelGesture();this.cancelKeyboardMoves(true);}
     this.wallTools?.setView(this.view,scope);
   }
@@ -150,6 +153,7 @@ export class MapBoard {
     if(this.frame)cancelAnimationFrame(this.frame);this.frame=null;
     clearTimeout(this.longPress);this.animations.clear();
     this.wallTools?.destroy();
+    this.visionLayer.destroy();
     this.conditionHost?.remove();this.conditionNodes.clear();this.travelNodes.clear();this.pingNodes.clear();
     this.view=null;this.image=null;
   }
@@ -178,6 +182,7 @@ export class MapBoard {
     }
     for(const id of this.animations.keys())if(!currentIds.has(id))this.animations.delete(id);
     this.view=view;
+    this.visionLayer.update(view);
     const draftedToken=view.scene.tokens.find(token=>token.id===this.routeDraft?.id);
     if(this.routeDraft && (!draftedToken || this.routeKey(draftedToken)!==this.routeDraft.key || !this.canMove(draftedToken)))this.cancelRoute();
     else if(this.routeDraft)this.routeChanged();
@@ -373,10 +378,13 @@ export class MapBoard {
     if(this.templatePreview)this.drawTemplate(this.templatePreview,true);
     const revealed=new Set(s.fog.revealed);
     if(this.stroke)for(const cell of this.stroke.cells)this.stroke.reveal?revealed.add(cell):revealed.delete(cell);
-    if(s.fog.enabled){const cols=Math.ceil(s.width/s.gridSize),rows=Math.ceil(s.height/s.gridSize);
+    if(dm && s.fog.enabled){const cols=Math.ceil(s.width/s.gridSize),rows=Math.ceil(s.height/s.gridSize);
       ctx.save();ctx.beginPath();ctx.rect(0,0,s.width,s.height);ctx.clip();ctx.fillStyle=dm?'#101f19a8':'#14251e';
       for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!revealed.has(y*cols+x))ctx.fillRect(x*s.gridSize,y*s.gridSize,s.gridSize+.5,s.gridSize+.5);ctx.restore();}
     ctx.strokeStyle='#8e977450';ctx.lineWidth=2/c.z;ctx.strokeRect(0,0,s.width,s.height);
+    ctx.restore();
+    if(!this.visionLayer.draw(ctx,c) && !dm){ctx.fillStyle='#000';ctx.fillRect(c.x,c.y,s.width*c.z,s.height*c.z);}
+    ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.z,c.z);
     for(const token of s.tokens) {
       const t=this.displayToken(token);
       const r=tokenRadius(s,t);

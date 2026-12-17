@@ -34,7 +34,8 @@ class TabletopLauncherTests(unittest.TestCase):
             state.write_text("// startup fixture\n", encoding="ascii")
             for name in ("tabletop/web/damage.mjs", "tabletop/web/grid.mjs", "web/character-conditions.js",
                          "tabletop/shared/adventure.mjs", "tabletop/shared/route-geometry.mjs", "tabletop/web/templates.mjs",
-                         "tabletop/web/route-preview.mjs", "tabletop/web/spatial-geometry.mjs", "tabletop/web/campaign-backup.mjs"):
+                         "tabletop/web/route-preview.mjs", "tabletop/web/spatial-geometry.mjs", "tabletop/web/campaign-backup.mjs",
+                         "tabletop/web/spatial-sources.mjs", "tabletop/web/spatial-visibility.mjs"):
                 target = checkout / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text("// startup fixture\n", encoding="ascii")
@@ -53,6 +54,8 @@ class TabletopLauncherTests(unittest.TestCase):
                     "route-changed": "tabletop/web/route-preview.mjs",
                     "geometry-changed": "tabletop/web/spatial-geometry.mjs",
                     "backup-changed": "tabletop/web/campaign-backup.mjs",
+                    "spatial-sources-changed": "tabletop/web/spatial-sources.mjs",
+                    "spatial-visibility-changed": "tabletop/web/spatial-visibility.mjs",
                 }.get(mode, ""),
             }
             harness = folder / "restart-fixture.ps1"
@@ -147,7 +150,7 @@ catch { $startupError=$_.Exception.Message }
         self.assertEqual(result["campaignPreserved"], {"preserve": "the campaign"})
 
     def test_editing_shared_geometry_or_backup_dependencies_restarts_the_verified_preview(self):
-        for mode in ("route-changed", "geometry-changed", "backup-changed"):
+        for mode in ("route-changed", "geometry-changed", "backup-changed", "spatial-sources-changed", "spatial-visibility-changed"):
             with self.subTest(mode=mode):
                 result = self.run_restart_fixture(mode)
                 self.assertIsNone(result["error"], result["error"])

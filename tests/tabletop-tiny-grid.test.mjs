@@ -34,7 +34,7 @@ test('four Tiny tokens occupy distinct quarters on placement and movement, inclu
 
 test('linking Tiny creatures and reopening older Tiny tokens aligns them inside their original grid cell',async()=>{
   const {storage,service,dm}=await fixture(),id=dm.view.scene.tokens[0].id;
-  let view=await service.command(dm.key,{type:'token.update',id,...tiny()});
+  let view=await service.command(dm.key,{type:'token.update',id,...tiny(),expectedSpatialProfileRevision:dm.view.scene.tokens.find(row=>row.id===id).spatialProfileRevision});
   assert.equal(view.scene.tokens.find(t=>t.id===id).x,337.5);
   assert.equal(view.scene.tokens.find(t=>t.id===id).y,537.5);
   const room=await service.read(),legacy=room.scene.tokens.find(t=>t.id===id);
@@ -46,7 +46,7 @@ test('linking Tiny creatures and reopening older Tiny tokens aligns them inside 
 
 test('Tiny quarter movement still enforces player ownership and full-cell fog',async()=>{
   const {service,dm,key,player}=await fixture(),own=player.scene.tokens.find(t=>t.ownerId===player.self.id);
-  await service.command(key,{type:'token.update',id:own.id,...tiny()});
+  await service.command(key,{type:'token.update',id:own.id,...tiny(),expectedSpatialProfileRevision:own.spatialProfileRevision});
   await assert.rejects(service.command(key,{type:'token.move',id:dm.view.scene.tokens[0].id,x:312.5,y:512.5}),/own/);
   await assert.rejects(service.command(key,{type:'token.move',id:own.id,x:1201,y:101}),/revealed/);
   await service.command(dm.key,{type:'fog.paint',cells:[88],reveal:true});
@@ -60,7 +60,7 @@ test('Tiny quarter movement still enforces player ownership and full-cell fog',a
 
 test('Tiny snapping scales with the map grid and stays in bounds while Small tokens keep whole-cell movement',async()=>{
   const {service,dm}=await fixture(),id=dm.view.scene.tokens[0].id;
-  await service.command(dm.key,{type:'token.update',id,...tiny()});
+  await service.command(dm.key,{type:'token.update',id,...tiny(),expectedSpatialProfileRevision:dm.view.scene.tokens.find(row=>row.id===id).spatialProfileRevision});
   for(const [point,expected] of [[{x:0,y:0},{x:12.5,y:12.5}],[{x:1599,y:999},{x:1587.5,y:987.5}]]){
     const view=await service.command(dm.key,{type:'token.move',id,...point}),token=view.scene.tokens.find(t=>t.id===id);
     assert.equal(token.x,expected.x);assert.equal(token.y,expected.y);
@@ -75,7 +75,7 @@ test('Tiny snapping scales with the map grid and stays in bounds while Small tok
 
 test('Tiny tokens stay aligned immediately when the grid changes or a smaller map replaces it',async()=>{
   const {service,dm}=await fixture(),id=dm.view.scene.tokens[0].id;
-  await service.command(dm.key,{type:'token.update',id,...tiny()});
+  await service.command(dm.key,{type:'token.update',id,...tiny(),expectedSpatialProfileRevision:dm.view.scene.tokens.find(row=>row.id===id).spatialProfileRevision});
   const view=await service.command(dm.key,{type:'scene.grid',gridSize:80});
   assert.equal(view.scene.tokens.find(t=>t.id===id).x,340);
   assert.equal(view.scene.tokens.find(t=>t.id===id).y,540);

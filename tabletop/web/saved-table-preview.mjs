@@ -42,6 +42,7 @@ export class SavedTablePreview {
       if(!current())return;
       this.canvas.hidden=false;
       this.board=new MapBoard(this.canvas,{interactive:false});this.board.image=image;
+      this.board.setScope({server:this.record.server,room:view.id,actor:view.self.id,generation});
       const resize=()=>{if(!current())return;this.board.resize();this.board.fit();};
       this.board.resize();this.board.setView(view);this.board.fit();
       this.observer=new ResizeObserver(resize);this.observer.observe(this.canvas);

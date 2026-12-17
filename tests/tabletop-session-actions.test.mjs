@@ -14,6 +14,14 @@ function fixture() {
   vm.createContext(scope);vm.runInContext(source.slice(source.indexOf('async function command('),source.indexOf('function avatar(')),scope);
   return {scope,resolve,reject,received,notifications};
 }
+test('player map hints distinguish no observer from a controlled blind or nonvisual-only token without private identifiers',()=>{
+  const assignment=source.match(/\$\('board-hint'\)\.textContent=.*;/)[0];
+  const node={},scope={$:()=>node,next:{self:{id:'A',role:'player'},scene:{tokens:[],vision:{observers:[],senses:[]}}}};vm.createContext(scope);
+  vm.runInContext(assignment,scope);assert.match(node.textContent,/assign.*token/);assert.equal(node.textContent.includes('hidden'),false);
+  scope.next.scene.tokens=[{id:'controlled-private-id',ownerId:'A',hidden:false}];vm.runInContext(assignment,scope);assert.match(node.textContent,/conditions and senses/);assert.equal(node.textContent.includes('controlled-private-id'),false);
+  scope.next.scene.vision.senses=[{x:20,y:20,radius:100}];vm.runInContext(assignment,scope);assert.match(node.textContent,/Drag/);
+  scope.next.self.role='dm';vm.runInContext(assignment,scope);assert.match(node.textContent,/Select or drag/);
+});
 test('current command acknowledgements reach their active scene',async()=>{
   const f=fixture(),request=f.scope.command({type:'token.add'}),next={...room(),revision:2};f.resolve(next);
   assert.equal(await request,next);assert.equal(f.received.length,1);assert.equal(f.scope.pending,0);
