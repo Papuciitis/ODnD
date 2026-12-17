@@ -853,6 +853,40 @@ test('dwarf draft export is resolved YAML without saving and names remain plain 
   assert.equal(h.reader.querySelectorAll('img').length,0);
 });
 
+for(const mode of ['draft','saved','edited YAML'])test('dwarf '+mode+' export roundtrip preserves builder editing and freeform protection',async()=>{
+  const source=boot(dwarfBuilderData(),'',{storage:new Map()});await source.route(dwarfBuilderRoute);await settle();await settle();
+  const name=source.document.getElementById('dude-name');name.value='Exported copper guard';name.dispatch('input');
+  source.document.getElementById('dude-score-up-str').click();
+  if(mode==='saved')source.reader.querySelector('[data-action="save-dude"]').click();
+  source.reader.querySelector('[data-action="export-dude"]').click();assert.equal(source.downloads.length,1);
+  let yaml=await source.downloads[0].blob.text();
+  const exported=source.context.MonsterEditor.parseYaml(yaml).entries[0];
+  if(mode==='edited YAML'){
+    exported.hp='999';exported.notes=['Campaign changes kept after import.'];
+    yaml=source.context.MonsterEditor.stringifyYaml({section:'monsters',entries:[exported]});
+  }
+  const destination=boot(dwarfBuilderData(),'',{storage:new Map()});await destination.route('#section=monsters');
+  const tools=destination.reader.querySelector('.monster-tools'),family=tools.querySelector('select');family.value='monsters/new-creatures.yaml';family.dispatch('change');
+  const file=tools.querySelectorAll('input').find(node=>node.accept==='.yaml,.yml');file.files=[{name:'new-creatures.yaml',text:async()=>yaml}];file.dispatch('change');await settle();await settle();
+  const section=destination.sections.find(row=>row.key==='monsters'),imported=section.entries.find(row=>row.name==='Exported copper guard');assert.ok(imported,'the public YAML import creates the resolved creature');
+  assert.equal(imported.details.abilities.str,exported.abilities.str);assert.equal(typeof imported.details.abilities.str,'number');
+  await destination.route(dwarfBuilderRoute);await settle();await settle();
+  const row=destination.reader.querySelectorAll('.many-dudes-saved-row').find(node=>node.textContent.includes('Exported copper guard'));assert.ok(row);
+  row.querySelector('button').click();
+  const update=destination.reader.querySelector('[data-action="save-dude"]');
+  if(mode==='edited YAML'){
+    assert.equal(update.disabled,true,'genuine YAML changes still prevent regenerating over the imported sheet');update.click();
+    assert.match(destination.reader.querySelector('.many-dudes-status').textContent,/outside.*builder|freeform/i);
+    assert.equal(section.entries.find(row=>row.details.id===imported.details.id).details.hp,'999');
+    assert.deepEqual(JSON.parse(JSON.stringify(section.entries.find(row=>row.details.id===imported.details.id).details.notes)),['Campaign changes kept after import.']);return;
+  }
+  assert.equal(update.disabled,false,'an unchanged export must remain editable after import');
+  const editedName=destination.document.getElementById('dude-name');editedName.value='Updated copper guard';editedName.dispatch('input');update.click();
+  const updated=section.entries.filter(row=>row.details.id===imported.details.id);assert.equal(updated.length,1);assert.equal(updated[0].name,'Updated copper guard');
+  assert.equal(updated[0].details.abilities.str,exported.abilities.str);
+  assert.equal(section.entries.some(row=>row.name==='Exported copper guard'),false,'Update replaces the imported save rather than adding a second creature');
+});
+
 test('reopening a dwarf with freeform statblock edits protects those edits from regeneration',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   let name=h.document.getElementById('dude-name');name.value='Original hold guard';name.dispatch('input');h.reader.querySelector('[data-action="save-dude"]').click();
