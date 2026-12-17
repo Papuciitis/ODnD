@@ -45,9 +45,10 @@
     const result=[];
     for(const field of spec.fields || []){
       if(field.choiceType!=='core-option' || !field.project || !condition(field.projectWhen,source,ctx,spec.values))continue;
-      for(const id of spec.values[field.key] || []){
+      for(const [index,id] of (spec.slots?.[field.key] || spec.values[field.key] || []).entries()){
         const selected=field.options.find(option=>option.id===id),native=selected?.coreGroup?.options?.find(option=>option.id===id);
-        const facet=native && facetFor(native,field.project,ctx);if(facet)result.push(facet);
+        const projection={fieldKey:field.key,groupId:selected?.groupId || selected?.coreGroup?.groupId,optionId:id,slot:field.storageSlots?.[index] ?? index};
+        const facet=native && facetFor(native,field.project,ctx,projection);if(facet)result.push(facet);
       }
     }
     return result;

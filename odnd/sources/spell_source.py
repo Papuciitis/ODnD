@@ -168,7 +168,7 @@ def normalize_upgrades(entry, raw):
     by_id, by_name = {}, {}
     for index, item in enumerate(items(raw.get('items'), f'{label}.items'), 1):
         location = f'{label}.items[{index}]'
-        keys(item, {'name', 'id', 'type', 'desc', 'prerequisite_set', 'exclusivity_set', 'effects'}, location)
+        keys(item, {'name', 'id', 'type', 'desc', 'prerequisite_set', 'exclusivity_set', 'effects', 'vision'}, location)
         desc = item.get('desc', '')
         if not isinstance(desc, str):
             raise ValueError(f'{location}.desc must be text')
@@ -187,6 +187,8 @@ def normalize_upgrades(entry, raw):
                   'repeatLimit': upgrade_repeat_limit(kind, location)}
         if 'effects' in item:
             option['automation'] = fixed_upgrade_effects(item['effects'], location)
+        if 'vision' in item:
+            option.setdefault('automation', mechanics({}, location))['vision'] = mechanics({'vision': item['vision']}, location)['vision']
         options.append(option)
         pending.append((item, option, location))
 

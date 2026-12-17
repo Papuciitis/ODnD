@@ -2,6 +2,13 @@ section: spells
 entries:
 - name: Lifesight
   id: mystic_lifesight
+  automation:
+    vision:
+    - key: cast-darkvision
+      kind: darkvision
+      range: {mode: feet, feet: 60}
+      operation: grant
+      activation: manual
   group: mystic
   lvl: '0'
   types:
@@ -32,8 +39,21 @@ entries:
       id: permanent_darkvision
       desc: Gain permanent darkvision to 60 feet. Can be taken multiple times.
       type: multi
+      vision:
+      - key: permanent-darkvision
+        kind: darkvision
+        range: {mode: feet, feet: 60}
+        operation: grant
+        activation: automatic
 - name: Lifesight
   id: occult_lifesight
+  automation:
+    vision:
+    - key: cast-darkvision
+      kind: darkvision
+      range: {mode: feet, feet: 60}
+      operation: grant
+      activation: manual
   group: occult
   lvl: '0'
   types:
@@ -64,8 +84,21 @@ entries:
       id: permanent_darkvision
       desc: Gain permanent darkvision to 60 feet. Can be taken multiple times.
       type: multi
+      vision:
+      - key: permanent-darkvision
+        kind: darkvision
+        range: {mode: feet, feet: 60}
+        operation: grant
+        activation: automatic
 - name: Runelight
   id: oath_runelight
+  automation:
+    vision:
+    - key: cast-light
+      kind: light
+      range: {mode: feet, feet: 30}
+      operation: grant
+      activation: manual
   group: oath
   lvl: '0'
   types: [evocation]

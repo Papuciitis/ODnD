@@ -6,6 +6,8 @@ The character compiler resolves local selectors after creating source IDs.
 
 from copy import deepcopy
 import json
+import math
+import re
 from odnd.catalog.rules_configuration import ability_codes, skill_names, tradition_ids
 from odnd.character import character_selections
 
@@ -284,11 +286,83 @@ def selector(value, label):
     return result
 
 
+def vision_records(value, label, check_condition):
+    """Keep authored spatial facts typed; no distance is inferred from prose."""
+    def identifier(value, location):
+        if not isinstance(value, str) or not re.fullmatch(r"[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*", value):
+            raise ValueError(f"{location}: expected a lowercase named identifier")
+        return value
+
+    def distance(value, location):
+        obj(value, location)
+        mode = value.get("mode")
+        if mode not in ("feet", "unknown", "unbounded"):
+            raise ValueError(f"{location}: expected feet, unknown or unbounded range")
+        keys(value, {"mode", "feet"} if mode == "feet" else {"mode"}, location)
+        if mode == "feet":
+            feet = value.get("feet")
+            try:
+                if isinstance(feet, bool) or not isinstance(feet, (int, float, str)):
+                    raise ValueError
+                feet = float(feet) if isinstance(feet, str) else feet
+                valid = math.isfinite(feet) and feet >= 0
+            except (ValueError, OverflowError):
+                valid = False
+            if not valid:
+                raise ValueError(f"{location}.feet: expected a finite nonnegative number")
+            return {"mode": "feet", "feet": int(feet) if isinstance(feet, float) and feet.is_integer() else feet}
+        return deepcopy(value)
+
+    result, seen = [], set()
+    for index, raw in enumerate(items(value, label), 1):
+        location = f"{label}[{index}]"
+        keys(raw, {"key", "kind", "range", "operation", "activation", "activationKey", "when", "constraints", "bands"}, location)
+        row = deepcopy(raw)
+        key = identifier(row.get("key"), location + ".key")
+        if key in seen:
+            raise ValueError(f"{location}: duplicate vision key {key!r}")
+        seen.add(key)
+        identifier(row.get("kind"), location + ".kind")
+        row["range"] = distance(row.get("range"), location + ".range")
+        if row.get("operation") not in ("grant", "extend", "gain-or-extend"):
+            raise ValueError(f"{location}: unsupported vision operation")
+        if row.get("activation") not in ("automatic", "manual"):
+            raise ValueError(f"{location}: vision activation must be automatic or manual")
+        if "activationKey" in row:
+            identifier(row["activationKey"], location + ".activationKey")
+            if row["activation"] != "manual":
+                raise ValueError(f"{location}: activationKey requires manual activation")
+        if "constraints" in row:
+            keys(row["constraints"], {"hearing", "grounded"}, location + ".constraints")
+            row["constraints"] = {key: flag(value, location + ".constraints." + key)
+                                  for key, value in row["constraints"].items()}
+        if "bands" in row:
+            if row["kind"] != "light" or row["range"]["mode"] != "feet":
+                raise ValueError(f"{location}: light bands require a finite light radius")
+            previous, names = -1, set()
+            for band in items(row["bands"], location + ".bands"):
+                keys(band, {"key", "range"}, location + ".band")
+                name = identifier(band.get("key"), location + ".band.key")
+                radius = distance(band.get("range"), location + ".band.range")
+                if name in names or radius["mode"] != "feet" or not previous < radius["feet"] <= row["range"]["feet"]:
+                    raise ValueError(f"{location}: band outer radii must be distinct, increasing and within the light range")
+                band["range"] = radius
+                names.add(name)
+                previous = radius["feet"]
+        if "when" in row:
+            row["when"] = condition(row["when"], location + ".when")
+            if uses_known_counts(row["when"]):
+                raise ValueError(f"{location}: vision cannot depend on known-entry counts")
+            check_condition(row["when"])
+        result.append(row)
+    return result
+
+
 def mechanics(value, label):
     if isinstance(value, dict) and "hex_grants" in value:
         from odnd.character.character_hex_grants import expand_hex_grants
         value = expand_hex_grants(value, label)
-    keys(value, {"label", "choices", "effects", "contextRules", "resources", "actions", "castingClass", "spellModifiers", "targetable", "grants", "baseGrants", "featGrants", "grantsFeat", "featRestriction", "notes", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "abilityIncrease", "manual", "facets", "trainingProgressions"}, label)
+    keys(value, {"label", "choices", "effects", "contextRules", "vision", "resources", "actions", "castingClass", "spellModifiers", "targetable", "grants", "baseGrants", "featGrants", "grantsFeat", "featRestriction", "notes", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "abilityIncrease", "manual", "facets", "trainingProgressions"}, label)
     result = deepcopy(value)
     if "facets" in result:
         result["facets"] = character_selections.facets(result["facets"], label, mechanics, obj, keys, text)
@@ -710,6 +784,8 @@ def mechanics(value, label):
             check_condition(row["when"])
         contextual.append(row)
     result["contextRules"] = contextual
+    if "vision" in result:
+        result["vision"] = vision_records(result["vision"], label + ".vision", check_condition)
     from odnd.character.character_actions import resources, actions
     result["resources"] = resources(result.get("resources", []), label + ".resources")
     result["actions"] = actions(result.get("actions", []), label + ".actions", {row["key"] for row in result["resources"]})
@@ -885,7 +961,7 @@ def apply(metadata, sections, *, inherited_options=()):
                     declarations.append({"resolved": options[annotation["id"]], "mechanics": annotation["automation"]})
         if "automation" in entry:
             definition = entry["automation"]
-            if section in {"feats", "backgrounds", "conditions", "items", "magic-items"}:
+            if section in {"feats", "backgrounds", "conditions", "items", "magic-items", "spells"}:
                 declarations.insert(0, {"select": {"entry": json.loads(entry_id)}, "mechanics": definition})
             elif entry_id in owners:
                 owner = owners[entry_id]
@@ -899,9 +975,13 @@ def apply(metadata, sections, *, inherited_options=()):
             source, _ = (declaration["resolved"], entry_id) if "resolved" in declaration else locate(declaration["select"], entry_id)
             definition = deepcopy(declaration["mechanics"])
             if section in {"conditions", "items", "magic-items"}:
-                unsupported = {key for key, value in definition.items() if value and key not in {"contextRules", "label", "notes", "prerequisites", "targetable"}}
+                unsupported = {key for key, value in definition.items() if value and key not in {"contextRules", "vision", "label", "notes", "prerequisites", "targetable"}}
                 if unsupported:
                     raise ValueError(f"automation: {section} sources currently support context rules only: {', '.join(sorted(unsupported))}")
+            if section == "spells" and source["id"] == entry_id:
+                unsupported = {key for key, value in definition.items() if value and key not in {"vision", "label", "notes", "prerequisites", "targetable"}}
+                if unsupported:
+                    raise ValueError(f"automation: spell roots support vision only: {', '.join(sorted(unsupported))}")
             if "grantsFeat" in definition:
                 if source["id"] not in feature_ids | option_ids:
                     raise ValueError("automation: an existing-picker feat grant must target a feature or option")
@@ -911,7 +991,7 @@ def apply(metadata, sections, *, inherited_options=()):
                 raise ValueError(f"automation: duplicate declaration for {source['id']}")
             seen_sources.add(source["id"])
             pending.append((source, entry_id, definition))
-            executable = any(definition.get(key) for key in ("choices", "effects", "contextRules", "resources", "actions", "spellModifiers", "grants", "featGrants", "manual", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "trainingProgressions"))
+            executable = any(definition.get(key) for key in ("choices", "effects", "contextRules", "vision", "resources", "actions", "spellModifiers", "grants", "featGrants", "manual", "proficiencies", "repeatLimit", "repeatRequirements", "prerequisites", "trainingProgressions"))
             if executable or definition.get("facets"):
                 if executable:
                     source["automationId"] = source["id"]
