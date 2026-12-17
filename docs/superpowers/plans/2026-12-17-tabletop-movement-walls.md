@@ -47,11 +47,11 @@
 
 **Interfaces:** `walls.add {segments:[{a,b}]}`, `wall.update {id,a,b,expectedSpatialRevision}`, `wall.delete {id,expectedSpatialRevision}`. Server assigns IDs/group IDs. `scene.walls` and a semantic spatial revision survive read normalization; replacements/imports invalidate prior spatial keys without trusting imported revision values.
 
-- [ ] Write real RoomService tests: player wall edits return 403 without mutation; invalid/out-of-bounds/zero-length/over-limit segments fail atomically; roundtrip preserves geometry; map replacement clears anchors; grid/scale edits retain pixel geometry and invalidate keys.
-- [ ] Run `node --test tests/tabletop-walls.test.mjs`; confirm the new command cases fail.
-- [ ] Add strict normalization/DM-only commands and replacement/revision rules. Add every new server dependency to the literal launcher source list; publish browser modules through the existing build path.
-- [ ] Run wall, build-contract and launcher dependency tests; require current-reference bytes and source fingerprint coverage.
-- [ ] Commit validated wall persistence and commands.
+- [x] Write real RoomService tests: player wall edits return 403 without mutation; invalid/out-of-bounds/zero-length/over-limit segments fail atomically; roundtrip preserves geometry; map replacement clears anchors; grid/scale edits retain pixel geometry and invalidate keys.
+- [x] Run `node --test tests/tabletop-walls.test.mjs`; confirm the new command cases fail.
+- [x] Add strict normalization/DM-only commands and replacement/revision rules. Add every new server dependency to the literal launcher source list; publish browser modules through the existing build path.
+- [x] Run wall, build-contract and launcher dependency tests; require current-reference bytes and source fingerprint coverage.
+- [x] Commit validated wall persistence and commands.
 
 ### Task 3: Authoritative polyline movement and continuation
 
