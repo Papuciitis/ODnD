@@ -272,7 +272,7 @@
           requiresChoice:{groupId:feature.id+':asi',optionId:feature.id+':feat'}});
         const singleList=groups.filter(group=>group.kind!=='feat').length===1;
         for (const sourceGroup of groups) {
-          definitions.push({...sourceGroup,...choicePresentation(sourceGroup,feature,singleList),parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level,...(feature.grantedBy?{grantedBy:feature.grantedBy}:{})});
+          definitions.push({...sourceGroup,...choicePresentation(sourceGroup,feature,singleList),parent,...(feature.displayParent?{displayParent:feature.displayParent}:{}),featureId:feature.id,featureName:feature.name,featureDisplayName:feature.displayName || feature.name,classId:feature.classId,classLevel:feature.classLevel,classRequiredLevel:feature.classRequiredLevel,level:feature.requiredLevel ?? feature.level,...(feature.grantedBy?{grantedBy:feature.grantedBy}:{}),...(feature.spellEntryId?{spellEntryId:feature.spellEntryId}:{})});
         }
       }
       // Borrowed selections retain the native group's identity and mechanics,

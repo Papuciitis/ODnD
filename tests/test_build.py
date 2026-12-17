@@ -318,6 +318,17 @@ class BuildTests(unittest.TestCase):
         self.assertLess(portable.index('globalThis.CharacterSelections='), portable.index('globalThis.CharacterAutomation='))
         self.assertLess(portable.index('globalThis.CharacterTraining='), portable.index('globalThis.CharacterFeats='))
 
+    def test_typed_spatial_projection_loads_after_shared_source_gates_in_both_entry_points(self):
+        assets = Assets((self.output / 'character.html').read_text(encoding='utf-8')).external
+        modules = ['character-checks.', 'character-vision.', 'character-actions.']
+        positions = [next((index for index, asset in enumerate(assets) if module in asset), -1) for module in modules]
+        self.assertTrue(all(index >= 0 for index in positions), 'The deployable sheet must load its typed source projection')
+        self.assertEqual(positions, sorted(positions))
+        portable = (self.output / 'offline/character.html').read_text(encoding='utf-8')
+        positions = [portable.find('globalThis.' + name + '=') for name in ('CharacterChecks', 'CharacterVision', 'CharacterActions')]
+        self.assertTrue(all(index >= 0 for index in positions), 'The portable sheet must include its typed source projection')
+        self.assertEqual(positions, sorted(positions))
+
     def test_ability_score_workspace_precedes_state_and_builder_in_both_outputs(self):
         html = (self.output / 'character.html').read_text(encoding='utf-8')
         assets = Assets(html).external

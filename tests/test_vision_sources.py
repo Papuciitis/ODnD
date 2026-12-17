@@ -1,0 +1,87 @@
+"""Typed spatial declarations validate without interpreting their printed prose."""
+from copy import deepcopy
+import json
+import math
+import unittest
+
+from odnd.character.character_automation import apply, mechanics
+from odnd.sources.spell_source import normalize_upgrades
+
+
+def vision(**changes):
+    return {"key": "night", "kind": "darkvision", "range": {"mode": "feet", "feet": 60},
+            "operation": "grant", "activation": "automatic", **changes}
+
+
+class VisionSourceTests(unittest.TestCase):
+    def test_selected_spell_upgrades_share_the_strict_vision_validator(self):
+        entry = {"name": "Synthetic spell", "group": "Mystic spells", "source": "synthetic.yaml", "details": {}}
+        raw = {"meta": {"name": "Improvements", "id": "improvements", "desc": "Choose."},
+               "items": [{"id": "permanent", "name": "Permanent sight", "desc": "Sight stays.", "vision": [vision()]}]}
+        normalize_upgrades(entry, raw)
+        self.assertEqual(entry["spellUpgrades"]["items"][0]["automation"]["vision"], [vision()])
+        raw["items"][0]["vision"][0]["range"] = {"mode": "feet", "feet": -1}
+        with self.assertRaisesRegex(ValueError, "Synthetic spell"):
+            normalize_upgrades(entry, raw)
+
+    def test_typed_records_preserve_explicit_ranges_constraints_and_outer_bands(self):
+        rows = [vision(when={"choice": "mode", "includes": "on"}),
+                vision(key="echo", kind="blindsight", constraints={"hearing": True, "grounded": True}),
+                vision(key="perfect", kind="truesight", range={"mode": "unknown"}),
+                vision(key="unlimited", range={"mode": "unbounded"}),
+                vision(key="lamp", kind="light", activation="manual", range={"mode": "feet", "feet": 40},
+                       bands=[{"key": "bright", "range": {"mode": "feet", "feet": 20}},
+                              {"key": "dim", "range": {"mode": "feet", "feet": 40}}])]
+        raw = {"choices": [{"key": "mode", "type": "select", "label": "Mode", "options": [{"id": "on", "name": "On"}]}], "vision": rows}
+        before = deepcopy(raw)
+        result = mechanics(raw, "Synthetic sight")
+        self.assertEqual(result["vision"], rows)
+        self.assertEqual(raw, before)
+
+    def test_invalid_or_ambiguous_spatial_records_fail_at_the_source(self):
+        cases = [vision(key=""), vision(kind="dark vision"), vision(operation="add"), vision(operation=[]),
+                 vision(activation="known"), vision(activation={}), vision(range={"mode": []}),
+                 vision(range={"mode": "feet"}), vision(range={"mode": "feet", "feet": True}),
+                 vision(range={"mode": "feet", "feet": -1}), vision(range={"mode": "feet", "feet": math.inf}),
+                 vision(range={"mode": "feet", "feet": math.nan}), vision(range={"mode": "unknown", "feet": 60}),
+                 vision(constraints={"hearing": "yes"}), vision(constraints={"flying": True}),
+                 vision(extra="unconsumed"), vision(when={"choice": "dormant", "includes": "on"}),
+                 vision(kind="light", bands=[{"key": "bright", "range": {"mode": "feet", "feet": 70}}]),
+                 vision(bands=[{"key": "bright", "range": {"mode": "feet", "feet": 20}}])]
+        for row in cases:
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "Synthetic sight"):
+                mechanics({"vision": [row]}, "Synthetic sight")
+
+    def test_duplicate_local_keys_and_invalid_band_boundaries_are_rejected(self):
+        for rows in ([vision(), vision(range={"mode": "feet", "feet": 30})],
+                     [vision(kind="light", bands=[{"key": "dim", "range": {"mode": "feet", "feet": 40}},
+                                                   {"key": "bright", "range": {"mode": "feet", "feet": 20}}])]):
+            with self.subTest(rows=rows), self.assertRaisesRegex(ValueError, "Synthetic sight"):
+                mechanics({"vision": rows}, "Synthetic sight")
+
+    def test_facets_allow_only_the_narrow_spatial_channel_beside_existing_effects(self):
+        result = mechanics({"facets": {"sight": {"vision": [vision()]}}}, "Borrowed sight")
+        self.assertEqual(result["facets"]["sight"]["vision"], [vision()])
+        with self.assertRaises(ValueError):
+            mechanics({"facets": {"sight": {"resources": []}}}, "Borrowed sight")
+
+    def test_items_conditions_and_known_spells_register_vision_without_fake_features(self):
+        for section in ("items", "magic-items", "conditions", "spells"):
+            identity = json.dumps([section, "Fixtures", "Synthetic sight"], separators=(",", ":"))
+            entry = {"name": "Synthetic sight", "group": "Fixtures", "entryId": identity, "details": {},
+                     "automation": mechanics({"vision": [vision()]}, "Synthetic sight")}
+            metadata = {"classes": [], "archetypes": [], "races": []}
+            apply(metadata, [{"key": section, "entries": [entry]}])
+            self.assertEqual(metadata["automation"]["sources"][identity]["vision"], [vision()])
+            self.assertEqual(metadata["classes"], [])
+
+    def test_spatial_source_allowance_never_unlocks_generic_item_condition_or_spell_effects(self):
+        for section in ("items", "magic-items", "conditions", "spells"):
+            entry = {"name": "Synthetic sight", "group": "Fixtures", "details": {},
+                     "automation": mechanics({"vision": [vision()], "effects": [{"add": {"hpFlat": 10}}]}, "Synthetic sight")}
+            with self.subTest(section=section), self.assertRaisesRegex(ValueError, "support"):
+                apply({"classes": [], "archetypes": [], "races": []}, [{"key": section, "entries": [entry]}])
+
+
+if __name__ == "__main__":
+    unittest.main()
