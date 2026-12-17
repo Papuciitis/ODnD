@@ -159,3 +159,31 @@ test('real RoomService accepts the two-waypoint payload from the actual Move han
   b.beginRoute(token.id);b.down(f.event(token.x+100,token.y));b.up(f.event(token.x+100,token.y));b.down(f.event(token.x+100,token.y+100));b.up(f.event(token.x+100,token.y+100));await f.slate.routeMove.onclick();
   const actual=(await service.read()).scene.tokens.find(row=>row.id===token.id);assert.deepEqual(actual.motion.points,[point(token.x,token.y),point(token.x+100,token.y),point(token.x+100,token.y+100)]);assert.equal(actual.mobility.spent,20);
 });
+async function privateWallFixture(t,{speed=1,shared=false,combat=true}={}){
+  const f=slateFixture(t,{role:'dm'}),storage=new MemoryStore(),service=new RoomService(storage),dm=await service.create('0123456789abcdef','Private route','GM'),key='a'.repeat(64),player=await service.join(key,'Scout');
+  const id=player.scene.tokens.find(row=>row.ownerId===player.self.id).id;
+  await service.command(dm.key,{type:'token.move',id,x:25,y:25,force:true});
+  await service.command(key,{type:'token.stats',id,speed,movementProfile:{speeds:{walk:speed}}});
+  await service.command(dm.key,{type:'walls.add',segments:[{a:{x:100,y:0},b:{x:100,y:1000}}]});
+  if(shared)await service.command(key,{type:'token.share',id,enabled:true});
+  if(combat){await service.command(key,{type:'combat.set',id,value:20});await service.command(dm.key,{type:'combat.start'});}
+  const view=await service.view(dm.key),b=f.board;b.setScope({server:'private-memory',room:view.id,actor:view.self.id,generation:2});b.setView(view);b.selected=id;
+  b.onRouteMove=async payload=>{f.commands.push(payload);const next=await service.command(dm.key,{type:'token.move',...payload});b.setView(next);return next;};
+  b.beginRoute(id);b.down(f.event(225,25));b.up(f.event(225,25));return {...f,service,storage,id};
+}
+test('a GM private-allowance wall warning permits authoritative range clipping from the actual Move handler',async t=>{
+  const f=await privateWallFixture(t),b=f.board,privateToken=()=>b.view.scene.tokens.find(row=>row.id===f.id);
+  assert.equal(privateToken().canViewStats,false);assert.equal(privateToken().speed,null);assert.equal(privateToken().travelState.multiplier,undefined);assert.equal(privateToken().travelState.remaining,null);
+  assert.equal(b.getRouteState().canSubmit,true);assert.match(b.getRouteState().label,/20 ft distance.*private.*wall/i);
+  await f.slate.routeMove.onclick();assert.equal(f.commands.length,1);const actual=(await f.service.read()).scene.tokens.find(row=>row.id===f.id);
+  assert.deepEqual(actual.motion.points,[point(25,25),point(35,25)]);assert.equal(actual.mobility.spent,1);assert.equal(privateToken().speed,null);assert.equal(privateToken().travelState.multiplier,undefined);assert.deepEqual(f.errors,[]);
+});
+test('unknown private allowance never bypasses an actually reachable wall on the server',async t=>{
+  const f=await privateWallFixture(t,{speed:30});assert.equal(f.board.getRouteState().canSubmit,true);const before=await f.storage.get('room');
+  await f.slate.routeMove.onclick();assert.equal(f.commands.length,1);assert.deepEqual(await f.storage.get('room'),before);assert.match(f.errors[0],/wall/i);
+});
+test('known shared allowance and unrestricted exploration retain blocking wall validation',async t=>{
+  for(const options of [{speed:30,shared:true},{speed:30,combat:false}]){
+    const f=await privateWallFixture(t,options);assert.equal(f.board.getRouteState().canSubmit,false);assert.match(f.board.getRouteState().label,/wall blocks/i);await f.slate.routeMove.onclick();assert.equal(f.commands.length,0);
+  }
+});

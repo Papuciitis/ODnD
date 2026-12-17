@@ -73,13 +73,15 @@ export class MapBoard {
       const force=!!this.forceMovement && this.view.self.role==='dm',known=Number.isFinite(token.travelState?.multiplier),multiplier=known?token.travelState.multiplier:1;
       const geometryKey=JSON.stringify([this.scopeKey,this.view.id,this.view.self.id,this.view.self.role,scene.mapAsset,scene.width,scene.height,scene.spatialRevision]);
       if(this.routeIndexKey!==geometryKey){this.routeIndex=createSpatialIndex({walls:scene.walls || [],bounds:scene,revision:scene.spatialRevision});this.routeIndexKey=geometryKey;}
-      const result=evaluateRoute({scene,token,start:draft.start,points,metric:scene.adventure?.metric || 'straight',multiplier,remaining:known && scene.combat?.active && scene.adventure?.limitDistance?token.travelState.remaining ?? null:null,force,wallPassage:token.conditions?.some(row=>row.id==='ethereal'),index:this.routeIndex});
-      let reason=result.stop?.reason==='wall'?'A wall blocks this route.':null;
+      const input={scene,token,start:draft.start,points,metric:scene.adventure?.metric || 'straight',multiplier,remaining:known && scene.combat?.active && scene.adventure?.limitDistance?token.travelState.remaining ?? null:null,force,wallPassage:token.conditions?.some(row=>row.id==='ethereal'),index:this.routeIndex},result=evaluateRoute(input);
+      const uncertainWall=!known && !force && this.view.self.role==='dm' && scene.combat?.active && scene.adventure?.limitDistance && result.stop?.reason==='wall';
+      let reason=result.stop?.reason==='wall' && !uncertainWall?'A wall blocks this route.':null;
       const revealed=new Set(scene.fog?.revealed);
       if(this.view.self.role!=='dm' && (token.hidden || scene.fog?.enabled && points.some((point,i)=>routeCells(i?points[i-1]:point,point,scene).some(cell=>!revealed.has(cell)))))reason='Keep the whole route within the revealed map.';
       if(result.stop?.reason==='range' && result.cost<=1e-8)reason='No movement remains for this turn.';
-      const distance=Math.round(result.cost*10)/10,label=reason || (points.length===1 && draft.kind==='plan'?'Click the map to add waypoints.':distance+' ft'+(!known && !force?' distance · movement cost is private':result.stop?.reason==='range'?' · stops at remaining movement':' movement'));
-      return {points,accepted:result.points,cost:result.cost,stop:result.stop,canSubmit:points.length>1 && !reason,label};
+      const cost=uncertainWall?evaluateRoute({...input,wallPassage:true}).cost:result.cost;
+      const distance=Math.round(cost*10)/10,label=reason || (points.length===1 && draft.kind==='plan'?'Click the map to add waypoints.':distance+' ft'+(!known && !force?' distance · movement cost is private'+(uncertainWall?' · wall ahead; move needs confirmation':''):result.stop?.reason==='range'?' · stops at remaining movement':' movement'));
+      return {points,accepted:result.points,cost,stop:result.stop,canSubmit:points.length>1 && !reason,label};
     }catch(error){return {points:draft.points,accepted:[],cost:null,stop:null,canSubmit:false,label:error.message};}
   }
   getRouteState(){
@@ -419,7 +421,8 @@ export class MapBoard {
     const state=this.routeEvaluation(),draft=this.routeDraft,token=this.view.scene.tokens.find(row=>row.id===draft?.id);if(!state || !token)return;
     const ctx=this.ctx,c=this.camera,target=state.accepted.at(-1) || state.points.at(-1);
     const path=(points,color,dashed)=>{ctx.strokeStyle=color;ctx.lineWidth=2/c.z;ctx.setLineDash(dashed?[5/c.z,5/c.z]:[]);ctx.beginPath();points.forEach((point,i)=>i?ctx.lineTo(point.x,point.y):ctx.moveTo(point.x,point.y));ctx.stroke();};
-    ctx.save();path(state.points,'#8e9774',true);path(state.accepted,state.canSubmit?'#a4dcdf':'#f2a16f',false);ctx.strokeStyle=state.canSubmit?'#a4dcdf':'#f2a16f';ctx.fillStyle=ctx.strokeStyle;
+    const color=state.canSubmit && state.stop?.reason!=='wall'?'#a4dcdf':'#f2a16f';
+    ctx.save();path(state.points,'#8e9774',true);path(state.accepted,color,false);ctx.strokeStyle=color;ctx.fillStyle=ctx.strokeStyle;
     ctx.beginPath();ctx.arc(target.x,target.y,tokenRadius(this.view.scene,token),0,Math.PI*2);ctx.stroke();
     for(const point of draft.points.slice(1)){ctx.beginPath();ctx.arc(point.x,point.y,3/c.z,0,Math.PI*2);ctx.fill();}
     ctx.font=`600 ${12/c.z}px ${this.fontFamily}`;ctx.textAlign='center';ctx.fillText(state.label,target.x,target.y-tokenRadius(this.view.scene,token)-12/c.z);ctx.restore();
