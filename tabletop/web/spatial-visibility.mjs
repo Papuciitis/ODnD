@@ -1,6 +1,8 @@
 import {createSpatialIndex,lineOfSight,rayHit} from './spatial-geometry.mjs';
+import {effectiveSpatialProfile,activeSpatialSenses} from './spatial-sources.mjs';
 
 const PHYSICAL_LOS=Symbol('physical point LOS');
+const ILLUMINATION=Symbol('illumination'),LIGHT_ID=Symbol('opaque light identity');
 const TAU=Math.PI*2,CIRCLE_RAYS=128,ANGLE_OFFSET=1e-7,MAX_RAYS=4096;
 const finite=(value,name)=>{if(!Number.isFinite(value))throw new TypeError(name+' must be finite.');return value;};
 function mapBounds(bounds){
@@ -12,26 +14,53 @@ const validPoint=(p,bounds)=>Number.isFinite(p?.x) && Number.isFinite(p?.y) && (
 const player=actor=>actor?.role==='player' && typeof actor.id==='string' && actor.id.length>0;
 const validIndex=index=>{if(typeof index?.query!=='function')throw new TypeError('Use a spatial index.');return index;};
 
-/** Caller-owned physical-only LRU. Byte charges include UTF-16 keys and a fixed entry allowance. */
-export function createVisibilityCache({maxBytes=8*1024*1024,maxEntries=4096}={}){
+/** Caller-owned bounded LRU: physical answers, complete-set illumination and opaque identities. */
+export function createVisibilityCache({maxBytes=8*1024*1024,maxEntries=24576}={}){
   for(const [name,value] of Object.entries({maxBytes,maxEntries}))if(!Number.isSafeInteger(value) || value<0)throw new RangeError(name+' must be a nonnegative safe integer.');
-  const entries=new Map();let indexIdentity=null,bytes=0,hits=0,misses=0;
+  const entries=new Map();let indexIdentity=null,bytes=0,hits=0,misses=0,lightHits=0,lightMisses=0,serial=0,geometryBytes=0;
   const empty=()=>{entries.clear();bytes=0;};
+  const remove=key=>{bytes-=entries.get(key).cost;entries.delete(key);};
+  const trim=()=>{while(entries.size && (entries.size>maxEntries || bytes+geometryBytes>maxBytes))remove(entries.keys().next().value);};
+  const read=key=>{const row=entries.get(key);if(row){entries.delete(key);entries.set(key,row);}return row;};
+  const put=(key,value,type)=>{
+    const cost=256+key.length*2+(typeof value==='string'?value.length*2:0);
+    if(!maxEntries || cost+geometryBytes>maxBytes)return value;
+    if(entries.has(key))remove(key);
+    entries.set(key,{value,type,cost});bytes+=cost;trim();return value;
+  };
+  const use=index=>{
+    if(index===indexIdentity)return;
+    // Opaque identities survive geometry edits; physical and illumination answers do not.
+    for(const [key,row] of entries)if(row.type!=='identity')remove(key);
+    indexIdentity=index;
+    // Conservatively reserve geometry payload while leaving tiny explicitly configured memo budgets usable.
+    geometryBytes=Math.min(Math.floor(maxBytes/10),1024+(index.walls?.length || 0)*512);trim();
+  };
   return Object.freeze({
-    clear(){empty();indexIdentity=null;hits=0;misses=0;},
-    stats(){return {entries:entries.size,bytes,hits,misses};},
+    clear(){empty();indexIdentity=null;geometryBytes=0;hits=0;misses=0;lightHits=0;lightMisses=0;},
+    stats(){let physicalEntries=0,physicalBytes=0;for(const row of entries.values())if(row.type==='physical'){physicalEntries++;physicalBytes+=row.cost;}return {entries:physicalEntries,bytes:physicalBytes,hits,misses};},
+    metrics(){
+      const byType={physical:0,illumination:0,signature:0,identity:0};for(const row of entries.values())byType[row.type]++;
+      return {entries:entries.size,bytes,geometryBytes,totalBytes:bytes+geometryBytes,maxBytes,maxEntries,byType,lightHits,lightMisses};
+    },
     [PHYSICAL_LOS](index,from,to){
-      if(index!==indexIdentity){empty();indexIdentity=index;}
-      const a=from.x+','+from.y,b=to.x+','+to.y,key=a<b?a+'|'+b:b+'|'+a;
-      if(entries.has(key)){
-        const row=entries.get(key);entries.delete(key);entries.set(key,row);hits++;return row.visible;
-      }
-      misses++;const visible=lineOfSight(index,from,to),cost=256+key.length*2;
-      if(maxEntries && cost<=maxBytes){
-        while(entries.size>=maxEntries || bytes+cost>maxBytes){const oldest=entries.keys().next().value;bytes-=entries.get(oldest).cost;entries.delete(oldest);}
-        entries.set(key,{visible,cost});bytes+=cost;
-      }
-      return visible;
+      use(index);const a=from.x+','+from.y,b=to.x+','+to.y,key='p:'+(a<b?a+'|'+b:b+'|'+a),row=read(key);
+      if(row){hits++;return row.value;}
+      misses++;return put(key,lineOfSight(index,from,to),'physical');
+    },
+    [ILLUMINATION](index,signature){
+      use(index);const signatureKey='s:'+signature;
+      let group=read(signatureKey)?.value;
+      if(group===undefined){group=++serial;put(signatureKey,group,'signature');}
+      // Intern the complete set once per ephemeral query, rather than hashing its long key for each entity.
+      return (point,compute)=>{
+        use(index);const key='l:'+group+'|'+point.x+','+point.y,row=read(key);
+        if(row){lightHits++;return row.value;}
+        lightMisses++;return put(key,compute(),'illumination');
+      };
+    },
+    [LIGHT_ID](key){
+      const name='i:'+key,row=read(name);return row?row.value:put(name,globalThis.crypto.randomUUID(),'identity');
     }
   });
 }
@@ -52,22 +81,104 @@ function manuallyRevealed(scene,p){
   return Array.isArray(scene.fog.revealed) && scene.fog.revealed.includes(y*columns+x);
 }
 
-/** Daylight normal vision: manual fog plus current owned, nonhidden observers and opaque LOS. */
-export function canActorSeePoint(context,actor,p){
-  const {scene,index,cache}=context;
-  if(!validPoint(p,scene))return false;
-  if(actor?.role==='dm')return true;
-  if(!player(actor) || !manuallyRevealed(scene,p))return false;
-  return (scene.tokens || []).some(observer=>!observer.hidden && observer.ownerId===actor.id && validPoint(observer,scene) && cache[PHYSICAL_LOS](index,observer,p));
+const visualKinds=new Set(['darkvision','truesight']);
+const preciseKinds=new Set(['blindsight','echosight','tremorsense','lifesight']);
+const hasCondition=(token,id)=>(token.conditions || []).some(row=>row?.id===id);
+// Earth contact is explicit: walk/climb at altitude zero, or burrowing. Flying/hovering/swimming never qualify.
+const grounded=token=>token.mobility?.mode==='burrow' || ['walk','climb'].includes(token.mobility?.mode ?? 'walk') && (token.mobility?.z ?? token.z ?? 0)===0;
+const constraintsAllow=(row,observer,target)=>!row.constraints?.imprecise && (!row.constraints?.hearing || !hasCondition(observer,'deafened')) && (!row.constraints?.grounded || grounded(observer) && (!target || grounded(target)));
+const within=(a,b,radius)=>Math.hypot(a.x-b.x,a.y-b.y)<=radius;
+const ambientFor=scene=>scene.ambient==='darkness'?'darkness':'daylight';
+function pixelScale(scene){
+  const scale=finite(scene.distancePerSquare ?? 5,'Map scale');if(scale<=0)throw new RangeError('Map scale must be positive.');
+  return scene.gridSize/scale*(scene.distanceUnit==='m'?.3048:1);
 }
 
-/** Ownership preserves the body itself without turning that exception into terrain visibility. */
-export function canActorSeeEntity(context,actor,entity){
-  if(!entity || typeof entity!=='object')return false;
-  if(actor?.role==='dm')return true;
-  if(!player(actor) || entity.hidden || !validPoint(entity,context.scene))return false;
-  return entity.ownerId===actor.id || canActorSeePoint(context,actor,entity);
+function lightQuery(index,lights,ambient,cache){
+  validIndex(index);
+  if(!Array.isArray(lights) || lights.length>64)throw new RangeError('Use at most 64 active lights.');
+  const copied=lights.map(row=>{
+    const x=finite(row?.x,'Light X'),y=finite(row?.y,'Light Y'),radius=finite(row?.radius,'Light radius');
+    if(radius<0)throw new RangeError('Light radius must be nonnegative.');
+    return {id:String(row.id ?? ''),x,y,radius};
+  });
+  // All current permitted emitters and ambient are part of the final-answer key; never cache an actor decision.
+  const signature=JSON.stringify([ambient,copied.map(row=>[row.id,row.x,row.y,row.radius]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]);
+  const memo=ambient!=='daylight' && cache?cache[ILLUMINATION](index,signature):null;
+  return point=>{
+    if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y))return false;
+    if(ambient==='daylight')return true;
+    const compute=()=>copied.some(light=>within(light,point,light.radius) && (cache?cache[PHYSICAL_LOS](index,light,point):lineOfSight(index,light,point)));
+    return memo?memo(point,compute):compute();
+  };
 }
+
+/** Physical world-pixel illumination only. Callers must supply the recipient's permitted emitter set. */
+export function lightAtPoint(index,lights,point,ambient,cache){return lightQuery(index,lights,ambient,cache)(point);}
+
+/** Ephemeral current-policy projection. Prepare once for one ordered actor read; never retain across views. */
+export function visionForActor(context,actor){
+  const {scene,index,cache}=context,ambient=ambientFor(scene),overview=actor?.role==='dm';
+  const dto={overview,ambient,observers:[],senses:[],lights:[]};
+  if(overview)return {dto,canSeePoint:p=>validPoint(p,scene),canSeeEntity:entity=>!!entity && typeof entity==='object'};
+  if(!player(actor))return {dto,canSeePoint:()=>false,canSeeEntity:()=>false};
+  if(!Array.isArray(scene.tokens || []) || (scene.tokens || []).length>128)throw new RangeError('Use at most 128 tokens.');
+  const scale=pixelScale(scene),radius=Math.hypot(scene.width,scene.height),profiles=new Map();
+  const getProfile=token=>{
+    if(!profiles.has(token))profiles.set(token,effectiveSpatialProfile(token.spatialProfile ?? {},token.spatialRangeOverrides ?? {}));
+    return profiles.get(token);
+  };
+  const observers=(scene.tokens || []).filter(t=>!t.hidden && t.ownerId===actor.id && validPoint(t,scene)).map(token=>{
+    const profile=getProfile(token),blinded=hasCondition(token,'blinded');
+    return {token,normal:!blinded && token.normalVision!==false && profile.normalVision!==false,
+      senses:activeSpatialSenses(profile,token.activeSpatialSources ?? []).map(row=>({...row,radius:row.range.feet*scale})).filter(row=>!visualKinds.has(row.kind) || !blinded)};
+  });
+  const los=(from,to)=>cache[PHYSICAL_LOS](index,from,to);
+  const visualDomain=(observer,point)=>observer.normal || observer.senses.some(row=>visualKinds.has(row.kind) && constraintsAllow(row,observer.token,point) && within(observer.token,point,row.radius));
+  const emitters=[];
+  const add=light=>{if(emitters.length>=64)throw new RangeError('Use at most 64 active lights.');emitters.push(light);};
+  for(const light of scene.lights || []){
+    if(!validPoint(light,scene))continue;
+    const range=finite(light.range,'Light range');if(range<0)throw new RangeError('Light range must be nonnegative.');
+    add({id:String(light.id),x:light.x,y:light.y,radius:range*scale});
+  }
+  for(const carrier of scene.tokens || []){
+    if(carrier.hidden || !validPoint(carrier,scene))continue;
+    // Profiles without any finite or unresolved light operand cannot emit; avoid re-normalizing their senses for every recipient.
+    if((carrier.spatialProfile?.lightSources ?? []).length===0 && !(carrier.spatialProfile?.unresolved ?? []).some(row=>row.kind==='light'))continue;
+    const profile=getProfile(carrier),selected=new Set(carrier.activeSpatialSources || []),byActivation=new Map();
+    for(const source of profile.lightSources){
+      if(source.activation!=='automatic' && !selected.has(source.activationId) || !constraintsAllow(source,carrier))continue;
+      const previous=byActivation.get(source.activationId);if(!previous || previous.range.feet<source.range.feet)byActivation.set(source.activationId,source);
+    }
+    if(!byActivation.size || carrier.ownerId!==actor.id && (!manuallyRevealed(scene,carrier) || !observers.some(observer=>visualDomain(observer,carrier) && los(observer.token,carrier))))continue;
+    for(const source of byActivation.values())add({id:cache[LIGHT_ID](JSON.stringify([carrier.id,carrier.ownerId ?? null,source.activationId])),x:carrier.x,y:carrier.y,radius:source.range.feet*scale,
+      ...(source.bands?.length?{bands:source.bands.map(band=>({key:band.key,radius:band.range.feet*scale}))}:{})});
+  }
+  for(const observer of observers){
+    if(observer.normal)dto.observers.push({x:observer.token.x,y:observer.token.y,radius});
+    const visual=observer.senses.filter(row=>visualKinds.has(row.kind) && constraintsAllow(row,observer.token));
+    if(visual.length)dto.senses.push({x:observer.token.x,y:observer.token.y,radius:Math.max(...visual.map(row=>row.radius))});
+  }
+  dto.lights=emitters.map(row=>({...row,...(row.bands?{bands:row.bands.map(band=>({...band}))}:{})}));
+  const illuminated=lightQuery(index,emitters,ambient,cache);
+  const canSeePoint=point=>validPoint(point,scene) && manuallyRevealed(scene,point) && observers.some(observer=>
+    (observer.normal && illuminated(point) || observer.senses.some(row=>visualKinds.has(row.kind) && constraintsAllow(row,observer.token,point) && within(observer.token,point,row.radius))) && los(observer.token,point));
+  const canSeeEntity=entity=>{
+    if(!entity || typeof entity!=='object' || entity.hidden || !validPoint(entity,scene))return false;
+    if(entity.ownerId===actor.id)return true;
+    if(!manuallyRevealed(scene,entity))return false;
+    const invisible=hasCondition(entity,'invisible');
+    return observers.some(observer=>(!invisible && observer.normal && illuminated(entity) || observer.senses.some(row=>
+      constraintsAllow(row,observer.token,entity) && within(observer.token,entity,row.radius) &&
+      (row.kind==='truesight' || !invisible && row.kind==='darkvision' || preciseKinds.has(row.kind)))) && los(observer.token,entity));
+  };
+  return {dto,canSeePoint,canSeeEntity};
+}
+
+/** Rebuild current authorization around immutable physical geometry; ordinary live mutations stay fresh. */
+export function canActorSeePoint(context,actor,point){return visionForActor(context,actor).canSeePoint(point);}
+export function canActorSeeEntity(context,actor,entity){return visionForActor(context,actor).canSeeEntity(entity);}
 
 /** A bounded visual silhouette; exact entity authorization continues to use physical LOS. */
 export function castVisibility(index,{origin,radius,bounds}={}){
