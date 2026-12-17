@@ -729,7 +729,7 @@
       for(const row of ordered(byGroup))add('Armor and shield categories',row.term,row.members,trains(row.members[0],row.term));
       for(const row of ordered(byName))add([...row.paths].join(' + '),row.term,row.members,trains(row.members[0],row.term));
     }else if(key==='tools'){
-      const current=String(derived.proficiencies.tools || ''),known=new Set([...equipment.trainingClauses(current),...current.split(/[;\n]+/)].map(proficiencyTerm));
+      const current=String(derived.proficiencies.tools || ''),known=new Set([...equipment.trainingClauses(current),...current.split(/[;\n]+/)].map(term=>proficiencyTerm(term).replace(/\s+\(expertise\)$/,'')));
       for(const entry of items.filter(entry=>/^tools$/i.test(entry.group || '')).sort(compareNames)){
         trained.set(entry,known.has(proficiencyTerm(entry.name)));add('Tools',entry.name,[entry]);
       }

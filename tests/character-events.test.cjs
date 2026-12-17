@@ -1769,6 +1769,35 @@ test('tool chooser offers exact ordinary Tools names and escapes their literal t
  selectProficiency(h,'tools',items[5].name);addProficiency(h,'tools').click();assert.equal(saved().characters[0].proficiencies.tools,items[5].name);assert.equal(rules.derive(saved().characters[0]).proficiencies.tools,items[5].name);assert.ok(h.q('[data-proficiency-current="tools"]').textContent.includes(items[5].name));assert.equal(h.q('[data-proficiency-current="tools"]').querySelector('img'),null);storage.clear();
 });
 
+function expertToolProficiencyChooser(custom=''){
+ storage.clear();const cls=(id,tools)=>({id,name:id,hitDie:'d8',saves:[],proficiencies:{weapons:'',armor:'',tools},skillChoice:{count:0,options:[]},archetypeLevels:[],features:[]}),metadata={races:[],archetypes:[],classes:[cls('expert-tools',"Alchemist's supplies (expertise); Carpenter's tools; Herbalism kit (ritual)"),cls('untrained-tools','')]},fixture=lifecycleCatalog();
+ fixture.find(section=>section.key==='items').entries=catalog.find(section=>section.key==='items').entries.filter(entry=>["Alchemist's supplies","Carpenter's tools",'Herbalism kit','Disguise kit'].includes(entry.name));
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);let character=rules.enable(State.normalizeCharacter({id:'expert-tool-chooser',proficiencies:{tools:custom}}));character.build.classId='expert-tools';character=rules.reconcile(character);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
+ const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();return {h,metadata,fixture,rules};
+}
+
+test('tool expertise coverage recognizes only the authored trailing suffix without changing displayed training',()=>{
+ const {h,rules}=expertToolProficiencyChooser(),current=h.q('[data-proficiency-current="tools"]'),derived=rules.derive(saved().characters[0]).proficiencies.tools;
+ assert.match(derived,/Alchemist's supplies \(expertise\)/);assert.ok(current.textContent.includes("Alchemist's supplies (expertise)"));
+ for(const name of ["Alchemist's supplies","Carpenter's tools"])assert.match(proficiencyOption(h,'tools',name).closest('optgroup').getAttribute('label'),/^Current training — /,name+' is current training');
+ for(const name of ['Herbalism kit','Disguise kit'])assert.match(proficiencyOption(h,'tools',name).closest('optgroup').getAttribute('label'),/^Custom exception — /,name+' is not covered by an unrelated parenthetical or another tool');
+ assert.equal(saved().characters[0].proficiencies.tools,'','derived expertise is not copied into custom text');storage.clear();
+});
+
+test('adding a tool already granted with expertise skips exception confirmation while an untrained tool still asks',()=>{
+ const {h}=expertToolProficiencyChooser('Table-approved glass tools');let prompts=[];h.context.confirm=message=>{prompts.push(message);return false;};
+ const picker=selectProficiency(h,'tools',"Alchemist's supplies");addProficiency(h,'tools').click();assert.deepEqual(prompts,[]);assert.equal(saved().characters[0].proficiencies.tools,"Table-approved glass tools; Alchemist's supplies");assert.ok(h.q('[data-proficiency-current="tools"]').textContent.includes("Alchemist's supplies (expertise)"));assert.equal(h.document.activeElement,picker);
+ selectProficiency(h,'tools','Disguise kit');const add=addProficiency(h,'tools');add.focus();const before=storage.get(key);add.click();assert.equal(prompts.length,1);assert.match(prompts[0],/Disguise kit.*custom exception/);assert.equal(storage.get(key),before);assert.equal(picker.value,'Disguise kit');assert.equal(h.document.activeElement,add);storage.clear();
+});
+
+test('removing a tool expertise source changes coverage and preserves independently saved expertise text',()=>{
+ const custom='Disguise kit (expertise); Table-approved glass tools', {h,metadata,fixture}=expertToolProficiencyChooser(custom);
+ assert.match(proficiencyOption(h,'tools',"Alchemist's supplies").closest('optgroup').getAttribute('label'),/^Current training — /);assert.match(proficiencyOption(h,'tools','Disguise kit').closest('optgroup').getAttribute('label'),/^Current training — /);
+ h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),'untrained-tools');h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();
+ assert.match(proficiencyOption(h,'tools',"Alchemist's supplies").closest('optgroup').getAttribute('label'),/^Custom exception — /);assert.match(proficiencyOption(h,'tools','Disguise kit').closest('optgroup').getAttribute('label'),/^Current training — /);assert.equal(saved().characters[0].proficiencies.tools,custom);assert.equal(h.field('proficiencies.tools').value,custom);assert.ok(h.q('[data-proficiency-current="tools"]').textContent.includes('Disguise kit (expertise)'));assert.ok(!h.q('[data-proficiency-current="tools"]').textContent.includes("Alchemist's supplies"));
+ const reloaded=boot({metadata,catalog:fixture});assert.equal(reloaded.field('proficiencies.tools').value,custom);assert.match(proficiencyOption(reloaded,'tools','Disguise kit').closest('optgroup').getAttribute('label'),/^Current training — /);storage.clear();
+});
+
 test('a narrow custom weapon choice is retained despite automatic broad training and remains after class loss',()=>{
  const {h,metadata,fixture,rules}=dailyProficiencyChooser({automatic:true});selectProficiency(h,'weapons','Dagger');addProficiency(h,'weapons').click();assert.equal(saved().characters[0].proficiencies.weapons,'Dagger','automatic All weapons must not suppress an explicit manual addition');
  h.set(h.field('proficiencies.weapons'),'dAgGeR, Longsword and Thrown weapons');const before=saved().characters[0].proficiencies.weapons;selectProficiency(h,'weapons','Dagger');addProficiency(h,'weapons').click();assert.equal(saved().characters[0].proficiencies.weapons,before,'existing manual clauses deduplicate case-insensitively without rewriting their text');
