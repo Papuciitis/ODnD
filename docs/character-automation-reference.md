@@ -83,14 +83,14 @@ automation:
 | --- | --- |
 | `key` | Answer key within the granting source; also connects a choice to its effects. |
 | `label` | Player-facing prompt. |
-| `type` | `select`, `text`, `ability`, `skill`, `spell`, `hex`, `owned-target`, `core-option`, `weapon-group`, `maneuver`, or `derived-count`. |
+| `type` | `select`, `text`, `ability`, `skill`, `spell`, `hex`, `owned-target`, `core-option`, `weapon-group`, `weapon`, `tool`, `maneuver`, or `derived-count`. |
 | `count` | Base picks; defaults to 1. Zero allows a list unlocked by another grant. |
 | `countByLevel` | Ascending `{level, count}` steps that replace the base count. |
 | `countFrom` | Uses a `derived-count` key or a recorded numeric selection expression instead of a separate count; see the selected-target guide. |
 | `countByChoice` | Reads a fixed single selection through `{choice, counts, default}`; see the selected-target guide. |
 | `excludeChoices` | Excludes active answers from the named fields; dependencies are sorted before selection. |
 | `includeChoices` | Allows only the union of active answers from the named fields. An empty union permits no answers. |
-| `typeByChoice` | On a `text` field, chooses `text`, `skill` or `weapon-group` from a fixed single select; see below. |
+| `typeByChoice` | On a `text` field, chooses `text`, `skill`, `weapon-group`, `weapon` or `tool` from a fixed single select; see below. |
 | `levelByChoice` | On a spell field, `{choice, levels}` selects an exact level from one fixed single select. Unmapped/inactive controllers hide the field. |
 | `slotLabels` | One label per position in a fixed-count field. Cannot be combined with changing counts or extra picks. |
 | `satisfiedBy` | A fully answered named alternative can satisfy this field's completion requirement. |
@@ -105,7 +105,22 @@ automation:
 
 A field can keep one historical answer while its input follows another choice. For example, Retrain's `training` field declares `type: text` and `typeByChoice: {choice: training-kind, types: {skill: skill, weapon: weapon-group, tool: text, language: text, instrument: text}}`. The controller must be a fixed single `select`. An inactive or unmapped controller hides the dependent field; changing mode preserves the raw answer at the same key. These answers remain literal values, rather than being treated as rule references.
 
-Weapon selectors can use `groupSource: catalog` (the default, preserving the catalog group string) or `groupSource: profile` (the weapon's canonical `details.group`, with catalog group fallback). `weaponTypes: [martial]` filters the base weapons considered. `trainedOnly: true` limits candidates to weapons the character can use at this source's progression point; later training cannot authorize an earlier answer. `excludeGroupTerms` and `allowGroupTerms` contain case-insensitive literal substrings. An allowed term overrides an exclusion, as in Dwarven veteran's crossbow exception. These controls preserve existing mixed groups rather than splitting them.
+Weapon-group selectors can use `groupSource: catalog` (the default, preserving the catalog group string) or `groupSource: profile` (the weapon's canonical `details.group`, with catalog group fallback). `weaponTypes: [martial]` filters the base weapons considered. `trainedOnly: true` limits candidates to weapons the character can use at this source's progression point; later training cannot authorize an earlier answer. `excludeGroupTerms` and `allowGroupTerms` contain case-insensitive literal substrings. An allowed term overrides an exclusion, as in Dwarven veteran's crossbow exception. These controls preserve existing mixed groups rather than splitting them.
+
+A `weapon` field selects individual weapons from the current item catalog. A `tool` field selects individual entries in its `Tools` group. Both render ordinary selects and save the canonical item **name**, which can be projected through `proficiencies.weapons` or `proficiencies.tools`. They save neither an entry ID nor a whole weapon group. Duplicate names share one option. Removing a source or changing a filter deactivates an ineligible answer without deleting its stored value.
+
+Individual weapons support these exact, case-insensitive filters:
+
+| Field | Permitted values / membership |
+| --- | --- |
+| `weaponTypes` | `simple`, `martial`; matches the item's declared type. |
+| `weaponScopes` | `melee`, `ranged`, `thrown`; uses the existing weapon tree and thrown-training matcher. |
+| `weaponGroups` | Exact catalog `group` or weapon `details.group` names. |
+| `weaponProperties` | `agile`, `balanced`; matches the declared property token. |
+
+Values within one list are alternatives; separate filter lists must all match. For example, `weaponScopes: [melee, thrown]` allows either scope, while adding `weaponTypes: [simple]` also requires a simple weapon. For a union across different filter dimensions, declare an explicit parent alternative and separate `when`- or `perChoice`-gated weapon fields. A dynamic `typeByChoice` field cannot carry weapon filter keys.
+
+Use source-owned `text` choices for named languages, instruments, games or vehicles when no corresponding canonical catalog exists. Only entered active names are granted; the client does not invent a catalog or infer answers from a choice count. Fixed training can retain an exact printed name whose equipment entry is missing, with a source note explaining the unresolved catalog match. Qualified fixed family grants such as `Simple bows` or `Martial axes` require both the declared weapon type and the exact existing family; they do not train the other type's members.
 
 A `maneuver` field offers named maneuvers from base-catalog weapons. It also supports `trainedOnly: true`. Saved IDs are lowercase maneuver names; duplicate names share the first eligible catalog description. Selecting a maneuver records it; action replacement, fatigue and rest-die waivers still follow the source's full manual rules.
 
@@ -166,6 +181,19 @@ proficiencies:
 Supported fixed scalar effects are `ac`, `block`, `combatBlock`, `combatTempBlock`, `blockCheck`, `dexBlock`, `hpFlat`, `hpPerLevel`, `restDice`, `restDiceMinimum`, `speed`, `initiative`, `weaponAttack`, `weaponDamage`, `damage`, `spellAttack`, `spellSave`, `deathSaveSlots`, `deathSaveBonus`, `knownSpells`, `occultSlots`, `fullSlots`, `eachSlotLevel`, `metamagicMaximum`, `untrainedSkillBonus`, `armorBulkReduction`, `armorSlowReduction`, `armorBulkStrength`, and `rangedBlockDC`.
 
 Supported numerical maps are `abilities`, `skills` (rank), `skillBonuses`, `saveBonuses`, `abilitySkillBonuses`, `slots`, `reductions`, `weaponGroupAttack`, `weaponGroupDamage`, `weaponGroupProficiency`, and `weaponGroupBlockDC`. `saves` is an ability-code map of booleans for save proficiency. The weapon maps match canonical resolved equipment groups and modify generated inventory attacks, including inherited magic weapons, thrown attacks and off-hand attacks. Supported lists are `resistances`, `immunities`, `removeResistances`, `removeImmunities`, and `languages`. `offHandAbilityDamage` is boolean; `castingTradition` is a tradition name or `any`. Selected-answer effects support their documented maps and `proficiencies.armor/weapons/tools/languages`. Static `proficiencies` supports those four training categories.
+
+A conditional fixed training bundle uses a separate effect row containing only `when` and a `proficiencies` map. This lets one alternative grant several fixed categories without asking the player to choose them again:
+
+```yaml
+effects:
+  - when: {choice: training, includes: shields}
+    proficiencies:
+      armor: [Light shields, Heavy shields]
+```
+
+The condition uses the ordinary validated, active choice values. An invalid, unselected or dormant branch grants nothing. Do not mix this row with `add`, `target`, `choice` or another operation; unconditional fixed training belongs in the declaration's top-level `proficiencies` map.
+
+Backgrounds can attach these declarations directly to their named proficiency field using `proficiencies: {rules: <printed text>, automation: <declaration>}`. The existing named-field normalizer restores the printed text and combines its mechanics with the background's separately annotated abilities. Preserve that text when adding bindings, unless an author has approved a rule clarification.
 
 `weaponGroupProficiency` adjusts the proficiency used by trained group attacks, changing hit and Block DC without granting proficiency or damage. `weaponGroupBlockDC` changes only Block DC, including for untrained group attacks. `rangedBlockDC` applies to generated ranged and thrown attacks. `armorBulkStrength` adjusts the Strength score only when calculating armor's Strength-versus-Bulk AC penalty; it does not change ability scores, Slow or equipment Bulk. Equipment rules may use `armor-at-zero-bulk` or `shield-at-zero-bulk` to require the corresponding equipped item and zero equipment Bulk after flat Bulk reductions.
 
