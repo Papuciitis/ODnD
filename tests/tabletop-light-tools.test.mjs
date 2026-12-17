@@ -122,13 +122,30 @@ test('invalid free light fields, bounds, identifiers and ambient values fail loc
   for(const ambient of ['dim','',null,true,{}])await assert.rejects(tools.setAmbient(ambient));assert.deepEqual(commands,[]);
 });
 
-// Break: optimistic active mutation or clearing a pending lock on scope replacement allows duplicate requests.
-test('one submission stays pending across replacement until the original command settles',async()=>{
-  const gate=deferred(),{tools,current,commands}=fixture({dispatch:()=>gate.promise});
-  const pending=tools.activate('light:manual',true);assert.equal(tools.getState().pending,true);assert.equal(tools.getState().capabilities[1].active,false);
-  assert.equal(await tools.activate('light:manual',true),null);const replacement=structuredClone(current);replacement.id='room-b';tools.setView(replacement,scope);
-  assert.equal(await tools.activate('sense:active',false),null);assert.equal(commands.length,1);
-  gate.resolve({oldRoom:true});assert.equal(await pending,null);assert.equal(tools.getState().pending,false);
+// Break: a held request in an abandoned table must not block a valid action in the replacement table.
+test('a held table A request releases pending on replacement so table B can submit immediately',async()=>{
+  const a=deferred(),b=deferred(),{tools,current,commands}=fixture({dispatch:command=>command.id==='own'?a.promise:b.promise});
+  const first=tools.activate('light:manual',true);assert.equal(tools.getState().pending,true);assert.equal(tools.getState().capabilities[1].active,false);
+  assert.equal(await tools.activate('light:manual',true),null,'Duplicate actions stay suppressed in the same context.');
+  const replacement=structuredClone(current);replacement.id='room-b';replacement.scene.tokens[0].id='own-b';
+  tools.setView(replacement,{...scope,generation:2});tools.selectToken('own-b');
+  assert.equal(tools.getState().pending,false,'An abandoned request must not lock replacement controls.');
+  const second=tools.activate('sense:active',false);assert.equal(tools.getState().pending,true);assert.deepEqual(commands.map(command=>command.id),['own','own-b']);
+  b.resolve({currentRoom:true});assert.deepEqual(await second,{currentRoom:true});assert.equal(tools.getState().pending,false);
+  a.resolve({oldRoom:true});assert.equal(await first,null);assert.equal(tools.getState().pending,false);
+});
+
+// Break: an old request's finally callback must not unlock a newer pending request.
+test('old table A success or failure cannot release table B pending or suppress its current error',async()=>{
+  for(const outcome of ['success','failure']){
+    const a=deferred(),b=deferred(),{tools,current,commands}=fixture({dispatch:command=>command.id==='own'?a.promise:b.promise});
+    const first=tools.activate('light:manual',true),replacement=structuredClone(current);replacement.id='room-b';replacement.scene.tokens[0].id='own-b';
+    tools.setView(replacement,{...scope,generation:2});tools.selectToken('own-b');const second=tools.activate('light:manual',true);
+    if(outcome==='success')a.resolve({oldRoom:true});else a.reject(new Error('Abandoned A failure'));
+    assert.equal(await first,null);assert.equal(tools.getState().pending,true,'Only the current request owns its pending lock.');
+    assert.equal(await tools.activate('light:manual',true),null);assert.equal(commands.length,2);
+    b.reject(new Error('Current B failure'));await assert.rejects(second,/Current B failure/);assert.equal(tools.getState().pending,false);
+  }
 });
 
 // Break: using room revision or the whole view as request ownership makes HP/chat suppress a current error.

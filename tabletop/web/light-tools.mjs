@@ -50,7 +50,7 @@ function tokenCopy(token){
 /** Copied light controls only. Authoritative view updates and notifications belong to the caller. */
 export class LightTools {
   constructor({command,onChange=()=>{}}){
-    this.command=command;this.onChange=onChange;this.connected=false;this.pending=false;this.destroyed=false;
+    this.command=command;this.onChange=onChange;this.connected=false;this.pending=null;this.destroyed=false;
     this.epoch=0;this.context=null;this.map=null;this.current=false;this.gm=false;this.tokens=[];this.selectedId=null;
     this.ambient=null;this.lights=[];this.width=0;this.height=0;this.lastEmission=null;
   }
@@ -63,7 +63,7 @@ export class LightTools {
     this.current=!!scene && !!view?.self;this.gm=this.current && view.self.role==='dm';
     this.tokens=list(scene?.tokens).filter(token=>identifier(token?.id)).map(tokenCopy);
     if(contextChanged || !this.tokens.some(token=>token.id===this.selectedId))this.selectedId=null;
-    if(contextChanged || map!==this.map || previousSelection!==this.selectionKey())this.epoch++;
+    if(contextChanged || map!==this.map || previousSelection!==this.selectionKey()){this.epoch++;this.pending=null;}
     this.context=context;this.map=map;this.width=scene?.width;this.height=scene?.height;
     this.ambient=['daylight','darkness'].includes(scene?.ambient)?scene.ambient:null;
     this.lights=list(scene?.lights).filter(light=>identifier(light?.id)).map(light=>({id:light.id,x:light.x,y:light.y,range:light.range}));
@@ -71,16 +71,16 @@ export class LightTools {
   }
   setConnected(connected){
     if(this.destroyed)return;
-    const next=connected===true;if(next!==this.connected){this.connected=next;this.epoch++;this.emit();}
+    const next=connected===true;if(next!==this.connected){this.connected=next;this.epoch++;this.pending=null;this.emit();}
   }
   selectToken(id){
     if(this.destroyed)return;
     const next=this.tokens.some(token=>token.id===id)?id:null;
-    if(next!==this.selectedId){this.selectedId=next;this.epoch++;this.emit();}
+    if(next!==this.selectedId){this.selectedId=next;this.epoch++;this.pending=null;this.emit();}
   }
   getState(){
     const token=!this.destroyed && this.tokens.find(token=>token.id===this.selectedId && token.editable);
-    return copy({connected:!this.destroyed && this.connected,pending:!this.destroyed && this.pending,canManageScene:!this.destroyed && this.current && this.gm,
+    return copy({connected:!this.destroyed && this.connected,pending:!this.destroyed && !!this.pending,canManageScene:!this.destroyed && this.current && this.gm,
       ambient:this.ambient,lights:this.lights,selectedToken:token?{id:token.id,name:token.name}:null,
       automaticSenses:token?.automaticSenses || [],capabilities:token?.capabilities || [],unresolved:token?.unresolved || []});
   }
@@ -137,15 +137,15 @@ export class LightTools {
     return this.submit({type:'scene.ambient',ambient});
   }
   async submit(command){
-    const epoch=this.epoch;this.pending=true;this.emit();
+    const request={epoch:this.epoch};this.pending=request;this.emit();
     try{
-      const result=await this.command(copy(command));return !this.destroyed && epoch===this.epoch?result:null;
-    }catch(error){if(!this.destroyed && epoch===this.epoch)throw error;return null;}
-    finally{this.pending=false;this.emit();}
+      const result=await this.command(copy(command));return !this.destroyed && request.epoch===this.epoch?result:null;
+    }catch(error){if(!this.destroyed && request.epoch===this.epoch)throw error;return null;}
+    finally{if(this.pending===request){this.pending=null;this.emit();}}
   }
   destroy(){
     if(this.destroyed)return;
-    this.epoch++;this.connected=false;this.current=false;this.gm=false;this.tokens=[];this.selectedId=null;this.ambient=null;this.lights=[];
+    this.epoch++;this.pending=null;this.connected=false;this.current=false;this.gm=false;this.tokens=[];this.selectedId=null;this.ambient=null;this.lights=[];
     this.destroyed=true;this.onChange(this.getState());
   }
 }

@@ -41,9 +41,9 @@ export class LocalSources {
   key(id) {const view=this.getView();return this.getServer()+'|'+view.id+'|'+view.self.id+'|'+id;}
   scope() {const view=this.getView();return view?this.getServer()+'|'+view.id+'|'+view.self.id:null;}
   intent(id,bump=false) {
-    const scope=this.scope();if(this.intentScope!==scope){this.intentScope=scope;this.intents=new Map();}
-    this.intents ??= new Map();
-    if(bump){const present=new Set(this.getView()?.scene.tokens.map(token=>token.id));for(const key of this.intents.keys())if(key!==id && !present.has(key))this.intents.delete(key);}
+    const scope=this.scope();if(this.intentScope!==scope){this.intentScope=scope;this.intents=new Map();this.adoptions=new Map();}
+    this.intents ??= new Map();this.adoptions ??= new Map();
+    if(bump){const present=new Set(this.getView()?.scene.tokens.map(token=>token.id));for(const key of this.intents.keys())if(key!==id && !present.has(key)){this.intents.delete(key);this.adoptions.delete(key);}}
     const value=(this.intents.get(id) || 0)+(bump?1:0);if(bump)this.intents.set(id,value);return value;
   }
   linkFor(id) {return this.getView()?read(LINKS_KEY,{})[this.key(id)]:null;}
@@ -64,15 +64,18 @@ export class LocalSources {
     const links=read(LINKS_KEY,{});links[targetKey]={kind,id:sourceId};
     try{localStorage.setItem(LINKS_KEY,JSON.stringify(links));}
     catch{throw new Error('This browser cannot remember the link. Enable local storage first.');}
+    // Only an adopted local binding change supersedes a queued source revocation.
+    this.adoptions.set(id,intent);
     await this.pull();
   }
   async unlink(id) {
     const scope=this.scope();if(!scope)return false;
-    const key=this.key(id),links=read(LINKS_KEY,{}),previous=links[key],intent=this.intent(id,true);
+    const key=this.key(id),links=read(LINKS_KEY,{}),previous=links[key],adoption=this.intent(id,true);
     delete links[key];
     try{localStorage.setItem(LINKS_KEY,JSON.stringify(links));}
     catch{this.notify('This browser could not remove the local link.',true);return false;}
-    const current=()=>this.scope()===scope && this.intent(id)===intent && !this.linkFor(id);
+    this.adoptions.set(id,adoption);
+    const current=()=>this.scope()===scope && (this.adoptions.get(id) || 0)===adoption && !this.linkFor(id);
     // Revoke local intent immediately; serialize the server barrier after any issued source update.
     const clear=this.tail.then(async()=>{
       if(!current())return false;
@@ -88,7 +91,7 @@ export class LocalSources {
         this.notify('The source could not be unlinked: '+error.message,true);
       }
       return false;
-    }finally{if(this.scope()===scope && this.intent(id)===intent)this.onChange?.();}
+    }finally{if(this.scope()===scope && (this.adoptions.get(id) || 0)===adoption)this.onChange?.();}
   }
   pull() {
     const scope=this.scope(),watch=(this.getView()?.scene.tokens || []).filter(token=>token.canEditStats && this.linkFor(token.id))

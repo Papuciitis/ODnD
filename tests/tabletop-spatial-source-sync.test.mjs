@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
-import {SHEETS_KEY} from '../tabletop/web/resources.mjs';
+import {SHEETS_KEY,characterStats} from '../tabletop/web/resources.mjs';
 import Conditions from '../web/character-conditions.js';
 
 const LINKS_KEY='vara.tabletop.links.v1',feet=value=>({mode:'feet',feet:value});
@@ -30,8 +30,16 @@ async function fixture(t,{holdManifest=false,dispatch}={}){
   const sources=Object.assign(Object.create(LocalSources.prototype),{getView:()=>state.view,getServer:()=>state.server,tail:Promise.resolve(),notify:message=>errors.push(message),onChange:()=>{},
     onPull:async(tokenId,patch)=>{patches.push(structuredClone(patch));if(dispatch)await dispatch(patch);state.view=await service.command(created.key,{type:'token.update',id:tokenId,...patch});return state.view;}});
   t.after(()=>{manifest.resolve();for(const name of names){if(original[name]===undefined)delete globalThis[name];else globalThis[name]=original[name];}});
-  return {sources,state,service,store,created,id,key,data,errors,patches,metadata,catalog,declaration,release:()=>manifest.resolve(),
+  return {sources,state,service,store,created,id,key,data,errors,patches,metadata,catalog,declaration,rules,release:()=>manifest.resolve(),failReferences:()=>manifest.reject(new Error('Controlled helper fetch failure')),
     saved:()=>JSON.parse(data.get(SHEETS_KEY)),save:value=>data.set(SHEETS_KEY,JSON.stringify(value)),token:()=>state.view.scene.tokens.find(row=>row.id===id)};
+}
+async function seedActiveLamp(h){
+  const character=h.saved().characters[0],before=h.token();
+  h.state.view=await h.service.command(h.created.key,{type:'token.update',id:h.id,...characterStats(character,h.rules.derive(character),h.catalog,h.metadata),
+    expectedResourceRevision:before.resourceRevision,expectedSpatialProfileRevision:before.spatialProfileRevision});
+  const token=h.token();h.state.view=await h.service.command(h.created.key,{type:'spatial.activate',id:h.id,
+    activationId:token.spatialProfile.lightSources[0].activationId,active:true,expectedSpatialProfileRevision:token.spatialProfileRevision});
+  assert.equal(h.token().activeSpatialSources.length,1);
 }
 
 test('real source pulls forward metadata gates and revoke selected lights without rewriting character fields',async t=>{
@@ -86,6 +94,30 @@ test('a later explicit relink is retained rather than erased by a queued unlink 
   await Promise.all([pulling,unlinking,relinking]);await h.sources.pull();
   assert.equal(h.sources.linkFor(h.id).id,'other');assert.equal(h.token().statblock.sourceId,'other');assert.deepEqual(h.token().activeSpatialSources,[]);
   assert.equal(h.patches.filter(patch=>patch.type==='spatial.clear').length,0);assert.deepEqual(h.errors,[]);
+});
+
+test('a newer relink that fails before adoption cannot cancel the queued active-source unlink',{timeout:5000},async t=>{
+  const h=await fixture(t,{holdManifest:true});await seedActiveLamp(h);const tail=deferred();h.sources.tail=tail.promise;t.after(()=>tail.resolve());
+  const unlinking=h.sources.unlink(h.id),replacement=h.sources.link(h.id,'character','other');h.failReferences();
+  await assert.rejects(replacement,/Controlled helper fetch failure/);tail.resolve();assert.equal(await unlinking,true);await h.sources.pull();
+  const stored=(await h.service.read()).scene.tokens.find(row=>row.id===h.id);
+  assert.equal(h.sources.linkFor(h.id),undefined);assert.deepEqual(stored.activeSpatialSources,[]);assert.deepEqual(stored.spatialProfile.lightSources,[]);
+  assert.deepEqual(h.patches.map(patch=>patch.type),['spatial.clear']);assert.deepEqual(h.errors,[]);
+});
+
+test('a newer relink adopted after successful helper loading retains precedence over a queued unlink',{timeout:5000},async t=>{
+  const h=await fixture(t,{holdManifest:true});await seedActiveLamp(h);const tail=deferred(),adopted=deferred();h.sources.tail=tail.promise;t.after(()=>tail.resolve());
+  const write=globalThis.localStorage.setItem;globalThis.localStorage.setItem=(key,value)=>{write(key,value);if(key===LINKS_KEY && JSON.parse(value)[h.key()]?.id==='other')adopted.resolve();};
+  const unlinking=h.sources.unlink(h.id),replacement=h.sources.link(h.id,'character','other');h.release();await adopted.promise;tail.resolve();
+  await Promise.all([unlinking,replacement]);await h.sources.pull();
+  assert.equal(h.sources.linkFor(h.id).id,'other');assert.equal(h.token().statblock.sourceId,'other');assert.deepEqual(h.token().activeSpatialSources,[]);
+  assert.equal(h.patches.filter(patch=>patch.type==='spatial.clear').length,0);assert(h.patches.some(patch=>patch.spatialProfile));assert.deepEqual(h.errors,[]);
+});
+
+test('a later adopted unlink supersedes the older queued revocation rather than clearing twice',{timeout:5000},async t=>{
+  const h=await fixture(t);await seedActiveLamp(h);const tail=deferred();h.sources.tail=tail.promise;t.after(()=>tail.resolve());
+  const first=h.sources.unlink(h.id),second=h.sources.unlink(h.id);tail.resolve();await Promise.all([first,second]);await h.sources.pull();
+  assert.equal(h.patches.filter(patch=>patch.type==='spatial.clear').length,1);assert.deepEqual(h.token().activeSpatialSources,[]);assert.deepEqual(h.errors,[]);
 });
 
 test('unlink during helper loading clears even an empty profile and suppresses the captured source pull',{timeout:5000},async t=>{
