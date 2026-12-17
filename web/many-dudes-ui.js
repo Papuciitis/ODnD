@@ -41,6 +41,7 @@
     const exportButton=button("Export creature YAML",()=>{
       try{
         const value=clone(result.entry);if(original)value.details.id=original.details.id;
+        value.details.builder_recipe.generatedFingerprint=fingerprint(value);
         const yaml=globalThis.MonsterEditor.stringifyYaml({section:"monsters",entries:[{name:value.name,group:value.group,...value.details}]});
         const blob=new Blob([yaml],{type:"text/yaml;charset=utf-8"}),url=URL.createObjectURL(blob),a=el("a");
         a.href=url;a.download=(value.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"dwarf")+".yaml";

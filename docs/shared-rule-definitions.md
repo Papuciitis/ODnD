@@ -14,6 +14,7 @@
 | `proficiency` | `base + floor((level - 1) / levelsPerIncrease)` in the sheet, casting and dependent calculations. |
 | `abilityModifiers` | `floor((score - base) / pointsPerModifier)` in the sheet, equipment, casting and monster display. |
 | `abilityScoreGeneration` | Optional point-buy costs/budget, standard array and dice procedure for six base ability scores before bonuses. Manual entry remains available. |
+| `deathSaves` | Optional outcomes for in-app death-save rolls, using the retained d20 face and final modified total. Manual dots remain available. |
 | `conditions` | The already supported healing factors, fatigue penalties and rest recovery. |
 | `equipment` | Attunement warning threshold, armor parameters, supported weapon-property abilities and reach distances. |
 
@@ -35,6 +36,25 @@ abilityScoreGeneration:
 These are base scores, before ancestry and feature bonuses. Point buy declares a nonnegative integer budget and a nonempty mapping from allowed integer scores to nonnegative integer costs. Numeric YAML keys and canonical numeric text keys are accepted and published as text keys; duplicate normalized keys are rejected. There are no implied prices, required score intervals or ordering constraints on the costs. The standard array contains exactly six integer scores; repeated values are allowed.
 
 Roll declares how many dice to roll for each of the six scores, each die's sides, and how many lowest dice to discard. The procedure must keep at least one die. Technical validation permits 1–100 dice, at least two sides, and a maximum kept total within the existing saved-score bound of 1,000,000. Scores, costs and budgets are nonnegative integers within that same bound; these storage bounds are not additional game rules. Unknown method fields, booleans used as numbers, fractional values and duplicate YAML keys fail validation.
+
+## Death saves
+
+The optional `deathSaves` block declares the approved in-app roll outcomes:
+
+```yaml
+deathSaves:
+  successThreshold: 10
+  successesOnSuccess: 1
+  failuresOnFailure: 1
+  naturalOneFailures: 2
+  naturalTwentyHealing: 1
+```
+
+An ordinary final total of at least `successThreshold` adds `successesOnSuccess`; a lower total adds `failuresOnFailure`. The retained natural 1 overrides that total and adds `naturalOneFailures`. A retained natural 20 overrides the total, clears both tracks and restores `naturalTwentyHealing` HP, capped at the derived maximum without reducing existing HP. Advantage or disadvantage selects the retained face before these outcomes. Other modifiers, bonus dice and Fatigue contribute to the final total.
+
+Each track is capped at the character's active death-save slots. Death saves can be required above 0 HP, including as spell costs. These outcomes do not set a dead/stable state or reset counters on ordinary healing or rests. Physical dice can still be recorded with the manual dots. A frozen rules snapshot without this optional block keeps manual tracking and does not receive implicit death-save defaults.
+
+The block requires exactly the five named integer fields. Counter increments must be positive; the threshold and healing may be zero. All values use the existing technical bound of 1,000,000. These validation bounds do not add game rules.
 
 ## Existing conditions
 

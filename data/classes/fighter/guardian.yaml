@@ -41,6 +41,8 @@ entries:
     - name: "Peak Vitality"
       rules: |-
         Your second wind ability restores 1 extra dice of HP per rest die spent, and has its healing dice increased by 1 size category. Gain +1 to constitution and gain an extra death save slot.
+      bonuses:
+        deathSaveSlots: 1
     - name: Security
       rules: |-
         You gain a +1 bonus to checks made to assist or interact with creatures that have less health than you. Gain a +2 bonus to checks made to create or detect traps, or to block or fortify structures, barricades, or portals.

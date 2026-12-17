@@ -853,6 +853,40 @@ test('dwarf draft export is resolved YAML without saving and names remain plain 
   assert.equal(h.reader.querySelectorAll('img').length,0);
 });
 
+for(const mode of ['draft','saved','edited YAML'])test('dwarf '+mode+' export roundtrip preserves builder editing and freeform protection',async()=>{
+  const source=boot(dwarfBuilderData(),'',{storage:new Map()});await source.route(dwarfBuilderRoute);await settle();await settle();
+  const name=source.document.getElementById('dude-name');name.value='Exported copper guard';name.dispatch('input');
+  source.document.getElementById('dude-score-up-str').click();
+  if(mode==='saved')source.reader.querySelector('[data-action="save-dude"]').click();
+  source.reader.querySelector('[data-action="export-dude"]').click();assert.equal(source.downloads.length,1);
+  let yaml=await source.downloads[0].blob.text();
+  const exported=source.context.MonsterEditor.parseYaml(yaml).entries[0];
+  if(mode==='edited YAML'){
+    exported.hp='999';exported.notes=['Campaign changes kept after import.'];
+    yaml=source.context.MonsterEditor.stringifyYaml({section:'monsters',entries:[exported]});
+  }
+  const destination=boot(dwarfBuilderData(),'',{storage:new Map()});await destination.route('#section=monsters');
+  const tools=destination.reader.querySelector('.monster-tools'),family=tools.querySelector('select');family.value='monsters/new-creatures.yaml';family.dispatch('change');
+  const file=tools.querySelectorAll('input').find(node=>node.accept==='.yaml,.yml');file.files=[{name:'new-creatures.yaml',text:async()=>yaml}];file.dispatch('change');await settle();await settle();
+  const section=destination.sections.find(row=>row.key==='monsters'),imported=section.entries.find(row=>row.name==='Exported copper guard');assert.ok(imported,'the public YAML import creates the resolved creature');
+  assert.equal(imported.details.abilities.str,exported.abilities.str);assert.equal(typeof imported.details.abilities.str,'number');
+  await destination.route(dwarfBuilderRoute);await settle();await settle();
+  const row=destination.reader.querySelectorAll('.many-dudes-saved-row').find(node=>node.textContent.includes('Exported copper guard'));assert.ok(row);
+  row.querySelector('button').click();
+  const update=destination.reader.querySelector('[data-action="save-dude"]');
+  if(mode==='edited YAML'){
+    assert.equal(update.disabled,true,'genuine YAML changes still prevent regenerating over the imported sheet');update.click();
+    assert.match(destination.reader.querySelector('.many-dudes-status').textContent,/outside.*builder|freeform/i);
+    assert.equal(section.entries.find(row=>row.details.id===imported.details.id).details.hp,'999');
+    assert.deepEqual(JSON.parse(JSON.stringify(section.entries.find(row=>row.details.id===imported.details.id).details.notes)),['Campaign changes kept after import.']);return;
+  }
+  assert.equal(update.disabled,false,'an unchanged export must remain editable after import');
+  const editedName=destination.document.getElementById('dude-name');editedName.value='Updated copper guard';editedName.dispatch('input');update.click();
+  const updated=section.entries.filter(row=>row.details.id===imported.details.id);assert.equal(updated.length,1);assert.equal(updated[0].name,'Updated copper guard');
+  assert.equal(updated[0].details.abilities.str,exported.abilities.str);
+  assert.equal(section.entries.some(row=>row.name==='Exported copper guard'),false,'Update replaces the imported save rather than adding a second creature');
+});
+
 test('reopening a dwarf with freeform statblock edits protects those edits from regeneration',async()=>{
   const storage=new Map(),h=boot(dwarfBuilderData(),'',{storage});await h.route(dwarfBuilderRoute);await settle();await settle();
   let name=h.document.getElementById('dude-name');name.value='Original hold guard';name.dispatch('input');h.reader.querySelector('[data-action="save-dude"]').click();
@@ -1949,6 +1983,62 @@ test('condition and property summaries follow the shared mechanical values',asyn
   const changed=boot({conditions:[disease]},'',{configuration:config});await changed.route('#section=conditions&entry=Diseased');assert.match(changed.reader.textContent,/Healing × 1\/4/);
   const slow={...entry('Slow X','Armor properties'),ruleMechanics:{kind:'equipment',property:'slow'}};config.equipment.armor.slowFeetPerPoint=9;
   const armor=boot({rules:[slow]},'',{configuration:config});await armor.route('#section=rules&entry=Slow+X');assert.match(armor.reader.textContent,/speed by 9 feet/);
+});
+
+function optionalSummonFixture() {
+  return {spells:[entry('Paper conjuration','Arcane spells',{lvl:'1',casting:'1 action',effect:'Keep the complete independently loaded spell rule.',
+    higher_levels:'Retain the complete higher-slot rule.',summons:[{monster:'Paper familiar',notes:'Keep its control instructions.'}]})],
+    monsters:[entry('Paper familiar','Fixtures',{meta:'Small construct',hp:'17',actions:[{name:'Paper strike',description:'Current familiar action.'}]})],
+    rules:[entry('Steady reference','Guides',{description:'An unrelated complete reference.'})]};
+}
+
+test('a generated full spell page retains its own rules when an optional monster catalog fails',async()=>{
+  const data=optionalSummonFixture(),before=JSON.stringify(data);let failMonsters=true;
+  const options={load:key=>key==='monsters'&&failMonsters?Promise.reject(new Error('Creature catalog unavailable')):Promise.resolve()};
+  const h=boot(data,'',options);await settle();
+  h.reader.querySelectorAll('.panel-link').find(node=>node.href==='#section=spells').click();await settle();
+  h.reader.querySelector('.result').click();await settle();await settle();
+  const popup=h.document.querySelector('.entry-preview-dialog');assert.ok(popup.textContent.includes('Keep the complete independently loaded spell rule.'));
+  assert.match(popup.querySelector('.summon-picker').textContent,/stat block is not available yet/i);
+  const full=popup.querySelector('.entry-preview-full');full.click();const generated=h.openedTabs[0];assert.equal(generated,full.href);
+  const page=boot(data,generated,options);await settle();await settle();
+  assert.ok(page.reader.textContent.includes('Keep the complete independently loaded spell rule.'),'a related catalog failure cannot hide successfully loaded spell rules');
+  assert.ok(page.reader.textContent.includes('Retain the complete higher-slot rule.'));
+  const missing=page.reader.querySelector('.summon-picker');assert.ok(missing);assert.match(missing.textContent,/Paper familiar.*stat block is not available yet/s);
+  assert.match(missing.textContent,/Keep its control instructions/);assert.deepEqual(page.calls,['spells','monsters']);
+  failMonsters=false;await page.change('section-picker','monsters');await page.change('section-picker','spells');
+  page.reader.querySelector('.result').click();await settle();await settle();
+  const recovered=page.document.querySelector('.entry-preview-dialog').querySelector('.summon-picker');
+  assert.match(recovered.textContent,/Current familiar action/);assert.match(recovered.textContent,/Hit Points\s*17/);assert.doesNotMatch(recovered.textContent,/not available yet/i);
+  assert.equal(page.calls.filter(key=>key==='monsters').length,2,'a later successful load replaces the missing-profile fallback');
+  assert.equal(JSON.stringify(data),before);
+});
+
+test('an optional summoned catalog version mismatch still requires a full rules reload',async()=>{
+  const error=Object.assign(new Error('New rules are available.'),{code:'RULES_UPDATED'}),h=boot(optionalSummonFixture(),'#section=spells&entry=Paper+conjuration&group=Arcane+spells',{
+    load:key=>key==='monsters'?Promise.reject(error):Promise.resolve()});await settle();await settle();
+  assert.match(h.reader.textContent,/New rules are available|Rules updated/i);assert.equal(h.reader.querySelector('.summon-picker'),null);
+  assert.doesNotMatch(h.reader.textContent,/Keep the complete independently loaded spell rule/);
+  const reload=h.reader.querySelector('button');assert.match(reload.textContent,/reload.*rules/i);reload.click();
+  assert.equal(h.context.location.reloads,1);assert.deepEqual(h.calls,['spells','monsters']);
+});
+
+test('a summoning page still requires its primary spell section and retries that request',async()=>{
+  let failSpells=true;const h=boot(optionalSummonFixture(),'#section=spells&entry=Paper+conjuration&group=Arcane+spells',{
+    load:key=>key==='spells'&&failSpells?Promise.reject(new Error('Spell catalog unavailable')):Promise.resolve()});await settle();
+  assert.match(h.reader.textContent,/could not load Spells/i);assert.doesNotMatch(h.reader.textContent,/Keep the complete independently loaded spell rule/);assert.deepEqual(h.calls,['spells']);
+  failSpells=false;const retry=h.reader.querySelector('button');assert.match(retry.textContent,/try again/i);retry.click();await settle();await settle();
+  assert.match(h.reader.textContent,/Keep the complete independently loaded spell rule/);assert.match(h.reader.querySelector('.summon-picker').textContent,/Current familiar action/);
+  assert.deepEqual(h.calls,['spells','spells','monsters']);assert.equal(h.context.location.reloads,0);
+});
+
+for(const code of ['', 'RULES_UPDATED'])test('a late optional monster '+(code||'network')+' failure cannot replace a newer reader route',async()=>{
+  const gate=deferred(),h=boot(optionalSummonFixture(),'',{load:key=>key==='monsters'?gate.promise:Promise.resolve()});
+  await h.route('#section=spells&entry=Paper+conjuration&group=Arcane+spells');assert.match(h.reader.textContent,/Loading summoned creatures/);
+  await h.change('section-picker','rules');assert.match(h.reader.textContent,/Steady reference/);
+  gate.reject(Object.assign(new Error('Late creature catalog failure'),code?{code}:{}));await settle();await settle();
+  assert.equal(h.hash,'#section=rules');assert.match(h.reader.textContent,/Steady reference/);assert.equal(h.reader.querySelector('.summon-picker'),null);
+  assert.doesNotMatch(h.reader.textContent,/Keep the complete independently loaded spell rule|could not load|Rules updated/i);
 });
 
 test('summon picker reads canonical monsters on demand and navigates cards', async () => {

@@ -14,6 +14,69 @@ entries:
       At 9th occultist level, choose an Occult patron.
 
       Each patron requires you to offer up a sacrifice as a ritual during rest, after which you gain the benefits associated with them.
+    automation:
+      choices:
+      - key: patron
+        label: Occult patron
+        type: select
+        count: 1
+        options:
+        - id: the-first-lich
+          name: The First Lich
+        - id: the-flesh
+          name: The Flesh
+        - id: the-hunger
+          name: The Hunger
+        - id: the-moth-god
+          name: The Moth God
+        - id: the-slayer
+          name: The Slayer
+        - id: the-deep-one
+          name: The Deep One
+        - id: broken-archon
+          name: Broken Archon
+        - id: infernal-contract
+          name: Infernal Contract
+        - id: the-draconic-principle
+          name: The Draconic Principle
+        - id: the-abyss
+          name: The Abyss
+        - id: the-coven
+          name: The Coven
+        - id: arcane-sentience
+          name: Arcane Sentience
+      - key: ritual-completed
+        label: The Abyss ritual
+        type: select
+        count: 1
+        optional: true
+        when:
+          choice: patron
+          includes: the-abyss
+        options:
+        - id: completed
+          name: The Abyss ritual completed
+      - key: abyssal-change
+        label: Abyssal Change
+        type: select
+        count: 1
+        when:
+          all:
+          - choice: patron
+            includes: the-abyss
+          - choice: ritual-completed
+            includes: completed
+        options:
+        - id: fortitude
+          name: Abyssal Fortitude
+          effects:
+            deathSaveSlots: 1
+        - id: translatable-form
+          name: Translatable Form
+        - id: void-power
+          name: Void Power
+      notes:
+      - Record ritual completion only after performing the printed sacrifice. Only Abyssal Fortitude's death-save-slot benefit is automated; apply other patron benefits and its return-from-death effect manually.
   - name: The First Lich
     rules: |-
       The true father of undeath is not known, but a remnant of his remnant has been permanently etched into the threads of magic in almost all necromancy. It simply takes a keen eye to read them.

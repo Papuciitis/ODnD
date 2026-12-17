@@ -426,6 +426,7 @@
     document.querySelectorAll("[data-block-ability]").forEach(node=>{node.textContent=d.gear.blockCheckAbility?.toUpperCase();});
     document.querySelectorAll("[data-effective-score]").forEach(node=>{node.textContent=d.abilities[node.dataset.effectiveScore];});
     document.querySelectorAll("[data-pool-maximum]").forEach(node=>{node.textContent=character.resources[node.dataset.poolMaximum].max;});
+    document.querySelectorAll('[data-proficiency-current]').forEach(node=>{node.innerHTML=proficiencySummary(node.dataset.proficiencyCurrent,d);});
     document.querySelectorAll("[data-training-save], [data-training-skill]").forEach(node=>{
       const rank=node.dataset.trainingSave?Number(!!d.saves[node.dataset.trainingSave]):d.skillRanks[node.dataset.trainingSkill]||0;
       node.className="training-mark"+(rank?" trained":"")+(rank===2?" expert":"");
@@ -528,8 +529,8 @@
   }
 
   function renderQuickSpells() {
-    const casting=globalThis.CharacterCasting;
-    const rows=character.spells.map((item,index)=>({item,index,entry:entries.get(item.entryId)})).filter(({item,entry})=>entry && item.prepared && (item.onBar ?? casting.spellInfo(entry,values().casting?.profile?.tradition).simpleAttack) && (!item.classId || item.classId===values().cls?.id));
+    const casting=globalThis.CharacterCasting,derived=values(),activeClasses=new Set(derived.classProgressions.map(owner=>owner.id));
+    const rows=character.spells.map((item,index)=>({item,index,entry:entries.get(item.entryId)})).filter(({item,entry})=>entry && item.prepared && (item.onBar ?? casting.spellInfo(entry,derived.casting?.profile?.tradition).simpleAttack) && (!item.classId || activeClasses.has(item.classId)));
     if(!rows.length)return '';
     return panel('Spell actions',`<div class="quick-spells">${rows.map(({item,index,entry})=>`<article class="list-card quick-spell"><h3>${escape(ruleName(item))}</h3><p class="list-card-meta">${escape([entryLevelLabel(entry),entry.details.casting,entry.details.range].filter(Boolean).join(' · '))}</p>${spellUseControls(item,index)}${button('Read spell rules','read-rule',`data-entry-id="${escape(item.entryId)}"`,'button-quiet button-small')}</article>`).join('')}</div><p class="section-note">Casting spends the selected resource. Full effects, higher-level rules and other spells are on the Spells page.</p>`);
   }
@@ -570,7 +571,7 @@
     let pending = false;
     try { pending = loader && !loader.isLoaded(JSON.parse(item.entryId)[0]); } catch {}
     const missing = item.entryId && !found ? `<p class="source-warning">${pending ? "This rule has not loaded yet. Try adding from rules to retry." : "This rule is missing from this rules snapshot. Your saved name and notes are preserved."}</p>` : "";
-    return missing + `<div class="entry-actions">${found ? button("Read rule", "read-rule", `data-entry-id="${escape(item.entryId)}"`, "button-small") : ""}${button("Edit", "edit-item", `data-list="${list}" data-index="${index}"`, "button-quiet button-small")}</div>`;
+    return missing + `<div class="entry-actions">${found ? button("Read rule", "read-rule", `data-entry-id="${escape(item.entryId)}"`, "button-small") : ""}${button("Edit", "edit-item", `data-list="${list}" data-index="${index}"`, "button-quiet button-small")}${list==='inventory'?button('Delete','remove',`data-list="inventory" data-index="${index}" aria-label="Delete ${escape(ruleName(item))}"`,'button-quiet button-small button-danger'):''}</div>`;
   }
 
   function sortField(id, value, level=true) {
@@ -679,9 +680,47 @@
     }).join("");
   }
 
+  function proficiencyChoices(key) {
+    const equipment=globalThis.CharacterEquipment,items=catalog.filter(entry=>entry.section==='items'),groups=[],seen=new Set();
+    const add=(label,terms,accept=()=>true)=>{
+      const values=terms.filter(term=>{
+        const id=String(term || '').normalize('NFC').trim().toLowerCase();
+        if(!id || seen.has(id) || !accept(term))return false;
+        seen.add(id);return true;
+      });
+      if(values.length)groups.push({label,values});
+    };
+    if(key==='weapons'){
+      const tree=globalThis.ItemViews.weaponTree(items),families=tree.flatMap(kind=>kind.children.flatMap(range=>range.children)),weapons=families.flatMap(group=>group.entries);
+      const byGroup=new Map(families.map(group=>[group.title,group.entries[0]])),byName=new Map(weapons.map(entry=>[entry.name,entry]));
+      const supports=term=>weapons.some(entry=>equipment.weaponTrained(entry,{}, {proficiencies:{weapons:term}}));
+      const trains=(entry,term)=>equipment.weaponTrained(entry,{}, {proficiencies:{weapons:term}});
+      add('Weapon categories',['All weapons',...tree.filter(kind=>['simple','martial'].includes(kind.key)).map(kind=>kind.title),'Thrown weapons'],supports);
+      add('Weapon groups',[...byGroup.keys()].sort(compareText),term=>trains(byGroup.get(term),term));
+      add('Individual weapons',weapons.map(entry=>entry.name).sort(compareText),term=>trains(byName.get(term),term));
+    }else if(key==='armor'){
+      const armor=items.filter(entry=>globalThis.ItemViews.category(entry)==='armor-shields');
+      const byGroup=new Map(armor.map(entry=>[entry.group,entry])),byName=new Map(armor.map(entry=>[entry.name,entry]));
+      const supports=term=>armor.some(entry=>equipment.defenseTrained(entry,{proficiencies:{armor:term}}));
+      add('Armor and shield categories',['All armor','All shields',...[...byGroup.keys()].sort(compareText)],term=>['All armor','All shields'].includes(term)?supports(term):equipment.defenseTrained(byGroup.get(term),{proficiencies:{armor:term}}));
+      add('Individual armor and shields',armor.map(entry=>entry.name).sort(compareText),term=>equipment.defenseTrained(byName.get(term),{proficiencies:{armor:term}}));
+    }else if(key==='tools')add('Tools',items.filter(entry=>/^tools$/i.test(entry.group || '')).map(entry=>entry.name).sort(compareText));
+    return groups;
+  }
+
+  function proficiencyPicker(key) {
+    const label={weapons:'weapon',armor:'armor',tools:'tool'}[key];
+    return `<label class="field"><span>Add proficiency</span><select data-proficiency-picker="${key}" aria-label="Choose ${label} proficiency"><option value="">Choose…</option>${proficiencyChoices(key).map(group=>`<optgroup label="${escape(group.label)}">${group.values.map(value=>`<option value="${escape(value)}">${escape(value)}</option>`).join('')}</optgroup>`).join('')}</select></label>${button('Add proficiency','add-proficiency',`data-proficiency-kind="${key}" aria-label="Add ${label} proficiency" disabled`,'button-small')}`;
+  }
+
+  function proficiencySummary(key,derived) {
+    const current=derived.proficiencies[key],groups=key==='weapons'?[...new Set([...(derived.weaponGroups || []),...(character.build?.weaponGroups || []),...(derived.featPlan?.weaponGroups || [])])]:[];
+    return `<p class="preserve-lines">${escape(current || 'No training recorded.')}</p>${groups.length?`<p class="section-note">Weapon groups: ${groups.map(escape).join(', ')}</p>`:''}`;
+  }
+
   function renderGear() {
     const money = `<div class="currency-grid">${numberField("Gold", "coins.gold")}${numberField("Silver", "coins.silver")}${numberField("Copper", "coins.copper")}</div>`;
-    const training = `<div class="form-grid">${[["Weapons", "weapons"], ["Armour", "armor"], ["Tools", "tools"], ["Languages", "languages"]].map(([label, key]) => textArea(label, "proficiencies." + key, 2)).join("")}</div>`;
+    const training = `<div class="form-grid">${[['Weapons','weapons'],['Armor','armor'],['Tools','tools']].map(([label,key])=>`<section data-proficiency-editor="${key}"><h3>${label}</h3><div data-proficiency-current="${key}">${proficiencySummary(key,values())}</div>${proficiencyPicker(key)}${textArea('Custom '+label.toLowerCase(),'proficiencies.'+key,2)}</section>`).join('')}${textArea('Languages','proficiencies.languages',2)}</div>`;
     const tools=button("Add from rules","catalog",'data-kind="inventory"',"button-primary button-small")+button("Add custom","add-item",'data-list="inventory"',"button-quiet button-small");
     byId("pane-gear").innerHTML = panel("Equipment",`<label class="field gear-search"><span class="sr-only">Find owned equipment</span><input type="search" id="owned-gear-search" placeholder="Find equipment in your pack" value="${escape(gearQuery)}" autocomplete="off"></label><div id="owned-gear-groups">${gearRows()}</div><div class="inventory-print" id="print-inventory">${printInventoryRows()}</div>`,tools,"gear-panel") + panel("Coin purse", money) + `<details class="panel disclosure" data-expanded="gear-training" ${expanded.has("gear-training")?'open':''}><summary>Proficiencies & languages</summary>${training}</details>`;
   }
@@ -1043,13 +1082,23 @@
     }
     if(request.cast){next=globalThis.CharacterCasting.castSpell(next,Rules.derive(next),Rules.catalog,request.cast.spellId,request.cast.optionId).character;}
     const rolled=Checks.d20(result,{bonus:request.bonus,mode:mode || undefined,randomFace:Checks.randomFace || randomD20}),fatigue=Rules.fatiguePenalty(character);
+    const total=rolled.total-fatigue.amount,deathSave=request.context?.roll?.kind==='death-save',directDeathFocus=deathSave && document.activeElement?.dataset?.rollKind==='death-save';
+    let deathNotice='';
+    if(deathSave){
+      const derived=Rules.derive(next),outcome=Checks.deathSaveOutcome({face:rolled.face,total},{...next.deathSaves,slots:derived.deathSaveSlots,hp:next.resources.hp.current,hpMaximum:derived.hpMaximum},globalThis.RulesConfig.values.deathSaves);
+      if(outcome.available){
+        next={...next,deathSaves:{successes:outcome.successes,failures:outcome.failures},resources:{...next.resources,hp:{...next.resources.hp,current:outcome.hp}}};
+        deathNotice=outcome.kind==='natural-twenty'?`Natural 20: restored ${outcome.healing} HP; both death-save tracks cleared.`:`${outcome.kind==='natural-one'?'Natural 1':outcome.kind==='success'?'Success':'Failure'} · Successes ${outcome.successes}/${derived.deathSaveSlots} · Failures ${outcome.failures}/${derived.deathSaveSlots}`;
+      }else deathNotice=outcome.notice;
+    }
     const bonus=request.bonus+result.bonus;
     const dice=(rolled.dice || []).map(die=>` ${die.sign<0?'−':'+'} ${die.count}d${die.sides} [${die.faces.join(', ')}] (${signed(die.total)})`).join('');
-    const message=`${request.label} · ${rolled.mode} · d20 ${rolled.faces.join(', ')}${rolled.faces.length>1?' → '+rolled.face:''} ${bonus < 0 ? '− '+Math.abs(bonus) : '+ '+bonus}${dice}${fatigue.amount?' − '+fatigue.amount+' '+fatigueRules.name:''} = ${rolled.total-fatigue.amount}${checkSources(result)}${fatigue.unresolved?' · This '+fatigueRules.name+' level has no supplied penalty; apply a GM ruling.':''}`;
+    const message=`${request.label} · ${rolled.mode} · d20 ${rolled.faces.join(', ')}${rolled.faces.length>1?' → '+rolled.face:''} ${bonus < 0 ? '− '+Math.abs(bonus) : '+ '+bonus}${dice}${fatigue.amount?' − '+fatigue.amount+' '+fatigueRules.name:''} = ${total}${checkSources(result)}${fatigue.unresolved?' · This '+fatigueRules.name+' level has no supplied penalty; apply a GM ruling.':''}${deathNotice?' · '+deathNotice:''}`;
     request.finished=true;activeCheck=null;
     if(paid)armedAction=null;
     if(next!==character){character=next;computed=null;commit();render();}
     if(byId('editor-dialog').open)closeDialog();
+    else if(directDeathFocus)document.querySelector('[data-roll-kind="death-save"]')?.focus();
     notify(message);
   }
   function contextField(field,context) {
@@ -1234,9 +1283,32 @@
     },
     "add-attack"() { character.attacks.push({id: uid(), name: "New attack", bonus: 0, damage: "", notes: ""}); commit(); render(); attackEditor(character.attacks.length - 1); },
     "edit-attack"(target) { attackEditor(Number(target.dataset.index)); },
+    'add-proficiency'(target) {
+      const key=target.dataset.proficiencyKind;
+      if(!['weapons','armor','tools'].includes(key))return;
+      const select=byId('pane-gear').querySelector(`[data-proficiency-picker="${key}"]`),term=select.value;
+      if(!term || !proficiencyChoices(key).some(group=>group.values.includes(term)))return;
+      const raw=character.proficiencies[key],normalize=value=>value.normalize('NFC').trim().toLowerCase().replace(/\barmour\b/g,'armor');
+      const own=[...globalThis.CharacterEquipment.trainingClauses(raw),...raw.split(/[;\n]+/)].map(normalize);
+      if(!own.includes(normalize(term))){
+        character.proficiencies[key]=raw+(raw.trim()?'; ':'')+term;computed=null;commit();refreshCalculations();
+        byId('pane-gear').querySelector(`[data-path="proficiencies.${key}"]`).value=character.proficiencies[key];
+      }
+      select.value='';target.disabled=true;select.focus();
+    },
     "add-item"(target) { addItem(target.dataset.list); },
     "edit-item"(target) { itemEditor(target.dataset.list, Number(target.dataset.index)); },
-    remove(target) { character[target.dataset.list].splice(Number(target.dataset.index), 1); if (target.dataset.close) closeDialog(); commit(); render(); },
+    remove(target) {
+      const list=target.dataset.list,row=list==='inventory' && !target.dataset.close?target.closest('.gear-item'):null;
+      const rows=row?[...byId('owned-gear-groups').querySelectorAll('.gear-item')]:[],position=rows.indexOf(row),nearby=(rows[position+1] || rows[position-1])?.dataset.expanded;
+      character[list].splice(Number(target.dataset.index), 1);
+      if (target.dataset.close) closeDialog();
+      commit(); render();
+      if(row){
+        const next=[...byId('owned-gear-groups').querySelectorAll('.gear-item')].find(item=>item.dataset.expanded===nearby);
+        (next?.querySelector('summary') || byId('pane-gear').querySelector('[data-action="add-item"][data-list="inventory"]'))?.focus();
+      }
+    },
     condition() { return conditionDialog(); },
     "save-condition"() { return saveCondition(); },
     "remove-condition"(target) { character.conditions.splice(Number(target.dataset.index), 1); commit(); render(); },
@@ -1351,6 +1423,10 @@
     if(event.target.matches('[data-casting-class]')){if(values().castings.some(item=>item.classId===event.target.value)){(character.build.casting ||= {}).classId=event.target.value;commit();render();}return;}
     const target = event.target;
     if(Wizard?.handleChange(target))return;
+    if(target.dataset.proficiencyPicker){
+      target.closest('[data-proficiency-editor]').querySelector('[data-action="add-proficiency"]').disabled=!target.value;
+      return;
+    }
     if (target.id === "backup-input") { importBackup(target.files[0]); return; }
     if(target.id==='catalog-spell-all') {catalogSpellAll=!!target.checked;catalogLimit=30;renderCatalogResults();return;}
     if(target.dataset.spellOption!==undefined) {spellCastChoices.set(character.id+':'+target.dataset.spellId,target.value);const row=character.spells.find(row=>row.id===target.dataset.spellId),entry=entries.get(row?.entryId),host=target.closest('[data-spell-card]').querySelector('[data-current-upcast]');if(entry && host){const choice=globalThis.CharacterCasting.castOptions(character,values(),entry,row).find(choice=>choice.id===target.value);host.innerHTML=higherLevelRules(entry,choice?.level || 0);}return;}
@@ -1362,7 +1438,12 @@
     if (target.id === "character-picker") { selectCharacter(target.value); return; }
     if (target.dataset.path) {
       applyInput(target, true);
-      if(target.dataset.path.startsWith('inventory.') || /^spells\.\d+\.(?:prepared|onBar)$/.test(target.dataset.path) || target.dataset.path==='build.health.fatigue' || character.build?.enabled && (target.dataset.path==='level' || /^build\.health\.(?:restMode|restAdjustment|baseRestDice)$/.test(target.dataset.path))) {persist();render();}
+      if(/^inventory\.\d+\.quantity$/.test(target.dataset.path)) {
+        persist();
+        const item=character.inventory[Number(target.dataset.path.split('.')[1])];
+        const row=[...byId('owned-gear-groups').querySelectorAll('.gear-item')].find(row=>row.dataset.expanded==='gear-'+item.id),badge=row?.querySelector('.gear-quantity');
+        if(badge){badge.textContent='×'+item.quantity;badge.setAttribute('aria-label','Quantity '+item.quantity);}
+      } else if(target.dataset.path.startsWith('inventory.') || /^spells\.\d+\.(?:prepared|onBar)$/.test(target.dataset.path) || target.dataset.path==='build.health.fatigue' || character.build?.enabled && (target.dataset.path==='level' || /^build\.health\.(?:restMode|restAdjustment|baseRestDice)$/.test(target.dataset.path))) {persist();render();}
       if(/^inventory\.\d+\.magicBonusMode$/.test(target.dataset.path))itemEditor('inventory',Number(target.dataset.path.split('.')[1]));
     }
   });

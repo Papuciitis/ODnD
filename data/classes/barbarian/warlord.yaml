@@ -45,6 +45,7 @@ entries:
         You lose 1 death save slot. Your max HP is increased by 12. You gain an extra rest die. You can ignore up to 1 point of fatigue damage per rest.
       bonuses:
         restDice: 1
+        deathSaveSlots: -1
     - name: "Booming Command"
       rules: |-
         When you successfully intimidate a creature, you can force them to immediately make a command that is not self-hurtful or harms their loved ones (subject to GM.) Creatures that are shaken or afraid of you have their duration increased by 2 units (rounds, minutes, hours)
@@ -69,6 +70,8 @@ entries:
     - name: "Reaper of War"
       rules: |-
         All reach weapons of war you wield have reap. You can modify your weapon of war weapons to have reach, or to extend their reach by 1 category. You have a +4 bonus to death saves and 1 extra death save slot.
+      bonuses:
+        deathSaveSlots: 1
     - name: "Reaver King"
       rules: |
         During a rest, spend 1 rest die to modify a Weapon of War weapon. It gains Rend (attack; on a strike, apply Bleeding). Its serrated edge also rolls a 1d4 chance die on an unblocked hit, applying Bleeding on a success. Use the weapon’s listed Rip maneuver if it has one; the grant for a weapon without a Rip sequence is pending. A wielder other than you takes a −1 penalty to attack and damage unless this is one of their Weapon of War groups. When you would gain Bleeding, roll 1d3. On a 1, negate it.

@@ -1618,7 +1618,10 @@
       }
       if (!searching && entry?.details?.summons?.length && !hasReviewBuilder(entry) && sectionByKey.has("monsters") && !loadedSections.has("monsters")) {
         loading("Loading summoned creatures");
-        await loadSection("monsters");
+        // Linked statblocks may be unavailable while this entry's own rules load.
+        await loadSection("monsters").catch(error => {
+          if (error?.code === "RULES_UPDATED") throw error;
+        });
         if (version !== drawVersion) return false;
       }
       reader.replaceChildren();

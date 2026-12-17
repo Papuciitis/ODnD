@@ -83,6 +83,27 @@
     }),diceTotal=dice.reduce((sum,die)=>sum+die.total,0);
     return {faces,face,total:face+finite(bonus,'Base bonus')+finite(result.bonus || 0,'Declared bonus')+diceTotal,mode,...(dice.length?{dice,diceTotal}:{})};
   }
+  function deathSaveOutcome(roll,state,rule) {
+    const whole=(value,label,minimum=0)=>{
+      if(!Number.isSafeInteger(value) || value<minimum || value>1000000)throw new Error(label+' must be a whole number from '+minimum+' to 1000000.');
+      return value;
+    };
+    if(!Number.isInteger(roll?.face) || roll.face<1 || roll.face>20)throw new Error('A retained death-save face must be between 1 and 20.');
+    if(typeof roll.total!=='number' || !Number.isFinite(roll.total))throw new Error('The final death-save total must be finite.');
+    const successes=whole(state?.successes,'Successful death saves'),failures=whole(state?.failures,'Failed death saves'),slots=whole(state?.slots,'Death-save slots',1),hp=whole(state?.hp,'Current HP'),hpMaximum=whole(state?.hpMaximum,'Maximum HP');
+    if(rule===undefined)return {available:false,kind:'manual',successes,failures,hp,healing:0,notice:'Death-save outcomes are not configured in this rules snapshot. Record this roll manually.'};
+    const keys=['successThreshold','successesOnSuccess','failuresOnFailure','naturalOneFailures','naturalTwentyHealing'];
+    if(Object.prototype.toString.call(rule)!=='[object Object]' || Object.keys(rule).length!==keys.length || keys.some(key=>!Object.hasOwn(rule,key)))throw new Error('Death-save settings need only '+keys.join(', ')+'.');
+    for(const key of keys)whole(rule[key],'Death-save '+key,['successThreshold','naturalTwentyHealing'].includes(key)?0:1);
+    const outcome={available:true,kind:'success',successes:Math.min(successes,slots),failures:Math.min(failures,slots),hp,healing:0};
+    if(roll.face===20){
+      outcome.kind='natural-twenty';outcome.successes=0;outcome.failures=0;
+      outcome.hp=Math.max(hp,Math.min(hpMaximum,hp+rule.naturalTwentyHealing));outcome.healing=outcome.hp-hp;
+    }else if(roll.face===1){outcome.kind='natural-one';outcome.failures=Math.min(slots,failures+rule.naturalOneFailures);}
+    else if(roll.total>=rule.successThreshold)outcome.successes=Math.min(slots,successes+rule.successesOnSuccess);
+    else {outcome.kind='failure';outcome.failures=Math.min(slots,failures+rule.failuresOnFailure);}
+    return outcome;
+  }
   function damage(amount,result,{multiplier}={}) {
     finite(amount,'Normal damage',0);const bonuses=(result.damageBonuses || []).map(item=>({...item})),multipliers=(result.multipliers || []).map(item=>({...item}));
     if(multiplier===undefined && multipliers.length>1)throw new Error('Choose an explicit damage multiplier ruling for multiple multipliers.');
@@ -122,5 +143,5 @@
     }
     return collected;
   }
-  globalThis.CharacterChecks=Object.freeze({fields,match,resolve,d20,damage,rulesFor,randomFace});
+  globalThis.CharacterChecks=Object.freeze({fields,match,resolve,d20,deathSaveOutcome,damage,rulesFor,randomFace});
 })();
