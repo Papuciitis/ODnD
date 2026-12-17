@@ -70,6 +70,15 @@ entries:
     proficiencies:
     - 1 skill of choice from athletics, survival, nature, history, intimidation, or arcana.
     - 1 weapon group of choice.
+    automation:
+      label: Training
+      choices:
+      - key: weapon-group
+        label: Weapon group proficiency
+        type: weapon-group
+      effects:
+      - choice: weapon-group
+        target: weaponGroups
   - name: Dwarf
     rules: Dwarves are a short, stocky people of the realms between. They spend much of their long
       lives with their kin, interrupted by ventures into the wider world. Many settle underground, in mountain
@@ -165,6 +174,15 @@ entries:
     - light shields
     - 1 tool of choice
     - 1 skill of choice
+    automation:
+      label: Training
+      choices:
+      - key: tool
+        label: Tool proficiency
+        type: tool
+      effects:
+      - choice: tool
+        target: proficiencies.tools
   - name: "Elf"
     rules: Elves are a long-lived people whose origins are lost to time. They retain instincts from
       an earlier age alongside traits acquired since. Some live among humans and dwarves, while others found
@@ -445,6 +463,16 @@ entries:
     proficiencies:
     - 2 skills of choice.
     - 2 languages of choice.
+    automation:
+      label: Training
+      choices:
+      - key: language
+        label: Language proficiencies
+        type: text
+        count: 2
+      effects:
+      - choice: language
+        target: proficiencies.languages
   - name: Firbolg
     rules: Firbolgs trace their history to the fall of the giants, an event they remember in songs
       and oral traditions. They are large, long-lived, and generally pleasant. Most stay among their kin
@@ -526,6 +554,20 @@ entries:
     - 1 skill from survival, medicine, nature, handle-animal, or history.
     - 1 tool of choice.
     - 1 language of choice.
+    automation:
+      label: Training
+      choices:
+      - key: tool
+        label: Tool proficiency
+        type: tool
+      - key: language
+        label: Language proficiency
+        type: text
+      effects:
+      - choice: tool
+        target: proficiencies.tools
+      - choice: language
+        target: proficiencies.languages
   - name: Ginasi
     rules: Scholars use Ginasi for the descendants of elementals that survived in the material realm
       through ritual magic and adapted to its cycles of life. Some believe druids made their survival possible.
@@ -631,6 +673,15 @@ entries:
     proficiencies:
     - 1 skill of choice.
     - 1 language of choice.
+    automation:
+      label: Training
+      choices:
+      - key: language
+        label: Language proficiency
+        type: text
+      effects:
+      - choice: language
+        target: proficiencies.languages
   - name: Gnome
     rules: According to legend, the gnomes' dream-eating ancestors fought a great conflict and struck
       a bargain with a cosmic entity. The favor left gnomes with an elflike appearance and a curse of enduring
@@ -717,6 +768,15 @@ entries:
     proficiencies:
     - 1 skill of choice.
     - 1 language of choice
+    automation:
+      label: Training
+      choices:
+      - key: language
+        label: Language proficiency
+        type: text
+      effects:
+      - choice: language
+        target: proficiencies.languages
   - name: Goblin
     rules: Some suspect that goblins are the cursed descendants of an older people, though their origins
       remain unknown. Their short lives, clan loyalties, and lineages shape their behavior. Their settlements
@@ -837,6 +897,16 @@ entries:
     proficiencies:
     - 1 skill of choice from either insight, investigation, or perception.
     - 2 languages of choice.
+    automation:
+      label: Training
+      choices:
+      - key: language
+        label: Language proficiencies
+        type: text
+        count: 2
+      effects:
+      - choice: language
+        target: proficiencies.languages
   - name: "Half-Elf"
     rules: Half-elves have elven ancestry despite the rarity of interbreeding. Chance, unusual circumstances,
       and sometimes arcane experimentation account for their births. They resemble humans in many respects,
@@ -946,6 +1016,33 @@ entries:
     - expertise with 1 skill of choice
     - 1 tool or instrument of choice
     - 1 language of choice
+    automation:
+      label: Training
+      choices:
+      - key: tool-kind
+        label: Tool or instrument
+        type: select
+        options:
+        - id: tool
+          name: Tool
+        - id: instrument
+          name: Instrument
+      - key: tool
+        label: Tool or instrument proficiency
+        type: text
+        typeByChoice:
+          choice: tool-kind
+          types:
+            tool: tool
+            instrument: text
+      - key: language
+        label: Language proficiency
+        type: text
+      effects:
+      - choice: tool
+        target: proficiencies.tools
+      - choice: language
+        target: proficiencies.languages
   - name: "Half-Orc"
     rules: Half-orcs descend from great clans once enslaved to a god of war. After the god's death,
       the clans scattered into distinct tribes and bloodlines. Some still live in isolated warring clans
@@ -1034,6 +1131,20 @@ entries:
     - 1 of athletics, survival, intimidation, religion, or deception.
     - 1 tool.
     - 1 weapon group of choice.
+    automation:
+      label: Training
+      choices:
+      - key: tool
+        label: Tool proficiency
+        type: tool
+      - key: weapon-group
+        label: Weapon group proficiency
+        type: weapon-group
+      effects:
+      - choice: tool
+        target: proficiencies.tools
+      - choice: weapon-group
+        target: weaponGroups
   - name: Human
     rules: Humans are the dominant people of the Inner Kingdoms.
     types:
@@ -1281,6 +1392,18 @@ entries:
             skill: skill
             tool: text
             weapon-group: weapon-group
+      - key: crafted-tool
+        label: Crafting tool proficiency
+        type: select
+        options:
+        - id: mechanic’s tools
+          name: Mechanic’s tools
+        - id: golemancer’s tools
+          name: Golemancer’s tools
+        - id: smith’s tools
+          name: Smith’s tools
+        - id: artificer’s tools
+          name: Artificer’s tools
       effects:
       - choice: training
         target: skills
@@ -1298,3 +1421,5 @@ entries:
         when:
           choice: training-kind
           includes: weapon-group
+      - choice: crafted-tool
+        target: proficiencies.tools

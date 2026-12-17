@@ -3,7 +3,25 @@ section: backgrounds
 entries:
   - name: "Abandoned Wanderer"
     group: Backgrounds
-    proficiencies: 1 of survival, nature, or Animal Handling.
+    proficiencies:
+      rules: 1 of survival, nature, or Animal Handling.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Survival
+            name: Survival
+          - id: Nature
+            name: Nature
+          - id: Animal Handling
+            name: Animal Handling
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Hardened"
       rules: +1 max HP.
@@ -11,13 +29,52 @@ entries:
       rules: +1 to physical saves.
   - name: Agent
     group: Backgrounds
-    proficiencies: 1 language, deception, stealth.
+    proficiencies:
+      rules: 1 language, deception, stealth.
+      automation:
+        choices:
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+        effects:
+        - add:
+            skills:
+              Deception: 1
+              Stealth: 1
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Trump Card"
       rules: Once per long rest immediately make an attack or reroll any check or save as a free action.
   - name: "Apprentice Alchemist"
     group: Backgrounds
-    proficiencies: Alchemist's tools, 2 of nature, history, survival, medicine, or arcana.
+    proficiencies:
+      rules: Alchemist's tools, 2 of nature, history, survival, medicine, or arcana.
+      automation:
+        proficiencies:
+          tools:
+          - Alchemist's tools
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Nature
+            name: Nature
+          - id: History
+            name: History
+          - id: Survival
+            name: Survival
+          - id: Medicine
+            name: Medicine
+          - id: Arcana
+            name: Arcana
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Industrious"
       rules: Once per long rest, when producing or modifying items during a rest that cost a class or character
@@ -28,8 +85,47 @@ entries:
         an Alchemist's kit. It is a small potion that heals 1d4 + your Intelligence health.
   - name: "Apprentice Artificer"
     group: Backgrounds
-    proficiencies: 1 of Artificer's tools, smith's tools, mechanic's tools, Thieves' tools. 1 of nature, history,
-      investigation, medicine, survival, or arcana.
+    proficiencies:
+      rules: 1 of Artificer's tools, smith's tools, mechanic's tools, Thieves' tools. 1 of nature, history,
+        investigation, medicine, survival, or arcana.
+      automation:
+        choices:
+        - key: tools
+          label: Tool
+          type: select
+          count: 1
+          options:
+          - id: Artificer's tools
+            name: Artificer's tools
+          - id: Smith's tools
+            name: Smith's tools
+          - id: Mechanic's tools
+            name: Mechanic's tools
+          - id: Thieves' tools
+            name: Thieves' tools
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Nature
+            name: Nature
+          - id: History
+            name: History
+          - id: Investigation
+            name: Investigation
+          - id: Medicine
+            name: Medicine
+          - id: Survival
+            name: Survival
+          - id: Arcana
+            name: Arcana
+        effects:
+        - choice: tools
+          target: proficiencies.tools
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Always Stand Clear, Just in Case"
       rules: +1 to Dexterity saves.
@@ -38,7 +134,25 @@ entries:
         golems, and magical devices.
   - name: "Arcane Experiment"
     group: Backgrounds
-    proficiencies: One of survival, arcana, or investigation.
+    proficiencies:
+      rules: One of survival, arcana, or investigation.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Survival
+            name: Survival
+          - id: Arcana
+            name: Arcana
+          - id: Investigation
+            name: Investigation
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Arcane Signature"
       rules: |-
@@ -60,7 +174,36 @@ entries:
         You can regain a 1st-level spell slot, a rest die, or 1 point of fatigue during a rest. You can do so a number of times per long rest equal to the average of your Intelligence and Constitution bonuses (rounded up) but doing so will give you a stacking -1 penalty to a random mental save until you finish a long rest.
   - name: "Arena Fighter"
     group: Backgrounds
-    proficiencies: 1 melee or thrown weapon of choice, 1 of athletics, intimidation, insight, or performance.
+    proficiencies:
+      rules: 1 melee or thrown weapon of choice, 1 of athletics, intimidation, insight, or performance.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          weaponScopes:
+          - melee
+          - thrown
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Athletics
+            name: Athletics
+          - id: Intimidation
+            name: Intimidation
+          - id: Insight
+            name: Insight
+          - id: Performance
+            name: Performance
+        effects:
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Close Quarters Combat"
       rules: Your unarmed attacks gain a +1 bonus to hit.
@@ -69,7 +212,13 @@ entries:
         1d4 damage with that kind of weapon.
   - name: Arsonist
     group: Backgrounds
-    proficiencies: Survival.
+    proficiencies:
+      rules: Survival.
+      automation:
+        effects:
+        - add:
+            skills:
+              Survival: 1
     abilities:
     - name: "Burned"
       rules: -1 max HP. Gain resistance to fire damage.
@@ -77,7 +226,31 @@ entries:
       rules: All fire damage you deal is increased by 1.
   - name: Ashlander
     group: Backgrounds
-    proficiencies: 1 of arcana, nature, or survival. 1 specific weapon of choice.
+    proficiencies:
+      rules: 1 of arcana, nature, or survival. 1 specific weapon of choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: Nature
+            name: Nature
+          - id: Survival
+            name: Survival
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Ashlung"
       rules: -1 to max HP.
@@ -90,7 +263,20 @@ entries:
       rules: Gain a +1 bonus to mental saves.
   - name: Authoritarian
     group: Backgrounds
-    proficiencies: Intimidation, 1 weapon.
+    proficiencies:
+      rules: Intimidation, 1 weapon.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        effects:
+        - add:
+            skills:
+              Intimidation: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Dominance"
       rules: |-
@@ -115,7 +301,31 @@ entries:
               advantage: true
   - name: "Badlands Scavenger"
     group: Backgrounds
-    proficiencies: 1 of survival, investigation, or nature, 2 languages.
+    proficiencies:
+      rules: 1 of survival, investigation, or nature, 2 languages.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Survival
+            name: Survival
+          - id: Investigation
+            name: Investigation
+          - id: Nature
+            name: Nature
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Legwork"
       rules: +5 feet of movement speed.
@@ -124,7 +334,29 @@ entries:
         to death saves, and 1d6 temporary health. The bonuses last until your next rest.
   - name: Bookworm
     group: Backgrounds
-    proficiencies: 3 of medicine, nature, history, religion, or arcana.
+    proficiencies:
+      rules: 3 of medicine, nature, history, religion, or arcana.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 3
+          options:
+          - id: Medicine
+            name: Medicine
+          - id: Nature
+            name: Nature
+          - id: History
+            name: History
+          - id: Religion
+            name: Religion
+          - id: Arcana
+            name: Arcana
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Frail"
       rules: -1 to Constitution.
@@ -132,13 +364,34 @@ entries:
       rules: +1 to Intelligence or Wisdom.
   - name: "Bounty Hunter"
     group: Backgrounds
-    proficiencies: Light armor, crossbows, investigation.
+    proficiencies:
+      rules: Light armor, crossbows, investigation.
+      automation:
+        proficiencies:
+          armor:
+          - Light armor
+          weapons:
+          - Crossbows
+        effects:
+        - add:
+            skills:
+              Investigation: 1
     abilities:
     - name: "Opener"
       rules: When you act in the surprise round, you gain an extra action.
   - name: "Brewer's Apprentice"
     group: Backgrounds
-    proficiencies: Brewer's tools, survival, nature.
+    proficiencies:
+      rules: Brewer's tools, survival, nature.
+      automation:
+        proficiencies:
+          tools:
+          - Brewer's tools
+        effects:
+        - add:
+            skills:
+              Survival: 1
+              Nature: 1
     abilities:
     - name: "Supply"
       rules: After a long rest, make a brewer's tools check. For every 5 points above 10, craft a minor healing
@@ -146,7 +399,48 @@ entries:
         to greater healing potions (4d4 + 4).
   - name: Brute
     group: Backgrounds
-    proficiencies: 1 skill of choice, 1 tool or simple weapon of choice.
+    proficiencies:
+      rules: 1 skill of choice, 1 tool or simple weapon of choice.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: tool
+            name: Tool
+          - id: weapon
+            name: Weapon
+          repeat: true
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: weapon
+          weaponTypes:
+          - simple
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        effects:
+        - choice: tools
+          target: proficiencies.tools
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Giant"
       rules: Gain +1 max HP per level. +1 death save slot.
@@ -154,7 +448,35 @@ entries:
         deathSaveSlots: 1
   - name: Builder
     group: Backgrounds
-    proficiencies: "Athletics, light hammer, smith’s hammer, mallet, 1 of Carpenter's tools, stoneworker’s tools, or Mechanic's tools."
+    proficiencies:
+      rules: "Athletics, light hammer, smith’s hammer, mallet, 1 of Carpenter's tools, stoneworker’s tools, or Mechanic's tools."
+      automation:
+        proficiencies:
+          weapons:
+          - Light hammer
+          - Smith's Hammer
+          - Mallet
+        choices:
+        - key: tools
+          label: Tool
+          type: select
+          count: 1
+          options:
+          - id: Carpenter's tools
+            name: Carpenter's tools
+          - id: Stoneworker's tools
+            name: Stoneworker's tools
+          - id: Mechanic's tools
+            name: Mechanic's tools
+        effects:
+        - add:
+            skills:
+              Athletics: 1
+        - choice: tools
+          target: proficiencies.tools
+        notes:
+        - Light hammer is an authored named proficiency; no current equipment entry matches that name. It does
+          not grant another hammer or weapon group.
     abilities:
     - name: "Craftsman"
       rules: Gain a +2 bonus to tool checks that you are proficient with.
@@ -163,7 +485,36 @@ entries:
         or history of structures, tools, and works of clockwork, stone, carpentry or other such similar engineering.
   - name: "Cave Dweller"
     group: Backgrounds
-    proficiencies: Survival, 1 simple weapon, 1 of perception, stealth, or intimidation.
+    proficiencies:
+      rules: Survival, 1 simple weapon, 1 of perception, stealth, or intimidation.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          weaponTypes:
+          - simple
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Perception
+            name: Perception
+          - id: Stealth
+            name: Stealth
+          - id: Intimidation
+            name: Intimidation
+        effects:
+        - add:
+            skills:
+              Survival: 1
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Adapted to the Dark"
       rules: Gain 60 feet of darkvision.
@@ -171,14 +522,91 @@ entries:
       rules: -1 to Charisma. Gain the keen scent ability. Gain a climb speed equal to half your movement speed.
   - name: Champion
     group: Backgrounds
-    proficiencies: 6 weapons of choice, 1 of athletics, acrobatics, intimidation, or performance.
+    proficiencies:
+      rules: 6 weapons of choice, 1 of athletics, acrobatics, intimidation, or performance.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 6
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Athletics
+            name: Athletics
+          - id: Acrobatics
+            name: Acrobatics
+          - id: Intimidation
+            name: Intimidation
+          - id: Performance
+            name: Performance
+        effects:
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Killing Blow"
       rules: Once per long rest, gain advantage on an attack. If it kills a creature, regain 1 rest die.
   - name: Charmer
     group: Backgrounds
-    proficiencies: 1 of persuasion, insight, athletics, performance, an instrument of your choice, or 2 languages
-      of choice.
+    proficiencies:
+      rules: 1 of persuasion, insight, athletics, performance, an instrument of your choice, or 2 languages
+        of choice.
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: Persuasion
+            name: Persuasion
+            effects:
+              skills:
+                Persuasion: 1
+          - id: Insight
+            name: Insight
+            effects:
+              skills:
+                Insight: 1
+          - id: Athletics
+            name: Athletics
+            effects:
+              skills:
+                Athletics: 1
+          - id: Performance
+            name: Performance
+            effects:
+              skills:
+                Performance: 1
+          - id: instrument
+            name: One instrument
+          - id: languages
+            name: Two languages
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: instrument
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+          perChoice:
+            choice: training
+            includes: languages
+        effects:
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "First Impressions"
       rules: Gain advantage on the first Charisma based check you make against a creature.
@@ -188,7 +616,48 @@ entries:
       rules: -1 to an ability score of your choice. -2 to a skill of your choice.
   - name: Collector
     group: Backgrounds
-    proficiencies: 1 tool of choice, 1 instrument or game set of choice, sleight of hand.
+    proficiencies:
+      rules: 1 tool of choice, 1 instrument or game set of choice, sleight of hand.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: instrument
+            name: Instrument
+          - id: game
+            name: Game
+          repeat: true
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: instrument
+        - key: games
+          label: Game
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: game
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+        effects:
+        - add:
+            skills:
+              Sleight of Hand: 1
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: games
+          target: proficiencies.tools
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Extra Slot"
       rules: You gain an extra slot, allowing you to attune to one more ring or medallion item, but only
@@ -199,14 +668,37 @@ entries:
         threshold should not be anything worth more than 1 gold).
   - name: Commoner
     group: Backgrounds
-    proficiencies: 2 tools of choice, 1 skill.
+    proficiencies:
+      rules: 2 tools of choice, 1 skill.
+      automation:
+        choices:
+        - key: tools
+          label: Tool
+          type: tool
+          count: 2
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        effects:
+        - choice: tools
+          target: proficiencies.tools
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Fumble"
       rules: You can reroll 1 roll per rest without disadvantage or advantage, taking the new result regardless
         of the outcome.
   - name: Conduit
     group: Backgrounds
-    proficiencies: Religion.
+    proficiencies:
+      rules: Religion.
+      automation:
+        effects:
+        - add:
+            skills:
+              Religion: 1
     abilities:
     - name: "Ley-Line Tapping"
       rules: You may spend 2 rest dice during a rest to perform a ritual with up to three allies.
@@ -222,7 +714,46 @@ entries:
         restDice: 1
   - name: Courtier
     group: Backgrounds
-    proficiencies: "2 skills of choice and 1 tool or language of choice."
+    proficiencies:
+      rules: "2 skills of choice and 1 tool or language of choice."
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: tool
+            name: Tool
+          - id: language
+            name: Language
+          repeat: true
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: language
+        - key: skills
+          label: Skill
+          type: skill
+          count: 2
+        effects:
+        - choice: tools
+          target: proficiencies.tools
+        - choice: languages
+          target: proficiencies.languages
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Befuddle"
       rules: Once per long rest, you can reroll a natural 1 on a Charisma roll.
@@ -230,22 +761,145 @@ entries:
       rules: +1 to persuasion and insight checks.
   - name: "Coven Outcast"
     group: Backgrounds
-    proficiencies: 1 language of choice, 1 of religion, history, deception, medicine, or deception.
+    proficiencies:
+      rules: 1 language of choice, 1 of religion, history, deception, medicine, or deception.
+      automation:
+        choices:
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Religion
+            name: Religion
+          - id: History
+            name: History
+          - id: Deception
+            name: Deception
+          - id: Medicine
+            name: Medicine
+        effects:
+        - choice: languages
+          target: proficiencies.languages
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Secret Magics"
       rules: Learn a level 1 occult or mystic spell. You can spend 1 rest die or 1d4 health to cast it.
         It can be cast up to 1/2 your maximum level (rounded up) but this increases the rest dice or hp cost.
   - name: Criminal
     group: Backgrounds
-    proficiencies: Two of Thieves' tools, forgery kit, Poisoner's kit, jeweler's kit, Brewer's tools, stealth,
-      deception, or intimidation, 1 simple weapon.
+    proficiencies:
+      rules: Two of Thieves' tools, forgery kit, Poisoner's kit, jeweler's kit, Brewer's tools, stealth,
+        deception, or intimidation, 1 simple weapon.
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 2
+          options:
+          - id: Thieves' tools
+            name: Thieves' tools
+          - id: Forgery kit
+            name: Forgery kit
+          - id: Poisoner's kit
+            name: Poisoner's kit
+          - id: Jeweler's kit
+            name: Jeweler's kit
+          - id: Brewer's tools
+            name: Brewer's tools
+          - id: Stealth
+            name: Stealth
+            effects:
+              skills:
+                Stealth: 1
+          - id: Deception
+            name: Deception
+            effects:
+              skills:
+                Deception: 1
+          - id: Intimidation
+            name: Intimidation
+            effects:
+              skills:
+                Intimidation: 1
+        - key: weapons
+          label: Simple weapon
+          type: weapon
+          count: 1
+          weaponTypes:
+          - simple
+        effects:
+        - when:
+            choice: training
+            includes: Thieves' tools
+          proficiencies:
+            tools:
+            - Thieves' tools
+        - when:
+            choice: training
+            includes: Forgery kit
+          proficiencies:
+            tools:
+            - Forgery kit
+        - when:
+            choice: training
+            includes: Poisoner's kit
+          proficiencies:
+            tools:
+            - Poisoner's kit
+        - when:
+            choice: training
+            includes: Jeweler's kit
+          proficiencies:
+            tools:
+            - Jeweler's kit
+        - when:
+            choice: training
+            includes: Brewer's tools
+          proficiencies:
+            tools:
+            - Brewer's tools
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Premeditation"
       rules: You can spend a rest die during a short rest to grant yourself a +1d4 bonus to all skill
         checks made to commit a specific crime (subject to the GM) until your next rest.
   - name: "Cult Initiate"
     group: Backgrounds
-    proficiencies: 'Arcana and 1 of: history, religion, deception, persuasion, or intimidation.'
+    proficiencies:
+      rules: 'Arcana and 1 of: history, religion, deception, persuasion, or intimidation.'
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: History
+            name: History
+          - id: Religion
+            name: Religion
+          - id: Deception
+            name: Deception
+          - id: Persuasion
+            name: Persuasion
+          - id: Intimidation
+            name: Intimidation
+        effects:
+        - add:
+            skills:
+              Arcana: 1
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Lesser Words of Power"
       rules: |-
@@ -257,7 +911,18 @@ entries:
         * Increase range by 30/60 feet, or 30 feet if no spell attack is present.
   - name: "Curse-Bearer"
     group: Backgrounds
-    proficiencies: 1 skill of choice.
+    proficiencies:
+      rules: 1 skill of choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Fell Omen"
       rules: All necrotic damage you inflict is increased by 1.
@@ -265,7 +930,34 @@ entries:
       rules: Learn a damage-dealing cantrip. Change the damage type to necrotic.
   - name: Delver
     group: Backgrounds
-    proficiencies: "Jeweler’s tools and 2 of survival, nature, acrobatics, perception, sleight of hand, or investigation."
+    proficiencies:
+      rules: "Jeweler’s tools and 2 of survival, nature, acrobatics, perception, sleight of hand, or investigation."
+      automation:
+        proficiencies:
+          tools:
+          - Jeweler's tools
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Survival
+            name: Survival
+          - id: Nature
+            name: Nature
+          - id: Acrobatics
+            name: Acrobatics
+          - id: Perception
+            name: Perception
+          - id: Sleight of Hand
+            name: Sleight of Hand
+          - id: Investigation
+            name: Investigation
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Careful Step"
       rules: The first 5 feet of movement you make on your turn ignores difficult terrain and does not
@@ -276,7 +968,21 @@ entries:
       rules: -5 feet to movement speed.
   - name: Diplomat
     group: Backgrounds
-    proficiencies: Persuasion, history, 2 languages.
+    proficiencies:
+      rules: Persuasion, history, 2 languages.
+      automation:
+        choices:
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+        effects:
+        - add:
+            skills:
+              Persuasion: 1
+              History: 1
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Negotiation Skills"
       rules: |-
@@ -307,22 +1013,91 @@ entries:
                 sides: 8
   - name: Disciple
     group: Backgrounds
-    proficiencies: 2 weapons of choice, 1 of either athletics, acrobatics, Animal Handling, or survival, and
-      1 of either nature, religion, medicine, or history.
+    proficiencies:
+      rules: 2 weapons of choice, 1 of either athletics, acrobatics, Animal Handling, or survival, and
+        1 of either nature, religion, medicine, or history.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 2
+        - key: physical-skill
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Athletics
+            name: Athletics
+          - id: Acrobatics
+            name: Acrobatics
+          - id: Animal Handling
+            name: Animal Handling
+          - id: Survival
+            name: Survival
+        - key: lore-skill
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Nature
+            name: Nature
+          - id: Religion
+            name: Religion
+          - id: Medicine
+            name: Medicine
+          - id: History
+            name: History
+        effects:
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: physical-skill
+          target: skills
+          amount: 1
+        - choice: lore-skill
+          target: skills
+          amount: 1
     abilities:
     - name: "Seek Within"
       rules: Up to two times per long rest, but no more than once per rest, regain 1 of any class resource
         you possess, such as rest dice, sorcery points, Ki, uses of rage, etc.
   - name: Dissident
     group: Backgrounds
-    proficiencies: Simple weapons, 1 skill of choice, 1 tool of choice.
+    proficiencies:
+      rules: Simple weapons, 1 skill of choice, 1 tool of choice.
+      automation:
+        proficiencies:
+          weapons:
+          - Simple weapons
+        choices:
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Resist"
       rules: Once per long rest automatically treat a check made to resist constraint, hostility, oppression,
         or to cause dissent, distraction, or chaos as a minimum success (The minimum roll needed to succeed).
   - name: Doomsayer
     group: Backgrounds
-    proficiencies: Intimidation, history.
+    proficiencies:
+      rules: Intimidation, history.
+      automation:
+        effects:
+        - add:
+            skills:
+              Intimidation: 1
+              History: 1
     abilities:
     - name: "It Gets Worse!"
       rules: Once per long rest, your foretold doom comes true, and a bad situation suddenly becomes
@@ -344,7 +1119,14 @@ entries:
             advantage: true
   - name: "Eldritch Witness"
     group: Backgrounds
-    proficiencies: Insight, perception.
+    proficiencies:
+      rules: Insight, perception.
+      automation:
+        effects:
+        - add:
+            skills:
+              Insight: 1
+              Perception: 1
     abilities:
     - name: "Disturbed"
       rules: Gain a -1 penalty to all mental saves. Reduce all incoming psychic damage by 1.
@@ -352,15 +1134,89 @@ entries:
       rules: You can reroll one save per rest.
   - name: Empath
     group: Backgrounds
-    proficiencies: Insight, 2 languages.
+    proficiencies:
+      rules: Insight, 2 languages.
+      automation:
+        choices:
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+        effects:
+        - add:
+            skills:
+              Insight: 1
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Vast Soul"
       rules: You can gain a +1d4 bonus to checks made to understand other creatures and their intents. This
         can be done up to as many times per long rest as your Wisdom and Charisma bonuses combined -2 (min 1).
   - name: Errant Knight
     group: Backgrounds
-    proficiencies: 'Light and medium armor, History, as well as 1 of: heavy armor, light and heavy shields,
-      3 martial weapons, persuasion, Animal Handling, or insight.'
+    proficiencies:
+      rules: 'Light and medium armor, History, as well as 1 of: heavy armor, light and heavy shields,
+        3 martial weapons, persuasion, Animal Handling, or insight.'
+      automation:
+        proficiencies:
+          armor:
+          - Light armor
+          - Medium armor
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: Heavy armor
+            name: Heavy armor
+          - id: shields
+            name: Light and heavy shields
+          - id: martial-weapons
+            name: Three martial weapons
+          - id: Persuasion
+            name: Persuasion
+            effects:
+              skills:
+                Persuasion: 1
+          - id: Animal Handling
+            name: Animal Handling
+            effects:
+              skills:
+                Animal Handling: 1
+          - id: Insight
+            name: Insight
+            effects:
+              skills:
+                Insight: 1
+        - key: martial-weapons
+          label: Martial weapon
+          type: weapon
+          count: 3
+          perChoice:
+            choice: training
+            includes: martial-weapons
+          weaponTypes:
+          - martial
+        effects:
+        - add:
+            skills:
+              History: 1
+        - when:
+            choice: training
+            includes: Heavy armor
+          proficiencies:
+            armor:
+            - Heavy armor
+        - when:
+            choice: training
+            includes: shields
+          proficiencies:
+            armor:
+            - Light shields
+            - Heavy shields
+        - choice: martial-weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Dueling Wound"
       rules: |-
@@ -374,7 +1230,30 @@ entries:
         This can clear guilt or prove trustworthiness.
   - name: Exile
     group: Backgrounds
-    proficiencies: 1 skill of choice. 1 weapon of choice. 1 language.
+    proficiencies:
+      rules: 1 skill of choice. 1 weapon of choice. 1 language.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Endeavor"
       rules: You may choose to burn all your remaining rest dice to gain double advantage on a roll once per
@@ -382,20 +1261,116 @@ entries:
         die to use this ability.
   - name: Expert
     group: Backgrounds
-    proficiencies: Expertise with 1 skill of choice.
+    proficiencies:
+      rules: Expertise with 1 skill of choice.
+      automation:
+        choices:
+        - key: expertise
+          label: Skill expertise
+          type: skill
+          count: 1
+        effects:
+        - choice: expertise
+          target: skills
+          amount: 2
     abilities:
     - name: "Experience"
       rules: You can spend a rest die to grant a skill check a 1d4 bonus. On a success, the rest die is
         not lost.
   - name: Farmhand
     group: Backgrounds
-    proficiencies: 1 tool of choice or athletics, as well as 1 from either Animal Handling, survival, or nature.
+    proficiencies:
+      rules: 1 tool of choice or athletics, as well as 1 from either Animal Handling, survival, or nature.
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: tool
+            name: One tool
+          - id: Athletics
+            name: Athletics
+            effects:
+              skills:
+                Athletics: 1
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training
+            includes: tool
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Animal Handling
+            name: Animal Handling
+          - id: Survival
+            name: Survival
+          - id: Nature
+            name: Nature
+        effects:
+        - choice: tools
+          target: proficiencies.tools
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Hearty"
       rules: +1 Constitution. Always heal 1d4 health and remake 1 save against a disease when entering a rest.
   - name: Follower
     group: Backgrounds
-    proficiencies: Religion and 1 instrument, tool, or language of choice.
+    proficiencies:
+      rules: Religion and 1 instrument, tool, or language of choice.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: instrument
+            name: Instrument
+          - id: tool
+            name: Tool
+          - id: language
+            name: Language
+          repeat: true
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: instrument
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: language
+        effects:
+        - add:
+            skills:
+              Religion: 1
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: tools
+          target: proficiencies.tools
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Mantra"
       rules: When you roll a natural 20 on a meaningful religion check, you assemble a fragment of a mantra.
@@ -403,7 +1378,33 @@ entries:
         You cannot have more than 3 mantras.
   - name: "Fortune Teller"
     group: Backgrounds
-    proficiencies: Insight, set of cards, 2 of arcana, history, performance, or religion.
+    proficiencies:
+      rules: Insight, set of cards, 2 of arcana, history, performance, or religion.
+      automation:
+        proficiencies:
+          tools:
+          - Set of cards
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: History
+            name: History
+          - id: Performance
+            name: Performance
+          - id: Religion
+            name: Religion
+        effects:
+        - add:
+            skills:
+              Insight: 1
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Reading"
       rules: |-
@@ -417,7 +1418,29 @@ entries:
         You can perform a reading for yourself, but the DC is increased to 16. A character cannot benefit from a reading more than once per rest.
   - name: Fraud
     group: Backgrounds
-    proficiencies: Forgery kit, disguise set, 1 of performance, persuasion or deception.
+    proficiencies:
+      rules: Forgery kit, disguise set, 1 of performance, persuasion or deception.
+      automation:
+        proficiencies:
+          tools:
+          - Forgery kit
+          - Disguise set
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Performance
+            name: Performance
+          - id: Persuasion
+            name: Persuasion
+          - id: Deception
+            name: Deception
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Hello, My Name Is"
       rules: When you directly, successfully, and meaningfully deceive a group or person as to your
@@ -425,13 +1448,100 @@ entries:
         bonus - 2 (min 1).
   - name: "Free Thinker"
     group: Backgrounds
-    proficiencies: 1 skill or tool of your choice.
+    proficiencies:
+      rules: 1 skill or tool of your choice.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: skill
+            name: Skill
+          - id: tool
+            name: Tool
+          repeat: true
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: skill
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Unpredictable"
       rules: You gain a +1 bonus to skill checks you are not proficient with.
   - name: Freeloader
     group: Backgrounds
-    proficiencies: 1 tool, game set, vehicle, or instrument of choice.
+    proficiencies:
+      rules: 1 tool, game set, vehicle, or instrument of choice.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: tool
+            name: Tool
+          - id: game
+            name: Game
+          - id: vehicle
+            name: Vehicle
+          - id: instrument
+            name: Instrument
+          repeat: true
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        - key: games
+          label: Game
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: game
+        - key: vehicles
+          label: Vehicle
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: vehicle
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: instrument
+        effects:
+        - choice: tools
+          target: proficiencies.tools
+        - choice: games
+          target: proficiencies.tools
+        - choice: vehicles
+          target: proficiencies.tools
+        - choice: instruments
+          target: proficiencies.tools
     abilities:
     - name: "Gift Keeping"
       rules: Once per long rest, you can gain a free item from wishful benefactors, through frugality,
@@ -443,7 +1553,31 @@ entries:
         Party has a +1d4 bonus to find safety and shelter so long as you assist in any of the associated rolls.
   - name: Gambler
     group: Backgrounds
-    proficiencies: '1 game set, 2 of: sleight of hand, deception, or insight.'
+    proficiencies:
+      rules: '1 game set, 2 of: sleight of hand, deception, or insight.'
+      automation:
+        choices:
+        - key: games
+          label: Game set
+          type: text
+          count: 1
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Sleight of Hand
+            name: Sleight of Hand
+          - id: Deception
+            name: Deception
+          - id: Insight
+            name: Insight
+        effects:
+        - choice: games
+          target: proficiencies.tools
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Raise the Stakes"
       rules: |-
@@ -471,14 +1605,52 @@ entries:
         GM to reroll, allowing you to choose which outcome to go with.
   - name: "Gifted Soul"
     group: Backgrounds
-    proficiencies: Expertise with Insight, and proficiency with one from arcana, or religion.
+    proficiencies:
+      rules: Expertise with Insight, and proficiency with one from arcana, or religion.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: Religion
+            name: Religion
+        effects:
+        - add:
+            skills:
+              Insight: 2
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Mark of Destiny"
       rules: Gain the ability to cast an oath or mystic cantrip, using Wisdom or Charisma as the casting
         attribute.
   - name: Guard
     group: Backgrounds
-    proficiencies: 1 martial weapon of choice, investigation, light armor, athletics.
+    proficiencies:
+      rules: 1 martial weapon of choice, investigation, light armor, athletics.
+      automation:
+        proficiencies:
+          armor:
+          - Light armor
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          weaponTypes:
+          - martial
+        effects:
+        - add:
+            skills:
+              Investigation: 1
+              Athletics: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Got Your Back"
       rules: Once per long rest, gain the ability to call an ally or other friendly npc not engaged in
@@ -486,14 +1658,51 @@ entries:
         as backup (subject to the GM. This is a narrative ability as much as a combat ability).
   - name: Heretic
     group: Backgrounds
-    proficiencies: Choose two of religion, history, deception, and intimidation.
+    proficiencies:
+      rules: Choose two of religion, history, deception, and intimidation.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Religion
+            name: Religion
+          - id: History
+            name: History
+          - id: Deception
+            name: Deception
+          - id: Intimidation
+            name: Intimidation
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Heresy"
       rules: Learn an occult cantrip. Use Intelligence or Wisdom as the casting attribute. Once per rest, gain
         advantage on a check made to uncover secrets or forbidden knowledge.
   - name: Hermit
     group: Backgrounds
-    proficiencies: Nature, insight, herbalist's kit, 1 instrument of choice.
+    proficiencies:
+      rules: Nature, insight, herbalist's kit, 1 instrument of choice.
+      automation:
+        proficiencies:
+          tools:
+          - Herbalist's kit
+        choices:
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+        effects:
+        - add:
+            skills:
+              Nature: 1
+              Insight: 1
+        - choice: instruments
+          target: proficiencies.tools
     abilities:
     - name: "Pipe-Weed Mixing"
       rules: You can attempt to blend special pipe-weed during a long rest. Make a herbalist's kit
@@ -505,7 +1714,32 @@ entries:
       rules: Gain a +1 bonus to a mental skill of your choice.
   - name: Hooligan
     group: Backgrounds
-    proficiencies: "Intimidation and 1 of athletics, performance, survival, sleight of hand, or deception."
+    proficiencies:
+      rules: "Intimidation and 1 of athletics, performance, survival, sleight of hand, or deception."
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Athletics
+            name: Athletics
+          - id: Performance
+            name: Performance
+          - id: Survival
+            name: Survival
+          - id: Sleight of Hand
+            name: Sleight of Hand
+          - id: Deception
+            name: Deception
+        effects:
+        - add:
+            skills:
+              Intimidation: 1
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Lucky Hook"
       rules: Roll a 1d20 when landing an unblocked unarmed strike. On a 20, the target of the unarmed strike
@@ -514,7 +1748,84 @@ entries:
       rules: Gain a +1 bonus to Constitution saves and checks.
   - name: Host
     group: Backgrounds
-    proficiencies: 2 of a skill, weapon, tool, instrument, game set, or language of choice in any combination.
+    proficiencies:
+      rules: 2 of a skill, weapon, tool, instrument, game set, or language of choice in any combination.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 2
+          options:
+          - id: skill
+            name: Skill
+          - id: weapon
+            name: Weapon
+          - id: tool
+            name: Tool
+          - id: instrument
+            name: Instrument
+          - id: game
+            name: Game
+          - id: language
+            name: Language
+          repeat: true
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: skill
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: weapon
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: instrument
+        - key: games
+          label: Game
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: game
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: language
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: tools
+          target: proficiencies.tools
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: games
+          target: proficiencies.tools
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Enhanced Constitution"
       rules: +7 max HP.
@@ -522,7 +1833,31 @@ entries:
       rules: -1 to Wisdom and Dexterity based skill checks.
   - name: Hunter
     group: Backgrounds
-    proficiencies: Simple bows, survival, 1 of Animal Handling, nature, or perception.
+    proficiencies:
+      rules: Simple bows, survival, 1 of Animal Handling, nature, or perception.
+      automation:
+        proficiencies:
+          weapons:
+          - Simple bows
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Animal Handling
+            name: Animal Handling
+          - id: Nature
+            name: Nature
+          - id: Perception
+            name: Perception
+        effects:
+        - add:
+            skills:
+              Survival: 1
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "The Hunt"
       rules: If you capture or kill a creature that you have spent any rest dice to pursue or track since
@@ -532,13 +1867,56 @@ entries:
         a target. Lasts until the next rest.
   - name: Inspector
     group: Backgrounds
-    proficiencies: Investigation, insight, perception.
+    proficiencies:
+      rules: Investigation, insight, perception.
+      automation:
+        effects:
+        - add:
+            skills:
+              Investigation: 1
+              Insight: 1
+              Perception: 1
     abilities:
     - name: "One Step Ahead"
       rules: Act in the surprise round if any of the enemies are backstabbers or betrayers.
   - name: Laborer
     group: Backgrounds
-    proficiencies: 1 tool or vehicle, athletics.
+    proficiencies:
+      rules: 1 tool or vehicle, athletics.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: tool
+            name: Tool
+          - id: vehicle
+            name: Vehicle
+          repeat: true
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        - key: vehicles
+          label: Vehicle
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: vehicle
+        effects:
+        - add:
+            skills:
+              Athletics: 1
+        - choice: tools
+          target: proficiencies.tools
+        - choice: vehicles
+          target: proficiencies.tools
     abilities:
     - name: "Hardy"
       rules: |-
@@ -573,15 +1951,111 @@ entries:
           str: 1
   - name: "Latent Prophet"
     group: Backgrounds
-    proficiencies: 1 of religion, intimidation, insight, perception, or performance. 1 language of choice.
+    proficiencies:
+      rules: 1 of religion, intimidation, insight, perception, or performance. 1 language of choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Religion
+            name: Religion
+          - id: Intimidation
+            name: Intimidation
+          - id: Insight
+            name: Insight
+          - id: Perception
+            name: Perception
+          - id: Performance
+            name: Performance
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Destiny"
       rules: Once per rest, you can reroll any character's d20 roll, so long as you can see the character.
         You cannot do this for yourself.
   - name: "Lesser Heir"
     group: Backgrounds
-    proficiencies: '2 of: a skill of choice, a martial weapon of choice, an instrument and game kit of choice.
-      Also 1 of persuasion, insight, or deception.'
+    proficiencies:
+      rules: '2 of: a skill of choice, a martial weapon of choice, an instrument and game kit of choice.
+        Also 1 of persuasion, insight, or deception.'
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 2
+          options:
+          - id: skill
+            name: One skill
+          - id: martial-weapons
+            name: One martial weapon
+          - id: recreation
+            name: One instrument and one game set
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+          perChoice:
+            choice: training
+            includes: skill
+        - key: martial-weapons
+          label: Martial weapon
+          type: weapon
+          count: 1
+          perChoice:
+            choice: training
+            includes: martial-weapons
+          weaponTypes:
+          - martial
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: recreation
+        - key: games
+          label: Game set
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: recreation
+        - key: social-skill
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Persuasion
+            name: Persuasion
+          - id: Insight
+            name: Insight
+          - id: Deception
+            name: Deception
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: martial-weapons
+          target: proficiencies.weapons
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: games
+          target: proficiencies.tools
+        - choice: social-skill
+          target: skills
+          amount: 1
     abilities:
     - name: "Administrative Wit"
       rules: You gain a +1 bonus to rolls for any kind of planning or preparation type activity
@@ -593,13 +2067,42 @@ entries:
         be done once per long rest.
   - name: "Lone Wanderer"
     group: Backgrounds
-    proficiencies: Insight, survival.
+    proficiencies:
+      rules: Insight, survival.
+      automation:
+        effects:
+        - add:
+            skills:
+              Insight: 1
+              Survival: 1
     abilities:
     - name: "Push On"
       rules: You may ignore 1 death dealing blow per long rest.
   - name: Madman
     group: Backgrounds
-    proficiencies: Choose 3 of arcana, deception, intimidation, insight, or performance.
+    proficiencies:
+      rules: Choose 3 of arcana, deception, intimidation, insight, or performance.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 3
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: Deception
+            name: Deception
+          - id: Intimidation
+            name: Intimidation
+          - id: Insight
+            name: Insight
+          - id: Performance
+            name: Performance
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Chaos"
       rules: Once per long rest, gain advantage on checks, saves, and attacks made to execute stupid ideas (subject
@@ -608,7 +2111,14 @@ entries:
       rules: -1 to Intelligence or Wisdom.
   - name: "Mage Apprentice"
     group: Backgrounds
-    proficiencies: Arcana, history.
+    proficiencies:
+      rules: Arcana, history.
+      automation:
+        effects:
+        - add:
+            skills:
+              Arcana: 1
+              History: 1
     abilities:
     - name: "Arcane Training"
       rules: Gain the ability to cast an arcane cantrip, using Intelligence or Charisma as the casting
@@ -617,8 +2127,67 @@ entries:
       rules: Gain a +1 bonus to Wisdom saves.
   - name: "Mana-Burn Survivor"
     group: Backgrounds
-    proficiencies: 'Choose either 2 proficiencies or 1 expertise from: arcana, medicine, survival, deception,
-      insight, intimidation.'
+    proficiencies:
+      rules: 'Choose either 2 proficiencies or 1 expertise from: arcana, medicine, survival, deception,
+        insight, intimidation.'
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: proficiency
+            name: Two skill proficiencies
+          - id: expertise
+            name: One skill expertise
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: Medicine
+            name: Medicine
+          - id: Survival
+            name: Survival
+          - id: Deception
+            name: Deception
+          - id: Insight
+            name: Insight
+          - id: Intimidation
+            name: Intimidation
+          when:
+            choice: training
+            includes: proficiency
+        - key: expertise
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: Medicine
+            name: Medicine
+          - id: Survival
+            name: Survival
+          - id: Deception
+            name: Deception
+          - id: Insight
+            name: Insight
+          - id: Intimidation
+            name: Intimidation
+          when:
+            choice: training
+            includes: expertise
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: expertise
+          target: skills
+          amount: 2
     abilities:
     - name: "Arcane Adaptation"
       rules: Reduce all incoming lightning, psychic, radiant, and force damage by 1 (min 1).
@@ -635,7 +2204,14 @@ entries:
         restDiceMinimum: 1
   - name: "Marsh Dweller"
     group: Backgrounds
-    proficiencies: Survival, nature.
+    proficiencies:
+      rules: Survival, nature.
+      automation:
+        effects:
+        - add:
+            skills:
+              Survival: 1
+              Nature: 1
     abilities:
     - name: "Swamp Fungus"
       rules: -1 to Constitution. +1 to Wisdom.
@@ -643,15 +2219,107 @@ entries:
       rules: Ignore the first 5 feet of difficult terrain.
   - name: Mercenary
     group: Backgrounds
-    proficiencies: Choose 3 of light armor, medium armor, light shields, 3 simple weapons, 2 martial weapons,
-      athletics, survival.
+    proficiencies:
+      rules: Choose 3 of light armor, medium armor, light shields, 3 simple weapons, 2 martial weapons,
+        athletics, survival.
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 3
+          options:
+          - id: Light armor
+            name: Light armor
+          - id: Medium armor
+            name: Medium armor
+          - id: Light shields
+            name: Light shields
+          - id: simple-weapons
+            name: Three simple weapons
+          - id: martial-weapons
+            name: Two martial weapons
+          - id: Athletics
+            name: Athletics
+            effects:
+              skills:
+                Athletics: 1
+          - id: Survival
+            name: Survival
+            effects:
+              skills:
+                Survival: 1
+        - key: simple-weapons
+          label: Simple weapon
+          type: weapon
+          count: 3
+          perChoice:
+            choice: training
+            includes: simple-weapons
+          weaponTypes:
+          - simple
+        - key: martial-weapons
+          label: Martial weapon
+          type: weapon
+          count: 2
+          perChoice:
+            choice: training
+            includes: martial-weapons
+          weaponTypes:
+          - martial
+        effects:
+        - when:
+            choice: training
+            includes: Light armor
+          proficiencies:
+            armor:
+            - Light armor
+        - when:
+            choice: training
+            includes: Medium armor
+          proficiencies:
+            armor:
+            - Medium armor
+        - when:
+            choice: training
+            includes: Light shields
+          proficiencies:
+            armor:
+            - Light shields
+        - choice: simple-weapons
+          target: proficiencies.weapons
+        - choice: martial-weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Call It"
       rules: |-
         Immediately make a tactical call for the party once per long rest. You and your allies within hearing gain a +1d4 bonus to all rolls made in accordance with the plan until the end of your next turn. If the plan fails, lose 1 rest die, or suffer 1 fatigue damage if at 0 rest dice.
   - name: Merchant
     group: Backgrounds
-    proficiencies: Persuasion, scribe's tools, 2 languages, 1 skill of choice.
+    proficiencies:
+      rules: Persuasion, scribe's tools, 2 languages, 1 skill of choice.
+      automation:
+        proficiencies:
+          tools:
+          - Scribe's tools
+        choices:
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        effects:
+        - add:
+            skills:
+              Persuasion: 1
+        - choice: languages
+          target: proficiencies.languages
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Hustle"
       rules: |-
@@ -678,8 +2346,77 @@ entries:
               advantage: true
   - name: Militia
     group: Backgrounds
-    proficiencies: Choose 3 of light armor, medium armor, light shields, 2 martial weapons, 3 simple weapons,
-      survival, athletics.
+    proficiencies:
+      rules: Choose 3 of light armor, medium armor, light shields, 2 martial weapons, 3 simple weapons,
+        survival, athletics.
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 3
+          options:
+          - id: Light armor
+            name: Light armor
+          - id: Medium armor
+            name: Medium armor
+          - id: Light shields
+            name: Light shields
+          - id: simple-weapons
+            name: Three simple weapons
+          - id: martial-weapons
+            name: Two martial weapons
+          - id: Athletics
+            name: Athletics
+            effects:
+              skills:
+                Athletics: 1
+          - id: Survival
+            name: Survival
+            effects:
+              skills:
+                Survival: 1
+        - key: simple-weapons
+          label: Simple weapon
+          type: weapon
+          count: 3
+          perChoice:
+            choice: training
+            includes: simple-weapons
+          weaponTypes:
+          - simple
+        - key: martial-weapons
+          label: Martial weapon
+          type: weapon
+          count: 2
+          perChoice:
+            choice: training
+            includes: martial-weapons
+          weaponTypes:
+          - martial
+        effects:
+        - when:
+            choice: training
+            includes: Light armor
+          proficiencies:
+            armor:
+            - Light armor
+        - when:
+            choice: training
+            includes: Medium armor
+          proficiencies:
+            armor:
+            - Medium armor
+        - when:
+            choice: training
+            includes: Light shields
+          proficiencies:
+            armor:
+            - Light shields
+        - choice: simple-weapons
+          target: proficiencies.weapons
+        - choice: martial-weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Drill"
       rules: During a long rest, you can choose to train with any number of individuals up to your Wisdom bonus
@@ -687,7 +2424,18 @@ entries:
         ally you trained with a 1d4 bonus to a damage roll, a save, or a skill check as a free action.
   - name: Miner
     group: Backgrounds
-    proficiencies: Picks and pickaxes, athletics.
+    proficiencies:
+      rules: Pick, Two-Handed Pickaxe, War Pick, and athletics.
+      automation:
+        proficiencies:
+          weapons:
+          - Pick
+          - Two-Handed Pickaxe
+          - War Pick
+        effects:
+        - add:
+            skills:
+              Athletics: 1
     abilities:
     - name: "Bad Lungs"
       rules: -1 Constitution. -1 max HP.
@@ -698,8 +2446,67 @@ entries:
         purpose, make, and mineral richness of caves, digs, mineral veins, and tunnels.
   - name: Minstrel
     group: Backgrounds
-    proficiencies: 1 of performance or acrobatics, expertise with 1 tool, 2 languages, and instrument or game
-      kit of your choice.
+    proficiencies:
+      rules: 1 of performance or acrobatics, expertise with 1 tool, 2 languages, and instrument or game
+        kit of your choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Performance
+            name: Performance
+          - id: Acrobatics
+            name: Acrobatics
+        - key: expert-tools
+          label: Tool expertise
+          type: tool
+          count: 1
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+        - key: training-kind
+          label: Instrument or game set
+          type: select
+          count: 1
+          options:
+          - id: instrument
+            name: instrument
+          - id: game
+            name: game
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: instrument
+        - key: games
+          label: Game
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: game
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: expert-tools
+          target: proficiencies.tools
+          suffix: ' (expertise)'
+        - choice: languages
+          target: proficiencies.languages
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: games
+          target: proficiencies.tools
+        notes:
+        - Tool expertise records the chosen tool with its authored expertise label. Numerical tool expertise
+          remains manual; equipment has no tool-rank contract.
     abilities:
     - name: "Showtime"
       rules: You can spend a rest die during a short rest to gain 3 points of wit that are lost at the end
@@ -707,8 +2514,32 @@ entries:
         check.
   - name: "Mountain Dweller"
     group: Backgrounds
-    proficiencies: Athletics and 1 of either stoneworker tools, jeweler's tools, brewer's tools, herbalist's
-      kit, or cook's utensils.
+    proficiencies:
+      rules: Athletics and 1 of either stoneworker tools, jeweler's tools, brewer's tools, herbalist's
+        kit, or cook's utensils.
+      automation:
+        choices:
+        - key: tools
+          label: Tool
+          type: select
+          count: 1
+          options:
+          - id: Stoneworker tools
+            name: Stoneworker tools
+          - id: Jeweler's tools
+            name: Jeweler's tools
+          - id: Brewer's tools
+            name: Brewer's tools
+          - id: Herbalist's kit
+            name: Herbalist's kit
+          - id: Cook's utensils
+            name: Cook's utensils
+        effects:
+        - add:
+            skills:
+              Athletics: 1
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Firm Footing"
       rules: +1 to physical saves so long as you have not moved more than 5 feet since the start of your
@@ -717,7 +2548,25 @@ entries:
       rules: +3 max HP.
   - name: Mutant
     group: Backgrounds
-    proficiencies: 2 of survival, stealth, or intimidation.
+    proficiencies:
+      rules: 2 of survival, stealth, or intimidation.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Survival
+            name: Survival
+          - id: Stealth
+            name: Stealth
+          - id: Intimidation
+            name: Intimidation
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Mutation"
       rules: |-
@@ -736,14 +2585,44 @@ entries:
       rules: -1 to Charisma.
   - name: "Mystic Pupil"
     group: Backgrounds
-    proficiencies: 3 of nature, Animal Handling, arcana, history, insight, or deception.
+    proficiencies:
+      rules: 3 of nature, Animal Handling, arcana, history, insight, or deception.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 3
+          options:
+          - id: Nature
+            name: Nature
+          - id: Animal Handling
+            name: Animal Handling
+          - id: Arcana
+            name: Arcana
+          - id: History
+            name: History
+          - id: Insight
+            name: Insight
+          - id: Deception
+            name: Deception
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Mystic Art"
       rules: Gain the ability to cast a mystic cantrip, using your Wisdom or Charisma as the casting modifier.
         You may use Dexterity if the cantrip has only somatic components.
   - name: "Necromancer's Apprentice"
     group: Backgrounds
-    proficiencies: Arcana.
+    proficiencies:
+      rules: Arcana.
+      automation:
+        effects:
+        - add:
+            skills:
+              Arcana: 1
     abilities:
     - name: "Necromancer's Inquiry"
       rules: |-
@@ -753,8 +2632,88 @@ entries:
         At 7th character level, the hp and fatigue costs are removed entirely and the ritual takes 10 minutes.
   - name: Noble
     group: Backgrounds
-    proficiencies: Choose 4 of persuasion, 2 languages, deception, intimidation, 3 martial weapons, light armor,
-      medium armor, heavy armor, light shields.
+    proficiencies:
+      rules: Choose 4 of persuasion, 2 languages, deception, intimidation, 3 martial weapons, light armor,
+        medium armor, heavy armor, light shields.
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 4
+          options:
+          - id: Persuasion
+            name: Persuasion
+            effects:
+              skills:
+                Persuasion: 1
+          - id: languages
+            name: Two languages
+          - id: Deception
+            name: Deception
+            effects:
+              skills:
+                Deception: 1
+          - id: Intimidation
+            name: Intimidation
+            effects:
+              skills:
+                Intimidation: 1
+          - id: martial-weapons
+            name: Three martial weapons
+          - id: Light armor
+            name: Light armor
+          - id: Medium armor
+            name: Medium armor
+          - id: Heavy armor
+            name: Heavy armor
+          - id: Light shields
+            name: Light shields
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+          perChoice:
+            choice: training
+            includes: languages
+        - key: martial-weapons
+          label: Martial weapon
+          type: weapon
+          count: 3
+          perChoice:
+            choice: training
+            includes: martial-weapons
+          weaponTypes:
+          - martial
+        effects:
+        - when:
+            choice: training
+            includes: Light armor
+          proficiencies:
+            armor:
+            - Light armor
+        - when:
+            choice: training
+            includes: Medium armor
+          proficiencies:
+            armor:
+            - Medium armor
+        - when:
+            choice: training
+            includes: Heavy armor
+          proficiencies:
+            armor:
+            - Heavy armor
+        - when:
+            choice: training
+            includes: Light shields
+          proficiencies:
+            armor:
+            - Light shields
+        - choice: languages
+          target: proficiencies.languages
+        - choice: martial-weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Inheritance"
       rules: You begin the game with any kind of non-magical weapon or piece of armor of your choice, as
@@ -763,7 +2722,31 @@ entries:
       rules: You gain a +2 bonus on speech checks made when addressing crowds.
   - name: Nomad
     group: Backgrounds
-    proficiencies: 1 instrument of choice, 1 of nature, Animal Handling, or survival.
+    proficiencies:
+      rules: 1 instrument of choice, 1 of nature, Animal Handling, or survival.
+      automation:
+        choices:
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Nature
+            name: Nature
+          - id: Animal Handling
+            name: Animal Handling
+          - id: Survival
+            name: Survival
+        effects:
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Salt of the Earth"
       rules: +3 max hp.
@@ -771,8 +2754,64 @@ entries:
       rules: +5 feet to your movement speed.
   - name: Northlander
     group: Backgrounds
-    proficiencies: Hand-axe, and 1 of survival, athletics, intimidation, Animal Handling, round shield, Hunting
-      bow, or Brewer's tools.
+    proficiencies:
+      rules: Hand-axe, and 1 of survival, athletics, intimidation, Animal Handling, round shield, Hunting
+        bow, or Brewer's tools.
+      automation:
+        proficiencies:
+          weapons:
+          - Hand-Axe
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: Survival
+            name: Survival
+            effects:
+              skills:
+                Survival: 1
+          - id: Athletics
+            name: Athletics
+            effects:
+              skills:
+                Athletics: 1
+          - id: Intimidation
+            name: Intimidation
+            effects:
+              skills:
+                Intimidation: 1
+          - id: Animal Handling
+            name: Animal Handling
+            effects:
+              skills:
+                Animal Handling: 1
+          - id: Round Shield
+            name: Round Shield
+          - id: Hunting Bow
+            name: Hunting Bow
+          - id: Brewer's tools
+            name: Brewer's tools
+        effects:
+        - when:
+            choice: training
+            includes: Round Shield
+          proficiencies:
+            armor:
+            - Round Shield
+        - when:
+            choice: training
+            includes: Hunting Bow
+          proficiencies:
+            weapons:
+            - Hunting Bow
+        - when:
+            choice: training
+            includes: Brewer's tools
+          proficiencies:
+            tools:
+            - Brewer's tools
     abilities:
     - name: "Axe-Throwing"
       rules: Your thrown weapon range is increased by 20/40 feet.
@@ -780,7 +2819,25 @@ entries:
       rules: You have resistance to cold damage.
   - name: "Occult Seer"
     group: Backgrounds
-    proficiencies: 1 of arcana, religion, or insight.
+    proficiencies:
+      rules: 1 of arcana, religion, or insight.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: Religion
+            name: Religion
+          - id: Insight
+            name: Insight
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Occult Insight"
       rules: Gain a +1 bonus to insight checks.
@@ -789,14 +2846,81 @@ entries:
         the GM).
   - name: Oracle
     group: Backgrounds
-    proficiencies: Religion, history.
+    proficiencies:
+      rules: Religion, history.
+      automation:
+        effects:
+        - add:
+            skills:
+              Religion: 1
+              History: 1
     abilities:
     - name: "Foretell"
       rules: After a long rest, roll 3d20. Choose one from the list. You can replace any roll until your next
         long rest with the outcome of the chosen dice.
   - name: Outcast
     group: Backgrounds
-    proficiencies: 1 skill, tool, weapon group, or shield type.
+    proficiencies:
+      rules: 1 skill, tool, weapon group, or shield type.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 1
+          options:
+          - id: skill
+            name: Skill
+          - id: tool
+            name: Tool
+          - id: weapon-group
+            name: Weapon Group
+          - id: shield
+            name: Shield
+          repeat: true
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: skill
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: tool
+        - key: weapon-groups
+          label: Weapon Group
+          type: weapon-group
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: weapon-group
+        - key: shields
+          label: Shield type
+          type: select
+          count: 1
+          options:
+          - id: Light shields
+            name: Light shields
+          - id: Heavy shields
+            name: Heavy shields
+          perChoice:
+            choice: training-kind
+            includes: shield
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: tools
+          target: proficiencies.tools
+        - choice: weapon-groups
+          target: weaponGroups
+        - choice: shields
+          target: proficiencies.armor
     abilities:
     - name: "Do Better"
       rules: 'If your race offers you an ability that has a number of uses per rest or per long rest, it
@@ -806,7 +2930,33 @@ entries:
       rules: If your race offers you a choice from a list, take another.
   - name: "Outlander Sage"
     group: Backgrounds
-    proficiencies: 1 weapon of choice, 2 languages of choice, 1 tool, insight, medicine.
+    proficiencies:
+      rules: 1 weapon of choice, 2 languages of choice, 1 tool, insight, medicine.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+        effects:
+        - add:
+            skills:
+              Insight: 1
+              Medicine: 1
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: languages
+          target: proficiencies.languages
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Old-World Remedies"
       rules: |-
@@ -847,20 +2997,74 @@ entries:
             rollBonus: 1
   - name: "Pearl Diver"
     group: Backgrounds
-    proficiencies: Athletics, nature, investigation.
+    proficiencies:
+      rules: Athletics, nature, investigation.
+      automation:
+        effects:
+        - add:
+            skills:
+              Athletics: 1
+              Nature: 1
+              Investigation: 1
     abilities:
     - name: "Lung Capacity"
       rules: Ignore one instance of fatigue damage up to twice per rest.
   - name: Philosopher
     group: Backgrounds
-    proficiencies: 2 Wisdom or Intelligence skills of choice, persuasion.
+    proficiencies:
+      rules: 2 Wisdom or Intelligence skills of choice, persuasion.
+      automation:
+        choices:
+        - key: skills
+          label: Wisdom or Intelligence skill
+          type: select
+          count: 2
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: History
+            name: History
+          - id: Investigation
+            name: Investigation
+          - id: Nature
+            name: Nature
+          - id: Religion
+            name: Religion
+          - id: Mechanism
+            name: Mechanism
+          - id: Animal Handling
+            name: Animal Handling
+          - id: Insight
+            name: Insight
+          - id: Medicine
+            name: Medicine
+          - id: Perception
+            name: Perception
+          - id: Survival
+            name: Survival
+        effects:
+        - add:
+            skills:
+              Persuasion: 1
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Wise Words"
       rules: Once per long rest, giving wise guidance can restore 1 rest die to an ally (subject to the
         GM).
   - name: Physician
     group: Backgrounds
-    proficiencies: Healer's kit, medicine.
+    proficiencies:
+      rules: Healer's kit, medicine.
+      automation:
+        proficiencies:
+          tools:
+          - Healer's kit
+        effects:
+        - add:
+            skills:
+              Medicine: 1
     abilities:
     - name: "Heal the Injured"
       rules: During a rest, you may spend 1 rest die to make a DC 14 healer's tools check for every
@@ -868,8 +3072,53 @@ entries:
         for 1 instead.
   - name: "Plague Doctor"
     group: Backgrounds
-    proficiencies: 1 of healer's kit, herbalist's kit, or Alchemist's kit. 1 of medicine, nature, or survival.
-      And 1 of history, religion, or arcana.
+    proficiencies:
+      rules: 1 of healer's kit, herbalist's kit, or Alchemist's kit. 1 of medicine, nature, or survival.
+        And 1 of history, religion, or arcana.
+      automation:
+        choices:
+        - key: tools
+          label: Tool
+          type: select
+          count: 1
+          options:
+          - id: Healer's kit
+            name: Healer's kit
+          - id: Herbalist's kit
+            name: Herbalist's kit
+          - id: Alchemist's kit
+            name: Alchemist's kit
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Medicine
+            name: Medicine
+          - id: Nature
+            name: Nature
+          - id: Survival
+            name: Survival
+        - key: lore-skill
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: History
+            name: History
+          - id: Religion
+            name: Religion
+          - id: Arcana
+            name: Arcana
+        effects:
+        - choice: tools
+          target: proficiencies.tools
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: lore-skill
+          target: skills
+          amount: 1
     abilities:
     - name: "Exposure"
       rules: -1 to Strength and Dexterity saves.
@@ -881,13 +3130,66 @@ entries:
       rules: Reduce all incoming poison and acid damage by 1.
   - name: Prisoner
     group: Backgrounds
-    proficiencies: Survival and 2 skills or languages of choice.
+    proficiencies:
+      rules: Survival, plus 2 total skills or languages of choice, in any combination.
+      automation:
+        choices:
+        - key: training-kind
+          label: Training type
+          type: select
+          count: 2
+          options:
+          - id: skill
+            name: Skill
+          - id: language
+            name: Language
+          repeat: true
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: skill
+        - key: languages
+          label: Language
+          type: text
+          count: 1
+          perChoice:
+            choice: training-kind
+            includes: language
+        effects:
+        - add:
+            skills:
+              Survival: 1
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "Escape"
       rules: Gain a +2 bonus to checks made to escape incarceration, interrogation, or binds.
   - name: "Prospector Alchemist"
     group: Backgrounds
-    proficiencies: 1 of Alchemist's tools, Tinker's tools, or cartographer's tools.
+    proficiencies:
+      rules: 1 of Alchemist's tools, Tinker's tools, or cartographer's tools.
+      automation:
+        choices:
+        - key: tools
+          label: Tool
+          type: select
+          count: 1
+          options:
+          - id: Alchemist's tools
+            name: Alchemist's tools
+          - id: Tinker's tools
+            name: Tinker's tools
+          - id: Cartographer's tools
+            name: Cartographer's tools
+        effects:
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Acquire Explosives"
       rules: |-
@@ -895,7 +3197,29 @@ entries:
         The damage is split. Creatures beyond 10 ft must make a Dexterity save, and take half damage on a successful save. Prospector bombs become bad and unreliable after a long rest.
   - name: Protector
     group: Backgrounds
-    proficiencies: 'Light armor, light shields, one of: insight, intimidation, or investigation.'
+    proficiencies:
+      rules: 'Light armor, light shields, one of: insight, intimidation, or investigation.'
+      automation:
+        proficiencies:
+          armor:
+          - Light armor
+          - Light shields
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Insight
+            name: Insight
+          - id: Intimidation
+            name: Intimidation
+          - id: Investigation
+            name: Investigation
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Guardian Angel"
       rules: Choose an individual or group to protect with the GM. Once per long rest, when an attack
@@ -912,7 +3236,33 @@ entries:
         scores and 4 cantrips.
   - name: Raider
     group: Backgrounds
-    proficiencies: 2 weapons of choice, 1 of animal handling, survival, athletics, or intimidation.
+    proficiencies:
+      rules: 2 weapons of choice, 1 of animal handling, survival, athletics, or intimidation.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 2
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Animal Handling
+            name: Animal Handling
+          - id: Survival
+            name: Survival
+          - id: Athletics
+            name: Athletics
+          - id: Intimidation
+            name: Intimidation
+        effects:
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Ferocious"
       rules: You always start combat with 1 extra block.
@@ -922,7 +3272,41 @@ entries:
       rules: -1 Charisma.
   - name: Rancher
     group: Backgrounds
-    proficiencies: 1 of whips or polearms, Animal Handling, and 1 of nature, survival, intimidation, or medicine.
+    proficiencies:
+      rules: 1 of whips or polearms, Animal Handling, and 1 of nature, survival, intimidation, or medicine.
+      automation:
+        choices:
+        - key: weapon-group
+          label: Weapon group
+          type: select
+          count: 1
+          options:
+          - id: whips
+            name: whips
+          - id: polearms
+            name: polearms
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Nature
+            name: Nature
+          - id: Survival
+            name: Survival
+          - id: Intimidation
+            name: Intimidation
+          - id: Medicine
+            name: Medicine
+        effects:
+        - add:
+            skills:
+              Animal Handling: 1
+        - choice: weapon-group
+          target: weaponGroups
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Animal Wisdom"
       rules: +1 to Animal Handling checks.
@@ -931,7 +3315,52 @@ entries:
         than 5 feet away.
   - name: Recluse
     group: Backgrounds
-    proficiencies: Insight, and one of history, disguise, performance, deception, stealth, or survival.
+    proficiencies:
+      rules: Insight, and one of history, Disguise Kit proficiency, performance, deception, stealth, or survival.
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: History
+            name: History
+            effects:
+              skills:
+                History: 1
+          - id: Disguise Kit
+            name: Disguise Kit
+          - id: Performance
+            name: Performance
+            effects:
+              skills:
+                Performance: 1
+          - id: Deception
+            name: Deception
+            effects:
+              skills:
+                Deception: 1
+          - id: Stealth
+            name: Stealth
+            effects:
+              skills:
+                Stealth: 1
+          - id: Survival
+            name: Survival
+            effects:
+              skills:
+                Survival: 1
+        effects:
+        - add:
+            skills:
+              Insight: 1
+        - when:
+            choice: training
+            includes: Disguise Kit
+          proficiencies:
+            tools:
+            - Disguise Kit
     abilities:
     - name: "Unseen"
       rules: Once per rest, if there is at least one other party member nearby when initiative is rolled, also
@@ -939,7 +3368,24 @@ entries:
         will treat you as hidden for the first round of combat.
   - name: Renegade
     group: Backgrounds
-    proficiencies: 1 skill of choice, 1 weapon of choice.
+    proficiencies:
+      rules: 1 skill of choice, 1 weapon of choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Won't Take Me Alive!"
       rules: Once per long rest, you can choose to take a failed death saving throw as a free
@@ -947,23 +3393,194 @@ entries:
         to your next initiated d20 roll until the end of your turn.
   - name: Runaway
     group: Backgrounds
-    proficiencies: 1 of stealth, athletics, survival and 1 instrument of choice, 1 tool and instrument of choice,
-      or deception.
+    proficiencies:
+      rules: 'Choose one alternative: stealth; athletics; survival and 1 instrument of choice; 1 tool and 1 instrument of choice; or deception.'
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: Stealth
+            name: Stealth
+            effects:
+              skills:
+                Stealth: 1
+          - id: Athletics
+            name: Athletics
+            effects:
+              skills:
+                Athletics: 1
+          - id: survival-instrument
+            name: Survival and one instrument
+            effects:
+              skills:
+                Survival: 1
+          - id: tool-instrument
+            name: One tool and one instrument
+          - id: Deception
+            name: Deception
+            effects:
+              skills:
+                Deception: 1
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          when:
+            any:
+            - choice: training
+              includes: survival-instrument
+            - choice: training
+              includes: tool-instrument
+        - key: tools
+          label: Tool
+          type: tool
+          count: 1
+          when:
+            choice: training
+            includes: tool-instrument
+        effects:
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Run Away"
       rules: Your movement speed is increased by 10 feet.
   - name: Saboteur
     group: Backgrounds
-    proficiencies: Deception, 1 simple weapon, and 2 of forgery kit, Thieves' tools, disguise kit, Poisoner's
-      kit.
+    proficiencies:
+      rules: Deception, 1 simple weapon, and 2 of forgery kit, Thieves' tools, disguise kit, Poisoner's
+        kit.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          weaponTypes:
+          - simple
+        - key: tools
+          label: Tool
+          type: select
+          count: 2
+          options:
+          - id: Forgery kit
+            name: Forgery kit
+          - id: Thieves' tools
+            name: Thieves' tools
+          - id: Disguise kit
+            name: Disguise kit
+          - id: Poisoner's kit
+            name: Poisoner's kit
+        effects:
+        - add:
+            skills:
+              Deception: 1
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: tools
+          target: proficiencies.tools
     abilities:
     - name: "Bastard"
       rules: You gain advantage on checks, rolls, and attacks made in the moment of betrayal (subject to the
         GM).
   - name: Sailor
     group: Backgrounds
-    proficiencies: 'Athletics and 1 of: acrobatics, perception, performance, 2 languages of choice, 1 instrument
-      and game set of choice, cook''s utensils, cartographer''s tools, survival, or 2 weapons of choice.'
+    proficiencies:
+      rules: 'Athletics and 1 of: acrobatics, perception, performance, 2 languages of choice, 1 instrument
+        and game set of choice, cook''s utensils, cartographer''s tools, survival, or 2 weapons of choice.'
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: Acrobatics
+            name: Acrobatics
+            effects:
+              skills:
+                Acrobatics: 1
+          - id: Perception
+            name: Perception
+            effects:
+              skills:
+                Perception: 1
+          - id: Performance
+            name: Performance
+            effects:
+              skills:
+                Performance: 1
+          - id: languages
+            name: Two languages
+          - id: recreation
+            name: One instrument and one game set
+          - id: Cook's utensils
+            name: Cook's utensils
+          - id: Cartographer's tools
+            name: Cartographer's tools
+          - id: Survival
+            name: Survival
+            effects:
+              skills:
+                Survival: 1
+          - id: weapons
+            name: Two weapons
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+          perChoice:
+            choice: training
+            includes: languages
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: recreation
+        - key: games
+          label: Game set
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: recreation
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 2
+          perChoice:
+            choice: training
+            includes: weapons
+        effects:
+        - add:
+            skills:
+              Athletics: 1
+        - when:
+            choice: training
+            includes: Cook's utensils
+          proficiencies:
+            tools:
+            - Cook's utensils
+        - when:
+            choice: training
+            includes: Cartographer's tools
+          proficiencies:
+            tools:
+            - Cartographer's tools
+        - choice: languages
+          target: proficiencies.languages
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: games
+          target: proficiencies.tools
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Matey"
       rules: +1 to either Strength or Dexterity.
@@ -973,8 +3590,43 @@ entries:
         rounds.
   - name: Saltlander
     group: Backgrounds
-    proficiencies: 1 weapon proficiency from either spear, light crossbow, hook sword,  serrated dagger. As
-      well as 1 proficiency from athletics, intimidation, survival, or religion.
+    proficiencies:
+      rules: 1 weapon proficiency from either spear, light crossbow, hook sword,  serrated dagger. As
+        well as 1 proficiency from athletics, intimidation, survival, or religion.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: select
+          count: 1
+          options:
+          - id: Spear
+            name: Spear
+          - id: Light Crossbow
+            name: Light Crossbow
+          - id: Hook-Sword
+            name: Hook-Sword
+          - id: Serrated Dagger
+            name: Serrated Dagger
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Athletics
+            name: Athletics
+          - id: Intimidation
+            name: Intimidation
+          - id: Survival
+            name: Survival
+          - id: Religion
+            name: Religion
+        effects:
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Foe Breaker"
       rules: +2 to contested physical rolls.
@@ -982,26 +3634,87 @@ entries:
       rules: +1 max HP, +1 to initiative.
   - name: Savage
     group: Backgrounds
-    proficiencies: Survival, Animal Handling.
+    proficiencies:
+      rules: Survival, Animal Handling.
+      automation:
+        effects:
+        - add:
+            skills:
+              Survival: 1
+              Animal Handling: 1
     abilities:
     - name: "Against All Odds"
       rules: You reduce all incoming damage by 1 (min 1).
   - name: Savant
     group: Backgrounds
-    proficiencies: Expertise with 1 skill.
+    proficiencies:
+      rules: Expertise with 1 skill.
+      automation:
+        choices:
+        - key: expertise
+          label: Skill expertise
+          type: skill
+          count: 1
+        effects:
+        - choice: expertise
+          target: skills
+          amount: 2
     abilities:
     - name: "Mastery"
       rules: When you roll a critical success on a skill you have expertise in, you regain 1 rest die.
   - name: Scout
     group: Backgrounds
-    proficiencies: Perception, shortbow, and one of longbow or light crossbow.
+    proficiencies:
+      rules: Perception, shortbow, and one of longbow or light crossbow.
+      automation:
+        proficiencies:
+          weapons:
+          - Short Bow
+        choices:
+        - key: weapons
+          label: Weapon
+          type: select
+          count: 1
+          options:
+          - id: Longbow
+            name: Longbow
+          - id: Light Crossbow
+            name: Light Crossbow
+        effects:
+        - add:
+            skills:
+              Perception: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Eagle Eye"
       rules: Your bow and crossbow attacks deal an additional 1d4 damage when the target is further than
         40 feet away. This damage is not multiplied on a critical hit.
   - name: Scribe
     group: Backgrounds
-    proficiencies: 2 of history, nature, arcana, medicine, religion.
+    proficiencies:
+      rules: 2 of history, nature, arcana, medicine, religion.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: History
+            name: History
+          - id: Nature
+            name: Nature
+          - id: Arcana
+            name: Arcana
+          - id: Medicine
+            name: Medicine
+          - id: Religion
+            name: Religion
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Truth-Seeker"
       rules: |-
@@ -1022,7 +3735,112 @@ entries:
             advantage: true
   - name: Servant
     group: Backgrounds
-    proficiencies: "4 of cook's utensils, Carpenter's tools, Scribe's tools, performance, insight, survival, Animal Handling, medicine, 1 language and 1 instrument of choice, 2 languages, Brewer's tools, tailor's kit."
+    proficiencies:
+      rules: "4 of cook's utensils, Carpenter's tools, Scribe's tools, performance, insight, survival, Animal Handling, medicine, 1 language and 1 instrument of choice, 2 languages, Brewer's tools, tailor's kit."
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 4
+          options:
+          - id: Cook's utensils
+            name: Cook's utensils
+          - id: Carpenter's tools
+            name: Carpenter's tools
+          - id: Scribe's tools
+            name: Scribe's tools
+          - id: Performance
+            name: Performance
+            effects:
+              skills:
+                Performance: 1
+          - id: Insight
+            name: Insight
+            effects:
+              skills:
+                Insight: 1
+          - id: Survival
+            name: Survival
+            effects:
+              skills:
+                Survival: 1
+          - id: Animal Handling
+            name: Animal Handling
+            effects:
+              skills:
+                Animal Handling: 1
+          - id: Medicine
+            name: Medicine
+            effects:
+              skills:
+                Medicine: 1
+          - id: language-instrument
+            name: One language and one instrument
+          - id: languages
+            name: Two languages
+          - id: Brewer's tools
+            name: Brewer's tools
+          - id: Tailor's kit
+            name: Tailor's kit
+        - key: language
+          label: Language
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: language-instrument
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: language-instrument
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+          perChoice:
+            choice: training
+            includes: languages
+        effects:
+        - when:
+            choice: training
+            includes: Cook's utensils
+          proficiencies:
+            tools:
+            - Cook's utensils
+        - when:
+            choice: training
+            includes: Carpenter's tools
+          proficiencies:
+            tools:
+            - Carpenter's tools
+        - when:
+            choice: training
+            includes: Scribe's tools
+          proficiencies:
+            tools:
+            - Scribe's tools
+        - when:
+            choice: training
+            includes: Brewer's tools
+          proficiencies:
+            tools:
+            - Brewer's tools
+        - when:
+            choice: training
+            includes: Tailor's kit
+          proficiencies:
+            tools:
+            - Tailor's kit
+        - choice: language
+          target: proficiencies.languages
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: languages
+          target: proficiencies.languages
     abilities:
     - name: "A Bit of Diligence"
       rules: Gain a +1 bonus to a skill of your choice.
@@ -1031,8 +3849,36 @@ entries:
         that roll. This can be done once per rest.
   - name: "Sewer Rat"
     group: Backgrounds
-    proficiencies: 3 of stealth, survival, deception, sleight of hand, acrobatics, performance, or Animal Handling,
-      Thieves' tools.
+    proficiencies:
+      rules: Thieves' tools, plus 3 of stealth, survival, deception, sleight of hand, acrobatics, performance, or Animal Handling.
+      automation:
+        proficiencies:
+          tools:
+          - Thieves' tools
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 3
+          options:
+          - id: Stealth
+            name: Stealth
+          - id: Survival
+            name: Survival
+          - id: Deception
+            name: Deception
+          - id: Sleight of Hand
+            name: Sleight of Hand
+          - id: Acrobatics
+            name: Acrobatics
+          - id: Performance
+            name: Performance
+          - id: Animal Handling
+            name: Animal Handling
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "But It's Home"
       rules: |-
@@ -1064,14 +3910,41 @@ entries:
         long rest equal to your Dexterity bonus -1 (min 1). You cannot do this more than once per turn.
   - name: Smith
     group: Backgrounds
-    proficiencies: Smith's hammer, smith's tools, athletics.
+    proficiencies:
+      rules: Smith's hammer, smith's tools, athletics.
+      automation:
+        proficiencies:
+          weapons:
+          - Smith's Hammer
+          tools:
+          - Smith's tools
+        effects:
+        - add:
+            skills:
+              Athletics: 1
     abilities:
     - name: "Gear Check"
       rules: You can spend a rest die during a rest to grant an ally a +1 bonus to AC and attacks until
         your next rest. Cannot stack. You can do so without any associated rest dice cost during a long rest.
   - name: "Sorcerer's Child"
     group: Backgrounds
-    proficiencies: 1 of arcana, history.
+    proficiencies:
+      rules: 1 of arcana, history.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: History
+            name: History
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Arcane Lineage"
       rules: 'Choose an arcane school of magic: abjuration, conjuration, divination, evocation, enchantment,
@@ -1079,14 +3952,53 @@ entries:
         of that school of magic, which uses your Charisma as the casting modifier, and costs 1 rest die to cast.'
   - name: Stalker
     group: Backgrounds
-    proficiencies: Stealth, deception, medicine.
+    proficiencies:
+      rules: Stealth, deception, medicine.
+      automation:
+        effects:
+        - add:
+            skills:
+              Stealth: 1
+              Deception: 1
+              Medicine: 1
     abilities:
     - name: "Psycho"
       rules: Attacking out of stealth immediately lets you take an extra attack against the target. Stealth
         checks made to kill silently have advantage.
   - name: Tactician
     group: Backgrounds
-    proficiencies: 2 weapons of choice, light crossbow, and 1 of history, insight, survival, nature, or investigation.
+    proficiencies:
+      rules: 2 weapons of choice, light crossbow, and 1 of history, insight, survival, nature, or investigation.
+      automation:
+        proficiencies:
+          weapons:
+          - Light Crossbow
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 2
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: History
+            name: History
+          - id: Insight
+            name: Insight
+          - id: Survival
+            name: Survival
+          - id: Nature
+            name: Nature
+          - id: Investigation
+            name: Investigation
+        effects:
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Issue Orders"
       rules: You can grant an ally that can hear you an extra movement action or bonus action as a free
@@ -1097,14 +4009,82 @@ entries:
         start of any turn, and start from the top.
   - name: "Temple Student"
     group: Backgrounds
-    proficiencies: 2 specific weapons of choice. 1 of history or religion.
+    proficiencies:
+      rules: 2 specific weapons of choice. 1 of history or religion.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 2
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: History
+            name: History
+          - id: Religion
+            name: Religion
+        effects:
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Practice 1000 Times"
       rules: Choose one listed maneuver from each of the two weapons selected for this background.
         When you use one of those maneuvers, you may pay its usual bonus- or move-action cost with a free action.
   - name: "Test Subject"
     group: Backgrounds
-    proficiencies: 1 skill of choice. 1 save of choice.
+    proficiencies:
+      rules: 1 skill of choice. 1 save of choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        - key: save
+          label: Save proficiency
+          type: select
+          count: 1
+          options:
+          - id: str
+            name: Strength
+            effects:
+              saves:
+                str: true
+          - id: dex
+            name: Dexterity
+            effects:
+              saves:
+                dex: true
+          - id: con
+            name: Constitution
+            effects:
+              saves:
+                con: true
+          - id: int
+            name: Intelligence
+            effects:
+              saves:
+                int: true
+          - id: wis
+            name: Wisdom
+            effects:
+              saves:
+                wis: true
+          - id: cha
+            name: Charisma
+            effects:
+              saves:
+                cha: true
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Success"
       rules: |-
@@ -1115,29 +4095,194 @@ entries:
       rules: -1 to Constitution.
   - name: "The Hero"
     group: Backgrounds
-    proficiencies: Expertise with one skill, tool, instrument, and game set of choice, and proficiency with
-      one weapon of choice.
+    proficiencies:
+      rules: Expertise with one skill, tool, instrument, and game set of choice, and proficiency with
+        one weapon of choice.
+      automation:
+        choices:
+        - key: expertise
+          label: Skill expertise
+          type: skill
+          count: 1
+        - key: expert-tools
+          label: Tool expertise
+          type: tool
+          count: 1
+        - key: expert-instruments
+          label: Instrument expertise
+          type: text
+          count: 1
+        - key: expert-games
+          label: Game-set expertise
+          type: text
+          count: 1
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        effects:
+        - choice: expertise
+          target: skills
+          amount: 2
+        - choice: expert-tools
+          target: proficiencies.tools
+          suffix: ' (expertise)'
+        - choice: expert-instruments
+          target: proficiencies.tools
+          suffix: ' (expertise)'
+        - choice: expert-games
+          target: proficiencies.tools
+          suffix: ' (expertise)'
+        - choice: weapons
+          target: proficiencies.weapons
+        notes:
+        - Tool, instrument, and game-set expertise records each chosen name with its authored expertise label.
+          Numerical equipment expertise remains manual; equipment has no tool-rank contract.
     abilities:
     - name: "The One"
       rules: You are the hero, you do not need other benefits.
   - name: Thornlander
     group: Backgrounds
-    proficiencies: 1 of history, nature, arcana, or insight, 1 instrument of choice, 1 Agile or Balanced weapon
-      or bow of choice.
+    proficiencies:
+      rules: 1 of history, nature, arcana, or insight, 1 instrument of choice, 1 Agile or Balanced weapon
+        or bow of choice.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: History
+            name: History
+          - id: Nature
+            name: Nature
+          - id: Arcana
+            name: Arcana
+          - id: Insight
+            name: Insight
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+        - key: weapon-kind
+          label: Weapon choice
+          type: select
+          count: 1
+          options:
+          - id: agile-balanced
+            name: Agile or Balanced weapon
+          - id: bow
+            name: Bow
+        - key: weapons
+          label: Agile or Balanced weapon
+          type: weapon
+          count: 1
+          weaponProperties:
+          - agile
+          - balanced
+          when:
+            choice: weapon-kind
+            includes: agile-balanced
+        - key: bows
+          label: Bow
+          type: weapon
+          count: 1
+          weaponGroups:
+          - bows
+          - light bows
+          - heavy bows
+          when:
+            choice: weapon-kind
+            includes: bow
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: weapons
+          target: proficiencies.weapons
+        - choice: bows
+          target: proficiencies.weapons
     abilities:
     - name: "Duel Culture"
       rules: |-
         Once per rest you can equip and attack with an unequipped weapon on your person as a free action.
   - name: "Tortured Prodigy"
     group: Backgrounds
-    proficiencies: Proficiency with 2 of arcana, religion, history, or sleight of hand.
+    proficiencies:
+      rules: Proficiency with 2 of arcana, religion, history, or sleight of hand.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 2
+          options:
+          - id: Arcana
+            name: Arcana
+          - id: Religion
+            name: Religion
+          - id: History
+            name: History
+          - id: Sleight of Hand
+            name: Sleight of Hand
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Forced Mastery"
       rules: |-
         Learn a level 1 spell of choice. You can spend 1 rest die to cast it. You can spend more rest dice to cast it at higher levels, up to a maximum of 1/2 your character level rounded up.
   - name: "Town Fool"
     group: Backgrounds
-    proficiencies: 'Performance and 1 of: intimidation, persuasion, an instrument, or a game set of choice.'
+    proficiencies:
+      rules: 'Performance and 1 of: intimidation, persuasion, an instrument, or a game set of choice.'
+      automation:
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: Intimidation
+            name: Intimidation
+            effects:
+              skills:
+                Intimidation: 1
+          - id: Persuasion
+            name: Persuasion
+            effects:
+              skills:
+                Persuasion: 1
+          - id: instrument
+            name: One instrument
+          - id: game
+            name: One game set
+        - key: instruments
+          label: Instrument
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: instrument
+        - key: games
+          label: Game set
+          type: text
+          count: 1
+          perChoice:
+            choice: training
+            includes: game
+        effects:
+        - add:
+            skills:
+              Performance: 1
+        - choice: instruments
+          target: proficiencies.tools
+        - choice: games
+          target: proficiencies.tools
     abilities:
     - name: "Not Too Serious"
       rules: -1 to intimidation and persuasion checks.
@@ -1148,7 +4293,29 @@ entries:
         their current definitions.
   - name: "Underdark Traveler"
     group: Backgrounds
-    proficiencies: 1 of survival, arcana, investigation, religion, or insight.
+    proficiencies:
+      rules: 1 of survival, arcana, investigation, religion, or insight.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Survival
+            name: Survival
+          - id: Arcana
+            name: Arcana
+          - id: Investigation
+            name: Investigation
+          - id: Religion
+            name: Religion
+          - id: Insight
+            name: Insight
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Attuned to the Dark"
       rules: Gain 60 ft of darkvision.
@@ -1157,8 +4324,58 @@ entries:
         (subject to the GM).
   - name: Veteran
     group: Backgrounds
-    proficiencies: '2 martial weapons of choice, light armor, light shields, survival, and 1 of: athletics,
-      stealth, Animal Handling, or 2 languages.'
+    proficiencies:
+      rules: '2 martial weapons of choice, light armor, light shields, survival, and 1 of: athletics,
+        stealth, Animal Handling, or 2 languages.'
+      automation:
+        proficiencies:
+          armor:
+          - Light armor
+          - Light shields
+        choices:
+        - key: training
+          label: Training choice
+          type: select
+          count: 1
+          options:
+          - id: Athletics
+            name: Athletics
+            effects:
+              skills:
+                Athletics: 1
+          - id: Stealth
+            name: Stealth
+            effects:
+              skills:
+                Stealth: 1
+          - id: Animal Handling
+            name: Animal Handling
+            effects:
+              skills:
+                Animal Handling: 1
+          - id: languages
+            name: Two languages
+        - key: languages
+          label: Language
+          type: text
+          count: 2
+          perChoice:
+            choice: training
+            includes: languages
+        - key: weapons
+          label: Martial weapon
+          type: weapon
+          count: 2
+          weaponTypes:
+          - martial
+        effects:
+        - add:
+            skills:
+              Survival: 1
+        - choice: languages
+          target: proficiencies.languages
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Hold the Line!"
       rules: +2 to block checks.
@@ -1166,14 +4383,40 @@ entries:
       rules: -1 max HP, -1 to a save of choice, -1 to perception.
   - name: "Wanderer of the Wastes"
     group: Backgrounds
-    proficiencies: Survival, 1 weapon of choice.
+    proficiencies:
+      rules: Survival, 1 weapon of choice.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        effects:
+        - add:
+            skills:
+              Survival: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Hardy Survivor"
       rules: You gain resistance to environmental hazards and advantage on checks made to endure harsh
         environments.
   - name: "Warlock Devotee"
     group: Backgrounds
-    proficiencies: Arcana, 1 weapon of choice.
+    proficiencies:
+      rules: Arcana, 1 weapon of choice.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+        effects:
+        - add:
+            skills:
+              Arcana: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Dark Pact"
       rules: Learn a 1st level occult spell that you can cast once per rest. This spell is always cast as
@@ -1186,14 +4429,40 @@ entries:
       rules: -2 max hp.
   - name: Warrior
     group: Backgrounds
-    proficiencies: Intimidation, martial weapons.
+    proficiencies:
+      rules: Intimidation, martial weapons.
+      automation:
+        proficiencies:
+          weapons:
+          - Martial weapons
+        effects:
+        - add:
+            skills:
+              Intimidation: 1
     abilities:
     - name: "Go to War"
       rules: You can spend 1 rest die during a short rest, to cause all attacks you make with a weapon type
         of your choice to deal an additional 1d4 damage until your next rest.
   - name: Watchman
     group: Backgrounds
-    proficiencies: Crossbows, perception, 1 skill of choice.
+    proficiencies:
+      rules: Crossbows, perception, 1 skill of choice.
+      automation:
+        proficiencies:
+          weapons:
+          - Crossbows
+        choices:
+        - key: skills
+          label: Skill
+          type: skill
+          count: 1
+        effects:
+        - add:
+            skills:
+              Perception: 1
+        - choice: skills
+          target: skills
+          amount: 1
     abilities:
     - name: "Keen Shot"
       rules: You may spend a rest die as a free action to cause your next ranged attack to ignore partial
@@ -1202,7 +4471,31 @@ entries:
       rules: You gain darkvision out to a range of 60 feet.
   - name: Woodsman
     group: Backgrounds
-    proficiencies: Survival or athletics, simple axes and bows.
+    proficiencies:
+      rules: Survival or athletics, simple axes and bows.
+      automation:
+        proficiencies:
+          weapons:
+          - Hand-Axe
+          - Woodsman's Axe
+          - Simple bows
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Survival
+            name: Survival
+          - id: Athletics
+            name: Athletics
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        notes:
+        - Simple-axe training is bound to the current Hand-Axe and Woodsman's Axe. Review this fixed set
+          when another simple axe is added to the weapon catalog; it does not grant their whole weapon groups.
     abilities:
     - name: "Elbow Grease"
       rules: Gain a +2 bonus to Strength and Constitution based checks during rests.
@@ -1211,7 +4504,31 @@ entries:
         Use that weapon's version of the maneuver.
   - name: Wretch
     group: Backgrounds
-    proficiencies: Acrobatics or athletics, and 1 simple weapon.
+    proficiencies:
+      rules: Acrobatics or athletics, and 1 simple weapon.
+      automation:
+        choices:
+        - key: skills
+          label: Skill
+          type: select
+          count: 1
+          options:
+          - id: Acrobatics
+            name: Acrobatics
+          - id: Athletics
+            name: Athletics
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          weaponTypes:
+          - simple
+        effects:
+        - choice: skills
+          target: skills
+          amount: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Rage Against the Dying of Light"
       rules: +3 to death saving throws.
@@ -1219,7 +4536,22 @@ entries:
       rules: Gain proficiency with two skills of choice, but you have a -2 penalty to them.
   - name: Zealot
     group: Backgrounds
-    proficiencies: 1 simple weapon, religion.
+    proficiencies:
+      rules: 1 simple weapon, religion.
+      automation:
+        choices:
+        - key: weapons
+          label: Weapon
+          type: weapon
+          count: 1
+          weaponTypes:
+          - simple
+        effects:
+        - add:
+            skills:
+              Religion: 1
+        - choice: weapons
+          target: proficiencies.weapons
     abilities:
     - name: "Anointed"
       rules: Gain an oath cantrip. Use Wisdom as the casting modifier. Gain +1 to a physical attribute.
