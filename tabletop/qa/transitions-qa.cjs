@@ -85,6 +85,32 @@ const deferred=()=>{let resolve;const promise=new Promise(done=>{resolve=done;})
       assert.equal(await page.locator('#session-title').innerText(),b.view.name);
       await context.close();
     }
+    // Export completion belongs to its initiating room, including a late error.
+    for(const outcome of ['success','failure']) {
+      const a=await create('Abandoned export '+outcome),b=await create('Export replacement '+outcome),{page,context}=await pageFor([a,b],a);
+      const gate=deferred(),started=deferred(),finished=deferred();let downloads=0;
+      releases.push(()=>gate.resolve());page.on('download',()=>downloads++);
+      await page.evaluate(()=>{
+        globalThis.qaBackupDownloadClicks=0;globalThis.qaExportSettled=false;
+        const button=document.getElementById('export-campaign'),exportHandler=button.onclick;
+        button.onclick=async function(event){try{return await exportHandler.call(this,event);}finally{globalThis.qaExportSettled=true;}};
+        document.addEventListener('click',event=>{if(event.target instanceof HTMLAnchorElement && event.target.download.endsWith('-campaign.json'))globalThis.qaBackupDownloadClicks++;},true);
+      });
+      await page.route(`**/api/rooms/${a.view.id}/backup`,async route=>{
+        const response=await route.fetch();assert.equal(response.status(),200);started.resolve();await gate.promise;
+        if(outcome==='success')await route.fulfill({response});
+        else await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'Abandoned backup request failed.'})});
+        finished.resolve();
+      });
+      await page.locator('#game-settings').click();await page.locator('#export-campaign').click();await started.promise;
+      await page.locator('#leave-game').click();await page.locator('#lobby').waitFor({state:'visible'});await openSaved(page,b);
+      gate.resolve();await finished.promise;await page.waitForFunction(()=>globalThis.qaExportSettled);await frames(page);
+      if(downloads || await page.evaluate(()=>globalThis.qaBackupDownloadClicks))issues.push(`An abandoned export ${outcome} started a download in its replacement table.`);
+      const toast=await page.locator('#toast').innerText();
+      if(await page.locator('#toast').isVisible() && /Campaign backup download started|Abandoned backup request failed/.test(toast))issues.push(`An abandoned export ${outcome} notified its replacement table: ${toast}`);
+      assert.equal(await page.locator('#session-title').innerText(),b.view.name);
+      await context.close();
+    }
     for(const action of ['create','join']) {
       const chosen=await create('Chosen after '+action),destination=action==='join'?await create('Abandoned join'):null;
       const {page,context}=await pageFor([chosen]);
