@@ -110,8 +110,10 @@ test('a pull started before push never replays the character snapshot captured b
   const pushing=h.sources.push(h.before,h.after);await ack;
   assert.equal(h.saved().characters[0].resources.hp.current,h.after.hp);
   releasePull();await Promise.all([pulling,pushing]);
+  assert(h.pulled.length>0,'The overlap must exercise an actual outgoing pull patch.');
   assert(h.pulled.every(({patch})=>patch.hp===h.after.hp),'No pull may send the captured old HP back to the authoritative server.');
   assert.equal(h.state.view.scene.tokens.find(token=>token.id===h.after.id).hp,h.after.hp);
+  assert.equal(h.state.view.scene.tokens.find(token=>token.id===h.after.id).resources.block.current,3);
   assert.equal(h.saved().characters[0].resources.hp.current,h.after.hp);assert.equal(h.saved().characters[0].resources.block.current,3);
   assert.deepEqual(h.errors,[]);
 });
