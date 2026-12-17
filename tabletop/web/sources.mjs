@@ -157,9 +157,15 @@ export class LocalSources {
   }
   async push(before,after) {
     const link=this.linkFor(after.id);if(link?.kind!=='character')return;
+    const token=this.getView()?.scene.tokens.find(token=>token.id===after.id);if(!token?.canEditStats)return;
+    const key=this.key(after.id);
+    const {rules}=await loadReferences();
+    const current=this.getView()?.scene.tokens.find(token=>token.id===after.id);
+    if(!current?.canEditStats || this.key(after.id)!==key)return;
+    const latestLink=this.linkFor(after.id);if(latestLink?.kind!=='character' || latestLink.id!==link.id)return;
+    if(current.resourceRevision!==after.resourceRevision){await this.pull();return;}
     const saved=read(SHEETS_KEY,null),index=saved?.characters?.findIndex(character=>character.id===link.id);
     if(index===undefined || index<0)return;
-    const {rules}=await loadReferences();
     const updated=updateCharacterResources(saved.characters[index],before,after);
     if(JSON.stringify({...updated,updatedAt:null})===JSON.stringify({...saved.characters[index],updatedAt:null}))return;
     saved.characters[index]=rules.reconcile(updated);
