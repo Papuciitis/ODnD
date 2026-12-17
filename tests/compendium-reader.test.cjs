@@ -1951,6 +1951,62 @@ test('condition and property summaries follow the shared mechanical values',asyn
   const armor=boot({rules:[slow]},'',{configuration:config});await armor.route('#section=rules&entry=Slow+X');assert.match(armor.reader.textContent,/speed by 9 feet/);
 });
 
+function optionalSummonFixture() {
+  return {spells:[entry('Paper conjuration','Arcane spells',{lvl:'1',casting:'1 action',effect:'Keep the complete independently loaded spell rule.',
+    higher_levels:'Retain the complete higher-slot rule.',summons:[{monster:'Paper familiar',notes:'Keep its control instructions.'}]})],
+    monsters:[entry('Paper familiar','Fixtures',{meta:'Small construct',hp:'17',actions:[{name:'Paper strike',description:'Current familiar action.'}]})],
+    rules:[entry('Steady reference','Guides',{description:'An unrelated complete reference.'})]};
+}
+
+test('a generated full spell page retains its own rules when an optional monster catalog fails',async()=>{
+  const data=optionalSummonFixture(),before=JSON.stringify(data);let failMonsters=true;
+  const options={load:key=>key==='monsters'&&failMonsters?Promise.reject(new Error('Creature catalog unavailable')):Promise.resolve()};
+  const h=boot(data,'',options);await settle();
+  h.reader.querySelectorAll('.panel-link').find(node=>node.href==='#section=spells').click();await settle();
+  h.reader.querySelector('.result').click();await settle();await settle();
+  const popup=h.document.querySelector('.entry-preview-dialog');assert.ok(popup.textContent.includes('Keep the complete independently loaded spell rule.'));
+  assert.match(popup.querySelector('.summon-picker').textContent,/stat block is not available yet/i);
+  const full=popup.querySelector('.entry-preview-full');full.click();const generated=h.openedTabs[0];assert.equal(generated,full.href);
+  const page=boot(data,generated,options);await settle();await settle();
+  assert.ok(page.reader.textContent.includes('Keep the complete independently loaded spell rule.'),'a related catalog failure cannot hide successfully loaded spell rules');
+  assert.ok(page.reader.textContent.includes('Retain the complete higher-slot rule.'));
+  const missing=page.reader.querySelector('.summon-picker');assert.ok(missing);assert.match(missing.textContent,/Paper familiar.*stat block is not available yet/s);
+  assert.match(missing.textContent,/Keep its control instructions/);assert.deepEqual(page.calls,['spells','monsters']);
+  failMonsters=false;await page.change('section-picker','monsters');await page.change('section-picker','spells');
+  page.reader.querySelector('.result').click();await settle();await settle();
+  const recovered=page.document.querySelector('.entry-preview-dialog').querySelector('.summon-picker');
+  assert.match(recovered.textContent,/Current familiar action/);assert.match(recovered.textContent,/Hit Points\s*17/);assert.doesNotMatch(recovered.textContent,/not available yet/i);
+  assert.equal(page.calls.filter(key=>key==='monsters').length,2,'a later successful load replaces the missing-profile fallback');
+  assert.equal(JSON.stringify(data),before);
+});
+
+test('an optional summoned catalog version mismatch still requires a full rules reload',async()=>{
+  const error=Object.assign(new Error('New rules are available.'),{code:'RULES_UPDATED'}),h=boot(optionalSummonFixture(),'#section=spells&entry=Paper+conjuration&group=Arcane+spells',{
+    load:key=>key==='monsters'?Promise.reject(error):Promise.resolve()});await settle();await settle();
+  assert.match(h.reader.textContent,/New rules are available|Rules updated/i);assert.equal(h.reader.querySelector('.summon-picker'),null);
+  assert.doesNotMatch(h.reader.textContent,/Keep the complete independently loaded spell rule/);
+  const reload=h.reader.querySelector('button');assert.match(reload.textContent,/reload.*rules/i);reload.click();
+  assert.equal(h.context.location.reloads,1);assert.deepEqual(h.calls,['spells','monsters']);
+});
+
+test('a summoning page still requires its primary spell section and retries that request',async()=>{
+  let failSpells=true;const h=boot(optionalSummonFixture(),'#section=spells&entry=Paper+conjuration&group=Arcane+spells',{
+    load:key=>key==='spells'&&failSpells?Promise.reject(new Error('Spell catalog unavailable')):Promise.resolve()});await settle();
+  assert.match(h.reader.textContent,/could not load Spells/i);assert.doesNotMatch(h.reader.textContent,/Keep the complete independently loaded spell rule/);assert.deepEqual(h.calls,['spells']);
+  failSpells=false;const retry=h.reader.querySelector('button');assert.match(retry.textContent,/try again/i);retry.click();await settle();await settle();
+  assert.match(h.reader.textContent,/Keep the complete independently loaded spell rule/);assert.match(h.reader.querySelector('.summon-picker').textContent,/Current familiar action/);
+  assert.deepEqual(h.calls,['spells','spells','monsters']);assert.equal(h.context.location.reloads,0);
+});
+
+for(const code of ['', 'RULES_UPDATED'])test('a late optional monster '+(code||'network')+' failure cannot replace a newer reader route',async()=>{
+  const gate=deferred(),h=boot(optionalSummonFixture(),'',{load:key=>key==='monsters'?gate.promise:Promise.resolve()});
+  await h.route('#section=spells&entry=Paper+conjuration&group=Arcane+spells');assert.match(h.reader.textContent,/Loading summoned creatures/);
+  await h.change('section-picker','rules');assert.match(h.reader.textContent,/Steady reference/);
+  gate.reject(Object.assign(new Error('Late creature catalog failure'),code?{code}:{}));await settle();await settle();
+  assert.equal(h.hash,'#section=rules');assert.match(h.reader.textContent,/Steady reference/);assert.equal(h.reader.querySelector('.summon-picker'),null);
+  assert.doesNotMatch(h.reader.textContent,/Keep the complete independently loaded spell rule|could not load|Rules updated/i);
+});
+
 test('summon picker reads canonical monsters on demand and navigates cards', async () => {
   const wolves = entry('Wolf', 'Beasts', {size:'Medium', type:'Beast', ac:13, hp:11, abilities:{str:12,dex:15}, actions:[{name:'Bite',description:'Canonical bite rules'}]});
   const bears = entry('Bear', 'Beasts', {type:'Beast', hp:34, traits:[{name:'Keen smell',description:'Canonical bear trait'}]});
