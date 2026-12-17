@@ -1,0 +1,159 @@
+import {createSpatialIndex} from './spatial-geometry.mjs';
+import {castVisibility} from './spatial-visibility.mjs';
+
+const MAX_SIDE=512,MAX_CASTS=256,MAX_POLYGON_BYTES=8*1024*1024,MAX_BYTES=16*1024*1024;
+const canonical=rows=>[...new Map(rows.map(row=>[JSON.stringify(row),row]))].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([,row])=>row);
+const defaultCanvas=(width,height)=>{
+  const canvas=typeof OffscreenCanvas==='function'?new OffscreenCanvas(width,height):globalThis.document?.createElement('canvas');
+  if(!canvas)throw new Error('Canvas2D is unavailable.');
+  canvas.width=width;canvas.height=height;return canvas;
+};
+const origins=(rows,model,limit=128)=>{
+  if(!Array.isArray(rows))return [];
+  return canonical(rows.slice(0,limit).filter(row=>Number.isFinite(row?.x) && Number.isFinite(row.y) && Number.isFinite(row.radius) && row.radius>0 && row.x>=0 && row.y>=0 && row.x<=model.width && row.y<=model.height)
+    .map(({x,y,radius})=>({x,y,radius:Math.min(radius,Math.hypot(model.width,model.height))})));
+};
+function snapshot(view){
+  const scene=view?.scene || {},vision=scene.vision || {};
+  const width=scene.width,height=scene.height,gridSize=scene.gridSize;
+  const model={width:Number.isFinite(width) && width>0?width:1,height:Number.isFinite(height) && height>0?height:1,
+    identity:[view?.id,view?.self?.id,view?.self?.role],mapAsset:typeof scene.mapAsset==='string'?scene.mapAsset:null,
+    spatialRevision:scene.spatialRevision,gridSize,overview:view?.self?.role==='dm'};
+  if(!Number.isFinite(width) || !Number.isFinite(height) || width<=0 || height<=0 || !Number.isFinite(Math.hypot(width,height)) || !Number.isFinite(gridSize) || gridSize<=0){model.dark=true;return model;}
+  try {
+    if(!Array.isArray(scene.walls ?? []) || (scene.walls?.length || 0)>512)throw new Error('Invalid walls.');
+    model.walls=canonical((scene.walls || []).map(({id,a,b})=>({id,a:{x:a.x,y:a.y},b:{x:b.x,y:b.y}})));
+  }catch{model.dark=true;return model;}
+  const columns=Math.ceil(width/gridSize),rows=Math.ceil(height/gridSize),cells=columns*rows;
+  model.fog={enabled:!!scene.fog?.enabled,revealed:Array.isArray(scene.fog?.revealed)?[...new Set(scene.fog.revealed.filter(cell=>Number.isSafeInteger(cell) && cell>=0 && cell<cells))].sort((a,b)=>a-b):[]};
+  model.observers=origins(vision.observers,model);model.senses=origins(vision.senses,model);model.ambient=vision.ambient==='daylight'?'daylight':'darkness';
+  model.lights=[];
+  for(const light of Array.isArray(vision.lights)?vision.lights.slice(0,64):[]){
+    const origin=origins([light],model,1)[0];if(!origin || typeof light.id!=='string')continue;
+    const result={id:light.id,...origin};
+    if(light.bands!==undefined){
+      if(!Array.isArray(light.bands) || !light.bands.length || light.bands.length>8)continue;
+      let previous=0,valid=true;result.bands=[];
+      for(const band of light.bands){
+        if(!['bright','dim'].includes(band?.key) || !Number.isFinite(band.radius) || band.radius<=previous || band.radius>light.radius){valid=false;break;}
+        result.bands.push({key:band.key,radius:Math.min(band.radius,origin.radius)});previous=band.radius;
+      }
+      if(!valid)continue;
+    }
+    model.lights.push(result);
+  }
+  model.lights=canonical(model.lights);
+  return model;
+}
+function path(ctx,points){
+  if(points.length<3)return;
+  ctx.moveTo(points[0].x,points[0].y);
+  for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
+  ctx.closePath();
+}
+function polygon(ctx,points){ctx.beginPath();path(ctx,points);ctx.fill();}
+
+/** A visual approximation only. Entity visibility is authorized by the server. */
+export class VisionLayer {
+  constructor({createCanvas=defaultCanvas,onReady,schedule=queueMicrotask}={}){
+    Object.assign(this,{createCanvas,onReady,schedule});this.counts={geometryBuilds:0,maskBuilds:0,castBuilds:0,castHits:0,evictions:0,errors:0,maxRays:0};this.surfaces=[];this.casts=new Map();this.polygonBytes=0;this.epoch=0;
+  }
+  setScope(scope){
+    if(this.destroyed)return;
+    const parts=[scope?.server,scope?.room,scope?.actor,scope?.generation];
+    const valid=parts.every(value=>value==null || typeof value==='string' && value.length<=16384 || typeof value==='number' && Number.isFinite(value));
+    const key=valid?JSON.stringify(parts):'!invalid-scope';
+    if(this.scope===key)return;
+    this.scope=key;this.scopeInvalid=!valid;this.epoch++;this.pending=null;this.job=null;this.requestedKey=null;this.model=null;this.current=null;this.release();
+  }
+  update(view){
+    if(this.destroyed)return;
+    let model=snapshot(view),key=JSON.stringify([this.scope,model]);
+    // Keep an oversized malformed payload out of all retained composite/geometry keys.
+    if(this.scopeInvalid || key.length*2>MAX_BYTES/16){model={width:model.width,height:model.height,dark:true};key=JSON.stringify([this.scope,model]);}
+    if(this.requestedKey===key)return;
+    this.requestedKey=key;this.model=model;this.current=null;this.pending={model,key,epoch:this.epoch};
+    if(this.job)return;
+    const job={};this.job=job;this.schedule(()=>{
+      if(this.destroyed || this.job!==job)return;
+      this.job=null;const request=this.pending;this.pending=null;if(!request)return;
+      let result;
+      try{result=this.build(request.model);}catch{this.counts.errors++;result={...request.model,dark:true};}
+      if(this.destroyed || request.epoch!==this.epoch || request.key!==this.requestedKey)return;
+      this.current=result;this.counts.maskBuilds++;this.onReady?.();
+    });
+  }
+  release(){
+    this.index=null;this.geometryKey=null;this.casts.clear();this.polygonBytes=0;
+    for(const canvas of this.surfaces){canvas.width=0;canvas.height=0;}this.surfaces=[];
+  }
+  surface(slot,width,height){
+    const canvas=this.surfaces[slot] ||= this.createCanvas(width,height);
+    if(canvas.width!==width)canvas.width=width;if(canvas.height!==height)canvas.height=height;
+    const ctx=canvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,width,height);
+    return {canvas,ctx};
+  }
+  build(model){
+    if(model.overview)return {overview:true};
+    if(model.dark)return model;
+    const {width,height}=model,scale=Math.min(1,MAX_SIDE/Math.max(width,height)),pixels={width:Math.max(1,Math.ceil(width*scale)),height:Math.max(1,Math.ceil(height*scale))};
+    const geometryKey=JSON.stringify([width,height,model.mapAsset,model.spatialRevision,model.walls]);
+    if(geometryKey!==this.geometryKey){this.index=createSpatialIndex({walls:model.walls,bounds:model,revision:model.spatialRevision});this.geometryKey=geometryKey;this.casts.clear();this.polygonBytes=0;this.counts.geometryBuilds++;}
+    const visible=this.surface(0,pixels.width,pixels.height),scratch=this.surface(1,pixels.width,pixels.height),dark=this.surface(2,pixels.width,pixels.height);
+    visible.ctx.scale(pixels.width/width,pixels.height/height);
+    const cast=origin=>this.cast(origin,model);
+    for(const origin of model.observers)polygon(visible.ctx,cast(origin));
+    if(model.ambient!=='daylight' && model.observers.length){
+      scratch.ctx.scale(pixels.width/width,pixels.height/height);
+      for(const light of model.lights){
+        if(!light.bands?.length){polygon(scratch.ctx,cast(light));continue;}
+        let inner=null;
+        for(const band of light.bands){
+          const outer=cast({...light,radius:band.radius});scratch.ctx.globalAlpha=band.key==='bright'?1:.55;
+          scratch.ctx.beginPath();path(scratch.ctx,outer);if(inner)path(scratch.ctx,inner);scratch.ctx.fill('evenodd');inner=outer;
+        }
+        scratch.ctx.globalAlpha=1;
+      }
+      visible.ctx.setTransform(1,0,0,1,0,0);visible.ctx.globalCompositeOperation='destination-in';visible.ctx.drawImage(scratch.canvas,0,0);
+    }
+    visible.ctx.setTransform(pixels.width/width,0,0,pixels.height/height,0,0);visible.ctx.globalCompositeOperation='source-over';
+    for(const origin of model.senses)polygon(visible.ctx,cast(origin));
+    if(model.fog.enabled){
+      this.surface(1,pixels.width,pixels.height);
+      scratch.ctx.scale(pixels.width/width,pixels.height/height);const columns=Math.ceil(width/model.gridSize);
+      for(const cell of model.fog.revealed)scratch.ctx.fillRect(cell%columns*model.gridSize,Math.floor(cell/columns)*model.gridSize,model.gridSize,model.gridSize);
+      visible.ctx.setTransform(1,0,0,1,0,0);visible.ctx.globalCompositeOperation='destination-in';visible.ctx.drawImage(scratch.canvas,0,0);
+    }
+    dark.ctx.fillRect(0,0,pixels.width,pixels.height);dark.ctx.globalCompositeOperation='destination-out';dark.ctx.drawImage(visible.canvas,0,0);
+    return {canvas:dark.canvas,width,height};
+  }
+  cast(origin,model){
+    const key=JSON.stringify([origin.x,origin.y,origin.radius]),cached=this.casts.get(key);
+    if(cached){this.casts.delete(key);this.casts.set(key,cached);this.counts.castHits++;return cached.points;}
+    const result=castVisibility(this.index,{origin,radius:origin.radius,bounds:model}),points=result.points.map(({x,y})=>({x,y}));
+    this.counts.castBuilds++;this.counts.maxRays=Math.max(this.counts.maxRays,result.rayCount);
+    const bytes=128+key.length*2+points.length*32;
+    const budget=Math.min(MAX_POLYGON_BYTES,MAX_BYTES-this.canvasBytes()-this.keyBytes());
+    if(bytes<=budget){
+      while(this.casts.size>=MAX_CASTS || this.polygonBytes+bytes>budget){const oldest=this.casts.keys().next().value;this.polygonBytes-=this.casts.get(oldest).bytes;this.casts.delete(oldest);this.counts.evictions++;}
+      this.casts.set(key,{points,bytes});this.polygonBytes+=bytes;
+    }
+    return points;
+  }
+  draw(ctx,camera){
+    if(this.destroyed || !this.model || this.model.overview)return false;
+    const {width,height}=this.model,{x,y,z}=camera || {};
+    if(![x,y,z].every(Number.isFinite) || z<=0)return false;
+    ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    if(this.current?.canvas)ctx.drawImage(this.current.canvas,x,y,width*z,height*z);
+    else {ctx.fillStyle='#000';ctx.fillRect(x,y,width*z,height*z);}
+    ctx.restore();return true;
+  }
+  destroy(){this.destroyed=true;this.epoch++;this.job=null;this.pending=null;this.current=null;this.model=null;this.requestedKey=null;this.scope=null;this.release();}
+  canvasBytes(){return this.surfaces.reduce((sum,canvas)=>sum+canvas.width*canvas.height*4,0);}
+  keyBytes(){return ((this.geometryKey?.length || 0)+(this.requestedKey?.length || 0)+(this.scope?.length || 0))*2;}
+  stats(){
+    const canvasBytes=this.canvasBytes(),keyBytes=this.keyBytes();
+    return {...this.counts,bytes:canvasBytes+this.polygonBytes+keyBytes,canvasBytes,polygonBytes:this.polygonBytes,keyBytes,entries:this.surfaces.length+this.casts.size+(this.index?1:0),castEntries:this.casts.size,maxBytes:MAX_BYTES,maxCastEntries:MAX_CASTS};
+  }
+}
