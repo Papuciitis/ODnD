@@ -16,7 +16,7 @@ function boot(options={}){
  const fixtureCatalog=options.catalog || catalog;
  let downloads=[],blobData=new Map(),timers=new Map(),serial=0,document,replacingDialogBody=false;
  const nativeSelectChanges=[];
- const context={console,crypto:options.crypto || crypto,URLSearchParams,Blob,Date,Uint32Array,
+ const context={console,crypto:options.crypto || crypto,URLSearchParams,Blob,Date,Uint32Array,confirm:options.confirm || (()=>true),
   Event:class {constructor(type,options={}){this.type=type;this.bubbles=!!options.bubbles;this.cancelable=!!options.cancelable;this.defaultPrevented=false;}},
   URL:{createObjectURL(blob){const u='blob:'+crypto.randomUUID();blobData.set(u,blob);return u;},revokeObjectURL(u){blobData.delete(u);}},
   setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,ms});return id;},
@@ -1612,13 +1612,13 @@ function dailyProficiencySheet(){
  const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();const disclosure=h.q('[data-expanded="gear-training"]');disclosure.open=true;h.fire(disclosure,'toggle');return {h,metadata,fixture,rules};
 }
 
-test('proficiencies show current canonical training read-only beside editable additional text and unchanged languages',()=>{
+test('proficiencies show current canonical training read-only beside editable additional text and custom languages',()=>{
  const {h}=dailyProficiencySheet();
  for(const [key,derived,custom] of [['weapons','simple weapons','Custom blade training'],['armor','light armor','Custom quilt training'],['tools',"Smith's tools",'Custom glass tools']]){
   const current=h.q('[data-proficiency-current="'+key+'"]');assert.ok(current.textContent.includes(derived));assert.ok(current.textContent.includes(custom));assert.equal(current.dataset.path,undefined,'derived training is not saved through the manual additions field');assert.equal(current.querySelector('[data-path]'),null);
   const additional=h.field('proficiencies.'+key);assert.equal(additional.value,custom);assert.match(additional.closest('label').querySelector('span').textContent,/additional|custom/i);
  }
- assert.match(h.q('[data-proficiency-current="weapons"]').textContent,/Light blades/);assert.equal(h.field('proficiencies.languages').value,'Common; Elvish');assert.equal(h.field('proficiencies.languages').closest('label').querySelector('span').textContent,'Languages');storage.clear();
+ assert.match(h.q('[data-proficiency-current="weapons"]').textContent,/Light blades/);assert.equal(h.field('proficiencies.languages').value,'Common; Elvish');assert.equal(h.field('proficiencies.languages').closest('label').querySelector('span').textContent,'Custom languages');storage.clear();
 });
 
 test('proficiency class gain and loss reflect Save while Cancel and reload preserve only manual additions',()=>{
@@ -1637,20 +1637,119 @@ test('additional proficiency edits retain typing focus and display literal custo
 
 test('current proficiency summaries support a manual sheet without build state',()=>{
  storage.clear();const seed=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog()}),character=seed.context.CharacterState.normalizeCharacter({id:'manual-training',proficiencies:{weapons:'A manual weapon',armor:'A manual armor',tools:'A manual tool',languages:'Common'}});assert.equal(character.build,undefined);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
- const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog()});for(const [key,text] of [['weapons','A manual weapon'],['armor','A manual armor'],['tools','A manual tool']])assert.ok(h.q('[data-proficiency-current="'+key+'"]').textContent.includes(text));assert.equal(h.field('proficiencies.languages').value,'Common');storage.clear();
+ const h=boot({metadata:recoveryMetadata(),catalog:lifecycleCatalog()});for(const [key,text] of [['weapons','A manual weapon'],['armor','A manual armor'],['tools','A manual tool'],['languages','Common']])assert.ok(h.q('[data-proficiency-current="'+key+'"]').textContent.includes(text));assert.equal(h.field('proficiencies.languages').value,'Common');storage.clear();
 });
 
-function dailyProficiencyChooser({automatic=false,compounds=false}={}){
+function dailyLanguageSheet({pending=false}={}){
+ storage.clear();const feature={id:'known-language-grant',name:'Known language grant',level:1,details:'Speak the two declared languages.',choices:[]},grant={id:'pending-language-grant',name:'Additional language choices',level:1,details:'Choose the declared languages.',choices:[],grantsFeat:1};
+ const cls=(id,features)=>({id,name:id,hitDie:'d8',saves:[],proficiencies:{},skillChoice:{count:0,options:[]},archetypeLevels:[],features}),metadata={races:[],archetypes:[],classes:[cls('linguist',[feature,...(pending?[grant]:[])]),cls('quiet',[])],automation:{sources:{[feature.id]:{effects:[{add:{languages:['Draconic','Sylvan']}}]}}}},fixture=lifecycleCatalog();
+ fixture.find(section=>section.key==='items').entries=[{name:'Dagger',group:'Light blades',details:{type:'simple',damage:'1d4'}}];
+ const choice={name:'Pending languages',group:'Training fixtures',details:{description:'Choose two languages.'},automation:{repeatLimit:1,abilityIncrease:false,choices:[{key:'languages',label:'Choose 2 languages',type:'text',count:2}],effects:[{target:'proficiencies.languages',choice:'languages'}]}};
+ if(pending)fixture.find(section=>section.key==='feats').entries=[choice];
+ const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);let character=rules.enable(State.normalizeCharacter({id:'language-sheet',proficiencies:{languages:'Common; Elvish'}}));character.build.classId='linguist';
+ if(pending){choice.entryId=seed.context.RuleIdentity.entryId('feats',choice);character.build.choices[grant.id+':granted-feat']=[choice.entryId];}
+ character=rules.reconcile(character);assert.match(rules.derive(character).proficiencies.languages,/Draconic/);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
+ const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();return {h,metadata,fixture,rules};
+}
+
+test('current languages show automatic named grants beside a separate editable Custom languages field',()=>{
+ const {h,metadata,fixture}=dailyLanguageSheet(),current=h.document.querySelector('[data-proficiency-current="languages"]');assert.ok(current,'derived languages need a read-only current summary');
+ for(const name of ['Common','Elvish','Draconic','Sylvan'])assert.ok(current.textContent.includes(name),name+' is a current language');assert.equal(current.querySelector('[data-path]'),null);
+ const custom=h.field('proficiencies.languages');assert.equal(custom.closest('label').querySelector('span').textContent,'Custom languages');assert.equal(custom.value,'Common; Elvish');assert.equal(h.document.querySelector('[data-proficiency-picker="languages"]'),null,'no canonical language catalog is invented');
+ const literal='Local <img src=x> cant';custom.focus();h.set(custom,literal);assert.equal(custom.isConnected,true);assert.equal(h.document.activeElement,custom);assert.ok(current.textContent.includes(literal));assert.equal(current.querySelector('img'),null);assert.match(current.textContent,/Draconic/);h.flush();
+ assert.equal(saved().characters[0].proficiencies.languages,literal,'automatic names never copy into stored custom text');const reloaded=boot({metadata,catalog:fixture});assert.equal(reloaded.field('proficiencies.languages').value,literal);assert.match(reloaded.q('[data-proficiency-current="languages"]').textContent,/Sylvan/);storage.clear();
+});
+
+test('removing an automatic language source changes current display while Save Cancel and reload retain custom text',()=>{
+ const {h,metadata,fixture}=dailyLanguageSheet(),before=storage.get(key),choose=()=>{h.action('builder').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),'quiet');};
+ choose();h.action('builder-cancel').click();assert.equal(storage.get(key),before);assert.match(h.q('[data-proficiency-current="languages"]').textContent,/Draconic/);
+ choose();h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();
+ const current=h.q('[data-proficiency-current="languages"]');assert.match(current.textContent,/Common/);assert.match(current.textContent,/Elvish/);assert.doesNotMatch(current.textContent,/Draconic|Sylvan/);assert.equal(saved().characters[0].proficiencies.languages,'Common; Elvish');
+ const reloaded=boot({metadata,catalog:fixture});assert.equal(reloaded.field('proficiencies.languages').value,'Common; Elvish');assert.doesNotMatch(reloaded.q('[data-proficiency-current="languages"]').textContent,/Draconic|Sylvan/);storage.clear();
+});
+
+test('a pending declared language choice remains incomplete and manual proficiency exceptions consume no answers',()=>{
+ const {h,rules}=dailyLanguageSheet({pending:true}),before=saved().characters[0],derived=rules.derive(before),source=derived.featPlan.sources.find(source=>source.name==='Pending languages');assert.ok(source,'the actual declared pending source is active');
+ const spec=derived.featPlan.specs[source.id];assert.ok(spec.missing.includes('Choose 2 languages'));assert.deepEqual(Array.from(spec.values.languages),[]);
+ assert.doesNotMatch(h.q('[data-proficiency-current="languages"]').textContent,/Choose 2 languages/);assert.equal(h.field('proficiencies.languages').value,'Common; Elvish');
+ selectProficiency(h,'weapons','Dagger');addProficiency(h,'weapons').click();const after=saved().characters[0],pending=rules.derive(after).featPlan.specs[source.id];
+ assert.equal(after.proficiencies.weapons,'Dagger');assert.equal(after.proficiencies.languages,'Common; Elvish');assert.deepEqual(after.build.choices,before.build.choices);assert.deepEqual(after.build.featChoices,before.build.featChoices);assert.deepEqual(Array.from(pending.values.languages),[]);assert.ok(pending.missing.includes('Choose 2 languages'));storage.clear();
+});
+
+function dailyProficiencyChooser({automatic=false,compounds=false,hierarchy=false}={}){
  storage.clear();const cls=(id,weapons)=>({id,name:id,hitDie:'d8',saves:[],proficiencies:{weapons,armor:'',tools:''},skillChoice:{count:0,options:[]},archetypeLevels:[],features:[]}),metadata={races:[],archetypes:[],classes:[cls('untrained',''),cls('automatic','All weapons')]},fixture=lifecycleCatalog(),items=[
   {name:'Dagger',group:'Light blades',details:{type:'simple',damage:'1d4',properties:'light, throw'}},{name:'Longsword',group:'Heavy blades',details:{type:'martial',damage:'1d8'}},{name:'Shortbow',group:'Bows',details:{type:'simple',damage:'1d6',properties:'range 80'}},
   {name:'Quilt armor',group:'Light armor',details:{'Base AC':12}},{name:'Training shield',group:'Light shields',details:{'AC bonus':2}},{name:'Glass <img src=x> tools',group:'Tools',details:{}},{name:'Decorative tool',group:'Supplies',details:{}},{name:'Pebbles',group:'Ammunition',details:{type:'ammunition',damage:'1'}}];
- if(compounds)items.push({name:'Dagger and Axe',group:'Heavy blades',details:{type:'martial',damage:'1d8'}},{name:'Light armor and shield',group:'Unusual armor',details:{'Base AC':12}});fixture.find(section=>section.key==='items').entries=items;
+ if(compounds)items.push({name:'Dagger and Axe',group:'Heavy blades',details:{type:'martial',damage:'1d8'}},{name:'Light armor and shield',group:'Unusual armor',details:{'Base AC':12}});
+ if(hierarchy)items.push({name:'Martial knife',group:'Light blades',details:{type:'martial',damage:'1d6'}},{name:'Clockwork claw',group:'Claws',details:{type:'weapon',damage:'1d4'}},{name:'Heavy harness',group:'Heavy armor',details:{'Base AC':16}});
+ fixture.find(section=>section.key==='items').entries=items;
  const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);for(const item of items)item.entryId=seed.context.RuleIdentity.entryId('items',item);
  let character=rules.enable(State.normalizeCharacter({id:'daily-proficiency-chooser',inventory:[{id:'dagger',name:items[0].name,entryId:items[0].entryId,quantity:1,equipped:true}]}));character.build.classId=automatic?'automatic':'untrained';character=rules.reconcile(character);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
  const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();const disclosure=h.q('[data-expanded="gear-training"]');disclosure.open=true;h.fire(disclosure,'toggle');return {h,metadata,fixture,rules,items};
 }
 function selectProficiency(h,key,term){const picker=h.q('[data-proficiency-picker="'+key+'"]'),option=picker.querySelectorAll('option').find(option=>option.value.toLowerCase()===term.toLowerCase());assert.ok(option,'missing canonical '+key+' option '+term);assert.equal(option.disabled,false);h.set(picker,option.value);return picker;}
 const addProficiency=(h,key)=>h.action('add-proficiency','[data-proficiency-kind="'+key+'"]');
+
+const proficiencyOption=(h,key,term)=>h.q('[data-proficiency-picker="'+key+'"]').querySelectorAll('option').find(node=>node.value===term);
+const proficiencyContext=option=>(option.closest('optgroup').getAttribute('label')+' '+option.textContent).replace(/\s*\/\s*/g,' / ');
+
+test('weapon proficiency choices show the actual item hierarchy and the full scope of a shared family grant',()=>{
+ const {h,items}=dailyProficiencyChooser({hierarchy:true}),picker=h.q('[data-proficiency-picker="weapons"]');
+ for(const [name,context] of [['Dagger','Simple weapons / Melee / Light blades'],['Shortbow','Simple weapons / Ranged / Bows'],['Longsword','Martial weapons / Melee / Heavy blades'],['Martial knife','Martial weapons / Melee / Light blades'],['Clockwork claw','Other weapons / Melee / Claws']]){
+  const option=proficiencyOption(h,'weapons',name);assert.ok(option,name+' remains a canonical selectable item');assert.ok(proficiencyContext(option).includes(context),name+' must show its actual category, range and family');
+  assert.equal(option.disabled,false);const item=items.find(item=>item.name===name);assert.equal(h.context.CharacterEquipment.weaponTrained(item,{}, {proficiencies:{weapons:option.value}}),true,name+' must train its own item');
+ }
+ const families=picker.querySelectorAll('option').filter(node=>node.value==='Light blades');assert.equal(families.length,1,'one family grant keeps its original canonical value');
+ const scope=proficiencyContext(families[0]);assert.ok(scope.includes('Simple weapons / Melee'));assert.ok(scope.includes('Martial weapons / Melee'),'a shared family is not presented as only one weapon category');storage.clear();
+});
+
+test('named armor proficiency choices stay in their actual armor groups apart from broad grants',()=>{
+ const {h}=dailyProficiencyChooser({hierarchy:true});
+ for(const [name,group] of [['Quilt armor','Light armor'],['Training shield','Light shields'],['Heavy harness','Heavy armor']]){
+  const option=proficiencyOption(h,'armor',name),broad=proficiencyOption(h,'armor',group);assert.ok(option);assert.ok(proficiencyContext(option).includes(group),name+' must show its owning armor group');
+  assert.notEqual(option.closest('optgroup'),broad.closest('optgroup'),'named items and broad category grants have different scope');assert.equal(option.disabled,false);
+ }storage.clear();
+});
+
+test('current proficiency coverage comes first while partially covered families and categories stay enabled exceptions',()=>{
+ const {h}=dailyProficiencyChooser({hierarchy:true});h.set(h.field('proficiencies.weapons'),'Dagger');h.flush();
+ const picker=h.q('[data-proficiency-picker="weapons"]'),dagger=proficiencyOption(h,'weapons','Dagger');
+ assert.match(dagger.closest('optgroup').getAttribute('label'),/^Current training — /);assert.equal(dagger.className.includes('proficiency-exception'),false);
+ for(const name of ['Light blades','Simple weapons','Longsword']){const option=proficiencyOption(h,'weapons',name);assert.match(option.closest('optgroup').getAttribute('label'),/^Custom exception — /,name+' is not fully covered by a single trained Dagger');assert.equal(option.disabled,false);assert.ok(option.className.split(/\s+/).includes('proficiency-exception'),'exceptions have the muted presentation marker');}
+ const groups=picker.querySelectorAll('optgroup').map(node=>node.getAttribute('label')),firstException=groups.findIndex(label=>label.startsWith('Custom exception — '));assert.ok(firstException>0);
+ assert.ok(groups.slice(0,firstException).every(label=>label.startsWith('Current training — ')));assert.ok(groups.slice(firstException).every(label=>label.startsWith('Custom exception — ')));storage.clear();
+});
+
+test('cancelling a proficiency exception keeps the selected term custom text storage and focus',()=>{
+ const {h}=dailyProficiencyChooser();h.set(h.field('proficiencies.weapons'),'Dagger');h.flush();const picker=selectProficiency(h,'weapons','Longsword'),add=addProficiency(h,'weapons');add.focus();
+ const before=storage.get(key),custom=h.field('proficiencies.weapons').value;let prompt='';h.context.confirm=message=>{prompt=message;return false;};add.click();
+ assert.match(prompt,/Longsword/);assert.match(prompt,/custom|exception/i);assert.equal(storage.get(key),before);assert.equal(h.field('proficiencies.weapons').value,custom);assert.equal(picker.value,'Longsword');assert.equal(h.document.activeElement,add);assert.equal(picker.isConnected,true);storage.clear();
+});
+
+test('confirming a cross-category proficiency exception stores only its canonical manual term',()=>{
+ const {h,rules,items}=dailyProficiencyChooser({hierarchy:true});h.set(h.field('proficiencies.weapons'),'Dagger');h.flush();const before=JSON.parse(JSON.stringify(saved().characters[0].build));let count=0;
+ h.context.confirm=()=>{count++;return true;};selectProficiency(h,'weapons','Light blades');addProficiency(h,'weapons').click();
+ const character=saved().characters[0];assert.equal(count,1);assert.equal(character.proficiencies.weapons,'Dagger; Light blades');assert.deepEqual(character.build,before,'manual training consumes no feature or feat choice budget');
+ assert.equal(rules.derive(character).attacks[0].trained,true);assert.equal(h.context.CharacterEquipment.weaponTrained(items.find(item=>item.name==='Martial knife'),{},rules.derive(character)),true);
+ assert.doesNotMatch(character.proficiencies.weapons,/Custom exception|Current training|Simple weapons|Martial weapons/);storage.clear();
+});
+
+test('adding already covered training keeps the explicit manual term without an exception prompt',()=>{
+ const {h}=dailyProficiencyChooser({automatic:true});let prompts=0;h.context.confirm=()=>{prompts++;return false;};selectProficiency(h,'weapons','Dagger');addProficiency(h,'weapons').click();
+ assert.equal(prompts,0);assert.equal(saved().characters[0].proficiencies.weapons,'Dagger','an intentional narrow manual grant is retained without copying automatic All weapons');storage.clear();
+});
+
+test('a proficiency confirmation cannot append an old term after its custom source changes',()=>{
+ const {h}=dailyProficiencyChooser();selectProficiency(h,'weapons','Longsword');h.context.confirm=()=>{h.set(h.field('proficiencies.weapons'),'Changed during confirmation');h.flush();return true;};addProficiency(h,'weapons').click();
+ assert.equal(saved().characters[0].proficiencies.weapons,'Changed during confirmation');assert.equal(h.field('proficiencies.weapons').value,'Changed during confirmation');storage.clear();
+});
+
+test('a proficiency confirmation cannot add to either character after an active-character change',()=>{
+ const setup=dailyProficiencyChooser(),first=saved().characters[0],second=JSON.parse(JSON.stringify(first));second.id='other-training-character';second.name='Other training character';
+ storage.set(key,JSON.stringify({version:1,activeId:first.id,characters:[first,second]}));const h=boot({metadata:setup.metadata,catalog:setup.fixture});h.q('[data-tab="gear"]').click();selectProficiency(h,'weapons','Longsword');
+ h.context.confirm=()=>{h.set(h.q('#character-picker'),second.id);return true;};addProficiency(h,'weapons').click();
+ assert.equal(saved().activeId,second.id);for(const character of saved().characters)assert.equal(character.proficiencies.weapons,'');storage.clear();
+});
 
 test('weapon proficiency choices contain canonical broad groups and named items and immediately train equipped weapons',()=>{
  const {h,rules}=dailyProficiencyChooser(),picker=h.q('[data-proficiency-picker="weapons"]'),add=addProficiency(h,'weapons');assert.equal(add.disabled,true);
