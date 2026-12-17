@@ -81,6 +81,28 @@ def tree_snapshot(root):
     return result
 
 
+def _snapshot_differences(before, after, *, ignore_root=False):
+    """Describe a bounded sample of metadata changes, never file contents."""
+    fields = ('mode', 'size', 'mtime_ns', 'ctime_ns', 'dev', 'ino')
+    changed = [relative for relative in sorted(before.keys() | after.keys())
+               if (not ignore_root or relative != '.') and before.get(relative) != after.get(relative)]
+    details = []
+    for relative in changed[:8]:
+        label = json.dumps(relative if len(relative) <= 120 else relative[:117] + '...')
+        if relative not in before:
+            difference = 'added'
+        elif relative not in after:
+            difference = 'removed'
+        else:
+            difference = ', '.join(f'{field}: {old} -> {new}'
+                                   for field, old, new in zip(fields, before[relative], after[relative])
+                                   if old != new)
+        details.append(f'{label} ({difference})')
+    if len(changed) > len(details):
+        details.append(f'... {len(changed) - len(details)} more paths')
+    return f'{len(changed)} changed paths: ' + '; '.join(details)
+
+
 @contextmanager
 def output_lock(output):
     """Use an OS-released lock, never PID probing (unsafe on Windows)."""
@@ -312,21 +334,26 @@ def staged_publication(output, generate, validate):
             tree_snapshot(stage)
             if _identity(stage) != stage_id:
                 raise ValueError(f'Publication stage directory identity changed: {stage}')
-            if tree_snapshot(output) != snapshot:
-                raise ValueError(f'Output changed during staged publication; retry: {output}')
+            current = tree_snapshot(output)
+            if current != snapshot:
+                raise ValueError(f'Output changed during staged publication; retry: {output}; '
+                                 + _snapshot_differences(snapshot, current))
             document = {'version': 1, 'output': str(output), 'stage': str(stage),
                         'backup': str(backup), 'stageIdentity': stage_id,
                         'oldIdentity': list(snapshot['.'][-2:]) if snapshot else None,
                         'oldSnapshot': snapshot}
             _write_journal(journal, document)
             try:
-                if tree_snapshot(output) != snapshot:
-                    raise ValueError(f'Output changed immediately before publication: {output}')
+                current = tree_snapshot(output)
+                if current != snapshot:
+                    raise ValueError(f'Output changed immediately before publication: {output}; '
+                                     + _snapshot_differences(snapshot, current))
                 if output.exists():
                     os.replace(output, backup)
                     copied = tree_snapshot(backup)
                     if not _same_contents(copied, snapshot):
-                        raise ValueError(f'Previous output changed during publication: {backup}')
+                        raise ValueError(f'Previous output changed during publication: {backup}; '
+                                         + _snapshot_differences(snapshot, copied, ignore_root=True))
                 os.replace(stage, output)
             except Exception:
                 recover_publication(output)
