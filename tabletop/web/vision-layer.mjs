@@ -55,7 +55,7 @@ function polygon(ctx,points){ctx.beginPath();path(ctx,points);ctx.fill();}
 
 /** A visual approximation only. Entity visibility is authorized by the server. */
 export class VisionLayer {
-  constructor({createCanvas=defaultCanvas,onReady,schedule=queueMicrotask}={}){
+  constructor({createCanvas=defaultCanvas,onReady,schedule=callback=>globalThis.queueMicrotask(callback)}={}){
     Object.assign(this,{createCanvas,onReady,schedule});this.counts={geometryBuilds:0,maskBuilds:0,castBuilds:0,castHits:0,evictions:0,errors:0,maxRays:0};this.surfaces=[];this.casts=new Map();this.polygonBytes=0;this.epoch=0;
   }
   setScope(scope){

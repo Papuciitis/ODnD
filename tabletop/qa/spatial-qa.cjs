@@ -138,6 +138,35 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 
     await family('Desktop native drag preview, Escape cancellation and one committed route',async()=>{
       const room=await create('Spatial drag acceptance'),{page,context}=await pageFor(room,room.playerKey,'player'),sent=captureCommands(page);
+      await family('Actual Window default mask scheduler and native queued-frame cancellation',async()=>{
+        const lifecycle=await page.evaluate(async()=>{
+          const {VisionLayer}=await import('/tabletop/vision-layer.mjs'),{MapBoard}=await import('/tabletop/board.mjs');
+          const main=globalThis.qaMainBoard,source=structuredClone(main.view),scope={server:location.origin,room:source.id,actor:source.self.id,generation:'native-control-1'};
+          const canvas=document.createElement('canvas');canvas.width=320;canvas.height=240;
+          const nextFrame=()=>new Promise(resolve=>globalThis.requestAnimationFrame(resolve));
+          let ready=0,board,cancelledCallbackRan=false;
+          const layer=new VisionLayer({onReady:()=>ready++});
+          try {
+            layer.setScope(scope);layer.update(source);layer.update(source);await Promise.resolve();
+            const firstBuilds=layer.stats().maskBuilds;
+            layer.setScope({...scope,generation:'native-control-2'});layer.update(source);
+            layer.setScope({...scope,generation:'native-control-3'});layer.update(source);await Promise.resolve();
+            const scopeBuilds=layer.stats().maskBuilds;
+            layer.setScope({...scope,generation:'native-control-4'});layer.update(source);layer.destroy();await Promise.resolve();
+            const cancelled=globalThis.requestAnimationFrame(()=>{cancelledCallbackRan=true;});globalThis.cancelAnimationFrame(cancelled);
+            board=new MapBoard(canvas,{interactive:false});Object.assign(board,{width:320,height:240,dpr:1,camera:{x:0,y:0,z:1}});
+            board.setScope(scope);board.setView(source);await Promise.resolve();await nextFrame();
+            board.requestDraw();const replacedFrame=board.frame;
+            board.setScope({...scope,generation:'native-control-2'});board.setView(source);
+            const replacementCancelled=!!replacedFrame && board.frame===null;
+            board.requestDraw();const destroyedFrame=board.frame;board.destroy();await Promise.resolve();await nextFrame();
+            return {firstBuilds,scopeBuilds,ready,layerBytes:layer.stats().bytes,replacementCancelled,
+              destroyCancelled:!!destroyedFrame && board.frame===null,boardBytes:board.visionLayer.stats().bytes,cancelledCallbackRan,
+              mainIntact:globalThis.qaMainBoard===main && !main.destroyed && document.querySelector('#game-status').textContent.includes('Local preview connected')};
+          }finally{layer.destroy();board?.destroy();canvas.remove();}
+        });
+        assert.deepEqual(lifecycle,{firstBuilds:1,scopeBuilds:2,ready:2,layerBytes:0,replacementCancelled:true,destroyCancelled:true,boardBytes:0,cancelledCallbackRan:false,mainIntact:true});
+      });
       const before=await position(room,room.tokenId),revision=(await state(room)).revision;
       const maskBefore=await page.evaluate(()=>globalThis.qaMainBoard.visionLayer.stats().maskBuilds);
       await drag(page,before,{x:225,y:325},{release:false});
@@ -511,7 +540,14 @@ const clone=value=>JSON.parse(JSON.stringify(value));
     if(pendingFamilies.length)throw new Error('Spatial QA preparation is incomplete: '+pendingFamilies.join('; '));
   } catch(error) {
     issues.push(error.message);
-    if(browser)for(const context of browser.contexts())for(const page of context.pages())if(!page.isClosed())await page.screenshot({path:path.join(output,'failure-'+Date.now()+'.png'),fullPage:true}).catch(()=>{});
+    if(browser)for(const context of browser.contexts())for(const page of context.pages())if(!page.isClosed()){
+      const stamp=Date.now();
+      const diagnostic=await page.evaluate(()=>({url:location.href,lobbyError:document.querySelector('#lobby-error')?.textContent,
+        toast:document.querySelector('#toast')?.textContent,status:document.querySelector('#game-status')?.textContent,
+        board:globalThis.qaMainBoard && {room:qaMainBoard.view?.id,name:qaMainBoard.view?.name,self:qaMainBoard.view?.self,tokens:qaMainBoard.view?.scene.tokens.length,vision:qaMainBoard.visionLayer.stats()}})).catch(error=>({diagnosticError:error.message}));
+      console.error(JSON.stringify({spatialFailureDiagnostic:diagnostic}));await fsp.writeFile(path.join(output,'failure-diagnostic-'+stamp+'.json'),JSON.stringify(diagnostic,null,2));
+      await page.screenshot({path:path.join(output,'failure-'+stamp+'.png'),fullPage:true}).catch(()=>{});
+    }
     throw error;
   } finally {
     const result={completed,pendingFamilies,pageErrors,consoleErrors,missingAssets,issues};

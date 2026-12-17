@@ -72,6 +72,39 @@ function harness({recordOnly=false}={}){
 }
 const near=(actual,want)=>assert.ok(Math.abs(actual-want)<.02,`${actual} should equal ${want}`);
 
+// Break: storing the native default as an instance method loses its Window/global receiver.
+test('default scheduling preserves the global receiver and late scoped work never publishes',()=>{
+  const previous=Object.getOwnPropertyDescriptor(globalThis,'queueMicrotask'),jobs=[],ready=[];let layer;
+  try {
+    Object.defineProperty(globalThis,'queueMicrotask',{configurable:true,writable:true,value:function(callback){
+      if(this!==globalThis)throw new TypeError('Illegal invocation: native scheduler requires its global receiver.');
+      jobs.push(callback);
+    }});
+    layer=new VisionLayer({onReady:()=>ready.push(true),createCanvas:(width,height)=>new RasterCanvas(width,height)});
+    const scope={server:'local',room:'room',actor:'A',generation:1},source=view({walls:[wall]});layer.setScope(scope);
+    assert.doesNotThrow(()=>layer.update(source),'The first default update must use the native global receiver.');
+    source.scene.vision.observers[0].x=80;layer.update(source);assert.equal(jobs.length,1);jobs.shift()();
+    assert.equal(layer.stats().maskBuilds,1);assert.equal(ready.length,1);
+    let target=new RasterCanvas(100,100);layer.draw(target.context,{x:0,y:0,z:1});near(target.alpha(80,50),0);near(target.alpha(20,50),1);
+    source.scene.vision.observers[0].x=75;layer.update(source);const abandoned=jobs.shift();
+    layer.setScope({...scope,generation:2});source.scene.vision.observers[0].x=20;layer.update(source);
+    abandoned();assert.equal(ready.length,1);jobs.shift()();assert.equal(ready.length,2);assert.equal(layer.stats().maskBuilds,2);
+    target=new RasterCanvas(100,100);layer.draw(target.context,{x:0,y:0,z:1});near(target.alpha(20,50),0);near(target.alpha(80,50),1);
+    source.scene.vision.observers[0].x=25;layer.update(source);layer.destroy();jobs.shift()();
+    assert.equal(ready.length,2);assert.equal(layer.stats().bytes,0);assert.equal(layer.stats().entries,0);
+  }finally{
+    layer?.destroy();if(previous)Object.defineProperty(globalThis,'queueMicrotask',previous);else delete globalThis.queueMicrotask;
+  }
+});
+
+// Break: binding all schedulers to the global receiver changes an explicitly injected scheduler's contract.
+test('explicit scheduler injection retains its original layer method receiver',()=>{
+  const jobs=[];let receiver;
+  const layer=new VisionLayer({schedule:function(callback){receiver=this;jobs.push(callback);},createCanvas:(width,height)=>new RasterCanvas(width,height)});
+  try {layer.update(view());assert.equal(receiver,layer);assert.equal(jobs.length,1);jobs.shift()();assert.equal(layer.stats().maskBuilds,1);}
+  finally{layer.destroy();}
+});
+
 // Break: painting unbounded observer circles or skipping final fog intersection exposes the far wall side.
 test('daylight uses actual wall-clipped observer polygons then intersects manual revealed fog',()=>{
   const h=harness(),source=view({walls:[wall]});h.layer.update(source);h.flush();
