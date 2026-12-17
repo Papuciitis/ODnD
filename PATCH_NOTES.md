@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-17 - Printing and builder validation
+
+- Unopened monster cards print their full statblocks.
+- Recorded HP rolls validate whole numbers against the current class's hit die.
+- Saving while device storage is unavailable repeats the backup reminder.
+
 ## 2026-12-17 - Compendium responsiveness
 
 - Faster monster lists, spell sorting and monster-editor opening.
