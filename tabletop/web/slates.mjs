@@ -4,16 +4,18 @@ import {snapToken} from './grid.mjs';
 import {PanelLayout} from './panel-layout.mjs';
 import {AdventureTools} from './adventure-tools.mjs';
 import {LightTools} from './light-tools.mjs';
+import {PartyReports} from './party-reports.mjs';
 
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
 const button=(label,action,cls='button secondary')=>{const node=el('button',cls,label);node.type='button';node.onclick=action;return node;};
 
 export class Slates {
-  constructor({getView,command,tools,board,selectToken,notify}) {
-    Object.assign(this,{getView,command,tools,board,selectToken,notify});this.groups=new Map();this.connected=false;this.limit=40;
+  constructor({getView,getScope=()=>board.scope,command,tools,board,selectToken,notify}) {
+    Object.assign(this,{getView,getScope,command,tools,board,selectToken,notify});this.groups=new Map();this.connected=false;this.limit=40;
     const party=document.querySelector('.party-panel'),table=el('div');
     table.append(...party.childNodes);party.classList.add('campaign-slate');party.id='campaign-slate';party.setAttribute('aria-label','Campaign');
+    this.mountPartyReports(table);
     const log=document.querySelector('.dice-section'),turns=document.querySelector('.initiative-section');
     const areas=document.querySelector('.placed-areas');if(areas)turns.append(areas);
     const notes=this.mountNotes();
@@ -78,9 +80,15 @@ export class Slates {
   }
   resetSession({preserveDrafts=false}={}) {
     this.chatBusy=null;this.noteBusy=null;this.notesSignature='';
+    this.partyReports?.resetSession();
     this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);
     if(!preserveDrafts)this.notesRoom=null;
   }
+  mountPartyReports(table){
+    this.partyReports=new PartyReports({getView:this.getView,getScope:this.getScope,command:this.command,
+      center:point=>this.board.center(point),notify:this.notify});table.append(this.partyReports.element);
+  }
+  destroy(){this.partyReports?.destroy();}
   mountSpatialControls(scene){
     const walls=el('details','inspector-section wall-controls');walls.setAttribute('data-dm','');this.wallsSection=walls;
     walls.append(el('summary','','Walls'));
@@ -326,9 +334,10 @@ export class Slates {
     }catch(error){this.notify(error.message,true);}
   }
   render(connected) {
-    const view=this.getView();this.connected=connected;if(!view){this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);return;}
+    const view=this.getView();this.connected=connected;if(!view){this.partyReports?.render(false);this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);return;}
     const scope=view.id+'|'+view.self.id;
     if(this.notesRoom!==scope){this.resetSession();this.notesRoom=scope;this.editNote(null);this.chatInput.value='';}
+    this.partyReports?.render(connected);
     this.updateLightControls();
     const dm=view.self.role==='dm';this.chatInput.disabled=!connected;this.chatSend.disabled=!connected || !!this.chatBusy;
     this.renderWallControls();this.renderRouteControls();

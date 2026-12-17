@@ -73,7 +73,9 @@ export class PartyReports {
   }
   renderRows(){
     if(this.destroyed)return;
-    const markers=this.markers(),context=this.context,epoch=this.epoch;this.count.textContent=String(markers.length);
+    const markers=this.markers(),context=this.context,epoch=this.epoch;
+    const signature=JSON.stringify([context,epoch,this.connected,!!this.pending,this.selected,markers]);
+    if(signature===this.rowsSignature)return;this.rowsSignature=signature;this.count.textContent=String(markers.length);
     this.list.replaceChildren(...markers.map(marker=>{
       const row=el('div','party-marker-row');row.setAttribute('data-marker-id',marker.id);
       const jump=button(marker.label || names[marker.kind],()=>{if(this.validCapture(context,epoch))this.select(marker.id);},'button subtle party-marker-jump');

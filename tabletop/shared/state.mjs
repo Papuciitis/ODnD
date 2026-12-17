@@ -248,10 +248,13 @@ export function initialScene() {
   ];
   return scene;
 }
+function actorVisibility(scene,actor,runtime){
+  return visionForActor(actor.role==='dm'?{scene}:createVisibilityContext({scene,index:runtime.spatialIndex?.(scene),cache:runtime.visibilityCache}),actor);
+}
 export function project(room,actor,runtime={}) {
   const scene = copy(room.scene);
   const dm = actor.role === 'dm';
-  const visibility=visionForActor(dm?{scene:room.scene}:createVisibilityContext({scene:room.scene,index:runtime.spatialIndex?.(room.scene),cache:runtime.visibilityCache}),actor);
+  const visibility=actorVisibility(room.scene,actor,runtime);
   const routeVisible=dm?null:Adventure.routeVisibility(room.scene,visibility);
   scene.vision=visibility.dto;
   scene.notes=(scene.notes || []).filter(note=>dm || note.shared);
@@ -343,7 +346,8 @@ export function applyCommand(room,actor,command,runtime={}) {
     }
     checkLightLimit(scene);return;
   }
-  if(Adventure.handle(room,actor,command,runtime))return;
+  let visibility;
+  if(Adventure.handle(room,actor,command,{...runtime,canSeePoint:point=>(visibility ??= actorVisibility(scene,actor,runtime)).canSeePoint(point)}))return;
   if(command.type==='chat.send'){
     if(typeof command.text!=='string' || !command.text.trim() || command.text.length>1000)throw new RoomError('Enter a message of 1-1,000 characters.');
     const text=command.text.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').trim();

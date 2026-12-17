@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import createRenderDom from './helpers/render-dom.cjs';
 import '../web/popup-dismissal.js';
+import {Slates} from '../tabletop/web/slates.mjs';
 
 const {PartyReports}=await import('../tabletop/web/party-reports.mjs').catch(error=>{
   if(error.code==='ERR_MODULE_NOT_FOUND' && error.message.includes('party-reports.mjs'))return {};
@@ -55,6 +56,18 @@ function fixture(t,{dispatch=async()=>({accepted:true}),queuedClose=true}={}){
 function walk(node){return node.children.flatMap(child=>[child,...walk(child)]);}
 function fill(h,kind,label){h.q('party-marker-kind').value=kind;h.q('party-marker-label').value=label;}
 
+test('Campaign Table mounts the real marker controller after existing content and resets its editor/selection',t=>{
+  const h=fixture(t);h.tools.destroy();
+  const table=h.doc.createElement('div'),existing=h.doc.createElement('p');existing.textContent='Existing party content';table.append(existing);h.doc.body.append(table);
+  const slate=Object.assign(Object.create(Slates.prototype),{getView:h.getView,getScope:h.getScope,board:{center:point=>h.centers.push(point)},command:action=>h.commands.push(action),notify:()=>{}});
+  assert.equal(typeof slate.mountPartyReports,'function','Slates must mount the reviewed PartyReports in its Table content.');
+  slate.mountPartyReports(table);const reports=slate.partyReports;t.after(()=>reports.destroy());reports.render(true);
+  assert.ok(reports instanceof PartyReports);assert.equal(table.children[0],existing);assert.equal(table.children.at(-1),reports.element);
+  reports.select('own');assert.equal(h.centers.length,1);assert.deepEqual(h.commands,[]);reports.openEdit('own');
+  slate.resetSession();assert.equal(reports.dialog.open,false);assert.equal(reports.getSelected(),null);assert.equal(reports.pending,null);
+  slate.destroy();assert.equal(reports.destroyed,true);assert.equal(reports.element.parentNode,null);
+});
+
 // Break: reports vanish without an observer, labels become HTML, or jumping mutates a marker.
 test('public markers show a count and plain text and jump only the camera',t=>{
   const h=fixture(t),view=h.getView();view.scene.tags[0].label='<img src=x onerror=alert(1)>';h.render(true);
@@ -65,6 +78,17 @@ test('public markers show a count and plain text and jump only the camera',t=>{
   assert.deepEqual(h.tools.getSelected(),{marker:view.scene.tags[0],canEdit:true});
   const selected=h.tools.getSelected();selected.marker.x=999;selected.marker.targetId='forged';assert.equal(h.tools.getSelected().marker.x,75);
   assert.equal(Object.hasOwn(h.tools.getSelected().marker,'targetId'),false);h.tools.select(null);assert.equal(h.tools.getSelected(),null);
+});
+
+test('HP and chat retain focused marker rows while marker and action state changes refresh them',t=>{
+  const h=fixture(t),jump=h.button('party-marker-jump','own');jump.focus();
+  const next=structuredClone(h.getView());next.revision++;next.scene.tokens=[{id:'controlled',hp:4}];next.log=[{text:'Ordinary chat'}];h.setView(next);h.render(true);
+  assert.equal(h.button('party-marker-jump','own'),jump,'Unrelated receive updates must not replace the first-action target.');
+  assert.equal(h.doc.activeElement,jump);assert.equal(jump.isConnected,true);
+  next.scene.tags[0].label='Updated static report';h.render(true);assert.notEqual(h.button('party-marker-jump','own'),jump);assert.equal(h.button('party-marker-jump','own').textContent,'Updated static report');
+  h.tools.select('own');assert.equal(h.button('party-marker-jump','own').getAttribute('aria-pressed'),'true');
+  h.render(false);assert.equal(h.button('party-marker-edit','own').disabled,true);
+  h.setView({...next,self:{id:'other',role:'player'}});h.render(true);assert.equal(h.button('party-marker-edit','own'),undefined);
 });
 
 // Break: another player's marker becomes editable or a GM cannot manage public reports.

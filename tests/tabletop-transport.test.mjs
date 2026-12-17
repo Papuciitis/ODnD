@@ -101,7 +101,7 @@ test('HTTP, real WebSocket and saved preview redact an entering token’s hidden
     app=await createLocalServer({port:0,dataDir:directory,WebSocketServer:socketServer()});
     const created=await (await api(app.url,'/api/rooms',{body:{name:'Synthetic privacy',ownerName:'DM'}})).json(),id=created.view.id,key=created.key,guestKey='d'.repeat(64);
     await api(app.url,`/api/rooms/${id}/join`,{body:{key:guestKey,name:'Scout'}});
-    const command=async body=>{const response=await api(app.url,`/api/rooms/${id}/command`,{key,body});assert.equal(response.status,200);return response.json();};
+    const command=async body=>{const response=await api(app.url,`/api/rooms/${id}/command`,{key,body}),text=await response.text();assert.equal(response.status,200,text);return JSON.parse(text);};
     const npc=created.view.scene.tokens.find(token=>token.y===625),point=(x,y)=>({x,y,z:0});
     await command({type:'fog.all',reveal:true});await command({type:'fog.paint',cells:[12*32+9],reveal:false});
     const trapped=await command({type:'trap.save',trap:{shape:'circle',x:675,y:625,size:2.5,unit:'ft',name:'Private route hazard',hidden:true,revealOnTrigger:false,action:{type:'message',text:'Resolved'}}});
@@ -153,6 +153,21 @@ test('HTTP, real WebSocket and saved preview redact an entering token’s hidden
       const area=result.scene.traps.find(row=>row.id===publicArea.id);assert(area);assert.equal(area.name,'Transport public area');assert.equal(area.action.text,'Transport public area description');
       const dto=JSON.stringify(result.scene.vision);for(const secret of [carrier.id,lamp.id,lamp.activationId,lamp.binding.id,lamp.binding.entryId,lamp.sourceName])assert(!dto.includes(secret),secret);
       assert(result.scene.vision.lights.some(row=>row.x===325 && row.y===425 && row.radius===200));
+    }
+    // A shared last-known report crosses the same real transports without
+    // carrying its unseen target, expanding vision, or following later motion.
+    const marked=await command({type:'tag.add',x:1175,y:725,kind:'creature',label:'Reported beyond the wall'}),marker=marked.scene.tags.at(-1);
+    const pinged=await command({type:'map.ping',x:1175,y:725}),reportedPing=pinged.scene.pings.at(-1);
+    const afterTargetMove=await command({type:'token.move',id:far.id,x:1525,y:775,force:true});
+    const wsReported=await socket.until(message=>message.view?.revision===afterTargetMove.revision);
+    const httpReported=await (await api(app.url,`/api/rooms/${id}/view`,{key:guestKey})).json();
+    preview.destroy();preview=new SavedTablePreview({id,key:guestKey,server:app.url,name:'Synthetic shared reports'},new Node('button'),()=>{});await preview.show();assert(preview.board);
+    for(const result of [httpReported,wsReported.view,preview.board.view]){
+      assert.deepEqual(result.scene.tags.find(row=>row.id===marker.id),marker);
+      assert.deepEqual(result.scene.pings.find(row=>row.id===reportedPing.id),reportedPing);
+      assert.deepEqual(result.scene.vision,httpEntered.scene.vision,'Static reports and unseen target movement do not grant any additional terrain/observer inputs.');
+      assert(!result.scene.tokens.some(row=>row.id===far.id));assert(!JSON.stringify(result).includes(far.id));
+      assert.equal(result.scene.tags[0].x,1175);assert.equal(result.scene.tags[0].y,725);
     }
   }finally{
     preview?.destroy();Object.assign(globalThis,saved);if(app)await app.close();assert(directory.startsWith(root));await fs.rm(directory,{recursive:true,force:true});

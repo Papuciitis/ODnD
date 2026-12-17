@@ -122,7 +122,8 @@ export class RoomService {
       const requestId=command?.requestId;
       if (requestId!==undefined && (typeof requestId!=='string' || !/^[a-z0-9-]{6,64}$/i.test(requestId))) throw new RoomError('Invalid action ID.');
       if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return this.project(room,actor);
-      applyCommand(room,actor,command,{spatialIndex:scene=>this.spatialIndex(scene)});
+      if(actor.role!=='dm')this.visibilityCache ??= createVisibilityCache();
+      applyCommand(room,actor,command,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
       if (requestId) room.recent=[...room.recent,{id:requestId,actor:actor.id}].slice(-80);
       await this.save(room);
       return this.project(room,actor);
@@ -140,7 +141,7 @@ export class RoomService {
       room.scene.width=width;room.scene.height=height;room.scene.fog.revealed=[];
       room.scene.walls=[];room.scene.lights=[];advanceSpatialRevision(room.scene);
       room.scene.templates=[];
-      room.scene.traps=[];room.scene.pings=[];room.scene.events=room.scene.events.filter(event=>event.status!=='pending');
+      room.scene.traps=[];room.scene.pings=[];room.scene.tags=[];room.scene.events=room.scene.events.filter(event=>event.status!=='pending');
       for(const token of room.scene.tokens){token.pendingMove=null;token.motion=null;token.positionFree=false;}
       if(Math.ceil(width/room.scene.gridSize)*Math.ceil(height/room.scene.gridSize)>LIMITS.cells)room.scene.gridSize=50;
       for (const t of room.scene.tokens) {

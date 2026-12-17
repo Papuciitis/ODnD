@@ -14,7 +14,7 @@ export class MapBoard {
     this.measureUnit='ft';
     this.templateConfig={shape:'circle',size:20,width:5,coneAngle:60,unit:'ft'};
     this.tool='select';this.brush=1;this.enabled=false;this.camera=null;this.selected=null;
-    this.conditionNodes=new Map();this.travelNodes=new Map();this.pingNodes=new Map();this.animations=new Map();
+    this.conditionNodes=new Map();this.travelNodes=new Map();this.pingNodes=new Map();this.tagNodes=new Map();this.animations=new Map();
     this.interactive=interactive;this.destroyed=false;
     this.visionLayer=new VisionLayer({onReady:()=>this.requestDraw()});
     const styles=canvas.ownerDocument?.defaultView?.getComputedStyle?.(canvas);
@@ -23,12 +23,12 @@ export class MapBoard {
     this.redrawWithFonts=()=>{if(!this.destroyed && canvas.isConnected)this.draw();};
     this.fonts?.ready?.then(this.redrawWithFonts);
     this.fonts?.addEventListener?.('loadingdone',this.redrawWithFonts);
-    if(!interactive)return;
-    this.wallTools=new WallTools({command:onWallCommand,onPreview:preview=>{this.wallPreview=preview;this.requestDraw();},onChange:state=>this.onWallChange?.(state)});
     if(canvas.parentElement && canvas.ownerDocument){
       this.conditionHost=canvas.ownerDocument.createElement('div');this.conditionHost.className='map-conditions';
-      this.conditionHost.setAttribute('aria-label','Token conditions');canvas.parentElement.append(this.conditionHost);
+      this.conditionHost.setAttribute('aria-label','Map markers');canvas.parentElement.append(this.conditionHost);
     }
+    if(!interactive)return;
+    this.wallTools=new WallTools({command:onWallCommand,onPreview:preview=>{this.wallPreview=preview;this.requestDraw();},onChange:state=>this.onWallChange?.(state)});
     this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);
     canvas.addEventListener('pointerdown',e=>this.down(e));
     canvas.addEventListener('pointermove',e=>this.move(e));
@@ -52,7 +52,7 @@ export class MapBoard {
   set forceMovement(value){this._forceMovement=value;this.routeChanged();}
   setScope(scope=null){
     this.visionLayer.setScope(scope);
-    const key=JSON.stringify(scope);if(this.scopeKey!==key){this.scopeKey=key;this.scope=scope;this.routePending=null;this.cancelGesture();this.cancelKeyboardMoves(true);}
+    const key=JSON.stringify(scope);if(this.scopeKey!==key){this.clearPartyMarkers();this.scopeKey=key;this.scope=scope;this.routePending=null;this.cancelGesture();this.cancelKeyboardMoves(true);}
     this.wallTools?.setView(this.view,scope);
   }
   cancelGesture(){clearTimeout(this.longPress);this.drag=null;this.stroke=null;this.touchStart=null;this.cancelRoute();this.wallTools?.cancel();this.requestDraw();}
@@ -154,12 +154,14 @@ export class MapBoard {
     clearTimeout(this.longPress);this.animations.clear();
     this.wallTools?.destroy();
     this.visionLayer.destroy();
+    this.clearPartyMarkers();
     this.conditionHost?.remove();this.conditionNodes.clear();this.travelNodes.clear();this.pingNodes.clear();
     this.view=null;this.image=null;
   }
   setView(view) {
     const old=this.view?.scene;
     const changedSession=this.view?.id!==view.id || this.view?.self.id!==view.self.id;
+    if(changedSession || old?.mapAsset!==view.scene.mapAsset)this.clearPartyMarkers();
     if(changedSession)this.cancelKeyboardMoves(true);
     const currentIds=new Set(view.scene.tokens.map(token=>token.id));
     if(changedSession || old?.mapAsset!==view.scene.mapAsset)this.animations.clear();
@@ -209,6 +211,9 @@ export class MapBoard {
     const r=this.canvas.getBoundingClientRect();if(!r.width || !r.height)return;
     const oldWidth=this.width,oldHeight=this.height;
     this.width=r.width;this.height=r.height;this.dpr=Math.min(devicePixelRatio || 1,2);
+    if(this.interactive===false && this.conditionHost){
+      Object.assign(this.conditionHost.style,{inset:'auto',left:(this.canvas.offsetLeft || 0)+'px',top:(this.canvas.offsetTop || 0)+'px',width:r.width+'px',height:r.height+'px'});
+    }
     this.canvas.width=Math.round(r.width*this.dpr);this.canvas.height=Math.round(r.height*this.dpr);
     if(this.view && (!this.camera || !oldWidth || !oldHeight))this.initialPosition();
     else {if(this.camera){this.camera.x+=(r.width-oldWidth)/2;this.camera.y+=(r.height-oldHeight)/2;}this.draw();}
@@ -363,7 +368,7 @@ export class MapBoard {
     if(this.frame){cancelAnimationFrame(this.frame);this.frame=null;}
     const ctx=this.ctx;if(!this.width || !this.height)return;
     ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.width,this.height);
-    if(!this.view || !this.camera){this.conditionHost?.replaceChildren();this.conditionNodes?.clear();return;}
+    if(!this.view || !this.camera){this.clearPartyMarkers();this.conditionHost?.replaceChildren();this.conditionNodes?.clear();this.travelNodes?.clear();return;}
     const s=this.view.scene,c=this.camera,dm=this.view.self.role==='dm';
     ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.z,c.z);
     ctx.fillStyle='#314735';ctx.fillRect(0,0,s.width,s.height);
@@ -411,6 +416,7 @@ export class MapBoard {
     ctx.restore();
     this.drawConditionMarkers();
     this.drawTravelMarkers();
+    this.drawPartyMarkers();
     this.drawPings();
     this.drawResources();
     this.onMeasure?.(this.measure?distanceLabel(s,this.measure.start,this.measure.end,this.measureUnit):'');
@@ -436,6 +442,7 @@ export class MapBoard {
     ctx.font=`600 ${12/c.z}px ${this.fontFamily}`;ctx.textAlign='center';ctx.fillText(state.label,target.x,target.y-tokenRadius(this.view.scene,token)-12/c.z);ctx.restore();
   }
   drawConditionMarkers(){
+    if(this.interactive===false)return;
     if(!this.conditionHost)return;
     const scene=this.view.scene,active=new Set();
     for(const original of scene.tokens){
@@ -468,6 +475,7 @@ export class MapBoard {
     for(const [id,entry] of this.conditionNodes)if(!active.has(id)){entry.node.remove();this.conditionNodes.delete(id);}
   }
   drawTravelMarkers(){
+    if(this.interactive===false)return;
     if(!this.conditionHost)return;const scene=this.view.scene,active=new Set();
     for(const original of scene.tokens){const token=this.displayToken(original),mode=token.mobility?.mode || 'walk',paused=token.travelState?.paused;
       if(mode==='walk' && !token.mobility?.z && !paused)continue;active.add(token.id);
@@ -477,6 +485,20 @@ export class MapBoard {
       node.title=token.name+': '+node.textContent;node.style.left=(this.camera.x+token.x*this.camera.z)+'px';node.style.top=(this.camera.y+token.y*this.camera.z-tokenRadius(scene,token)*this.camera.z-53)+'px';node.style.opacity=token.hidden?'.6':'1';
     }
     for(const [id,node] of this.travelNodes)if(!active.has(id)){node.remove();this.travelNodes.delete(id);}
+  }
+  clearPartyMarkers(){
+    clearTimeout(this.pingTimeout);this.pingTimeout=null;
+    for(const nodes of [this.tagNodes,this.pingNodes]){for(const node of nodes.values())node.remove();nodes.clear();}
+  }
+  drawPartyMarkers(){
+    if(!this.conditionHost)return;const active=new Set();
+    for(const marker of this.view.scene.tags || []){
+      active.add(marker.id);let node=this.tagNodes.get(marker.id);
+      if(!node){node=this.canvas.ownerDocument.createElement('span');node.dataset.tagId=marker.id;node.style.pointerEvents='none';this.conditionHost.append(node);this.tagNodes.set(marker.id,node);}
+      node.className='map-party-marker party-'+marker.kind;node.textContent=marker.label || marker.kind;
+      node.style.left=(this.camera.x+marker.x*this.camera.z)+'px';node.style.top=(this.camera.y+marker.y*this.camera.z)+'px';
+    }
+    for(const [id,node] of this.tagNodes)if(!active.has(id)){node.remove();this.tagNodes.delete(id);}
   }
   drawPings(){
     if(!this.conditionHost)return;clearTimeout(this.pingTimeout);const active=new Set(),now=Date.now();let next=Infinity;

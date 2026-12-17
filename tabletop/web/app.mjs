@@ -29,6 +29,31 @@ function setTab(join) {
 }
 function currentSession(){return {id:client.id,key:client.key,api:client.api,generation:client.generation,actor:view?.self.id};}
 function sessionCurrent(session){return client.id===session.id && client.key===session.key && client.api===session.api && client.generation===session.generation && view?.self.id===session.actor;}
+function partyMenuContext(){
+  const scene=view?.scene;
+  return JSON.stringify([client.id,client.key,client.api,client.generation,view?.id,view?.self.id,view?.self.role,
+    scene?.mapAsset,scene?.width,scene?.height,scene?.gridSize,scene?.distancePerSquare,scene?.distanceUnit,selected]);
+}
+function showMapContext(context){
+  tokenTools?.showMenu(context);
+  const reports=slates?.partyReports,menu=tokenTools?.menu,scene=view?.scene;
+  if(!connected || !client.ready || !reports || !scene || !menu || menu.hidden)return;
+  const point={x:context.point?.x,y:context.point?.y};
+  if(!Number.isFinite(point.x) || !Number.isFinite(point.y) || point.x<0 || point.x>=scene.width || point.y<0 || point.y>=scene.height)return;
+  const opening=partyMenuContext(),generation=tokenTools.menuGeneration,selection=reports.getSelected();
+  const current=()=>connected && client.ready && partyMenuContext()===opening && !menu.hidden && tokenTools.menuGeneration===generation
+    && (!context.tokenId || view.scene.tokens.some(token=>token.id===context.tokenId));
+  const action=(title,run)=>{const item=element('button','menu-action',title);item.type='button';item.setAttribute('role','menuitem');
+    item.onclick=()=>{if(!current())return;run();};menu.append(item);};
+  action('Mark for party',()=>{tokenTools.hideMenu();reports.openAdd(point);});
+  if(selection?.canEdit)action('Move selected marker here',()=>{
+    const now=reports.getSelected();
+    if(!now?.canEdit || now.marker.id!==selection.marker.id || !view.scene.tags?.some(marker=>marker.id===selection.marker.id))return;
+    tokenTools.hideMenu();reports.openEdit(selection.marker.id,{point});
+  });
+  menu.style.left=Math.max(8,Math.min(context.x,innerWidth-menu.offsetWidth-8))+'px';
+  menu.style.top=Math.max(8,Math.min(context.y,innerHeight-menu.offsetHeight-8))+'px';
+}
 function saveStatus() {$('save-status').textContent=[...pendingWork].some(sessionCurrent)?'Saving changes…':connected?'All changes saved':'Changes paused until connected';}
 function beginPending(session){pendingWork.add(session);saveStatus();return ()=>{pendingWork.delete(session);saveStatus();};}
 function lobbyControls(){for(const id of ['create-game','join-game'])$(id).disabled=!serverReady || lobbyBusy!==null;}
@@ -57,13 +82,14 @@ const board=new MapBoard($('map-canvas'),{
   onWallCommand:action=>command(action),
   onFog:(cells,reveal)=>command({type:'fog.paint',cells,reveal}),
   onError:text=>notify(text,true),
-  onContext:context=>tokenTools?.showMenu(context)
+  onContext:context=>showMapContext(context)
 });
 tokenTools=new TokenTools({
   getView:()=>view,getSelected:()=>selected,getServer:()=>client.api,command,selectToken,board,notify,
   onAdd:point=>showAddDialog(point)
 });
-slates=new Slates({getView:()=>view,command,tools:tokenTools,board,selectToken,notify});
+slates=new Slates({getView:()=>view,getScope:()=>({server:client.api,generation:client.generation}),command,tools:tokenTools,board,selectToken,notify});
+window.addEventListener('pagehide',event=>{if(!event.persisted)slates.destroy();});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',restoreDialogFocus);
 
 async function checkServer() {

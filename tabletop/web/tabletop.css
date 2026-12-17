@@ -86,7 +86,7 @@ input::placeholder { color:#74816f; }
 .saved-table-remove { color:var(--muted); }
 .saved-table-remove:hover { background:var(--tint); border-color:var(--line); }
 .saved-table[aria-expanded="true"] { background:var(--tint); }
-.saved-table-preview { padding:0 18px 18px; }
+.saved-table-preview { position:relative; padding:0 18px 18px; }
 .saved-preview-canvas { display:block; width:100%; aspect-ratio:16/10; background:var(--deep); border:1px solid var(--line); border-radius:4px; }
 .saved-preview-caption { display:grid; gap:3px; margin:12px 0; overflow-wrap:anywhere; }
 .saved-preview-caption strong { font:600 16px/1.4 var(--serif); }

@@ -96,9 +96,27 @@ export function createAdventure(api){
   }
   function sceneDefaults(scene){
     scene.traps ??= [];scene.effects ??= [];scene.events ??= [];scene.pings ??= [];scene.adventure ??= {enabled:true,autoConditions:true,metric:'straight'};
+    scene.tags=tagsFrom(scene.tags===undefined?[]:scene.tags,scene);
     scene.adventure.ownTurnOnly ??= false;scene.adventure.limitDistance ??= true;
     scene.combat.turnSerial ??= 0;scene.combat.phase ??= 'active';
     return scene;
+  }
+  const tagKinds=['interest','creature','trap','danger'];
+  const tagFields=['id','authorId','x','y','kind','label'];
+  function tagText(value,name,max){
+    if(typeof value!=='string' || value.length>max || (name!=='Label' && (!value || /[\u0000-\u001f\u007f]/.test(value))))fail(name+' must be text of at most '+max+' characters.');
+    return value;
+  }
+  function tagFieldsOnly(value,allowed){obj(value,'Party marker');if(Object.keys(value).some(key=>!allowed.includes(key)))fail('Unknown party marker field.');}
+  function tagFrom(raw,scene){
+    tagFieldsOnly(raw,tagFields);
+    if(!tagKinds.includes(raw.kind))fail('Choose a party marker kind.');
+    return {id:tagText(raw.id,'Marker ID',80),authorId:tagText(raw.authorId,'Marker author',80),
+      x:n(raw.x,0,scene.width-1,'Marker X'),y:n(raw.y,0,scene.height-1,'Marker Y'),kind:raw.kind,label:tagText(raw.label,'Label',120)};
+  }
+  function tagsFrom(rows,scene){
+    if(!Array.isArray(rows) || rows.length>64)fail('Use up to 64 party markers.');
+    const tags=rows.map(row=>tagFrom(row,scene));if(new Set(tags.map(row=>row.id)).size!==tags.length)fail('Duplicate party marker IDs.');return tags;
   }
   const mayEdit=(token,actor)=>actor.role==='dm' || canEditStats(token,actor);
   const checkEdit=(token,actor)=>{if(!mayEdit(token,actor))fail('Control this token to change its effects.',403);};
@@ -323,9 +341,29 @@ export function createAdventure(api){
   }
   function handle(room,actor,command,runtime={}){
     sceneDefaults(room.scene);const scene=room.scene,type=command.type;
+    if(['tag.add','tag.update','tag.delete'].includes(type)){
+      tagFieldsOnly(command,['type','requestId',...(type==='tag.add'?['x','y','kind','label']:type==='tag.update'?['id','x','y','kind','label']:['id'])]);
+      if(type==='tag.add'){
+        if(scene.tags.length>=64)fail('Use up to 64 party markers.');
+        const row=tagFrom({id:uid(),authorId:actor.id,x:command.x,y:command.y,kind:command.kind,label:command.label},scene);
+        if(actor.role!=='dm' && !runtime.canSeePoint(row))fail('Place party markers within your current sight.',403);
+        scene.tags.push(row);
+      }else{
+        tagText(command.id,'Marker ID',80);const index=scene.tags.findIndex(row=>row.id===command.id);
+        if(index<0)fail('That party marker was removed.',404);
+        const before=scene.tags[index];if(actor.role!=='dm' && before.authorId!==actor.id)fail('Only the author or GM can change this party marker.',403);
+        if(type==='tag.delete')scene.tags.splice(index,1);
+        else{
+          const row=tagFrom({...before,...Object.fromEntries(['x','y','kind','label'].filter(key=>Object.hasOwn(command,key)).map(key=>[key,command[key]]))},scene);
+          if((row.x!==before.x || row.y!==before.y) && actor.role!=='dm' && !runtime.canSeePoint(row))fail('Move party markers within your current sight.',403);
+          scene.tags[index]=row;
+        }
+      }
+      return true;
+    }
     if(type==='map.ping'){
       const x=n(command.x,0,scene.width-1,'Ping X'),y=n(command.y,0,scene.height-1,'Ping Y'),now=Date.now();
-      if(actor.role!=='dm' && !api.isRevealed(scene,x,y))fail('Ping within the revealed map.',403);
+      if(actor.role!=='dm' && !runtime.canSeePoint({x,y}))fail('Ping within your current sight.',403);
       scene.pings=scene.pings.filter(ping=>ping.expires>now);
       if(scene.pings.some(ping=>ping.actorId===actor.id && now-ping.at<800))fail('Wait a moment before pinging again.',429);
       scene.pings.push({id:uid(),actorId:actor.id,name:actor.name || (actor.role==='dm'?'GM':'Player'),x,y,at:now,expires:now+6000});scene.pings=scene.pings.slice(-8);return true;
@@ -423,7 +461,7 @@ export function createAdventure(api){
   function projectScene(scene,actor,visibleIds,visibility){
     const dm=actor.role==='dm';scene.traps=scene.traps.filter(trap=>dm || trap.ownerId===actor.id || !trap.hidden && !trap.pending && visibility.canSeePoint(trap));
     for(const trap of scene.traps)if(!dm && trap.ownerId!==actor.id && trap.tokenId && !visibleIds.has(trap.tokenId))for(const field of ['tokenId','sourceId','sourceName'])delete trap[field];
-    scene.pings=scene.pings.filter(ping=>ping.expires>Date.now() && (dm || api.isRevealed(scene,ping.x,ping.y)));
+    scene.pings=scene.pings.filter(ping=>ping.expires>Date.now());
     scene.effects=scene.effects.filter(effect=>dm || scene.tokens.some(t=>t.id===effect.tokenId && t.ownerId===actor.id));
     scene.events=scene.events.filter(e=>dm || visibleIds.has(e.tokenId)).map(e=>{
       const token=scene.tokens.find(t=>t.id===e.tokenId),owner=token?.ownerId===actor.id;
@@ -437,6 +475,7 @@ export function createAdventure(api){
     scene.traps=(raw.traps || []).map(trap=>trapFrom({...trap,tokenId:trap.tokenId},scene,'dm'));
     scene.effects=(raw.effects || []).map(effect=>effectFrom(effect,'dm'));scene.events=[];
     scene.pings=[];
+    scene.tags=tagsFrom(raw.tags===undefined?[]:raw.tags,scene).map(row=>({...row,authorId:'dm'}));
     for(const trap of scene.traps)if(trap.tokenId && !scene.tokens.some(token=>token.id===trap.tokenId))fail('A trigger source token is missing.');
     for(const effect of scene.effects)if(!scene.tokens.some(token=>token.id===effect.tokenId))fail('An automatic effect target is missing.');
     if(new Set(scene.traps.map(row=>row.id)).size!==scene.traps.length || new Set(scene.effects.map(row=>row.id)).size!==scene.effects.length)fail('Duplicate trigger IDs in the backup.');

@@ -228,11 +228,14 @@ test('malformed builders and foreign effect edits are rejected atomically; disab
   await assert.rejects(f.service.command(f.dm.key,{type:'combat.start'}),/already/);
 });
 
-test('map pings are shared in revealed cells, bounded, and keep concealed GM points private',async()=>{
+test('authorized map pings stay shared after concealment while new unseen player pings fail',async()=>{
   const f=await fixture();await f.service.command(f.key,{type:'map.ping',x:400,y:500});assert.equal((await f.service.view(f.dm.key)).scene.pings.length,1);
   await assert.rejects(f.service.command(f.key,{type:'map.ping',x:450,y:500}),/Wait/);
   await f.service.command(f.dm.key,{type:'fog.all',reveal:false});await f.service.command(f.dm.key,{type:'map.ping',x:1100,y:500});
-  assert.equal((await f.service.view(f.key)).scene.pings.length,0);await assert.rejects(f.service.command(f.key,{type:'map.ping',x:1100,y:500}),/revealed/);
+  const shared=await f.service.view(f.key);assert.equal(shared.scene.pings.length,2);
+  assert.ok(shared.scene.pings.some(ping=>ping.actorId==='dm' && ping.x===1100 && ping.y===500));
+  assert.deepEqual(shared.scene.tokens.map(token=>token.id),[f.own.id],'Shared reports must not reveal concealed token bodies.');
+  const before=await f.storage.get('room');await assert.rejects(f.service.command(f.key,{type:'map.ping',x:1100,y:500}),{status:403});assert.deepEqual(await f.storage.get('room'),before);
 });
 
 test('resource triggers restore capped Block and grow explicit extra-health grants without treating them as damage',async()=>{
