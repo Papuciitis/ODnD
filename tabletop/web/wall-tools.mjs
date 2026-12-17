@@ -14,7 +14,7 @@ function edgeDistance(point,wall){
 export class WallTools {
   constructor({command,onPreview=()=>{},onChange=()=>{}}){
     this.command=command;this.onPreview=onPreview;this.onChange=onChange;
-    this.view=null;this.mode=null;this.selectedId=null;this.points=[];this.cursor=null;this.gesture=false;this.pending=false;this.overflow=false;
+    this.view=null;this.mode=null;this.selectedId=null;this.points=[];this.cursor=null;this.gesture=false;this.pending=null;this.overflow=false;
     this.epoch=0;this.destroyed=false;this.context=null;this.geometry=null;
   }
   setView(view,scope){
@@ -25,7 +25,7 @@ export class WallTools {
     const contextChanged=context!==this.context,geometryChanged=geometry!==this.geometry;
     this.view=view;this.context=context;this.geometry=geometry;
     if(contextChanged || geometryChanged){
-      this.epoch++;this.resetDraft();
+      this.epoch++;this.pending=null;this.resetDraft();
       if(contextChanged || !this.allowed()){this.mode=null;this.selectedId=null;}
       if(!this.wall())this.selectedId=null;
       this.emit();
@@ -67,7 +67,7 @@ export class WallTools {
     const confirmed=this.mode==='polyline'?this.draft():null;
     const draft=points===this.points?(confirmed || this.draft(points)):this.draft(points);
     if(draft)draft.committedPoints=this.mode==='polyline'?copy(this.points):[];
-    const pending=this.pending && !this.destroyed,canFinish=!pending && !!confirmed?.valid;
+    const pending=!!this.pending && !this.destroyed,canFinish=!pending && !!confirmed?.valid;
     return copy({mode:this.mode,selectedWall,pending,canFinish,draft});
   }
   emit(){
@@ -157,16 +157,16 @@ export class WallTools {
   }
   async submit(command){
     if(this.pending)return null;
-    const epoch=this.epoch;this.pending=true;this.cancel();
+    const request={epoch:this.epoch};this.pending=request;this.cancel();
     try{
       const result=await this.command(copy(command));
-      return !this.destroyed && epoch===this.epoch?result:null;
-    }catch(error){if(!this.destroyed && epoch===this.epoch)throw error;return null;}
-    finally{this.pending=false;this.emit();}
+      return !this.destroyed && request.epoch===this.epoch?result:null;
+    }catch(error){if(!this.destroyed && request.epoch===this.epoch)throw error;return null;}
+    finally{if(this.pending===request){this.pending=null;this.emit();}}
   }
   destroy(){
     if(this.destroyed)return;
-    this.destroyed=true;this.epoch++;this.mode=null;this.selectedId=null;this.resetDraft();this.view=null;
+    this.destroyed=true;this.epoch++;this.pending=null;this.mode=null;this.selectedId=null;this.resetDraft();this.view=null;
     this.onPreview(null);this.onChange(this.getState());
   }
 }

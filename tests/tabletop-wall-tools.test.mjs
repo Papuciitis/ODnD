@@ -239,19 +239,46 @@ test('geometry, bounds, grid and session/control changes cancel an unfinished ge
   }
 });
 
-// Break: stale success/error completion repaints old geometry, notifies a replacement session or starts a duplicate submit.
+// Break: stale success/error completion repaints old geometry or notifies a replacement session.
 test('abandoned submissions ignore both success and failure and paint no stale preview',async()=>{
   for(const [name,replace,nextScope] of replacements)for(const outcome of ['success','failure']){
     const gate=deferred(),{tools,view,commands,previews}=await fixture({dispatch:()=>gate.promise});
     tools.setMode('line');tools.down(point(0,0));const submission=tools.up(point(100,100));
     tools.setView(replace(view),nextScope);const boundary=previews.length;
-    tools.setMode('line');tools.down(point(200,200));await tools.up(point(300,300));
-    assert.equal(commands.length,1,`${name} ${outcome}: no parallel submit`);
+    tools.setMode('line');assert.equal(commands.length,1,`${name} ${outcome}: only the abandoned command was dispatched`);
     if(outcome==='success')gate.resolve({privateOldResponse:true});else gate.reject(new Error('Abandoned failure'));
     assert.equal(await submission,null,`${name} ${outcome}`);
     assert.ok(previews.slice(boundary).every(preview=>preview===null),`${name} ${outcome}: old preview remains cleared`);
     assert.equal(tools.getState().pending,false);
   }
+});
+
+// Break: room A's busy flag blocks usable room B, or A's finally clears B's newer request identity.
+for(const oldOutcome of ['success','failure'])test(`room B can submit while room A is held and ignores A's late ${oldOutcome}`,async()=>{
+  const gateA=deferred(),gateB=deferred();let dispatches=0;
+  const {tools,view,commands,previews,changes}=await fixture({dispatch:()=>++dispatches===1?gateA.promise:gateB.promise});
+  const {view:roomB}=await fixture();
+  tools.setMode('line');tools.down(point(0,0));const submissionA=tools.up(point(100,100));
+  assert.equal(tools.getState().pending,true);
+  tools.setView(roomB,{...scope,generation:2});
+  assert.equal(tools.getState().pending,false,'A replacement context must release the old local busy state.');
+  tools.setMode('line');tools.down(point(200,200));const submissionB=tools.up(point(300,300));
+  assert.deepEqual(commands,[
+    {type:'walls.add',segments:[segment(0,0,100,100)]},
+    {type:'walls.add',segments:[segment(200,200,300,300)]}
+  ]);
+  assert.equal(tools.getState().pending,true);const stateB=tools.getState(),previewCount=previews.length,changeCount=changes.length;
+  if(oldOutcome==='success')gateA.resolve({room:'A'});else gateA.reject(new Error('Abandoned room A error'));
+  assert.equal(await submissionA,null);
+  assert.deepEqual(tools.getState(),stateB,'A late settlement must not unlock or change B.');
+  assert.equal(previews.length,previewCount);assert.equal(changes.length,changeCount);
+  tools.down(point(400,400));assert.equal(await tools.up(point(500,500)),null);assert.equal(commands.length,2,'Same-context B duplicates remain blocked.');
+  if(oldOutcome==='success'){
+    gateB.resolve({room:'B'});assert.deepEqual(await submissionB,{room:'B'});
+  }else{
+    gateB.reject(new Error('Current room B error'));await assert.rejects(submissionB,/Current room B error/);
+  }
+  assert.equal(tools.getState().pending,false);assert.deepEqual(view.scene.walls,[]);assert.deepEqual(roomB.scene.walls,[]);
 });
 
 // Break: a destroyed controller accepting new views or emitting on delayed settlement revives a removed screen.
