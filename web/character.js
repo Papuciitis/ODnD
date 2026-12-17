@@ -1191,6 +1191,17 @@
     }
     if(/^inventory\.\d+\.magicBonus$/.test(path))character.inventory[Number(path.split('.')[1])].magicBonusMode='override';
     setPath(path, value);
+    // Display text does not change mechanics. Keep typing responsive; the normal
+    // debounced save still reconciles the complete sheet before persistence.
+    if (/^(?:name|notes|maneuvers|(?:inventory|spells|features|attacks)\.\d+\.notes)$/.test(path)) {
+      scheduleSave();
+      if (path === "name") {
+        const option = byId("character-picker").querySelector("option:checked");
+        if (option) option.textContent = character.name || "Unnamed character";
+        document.title = (character.name || "Character sheet") + " · ODnD";
+      }
+      return;
+    }
     if(character.build?.enabled && /^inventory\.\d+\.equipped$/.test(path))character=globalThis.CharacterEquipment.equip(character,Number(path.split('.')[1]),value,Rules.catalog);
     if(character.build?.enabled){character=Rules.reconcile(character);computed=null;}
     scheduleSave();

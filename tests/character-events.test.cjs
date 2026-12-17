@@ -97,13 +97,65 @@ function boot(options={}){
    async loadSection(key){return catalog.find(section=>section.key===key);},
    async loadBuilder(){return options.metadata||{};},pinVersion(){this.pinned=true;},onUpdate(listener){this.announceUpdate=listener;}};
  }
- const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character-drafts.js','popup-dismissal.js','character.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const g=vm.createContext(context);for(const name of ['entry-order.js','magic-categories.js','item-views.js','magic-items.js','rule-presentation.js','character-state.js','character-effects.js','character-equipment.js','character-casting.js','character-prerequisites.js','character-automation.js', 'character-feats.js','character-rules.js','character-checks.js','character-actions.js','character-builder.js','character-drafts.js','popup-dismissal.js'])vm.runInContext(fs.readFileSync(path.join(web,name),'utf8'),g,{filename:name});
+ const ruleCalculations={derive:0,reconcile:0};
+ if(options.trackRuleCalculations){
+  const module=g.CharacterRules;
+  g.CharacterRules={...module,create(...args){const rules=module.create(...args);return {...rules,
+   derive(...values){ruleCalculations.derive++;return rules.derive(...values);},
+   reconcile(...values){ruleCalculations.reconcile++;return rules.reconcile(...values);}};}};
+ }
+ vm.runInContext(fs.readFileSync(path.join(web,'character.js'),'utf8'),g,{filename:'character.js'});
  const q=(selector)=>{const n=document.querySelector(selector);assert(n,'missing control '+selector);return n;};
  const field=p=>q('[data-path="'+p+'"]');const action=(act,extra='')=>q('[data-action="'+act+'"]'+extra);
  function set(n,v,change=true){if(n.type==='checkbox')n.checked=v;else n.value=v;fire(n,'input');if(change)fire(n,'change');}
  function flush(){for(const [k,t] of [...timers])if(t.ms<=500){timers.delete(k);t.fn();}}
- return {q,field,action,fire,set,flush,downloads,document,context,requests,nativeSelectChanges};
+ return {q,field,action,fire,set,flush,downloads,document,context,requests,nativeSelectChanges,ruleCalculations};
 }
+
+function descriptiveTypingSheet(){
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,seed=boot({metadata});
+ const State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,catalog);
+ let c=rules.enable(State.normalizeCharacter({id:'descriptive-typing',name:'Before typing',level:3,abilities:{str:14,dex:12,con:14,int:16,wis:12,cha:12}}));
+ c.build.classId=metadata.classes.find(cls=>cls.name==='Wizard').id;
+ const item=catalog.find(section=>section.key==='items').entries.find(entry=>entry.details.damage);
+ const spell=catalog.find(section=>section.key==='spells').entries.find(entry=>seed.context.CharacterCasting.spellInfo(entry).level===1);
+ c.inventory=[{id:'typing-item',entryId:item.entryId,name:item.name,quantity:1,equipped:false,notes:''}];
+ c.spells=[{id:'typing-spell',entryId:seed.context.CharacterCasting.spellId(spell),name:spell.name,prepared:true,notes:''}];
+ c.features=[{id:'typing-feature',entryId:'',name:'Manual feature note',notes:''}];
+ c.attacks=[{id:'typing-attack',name:'Manual attack',bonus:3,damage:'1d6',notes:''}];
+ c=rules.reconcile(c);c.resources.hp.current=7;
+ storage.set(key,JSON.stringify({version:1,activeId:c.id,characters:[c]}));
+ return boot({metadata,trackRuleCalculations:true});
+}
+
+for(const path of ['notes','name','maneuvers','inventory.0.notes','spells.0.notes','features.0.notes','attacks.0.notes'])test('descriptive typing saves '+path+' without recalculating mechanics per key',()=>{
+ const h=descriptiveTypingSheet();
+ if(path.startsWith('attacks.'))h.action('edit-attack','[data-index="0"]').click();
+ else if(path.includes('.')){const [list,index]=path.split('.');h.action('edit-item','[data-list="'+list+'"][data-index="'+index+'"]').click();}
+ const input=h.field(path),ac=h.q('[data-combat-value="armorClass"]').textContent;
+ input.focus();h.ruleCalculations.derive=0;h.ruleCalculations.reconcile=0;
+ for(const value of ['A','Ab','Abc'])h.set(input,value,false);
+ assert.deepEqual(h.ruleCalculations,{derive:0,reconcile:0},'descriptive keystrokes must not run the character engine');
+ assert.equal(h.document.activeElement,input);assert.equal(input.isConnected,true);assert.equal(input.value,'Abc');
+ assert.equal(h.q('[data-combat-value="armorClass"]').textContent,ac);assert.equal(h.field('resources.hp.current').value,'7');
+ if(path==='name'){assert.equal(h.document.title,'Abc · ODnD');assert.equal(h.q('#character-picker').querySelector('option:checked').textContent,'Abc');}
+ h.flush();const c=saved().characters.find(c=>c.id===saved().activeId);
+ assert.equal(path.split('.').reduce((value,key)=>value[key],c),'Abc');assert.equal(c.resources.hp.current,7);
+ assert.equal(h.ruleCalculations.reconcile,1,'normal autosave still reconciles the complete saved sheet once');
+ assert.equal(h.document.activeElement,input);
+});
+
+test('descriptive typing keeps subsequent mechanical edits and skill totals fresh',()=>{
+ const h=descriptiveTypingSheet(),notes=h.field('notes');notes.focus();h.set(notes,'Preserve this note',false);
+ const skill=h.q('[data-skill-roll="Arcana"]'),before=Number(skill.dataset.bonus);
+ h.ruleCalculations.derive=0;h.ruleCalculations.reconcile=0;
+ h.set(h.field('training.skillBonuses.Arcana'),3);h.flush();
+ assert.equal(Number(h.q('[data-skill-roll="Arcana"]').dataset.bonus),before+3);
+ const c=saved().characters.find(c=>c.id===saved().activeId);assert.equal(c.notes,'Preserve this note');
+ assert.equal(c.training.skillBonuses.Arcana,3);assert.equal(c.resources.hp.current,7);
+ assert.ok(h.ruleCalculations.derive>0);assert.ok(h.ruleCalculations.reconcile>0);
+});
 
 test('character naming keeps ODnD in the page title and masthead',()=>{
  storage.clear();const h=boot();
