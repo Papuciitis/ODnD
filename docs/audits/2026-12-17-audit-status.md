@@ -1,5 +1,7 @@
 # Audit status and continuation
 
+The latest [daily actions and death-save continuation](2026-12-17-daily-actions.md) records the subsequent workflow review and requested character improvements.
+
 The subsequent [import/export workflow continuation](2026-12-17-import-workflows.md) records the next bounded review and its release acceptance. The revisions below describe this earlier completed release.
 
 This status starts from main `c3aaa25` and tabletop `f643c8d`. The original December 16 audit is preserved as dated evidence; its findings are not a list of defects still present in the current release.

@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-17 - Sheet actions and proficiencies
+
+- In-app death saves record successes and failures. Natural 1 records two failures; natural 20 restores 1 HP and clears both counters. Slot totals follow active abilities and choices.
+- Delete equipment directly from its inventory view. Changing quantity keeps the next action usable.
+- Weapons, armour and tools show current proficiencies, with category, group and individual-item choices for additional training. Custom entries remain available; languages stays a notes field.
+- Pinned spells from active secondary casting classes appear on the main sheet.
+- Exported Many Dudes creatures remain editable after import. A failed linked-statblock download keeps the spell's own rules readable.
+
 ## 2026-12-17 - Import ownership
 
 - Delayed character imports preserve a newer sheet or editor instead of applying to it.
