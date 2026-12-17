@@ -19,7 +19,7 @@
 - Bounded cache payloads: 8 MB per service, 16 MB per board; never cache whole projected views.
 - Individual owned-token observers are approved; GM overview remains separate. Manual fog remains an extra concealment mask. Party tags/pings share reported locations, without sharing vision or tracking hidden targets.
 - Missing/unknown/perfect ranges stay unresolved for GM/table entry. Temporary spells do not activate from knowledge alone.
-- Character/reader QoL release stays independent. Publish shared source support on main and merge only its tested committed ref into the feature branch.
+- Character/reader QoL release stays independent. A coordinator-released, peer-reviewed exact local source commit may be merged for feature development before main publication; never copy WIP. Final main must be pushed and pass CI/Pages before the final feature push/install gate.
 
 ## Review Focus
 
