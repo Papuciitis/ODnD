@@ -4,6 +4,7 @@ import Conditions from '../../web/character-conditions.js';
 import {createAdventure} from './adventure.mjs';
 import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
 import {normalizeWalls} from '../web/spatial-geometry.mjs';
+import {normalizeSpatialProfile,normalizeSpatialRangeOverrides,effectiveSpatialProfile} from '../web/spatial-sources.mjs';
 
 export const VERSION = 1;
 export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:BACKUP_BYTES,command:70000});
@@ -57,10 +58,57 @@ export function wallsFrom(raw,scene){
 export function spatialDefaults(scene){
   scene.walls=wallsFrom(scene.walls,scene);
   scene.spatialRevision=whole(scene.spatialRevision ?? 0,0,Number.MAX_SAFE_INTEGER,'Spatial revision');
+  if(scene.ambient!==undefined && !['daylight','darkness'].includes(scene.ambient))throw new RoomError('Choose daylight or darkness.');
+  scene.ambient ??= 'daylight';
+  if(scene.lights!==undefined && !Array.isArray(scene.lights))throw new RoomError('Scene lights must be a list.');
+  if((scene.lights?.length || 0)>64)throw new RoomError('A scene supports up to 64 active lights.');
+  scene.lights=(scene.lights || []).map(raw=>{
+    if(!raw || typeof raw!=='object' || Array.isArray(raw) || typeof raw.id!=='string' || !raw.id || raw.id.length>80)throw new RoomError('Invalid scene light.');
+    return {id:raw.id,x:numeric(raw.x,0,scene.width-1,'Light X'),y:numeric(raw.y,0,scene.height-1,'Light Y'),range:numeric(raw.range,Number.MIN_VALUE,999999,'Light range')};
+  });
+  if(new Set(scene.lights.map(light=>light.id)).size!==scene.lights.length)throw new RoomError('Duplicate scene light IDs.');
   return scene;
 }
 export function advanceSpatialRevision(scene){
   scene.spatialRevision=whole(scene.spatialRevision+1,0,Number.MAX_SAFE_INTEGER,'Spatial revision');
+}
+const spatialCall=fn=>{try{return fn();}catch(error){throw new RoomError(error.message);}};
+const sameSpatial=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function manualSpatialIds(profile,overrides){
+  const effective=spatialCall(()=>effectiveSpatialProfile(profile,overrides));
+  return new Set([...effective.activatableSenses,...effective.lightSources.filter(row=>row.activation==='manual')].map(row=>row.activationId));
+}
+function spatialTokenFields(raw){
+  const spatialProfile=spatialCall(()=>normalizeSpatialProfile(raw.spatialProfile===undefined?{normalVision:raw.normalVision===undefined?true:raw.normalVision}:raw.spatialProfile));
+  const spatialRangeOverrides=spatialCall(()=>normalizeSpatialRangeOverrides(raw.spatialRangeOverrides===undefined?{}:raw.spatialRangeOverrides,spatialProfile));
+  const supplied=raw.activeSpatialSources===undefined?[]:raw.activeSpatialSources;
+  if(!Array.isArray(supplied) || supplied.length>64 || supplied.some(id=>typeof id!=='string' || !id || id.length>2048 || /[\u0000-\u001f]/.test(id)))throw new RoomError('Use up to 64 current manual spatial sources.');
+  const eligible=manualSpatialIds(spatialProfile,spatialRangeOverrides);
+  if(supplied.some(id=>!eligible.has(id)))throw new RoomError('An active spatial source is no longer available.');
+  return {normalVision:spatialProfile.normalVision,spatialProfile,spatialRangeOverrides,activeSpatialSources:[...new Set(supplied)],
+    spatialProfileRevision:whole(raw.spatialProfileRevision ?? 0,0,Number.MAX_SAFE_INTEGER,'Spatial profile revision')};
+}
+function advanceProfile(token){token.spatialProfileRevision=whole(token.spatialProfileRevision+1,0,Number.MAX_SAFE_INTEGER,'Spatial profile revision');}
+function clearSpatial(token){
+  const normalVision=token.spatialProfile?.normalVision ?? token.normalVision ?? true;
+  Object.assign(token,{normalVision,spatialProfile:normalizeSpatialProfile({normalVision}),spatialRangeOverrides:{},activeSpatialSources:[]});advanceProfile(token);
+}
+function checkProfileRevision(token,command){
+  if(command.expectedSpatialProfileRevision!==token.spatialProfileRevision)throw new RoomError('The light or sense sources changed. Refresh the token first.',409);
+}
+function checkLightLimit(scene){
+  const count=scene.tokens.reduce((total,token)=>{
+    const profile=spatialCall(()=>effectiveSpatialProfile(token.spatialProfile,token.spatialRangeOverrides));
+    return total+profile.lightSources.filter(source=>source.activation==='automatic' || token.activeSpatialSources.includes(source.activationId)).length;
+  },scene.lights.length);
+  if(count>64)throw new RoomError('A scene supports up to 64 active lights, including carried lights.');
+}
+function updateSpatialProfile(token,raw){
+  const profile=spatialCall(()=>normalizeSpatialProfile(raw)),overrides=spatialCall(()=>normalizeSpatialRangeOverrides(token.spatialRangeOverrides,profile));
+  const eligible=manualSpatialIds(profile,overrides),active=token.activeSpatialSources.filter(id=>eligible.has(id));
+  if(!sameSpatial(profile,token.spatialProfile) || !sameSpatial(overrides,token.spatialRangeOverrides) || !sameSpatial(active,token.activeSpatialSources)){
+    Object.assign(token,{normalVision:profile.normalVision,spatialProfile:profile,spatialRangeOverrides:overrides,activeSpatialSources:active});advanceProfile(token);
+  }
 }
 function checkSpatialRevision(scene,command){
   if(command.expectedSpatialRevision!==scene.spatialRevision)throw new RoomError('The map geometry changed. Refresh the wall edit first.',409);
@@ -142,6 +190,7 @@ export const canViewStats = (token,actor) => canEditStats(token,actor) || (actor
 export function clearPrivateStats(token) {
   Object.assign(token,{hp:20,maxHp:20,speed:null,resources:resourcesFrom(),bars:defaultBars(token.kind),barsCustomized:false,statblock:null,shareWithDM:false});
   Object.assign(token,{movementProfile:{},movementOverrides:{},mobilityGrantTimer:null,mobility:{mode:'walk',z:0,spent:0,extra:0,dashed:false},resourceRevision:0,pendingMove:null,motion:null});
+  clearSpatial(token);
 }
 export function templateFrom(raw,scene,ownerId) {
   if(!raw || !['circle','cone','line','square'].includes(raw.shape))throw new RoomError('Choose a circle, cone, line or square.');
@@ -175,7 +224,7 @@ export function tokenFrom(raw,scene) {
   return {
     id: typeof raw.id === 'string' && /^[a-z0-9-]{6,64}$/i.test(raw.id) ? raw.id : uid(),
     name:label(raw.name,'New token',40), kind, color,
-    ...position,...Adventure.tokenFields(raw),
+    ...position,...Adventure.tokenFields(raw),...spatialTokenFields(raw),
     size,sizeCategory,initiative:raw.initiative==null?null:whole(raw.initiative,-999,999,'Initiative'),
     speed:raw.speed==null?null:numeric(raw.speed,0,999999,'Speed'),
     conditions:conditionsFrom(raw.conditions),conditionsRevision:whole(raw.conditionsRevision ?? 0,0,999999999,'Condition revision'),
@@ -188,7 +237,7 @@ export function tokenFrom(raw,scene) {
 }
 export function initialScene() {
   const scene = {name:'The old watchtower',width:1600,height:1000,gridSize:50,showGrid:true,gridOpacity:.6,
-    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],spatialRevision:0,
+    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],spatialRevision:0,lights:[],ambient:'daylight',
     fog:{enabled:true,revealed:[]},tokens:[],templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
   for (let y=7;y<18;y++) for (let x=0;x<14;x++) scene.fog.revealed.push(y*32+x);
   scene.tokens = [
@@ -208,6 +257,7 @@ export function project(room,actor) {
     const visible=canViewStats(t,actor),editable=canEditStats(t,actor);
     t.conditionState=Conditions.status(t.conditions,{speed:t.speed,abilities:t.statblock?.abilities,size:t.sizeCategory});
     Adventure.projectToken(t,actor,visible,room.scene);
+    if(!editable)for(const field of ['spatialProfile','spatialRangeOverrides','activeSpatialSources','spatialProfileRevision'])delete t[field];
     if (!visible) {Object.assign(t,{hp:null,maxHp:null,speed:null,resources:{},bars:[],barsCustomized:false,statblock:null,shareWithDM:false});t.conditionState.speed=null;}
     return {...t,canViewStats:visible,canEditStats:editable};
   });
@@ -266,6 +316,29 @@ function checkResourceRevision(token,command){
 export function applyCommand(room,actor,command,runtime={}) {
   if (!command || typeof command !== 'object' || Array.isArray(command)) throw new RoomError('Invalid game action.');
   const scene=room.scene;
+  if(['spatial.activate','spatial.range','spatial.clear'].includes(command.type)){
+    const token=tokenById(room,command.id);
+    if(!canEditStats(token,actor))throw new RoomError('Only the token owner can edit these light and sense sources.',403);
+    checkProfileRevision(token,command);
+    if(command.type==='spatial.clear')clearSpatial(token);
+    else if(command.type==='spatial.activate'){
+      const eligible=manualSpatialIds(token.spatialProfile,token.spatialRangeOverrides);
+      if(!eligible.has(command.activationId))throw new RoomError('Choose a current manual light or sense source.');
+      const active=flag(command.active),ids=new Set(token.activeSpatialSources);
+      active?ids.add(command.activationId):ids.delete(command.activationId);token.activeSpatialSources=[...ids];
+    }else{
+      const id=command.activationId;
+      if(typeof id!=='string' || !Object.hasOwn(spatialCall(()=>normalizeSpatialRangeOverrides({[id]:0},token.spatialProfile)),id))throw new RoomError('Choose a current source with an unknown range.');
+      const overrides={...token.spatialRangeOverrides};
+      if(command.range===null)delete overrides[id];else overrides[id]=numeric(command.range,0,999999,'Sense or light range');
+      const normalized=spatialCall(()=>normalizeSpatialRangeOverrides(overrides,token.spatialProfile));
+      const eligible=manualSpatialIds(token.spatialProfile,normalized);
+      if(!sameSpatial(normalized,token.spatialRangeOverrides)){
+        token.spatialRangeOverrides=normalized;token.activeSpatialSources=token.activeSpatialSources.filter(value=>eligible.has(value));advanceProfile(token);
+      }
+    }
+    checkLightLimit(scene);return;
+  }
   if(Adventure.handle(room,actor,command,runtime))return;
   if(command.type==='chat.send'){
     if(typeof command.text!=='string' || !command.text.trim() || command.text.length>1000)throw new RoomError('Enter a message of 1-1,000 characters.');
@@ -327,19 +400,24 @@ export function applyCommand(room,actor,command,runtime={}) {
     if (!dm && t.ownerId!==actor.id) throw new RoomError('You can only edit your own tokens.',403);
     const structural=['kind','hidden','ownerId'];
     if (!dm && structural.some(key => key in command)) throw new RoomError('Only the DM can change token ownership and visibility.',403);
-    const stats=['hp','maxHp','speed','movementProfile','resources','bars','barsCustomized','statblock'];
+    const stats=['hp','maxHp','speed','movementProfile','resources','bars','barsCustomized','statblock','spatialProfile'];
     if (stats.some(key => key in command) && !canEditStats(t,actor)) throw new RoomError('Only the token owner can edit these private stats.',403);
     checkResourceRevision(t,command);
+    if('spatialProfile' in command)checkProfileRevision(t,command);
     for (const key of ['name','color','size','sizeCategory',...(dm?structural:[]),...stats]) if (key in command) fields[key]=command[key];
     if('bars' in fields && !('barsCustomized' in fields))fields.barsCustomized=true;
     if (fields.ownerId && !room.players.some(p=>p.id===fields.ownerId)) throw new RoomError('Select a player who has joined the game.');
     // Reassignment must never expose the previous player's private character.
     const next={...t,...fields};
+    // Profile changes prune selections before the strict persisted-token boundary.
+    next.spatialProfile=t.spatialProfile;
+    if('spatialProfile' in fields)updateSpatialProfile(next,fields.spatialProfile);
     if('speed' in fields && !fields.movementProfile)next.movementProfile={...t.movementProfile,speeds:{...t.movementProfile.speeds,walk:fields.speed}};
     if('size' in fields && !('sizeCategory' in fields))delete next.sizeCategory;
     if (t.ownerId && 'ownerId' in fields && fields.ownerId!==t.ownerId) clearPrivateStats(next);
+    else if('ownerId' in fields && fields.ownerId!==t.ownerId)clearSpatial(next);
     if('ownerId' in fields && fields.ownerId!==t.ownerId){next.pendingMove=null;next.motion=null;}
-    Object.assign(t,tokenFrom(next,scene));Adventure.afterStats(room,t,before);orderCombat(scene);return;
+    Object.assign(t,tokenFrom(next,scene));checkLightLimit(scene);Adventure.afterStats(room,t,before);orderCombat(scene);return;
   }
   if(command.type==='token.conditions.sync'){
     const t=tokenById(room,command.id);
@@ -349,6 +427,23 @@ export function applyCommand(room,actor,command,runtime={}) {
   }
   requireDM(actor);
   switch (command.type) {
+    case 'scene.ambient':
+      if(!['daylight','darkness'].includes(command.ambient))throw new RoomError('Choose daylight or darkness.');
+      scene.ambient=command.ambient;break;
+    case 'light.add': {
+      const light={id:uid(),x:numeric(command.x,0,scene.width-1,'Light X'),y:numeric(command.y,0,scene.height-1,'Light Y'),range:numeric(command.range,Number.MIN_VALUE,999999,'Light range')};
+      scene.lights.push(light);checkLightLimit(scene);break;
+    }
+    case 'light.update': {
+      const light=scene.lights.find(row=>row.id===command.id);if(!light)throw new RoomError('That scene light was removed.',404);
+      if(!['x','y','range'].some(key=>key in command))throw new RoomError('Choose light coordinates or range to update.');
+      if('x' in command)light.x=numeric(command.x,0,scene.width-1,'Light X');
+      if('y' in command)light.y=numeric(command.y,0,scene.height-1,'Light Y');
+      if('range' in command)light.range=numeric(command.range,Number.MIN_VALUE,999999,'Light range');break;
+    }
+    case 'light.delete':
+      if(!scene.lights.some(row=>row.id===command.id))throw new RoomError('That scene light was removed.',404);
+      scene.lights=scene.lights.filter(row=>row.id!==command.id);break;
     case 'walls.add': {
       if(!Array.isArray(command.segments) || !command.segments.length || command.segments.length>32)throw new RoomError('Draw between 1 and 32 wall segments at a time.');
       const groupId=uid(),rows=command.segments.map(segment=>({id:uid(),groupId,a:segment?.a,b:segment?.b}));
@@ -423,7 +518,8 @@ export function applyCommand(room,actor,command,runtime={}) {
       const t=tokenFrom(command.token || command,scene);
       if (scene.tokens.some(existing=>existing.id === t.id)) t.id=uid();
       if (t.ownerId && !room.players.some(p=>p.id===t.ownerId)) throw new RoomError('Select a player who has joined the game.');
-      scene.tokens.push(t);orderCombat(scene);break;
+      if(t.ownerId)clearSpatial(t);
+      scene.tokens.push(t);checkLightLimit(scene);orderCombat(scene);break;
     }
     case 'token.delete': {
       tokenById(room,command.id);
@@ -497,18 +593,21 @@ export function importedScene(raw) {
     showGrid:flag(raw.showGrid),gridOpacity:numeric(raw.gridOpacity ?? .6,.2,.9,'Grid contrast'),
     distancePerSquare:numeric(raw.distancePerSquare ?? 5,.01,10000,'Distance per square'),
     distanceUnit:raw.distanceUnit==='m'?'m':'ft',mapAsset:'sample',fog:{enabled:flag(raw.fog.enabled),revealed:[]},tokens:[],
-    templates:[],notes:[],walls:[],spatialRevision:0,combat:{active:false,order:[],index:0,round:1}};
+    templates:[],notes:[],walls:[],spatialRevision:0,lights:raw.lights,ambient:raw.ambient,combat:{active:false,order:[],index:0,round:1}};
   if (cellCount(scene)>LIMITS.cells || raw.tokens.length>LIMITS.tokens || !Array.isArray(raw.fog.revealed) || raw.fog.revealed.length>LIMITS.cells) {
     throw new RoomError('The imported scene exceeds the table limits.');
   }
   scene.fog.revealed=[...new Set(raw.fog.revealed.map(c=>whole(c,0,cellCount(scene)-1,'Map cell')))];
   scene.walls=wallsFrom(raw.walls,scene);
+  spatialDefaults(scene);
   scene.tokens=raw.tokens.map(t=>{
     const source=t.hp===null && t.maxHp===null
       ? {...t,hp:20,maxHp:20,bars:undefined,barsCustomized:false,resources:undefined,statblock:null,resourceRevision:0}
       : t;
-    return {...tokenFrom(source,scene),ownerId:null,shareWithDM:false};
+    return tokenFrom(source,scene);
   });
+  checkLightLimit(scene);
+  for(const token of scene.tokens){if(token.ownerId)clearSpatial(token);token.ownerId=null;token.shareWithDM=false;}
   if (new Set(scene.tokens.map(t=>t.id)).size!==scene.tokens.length) throw new RoomError('The campaign has duplicate token IDs.');
   if(raw.templates!==undefined){
     if(!Array.isArray(raw.templates) || raw.templates.length>32)throw new RoomError('The campaign has too many spell areas.');

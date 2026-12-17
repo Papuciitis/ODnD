@@ -41,7 +41,7 @@ test('utility readings keep Block separate and represent AC and extra health in 
 });
 test('linked monster snapshots stay stable after server validation',async()=>{
   const {service,dm}=await fixture(),token=dm.view.scene.tokens[0],entry={name:'Giant',details:{hp:40,ac:16,meta:'Huge giant',abilities:{dex:12}}};
-  const view=await service.command(dm.key,{type:'token.update',id:token.id,...resources.monsterStats(entry)});
+  const view=await service.command(dm.key,{type:'token.update',id:token.id,...resources.monsterStats(entry),expectedSpatialProfileRevision:token.spatialProfileRevision});
   const saved=view.scene.tokens.find(t=>t.id===token.id),next=resources.monsterStats(entry,saved);
   assert.equal(JSON.stringify(saved.statblock),JSON.stringify(next.statblock),'Focusing a linked monster should not create another source update.');
 });

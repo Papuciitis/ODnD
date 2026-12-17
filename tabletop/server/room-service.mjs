@@ -130,7 +130,7 @@ export class RoomService {
       await this.storage.put(`asset:${assetId}`,input.dataUrl);
       room.scene.mapAsset=assetId;
       room.scene.width=width;room.scene.height=height;room.scene.fog.revealed=[];
-      room.scene.walls=[];advanceSpatialRevision(room.scene);
+      room.scene.walls=[];room.scene.lights=[];advanceSpatialRevision(room.scene);
       room.scene.templates=[];
       room.scene.traps=[];room.scene.pings=[];room.scene.events=room.scene.events.filter(event=>event.status!=='pending');
       for(const token of room.scene.tokens){token.pendingMove=null;token.motion=null;token.positionFree=false;}

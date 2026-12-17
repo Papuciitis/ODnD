@@ -1,3 +1,5 @@
+import {characterSpatialProfile,monsterSpatialProfile,normalizeSpatialProfile} from './spatial-sources.mjs';
+
 export const SHEETS_KEY='vara.character-sheets.v1';
 export const MONSTERS_KEY='vara.monsters.v2';
 export const RESOURCE_NAMES={tempHP:'Temp HP',arcaneHealth:'Arcane Health',armorClass:'AC',block:'Block',tempBlock:'Temp Block',custom1:'Custom resource 1',custom2:'Custom resource 2'};
@@ -102,7 +104,7 @@ function characterMovement(character,derived){
   return {speeds,hover:base.effects?.hover===true || character.combat?.hover===true,sources,
     traits:{saveBonuses,saveProficiencies,reductions:base.reductions || {},resistances:defenseTypes(base.resistances),immunities:defenseTypes(base.immunities),creatureType:character.creatureType || base.race?.creatureType || ''}};
 }
-export function characterStats(character,derived={},catalog=[]) {
+export function characterStats(character,derived={},catalog=[],metadata={}) {
   const hp=character.resources?.hp || {current:20,max:20},resources={};
   for (const key of ['tempHP','arcaneHealth','block','tempBlock']) {
     const pool=character.resources?.[key] || {current:0,max:0};
@@ -126,6 +128,7 @@ export function characterStats(character,derived={},catalog=[]) {
   const dex=derived.abilities?.dex ?? character.abilities?.dex ?? 10;
   return {hp:Math.min(count(hp.current),Math.max(1,count(hp.max))),maxHp:Math.max(1,count(hp.max)),resources,
     speed:derived.conditionBase?.speed ?? derived.speed ?? character.combat?.speed ?? 30,movementProfile:characterMovement(character,derived),
+    spatialProfile:typeof globalThis.CharacterVision?.derive==='function'?characterSpatialProfile(character,derived,catalog,metadata):normalizeSpatialProfile(),
     ...sizeStats(character.size || character.combat?.size || derived.race?.size),
     statblock:{type:'character',sourceId:character.id || '',abilities:derived.abilities || character.abilities || {},
       attacks,initiativeBonus:signed(derived.initiative ?? Math.floor((dex-10)/2)+(Number(character.combat?.initiativeBonus)||0),99),
@@ -156,6 +159,7 @@ export function monsterStats(entry,token=null) {
   for(const key of ABILITIES){const explicit=String(details.saves || details.saving_throws || '').match(new RegExp('\\b'+key+'\\s*([+-]\\d+)','i'));saveBonuses[key]=explicit?Number(explicit[1]):Math.floor(((abilities[key] ?? 10)-10)/2);}
   return {hp:token && token.hp!==token.maxHp?Math.min(token.hp,max):max,maxHp:max,speed:overrides.has('speed')?token.speed:creatureSpeed(details.speed),resources,...sizeStats(details.size || details.meta),
     movementProfile:{...movement,sources:[],traits:{saveBonuses,saveProficiencies:{},reductions:{},resistances:defenseTypes(details.resistances || details.damage_resistances),immunities:defenseTypes(details.immunities || details.damage_immunities),creatureType:text(details.type || details.meta).slice(0,80)}},
+    spatialProfile:monsterSpatialProfile(entry),
     statblock:{type:'monster',sourceId,abilities,attacks:[],
       initiativeBonus:overrides.has('initiativeBonus')?token.statblock.initiativeBonus:signed(details.initiative ?? Math.floor(((abilities.dex ?? 10)-10)/2),99),
       notes:overrides.has('notes')?token.statblock.notes:text(details.description || details.desc || details.meta).slice(0,4000),rules,encounterOverrides:[...overrides]}};

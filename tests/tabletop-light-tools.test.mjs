@@ -8,13 +8,13 @@ const {LightTools}=await import('../tabletop/web/light-tools.mjs').catch(error=>
 
 const scope={server:'https://synthetic.invalid',generation:1};
 const feet=value=>({mode:'feet',feet:value});
-const capability=(activationId,kind,range,extra={})=>({id:`record:${activationId}`,key:'authored-key',kind,range:feet(range),operation:'grant',activation:'manual',
-  activationId,sourceId:'private-source',sourceName:'Synthetic source',sourceType:'inventory',declarationEntryId:'private-entry',binding:{id:'private-item',entryId:'private-template'},...extra});
+const capability=(activationId,kind,range,extra={})=>({id:`record:${activationId}`,kind,range:feet(range),operation:'grant',activation:'manual',
+  activationId,sourceName:'Synthetic source',sourceType:'inventory',binding:{id:'private-item',entryId:'private-template'},...extra});
 function view(){
-  const profile={automaticSenses:[{kind:'darkvision',range:feet(60),revealsTerrain:true,sources:[{sourceName:'Private ancestry',binding:{id:'secret'}}]}],
+  const profile={automaticSenses:[{kind:'darkvision',range:feet(60),revealsTerrain:true,terms:[{id:'secret',operation:'grant',range:feet(60)}]}],
     activatableSenses:[capability('sense:active','truesight',30,{sourceName:'Source sight'})],
     lightSources:[capability('light:manual','light',20,{sourceName:'Carried torch'}),capability('light:auto','light',10,{sourceName:'Automatic glow',activation:'automatic'})],
-    unresolved:[{sourceName:'Unbounded secret',range:{mode:'unknown'}}],normalVision:true};
+    unresolved:[{label:'Unbounded secret',reason:'unsupported'}],normalVision:true};
   return {id:'room-a',revision:1,self:{id:'player-a',role:'player'},log:[],scene:{mapAsset:'map-a',width:1000,height:800,gridSize:50,distancePerSquare:5,distanceUnit:'ft',spatialRevision:1,
     ambient:'darkness',lights:[{id:'free-a',x:10,y:20,range:30,ownerSourceId:'private-scene-source'}],tokens:[
       {id:'own',name:'Owned token',ownerId:'player-a',canEditStats:true,hp:10,spatialProfileRevision:3,spatialProfile:profile,activeSpatialSources:['sense:active']},
@@ -84,7 +84,7 @@ test('snapshots are narrow copied state and command responses never replace setV
   const result=await tools.activate('light:manual',true);assert.equal(result,response);
   assert.equal(tools.getState().ambient,'darkness');assert.equal(tools.getState().capabilities[1].active,false);assert.equal(tools.getState().capabilities[1].range.feet,20);
   assert.equal(tools.getState().lights[0].x,10);assert.equal(tools.getState().selectedToken.name,'Owned token');
-  assert.deepEqual(Object.keys(tools.getState()).sort(),['ambient','automaticSenses','canManageScene','capabilities','connected','lights','pending','selectedToken']);
+  assert.deepEqual(Object.keys(tools.getState()).sort(),['ambient','automaticSenses','canManageScene','capabilities','connected','lights','pending','selectedToken','unresolved']);
   assert.deepEqual(tools.getState().lights,[{id:'free-a',x:10,y:20,range:30}]);
   const output=JSON.stringify(changes);for(const privateField of ['binding','private-source','private-item','private-template','private-entry','sourceType','ownerSourceId'])assert.equal(output.includes(privateField),false,privateField);
   assert.deepEqual(before.scene.tokens[0].activeSpatialSources,['sense:active']);
@@ -178,8 +178,41 @@ test('selection and connection boundaries cannot be undone before an old request
 // Break: late settlement after destroy emits another state or allows the disposed controller to submit new commands.
 test('destroy clears copied controls and permanently suppresses delayed callbacks',async()=>{
   const gate=deferred(),{tools,current,commands,changes}=fixture({dispatch:()=>gate.promise}),pending=tools.activate('light:manual',true);
-  tools.destroy();assert.deepEqual(tools.getState(),{connected:false,pending:false,canManageScene:false,ambient:null,lights:[],selectedToken:null,automaticSenses:[],capabilities:[]});
+  tools.destroy();assert.deepEqual(tools.getState(),{connected:false,pending:false,canManageScene:false,ambient:null,lights:[],selectedToken:null,automaticSenses:[],capabilities:[],unresolved:[]});
   const count=changes.length;tools.setView(current,scope);tools.setConnected(true);tools.selectToken('own');
   assert.equal(await tools.activate('light:manual',true),null);assert.equal(await tools.addLight({x:1,y:2,range:20}),null);
   gate.reject(new Error('Disposed failure'));assert.equal(await pending,null);assert.equal(changes.length,count);assert.equal(commands.length,1);
+});
+
+test('unknown declared range controls expose copied eligibility and effective manual availability without activation',async()=>{
+  const {tools,current}=fixture(),own=current.scene.tokens[0],source={...capability('range:manual','truesight',30),range:{mode:'unknown'},label:'Unknown temporary sight',reason:'unknown-range'};
+  own.spatialProfile.unresolved=[source,{label:'Unsupported private limitation',reason:'unsupported'}];
+  own.spatialRangeOverrides={'range:manual':30};tools.setView(current,scope);
+  const state=tools.getState();assert.deepEqual(state.unresolved,[
+    {activationId:'range:manual',label:'Unknown temporary sight',kind:'truesight',reason:'unknown-range',canSetRange:true,currentRange:30},
+    {label:'Unsupported private limitation',reason:'unsupported',canSetRange:false,currentRange:null}
+  ]);
+  const effective=state.capabilities.find(row=>row.activationId==='range:manual');assert.equal(effective.range.feet,30);assert.equal(effective.active,false);
+  state.unresolved[0].currentRange=999;assert.equal(tools.getState().unresolved[0].currentRange,30);
+  tools.selectToken('other');assert.deepEqual(tools.getState().unresolved,[]);
+});
+
+test('explicit range entry and clear submit only eligible source IDs and current CAS, including zero feet',async()=>{
+  const {tools,current,commands}=fixture(),own=current.scene.tokens[0];
+  own.spatialProfile.unresolved=[{...capability('range:manual','truesight',30),range:{mode:'unknown'},label:'Unknown sight',reason:'unknown-range'}];tools.setView(current,scope);
+  for(const range of [30,0,null])await tools.setRange('range:manual',range);
+  assert.deepEqual(commands,[30,0,null].map(range=>({type:'spatial.range',id:'own',activationId:'range:manual',range,expectedSpatialProfileRevision:3})));
+  for(const range of [undefined,-1,Infinity,NaN,'30',1000000])await assert.rejects(tools.setRange('range:manual',range));
+  for(const id of ['light:manual','missing'])await assert.rejects(tools.setRange(id,30));
+  tools.setConnected(false);await assert.rejects(tools.setRange('range:manual',30));assert.equal(commands.length,3);
+});
+
+test('a range request abandons late errors after selection or explicit override changes',async()=>{
+  for(const transition of ['selection','override']){
+    const gate=deferred(),{tools,current}=fixture({dispatch:()=>gate.promise}),own=current.scene.tokens[0];
+    own.spatialProfile.unresolved=[{...capability('range:manual','truesight',30),range:{mode:'unknown'},label:'Unknown sight',reason:'unknown-range'}];tools.setView(current,scope);
+    const pending=tools.setRange('range:manual',30);
+    if(transition==='selection')tools.selectToken('other');else {own.spatialRangeOverrides={'range:manual':60};tools.setView(current,scope);}
+    gate.reject(new Error('Abandoned range failure'));assert.equal(await pending,null);assert.equal(tools.getState().pending,false);
+  }
 });

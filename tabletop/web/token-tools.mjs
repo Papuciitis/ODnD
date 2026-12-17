@@ -46,7 +46,7 @@ export class TokenTools {
     this.removingToken=id;this.removeButton.disabled=true;
     try{
       const next=await this.command({type:'token.delete',id});
-      if(next && this.getView()?.id===view.id && this.getView()?.self.id===view.self.id)this.sources.unlink(id);
+      if(next && this.getView()?.id===view.id && this.getView()?.self.id===view.self.id)await this.sources.unlink(id);
     }finally{this.removingToken=null;this.render();}
   }
   async saveStats(id,patch) {
@@ -195,7 +195,7 @@ export class TokenTools {
     this.monsterCount=el('p','field-note');this.monsterCount.id='link-monster-count';
     monsterRow.append(this.monsterCount,button('Use this monster',()=>this.linkMonster()));sources.append(monsterRow);
     sources.append(el('p','field-note','Character resource edits sync with the character sheet in this browser. Monster links use a separate encounter instance; damage does not change the compendium template.'));
-    this.linkState=el('p','field-note');this.unlinkButton=button('Unlink source',()=>{this.sources.unlink(this.sourceTokenId);this.render();});
+    this.linkState=el('p','field-note');this.unlinkButton=button('Unlink source',async()=>{const view=this.getView();await this.sources.unlink(this.sourceTokenId);if(this.getView()?.id===view?.id && this.getView()?.self.id===view?.self.id)this.render();});
     sources.append(this.linkState,this.unlinkButton);body.append(sources);
     sources.addEventListener('toggle',()=>{if(sources.open)this.loadSources();});
     this.monsterSearch.oninput=()=>this.filterMonsters();

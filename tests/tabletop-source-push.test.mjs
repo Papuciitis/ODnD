@@ -13,7 +13,8 @@ async function fixture(t){
   let release;const manifest=new Promise(resolve=>release=resolve),writes=[];
   const service=new RoomService(new MemoryStore()),created=await service.create('0123456789abcdef','Resource revisions','DM');
   const id=created.view.scene.tokens.find(token=>token.canEditStats).id;
-  const linked=await service.command(created.key,{type:'token.update',id,name:character().name,...characterStats(character(),rules.derive()),expectedResourceRevision:0});
+  const linked=await service.command(created.key,{type:'token.update',id,name:character().name,...characterStats(character(),rules.derive()),expectedResourceRevision:0,
+    expectedSpatialProfileRevision:created.view.scene.tokens.find(token=>token.id===id).spatialProfileRevision});
   const before=structuredClone(linked.scene.tokens.find(token=>token.id===id));
   const state={server:'https://table.example',view:await service.command(created.key,{type:'token.damage',id,amount:8})};
   const after=structuredClone(state.view.scene.tokens.find(token=>token.id===id));

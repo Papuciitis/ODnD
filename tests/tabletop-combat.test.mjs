@@ -77,7 +77,7 @@ test('source creature sizes scale tokens and player links can update their own p
   assert.equal(tiny.size,.5);assert.equal(tiny.sizeCategory,'Tiny');
   const huge=monsterStats({name:'Giant',details:{hp:100,meta:'Huge giant, neutral'}});
   assert.equal(huge.size,3);assert.equal(huge.sizeCategory,'Huge');
-  const view=await service.command(key,{type:'token.update',id:own.id,...huge});
+  const view=await service.command(key,{type:'token.update',id:own.id,...huge,expectedSpatialProfileRevision:own.spatialProfileRevision});
   assert.equal(view.scene.tokens.find(t=>t.id===own.id).size,3);
   const dmView=await service.view(dm.key);
   assert.equal(dmView.scene.tokens.find(t=>t.id===own.id).size,3);
@@ -90,7 +90,7 @@ test('Colossal creature links resize existing tokens and survive player views, r
   assert.equal(stats.size,6);assert.equal(stats.sizeCategory,'Colossal');
   assert.equal(monsterStats({...entry,details:{hp:800,meta:'Colossal dragon, true neutral'}}).size,6);
   assert.equal(characterStats({id:'titan',size:'colossal',resources:{hp:{current:10,max:10}}}).size,6);
-  const view=await service.command(dm.key,{type:'token.update',id:other.id,...stats});
+  const view=await service.command(dm.key,{type:'token.update',id:other.id,...stats,expectedSpatialProfileRevision:other.spatialProfileRevision});
   const token=view.scene.tokens.find(t=>t.id===other.id);
   assert.equal(token.size,6);assert.equal(token.sizeCategory,'Colossal');
   assert(tokenRadius(view.scene,token)>tokenRadius(view.scene,{size:4,sizeCategory:'Gargantuan'}));

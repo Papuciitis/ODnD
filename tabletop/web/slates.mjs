@@ -205,7 +205,7 @@ export class Slates {
           if(row.kind==='monster')stats=monsterStats(row.entry);
           else if(row.kind==='character' && this.references){
             const normalized=this.references.rules.reconcile(row.entry);
-            stats=characterStats(normalized,this.references.rules.derive(normalized),this.references.catalog);
+            stats=characterStats(normalized,this.references.rules.derive(normalized),this.references.catalog,this.references.rules.metadata);
           }
           body.append(el('p','',stats.sizeCategory+' · HP '+stats.hp+' / '+stats.maxHp+' · AC '+(stats.resources?.armorClass?.current ?? 10)));
           for(const attack of stats.statblock?.attacks || [])body.append(el('p','',attack.name+' · '+(attack.bonus>=0?'+':'')+attack.bonus+' · '+attack.damage));
@@ -246,7 +246,7 @@ export class Slates {
       }else if(source.kind==='character'){
         const entry=this.tools.sources.characters().find(entry=>entry.id===source.id);
         if(!entry)throw new Error('This saved character is no longer available.');
-        const normalized=references.rules.reconcile(entry);stats=characterStats(normalized,references.rules.derive(normalized),references.catalog);name=entry.name;
+        const normalized=references.rules.reconcile(entry);stats=characterStats(normalized,references.rules.derive(normalized),references.catalog,references.rules.metadata);name=entry.name;
       }else throw new Error('Choose a character or monster from the compendium.');
       if(this.getView()?.id!==view.id || this.getView()?.self.id!==view.self.id)return;
       const {x,y}=snapToken(scene,stats,position);

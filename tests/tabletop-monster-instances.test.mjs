@@ -7,7 +7,7 @@ const entry={name:'Test skeleton',details:{hp:'2d6',ac:11,block:3,abilities:{str
 async function fixture(){
   const store=new MemoryStore(),service=new RoomService(store),dm=await service.create('0123456789abcdef','Monster fixes','DM');
   const id=dm.view.scene.tokens[0].id;
-  await service.command(dm.key,{type:'token.update',id,...monsterStats(entry)});
+  await service.command(dm.key,{type:'token.update',id,...monsterStats(entry),expectedSpatialProfileRevision:dm.view.scene.tokens.find(token=>token.id===id).spatialProfileRevision});
   return {store,service,dm,id};
 }
 test('dice-only HP uses its average, while an explicit printed HP total takes precedence',()=>{
@@ -29,7 +29,7 @@ test('monster encounter edits survive template refreshes and saved campaigns wit
   assert.equal(refreshed.maxHp,30);assert.equal(refreshed.hp,6);
   assert.equal(refreshed.statblock.abilities.str,18);assert.equal(refreshed.statblock.abilities.dex,16);
   assert.equal(refreshed.resources.armorClass.current,15);assert.equal(refreshed.statblock.notes,'This skeleton has a broken jaw.');
-  await service.command(dm.key,{type:'token.update',id,...refreshed});
+  await service.command(dm.key,{type:'token.update',id,...refreshed,expectedSpatialProfileRevision:before.spatialProfileRevision});
   const restored=await new RoomService(store).view(dm.key);
   assert.equal(restored.scene.tokens.find(t=>t.id===id).maxHp,30);
   const backup=await service.exportCampaign(dm.key),imported=await service.importCampaign(dm.key,backup);

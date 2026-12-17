@@ -1,8 +1,10 @@
+import {effectiveSpatialProfile,normalizeSpatialRangeOverrides} from './spatial-sources.mjs';
+
 const copy=value=>structuredClone(value);
 const list=value=>Array.isArray(value)?value:[];
 const identifier=value=>typeof value==='string' && value.length>0;
 const validRange=value=>Number.isFinite(value) && value>0 && value<=999999;
-const rangeCopy=range=>range?.mode==='feet' && validRange(range.feet)?{mode:'feet',feet:range.feet}:null;
+const rangeCopy=range=>range?.mode==='feet' && Number.isFinite(range.feet) && range.feet>=0 && range.feet<=999999?{mode:'feet',feet:range.feet}:null;
 const validRevision=value=>Number.isSafeInteger(value) && value>=0;
 
 function capabilityCopy(capability,active,canToggle){
@@ -17,24 +19,32 @@ function capabilityCopy(capability,active,canToggle){
 }
 function tokenCopy(token){
   const editable=token?.canEditStats===true,profile=token?.spatialProfile,active=new Set(list(token?.activeSpatialSources));
-  const automaticSenses=[],capabilities=[];
+  const automaticSenses=[],capabilities=[],unresolved=[];
   if(editable && validRevision(token.spatialProfileRevision)){
-    for(const sense of list(profile?.automaticSenses)){
+    let effective;
+    try{effective=effectiveSpatialProfile(profile,token.spatialRangeOverrides || {});}catch{effective={};}
+    for(const row of list(profile?.unresolved)){
+      let canSetRange=false;
+      try{canSetRange=identifier(row.activationId) && Object.hasOwn(normalizeSpatialRangeOverrides({[row.activationId]:0},profile),row.activationId);}catch{}
+      unresolved.push({...(identifier(row.activationId)?{activationId:row.activationId}:{}),label:row.label,reason:row.reason,
+        ...(identifier(row.kind)?{kind:row.kind}:{}),canSetRange,currentRange:canSetRange?token.spatialRangeOverrides?.[row.activationId] ?? null:null});
+    }
+    for(const sense of list(effective.automaticSenses)){
       const range=rangeCopy(sense?.range);
       if(range && identifier(sense?.kind))automaticSenses.push({kind:sense.kind,label:sense.kind,range});
     }
-    for(const source of list(profile?.activatableSenses)){
+    for(const source of list(effective.activatableSenses)){
       if(source?.activation!=='manual')continue;
       const capability=capabilityCopy(source,active.has(source.activationId),true);if(capability)capabilities.push(capability);
     }
-    for(const source of list(profile?.lightSources)){
+    for(const source of list(effective.lightSources)){
       if(source?.kind!=='light' || !['manual','automatic'].includes(source.activation))continue;
       const manual=source.activation==='manual',capability=capabilityCopy(source,!manual || active.has(source.activationId),manual);
       if(capability)capabilities.push(capability);
     }
   }
-  return {id:token.id,name:token.name,editable,revision:token.spatialProfileRevision,automaticSenses,capabilities,
-    authority:JSON.stringify([token.ownerId,editable,token.spatialProfileRevision,editable?profile:null,editable?[...active].sort():[]])};
+  return {id:token.id,name:token.name,editable,revision:token.spatialProfileRevision,automaticSenses,capabilities,unresolved,
+    authority:JSON.stringify([token.ownerId,editable,token.spatialProfileRevision,editable?profile:null,editable?token.spatialRangeOverrides:null,editable?[...active].sort():[]])};
 }
 
 /** Copied light controls only. Authoritative view updates and notifications belong to the caller. */
@@ -72,7 +82,7 @@ export class LightTools {
     const token=!this.destroyed && this.tokens.find(token=>token.id===this.selectedId && token.editable);
     return copy({connected:!this.destroyed && this.connected,pending:!this.destroyed && this.pending,canManageScene:!this.destroyed && this.current && this.gm,
       ambient:this.ambient,lights:this.lights,selectedToken:token?{id:token.id,name:token.name}:null,
-      automaticSenses:token?.automaticSenses || [],capabilities:token?.capabilities || []});
+      automaticSenses:token?.automaticSenses || [],capabilities:token?.capabilities || [],unresolved:token?.unresolved || []});
   }
   emit(){
     if(this.destroyed)return;
@@ -100,6 +110,14 @@ export class LightTools {
     if(typeof active!=='boolean')throw new TypeError('Activation must be true or false.');
     if(!token.capabilities.some(capability=>capability.activationId===activationId && capability.canToggle))throw new Error('Choose a current manual light or sense.');
     return this.submit({type:'spatial.activate',id:token.id,activationId,active,expectedSpatialProfileRevision:token.revision});
+  }
+  async setRange(activationId,range){
+    if(this.destroyed || this.pending)return null;
+    this.requireConnected();
+    const token=this.tokens.find(token=>token.id===this.selectedId && token.editable);
+    if(!token || !validRevision(token.revision) || !token.unresolved.some(row=>row.activationId===activationId && row.canSetRange))throw new Error('Choose a current editable source with an unknown range.');
+    if(range!==null && (!Number.isFinite(range) || range<0 || range>999999))throw new RangeError('Enter an explicit range from 0 to 999999 feet, or clear it.');
+    return this.submit({type:'spatial.range',id:token.id,activationId,range,expectedSpatialProfileRevision:token.revision});
   }
   async addLight(input){
     if(this.destroyed || this.pending)return null;this.requireGM();
