@@ -1228,3 +1228,77 @@ test('renamed class and feature labels appear in builder controls without changi
  h.q('[data-builder-step="Features"]').click();assert.match(h.q('#dialog-body').textContent,/Combat disciplines/);assert.match(h.q('#dialog-body').textContent,/Training choices/);h.document.querySelectorAll('[data-action="builder-task"]').find(node=>node.dataset.taskId===group.id).click();assert.match(h.q('#dialog-body').textContent,/Armored poise/);
  h.q('[data-builder-step="Review"]').click();h.action('builder-finish').click();assert.deepEqual(saved().characters[0].build.choices[group.id],[option.id]);assert.match(h.q('#character-subtitle').textContent,/Vanguard/);
 });
+
+const lifecycleCatalog=(spells=[])=>['classes','races','items','feats','backgrounds','spells'].map(key=>({key,title:key,entries:key==='spells'?spells:[]}));
+
+test('a failed required backup download preserves the current sheet and retries with its granted spell intact',async()=>{
+ storage.clear();
+ const spell={name:'Fixture beacon',group:'Arcane cantrips',details:{lvl:'0',description:'Controlled import spell.'}},spellId=JSON.stringify(['spells',spell.group,spell.name]);spell.entryId=spellId;
+ const fixture=lifecycleCatalog([spell]),metadata=recoveryMetadata(),feature={id:'fixture-import-gift',name:'Fixture gift',level:1,details:'Choose the controlled spell.',choices:[]};
+ metadata.classes[0].features.push(feature);metadata.automation={sources:{[feature.id]:{choices:[{key:'learn',label:'Gift spell',type:'spell',count:1,level:0,traditions:['arcane'],grantSpell:{ability:'int',resource:'free'}}]}}};
+ const seed=boot({catalog:fixture,metadata}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture);
+ const original=State.normalizeCharacter({id:'current-import-sheet',name:'Current sheet',notes:'Retain this sheet.'});
+ let imported=rules.enable(State.normalizeCharacter({id:'backup-import-sheet',name:'Imported gift'}));imported.build.classId=metadata.classes[0].id;imported.build.featChoices[feature.id]={learn:[spellId]};imported=rules.reconcile(imported);
+ assert.deepEqual(Array.from(imported.spells,row=>row.entryId),[spellId],'the controlled backup starts with its active feature grant');
+ const backup=State.exportCharacter(imported);storage.set(key,JSON.stringify({version:1,activeId:original.id,characters:[original]}));
+ let fail=true;const h=boot({catalog:fixture,metadata,lazy:true,delay:key=>key==='spells' && fail?Promise.reject(new Error('Controlled import download failed')):Promise.resolve()});await delay(0);
+ const before=storage.get(key),input=h.q('#backup-input');input.files=[{size:backup.length,text:async()=>backup}];h.fire(input,'change');await delay(0);
+ assert.equal(storage.get(key),before,'a failed required download cannot commit a partial import');assert.equal(h.q('#character-name').value,original.name);assert.equal(h.q('#character-picker').children.length,1);assert.match(h.q('#toast').textContent,/Controlled import download failed/);
+ fail=false;h.fire(input,'change');await delay(0);
+ const result=saved(),copy=result.characters.find(character=>character.id===result.activeId);
+ assert.equal(result.characters.length,2);assert.notEqual(copy.id,imported.id);assert.notEqual(copy.id,original.id);assert.equal(copy.name,imported.name);
+ assert.deepEqual(copy.spells.map(row=>({entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility,ruleCasting:row.ruleCasting})),JSON.parse(JSON.stringify(imported.spells.map(row=>({entryId:row.entryId,featSource:row.featSource,castingAbility:row.castingAbility,ruleCasting:row.ruleCasting})))));
+ assert.deepEqual(result.characters.find(character=>character.id===original.id),JSON.parse(JSON.stringify(original)));assert.match(h.q('#toast').textContent,/Backup loaded as a separate character/);
+ storage.clear();
+});
+
+for(const request of ['builder','new'])test(`switching sheets cancels a pending ${request} request and permits a fresh builder`,async()=>{
+ storage.clear();const metadata=recoveryMetadata(),fixture=lifecycleCatalog(),seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState;
+ const first=State.normalizeCharacter({id:'pending-builder-first',name:'First sheet'}),second=State.normalizeCharacter({id:'pending-builder-second',name:'Second sheet'});
+ storage.set(key,JSON.stringify({version:1,activeId:first.id,characters:[first,second]}));
+ let release;const pending=new Promise(resolve=>{release=resolve;}),h=boot({metadata,catalog:fixture,lazy:true,delay:key=>key==='spells'?pending:Promise.resolve()});await delay(0);
+ h.action(request).click();h.set(h.q('#character-picker'),second.id);const switched=storage.get(key);
+ assert.equal(h.q('#character-name').value,second.name);assert.equal(h.q('#editor-dialog').open,false);
+ release();await delay(0);
+ assert.equal(h.q('#editor-dialog').open,false,'completion of the old request must not open a builder after a sheet switch');assert.equal(recoveryDrafts().length,0);assert.equal(storage.get(key),switched);
+ h.action('builder').click();assert.equal(h.q('#editor-dialog').open,true);assert.equal(h.q('[data-builder-path="name"]').value,second.name);h.action('builder-cancel').click();assert.equal(storage.get(key),switched);assert.equal(recoveryDrafts().length,0);
+ storage.clear();
+});
+
+test('builder choice actions keep keyboard focus on a usable related option after selection and removal',()=>{
+ storage.clear();const metadata=recoveryMetadata();metadata.classes[0].features=[{id:'keyboard-feature',name:'Keyboard fixture feature',level:1,details:'Choose one option.',choices:[{id:'keyboard-picks',label:'Fixture choice',count:1,options:[{id:'keyboard-option',name:'Keyboard option',details:'Controlled option rules.'}]}]}];
+ const h=boot({metadata,catalog:lifecycleCatalog()});h.action('new').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),metadata.classes[0].id);h.q('[data-builder-step="Features"]').click();
+ const choose=h.action('builder-choose-option');choose.focus();choose.click();
+ assert.equal(choose.isConnected,false);assert.equal(h.action('builder-choose-option').getAttribute('disabled'),'');
+ let focused=h.document.activeElement;assert.equal(focused.isConnected,true);assert.equal(focused.getAttribute('disabled'),null);assert.equal(focused.dataset.action,'builder-preview-option');assert.equal(focused.dataset.optionId,'keyboard-option');assert.ok(focused.closest('.builder-chosen'),'selection moves to its chosen summary');
+ const remove=h.action('builder-remove-choice');remove.focus();remove.click();
+ focused=h.document.activeElement;assert.equal(remove.isConnected,false);assert.equal(focused.isConnected,true);assert.equal(focused.getAttribute('disabled'),null);assert.equal(focused.dataset.optionId,'keyboard-option');assert.ok(focused.closest('.builder-option-list'),'removal returns to the available option');
+ h.action('builder-cancel').click();storage.clear();
+});
+
+test('the final builder equipment page focuses its first newly revealed item',()=>{
+ storage.clear();const entries=Array.from({length:49},(_,index)=>({name:'Keyboard item '+String(index).padStart(2,'0'),group:'Other gear',details:{cost:'1 gp'}})),fixture=lifecycleCatalog();fixture.find(section=>section.key==='items').entries=entries;
+ const h=boot({metadata:recoveryMetadata(),catalog:fixture,trackRuleCalculations:true});h.action('new').click();h.q('[data-builder-step="Equipment"]').click();
+ const shown=h.q('#builder-equipment-options').querySelectorAll('[data-action="builder-preview-item"]').length,more=h.action('builder-more-items');assert.ok(shown>0 && shown<entries.length);more.focus();h.ruleCalculations.derive=0;more.click();
+ const cards=h.q('#builder-equipment-options').querySelectorAll('[data-action="builder-preview-item"]');assert.equal(cards.length,entries.length);assert.equal(h.document.querySelector('[data-action="builder-more-items"]'),null);assert.equal(more.isConnected,false);assert.equal(h.document.activeElement,cards[shown],'pagination continues at the first new result');assert.equal(h.document.activeElement.getAttribute('disabled'),null);assert.equal(h.ruleCalculations.derive,1,'focus routing reuses the action calculation');
+ h.action('builder-cancel').click();storage.clear();
+});
+
+test('removing builder equipment focuses the next owned item or the empty Equipment stage',()=>{
+ storage.clear();const fixture=lifecycleCatalog();fixture.find(section=>section.key==='items').entries=[{name:'Keyboard rope',group:'Other gear',details:{cost:'1 gp'}}];
+ const h=boot({metadata:recoveryMetadata(),catalog:fixture});h.action('new').click();h.q('[data-builder-step="Equipment"]').click();h.action('builder-add-item').click();h.action('builder-add-item').click();h.action('builder-equipment-view','[data-equipment-view="inventory"]').click();
+ const remove=h.action('builder-remove-item');remove.focus();remove.click();
+ const remaining=h.q('[data-action="builder-edit-item"][aria-pressed="true"]');assert.equal(h.document.activeElement,remaining);assert.equal(remaining.isConnected,true);assert.equal(remaining.getAttribute('disabled'),null);
+ const last=h.action('builder-remove-item');last.focus();last.click();assert.equal(h.document.querySelector('[data-action="builder-edit-item"]'),null);assert.equal(h.document.activeElement,h.q('[data-builder-stage-heading]'));assert.equal(h.document.activeElement.textContent,'Equipment');
+ h.action('builder-cancel').click();storage.clear();
+});
+
+test('learning and removing a builder spell keep keyboard focus on that spell',()=>{
+ storage.clear();const metadata=require('./helpers/compiled-assets.cjs').fixture().metadata,h=boot({metadata}),wizard=metadata.classes.find(cls=>cls.name==='Wizard');
+ h.action('new').click();h.q('[data-builder-step="Class"]').click();h.set(h.q('[data-builder-path="build.classId"]'),wizard.id);h.q('[data-builder-step="Spells"]').click();
+ const learn=h.action('builder-learn-spell'),entryId=learn.dataset.entryId;assert.equal(learn.getAttribute('disabled'),null);learn.focus();learn.click();
+ let focused=h.document.activeElement;assert.equal(focused.isConnected,true);assert.equal(focused.getAttribute('disabled'),null);assert.equal(focused.dataset.action,'builder-preview-spell');assert.equal(focused.dataset.entryId,entryId);assert.ok(focused.closest('.builder-chosen'));
+ const remove=h.action('builder-remove-spell');remove.focus();remove.click();
+ focused=h.document.activeElement;assert.equal(focused.isConnected,true);assert.equal(focused.getAttribute('disabled'),null);assert.equal(focused.dataset.action,'builder-preview-spell');assert.equal(focused.dataset.entryId,entryId);assert.ok(focused.closest('.builder-option-list'));
+ h.action('builder-cancel').click();storage.clear();
+});

@@ -74,6 +74,56 @@ test('replacing a starting multiclass owner preserves level order and clearing k
   assert.deepEqual(Array.from(h.State.classHistory(h.finished[1][0])),['mage']);
 });
 
+test('starting class replacement labels already included classes as unavailable without changing level order',()=>{
+  const h=setup([],{races:[],classes:['first','second','replacement'].map(id=>({id,name:id,hitDie:'d8',features:[],archetypeLevels:[],castingAbilities:[],proficiencies:{},skillChoice:{count:0,options:[]}}))});
+  const c=h.rules.enable(h.State.createCharacter());c.level=3;c.build.classId='first';c.build.classOrder=['first','second','first'];
+  h.builder.start(c,false,{stage:'Class'});
+  const picker=h.shows.at(-1)[1].match(/<select data-builder-path="build.classId">([\s\S]*?)<\/select>/)[1];
+  assert.match(picker,/<option value="second" disabled>second — already included<\/option>/);
+  assert.match(picker,/<option value="first" selected>first<\/option>/);
+  assert.match(picker,/<option value="replacement">replacement<\/option>/);
+  h.builder.handleChange(input('build.classId','second'));
+  h.builder.handleChange(input('build.classId','replacement'));
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.deepEqual(Array.from(h.State.classHistory(h.finished[0][0])),['replacement','second','replacement']);
+  assert.deepEqual(Array.from(h.State.classHistory(c)),['first','second','first'],'the source remains isolated');
+});
+
+function spellOwnershipFixture(){
+  const casting={tradition:'arcane',mode:'rest-dice',maxCastLevelRule:{basis:'classLevel',divisor:1,rounding:'down'},maxLearnLevelRule:{basis:'classLevel',divisor:1,rounding:'down'},progression:[{level:1,knownSpells:2,cantrips:0}],warnings:[]};
+  const gift={id:'fixture-gift',name:'Fixture gift',level:1,details:'Learn one independent spell.',choices:[],automation:{choices:[{key:'learn',label:'Gift spell',type:'spell',count:1,level:1,traditions:['arcane'],grantSpell:{ability:'wis',resource:'free'}}]}};
+  const classes=['caster','other-caster'].map(id=>({id,name:id,hitDie:'d8',saves:[],proficiencies:{},skillChoice:{count:0,options:[]},archetypeLevels:[],features:id==='caster'?[gift]:[],castingAbilities:['int'],casting}));
+  const spells=['a','b'].map(id=>({entryId:'fixture-spell-'+id,name:'Fixture spell '+id.toUpperCase(),group:'Arcane level 1',details:{level:1,description:'Controlled spell '+id}}));
+  const snapshots=[],h=setup([{key:'spells',entries:spells}],{races:[],classes,archetypes:[]},{onDraft:value=>snapshots.push(plain(value.character))});
+  return {...h,spells,last:()=>snapshots.at(-1),spell:()=>h.builder.handleAction('builder-preview-spell',{dataset:{entryId:spells[0].entryId}})};
+}
+
+test('manual spells already counted by a class cannot be learned twice when entering the builder',()=>{
+  const h=spellOwnershipFixture(),c=h.State.normalizeCharacter({spells:[{id:'manual-known',entryId:h.spells[0].entryId,name:h.spells[0].name,prepared:true}]}),before=plain(c);
+  h.builder.start(c);h.builder.handleChange(input('build.classId','caster'));h.builder.handleAction('builder-step',{dataset:{builderStep:'Spells'}});h.spell();
+  assert.match(h.shows.at(-1)[1],/data-action="builder-learn-spell"[^>]*disabled>Already chosen/);
+  assert.match(h.shows.at(-1)[1],/class="builder-picked-badge">Chosen/);
+  h.builder.handleAction('builder-learn-spell',{dataset:{entryId:h.spells[0].entryId}});
+  assert.equal(h.last().spells.length,1,'programmatic activation also rejects the duplicate');
+  h.builder.handleAction('builder-learn-spell',{dataset:{entryId:h.spells[1].entryId}});
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.deepEqual(Array.from(h.finished[0][0].spells,row=>row.entryId),h.spells.map(row=>row.entryId));
+  assert.deepEqual(plain(c),before);
+});
+
+test('a spell granted by a feature or known by another class still has its independent class learning route',()=>{
+  const h=spellOwnershipFixture(),c=h.rules.enable(h.State.createCharacter());c.level=2;c.build.classId='caster';c.build.classOrder=['caster','other-caster'];c.build.featChoices['fixture-gift']={learn:[h.spells[0].entryId]};
+  c.spells=[{id:'other-known',entryId:h.spells[0].entryId,name:h.spells[0].name,prepared:true,classId:'other-caster'}];
+  const before=h.rules.reconcile(c);assert.equal(before.spells.filter(row=>row.featSource).length,1);
+  h.builder.start(before,false,{stage:'Spells'});h.spell();
+  assert.match(h.shows.at(-1)[1],/data-action="builder-learn-spell"[^>]*>Learn Fixture spell A/);
+  assert.doesNotMatch(h.shows.at(-1)[1],/class="builder-picked-badge">Chosen/);
+  h.builder.handleAction('builder-learn-spell',{dataset:{entryId:h.spells[0].entryId}});
+  assert.equal(h.last().spells.length,3);assert.equal(h.last().spells.filter(row=>row.classId==='caster' && !row.featSource).length,1);
+  h.builder.handleAction('builder-step',{dataset:{builderStep:'Review'}});h.builder.handleAction('builder-finish',{});
+  assert.equal(h.finished[0][0].spells.length,3);assert.equal(before.spells.length,2,'the source keeps its original two independent routes');
+});
+
 test('owned equipment exposes source inheritance and an explicit editable bonus',()=>{
   const entry={name:'Declared blade',group:'Rare',source:'magic-items/test.yaml',details:{id:'declared-blade',base_item:'Dagger',magic_bonus:3}};
   const h=setup([{key:'magic-items',entries:[entry]}]),c=h.rules.enable(h.State.createCharacter());

@@ -94,7 +94,9 @@
 
     function classStep(derived) {
       const cls=selectedClass();
-      let html=`<p>Choose your starting class and how many levels you take in each class. Total character level updates with these choices.</p>${field('Starting class',select('build.classId',classes,draft.build.classId,'Choose a class'))}`;
+      const owned=new Set(derived.classProgressions.map(owner=>owner.id));
+      const classOptions=classes.map(item=>{const included=item.id!==draft.build.classId && owned.has(item.id);return option(item.id,ruleName(item)+(included?' — already included':''),item.id===draft.build.classId,included);}).join('');
+      let html=`<p>Choose your starting class and how many levels you take in each class. Total character level updates with these choices.</p>${field('Starting class',`<select data-builder-path="build.classId">${option('','Choose a class',!draft.build.classId)}${classOptions}</select>`)}`;
       if(!cls)return html;
       for(const owner of derived.classProgressions){
         const current=owner.cls,saved=owner.id===cls.id?draft.build.archetypes:draft.build.classArchetypes[owner.id] || [],slots=(current.archetypeLevels || []).filter(level=>level<=owner.level).sort((a,b)=>a-b);
@@ -316,10 +318,10 @@
         const info=casting.spellInfo(entry,derived.casting.profile.tradition);
         return (spellKind==='cantrips'?info.cantrip:!info.cantrip) && (spellLevel==='' || String(info.level)===spellLevel) && words.every(word=>(entry.name+' '+JSON.stringify(entry.details)+' '+(globalThis.RulePresentation?.spellUpgradeTerms(entry) || '')).toLowerCase().includes(word));
       }).sort((a,b)=>casting.spellInfo(a,derived.casting.profile.tradition).level-casting.spellInfo(b,derived.casting.profile.tradition).level || compareNames(a,b));
-      const picked=matching.find(entry=>casting.spellId(entry)===spellToAdd) || matching.find(entry=>!draft.spells.some(row=>row.entryId===casting.spellId(entry))) || matching[0];
-      const pickedId=picked?casting.spellId(picked):'',already=draft.spells.some(row=>row.entryId===pickedId && row.classId===derived.casting.classId);
+      const picked=matching.find(entry=>casting.spellId(entry)===spellToAdd) || matching.find(entry=>!selection.chosen.some(row=>row.entryId===casting.spellId(entry))) || matching[0];
+      const pickedId=picked?casting.spellId(picked):'',already=selection.chosen.some(row=>row.entryId===pickedId);
       const reason=picked&&!already?casting.spellLearningError(draft,derived,rules.catalog,picked):'';
-      return `<p class="muted">${matching.length} eligible ${spellKind==='cantrips'?'cantrips':'spells'} match</p><div class="builder-library"><div class="builder-option-list" aria-label="Eligible spells">${matching.slice(0,spellLimit).map(entry=>{const id=casting.spellId(entry),info=casting.spellInfo(entry,derived.casting.profile.tradition);return `<button type="button" class="builder-option-card" data-action="builder-preview-spell" data-entry-id="${escape(id)}" ${id===pickedId?'aria-pressed="true"':''}><strong>${escape(ruleName(entry))}</strong><small>${info.cantrip?'Cantrip':'Level '+info.level}${entry.details.casting?' · '+escape(entry.details.casting):''}${entry.details.range?' · '+escape(entry.details.range):''}</small>${draft.spells.some(row=>row.entryId===id && row.classId===derived.casting.classId)?'<span class="builder-picked-badge">Chosen</span>':''}</button>`;}).join('') || '<p class="muted">No spells match these filters. Review the level filter or your class settings.</p>'}${matching.length>spellLimit?'<button type="button" data-action="builder-more-spells">Show more spells</button>':''}</div><aside class="builder-option-preview" aria-label="Spell details">${picked?`<h3>${escape(ruleName(picked))}</h3><div class="rule-body">${globalThis.RulePresentation?.spellRulesHtml(picked,renderRule) ?? renderRule(picked.details)}</div><button type="button" class="primary" data-action="builder-learn-spell" data-entry-id="${escape(pickedId)}" ${already||reason?'disabled':''}>${already?'Already chosen':'Learn '+escape(ruleName(picked))}</button>${reason?`<p class="builder-notice">${escape(reason)}</p>`:''}`:'<p>Choose a spell to read its rules before learning it.</p>'}</aside></div>`;
+      return `<p class="muted">${matching.length} eligible ${spellKind==='cantrips'?'cantrips':'spells'} match</p><div class="builder-library"><div class="builder-option-list" aria-label="Eligible spells">${matching.slice(0,spellLimit).map(entry=>{const id=casting.spellId(entry),info=casting.spellInfo(entry,derived.casting.profile.tradition);return `<button type="button" class="builder-option-card" data-action="builder-preview-spell" data-entry-id="${escape(id)}" ${id===pickedId?'aria-pressed="true"':''}><strong>${escape(ruleName(entry))}</strong><small>${info.cantrip?'Cantrip':'Level '+info.level}${entry.details.casting?' · '+escape(entry.details.casting):''}${entry.details.range?' · '+escape(entry.details.range):''}</small>${selection.chosen.some(row=>row.entryId===id)?'<span class="builder-picked-badge">Chosen</span>':''}</button>`;}).join('') || '<p class="muted">No spells match these filters. Review the level filter or your class settings.</p>'}${matching.length>spellLimit?'<button type="button" data-action="builder-more-spells">Show more spells</button>':''}</div><aside class="builder-option-preview" aria-label="Spell details">${picked?`<h3>${escape(ruleName(picked))}</h3><div class="rule-body">${globalThis.RulePresentation?.spellRulesHtml(picked,renderRule) ?? renderRule(picked.details)}</div><button type="button" class="primary" data-action="builder-learn-spell" data-entry-id="${escape(pickedId)}" ${already||reason?'disabled':''}>${already?'Already chosen':'Learn '+escape(ruleName(picked))}</button>${reason?`<p class="builder-notice">${escape(reason)}</p>`:''}`:'<p>Choose a spell to read its rules before learning it.</p>'}</aside></div>`;
     }
     function spellsStep(derived) {
       const upgradeGroups=derived.choices.filter(group=>group.spellEntryId),remaining=upgradeGroups.reduce((sum,group)=>sum+Math.max(0,group.count-group.selected.length),0);
@@ -432,6 +434,17 @@
       let html = `<p>Review ${escape(draft.name || "your character")} before saving. Unfinished selections can be saved and completed later.</p><div class="builder-preview">${grid([
         ["Maximum HP",derived.hpMaximum],["Armor Class",derived.armorClass],["Speed",`${derived.speed} ft`],["Maximum Block",derived.blockMaximum],["Block check",signed(derived.blockCheck)],["Proficiency",signed(derived.proficiency)]
       ].map(([label,value]) => `<div class="list-card"><span class="muted">${escape(label)}</span><p><strong>${escape(value)}</strong></p></div>`).join(""))}</div><p>${escape(derived.hpExplanation)}</p>`;
+      let abilityWarning='';
+      const scoreWork=draft.build.abilityScoreGeneration;
+      if(scoreWork && scoreWork.method!=='manual'){
+        const label=({'point-buy':'Point buy','standard-array':'Standard array','roll':'Roll'})[scoreWork.method];
+        const proposal=globalThis.CharacterAbilityScores.preview(scoreWork,globalThis.RulesConfig.values.abilityScoreGeneration);
+        const sameScores=values=>Object.keys(names).every(code=>proposal.scores[code]===values?.[code]);
+        const applied=proposal.ready && scoreWork.applied?.method===scoreWork.method && sameScores(scoreWork.applied.scores) && sameScores(draft.abilities);
+        const status=label+(applied?' base scores are applied.':proposal.ready?' proposal is ready but has not been applied.':' proposal is unfinished.');
+        if(!applied)abilityWarning=status;
+        html+=`<section class="list-card builder-review-abilities"><h3>Ability scores</h3><p>${escape(status)}</p>${!applied?'<p>Current base scores are kept until you use the proposal in Abilities.</p>':''}${proposal.errors.length?`<ul>${proposal.errors.map(error=>`<li>${escape(error)}</li>`).join('')}</ul>`:''}<button type="button" class="button button-quiet" data-action="builder-step" data-builder-step="Abilities">Review ability scores</button></section>`;
+      }
       html += grid(field("HP after level 1",`<select data-builder-path="build.health.hpMode">${option("average","Fixed average",health.hpMode === "average")}${option("rolled","Recorded hit-die rolls",health.hpMode === "rolled")}${option("manual","Manual base HP",health.hpMode === "manual")}</select>`)+
         (health.hpMode === "manual" ? field("Base maximum HP",textInput("build.health.baseHP",health.baseHP,"number",'min="1"'),"Ancestry and feature HP bonuses are added to this base.") : "")+
         field("Rest dice maximum",`<output>${derived.restMaximum}</output>`,"Character level plus the selected bonuses.")+field("Rest dice table adjustment",textInput("build.health.restAdjustment",health.restAdjustment,"number",'min="-1000000" max="1000000"')));
@@ -449,7 +462,7 @@
       const raceSkills = new Set((draft.build.raceSkills || []).filter(skill => (derived.raceSkillOptions || allSkills).includes(skill)));
       const castingWarnings=new Set(spellSelections.flatMap(({casting})=>casting.warnings || []));
       html += reviewChoices(derived);
-      const warnings = [...new Set([!derived.race ? "Choose an ancestry." : "",!derived.cls ? "Choose a class." : "",
+      const warnings = [...new Set([abilityWarning,!derived.race ? "Choose an ancestry." : "",!derived.cls ? "Choose a class." : "",
         raceSkills.size < derived.raceSkillCount ? `${derived.race.name}: choose ${derived.raceSkillCount} ancestry skill${derived.raceSkillCount === 1 ? "" : "s"}.` : "",...derived.warnings.filter(warning=>!castingWarnings.has(warning)),...spellSelections.flatMap(({casting,selection})=>[...casting.warnings || [],...selection.warnings].map(warning=>casting.className+': '+warning))].filter(Boolean))];
       html += `<section class="list-card builder-review-warnings"><h3>${warnings.length ? "Selections to review" : "Before saving"}</h3>${warnings.length ? `<ul>${warnings.map(warning => `<li>${escape(warning)}</li>`).join("")}</ul>` : '<p>No incomplete selections were detected for the currently supported choices.</p>'}<p class="muted">Conditional abilities, active powers, prerequisites and spell costs still follow their rule descriptions. Apply effects that require a manual ruling on the sheet.</p></section>`;
       return html;
@@ -460,16 +473,36 @@
       if(!node?.closest?.('.builder-flow, #dialog-footer') || !node.id && !Object.keys(node.dataset || {}).length)return null;
       return {node,id:node.id,tag:node.localName,data:Object.entries(node.dataset || {}),start:node.selectionStart,end:node.selectionEnd,direction:node.selectionDirection,scroll:doc.getElementById('editor-dialog')?.scrollTop};
     }
-    function restoreFocus(saved,heading) {
+    function actionFocus(action,origin,derived) {
+      if(!origin || globalThis.document?.activeElement!==origin)return null;
+      const data=origin.dataset || {},more={'builder-more-options':'builder-preview-option','builder-more-spells':'builder-preview-spell','builder-more-items':'builder-preview-item'};
+      let find;
+      if(more[action]){
+        const selector=`[data-action="${more[action]}"]`,count=origin.closest?.('.builder-option-list')?.querySelectorAll(selector).length || 0;
+        find=doc=>doc.querySelector('.builder-option-list')?.querySelectorAll(selector)[count];
+      } else {
+        let match;
+        if(action==='builder-choose-option')match={action:'builder-preview-option',optionId:data.optionId};
+        if(action==='builder-remove-choice')match={action:'builder-preview-option',optionId:derived.choices.find(group=>group.id===data.choiceId)?.selectedSlots[Number(data.choiceSlot)]};
+        if(action==='builder-learn-spell')match={action:'builder-preview-spell',entryId:data.entryId};
+        if(action==='builder-remove-spell')match={action:'builder-preview-spell',entryId:draft.spells.find(row=>row.id===data.spellId)?.entryId};
+        if(match && Object.values(match).every(Boolean))find=doc=>Array.from(doc.querySelectorAll('button')).find(node=>Object.entries(match).every(([key,value])=>node.dataset[key]===value));
+        if(action==='builder-remove-item')find=doc=>Array.from(doc.querySelectorAll('[data-action="builder-edit-item"]')).find(node=>node.getAttribute('aria-pressed')==='true');
+      }
+      return {origin,find:doc=>find?.(doc) || doc.querySelector('[data-builder-task-heading]') || doc.querySelector('[data-builder-stage-heading]')};
+    }
+    function restoreFocus(saved,heading,fallback) {
       const doc=globalThis.document;
       if(!doc)return;
-      const target=heading?doc.querySelector(heading) || doc.querySelector('[data-builder-stage-heading]'):saved && !saved.node.isConnected?(saved.id?doc.getElementById(saved.id):Array.from(doc.querySelectorAll('input,select,textarea,button')).find(node=>node.localName===saved.tag && saved.data.length===Object.keys(node.dataset || {}).length && saved.data.every(([key,value])=>node.dataset[key]===value))):null;
-      if(!target)return;
-      target.focus(heading?undefined:{preventScroll:true});
-      if(!heading && typeof saved.start==='number' && typeof saved.end==='number')target.setSelectionRange?.(saved.start,saved.end,saved.direction);
-      if(!heading && saved.scroll!==undefined)doc.getElementById('editor-dialog').scrollTop=saved.scroll;
+      let target=heading?doc.querySelector(heading) || doc.querySelector('[data-builder-stage-heading]'):saved && !saved.node.isConnected?(saved.id?doc.getElementById(saved.id):Array.from(doc.querySelectorAll('input,select,textarea,button')).find(node=>node.localName===saved.tag && saved.data.length===Object.keys(node.dataset || {}).length && saved.data.every(([key,value])=>node.dataset[key]===value))):null;
+      let redirected=!!heading;
+      if((!target || target.disabled || target.getAttribute?.('disabled')!=null) && fallback && saved?.node===fallback.origin){target=fallback.find(doc);redirected=true;}
+      if(!target || target.disabled || target.getAttribute?.('disabled')!=null)return;
+      target.focus(redirected?undefined:{preventScroll:true});
+      if(!redirected && typeof saved.start==='number' && typeof saved.end==='number')target.setSelectionRange?.(saved.start,saved.end,saved.direction);
+      if(!redirected && saved.scroll!==undefined)doc.getElementById('editor-dialog').scrollTop=saved.scroll;
     }
-    function render(heading,snapshot) {
+    function render(heading,snapshot,fallback) {
       if(!open || rendering)return;
       deferredRender=false;
       if(pointerRefresh!==null){globalThis.clearTimeout(pointerRefresh);pointerRefresh=null;}
@@ -484,7 +517,7 @@
       const nav=`<nav class="builder-steps row" aria-label="Character creation steps">${flow.map((name,index)=>`<button type="button" data-action="builder-step" data-builder-step="${name}"${name===stage?' aria-current="step"':''}>${index+1}. ${name}</button>`).join('')}</nav>`;
       show(`${step+1} of ${flow.length} · ${stage}`,`<div class="builder-flow">${nav}<progress value="${step+1}" max="${flow.length}" aria-label="Character creation progress">${step+1} of ${flow.length}</progress><h2 tabindex="-1" data-builder-stage-heading>${escape(stage)}</h2>${views[stage](derived)}</div>`,
         `<button type="button" data-action="builder-cancel">Cancel</button><button type="button" data-action="builder-back"${step===0?' disabled':''}>Back</button>${step<flow.length-1?'<button type="button" class="primary" data-action="builder-next">Next</button>':'<button type="button" class="primary" data-action="builder-finish">Save character</button>'}`);
-      restoreFocus(focus,heading);
+      restoreFocus(focus,heading,fallback);
       } finally { rendering=false; }
       reportDraft();
     }
@@ -693,6 +726,7 @@
         render();return true;
       }
       const derived=rules.derive(draft),flow=stages(derived),step=flow.indexOf(stage),previousTask=focusedTask;
+      const focusFallback=actionFocus(action,target,derived);
       // These actions change only the displayed workspace. Share this action's
       // current calculation with rendering, never with a later input or action.
       const presentation=['builder-task','builder-preview-option','builder-more-options','builder-more-spells','builder-more-items','builder-preview-item','builder-edit-item','builder-equipment-view','builder-next-choice','builder-review-choice','builder-spell-workspace','builder-spell-kind','builder-preview-spell','builder-next','builder-back','builder-step'].includes(action);
@@ -766,7 +800,7 @@
         if(action==='builder-learn-spell')spellToAdd=target.dataset.entryId;
         const derived=rules.derive(draft),casting=globalThis.CharacterCasting;
         const selection=casting.spellSelection(draft,derived,rules.catalog),entry=selection.eligible.find(entry=>casting.spellId(entry)===spellToAdd);
-        if(entry && !draft.spells.some(row=>row.entryId===spellToAdd && row.classId===derived.casting.classId)) {
+        if(entry && !selection.chosen.some(row=>row.entryId===spellToAdd)) {
           if(!casting.spellLearningError(draft,derived,rules.catalog,entry)) {draft.spells.push({id:uid(),entryId:spellToAdd,name:entry.name,notes:'',prepared:true,classId:derived.casting.classId});spellToAdd='';}
         }
       } else if(action==='builder-remove-spell') {
@@ -778,7 +812,7 @@
         const result = rules.reconcile(copy(draft)); if(isNew){result.restDice.current=result.restDice.max;if(result.restDice.pools.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);}clearPointer();open = false; draft = null; onFinish(result,isNew); return true;
       } else return false;
       const heading=['builder-next','builder-back','builder-step'].includes(action)?'[data-builder-stage-heading]':['builder-task','builder-next-choice','builder-review-choice','builder-spell-workspace'].includes(action) || focusedTask!==previousTask?'[data-builder-task-heading]':null;
-      render(heading,presentation?derived:undefined); return true;
+      render(heading,presentation?derived:undefined,focusFallback); return true;
     }
     return Object.freeze({start,handleInput,handleChange,handleAction,handlePointerDown,handlePointerEnd,handleKeyDown,isOpen:() => open,cancel});
   }

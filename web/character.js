@@ -61,7 +61,7 @@
     for (const entry of catalog) entries.set(entry.entryId, entry);
   }
   refreshCatalog();
-  function withSections(keys, continuation, dialogRequest = false) {
+  function withSections(keys, continuation, dialogRequest = false, {required = false} = {}) {
     if (!loader || keys.every(key => loader.isLoaded(key))) return continuation();
     const generation = dialogRequest ? ++dialogGeneration : null;
     notify("Loading rules…");
@@ -69,7 +69,10 @@
       refreshCatalog();
       notify("Rules loaded.");
       if (!dialogRequest || generation === dialogGeneration) return continuation();
-    }).catch(error => notify(error.message + (error.code === "RULES_UPDATED" ? " Use Reload latest rules when ready." : " Try the action again to retry.")));
+    }).catch(error => {
+      if(required)throw error;
+      notify(error.message + (error.code === "RULES_UPDATED" ? " Use Reload latest rules when ready." : " Try the action again to retry."));
+    });
   }
   function referenceSections(characters) {
     const keys = new Set();
@@ -296,7 +299,9 @@
         notify("Device saves are unavailable. Use Save backup to keep your character.");
       }
     }
-    character = library.find(item => item.id === id) || character;
+    const selected = library.find(item => item.id === id);
+    if(selected && selected.id!==character.id)dialogGeneration++;
+    character = selected || character;
     baselines.set(character.id, JSON.stringify(character));
     character = Rules.reconcile(character);
     render();
@@ -869,10 +874,11 @@
     try {
       if (file.size > 5 * 1024 * 1024) throw new Error("This file is too large. Choose a character JSON backup smaller than 5 MB.");
       const imported = State.importCharacter(await file.text());
-      if (loader) await withSections(referenceSections([imported]), () => {});
+      if (loader) await withSections(referenceSections([imported]), () => {}, false, {required:true});
       persist();
       imported.id = uid();
       library.push(imported);
+      dialogGeneration++;
       character = imported;
       commit();
       render();
