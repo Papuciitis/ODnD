@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('./helpers/context.cjs');
-function setup(){const c=vm.createContext({Intl});vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../web/entry-order.js'),'utf8'),c);return c.EntryOrder;}
+function setup(configure){const c=vm.createContext({Intl});configure?.(c);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../web/entry-order.js'),'utf8'),c);return c.EntryOrder;}
 test('numeric level ordering handles cantrips, 2 before 10, name ties and unknowns last in either direction',()=>{
  const order=setup(),rows=[{name:'Unknown',details:{}},{name:'Ten',details:{lvl:'10'}},{name:'Beta',details:{lvl:'2'}},{name:'Alpha',details:{lvl:'2'}},{name:'Zero',group:'Arcane cantrips',details:{}}];
  assert.deepEqual([...rows].sort((a,b)=>order.compare(a,b,'level-asc')).map(e=>e.name),['Zero','Alpha','Beta','Ten','Unknown']);
@@ -21,6 +21,39 @@ test('hexes keep their explicit zero level but follow minor, major, greater tier
 test('sorting never mutates source records or infers levels for backgrounds and equipment',()=>{
  const order=setup(),row={name:'Zed',details:{effect:'Cast a level 3 spell'}};const before=JSON.stringify(row);
  assert.equal(order.level(row),null);assert.equal(order.compare(row,{name:'Able'},'name')>0,true);assert.equal(JSON.stringify(row),before);
+});
+
+test('one-sort comparator retains every shared mode, null, hex and natural-name tie',()=>{
+ const order=setup(),rows=[
+  {name:'Spell 10',group:'Arcane spells',details:{lvl:'2',cr:'1/2'}},{name:'Spell 2',group:'Arcane spells',details:{lvl:'2',cr:'1/4'}},
+  {name:'Spell 2',group:'Arcane',details:{lvl:2,cr:'0'}},{name:'Unknown',group:'Arcane spells',details:{}},
+  {name:'Zero',group:'Oath cantrips'},{name:'A greater',group:'Greater hexes',details:{lvl:0,cr:'1/0'}},
+  {name:'Z minor',group:'Minor hexes',details:{lvl:0}},{name:'Major',group:'Major hexes',details:{lvl:0}},
+  {name:'Foreign',group:'Other',details:{lvl:'1.5',cr:'2'}},{name:'Écho',group:'Mystic',details:{lvl:''}},
+  {name:'Écho',group:'Mystic spells',details:{lvl:1}},{name:'Fallback',group:'Other',details:{tradition:'Occult',lvl:10}}
+ ];
+ const before=JSON.stringify(rows);
+ for(const mode of ['name','magic-asc','level-asc','level-desc','challenge-asc','challenge-desc']){
+  const prepared=order.comparator(mode);
+  for(const a of rows)for(const b of rows)assert.equal(Math.sign(prepared(a,b)),Math.sign(order.compare(a,b,mode)),mode+' pair');
+  assert.deepEqual(rows.slice().sort(prepared),rows.slice().sort((a,b)=>order.compare(a,b,mode)),mode);
+ }
+ assert.equal(JSON.stringify(rows),before);
+});
+
+test('one magic sort reads each candidate tradition once and a new sort observes edited and replacement entries',()=>{
+ let reads=0;
+ const order=setup(context=>{const original=context.RulesConfig;context.RulesConfig=Object.freeze({...original,traditionName(...args){reads++;return original.traditionName(...args);}});});
+ const rows=Array.from({length:80},(_,index)=>({name:'Spell '+(79-index),group:index%2?'Mystic spells':'Arcane spells',details:{lvl:index%5},entryId:'same-id'}));
+ const sorted=rows.slice().sort(order.comparator('magic-asc'));
+ assert.ok(reads<=rows.length,'One sort reads tradition at most once per candidate; observed '+reads);
+ assert.equal(sorted[0].name,'Spell 9');
+ rows[1].group='Arcane cantrips';rows[1].name='A newly edited spell';rows[1].details={lvl:0};
+ const replacement={...rows[2],name:'A replacement spell',group:'Oath spells',details:{lvl:0}};rows[2]=replacement;
+ reads=0;const refreshed=rows.slice().sort(order.comparator('magic-asc'));
+ assert.ok(reads<=rows.length);assert.equal(refreshed[0],rows[1]);
+ assert.deepEqual(refreshed,rows.slice().sort((a,b)=>order.compare(a,b,'magic-asc')));
+ assert.equal(order.compare({name:'Z',group:'Mystic',details:{lvl:1}},{name:'A',group:'Arcane',details:{lvl:10}},'magic-asc')>0,true);
 });
 
 test('group ordering pairs spell traditions, orders hex tiers and leaves unknown rules last',()=>{

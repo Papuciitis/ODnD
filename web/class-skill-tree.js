@@ -49,16 +49,18 @@
       if (!root.isConnected) { observer?.disconnect(); return; }
       const box = canvas.getBoundingClientRect();
       if (!box.width) return;
-      svg.setAttribute("width", canvas.clientWidth);svg.setAttribute("height", canvas.clientHeight);svg.replaceChildren();
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      const rectangles = new Map([...cards].map(([index, card]) => [index, card.getBoundingClientRect()])), paths = [];
       tree.nodes.forEach((node, index) => {
         if (node.parent === null) return;
-        const target = cards.get(index).getBoundingClientRect(), source = cards.get(node.parent).getBoundingClientRect();
+        const target = rectangles.get(index), source = rectangles.get(node.parent);
         if (!target.width || !source.width) return;
         const x1 = source.right - box.left, y1 = source.top + source.height / 2 - box.top;
         const x2 = target.left - box.left, y2 = target.top + target.height / 2 - box.top, mid = (x1 + x2) / 2;
         const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);svg.append(path);
+        path.setAttribute("d", `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`);paths.push(path);
       });
+      svg.setAttribute("width", width);svg.setAttribute("height", height);svg.replaceChildren(...paths);
     }
     function schedule() {
       if (pending) return;pending = true;

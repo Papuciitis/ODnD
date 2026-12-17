@@ -386,6 +386,53 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
 }
 
 const names = h => h.reader.querySelectorAll('.result-name, .monster-list-name').map(node => node.textContent);
+
+test('one monster draw prepares each metadata record once and the next draw reads current edits',async()=>{
+  const records=Array.from({length:36},(_,index)=>({...entry('Reader beast '+index,'Creatures',{meta:'Medium beast, neutral',cr:index%2?'1/4':'2',encounter_theme:'Woodlands'}),source:'monsters/reader-beasts.yaml'}));
+  const h=boot({monsters:records});await h.route('#section=monsters&view=list&browse=all');
+  const current=h.sections.find(section=>section.key==='monsters').entries;
+  let reads=0;
+  for(const record of current){let meta=record.details.meta;Object.defineProperty(record.details,'meta',{enumerable:true,configurable:true,get(){reads++;return meta;},set(value){meta=value;}});}
+  for(const route of ['#section=monsters&view=list&browse=all','#section=monsters&view=pages&browse=all','#section=monsters&filter=Reader&view=list','#section=monsters&type=beast&cr=0-1&view=list']){
+    reads=0;await h.route(route);
+    assert.ok(reads<=current.length*2,'A draw reads each two-access authored metadata string once; observed '+reads+' reads for '+current.length+' records.');
+  }
+  current[0].details.meta='Large dragon, lawful good';current[0].details.cr='7';
+  await h.route('#section=monsters&type=dragon&cr=6-10&view=list');
+  assert.deepEqual(names(h),['Reader beast 0']);assert.match(h.reader.textContent,/CR 7/);assert.match(h.reader.textContent,/Large Dragon/);
+  await h.route('#section=monsters&type=beast&cr=2&view=pages&limit=all');
+  assert.ok(!names(h).includes('Reader beast 0'));assert.equal(names(h).length,17);
+  await h.route('#section=monsters&entry=Reader+beast+1');
+  h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
+  const dialog=h.document.querySelector('.monster-editor-dialog');
+  const input=title=>dialog.querySelectorAll('label').find(label=>label._text===title).querySelector('input');
+  input('Name').value='Replacement reader fey';input('Creature summary').value='Tiny fey, chaotic good';input('Challenge').value='0';
+  dialog.querySelector('form').dispatch('submit');await h.route('#section=monsters&type=fey&cr=0&view=list');
+  assert.deepEqual(names(h),['Replacement reader fey']);assert.match(h.reader.textContent,/Tiny Fey/);
+});
+
+test('magic sorting prepares tradition once per candidate and keeps all shared ordering semantics fresh',async()=>{
+  const groups=['Arcane spells','Oath spells','Occult spells','Mystic spells'];
+  const records=Array.from({length:96},(_,index)=>entry('Reader spell '+(95-index),groups[index%groups.length],{lvl:index%5}));
+  const h=boot({spells:records});await h.route('#section=spells&limit=all');
+  const original=h.context.RulesConfig;let reads=0;
+  h.context.RulesConfig=Object.freeze({...original,traditionName(...args){reads++;return original.traditionName(...args);}});
+  await h.route('#section=spells&limit=all');
+  assert.ok(reads<=records.length+groups.length+1,'Magic sort prepares tradition once per candidate rather than per comparison; observed '+reads+' reads.');
+  const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+  const expected=()=>records.slice().sort((a,b)=>h.context.EntryOrder.compare(a,b,'magic-asc')||collator.compare(a.group,b.group)).map(record=>record.name);
+  assert.deepEqual(names(h),expected());
+  records[0].group='Arcane cantrips';records[0].details.lvl='0';records[0].name='A newly edited spell';
+  await h.route('#section=spells&limit=all');assert.deepEqual(names(h),expected());assert.equal(names(h)[0],'A newly edited spell');
+  const unusual=[entry('Unknown level','Arcane'),entry('Greater hex','Greater hexes',{lvl:0}),entry('A level zero','Arcane spells',{lvl:0}),entry('Zero cantrip','Arcane cantrips'),entry('Foreign tradition','Foreign spells',{lvl:1}),entry('Fractional level','Mystic',{lvl:'1.5'}),entry('Same name','Arcane',{lvl:2}),entry('Same name','Arcane spells',{lvl:2})];
+  const u=boot({spells:unusual});
+  for(const route of ['#section=spells&limit=all','#q=level&scope=spells&sort=magic-asc&limit=all']){
+    await u.route(route);const query=route.includes('q=')?'level':'';
+    const candidates=unusual.filter(record=>!query||JSON.stringify(record).toLowerCase().includes(query));
+    const ordered=candidates.slice().sort((a,b)=>u.context.EntryOrder.compare(a,b,'magic-asc')||collator.compare(a.group,b.group)).map(record=>record.name);
+    assert.deepEqual(names(u),ordered);
+  }
+});
 const openReviewCards = h => { for(const card of h.reader.querySelectorAll('.geomancy-comparison-entry'))if(!card.open)card.querySelector('summary').click(); };
 
 test('table companion home keeps three compact icon menus and direct navigation without duplicate shortcuts or filler',async()=>{

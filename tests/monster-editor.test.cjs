@@ -14,12 +14,12 @@ function compactCreature(){
 }
 
 // Small native-dialog boundary; the real editor owns draft collection and save.
-function popupEditor(){
-  let document;const storage=new Map();
+function popupEditor(entry=creature(),withViews=false){
+  let document;const storage=new Map(),created=[];
   class Node{
     constructor(tag){this.localName=tag;this.children=[];this.listeners={};this.attributes={};this.className='';this.value='';this.open=false;this._text='';}
     get ownerDocument(){return document;}get firstChild(){return this.children[0];}get isConnected(){return this===document || !!this.parentNode?.isConnected;}
-    append(...nodes){for(const node of nodes){node.parentNode=this;this.children.push(node);}}
+    append(...nodes){for(const node of nodes){node.remove();node.parentNode=this;this.children.push(node);}}
     replaceChildren(...nodes){this.children=[];this.append(...nodes);}set textContent(value){this._text=String(value);this.children=[];}get textContent(){return this._text+this.children.map(node=>node.textContent).join('');}
     setAttribute(key,value){this.attributes[key]=String(value);}getAttribute(key){return this.attributes[key]??null;}
     get classList(){return {add:name=>{this.className+=' '+name;},contains:name=>this.className.split(/\s+/).includes(name)};}
@@ -36,15 +36,43 @@ function popupEditor(){
     remove(){if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(node=>node!==this);this.parentNode=null;}
     showModal(){this.opener=document.activeElement;this.open=true;}close(){this.open=false;this.dispatchEvent(new Event('close'));this.opener?.focus();}
   }
-  document=new Node('document');document.body=new Node('body');document.append(document.body);document.createElement=tag=>new Node(tag);document.createTextNode=text=>{const node=new Node('#text');node.textContent=text;return node;};
+  document=new Node('document');document.body=new Node('body');document.append(document.body);document.createElement=tag=>{const node=new Node(tag);created.push(node);return node;};document.createTextNode=text=>{const node=new Node('#text');node.textContent=text;return node;};
   const context=vm.createContext({document,Event,localStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)}});
-  for(const name of ['popup-dismissal.js','monster-editor.js']){const file=path.join(__dirname,'..','web',name);if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:name});}
-  const section={key:'monsters',entries:[creature()]},editor=context.MonsterEditor;editor.apply(section);
+  for(const name of ['popup-dismissal.js',...(withViews?['monster-views.js']:[]),'monster-editor.js']){const file=path.join(__dirname,'..','web',name);if(fs.existsSync(file))vm.runInContext(fs.readFileSync(file,'utf8'),context,{filename:name});}
+  const section={key:'monsters',entries:[entry]},editor=context.MonsterEditor;editor.apply(section);
   const opener=document.createElement('button');opener.textContent='Edit statblock';document.body.append(opener);opener.focus();let changes=0;
   const open=()=>{editor.open(section,section.entries[0],()=>changes++);return document.querySelector('dialog.monster-editor-dialog');};
-  return {context,document,storage,section,editor,opener,open,changes:()=>changes};
+  return {context,document,storage,section,editor,opener,open,created,changes:()=>changes};
 }
 function popupGesture(target,start={clientX:0,clientY:0},end=start){target.dispatch('pointerdown',{button:0,pointerId:1,...start});target.dispatch('pointerup',{button:0,pointerId:1,...end});target.dispatch('click',{button:0,...end});}
+
+test('monster-editor renders one complete initial preview after populating every action field',()=>{
+  const source=creature();Object.assign(source.details,{cr:'7',traits:[{name:'Alert',description:'Cannot be surprised.'},{name:'Steady',description:'Holds the line.'}],reactions:[{name:'Parry',description:'Raises its shield.'}],legendary_actions:[{name:'Advance',description:'Moves 10 feet.'}]});
+  const before=copy(source),h=popupEditor(source),dialog=h.open(),previews=h.created.filter(node=>node.classList.contains('monster-editor-preview'));
+  assert.equal(previews.length,1,'initial row population must not rebuild partial statblocks');
+  const preview=dialog.querySelector('.monster-editor-preview');
+  for(const text of ['Alert','Steady','Spear','Parry','Advance','Challenge7'])assert.ok(preview.textContent.includes(text),text);
+  assert.deepEqual(source,before);assert.equal(dialog.querySelectorAll('.monster-action-row').length,5);
+});
+
+test('monster-editor keeps preview updates fresh for field input and interactive action additions and removals',()=>{
+  const h=popupEditor(),dialog=h.open(),preview=()=>dialog.querySelector('.monster-editor-preview'),count=()=>h.created.filter(node=>node.classList.contains('monster-editor-preview')).length;
+  const basics=dialog.querySelectorAll('fieldset').find(node=>node.firstChild.textContent==='Basics'),name=basics.querySelectorAll('label').find(node=>node.textContent==='Name').querySelector('input');
+  const initial=count();name.value='Veteran guard';name.dispatch('input');assert.equal(count(),initial+1);assert.match(preview().textContent,/Veteran guard/);
+  const actions=dialog.querySelectorAll('fieldset').find(node=>node.firstChild.textContent==='Actions');actions.querySelectorAll('button').find(node=>node.textContent==='Add action').click();assert.equal(count(),initial+2);
+  const row=actions.querySelectorAll('.monster-action-row')[1];row.querySelector('input').value='Shield bash';row.querySelector('textarea').value='Pushes the target 5 feet.';row.querySelector('textarea').dispatch('input');assert.equal(count(),initial+3);assert.match(preview().textContent,/Shield bash/);assert.match(preview().textContent,/Pushes the target 5 feet/);
+  row.querySelector('button').click();assert.equal(count(),initial+4);assert.doesNotMatch(preview().textContent,/Shield bash/);assert.match(preview().textContent,/Spear/);assert.equal(actions.querySelectorAll('.monster-action-row').length,1);
+  dialog.querySelector('form').dispatch('submit');assert.equal(h.section.entries[0].name,'Veteran guard');assert.equal(h.section.entries[0].details.actions.length,1);assert.equal(h.changes(),1);
+});
+
+test('monster-editor retains preview configuration callbacks and authored challenge after initialization',()=>{
+  const source=creature();Object.assign(source.details,{cr:'7',material_options:[{id:'material:iron',name:'Iron',cost_gp:300,effects:{ac:2},effect:'Increase Armor Class by 2.'}],material_selection:[]});
+  const h=popupEditor(source,true),dialog=h.open(),preview=()=>dialog.querySelector('.monster-editor-preview'),choice=preview().querySelector('input.monster-infusion-choice');
+  assert.match(preview().textContent,/CR 7/);choice.checked=true;choice.dispatch('change');assert.match(preview().textContent,/Configured Armor Class 14/);
+  const basics=dialog.querySelectorAll('fieldset').find(node=>node.firstChild.textContent==='Basics'),name=basics.querySelectorAll('label').find(node=>node.textContent==='Name').querySelector('input');name.value='Iron guard';name.dispatch('input');
+  assert.equal(preview().querySelector('input.monster-infusion-choice').checked,true);assert.match(preview().textContent,/Configured Armor Class 14/);assert.match(preview().textContent,/CR 7/);
+  dialog.querySelector('form').dispatch('submit');assert.deepEqual(copy(h.section.entries[0].details.material_selection),['material:iron']);assert.equal(h.section.entries[0].details.cr,'7');assert.equal(h.changes(),1);
+});
 
 test('monster-editor backdrop dismissal discards edits through Close and restores its opener',()=>{
   const h=popupEditor(),before=copy(h.section.entries),dialog=h.open(),basics=dialog.querySelectorAll('fieldset').find(node=>node.firstChild.textContent==='Basics'),name=basics.querySelectorAll('label').find(node=>node.textContent==='Name').querySelector('input');
