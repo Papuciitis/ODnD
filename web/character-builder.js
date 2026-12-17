@@ -23,6 +23,7 @@
     let focusedTask = '', focusedOption = '', featureQuery = '', showLocked = false, optionLimit = 36;
     let qualificationsOpen=false;
     let rendering=false;
+    const pendingRolls=new Map();
     let activePointer=null,deferredRender=false,pointerRefresh=null,keyboardTransfer=false,focusRefresh=null;
     function clearPointer(){
       activePointer=null;deferredRender=false;keyboardTransfer=false;
@@ -429,6 +430,48 @@
       }).join('');
     }
 
+    function rollContext(index) {
+      const history=globalThis.CharacterState.classHistory(draft),id=history[index+1];
+      if(draft.build.health.hpMode!=='rolled' || index<0 || index>=history.length-1)return null;
+      const cls=classes.find(item=>item.id===id),sides=Number(cls?.hitDie?.match(/d(\d+)/i)?.[1]) || Number(selectedClass()?.hitDie?.match(/d(\d+)/i)?.[1]) || 1000;
+      return {id,sides};
+    }
+    function pruneRollEdits() {
+      for(const [index,pending] of pendingRolls){
+        const current=rollContext(index);
+        // Changed classes and removed rows must not adopt stale invalid text
+        // or leave an invisible save gate behind.
+        if(!current || current.id!==pending.id || current.sides!==pending.sides)pendingRolls.delete(index);
+      }
+    }
+    function rollError(index) {
+      const pending=pendingRolls.get(index);if(!pending)return '';
+      const accepted=draft.build.health.rolls?.[index],kept=Number.isInteger(accepted) && accepted>=1 && accepted<=pending.sides;
+      return `Level ${index+2}: ${pending.badInput?'Complete the number: enter':'Enter'} a whole number from 1 to ${pending.sides}, or choose Clear invalid roll. HP preview and recovery keep ${kept?'the last accepted roll of '+accepted:'the fixed average until a roll is recorded'}.`;
+    }
+    function refreshRollFeedback(index,target,wasInvalid) {
+      const message=rollError(index),error=globalThis.document?.getElementById('builder-hp-roll-error-'+index),clear=globalThis.document?.getElementById('builder-hp-roll-clear-'+index),status=globalThis.document?.getElementById('builder-hp-roll-status');
+      if(message){target.setAttribute?.('aria-invalid','true');target.setAttribute?.('aria-describedby','builder-hp-roll-error-'+index);}
+      else {target.removeAttribute?.('aria-invalid');target.removeAttribute?.('aria-describedby');}
+      if(error){error.textContent=message;error.hidden=!message;}
+      if(clear)clear.hidden=!message;
+      const announcement=message || (wasInvalid?`Level ${index+2} HP roll ${target.value===''?'cleared; the fixed average is used':'accepted'}.`:'');
+      if(status && status.textContent!==announcement)status.textContent=announcement;
+    }
+    function updateRoll(index,target) {
+      const current=rollContext(index);if(!current)return true;
+      const raw=String(target.value ?? ''),value=Number(raw),wasInvalid=pendingRolls.has(index);
+      if(target.validity?.badInput || raw!=='' && (!Number.isInteger(value) || value<1 || value>current.sides))pendingRolls.set(index,{...current,value:raw,badInput:!!target.validity?.badInput});
+      else {pendingRolls.delete(index);setSlot(draft.build.health.rolls,index,raw===''?null:value,null);}
+      refreshRollFeedback(index,target,wasInvalid);return true;
+    }
+    function rollField(index,derived,sides) {
+      const history=globalThis.CharacterState.classHistory(draft),cls=classes.find(item=>item.id===history[index+1]),message=rollError(index),errorId='builder-hp-roll-error-'+index;
+      const value=pendingRolls.get(index)?.value ?? draft.build.health.rolls?.[index] ?? '';
+      const label=`Level ${index+2}${derived.classProgressions.length>1?' · '+(cls?.name || '')+' '+(cls?.hitDie || ''):''}`;
+      return `<div>${field(label,textInput(`build.health.rolls.${index}`,value,'number',`id="builder-hp-roll-${index}" min="1" max="${Number(cls?.hitDie?.match(/d(\d+)/i)?.[1]) || sides}" inputmode="numeric"${message?` aria-invalid="true" aria-describedby="${errorId}"`:''}`)+`<small id="${errorId}" class="source-warning"${message?'':' hidden'}>${escape(message)}</small>`)}<button type="button" id="builder-hp-roll-clear-${index}" data-action="builder-clear-roll" data-builder-roll-index="${index}"${message?'':' hidden'}>Clear invalid roll</button></div>`;
+    }
+
     function review(derived) {
       const health = draft.build.health, sides = Number(derived.cls?.hitDie?.match(/d(\d+)/i)?.[1]) || 1000;
       let html = `<p>Review ${escape(draft.name || "your character")} before saving. Unfinished selections can be saved and completed later.</p><div class="builder-preview">${grid([
@@ -448,7 +491,7 @@
       html += grid(field("HP after level 1",`<select data-builder-path="build.health.hpMode">${option("average","Fixed average",health.hpMode === "average")}${option("rolled","Recorded hit-die rolls",health.hpMode === "rolled")}${option("manual","Manual base HP",health.hpMode === "manual")}</select>`)+
         (health.hpMode === "manual" ? field("Base maximum HP",textInput("build.health.baseHP",health.baseHP,"number",'min="1"'),"Ancestry and feature HP bonuses are added to this base.") : "")+
         field("Rest dice maximum",`<output>${derived.restMaximum}</output>`,"Character level plus the selected bonuses.")+field("Rest dice table adjustment",textInput("build.health.restAdjustment",health.restAdjustment,"number",'min="-1000000" max="1000000"')));
-      if (health.hpMode === "rolled" && draft.level > 1) html += `<fieldset><legend>Recorded ${escape(derived.classProgressions.length>1?"class hit-die":derived.cls?.hitDie || "hit die")} rolls</legend><p class="muted">Enter the die result before Constitution. Missing rolls use the fixed average in this preview.</p>${grid(Array.from({length:draft.level-1},(_,index) => field(`Level ${index+2}${derived.classProgressions.length>1?" · "+(classes.find(cls=>cls.id===globalThis.CharacterState.classHistory(draft)[index+1])?.name || "")+" "+(classes.find(cls=>cls.id===globalThis.CharacterState.classHistory(draft)[index+1])?.hitDie || ""):""}`,textInput(`build.health.rolls.${index}`,health.rolls?.[index] ?? "","number",`min="1" max="${Number(classes.find(cls=>cls.id===globalThis.CharacterState.classHistory(draft)[index+1])?.hitDie?.match(/d(\d+)/i)?.[1]) || sides}" inputmode="numeric"`))).join(""))}</fieldset>`;
+      if (health.hpMode === "rolled" && draft.level > 1) html += `<fieldset><legend>Recorded ${escape(derived.classProgressions.length>1?"class hit-die":derived.cls?.hitDie || "hit die")} rolls</legend><p class="muted">Enter the die result before Constitution. Missing rolls use the fixed average in this preview.</p>${grid(Array.from({length:draft.level-1},(_,index) => rollField(index,derived,sides)).join(""))}<p id="builder-hp-roll-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true">${[...pendingRolls.keys()].map(index=>escape(rollError(index))).join(' ')}</p></fieldset>`;
       html += `<p>Rest dice: ${(derived.restPools || []).map(pool=>escape(pool.label)+' '+pool.max+escape(pool.die)).join(' · ')}</p>`;
       html += castingPreview(derived);
       if(derived.progressionNotes?.length)html+=`<details class="builder-granted"><summary>Level-dependent feature rules (${derived.progressionNotes.length})</summary>${derived.progressionNotes.map(note=>`<h3>${escape(ruleName(note))}</h3><p>${escape(note.text)}</p>`).join('')}</details>`;
@@ -510,6 +553,7 @@
       if(focusRefresh!==null){globalThis.clearTimeout(focusRefresh);focusRefresh=null;}
       rendering=true;
       try {
+      pruneRollEdits();
       const focus=focusedControl();
       const derived=snapshot || rules.derive(draft),flow=stages(derived);
       if(!flow.includes(stage))stage='Features';
@@ -523,6 +567,8 @@
     }
 
     function setPath(path, target) {
+      const roll=path.match(/^build\.health\.rolls\.(\d+)$/);
+      if(roll)return updateRoll(Number(roll[1]),target);
       const numeric = /^(?:level|abilities\.(?:str|dex|con|int|wis|cha)|build\.casting\.(?:maxSlotLevel|maxLearnLevel)|build\.health\.(?:baseHP|baseRestDice|restAdjustment|rolls\.\d+))$/;
       if (!/^(?:name|player|level|abilities\.(?:str|dex|con|int|wis|cha)|build\.(?:raceId|classId|backgroundId|archetypes\.\d+|casting\.(?:maxSlotLevel|maxLearnLevel)|health\.(?:hpMode|restMode|baseHP|baseRestDice|restAdjustment|rolls\.\d+)))$/.test(path)) return false;
       let value = numeric.test(path) ? Number(target.value) : String(target.value ?? "");
@@ -675,7 +721,7 @@
     }
 
     function start(character, fresh = false, position = {}) {
-      clearPointer();
+      clearPointer();pendingRolls.clear();
       qualificationsOpen=false;
       spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';optionLimit=36;showLocked=false;
       items=itemEntries();
@@ -687,7 +733,7 @@
       }))].sort(compareText);
       draft = rules.enable(copy(character)); stage = position.stage || "Ancestry"; open = true; isNew = !!fresh; itemToAdd = ""; itemQuery = ""; itemCategory = "";equipmentView='catalog';itemLimit=48;focusedItem='';ownedQuery='';lastAdded='';spellToAdd='';spellQuery='';spellLevel='';spellKind='spells';spellLimit=48;spellWorkspace='library';focusedTask='';focusedOption='';featureQuery='';showLocked=false;optionLimit=36;globalThis.CharacterFeats?.recordUpgradeSources?.(draft,rules.derive(draft));render(); return true;
     }
-    function cancel() { if (!open) return false; clearPointer();open = false; draft = null; onCancel(); return true; }
+    function cancel() { if (!open) return false; clearPointer();pendingRolls.clear();open = false; draft = null; onCancel(); return true; }
     function handleInput(target) {
       if(rendering)return true;
       const handled = update(target);
@@ -724,6 +770,13 @@
         else if(action==='builder-score-roll')draft.build.abilityScoreGeneration=generator.roll(work,config);
         else draft.build.abilityScoreGeneration=generator.reset(work,config);
         render();return true;
+      }
+      pruneRollEdits();
+      if(action==='builder-clear-roll'){
+        const index=Number(target?.dataset?.builderRollIndex);
+        if(!pendingRolls.has(index))return true;
+        pendingRolls.delete(index);setSlot(draft.build.health.rolls,index,null,null);
+        render(`[data-builder-path="build.health.rolls.${index}"]`);return true;
       }
       const derived=rules.derive(draft),flow=stages(derived),step=flow.indexOf(stage),previousTask=focusedTask;
       const focusFallback=actionFocus(action,target,derived);
@@ -809,6 +862,7 @@
         const index = Number(target?.dataset?.builderIndex); if (Number.isInteger(index) && index >= 0 && index < draft.inventory.length) draft.inventory.splice(index,1);
       } else if (action === "builder-finish") {
         if(stage!=='Review')return true;
+        if(pendingRolls.size){const index=Math.min(...pendingRolls.keys());render(`[data-builder-path="build.health.rolls.${index}"]`,derived);return true;}
         const result = rules.reconcile(copy(draft)); if(isNew){result.restDice.current=result.restDice.max;if(result.restDice.pools.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);}clearPointer();open = false; draft = null; onFinish(result,isNew); return true;
       } else return false;
       const heading=['builder-next','builder-back','builder-step'].includes(action)?'[data-builder-stage-heading]':['builder-task','builder-next-choice','builder-review-choice','builder-spell-workspace'].includes(action) || focusedTask!==previousTask?'[data-builder-task-heading]':null;
