@@ -263,7 +263,7 @@ export function project(room,actor,runtime={}) {
     Adventure.projectToken(t,actor,visible,room.scene,routeVisible);
     if(!editable)for(const field of ['spatialProfile','spatialRangeOverrides','activeSpatialSources','spatialProfileRevision'])delete t[field];
     if (!visible) {Object.assign(t,{hp:null,maxHp:null,speed:null,resources:{},bars:[],barsCustomized:false,statblock:null,shareWithDM:false});t.conditionState.speed=null;}
-    return {...t,canViewStats:visible,canEditStats:editable};
+    t.canViewStats=visible;t.canEditStats=editable;return t;
   });
   const visibleIds = new Set(scene.tokens.map(t => t.id));
   Adventure.projectScene(scene,actor,visibleIds,visibility);
