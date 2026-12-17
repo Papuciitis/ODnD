@@ -36,6 +36,17 @@ test('evaluation clips the first blocked leg with its exact prefix cost',()=>{
   assert.deepEqual(thin.points,[point(10,10),point(18,10)]);near(thin.cost,2);near(thin.stop.t,.4);
 });
 
+// Break: the clipped second leg returns Infinity even though its multiplier and individual leg costs are finite.
+test('partial wall stops retain finite ordinary costs and reject aggregate overflow',()=>{
+  const input={scene:{...scene,walls:[{id:'horizontal',a:{x:0,y:29},b:{x:100,y:29}}]},token,start:point(10,10),points:[point(30,10),point(30,30)],footprint:1};
+  for(const [multiplier,cost] of [[1,9.5],[2,19]]){
+    const result=evaluateRoute({...input,multiplier});
+    assert.deepEqual(result.points,[point(10,10),point(30,10),point(30,28)]);
+    assert.deepEqual(result.stop,{segmentIndex:1,t:.9,point:point(30,28),reason:'wall'});assert.equal(result.cost,cost);
+  }
+  assert.throws(()=>evaluateRoute({...input,multiplier:2.8e307}),{name:'TypeError',message:'Route cost must be finite.'});
+});
+
 // Break: summing displacement instead of leg lengths undercounts a route around an obstacle.
 test('legal waypoints around a wall retain every leg and cumulative distance',()=>{
   const result=evaluateRoute({scene:{...scene,walls:[wall]},token,start:point(10,10),points:[point(10,50),point(30,50)],footprint:2});

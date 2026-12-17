@@ -51,7 +51,7 @@ export function evaluateRoute({scene,token,start,points,footprint=scene?.gridSiz
     let t=!force && remaining!==null && legCost>0?Math.min(1,Math.max(0,remaining-cost)/legCost):1,reason=t<1?'range':null;
     const contact=geometry?firstWallContact(geometry,{from,to,radius:footprint}):null;
     if(contact && contact.t<=t){t=contact.t;reason='wall';}
-    if(reason){const stopPoint=routePoint(from,to,t);return {points:clipPath(path,{segmentIndex,t}),cost:cost+legCost*t,stop:{segmentIndex,t,point:stopPoint,reason}};}
+    if(reason){const stopPoint=routePoint(from,to,t);return {points:clipPath(path,{segmentIndex,t}),cost:finite(cost+legCost*t,'Route cost'),stop:{segmentIndex,t,point:stopPoint,reason}};}
     cost=finite(cost+legCost,'Route cost');
   }return {points:path,cost,stop:null};
 }

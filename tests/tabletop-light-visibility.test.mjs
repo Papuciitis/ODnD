@@ -134,6 +134,34 @@ test('A-only owned concealed emitters cannot illuminate B in either warm-cache o
   }
 });
 
+// Break: reconciling retained identities from only one recipient's permitted subset churns another live source.
+test('recipient ordering preserves all live opaque identities without sharing concealed emitters',()=>{
+  const a=token('private-a','A',20,50,{spatialProfile:profile({lightSources:[cap('source-a','light',100,{activation:'automatic'})]})});
+  const b=token('private-b','B',160,50,{spatialProfile:profile({lightSources:[cap('source-b','light',100,{activation:'automatic'})]})});
+  const s=scene({mapAsset:'map',ambient:'darkness',tokens:[a,b],fog:{enabled:true,revealed:[]}}),cache=V.createVisibilityCache(),ids=new Map();
+  for(const order of [['A','B'],['B','A'],['A','B']])for(const id of order){
+    const q=prepare(s,actor(id),{cache});assert.equal(q.dto.lights.length,1);
+    if(ids.has(id))assert.equal(q.dto.lights[0].id,ids.get(id));else ids.set(id,q.dto.lights[0].id);
+    assert.deepEqual(Object.keys(q.dto.lights[0]).sort(),['id','radius','x','y']);assert.equal(JSON.stringify(q.dto).includes('private'),false);
+    assert.equal(q.canSeePoint(p(90,50)),false,'Retained identity is not retained terrain authorization.');
+  }
+  assert.notEqual(ids.get('A'),ids.get('B'));assert.equal(cache.metrics().byType.identity,2);
+});
+
+// Break: pinning source identities indefinitely keeps obsolete hidden/source/owner/map bindings in the payload.
+test('current hidden source ownership and map changes revoke and release carried identities',()=>{
+  const carrier=token('private-carrier','A',20,50,{spatialProfile:profile({lightSources:[cap('private-source','light',100,{activation:'automatic'})]})});
+  const s=scene({mapAsset:'map-a',ambient:'darkness',tokens:[carrier],fog:{enabled:true,revealed:[]}}),cache=V.createVisibilityCache();
+  const q=id=>prepare(s,actor(id),{cache}),initial=q('A').dto.lights[0].id;
+  assert.equal(q('B').dto.lights.length,0);carrier.hidden=true;assert.equal(q('A').dto.lights.length,0);assert.equal(cache.metrics().byType.identity,0);
+  carrier.hidden=false;assert.equal(q('A').dto.lights.length,1);assert.equal(q('B').dto.lights.length,0);
+  const saved=carrier.spatialProfile;carrier.spatialProfile=profile();assert.equal(q('A').dto.lights.length,0);assert.equal(cache.metrics().byType.identity,0);
+  carrier.spatialProfile=saved;assert.equal(q('A').dto.lights.length,1);carrier.ownerId='B';assert.equal(q('A').dto.lights.length,0);
+  const reassigned=q('B').dto.lights[0].id;assert.notEqual(reassigned,initial);assert.equal(cache.metrics().byType.identity,1);
+  s.mapAsset='map-b';assert.notEqual(q('B').dto.lights[0].id,reassigned);assert.equal(cache.metrics().byType.identity,1);
+  s.tokens=[];assert.equal(q('B').dto.lights.length,0);assert.equal(cache.metrics().byType.identity,0);
+});
+
 // Break: Blinded keeps visual source channels or the proxy-origin exception invents extra visual range.
 test('Blinded disables every visual channel and finite observers cannot expose distant carried origins',()=>{
   const a=token('a','A',20,50,{normalVision:false,spatialProfile:profile({normalVision:false,automaticSenses:[sense('truesight',10)]})});

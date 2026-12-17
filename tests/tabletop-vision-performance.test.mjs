@@ -17,6 +17,39 @@ function stressScene(){
   return {width:1000,height:1000,gridSize:10,distancePerSquare:10,distanceUnit:'ft',ambient:'darkness',walls,tokens,lights,fog:{enabled:false,revealed:[]}};
 }
 
+// Break: physical/illumination LRU pressure evicts an unchanged active source's opaque identity.
+test('live carried-light identity survives 13000 distinct valid point queries within the shared budget',()=>{
+  const scene={width:1000,height:1000,mapAsset:'map',gridSize:10,distancePerSquare:10,ambient:'darkness',walls:[],lights:[],fog:{enabled:false,revealed:[]},tokens:[
+    {id:'private-carrier',ownerId:'A',x:10,y:20,spatialProfile:{lightSources:[{id:'private-record',activationId:'private-source',kind:'light',range:{mode:'feet',feet:5000},operation:'grant',activation:'automatic',sourceName:'secret',sourceType:'feature'}]}}
+  ]};
+  const index=createSpatialIndex({walls:[],bounds:scene}),cache=createVisibilityCache(),actor={id:'A',role:'player'};
+  const prepare=()=>visionForActor(createVisibilityContext({scene,index,cache}),actor),first=prepare(),id=first.dto.lights[0].id;
+  for(let i=0;i<13000;i++)assert.equal(first.canSeePoint(p(100+i%200,(Math.floor(i/200)+1)*10)),true);
+  const pressured=cache.metrics();assert.equal(prepare().dto.lights[0].id,id);
+  assert.ok(pressured.entries>24000,'The fixture must exercise the default entry limit.');
+  assert.equal(pressured.byType.identity,1);assert.ok(pressured.entries<=24576);assert.ok(pressured.totalBytes<=8*1024*1024);
+  const before=cache.stats(),again=prepare();assert.equal(again.canSeePoint(p(299,650)),true);
+  const after=cache.stats();assert.ok(after.hits>before.hits);assert.equal(after.misses,before.misses);
+});
+
+// Break: retaining the complete 64-source set secretly escapes the same payload cap or never releases it.
+test('64 retained live identities share the total memo budget and are released after source loss',()=>{
+  const lights=Array.from({length:64},(_,i)=>({id:'record'+i,activationId:'private-source-'+i+'x'.repeat(200),kind:'light',range:{mode:'feet',feet:5000},operation:'grant',activation:'automatic',sourceName:'secret',sourceType:'feature'}));
+  const scene={width:1000,height:1000,mapAsset:'map',gridSize:10,distancePerSquare:10,ambient:'daylight',walls:[],lights:[],fog:{enabled:false,revealed:[]},tokens:[
+    {id:'private-carrier',ownerId:'A',x:10,y:20,spatialProfile:{lightSources:lights}}
+  ]};
+  const index=createSpatialIndex({walls:[],bounds:scene}),cache=createVisibilityCache(),prepare=()=>visionForActor(createVisibilityContext({scene,index,cache}),{id:'A',role:'player'});
+  const first=prepare(),ids=first.dto.lights.map(row=>row.id);assert.equal(new Set(ids).size,64);
+  const retained=cache.metrics();assert.equal(retained.byType.identity,64);assert.equal(retained.byType.signature,0);
+  assert.ok(retained.bytes>64*400,'The retained private keys are charged before any physical or illumination memo exists.');
+  scene.ambient='darkness';const dark=prepare();assert.deepEqual(dark.dto.lights.map(row=>row.id),ids);
+  for(let i=0;i<13000;i++)assert.equal(dark.canSeePoint(p(100+i%200,(Math.floor(i/200)+1)*10)),true);
+  assert.deepEqual(prepare().dto.lights.map(row=>row.id),ids);
+  const metrics=cache.metrics();assert.equal(metrics.byType.identity,64);assert.ok(metrics.entries<=24576);assert.ok(metrics.totalBytes<=8*1024*1024);
+  scene.tokens[0].spatialProfile={};const revoked=prepare();assert.deepEqual(revoked.dto.lights,[]);assert.equal(revoked.canSeePoint(p(299,650)),false);
+  assert.equal(cache.metrics().byType.identity,0);assert.ok(cache.metrics().totalBytes<=8*1024*1024);
+});
+
 // Break: an undersized default memo thrashes unchanged physical LOS across a full 12-recipient HP/chat batch.
 test('512 walls 64 lights 128 tokens and 12 recipients reuse warm physical answers within total budget',t=>{
   const scene=stressScene(),raw=createSpatialIndex({walls:scene.walls,bounds:scene});let queries=0;

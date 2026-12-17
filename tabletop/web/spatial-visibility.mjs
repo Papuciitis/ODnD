@@ -2,7 +2,7 @@ import {createSpatialIndex,lineOfSight,rayHit} from './spatial-geometry.mjs';
 import {effectiveSpatialProfile,activeSpatialSenses} from './spatial-sources.mjs';
 
 const PHYSICAL_LOS=Symbol('physical point LOS');
-const ILLUMINATION=Symbol('illumination'),LIGHT_ID=Symbol('opaque light identity');
+const ILLUMINATION=Symbol('illumination'),LIGHT_ID=Symbol('opaque light identity'),LIGHT_SOURCES=Symbol('current opaque light sources');
 const TAU=Math.PI*2,CIRCLE_RAYS=128,ANGLE_OFFSET=1e-7,MAX_RAYS=4096;
 const finite=(value,name)=>{if(!Number.isFinite(value))throw new TypeError(name+' must be finite.');return value;};
 function mapBounds(bounds){
@@ -20,7 +20,15 @@ export function createVisibilityCache({maxBytes=8*1024*1024,maxEntries=24576}={}
   const entries=new Map();let indexIdentity=null,bytes=0,hits=0,misses=0,lightHits=0,lightMisses=0,serial=0,geometryBytes=0;
   const empty=()=>{entries.clear();bytes=0;};
   const remove=key=>{bytes-=entries.get(key).cost;entries.delete(key);};
-  const trim=()=>{while(entries.size && (entries.size>maxEntries || bytes+geometryBytes>maxBytes))remove(entries.keys().next().value);};
+  const trim=()=>{
+    while(entries.size && (entries.size>maxEntries || bytes+geometryBytes>maxBytes)){
+      // Current identities share the same accounting, but expendable physical answers go first.
+      // Explicitly tiny caller budgets still win if even the live identities cannot fit.
+      let oldest=entries.keys().next().value;
+      for(const [key,row] of entries)if(row.type!=='identity'){oldest=key;break;}
+      remove(oldest);
+    }
+  };
   const read=key=>{const row=entries.get(key);if(row){entries.delete(key);entries.set(key,row);}return row;};
   const put=(key,value,type)=>{
     const cost=256+key.length*2+(typeof value==='string'?value.length*2:0);
@@ -58,6 +66,11 @@ export function createVisibilityCache({maxBytes=8*1024*1024,maxEntries=24576}={}
         if(row){lightHits++;return row.value;}
         lightMisses++;return put(key,compute(),'illumination');
       };
+    },
+    [LIGHT_SOURCES](index,keys){
+      use(index);if(keys.length>64)throw new RangeError('Use at most 64 active lights.');
+      const current=new Set(keys.map(key=>'i:'+key));
+      for(const [key,row] of entries)if(row.type==='identity' && !current.has(key))remove(key);
     },
     [LIGHT_ID](key){
       const name='i:'+key,row=read(name);return row?row.value:put(name,globalThis.crypto.randomUUID(),'identity');
@@ -142,6 +155,7 @@ export function visionForActor(context,actor){
     const range=finite(light.range,'Light range');if(range<0)throw new RangeError('Light range must be nonnegative.');
     add({id:String(light.id),x:light.x,y:light.y,radius:range*scale});
   }
+  const carried=[];
   for(const carrier of scene.tokens || []){
     if(carrier.hidden || !validPoint(carrier,scene))continue;
     // Profiles without any finite or unresolved light operand cannot emit; avoid re-normalizing their senses for every recipient.
@@ -151,8 +165,13 @@ export function visionForActor(context,actor){
       if(source.activation!=='automatic' && !selected.has(source.activationId) || !constraintsAllow(source,carrier))continue;
       const previous=byActivation.get(source.activationId);if(!previous || previous.range.feet<source.range.feet)byActivation.set(source.activationId,source);
     }
-    if(!byActivation.size || carrier.ownerId!==actor.id && (!manuallyRevealed(scene,carrier) || !observers.some(observer=>visualDomain(observer,carrier) && los(observer.token,carrier))))continue;
-    for(const source of byActivation.values())add({id:cache[LIGHT_ID](JSON.stringify([carrier.id,carrier.ownerId ?? null,source.activationId])),x:carrier.x,y:carrier.y,radius:source.range.feet*scale,
+    if(byActivation.size)carried.push({carrier,sources:[...byActivation.values()].map(source=>({source,key:JSON.stringify([scene.mapAsset ?? null,scene.width,scene.height,carrier.id,carrier.ownerId ?? null,source.activationId])}))});
+  }
+  // Reconcile all live sources, not this recipient's subset; retained keys carry no authorization.
+  cache[LIGHT_SOURCES](index,carried.flatMap(row=>row.sources.map(row=>row.key)));
+  for(const {carrier,sources} of carried){
+    if(carrier.ownerId!==actor.id && (!manuallyRevealed(scene,carrier) || !observers.some(observer=>visualDomain(observer,carrier) && los(observer.token,carrier))))continue;
+    for(const {source,key} of sources)add({id:cache[LIGHT_ID](key),x:carrier.x,y:carrier.y,radius:source.range.feet*scale,
       ...(source.bands?.length?{bands:source.bands.map(band=>({key:band.key,radius:band.range.feet*scale}))}:{})});
   }
   for(const observer of observers){
