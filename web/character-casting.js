@@ -235,13 +235,18 @@
   }
 
   const spellId = entry => entry.entryId || JSON.stringify(['spells',entry.group,entry.name]);
-  function spellInfo(entry, tradition = '') {
+  function spellMetadata(entry, tradition = '') {
     const details=entry?.details || {}, group=String(entry?.group || ''), types=String(details.types || '');
     const hex=/hex(?:es)?\b/i.test(group+' '+types), cantrip=!hex && /cantrips?\b/i.test(group+' '+types);
     const raw=globalThis.EntryOrder?.level(entry) ?? Number.parseInt(details.lvl,10);
     const hexLevel=/greater/i.test(group)?3:/major/i.test(group)?2:1;
     const level=hex ? tradition==='any'?hexLevel:null : cantrip?0:Number.isInteger(raw)&&raw>0?raw:null;
     const school=globalThis.RulesConfig.traditionId(group);
+    return {level,hex,cantrip,tradition:school,details};
+  }
+
+  function spellInfo(entry, tradition = '') {
+    const {level,hex,cantrip,tradition:school,details}=spellMetadata(entry,tradition);
     const effect=typeof details.effect==='string'?details.effect:'';
     const area=/\b(?:radius|sphere|cone|cylinder|wall|all creatures|each creature|multiple targets)\b/i.test([details.range,details.target,effect].join(' '));
     const simple=!area && !/\n\s*\*/.test(effect) && (/\bspell attack\b/i.test(effect) || /\b(?:a|one|the) (?:target|creature)\b.*\b(?:damage|takes?)\b/i.test(effect));
@@ -391,5 +396,5 @@
     return {character:result,name:entry.name,level:option.level,cost,entry};
   }
 
-  globalThis.CharacterCasting = Object.freeze({derive, reconcile, activate, change, spend, rest, spellId, spellInfo, spellAccess, spellSelection, spellLearningError, castOptions, castSpell, classView, spellAbility,spellModifier,spellSaveModifier,requiresPreparation});
+  globalThis.CharacterCasting = Object.freeze({derive, reconcile, activate, change, spend, rest, spellId, spellMetadata, spellInfo, spellAccess, spellSelection, spellLearningError, castOptions, castSpell, classView, spellAbility,spellModifier,spellSaveModifier,requiresPreparation});
 })();

@@ -1,5 +1,9 @@
 # Patch notes
 
+## 2026-12-17 - Character responsiveness
+
+- Faster notes typing, builder navigation, spell and feat menus, and equipment previews. Saves and character calculations retain their existing behavior.
+
 ## 2026-12-16 - Ability score methods
 
 - The character builder offers Manual, Point buy, Standard array and Roll for base ability scores. Point buy uses 27 points; rolls use 4d6, dropping the lowest die.

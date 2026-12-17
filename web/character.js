@@ -1265,6 +1265,17 @@
       if(value>0)rows.push({id:'fatigue',stacks:value});
       character=rules.applyToCharacter(character,rows);computed=null;
     }
+    // Display text does not change mechanics. Keep typing responsive; the normal
+    // debounced save still reconciles the complete sheet before persistence.
+    if (/^(?:name|notes|maneuvers|(?:inventory|spells|features|attacks)\.\d+\.notes)$/.test(path)) {
+      scheduleSave();
+      if (path === "name") {
+        const option = byId("character-picker").querySelector("option:checked");
+        if (option) option.textContent = character.name || "Unnamed character";
+        document.title = (character.name || "Character sheet") + " · ODnD";
+      }
+      return;
+    }
     if(character.build?.enabled && /^inventory\.\d+\.equipped$/.test(path))character=globalThis.CharacterEquipment.equip(character,Number(path.split('.')[1]),value,Rules.catalog);
     if(character.build?.enabled){character=Rules.reconcile(character);computed=null;}
     scheduleSave();

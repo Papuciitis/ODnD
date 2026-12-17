@@ -112,10 +112,11 @@
         // precedence over weapon fields and may attack with shield training.
         const defensive=entry.details?.['Base AC']!==undefined || entry.details?.['AC bonus']!==undefined
           || /^(?:(?:light|medium|heavy) armor|(?:light|heavy) shields?)$/i.test(entry.group || '');
-        if(!shield && !defensive)return !!entry.details?.type && globalThis.CharacterEquipment.weaponTrained(entry,row,training);
+        if(shield)return defensive && globalThis.CharacterEquipment.defenseTrained(entry,training);
+        if(!defensive)return !!entry.details?.type && globalThis.CharacterEquipment.weaponTrained(entry,row,training);
         const probe={...facts.character,inventory:[row]};
         const gear=globalThis.CharacterEquipment.derive(probe,facts.catalog,{abilities:facts.abilities,...training,proficiency:facts.derived.proficiency,raceSize:facts.derived.race?.size || 'medium'});
-        return shield?gear.blockProficient:gear.attacks.some(attack=>attack.trained);
+        return gear.attacks.some(attack=>attack.trained);
       });
       facts.weaponResults.set(value,result);return result;
     }
@@ -158,7 +159,7 @@
     // catalog identities, so misspelled or obsolete names cannot silently pass.
     const identity=text.replace(/\b(?:or has the|has the|has|the|background|class)\b/g,' ').replace(/\s+/g,' ').trim();
     const items=identity.split(/,\s*|\s+or\s+/).map(value=>normalize(value)).filter(Boolean);
-    const identities=new Set(facts.catalog.filter(section=>['classes','races','backgrounds'].includes(section.key)).flatMap(section=>(section.entries || []).map(entry=>normalize(entry.name))));
+    const identities=facts.catalogIdentities ||= new Set(facts.catalog.filter(section=>['classes','races','backgrounds'].includes(section.key)).flatMap(section=>(section.entries || []).map(entry=>normalize(entry.name))));
     if(items.length && items.some(item=>[facts.race,facts.background,...[...facts.classLevels].filter(([,level])=>level>0).map(([name])=>name)].includes(item)))return known(true);
     if(items.length && items.every(item=>identities.has(item)))return known(false);
     if(/\s+or\s+/.test(text))return combine(text.split(/\s+or\s+/).map(part=>evaluateClause(part,facts)),true);

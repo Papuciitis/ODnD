@@ -362,27 +362,27 @@
       return `${count} matching ${count === 1 ? "item" : "items"}`;
     }
 
-    function equipmentComparison(entry) {
+    function equipmentComparison(entry,derived) {
       const profile=globalThis.MagicItems?.equipment(entry,rules.catalog) || entry;
       if(profile.details?.["Base AC"]===undefined && profile.details?.["AC bonus"]===undefined)return '';
       let candidate=copy(draft);
       candidate.inventory.push({id:'equipment-preview',name:entry.name,entryId:entry.entryId,quantity:1,equipped:false,notes:'',...(globalThis.MagicItems?.inventoryFields(entry) || {})});
       candidate=globalThis.CharacterEquipment.equip(candidate,candidate.inventory.length-1,true,rules.catalog);
-      const current=rules.derive(draft),proposed=rules.derive(candidate),summary=globalThis.CharacterEquipment.defenseSummary(proposed);
+      const current=derived || rules.derive(draft),proposed=rules.derive(candidate),summary=globalThis.CharacterEquipment.defenseSummary(proposed);
       return `<section class="equipment-comparison" aria-label="Defence if equipped"><p><strong>If equipped: AC ${proposed.armorClass}</strong> (current ${current.armorClass}) · Speed ${proposed.speed} ft · Maximum Block ${proposed.blockMaximum}</p><p>${escape(summary.calculation)}</p>${summary.penalty?`<p class="armor-penalty">${escape(summary.penalty)}</p>`:''}${globalThis.MagicItems?.requiresAttunement(entry)?'<p>Preview uses the mundane base until you attune this item in Your equipment.</p>':''}</section>`;
     }
-    function equipmentPreview() {
+    function equipmentPreview(derived) {
       const selected=items.find(item=>item.entryId===itemToAdd);
       if(!selected)return '<p>Select equipment to read its rules.</p>';
       const profile=globalThis.MagicItems?.equipment(selected,rules.catalog) || selected;
       const summary=[selected.group,profile.details?.damage,profile.details?.["Base AC"]!==undefined?`Base AC ${profile.details["Base AC"]}`:'',profile.details?.["AC bonus"]?`AC ${profile.details["AC bonus"]}`:''].filter(Boolean);
       const wearable=profile.details?.["Base AC"]!==undefined || profile.details?.["AC bonus"]!==undefined || !!profile.details?.damage;
-      return `<h3>${escape(ruleName(selected))}</h3><p class="muted">${escape(summary.join(' · '))}</p>${equipmentComparison(selected)}<div class="rule-body">${renderRule(selected.details)}</div><div class="entry-actions"><button type="button" id="builder-add-equipment" data-action="builder-add-item">Add to pack</button>${wearable?'<button type="button" class="primary" data-action="builder-add-equip">Add and equip</button>':''}</div>${lastAdded?`<p class="builder-added" role="status">${escape(lastAdded)}</p>`:''}`;
+      return `<h3>${escape(ruleName(selected))}</h3><p class="muted">${escape(summary.join(' · '))}</p>${equipmentComparison(selected,derived)}<div class="rule-body">${renderRule(selected.details)}</div><div class="entry-actions"><button type="button" id="builder-add-equipment" data-action="builder-add-item">Add to pack</button>${wearable?'<button type="button" class="primary" data-action="builder-add-equip">Add and equip</button>':''}</div>${lastAdded?`<p class="builder-added" role="status">${escape(lastAdded)}</p>`:''}`;
     }
-    function equipmentResults() {
+    function equipmentResults(derived) {
       const matching=matchingEquipment();
       if(!matching.some(item=>item.entryId===itemToAdd))itemToAdd=matching[0]?.entryId || '';
-      return `<p class="muted" id="builder-equipment-count">${equipmentCount()}</p><div class="builder-library"><div class="builder-option-list" id="builder-equipment-options" aria-label="Catalog equipment">${matching.slice(0,itemLimit).map(item=>`<button type="button" class="builder-option-card" data-action="builder-preview-item" data-entry-id="${escape(item.entryId)}" aria-pressed="${item.entryId===itemToAdd}"><strong>${escape(ruleName(item))}</strong><small>${escape(item.group)}</small></button>`).join('') || '<p class="muted">No matching equipment. Try another search or category.</p>'}${matching.length>itemLimit?'<button type="button" data-action="builder-more-items">Show more equipment</button>':''}</div><aside class="builder-option-preview" id="builder-equipment-preview" aria-label="Equipment details">${equipmentPreview()}</aside></div>`;
+      return `<p class="muted" id="builder-equipment-count">${equipmentCount()}</p><div class="builder-library"><div class="builder-option-list" id="builder-equipment-options" aria-label="Catalog equipment">${matching.slice(0,itemLimit).map(item=>`<button type="button" class="builder-option-card" data-action="builder-preview-item" data-entry-id="${escape(item.entryId)}" aria-pressed="${item.entryId===itemToAdd}"><strong>${escape(ruleName(item))}</strong><small>${escape(item.group)}</small></button>`).join('') || '<p class="muted">No matching equipment. Try another search or category.</p>'}${matching.length>itemLimit?'<button type="button" data-action="builder-more-items">Show more equipment</button>':''}</div><aside class="builder-option-preview" id="builder-equipment-preview" aria-label="Equipment details">${equipmentPreview(derived)}</aside></div>`;
     }
     function refreshEquipmentPicker() {
       const host=globalThis.document?.getElementById('builder-equipment-results');
@@ -413,7 +413,7 @@
     }
     function equipmentStep(derived) {
       let html=`<section class="builder-equipment-picker"><h2>Equipment</h2>${equipmentDefenses(derived)}<div class="builder-spell-tabs" role="group" aria-label="Equipment views"><button type="button" data-action="builder-equipment-view" data-equipment-view="catalog" aria-pressed="${equipmentView==='catalog'}">Catalog</button><button type="button" data-action="builder-equipment-view" data-equipment-view="inventory" aria-pressed="${equipmentView==='inventory'}">Your equipment <strong>${draft.inventory.length}</strong></button></div>`;
-      if(equipmentView==='catalog')html+=`${grid(field('Find equipment',`<input type="search" data-builder-item-query value="${escape(itemQuery)}" placeholder="Name or equipment type" autocomplete="off">`)+field('Category',`<select data-builder-item-category>${[['','All equipment'],['weapons','Weapons & ammunition'],['armor','Armor & shields'],['consumables','Consumables'],['gear','Other gear']].map(([value,label])=>option(value,label,itemCategory===value)).join('')}</select>`))}<div id="builder-equipment-results">${equipmentResults()}</div>`;
+      if(equipmentView==='catalog')html+=`${grid(field('Find equipment',`<input type="search" data-builder-item-query value="${escape(itemQuery)}" placeholder="Name or equipment type" autocomplete="off">`)+field('Category',`<select data-builder-item-category>${[['','All equipment'],['weapons','Weapons & ammunition'],['armor','Armor & shields'],['consumables','Consumables'],['gear','Other gear']].map(([value,label])=>option(value,label,itemCategory===value)).join('')}</select>`))}<div id="builder-equipment-results">${equipmentResults(derived)}</div>`;
       else html+=`${field('Search your equipment',`<input type="search" data-builder-owned-query value="${escape(ownedQuery)}" autocomplete="off">`)}<div id="builder-owned-results">${ownedEquipment()}</div>`;
       html+='</section>';
       if (weaponGroups.length) html += `<details><summary>Chosen weapon group proficiencies</summary><p class="muted">Select only the groups your class, ancestry or features grant. Fixed proficiencies already apply.</p>${grid(weaponGroups.map(group => `<label class="row"><input type="checkbox" data-builder-group="${escape(group)}"${draft.build.weaponGroups.includes(group) ? " checked" : ""}>${escape(group)}</label>`).join(""))}</details>`;
@@ -469,7 +469,7 @@
       if(!heading && typeof saved.start==='number' && typeof saved.end==='number')target.setSelectionRange?.(saved.start,saved.end,saved.direction);
       if(!heading && saved.scroll!==undefined)doc.getElementById('editor-dialog').scrollTop=saved.scroll;
     }
-    function render(heading) {
+    function render(heading,snapshot) {
       if(!open || rendering)return;
       deferredRender=false;
       if(pointerRefresh!==null){globalThis.clearTimeout(pointerRefresh);pointerRefresh=null;}
@@ -478,7 +478,7 @@
       rendering=true;
       try {
       const focus=focusedControl();
-      const derived=rules.derive(draft),flow=stages(derived);
+      const derived=snapshot || rules.derive(draft),flow=stages(derived);
       if(!flow.includes(stage))stage='Features';
       const step=flow.indexOf(stage),views={Ancestry:ancestry,Class:classStep,Abilities:abilitiesStep,Features:featuresStep,Spells:spellsStep,Feats:featsStep,Equipment:equipmentStep,Review:review};
       const nav=`<nav class="builder-steps row" aria-label="Character creation steps">${flow.map((name,index)=>`<button type="button" data-action="builder-step" data-builder-step="${name}"${name===stage?' aria-current="step"':''}>${index+1}. ${name}</button>`).join('')}</nav>`;
@@ -692,7 +692,10 @@
         else draft.build.abilityScoreGeneration=generator.reset(work,config);
         render();return true;
       }
-      const flow=stages(rules.derive(draft)),step=flow.indexOf(stage),previousTask=focusedTask;
+      const derived=rules.derive(draft),flow=stages(derived),step=flow.indexOf(stage),previousTask=focusedTask;
+      // These actions change only the displayed workspace. Share this action's
+      // current calculation with rendering, never with a later input or action.
+      const presentation=['builder-task','builder-preview-option','builder-more-options','builder-more-spells','builder-more-items','builder-preview-item','builder-edit-item','builder-equipment-view','builder-next-choice','builder-review-choice','builder-spell-workspace','builder-spell-kind','builder-preview-spell','builder-next','builder-back','builder-step'].includes(action);
       if(action==='builder-task') {focusedTask=target.dataset.taskId;focusedOption='';featureQuery='';optionLimit=36;}
       else if(action==='builder-remove-class'){const history=globalThis.CharacterState.classHistory(draft).filter(id=>id!==target.dataset.classId);if(target.dataset.classId!==draft.build.classId && history.length){draft.build.classOrder=history;draft.level=history.length;}}
       else if(action==='builder-preview-option')focusedOption=target.dataset.optionId;
@@ -703,12 +706,12 @@
       else if(action==='builder-edit-item')focusedItem=target.dataset.itemId;
       else if(action==='builder-equipment-view')equipmentView=target.dataset.equipmentView==='inventory'?'inventory':'catalog';
       else if(action==='builder-next-choice') {
-        const entries=completionTasks(rules.derive(draft),stage==='Feats',stage==='Spells' && spellWorkspace==='upgrades'),index=entries.findIndex(entry=>entry.task.id===focusedTask),ordered=[...entries.slice(index+1),...entries.slice(0,index+1)],next=ordered.find(entry=>entry.pending);
+        const entries=completionTasks(derived,stage==='Feats',stage==='Spells' && spellWorkspace==='upgrades'),index=entries.findIndex(entry=>entry.task.id===focusedTask),ordered=[...entries.slice(index+1),...entries.slice(0,index+1)],next=ordered.find(entry=>entry.pending);
         if(!next)return true;
         focusedTask=next.task.id;focusedOption=next.details[0]?.optionId || '';featureQuery='';optionLimit=36;
       }
       else if(action==='builder-review-choice') {
-        const derived=rules.derive(draft),entries=[...completionTasks(derived),...completionTasks(derived,false,true),...completionTasks(derived,true)];
+        const entries=[...completionTasks(derived),...completionTasks(derived,false,true),...completionTasks(derived,true)];
         const entry=entries.find(entry=>entry.stage===target.dataset.builderStage && entry.task.id===target.dataset.taskId);
         const detail=target.dataset.sourceId && entry?.details.find(detail=>detail.source.id===target.dataset.sourceId && (detail.optionId || '')===(target.dataset.optionId || ''));
         if(!entry || target.dataset.sourceId && !detail || !target.dataset.sourceId && !entry.picks)return true;
@@ -745,7 +748,7 @@
       else if(action==='builder-spell-workspace'){spellWorkspace=target.dataset.spellWorkspace==='upgrades'?'upgrades':'library';focusedTask='';focusedOption='';featureQuery='';}
       else if(action==='builder-spell-kind') {spellKind=target.dataset.spellKind==='cantrips'?'cantrips':'spells';spellLevel='';spellToAdd='';spellQuery='';spellLimit=48;}
       else if(action==='builder-preview-spell') {
-        spellToAdd=target.dataset.entryId;const entry=globalThis.CharacterCasting.spellSelection(draft,rules.derive(draft),rules.catalog).eligible.find(entry=>globalThis.CharacterCasting.spellId(entry)===spellToAdd);
+        spellToAdd=target.dataset.entryId;const entry=globalThis.CharacterCasting.spellSelection(draft,derived,rules.catalog).eligible.find(entry=>globalThis.CharacterCasting.spellId(entry)===spellToAdd);
         if(entry)spellKind=globalThis.CharacterCasting.spellInfo(entry).cantrip?'cantrips':'spells';
       }
       else if (action === "builder-next") stage=flow[Math.min(flow.length-1,step+1)];
@@ -775,7 +778,7 @@
         const result = rules.reconcile(copy(draft)); if(isNew){result.restDice.current=result.restDice.max;if(result.restDice.pools.length)globalThis.CharacterState.syncRestDice(result,result.restDice.pools);}clearPointer();open = false; draft = null; onFinish(result,isNew); return true;
       } else return false;
       const heading=['builder-next','builder-back','builder-step'].includes(action)?'[data-builder-stage-heading]':['builder-task','builder-next-choice','builder-review-choice','builder-spell-workspace'].includes(action) || focusedTask!==previousTask?'[data-builder-task-heading]':null;
-      render(heading); return true;
+      render(heading,presentation?derived:undefined); return true;
     }
     return Object.freeze({start,handleInput,handleChange,handleAction,handlePointerDown,handlePointerEnd,handleKeyDown,isOpen:() => open,cancel});
   }
