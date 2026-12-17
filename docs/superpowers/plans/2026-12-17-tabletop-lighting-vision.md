@@ -74,7 +74,7 @@
 
 - [ ] Write tests for lit/unlit ranges, wall shadows and ordinary LOS, manual fog, invisible versus GM-hidden entities, source constraints and private field/ID redaction across HTTP/WS/previews. A token entering sight cannot expose the unseen origin or hidden route through motion/pendingMove. Never project private spatialProfile/source bindings.
 - [ ] Run visibility tests and confirm the absent lighting rules fail.
-- [ ] Add bounded geometry/LOS/light caches scoped by room/map/actor and relevant committed state. Build/composite a low-resolution mask; coalesce to the latest key and discard late results on replacement/destroy. No server rasterization or mask updates from drag ghosts.
+- [ ] Add bounded geometry/LOS/light caches scoped by room/map/actor and relevant committed state. Use exactly the same recipient-permitted emitter set for entity checks and mask DTOs. Final illumination keys include the emitter set and ambient mode; only per-light physical LOS work may be shared without those recipient keys. Test A/B cache reuse when only A may receive a carried emitter, plus daylight/darkness invalidation. Build/composite a low-resolution mask; coalesce to the latest key and discard late results on replacement/destroy. No server rasterization or mask updates from drag ghosts.
 - [ ] Prove 120 pointer/pan/zoom events and HP/chat changes cause zero unchanged-key rebuilds, one changed key causes at most one coalesced job, permissions remain fresh and aggregate cache budgets evict safely. Bound caster rays to 4,096 per origin; profile indexed candidate work at 512 walls/64 lights/128 tokens/12 players and confirm the server performs no raster work.
 - [ ] Commit and obtain independent privacy/performance review.
 
