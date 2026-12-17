@@ -6,6 +6,54 @@ import {fileURLToPath} from 'node:url';
 import {characterStats,updateCharacterResources} from '../tabletop/web/resources.mjs';
 import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
 
+test('built tabletop loads typed vision after checks and derives only eligible carried capabilities',async()=>{
+  const keys=['fetch','document','CharacterVision'],originals=Object.fromEntries(keys.map(key=>[key,globalThis[key]])),loaded=[];
+  delete globalThis.CharacterVision;
+  globalThis.fetch=async url=>new Response(await fs.readFile(fileURLToPath(url)));
+  globalThis.document={createElement:()=>({}),head:{append(script){
+    fs.readFile(fileURLToPath(script.src),'utf8').then(source=>{
+      try{loaded.push(new URL(script.src).pathname);vm.runInThisContext(source,{filename:fileURLToPath(script.src)});script.onload();}
+      catch(error){script.onerror(error);}
+    },error=>script.onerror(error));
+  }}};
+  try{
+    const {loadReferences}=await import('../site/tabletop/sources.mjs?typed-vision-regression');
+    await loadReferences();
+    const stems=loaded.map(path=>path.split('/').at(-1).split('.')[0]);
+    assert.equal(stems.filter(stem=>stem==='character-vision').length,1,'The built compact runtime must load CharacterVision exactly once.');
+    assert.ok(stems.indexOf('character-checks')>=0 && stems.indexOf('character-checks')<stems.indexOf('character-vision'),'Vision source traversal requires CharacterChecks first.');
+    assert.ok(stems.indexOf('character-vision')<stems.indexOf('character-actions'),'The compact runtime must retain the canonical character dependency order.');
+    assert.ok(stems.includes('character-conditions'),'The typed source merge must retain tabletop condition rules.');
+    for(const stem of ['character-builder','character-drafts','character','popup-dismissal'])assert.equal(stems.includes(stem),false,`${stem} must stay outside compact reference loading.`);
+    assert.equal(typeof globalThis.CharacterVision?.derive,'function');
+    const catalog=[{key:'items',entries:[{entryId:'runtime-lamp',name:'Runtime lamp',group:'Tools',details:{},automation:{
+      choices:[],effects:[],grants:[],baseGrants:[],vision:[
+        {key:'lamp-light',kind:'light',range:{mode:'feet',feet:25},operation:'grant',activation:'manual',activationKey:'lamp-on'},
+        {key:'lamp-sight',kind:'darkvision',range:{mode:'feet',feet:45},operation:'grant',activation:'manual'}
+      ]
+    }}]}],character={level:1,conditions:[],inventory:[{id:'held-lamp',entryId:'runtime-lamp',equipped:true,quantity:1}],spells:[]},derived={};
+    const before=JSON.stringify({character,derived,catalog}),result=CharacterVision.derive(character,derived,catalog,{});
+    assert.deepEqual(result.lightSources.map(row=>({kind:row.kind,feet:row.range.feet,activation:row.activation,sourceType:row.sourceType,binding:row.binding})),
+      [{kind:'light',feet:25,activation:'manual',sourceType:'inventory',binding:{id:'held-lamp',entryId:'runtime-lamp'}}]);
+    assert.equal(result.lightSources[0].activationId,'["held-lamp","runtime-lamp","lamp-on"]','The carried activation handle must use the declared stable activation key.');
+    assert.deepEqual(result.activatableSenses.map(row=>({kind:row.kind,feet:row.range.feet,revealsTerrain:row.revealsTerrain})),
+      [{kind:'darkvision',feet:45,revealsTerrain:true}]);
+    assert.deepEqual(result.automaticSenses,[],'Available manual sources must not activate themselves.');
+    assert.deepEqual(result.unresolved,[]);
+    assert.equal(JSON.stringify({character,derived,catalog}),before,'Derivation must not alter linked character data or source declarations.');
+    for(const patch of [{quantity:0},{equipped:false}]){
+      const unavailable=structuredClone(character);Object.assign(unavailable.inventory[0],patch);
+      const next=CharacterVision.derive(unavailable,derived,catalog,{});
+      assert.deepEqual(next.lightSources,[],'An unavailable carried source must stop granting light.');
+      assert.deepEqual(next.activatableSenses,[],'An unavailable carried source must stop granting manual senses.');
+    }
+  }finally{
+    for(const [key,value] of Object.entries(originals)){
+      if(value===undefined)delete globalThis[key];else globalThis[key]=value;
+    }
+  }
+});
+
 test('built tabletop loads current character rules and round-trips linked resources without changing build choices',async()=>{
   const originals=Object.fromEntries(['fetch','document','window','localStorage'].map(key=>[key,globalThis[key]])),storage=new Map();
   globalThis.window=new EventTarget();
