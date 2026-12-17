@@ -39,6 +39,20 @@ The actual generated snapshot (`catalog-a7c85ee972ff`, `client-b25cb78db4c2`) pa
 
 Three warm samples of the high-level multiclass case on this combined build gave click-to-next-frame medians of Class 65.7 ms, Features 56.5 ms, Spells 88.7 ms, Armor preview 111.4 ms and Review 59.4 ms. This is separate from the isolated-change figures above. Neither timing set is a universal guarantee.
 
-Release CI, hosted verification and shared tabletop integration are recorded after publishing the tested revision.
+## Release acceptance
+
+Main code is pushed as `00358452ae862c37d6d42cfcf55810862cddd550`. [Full CI 50018842904](https://github.com/Papuciitis/ODnD/actions/runs/50018842904) passed: 840 Python cases completed with 12 platform skips, and all 1,368 JavaScript cases passed with zero failures, cancellations or skips. [Pages 50018842781](https://github.com/Papuciitis/ODnD/actions/runs/50018842781) passed.
+
+The live manifest, character page and all six changed JavaScript assets matched the tested snapshot byte for byte. Real hosted startup, builder open/cancel/reopen and reload completed with no browser or request errors. The local main build also passed 13 sections, 2,565 entries and 28 pages, retaining existing previews.
+
+The tabletop sync is pushed as `ab59dba685c3a4da3f0c583c454e59d8a6ed8f12`, including exact main code `0035845`. Independent review confirmed its controller preserves table fatigue behavior while adding the same descriptive fast path. Local checks passed 175 affected JavaScript cases, 148 tabletop cases, the build contract, current-rule checks, real build, Cloudflare dry run and all four browser scripts. Local publication guards detected output-tree changes; single serial retries passed without publisher changes. Retry tracing found no further delta, so the cause of the earlier guard rejections remains unconfirmed.
+
+[Exact tabletop CI 50020674559](https://github.com/Papuciitis/ODnD/actions/runs/50020674559) passed: 847 Python cases completed with 18 platform skips, all 1,380 CJS and 148 tabletop cases passed, and the build, Cloudflare dry run and four browser scripts passed. Job status and logs were independently fetched before the installed update.
+
+The installed tabletop fast-forwarded cleanly from `e3f5963` to exact `ab59dba`. Normal launcher build passed. All 96 current files match a fresh reference; independent verification also matched the served full character page, tabletop page, catalog, five tabletop runtime/font assets and all six changed JavaScript assets against installed files and Git blobs. The unchanged backend fingerprint matches all 11 launcher sources, so the verified server was reused.
+
+Installed runtime is `catalog-4310b6a664b8` / `client-a4c2720e36c0`. A fresh actual-HTTP probe confirmed the metadata/defensive-training exports, dependency order and cheap metadata behavior. Public desktop/390-viewport checks passed branding, loaded fonts and layout, with no room/WebSocket/storage access or browser errors. No save-compatibility or migration pass was introduced. Both source worktrees and the installed checkout were clean at acceptance.
+
+The final receipt update is documentation only; tested runtime revisions remain `0035845` on main and `ab59dba` on tabletop, with no additional tabletop merge required.
 
 The initial page and optional rule-section downloads are reported separately. This pass does not introduce global caches for mutable characters or alter save compatibility, game mechanics or authoring rules.
