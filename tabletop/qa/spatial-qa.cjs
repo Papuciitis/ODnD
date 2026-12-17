@@ -444,7 +444,37 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       await saved.locator('.saved-preview-canvas').waitFor({state:'visible'});await saved.locator('.saved-preview-status').waitFor({state:'hidden'});
       await visibleTagOverlay(mobile.page,tag.id,'Guard reported earlier','.saved-table-preview');assert(!String(await saved.locator('.saved-preview-canvas').getAttribute('aria-label')).includes('Reported moving creature'));
       assert(previewRequests.length>0 && previewRequests.every(method=>method==='GET'));assert.equal(previewSockets,0);assert.deepEqual(await state(room),previewBefore,'A static marker in saved preview remains read-only.');
-      await row(dm.page).locator('.party-marker-remove').click();await b.page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.tags.length);
+      await family('390px 120-character unbroken party label, usable controls and connected keyboard focus',async()=>{
+        const longLabel='X'.repeat(120);await dm.page.setViewportSize({width:390,height:844});
+        if(!await dm.page.locator('body').evaluate(body=>body.classList.contains('campaign-open')))await dm.page.locator('#mobile-campaign').click();
+        await dm.page.locator('#campaign-tab-table').click();await row(dm.page).locator('.party-marker-edit').click();
+        await dm.page.locator('#party-marker-label').fill(longLabel);await dm.page.locator('#party-marker-save').click();await dm.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
+        await b.page.waitForFunction(({id,label})=>globalThis.qaMainBoard.view.scene.tags.some(marker=>marker.id===id && marker.label===label),{id:tag.id,label:longLabel});
+        const longRow=row(dm.page),jump=longRow.locator('.party-marker-jump'),edit=longRow.locator('.party-marker-edit'),remove=longRow.locator('.party-marker-remove');
+        await longRow.scrollIntoViewIfNeeded();
+        assert.equal(await jump.innerText(),longLabel);assert.equal(longLabel.length,120);assert(!/\s/.test(longLabel));
+        const fit=await longRow.evaluate(node=>{
+          const label=node.querySelector('.party-marker-jump'),rect=node.getBoundingClientRect();
+          return {rowFits:node.scrollWidth<=node.clientWidth+1,labelFits:label.scrollWidth<=label.clientWidth+1 && label.scrollHeight<=label.clientHeight+1,inViewport:rect.left>=0 && rect.right<=innerWidth,width:rect.width};
+        });
+        assert(fit.rowFits && fit.labelFits && fit.inViewport && fit.width>0,'The full unbroken 120-character label must wrap within its 390px marker row without clipping.');
+        assert(await dm.page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'A maximum-length unbroken marker label must not cause horizontal page overflow.');
+        for(const control of [jump,edit,remove]){
+          await control.scrollIntoViewIfNeeded();
+          assert(await control.isVisible());assert(await control.isEnabled());
+          const rect=await control.boundingBox();assert(rect && rect.width>0 && rect.height>0 && rect.x>=0 && rect.x+rect.width<=390 && rect.y>=0 && rect.y+rect.height<=844,'Jump/Edit/Remove must remain reachable beside the long label.');
+        }
+        const hiddenView=await b.page.evaluate(()=>globalThis.qaMainBoard.view);
+        assert(!JSON.stringify(hiddenView).includes(targetId) && !JSON.stringify(hiddenView).includes('Reported moving creature'),'A long shared label must not disclose its unseen target.');
+        await dm.page.screenshot({path:path.join(output,'party-report-long-label-390.png'),fullPage:true});
+        const focused=control=>control.evaluate(node=>document.activeElement===node && node.isConnected && !node.disabled && node.getClientRects().length>0);
+        await jump.focus();await dm.page.keyboard.press('Enter');assert(await focused(jump),'Jump must retain focus on its current connected control after rerendering.');
+        await dm.page.keyboard.press('Tab');assert(await focused(edit));await dm.page.keyboard.press('Enter');
+        await dm.page.locator('#party-marker-dialog').waitFor({state:'visible'});assert(await focused(dm.page.locator('#party-marker-label')));assert.equal(await dm.page.locator('#party-marker-label').inputValue(),longLabel);
+        await dm.page.keyboard.press('Escape');await dm.page.locator('#party-marker-dialog').waitFor({state:'hidden'});assert(await focused(edit),'Closing the editor must return to the current connected Edit control.');
+        await dm.page.keyboard.press('Tab');assert(await focused(remove));await dm.page.keyboard.press('Enter');await b.page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.tags.length);await settled(dm.page,(await state(room)).revision);
+        assert(await dm.page.evaluate(()=>{const active=document.activeElement;return !!active && active!==document.body && active.isConnected && !active.disabled && active.getClientRects().length>0;}),'Removing the last marker must leave focus on a connected visible fallback.');
+      });
       await mobile.context.close();await dm.context.close();await b.context.close();await a.context.close();
     });
 
