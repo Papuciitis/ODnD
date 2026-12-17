@@ -15,6 +15,42 @@ entries:
     An open route through air must connect you and the recipient. The current cannot pass through a solid barrier or an area that prevents sound. A creature that cannot hear receives no message. If the recipient is absent, out of range, unreachable, or chooses not to reply, you receive no reply and learn no reason for the silence.
 - name: Votive Gem
   id: oath_votive_gem
+  automation:
+    vision:
+    # Bands are outer radii: bright light plus the printed further dim distance.
+    - key: lit
+      activationKey: votive-light
+      kind: light
+      range: {mode: feet, feet: 40}
+      bands:
+      - {key: bright, range: {mode: feet, feet: 20}}
+      - {key: dim, range: {mode: feet, feet: 40}}
+      operation: grant
+      activation: manual
+      when: {not: {level: 5, basis: character}}
+    - key: lit-level-5
+      activationKey: votive-light
+      kind: light
+      range: {mode: feet, feet: 60}
+      bands:
+      - {key: bright, range: {mode: feet, feet: 30}}
+      - {key: dim, range: {mode: feet, feet: 60}}
+      operation: grant
+      activation: manual
+      when:
+        all:
+        - {level: 5, basis: character}
+        - {not: {level: 9, basis: character}}
+    - key: lit-level-9
+      activationKey: votive-light
+      kind: light
+      range: {mode: feet, feet: 80}
+      bands:
+      - {key: bright, range: {mode: feet, feet: 40}}
+      - {key: dim, range: {mode: feet, feet: 80}}
+      operation: grant
+      activation: manual
+      when: {level: 9, basis: character}
   group: oath
   lvl: '0'
   types: [oath, evocation]

@@ -1766,6 +1766,13 @@
         group: "light arms"
         damage: "1d3b"
         illumination: "A lit torch illuminates a 20 ft radius. Use the one-handed Ignite duration of 10 minutes. Each attack reduces the remaining duration by 1 minute."
+        automation:
+          vision:
+          - key: lit
+            kind: light
+            range: {mode: feet, feet: 20}
+            operation: grant
+            activation: manual
         properties:
           - "tool"
           - "light"

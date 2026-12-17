@@ -639,6 +639,13 @@ entries:
   category: misc
   price: 3500 GP
   type: Wondrous item
+  automation:
+    vision:
+    - key: open
+      kind: light
+      range: {mode: feet, feet: 30}
+      operation: grant
+      activation: manual
   desc: |-
     As an action while holding this lantern, spray magical burning oil in a 15-ft. cone. Creatures in the cone make a DC 13 DEX save, taking 4d6 fire damage on failure or half on success. This saving-throw area cannot be Blocked. The lantern then becomes unready. While carried, roll 1d6 at the start of its holder's turn, at most once per round; a 5 or 6 readies it. Out of combat, make at most one recharge roll per six seconds. Passing it between creatures or setting it down grants no extra recharge roll. It generates only the oil consumed by this attack; no oil can be collected, sold or used as free spell ingredients. It also lights a 30-ft. radius while open.
 - name: "Sidras' Swearing Sword (Shortsword)"
