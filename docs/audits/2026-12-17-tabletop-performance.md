@@ -48,4 +48,27 @@ Deferred real requests and socket events exercise these cases:
 The reference-panel regressions fail on the baseline and pass after the repairs.
 The canvas regressions also check frame scheduling, explicit flushes and teardown,
 while retaining fog, Tiny-token geometry and condition-marker hit behavior.
-Combined source, browser and release checks are recorded after the final build.
+
+## Combined validation
+
+The final source integrates main `c7c6510`, retaining the tabletop's condition,
+Fatigue and linked-sheet behavior. No authored rule data changed.
+
+- All 201 tabletop tests passed.
+- All 217 affected shared-module tests passed, including character events,
+  conditions, entry ordering, monster views and the monster editor.
+- The Python tabletop build contract and both generated-current-rules cases
+  passed, including score metadata and linked resource round trips.
+- The build and site validator passed for 13 sections, 2,565 entries and 11
+  pages. The first staged publication completed with three output snapshots and
+  no observed snapshot differences.
+- All five browser scripts passed against the completed build: normal DM/player
+  play, saved-table actions, scene previews, dialog dismissal and delayed
+  transitions. Page-error and transition-issue lists were empty. The phone
+  viewport and document width were both 390 pixels.
+- Cloudflare's deployment dry run passed after the final build completed.
+
+The branch workflow runs the complete Python, JavaScript, tabletop, browser and
+deployment-dry-run matrix for the pushed commit before the installed copy is
+refreshed. Current generated files are compared with a fresh build; historical
+unreferenced assets are allowed to remain in an existing output directory.
