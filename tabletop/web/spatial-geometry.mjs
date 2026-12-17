@@ -16,8 +16,8 @@ function tree(rows){
   const middle=Math.floor(rows.length/2);return {bounds,left:tree(rows.slice(0,middle)),right:tree(rows.slice(middle))};
 }
 
-/** An immutable copied wall set with an AABB-tree broad phase. No cache or scene mutation. */
-export function createSpatialIndex({walls=[],bounds,revision=0}){
+/** Validate/copy persisted geometry without building an index on unrelated room saves. */
+export function normalizeWalls({walls=[],bounds}){
   if(!Array.isArray(walls) || walls.length>MAX_WALLS)throw new RangeError('Use at most 512 wall segments.');
   const width=finite(bounds?.width,'Map width'),height=finite(bounds?.height,'Map height');
   if(width<=0 || height<=0)throw new RangeError('Map bounds must be positive.');
@@ -28,14 +28,21 @@ export function createSpatialIndex({walls=[],bounds,revision=0}){
     if([a,b].some(p=>p.x<0 || p.y<0 || p.x>width || p.y>height))throw new RangeError('Walls must lie within the map.');
     if(a.x===b.x && a.y===b.y)throw new RangeError('Walls must have length.');
     return Object.freeze({id:wall.id,...(wall.groupId!==undefined?{groupId:wall.groupId}:{}),a:Object.freeze({x:a.x,y:a.y}),b:Object.freeze({x:b.x,y:b.y})});
-  }),root=tree(copied.map(wall=>({wall,bounds:box(wall)})));
+  });
+  return Object.freeze(copied);
+}
+
+/** An immutable copied wall set with an AABB-tree broad phase. No cache or scene mutation. */
+export function createSpatialIndex({walls=[],bounds,revision=0}){
+  const copied=normalizeWalls({walls,bounds}),{width,height}=bounds;
+  const root=tree(copied.map(wall=>({wall,bounds:box(wall)})));
   const query=input=>{
     const area={};for(const key of ['minX','minY','maxX','maxY'])area[key]=finite(input?.[key],'Query '+key);
     if(area.minX>area.maxX || area.minY>area.maxY)throw new RangeError('Query bounds are inverted.');
     const result=[],visit=node=>{if(!node || !intersects(node.bounds,area))return;if(node.rows){for(const row of node.rows)if(intersects(row.bounds,area))result.push(row.wall);}else{visit(node.left);visit(node.right);}};
     visit(root);return result;
   };
-  return Object.freeze({walls:Object.freeze(copied),bounds:Object.freeze({width,height}),revision,query});
+  return Object.freeze({walls:copied,bounds:Object.freeze({width,height}),revision,query});
 }
 
 function segmentHit(a,b,p,q){

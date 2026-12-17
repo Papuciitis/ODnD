@@ -14,6 +14,10 @@ class TabletopBuildTests(unittest.TestCase):
             build(output)
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
+            for name in ("spatial-geometry.mjs", "route-preview.mjs"):
+                self.assertEqual((output / "tabletop" / name).read_bytes(),
+                                 (Path(__file__).resolve().parents[1] / "tabletop/web" / name).read_bytes(),
+                                 "Preview geometry must be published from the canonical server-shared source")
             tabletop = (output / "tabletop/index.html").read_text(encoding="utf-8")
             self.assertNotIn('__TABLETOP_POPUP_DISMISSAL__', tabletop)
             head = tabletop.split('</head>', 1)[0]

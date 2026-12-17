@@ -3,6 +3,7 @@ import {snapToken} from '../web/grid.mjs';
 import Conditions from '../../web/character-conditions.js';
 import {createAdventure} from './adventure.mjs';
 import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
+import {normalizeWalls} from '../web/spatial-geometry.mjs';
 
 export const VERSION = 1;
 export const LIMITS = Object.freeze({players:12, tokens:128, cells:10000, image:1500000, backup:BACKUP_BYTES,command:70000});
@@ -49,6 +50,20 @@ export function isRevealed(scene,x,y) {
 }
 export function requireDM(actor) {
   if (actor.role !== 'dm') throw new RoomError('Only the DM can change this.',403);
+}
+export function wallsFrom(raw,scene){
+  try{return normalizeWalls({walls:raw,bounds:scene});}catch(error){throw new RoomError(error.message);}
+}
+export function spatialDefaults(scene){
+  scene.walls=wallsFrom(scene.walls,scene);
+  scene.spatialRevision=whole(scene.spatialRevision ?? 0,0,Number.MAX_SAFE_INTEGER,'Spatial revision');
+  return scene;
+}
+export function advanceSpatialRevision(scene){
+  scene.spatialRevision=whole(scene.spatialRevision+1,0,Number.MAX_SAFE_INTEGER,'Spatial revision');
+}
+function checkSpatialRevision(scene,command){
+  if(command.expectedSpatialRevision!==scene.spatialRevision)throw new RoomError('The map geometry changed. Refresh the wall edit first.',409);
 }
 export const RESOURCE_KEYS = ['tempHP','arcaneHealth','armorClass','block','tempBlock','custom1','custom2'];
 export const defaultBars = (kind='hero') => kind==='hero' ? [
@@ -173,7 +188,7 @@ export function tokenFrom(raw,scene) {
 }
 export function initialScene() {
   const scene = {name:'The old watchtower',width:1600,height:1000,gridSize:50,showGrid:true,gridOpacity:.6,
-    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',
+    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],spatialRevision:0,
     fog:{enabled:true,revealed:[]},tokens:[],templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
   for (let y=7;y<18;y++) for (let x=0;x<14;x++) scene.fog.revealed.push(y*32+x);
   scene.tokens = [
@@ -333,6 +348,24 @@ export function applyCommand(room,actor,command) {
   }
   requireDM(actor);
   switch (command.type) {
+    case 'walls.add': {
+      if(!Array.isArray(command.segments) || !command.segments.length || command.segments.length>32)throw new RoomError('Draw between 1 and 32 wall segments at a time.');
+      const groupId=uid(),rows=command.segments.map(segment=>({id:uid(),groupId,a:segment?.a,b:segment?.b}));
+      scene.walls=wallsFrom([...scene.walls,...rows],scene);advanceSpatialRevision(scene);break;
+    }
+    case 'wall.update': {
+      checkSpatialRevision(scene,command);
+      const index=scene.walls.findIndex(wall=>wall.id===command.id);
+      if(index<0)throw new RoomError('That wall has already been removed.',404);
+      const before=scene.walls[index],walls=wallsFrom(scene.walls.map((wall,i)=>i===index?{...wall,a:command.a,b:command.b}:wall),scene),after=walls[index];
+      if(before.a.x!==after.a.x || before.a.y!==after.a.y || before.b.x!==after.b.x || before.b.y!==after.b.y){scene.walls=walls;advanceSpatialRevision(scene);}
+      break;
+    }
+    case 'wall.delete': {
+      checkSpatialRevision(scene,command);
+      if(!scene.walls.some(wall=>wall.id===command.id))throw new RoomError('That wall has already been removed.',404);
+      scene.walls=scene.walls.filter(wall=>wall.id!==command.id);advanceSpatialRevision(scene);break;
+    }
     case 'token.condition': {
       const token=tokenById(room,command.id),action=command.action || 'add';
       if(action==='clear-all'){const before=copy(token.conditions);token.conditions=[];token.conditionsRevision++;Adventure.afterConditions(room,token,before);orderCombat(scene);break;}
@@ -413,6 +446,7 @@ export function applyCommand(room,actor,command) {
     }
     case 'fog.all': scene.fog.revealed=flag(command.reveal) ? Array.from({length:cellCount(scene)},(_,i)=>i) : []; break;
     case 'scene.grid': {
+      const before=[scene.gridSize,scene.distancePerSquare,scene.distanceUnit];
       const grid=whole(command.gridSize ?? scene.gridSize,20,160,'Grid size');
       if (Math.ceil(scene.width/grid)*Math.ceil(scene.height/grid)>LIMITS.cells) throw new RoomError('Choose a larger grid size.');
       if (grid!==scene.gridSize) {
@@ -426,6 +460,7 @@ export function applyCommand(room,actor,command) {
         if (!['ft','m'].includes(command.distanceUnit)) throw new RoomError('Choose feet or meters for the map scale.');
         scene.distanceUnit=command.distanceUnit;
       }
+      if(before.some((value,i)=>value!==[scene.gridSize,scene.distancePerSquare,scene.distanceUnit][i]))advanceSpatialRevision(scene);
       break;
     }
     case 'combat.start': {
@@ -461,11 +496,12 @@ export function importedScene(raw) {
     showGrid:flag(raw.showGrid),gridOpacity:numeric(raw.gridOpacity ?? .6,.2,.9,'Grid contrast'),
     distancePerSquare:numeric(raw.distancePerSquare ?? 5,.01,10000,'Distance per square'),
     distanceUnit:raw.distanceUnit==='m'?'m':'ft',mapAsset:'sample',fog:{enabled:flag(raw.fog.enabled),revealed:[]},tokens:[],
-    templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
+    templates:[],notes:[],walls:[],spatialRevision:0,combat:{active:false,order:[],index:0,round:1}};
   if (cellCount(scene)>LIMITS.cells || raw.tokens.length>LIMITS.tokens || !Array.isArray(raw.fog.revealed) || raw.fog.revealed.length>LIMITS.cells) {
     throw new RoomError('The imported scene exceeds the table limits.');
   }
   scene.fog.revealed=[...new Set(raw.fog.revealed.map(c=>whole(c,0,cellCount(scene)-1,'Map cell')))];
+  scene.walls=wallsFrom(raw.walls,scene);
   scene.tokens=raw.tokens.map(t=>{
     const source=t.hp===null && t.maxHp===null
       ? {...t,hp:20,maxHp:20,bars:undefined,barsCustomized:false,resources:undefined,statblock:null,resourceRevision:0}

@@ -1,5 +1,5 @@
 import {VERSION,LIMITS,RoomError,copy,uid,secret,label,whole,hashKey,initialScene,
-  project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure} from '../shared/state.mjs';
+  project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure,spatialDefaults,advanceSpatialRevision} from '../shared/state.mjs';
 import {campaignBackupJSON} from '../web/campaign-backup.mjs';
 
 export class MemoryStore {
@@ -27,6 +27,7 @@ export class RoomService {
     room.scene.distanceUnit ??= 'ft';
     room.scene.templates ??= [];
     room.scene.notes ??= [];
+    spatialDefaults(room.scene);
     Adventure.sceneDefaults(room.scene);
     room.scene.tokens=room.scene.tokens.map(token=>tokenFrom(token,room.scene));
     return room;
@@ -123,6 +124,7 @@ export class RoomService {
       await this.storage.put(`asset:${assetId}`,input.dataUrl);
       room.scene.mapAsset=assetId;
       room.scene.width=width;room.scene.height=height;room.scene.fog.revealed=[];
+      room.scene.walls=[];advanceSpatialRevision(room.scene);
       room.scene.templates=[];
       room.scene.traps=[];room.scene.pings=[];room.scene.events=room.scene.events.filter(event=>event.status!=='pending');
       for(const token of room.scene.tokens){token.pendingMove=null;token.motion=null;token.positionFree=false;}
@@ -158,6 +160,7 @@ export class RoomService {
       if (!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION) throw new RoomError('Choose a version 1 ODnD tabletop campaign backup.');
       this.validateBackup(backup,room);
       const scene=importedScene(backup.scene);
+      scene.spatialRevision=room.scene.spatialRevision;advanceSpatialRevision(scene);
       if (backup.mapDataUrl) validateImage(backup.mapDataUrl);
       const oldAsset=room.scene.mapAsset;
       if (backup.mapDataUrl) {scene.mapAsset=uid();await this.storage.put(`asset:${scene.mapAsset}`,backup.mapDataUrl);}

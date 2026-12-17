@@ -1,11 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSpatialIndex,firstWallContact,rayHit,lineOfSight,clipPath} from '../tabletop/web/spatial-geometry.mjs';
+import {normalizeWalls,createSpatialIndex,firstWallContact,rayHit,lineOfSight,clipPath} from '../tabletop/web/spatial-geometry.mjs';
 
 const point=(x,y,z=0)=>({x,y,z});
 const wall=(id,ax,ay,bx,by)=>({id,a:{x:ax,y:ay},b:{x:bx,y:by}});
 const index=(walls,bounds={width:100,height:100})=>createSpatialIndex({walls,bounds,revision:7});
 const near=(actual,want)=>assert.ok(Math.abs(actual-want)<1e-8,`${actual} should equal ${want}`);
+
+// Break: persistence validation needs immutable bounded wall rows without constructing the query index.
+test('wall normalization alone copies valid geometry and rejects malformed persisted rows',()=>{
+  const source=[{...wall('edge',0,0,100,100),groupId:'room'}];
+  const normalized=normalizeWalls({walls:source,bounds:{width:100,height:100}});
+  assert.deepEqual(normalized,[{id:'edge',groupId:'room',a:{x:0,y:0},b:{x:100,y:100}}]);
+  source[0].a.x=80;assert.equal(normalized[0].a.x,0);
+  assert.ok(Object.isFrozen(normalized));assert.ok(Object.isFrozen(normalized[0].a));
+  assert.throws(()=>normalizeWalls({walls:[wall('outside',-1,0,10,10)],bounds:{width:100,height:100}}),/within/);
+  assert.throws(()=>normalizeWalls({walls:[wall('same',0,0,1,1),wall('same',2,2,3,3)],bounds:{width:100,height:100}}),/unique/);
+});
 
 // Break: centre-only collision would let a body enter the wall before its centre crosses.
 test('a moving circular footprint stops at its first wall clearance',()=>{

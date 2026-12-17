@@ -33,7 +33,8 @@ class TabletopLauncherTests(unittest.TestCase):
             state.parent.mkdir(parents=True)
             state.write_text("// startup fixture\n", encoding="ascii")
             for name in ("tabletop/web/damage.mjs", "tabletop/web/grid.mjs", "web/character-conditions.js",
-                         "tabletop/shared/adventure.mjs", "tabletop/shared/route-geometry.mjs", "tabletop/web/templates.mjs"):
+                         "tabletop/shared/adventure.mjs", "tabletop/shared/route-geometry.mjs", "tabletop/web/templates.mjs",
+                         "tabletop/web/route-preview.mjs", "tabletop/web/spatial-geometry.mjs", "tabletop/web/campaign-backup.mjs"):
                 target = checkout / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text("// startup fixture\n", encoding="ascii")
@@ -47,6 +48,12 @@ class TabletopLauncherTests(unittest.TestCase):
             environment = {
                 **os.environ, "VARA_TEST_CHECKOUT": str(checkout), "VARA_TEST_MODE": mode,
                 "VARA_TEST_PYTHON": sys.executable, "VARA_TEST_NODE": node,
+                "VARA_TEST_CHANGED_SOURCE": {
+                    "limits-changed": "tabletop/server/socket-limits.mjs",
+                    "route-changed": "tabletop/web/route-preview.mjs",
+                    "geometry-changed": "tabletop/web/spatial-geometry.mjs",
+                    "backup-changed": "tabletop/web/campaign-backup.mjs",
+                }.get(mode, ""),
             }
             harness = folder / "restart-fixture.ps1"
             harness.write_text(r'''
@@ -63,7 +70,7 @@ function Get-Command {
 }
 function Invoke-RestMethod {
   param($Uri,$TimeoutSec)
-  $build = if ($global:varaTestStarted -or $env:VARA_TEST_MODE -eq 'current') { $env:VARA_TABLETOP_SERVER_VERSION } elseif ($env:VARA_TEST_MODE -eq 'limits-changed') { $global:varaTestPreviousBuild } else { 'previous-build' }
+  $build = if ($global:varaTestStarted -or $env:VARA_TEST_MODE -eq 'current') { $env:VARA_TABLETOP_SERVER_VERSION } elseif ($env:VARA_TEST_CHANGED_SOURCE) { $global:varaTestPreviousBuild } else { 'previous-build' }
   return [pscustomobject]@{service='vara-tabletop';mode='local';build=$build}
 }
 function Get-NetTCPConnection {
@@ -97,12 +104,13 @@ function Start-Process {
   $global:varaTestStarted=$true
   return [pscustomobject]@{Id=5432;HasExited=$false}
 }
-if ($env:VARA_TEST_MODE -eq 'limits-changed') {
+if ($env:VARA_TEST_CHANGED_SOURCE) {
+  $changedMode = $env:VARA_TEST_MODE
   $env:VARA_TEST_MODE = 'current'
   & (Join-Path $env:VARA_TEST_CHECKOUT 'scripts\open-tabletop.ps1') -NoBrowser
   $global:varaTestPreviousBuild = $env:VARA_TABLETOP_SERVER_VERSION
-  [System.IO.File]::AppendAllText((Join-Path $env:VARA_TEST_CHECKOUT 'tabletop\server\socket-limits.mjs'), '// edited socket authentication limit')
-  $env:VARA_TEST_MODE = 'limits-changed'
+  [System.IO.File]::AppendAllText((Join-Path $env:VARA_TEST_CHECKOUT $env:VARA_TEST_CHANGED_SOURCE), '// edited backend dependency')
+  $env:VARA_TEST_MODE = $changedMode
 }
 $startupError = $null
 try { & (Join-Path $env:VARA_TEST_CHECKOUT 'scripts\open-tabletop.ps1') -NoBrowser }
@@ -137,6 +145,16 @@ catch { $startupError=$_.Exception.Message }
         self.assertEqual(result["stopped"], [4321])
         self.assertEqual(result["savedProcess"], "5432")
         self.assertEqual(result["campaignPreserved"], {"preserve": "the campaign"})
+
+    def test_editing_shared_geometry_or_backup_dependencies_restarts_the_verified_preview(self):
+        for mode in ("route-changed", "geometry-changed", "backup-changed"):
+            with self.subTest(mode=mode):
+                result = self.run_restart_fixture(mode)
+                self.assertIsNone(result["error"], result["error"])
+                self.assertTrue(result["started"])
+                self.assertEqual(result["stopped"], [4321])
+                self.assertEqual(result["savedProcess"], "5432")
+                self.assertEqual(result["campaignPreserved"], {"preserve": "the campaign"})
 
     def test_a_preview_from_another_checkout_is_not_stopped(self):
         result = self.run_restart_fixture("foreign")
