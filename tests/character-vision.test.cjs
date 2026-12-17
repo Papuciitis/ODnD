@@ -73,6 +73,26 @@ test('conditional selections and facets project only current validated answers',
  source.automation.choices[0].when={level:7,basis:'character'};spec=h.b.CharacterFeats.specification(source,ctx);assert.deepEqual(plain(h.b.CharacterAutomation.project(source,spec,ctx,{}).vision),[]);
 });
 
+test('repeatable borrowed facets retain each validated occurrence and ignore duplicate traversal',()=>{
+ const b=setup(),leaf={id:'leaf',name:'Repeatable leaf',repeatLimit:2,automation:definition({facets:{sight:definition({vision:[sight('night',120,{operation:'gain-or-extend'})]})}})};
+ const source={id:'borrower',name:'Borrower',automation:definition({choices:[{key:'pick',label:'Pick',type:'core-option',count:2,availability:'catalog',project:'sight',groups:[{groupId:'g',options:[leaf]}]}]})};
+ const c={level:6,build:{featChoices:{borrower:{pick:['leaf','leaf']}}},spells:[],inventory:[],conditions:[]},ctx={c,d:{choices:[],features:[]},metadata:{},catalog:[],spells:[]};
+ const projected=()=>b.CharacterAutomation.project(source,b.CharacterFeats.specification(source,ctx),ctx,{});
+ const result=()=>b.CharacterVision.derive(c,{featPlan:{vision:projected().vision,spells:[]}},[],{});
+ let current=result();assert.deepEqual(feet(current),[240]);assert.equal(current.automaticSenses[0].sources.length,2);
+ const ids=Array.from(current.automaticSenses[0].sources,row=>row.id);assert.equal(new Set(ids).size,2);
+ const records=projected().vision;current=b.CharacterVision.derive(c,{featPlan:{vision:[...records,...plain(records)],spells:[]}},[],{});assert.deepEqual(feet(current),[240]);
+ c.build.featChoices.borrower.pick=['','leaf'];current=result();assert.deepEqual(feet(current),[120]);assert.equal(current.automaticSenses[0].sources[0].id,ids[1]);
+ c.build.featChoices.borrower.pick=['unknown','leaf'];assert.deepEqual(feet(result()),[120]);
+ source.automation.choices[0].when={level:7,basis:'character'};assert.deepEqual(feet(result()),[]);assert.deepEqual(c.build.featChoices.borrower.pick,['unknown','leaf']);
+ delete source.automation.choices[0].when;c.build.featChoices.borrower.pick=['leaf','leaf'];
+ const record=leaf.automation.facets.sight.vision[0];record.activation='manual';record.activationKey='same-concept';
+ const manual=result().activatableSenses;assert.equal(manual.length,2);assert.equal(new Set(manual.map(row=>row.activationId)).size,2);
+ assert.deepEqual(plain(manual.map(row=>JSON.parse(row.sourceId))),[['borrower','projection','pick','g','leaf',0],['borrower','projection','pick','g','leaf',1]]);
+ assert.deepEqual(plain(manual.map(row=>row.ownerSourceId)),['borrower','borrower']);
+ assert.deepEqual(plain(manual.map(row=>JSON.parse(row.activationId))),[[manual[0].sourceId,'leaf','same-concept'],[manual[1].sourceId,'leaf','same-concept']]);
+});
+
 test('definition prerequisites and each record when use current derived context',()=>{
  const h=featureHarness([sight('night',30,{when:{ability:'wis',minimum:14}})]);h.c.abilities.wis=10;assert.deepEqual(feet(h.derive()),[]);
  h.c.abilities.wis=16;assert.deepEqual(feet(h.derive()),[30]);h.metadata.automation.sources.gift.prerequisites={class:'Absent',level:1};assert.deepEqual(feet(h.derive()),[]);
@@ -154,4 +174,28 @@ test('light bands retain outer boundaries without inventing unspecified intensit
  const h=inventoryHarness([{entryId:'lamp',name:'Lamp',group:'Tools',details:{},automation:definition({vision:[sight('lamp',40,{kind:'light',activation:'manual',bands:[{key:'bright',range:{mode:'feet',feet:20}},{key:'dim',range:{mode:'feet',feet:40}}]})]})}],[{id:'lamp',entryId:'lamp',equipped:true}]),result=h.derive();
  assert.equal(result?.lightSources?.[0]?.range.feet,40);assert.deepEqual(plain(result.lightSources[0].bands.map(row=>row.range.feet)),[20,40]);
  delete h.catalog[0].entries[0].automation.vision[0].bands;assert.equal(h.derive().lightSources[0].bands,undefined);
+});
+
+test('manual light tier changes retain activation identity while source removal removes availability',()=>{
+ const tiers=[
+  sight('low',40,{kind:'light',activation:'manual',activationKey:'votive',when:{not:{level:5,basis:'character'}},bands:[{key:'bright',range:{mode:'feet',feet:20}},{key:'dim',range:{mode:'feet',feet:40}}]}),
+  sight('middle',60,{kind:'light',activation:'manual',activationKey:'votive',when:{all:[{level:5,basis:'character'},{not:{level:9,basis:'character'}}]},bands:[{key:'bright',range:{mode:'feet',feet:30}},{key:'dim',range:{mode:'feet',feet:60}}]}),
+  sight('high',80,{kind:'light',activation:'manual',activationKey:'votive',when:{level:9,basis:'character'},bands:[{key:'bright',range:{mode:'feet',feet:40}},{key:'dim',range:{mode:'feet',feet:80}}]})];
+ const h=featureHarness(tiers),snapshots=[];
+ for(const level of [1,5,9]){h.c.level=level;const lights=h.derive().lightSources;assert.equal(lights.length,1);snapshots.push(lights[0]);}
+ assert.deepEqual(snapshots.map(row=>row.range.feet),[40,60,80]);assert.deepEqual(snapshots.map(row=>plain(row.bands.map(band=>band.range.feet))),[[20,40],[30,60],[40,80]]);
+ assert.deepEqual(snapshots.map(row=>row.activationId),['["gift","gift","votive"]','["gift","gift","votive"]','["gift","gift","votive"]']);
+ assert.equal(new Set(snapshots.map(row=>row.id)).size,3);
+ h.c.level=1;assert.equal(h.derive().lightSources[0].activationId,snapshots[0].activationId);h.c.build.classId='';assert.equal(h.derive().lightSources.length,0);
+});
+
+test('manual activation identities isolate inventory instances and base versus magical declarations',()=>{
+ const b=setup(),base={entryId:'base',name:'Lamp',group:'Tools',details:{},automation:definition({vision:[sight('low',20,{kind:'light',activation:'manual',activationKey:'glow'})]})},magic={entryId:'magic',name:'Magic lamp',group:'Rare',details:{base_item:'Lamp',attunement:'Yes'},automation:definition({vision:[sight('high',40,{kind:'light',activation:'manual',activationKey:'glow'})]})};
+ const catalog=[{key:'items',entries:[base]},{key:'magic-items',entries:[magic]}],c={level:1,spells:[],inventory:[{id:'one',entryId:'magic',equipped:true,quantity:1,attuned:true},{id:'two',entryId:'magic',equipped:true,quantity:1,attuned:true}]};
+ let lights=b.CharacterVision.derive(c,{},catalog,{}).lightSources;
+ assert.deepEqual(plain(lights.map(row=>JSON.parse(row.activationId))),[['one','base','glow'],['one','magic','glow'],['two','base','glow'],['two','magic','glow']]);
+ assert.equal(new Set(lights.map(row=>row.activationId)).size,4);c.inventory[0].attuned=false;lights=b.CharacterVision.derive(c,{},catalog,{}).lightSources;assert.equal(lights.some(row=>row.activationId==='["one","magic","glow"]'),false);
+ c.inventory=[];assert.equal(b.CharacterVision.derive(c,{},catalog,{}).lightSources.length,0);
+ const h=inventoryHarness([base],[{id:'ordinary',entryId:'base',equipped:true}]);delete base.automation.vision[0].activationKey;
+ const single=h.derive().lightSources[0];assert.equal(single.activationId,single.id);
 });

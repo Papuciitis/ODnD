@@ -14,6 +14,18 @@ def vision(**changes):
 
 
 class VisionSourceTests(unittest.TestCase):
+    def test_manual_activation_keys_preserve_a_named_concept_across_tiers(self):
+        rows = [vision(key="low", kind="light", activation="manual", activationKey="votive-light"),
+                vision(key="high", kind="light", activation="manual", activationKey="votive-light", range={"mode": "feet", "feet": 80})]
+        self.assertEqual(mechanics({"vision": rows}, "Tiered light")["vision"], rows)
+
+    def test_activation_keys_reject_automatic_or_invalid_named_values(self):
+        for row in (vision(activationKey="votive"), vision(activation="manual", activationKey=""),
+                    vision(activation="manual", activationKey=[]), vision(activation="manual", activationKey="Bad name"),
+                    vision(activation="manual", activationKey="__proto__")):
+            with self.subTest(row=row), self.assertRaisesRegex(ValueError, "Tiered light"):
+                mechanics({"vision": [row]}, "Tiered light")
+
     def test_selected_spell_upgrades_share_the_strict_vision_validator(self):
         entry = {"name": "Synthetic spell", "group": "Mystic spells", "source": "synthetic.yaml", "details": {}}
         raw = {"meta": {"name": "Improvements", "id": "improvements", "desc": "Choose."},

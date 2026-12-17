@@ -47,9 +47,11 @@
 
     const groups=new Map();
     for(const row of records){
-      const id=JSON.stringify([row.binding?.id || row.source,row.declarationEntryId,row.key]);
+      const projection=row.projection,sourceId=projection?JSON.stringify([row.source,'projection',projection.fieldKey,projection.groupId,projection.optionId,projection.slot]):row.source;
+      const id=JSON.stringify([row.binding?.id || sourceId,row.declarationEntryId,row.key]);
       if(seen.has(id))continue;seen.add(id);
-      const {source,...details}=row,capability={...details,id,sourceId:source,revealsTerrain:visual.has(row.kind)};
+      const activationId=JSON.stringify([row.binding?.id || sourceId,row.declarationEntryId,row.activationKey || row.key]);
+      const {source,...details}=row,capability={...details,id,activationId,sourceId,...(projection?{ownerSourceId:source}:{}),revealsTerrain:visual.has(row.kind)};
       let reason;
       if(row.range?.mode!=='feet')reason=row.range?.mode==='unbounded'?'unbounded-range':'unknown-range';
       else if(typeof row.range.feet!=='number' || !Number.isFinite(row.range.feet) || row.range.feet<0)reason='invalid-range';

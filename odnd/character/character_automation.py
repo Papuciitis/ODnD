@@ -312,7 +312,7 @@ def vision_records(value, label, check_condition):
     result, seen = [], set()
     for index, raw in enumerate(items(value, label), 1):
         location = f"{label}[{index}]"
-        keys(raw, {"key", "kind", "range", "operation", "activation", "when", "constraints", "bands"}, location)
+        keys(raw, {"key", "kind", "range", "operation", "activation", "activationKey", "when", "constraints", "bands"}, location)
         row = deepcopy(raw)
         key = identifier(row.get("key"), location + ".key")
         if key in seen:
@@ -324,6 +324,10 @@ def vision_records(value, label, check_condition):
             raise ValueError(f"{location}: unsupported vision operation")
         if row.get("activation") not in ("automatic", "manual"):
             raise ValueError(f"{location}: vision activation must be automatic or manual")
+        if "activationKey" in row:
+            identifier(row["activationKey"], location + ".activationKey")
+            if row["activation"] != "manual":
+                raise ValueError(f"{location}: activationKey requires manual activation")
         if "constraints" in row:
             keys(row["constraints"], {"hearing", "grounded"}, location + ".constraints")
             if any(not isinstance(value, bool) for value in row["constraints"].values()):

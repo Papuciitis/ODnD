@@ -244,13 +244,13 @@
     const definition=ruleFor(source,ctx),castingClassId=definition.castingClassId,effect={},proficiencies={armor:[],weapons:[],tools:[],languages:[]},weaponGroups=[],removedSkills=[],sacrificedSpells=[],grants=[],extraLists=[],spells=[],features=[],contextRules=[],vision=[],resources=[],actions=[];
     if(spec.blocked)return {effect,proficiencies,weaponGroups,removedSkills,sacrificedSpells,grants,extraLists,spells,features,contextRules,vision,resources,actions,castingClassId};
     const declarationId=target=>target.automationId || target.optionId || target.entryId || target.id;
-    const projectedFacet=(target,name,context)=>{const facet=facetFor(target,name,context);return facet?{...facet,declarationEntryId:declarationId(target)}:null;};
+    const projectedFacet=(target,name,context,projection)=>{const facet=facetFor(target,name,context);return facet?{...facet,declarationEntryId:declarationId(target),projection}:null;};
     const definitions=[{...definition,declarationEntryId:declarationId(source)},...globalThis.CharacterSelections?.projections(spec,source,ctx,projectedFacet,condition) || []];
     for(const rule of definitions.flatMap(item=>item.contextRules || []))if(condition(rule.when,source,ctx,spec.values)){
       const {when,...active}=clone(rule);contextRules.push({...active,source:source.id,sourceName:source.name});
     }
     for(const declaration of definitions)for(const rule of declaration.vision || [])if(condition(rule.when,source,ctx,spec.values)){
-      const {when,...active}=clone(rule);vision.push({...active,source:source.id,sourceName:source.name,declarationEntryId:declaration.declarationEntryId,...(source.spellEntryId?{spellEntryId:source.spellEntryId}:{})});
+      const {when,...active}=clone(rule);vision.push({...active,source:source.id,sourceName:source.name,declarationEntryId:declaration.declarationEntryId,...(declaration.projection?{projection:clone(declaration.projection)}:{}),...(source.spellEntryId?{spellEntryId:source.spellEntryId}:{})});
     }
     for(const [key,destination,suffix] of [['resources',resources,'resource'],['actions',actions,'action']])for(const rule of definition[key] || [])if(condition(rule.when,source,ctx,spec.values)){
       const {when,...active}=clone(rule);destination.push({...active,id:source.id+':'+suffix+':'+rule.key,source:source.id,sourceName:source.name});
