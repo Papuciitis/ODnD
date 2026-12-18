@@ -242,6 +242,22 @@ entries:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
       row: '333'
+    automation:
+      vision:
+      - key: rune-of-insight-aura
+        kind: aurasight
+        range:
+          mode: feet
+          feet: 30
+        operation: grant
+        activation: manual
+      - key: rune-of-insight-darksight
+        kind: darksight
+        range:
+          mode: feet
+          feet: 30
+        operation: grant
+        activation: manual
   - name: "Og's Rune of Battle"
     id: occult_ogs_rune_of_battle
     group: occult

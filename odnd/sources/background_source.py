@@ -5,7 +5,7 @@ from odnd.character.character_automation import LIST_EFFECTS, MAP_EFFECTS, NUMER
 from odnd.sources.class_ability_source import local_mechanics
 
 
-LIST_FIELDS = {'choices', 'effects', 'contextRules', 'resources', 'actions', 'spellModifiers',
+LIST_FIELDS = {'choices', 'effects', 'contextRules', 'resources', 'actions', 'spellModifiers', 'vision',
                'grants', 'baseGrants', 'featGrants', 'notes', 'facets', 'trainingProgressions'}
 RESERVED_FIELDS = {'id', 'name', 'group', 'details', 'abilities', 'proficiencies',
                    'source', 'sources', 'related_entries', 'automation', 'automation_rules'}

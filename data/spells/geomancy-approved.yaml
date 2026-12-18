@@ -636,3 +636,21 @@ entries:
     * You must still breathe, and as such cannot stay burrowed or underwater for longer than your constitution total in rounds.
     * You gain tremorsense and aurasight at a range of 60ft.
     * If the spell ends while you are in a solid space, you are thrown towards the nearest empty space as your form decays, treating it as though you had taken fall damage and fallen for twice the distance of forced movement.
+  automation:
+    vision:
+    - key: geomantic-tremorsense
+      kind: tremorsense
+      range:
+        mode: feet
+        feet: 60
+      operation: grant
+      activation: manual
+      constraints:
+        grounded: true
+    - key: geomantic-aura
+      kind: aurasight
+      range:
+        mode: feet
+        feet: 60
+      operation: grant
+      activation: manual

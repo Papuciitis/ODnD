@@ -21,6 +21,35 @@ function featureHarness(records){
 }
 const feet=result=>result?.automaticSenses && Array.from(result.automaticSenses,sense=>sense.range.feet);
 
+test('all supported sense modalities retain their identity and only full visual channels reveal terrain',()=>{
+ const kinds=['darkvision','truesight','blindsight','echosight','tremorsense','lifesight','aurasight','heatvision','lowlight','scent','bloodsense','movement','woodsense','websense','etherealsight','mistsight','darksight','see-invisible'];
+ const terrain=new Set(['darkvision','darksight','truesight','blindsight','echosight']),h=featureHarness(kinds.map(kind=>sight(kind,30,{kind}))),result=h.derive();
+ assert.deepEqual(plain(result.automaticSenses.map(row=>row.kind)),kinds);assert.equal(result.unresolved.length,0);
+ for(const row of result.automaticSenses)assert.equal(row.revealsTerrain,terrain.has(row.kind),row.kind);
+ assert.deepEqual(Object.keys(result),['automaticSenses','activatableSenses','lightSources','unresolved']);
+});
+
+test('Blind Oracle repeats only through current legal choice occurrences and restores ordinary sight on removal',()=>{
+ const h=featureHarness([]);h.feature.choices=[{id:'ways',label:'Ways',count:2,options:[{id:'oracle',name:'Blind Oracle',automationId:'oracle',repeatLimit:100},{id:'other',name:'Other'}]}];
+ h.metadata.automation.sources.oracle=definition({vision:[sight('blind-oracle-aura',40,{kind:'aurasight',repeatFeet:5}),sight('blind-oracle-echo',120,{kind:'echosight',repeatFeet:20,constraints:{hearing:true}})]});
+ h.c.build.choices.ways=['oracle'];let result=h.derive();assert.deepEqual(feet(result),[40,120]);assert.equal(result.normalVision,false);
+ h.c.level=12;assert.deepEqual(feet(h.derive()),[40,120],'Levels do not grant repeated upgrades.');
+ h.c.build.choices.ways=['oracle','oracle'];result=h.derive();assert.deepEqual(feet(result),[45,140]);assert.equal(result.normalVision,false);
+ for(const row of result.automaticSenses){assert.equal(row.sources.length,2);assert.equal(new Set(row.sources.map(source=>source.id)).size,2);assert.ok(row.sources.every(source=>!Object.hasOwn(source,'repeatFeet')));}
+ const d=h.rules.derive(h.c);d.featPlan.vision.push(...plain(d.featPlan.vision));assert.deepEqual(feet(h.b.CharacterVision.derive(h.c,d,h.catalog,h.metadata)),[45,140]);
+ const restored=h.b.CharacterState.importCharacter(h.b.CharacterState.exportCharacter(h.c));Object.assign(h.c,restored);assert.deepEqual(feet(h.derive()),[45,140]);
+ h.c.build.choices.ways=['unknown','oracle'];assert.deepEqual(feet(h.derive()),[40,120]);h.c.build.choices.ways=['other'];assert.equal(Object.hasOwn(h.derive(),'normalVision'),false);
+ h.c.build.choices.ways=['oracle'];h.c.build.classId='';assert.equal(Object.hasOwn(h.derive(),'normalVision'),false);
+});
+
+test('repeat growth belongs to its own declaration and cannot extend a stronger unrelated grant',()=>{
+ const h=featureHarness([sight('other-aura',100,{kind:'aurasight'})]),d=h.rules.derive(h.c);
+ d.featPlan.vision.push(...['first','second'].map(source=>({...sight('growing',40,{kind:'aurasight',repeatFeet:5}),source,sourceName:'Repeated',declarationEntryId:'growing'})));
+ let result=h.b.CharacterVision.derive(h.c,d,h.catalog,h.metadata);assert.deepEqual(feet(result),[100]);
+ d.featPlan.vision=d.featPlan.vision.filter(row=>row.key!=='other-aura');result=h.b.CharacterVision.derive(h.c,d,h.catalog,h.metadata);assert.deepEqual(feet(result),[45]);
+ d.featPlan.vision.reverse();assert.deepEqual(plain(h.b.CharacterVision.derive(h.c,d,h.catalog,h.metadata).automaticSenses.map(row=>row.range)),[{mode:'feet',feet:45}]);
+});
+
 test('typed selected feature declarations reach the final plan and range projection',()=>{
  const h=featureHarness([sight()]),d=h.rules.derive(h.c);
  assert.deepEqual(plain(d.featPlan.vision || []),[{...sight(),source:'gift',sourceName:'A source',declarationEntryId:'gift'}]);
@@ -55,7 +84,7 @@ test('distinct selected occurrence owners extend once each and inactive owner an
 });
 
 test('extension-only and unspecified or unknown senses never invent terrain visibility',()=>{
- const h=featureHarness([sight('extension',30,{operation:'extend'}),sight('perfect',60,{kind:'truesight',range:{mode:'unknown'}}),sight('unbounded',60,{kind:'lifesight',range:{mode:'unbounded'}}),sight('aura',30,{kind:'aurasight'})]),result=h.derive();
+ const h=featureHarness([sight('extension',30,{operation:'extend'}),sight('perfect',60,{kind:'truesight',range:{mode:'unknown'}}),sight('unbounded',60,{kind:'lifesight',range:{mode:'unbounded'}}),sight('aura',30,{kind:'unmapped-sense'})]),result=h.derive();
  assert.deepEqual(feet(result),[]);assert.deepEqual(plain(result?.unresolved?.map(row=>row.reason).sort()),['extension-without-base','unknown-range','unbounded-range','unsupported-sense'].sort());
  assert.ok(result.unresolved.every(row=>row.revealsTerrain===false));
 });
@@ -166,7 +195,7 @@ test('unselected native choice leaves never grant a sibling sense',()=>{
 
 test('constrained nonvisual senses remain separate from visual terrain ranges',()=>{
  const h=featureHarness([sight('echo',30,{kind:'blindsight',constraints:{hearing:true}}),sight('ground',60,{kind:'tremorsense',constraints:{grounded:true}}),sight('plain',15),sight('limited',90,{constraints:{hearing:true}})]),result=h.derive();
- assert.deepEqual(feet(result),[30,60,15,90]);assert.deepEqual(plain(result.automaticSenses.map(row=>row.revealsTerrain)),[false,false,true,true]);
+ assert.deepEqual(feet(result),[30,60,15,90]);assert.deepEqual(plain(result.automaticSenses.map(row=>row.revealsTerrain)),[true,false,true,true]);
  assert.equal(result.automaticSenses[0].constraints.hearing,true);assert.equal(result.automaticSenses[1].constraints.grounded,true);
 });
 

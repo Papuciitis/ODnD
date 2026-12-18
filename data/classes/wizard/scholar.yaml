@@ -148,6 +148,16 @@ entries:
         branchesFrom:
           feature: "Arcane School"
           group: Choose features
+    option_automation:
+      Self-Modification:
+        vision:
+        - key: self-modification-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 90
+          operation: grant
+          activation: automatic
   - name: "Arcana Specialization"
     intro: |+
       At 5th wizard level, choose an ability:

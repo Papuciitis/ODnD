@@ -131,6 +131,15 @@ entries:
     - name: "Eagle Eyes"
       rules: |
         Gain 60 feet of darkvision. +1 to perception and investigation checks. +1 to thrown weapon attacks.
+      automation:
+        vision:
+        - key: eagle-eyes-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 60
+          operation: grant
+          activation: automatic
     - name: "Extended Rage"
       rules: |
         Increase the initial duration of rage by 1 turn.

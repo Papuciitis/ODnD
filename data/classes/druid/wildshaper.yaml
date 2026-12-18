@@ -179,6 +179,34 @@ entries:
         - level: 8
           count: 4
         bonusAlternative: parentClass
+    option_automation:
+      Echolocation:
+        vision:
+        - key: rodent-echolocation
+          kind: echosight
+          range:
+            mode: feet
+            feet: 100
+          operation: grant
+          activation: manual
+          constraints:
+            hearing: true
+      Cat's Eyes:
+        vision:
+        - key: felid-aura
+          kind: aurasight
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
+      Hyper Scent:
+        vision:
+        - key: wildshape-scent
+          kind: scent
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
   - name: "Wildshape Trait List:"
     rules: |-
       * Apex Wildshaper - You may consume a small or larger natural creature's heart while transformed. This must be a beast, humanoid, or elemental creature you or your allies have hunted during the current transformation. When doing so, it resets the timer for how long you can remain transformed and restores 3d8 health to you. Can be taken an additional time to not only reset the duration but also increase it further by 2 hours.

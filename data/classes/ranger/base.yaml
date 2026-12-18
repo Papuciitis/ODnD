@@ -140,6 +140,15 @@ entries:
           * Cat’s eye potion(1 AP) - Potion that grants darkvision at a range of 90 feet and a +1 bonus to dexterity saves for 3 hours.
           * Ranger bomb(1 AP) - A flammable potion that can be thrown at a target at a range of 30/60 ft, dealing 1d6 + your ranger level + your wisdom bonus fire damage to the target. It cannot be blocked.
           * Warding stone(2AP) - A tool that can be thrown. If it is exposed to a magical area or aura, it begins to shimmer and fizzle harmlessly until it slowly dissolves away. This process lasts an hour.
+      automation:
+        vision:
+        - key: cats-eye-potion
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 90
+          operation: grant
+          activation: manual
     - name: "Occult Hunter"
       rules: |
         Learn an occult cantrip. You can use wisdom or dexterity as the casting modifier. The cantrip costs 1d3-1 health to cast (Same as having a 1d3 HP component cost) if it does not already have an associated HP cost.

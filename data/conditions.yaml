@@ -133,6 +133,14 @@ entries:
     desc: |-
       An ethereal creature becomes immune to physical damage and unable to attack or meaningfully interact with the material world, but can still be detected as their ghostly image remains visible. An ethereal creature can walk on solid physical surfaces of any kind, may move through walls as though there were nothing there, and has perfect darkvision. While walking through a solid, they move at the fastest of their climb, swim, or fly speed. If an ethereal creature loses its ethereal nature while encased or moving through solids, they are forcefully thrown to the nearest free tile in the physical world, taking fall damage as though they fell twice the distance traveled.
 
+    automation:
+      vision:
+      - key: ethereal-darkvision
+        kind: darkvision
+        range:
+          mode: unknown
+        operation: grant
+        activation: automatic
   - name: Exhausted
     group: "loss of function conditions"
     desc: |-

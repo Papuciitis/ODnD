@@ -209,6 +209,14 @@ entries:
         any:
           - dwarf, kobold, or goblin
           - cave dweller, delver, lurker, mountain dweller, or underdark traveler background
+    vision:
+    - key: cave-explorer-darkvision
+      kind: darkvision
+      range:
+        mode: feet
+        feet: 30
+      operation: grant
+      activation: automatic
   - name: Child of Og
     rules: |-
       Gain a +2 bonus to intimidation checks, block checks, and checks made to rally, inspire, or command troops.
@@ -1864,6 +1872,29 @@ entries:
             bonuses:
               abilities:
                 int: -2
+    vision:
+    - key: cavebold-echosight
+      kind: echosight
+      range:
+        mode: feet
+        feet: 100
+      operation: grant
+      activation: automatic
+      constraints:
+        hearing: true
+      when:
+        choice: upgrade
+        includes: cavebold
+    - key: troglodyte-darkvision
+      kind: darkvision
+      range:
+        mode: feet
+        feet: 60
+      operation: extend
+      activation: automatic
+      when:
+        choice: upgrade
+        includes: troglodyte
   - name: "Necromantic Circle"
     rules: |-
       You may spend 10 minutes to create a necromantic circle around a creature, made from bone dust, blood, or iron filings. When doing so, the caster must make a DC 14 + spell lvl arcana check, allowing you to cast a necromancy spell without paying its cost (rest dice, spell slots, etc.) and incinerating the circle on a success.

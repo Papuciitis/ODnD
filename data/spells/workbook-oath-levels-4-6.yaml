@@ -306,6 +306,15 @@ entries:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
       row: '254'
+    automation:
+      vision:
+      - key: world-tree-aura
+        kind: aurasight
+        range:
+          mode: feet
+          feet: 100
+        operation: grant
+        activation: manual
   - name: "Ring of Candles"
     id: oath_ring_of_candles
     group: oath

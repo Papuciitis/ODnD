@@ -8,6 +8,8 @@ import yaml
 from odnd.catalog.compiler import RulesLoader
 from odnd.character.character_automation import apply, mechanics
 from odnd.sources.spell_source import normalize_upgrades
+from odnd.sources.feat_source import normalize as normalize_feat
+from odnd.sources.background_source import normalize as normalize_background
 
 
 def vision(**changes):
@@ -16,6 +18,29 @@ def vision(**changes):
 
 
 class VisionSourceTests(unittest.TestCase):
+    def test_repeat_distance_is_typed_and_only_applies_to_finite_automatic_grants(self):
+        raw = yaml.load('vision:\n- key: oracle\n  kind: echosight\n  range: {mode: feet, feet: 120}\n  repeatFeet: 20\n  operation: grant\n  activation: automatic\n', Loader=RulesLoader)
+        self.assertEqual(mechanics(raw, 'Repeated sight')['vision'][0]['repeatFeet'], 20)
+        for changes in ({'repeatFeet': -1}, {'repeatFeet': True}, {'repeatFeet': 'NaN'}, {'activation': 'manual'}, {'operation': 'extend'}, {'range': {'mode': 'unknown'}}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'Repeated sight'):
+                mechanics({'vision': [vision(repeatFeet=5, **changes)]} if 'repeatFeet' not in changes else {'vision': [vision(**changes)]}, 'Repeated sight')
+
+    def test_current_feat_fields_carry_selected_vision_without_printing_the_declaration(self):
+        entry = {'name': 'Controlled feat', 'details': {'rules': 'Printed rules.', 'vision': [vision(when={'choice': 'gift', 'includes': 'night'})], 'choices': [{'key': 'gift', 'name': 'Gift', 'options': [{'id': 'night', 'name': 'Night'}, {'id': 'other', 'name': 'Other'}]}]}}
+        normalize_feat(entry)
+        self.assertEqual(entry['automation']['vision'][0]['when'], {'choice': 'gift', 'includes': 'night'})
+        self.assertNotIn('vision', entry['details'])
+        self.assertEqual(entry['details']['description'], 'Printed rules.')
+
+    def test_background_ability_vision_merges_without_losing_printed_or_numeric_rules(self):
+        entry = {'name': 'Controlled origin', 'source': 'controlled.yaml', 'details': {'abilities': [
+            {'name': 'Eyes', 'rules': 'See at 30 feet.', 'automation': {'vision': [vision(range={'mode': 'feet', 'feet': 30})]}},
+            {'name': 'Nose', 'rules': 'Smell nearby.', 'bonuses': {'hpFlat': 2}, 'automation': {'vision': [vision(key='nose', kind='scent', range={'mode': 'unknown'})]}}]}}
+        normalize_background(entry)
+        self.assertEqual([row['kind'] for row in entry['automation']['vision']], ['darkvision', 'scent'])
+        self.assertEqual(entry['automation']['effects'][0]['add']['hpFlat'], 2)
+        self.assertEqual(entry['details'], {'Eyes': 'See at 30 feet.', 'Nose': 'Smell nearby.'})
+
     def test_authored_yaml_ranges_bands_and_constraints_become_typed_output(self):
         # A validator that only accepts native Python numbers misses the actual
         # source boundary: RulesLoader deliberately retains YAML scalars as text.

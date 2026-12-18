@@ -25,6 +25,22 @@ entries:
         * Puffballs (1 AP) - Requires sacrificing 1 fungal essence and 1 vital essence, granting the puffballs 1 effect from the sacrificed vital essence. Creates 1d4 + int bonus puffballs. A puffball can be thrown as a 25/50 thrown weapon, dealing 1d6 poison damage to creatures hit that do not block. On a critical strike, the target becomes poisoned for 1 minute.
         * Redcap extract potion (2 AP) - Requires sacrificing 1 fungal essence, creating a redcap extract potion. On consumption, deals 1d3 psychic damage, removes cursed damage (unhealable damage effects) removes charm conditions, and for the next 3d10 minutes you are immune to fear and reduce fatigue damage taken by 1. Afterwards take 1d3 damage to fatigue.
         * web-bloom flask (1 AP) - Requires sacrificing 1 fungal essence and 1 necrotic or vital essence, granting it 1 effect from the necrotic/vital essence. Can be poured on up to 3d4 + int bonus tiles, or sprayed in a 20 ft cone, or thrown as a 30/60 thrown weapon affecting all tiles within 10 ft of the target. Every affected tile becomes difficult terrain, slowing movement by 5 ft per tile. Creatures affected can make a dexterity save, becoming snared for 1 round on a failure. Additional essence effects can affect the difficult terrain created, or creatures hit when sprayed/thrown on and failing the save.
+    automation:
+      vision:
+      - key: magebloom-darkvision
+        kind: darkvision
+        range:
+          mode: feet
+          feet: 90
+        operation: grant
+        activation: manual
+      - key: magebloom-aura
+        kind: aurasight
+        range:
+          mode: feet
+          feet: 90
+        operation: grant
+        activation: manual
   - name: "Mycologist’s Kit"
     rules: |-
       At 4th alchemist level, during a rest, you can sacrifice a set of alchemist’s tools and spend 1 rest die and 2 AP during a rest to create a mycologist’s kit, which incurs 1 bulk and allows you to make fungal alchemy creations during rest.
@@ -79,6 +95,20 @@ entries:
     - name: "Magestool Brew"
       rules: |
         You can create a new fungal alchemy item, a magestool brew - Potion. Grants blindness, deafness, distraction, but also ethereal sight and aurasight which ignore the blindness and deafness for 1 hour. Grants a +1 bonus to religion and arcana checks for the duration.
+      automation:
+        vision:
+        - key: magestool-ethereal
+          kind: etherealsight
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
+        - key: magestool-aura
+          kind: aurasight
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
     - name: "Necrotic Spore Pod Bombs"
       rules: |
         You can create a new fungal alchemy item, a necrotic spore bomb - Thrown. 1d3 + 1 bombs created. Deals 2d6 + int bonus necrotic damage. On critical hit, creatures become infected by necrotic spores, which removes resistances to poison, fire, or cold damage until cured.

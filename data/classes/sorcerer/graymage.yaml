@@ -42,6 +42,40 @@ entries:
     - name: "Cursed Insight"
       rules: |
         You gain a +1 bonus to insight, deception, persuasion, and intimidation checks. You can spend an extra rest die when using overcharge to perceive the veil while casting it. The spell gains a +1 bonus to DC, any associated attack rolls, skill checks, or block DCs, a +1 bonus to duration if applicable, has its range doubled if applicable, and while casting, you gain arcane sight, echolocation, keen scent, ethereal-perception, aura-detection, and true-sight. You gain a -1 penalty to saves vs Eldritch, Primordial, Fiendish, Demonic, and Fae creature spells and abilities.
+      automation:
+        vision:
+        - key: overcharge-echosight
+          kind: echosight
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
+          constraints:
+            hearing: true
+        - key: overcharge-scent
+          kind: scent
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
+        - key: overcharge-etherealsight
+          kind: etherealsight
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
+        - key: overcharge-aurasight
+          kind: aurasight
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
+        - key: overcharge-truesight
+          kind: truesight
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
     - name: "Graymage Staff"
       rules: |-
         Gain proficiency with simple and martial polearms. You can spend 1 MP or rest dice to cast a spell into a polearm weapon until rest. The spell will be triggered on the next weapon’s strike. The weapon’s next attack is enchanted with the following properties: It has a +3 bonus to attacks and block DC, it can use your casting modifier for attacks, it gains or has its throw range increased by 30/60 ft. The target of the attack becomes the target of the spell, or the center/origin of the spell, if valid. You have 1 less maximum rest dice.

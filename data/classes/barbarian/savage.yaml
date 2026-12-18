@@ -20,6 +20,15 @@ entries:
     - name: "Natural Perfection"
       rules: |
         Your movement, swim, and climb speed is increased by 10 feet. Your jump distance is increased by 5 feet. You gain 60 feet of darkvision. You gain a +2 bonus to handle-animal checks.
+      automation:
+        vision:
+        - key: natural-perfection-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 60
+          operation: grant
+          activation: automatic
     - name: "Primal Fury"
       rules: |
         You do not fall unconscious when reaching 0 hp. You can use a battle die to increase a death save roll.

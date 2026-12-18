@@ -23,6 +23,12 @@ entries:
         range: {mode: feet, feet: 200}
         operation: grant
         activation: manual
+      - key: transformed-scent
+        kind: scent
+        range:
+          mode: unknown
+        operation: grant
+        activation: manual
   - name: "Primal Traits"
     intro: |+
       At 10th barbarian level, choose an upgrade:

@@ -368,6 +368,14 @@ entries:
               - name: "Sky Scry"
                 rules: As one of the ritual success options, gain a bird's-eye view from above with aura-sight, allowing you to see at a range of roughly a mile.
 
+                automation:
+                  vision:
+                  - key: sky-scry-aura
+                    kind: aurasight
+                    range:
+                      mode: unknown
+                    operation: grant
+                    activation: manual
     lvl 5:
       - name: "1st Archetype"
         rules: >-

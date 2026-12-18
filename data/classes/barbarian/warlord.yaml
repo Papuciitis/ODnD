@@ -37,6 +37,24 @@ entries:
     - name: "Beast King"
       rules: |
         You gain a +3 bonus to all handle animal checks. Your contender bonus applies to beasts and animals. Your hand weapon, bite, unarmed, claw, horn, and tail based attacks deal an extra 1d10 damage. You gain 100 ft of darkvision. You gain 20 ft of echosight.
+      automation:
+        vision:
+        - key: beast-king-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 100
+          operation: grant
+          activation: automatic
+        - key: beast-king-echosight
+          kind: echosight
+          range:
+            mode: feet
+            feet: 20
+          operation: grant
+          activation: automatic
+          constraints:
+            hearing: true
     - name: "Belligerent Combat"
       rules: |
         Every time you land a hit on a creature with a melee attack, you may force them to make a strength or dexterity save as a free action, being moved 5 ft away from you on a failure. DC is equal to 12 + your strength bonus + prof bonus. Your other weapon maneuver DCs are increased by 1. +1 strength.
