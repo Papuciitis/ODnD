@@ -428,11 +428,12 @@ export function createAdventure(api){
   }
   function routeVisibility(scene,visibility){
     let revealed;
+    const obstructed=scene.ambient==='darkness' || scene.walls?.length || scene.doors?.some(door=>!door.open);
     // One ephemeral route predicate per projection. Idle tokens, disabled fog
     // and conservatively omitted routes never allocate fog membership.
     return (points,submitted=false,motion=false)=>{
       if(!submitted){
-        if(scene.ambient==='darkness' || scene.walls?.length){
+        if(obstructed){
           if(!motion || !visibility.canSeeMotion?.(points))return false;
         }else if(!visibility.dto.observers.length || !points.every(point=>visibility.canSeePoint(point)))return false;
       }

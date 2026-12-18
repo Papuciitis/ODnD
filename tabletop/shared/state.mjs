@@ -270,7 +270,7 @@ export function project(room,actor,runtime={}) {
   const dm = actor.role === 'dm';
   if(!dm){scene.walls=blockingWalls(scene);delete scene.doors;}
   const visibility=actorVisibility(room.scene,actor,runtime);
-  const routeVisible=dm?null:Adventure.routeVisibility(scene,visibility);
+  const routeVisible=dm?null:Adventure.routeVisibility(room.scene,visibility);
   scene.vision=visibility.dto;
   scene.notes=(scene.notes || []).filter(note=>dm || note.shared);
   scene.templates=(scene.templates || []).filter(area=>dm || area.ownerId===actor.id || visibility.canSeePoint(area));

@@ -52,6 +52,19 @@ test('one toggle changes the same doorway for route previews, legal movement, in
   const moved=await player(move);assert.equal(moved.scene.tokens.find(t=>t.id===hero.id).x,375);
 });
 
+test('a lone closed door suppresses motion crossing its shadow even with both endpoints in sight',async()=>{
+  const {send,view}=await setup();
+  const {scene}=await send({type:'door.add',a:p(350,545),b:p(350,555),expectedSpatialRevision:0});
+  const id=scene.doors[0].id,npc=scene.tokens.find(row=>row.x===475 && row.y===625);
+  const visible=async()=>(await view()).scene.tokens.find(t=>t.id===npc.id);
+  await send({type:'door.set',id,open:false,expectedSpatialRevision:1});
+  assert.ok(await visible(),'The starting point is visible');
+  await send({type:'token.move',id:npc.id,x:475,y:525});
+  assert.equal((await visible()).motion,null,'The destination is visible but the route crosses a shadow');
+  await send({type:'door.set',id,open:true,expectedSpatialRevision:2});
+  assert.ok((await visible()).motion);
+});
+
 test('door access, stale revisions, retries and malformed edits leave geometry intact',async()=>{
   const {send,player,store,cut}=await setup(),view=await cut(),{id}=view.scene.doors[0];
   const change={type:'door.set',id,expectedSpatialRevision:2,open:false};
