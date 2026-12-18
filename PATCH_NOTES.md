@@ -11,6 +11,13 @@
 - Press **W** to draw, cut a doorway or erase a wall. Press **L** to place a light, drag out its radius or move it by its pin.
 - **Reveal whole map to everyone** shows the terrain while preserving creature visibility, movement limits and the saved fog pattern.
 
+## 2026-12-18 - Character sheets and rule links
+
+- Switching characters resets the damage amount, health pool and filters. Built characters start with automatic damage order.
+- Newly added gear appears even after a search. Keyboard focus stays on health controls, counters and death saves after changes.
+- Use **Copy link** in a published rule preview to share that entry. If the browser blocks copying, the preview shows a selectable link.
+- Search waits for composed text to finish and keeps focus on the control you moved to while results loaded.
+
 ## 2026-12-17 - Tabletop responsiveness
 
 - Smoothed map panning, zooming and fog painting, and reduced repeated work in large token scenes.

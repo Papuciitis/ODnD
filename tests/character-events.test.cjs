@@ -1522,14 +1522,94 @@ test('a pinned spell from an active secondary class appears on the sheet and spe
  h=boot({metadata});assert.ok(h.q('#pane-sheet').querySelector('[data-spell-card="secondary-pin"]'));assert.equal(h.q('#pane-sheet').querySelector('[data-spell-card="inactive-pin"]'),null);storage.clear();
 });
 
-function dailyGearSheet(items){
+function dailyGearSheet(items,options={}){
  storage.clear();const metadata={races:[],archetypes:[],classes:[{id:'daily-owner',name:'Daily fixture class',hitDie:'d8',saves:[],proficiencies:{armor:'all armor; all shields'},skillChoice:{count:0,options:[]},archetypeLevels:[],features:[]}]},fixture=lifecycleCatalog(),shield={name:'Daily shield',group:'Light shields',details:{'AC bonus':2}};fixture.find(section=>section.key==='items').entries=[shield];
  const seed=boot({metadata,catalog:fixture}),State=seed.context.CharacterState,rules=seed.context.CharacterRules.create(metadata,fixture),entryId=seed.context.RuleIdentity.entryId('items',shield);
  const inventory=items || [{id:'zebra',name:'Zebra rope',quantity:1},{id:'alpha',name:'Alpha rope',quantity:1},{id:'middle',name:'Middle rope',quantity:1}];
  let character=rules.enable(State.normalizeCharacter({id:'daily-gear',abilities:{dex:14},inventory:inventory.map(item=>({...item,...item.shield?{entryId,name:shield.name,equipped:true}:{}}))}));character.build.classId='daily-owner';character=rules.reconcile(character);storage.set(key,JSON.stringify({version:1,activeId:character.id,characters:[character]}));
- const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();return {h,metadata,fixture,rules};
+ const h=boot({metadata,catalog:fixture,...options});h.q('[data-tab="gear"]').click();return {h,metadata,fixture,rules};
 }
 function openDailyGear(h,id){const row=h.q('[data-expanded="gear-'+id+'"]');row.open=true;h.fire(row,'toggle');return row;}
+
+test('switching sheets resets damage amount and restores the new character’s automatic defences',()=>{
+ const {metadata,fixture}=dailyGearSheet(),built=saved().characters[0];
+ built.resources.arcaneHealth={current:4,max:4};built.resources.tempHP={current:2,max:2};
+ const manual=boot().context.CharacterState.createCharacter();
+ storage.set(key,JSON.stringify({version:1,activeId:manual.id,characters:[manual,built]}));
+ const h=boot({metadata,catalog:fixture});
+ h.set(h.q('#health-amount'),'27');h.set(h.q('#character-picker'),built.id);
+ assert.equal(h.q('#health-pool').value,'auto');assert.equal(String(h.q('#health-amount').value),'1');
+ const damage=()=>h.action('health','[data-sign="-1"]');damage().focus();damage().click();
+ assert.ok(h.document.activeElement===damage() && damage().isConnected);
+ const after=saved().characters.find(c=>c.id===built.id);
+ assert.equal(after.resources.arcaneHealth.current,3);assert.equal(after.resources.hp.current,built.resources.hp.current);
+ h.set(h.q('#health-pool'),'tempHP');h.set(h.q('#health-amount'),'4');h.set(h.q('#character-picker'),manual.id);
+ assert.equal(h.q('#health-pool').value,'hp');assert.equal(String(h.q('#health-amount').value),'1');storage.clear();
+});
+
+test('switching sheets removes the previous pack filter and same-sheet changes keep it',()=>{
+ const {metadata,fixture}=dailyGearSheet(),first=saved().characters[0],other=boot().context.CharacterState.createCharacter();
+ other.inventory=[{id:'tent',name:'Canvas tent',quantity:1}];
+ storage.set(key,JSON.stringify({version:1,activeId:first.id,characters:[first,other]}));
+ const h=boot({metadata,catalog:fixture});h.q('[data-tab="gear"]').click();
+ h.set(h.q('#owned-gear-search'),'Alpha',false);h.set(h.field('inventory.1.equipped'),true);
+ assert.equal(h.q('#owned-gear-search').value,'Alpha');
+ h.set(h.q('#character-picker'),other.id);assert.equal(h.q('#owned-gear-search').value,'');assert.match(h.q('#owned-gear-groups').textContent,/Canvas tent/);storage.clear();
+});
+
+test('repeated keyboard changes keep focus on the same health counter, Block action or death save dot',()=>{
+ storage.clear();const h=boot();h.set(h.field('resources.block.max'),'4');h.set(h.field('resources.block.current'),'3');
+ const death=h.q('[data-expanded="death-saves"]');death.open=true;h.fire(death,'toggle');
+ for(const [name,extra] of [['resource','[data-key="hp"][data-delta="1"]'],['resource','[data-key="block"][data-delta="-1"]'],['death-save-dot','[data-save-kind="successes"][data-save-count="2"]']]){
+   const before=h.action(name,extra);before.focus();before.click();const after=h.action(name,extra);
+   assert.ok(h.document.activeElement===after && after.isConnected,'Keyboard focus was lost after '+name+extra);
+ }
+ assert.equal(h.document.activeElement.getAttribute('aria-pressed'),'true');h.document.activeElement.click();
+ assert.equal(saved().characters[0].deathSaves.successes,1);storage.clear();
+});
+
+test('adding custom equipment reveals the new item instead of hiding it behind an old pack search',()=>{
+ const {h}=dailyGearSheet();h.set(h.q('#owned-gear-search'),'Alpha',false);assert.equal(h.q('#owned-gear-groups').querySelectorAll('.gear-item').length,1);
+ h.action('add-item','[data-list="inventory"]').click();h.set(h.field('inventory.3.name'),'Camp lantern');h.action('done').click();
+ const item=saved().characters[0].inventory.at(-1);assert.equal(item.name,'Camp lantern');assert.equal(saved().characters[0].inventory.length,4);
+ assert.equal(h.q('#owned-gear-search').value,'','A successful addition clears the previous pack-only filter.');
+ const row=h.q('[data-expanded="gear-'+item.id+'"]');assert.equal(row.open,true,'The exact newly added item is expanded for immediate review.');assert.match(row.textContent,/Camp lantern/);
+ assert.ok(h.document.activeElement===row.querySelector('[data-action="edit-item"]'));assert.equal(h.document.activeElement.isConnected,true);
+ assert.equal(h.q('#owned-gear-groups').querySelectorAll('.gear-item').length,4);storage.clear();
+});
+
+test('adding equipment copies from rules reveals each actual addition without merging duplicate items',()=>{
+ const {h}=dailyGearSheet();h.set(h.q('#owned-gear-search'),'Alpha',false);h.action('catalog','[data-kind="inventory"]').click();h.set(h.q('#catalog-group'),'Light shields');h.set(h.q('#catalog-query'),'Daily',false);
+ const add=h.q('#catalog-results').querySelector('[data-action="add-catalog"]');assert.ok(add);add.click();
+ assert.equal(h.q('#catalog-group').value,'Light shields');assert.equal(h.q('#catalog-query').value,'Daily','Pack search reset does not alter catalog filters.');
+ h.q('#catalog-results').querySelector('[data-action="add-catalog"]').click();h.action('close-dialog').click();
+ const inventory=saved().characters[0].inventory,copies=inventory.slice(-2);assert.equal(inventory.length,5);assert.notEqual(copies[0].id,copies[1].id);assert.equal(copies[0].entryId,copies[1].entryId);
+ assert.equal(h.q('#owned-gear-search').value,'');
+ for(const item of copies){const row=h.q('[data-expanded="gear-'+item.id+'"]');assert.equal(row.open,true);assert.match(row.textContent,/Daily shield/);assert.equal(item.quantity,1);}
+ assert.ok(h.document.activeElement===h.q('[data-expanded="gear-'+copies[1].id+'"]').querySelector('[data-action="edit-item"]'));assert.equal(h.document.activeElement.isConnected,true);
+ assert.equal(h.q('#owned-gear-groups').querySelectorAll('.gear-item').length,5);storage.clear();
+});
+
+test('canceling an equipment catalog preserves the pack filter and existing open item',()=>{
+ const {h}=dailyGearSheet();h.set(h.q('#owned-gear-search'),'Alpha',false);openDailyGear(h,'alpha');const before=storage.get(key);
+ h.action('catalog','[data-kind="inventory"]').click();h.action('close-dialog').click();
+ assert.equal(h.q('#owned-gear-search').value,'Alpha');assert.equal(h.q('[data-expanded="gear-alpha"]').open,true);assert.equal(h.q('#owned-gear-groups').querySelectorAll('.gear-item').length,1);assert.equal(storage.get(key),before);storage.clear();
+});
+
+test('adding a custom spell preserves an unrelated owned-equipment search',()=>{
+ const {h}=dailyGearSheet();h.set(h.q('#owned-gear-search'),'Alpha',false);h.q('[data-tab="spells"]').click();h.action('add-item','[data-list="spells"]').click();h.action('done').click();h.q('[data-tab="gear"]').click();
+ assert.equal(saved().characters[0].spells.length,1);assert.equal(saved().characters[0].inventory.length,3);assert.equal(h.q('#owned-gear-search').value,'Alpha');assert.equal(h.q('#owned-gear-groups').querySelectorAll('.gear-item').length,1);storage.clear();
+});
+
+test('new equipment focus survives the browser queued close event after Done or catalog Close',()=>{
+ for(const source of ['custom','catalog']){
+  const {h}=dailyGearSheet(undefined,{queuedDialogClose:true});h.set(h.q('#owned-gear-search'),'Alpha',false);
+  if(source==='custom'){h.action('add-item','[data-list="inventory"]').click();h.set(h.field('inventory.3.name'),'Queued lantern');h.action('done').click();}
+  else{h.action('catalog','[data-kind="inventory"]').click();h.q('#catalog-results').querySelector('[data-action="add-catalog"]').click();h.action('close-dialog').click();}
+  h.flush();const item=saved().characters[0].inventory.at(-1),row=h.q('[data-expanded="gear-'+item.id+'"]');
+  assert.equal(row.open,true);assert.ok(h.document.activeElement===row.querySelector('[data-action="edit-item"]'),source+' returns to the actual new row after the native close task.');assert.equal(h.document.activeElement.isConnected,true);storage.clear();
+ }
+});
 
 test('committing gear quantity during a pointer press keeps the first Edit click and updated quantity badge',()=>{
  const {h,metadata,fixture}=dailyGearSheet(),row=openDailyGear(h,'alpha'),quantity=row.querySelector('[data-path="inventory.1.quantity"]'),edit=row.querySelector('[data-action="edit-item"]');quantity.focus();h.set(quantity,'3',false);
