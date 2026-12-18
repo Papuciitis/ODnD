@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-18 - Tabletop map controls
+
+- Aim beyond a wall to see a detour and the tiles your token will cross. The visible token body determines whether it fits. Player movement now follows approved corners smoothly.
+- Press **W** to draw, cut a doorway or erase a wall. Press **L** to place a light, drag out its radius or move it by its pin.
+- **Reveal whole map to everyone** shows the terrain while preserving creature visibility, movement limits and the saved fog pattern.
+
 ## 2026-12-17 - Tabletop responsiveness
 
 - Smoothed map panning, zooming and fog painting, and reduced repeated work in large token scenes.

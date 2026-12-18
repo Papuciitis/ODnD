@@ -192,7 +192,23 @@ export function visionForActor(context,actor){
       constraintsAllow(row,observer.token,entity) && within(observer.token,entity,row.radius) &&
       (row.kind==='truesight' || !invisible && row.kind==='darkvision' || preciseKinds.has(row.kind)))) && los(observer.token,entity));
   };
-  return {dto,canSeePoint,canSeeEntity};
+  // A single observer and a single lit disk covering the full polyline
+  // suffice if both sight cones are clear. A wall in either bounding box
+  // makes the proof inconclusive. Never infer visibility from endpoints alone.
+  const canSeeMotion=points=>{
+    if(!points.length || !dto.observers.length)return false;
+    let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    for(const p of points){
+      if(!validPoint(p,scene))return false;
+      minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y);
+    }
+    const clear=origin=>!scene.walls?.length || !index.query({
+      minX:Math.min(minX,origin.x),minY:Math.min(minY,origin.y),
+      maxX:Math.max(maxX,origin.x),maxY:Math.max(maxY,origin.y)
+    }).length;
+    return dto.observers.some(clear) && (ambient==='daylight' || emitters.some(light=>points.every(p=>within(light,p,light.radius)) && clear(light)));
+  };
+  return {dto,canSeePoint,canSeeEntity,canSeeMotion};
 }
 
 /** Rebuild current authorization around immutable physical geometry; ordinary live mutations stay fresh. */

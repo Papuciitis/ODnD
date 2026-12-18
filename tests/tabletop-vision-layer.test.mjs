@@ -142,6 +142,25 @@ test('missing player vision fails closed while GM overview delegates established
   assert.equal(h.layer.draw(target.context,{x:0,y:0,z:1}),false);near(target.alpha(20,50),0);
 });
 
+// Whole-map mode changes only terrain masking, including when there are no observers.
+test('whole-map reveal ignores terrain walls darkness and fog then restores the previous mask',()=>{
+  const h=harness(),source=view({walls:[wall],fog:{enabled:true,revealed:[]},vision:{ambient:'darkness',observers:[],senses:[],lights:[]}});
+  h.layer.update(source);h.flush();near(h.paint().alpha(20,50),1);near(h.paint().alpha(80,50),1);
+  source.scene.revealMap=true;h.layer.update(source);
+  near(h.paint().alpha(20,50),0);near(h.paint().alpha(80,50),0);
+  const before=h.layer.stats();h.flush();near(h.paint().alpha(80,50),0);
+  assert.equal(h.layer.stats().castBuilds,before.castBuilds);
+  assert.equal(h.layer.stats().geometryBuilds,before.geometryBuilds);
+  source.scene.revealMap=false;h.layer.update(source);near(h.paint().alpha(80,50),1);h.flush();
+  near(h.paint().alpha(20,50),1);near(h.paint().alpha(80,50),1);
+});
+
+test('whole-map reveal suppresses queued older masks and accepts only an explicit boolean',()=>{
+  const h=harness(),source=view({vision:undefined});h.layer.update(source);
+  source.scene.revealMap=true;h.layer.update(source);h.flush();near(h.paint().alpha(80,50),0);
+  source.scene.revealMap='true';h.layer.update(source);near(h.paint().alpha(80,50),1);h.flush();near(h.paint().alpha(80,50),1);
+});
+
 // Break: keying on the whole room, camera, or pointer repeats expensive casts/mask work.
 test('120 draws and unrelated room updates reuse the mask while changed origins coalesce once',()=>{
   const h=harness({recordOnly:true}),source=view();h.layer.update(source);h.flush();

@@ -64,7 +64,7 @@ export function createAdventure(api){
       movementProfile:profileFrom(raw.movementProfile || {}),movementOverrides:profileFrom(raw.movementOverrides || {}),conditionTimers:timers,
       mobilityGrantTimer:raw.mobilityGrantTimer?{remaining:w(raw.mobilityGrantTimer.remaining,1,1000,'Grant duration'),anchorId:text(raw.mobilityGrantTimer.anchorId || raw.id,80)}:null,
       pendingMove:pending?{eventId:text(pending.eventId,80),destination:point(pending.destination),points:points(pending.points),ownerIdAtStart:pending.ownerIdAtStart===null?null:text(pending.ownerIdAtStart,80),mode:TRAVEL_MODES.includes(pending.mode)?pending.mode:'walk',ignored:(pending.ignored || []).slice(0,32).map(id=>text(id,80)),resume:pending.resume!==false}:null,
-      motion:raw.motion?{id:text(raw.motion.id,80),from:point(raw.motion.from),to:point(raw.motion.to),points:points(raw.motion.points),cost:n(raw.motion.cost ?? 0,0,999999,'Move cost'),duration:n(raw.motion.duration ?? 300,0,1500,'Animation duration')}:null};
+      motion:raw.motion?{id:text(raw.motion.id,80),submittedBy:raw.motion.submittedBy?text(raw.motion.submittedBy,80):null,from:point(raw.motion.from),to:point(raw.motion.to),points:points(raw.motion.points),cost:n(raw.motion.cost ?? 0,0,999999,'Move cost'),duration:n(raw.motion.duration ?? 300,0,1500,'Animation duration')}:null};
   }
   function actionFrom(raw={}){
     obj(raw,'Effect');const type=raw.type || 'message';if(!['message','damage','heal','resource','condition','remove-condition'].includes(type))fail('Choose an effect action.');
@@ -244,14 +244,20 @@ export function createAdventure(api){
     const {scene,token,force,pathMode,mode,from,to,destination,accepted,rest,hit,ignored,distance,cost,complete,keepFree}=plan;
     token.x=to.x;token.y=to.y;token.mobility.z=to.z;token.mobility.mode=pathMode;
     token.positionFree=!complete || keepFree;token.mobility.spent=Math.min(999999,token.mobility.spent+cost);token.pendingMove=null;
-    token.motion={id:uid(),from,to,points:accepted,cost:Math.min(999999,cost),duration:force?0:Math.min(1200,Math.max(150,distance*22))};
+    token.motion={id:uid(),submittedBy:plan.submittedBy,from,to,points:accepted,cost:Math.min(999999,cost),duration:force?0:Math.min(1200,Math.max(150,distance*22))};
     if(!force && distance>1e-8){hooks(room,'move',token,{distance});for(const id of ['exposed','tricked']){const row=token.conditions.find(r=>r.id===id);if(row)changeCondition(room,token,row,true);}}
     if(hit)triggerTrap(room,hit.trap,token,destination,mode,ignored,true,rest);
     else if(complete){token.mobility.mode=mode;token.positionFree=keepFree;
       if(pathMode!==mode && !force && scene.adventure.enabled)for(const trap of scene.traps)if(trapMatches(trap,token,mode) && trap.triggers.includes('enter') && !ignored.includes(trap.id) && trapInterval(trap,to,to,scene,token)){triggerTrap(room,trap,token,destination,mode,ignored);break;}}
     if(force)publicLog(room,token,'The GM repositioned '+token.name+'.');
   }
-  function move(room,actor,command,continuing=false,runtime={}){commitMove(room,prepareMove(room,actor,command,continuing,runtime));}
+  function move(room,actor,command,continuing=false,runtime={}){
+    const plan=prepareMove(room,actor,command,continuing,runtime);
+    // Only the actor who actually submitted these waypoints already knows
+    // them. Assignment, GM moves and later trap continuations grant nothing.
+    plan.submittedBy=!continuing && command.points && actor.role==='player'?actor.id:null;
+    commitMove(room,plan);
+  }
   function pendingFor(room,id){return room.scene.events.some(e=>e.status==='pending' && e.tokenId===id && e.blockMovement);}
   function turnPhase(room,token,phase){
     if(!room.scene.adventure.enabled)return;
@@ -424,8 +430,12 @@ export function createAdventure(api){
     let revealed;
     // One ephemeral route predicate per projection. Idle tokens, disabled fog
     // and conservatively omitted routes never allocate fog membership.
-    return points=>{
-      if(scene.ambient==='darkness' || scene.walls?.length || !visibility.dto.observers.length || !points.every(point=>visibility.canSeePoint(point)))return false;
+    return (points,submitted=false,motion=false)=>{
+      if(!submitted){
+        if(scene.ambient==='darkness' || scene.walls?.length){
+          if(!motion || !visibility.canSeeMotion?.(points))return false;
+        }else if(!visibility.dto.observers.length || !points.every(point=>visibility.canSeePoint(point)))return false;
+      }
       if(!scene.fog.enabled)return true;
       revealed ??= new Set(scene.fog.revealed);
       return points.every((point,i)=>routeCells(i?points[i-1]:point,point,scene).every(cell=>revealed.has(cell)));
@@ -435,13 +445,14 @@ export function createAdventure(api){
     const status=movementStatus(token,scene);token.travelState=status;
     if(!visible){token.movementProfile=null;token.movementOverrides=null;token.mobilityGrantTimer=null;token.travelState={mode:status.mode,z:status.z,paused:status.paused,blocked:status.blocked,reason:status.reason,turnLocked:status.turnLocked,spent:status.spent,remaining:null,capacity:null,speed:null};}
     if(actor.role!=='dm'){
-      // Animation/continuation metadata is optional. Only retain continuous paths
-      // in the cheaply provable ordinary daylight domain; endpoint checks cannot
-      // prove a segment through disjoint light pools or wall shadows.
+      // Only a player who submitted the route already knows its corners.
+      // Everyone else needs proof of visibility over the entire animation.
       if(token.pendingMove && (token.ownerId!==actor.id || token.pendingMove.ownerIdAtStart!==actor.id || !routeVisible([...token.pendingMove.points,token.pendingMove.destination])))token.pendingMove={eventId:token.pendingMove.eventId,paused:true};
       if(token.pendingMove)delete token.pendingMove.ignored;
-      if(token.motion && !routeVisible(token.motion.points))token.motion=null;
+      const submitted=token.ownerId===actor.id && token.motion?.submittedBy===actor.id;
+      if(token.motion && (!submitted && Conditions.has(token.conditions,'invisible') || !routeVisible(token.motion.points,submitted,true)))token.motion=null;
     }
+    if(token.motion)delete token.motion.submittedBy;
     token.conditionState.blocked=status.blocked;token.conditionState.reason=status.reason;token.conditionState.speed=visible?status.speed:null;
   }
   function afterConditions(room,token,before){

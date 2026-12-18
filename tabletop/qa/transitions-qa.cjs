@@ -166,7 +166,7 @@ const deferred=()=>{let resolve;const promise=new Promise(done=>{resolve=done;})
       releases.push(()=>gate.resolve());
       await page.route('**/api/rooms/*/command',async route=>{
         const command=route.request().postDataJSON();if(command.type!=='token.move')return route.continue();
-        moves.push(command.x);if(moves.length===1){started.resolve();await gate.promise;}await route.continue();
+        moves.push(command);if(moves.length===1){started.resolve();await gate.promise;}await route.continue();
       });
       page.on('response',async response=>{if(response.url().endsWith('/command') && response.request().postDataJSON()?.type==='token.move'){
         await response.finished();if(++replies===3)completed.resolve();
@@ -177,8 +177,17 @@ const deferred=()=>{let resolve;const promise=new Promise(done=>{resolve=done;})
       try{await Promise.race([completed.promise,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error('Three discrete keyboard moves did not complete.')),10000);})]);}
       finally{clearTimeout(timeout);}
       await frames(page);
-      const expected=[1,2,3].map(count=>token.x+count*step);
-      if(JSON.stringify(moves)!==JSON.stringify(expected))issues.push(`Three ArrowRight presses sent ${JSON.stringify(moves)} instead of successive ${JSON.stringify(expected)}.`);
+      const position=count=>({x:token.x+count*step,y:token.y,z:token.mobility.z});
+      assert.equal(moves.length,3);
+      moves.forEach((move,i)=>{
+        assert.equal(move.id,token.id);
+        assert.deepEqual(move.expectedStart,position(i));
+        assert.deepEqual(move.points,[position(i),position(i+1)],'Each ArrowRight must start at the last accepted destination.');
+      });
+      const result=await fetch(app.url+'/api/rooms/'+room.view.id+'/view',{headers:{Authorization:'Bearer '+room.key}});
+      assert.equal(result.status,200);
+      const saved=(await result.json()).scene.tokens.find(row=>row.id===token.id);
+      assert.deepEqual({x:saved.x,y:saved.y,z:saved.mobility.z},position(3));
       await context.close();
     }
     // Image decoding is asynchronous too: navigation abandons preparation before any upload is sent.

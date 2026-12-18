@@ -150,17 +150,30 @@ Phones start zoomed into the party; **Fit map** shows the whole scene.
 
 ### Routes and walls
 
-Drag a token to preview its route and movement cost before releasing to move it.
-Press **Escape** before releasing to cancel. For a route around corners, choose
-**Plan route** below the map or in the token's context menu, click the waypoints,
-then choose **Move** or **Cancel**. Routes follow the points you enter; there is no
-automatic pathfinding. A route supports up to 256 points, including its start.
+Drag a token to a destination. The highlighted tiles show where its centre will
+travel, up to its remaining movement. Aim beyond a wall to preview a detour around
+an end or through an opening. The token's visible body has to fit. A wall alongside
+the token can touch its edge. Release to move or press **Escape** to cancel.
 
-The GM opens **Scene → Walls** and chooses **Line** or **Room**, then drags on the
-map. **Polyline** adds corners with clicks and saves them with **Finish**. Placement
-snaps to the grid unless **Free placement (or Alt)** is selected. Walls stay locked
-in ordinary selection mode. Choose **Edit**, select an edge and drag an endpoint
-to adjust it or leave a doorway; **Delete selected edge** removes that edge.
+To guide the route, choose **Plan route** below the map or in the token's context
+menu. Click waypoints, check the cost, then choose **Move** or **Cancel**. The map
+keeps your waypoints and looks for a clear path between them. The search runs on
+your device and has a work limit. If a complex route is blocked, try a nearer
+waypoint. A route supports up to 256 points including the start and detour corners.
+The server checks the path again. A trap can still stop you along the way.
+
+The GM can press **W**, click the wall icon above the map or open **Scene → Walls**.
+Choose **Line** or **Room** and drag on the map. **Polyline** adds corners with
+clicks and saves them with **Finish**. Placement snaps to the grid unless you use
+**Free placement (or Alt)**. Walls stay locked in ordinary selection mode.
+
+- **Cut door** opens a one-square gap with a tap. Drag along a wall to choose
+  the width. The opening lets movement, light and sight through. Draw a new line
+  across it to close it.
+- **Erase wall** removes the edge you click. In **Edit**, drag an endpoint to
+  adjust the wall or select an edge and press **Delete** on the map.
+- Middle-drag to pan while editing. **Done** or **Escape** returns to selection.
+
 Each scene supports 512 wall edges, with at most 32 edges in one drawing batch.
 
 Walls are opaque, full-height barriers in the 2D map: they block normal sight,
@@ -174,10 +187,15 @@ grant another player's sight.
 
 Each player sees from their own controlled, nonhidden tokens at their committed
 positions. Drag previews do not scout ahead. The GM has a separate overview.
-Manual fog remains an extra concealment mask; use **Reveal all** when you want
-walls and lighting alone to determine the visible map. If a player has no token
-providing sight, the map stays concealed and shows an assignment hint. The GM can
-add a token and assign it using **Controlled by**.
+Under **Scene → Map & visibility**, **Reveal all squares** clears the manual fog
+layer. Walls and lighting still determine what each player sees. A player without
+a token providing sight gets an assignment hint. The GM can assign a token using
+**Controlled by**.
+
+For a map overview, turn on **Reveal whole map to everyone**. Everyone can see
+the terrain, even without a token. Creatures, traps and private stats keep their
+usual visibility rules. Walls and manual fog still restrict movement. Turn the
+switch off to restore individual terrain vision and the saved fog pattern.
 
 For a selected token whose stats you can edit, open **Token → Lights & senses**.
 Eligible automatic senses apply directly; **Activate** and **Deactivate** control
@@ -194,8 +212,11 @@ no dim-light roll modifier. Lighting does not spend inventory quantity or advanc
 fuel, attack-duration or exploration clocks; track those costs manually.
 
 The GM uses **Scene → Scene lighting → Ambient light** to choose **Daylight** or
-**Darkness**, and **Place a scene light** to enter a free light's position and an
-explicit range. Existing lights have **Update light** and **Delete light** controls.
+**Darkness**. Press **L** or click the sun icon above the map. Click to place a
+light at the displayed radius (initially 20 ft), drag out from an empty spot to
+set the radius, or drag an existing light by its pin to move it. The gold
+outlines show where the light reaches after walls block it. **Scene lighting**
+also provides exact coordinates and **Update light** and **Delete light** controls.
 A scene permits 64 active lights in total, including carried lights.
 
 A known sense with an unknown or "perfect" range requires an agreed finite value

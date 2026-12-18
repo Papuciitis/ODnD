@@ -226,4 +226,14 @@
 .map-viewport .board-toolbar,.map-viewport .zoom-tools,.map-viewport .measure-options,.map-viewport .spell-options{z-index:3}
 .route-strip{position:absolute;z-index:3;left:50%;bottom:64px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--forest);box-shadow:0 3px 12px #102b2233}
 .route-strip>span{font-size:13px;min-width:0}.route-strip .button{padding:7px 12px;flex-shrink:0}.wall-controls .field-note:empty{display:none}
+.map-edit-strip{position:absolute;z-index:3;bottom:67px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--forest);box-shadow:0 3px 14px #102b2240}
+.map-edit-row,.map-lamp-range{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:14px}
+.map-edit-row :is(input,select,.button),.wall-controls .button{min-height:44px}
+.map-edit-row select,.map-lamp-range input{padding:6px 9px;width:auto;max-width:100%;border:1px solid var(--line);border-radius:4px;background:white;color:var(--forest)}
+.map-lamp-range input{width:82px}.map-edit-hint{margin-top:5px;font-size:13px;line-height:1.35;text-align:center;max-width:32ch}
+.wall-controls .button-row{flex-wrap:wrap}.wall-controls .button[aria-pressed="true"]{color:var(--paper);background:var(--forest)}
+.precise-coordinates>summary{cursor:pointer;padding:7px 0;color:var(--forest);font-size:14px}
+.board-panel:has(.map-edit-strip:not([hidden])) :is(.board-hint,.measure-options){display:none}
+.board-panel .board-hint{white-space:normal;max-width:38ch;text-shadow:0 1px 5px #000}
+@media(max-width:700px){.board-panel .board-toolbar{max-width:calc(100% - 8px);gap:0}.board-panel .tool{padding:3px}.map-edit-strip{bottom:59px}}
 @media(max-width:600px){.route-strip{bottom:70px;flex-wrap:wrap;width:max-content}.route-strip>span{flex-basis:100%}.wall-controls .button-row{flex-wrap:wrap}}

@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
+import {Slates} from '../tabletop/web/slates.mjs';
+import createRenderDom from './helpers/render-dom.cjs';
 
 const {WallTools}=await import('../tabletop/web/wall-tools.mjs').catch(error=>{
   if(error.code!=='ERR_MODULE_NOT_FOUND')throw error;
@@ -124,6 +126,68 @@ async function wallFixture(){
   context.tools.setView(view,scope);
   return {...context,view,wall:view.scene.walls[0]};
 }
+
+test('erase highlights and deletes one clicked segment with current CAS without changing its local view',async()=>{
+  const {tools,wall,view,commands,service}=await wallFixture();tools.setMode('erase');
+  tools.move(point(200,104),{tolerance:6});assert.equal(tools.getState().selectedWall?.id,wall.id);
+  tools.down(point(200,104),{tolerance:6});await tools.up(point(200,104),{tolerance:6});await tools.up(point(200,104),{tolerance:6});
+  assert.deepEqual(commands,[{type:'wall.delete',id:wall.id,expectedSpatialRevision:1}]);
+  assert.deepEqual(view.scene.walls,[wall]);assert.deepEqual((await service.read()).scene.walls,[]);
+});
+
+test('door tap creates a one-cell opening centered on the axis grid cell and clamps it at either end',async()=>{
+  for(const [x,a,b] of [[201,200,250],[104,100,150],[298,250,300]]){
+    const {tools,wall,commands}=await wallFixture();tools.setMode('door');tools.down(point(x,100));
+    const draft=tools.getState().draft;assert.equal(draft.valid,true);assert.deepEqual(draft.cut.a,point(a,100));assert.deepEqual(draft.cut.b,point(b,100));
+    await tools.up(point(x,100));assert.deepEqual(commands,[{type:'wall.cut',id:wall.id,from:(a-100)/200,to:(b-100)/200,expectedSpatialRevision:1}]);
+  }
+});
+
+test('free door taps and dragged angled gaps project along the original segment and retain copied preview geometry',async()=>{
+  const f=await wallFixture();f.tools.setMode('door');f.tools.down(point(203,100),{free:true});
+  assert.deepEqual(f.tools.getState().draft.cut.a,point(178,100));assert.deepEqual(f.tools.getState().draft.cut.b,point(228,100));
+  const view=await f.service.command(f.key,{type:'wall.update',id:f.wall.id,...segment(100,100,300,300),expectedSpatialRevision:1});f.tools.setView(view,scope);
+  f.tools.down(point(150,150),{tolerance:8});f.tools.move(point(250,250),{tolerance:8});
+  const draft=f.tools.getState().draft;assert.deepEqual(draft.cut.a,point(150,150));assert.deepEqual(draft.cut.b,point(250,250));assert.equal(draft.segments.length,2);
+  draft.cut.a.x=999;f.previews.at(-1).draft.cut.b.x=999;
+  await f.tools.up(point(250,250),{tolerance:8});assert.deepEqual(f.commands,[{type:'wall.cut',id:f.wall.id,from:.25,to:.75,expectedSpatialRevision:2}]);
+});
+
+test('wall erase and cut ignore misses and canceled or replaced gestures and reject a stale real cut atomically',async()=>{
+  for(const mode of ['erase','door']){
+    const {tools,view,commands}=await wallFixture();tools.setMode(mode);tools.down(point(200,200),{tolerance:8});await tools.up(point(200,200),{tolerance:8});assert.deepEqual(commands,[]);
+    tools.down(point(200,100));tools.cancel();await tools.up(point(200,100));assert.deepEqual(commands,[]);
+    tools.down(point(200,100));tools.setView({...view,scene:{...view.scene,mapAsset:'replacement'}},scope);await tools.up(point(200,100));assert.deepEqual(commands,[]);
+  }
+  const f=await wallFixture();f.tools.setMode('door');f.tools.down(point(200,100));
+  await f.service.command(f.key,{type:'walls.add',segments:[segment(400,400,500,500)]});const before=await f.storage.get('room');
+  await assert.rejects(f.tools.up(point(200,100)),{status:409});assert.deepEqual(await f.storage.get('room'),before);assert.equal(f.tools.getState().pending,false);
+});
+
+test('the wall section exposes named erase and door buttons with current mode hints and authority locks',async t=>{
+  const f=await wallFixture(),previous=globalThis.document,{Node}=createRenderDom();
+  globalThis.document={createElement:tag=>new Node(tag),createTextNode:text=>new Node('#text','',text)};t.after(()=>{globalThis.document=previous;});
+  let view=f.view;const board={wallTools:f.tools,canvas:{parentElement:new Node('section'),focus(){}},setWallMode(mode){f.tools.setMode(mode);this.onWallChange(f.tools.getState());}};
+  const slate=Object.assign(Object.create(Slates.prototype),{board,getView:()=>view,connected:true});slate.mountSpatialControls(new Node('section'));
+  const erase=slate.wallsSection.all('button').find(node=>node.textContent==='Erase wall'),door=slate.wallsSection.all('button').find(node=>node.textContent==='Cut door');
+  assert.ok(erase,'Erase must be directly visible, not only a selector option.');assert.ok(door);
+  erase.onclick();assert.equal(f.tools.getState().mode,'erase');assert.equal(erase.getAttribute('aria-pressed'),'true');assert.match(slate.wallStatus.textContent,/click|tap/i);
+  door.onclick();assert.equal(f.tools.getState().mode,'door');assert.equal(erase.getAttribute('aria-pressed'),'false');assert.equal(door.getAttribute('aria-pressed'),'true');assert.match(slate.wallStatus.textContent,/cell|drag/i);
+  slate.renderWallControls({...f.tools.getState(),pending:true});assert.equal(erase.disabled,true);assert.equal(door.disabled,true);
+  view={...view,self:{...view.self,role:'player'}};slate.renderWallControls();assert.equal(slate.wallsSection.hidden,true);assert.equal(erase.disabled,true);
+});
+
+test('door taps cover a short edge, vertical and reversed edges, and keep an angled opening one cell wide',async()=>{
+  for(const [edge,p] of [[segment(100,100,120,100),point(111,100)],[segment(100,300,100,100),point(100,201)],
+    [segment(300,100,100,100),point(201,100)],[segment(100,100,300,300),point(200,200)]]){
+    const f=await wallFixture(),view=await f.service.command(f.key,{type:'wall.update',id:f.wall.id,...edge,expectedSpatialRevision:1});
+    f.tools.setView(view,scope);f.tools.setMode('door');f.tools.down(p);const draft=f.tools.getState().draft;
+    assert.ok(Math.abs(Math.hypot(draft.cut.b.x-draft.cut.a.x,draft.cut.b.y-draft.cut.a.y)-Math.min(50,Math.hypot(edge.b.x-edge.a.x,edge.b.y-edge.a.y)))<1e-10);
+    const next=await f.tools.up(p);assert.ok(next.scene.walls.every(row=>row.a.x!==row.b.x || row.a.y!==row.b.y));
+    if(edge.b.x===120)assert.deepEqual(next.scene.walls,[]);
+    if(edge.a.x===edge.b.x)assert.deepEqual(draft.cut,{id:f.wall.id,from:.25,to:.5,a:point(100,250),b:point(100,200)});
+  }
+});
 
 // Break: a scene-panel endpoint change lacking current geometry CAS can overwrite another GM's edit.
 test('scene-panel edits and deletion use the selected server identity and current spatial revision',async()=>{

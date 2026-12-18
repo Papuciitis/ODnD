@@ -67,7 +67,7 @@ export function sizeStats(value) {
   const name=String(value || '').match(/\b(tiny|small|medium|large|huge|gargantuan|colossal)\b/i)?.[1]?.toLowerCase() || 'medium';
   return {sizeCategory:name[0].toUpperCase()+name.slice(1),size:{tiny:.5,small:1,medium:1,large:2,huge:3,gargantuan:4,colossal:6}[name]};
 }
-export const tokenRadius=(scene,token)=>scene.gridSize*token.size*(token.sizeCategory==='Small'?.28:.35);
+export {tokenRadius} from './grid.mjs';
 const signed=(value,limit=999)=>Math.max(-limit,Math.min(limit,Math.round(Number(value)||0)));
 export function creatureSpeed(value) {
   if(typeof value==='number')return Number.isFinite(value) && value>=0?Math.min(value,999999):null;

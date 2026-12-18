@@ -1,10 +1,16 @@
 import {normalizeWalls} from './spatial-geometry.mjs';
 
-const MODES=new Set(['line','room','polyline','edit']);
+const MODES=new Set(['line','room','polyline','edit','erase','door']);
 const copy=value=>structuredClone(value);
 const same=(a,b)=>a?.x===b?.x && a?.y===b?.y;
 const wallCopy=wall=>wall?{id:wall.id,...(wall.groupId!==undefined?{groupId:wall.groupId}:{}),a:{x:wall.a.x,y:wall.a.y},b:{x:wall.b.x,y:wall.b.y}}:null;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const fraction=(point,wall)=>{
+  if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y))return NaN;
+  const dx=wall.b.x-wall.a.x,dy=wall.b.y-wall.a.y;
+  return Math.max(0,Math.min(1,((point.x-wall.a.x)*dx+(point.y-wall.a.y)*dy)/(dx*dx+dy*dy)));
+};
+const wallPoint=(wall,t)=>t===0?copy(wall.a):t===1?copy(wall.b):{x:wall.a.x+(wall.b.x-wall.a.x)*t,y:wall.a.y+(wall.b.y-wall.a.y)*t};
 function edgeDistance(point,wall){
   const dx=wall.b.x-wall.a.x,dy=wall.b.y-wall.a.y,t=Math.max(0,Math.min(1,((point.x-wall.a.x)*dx+(point.y-wall.a.y)*dy)/(dx*dx+dy*dy)));
   return distance(point,{x:wall.a.x+t*dx,y:wall.a.y+t*dy});
@@ -46,6 +52,7 @@ export class WallTools {
     return {x:Math.min(scene.width,Math.round(raw.x/scene.gridSize)*scene.gridSize),y:Math.min(scene.height,Math.round(raw.y/scene.gridSize)*scene.gridSize)};
   }
   draft(points=this.points){
+    if(this.mode==='door')return this.doorDraft();
     if(!points.length)return null;
     let segments=[];
     if(this.mode==='room' && points.length>1){
@@ -60,6 +67,28 @@ export class WallTools {
       normalizeWalls({walls:segments.map((row,index)=>({id:String(index),...row})),bounds:this.view.scene});
     }catch(error){reason=error.message;}
     return copy({points,segments,valid:reason===null,reason});
+  }
+  doorDraft(){
+    const wall=this.wall(),gesture=this.cutGesture;if(!wall || !gesture)return null;
+    const length=distance(wall.a,wall.b);let from=gesture.from,to=this.cutTo ?? from,reason=null;
+    if(Math.abs(to-from)*length<=gesture.threshold){
+      let center=from;
+      if(!this.cutFree){
+        const axis=wall.a.y===wall.b.y?'x':wall.a.x===wall.b.x?'y':null;
+        if(axis){const value=wall.a[axis]+(wall.b[axis]-wall.a[axis])*center,grid=this.view.scene.gridSize;
+          center=((Math.floor(value/grid)+.5)*grid-wall.a[axis])/(wall.b[axis]-wall.a[axis]);}
+      }
+      const width=Math.min(1,this.view.scene.gridSize/length);from=Math.max(0,Math.min(1-width,center-width/2));to=from+width;
+    }else [from,to]=[Math.min(from,to),Math.max(from,to)];
+    const a=wallPoint(wall,from),b=wallPoint(wall,to),segments=[];
+    if(!same(wall.a,a))segments.push({a:copy(wall.a),b:a});
+    if(!same(b,wall.b))segments.push({a:b,b:copy(wall.b)});
+    try{
+      if(!Number.isFinite(from) || !Number.isFinite(to) || same(a,b))throw new RangeError('Choose an opening with length.');
+      if(this.view.scene.walls.length-1+segments.length>512)throw new RangeError('Delete an edge before splitting a 512-edge scene.');
+      normalizeWalls({walls:segments.map((row,index)=>({id:String(index),...row})),bounds:this.view.scene});
+    }catch(error){reason=error.message;}
+    return copy({points:[a,b],segments,cut:{id:wall.id,from,to,a,b},valid:reason===null,reason});
   }
   getState(){
     const selectedWall=wallCopy(this.wall());
@@ -78,6 +107,13 @@ export class WallTools {
   }
   down(raw,options){
     if(!this.allowed() || !this.mode || this.pending)return;
+    if(this.mode==='erase' || this.mode==='door'){
+      const hit=this.hitEdge(raw,options?.tolerance);this.selectedId=hit?.wall.id || null;this.resetDraft();this.gesture=!!hit;
+      if(hit && this.mode==='door'){
+        this.cutGesture={from:fraction(raw,hit.wall),threshold:Math.max(1e-6,(options?.tolerance || 0)/3)};this.cutFree=!!options?.free;
+      }
+      this.emit();return;
+    }
     if(this.mode==='edit'){
       const hit=this.hit(raw,options?.tolerance);this.selectedId=hit?.wall.id || null;this.editEndpoint=hit?.endpoint || null;
       this.points=hit?.endpoint?[copy(hit.wall.a),copy(hit.wall.b)]:[];this.cursor=null;this.gesture=!!hit?.endpoint;this.emit();return;
@@ -90,7 +126,13 @@ export class WallTools {
     this.emit();
   }
   move(raw,options){
-    if(!this.allowed() || this.pending || !this.points.length)return;
+    if(!this.allowed() || this.pending)return;
+    if(this.mode==='erase' || this.mode==='door'){
+      if(!this.gesture){this.resetDraft();this.selectedId=this.hitEdge(raw,options?.tolerance)?.wall.id || null;}
+      else if(this.mode==='door'){this.cutTo=fraction(raw,this.wall());this.cutFree=this.cutFree || !!options?.free;}
+      this.emit();return;
+    }
+    if(!this.points.length)return;
     const point=this.point(raw,options);
     if(this.mode==='polyline')this.cursor=point;
     else if(this.gesture)this.points[this.mode==='edit' && this.editEndpoint==='a'?0:1]=point;
@@ -98,6 +140,16 @@ export class WallTools {
   }
   async up(raw,options){
     if(!this.allowed() || this.pending || !this.gesture)return null;
+    if(this.mode==='erase'){
+      this.gesture=false;const wall=this.wall(),hit=this.hitEdge(raw,options?.tolerance);this.cancel();
+      if(!wall || hit?.wall.id!==wall.id)return null;
+      return this.submit({type:'wall.delete',id:wall.id,expectedSpatialRevision:this.view.scene.spatialRevision});
+    }
+    if(this.mode==='door'){
+      this.cutTo=fraction(raw,this.wall());this.cutFree=this.cutFree || !!options?.free;this.gesture=false;
+      const draft=this.draft();if(!draft?.valid){this.emit();return null;}
+      return this.submit({type:'wall.cut',id:draft.cut.id,from:draft.cut.from,to:draft.cut.to,expectedSpatialRevision:this.view.scene.spatialRevision});
+    }
     if(this.mode==='edit'){
       const endpoint=this.editEndpoint;this.gesture=false;this.editEndpoint=null;
       return this.editSelectedEndpoint(endpoint,raw,options);
@@ -122,7 +174,7 @@ export class WallTools {
     if(same(this.points.at(-1),point))return;
     if(this.points.length<33)this.points.push(point);else this.overflow=true;
   }
-  resetDraft(){this.points=[];this.cursor=null;this.gesture=false;this.editEndpoint=null;this.overflow=false;}
+  resetDraft(){this.points=[];this.cursor=null;this.gesture=false;this.editEndpoint=null;this.overflow=false;this.cutGesture=null;this.cutTo=null;this.cutFree=false;}
   cancel(){if(this.destroyed)return;this.resetDraft();this.emit();}
   wall(){return this.view?.scene?.walls?.find(wall=>wall.id===this.selectedId) || null;}
   selectWall(id){
@@ -137,6 +189,11 @@ export class WallTools {
       const d=distance(point,wall[endpoint]);if(d<=tolerance && d<best){hit={wall,endpoint};best=d;}
     }
     if(hit)return hit;
+    return this.hitEdge(point,tolerance);
+  }
+  hitEdge(point,tolerance=0){
+    if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y))return null;
+    tolerance=Number.isFinite(tolerance)?Math.max(0,tolerance):0;let hit=null,best=Infinity;
     for(const wall of this.view.scene.walls){const d=edgeDistance(point,wall);if(d<=tolerance && d<best){hit={wall,endpoint:null};best=d;}}
     return hit;
   }

@@ -78,7 +78,11 @@ function status(state) {
 const client=new GameClient({onState:receive,onStatus:status});
 const board=new MapBoard($('map-canvas'),{
   onSelect:id=>selectToken(id),
-  onMove:(id,x,y)=>command({type:'token.move',id,x,y,...(board.forceMovement && view?.self.role==='dm'?{force:true}:{})}),
+  onMove:(id,x,y)=>{
+    const token=view.scene.tokens.find(row=>row.id===id);if(!token)return null;
+    const start={x:token.x,y:token.y,z:token.mobility?.z || 0};
+    return command({type:'token.move',id,points:[start,{x,y,z:start.z}],expectedStart:start,expectedSpatialRevision:view.scene.spatialRevision,...(board.forceMovement && view.self.role==='dm'?{force:true}:{})});
+  },
   onRouteMove:({id,points,expectedSpatialRevision,expectedStart})=>command({type:'token.move',id,points,expectedSpatialRevision,expectedStart,...(board.forceMovement && view?.self.role==='dm'?{force:true}:{})}),
   onWallCommand:action=>command(action),
   onFog:(cells,reveal)=>command({type:'fog.paint',cells,reveal}),
@@ -122,16 +126,17 @@ function receive(next,presence) {
   board.setScope({server:client.api,room:next.id,actor:next.self.id,generation:client.generation});
   board.selected=selected;board.setView(next);
   $('session-title').textContent=next.name;$('session-role').textContent=next.self.role==='dm'?'DUNGEON MASTER':'PLAYER · '+next.self.name;
-  $('view-label').textContent=next.self.role==='dm'?'DM view · concealed areas dimmed':'Player view';
+  $('view-label').textContent=next.scene.revealMap?(next.self.role==='dm'?'DM view':'Player view')+' · whole terrain revealed':next.self.role==='dm'?'DM view · concealed areas dimmed':'Player view';
   $('map-name').textContent=next.scene.name;
   $('map-dimensions').textContent=`${Math.ceil(next.scene.width/next.scene.gridSize)} × ${Math.ceil(next.scene.height/next.scene.gridSize)} squares`;
   $('token-count').textContent=next.scene.tokens.length;
   for(const el of document.querySelectorAll('[data-dm]'))el.hidden=next.self.role!=='dm';
   $('invite-open').hidden=next.self.role!=='dm';
   $('party-tip').textContent=next.self.role==='dm'?'Drag any token. Use the eye brushes to reveal or conceal areas.':'Drag your own tokens inside revealed areas. Your DM controls the scene.';
-  $('board-hint').textContent=next.self.role==='dm'?'Select or drag a token':!next.scene.tokens.some(token=>token.ownerId===next.self.id && !token.hidden)?'Ask the GM to assign you a token to see the map.':!next.scene.vision?.observers.length && !next.scene.vision?.senses.length?'Your token has no current terrain vision. Check its conditions and senses.':'Drag your character to move';
+  $('board-hint').textContent=next.scene.revealMap?'Whole map revealed · creature sight and movement restrictions still apply':next.self.role==='dm'?'Select or drag a token':!next.scene.tokens.some(token=>token.ownerId===next.self.id && !token.hidden)?'Ask the GM to assign you a token to see the map.':!next.scene.vision?.observers.length && !next.scene.vision?.senses.length?'Your token has no current terrain vision. Check its conditions and senses.':'Drag your character to move';
   if(document.activeElement!==$('grid-size'))$('grid-size').value=next.scene.gridSize;
   $('show-grid').checked=next.scene.showGrid;$('fog-enabled').checked=next.scene.fog.enabled;
+  $('reveal-map').checked=next.scene.revealMap===true;
   renderTokens();renderPlayers();renderInspector();renderCombat();renderLog();loadMap();tokenTools.render();
   slates.render(connected);
   if(client.key)remember();
@@ -392,6 +397,7 @@ $('zoom-in').onclick=()=>board.zoom(1.25);$('zoom-out').onclick=()=>board.zoom(.
 $('apply-grid').onclick=()=>command({type:'scene.grid',gridSize:Number($('grid-size').value)});
 $('show-grid').onchange=()=>command({type:'scene.grid',showGrid:$('show-grid').checked});
 $('fog-enabled').onchange=()=>command({type:'fog.set',enabled:$('fog-enabled').checked});
+$('reveal-map').onchange=()=>command({type:'fog.reveal-map',enabled:$('reveal-map').checked});
 $('reveal-all').onclick=()=>command({type:'fog.all',reveal:true});$('conceal-all').onclick=()=>command({type:'fog.all',reveal:false});
 $('start-combat').onclick=()=>command({type:'combat.start'});$('next-turn').onclick=()=>command({type:'combat.next'});$('end-combat').onclick=()=>command({type:'combat.end'});
 $('dice-form').onsubmit=event=>{event.preventDefault();command({type:'dice.roll',formula:$('dice-formula').value});};
@@ -450,8 +456,11 @@ $('import-campaign').onchange=async()=>{
 };
 document.addEventListener('keydown',event=>{
   if(/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || document.querySelector('dialog[open]'))return;
-  if(event.key==='Delete' && event.target===$('map-canvas') && view?.self.role==='dm'){event.preventDefault();tokenTools.removeToken(selected);return;}
-  const tools={v:'select',h:'pan',m:'measure',r:'reveal',c:'conceal',a:'template'},tool=tools[event.key.toLowerCase()];
+  if(event.defaultPrevented)return;
+  if(event.key==='Delete' && event.target===$('map-canvas') && view?.self.role==='dm' && board.tool==='select' && !board.wallTools?.mode){event.preventDefault();tokenTools.removeToken(selected);return;}
+  if(event.ctrlKey || event.metaKey || event.altKey)return;
+  if(event.key.toLowerCase()==='w' && view?.self.role==='dm'){$('map-wall-tool').click();return;}
+  const tools={v:'select',h:'pan',m:'measure',r:'reveal',c:'conceal',a:'template',l:'lights'},tool=tools[event.key.toLowerCase()];
   const button=tool && document.querySelector(`[data-tool="${tool}"]`);if(view && button && !button.hidden)button.click();
 });
 window.addEventListener('online',()=>{if(view && !client.ready){board.cancelKeyboardMoves?.(true);slates?.resetSession?.({preserveDrafts:true});client.connect(view.id,client.key);}});

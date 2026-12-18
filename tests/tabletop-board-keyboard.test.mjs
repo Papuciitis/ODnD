@@ -3,6 +3,18 @@ import assert from 'node:assert/strict';
 import {MapBoard} from '../tabletop/web/board.mjs';
 
 const tick=async()=>{await Promise.resolve();await Promise.resolve();};
+
+test('rapid approved steps keep the current position and the corner instead of teleporting to the previous destination',t=>{
+  const {board}=fixture(t),move=(id,x,y)=>{
+    const view=structuredClone(board.view),token=view.scene.tokens[0],from={x:token.x,y:token.y,z:0},to={x,y,z:0};
+    Object.assign(token,to,{motion:{id,from,to,points:[from,to],duration:800}});board.setView(view);
+  };
+  move('east',412.5,512.5);board.animations.get('tiny').start=performance.now()-200;
+  move('south',412.5,612.5);const token=board.view.scene.tokens[0],shown=board.displayToken(token);
+  assert.ok(shown.x>335 && shown.x<345);assert.equal(shown.y,512.5);
+  const animation=board.animations.get('tiny');animation.start=performance.now()-animation.duration*.75;
+  const turned=board.displayToken(token);assert.equal(turned.x,412.5);assert.ok(turned.y>512.5 && turned.y<612.5);
+});
 function fixture(t) {
   const previous=globalThis.ResizeObserver,listeners=new Map(),moves=[],pending=[],errors=[];
   globalThis.ResizeObserver=class {observe(){} disconnect(){}};

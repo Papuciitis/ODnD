@@ -56,6 +56,20 @@ test('owner light slate exposes explicit finite range entry/clear and manual act
   f.select(null);assert.equal(f.token.all('input').length,0);assert.equal(f.token.textContent.includes('Carried lamp'),false,'Detached selection must not retain private controls.');
 });
 
+test('dropping a scene light goes through the current GM controls and never treats a move as a second lamp',async t=>{
+  const f=lightingFixture(t,{dm:true}),board=f.slate.board;
+  assert.equal(typeof board.onLightDrop,'function');
+  await board.onLightDrop(null,{x:135,y:154,range:20});
+  f.view.scene.lights=[{id:'one',x:135,y:154,range:20}];f.sync();
+  await board.onLightDrop('one',{x:220,y:155});
+  assert.deepEqual(f.commands,[{type:'light.add',x:135,y:154,range:20},{type:'light.update',id:'one',x:220,y:155}]);
+  f.slate.connected=false;f.sync();await board.onLightDrop(null,{x:12,y:12,range:10});assert.equal(f.commands.length,2);
+});
+test('a late ambient update does not close the open coordinates while the GM is placing a light',t=>{
+  const f=lightingFixture(t,{dm:true}),details=()=>f.scene.all('details').find(node=>node.id==='light-precise');
+  details().open=true;f.view.scene.ambient='darkness';f.sync();assert.equal(details().open,true);
+  f.replace();assert.ok(!details().open);
+});
 test('GM slate requires an explicit scene-light range and dispatches ambient/add/edit/delete through reviewed controls',async t=>{
   const f=lightingFixture(t,{dm:true});assert.equal(f.slate.sceneLights.hidden,false);
   let ambient=f.scene.all('select')[0];ambient.value='darkness';await ambient.onchange();assert.deepEqual(f.commands.at(-1),{type:'scene.ambient',ambient:'darkness'});

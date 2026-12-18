@@ -3,10 +3,12 @@ import {templateGeometry,templateLabel,templateContains} from './templates.mjs';
 import {snapToken,tokenGridStep} from './grid.mjs';
 import {conditionMarkerLayout,conditionColor,conditionAbbreviation} from './condition-markers.mjs';
 import {travelLabel} from './travel.mjs';
-import {normalizeRoute,evaluateRoute,routeCells} from './route-preview.mjs';
+import {normalizeRoute,evaluateRoute,routeCells,routeTiles} from './route-preview.mjs';
+import {planRoute} from './route-planner.mjs';
 import {createSpatialIndex} from './spatial-geometry.mjs';
 import {WallTools} from './wall-tools.mjs';
 import {VisionLayer} from './vision-layer.mjs';
+import {beginLight,lightDraft,LightOverlay} from './map-lights.mjs';
 
 export class MapBoard {
   constructor(canvas,{onSelect,onMove,onRouteMove,onWallCommand,onFog,onError,onContext,interactive=true}) {
@@ -28,6 +30,7 @@ export class MapBoard {
       this.conditionHost.setAttribute('aria-label','Map markers');canvas.parentElement.append(this.conditionHost);
     }
     if(!interactive)return;
+    this.lightRange=20;this.lightOverlay=new LightOverlay();
     this.wallTools=new WallTools({command:onWallCommand,onPreview:preview=>{this.wallPreview=preview;this.requestDraw();},onChange:state=>this.onWallChange?.(state)});
     this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);
     canvas.addEventListener('pointerdown',e=>this.down(e));
@@ -43,11 +46,11 @@ export class MapBoard {
     canvas.addEventListener('blur',()=>this.cancelKeyboardMoves());
   }
   get enabled(){return this._enabled;}
-  set enabled(value){if(!value){this.cancelKeyboardMoves();this.cancelGesture();this.wallTools?.setMode(null);}this._enabled=value;}
+  set enabled(value){if(!value){this.cancelKeyboardMoves();this.cancelGesture();this.wallTools?.setMode(null);if(this.tool==='lights')this.tool='select';}this._enabled=value;}
   get selected(){return this._selected;}
   set selected(value){if(this._selected!==value){this.cancelKeyboardMoves();this.cancelRoute();}this._selected=value;}
   get tool(){return this._tool;}
-  set tool(value){this.cancelGesture();this.wallTools?.setMode(null);this._tool=value;this.onToolChange?.(value);}
+  set tool(value){this.cancelGesture();this.wallTools?.setMode(null);this._tool=value;this.onToolChange?.(value);this.onEditChange?.();}
   get forceMovement(){return this._forceMovement;}
   set forceMovement(value){this._forceMovement=value;this.routeChanged();}
   setScope(scope=null){
@@ -55,7 +58,7 @@ export class MapBoard {
     const key=JSON.stringify(scope);if(this.scopeKey!==key){this.clearPartyMarkers();this.scopeKey=key;this.scope=scope;this.routePending=null;this.cancelGesture();this.cancelKeyboardMoves(true);}
     this.wallTools?.setView(this.view,scope);
   }
-  cancelGesture(){clearTimeout(this.longPress);this.drag=null;this.stroke=null;this.touchStart=null;this.cancelRoute();this.wallTools?.cancel();this.requestDraw();}
+  cancelGesture(){clearTimeout(this.longPress);this.drag=null;this.lightPreview=null;this.stroke=null;this.touchStart=null;this.cancelRoute();this.wallTools?.cancel();this.requestDraw();}
   cancelRoute(){this.routeDraft=null;if(this.drag?.kind==='token')this.drag=null;this.routeChanged();}
   routeKey(token){
     const s=this.view?.scene;return JSON.stringify([this.scopeKey,this.view?.id,this.view?.self.id,this.view?.self.role,s?.mapAsset,s?.width,s?.height,s?.gridSize,s?.distancePerSquare,s?.distanceUnit,s?.spatialRevision,token?.id,token?.ownerId,token?.x,token?.y,token?.mobility?.z || 0,token?.size]);
@@ -72,19 +75,28 @@ export class MapBoard {
     const draft=this.routeDraft,scene=this.view?.scene,token=scene?.tokens.find(row=>row.id===draft?.id);
     if(!draft || !token || !this.canMove(token) || this.routeKey(token)!==draft.key)return null;
     try{
-      const points=normalizeRoute({scene,token,start:draft.start,points:[...draft.points,...(includeCandidate && draft.candidate?[draft.candidate]:[])]});
+      const hovering=!!(includeCandidate && draft.candidate);
+      const anchors=normalizeRoute({scene,token,start:draft.start,points:hovering?[...draft.points,draft.candidate]:draft.points});
       const force=!!this.forceMovement && this.view.self.role==='dm',known=Number.isFinite(token.travelState?.multiplier),multiplier=known?token.travelState.multiplier:1;
+      const slot=hovering?'hover':'confirmed',cacheKey=JSON.stringify([anchors,force]);
+      if(draft[slot]?.scene===scene && draft[slot].key===cacheKey)return draft[slot].result;
       const geometryKey=JSON.stringify([this.scopeKey,this.view.id,this.view.self.id,this.view.self.role,scene.mapAsset,scene.width,scene.height,scene.spatialRevision]);
       if(this.routeIndexKey!==geometryKey){this.routeIndex=createSpatialIndex({walls:scene.walls || [],bounds:scene,revision:scene.spatialRevision});this.routeIndexKey=geometryKey;}
-      const input={scene,token,start:draft.start,points,metric:scene.adventure?.metric || 'straight',multiplier,remaining:known && scene.combat?.active && scene.adventure?.limitDistance?token.travelState.remaining ?? null:null,force,wallPassage:token.conditions?.some(row=>row.id==='ethereal'),index:this.routeIndex},result=evaluateRoute(input);
+      const traversal={scene,token,metric:scene.adventure?.metric || 'straight',footprint:tokenRadius(scene,token),force,wallPassage:token.conditions?.some(row=>row.id==='ethereal'),dm:this.view.self.role==='dm',index:this.routeIndex};
+      const points=planRoute({...traversal,points:anchors});
+      const input={...traversal,start:draft.start,points,multiplier,remaining:known && scene.combat?.active && scene.adventure?.limitDistance?token.travelState.remaining ?? null:null},result=evaluateRoute(input);
       const uncertainWall=!known && !force && this.view.self.role==='dm' && scene.combat?.active && scene.adventure?.limitDistance && result.stop?.reason==='wall';
       let reason=result.stop?.reason==='wall' && !uncertainWall?'A wall blocks this route.':null;
-      const revealed=new Set(scene.fog?.revealed);
-      if(this.view.self.role!=='dm' && (token.hidden || scene.fog?.enabled && points.some((point,i)=>routeCells(i?points[i-1]:point,point,scene).some(cell=>!revealed.has(cell)))))reason='Keep the whole route within the revealed map.';
+      if(!traversal.dm){
+        const revealed=scene.fog?.enabled?new Set(scene.fog.revealed):null;
+        if(token.hidden || revealed && points.some((point,i)=>routeCells(i?points[i-1]:point,point,scene).some(cell=>!revealed.has(cell))))reason='Keep the whole route within the revealed map.';
+      }
       if(result.stop?.reason==='range' && result.cost<=1e-8)reason='No movement remains for this turn.';
       const cost=uncertainWall?evaluateRoute({...input,wallPassage:true}).cost:result.cost;
       const distance=Math.round(cost*10)/10,label=reason || (points.length===1 && draft.kind==='plan'?'Click the map to add waypoints.':distance+' ft'+(!known && !force?' distance · movement cost is private'+(uncertainWall?' · wall ahead; move needs confirmation':''):result.stop?.reason==='range'?' · stops at remaining movement':' movement'));
-      return {points,accepted:result.points,cost,stop:result.stop,canSubmit:points.length>1 && !reason,label};
+      const tiles=routeTiles(result.points,scene,tokenGridStep(scene,token));
+      const evaluated={points,accepted:result.points,tiles,cost,stop:result.stop,canSubmit:points.length>1 && !reason,label};
+      draft[slot]={scene,key:cacheKey,result:evaluated};return evaluated;
     }catch(error){return {points:draft.points,accepted:[],cost:null,stop:null,canSubmit:false,label:error.message};}
   }
   getRouteState(){
@@ -111,8 +123,11 @@ export class MapBoard {
   wallResult(result){Promise.resolve(result).catch(error=>this.onError?.(error.message || String(error)));}
   cancelKeyboardMoves(resetSession=false){this.keyboardQueue=[];this.keyboardMove=null;if(resetSession)this.keyboardRequests?.clear();}
   keyboard(e) {
-    if(e.key==='Escape'){e.preventDefault();this.cancelGesture();return;}
-    if(this.routeDraft?.kind==='plan')return;
+    if(e.key==='Escape'){e.preventDefault();if(this.tool==='lights')this.tool='select';else {this.cancelGesture();this.wallTools?.setMode(null);}return;}
+    if(e.key==='Delete' && this.enabled && this.wallTools?.getState().mode==='edit'){
+      e.preventDefault();if(!e.repeat)this.wallResult(this.wallTools.deleteSelected());return;
+    }
+    if(this.routeDraft?.kind==='plan' || this.tool==='lights' || this.wallTools?.mode)return;
     const vectors={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]},vector=vectors[e.key];
     const token=this.view?.scene.tokens.find(token=>token.id===this.selected);
     if(!vector || !token)return;
@@ -170,13 +185,27 @@ export class MapBoard {
       for(const token of view.scene.tokens){
         const previous=previousById.get(token.id);
         if(previous && token.motion?.id!==previous.motion?.id){
-          if(token.motion?.duration>0){
-            // A replacement begins at its authoritative origin, never at an old
-            // in-flight point whose chord could cut through a wall.
+          // A lighting or wall change can make an old path visible again.
+          // Replaying it here would teleport the stationary token backwards.
+          const origin=token.motion?.from;
+          const stale=origin && previous.x===token.x && previous.y===token.y &&
+            (previous.mobility?.z || 0)===(token.mobility?.z || 0) && (origin.x!==token.x || origin.y!==token.y || (origin.z || 0)!==(token.mobility?.z || 0));
+          if(token.motion?.duration>0 && !stale){
             const from=token.motion.from || {x:previous.x,y:previous.y,z:previous.mobility?.z || 0},to=token.motion.to || {x:token.x,y:token.y,z:token.mobility?.z || 0};
-            const points=token.motion.points || [from,to],feet=(view.scene.distancePerSquare ?? 5)*(view.scene.distanceUnit==='m'?1/.3048:1)/(view.scene.gridSize || 50);
+            const prior=this.animations.get(token.id),now=performance.now();
+            const feet=(view.scene.distancePerSquare ?? 5)*(view.scene.distanceUnit==='m'?1/.3048:1)/(view.scene.gridSize || 50);
+            let points=token.motion.points || [from,to],duration=token.motion.duration;
+            // Chain rapid own steps through the accepted corners. Starting
+            // a new straight tween here would cut through walls or teleport.
+            if(prior && this.interactive && token.ownerId===view.self.id && token.ownerId===previous.ownerId &&
+               old.spatialRevision===view.scene.spatialRevision && prior.points.length+points.length<=256 &&
+               prior.to.x===from.x && prior.to.y===from.y && prior.to.z===from.z && now<prior.start+prior.duration){
+              const {point,index}=this.sampleMotion(prior,now);
+              points=[point,...prior.points.slice(index+1),...points.slice(1)];
+              duration+=Math.min(120,prior.start+prior.duration-now);
+            }
             const lengths=points.slice(1).map((point,i)=>Math.hypot((point.x-points[i].x)*feet,(point.y-points[i].y)*feet,(point.z || 0)-(points[i].z || 0)));
-            this.animations.set(token.id,{from,to,points,lengths,length:lengths.reduce((sum,value)=>sum+value,0),start:performance.now(),duration:token.motion.duration});
+            this.animations.set(token.id,{from,to,points,lengths,length:lengths.reduce((sum,value)=>sum+value,0),start:now,duration});
           }
           else this.animations.delete(token.id);
         }
@@ -184,6 +213,8 @@ export class MapBoard {
     }
     for(const id of this.animations.keys())if(!currentIds.has(id))this.animations.delete(id);
     this.view=view;
+    if(this.tool==='lights' && (changedSession || view.self.role!=='dm' || old?.mapAsset!==view.scene.mapAsset || old?.spatialRevision!==view.scene.spatialRevision))this.tool='select';
+    this.lightOverlay?.update(view);
     this.visionLayer.update(view);
     const draftedToken=view.scene.tokens.find(token=>token.id===this.routeDraft?.id);
     if(this.routeDraft && (!draftedToken || this.routeKey(draftedToken)!==this.routeDraft.key || !this.canMove(draftedToken)))this.cancelRoute();
@@ -192,14 +223,19 @@ export class MapBoard {
     if(!this.camera || old?.width!==view.scene.width || old?.height!==view.scene.height)this.initialPosition();
     this.draw();
   }
-  displayToken(token){
-    const animation=this.animations?.get(token.id);if(!animation)return token;
-    const fraction=Math.min(1,Math.max(0,(performance.now()-animation.start)/animation.duration));
-    if(fraction>=1){this.animations.delete(token.id);return token;}
+  sampleMotion(animation,now){
+    const fraction=Math.min(1,Math.max(0,(now-animation.start)/animation.duration));
     let remaining=animation.length*fraction,index=0;
     while(index<animation.lengths.length-1 && remaining>animation.lengths[index])remaining-=animation.lengths[index++];
     const from=animation.points[index],to=animation.points[index+1] || from,portion=animation.lengths[index]?remaining/animation.lengths[index]:1,point={};
     for(const key of ['x','y','z'])point[key]=(from[key] || 0)+((to[key] || 0)-(from[key] || 0))*portion;
+    return {point,index};
+  }
+  displayToken(token){
+    const animation=this.animations?.get(token.id);if(!animation)return token;
+    const now=performance.now();
+    if(now>=animation.start+animation.duration){this.animations.delete(token.id);return token;}
+    const {point}=this.sampleMotion(animation,now);
     return {...token,x:point.x,y:point.y,mobility:{...token.mobility,z:point.z}};
   }
   setImage(url) {
@@ -274,6 +310,13 @@ export class MapBoard {
     this.releasedPointer=null;this.cancelKeyboardMoves();
     this.canvas.focus({preventScroll:true});this.canvas.setPointerCapture(e.pointerId);
     const p=this.point(e);
+    if(this.tool==='lights' && e.button===0){
+      if(this.enabled && this.view.self.role==='dm'){
+        this.drag=beginLight(this.view.scene,p,this.camera.z,this.lightRange);
+        this.lightPreview=lightDraft(this.view.scene,this.drag,p,this.camera.z);this.requestDraw();
+      }
+      return;
+    }
     if(this.enabled && this.wallTools?.getState().mode && e.button===0){this.wallTools.down(p,this.wallOptions(e));this.drag={kind:'wall'};return;}
     if(this.routeDraft?.kind==='plan' && e.button===0){
       if(this.enabled && !this.routePending){
@@ -314,14 +357,20 @@ export class MapBoard {
     if(!this.view || !this.camera)return;
     if(this.touchStart && Math.hypot(e.clientX-this.touchStart.x,e.clientY-this.touchStart.y)>8)clearTimeout(this.longPress);
     if(this.longPressed)return;
+    if(this.drag?.kind==='pan'){
+      this.camera.x=this.drag.cx+e.clientX-this.drag.x;this.camera.y=this.drag.cy+e.clientY-this.drag.y;
+      this.requestDraw();return;
+    }
+    if(this.drag?.kind==='light'){
+      this.lightPreview=lightDraft(this.view.scene,this.drag,this.point(e),this.camera.z);this.requestDraw();return;
+    }
     if(this.enabled && this.wallTools?.getState().mode){this.wallTools.move(this.point(e),this.wallOptions(e));return;}
     if(this.routeDraft?.kind==='plan'){
       const p=this.point(e),s=this.view.scene;this.routeDraft.candidate={x:Math.max(0,Math.min(s.width-1,p.x)),y:Math.max(0,Math.min(s.height-1,p.y))};this.routeChanged();return;
     }
     if(this.stroke){this.paint(this.point(e));return;}
     if(!this.drag){const hovered=this.hit(this.point(e))?.id;if(hovered!==this.hovered){this.hovered=hovered;this.requestDraw();}return;}
-    if(this.drag.kind==='pan'){this.camera.x=this.drag.cx+e.clientX-this.drag.x;this.camera.y=this.drag.cy+e.clientY-this.drag.y;}
-    else if(this.drag.kind==='measure')this.measure.end=this.point(e);
+    if(this.drag.kind==='measure')this.measure.end=this.point(e);
     else if(this.drag.kind==='template'){
       const p=this.point(e),area=this.templatePreview;
       area.angle=Math.atan2(p.y-area.y,p.x-area.x)*180/Math.PI;
@@ -340,7 +389,13 @@ export class MapBoard {
     clearTimeout(this.longPress);this.touchStart=null;
     if(this.longPressed){this.longPressed=false;return;}
     const drag=this.drag,stroke=this.stroke;this.drag=null;this.stroke=null;
-    if(drag?.kind==='wall' && this.enabled)this.wallResult(this.wallTools.up(this.point(e),this.wallOptions(e)));
+    if(drag?.kind==='light'){
+      this.lightPreview=null;
+      const drop=lightDraft(this.view.scene,drag,this.point(e),this.camera.z);
+      if(drop && this.enabled && this.tool==='lights' && this.view.self.role==='dm' && (!drop.id || drop.moved)){
+        const {id,x,y,range}=drop;this.onLightDrop?.(id,id?{x,y}:{x,y,range});
+      }
+    }else if(drag?.kind==='wall' && this.enabled)this.wallResult(this.wallTools.up(this.point(e),this.wallOptions(e)));
     else if(drag?.kind==='token'){if(drag.moved)this.submitRoute();this.cancelRoute();}
     // Clear the gesture first: releasing capture also fires lostpointercapture.
     this.releasedPointer=e.pointerId;
@@ -381,15 +436,17 @@ export class MapBoard {
     for(const template of s.templates || [])this.drawTemplate(template,false);
     for(const trap of s.traps || [])this.drawTemplate(trap,false,true);
     if(this.templatePreview)this.drawTemplate(this.templatePreview,true);
-    const revealed=new Set(s.fog.revealed);
-    if(this.stroke)for(const cell of this.stroke.cells)this.stroke.reveal?revealed.add(cell):revealed.delete(cell);
-    if(dm && s.fog.enabled){const cols=Math.ceil(s.width/s.gridSize),rows=Math.ceil(s.height/s.gridSize);
+    if(dm && s.fog.enabled && !s.revealMap){const cols=Math.ceil(s.width/s.gridSize),rows=Math.ceil(s.height/s.gridSize);
+      const revealed=new Set(s.fog.revealed);
+      if(this.stroke)for(const cell of this.stroke.cells)this.stroke.reveal?revealed.add(cell):revealed.delete(cell);
       ctx.save();ctx.beginPath();ctx.rect(0,0,s.width,s.height);ctx.clip();ctx.fillStyle=dm?'#101f19a8':'#14251e';
       for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(!revealed.has(y*cols+x))ctx.fillRect(x*s.gridSize,y*s.gridSize,s.gridSize+.5,s.gridSize+.5);ctx.restore();}
     ctx.strokeStyle='#8e977450';ctx.lineWidth=2/c.z;ctx.strokeRect(0,0,s.width,s.height);
     ctx.restore();
     if(!this.visionLayer.draw(ctx,c) && !dm){ctx.fillStyle='#000';ctx.fillRect(c.x,c.y,s.width*c.z,s.height*c.z);}
     ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.z,c.z);
+    this.drawRouteTiles();
+    if(dm)this.lightOverlay?.draw(ctx,s,c.z,this.tool==='lights',this.lightPreview);
     for(const token of s.tokens) {
       const t=this.displayToken(token);
       const r=tokenRadius(s,t);
@@ -420,7 +477,7 @@ export class MapBoard {
     this.drawPings();
     this.drawResources();
     this.onMeasure?.(this.measure?distanceLabel(s,this.measure.start,this.measure.end,this.measureUnit):'');
-    this.canvas.style.cursor=this.tool==='pan'?'grab':['reveal','conceal','measure'].includes(this.tool)?'crosshair':'default';
+    this.canvas.style.cursor=this.tool==='pan'?'grab':this.wallTools?.mode || ['lights','reveal','conceal','measure'].includes(this.tool)?'crosshair':'default';
     if(this.animations.size)this.requestDraw();
   }
   drawWalls(){
@@ -428,7 +485,23 @@ export class MapBoard {
     const stroke=(segments,color,width,dashed=false)=>{ctx.strokeStyle=color;ctx.lineWidth=width/c.z;ctx.setLineDash(dashed?[6/c.z,4/c.z]:[]);ctx.beginPath();for(const wall of segments){ctx.moveTo(wall.a.x,wall.a.y);ctx.lineTo(wall.b.x,wall.b.y);}ctx.stroke();};
     ctx.save();stroke(this.view.scene.walls || [],'#101f19',6);stroke(this.view.scene.walls || [],'#dfc995',2);
     if(preview?.draft)stroke(preview.draft.segments,preview.draft.valid?'#a4dcdf':'#f2a16f',3,true);
-    if(preview?.selectedWall){const wall=preview.selectedWall;stroke([wall],'#a4dcdf',4);ctx.fillStyle='#fff5d9';for(const p of [wall.a,wall.b]){ctx.beginPath();ctx.arc(p.x,p.y,5/c.z,0,Math.PI*2);ctx.fill();}}
+    if(preview?.selectedWall){const wall=preview.selectedWall;stroke([wall],preview.mode==='erase'?'#ff876f':'#a4dcdf',4);ctx.fillStyle='#fff5d9';for(const p of [wall.a,wall.b]){ctx.beginPath();ctx.arc(p.x,p.y,5/c.z,0,Math.PI*2);ctx.fill();}}
+    if(preview?.draft?.cut){
+      const gap=preview.draft.cut;stroke([gap],'#15352b',10);stroke([gap],preview.draft.valid?'#82f6c2':'#ff876f',6,true);
+    }
+    ctx.restore();
+  }
+  drawRouteTiles(){
+    if(!this.routeDraft)return;
+    const state=this.routeEvaluation();if(!state?.tiles?.length)return;
+    const ctx=this.ctx,s=this.view.scene,z=this.camera.z;
+    ctx.save();ctx.beginPath();ctx.rect(0,0,s.width,s.height);ctx.clip();
+    ctx.fillStyle=state.canSubmit?'#69e7da55':'#f9996255';
+    ctx.strokeStyle=state.canSubmit?'#b8fff5':'#ffd1af';ctx.lineWidth=1/z;
+    for(const {x,y,size} of state.tiles){
+      const pad=Math.min(size*.12,2/z),width=size-pad*2;
+      ctx.fillRect(x+pad,y+pad,width,width);ctx.strokeRect(x+pad,y+pad,width,width);
+    }
     ctx.restore();
   }
   drawRoute(){
@@ -452,7 +525,11 @@ export class MapBoard {
       if(target.x-metrics.width/2<origin.x+nameWidth/2 && target.x+metrics.width/2>origin.x-nameWidth/2 && captionY-ascent<nameY+11/c.z && captionY+descent>nameY-11/c.z)captionY=nameY-11/c.z-descent-6/c.z;
       ctx.font=captionFont;
     }
-    ctx.fillText(state.label,target.x,captionY);ctx.restore();
+    const half=ctx.measureText(state.label).width/2+6/c.z;
+    const captionX=Math.max(half-c.x/c.z,Math.min(target.x,(this.width-c.x)/c.z-half));
+    captionY=Math.max((17-c.y)/c.z,Math.min(captionY,(this.height-c.y-6)/c.z));
+    ctx.fillStyle='#10241fef';ctx.fillRect(captionX-half,captionY-15/c.z,half*2,20/c.z);
+    ctx.fillStyle=color;ctx.fillText(state.label,captionX,captionY);ctx.restore();
   }
   drawConditionMarkers(){
     if(this.interactive===false)return;

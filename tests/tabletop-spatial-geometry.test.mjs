@@ -46,6 +46,16 @@ test('parallel tangency and an exactly footprint-wide gap remain traversable',()
   near(hit.point.x,20-Math.sqrt(.0401));
 });
 
+test('a wall drawn over an existing footprint permits escape but no crossing or deeper entry',()=>{
+  const geometry=index([wall('partition',20,0,20,40)]);
+  assert.equal(firstWallContact(geometry,{from:point(19,5),to:point(10,5),radius:3}),null);
+  assert.equal(firstWallContact(geometry,{from:point(19,5),to:point(19,35),radius:3}),null);
+  assert.equal(firstWallContact(geometry,{from:point(19,5),to:point(19.5,5),radius:3}).t,0);
+  assert.equal(firstWallContact(geometry,{from:point(19,5),to:point(30,5),radius:3}).t,0);
+  assert.equal(firstWallContact(geometry,{from:point(19,41),to:point(25,41),radius:3}).t,0);
+  assert.equal(lineOfSight(geometry,point(19,5),point(30,5)),false);
+});
+
 // Break: an absolute squared-distance epsilon erases sufficiently small nonzero footprints.
 test('a small positive footprint still collides and touching can move away safely',()=>{
   const geometry=index([wall('partition',20,0,20,40)]);

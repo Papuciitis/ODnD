@@ -11,6 +11,37 @@ async function fixture(){
 }
 const add=(service,key,segments=[segment()])=>service.command(key,{type:'walls.add',segments});
 
+test('cutting a wall atomically retains its two collinear remainders and source group with server identities',async()=>{
+  const {service,key}=await fixture(),added=await add(service,key,[segment(100,100,300,300)]),wall=added.scene.walls[0];
+  const cut=await service.command(key,{type:'wall.cut',id:wall.id,from:.25,to:.75,expectedSpatialRevision:1});
+  assert.equal(cut.scene.spatialRevision,2);assert.equal(cut.scene.walls.length,2);
+  assert.deepEqual(cut.scene.walls.map(row=>({a:row.a,b:row.b})),[segment(100,100,150,150),segment(250,250,300,300)]);
+  assert.equal(cut.scene.walls[0].id,wall.id);assert.notEqual(cut.scene.walls[1].id,wall.id);assert.ok(cut.scene.walls.every(row=>row.groupId===wall.groupId));
+  const end=await service.command(key,{type:'wall.cut',id:wall.id,from:0,to:.5,expectedSpatialRevision:2});
+  assert.deepEqual({a:end.scene.walls[0].a,b:end.scene.walls[0].b},segment(125,125,150,150));
+  const gone=await service.command(key,{type:'wall.cut',id:wall.id,from:0,to:1,expectedSpatialRevision:3});assert.equal(gone.scene.walls.length,1);
+});
+
+test('wall cuts reject player authority, stale or malformed gaps and forged fields without storage changes',async()=>{
+  const {storage,service,key,guestKey}=await fixture(),added=await add(service,key),wall=added.scene.walls[0],before=await storage.get('room');
+  const command={type:'wall.cut',id:wall.id,from:.25,to:.75,expectedSpatialRevision:1};
+  await assert.rejects(service.command(guestKey,command),{status:403});
+  for(const change of [{from:-.1},{to:1.1},{from:.75,to:.25},{from:.5,to:.5},{from:'0.25'},{to:Infinity},{id:'missing'},{id:wall.id,authorId:'forged'},{from:undefined}]){
+    await assert.rejects(service.command(key,{...command,...change}));assert.deepEqual(await storage.get('room'),before);
+  }
+  for(const expectedSpatialRevision of [undefined,0])await assert.rejects(service.command(key,{...command,expectedSpatialRevision}),{status:409});
+  assert.deepEqual(await storage.get('room'),before);
+});
+
+test('a split respects the 512-wall cap while an end cut and entire short-edge removal remain possible',async()=>{
+  const {storage,service,key}=await fixture();let view;
+  for(let i=0;i<16;i++)view=await add(service,key,Array.from({length:32},()=>segment()));
+  const wall=view.scene.walls[0],before=await storage.get('room');
+  await assert.rejects(service.command(key,{type:'wall.cut',id:wall.id,from:.25,to:.75,expectedSpatialRevision:16}),{status:400});assert.deepEqual(await storage.get('room'),before);
+  const end=await service.command(key,{type:'wall.cut',id:wall.id,from:0,to:.5,expectedSpatialRevision:16});assert.equal(end.scene.walls.length,512);assert.equal(end.scene.spatialRevision,17);
+  const removed=await service.command(key,{type:'wall.cut',id:wall.id,from:0,to:1,expectedSpatialRevision:17});assert.equal(removed.scene.walls.length,511);
+});
+
 // Break: allowing player wall commands or partially persisting a rejected command changes shared geometry.
 test('only the DM can add, update or delete walls, with no rejected mutation',async()=>{
   const {storage,service,key,guestKey}=await fixture();

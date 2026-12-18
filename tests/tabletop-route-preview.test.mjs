@@ -32,8 +32,8 @@ test('normalization is idempotent and keeps altitude-only legs without horizonta
 // Break: checking only the final destination permits a multi-leg route to cross a wall on its first leg.
 test('evaluation clips the first blocked leg with its exact prefix cost',()=>{
   const result=evaluateRoute({scene:{...scene,walls:[wall]},token,start:point(10,10),points:[point(30,10),point(30,50)]});
-  assert.deepEqual(result.points,[point(10,10)],'The physical radius is ten pixels, so this body already touches the wall.');
-  assert.deepEqual(result.stop,{segmentIndex:0,t:0,point:point(10,10),reason:'wall'});assert.equal(result.cost,0);
+  assert.deepEqual(result.points,[point(10,10),point(13,10)],'Stop when the visible seven-pixel body touches the wall.');
+  assert.deepEqual(result.stop,{segmentIndex:0,t:.15,point:point(13,10),reason:'wall'});assert.equal(result.cost,.75);
   const thin=evaluateRoute({scene:{...scene,walls:[wall]},token,start:point(10,10),points:[point(30,10)],footprint:2});
   assert.deepEqual(thin.points,[point(10,10),point(18,10)]);near(thin.cost,2);near(thin.stop.t,.4);
 });

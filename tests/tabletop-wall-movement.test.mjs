@@ -17,7 +17,45 @@ async function fixture(){
 }
 const p=(x,y,z=0)=>({x,y,z});
 
-// Break: ignoring intermediate vertices either crosses the corner wall or charges its shortcut chord.
+test('the visible body can stand beside a slightly inset wall and leave a wall drawn too close',async()=>{
+  const f=await fixture();await f.wall(p(296,400),p(296,650));
+  await f.route([p(275,525)]); // Body radius 17.5, clearance 21. A half-cell radius would reject this.
+  await f.wall(p(285,450),p(285,600));
+  await f.route([p(225,525)]);
+  assert.equal((await f.read()).x,225);
+  await assert.rejects(f.route([p(325,525)]),/wall/i);
+});
+
+test('only the submitting player receives their own approved corners through darkness and wall shadows',async()=>{
+  const f=await fixture();await f.wall(p(350,400),p(350,600));
+  await f.service.command(f.dm.key,{type:'scene.ambient',ambient:'darkness'});
+  const points=[p(225,525),p(225,675),p(475,675),p(475,525)];
+  const view=await f.route(points);
+  assert.deepEqual(view.scene.tokens.find(t=>t.id===f.id).motion?.points,points);
+  const other='b'.repeat(64);await f.service.join(other,'Witness');
+  await f.service.command(f.dm.key,{type:'light.add',x:475,y:525,range:5});
+  await f.service.command(f.dm.key,{type:'token.move',id:(await f.service.view(other)).scene.tokens.find(t=>t.ownerId!==f.player.self.id && t.ownerId).id,x:475,y:575,force:true});
+  const witness=(await f.service.view(other)).scene.tokens.find(t=>t.id===f.id);
+  assert.ok(witness);assert.equal(witness.motion,null);
+  await f.service.command(f.dm.key,{type:'fog.paint',cells:[13*32+4],reveal:false});
+  assert.equal((await f.service.view(f.key)).scene.tokens.find(t=>t.id===f.id).motion,null);
+  await f.service.command(f.dm.key,{type:'token.move',id:f.id,x:675,y:525});
+  assert.equal((await f.service.view(f.key)).scene.tokens.find(t=>t.id===f.id).motion,null,'GM paths stay private even on a player-owned token');
+});
+
+test('a player sees continuous nearby movement in a room with a distant wall, never a path behind a wall',async()=>{
+  const f=await fixture();await f.wall(p(800,0),p(800,900));
+  const npc=(await f.service.read()).scene.tokens.find(row=>!row.ownerId && !row.hidden && row.y===625);
+  await f.service.command(f.dm.key,{type:'token.move',id:npc.id,x:475,y:575});
+  const body=async()=>(await f.service.view(f.key)).scene.tokens.find(t=>t.id===npc.id);
+  assert.deepEqual((await body()).motion?.points,[p(npc.x,npc.y),p(475,575)]);
+  await f.service.command(f.dm.key,{type:'scene.ambient',ambient:'darkness'});
+  await f.service.command(f.dm.key,{type:'light.add',x:475,y:575,range:20});
+  assert.ok((await body()).motion);
+  await f.wall(p(325,555),p(325,590));
+  assert.equal((await body()).motion,null,'One concealed origin is enough to suppress the motion.');
+});
+
 test('a bent route travels its actual accepted legs and aggregates the move hook once',async()=>{
   const f=await fixture();await f.wall({x:350,y:400},{x:350,y:600});
   await f.service.command(f.key,{type:'effect.save',effect:{name:'One move',tokenId:f.id,trigger:'move',uses:2,action:{type:'damage',amount:1}}});
@@ -127,6 +165,7 @@ test('Board animation samples accepted polyline legs and replacement begins on i
   const next={...moved,x:300,y:300,motion:{id:'move-two',from:p(200,200),to:p(300,300),points:[p(200,200),p(200,300),p(300,300)],duration:1000}};
   board.setView(view(next));animation=board.animations.get(token.id);animation.start=performance.now()-250;displayed=board.displayToken(next);assert.equal(displayed.x,200);assert(displayed.y>245 && displayed.y<255);
   board.setView(view({...next,motion:null}));assert.equal(board.animations.size,0);
+  board.setView(view(next));assert.equal(board.animations.size,0,'Removing a wall or adding a light cannot replay an old move at an unchanged position.');
 });
 
 // Break: possession of private stats leaks a GM-created route through concealed terrain.

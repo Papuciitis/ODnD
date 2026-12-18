@@ -18,7 +18,7 @@ function snapshot(view){
   const width=scene.width,height=scene.height,gridSize=scene.gridSize;
   const model={width:Number.isFinite(width) && width>0?width:1,height:Number.isFinite(height) && height>0?height:1,
     identity:[view?.id,view?.self?.id,view?.self?.role],mapAsset:typeof scene.mapAsset==='string'?scene.mapAsset:null,
-    spatialRevision:scene.spatialRevision,gridSize,overview:view?.self?.role==='dm'};
+    spatialRevision:scene.spatialRevision,gridSize,overview:view?.self?.role==='dm',revealMap:scene.revealMap===true};
   if(!Number.isFinite(width) || !Number.isFinite(height) || width<=0 || height<=0 || !Number.isFinite(Math.hypot(width,height)) || !Number.isFinite(gridSize) || gridSize<=0){model.dark=true;return model;}
   try {
     if(!Array.isArray(scene.walls ?? []) || (scene.walls?.length || 0)>512)throw new Error('Invalid walls.');
@@ -96,6 +96,7 @@ export class VisionLayer {
   build(model){
     if(model.overview)return {overview:true};
     if(model.dark)return model;
+    if(model.revealMap)return {revealed:true};
     const {width,height}=model,scale=Math.min(1,MAX_SIDE/Math.max(width,height)),pixels={width:Math.max(1,Math.ceil(width*scale)),height:Math.max(1,Math.ceil(height*scale))};
     const geometryKey=JSON.stringify([width,height,model.mapAsset,model.spatialRevision,model.walls]);
     if(geometryKey!==this.geometryKey){this.index=createSpatialIndex({walls:model.walls,bounds:model,revision:model.spatialRevision});this.geometryKey=geometryKey;this.casts.clear();this.polygonBytes=0;this.counts.geometryBuilds++;}
@@ -144,6 +145,7 @@ export class VisionLayer {
     if(this.destroyed || !this.model || this.model.overview)return false;
     const {width,height}=this.model,{x,y,z}=camera || {};
     if(![x,y,z].every(Number.isFinite) || z<=0)return false;
+    if(this.model.revealMap && !this.model.dark)return true;
     ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
     if(this.current?.canvas)ctx.drawImage(this.current.canvas,x,y,width*z,height*z);
     else {ctx.fillStyle='#000';ctx.fillRect(x,y,width*z,height*z);}

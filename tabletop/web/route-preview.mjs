@@ -1,4 +1,4 @@
-import {snapToken} from './grid.mjs';
+import {snapToken,tokenRadius} from './grid.mjs';
 import {createSpatialIndex,firstWallContact,clipPath} from './spatial-geometry.mjs';
 
 const MAX_POINTS=256;
@@ -37,7 +37,7 @@ export function normalizeRoute({scene,token,start,points,altitudeOnly=false}){
  * must reject it atomically. Ownership, fog, events and traps remain caller checks.
  * Caller-owned semantic caches may supply an immutable index; no global cache exists.
  */
-export function evaluateRoute({scene,token,start,points,footprint=scene?.gridSize*token?.size/2,metric=scene?.adventure?.metric ?? 'straight',multiplier=1,remaining=null,force=false,wallPassage=false,index}){
+export function evaluateRoute({scene,token,start,points,footprint=tokenRadius(scene,token),metric=scene?.adventure?.metric ?? 'straight',multiplier=1,remaining=null,force=false,wallPassage=false,index}){
   const path=normalizeRoute({scene,token,start,points});
   if(!['straight','grid'].includes(metric))throw new RangeError('Choose straight or grid distance.');
   if(finite(scene.distancePerSquare ?? 5,'Map scale')<=0)throw new RangeError('Map scale must be positive.');
@@ -59,7 +59,7 @@ export function evaluateRoute({scene,token,start,points,footprint=scene?.gridSiz
 const EPS=1e-8;
 // Traverse every grid boundary crossed by the route. Supercover corner checks
 // prevent a player dragging across a concealed tile between visible endpoints.
-export function routeCells(a,b,scene){
+export function routeCells(a,b,scene,supercover=true){
   const grid=scene.gridSize,dx=b.x-a.x,dy=b.y-a.y,times=[0,1];
   for(const [start,delta] of [[a.x,dx],[a.y,dy]])if(Math.abs(delta)>EPS){
     const low=Math.min(start,start+delta),high=Math.max(start,start+delta);
@@ -67,7 +67,21 @@ export function routeCells(a,b,scene){
   }
   times.sort((x,y)=>x-y);const cells=new Set(),cols=Math.ceil(scene.width/grid);
   const add=p=>{const x=Math.floor(p.x/grid),y=Math.floor(p.y/grid);if(x>=0 && y>=0 && x<cols && y<Math.ceil(scene.height/grid))cells.add(y*cols+x);};
-  for(let i=0;i<times.length;i++){const p=routePoint(a,b,times[i]);add(p);if(i) add(routePoint(a,b,(times[i]+times[i-1])/2));
+  for(let i=0;i<times.length;i++){
+    if(i && times[i]>times[i-1])add(routePoint(a,b,(times[i]+times[i-1])/2));
+    if(!supercover && i && i<times.length-1)continue;
+    const p=routePoint(a,b,times[i]);add(p);
     if(i && i<times.length-1){add({x:p.x-EPS,y:p.y+EPS});add({x:p.x+EPS,y:p.y-EPS});}
   }return [...cells];
+}
+
+// Show cells entered by the centre, omitting cells only grazed at a corner.
+// The stricter, full-size fog check above is independent of this overlay.
+export function routeTiles(points,scene,size){
+  if(points.length<2)return [];
+  const grid={width:scene.width,height:scene.height,gridSize:size},cols=Math.ceil(scene.width/size);
+  const ids=new Set();
+  for(let i=1;i<points.length;i++)for(const id of routeCells(points[i-1],points[i],grid,false))ids.add(id);
+  ids.delete(Math.floor(points[0].y/size)*cols+Math.floor(points[0].x/size));
+  return Array.from(ids,id=>({x:id%cols*size,y:Math.floor(id/cols)*size,size}));
 }

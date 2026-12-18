@@ -1,6 +1,7 @@
 import {loadReferences} from './sources.mjs';
 import {characterStats,monsterStats,monsterId,monsterHP,SHEETS_KEY,MONSTERS_KEY} from './resources.mjs';
-import {snapToken} from './grid.mjs';
+import {snapToken,tokenRadius} from './grid.mjs';
+import {planRoute} from './route-planner.mjs';
 import {PanelLayout} from './panel-layout.mjs';
 import {AdventureTools} from './adventure-tools.mjs';
 import {LightTools} from './light-tools.mjs';
@@ -28,6 +29,7 @@ export class Slates {
     this.tabs('data','Reference',inspector,[['token','Token',token],['compendium','Compendium',this.compendium],['scene','Scene',scene]],'token');
     this.mountSpatialControls(this.groups.get('data').panels.get('scene'));
     this.mountLightControls(token,this.groups.get('data').panels.get('scene'));
+    this.mountMapTools();
     this.groups.get('data').buttons.get('scene').setAttribute('data-dm','');
     this.campaignTrigger=button('Campaign',()=>{
       document.body.classList.toggle('campaign-open');document.body.classList.remove('panels-open');
@@ -93,15 +95,16 @@ export class Slates {
     const walls=el('details','inspector-section wall-controls');walls.setAttribute('data-dm','');this.wallsSection=walls;
     walls.append(el('summary','','Walls'));
     const label=el('label','field','Wall tool');this.wallMode=el('select');this.wallMode.id='wall-mode';
-    for(const [value,title] of [['','Select (locked)'],['line','Line'],['room','Room'],['polyline','Polyline'],['edit','Edit']]){const option=el('option','',title);option.value=value;this.wallMode.append(option);}label.append(this.wallMode);walls.append(label);
+    for(const [value,title] of [['','Select (locked)'],['line','Line'],['room','Room'],['polyline','Polyline'],['edit','Edit'],['erase','Erase wall'],['door','Cut door']]){const option=el('option','',title);option.value=value;this.wallMode.append(option);}label.append(this.wallMode);walls.append(label);
     this.wallMode.onchange=()=>{this.board.setWallMode(this.wallMode.value || null);};
+    const edits=el('div','button-row');this.wallErase=button('Erase wall',()=>this.board.setWallMode('erase'));this.wallDoor=button('Cut door',()=>this.board.setWallMode('door'));edits.append(this.wallErase,this.wallDoor);walls.append(edits);
     const free=el('label','check-field');this.wallFree=el('input');this.wallFree.type='checkbox';this.wallFree.id='wall-free';free.append(this.wallFree,document.createTextNode('Free placement (or Alt)'));walls.append(free);
     this.wallFree.onchange=()=>{this.board.wallFree=this.wallFree.checked;};
     const actions=el('div','button-row');this.wallFinish=button('Finish',()=>this.board.wallResult(this.board.wallTools.finish()));this.wallCancel=button('Cancel',()=>this.board.setWallMode(null));
     actions.append(this.wallFinish,this.wallCancel);walls.append(actions);this.wallSelection=el('p','field-note');this.wallStatus=el('p','field-note');this.wallStatus.setAttribute('role','status');
     this.wallDelete=button('Delete selected edge',()=>this.board.wallResult(this.board.wallTools.deleteSelected()),'text-button danger');walls.append(this.wallSelection,this.wallDelete,this.wallStatus);scene.append(walls);
     walls.addEventListener('toggle',()=>{if(!walls.open)this.board.setWallMode(null);});
-    this.board.onWallChange=state=>this.renderWallControls(state);
+    this.board.onWallChange=state=>{this.renderWallControls(state);this.renderMapTools(state);};
     this.routeStrip=el('div','route-strip');this.routeStrip.hidden=true;this.routeStrip.setAttribute('aria-label','Planned route');
     this.routeStatus=el('span');this.routeStatus.setAttribute('role','status');this.routeMove=button('Move',()=>this.board.submitRoute(),'button primary');this.routeCancel=button('Cancel',()=>{this.board.cancelRoute();this.board.canvas.focus();});
     this.routeStrip.append(this.routeStatus,this.routeMove,this.routeCancel);this.board.canvas.parentElement.append(this.routeStrip);
@@ -111,14 +114,51 @@ export class Slates {
   renderWallControls(state=this.board?.wallTools?.getState()){
     if(!this.wallsSection)return;const dm=this.getView()?.self.role==='dm',disabled=!dm || !this.connected || !!state?.pending;
     this.wallsSection.hidden=!dm;this.wallMode.value=state?.mode || '';this.wallMode.disabled=disabled;this.wallFree.disabled=disabled;
+    for(const [node,mode] of [[this.wallErase,'erase'],[this.wallDoor,'door']]){node.disabled=disabled;node.setAttribute('aria-pressed',String(state?.mode===mode));}
     this.wallFinish.hidden=state?.mode!=='polyline';this.wallFinish.disabled=disabled || !state?.canFinish;this.wallCancel.disabled=disabled || !state?.mode;
     const wall=state?.selectedWall;this.wallSelection.textContent=wall?'Selected edge: '+wall.a.x+', '+wall.a.y+' → '+wall.b.x+', '+wall.b.y:'';
     this.wallDelete.hidden=!wall;this.wallDelete.disabled=disabled || state?.mode!=='edit';
-    this.wallStatus.textContent=state?.pending?'Saving wall…':state?.draft?.reason || (state?.mode==='edit'?'Select an edge, then drag an endpoint.':state?.mode==='polyline'?'Click to add corners, then Finish.':'');
+    this.wallStatus.textContent=state?.pending?'Saving wall…':state?.draft?.reason || (state?.mode==='edit'?'Select an edge, then drag an endpoint.':state?.mode==='erase'?'Click or tap an edge to erase it.':state?.mode==='door'?'Tap an edge for a one-cell door, or drag along it to choose the opening.':state?.mode==='polyline'?'Click to add corners, then Finish.':'Choose Erase wall or Cut door to open an existing boundary.');
   }
   renderRouteControls(state=this.board?.getRouteState?.()){
     if(!this.routeStrip)return;this.routeStrip.hidden=!state?.planning && !state?.pending;this.routeStatus.textContent=state?.pending?'Moving…':state?.label || 'Click the map to add waypoints.';
     this.routeMove.disabled=!this.connected || !state?.canSubmit;this.routeCancel.disabled=!!state?.pending;
+  }
+  mountMapTools(){
+    const board=this.board;
+    this.editStrip=el('div','map-edit-strip');this.editStrip.hidden=true;
+    board.canvas.parentElement.append(this.editStrip);
+    const row=el('div','map-edit-row');
+    this.quickWall=el('select');this.quickWall.setAttribute('aria-label','Active wall tool');
+    for(const option of this.wallMode.options)if(option.value)this.quickWall.append(option.cloneNode(true));
+    this.quickWall.onchange=()=>board.setWallMode(this.quickWall.value);
+    this.quickFinish=button('Finish line',()=>board.wallResult(board.wallTools.finish()));
+    this.quickDelete=button('Delete edge',()=>board.wallResult(board.wallTools.deleteSelected()));
+    const lamp=this.quickLamp=el('label','map-lamp-range','Radius');
+    const input=el('input');input.type='number';input.min='0.1';input.max='999999';input.step='any';input.value=String(board.lightRange);input.required=true;
+    input.onchange=()=>{if(input.checkValidity())board.lightRange=input.valueAsNumber;else input.value=String(board.lightRange);};
+    lamp.append(input,document.createTextNode('ft'));
+    const done=()=>{board.tool='select';board.canvas.focus({preventScroll:true});};
+    row.append(this.quickWall,this.quickFinish,this.quickDelete,lamp,button('Done',done,'button primary'));
+    this.editHint=el('div','map-edit-hint');this.editStrip.append(row,this.editHint);
+    this.editStrip.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();done();}});
+    $('map-wall-tool').onclick=()=>board.wallTools.mode?done():board.setWallMode('line');
+    board.onEditChange=()=>this.renderMapTools();
+  }
+  renderMapTools(wall=this.board?.wallTools?.getState()){
+    if(!this.editStrip)return;
+    const gm=this.getView()?.self.role==='dm' && this.connected,lighting=this.board.tool==='lights',mode=wall?.mode;
+    const walls=$('map-wall-tool');walls.disabled=$('map-light-tool').disabled=!gm;
+    walls.setAttribute('aria-pressed',String(!!mode));walls.classList.toggle('active',!!mode);
+    this.editStrip.hidden=!gm || !(lighting || mode);
+    if(this.editStrip.hidden)return;
+    this.quickWall.hidden=!mode;this.quickWall.value=mode || '';this.quickWall.disabled=!!wall?.pending;
+    this.quickFinish.hidden=mode!=='polyline';this.quickFinish.disabled=!wall?.canFinish;
+    this.quickDelete.hidden=mode!=='edit' || !wall?.selectedWall;this.quickDelete.disabled=!!wall?.pending;
+    this.quickLamp.hidden=!lighting;
+    this.editHint.textContent=lighting?'Click to place, drag to set radius, or drag a light to move it.':
+      mode==='line'?'Drag between two points. Hold Alt for free placement.':
+      mode==='room'?'Drag between opposite room corners.':this.wallStatus.textContent;
   }
   lightContext(){const view=this.getView(),scene=view?.scene;return JSON.stringify([this.board?.scopeKey,view?.id,view?.self.id,this.tools.getSelected(),scene?.mapAsset,scene?.width,scene?.height,scene?.gridSize,scene?.distancePerSquare,scene?.distanceUnit,scene?.spatialRevision]);}
   updateLightControls(){
@@ -138,9 +178,11 @@ export class Slates {
     this.sceneLights=el('details','inspector-section light-controls');this.sceneLights.id='scene-light-controls';this.sceneLights.setAttribute('data-dm','');
     this.sceneLights.append(el('summary','','Scene lighting'));this.sceneLightRows=el('div');this.sceneLights.append(this.sceneLightRows);scene.append(this.sceneLights);
     this.lightTools=new LightTools({command:this.command,onChange:state=>this.renderLightControls(state)});
+    this.board.onLightDrop=(id,fields)=>this.lightAction(this.lightContext(),()=>id?this.lightTools.updateLight(id,fields):this.lightTools.addLight(fields));
   }
   renderLightControls(state=this.lightTools.getState()){
     const disabled=!state.connected || state.pending,context=this.lightContext();
+    const keepPrecise=this.lightRenderedContext===context && this.preciseLight?.open;
     this.lightRenderedContext=context;
     const number=(parent,title,value,{min=0,max=999999}={})=>{
       const label=el('label','field',title),input=el('input');input.type='number';input.min=min;input.max=max;input.step='any';input.value=value==null?'':String(value);input.required=true;
@@ -174,7 +216,8 @@ export class Slates {
     ambient.onchange=()=>{const value=ambient.value;return this.lightAction(context,()=>this.lightTools.setAmbient(value));};ambientLabel.append(ambient);
     const forms=state.lights.map((light,index)=>{
       const form=el('form','scene-light-form');form.dataset.lightId=light.id;form.append(el('h4','','Scene light '+(index+1)));
-      const position=el('div','field-row');form.append(position);
+      const precision=el('details','precise-coordinates'),position=el('div','field-row');
+      precision.append(el('summary','','Exact position'),position);form.append(precision);
       const x=number(position,'Light '+(index+1)+' X (px)',light.x,{max:this.getView().scene.width-1}),y=number(position,'Light '+(index+1)+' Y (px)',light.y,{max:this.getView().scene.height-1}),range=number(form,'Light '+(index+1)+' range (ft)',light.range,{min:.000001});
       const save=el('button','button secondary','Update light');save.type='submit';save.disabled=disabled;
       const remove=button('Delete light',()=>this.lightAction(context,()=>this.lightTools.deleteLight(light.id)),'text-button danger');remove.disabled=disabled;form.append(save,remove);
@@ -185,7 +228,16 @@ export class Slates {
     const x=number(position,'New light X (px)',Math.floor(scene.width/2),{max:scene.width-1}),y=number(position,'New light Y (px)',Math.floor(scene.height/2),{max:scene.height-1}),range=number(add,'New light range (ft)',null,{min:.000001});
     const submit=el('button','button secondary','Place light');submit.type='submit';submit.disabled=disabled;add.append(submit);
     add.onsubmit=event=>{event.preventDefault();if(![x,y,range].every(input=>input.reportValidity() && input.value.trim()!==''))return;return this.lightAction(context,()=>this.lightTools.addLight({x:Number(x.value),y:Number(y.value),range:Number(range.value)}));};
-    this.sceneLightRows.replaceChildren(ambientLabel,...forms,add);
+    const precise=el('details','precise-coordinates');precise.id='light-precise';
+    precise.open=!!keepPrecise;this.preciseLight=precise;
+    precise.append(el('summary','','Place by coordinates'),add);
+    const place=button('Place on map',()=>{
+      if(context!==this.lightContext() || !this.connected)return;
+      this.board.tool='lights';document.body.classList.remove('panels-open');
+      $('mobile-tools').setAttribute('aria-expanded','false');this.board.canvas.focus({preventScroll:true});
+    },'button primary full');place.disabled=disabled;
+    this.sceneLightRows.replaceChildren(ambientLabel,el('p','field-note','In darkness, lights and special senses determine what players see. Walls block light.'),
+      place,el('p','field-note','Click for a light or drag to choose its radius. Drag a light to move it.'),precise,...forms);
   }
   mountChat(log) {
     const form=el('form','chat-form'),label=el('label','field','Message the table'),input=el('textarea');
@@ -306,7 +358,14 @@ export class Slates {
         if(view.self.role!=='dm' && token.travelState?.turnLocked)throw new Error('Wait for this token’s initiative turn.');
         if(view.self.role!=='dm' && token.conditionState?.blocked)throw new Error('Cannot move: '+token.conditionState.reason+'.');
         const {x,y}=snapToken(scene,token,position);
-        if(await this.command({type:'token.move',id:source.id,x,y,...(this.board?.forceMovement && view.self.role==='dm'?{force:true}:{})}))this.selectToken(source.id);return;
+        const dm=view.self.role==='dm',force=dm && this.board?.forceMovement;
+        let destination={x,y};
+        if(!force && (scene.walls?.length || scene.fog?.enabled || scene.ambient==='darkness')){
+          const start={x:token.x,y:token.y,z:token.mobility?.z || 0};
+          const points=planRoute({scene,token,points:[start,{x,y,z:start.z}],dm,footprint:tokenRadius(scene,token),wallPassage:token.conditions?.some(row=>row.id==='ethereal')});
+          destination={points,expectedStart:start,expectedSpatialRevision:scene.spatialRevision};
+        }
+        if(await this.command({type:'token.move',id:source.id,...destination,...(force?{force:true}:{})}))this.selectToken(source.id);return;
       }
       if(view.self.role!=='dm')throw new Error('The GM places compendium templates.');
       const references=await loadReferences();let stats,name;
@@ -340,7 +399,7 @@ export class Slates {
     this.partyReports?.render(connected);
     this.updateLightControls();
     const dm=view.self.role==='dm';this.chatInput.disabled=!connected;this.chatSend.disabled=!connected || !!this.chatBusy;
-    this.renderWallControls();this.renderRouteControls();
+    this.renderWallControls();this.renderRouteControls();this.renderMapTools();
     this.noteEditor.hidden=!dm;this.noteSave.disabled=!connected || !!this.noteBusy;
     for(const node of this.noteEditor.querySelectorAll('input,textarea,button'))node.disabled=!connected || !!this.noteBusy;
     const signature=JSON.stringify([dm,connected,this.noteBusy,view.scene.notes]);

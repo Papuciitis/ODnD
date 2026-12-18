@@ -71,7 +71,12 @@ function capsuleContact(a,b,wall,r){
   if(r===0)return segmentHit(a,b,wall.a,wall.b);
   const dx=wall.b.x-wall.a.x,dy=wall.b.y-wall.a.y,length=Math.hypot(dx,dy);
   const local=p=>({x:((p.x-wall.a.x)*dx+(p.y-wall.a.y)*dy)/length,y:(-(p.x-wall.a.x)*dy+(p.y-wall.a.y)*dx)/length});
-  const p=local(a),q=local(b),intervals=[stripInterval(p,q,length,r),circleInterval(p,q,0,0,r),circleInterval(p,q,length,0,r)].filter(Boolean);
+  const p=local(a),q=local(b);
+  // A GM may draw a wall over a token. Distance squared to a segment
+  // is convex, so a nonnegative initial slope cannot deepen the overlap.
+  const offset=p.x-Math.max(0,Math.min(length,p.x));
+  if(offset*offset+p.y*p.y<r*r && offset*(q.x-p.x)+p.y*(q.y-p.y)>=0)return null;
+  const intervals=[stripInterval(p,q,length,r),circleInterval(p,q,0,0,r),circleInterval(p,q,length,0,r)].filter(Boolean);
   if(!intervals.length)return null;
   const lo=Math.min(...intervals.map(row=>row[0])),hi=Math.max(...intervals.map(row=>row[1])),mid=(lo+hi)/2,x=p.x+(q.x-p.x)*mid,y=p.y+(q.y-p.y)*mid,nearest=Math.max(0,Math.min(length,x));
   // The capsule interior is blocked. A parallel boundary or a single-point graze is legal.

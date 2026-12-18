@@ -61,6 +61,7 @@ export function spatialDefaults(scene){
   scene.spatialRevision=whole(scene.spatialRevision ?? 0,0,Number.MAX_SAFE_INTEGER,'Spatial revision');
   if(scene.ambient!==undefined && !['daylight','darkness'].includes(scene.ambient))throw new RoomError('Choose daylight or darkness.');
   scene.ambient ??= 'daylight';
+  scene.revealMap=scene.revealMap===undefined?false:flag(scene.revealMap);
   if(scene.lights!==undefined && !Array.isArray(scene.lights))throw new RoomError('Scene lights must be a list.');
   if((scene.lights?.length || 0)>64)throw new RoomError('A scene supports up to 64 active lights.');
   scene.lights=(scene.lights || []).map(raw=>{
@@ -238,7 +239,7 @@ export function tokenFrom(raw,scene) {
 }
 export function initialScene() {
   const scene = {name:'The old watchtower',width:1600,height:1000,gridSize:50,showGrid:true,gridOpacity:.6,
-    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],spatialRevision:0,lights:[],ambient:'daylight',
+    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],spatialRevision:0,lights:[],ambient:'daylight',revealMap:false,
     fog:{enabled:true,revealed:[]},tokens:[],templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
   for (let y=7;y<18;y++) for (let x=0;x<14;x++) scene.fog.revealed.push(y*32+x);
   scene.tokens = [
@@ -470,6 +471,19 @@ export function applyCommand(room,actor,command,runtime={}) {
       if(!scene.walls.some(wall=>wall.id===command.id))throw new RoomError('That wall has already been removed.',404);
       scene.walls=scene.walls.filter(wall=>wall.id!==command.id);advanceSpatialRevision(scene);break;
     }
+    case 'wall.cut': {
+      checkSpatialRevision(scene,command);
+      if(Object.keys(command).some(key=>!['type','id','from','to','expectedSpatialRevision','requestId'].includes(key)))throw new RoomError('A wall cut accepts only its edge and opening.');
+      const index=scene.walls.findIndex(wall=>wall.id===command.id);if(index<0)throw new RoomError('That wall has already been removed.',404);
+      const from=numeric(command.from,0,1,'Opening start'),to=numeric(command.to,0,1,'Opening end');
+      if(from>=to)throw new RoomError('Choose an opening with length.');
+      const wall=scene.walls[index],at=t=>t===0?copy(wall.a):t===1?copy(wall.b):{x:wall.a.x+(wall.b.x-wall.a.x)*t,y:wall.a.y+(wall.b.y-wall.a.y)*t};
+      const a=at(from),b=at(to),same=(a,b)=>a.x===b.x && a.y===b.y,pieces=[];
+      if(same(a,b))throw new RoomError('Choose an opening with length.');
+      if(!same(wall.a,a))pieces.push({...wall,b:a});
+      if(!same(b,wall.b))pieces.push({...wall,id:pieces.length?uid():wall.id,a:b});
+      scene.walls=wallsFrom([...scene.walls.slice(0,index),...pieces,...scene.walls.slice(index+1)],scene);advanceSpatialRevision(scene);break;
+    }
     case 'token.condition': {
       const token=tokenById(room,command.id),action=command.action || 'add';
       if(action==='clear-all'){const before=copy(token.conditions);token.conditions=[];token.conditionsRevision++;Adventure.afterConditions(room,token,before);orderCombat(scene);break;}
@@ -543,6 +557,7 @@ export function applyCommand(room,actor,command,runtime={}) {
       break;
     }
     case 'fog.set': scene.fog.enabled=flag(command.enabled); break;
+    case 'fog.reveal-map': scene.revealMap=flag(command.enabled); break;
     case 'fog.paint': {
       if (!Array.isArray(command.cells) || command.cells.length>LIMITS.cells) throw new RoomError('Invalid fog brush stroke.');
       const reveal=flag(command.reveal), cells=new Set(scene.fog.revealed);
@@ -601,7 +616,7 @@ export function importedScene(raw) {
     showGrid:flag(raw.showGrid),gridOpacity:numeric(raw.gridOpacity ?? .6,.2,.9,'Grid contrast'),
     distancePerSquare:numeric(raw.distancePerSquare ?? 5,.01,10000,'Distance per square'),
     distanceUnit:raw.distanceUnit==='m'?'m':'ft',mapAsset:'sample',fog:{enabled:flag(raw.fog.enabled),revealed:[]},tokens:[],
-    templates:[],notes:[],walls:[],spatialRevision:0,lights:raw.lights,ambient:raw.ambient,combat:{active:false,order:[],index:0,round:1}};
+    templates:[],notes:[],walls:[],spatialRevision:0,lights:raw.lights,ambient:raw.ambient,revealMap:raw.revealMap,combat:{active:false,order:[],index:0,round:1}};
   if (cellCount(scene)>LIMITS.cells || raw.tokens.length>LIMITS.tokens || !Array.isArray(raw.fog.revealed) || raw.fog.revealed.length>LIMITS.cells) {
     throw new RoomError('The imported scene exceeds the table limits.');
   }

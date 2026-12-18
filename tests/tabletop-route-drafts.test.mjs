@@ -25,12 +25,95 @@ function fixture(t,{role='player',tiny=false,interactive=true}={}){
   const event=(x,y,extra={})=>({clientX:x,clientY:y,pointerId:1,button:0,preventDefault(){},...extra});
   return {board,commands,walls,errors,statuses,listeners,token,view,event,drag(x=125,y=25){board.down(event(token.x,token.y));board.move(event(x,y));board.up(event(x,y));},update(change){const next=structuredClone(board.view);change(next);board.setView(next);}};
 }
+test('middle-drag pans while cutting a door or planning a route without editing the map or drafting a waypoint',t=>{
+  const f=fixture(t,{role:'dm'}),b=f.board;
+  for(const tool of ['door','route']){
+    if(tool==='door')b.setWallMode('door');else b.beginRoute('token');
+    const start=b.camera.x;
+    b.down(f.event(200,150,{button:1}));b.move(f.event(225,150,{button:1}));b.up(f.event(225,150,{button:1}));
+    assert.equal(b.camera.x,start+25);assert.equal(f.walls.length,0);assert.equal(f.commands.length,0);
+    if(tool==='door')assert.equal(b.wallTools.mode,'door');else assert.equal(b.routeDraft.candidate,undefined);
+  }
+});
+test('dragging across a partition previews and submits the same open detour and lights only its travelled squares',async t=>{
+  const f=fixture(t),b=f.board;
+  f.update(v=>{v.scene.spatialRevision++;v.scene.walls=[{id:'door',a:{x:100,y:0},b:{x:100,y:100}}];v.scene.combat.active=false;});
+  b.down(f.event(25,25));b.move(f.event(175,25));
+  const route=b.getRouteState();assert.ok(route.canSubmit);assert.ok(route.points.some(p=>p.y>=125));
+  assert.ok(route.tiles.some(p=>p.x===100 && p.y===100));assert.ok(!route.tiles.some(p=>p.x===100 && p.y===0));
+  const dots=[];b.ctx.fillRect=(...values)=>dots.push(values);b.drawRouteTiles();
+  assert.ok(dots.some(([x,y])=>x>=100 && x<150 && y>=100 && y<150));
+  const index=b.routeIndex,query=index.query;let queries=0;
+  b.routeIndex={...index,query(...args){queries++;return query(...args);}};
+  for(let i=0;i<80;i++){b.move(f.event(175+i%10,25));b.drawRouteTiles();b.drawRoute();}
+  assert.equal(queries,0,'One snapped hover must not repeat pathfinding for each pointer event or paint.');
+  b.up(f.event(175,25));await Promise.resolve();assert.equal(f.commands.length,1);assert.deepEqual(f.commands[0].points,route.points);
+});
+test('dragging a listed token from the compendium into the same square uses the same legal detour',async t=>{
+  const f=fixture(t),b=f.board;
+  f.update(v=>{v.scene.spatialRevision++;v.scene.walls=[{id:'door',a:{x:100,y:0},b:{x:100,y:100}}];v.scene.combat.active=false;});
+  b.beginRoute();b.down(f.event(175,25));const preview=b.getRouteState();b.cancelRoute();
+  await Slates.prototype.place.call({connected:true,board:b,getView:()=>b.view,command:async action=>{f.commands.push(action);return b.view;},selectToken(){},notify:message=>f.errors.push(message)},{kind:'token',id:'token'},{x:175,y:25});
+  assert.deepEqual(f.errors,[]);assert.deepEqual(f.commands[0].points,preview.points);assert.equal(f.commands[0].expectedSpatialRevision,3);
+});
+test('arrow keys during wall or light editing leave the selected token and tool alone',t=>{
+  const f=fixture(t,{role:'dm'}),b=f.board,moves=[];b.onMove=(...args)=>moves.push(args);
+  b.setWallMode('door');b.keyboard(f.event(0,0,{key:'ArrowRight'}));
+  assert.equal(b.wallTools.mode,'door');b.tool='lights';b.keyboard(f.event(0,0,{key:'ArrowRight'}));
+  assert.equal(moves.length,0);
+});
+test('tile overlay follows the affordable prefix, skips diagonal grazes and uses half-size Tiny tiles',t=>{
+  const f=fixture(t),b=f.board;
+  f.update(v=>{v.scene.tokens[0].travelState.remaining=8;});
+  b.beginRoute();b.down(f.event(225,225));
+  assert.deepEqual(b.getRouteState().tiles,[{x:50,y:50,size:50}]);
+  const tiny=fixture(t,{tiny:true});tiny.board.beginRoute();tiny.board.down(tiny.event(62,17));
+  assert.deepEqual(tiny.board.getRouteState().tiles,[{x:25,y:0,size:25},{x:50,y:0,size:25}]);
+});
+test('Escape leaves a map editing mode and Delete acts only on a selected GM wall',async t=>{
+  const f=fixture(t,{role:'dm'}),b=f.board;
+  f.update(v=>{v.scene.spatialRevision++;v.scene.walls=[{id:'edge',a:{x:100,y:0},b:{x:100,y:200}}];});
+  b.setWallMode('edit');b.down(f.event(100,75));b.up(f.event(100,75));
+  b.keyboard(f.event(0,0,{key:'Delete'}));await Promise.resolve();assert.equal(f.walls.length,1);
+  b.keyboard(f.event(0,0,{key:'Escape'}));assert.equal(b.wallTools.getState().mode,null);
+  b.keyboard(f.event(0,0,{key:'Delete'}));assert.equal(f.walls.length,1);
+});
 test('ordinary drag previews canonical route without optimistic movement and submits once',async t=>{
   const f=fixture(t),b=f.board;b.down(f.event(25,25));b.move(f.event(124,29));
   assert.equal(f.commands.length,0);assert.equal(f.token.x,25);assert.equal(b.getRouteState().canSubmit,true);
   assert.deepEqual(b.getRouteState().points,[point(25,25),point(125,25)]);
   b.up(f.event(124,29));b.up(f.event(124,29));await Promise.resolve();
   assert.deepEqual(f.commands,[{id:'token',points:[point(25,25),point(125,25)],expectedSpatialRevision:2,expectedStart:point(25,25)}]);
+});
+test('only a connected GM can click for a light, drag out a radius, or drag an existing light',t=>{
+  const f=fixture(t,{role:'dm'}),b=f.board,actions=[];
+  b.onLightDrop=(id,fields)=>actions.push({id,fields});b.tool='lights';
+  b.down(f.event(125,75));b.up(f.event(125,75));
+  assert.deepEqual(actions,[{id:null,fields:{x:125,y:75,range:20}}]);
+  b.down(f.event(225,175));b.move(f.event(325,175));assert.equal(actions.length,1);
+  b.up(f.event(325,175));assert.deepEqual(actions[1],{id:null,fields:{x:225,y:175,range:10}});
+  f.update(v=>{v.scene.lights=[{id:'one',x:125,y:75,range:20}];});
+  b.down(f.event(126,75));b.move(f.event(176,125));b.up(f.event(176,125));
+  assert.deepEqual(actions[2],{id:'one',fields:{x:175,y:125}});
+  b.down(f.event(125,75));b.up(f.event(125,75));assert.equal(actions.length,3);
+  b.down(f.event(175,125));b.move(f.event(255,175));b.keyboard(f.event(0,0,{key:'Escape'}));b.up(f.event(255,175));
+  assert.equal(b.tool,'select');assert.equal(actions.length,3);assert.equal(f.commands.length,0);
+  for(const [role,enabled] of [['player',true],['dm',false]]){
+    const g=fixture(t,{role});g.board.onLightDrop=b.onLightDrop;g.board.enabled=enabled;g.board.tool='lights';
+    g.board.down(g.event(125,75));g.board.up(g.event(125,75));
+  }
+  assert.equal(actions.length,3);
+});
+test('light gestures convert metres and abandon replaced scenes, changed origins and off-map clicks',t=>{
+  const f=fixture(t,{role:'dm'}),b=f.board,actions=[];
+  f.update(v=>{v.scene.distanceUnit='m';v.scene.distancePerSquare=1.524;});
+  b.onLightDrop=(id,fields)=>actions.push({id,fields});b.tool='lights';
+  b.down(f.event(125,75));b.up(f.event(325,75));assert.equal(actions[0].fields.range,20);
+  b.down(f.event(-25,75));b.up(f.event(-25,75));
+  b.down(f.event(125,75));f.update(v=>{v.scene.mapAsset='next';v.scene.lights=[{id:'lamp',x:125,y:75,range:15}];});
+  b.up(f.event(175,75));b.tool='lights';
+  b.down(f.event(125,75));f.update(v=>{v.scene.lights[0].x=155;});b.up(f.event(225,75));
+  assert.equal(actions.length,1);
 });
 test('stationary click and a drag within the original canonical cell select without movement',t=>{
   const f=fixture(t);f.board.down(f.event(25,25));f.board.up(f.event(25,25));f.drag(29,28);assert.deepEqual(f.commands,[]);
