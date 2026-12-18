@@ -12,7 +12,8 @@ import {beginLight,lightDraft,LightOverlay} from './map-lights.mjs';
 import {senseLabels} from './spatial-sources.mjs';
 
 const outlineColours={aurasight:'#d19aff',lifesight:'#77efb0',bloodsense:'#ff828c',heatvision:'#ffac62',
-  websense:'#e5efff',woodsense:'#cced78',etherealsight:'#9bc9ff',movement:'#ffdf77'};
+  websense:'#e5efff',woodsense:'#cced78',etherealsight:'#9bc9ff',movement:'#ffdf77',
+  undeadsense:'#bfd7f2',electrolocation:'#79e2ff',weakness:'#ff9480'};
 function perceptionKey(key,view){
   if(!key)return;
   const {vision,perception,revealMap}=view.scene;

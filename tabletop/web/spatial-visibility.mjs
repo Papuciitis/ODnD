@@ -98,13 +98,14 @@ const visualKinds=new Set(['darkvision','darksight','truesight','lowlight','see-
 const sonar=new Set(['blindsight','echosight']);
 const terrain=new Set(['darkvision','darksight','truesight',...sonar]);
 const targetKeys={aurasight:'aura',lifesight:'living',heatvision:'warm',bloodsense:'blood',
-  movement:'moving',woodsense:'vegetation',websense:'web',scent:'scented'};
+  movement:'moving',woodsense:'vegetation',websense:'web',scent:'scented',
+  undeadsense:'undead',metalsense:'metal',electrolocation:'living',weakness:'wounded'};
 const hasCondition=(token,id)=>(token.conditions || []).some(row=>row?.id===id);
 // Earth contact is explicit: walk/climb at altitude zero, or burrowing. Flying/hovering/swimming never qualify.
 const grounded=token=>token.mobility?.mode==='burrow' || ['walk','climb'].includes(token.mobility?.mode ?? 'walk') && (token.mobility?.z ?? token.z ?? 0)===0;
 const constraintsAllow=(row,observer,target)=>!row.constraints?.imprecise &&
   (!(row.constraints?.hearing || row.kind==='echosight') || !hasCondition(observer,'deafened')) &&
-  (!row.constraints?.underwater || targetTraits(observer).underwater) &&
+  (!(row.constraints?.underwater || row.kind==='electrolocation') || targetTraits(observer).underwater) &&
   (!(row.constraints?.grounded || row.kind==='tremorsense') || grounded(observer) && (!target || grounded(target)));
 const within=(a,b,radius)=>Math.hypot(a.x-b.x,a.y-b.y)<=radius;
 const ambientFor=scene=>['darkness','dim','magical'].includes(scene.ambient)?scene.ambient:'daylight';
@@ -226,9 +227,9 @@ export function visionForActor(context,actor){
         if(targetKeys[row.kind] && !traits[targetKeys[row.kind]])continue;
         if(row.kind==='etherealsight' && !hasCondition(entity,'ethereal'))continue;
         if(row.kind==='woodsense' && !token.senseTraits?.vegetation || row.kind==='websense' && !token.senseTraits?.web)continue;
-        if(row.constraints?.underwater && !traits.underwater || (row.constraints?.grounded || row.kind==='tremorsense') && !grounded(entity))continue;
+        if((row.constraints?.underwater || row.kind==='electrolocation') && !traits.underwater || (row.constraints?.grounded || row.kind==='tremorsense') && !grounded(entity))continue;
         if(!los(token,entity))continue;
-        if(row.constraints?.imprecise || row.kind==='scent'){nearby.add(row.kind);continue;}
+        if(row.constraints?.imprecise || row.kind==='scent' || row.kind==='metalsense'){nearby.add(row.kind);continue;}
         if(!kind || row.kind==='aurasight')kind=row.kind;
       }
       if(kind)outlines.push({x:entity.x,y:entity.y,kind});

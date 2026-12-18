@@ -3,18 +3,20 @@ export const senseLabels=Object.freeze({
   aurasight:'Aura vision',blindsight:'Blindsight',echosight:'Echosight',tremorsense:'Tremorsense',
   lifesight:'Lifesight',heatvision:'Heat vision',scent:'Scent',bloodsense:'Blood sense',
   movement:'Movement detection',woodsense:'Woodsense',websense:'Web sense',etherealsight:'Ethereal sight',
-  mistsight:'Mist-sight','see-invisible':'See invisibility'
+  mistsight:'Mist-sight','see-invisible':'See invisibility',
+  electrolocation:'Electrolocation',undeadsense:'Dead-air sense',metalsense:'Metal detection',weakness:'Scent of weakness'
 });
 export const traitLabels=Object.freeze({
   aura:'Magical aura',living:'Living',warm:'Warm',scented:'Scented',blood:'Has blood',
   moving:'Moving',web:'On a connected web',vegetation:'On connected vegetation',
-  underwater:'Underwater',mist:'Obscured by mist'
+  underwater:'Underwater',mist:'Obscured by mist',undead:'Undead',metal:'Metal present',wounded:'Wounded'
 });
 export function targetTraits(token){
   const type=token.movementProfile?.traits?.creatureType || '';
   const living=!/\b(?:undead|construct)\b/i.test(type);
   return {aura:false,living,warm:living,scented:living,blood:living,moving:false,web:false,vegetation:false,
-    underwater:token.mobility?.mode==='swim',mist:false,...token.senseTraits};
+    underwater:token.mobility?.mode==='swim',mist:false,undead:/\bundead\b/i.test(type),metal:false,
+    wounded:token.hp<token.maxHp,...token.senseTraits};
 }
 export const isTorch=source=>source.kind==='light' && source.sourceType==='inventory' && source.activation==='manual' &&
   source.binding?.entryId==='["items","light arms","Torch"]';
@@ -168,20 +170,56 @@ function clauses(text){
   }
   parts.push(text.slice(start).trim());return parts.filter(Boolean);
 }
-/** Statblock senses are the only monster input; arbitrary traits never grant sight. */
+// Some statblocks put the range in an explicitly named sense trait. Only
+// read those traits' sensing clauses, never numbers in attacks or spell lists.
+const senseTraits=new Map([
+  ['Ethereal Sight',['etherealsight',/see into the Border Ethereal.*?within (\d+) ft/i]],
+  ['Dead-Air Sense',['undeadsense',/location of undead within (\d+) ft/i]],
+  ['Cloudvision',['mistsight',/^Within (\d+) ft.*sight ignores fog/i]],
+  ['Pit Senses',['heatvision',/body heat within (\d+) ft/i]],
+  ['Heat Vision',['heatvision',/heat-emitting creatures.*?within (\d+) ft/i]],
+  ['Metal Detection',['metalsense',/metal within (\d+) feet/i,{imprecise:true}]],
+  ['Ground Sense',['movement',/moving on the same ground within (\d+) ft/i,{grounded:true}]],
+  ['Detect Magic',['aurasight',/^Senses magic within (\d+) ft/i]],
+  ['Scent of Weakness',['weakness',/below its maximum HP within (\d+) ft/i]]
+]);
 export function monsterSpatialProfile(entry){
-  const raw=(entry?.details || entry)?.senses;
-  if(raw===undefined)return normalizeSpatialProfile();
+  const details=entry?.details || entry,raw=details?.senses===undefined?'':details.senses;
   if(typeof raw!=='string')throw new TypeError('Monster senses must be an explicit string.');
   if(raw.length>12000)throw new RangeError('Monster senses text is too long.');
-  const names=/\b(darkvision|darksight|true[- ]?sight|blindsight|echosight|echolocation|tremorsense|lifesight|aura[- ]?(?:sight|vision)|heat vision|infravision|low[- ]light vision|blood (?:sense|scent)|scent|movement detection|woodsense|web sense|ethereal sight|mist[- ]?sight|sees invisible creatures within|perfect vision in darkness)\b/i;
-  const parts=clauses(raw).flatMap(part=>part.split(/\s+and\s+/i));
-  const result={normalVision:!parts.some(part=>/^blind\b|\bblind\s+beyond\b/i.test(part)),automaticSenses:[],unresolved:[]},groups=new Map();
+  const names=/\b(darkvision|darksight|true[- ]?sight|blindsight|echosight|echolocation|electrolocation|tremorsense|lifesight|aura[- ]?(?:sight|vision)|heat vision|infravision|low[- ]light vision|blood (?:sense|scent)|scent|movement detection|woodsense|web sense|ethereal sight|mist[- ]?sight|sees invisible creatures within|perfect vision in darkness)\b/i;
+  const parts=clauses(raw).flatMap(part=>part.split(/\s+and\s+(?!connected ground\b)/i));
+  const result={normalVision:!parts.some(part=>/^blind\b|\bblind\s+beyond\b/i.test(part)),automaticSenses:[],activatableSenses:[],unresolved:[]},groups=new Map();
+  const grant=(kind,value,c={})=>{
+    if(!Number.isFinite(value) || value<0 || value>999999)return;
+    const row={kind,range:{mode:'feet',feet:value},...(Object.keys(c).length?{constraints:c}:{})},key=groupKey(row);
+    if(!groups.has(key) || groups.get(key).range.feet<value)groups.set(key,row);
+  };
+  for(const trait of Array.isArray(details?.traits)?details.traits:[]){
+    const name=trait?.name,description=trait?.description;
+    if(typeof description!=='string')continue;
+    const spec=senseTraits.get(name),distance=spec?.[1].exec(description)?.[1];
+    if(distance && +distance<=999999)grant(spec[0],+distance,spec[2]);
+    if((name==='Web Sense' || name==='Web Sense and Walker') && /touching a web/i.test(description) && !/web sense/i.test(raw))parts.push('Web sense');
+    if((name==='Shadow Sight' || name==="Death's Sight") && /magical darkness doesn't impede .*darkvision/i.test(description)){
+      const feet=/\bdarkvision (\d+) ft/i.exec(raw)?.[1];if(feet)grant('darksight',+feet);
+    }
+    if(name==='Eagle Eye' && /dim light does not impose/i.test(description)){
+      const miles=/sight to (\d+) mile/i.exec(raw)?.[1];if(miles)grant('lowlight',+miles*5280);
+    }
+    if(name==='Tremorsense' && /stationary.*root itself/i.test(description)){
+      const feet=/sense creatures up to (\d+) ft/i.exec(description)?.[1],id='monster-rooted-tremorsense';
+      if(feet)result.activatableSenses.push({id,activationId:id,kind:'tremorsense',range:{mode:'feet',feet:+feet},constraints:{grounded:true},
+        operation:'grant',activation:'manual',sourceName:'Rooted tremorsense',sourceType:'feature'});
+    }
+  }
+  const hasTraitSense=kind=>[...groups.values()].some(row=>row.kind===kind);
   for(const clause of parts){
     const match=names.exec(clause);
     const label=clause.slice(0,240);
     if(!match || /\b(?:no|not|without)\s*$/i.test(clause.slice(0,match.index))){
-      if(!/^passive\s+perception\s+\d+\.?$/i.test(clause))result.unresolved.push({label,reason:'unsupported-or-limited-sense'});
+      if(/^(?:passive\s+perception\b|none$|blind$)/i.test(clause) || hasTraitSense('lowlight') && /^sight to \d+ mile/i.test(clause))continue;
+      result.unresolved.push({label,reason:'unsupported-or-limited-sense'});
       continue;
     }
     const word=match[1].toLowerCase().replace(/[- ]/g,'');
@@ -193,10 +231,9 @@ export function monsterSpatialProfile(entry){
     if(kind==='echosight' || /requires?\s+hearing|hearing[- ]based|hearing only/i.test(clause))c.hearing=true;
     if(kind==='tremorsense' || /ground\s+contact|grounded/i.test(clause))c.grounded=true;
     if(kind==='scent' || /imprecise/i.test(clause))c.imprecise=true;
-    if(/underwater/i.test(clause))c.underwater=true;
+    if(kind==='electrolocation' || /underwater/i.test(clause))c.underwater=true;
     if(printed && Number.isFinite(value) && value>=0 && value<=999999){
-      const row={kind,range:{mode:'feet',feet:value},...(Object.keys(c).length?{constraints:c}:{})},key=groupKey(row);
-      if(!groups.has(key) || groups.get(key).range.feet<row.range.feet)groups.set(key,row);
+      if(kind!=='bloodsense' || !hasTraitSense('weakness'))grant(kind,value,c);
     }else{
       const mode=/unlimited|unbounded|infinite/i.test(clause)?'unbounded':'unknown',id=JSON.stringify(['monster-senses',kind,clause]);
       result.unresolved.push({id,activationId:id,kind,range:{mode},operation:'grant',activation:'automatic',sourceName:'Monster senses',sourceType:'feature',...(Object.keys(c).length?{constraints:c}:{}),label,reason:printed?'invalid-range':mode+'-range'});

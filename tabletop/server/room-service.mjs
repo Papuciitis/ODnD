@@ -251,8 +251,9 @@ export class RoomService {
   exportCampaign(key) {
     return this.run(async()=>{
       const room=await this.read();requireDM(await this.actor(room,key));
-      const backup=await this.campaignBackup(room);backup.exploration={};
-      for(const id of explorationPlayers(room)){const mask=await this.storage.get(explorationKey(explorationEpoch(room),id));if(mask)backup.exploration[id]=mask;}
+      const backup=await this.campaignBackup(room),ids=explorationPlayers(room);
+      if(ids.length)backup.exploration={};
+      for(const id of ids){const mask=await this.storage.get(explorationKey(explorationEpoch(room),id));if(mask)backup.exploration[id]=mask;}
       this.validateBackup(backup,room);return backup;
     });
   }

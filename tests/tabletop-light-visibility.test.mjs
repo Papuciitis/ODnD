@@ -32,6 +32,24 @@ test('dim, darkness and magical darkness distinguish lighting, darkvision, darks
   s.walls=[wall];b.x=120;a.grantedSenses={echosight:200};assert.equal(prepare(s).canSeeEntity(b),false);
 });
 
+test('electrolocation needs two underwater bodies and a living target, metal gives only a cue and undead have a separate signature',()=>{
+  const a=token('a','A',20,50,{grantedSenses:{electrolocation:20}}),b=token('b','B',40,50),s=scene({ambient:'darkness',tokens:[a,b]});
+  const see=()=>prepare(s).perception();
+  a.senseTraits={underwater:true};assert.deepEqual(see().outlines,[]);
+  b.senseTraits={underwater:true};assert.deepEqual(see().outlines,[{...p(40,50),kind:'electrolocation'}]);
+  assert.equal(prepare(s).canSeeEntity(b),false);assert.equal(prepare(s).canSeePoint(b),false);
+  a.senseTraits.underwater=false;assert.equal(prepare(s).perception,null,'A dry observer has no active detector');
+  a.senseTraits.underwater=true;b.movementProfile={traits:{creatureType:'Medium undead'}};assert.deepEqual(see().outlines,[]);
+  a.grantedSenses={undeadsense:20};assert.equal(see().outlines[0].kind,'undeadsense');
+  b.senseTraits.undead=false;assert.deepEqual(see().outlines,[]);
+  a.grantedSenses={metalsense:20};b.senseTraits.metal=true;
+  assert.deepEqual(see(),{outlines:[],nearby:['metalsense']});
+  b.hidden=true;assert.deepEqual(see(),{outlines:[],nearby:[]});
+  b.hidden=false;a.grantedSenses={weakness:20};b.hp=5;b.maxHp=5;
+  assert.deepEqual(see().outlines,[]);b.hp=4;assert.equal(see().outlines[0].kind,'weakness');
+  b.senseTraits.wounded=false;assert.deepEqual(see().outlines,[]);
+});
+
 test('target-specific senses require qualifying bodies, same contact, unblocked LOS and revealed squares',()=>{
   const a=token('a','A',20,50),b=token('b','B',40,50),s=scene({ambient:'darkness',tokens:[a,b]});
   for(const [kind,key] of Object.entries({aurasight:'aura',heatvision:'warm',lifesight:'living',bloodsense:'blood',movement:'moving',woodsense:'vegetation',websense:'web'})){

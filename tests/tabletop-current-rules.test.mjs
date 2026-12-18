@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {characterStats,updateCharacterResources} from '../tabletop/web/resources.mjs';
 import {RoomService,MemoryStore} from '../tabletop/server/room-service.mjs';
+import {monsterSpatialProfile} from '../tabletop/web/spatial-sources.mjs';
 
 test('built tabletop loads typed vision after checks and derives only eligible carried capabilities',async()=>{
   const keys=['fetch','document','CharacterVision'],originals=Object.fromEntries(keys.map(key=>[key,globalThis[key]])),loaded=[];
@@ -39,6 +40,20 @@ test('built tabletop loads typed vision after checks and derives only eligible c
     monk.build.choices[group.id].push(oracle.id);
     assert.deepEqual(ranges(),{aurasight:45,echosight:140});
     monk.build.choices[group.id]=[];assert.equal(projected().normalVision,true);
+    const monsters=current.find(section=>section.key==='monsters').entries;
+    const profileFor=name=>monsterSpatialProfile(monsters.find(entry=>entry.name===name));
+    const feet=(name,kind)=>profileFor(name).automaticSenses.find(row=>row.kind===kind)?.range.feet;
+    for(const entry of monsters)assert.doesNotThrow(()=>monsterSpatialProfile(entry),entry.name);
+    for(const [name,kind,range] of [
+      ['Goblin Shark','electrolocation',20],['Great Iron','metalsense',240],['Giant Pit Viper','heatvision',30],
+      ['Undead-Quelling Crystal Breather','undeadsense',60],['Forest Trapper','movement',20],
+      ['Mageripper Swarm','aurasight',30],['Death Giant','darksight',120],['Nightshade Zombie','darksight',60],
+      ['Barrow Wraith','etherealsight',60],['Snow Elf Scout','mistsight',60],['Stormcrowned Sky Titan','lowlight',5280]
+    ])assert.equal(feet(name,kind),range,name);
+    assert.ok(profileFor('Giant Black Widow Spider').unresolved.some(row=>row.kind==='websense' && row.range.mode==='unknown'));
+    const lizard=profileFor('Bark Lizard');
+    assert.ok(!lizard.automaticSenses.some(row=>row.kind==='tremorsense'));
+    assert.ok(lizard.activatableSenses.some(row=>row.kind==='tremorsense' && row.range.feet===60));
     const catalog=[{key:'items',entries:[{entryId:'runtime-lamp',name:'Runtime lamp',group:'Tools',details:{},automation:{
       choices:[],effects:[],grants:[],baseGrants:[],vision:[
         {key:'lamp-light',kind:'light',range:{mode:'feet',feet:25},operation:'grant',activation:'manual',activationKey:'lamp-on'},

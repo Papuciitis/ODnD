@@ -275,7 +275,9 @@ identified constructs and undead. The GM can override these defaults.
 | Aura vision | A violet outline for GM-marked magical auras. |
 | Heat, life, blood, movement and ethereal senses | An outline for warm, living, blood-bearing, marked moving or ethereal targets respectively. |
 | Web sense and woodsense | Outlines when both creatures have the corresponding connected web or vegetation trait. |
-| Scent and imprecise detection | A nearby cue without a location, name or count. |
+| Electrolocation | Living targets when both tokens are underwater. |
+| Dead-air sense and scent of weakness | Outlines for undead and wounded creatures respectively. Wounded follows current HP unless the GM overrides it. |
+| Scent, metal detection and imprecise detection | A nearby cue without a location, name or count. |
 | See invisibility and mist-sight | Sight of otherwise visible targets through invisibility or GM-marked mist respectively. |
 
 These are tabletop display conventions. Opaque walls, closed doors, manual
