@@ -1,5 +1,5 @@
 import {tokenGridStep} from './grid.mjs';
-import {createSpatialIndex,firstWallContact} from './spatial-geometry.mjs';
+import {sceneIndex,firstWallContact} from './spatial-geometry.mjs';
 import {routeCells} from './route-preview.mjs';
 
 const EPS=1e-8,MAX_POINTS=256,MAX_VISITS=16384,MAX_EDGES=131072;
@@ -34,7 +34,7 @@ export function planRoute({scene,token,points,index,metric=scene?.adventure?.met
     return {x:point.x,y:point.y,z:point.z ?? 0};
   });
   if(force || anchors.length===1)return anchors;
-  const geometry=wallPassage?null:index ?? createSpatialIndex({walls:scene.walls ?? [],bounds:scene,revision:scene.geometryRevision ?? 0});
+  const geometry=wallPassage?null:index ?? sceneIndex(scene);
   const revealed=!dm && scene.fog?.enabled?new Set(scene.fog.revealed ?? []):null;
   const clear=(a,b)=>!(geometry && firstWallContact(geometry,{from:a,to:b,radius:footprint})) && (!revealed || routeCells(a,b,scene).every(id=>revealed.has(id)));
   const step=tokenGridStep(scene,token),tiny=token.size<1;

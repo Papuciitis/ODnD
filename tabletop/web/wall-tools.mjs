@@ -1,6 +1,6 @@
-import {normalizeWalls} from './spatial-geometry.mjs';
+import {normalizeWalls,wallPoint} from './spatial-geometry.mjs';
 
-const MODES=new Set(['line','room','polyline','edit','erase','door']);
+const MODES=new Set(['line','room','polyline','edit','erase','door','place-door']);
 const copy=value=>structuredClone(value);
 const same=(a,b)=>a?.x===b?.x && a?.y===b?.y;
 const wallCopy=wall=>wall?{id:wall.id,...(wall.groupId!==undefined?{groupId:wall.groupId}:{}),a:{x:wall.a.x,y:wall.a.y},b:{x:wall.b.x,y:wall.b.y}}:null;
@@ -10,7 +10,6 @@ const fraction=(point,wall)=>{
   const dx=wall.b.x-wall.a.x,dy=wall.b.y-wall.a.y;
   return Math.max(0,Math.min(1,((point.x-wall.a.x)*dx+(point.y-wall.a.y)*dy)/(dx*dx+dy*dy)));
 };
-const wallPoint=(wall,t)=>t===0?copy(wall.a):t===1?copy(wall.b):{x:wall.a.x+(wall.b.x-wall.a.x)*t,y:wall.a.y+(wall.b.y-wall.a.y)*t};
 function edgeDistance(point,wall){
   const dx=wall.b.x-wall.a.x,dy=wall.b.y-wall.a.y,t=Math.max(0,Math.min(1,((point.x-wall.a.x)*dx+(point.y-wall.a.y)*dy)/(dx*dx+dy*dy)));
   return distance(point,{x:wall.a.x+t*dx,y:wall.a.y+t*dy});
@@ -46,9 +45,13 @@ export class WallTools {
     if(this.destroyed)return;
     this.mode=this.allowed() && MODES.has(mode)?mode:null;this.resetDraft();this.selectedId=null;this.emit();
   }
-  point(raw,{free=false}={}){
+  point(raw,{free=false,tolerance=0}={}){
     const scene=this.view.scene;
     if(free || !Number.isFinite(raw?.x) || !Number.isFinite(raw?.y) || raw.x<0 || raw.y<0 || raw.x>scene.width || raw.y>scene.height)return {x:raw?.x,y:raw?.y};
+    if(this.mode==='place-door'){
+      const snap=this.hit(raw,tolerance);
+      if(snap?.endpoint)return copy(snap.wall[snap.endpoint]);
+    }
     return {x:Math.min(scene.width,Math.round(raw.x/scene.gridSize)*scene.gridSize),y:Math.min(scene.height,Math.round(raw.y/scene.gridSize)*scene.gridSize)};
   }
   draft(points=this.points){
@@ -63,7 +66,7 @@ export class WallTools {
     try{
       if(!segments.length)throw new RangeError('Draw a wall with length.');
       if(this.overflow || segments.length>32)throw new RangeError('Draw at most 32 wall segments at a time.');
-      if(this.mode!=='edit' && this.view.scene.walls.length+segments.length>512)throw new RangeError('Use at most 512 scene wall segments.');
+      if(this.mode!=='edit' && this.view.scene.walls.length+(this.view.scene.doors?.length || 0)+segments.length>512)throw new RangeError('Use at most 512 wall and door segments.');
       normalizeWalls({walls:segments.map((row,index)=>({id:String(index),...row})),bounds:this.view.scene});
     }catch(error){reason=error.message;}
     return copy({points,segments,valid:reason===null,reason});
@@ -85,7 +88,7 @@ export class WallTools {
     if(!same(b,wall.b))segments.push({a:b,b:copy(wall.b)});
     try{
       if(!Number.isFinite(from) || !Number.isFinite(to) || same(a,b))throw new RangeError('Choose an opening with length.');
-      if(this.view.scene.walls.length-1+segments.length>512)throw new RangeError('Delete an edge before splitting a 512-edge scene.');
+      if(this.view.scene.walls.length+(this.view.scene.doors?.length || 0)+segments.length>512)throw new RangeError('Delete an edge before splitting a 512-edge scene.');
       normalizeWalls({walls:segments.map((row,index)=>({id:String(index),...row})),bounds:this.view.scene});
     }catch(error){reason=error.message;}
     return copy({points:[a,b],segments,cut:{id:wall.id,from,to,a,b},valid:reason===null,reason});
@@ -148,7 +151,7 @@ export class WallTools {
     if(this.mode==='door'){
       this.cutTo=fraction(raw,this.wall());this.cutFree=this.cutFree || !!options?.free;this.gesture=false;
       const draft=this.draft();if(!draft?.valid){this.emit();return null;}
-      return this.submit({type:'wall.cut',id:draft.cut.id,from:draft.cut.from,to:draft.cut.to,expectedSpatialRevision:this.view.scene.spatialRevision});
+      return this.submit({type:'wall.cut',id:draft.cut.id,from:draft.cut.from,to:draft.cut.to,asDoor:true,expectedSpatialRevision:this.view.scene.spatialRevision});
     }
     if(this.mode==='edit'){
       const endpoint=this.editEndpoint;this.gesture=false;this.editEndpoint=null;
@@ -162,6 +165,7 @@ export class WallTools {
     this.points[1]=point;
     const draft=this.draft();
     if(!draft?.valid){this.cancel();return null;}
+    if(this.mode==='place-door')return this.submit({type:'door.add',...draft.segments[0],expectedSpatialRevision:this.view.scene.spatialRevision});
     return this.submit({type:'walls.add',segments:draft.segments});
   }
   async finish(){

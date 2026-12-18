@@ -317,6 +317,78 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       await player.context.close();await context.close();
     });
 
+    await family('Native persistent door closes movement, sight and light, then reopens from its map button',async()=>{
+      const room=await create('Spatial persistent door');
+      await command(room,room.key,{type:'walls.add',segments:[{a:{x:350,y:0},b:{x:350,y:600}}]});
+      await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});
+      await command(room,room.key,{type:'light.add',x:125,y:325,range:60});
+      // The right-side owned observer has ordinary LOS to the sampled terrain
+      // and target. With no right-side light/sense, darkness after closing
+      // therefore proves light clipping, rather than only left-side LOS loss.
+      const observerView=await command(room,room.key,{type:'token.add',token:{name:'Door right-side observer',ownerId:room.playerId,x:625,y:325}});
+      const observerId=observerView.scene.tokens.find(token=>token.name==='Door right-side observer').id;
+      const targetView=await command(room,room.key,{type:'token.add',token:{name:'Door far-side target',kind:'monster',x:525,y:325}});
+      const targetId=targetView.scene.tokens.find(token=>token.name==='Door far-side target').id;
+      const dm=await pageFor(room),player=await pageFor(room,room.playerKey,'player'),sent=captureCommands(player.page);
+      assert.equal(await player.page.locator('.map-door').count(),0,'Players must not receive GM door controls.');
+      assert(!await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(token=>token.id===id),targetId));
+      await panel(dm.page,'scene');await details(dm.page,'details.wall-controls');
+      await dm.page.locator('details.wall-controls').getByRole('button',{name:'Cut door',exact:true}).click();
+      await clickMap(dm.page,350,325);
+      await dm.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.doors?.length===1 && globalThis.qaMainBoard.view.scene.doors[0].open===true);
+      const opened=await state(room),door=clone(opened.scene.doors[0]),remainingWalls=clone(opened.scene.walls);
+      assert.deepEqual({a:door.a,b:door.b,open:door.open},{a:{x:350,y:300},b:{x:350,y:350},open:true});
+      assert.equal(remainingWalls.length,2,'A persistent door is separate from the two retained ordinary wall edges.');
+      await settled(player.page,opened.revision);
+      const publicVision=await player.page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision);
+      assert.equal(publicVision.observers.length,2);assert.equal(publicVision.senses.length,0);
+      assert(await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(token=>token.id===id),targetId));
+      assert.deepEqual(await canvasPixel(player.page,475,325),blue,'The open doorway must pass the left-side light to the right-side observer.');
+      // Keep the native map button active only in ordinary Select mode. Its
+      // midpoint is clear of token bodies, labels and the chosen pixel sample.
+      await dm.page.locator('#map-canvas').focus();await dm.page.keyboard.press('Escape');
+      assert.equal(await dm.page.locator('#wall-mode').inputValue(),'');
+      const control=dm.page.locator('.map-door[data-door-id="'+door.id+'"]');await control.waitFor({state:'visible'});
+      assert.equal(await control.evaluate(node=>node.tagName),'BUTTON');
+      await select(player.page,room.tokenId);
+      await drag(player.page,{x:125,y:325},{x:425,y:325},{release:false});
+      assert.equal(await player.page.evaluate(()=>globalThis.qaMainBoard.getRouteState().canSubmit),true,'An initially open door must allow a native crossing preview.');
+      await player.page.mouse.up();
+      await player.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.tokens.find(token=>token.id===id)?.x===425,room.tokenId);await motionSettled(player.page);
+      assert.deepEqual(await position(room,room.tokenId),{x:425,y:325});
+      await drag(player.page,{x:425,y:325},{x:125,y:325});
+      await player.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.tokens.find(token=>token.id===id)?.x===125,room.tokenId);await motionSettled(player.page);
+      await dm.page.getByRole('button',{name:'Close door',exact:true}).click();
+      await dm.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.doors.find(door=>door.id===id)?.open===false,door.id);
+      const closed=await state(room);await settled(player.page,closed.revision);
+      assert.deepEqual(closed.scene.walls,remainingWalls,'Closing must retain the ordinary wall pieces and persistent door identity.');
+      assert.deepEqual(closed.scene.doors.map(({id,a,b,open})=>({id,a,b,open})),[{...door,open:false}]);
+      const closedPlayer=await player.page.evaluate(()=>({ids:globalThis.qaMainBoard.view.scene.tokens.map(token=>token.id),vision:globalThis.qaMainBoard.view.scene.vision}));
+      assert(!closedPlayer.ids.includes(targetId),'Closing must remove the unlit far-side target from the connected player projection.');
+      assert(closedPlayer.ids.includes(observerId) && closedPlayer.vision.observers.some(observer=>observer.x===625 && observer.y===325),'The right observer must remain, so this is not an absent-observer darkness check.');
+      assert.notDeepEqual(await canvasPixel(player.page,475,325),blue,'The closed door must block illumination despite the right observer having clear same-side LOS.');
+      assert.equal(await player.page.locator('.map-door').count(),0);
+      await dm.page.getByRole('button',{name:'Open door',exact:true}).waitFor();
+      await dm.page.screenshot({path:path.join(output,'door-closed-gm.png')});
+      const beforeBlocked=await position(room,room.tokenId),moveCount=sent.filter(row=>row.type==='token.move').length;
+      await drag(player.page,beforeBlocked,{x:425,y:325},{release:false});
+      const blocked=await player.page.evaluate(()=>globalThis.qaMainBoard.getRouteState());assert.equal(blocked.canSubmit,false);assert.match(blocked.label,/wall/i);
+      await player.page.mouse.up();assert.deepEqual(await position(room,room.tokenId),beforeBlocked);
+      assert.equal(sent.filter(row=>row.type==='token.move').length,moveCount,'A closed full-map barrier cannot submit a route through the door.');
+      await dm.page.getByRole('button',{name:'Open door',exact:true}).click();
+      await dm.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.doors.find(door=>door.id===id)?.open===true,door.id);
+      const reopened=await state(room);await settled(player.page,reopened.revision);
+      assert.deepEqual(reopened.scene.walls,remainingWalls);assert.deepEqual(reopened.scene.doors,[door]);
+      assert(await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(token=>token.id===id),targetId));
+      assert.deepEqual(await canvasPixel(player.page,475,325),blue,'Reopening must restore the real illuminated canvas.');
+      await drag(player.page,beforeBlocked,{x:425,y:325},{release:false});
+      assert.equal(await player.page.evaluate(()=>globalThis.qaMainBoard.getRouteState().canSubmit),true);
+      await player.page.mouse.up();await player.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.tokens.find(token=>token.id===id)?.x===425,room.tokenId);await motionSettled(player.page);
+      assert.deepEqual(await position(room,room.tokenId),{x:425,y:325});
+      assert.equal(sent.filter(row=>row.type==='token.move').length,moveCount+1);assert.equal(await player.page.locator('.map-door').count(),0);
+      await player.context.close();await dm.context.close();
+    });
+
     await family('Native reversible whole-map terrain reveal keeps individual entity privacy',async()=>{
       const room=await create('Spatial whole map reveal');
       await command(room,room.key,{type:'walls.add',segments:[{a:{x:350,y:0},b:{x:350,y:600}}]});
@@ -390,6 +462,11 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       const moved=(await state(room)).scene.lights.find(light=>light.id===first.id),moveLight=sent.filter(command=>command.type==='light.update' && command.id===first.id).at(-1);
       assert(moveLight && Number.isFinite(moveLight.x) && Number.isFinite(moveLight.y),'Dragging an existing light pin submits its move.');
       assert.equal(moved.x,moveLight.x);assert.equal(moved.y,moveLight.y);assert.equal(moved.range,20);
+      // Selecting one of several pins must open the right light without moving it.
+      await clickMap(page,custom.x,custom.y);
+      const activeLight=page.locator('.scene-light-form[data-light-id="'+custom.id+'"] input[aria-label*="range"]');
+      assert(await activeLight.evaluate(node=>document.activeElement===node && node.isConnected && !node.disabled),'A pin click selects the exact existing light radius field.');
+      assert.deepEqual((await state(room)).scene.lights,[moved,custom]);
       const beforeCancel=clone((await state(room)).scene.lights),lightRequests=sent.filter(command=>/^light\./.test(command.type)).length;
       if(await page.locator('#map-light-tool').getAttribute('aria-pressed')!=='true')await page.locator('#map-light-tool').click();
       await drag(page,{x:525,y:525},{x:625,y:525},{release:false});await page.keyboard.press('Escape');await page.mouse.up();

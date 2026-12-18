@@ -25,6 +25,38 @@ function fixture(t,{role='player',tiny=false,interactive=true}={}){
   const event=(x,y,extra={})=>({clientX:x,clientY:y,pointerId:1,button:0,preventDefault(){},...extra});
   return {board,commands,walls,errors,statuses,listeners,token,view,event,drag(x=125,y=25){board.down(event(token.x,token.y));board.move(event(x,y));board.up(event(x,y));},update(change){const next=structuredClone(board.view);change(next);board.setView(next);}};
 }
+test('door controls are GM-only, stay focused across updates and ignore stale or double activations',async t=>{
+  const f=fixture(t,{role:'dm'}),b=f.board,{Node}=createRenderDom();
+  const host=b.conditionHost=new Node('div');
+  b.canvas.ownerDocument={createElement(tag){
+    const node=new Node(tag);node.style={};node.dataset={};
+    node.remove=()=>{host.children=host.children.filter(n=>n!==node);};return node;
+  }};
+  f.update(v=>{v.scene.doors=[{id:'gate',a:point(100,100),b:point(100,150),open:true}];});
+  const draw=()=>{b.drawDoors();return host.children.find(n=>n.dataset.doorId==='gate');};
+  const node=draw();assert.equal(node.getAttribute('aria-label'),'Close door');
+  let writes=0;const set=node.setAttribute.bind(node);node.setAttribute=(...args)=>{writes++;set(...args);};
+  for(let i=0;i<60;i++)draw();
+  assert.equal(writes,0,'Animation frames with an unchanged map do not update door controls');
+  f.update(v=>Object.assign(v.scene.tokens[0],{x:100,y:125}));
+  assert.equal(draw(),node);
+  const centreX=b.camera.x+100*b.camera.z,centreY=b.camera.y+125*b.camera.z;
+  assert.ok(Math.max(Math.abs(parseFloat(node.style.left)-centreX),Math.abs(parseFloat(node.style.top)-centreY))>=20,'A token in the doorway stays draggable at its centre');
+  f.update(v=>Object.assign(v.scene.tokens[0],{x:25,y:25}));draw();
+  assert.equal(parseFloat(node.style.top),centreY);
+  b.camera.y+=10;draw();assert.equal(parseFloat(node.style.top),centreY+10);
+  node.onclick();node.onclick();await Promise.resolve();
+  assert.deepEqual(f.walls,[{type:'door.set',id:'gate',open:false,expectedSpatialRevision:2}]);
+  f.update(v=>{v.scene.doors[0].open=false;v.scene.spatialRevision++;});
+  assert.equal(draw(),node);assert.equal(node.getAttribute('aria-label'),'Open door');
+  b.beginRoute();assert.equal(draw(),undefined,'A marker must not catch waypoint clicks.');
+  node.onclick();assert.equal(f.walls.length,1);b.cancelRoute();
+  b.setWallMode('erase');const erase=draw();assert.equal(erase.getAttribute('aria-label'),'Remove door');
+  erase.onclick();await Promise.resolve();
+  assert.deepEqual(f.walls[1],{type:'door.delete',id:'gate',expectedSpatialRevision:3});
+  f.update(v=>{v.self.role='player';});assert.equal(draw(),undefined);erase.onclick();assert.equal(f.walls.length,2);
+  f.update(v=>{v.self.role='dm';});b.interactive=false;assert.equal(draw(),undefined);
+});
 test('middle-drag pans while cutting a door or planning a route without editing the map or drafting a waypoint',t=>{
   const f=fixture(t,{role:'dm'}),b=f.board;
   for(const tool of ['door','route']){
@@ -86,7 +118,8 @@ test('ordinary drag previews canonical route without optimistic movement and sub
   assert.deepEqual(f.commands,[{id:'token',points:[point(25,25),point(125,25)],expectedSpatialRevision:2,expectedStart:point(25,25)}]);
 });
 test('only a connected GM can click for a light, drag out a radius, or drag an existing light',t=>{
-  const f=fixture(t,{role:'dm'}),b=f.board,actions=[];
+  const f=fixture(t,{role:'dm'}),b=f.board,actions=[],edits=[];
+  b.onLightSelect=id=>edits.push(id);
   b.onLightDrop=(id,fields)=>actions.push({id,fields});b.tool='lights';
   b.down(f.event(125,75));b.up(f.event(125,75));
   assert.deepEqual(actions,[{id:null,fields:{x:125,y:75,range:20}}]);
@@ -95,14 +128,17 @@ test('only a connected GM can click for a light, drag out a radius, or drag an e
   f.update(v=>{v.scene.lights=[{id:'one',x:125,y:75,range:20}];});
   b.down(f.event(126,75));b.move(f.event(176,125));b.up(f.event(176,125));
   assert.deepEqual(actions[2],{id:'one',fields:{x:175,y:125}});
+  assert.deepEqual(edits,[],'Dragging a light must not open the inspector.');
   b.down(f.event(125,75));b.up(f.event(125,75));assert.equal(actions.length,3);
+  assert.deepEqual(edits,['one'],'A tap opens the existing light without creating another one.');
   b.down(f.event(175,125));b.move(f.event(255,175));b.keyboard(f.event(0,0,{key:'Escape'}));b.up(f.event(255,175));
   assert.equal(b.tool,'select');assert.equal(actions.length,3);assert.equal(f.commands.length,0);
   for(const [role,enabled] of [['player',true],['dm',false]]){
-    const g=fixture(t,{role});g.board.onLightDrop=b.onLightDrop;g.board.enabled=enabled;g.board.tool='lights';
+    const g=fixture(t,{role});g.board.onLightDrop=b.onLightDrop;g.board.onLightSelect=b.onLightSelect;g.board.enabled=enabled;g.board.tool='lights';
+    g.update(v=>{v.scene.lights=[{id:'one',x:125,y:75,range:20}];});
     g.board.down(g.event(125,75));g.board.up(g.event(125,75));
   }
-  assert.equal(actions.length,3);
+  assert.equal(actions.length,3);assert.deepEqual(edits,['one']);
 });
 test('light gestures convert metres and abandon replaced scenes, changed origins and off-map clicks',t=>{
   const f=fixture(t,{role:'dm'}),b=f.board,actions=[];

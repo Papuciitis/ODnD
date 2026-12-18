@@ -167,14 +167,18 @@ Choose **Line** or **Room** and drag on the map. **Polyline** adds corners with
 clicks and saves them with **Finish**. Placement snaps to the grid unless you use
 **Free placement (or Alt)**. Walls stay locked in ordinary selection mode.
 
-- **Cut door** opens a one-square gap with a tap. Drag along a wall to choose
-  the width. The opening lets movement, light and sight through. Draw a new line
-  across it to close it.
+- **Cut door** creates an open, one-square door with a tap. Drag along a wall
+  for a wider doorway. In **Select** or **Cut door**, click the door icon to
+  open or close it. Green means open and amber means closed. Closing a door
+  blocks ordinary movement, light and sight. The scene remembers its state.
+- For an existing gap, choose **Place door in gap** and drag between the two
+  ends. The GM alone sees the door buttons. Players see the opening or barrier.
+- In **Erase wall**, click a door icon to remove the door and leave a gap.
 - **Erase wall** removes the edge you click. In **Edit**, drag an endpoint to
   adjust the wall or select an edge and press **Delete** on the map.
 - Middle-drag to pan while editing. **Done** or **Escape** returns to selection.
 
-Each scene supports 512 wall edges, with at most 32 edges in one drawing batch.
+Each scene supports 512 edges including doors, with at most 32 in one drawing batch.
 
 Walls are opaque, full-height barriers in the 2D map: they block normal sight,
 light and ordinary movement, including at a token's displayed elevation. A
@@ -214,7 +218,8 @@ fuel, attack-duration or exploration clocks; track those costs manually.
 The GM uses **Scene → Scene lighting → Ambient light** to choose **Daylight** or
 **Darkness**. Press **L** or click the sun icon above the map. Click to place a
 light at the displayed radius (initially 20 ft), drag out from an empty spot to
-set the radius, or drag an existing light by its pin to move it. The gold
+set the radius, or drag an existing light by its pin to move it. Click a pin
+to select that light's radius in **Scene lighting** and edit or delete it. The gold
 outlines show where the light reaches after walls block it. **Scene lighting**
 also provides exact coordinates and **Update light** and **Delete light** controls.
 A scene permits 64 active lights in total, including carried lights.

@@ -95,7 +95,7 @@ export class Slates {
     const walls=el('details','inspector-section wall-controls');walls.setAttribute('data-dm','');this.wallsSection=walls;
     walls.append(el('summary','','Walls'));
     const label=el('label','field','Wall tool');this.wallMode=el('select');this.wallMode.id='wall-mode';
-    for(const [value,title] of [['','Select (locked)'],['line','Line'],['room','Room'],['polyline','Polyline'],['edit','Edit'],['erase','Erase wall'],['door','Cut door']]){const option=el('option','',title);option.value=value;this.wallMode.append(option);}label.append(this.wallMode);walls.append(label);
+    for(const [value,title] of [['','Select (locked)'],['line','Line'],['room','Room'],['polyline','Polyline'],['edit','Edit'],['erase','Erase wall'],['door','Cut door'],['place-door','Place door in gap']]){const option=el('option','',title);option.value=value;this.wallMode.append(option);}label.append(this.wallMode);walls.append(label);
     this.wallMode.onchange=()=>{this.board.setWallMode(this.wallMode.value || null);};
     const edits=el('div','button-row');this.wallErase=button('Erase wall',()=>this.board.setWallMode('erase'));this.wallDoor=button('Cut door',()=>this.board.setWallMode('door'));edits.append(this.wallErase,this.wallDoor);walls.append(edits);
     const free=el('label','check-field');this.wallFree=el('input');this.wallFree.type='checkbox';this.wallFree.id='wall-free';free.append(this.wallFree,document.createTextNode('Free placement (or Alt)'));walls.append(free);
@@ -118,7 +118,14 @@ export class Slates {
     this.wallFinish.hidden=state?.mode!=='polyline';this.wallFinish.disabled=disabled || !state?.canFinish;this.wallCancel.disabled=disabled || !state?.mode;
     const wall=state?.selectedWall;this.wallSelection.textContent=wall?'Selected edge: '+wall.a.x+', '+wall.a.y+' → '+wall.b.x+', '+wall.b.y:'';
     this.wallDelete.hidden=!wall;this.wallDelete.disabled=disabled || state?.mode!=='edit';
-    this.wallStatus.textContent=state?.pending?'Saving wall…':state?.draft?.reason || (state?.mode==='edit'?'Select an edge, then drag an endpoint.':state?.mode==='erase'?'Click or tap an edge to erase it.':state?.mode==='door'?'Tap an edge for a one-cell door, or drag along it to choose the opening.':state?.mode==='polyline'?'Click to add corners, then Finish.':'Choose Erase wall or Cut door to open an existing boundary.');
+    const hints={
+      edit:'Select an edge, then drag an endpoint.',
+      erase:'Click a wall or door to remove it. Removing a door leaves an opening.',
+      door:'Tap a wall for a one-cell door or drag along it for a wider door. Click its icon to close or open.',
+      'place-door':'Drag between the ends of an existing gap. Hold Alt for free placement.',
+      polyline:'Click to add corners, then Finish.'
+    };
+    this.wallStatus.textContent=state?.pending?'Saving map…':state?.draft?.reason || hints[state?.mode] || 'Click a door icon on the map to open or close it. Use Place door in gap for older openings.';
   }
   renderRouteControls(state=this.board?.getRouteState?.()){
     if(!this.routeStrip)return;this.routeStrip.hidden=!state?.planning && !state?.pending;this.routeStatus.textContent=state?.pending?'Moving…':state?.label || 'Click the map to add waypoints.';
@@ -134,7 +141,7 @@ export class Slates {
     this.quickWall.onchange=()=>board.setWallMode(this.quickWall.value);
     this.quickFinish=button('Finish line',()=>board.wallResult(board.wallTools.finish()));
     this.quickDelete=button('Delete edge',()=>board.wallResult(board.wallTools.deleteSelected()));
-    const lamp=this.quickLamp=el('label','map-lamp-range','Radius');
+    const lamp=this.quickLamp=el('label','map-lamp-range','Click radius');
     const input=el('input');input.type='number';input.min='0.1';input.max='999999';input.step='any';input.value=String(board.lightRange);input.required=true;
     input.onchange=()=>{if(input.checkValidity())board.lightRange=input.valueAsNumber;else input.value=String(board.lightRange);};
     lamp.append(input,document.createTextNode('ft'));
@@ -156,7 +163,7 @@ export class Slates {
     this.quickFinish.hidden=mode!=='polyline';this.quickFinish.disabled=!wall?.canFinish;
     this.quickDelete.hidden=mode!=='edit' || !wall?.selectedWall;this.quickDelete.disabled=!!wall?.pending;
     this.quickLamp.hidden=!lighting;
-    this.editHint.textContent=lighting?'Click to place, drag to set radius, or drag a light to move it.':
+    this.editHint.textContent=lighting?'Click to place or drag for a custom radius. Click a pin to edit or drag it to move.':
       mode==='line'?'Drag between two points. Hold Alt for free placement.':
       mode==='room'?'Drag between opposite room corners.':this.wallStatus.textContent;
   }
@@ -179,6 +186,18 @@ export class Slates {
     this.sceneLights.append(el('summary','','Scene lighting'));this.sceneLightRows=el('div');this.sceneLights.append(this.sceneLightRows);scene.append(this.sceneLights);
     this.lightTools=new LightTools({command:this.command,onChange:state=>this.renderLightControls(state)});
     this.board.onLightDrop=(id,fields)=>this.lightAction(this.lightContext(),()=>id?this.lightTools.updateLight(id,fields):this.lightTools.addLight(fields));
+    this.board.onLightSelect=id=>{
+      if(!this.connected || this.getView()?.self.role!=='dm' || this.lightRenderedContext!==this.lightContext())return;
+      const form=[...this.sceneLightRows.querySelectorAll('.scene-light-form')].find(row=>row.dataset.lightId===id);
+      if(!form)return;
+      this.tools.revealReference?.();this.show('data','scene');this.sceneLights.open=true;
+      if(window.innerWidth<=900){
+        document.body.classList.remove('campaign-open');document.body.classList.add('panels-open');
+        $('mobile-tools').setAttribute('aria-expanded','true');this.campaignTrigger?.setAttribute('aria-expanded','false');
+      }
+      form.scrollIntoView({block:'nearest'});
+      const range=form.querySelector('input[name="range"]');range.focus({preventScroll:true});range.select();
+    };
   }
   renderLightControls(state=this.lightTools.getState()){
     const disabled=!state.connected || state.pending,context=this.lightContext();
@@ -219,6 +238,7 @@ export class Slates {
       const precision=el('details','precise-coordinates'),position=el('div','field-row');
       precision.append(el('summary','','Exact position'),position);form.append(precision);
       const x=number(position,'Light '+(index+1)+' X (px)',light.x,{max:this.getView().scene.width-1}),y=number(position,'Light '+(index+1)+' Y (px)',light.y,{max:this.getView().scene.height-1}),range=number(form,'Light '+(index+1)+' range (ft)',light.range,{min:.000001});
+      range.name='range';
       const save=el('button','button secondary','Update light');save.type='submit';save.disabled=disabled;
       const remove=button('Delete light',()=>this.lightAction(context,()=>this.lightTools.deleteLight(light.id)),'text-button danger');remove.disabled=disabled;form.append(save,remove);
       form.onsubmit=event=>{event.preventDefault();if(![x,y,range].every(input=>input.reportValidity() && input.value.trim()!==''))return;return this.lightAction(context,()=>this.lightTools.updateLight(light.id,{x:Number(x.value),y:Number(y.value),range:Number(range.value)}));};return form;
@@ -237,7 +257,7 @@ export class Slates {
       $('mobile-tools').setAttribute('aria-expanded','false');this.board.canvas.focus({preventScroll:true});
     },'button primary full');place.disabled=disabled;
     this.sceneLightRows.replaceChildren(ambientLabel,el('p','field-note','In darkness, lights and special senses determine what players see. Walls block light.'),
-      place,el('p','field-note','Click for a light or drag to choose its radius. Drag a light to move it.'),precise,...forms);
+      place,el('p','field-note','Click for a light or drag to choose its radius. Click a pin to edit or delete the light. Drag a pin to move it.'),precise,...forms);
   }
   mountChat(log) {
     const form=el('form','chat-form'),label=el('label','field','Message the table'),input=el('textarea');
@@ -360,7 +380,7 @@ export class Slates {
         const {x,y}=snapToken(scene,token,position);
         const dm=view.self.role==='dm',force=dm && this.board?.forceMovement;
         let destination={x,y};
-        if(!force && (scene.walls?.length || scene.fog?.enabled || scene.ambient==='darkness')){
+        if(!force && (scene.walls?.length || scene.doors?.some(door=>!door.open) || scene.fog?.enabled || scene.ambient==='darkness')){
           const start={x:token.x,y:token.y,z:token.mobility?.z || 0};
           const points=planRoute({scene,token,points:[start,{x,y,z:start.z}],dm,footprint:tokenRadius(scene,token),wallPassage:token.conditions?.some(row=>row.id==='ethereal')});
           destination={points,expectedStart:start,expectedSpatialRevision:scene.spatialRevision};

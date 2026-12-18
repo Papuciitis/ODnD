@@ -1,5 +1,5 @@
 import {worldDistance} from './templates.mjs';
-import {createSpatialIndex} from './spatial-geometry.mjs';
+import {sceneIndex} from './spatial-geometry.mjs';
 import {castVisibility} from './spatial-visibility.mjs';
 
 const inside=(s,p)=>p.x>=0 && p.y>=0 && p.x<s.width && p.y<s.height;
@@ -34,7 +34,7 @@ export class LightOverlay {
     if(!lights.length){this.cache=null;this.index=null;this.paths=null;this.key=null;return;}
     const key=JSON.stringify([view.id,view.self.id,scene.mapAsset,scene.width,scene.height,scene.spatialRevision]);
     if(this.key!==key){
-      this.index=createSpatialIndex({walls:scene.walls || [],bounds:scene});
+      this.index=sceneIndex(scene);
       this.key=key;this.cache=new Map();
     }
     const next=new Map();

@@ -34,6 +34,30 @@ export function normalizeWalls({walls=[],bounds}){
   return Object.freeze(copied);
 }
 
+// A snapped opening can land a few floating-point units short of a grid
+// line after conversion to a fraction and back. Keep real free placement.
+export function wallPoint({a,b},t){
+  if(t===0 || t===1)return {...(t===0?a:b)};
+  const axis=(start,end)=>{
+    const value=start+(end-start)*t,nearest=Math.round(value);
+    const tolerance=4*Number.EPSILON*Math.max(1,Math.abs(start),Math.abs(end));
+    return Math.abs(value-nearest)<=tolerance?nearest:value;
+  };
+  return {x:axis(a.x,b.x),y:axis(a.y,b.y)};
+}
+
+// Project a closed door as an ordinary segment. Openings have no collision,
+// sight or light geometry. Only the GM needs the interactive door records.
+export function blockingWalls(scene){
+  const walls=scene.walls ?? [];
+  if(!scene.doors?.length)return walls;
+  return walls.concat(scene.doors.filter(door=>!door.open).map(({id,a,b})=>({id,a,b})));
+}
+
+export function sceneIndex(scene){
+  return createSpatialIndex({walls:blockingWalls(scene),bounds:scene,revision:scene.spatialRevision ?? 0});
+}
+
 /** An immutable copied wall set with an AABB-tree broad phase. No cache or scene mutation. */
 export function createSpatialIndex({walls=[],bounds,revision=0}){
   const copied=normalizeWalls({walls,bounds}),{width,height}=bounds;

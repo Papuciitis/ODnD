@@ -139,10 +139,21 @@ test('door tap creates a one-cell opening centered on the axis grid cell and cla
   for(const [x,a,b] of [[201,200,250],[104,100,150],[298,250,300]]){
     const {tools,wall,commands}=await wallFixture();tools.setMode('door');tools.down(point(x,100));
     const draft=tools.getState().draft;assert.equal(draft.valid,true);assert.deepEqual(draft.cut.a,point(a,100));assert.deepEqual(draft.cut.b,point(b,100));
-    await tools.up(point(x,100));assert.deepEqual(commands,[{type:'wall.cut',id:wall.id,from:(a-100)/200,to:(b-100)/200,expectedSpatialRevision:1}]);
+    const cut=await tools.up(point(x,100));assert.deepEqual(commands,[{type:'wall.cut',id:wall.id,from:(a-100)/200,to:(b-100)/200,asDoor:true,expectedSpatialRevision:1}]);
+    assert.equal(cut.scene.doors.length,1);assert.equal(cut.scene.doors[0].open,true);
   }
 });
 
+test('one-cell cut on a twelve-cell edge lands exactly on both grid lines in preview and persisted geometry',async()=>{
+  const {tools,service,key}=await fixture();
+  const view=await service.command(key,{type:'walls.add',segments:[segment(350,0,350,600)]});
+  tools.setView(view,scope);tools.setMode('door');tools.down(point(350,325));
+  const draft=tools.getState().draft;
+  assert.deepEqual(draft.points,[point(350,300),point(350,350)]);
+  const next=await tools.up(point(350,325));
+  assert.deepEqual([next.scene.doors[0].a,next.scene.doors[0].b],draft.points);
+  assert.deepEqual([next.scene.walls[0].b,next.scene.walls[1].a],draft.points);
+});
 test('free door taps and dragged angled gaps project along the original segment and retain copied preview geometry',async()=>{
   const f=await wallFixture();f.tools.setMode('door');f.tools.down(point(203,100),{free:true});
   assert.deepEqual(f.tools.getState().draft.cut.a,point(178,100));assert.deepEqual(f.tools.getState().draft.cut.b,point(228,100));
@@ -150,7 +161,20 @@ test('free door taps and dragged angled gaps project along the original segment 
   f.tools.down(point(150,150),{tolerance:8});f.tools.move(point(250,250),{tolerance:8});
   const draft=f.tools.getState().draft;assert.deepEqual(draft.cut.a,point(150,150));assert.deepEqual(draft.cut.b,point(250,250));assert.equal(draft.segments.length,2);
   draft.cut.a.x=999;f.previews.at(-1).draft.cut.b.x=999;
-  await f.tools.up(point(250,250),{tolerance:8});assert.deepEqual(f.commands,[{type:'wall.cut',id:f.wall.id,from:.25,to:.75,expectedSpatialRevision:2}]);
+  await f.tools.up(point(250,250),{tolerance:8});assert.deepEqual(f.commands,[{type:'wall.cut',id:f.wall.id,from:.25,to:.75,asDoor:true,expectedSpatialRevision:2}]);
+});
+
+test('Place door bridges an existing gap, snapping to free wall endpoints, without changing either wall',async()=>{
+  const {tools,service,key,commands}=await fixture();
+  const view=await service.command(key,{type:'walls.add',segments:[segment(100,50,128,112),segment(183,125,240,135)]});
+  tools.setView(view,scope);tools.setMode('place-door');const options={tolerance:8};
+  tools.down(point(130,113),options);tools.move(point(181,128),options);
+  assert.deepEqual(tools.getState().draft.segments,[segment(128,112,183,125)]);
+  const placed=await tools.up(point(181,128),options);
+  assert.deepEqual(commands,[{type:'door.add',...segment(128,112,183,125),expectedSpatialRevision:1}]);
+  assert.deepEqual(placed.scene.walls,view.scene.walls);
+  tools.setView(placed,scope);tools.down(point(0,0));tools.cancel();await tools.up(point(100,100));
+  assert.equal(commands.length,1);
 });
 
 test('wall erase and cut ignore misses and canceled or replaced gestures and reject a stale real cut atomically',async()=>{

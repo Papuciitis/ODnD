@@ -1,4 +1,4 @@
-import {createSpatialIndex,lineOfSight,rayHit} from './spatial-geometry.mjs';
+import {sceneIndex,lineOfSight,rayHit} from './spatial-geometry.mjs';
 import {effectiveSpatialProfile,activeSpatialSenses} from './spatial-sources.mjs';
 
 const PHYSICAL_LOS=Symbol('physical point LOS');
@@ -81,7 +81,7 @@ export function createVisibilityCache({maxBytes=8*1024*1024,maxEntries=24576}={}
 /** Keep live authorization inputs separate from immutable physical geometry and its memo. */
 export function createVisibilityContext({scene,index,cache}={}){
   mapBounds(scene);finite(scene.gridSize,'Grid size');if(scene.gridSize<=0)throw new RangeError('Grid size must be positive.');
-  index=validIndex(index ?? createSpatialIndex({walls:scene.walls || [],bounds:scene,revision:scene.spatialRevision ?? 0}));
+  index=validIndex(index ?? sceneIndex(scene));
   cache ??= createVisibilityCache();if(typeof cache[PHYSICAL_LOS]!=='function')throw new TypeError('Use a visibility cache.');
   return Object.freeze({scene,index,cache});
 }
@@ -202,7 +202,7 @@ export function visionForActor(context,actor){
       if(!validPoint(p,scene))return false;
       minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y);
     }
-    const clear=origin=>!scene.walls?.length || !index.query({
+    const clear=origin=>!index.query({
       minX:Math.min(minX,origin.x),minY:Math.min(minY,origin.y),
       maxX:Math.max(maxX,origin.x),maxY:Math.max(maxY,origin.y)
     }).length;

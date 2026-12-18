@@ -1,7 +1,7 @@
 import {VERSION,LIMITS,RoomError,copy,uid,secret,label,whole,hashKey,initialScene,
   project,requireDM,applyCommand,validateImage,importedScene,addLog,tokenFrom,Adventure,spatialDefaults,advanceSpatialRevision} from '../shared/state.mjs';
 import {campaignBackupJSON} from '../web/campaign-backup.mjs';
-import {createSpatialIndex} from '../web/spatial-geometry.mjs';
+import {blockingWalls,createSpatialIndex} from '../web/spatial-geometry.mjs';
 import {createVisibilityCache} from '../web/spatial-visibility.mjs';
 
 export class MemoryStore {
@@ -21,8 +21,9 @@ export class RoomService {
     return project(room,actor,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
   }
   spatialIndex(scene) {
-    const key=JSON.stringify([scene.mapAsset,scene.width,scene.height,scene.gridSize,scene.distancePerSquare,scene.distanceUnit,scene.spatialRevision,scene.walls]);
-    if(this.geometry?.key!==key)this.geometry={key,index:createSpatialIndex({walls:scene.walls,bounds:scene,revision:scene.spatialRevision})};
+    const walls=blockingWalls(scene);
+    const key=JSON.stringify([scene.mapAsset,scene.width,scene.height,scene.gridSize,scene.distancePerSquare,scene.distanceUnit,scene.spatialRevision,walls]);
+    if(this.geometry?.key!==key)this.geometry={key,index:createSpatialIndex({walls,bounds:scene,revision:scene.spatialRevision})};
     return this.geometry.index;
   }
   run(fn) {
@@ -140,7 +141,7 @@ export class RoomService {
       room.scene.mapAsset=assetId;
       room.scene.width=width;room.scene.height=height;room.scene.fog.revealed=[];
       room.scene.revealMap=false;
-      room.scene.walls=[];room.scene.lights=[];advanceSpatialRevision(room.scene);
+      room.scene.walls=[];room.scene.doors=[];room.scene.lights=[];advanceSpatialRevision(room.scene);
       room.scene.templates=[];
       room.scene.traps=[];room.scene.pings=[];room.scene.tags=[];room.scene.events=room.scene.events.filter(event=>event.status!=='pending');
       for(const token of room.scene.tokens){token.pendingMove=null;token.motion=null;token.positionFree=false;}

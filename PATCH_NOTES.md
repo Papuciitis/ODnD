@@ -1,5 +1,10 @@
 # Patch notes
 
+## 2026-12-18 - Doors and light controls
+
+- Tap a wall with **Cut door**, then click its icon to close or reopen the passage. Routes, sight and light update together. Use **Place door in gap** for older openings.
+- In the light tool, click a pin to edit or delete the selected light. Drag the pin to move it.
+
 ## 2026-12-18 - Tabletop map controls
 
 - Aim beyond a wall to see a detour and the tiles your token will cross. The visible token body determines whether it fits. Player movement now follows approved corners smoothly.

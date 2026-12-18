@@ -1,5 +1,5 @@
 import {snapToken,tokenRadius} from './grid.mjs';
-import {createSpatialIndex,firstWallContact,clipPath} from './spatial-geometry.mjs';
+import {sceneIndex,firstWallContact,clipPath} from './spatial-geometry.mjs';
 
 const MAX_POINTS=256;
 const finite=(value,name)=>{if(!Number.isFinite(value))throw new TypeError(name+' must be finite.');return value;};
@@ -44,7 +44,7 @@ export function evaluateRoute({scene,token,start,points,footprint=tokenRadius(sc
   if(finite(multiplier,'Movement multiplier')<=0)throw new RangeError('Movement multiplier must be positive.');
   if(finite(footprint,'Footprint radius')<0)throw new RangeError('Footprint radius must be nonnegative.');
   if(remaining!==null && finite(remaining,'Movement remaining')<0)throw new RangeError('Movement remaining must be nonnegative.');
-  const geometry=force || wallPassage?null:index ?? createSpatialIndex({walls:scene.walls ?? [],bounds:scene,revision:scene.geometryRevision ?? 0});
+  const geometry=force || wallPassage?null:index ?? sceneIndex(scene);
   let cost=0;
   for(let segmentIndex=0;segmentIndex<path.length-1;segmentIndex++){
     const from=path[segmentIndex],to=path[segmentIndex+1],legCost=finite(force?0:routeDistance(from,to,scene,metric)*multiplier,'Movement cost');

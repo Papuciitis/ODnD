@@ -3,7 +3,7 @@ import {snapToken} from '../web/grid.mjs';
 import Conditions from '../../web/character-conditions.js';
 import {createAdventure} from './adventure.mjs';
 import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
-import {normalizeWalls} from '../web/spatial-geometry.mjs';
+import {blockingWalls,normalizeWalls,wallPoint} from '../web/spatial-geometry.mjs';
 import {normalizeSpatialProfile,normalizeSpatialRangeOverrides,effectiveSpatialProfile} from '../web/spatial-sources.mjs';
 import {createVisibilityContext,visionForActor} from '../web/spatial-visibility.mjs';
 
@@ -56,8 +56,21 @@ export function requireDM(actor) {
 export function wallsFrom(raw,scene){
   try{return normalizeWalls({walls:raw,bounds:scene});}catch(error){throw new RoomError(error.message);}
 }
+// Reserve a segment even for an open door, so it can always be closed.
+// Validate the full geometry before changing either collection.
+function setBoundaries(scene,walls=[],doors=[]){
+  if(!Array.isArray(walls) || !Array.isArray(doors))throw new RoomError('Walls and doors must be lists.');
+  if(walls.length+doors.length>512)throw new RoomError('Use at most 512 wall and door segments.');
+  const all=wallsFrom(doors.length?[...walls,...doors]:walls,scene);
+  const normalized=doors.map((door,i)=>{
+    const {id,a,b}=all[walls.length+i];
+    return {id,a,b,open:flag(door.open)};
+  });
+  scene.walls=doors.length?all.slice(0,walls.length):all;
+  scene.doors=normalized;
+}
 export function spatialDefaults(scene){
-  scene.walls=wallsFrom(scene.walls,scene);
+  setBoundaries(scene,scene.walls,scene.doors);
   scene.spatialRevision=whole(scene.spatialRevision ?? 0,0,Number.MAX_SAFE_INTEGER,'Spatial revision');
   if(scene.ambient!==undefined && !['daylight','darkness'].includes(scene.ambient))throw new RoomError('Choose daylight or darkness.');
   scene.ambient ??= 'daylight';
@@ -239,7 +252,7 @@ export function tokenFrom(raw,scene) {
 }
 export function initialScene() {
   const scene = {name:'The old watchtower',width:1600,height:1000,gridSize:50,showGrid:true,gridOpacity:.6,
-    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],spatialRevision:0,lights:[],ambient:'daylight',revealMap:false,
+    distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',walls:[],doors:[],spatialRevision:0,lights:[],ambient:'daylight',revealMap:false,
     fog:{enabled:true,revealed:[]},tokens:[],templates:[],notes:[],combat:{active:false,order:[],index:0,round:1}};
   for (let y=7;y<18;y++) for (let x=0;x<14;x++) scene.fog.revealed.push(y*32+x);
   scene.tokens = [
@@ -255,8 +268,9 @@ function actorVisibility(scene,actor,runtime){
 export function project(room,actor,runtime={}) {
   const scene = copy(room.scene);
   const dm = actor.role === 'dm';
+  if(!dm){scene.walls=blockingWalls(scene);delete scene.doors;}
   const visibility=actorVisibility(room.scene,actor,runtime);
-  const routeVisible=dm?null:Adventure.routeVisibility(room.scene,visibility);
+  const routeVisible=dm?null:Adventure.routeVisibility(scene,visibility);
   scene.vision=visibility.dto;
   scene.notes=(scene.notes || []).filter(note=>dm || note.shared);
   scene.templates=(scene.templates || []).filter(area=>dm || area.ownerId===actor.id || visibility.canSeePoint(area));
@@ -456,7 +470,7 @@ export function applyCommand(room,actor,command,runtime={}) {
     case 'walls.add': {
       if(!Array.isArray(command.segments) || !command.segments.length || command.segments.length>32)throw new RoomError('Draw between 1 and 32 wall segments at a time.');
       const groupId=uid(),rows=command.segments.map(segment=>({id:uid(),groupId,a:segment?.a,b:segment?.b}));
-      scene.walls=wallsFrom([...scene.walls,...rows],scene);advanceSpatialRevision(scene);break;
+      setBoundaries(scene,[...scene.walls,...rows],scene.doors);advanceSpatialRevision(scene);break;
     }
     case 'wall.update': {
       checkSpatialRevision(scene,command);
@@ -473,16 +487,38 @@ export function applyCommand(room,actor,command,runtime={}) {
     }
     case 'wall.cut': {
       checkSpatialRevision(scene,command);
-      if(Object.keys(command).some(key=>!['type','id','from','to','expectedSpatialRevision','requestId'].includes(key)))throw new RoomError('A wall cut accepts only its edge and opening.');
+      if(Object.keys(command).some(key=>!['type','id','from','to','asDoor','expectedSpatialRevision','requestId'].includes(key)))throw new RoomError('A wall cut accepts only its edge and opening.');
       const index=scene.walls.findIndex(wall=>wall.id===command.id);if(index<0)throw new RoomError('That wall has already been removed.',404);
       const from=numeric(command.from,0,1,'Opening start'),to=numeric(command.to,0,1,'Opening end');
       if(from>=to)throw new RoomError('Choose an opening with length.');
-      const wall=scene.walls[index],at=t=>t===0?copy(wall.a):t===1?copy(wall.b):{x:wall.a.x+(wall.b.x-wall.a.x)*t,y:wall.a.y+(wall.b.y-wall.a.y)*t};
-      const a=at(from),b=at(to),same=(a,b)=>a.x===b.x && a.y===b.y,pieces=[];
+      const wall=scene.walls[index],a=wallPoint(wall,from),b=wallPoint(wall,to);
+      const same=(a,b)=>a.x===b.x && a.y===b.y,pieces=[];
       if(same(a,b))throw new RoomError('Choose an opening with length.');
       if(!same(wall.a,a))pieces.push({...wall,b:a});
       if(!same(b,wall.b))pieces.push({...wall,id:pieces.length?uid():wall.id,a:b});
-      scene.walls=wallsFrom([...scene.walls.slice(0,index),...pieces,...scene.walls.slice(index+1)],scene);advanceSpatialRevision(scene);break;
+      const doors=command.asDoor!==undefined && flag(command.asDoor)?[...scene.doors,{id:uid(),a,b,open:true}]:scene.doors;
+      setBoundaries(scene,[...scene.walls.slice(0,index),...pieces,...scene.walls.slice(index+1)],doors);
+      advanceSpatialRevision(scene);break;
+    }
+    case 'door.add':
+    case 'door.set':
+    case 'door.delete': {
+      checkSpatialRevision(scene,command);
+      const {type}=command;
+      const fields=type==='door.add'?['a','b']:type==='door.set'?['id','open']:['id'];
+      if(Object.keys(command).some(key=>!['type','expectedSpatialRevision','requestId',...fields].includes(key)))throw new RoomError('Unexpected door field.');
+      if(type==='door.add'){
+        setBoundaries(scene,scene.walls,[...scene.doors,{id:uid(),a:command.a,b:command.b,open:true}]);
+      }else{
+        const door=scene.doors.find(d=>d.id===command.id);
+        if(!door)throw new RoomError('That door has been removed.',404);
+        if(type==='door.delete')scene.doors=scene.doors.filter(d=>d!==door);
+        else {
+          const open=flag(command.open);if(door.open===open)break;
+          door.open=open;
+        }
+      }
+      advanceSpatialRevision(scene);break;
     }
     case 'token.condition': {
       const token=tokenById(room,command.id),action=command.action || 'add';
@@ -621,7 +657,7 @@ export function importedScene(raw) {
     throw new RoomError('The imported scene exceeds the table limits.');
   }
   scene.fog.revealed=[...new Set(raw.fog.revealed.map(c=>whole(c,0,cellCount(scene)-1,'Map cell')))];
-  scene.walls=wallsFrom(raw.walls,scene);
+  scene.walls=raw.walls;scene.doors=raw.doors;
   spatialDefaults(scene);
   scene.tokens=raw.tokens.map(t=>{
     const source=t.hp===null && t.maxHp===null

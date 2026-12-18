@@ -5,7 +5,7 @@ import {conditionMarkerLayout,conditionColor,conditionAbbreviation} from './cond
 import {travelLabel} from './travel.mjs';
 import {normalizeRoute,evaluateRoute,routeCells,routeTiles} from './route-preview.mjs';
 import {planRoute} from './route-planner.mjs';
-import {createSpatialIndex} from './spatial-geometry.mjs';
+import {sceneIndex} from './spatial-geometry.mjs';
 import {WallTools} from './wall-tools.mjs';
 import {VisionLayer} from './vision-layer.mjs';
 import {beginLight,lightDraft,LightOverlay} from './map-lights.mjs';
@@ -17,6 +17,7 @@ export class MapBoard {
     this.templateConfig={shape:'circle',size:20,width:5,coneAngle:60,unit:'ft'};
     this.tool='select';this.brush=1;this.enabled=false;this.camera=null;this.selected=null;
     this.conditionNodes=new Map();this.travelNodes=new Map();this.pingNodes=new Map();this.tagNodes=new Map();this.animations=new Map();
+    this.doorNodes=new Map();
     this.interactive=interactive;this.destroyed=false;
     this.visionLayer=new VisionLayer({onReady:()=>this.requestDraw()});
     const styles=canvas.ownerDocument?.defaultView?.getComputedStyle?.(canvas);
@@ -55,7 +56,7 @@ export class MapBoard {
   set forceMovement(value){this._forceMovement=value;this.routeChanged();}
   setScope(scope=null){
     this.visionLayer.setScope(scope);
-    const key=JSON.stringify(scope);if(this.scopeKey!==key){this.clearPartyMarkers();this.scopeKey=key;this.scope=scope;this.routePending=null;this.cancelGesture();this.cancelKeyboardMoves(true);}
+    const key=JSON.stringify(scope);if(this.scopeKey!==key){this.clearPartyMarkers();this.clearDoors();this.scopeKey=key;this.scope=scope;this.routePending=null;this.cancelGesture();this.cancelKeyboardMoves(true);}
     this.wallTools?.setView(this.view,scope);
   }
   cancelGesture(){clearTimeout(this.longPress);this.drag=null;this.lightPreview=null;this.stroke=null;this.touchStart=null;this.cancelRoute();this.wallTools?.cancel();this.requestDraw();}
@@ -81,7 +82,7 @@ export class MapBoard {
       const slot=hovering?'hover':'confirmed',cacheKey=JSON.stringify([anchors,force]);
       if(draft[slot]?.scene===scene && draft[slot].key===cacheKey)return draft[slot].result;
       const geometryKey=JSON.stringify([this.scopeKey,this.view.id,this.view.self.id,this.view.self.role,scene.mapAsset,scene.width,scene.height,scene.spatialRevision]);
-      if(this.routeIndexKey!==geometryKey){this.routeIndex=createSpatialIndex({walls:scene.walls || [],bounds:scene,revision:scene.spatialRevision});this.routeIndexKey=geometryKey;}
+      if(this.routeIndexKey!==geometryKey){this.routeIndex=sceneIndex(scene);this.routeIndexKey=geometryKey;}
       const traversal={scene,token,metric:scene.adventure?.metric || 'straight',footprint:tokenRadius(scene,token),force,wallPassage:token.conditions?.some(row=>row.id==='ethereal'),dm:this.view.self.role==='dm',index:this.routeIndex};
       const points=planRoute({...traversal,points:anchors});
       const input={...traversal,start:draft.start,points,multiplier,remaining:known && scene.combat?.active && scene.adventure?.limitDistance?token.travelState.remaining ?? null:null},result=evaluateRoute(input);
@@ -169,6 +170,7 @@ export class MapBoard {
     clearTimeout(this.longPress);this.animations.clear();
     this.wallTools?.destroy();
     this.visionLayer.destroy();
+    this.clearDoors();
     this.clearPartyMarkers();
     this.conditionHost?.remove();this.conditionNodes.clear();this.travelNodes.clear();this.pingNodes.clear();
     this.view=null;this.image=null;
@@ -176,7 +178,7 @@ export class MapBoard {
   setView(view) {
     const old=this.view?.scene;
     const changedSession=this.view?.id!==view.id || this.view?.self.id!==view.self.id;
-    if(changedSession || old?.mapAsset!==view.scene.mapAsset)this.clearPartyMarkers();
+    if(changedSession || old?.mapAsset!==view.scene.mapAsset){this.clearPartyMarkers();this.clearDoors();}
     if(changedSession)this.cancelKeyboardMoves(true);
     const currentIds=new Set(view.scene.tokens.map(token=>token.id));
     if(changedSession || old?.mapAsset!==view.scene.mapAsset)this.animations.clear();
@@ -392,8 +394,10 @@ export class MapBoard {
     if(drag?.kind==='light'){
       this.lightPreview=null;
       const drop=lightDraft(this.view.scene,drag,this.point(e),this.camera.z);
-      if(drop && this.enabled && this.tool==='lights' && this.view.self.role==='dm' && (!drop.id || drop.moved)){
-        const {id,x,y,range}=drop;this.onLightDrop?.(id,id?{x,y}:{x,y,range});
+      if(drop && this.enabled && this.tool==='lights' && this.view.self.role==='dm'){
+        const {id,x,y,range,moved}=drop;
+        if(id && !moved)this.onLightSelect?.(id);
+        else this.onLightDrop?.(id,id?{x,y}:{x,y,range});
       }
     }else if(drag?.kind==='wall' && this.enabled)this.wallResult(this.wallTools.up(this.point(e),this.wallOptions(e)));
     else if(drag?.kind==='token'){if(drag.moved)this.submitRoute();this.cancelRoute();}
@@ -423,7 +427,7 @@ export class MapBoard {
     if(this.frame){cancelAnimationFrame(this.frame);this.frame=null;}
     const ctx=this.ctx;if(!this.width || !this.height)return;
     ctx.setTransform(this.dpr,0,0,this.dpr,0,0);ctx.clearRect(0,0,this.width,this.height);
-    if(!this.view || !this.camera){this.clearPartyMarkers();this.conditionHost?.replaceChildren();this.conditionNodes?.clear();this.travelNodes?.clear();return;}
+    if(!this.view || !this.camera){this.clearPartyMarkers();this.clearDoors();this.conditionHost?.replaceChildren();this.conditionNodes?.clear();this.travelNodes?.clear();return;}
     const s=this.view.scene,c=this.camera,dm=this.view.self.role==='dm';
     ctx.save();ctx.translate(c.x,c.y);ctx.scale(c.z,c.z);
     ctx.fillStyle='#314735';ctx.fillRect(0,0,s.width,s.height);
@@ -474,6 +478,7 @@ export class MapBoard {
     this.drawConditionMarkers();
     this.drawTravelMarkers();
     this.drawPartyMarkers();
+    this.drawDoors();
     this.drawPings();
     this.drawResources();
     this.onMeasure?.(this.measure?distanceLabel(s,this.measure.start,this.measure.end,this.measureUnit):'');
@@ -484,12 +489,74 @@ export class MapBoard {
     const ctx=this.ctx,c=this.camera,preview=this.wallPreview;
     const stroke=(segments,color,width,dashed=false)=>{ctx.strokeStyle=color;ctx.lineWidth=width/c.z;ctx.setLineDash(dashed?[6/c.z,4/c.z]:[]);ctx.beginPath();for(const wall of segments){ctx.moveTo(wall.a.x,wall.a.y);ctx.lineTo(wall.b.x,wall.b.y);}ctx.stroke();};
     ctx.save();stroke(this.view.scene.walls || [],'#101f19',6);stroke(this.view.scene.walls || [],'#dfc995',2);
+    if(this.view.self.role==='dm' && this.view.scene.doors?.length){
+      const doors=this.view.scene.doors;
+      stroke(doors.filter(door=>door.open),'#9cf1d8',3,true);
+      const closed=doors.filter(door=>!door.open);
+      stroke(closed,'#201e19',8);stroke(closed,'#f1b269',4);
+    }
     if(preview?.draft)stroke(preview.draft.segments,preview.draft.valid?'#a4dcdf':'#f2a16f',3,true);
     if(preview?.selectedWall){const wall=preview.selectedWall;stroke([wall],preview.mode==='erase'?'#ff876f':'#a4dcdf',4);ctx.fillStyle='#fff5d9';for(const p of [wall.a,wall.b]){ctx.beginPath();ctx.arc(p.x,p.y,5/c.z,0,Math.PI*2);ctx.fill();}}
     if(preview?.draft?.cut){
       const gap=preview.draft.cut;stroke([gap],'#15352b',10);stroke([gap],preview.draft.valid?'#82f6c2':'#ff876f',6,true);
     }
     ctx.restore();
+  }
+  clearDoors(){
+    this.doorLayout=null;
+    for(const node of this.doorNodes.values())node.remove();
+    this.doorNodes.clear();
+  }
+  doorMode(){
+    if(!this.interactive || !this.enabled || this.destroyed || this.view?.self.role!=='dm' || this.tool!=='select' || this.routeDraft)return null;
+    const mode=this.wallTools?.mode;
+    return mode==='erase'?'erase':!mode || mode==='door'?'toggle':null;
+  }
+  drawDoors(){
+    const mode=this.doorMode(),doors=this.view.scene.doors;
+    if(!this.conditionHost || !mode || !doors?.length){this.clearDoors();return;}
+    const c=this.camera,scene=this.view.scene,pending=!!this.wallTools.pending,layout=this.doorLayout;
+    if(layout?.scene===scene && layout.revision===scene.spatialRevision && layout.mode===mode && layout.pending===pending &&
+       c.x===layout.x && c.y===layout.y && c.z===layout.z)return;
+    this.doorLayout={scene,revision:scene.spatialRevision,mode,pending,x:c.x,y:c.y,z:c.z};
+    const active=new Set();
+    for(const door of doors){
+      const {id,a,b,open}=door,x=(a.x+b.x)/2,y=(a.y+b.y)/2;
+      let node=this.doorNodes.get(id);
+      active.add(id);
+      if(!node){
+        node=this.canvas.ownerDocument.createElement('button');node.type='button';node.className='map-door';node.dataset.doorId=id;
+        node.onkeydown=e=>{if(e.key==='Escape'){this.keyboard(e);this.canvas.focus({preventScroll:true});}};
+        node.onclick=()=>{
+          const current=this.view?.scene.doors?.find(row=>row.id===id);
+          if(!current || this.doorNodes.get(id)!==node || this.wallTools.pending || !this.doorMode() ||
+             node.action!==this.doorMode() || current.open!==node.isOpen || node.revision!==this.view.scene.spatialRevision)return;
+          const edit=node.action==='erase'?{type:'door.delete'}:{type:'door.set',open:!current.open};
+          this.wallResult(this.wallTools.submit({...edit,id,expectedSpatialRevision:node.revision}));
+        };
+        this.doorNodes.set(id,node);this.conditionHost.append(node);
+      }
+      if(node.action!==mode || node.isOpen!==open){
+        node.action=mode;node.isOpen=open;node.dataset.state=mode==='erase'?'erase':open?'open':'closed';
+        node.title=mode==='erase'?'Remove door':open?'Close door':'Open door';
+        node.setAttribute('aria-label',node.title);
+      }
+      node.revision=this.view.scene.spatialRevision;
+      node.setAttribute('aria-disabled',String(pending));
+      // An open doorway can be a valid token destination. Keep the token's
+      // centre available for selection and dragging, including on touch.
+      const occupied=(dx,dy)=>scene.tokens.some(t=>Math.abs((t.x-x)*c.z-dx)<20 && Math.abs((t.y-y)*c.z-dy)<20);
+      let dx=0,dy=0;
+      if(occupied(0,0)){
+        const horizontal=Math.abs(b.x-a.x)>Math.abs(b.y-a.y);
+        for(const offset of [24,-24]){
+          const ox=horizontal?offset:0,oy=horizontal?0:offset;
+          if(!occupied(ox,oy)){dx=ox;dy=oy;break;}
+        }
+      }
+      node.style.left=(c.x+x*c.z+dx)+'px';node.style.top=(c.y+y*c.z+dy)+'px';
+    }
+    for(const [id,node] of this.doorNodes)if(!active.has(id)){node.remove();this.doorNodes.delete(id);}
   }
   drawRouteTiles(){
     if(!this.routeDraft)return;
