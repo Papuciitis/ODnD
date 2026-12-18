@@ -437,6 +437,7 @@ function boot(data = {classes: classData}, initial = '', options = {}) {
     async loadAll() { await Promise.all(sections.filter(s => !loaded.has(s.key)).map(s => loader.loadSection(s.key))); return sections; }
   };
   const context = vm.createContext({console, document, window, location, URLSearchParams, Intl, Event:FixtureEvent, DndCatalog: loader,DND_RULES_CONFIG:options.configuration,
+    navigator:options.navigator,
     showSaveFilePicker: options.showSaveFilePicker,
     Blob,setTimeout:fn=>fn(),URL:class extends URL {static createObjectURL(blob){const url='blob:test-'+objectUrls.size;objectUrls.set(url,blob);return url;}static revokeObjectURL(url){objectUrls.delete(url);}},
     localStorage: {getItem:key=>options.storage?.get(key) || null,setItem:(key,value)=>{if(options.storageFailure)throw new Error('Storage unavailable');if(options.storage)options.storage.set(key,value);}},
@@ -1142,6 +1143,81 @@ test('individual directory and search results preview full entries across all re
   }
   await h.route('#q=Paper+light');const result=h.reader.querySelector('.result');result.click();await settle();
   assert.match(h.document.querySelector('.entry-preview-body').textContent,/Complete light rules/);assert.equal(h.hash,'#q=Paper+light');assert.equal(JSON.stringify(data),before);
+});
+
+async function copyPreview(h,section,name){
+  await h.route('#'+new URLSearchParams({q:name,scope:section}));const opener=h.reader.querySelector('.result');assert.ok(opener);opener.focus();opener.click();await settle();
+  return h.document.querySelector('.entry-preview-dialog');
+}
+const sharedWard={...entry('Paper ward','Arcane spells',{id:'paper-ward',effect:'Complete public rule.'}),entryId:'["spells","id","paper-ward"]'};
+const sharedWardUrl='https://example.test/ODnD/index.html#section=spells&entry=Paper+ward&group=Arcane+spells&entryId=%5B%22spells%22%2C%22id%22%2C%22paper-ward%22%5D';
+
+// Break: copying the surrounding search route, omitting identity or announcing before write completion shares the wrong rule or falsely reports success.
+test('preview Copy link writes the exact stable hosted entry URL and announces only after success',async()=>{
+  const writing=deferred(),writes=[],data={spells:[sharedWard]},before=JSON.stringify(data),h=boot(data,'',{url:'https://private:secret@example.test/ODnD/index.html?temporary=private',navigator:{clipboard:{writeText:url=>{writes.push(url);return writing.promise;}}}});
+  const popup=await copyPreview(h,'spells','Paper ward'),copy=popup.querySelector('.entry-preview-copy');assert.ok(copy);assert.equal(copy.hidden,false);assert.equal(copy.type,'button');
+  copy.focus();copy.click({detail:0});copy.click();assert.deepEqual(writes,[sharedWardUrl]);assert.equal(copy.disabled,true);
+  const status=popup.querySelector('.entry-preview-copy-status');assert.equal(status.getAttribute('role'),'status');assert.doesNotMatch(status.textContent,/copied/i);
+  writing.resolve();await settle();assert.match(status.textContent,/Link copied/);assert.equal(copy.disabled,false);assert.equal(h.document.activeElement,copy);
+  const full=popup.querySelector('.entry-preview-full');full.click();assert.equal(h.openedTabs.at(-1),full.href);assert.equal(JSON.stringify(data),before);
+});
+
+for(const denied of [false,true])test('preview Copy link offers a selectable URL when clipboard is '+(denied?'denied':'unavailable'),async()=>{
+  const navigator=denied?{clipboard:{writeText:()=>Promise.reject(new Error('Denied'))}}:undefined,h=boot({spells:[sharedWard]},'',{navigator});
+  const popup=await copyPreview(h,'spells','Paper ward'),copy=popup.querySelector('.entry-preview-copy');assert.ok(copy);copy.focus();copy.click();await settle();
+  const field=popup.querySelector('.entry-preview-copy-url'),fallback=popup.querySelector('.entry-preview-copy-fallback'),status=popup.querySelector('.entry-preview-copy-status');
+  assert.equal(fallback.hidden,false);assert.equal(field.value,sharedWardUrl);assert.equal(field.readOnly,true);assert.equal(h.document.activeElement,field);
+  assert.match(status.textContent,/select.*copy/i);assert.doesNotMatch(status.textContent,/Link copied/);assert.equal(copy.disabled,false);
+});
+
+test('preview Copy link follows nested rules and Back restores the original share target',async()=>{
+  const writes=[],monster={...entry('Public mage','Mages',{id:'public-mage',hp:12}),entryId:'["monsters","id","public-mage"]'};monster.relatedEntries=[{section:'spells',name:'Paper ward',group:'Arcane spells'}];
+  const h=boot({monsters:[monster],spells:[sharedWard]},'',{navigator:{clipboard:{writeText:async url=>writes.push(url)}}}),popup=await copyPreview(h,'monsters','Public mage');
+  popup.querySelector('.entry-preview-copy').click();await settle();assert.equal(new URL(writes[0]).hash.includes('public-mage'),true);
+  popup.querySelector('.entry-preview-body').querySelector('.related').querySelector('a').click();await settle();popup.querySelector('.entry-preview-copy').click();await settle();assert.equal(writes[1],sharedWardUrl);
+  popup.querySelector('.entry-preview-back').click();assert.equal(popup.querySelector('.entry-preview-copy-status').textContent,'');popup.querySelector('.entry-preview-copy').click();await settle();assert.equal(writes[2],writes[0]);
+});
+
+test('late clipboard completion cannot change a closed or replacement preview copy request',async()=>{
+  const first=deferred(),second=deferred(),writes=[],other={...sharedWard,name:'Paper glow',details:{id:'paper-glow',effect:'Other public rule.'},entryId:'["spells","id","paper-glow"]'};
+  const h=boot({spells:[sharedWard,other]},'',{navigator:{clipboard:{writeText:url=>{writes.push(url);return writes.length===1?first.promise:second.promise;}}}});
+  const old=await copyPreview(h,'spells','Paper ward');old.querySelector('.entry-preview-copy').click();old.dispatch('cancel');
+  const popup=await copyPreview(h,'spells','Paper glow'),copy=popup.querySelector('.entry-preview-copy');copy.focus();copy.click();first.reject(new Error('Old denied'));await settle();
+  assert.equal(copy.disabled,true);assert.equal(popup.querySelector('.entry-preview-copy-status').textContent,'');assert.equal(popup.querySelector('.entry-preview-copy-fallback').hidden,true);
+  second.resolve();await settle();assert.match(popup.querySelector('.entry-preview-copy-status').textContent,/Link copied/);assert.equal(copy.disabled,false);assert.equal(old.isConnected,false);
+});
+
+test('nested preview Copy link requests cannot unlock or announce over a newer target or Back',async()=>{
+  const first=deferred(),second=deferred(),writes=[],monster={...entry('Public mage','Mages',{id:'public-mage',hp:12}),entryId:'["monsters","id","public-mage"]'};monster.relatedEntries=[{section:'spells',name:'Paper ward',group:'Arcane spells'}];
+  const h=boot({monsters:[monster],spells:[sharedWard]},'',{navigator:{clipboard:{writeText:url=>{writes.push(url);return writes.length===1?first.promise:writes.length===2?second.promise:Promise.resolve();}}}}),popup=await copyPreview(h,'monsters','Public mage');
+  popup.querySelector('.entry-preview-copy').click();popup.querySelector('.entry-preview-body').querySelector('.related').querySelector('a').click();await settle();
+  const copy=popup.querySelector('.entry-preview-copy');copy.click();assert.equal(writes[1],sharedWardUrl);first.resolve();await settle();assert.equal(copy.disabled,true);assert.equal(popup.querySelector('.entry-preview-copy-status').textContent,'');
+  popup.querySelector('.entry-preview-back').click();second.reject(new Error('Old nested denial'));await settle();
+  assert.equal(copy.disabled,false);assert.equal(popup.querySelector('.entry-preview-copy-status').textContent,'');assert.equal(popup.querySelector('.entry-preview-copy-fallback').hidden,true);
+  copy.click();await settle();assert.equal(writes[2],writes[0]);assert.match(popup.querySelector('.entry-preview-copy-status').textContent,/Link copied/);
+});
+
+test('a clipboard denial shows its fallback without taking focus from a newer preview control',async()=>{
+  const writing=deferred(),h=boot({spells:[sharedWard]},'',{navigator:{clipboard:{writeText:()=>writing.promise}}}),popup=await copyPreview(h,'spells','Paper ward'),copy=popup.querySelector('.entry-preview-copy'),close=popup.querySelector('.entry-preview-close');
+  copy.focus();copy.click();close.focus();writing.reject(new Error('Denied'));await settle();
+  assert.equal(popup.querySelector('.entry-preview-copy-fallback').hidden,false);assert.equal(h.document.activeElement,close);assert.equal(copy.disabled,false);
+});
+
+test('preview Copy link omits file paths and browser-only custom monsters',async()=>{
+  const writes=[],navigator={clipboard:{writeText:async url=>writes.push(url)}},local=boot({spells:[sharedWard]},'',{url:'file:///C:/Users/private/ODnD/index.html',navigator});
+  const filePopup=await copyPreview(local,'spells','Paper ward');assert.equal(filePopup.querySelector('.entry-preview-copy')?.hidden,true);
+  const original={...entry('Public guard','Guards',{id:'public-guard',hp:12}),entryId:'["monsters","id","public-guard"]',source:'monsters/guards.yaml'},h=boot({monsters:[original]},'',{navigator});await h.route('#section=monsters&view=pages');
+  const section=h.sections.find(row=>row.key==='monsters'),custom=h.context.MonsterEditor.save(section,null,{...entry('Private roster name','Guards',{hp:12}),source:original.source});
+  const anchor=h.document.createElement('a');anchor.href='#'+new URLSearchParams({section:'monsters',entry:custom.name,entryId:custom.entryId});h.document.body.append(anchor);anchor.click();await settle();
+  const popup=h.document.querySelector('.entry-preview-dialog');assert.ok(popup);assert.equal(popup.querySelector('.entry-preview-copy')?.hidden,true);assert.deepEqual(writes,[]);
+});
+
+test('preview Copy link uses the published identity and name after a private browser rename',async()=>{
+  const writes=[],original={...entry('Public guard','Guards',{id:'public-guard',hp:12}),entryId:'["monsters","id","public-guard"]',source:'monsters/guards.yaml'},h=boot({monsters:[original]},'',{navigator:{clipboard:{writeText:async url=>writes.push(url)}}});
+  await h.route('#section=monsters&entry=Public+guard');h.reader.querySelectorAll('button').find(button=>button.textContent==='Edit statblock').click();
+  const editor=h.document.querySelector('.monster-editor-dialog'),name=editor.querySelectorAll('label').find(label=>label._text==='Name').querySelector('input');name.value='Personal nickname';editor.querySelector('form').dispatch('input');editor.querySelector('form').dispatch('submit');
+  const popup=await copyPreview(h,'monsters','Personal nickname');assert.ok(popup.querySelector('.entry-preview-copy'));popup.querySelector('.entry-preview-copy').click();await settle();
+  assert.equal(writes.length,1);const params=new URLSearchParams(new URL(writes[0]).hash.slice(1));assert.equal(params.get('entry'),'Public guard');assert.equal(params.get('entryId'),original.entryId);assert.doesNotMatch(writes[0],/Personal|nickname/);
 });
 
 function previewGesture(dialog,start,end=start) {
@@ -1937,6 +2013,51 @@ test('clearing a pending global search ignores late results and keeps the empty 
   assert.match(h.reader.textContent,/Enter a search term/i);assert.equal(h.document.activeElement,search);
   gate.resolve();await settle();assert.match(h.reader.className,/\bsearch-index\b/);assert.deepEqual(names(h),[]);
   assert.equal(h.document.getElementById('home-search'),null);assert.deepEqual(h.calls,['spells']);
+});
+
+// Break: provisional IME text redraws and detaches the active filter before composition is committed.
+test('local search preserves the composing input and applies only the committed text',async()=>{
+  const h=boot({spells:[entry('炎の盾','Arcane spells'),entry('Paper ward','Arcane spells')]});await h.route('#section=spells');
+  const input=h.document.getElementById('section-search');input.focus();input.value='ほ';input.setSelectionRange(1,1);
+  input.dispatch('compositionstart');input.dispatch('input',{isComposing:true});input.dispatch('input',{isComposing:false});input.closest('form').dispatch('submit');await settle();
+  assert.equal(h.hash,'#section=spells');assert.equal(input.isConnected,true);assert.equal(h.document.activeElement,input);
+  assert.equal(names(h).length,2,'Uncommitted text must not replace the results or their input.');
+  input.value='炎';input.dispatch('compositionend');input.dispatch('input',{isComposing:false});await settle();
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('filter'),'炎');assert.deepEqual(names(h),['炎の盾']);
+  assert.equal(h.document.activeElement,h.document.getElementById('section-search'));
+});
+
+test('global search waits for composition while retaining its scope and result settings',async()=>{
+  const h=boot({spells:[entry('炎の盾','Arcane spells'),entry('Paper ward','Arcane spells')]},'#q=ward&scope=spells&sort=name&limit=all');await settle();
+  const input=h.document.getElementById('search');input.focus();input.value='ほ';input.dispatch('compositionstart');input.dispatch('input',{isComposing:true});input.dispatch('input',{isComposing:false});h.document.getElementById('search-form').dispatch('submit');await settle();
+  assert.equal(new URLSearchParams(h.hash.slice(1)).get('q'),'ward');assert.deepEqual(names(h),['Paper ward']);
+  input.value='炎';input.dispatch('compositionend');await settle();
+  const state=new URLSearchParams(h.hash.slice(1));assert.equal(state.get('q'),'炎');assert.equal(state.get('scope'),'spells');assert.equal(state.get('sort'),'name');assert.equal(state.get('limit'),'all');
+  assert.deepEqual(names(h),['炎の盾']);assert.equal(h.document.activeElement,input);
+});
+
+// Break: an earlier navigation's async completion steals focus from a control the reader reached while waiting.
+test('a slow route does not steal focus after the reader moves to the header search',async()=>{
+  const loading=deferred(),h=boot({spells:[entry('Paper ward','Arcane spells')]},'',{load:()=>loading.promise});await settle();
+  await h.route('#section=spells');assert.match(h.reader.textContent,/Loading/);
+  const input=h.document.getElementById('search');input.focus();loading.resolve();await settle();
+  assert.deepEqual(names(h),['Paper ward']);assert.equal(h.document.activeElement?.id,'search');
+  input.focus();await h.route('#section=spells&filter=ward');assert.equal(h.document.activeElement?.id,'search','Existing header-search navigation focus remains unchanged.');
+});
+
+test('a slow route still focuses the reader when its original opener was removed',async()=>{
+  const loading=deferred(),h=boot({spells:[entry('Paper ward','Arcane spells')]},'',{load:()=>loading.promise});await settle();
+  const opener=h.reader.querySelector('.panel-link');opener.focus();opener.click();await settle();assert.equal(opener.isConnected,false);
+  h.document.activeElement=h.document.body;loading.resolve();await settle();
+  assert.deepEqual(names(h),['Paper ward']);assert.equal(h.document.activeElement?.id,'reader','Native focus falling back to body after removal still enters the loaded rules.');
+});
+
+test('a delayed local filter does not restore its old focus over a newer header selection',async()=>{
+  const question=(name,section,current)=>entry(name,'Rule questions',{review_kind:'rule-question',review_status:'needs-design',review_origin:{section,entry:current,group:'',source:section+'.yaml'},review_questions:['Keep this rule?']});
+  const loading=deferred(),h=boot({'geomancy-review':[question('Shield question','items','Paper shield'),question('Cold question','conditions','Paper cold')],items:[entry('Paper shield')],conditions:[entry('Paper cold')]},'#section=geomancy-review&kind=questions&filter=shield',{load:key=>key==='conditions'?loading.promise:Promise.resolve()});await settle();
+  const local=h.document.getElementById('section-search');assert.ok(local);local.focus();local.value='cold';local.setSelectionRange(4,4);local.dispatch('input');await settle();
+  assert.match(h.reader.textContent,/Loading current rules/);const header=h.document.getElementById('search');header.focus();loading.resolve();await settle();
+  assert.ok(h.document.getElementById('section-search'));assert.equal(h.document.activeElement?.id,'search','A completed old filter must respect the newer focus choice.');
 });
 
 test('failed section requests show retry and retry the current route', async () => {

@@ -111,6 +111,7 @@
   let gearQuery = "";
   const catalogPreferences = {spells:{sort:"level-asc",level:""},inventory:{sort:"name",level:""},features:{sort:"name",level:""}};
   const healthAdjustment = {pool: "hp", amount: 1};
+  let displayedCharacterId;
   let nextRollOptions = false;
   let activeCheck = null;
   let armedAction = null;
@@ -680,6 +681,13 @@
     }).join("");
   }
 
+  function gearDialogFocus(id,focus=false) {
+    const target=[...byId('owned-gear-groups').querySelectorAll('.gear-item')].find(row=>row.dataset.expanded==='gear-'+id)?.querySelector('[data-action="edit-item"]');
+    if(!target)return;
+    dialogReturnFocus={node:target,id:target.id,tag:target.localName,data:{...target.dataset}};
+    if(focus)target.focus();
+  }
+
   function proficiencyTerm(value) {
     return String(value || '').normalize('NFC').trim().toLowerCase().replace(/\barmour\b/g,'armor');
   }
@@ -792,6 +800,13 @@
 
   function render() {
     computed=null;
+    if(displayedCharacterId!==character.id){
+      displayedCharacterId=character.id;
+      healthAdjustment.pool=character.build?.enabled?'auto':'hp';
+      healthAdjustment.amount=1;
+      gearQuery='';
+      spellFilter='';
+    }
     renderHeader();
     renderSheet();
     renderSpells();
@@ -936,7 +951,7 @@
   function itemEditor(list, index) {
     const item = character[list][index];
     const gear = list==='inventory' && values().enabled ? `<div class="form-grid">${selectField("Weapon training",`inventory.${index}.weaponTraining`,[["auto","Use character proficiencies"],["proficient","Proficient"],["untrained","Untrained"]])}${selectField("Attack ability",`inventory.${index}.attackAbility`,[["auto","Automatic"],...Object.entries(abilityNames)])}${selectField("Damage ability",`inventory.${index}.damageAbility`,[["auto","Automatic"],...Object.entries(abilityNames)])}${magicBonusControls(index)}<label class="check-label"><input type="checkbox" data-path="inventory.${index}.twoHanded" ${item.twoHanded?'checked':''}>Wield two-handed</label><label class="check-label"><input type="checkbox" data-path="inventory.${index}.offHand" ${item.offHand?'checked':''}>Off-hand weapon</label></div>`:'';
-    openDialog("Edit " + item.name, `<div class="form-grid">${field("Name", `${list}.${index}.name`)}${list === "inventory" ? numberField("Quantity", `${list}.${index}.quantity`) : ""}${textArea("Notes and custom effects", `${list}.${index}.notes`, 6)}</div>${gear}`, button("Done", "done", "", "button-primary") + button("Remove", "remove", `data-list="${list}" data-index="${index}" data-close="true"`, "button-danger"));
+    openDialog("Edit " + item.name, `<div class="form-grid">${field("Name", `${list}.${index}.name`)}${list === "inventory" ? numberField("Quantity", `${list}.${index}.quantity`) : ""}${textArea("Notes and custom effects", `${list}.${index}.notes`, 6)}</div>${gear}`, button("Done", "done", list==='inventory'?`data-gear-id="${escape(item.id)}"`:"", "button-primary") + button("Remove", "remove", `data-list="${list}" data-index="${index}" data-close="true"`, "button-danger"));
   }
 
   function addItem(list) {
@@ -944,6 +959,7 @@
     if (list === "spells") item.prepared = false;
     if (list === "inventory") Object.assign(item, {quantity: 1, equipped: false});
     character[list].push(item);
+    if(list==='inventory'){gearQuery='';expanded.add('gear-'+item.id);}
     commit();
     render();
     itemEditor(list, character[list].length - 1);
@@ -1138,14 +1154,26 @@
     else try{finishRoll(request);}catch(error){notify(error.message);}
   }
 
-  function changeResource(key, delta) {
+  function renderAfterCounter(target) {
+    const focused=document.activeElement===target;
+    render();
+    if(!focused)return;
+    // The Block minus button and Use Block both spend one point.
+    const replacement=[...document.querySelectorAll('[data-action="'+target.dataset.action+'"]')].find(node=>
+      node.getAttribute('aria-label')===target.getAttribute('aria-label') &&
+      Object.entries(target.dataset).every(([key,value])=>node.dataset[key]===value));
+    replacement?.focus({preventScroll:true});
+  }
+
+  function changeResource(target) {
+    const key=target.dataset.key,delta=Number(target.dataset.delta);
     if (delta < 0) {
       const available = key.startsWith('rest-pool:')?character.restDice.pools.find(row=>row.id===key.slice('rest-pool:'.length))?.current:key === "block" ? character.resources.block.current + character.resources.tempBlock.current : key.startsWith("custom:") ? character.customResources.find(item => item.id === key.slice(7))?.current : key.startsWith("slot:") ? character.spellSlots.find(item => item.level === Number(key.slice(5)))?.current : key === "restDice" ? character.restDice.current : character.resources[key]?.current;
       if (available < -delta) return notify("There are not enough uses available for that action.");
     }
     character = State.resourceDelta(character, key, delta);
     commit();
-    render();
+    renderAfterCounter(target);
   }
 
   const actions = {
@@ -1188,7 +1216,7 @@
       try { if (!await loader.checkForUpdates()) notify("These rules are up to date."); }
       catch { notify("Could not check for rule updates. Check your connection and try again."); }
     },
-    "death-save-dot"(target){const key=target.dataset.saveKind,count=Number(target.dataset.saveCount);if(['successes','failures'].includes(key)&&Number.isInteger(count)&&count>=1&&count<=values().deathSaveSlots){character.deathSaves[key]=character.deathSaves[key]===count?count-1:count;commit();render();}},
+    "death-save-dot"(target){const key=target.dataset.saveKind,count=Number(target.dataset.saveCount);if(['successes','failures'].includes(key)&&Number.isInteger(count)&&count>=1&&count<=values().deathSaveSlots){character.deathSaves[key]=character.deathSaves[key]===count?count-1:count;commit();renderAfterCounter(target);}},
     "cast-known-spell"(target){
       try {
         const optionId=target.closest('[data-spell-card]').querySelector('[data-spell-option]').value;
@@ -1221,12 +1249,12 @@
     combat: combatDialog,
     casting: castingDialog,
     "close-dialog": closeDialog,
-    done() { closeDialog(); persist(); render(); },
+    done(target) { const gearId=target.dataset.gearId;closeDialog(); persist(); render();if(gearId)gearDialogFocus(gearId,true); },
     export: exportBackup,
     import() { byId("backup-input").click(); },
     print() { window.print(); },
     new() { persist(); if(Wizard && Rules.metadata.classes?.length){return withSections(['spells',...(globalThis.DND_CATALOG || []).filter(section=>section.key==="magic-items").map(section=>section.key)],()=>Wizard.start(State.createCharacter(),true),true);} character = State.createCharacter(); library.push(character); commit(); activeTab = "sheet"; render(); identityDialog(); },
-    resource(target) { changeResource(target.dataset.key, Number(target.dataset.delta)); },
+    resource: changeResource,
     health(target) {
       const amount = Number(byId("health-amount").value);
       if (!Number.isSafeInteger(amount) || amount < 1 || amount > 1000000) return notify("Enter a whole amount between 1 and 1,000,000.");
@@ -1238,7 +1266,7 @@
       if(delta<0){damageResult=Rules.damage(character,amount,{pool:key,type:byId('damage-type')?.value || '',half:byId('damage-half')?.checked || false});character=damageResult.character;}
       else character=Rules.heal(character,amount,key);
       const actual = key==='auto'?damageResult.changes.reduce((sum,c)=>sum+c.amount,0):Math.abs(character.resources[key].current-before);
-      commit(); render();
+      commit(); renderAfterCounter(target);
       notify(key==='auto'?`Damage: ${damageResult.changes.map(c=>`${resourceNames[c.pool]} −${c.amount}`).join(', ') || 'no health lost'}.${damageResult.unabsorbed?` ${damageResult.unabsorbed} damage remains after reaching 0 HP; resolve its effects.`:''}`:resourceNames[key] + (delta < 0 ? " reduced by " : " healed by ") + actual + ".");
     },
     "start-combat"(){character=Rules.startCombat(character);commit();render();roll('Initiative',values().initiative,{roll:{kind:'initiative',ability:'dex'}});},
@@ -1319,7 +1347,9 @@
         }
       }
       character[list].push(item);
+      if(list==='inventory'){gearQuery='';expanded.add('gear-'+item.id);}
       commit(); render();
+      if(list==='inventory')gearDialogFocus(item.id);
       notify(entry.name + " added to your character.");
     },
     roll(target) { roll(target.dataset.label, Number(target.dataset.bonus),contextForControl(target)); }
@@ -1497,7 +1527,6 @@
     }
   }
   character = Rules.reconcile(character);
-  if(character.build?.enabled)healthAdjustment.pool='auto';
   render();
   persist();
   if (loader) {

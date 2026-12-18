@@ -109,11 +109,18 @@
   const levelLabel = value => "Level " + value;
   let all = [];
   const dataBySection = new Map();
+  const previewSourceRoutes = new Map();
+  const previewSourceKey = (section, entry) => (section.key === "monsters" ? globalThis.MonsterEditor : globalThis.MagicItems)?.id(entry) ?? globalThis.RuleIdentity.entryId(section.key, entry);
+  const stableEntryRoute = (section, entry) => ({...entryRoute(section, entry), entryId:globalThis.RuleIdentity.entryId(section.key, entry)});
   function browseGroup(section, name) {
     return section.key === "classes" ? name.replace(/ archetype$/i, " archetypes") : name;
   }
   const groupsBySection = new Map();
   function indexSection(section) {
+    // Only editable collections need an original route lookup: local names and additions are private.
+    if (["monsters", "magic-items"].includes(section.key) && !previewSourceRoutes.has(section.key)) {
+      previewSourceRoutes.set(section.key, new Map(section.entries.map(entry => [previewSourceKey(section, entry), stableEntryRoute(section, entry)])));
+    }
     globalThis.MagicItems?.apply(section);
     globalThis.MonsterEditor?.apply(section);
     if (section.key === "monsters") section.count = section.entries.length;
@@ -540,10 +547,13 @@
     function setFilter(value, typed) {
       openFilters({...params, filter: value, page: "", browse: value ? "all" : params.browse}, typed);
     }
-    input.addEventListener("input", () => setFilter(input.value, true));
+    let composing = false;
+    input.addEventListener("compositionstart", () => { composing = true; });
+    input.addEventListener("compositionend", () => { composing = false; setFilter(input.value, true); });
+    input.addEventListener("input", event => { if (!composing && !event.isComposing) setFilter(input.value, true); });
     form.addEventListener("submit", event => {
       event.preventDefault();
-      setFilter(input.value, true);
+      if (!composing) setFilter(input.value, true);
     });
     if (section.key === "items" && itemViews) {
       const [field, select] = labelledSelect("Category", "item-category");
@@ -1374,6 +1384,26 @@
     popup.dialog.replaceChildren(popup.header, body, ...popup.history.map(previous => previous.body));
     popup.body = body;
   }
+  function previewShareUrl(section, entry) {
+    const route = previewSourceRoutes.has(section.key) ? previewSourceRoutes.get(section.key).get(previewSourceKey(section, entry)) : stableEntryRoute(section, entry);
+    if (!route) return null;
+    const url = new URL(location.href);
+    if (!["https:", "http:"].includes(url.protocol)) return null;
+    url.username = "";
+    url.password = "";
+    url.search = "";
+    url.hash = href(route);
+    return url.href;
+  }
+  function setPreviewCopy(popup, url) {
+    popup.copyUrl = url;
+    popup.copyRequest++;
+    popup.copy.hidden = !url;
+    popup.copy.disabled = false;
+    popup.copyStatus.textContent = "";
+    popup.copyFallback.hidden = true;
+    popup.copyInput.value = "";
+  }
   function previewDialog(opener) {
     if (entryPreview?.dialog.open) return entryPreview;
     const dialog = el("dialog", "entry-preview-dialog");
@@ -1389,13 +1419,49 @@
     const group = el("p", "entry-preview-group");
     const full = inNewTab(el("a", "text-link entry-preview-full", "Open full page in new tab"));
     full.setAttribute("data-preview", "off");
+    const links = el("div", "entry-preview-links");
+    const copy = el("button", "button-link entry-preview-copy", "Copy link");
+    copy.type = "button";
+    copy.hidden = true;
+    const copyStatus = el("p", "entry-preview-copy-status");
+    copyStatus.setAttribute("role", "status");
+    copyStatus.setAttribute("aria-live", "polite");
+    const copyFallback = el("label", "entry-preview-copy-fallback", "Link to this rule");
+    copyFallback.hidden = true;
+    const copyInput = el("input", "entry-preview-copy-url");
+    copyInput.type = "url";
+    copyInput.readOnly = true;
+    copyFallback.append(copyInput);
+    links.append(full, copy);
     const back = el("button", "button-link entry-preview-back", "Back");
     back.type = "button";
     back.hidden = true;
     const body = previewBody();
-    header.append(title, close, group, full, back);
+    header.append(title, close, group, links, back, copyStatus, copyFallback);
     dialog.append(header, body);
-    const popup = {dialog, header, title, group, full, back, close, body, history:[]};
+    const popup = {dialog, header, title, group, full, back, close, body, copy, copyStatus, copyFallback, copyInput, copyUrl:null, copyRequest:0, history:[]};
+    copy.addEventListener("click", async () => {
+      const url = popup.copyUrl;
+      if (!url || copy.disabled) return;
+      const request = ++popup.copyRequest, preview = previewRequest, hadFocus = document.activeElement === copy;
+      const current = () => entryPreview === popup && dialog.open && dialog.isConnected && popup.copyRequest === request && previewRequest === preview;
+      copy.disabled = true;
+      copyStatus.textContent = "";
+      copyFallback.hidden = true;
+      try {
+        if (!globalThis.navigator?.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await globalThis.navigator.clipboard.writeText(url);
+        if (current()) copyStatus.textContent = "Link copied.";
+      } catch (_error) {
+        if (!current()) return;
+        copyStatus.textContent = "Could not copy automatically. Select the link below and copy it.";
+        copyInput.value = url;
+        copyFallback.hidden = false;
+        if (hadFocus && (document.activeElement === copy || document.activeElement === document.body)) { copyInput.focus(); copyInput.select(); }
+      } finally {
+        if (current()) copy.disabled = false;
+      }
+    });
     back.addEventListener("click", () => {
       const previous = popup.history.pop();
       if (!previous) return;
@@ -1405,6 +1471,7 @@
       group.textContent = previous.group;
       full.href = previous.route;
       full.textContent = previous.fullLabel;
+      setPreviewCopy(popup, previous.copyUrl);
       back.hidden = !popup.history.length;
       popup.body.scrollTop = previous.scrollTop;
       if (previous.focus.isConnected) previous.focus.focus({preventScroll:true});
@@ -1429,12 +1496,13 @@
   async function showEntryPreview(popup, params, route, opener) {
     const nested = opener.closest(".entry-preview-body") === popup.body;
     if (nested) popup.history.push({body:popup.body, title:popup.title.textContent, group:popup.group.textContent,
-      route:popup.full.href, fullLabel:popup.full.textContent, scrollTop:popup.body.scrollTop, focus:opener});
+      route:popup.full.href, fullLabel:popup.full.textContent, copyUrl:popup.copyUrl, scrollTop:popup.body.scrollTop, focus:opener});
     else popup.history.length = 0;
     mountPreviewBody(popup, previewBody());
     popup.back.hidden = !popup.history.length;
     (nested ? popup.back : popup.close).focus({preventScroll:true});
     const request = ++previewRequest;
+    setPreviewCopy(popup, null);
     const hash = location.hash;
     const current = () => entryPreview === popup && popup.dialog.open && popup.dialog.isConnected
       && request === previewRequest && location.hash === hash;
@@ -1485,6 +1553,7 @@
       popup.title.textContent = cap(entry.name);
       popup.group.textContent = [section.title, entry.group].filter(Boolean).join(" · ");
       popup.full.href = href(entryRoute(section, entry));
+      setPreviewCopy(popup, previewShareUrl(section, entry));
       popup.body.replaceChildren();
       const kind = {classes:"class",items:"item","magic-items":"item",spells:"spell",monsters:"monster"}[section.key] || section.key;
       popup.body.classList.add("reference-page", kind + "-page");
@@ -1569,10 +1638,12 @@
       reader.append(message);
     }
   }
+  const focusStillOwned = previous => document.activeElement === previous || !previous?.isConnected && document.activeElement === document.body;
   async function draw() {
     closeEntryPreview();
     const version = ++drawVersion;
-    const oldInput = document.activeElement?.id;
+    const previousFocus = document.activeElement;
+    const oldInput = previousFocus?.id;
     const selection = oldInput === "section-search" ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
     const params = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     const searching = isGlobalSearch(params);
@@ -1641,7 +1712,7 @@
         crumbs([["Section unavailable", null]]);
         reader.append(heading("Section unavailable"), link("Open the compendium index", {}, "text-link"));
       } else home();
-      if (selection && byId(oldInput)) {
+      if (selection && byId(oldInput) && focusStillOwned(previousFocus)) {
         byId(oldInput).focus({preventScroll: true});
         byId(oldInput).setSelectionRange(...selection);
       }
@@ -1654,13 +1725,17 @@
     return true;
   }
   picker.addEventListener("change", () => openFilters({section: picker.value}));
-  function searchAll() {
+  let searchComposing = false;
+  function searchAll(event) {
+    if (searchComposing || event?.isComposing) return;
     const query = search.value.trim();
     const current = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     const searching = isGlobalSearch(current);
     if (!query && !searching) return;
     openFilters({q:query, ...(!query ? {view:"search"} : {}), scope:current.scope, sort:current.sort, limit:current.limit}, searching);
   }
+  search.addEventListener("compositionstart", () => { searchComposing = true; });
+  search.addEventListener("compositionend", () => { searchComposing = false; searchAll(); });
   search.addEventListener("input", searchAll);
   byId("search-form").addEventListener("submit", e => { e.preventDefault(); searchAll(); });
   byId("skip").addEventListener("click", e => { e.preventDefault(); reader.focus(); });
@@ -1673,8 +1748,9 @@
     }
   });
   window.addEventListener("hashchange", () => {
-    const keepFocus = document.activeElement === search;
-    draw().then(rendered => { if (rendered && !keepFocus) reader.focus({preventScroll: true}); });
+    const previousFocus = document.activeElement;
+    const keepFocus = previousFocus === search;
+    draw().then(rendered => { if (rendered && !keepFocus && focusStillOwned(previousFocus)) reader.focus({preventScroll: true}); });
     window.scrollTo(0, 0);
   });
   let closedForPrint = [];

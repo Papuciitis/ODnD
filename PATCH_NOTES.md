@@ -1,5 +1,12 @@
 # Patch notes
 
+## 2026-12-18 - Character sheets and rule links
+
+- Switching characters resets the damage amount, health pool and filters. Built characters start with automatic damage order.
+- Newly added gear appears even after a search. Keyboard focus stays on health controls, counters and death saves after changes.
+- Use **Copy link** in a published rule preview to share that entry. If the browser blocks copying, the preview shows a selectable link.
+- Search waits for composed text to finish and keeps focus on the control you moved to while results loaded.
+
 ## 2026-12-17 - Training choices
 
 - Background and ancestry training follows selected choices, including languages, tools and named weapons. Removing a source removes its grants and preserves custom additions.
