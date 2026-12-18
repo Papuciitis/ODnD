@@ -98,7 +98,20 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       },{x,y});
     }
     async function clickMap(page,x,y){const at=await point(page,x,y);await page.mouse.click(at.x,at.y);}
-    async function contextMap(page,x,y){const at=await point(page,x,y);await page.mouse.click(at.x,at.y,{button:'right'});}
+    async function contextMap(page,x,y){
+      const at=await point(page,x,y);
+      await page.locator('#map-canvas').evaluate(canvas=>{
+        globalThis.qaNativeContext=null;
+        canvas.addEventListener('contextmenu',event=>{
+          const camera={...globalThis.qaMainBoard.camera},rect=canvas.getBoundingClientRect();
+          globalThis.qaNativeContext={client:{x:event.clientX,y:event.clientY},camera,rect:{x:rect.x,y:rect.y},point:{x:(event.clientX-rect.x-camera.x)/camera.z,y:(event.clientY-rect.y-camera.y)/camera.z}};
+        },{once:true,capture:true});
+      });
+      await page.mouse.click(at.x,at.y,{button:'right'});const observed=await page.evaluate(()=>globalThis.qaNativeContext);
+      assert(observed,'The native contextmenu event must reach the canvas.');
+      assert(Math.hypot((observed.point.x-x)*observed.camera.z,(observed.point.y-y)*observed.camera.z)<=1,'The delivered native point must remain within one screen pixel of the requested target: '+JSON.stringify({requested:{x,y},observed}));
+      console.log(JSON.stringify({spatialNativeContext:{requested:{x,y},observed}}));return observed.point;
+    }
     async function drag(page,from,to,{release=true}={}){
       const a=await point(page,from.x,from.y),b=await point(page,to.x,to.y);
       await page.mouse.move(a.x,a.y);await page.mouse.down();await page.mouse.move(b.x,b.y,{steps:8});if(release)await page.mouse.up();
@@ -118,6 +131,20 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       });
       assert.equal(layout.pointerEvents,'none');assert.equal(layout.hostPointerEvents,'none');assert(layout.hostZ>layout.canvasZ && layout.width>0 && layout.height>0 && layout.inHost,'A report must remain a visible noninteractive overlay above the mask canvas.');
     }
+    async function readableMarkerLabel(control,foregroundProperty='color'){
+      const actual=await control.evaluate((node,property)=>{
+        const backgrounds=[];let opacity=1;
+        for(let ancestor=node;ancestor;ancestor=ancestor.parentElement){const style=getComputedStyle(ancestor);backgrounds.push(style.backgroundColor);opacity*=Number(style.opacity);}
+        return {foreground:getComputedStyle(node)[property],backgrounds,opacity};
+      },foregroundProperty);
+      const rgba=css=>{assert(/^rgba?\(/.test(css),'Expected an actual computed RGB marker color: '+css);const values=css.match(/[\d.]+/g).map(Number);return [...values.slice(0,3),values[3] ?? 1];};
+      const over=(top,bottom)=>top.slice(0,3).map((value,index)=>value*top[3]+bottom[index]*(1-top[3]));
+      const background=actual.backgrounds.slice().reverse().reduce((result,css)=>over(rgba(css),result),[255,255,255]);
+      const foreground=rgba(actual.foreground);foreground[3]*=actual.opacity;const rendered=over(foreground,background);
+      const luminance=rgb=>rgb.map(value=>{const channel=value/255;return channel<=.04045?channel/12.92:((channel+.055)/1.055)**2.4;}).reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0);
+      const a=luminance(rendered),b=luminance(background),contrast=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      assert(contrast>=4.5,'The party marker '+foregroundProperty+' needs readable foreground/background contrast: '+JSON.stringify({contrast,foreground:rendered,background,actual}));
+    }
     const blue=[75,156,187,255];
     const position=(room,id)=>state(room).then(room=>{const token=room.scene.tokens.find(row=>row.id===id);return {x:token.x,y:token.y};});
     async function panel(page,name){
@@ -131,7 +158,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       const token=await page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.id===id),id);assert(token,'Expected a currently visible selection token.');
       await clickMap(page,token.x,token.y);await page.locator('#selected-name').filter({hasText:token.name}).waitFor();
     }
-    async function family(name,run){await run();completed.push(name);}
+    async function family(name,run){await run();completed.push(name);console.log('Spatial family passed: '+name);}
     function captureCommands(page){
       const rows=[];page.on('request',request=>{if(request.method()==='POST' && new URL(request.url()).pathname.endsWith('/command'))rows.push(request.postDataJSON());});return rows;
     }
@@ -293,8 +320,8 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       assert.deepEqual(Object.keys(light).sort(),['id','x','y','radius'].sort());
       await closeDrawer(page);await page.locator('#zoom-fit').click();
       await page.waitForFunction(()=>globalThis.qaMainBoard.visionLayer.current?.canvas);
-      assert.deepEqual(await canvasPixel(page,225,275),blue,'The lit region inside the Torch radius must remain visible.');
-      assert.notDeepEqual(await canvasPixel(page,425,275),blue,'Torch20 must not illuminate an invented outer40ft band.');
+      assert.deepEqual(await canvasPixel(page,225,225),blue,'The lit region inside the Torch radius must remain visible.');
+      assert.notDeepEqual(await canvasPixel(page,425,225),blue,'Torch20 must not illuminate an invented outer40ft band.');
       const masks=await page.evaluate(()=>globalThis.qaMainBoard.visionLayer.stats().maskBuilds);
       await drag(page,{x:125,y:325},{x:175,y:325},{release:false});
       assert.equal(await page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.lights[0].x),125,'A carried light must remain at its committed carrier position during ghost dragging.');
@@ -400,15 +427,16 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       assert.notDeepEqual(await canvasPixel(b.page,525,325),blue,'The teammate has no terrain vision of the reported point.');
       const counts=async page=>page.evaluate(()=>{const {geometryBuilds,maskBuilds}=globalThis.qaMainBoard.visionLayer.stats();return {geometryBuilds,maskBuilds};});
       const aBefore=await counts(a.page),bBefore=await counts(b.page);
-      await contextMap(a.page,525,325);await a.page.getByRole('menuitem',{name:'Mark for party',exact:true}).click();
+      const reportedPoint=await contextMap(a.page,525,325);await a.page.getByRole('menuitem',{name:'Mark for party',exact:true}).click();
       await a.page.locator('#party-marker-kind').selectOption('creature');await a.page.locator('#party-marker-label').fill('Guard last seen');await a.page.locator('#party-marker-save').click();
       await a.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
       await b.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.tags?.length===1);
       let tag=(await state(room)).scene.tags[0];assert.equal(tag.authorId,room.playerId);assert.equal(tag.kind,'creature');assert.equal(tag.label,'Guard last seen');
-      assert(Math.abs(tag.x-525)<.00001 && Math.abs(tag.y-325)<.00001);
+      assert.deepEqual({x:tag.x,y:tag.y},reportedPoint,'The durable report must preserve the actual delivered native context point exactly.');
       assert.deepEqual(Object.keys(tag).sort(),['id','authorId','x','y','kind','label'].sort(),'A shared report must carry no token/trap/source binding.');
       const row=(page,id=tag.id)=>page.locator('.party-marker-row[data-marker-id="'+id+'"]');
       await row(a.page).waitFor();await row(b.page).waitFor();await row(dm.page).waitFor();assert.equal(await row(b.page).locator('.party-marker-edit,.party-marker-remove').count(),0,'Another author receives no edit/delete controls.');
+      await readableMarkerLabel(row(b.page).locator('.party-marker-jump'));
       assert.equal(await row(a.page).locator('.party-marker-edit,.party-marker-remove').count(),2);assert.equal(await row(dm.page).locator('.party-marker-edit,.party-marker-remove').count(),2);
       await visibleTagOverlay(b.page,tag.id,'Guard last seen');
       assert(!JSON.stringify(await b.page.evaluate(()=>globalThis.qaMainBoard.view)).includes(targetId),'A static report must not expose the concealed target ID indirectly.');
@@ -446,8 +474,8 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       // the explicit context action. An unseen destination is rejected by the
       // actual server without changing the saved marker.
       await row(a.page).locator('.party-marker-jump').click();await a.page.locator('#zoom-fit').click();
-      await contextMap(a.page,225,425);await a.page.getByRole('menuitem',{name:'Move selected marker here',exact:true}).click();await a.page.locator('#party-marker-save').click();await a.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
-      tag=(await state(room)).scene.tags.find(row=>row.id===tag.id);assert(Math.abs(tag.x-225)<.00001 && Math.abs(tag.y-425)<.00001);
+      const movedReportPoint=await contextMap(a.page,225,425);await a.page.getByRole('menuitem',{name:'Move selected marker here',exact:true}).click();await a.page.locator('#party-marker-save').click();await a.page.locator('#party-marker-dialog').waitFor({state:'hidden'});
+      tag=(await state(room)).scene.tags.find(row=>row.id===tag.id);assert.deepEqual({x:tag.x,y:tag.y},movedReportPoint);
       // Exercise rejection through the real HTTP service outside the browser;
       // its expected403 is distinct from unexpected browser console errors.
       const unseen=await fetch(app.url+`/api/rooms/${room.view.id}/command`,{method:'POST',headers:{Authorization:'Bearer '+room.playerKey,'Content-Type':'application/json'},body:JSON.stringify({type:'tag.update',id:tag.id,x:525,y:325,kind:tag.kind,label:tag.label})});
@@ -463,6 +491,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       const revoke=await command(room,room.key,{type:'token.delete',id:bToken.id});await settled(b.page,revoke.revision);await row(b.page).waitFor();assert.equal(await b.page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision.observers.length),0);
       await visibleTagOverlay(b.page,tag.id,'Guard reported earlier');
       const mobile=await pageFor(room,bKey,'player',{width:390,height:844});await mobile.page.locator('#mobile-campaign').click();await mobile.page.locator('#campaign-tab-table').click();await row(mobile.page).waitFor();
+      await readableMarkerLabel(row(mobile.page).locator('.party-marker-jump'));
       await row(mobile.page).locator('.party-marker-jump').click();assert.equal(await row(mobile.page).locator('.party-marker-edit,.party-marker-remove').count(),0);
       assert(await mobile.page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));await mobile.page.screenshot({path:path.join(output,'party-report-no-observer-390.png'),fullPage:true});
       await mobile.page.getByRole('button',{name:'Close campaign',exact:true}).click();await visibleTagOverlay(mobile.page,tag.id,'Guard reported earlier');
@@ -481,6 +510,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
         await b.page.waitForFunction(({id,label})=>globalThis.qaMainBoard.view.scene.tags.some(marker=>marker.id===id && marker.label===label),{id:tag.id,label:longLabel});
         const longRow=row(dm.page),jump=longRow.locator('.party-marker-jump'),edit=longRow.locator('.party-marker-edit'),remove=longRow.locator('.party-marker-remove');
         await longRow.scrollIntoViewIfNeeded();
+        await readableMarkerLabel(jump);
         assert.equal(await jump.innerText(),longLabel);assert.equal(longLabel.length,120);assert(!/\s/.test(longLabel));
         const fit=await longRow.evaluate(node=>{
           const label=node.querySelector('.party-marker-jump'),rect=node.getBoundingClientRect();
@@ -491,17 +521,23 @@ const clone=value=>JSON.parse(JSON.stringify(value));
         for(const control of [jump,edit,remove]){
           await control.scrollIntoViewIfNeeded();
           assert(await control.isVisible());assert(await control.isEnabled());
-          const rect=await control.boundingBox();assert(rect && rect.width>0 && rect.height>0 && rect.x>=0 && rect.x+rect.width<=390 && rect.y>=0 && rect.y+rect.height<=844,'Jump/Edit/Remove must remain reachable beside the long label.');
+          const rect=await control.boundingBox();assert(rect && rect.width>=44 && rect.height>=44 && rect.x>=0 && rect.x+rect.width<=390 && rect.y>=0 && rect.y+rect.height<=844,'Jump/Edit/Remove need reachable 44px targets beside the long label.');
         }
         const hiddenView=await b.page.evaluate(()=>globalThis.qaMainBoard.view);
         assert(!JSON.stringify(hiddenView).includes(targetId) && !JSON.stringify(hiddenView).includes('Reported moving creature'),'A long shared label must not disclose its unseen target.');
         await dm.page.screenshot({path:path.join(output,'party-report-long-label-390.png'),fullPage:true});
         const focused=control=>control.evaluate(node=>document.activeElement===node && node.isConnected && !node.disabled && node.getClientRects().length>0);
-        await jump.focus();await dm.page.keyboard.press('Enter');assert(await focused(jump),'Jump must retain focus on its current connected control after rerendering.');
-        await dm.page.keyboard.press('Tab');assert(await focused(edit));await dm.page.keyboard.press('Enter');
+        const focusOutline=async control=>{
+          const outline=await control.evaluate(node=>{const style=getComputedStyle(node);return {visible:node.matches(':focus-visible'),style:style.outlineStyle,width:parseFloat(style.outlineWidth)};});
+          assert(outline.visible && outline.style!=='none' && outline.width>=2,'Keyboard focus needs a visible current marker-control outline.');await readableMarkerLabel(control,'outlineColor');
+        };
+        await jump.hover();await readableMarkerLabel(jump);await dm.page.mouse.move(20,20);
+        await jump.focus();await readableMarkerLabel(jump);await dm.page.keyboard.press('Enter');assert(await focused(jump),'Jump must retain focus on its current connected control after rerendering.');
+        assert.equal(await jump.getAttribute('aria-pressed'),'true');await readableMarkerLabel(jump);await focusOutline(jump);
+        await dm.page.keyboard.press('Tab');assert(await focused(edit));await focusOutline(edit);await dm.page.keyboard.press('Enter');
         await dm.page.locator('#party-marker-dialog').waitFor({state:'visible'});assert(await focused(dm.page.locator('#party-marker-label')));assert.equal(await dm.page.locator('#party-marker-label').inputValue(),longLabel);
         await dm.page.keyboard.press('Escape');await dm.page.locator('#party-marker-dialog').waitFor({state:'hidden'});assert(await focused(edit),'Closing the editor must return to the current connected Edit control.');
-        await dm.page.keyboard.press('Tab');assert(await focused(remove));await dm.page.keyboard.press('Enter');await b.page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.tags.length);await settled(dm.page,(await state(room)).revision);
+        await dm.page.keyboard.press('Tab');assert(await focused(remove));await focusOutline(remove);await dm.page.keyboard.press('Enter');await b.page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.tags.length);await settled(dm.page,(await state(room)).revision);
         assert(await dm.page.evaluate(()=>{const active=document.activeElement;return !!active && active!==document.body && active.isConnected && !active.disabled && active.getClientRects().length>0;}),'Removing the last marker must leave focus on a connected visible fallback.');
       });
       await mobile.context.close();await dm.context.close();await b.context.close();await a.context.close();
