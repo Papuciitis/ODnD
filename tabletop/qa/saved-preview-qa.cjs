@@ -166,7 +166,7 @@ const deferred=()=>{let resolve;const promise=new Promise(done=>{resolve=done;})
     const publicView=await responses[0].json();
     assert(!JSON.stringify(publicView).includes('Hidden sentinel'));
     assert(!JSON.stringify(publicView).includes('Secret needle trap'));
-    assert.deepEqual(await pixel(playerRow,775,575),[20,37,30,255],'Player previews must paint unrevealed cells with opaque fog.');
+    assert.deepEqual(await pixel(playerRow,775,575),[0,0,0,255],'Player previews must paint unrevealed cells with the opaque individual-vision mask.');
     assert.deepEqual(await pixel(playerRow,725,25),blue,'Revealed player map cells must retain the uploaded image.');
     await player.screenshot({path:path.join(output,'tabletop-saved-preview-mobile.png'),fullPage:true});
     await playerContext.close();
