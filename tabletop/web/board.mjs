@@ -9,6 +9,32 @@ import {sceneIndex} from './spatial-geometry.mjs';
 import {WallTools} from './wall-tools.mjs';
 import {VisionLayer} from './vision-layer.mjs';
 import {beginLight,lightDraft,LightOverlay} from './map-lights.mjs';
+import {senseLabels} from './spatial-sources.mjs';
+
+const outlineColours={aurasight:'#d19aff',lifesight:'#77efb0',bloodsense:'#ff828c',heatvision:'#ffac62',
+  websense:'#e5efff',woodsense:'#cced78',etherealsight:'#9bc9ff',movement:'#ffdf77'};
+function perceptionKey(key,view){
+  if(!key)return;
+  const {vision,perception,revealMap}=view.scene;
+  if(view.self.role!=='player' || !vision){key.hidden=true;return;}
+  const labels=[],modes=new Set(vision.senses.map(row=>row.mode || 'gray'));
+  if(!revealMap){
+    labels.push([{daylight:'Daylight',dim:'Dim light',darkness:'Darkness',magical:'Magical darkness'}[vision.ambient]]);
+    if(modes.has('gray'))labels.push(['Night sight','#d9e0e5']);
+    if(modes.has('sonar'))labels.push(['Sonar','#74dfde']);
+    if(modes.has('true'))labels.push(['Truesight','#ffec98']);
+  }
+  for(const kind of new Set(perception?.outlines.map(row=>row.kind)))labels.push([senseLabels[kind],outlineColours[kind]]);
+  for(const kind of perception?.nearby || [])labels.push([senseLabels[kind]+' nearby','#ffdf77']);
+  const signature=JSON.stringify(labels);key.hidden=!labels.length;
+  if(signature===key.dataset.labels)return;
+  key.dataset.labels=signature;
+  key.replaceChildren(...labels.map(([label,colour])=>{
+    const span=key.ownerDocument.createElement('span');span.textContent=label;
+    if(colour)span.style.color=colour;
+    return span;
+  }));
+}
 
 export class MapBoard {
   constructor(canvas,{onSelect,onMove,onRouteMove,onWallCommand,onFog,onError,onContext,interactive=true}) {
@@ -31,6 +57,7 @@ export class MapBoard {
       this.conditionHost.setAttribute('aria-label','Map markers');canvas.parentElement.append(this.conditionHost);
     }
     if(!interactive)return;
+    this.perceptionKey=canvas.ownerDocument?.getElementById?.('perception-key');
     this.flushExploration=()=>this.visionLayer.flushExploration();
     this.canvas.ownerDocument?.defaultView?.addEventListener?.('pagehide',this.flushExploration);
     this.lightRange=20;this.lightOverlay=new LightOverlay();
@@ -221,6 +248,7 @@ export class MapBoard {
     if(this.tool==='lights' && (changedSession || view.self.role!=='dm' || old?.mapAsset!==view.scene.mapAsset || old?.spatialRevision!==view.scene.spatialRevision))this.tool='select';
     this.lightOverlay?.update(view);
     this.visionLayer.update(view,changedSession?null:old);
+    perceptionKey(this.perceptionKey,view);
     const draftedToken=view.scene.tokens.find(token=>token.id===this.routeDraft?.id);
     if(this.routeDraft && (!draftedToken || this.routeKey(draftedToken)!==this.routeDraft.key || !this.canMove(draftedToken)))this.cancelRoute();
     else if(this.routeDraft)this.routeChanged();
@@ -473,6 +501,11 @@ export class MapBoard {
         ctx.fillStyle='#14251cf0';ctx.fillRect(t.x-width/2,y-11/c.z,width,22/c.z);ctx.fillStyle='#f6f2dc';ctx.fillText(label,t.x,y);
       }
       ctx.restore();
+    }
+    for(const row of s.perception?.outlines || []){
+      ctx.save();ctx.beginPath();ctx.arc(row.x,row.y,s.gridSize*.38,0,Math.PI*2);
+      ctx.lineWidth=5/c.z;ctx.strokeStyle='#121c25';ctx.stroke();
+      ctx.lineWidth=3/c.z;ctx.strokeStyle=outlineColours[row.kind] || '#fff';ctx.stroke();ctx.restore();
     }
     this.drawRoute();
     if(this.measure){const {start,end}=this.measure;ctx.strokeStyle='#e8d194';ctx.lineWidth=2/c.z;ctx.setLineDash([5/c.z,4/c.z]);ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();ctx.setLineDash([]);

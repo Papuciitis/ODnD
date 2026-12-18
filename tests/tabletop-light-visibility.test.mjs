@@ -14,6 +14,44 @@ const cap=(id,kind,feet,extra={})=>({id,activationId:id,kind,range:{mode:'feet',
 const view=(s,extra={})=>V.createVisibilityContext({scene:s,...extra});
 const prepare=(s,who=actor('A'),extra={})=>V.visionForActor(view(s,extra),who);
 
+test('dim, darkness and magical darkness distinguish lighting, darkvision, darksight, truesight and sonar',()=>{
+  const a=token('a','A',20,50),b=token('b','B',40,50),s=scene({tokens:[a,b],ambient:'dim'});
+  const check=(kind,visible)=>{
+    a.grantedSenses=kind?{[kind]:30}:{};
+    assert.equal(prepare(s).canSeeEntity(b),visible,kind);
+    assert.equal(prepare(s).canSeePoint(b),visible,kind);
+  };
+  check(null,true);s.ambient='darkness';check('lowlight',false);check('darkvision',true);
+  s.lights=[{id:'one',x:20,y:50,range:60}];check(null,true);
+  s.ambient='magical';check(null,false);check('darkvision',false);
+  assert.equal(prepare(s).canSeeMotion([a,b]),false,'A free light cannot disclose the path through magical darkness');
+  assert.deepEqual(prepare(s).dto.lights,[]);
+  for(const kind of ['truesight','darksight','echosight','blindsight'])check(kind,true);
+  a.conditions=[{id:'deafened'}];check('echosight',false);check('blindsight',true);
+  a.conditions=[{id:'blinded'}];check('truesight',false);check('echosight',true);
+  s.walls=[wall];b.x=120;a.grantedSenses={echosight:200};assert.equal(prepare(s).canSeeEntity(b),false);
+});
+
+test('target-specific senses require qualifying bodies, same contact, unblocked LOS and revealed squares',()=>{
+  const a=token('a','A',20,50),b=token('b','B',40,50),s=scene({ambient:'darkness',tokens:[a,b]});
+  for(const [kind,key] of Object.entries({aurasight:'aura',heatvision:'warm',lifesight:'living',bloodsense:'blood',movement:'moving',woodsense:'vegetation',websense:'web'})){
+    const read=()=>prepare(s).perception().outlines;
+    a.grantedSenses={[kind]:30};a.senseTraits={};b.senseTraits={[key]:false};assert.deepEqual(read(),[]);
+    b.senseTraits[key]=true;
+    if(['web','vegetation'].includes(key)){assert.deepEqual(read(),[]);a.senseTraits[key]=true;}
+    assert.deepEqual(read(),[{x:40,y:50,kind}]);assert.equal(prepare(s).canSeeEntity(b),false);
+    s.fog.enabled=true;assert.deepEqual(read(),[]);s.fog.enabled=false;
+    a.grantedSenses[kind]=10;assert.deepEqual(read(),[]);
+  }
+  a.grantedSenses={etherealsight:50};b.conditions=[{id:'ethereal'}];
+  assert.deepEqual(prepare(s).perception().outlines,[{x:40,y:50,kind:'etherealsight'}]);
+  b.conditions=[{id:'invisible'}];s.ambient='daylight';assert.equal(prepare(s).canSeeEntity(b),false);
+  a.grantedSenses={'see-invisible':30};assert.equal(prepare(s).canSeeEntity(b),true);
+  b.senseTraits={mist:true};assert.equal(prepare(s).canSeeEntity(b),false);
+  a.grantedSenses.mistsight=25;assert.equal(prepare(s).canSeeEntity(b),true);
+  s.ambient='darkness';assert.equal(prepare(s).canSeeEntity(b),false);
+});
+
 // Break: daylight-only policy leaks unlit terrain, or illumination bypasses opaque/manual fog.
 test('ordinary sight needs permitted illumination in darkness and cannot cross walls or manual fog',()=>{
   const s=scene({ambient:'darkness',walls:[wall],tokens:[token('a','A',20,50)],lights:[{id:'free',x:30,y:50,range:20}]});
@@ -51,11 +89,10 @@ test('invisible entities need explicit precise senses while own bodies and GM ov
   assert.deepEqual(overview.dto,{overview:true,ambient:'darkness',observers:[],senses:[],lights:[]});
 });
 
-// Break: hearing/ground/imprecision restrictions are dropped or nonvisual channels reveal terrain.
-test('precise nonvisual senses retain hearing ground and imprecision constraints without terrain or wall penetration',()=>{
+test('sonar terrain requires hearing when declared, tremors require contact, imprecision never reveals a body',()=>{
   const a=token('a','A',20,50,{normalVision:false,spatialProfile:profile({normalVision:false,automaticSenses:[sense('echosight',90,{hearing:true})]})});
   const b=token('b','B',40,50,{conditions:[{id:'invisible'}]}),s=scene({tokens:[a,b],walls:[wall]});
-  assert.equal(prepare(s).canSeeEntity(b),true);assert.equal(prepare(s).canSeePoint(b),false);assert.deepEqual(prepare(s).dto.senses,[]);
+  assert.equal(prepare(s).canSeeEntity(b),true);assert.equal(prepare(s).canSeePoint(b),true);assert.deepEqual(prepare(s).dto.senses,[{x:20,y:50,radius:90,mode:'sonar'}]);
   a.conditions=[{id:'deafened'}];assert.equal(prepare(s).canSeeEntity(b),false);
   a.conditions=[{id:'blinded'}];assert.equal(prepare(s).canSeeEntity(b),true,'Blinded does not disable hearing.');
   a.spatialProfile=profile({normalVision:false,automaticSenses:[sense('tremorsense',100,{grounded:true})]});

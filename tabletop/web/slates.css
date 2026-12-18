@@ -245,6 +245,16 @@
 .precise-coordinates>summary{cursor:pointer;padding:7px 0;color:var(--forest);font-size:14px}
 .board-panel:has(.map-edit-strip:not([hidden])) :is(.board-hint,.measure-options){display:none}
 .board-panel .board-hint{white-space:normal;max-width:38ch;text-shadow:0 1px 5px #000}
+#perception-key:not([hidden]){display:flex;position:absolute;bottom:80px;left:50%;transform:translateX(-50%);flex-wrap:wrap;justify-content:center;gap:4px 12px;width:max-content;max-width:92%;background:#10241fee;color:var(--paper);font-size:12px;padding:5px 10px;border:1px solid #d5e0c436;border-radius:6px;pointer-events:none}
+#perception-key span{white-space:nowrap}
+.sense-settings{margin-block:12px;border-top:1px solid var(--line);padding-top:10px}
+.sense-settings summary{font-weight:bold;cursor:pointer}
+.sense-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.sense-form select{grid-column:1/-1;width:100%;min-height:44px}
+.sense-form .field{min-width:0;margin:0}
+.sense-form input{width:100%}
+.target-traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:4px 8px}
+.target-traits .check-field{display:flex;gap:6px;min-height:40px;margin:0;align-items:center}
 @media(min-width:1101px){
   .board-panel .board-caption{max-width:calc(32% - 32px)}
   .board-caption div{min-width:0}

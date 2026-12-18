@@ -119,7 +119,7 @@ test('invalid free light fields, bounds, identifiers and ambient values fail loc
     {x:1,y:2,range:20,binding:{id:'secret'}},{x:1,y:2,range:20,id:'client-id'},null,[]])await assert.rejects(tools.addLight(fields));
   for(const fields of [{},{x:1000},{y:-1},{range:0},{range:'20'},{ownerId:'dm'},{range:20,sourceId:'private'},null,[]])await assert.rejects(tools.updateLight('free-a',fields));
   for(const id of ['missing','',null]){await assert.rejects(tools.updateLight(id,{range:20}));await assert.rejects(tools.deleteLight(id));}
-  for(const ambient of ['dim','',null,true,{}])await assert.rejects(tools.setAmbient(ambient));assert.deepEqual(commands,[]);
+  for(const ambient of ['dusk','',null,true,{}])await assert.rejects(tools.setAmbient(ambient));assert.deepEqual(commands,[]);
 });
 
 // Break: a held request in an abandoned table must not block a valid action in the replacement table.

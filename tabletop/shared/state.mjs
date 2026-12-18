@@ -4,7 +4,7 @@ import Conditions from '../../web/character-conditions.js';
 import {createAdventure} from './adventure.mjs';
 import {BACKUP_BYTES} from '../web/campaign-backup.mjs';
 import {blockingWalls,normalizeWalls,wallPoint} from '../web/spatial-geometry.mjs';
-import {normalizeSpatialProfile,normalizeSpatialRangeOverrides,effectiveSpatialProfile} from '../web/spatial-sources.mjs';
+import {normalizeSpatialProfile,normalizeSpatialRangeOverrides,effectiveSpatialProfile,isTorch,senseLabels,traitLabels} from '../web/spatial-sources.mjs';
 import {createVisibilityContext,visionForActor} from '../web/spatial-visibility.mjs';
 
 export const VERSION = 1;
@@ -72,7 +72,7 @@ function setBoundaries(scene,walls=[],doors=[]){
 export function spatialDefaults(scene){
   setBoundaries(scene,scene.walls,scene.doors);
   scene.spatialRevision=whole(scene.spatialRevision ?? 0,0,Number.MAX_SAFE_INTEGER,'Spatial revision');
-  if(scene.ambient!==undefined && !['daylight','darkness'].includes(scene.ambient))throw new RoomError('Choose daylight or darkness.');
+  if(scene.ambient!==undefined && !['daylight','dim','darkness','magical'].includes(scene.ambient))throw new RoomError('Choose a listed ambient light.');
   scene.ambient ??= 'daylight';
   scene.revealMap=scene.revealMap===undefined?false:flag(scene.revealMap);
   scene.rememberTerrain=scene.rememberTerrain===undefined?true:flag(scene.rememberTerrain);
@@ -96,10 +96,24 @@ function manualSpatialIds(profile,overrides){
   const effective=spatialCall(()=>effectiveSpatialProfile(profile,overrides));
   return new Set([...effective.activatableSenses,...effective.lightSources.filter(row=>row.activation==='manual')].map(row=>row.activationId));
 }
+function senseSettings(raw){
+  const result={};
+  for(const [key,allowed] of [['senseTraits',traitLabels],['grantedSenses',senseLabels]]){
+    if(raw[key]===undefined)continue;
+    const values=raw[key];
+    if(!values || typeof values!=='object' || Array.isArray(values))throw new RoomError('Invalid sense settings.');
+    result[key]={};
+    for(const [name,value] of Object.entries(values)){
+      if(!Object.hasOwn(allowed,name))throw new RoomError('Unknown sense or target trait.');
+      result[key][name]=key==='senseTraits'?flag(value):numeric(value,.01,999999,'Sense range');
+    }
+  }
+  return result;
+}
 function spatialTokenFields(raw){
   const spatialProfile=spatialCall(()=>normalizeSpatialProfile(raw.spatialProfile===undefined?{normalVision:raw.normalVision===undefined?true:raw.normalVision}:raw.spatialProfile));
   const spatialRangeOverrides=spatialCall(()=>normalizeSpatialRangeOverrides(raw.spatialRangeOverrides===undefined?{}:raw.spatialRangeOverrides,spatialProfile));
-  const supplied=raw.activeSpatialSources===undefined?[]:raw.activeSpatialSources;
+  const supplied=raw.activeSpatialSources===undefined?spatialProfile.lightSources.filter(isTorch).map(row=>row.activationId):raw.activeSpatialSources;
   if(!Array.isArray(supplied) || supplied.length>64 || supplied.some(id=>typeof id!=='string' || !id || id.length>2048 || /[\u0000-\u001f]/.test(id)))throw new RoomError('Use up to 64 current manual spatial sources.');
   const eligible=manualSpatialIds(spatialProfile,spatialRangeOverrides);
   if(supplied.some(id=>!eligible.has(id)))throw new RoomError('An active spatial source is no longer available.');
@@ -124,6 +138,10 @@ function checkLightLimit(scene){
 function updateSpatialProfile(token,raw){
   const profile=spatialCall(()=>normalizeSpatialProfile(raw)),overrides=spatialCall(()=>normalizeSpatialRangeOverrides(token.spatialRangeOverrides,profile));
   const eligible=manualSpatialIds(profile,overrides),active=token.activeSpatialSources.filter(id=>eligible.has(id));
+  // A new equipment binding lights once. Refreshing other sheet fields must
+  // never undo the player's decision to extinguish this particular torch.
+  const previous=new Set(token.spatialProfile.lightSources.filter(isTorch).map(row=>row.activationId));
+  for(const row of profile.lightSources)if(isTorch(row) && !previous.has(row.activationId) && !active.includes(row.activationId))active.push(row.activationId);
   if(!sameSpatial(profile,token.spatialProfile) || !sameSpatial(overrides,token.spatialRangeOverrides) || !sameSpatial(active,token.activeSpatialSources)){
     Object.assign(token,{normalVision:profile.normalVision,spatialProfile:profile,spatialRangeOverrides:overrides,activeSpatialSources:active});advanceProfile(token);
   }
@@ -242,7 +260,7 @@ export function tokenFrom(raw,scene) {
   return {
     id: typeof raw.id === 'string' && /^[a-z0-9-]{6,64}$/i.test(raw.id) ? raw.id : uid(),
     name:label(raw.name,'New token',40), kind, color,
-    ...position,...Adventure.tokenFields(raw),...spatialTokenFields(raw),
+    ...position,...Adventure.tokenFields(raw),...spatialTokenFields(raw),...senseSettings(raw),
     size,sizeCategory,initiative:raw.initiative==null?null:whole(raw.initiative,-999,999,'Initiative'),
     speed:raw.speed==null?null:numeric(raw.speed,0,999999,'Speed'),
     conditions:conditionsFrom(raw.conditions),conditionsRevision:whole(raw.conditionsRevision ?? 0,0,999999999,'Condition revision'),
@@ -277,12 +295,14 @@ export function project(room,actor,runtime={}) {
   scene.vision=visibility.dto;
   scene.notes=(scene.notes || []).filter(note=>dm || note.shared);
   scene.templates=(scene.templates || []).filter(area=>dm || area.ownerId===actor.id || visibility.canSeePoint(area));
+  if(!dm && visibility.perception)scene.perception=visibility.perception();
   scene.tokens = scene.tokens.filter(t => dm || visibility.canSeeEntity(t));
   scene.tokens = scene.tokens.map(t => {
     const visible=canViewStats(t,actor),editable=canEditStats(t,actor);
     t.conditionState=Conditions.status(t.conditions,{speed:t.speed,abilities:t.statblock?.abilities,size:t.sizeCategory});
     Adventure.projectToken(t,actor,visible,room.scene,routeVisible);
     if(!editable)for(const field of ['spatialProfile','spatialRangeOverrides','activeSpatialSources','spatialProfileRevision'])delete t[field];
+    if(!dm){delete t.senseTraits;if(t.ownerId!==actor.id)delete t.grantedSenses;}
     if (!visible) {Object.assign(t,{hp:null,maxHp:null,speed:null,resources:{},bars:[],barsCustomized:false,statblock:null,shareWithDM:false});t.conditionState.speed=null;}
     t.canViewStats=visible;t.canEditStats=editable;return t;
   });
@@ -424,7 +444,7 @@ export function applyCommand(room,actor,command,runtime={}) {
     const t=tokenById(room,command.id),dm=actor.role==='dm',fields={};
     const before=copy(t);
     if (!dm && t.ownerId!==actor.id) throw new RoomError('You can only edit your own tokens.',403);
-    const structural=['kind','hidden','ownerId'];
+    const structural=['kind','hidden','ownerId','senseTraits','grantedSenses'];
     if (!dm && structural.some(key => key in command)) throw new RoomError('Only the DM can change token ownership and visibility.',403);
     const stats=['hp','maxHp','speed','movementProfile','resources','bars','barsCustomized','statblock','spatialProfile'];
     if (stats.some(key => key in command) && !canEditStats(t,actor)) throw new RoomError('Only the token owner can edit these private stats.',403);
@@ -454,7 +474,7 @@ export function applyCommand(room,actor,command,runtime={}) {
   requireDM(actor);
   switch (command.type) {
     case 'scene.ambient':
-      if(!['daylight','darkness'].includes(command.ambient))throw new RoomError('Choose daylight or darkness.');
+      if(!['daylight','dim','darkness','magical'].includes(command.ambient))throw new RoomError('Choose a listed ambient light.');
       scene.ambient=command.ambient;break;
     case 'light.add': {
       const light={id:uid(),x:numeric(command.x,0,scene.width-1,'Light X'),y:numeric(command.y,0,scene.height-1,'Light Y'),range:numeric(command.range,Number.MIN_VALUE,999999,'Light range')};

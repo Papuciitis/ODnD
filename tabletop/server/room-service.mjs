@@ -4,6 +4,44 @@ import {campaignBackupJSON} from '../web/campaign-backup.mjs';
 import {blockingWalls,createSpatialIndex} from '../web/spatial-geometry.mjs';
 import {createVisibilityCache} from '../web/spatial-visibility.mjs';
 
+const explorationKey=(epoch,actor)=>`exploration:${epoch}:${actor}`;
+const explorationEpoch=room=>room.scene.explorationId ?? 'initial';
+const explorationPlayers=room=>room.players.map(player=>player.id).filter(id=>Object.values(room.auth.guests).some(guest=>guest.id===id));
+function explorationShape(scene){
+  const width=whole(scene.width,100,4096,'Map width'),height=whole(scene.height,100,4096,'Map height'),scale=Math.min(1,512/Math.max(width,height));
+  const bits=Math.ceil(width*scale)*Math.ceil(height*scale),bytes=Math.ceil(bits/8);return {bits,bytes,encoded:Math.ceil(bytes/3)*4};
+}
+function explorationBinary(value,max){
+  if(typeof value!=='string' || value.length>Math.ceil(max/3)*4 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value))throw new RoomError('Choose a valid packed exploration mask.');
+  let binary;try{binary=atob(value);}catch{throw new RoomError('Choose a valid packed exploration mask.');}
+  if(binary.length>max || btoa(binary)!==value)throw new RoomError('Choose a canonical packed exploration mask.');return binary;
+}
+function explorationPadding(binary,shape){
+  if(binary.length!==shape.bytes || shape.bits%8 && binary.charCodeAt(binary.length-1) & ~((1<<(shape.bits%8))-1))throw new RoomError('Exploration mask dimensions do not match this map.');
+  return binary;
+}
+function explorationMask(value,shape){return explorationPadding(explorationBinary(value,shape.bytes),shape);}
+function explorationRuns(value,shape){
+  const binary=explorationBinary(value,shape.bytes+4),bytes=new Uint8Array(shape.bytes);let offset=0,end=0;
+  if(!binary.length)throw new RoomError('Choose a nonempty exploration update.');
+  while(offset<binary.length){
+    if(offset+4>binary.length)throw new RoomError('Incomplete exploration byte run.');
+    const start=binary.charCodeAt(offset)|(binary.charCodeAt(offset+1)<<8),length=binary.charCodeAt(offset+2)|(binary.charCodeAt(offset+3)<<8);offset+=4;
+    if(!length || start<end || start+length>shape.bytes || offset+length>binary.length)throw new RoomError('Invalid exploration byte run.');
+    for(let i=0;i<length;i++)bytes[start+i]=binary.charCodeAt(offset+i);offset+=length;end=start+length;
+  }
+  return explorationPadding(String.fromCharCode(...bytes),shape);
+}
+function explorationRows(value,scene){
+  if(value===undefined)return {};
+  if(!value || typeof value!=='object' || Array.isArray(value) || Object.keys(value).length>LIMITS.players)throw new RoomError('Exploration backup must contain at most 12 player masks.');
+  const shape=explorationShape(scene),rows={};
+  for(const [id,mask] of Object.entries(value)){
+    if(!/^[a-z0-9-]{1,80}$/i.test(id))throw new RoomError('Invalid exploration player ID.');
+    if(mask!=='')explorationMask(mask,shape);rows[id]=mask;
+  }return rows;
+}
+
 export class MemoryStore {
   constructor() { this.values=new Map(); }
   async get(key) { return copy(this.values.get(key)); }
@@ -63,17 +101,26 @@ export class RoomService {
     return {format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
       scene:this.backupScene(room),mapDataUrl};
   }
+  reserveExploration(backup,room){
+    const ids=explorationPlayers(room),shape=explorationShape(backup.scene);
+    const maximum=2+ids.reduce((sum,id)=>sum+JSON.stringify(id).length+3+shape.encoded,0)+Math.max(0,ids.length-1);
+    const present=Object.hasOwn(backup,'exploration'),current=present?new TextEncoder().encode(JSON.stringify(backup.exploration)).byteLength:0;
+    const reserve=ids.length?Math.max(0,maximum-current+(present?0:'"exploration":'.length+1)):0;
+    campaignBackupJSON(backup,reserve);
+  }
   backupScene(room) {
     const scene=this.project(room,{id:'dm',role:'dm'}).scene;delete scene.vision;return scene;
   }
   validateBackup(backup,room) {
     try {
-      campaignBackupJSON(backup);
+      const exploration=explorationRows(backup.exploration,backup.scene);
+      this.reserveExploration(backup,room);
       // Private player snapshots become unowned default-stat tokens on restore.
       // Reserve that normalized size without changing the exported private view.
       const scene=importedScene(copy(backup.scene));
       if(backup.mapDataUrl)scene.mapAsset='00000000-0000-0000-0000-000000000000';
-      campaignBackupJSON({...backup,scene:this.backupScene({...room,scene})});
+      const restored={...backup,scene:this.backupScene({...room,scene})};this.reserveExploration(restored,room);
+      return exploration;
     }catch(error){throw new RoomError(error.message);}
   }
   create(id,name,ownerName) {
@@ -110,6 +157,36 @@ export class RoomService {
     });
   }
   view(key) { return this.run(async()=>{const room=await this.read();return this.project(room,await this.actor(room,key));}); }
+  async explorationContext(key){
+    // This private endpoint deliberately skips scene normalization/projection.
+    const room=await this.storage.get('room');if(!room)throw new RoomError('Game not found. Check the invitation link.',404);
+    const actor=await this.actor(room,key);if(actor.role!=='player' || !room.players.some(player=>player.id===actor.id))throw new RoomError('Exploration belongs to the authenticated player.',403);
+    if(room.scene.rememberTerrain===false)throw new RoomError('Remembered terrain is disabled for this map.',409);
+    return {room,actor,epoch:explorationEpoch(room),shape:explorationShape(room.scene)};
+  }
+  getExploration(key){
+    return this.run(async()=>{const {actor,epoch}=await this.explorationContext(key);return {explorationId:epoch,mask:await this.storage.get(explorationKey(epoch,actor.id)) || ''};});
+  }
+  updateExploration(key,input){
+    return this.run(async()=>{
+      const {actor,epoch,shape}=await this.explorationContext(key);
+      if(!input || typeof input!=='object' || Array.isArray(input) || Object.keys(input).some(field=>!['explorationId','mask','runs'].includes(field)) || typeof input.explorationId!=='string' || !/^[a-z0-9-]{1,80}$/i.test(input.explorationId) || Object.hasOwn(input,'mask')===Object.hasOwn(input,'runs'))throw new RoomError('Choose one packed exploration update.');
+      if(input.explorationId!==epoch)throw new RoomError('Exploration was reset. Refresh this map first.',409);
+      const added=Object.hasOwn(input,'mask')?explorationMask(input.mask,shape):explorationRuns(input.runs,shape),storeKey=explorationKey(epoch,actor.id),saved=await this.storage.get(storeKey),previous=saved?explorationMask(saved,shape):'';
+      const bytes=new Uint8Array(shape.bytes);let changed=false;
+      for(let i=0;i<shape.bytes;i++){const old=previous?previous.charCodeAt(i):0;bytes[i]=old|added.charCodeAt(i);changed ||= bytes[i]!==old;}
+      if(changed)await this.storage.put(storeKey,btoa(String.fromCharCode(...bytes)));
+      return {explorationId:epoch};
+    });
+  }
+  async clearExploration(epoch,players){
+    // Called after the new map or player list is committed. Old keys are
+    // unreachable and a cleanup failure must not suppress the room update.
+    for(const id of players){
+      try{await this.storage.delete(explorationKey(epoch,id));}
+      catch{console.warn('Could not remove an obsolete exploration mask.');}
+    }
+  }
   deleteCampaign(key) {
     return this.run(async()=>{
       const room=await this.read();requireDM(await this.actor(room,key));
@@ -120,6 +197,7 @@ export class RoomService {
   command(key,command) {
     return this.run(async()=>{
       const room=await this.read(), actor=await this.actor(room,key);
+      const previousEpoch=explorationEpoch(room),previousPlayers=explorationPlayers(room);
       const requestId=command?.requestId;
       if (requestId!==undefined && (typeof requestId!=='string' || !/^[a-z0-9-]{6,64}$/i.test(requestId))) throw new RoomError('Invalid action ID.');
       if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return this.project(room,actor);
@@ -127,12 +205,15 @@ export class RoomService {
       applyCommand(room,actor,command,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
       if (requestId) room.recent=[...room.recent,{id:requestId,actor:actor.id}].slice(-80);
       await this.save(room);
+      if(explorationEpoch(room)!==previousEpoch)await this.clearExploration(previousEpoch,previousPlayers);
+      else if(command.type==='player.remove')await this.clearExploration(previousEpoch,[command.id]);
       return this.project(room,actor);
     });
   }
   uploadMap(key,input) {
     return this.run(async()=>{
       const room=await this.read(),actor=await this.actor(room,key);
+      const previousEpoch=explorationEpoch(room),previousPlayers=explorationPlayers(room);
       requireDM(actor);
       validateImage(input?.dataUrl);
       const width=whole(input.width,100,4096,'Map width'),height=whole(input.height,100,4096,'Map height');
@@ -153,6 +234,7 @@ export class RoomService {
       }
       addLog(room,{kind:'system',text:'The DM changed the map. Areas are concealed until revealed.'});
       try {await this.save(room);}catch(error){await this.storage.delete(`asset:${assetId}`);throw error;}
+      await this.clearExploration(previousEpoch,previousPlayers);
       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
       return this.project(room,actor);
     });
@@ -169,14 +251,16 @@ export class RoomService {
   exportCampaign(key) {
     return this.run(async()=>{
       const room=await this.read();requireDM(await this.actor(room,key));
-      const backup=await this.campaignBackup(room);this.validateBackup(backup,room);return backup;
+      const backup=await this.campaignBackup(room);backup.exploration={};
+      for(const id of explorationPlayers(room)){const mask=await this.storage.get(explorationKey(explorationEpoch(room),id));if(mask)backup.exploration[id]=mask;}
+      this.validateBackup(backup,room);return backup;
     });
   }
   importCampaign(key,backup) {
     return this.run(async()=>{
       const room=await this.read(),actor=await this.actor(room,key);requireDM(actor);
       if (!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION) throw new RoomError('Choose a version 1 ODnD tabletop campaign backup.');
-      this.validateBackup(backup,room);
+      const exploration=this.validateBackup(backup,room),previousEpoch=explorationEpoch(room),previousPlayers=explorationPlayers(room);
       const scene=importedScene(backup.scene);
       scene.spatialRevision=room.scene.spatialRevision;advanceSpatialRevision(scene);
       if (backup.mapDataUrl) validateImage(backup.mapDataUrl);
@@ -184,7 +268,12 @@ export class RoomService {
       if (backup.mapDataUrl) {scene.mapAsset=uid();await this.storage.put(`asset:${scene.mapAsset}`,backup.mapDataUrl);}
       room.scene=scene;room.name=label(backup.name,'Imported game');room.recent=[];
       addLog(room,{kind:'system',text:'Campaign restored. The DM can reassign tokens to the current players.'});
-      try {await this.save(room);}catch(error){if(backup.mapDataUrl)await this.storage.delete(`asset:${scene.mapAsset}`);throw error;}
+      const staged=[];
+      try {
+        for(const id of explorationPlayers(room))if(exploration[id]){const key=explorationKey(explorationEpoch(room),id);staged.push(key);await this.storage.put(key,exploration[id]);}
+        await this.save(room);
+      }catch(error){for(const key of staged)await this.storage.delete(key);if(backup.mapDataUrl)await this.storage.delete(`asset:${scene.mapAsset}`);throw error;}
+      await this.clearExploration(previousEpoch,previousPlayers);
       if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
       return this.project(room,actor);
     });

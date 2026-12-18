@@ -428,7 +428,7 @@ export function createAdventure(api){
   }
   function routeVisibility(scene,visibility){
     let revealed;
-    const obstructed=scene.ambient==='darkness' || scene.walls?.length || scene.doors?.some(door=>!door.open);
+    const obstructed=['darkness','magical'].includes(scene.ambient) || scene.walls?.length || scene.doors?.some(door=>!door.open);
     // One ephemeral route predicate per projection. Idle tokens, disabled fog
     // and conservatively omitted routes never allocate fog membership.
     return (points,submitted=false,motion=false)=>{

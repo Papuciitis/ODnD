@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-18 - Campaign exploration and senses
+
+- Take your explored map to another device with **Game settings → Copy private player link**. Keep that link private. GM backups also carry each player's exploration.
+- Darkvision shows grey terrain, lit areas retain colour and sonar shows terrain in teal. Aura vision outlines marked tokens in violet. Imprecise senses give a nearby cue.
+- GMs can choose four lighting levels, grant a sense with a range and adjust creature traits. Equipped torches light automatically and can be extinguished.
+
 ## 2026-12-18 - Explored terrain
 
 - Previously seen terrain stays dim after you move away. Unexplored areas stay black. Creatures and hazards still follow current visibility.

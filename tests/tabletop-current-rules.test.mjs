@@ -18,7 +18,7 @@ test('built tabletop loads typed vision after checks and derives only eligible c
   }}};
   try{
     const {loadReferences}=await import('../site/tabletop/sources.mjs?typed-vision-regression');
-    await loadReferences();
+    const {rules,catalog:current}=await loadReferences();
     const stems=loaded.map(path=>path.split('/').at(-1).split('.')[0]);
     assert.equal(stems.filter(stem=>stem==='character-vision').length,1,'The built compact runtime must load CharacterVision exactly once.');
     assert.ok(stems.indexOf('character-checks')>=0 && stems.indexOf('character-checks')<stems.indexOf('character-vision'),'Vision source traversal requires CharacterChecks first.');
@@ -26,6 +26,19 @@ test('built tabletop loads typed vision after checks and derives only eligible c
     assert.ok(stems.includes('character-conditions'),'The typed source merge must retain tabletop condition rules.');
     for(const stem of ['character-builder','character-drafts','character','popup-dismissal'])assert.equal(stems.includes(stem),false,`${stem} must stay outside compact reference loading.`);
     assert.equal(typeof globalThis.CharacterVision?.derive,'function');
+    const monk=rules.enable(CharacterState.normalizeCharacter({level:1}));
+    monk.build.classId=rules.metadata.classes.find(row=>row.name==='Monk').id;
+    const group=rules.derive(monk).choices.find(row=>row.options.some(option=>option.name==='Blind Oracle'));
+    const oracle=group.options.find(row=>row.name==='Blind Oracle');
+    const projected=()=>characterStats(monk,rules.derive(monk),current,rules.metadata).spatialProfile;
+    monk.build.choices[group.id]=[oracle.id];
+    assert.equal(projected().normalVision,false);
+    const ranges=()=>Object.fromEntries(projected().automaticSenses.map(row=>[row.kind,row.range.feet]));
+    assert.deepEqual(ranges(),{aurasight:40,echosight:120});
+    monk.level=12;assert.deepEqual(ranges(),{aurasight:40,echosight:120});
+    monk.build.choices[group.id].push(oracle.id);
+    assert.deepEqual(ranges(),{aurasight:45,echosight:140});
+    monk.build.choices[group.id]=[];assert.equal(projected().normalVision,true);
     const catalog=[{key:'items',entries:[{entryId:'runtime-lamp',name:'Runtime lamp',group:'Tools',details:{},automation:{
       choices:[],effects:[],grants:[],baseGrants:[],vision:[
         {key:'lamp-light',kind:'light',range:{mode:'feet',feet:25},operation:'grant',activation:'manual',activationKey:'lamp-on'},

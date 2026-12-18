@@ -45,6 +45,8 @@ export async function roomRequest(service,request,action,onChange=()=>{}) {
       const result=await service.deleteCampaign(key);await onChange({deleted:true});return json(result);
     }
     if (method==='GET' && action==='view') return json(await service.view(key));
+    if (method==='GET' && action==='exploration') return json(await service.getExploration(key));
+    if (method==='POST' && action==='exploration') return json(await service.updateExploration(key,await readJSON(request,45000)));
     if (method==='GET' && action==='backup') return json(await service.exportCampaign(key));
     if (method==='GET' && /^assets\/[a-f0-9-]{36}$/.test(action)) return assetResponse(await service.mapAsset(key,action.slice(7)));
     if (method==='POST') {

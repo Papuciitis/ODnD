@@ -13,6 +13,53 @@ const body=(view,id)=>view.scene.tokens.find(row=>row.id===id);
 const ids=view=>new Set(view.scene.tokens.map(row=>row.id));
 const point=(x,y)=>({x,y,z:0});
 
+test('only GM-marked auras produce violet outlines in range, never live tokens, tracks or identities',async()=>{
+  const h=await fixture();await h.service.command(h.dmKey,{type:'scene.ambient',ambient:'darkness'});
+  const target=await add(h,'Secret caster',425,225);
+  const edit=(key,id,fields)=>h.service.command(key,{type:'token.update',id,...fields});
+  await assert.rejects(edit(h.aKey,h.aToken,{grantedSenses:{aurasight:30}}),{status:403});
+  await assert.rejects(edit(h.aKey,h.aToken,{senseTraits:{aura:true}}),{status:403});
+  await assert.rejects(edit(h.dmKey,target,{senseTraits:{aura:'true'}}));
+  await assert.rejects(edit(h.dmKey,target,{grantedSenses:{bogus:40}}));
+  await edit(h.dmKey,h.aToken,{grantedSenses:{aurasight:30}});
+  const check=async seen=>{
+    const a=await h.service.view(h.aKey);
+    assert.deepEqual(a.scene.perception?.outlines || [],seen?[{x:425,y:225,kind:'aurasight'}]:[]);
+    assert.equal(JSON.stringify(a).includes('Secret caster'),false);assert.equal(ids(a).has(target),false);
+    assert.ok(!body(a,h.aToken).senseTraits);assert.equal(a.scene.vision.senses.length,0);
+    assert.ok(!(await h.service.view(h.bKey)).scene.perception?.outlines?.length);
+  };
+  await check(false);await edit(h.dmKey,target,{senseTraits:{aura:true}});await check(true);
+  await edit(h.dmKey,target,{hidden:true});await check(false);await edit(h.dmKey,target,{hidden:false});
+  await h.service.command(h.dmKey,{type:'walls.add',segments:[{a:{x:350,y:0},b:{x:350,y:600}}]});await check(false);
+  const backup=await h.service.exportCampaign(h.dmKey);
+  assert.equal(backup.scene.tokens.find(t=>t.id===target).senseTraits.aura,true);
+});
+
+test('scent reports no count, coordinates or ID, and nonliving targets do not qualify until overridden',async()=>{
+  const h=await fixture();await h.service.command(h.dmKey,{type:'scene.ambient',ambient:'darkness'});
+  const target=await add(h,'Private revenant',325,225,{movementProfile:{traits:{creatureType:'Medium undead'}}});
+  await h.service.command(h.dmKey,{type:'token.update',id:h.aToken,grantedSenses:{lifesight:20,heatvision:20,scent:20}});
+  const cue=async()=>(await h.service.view(h.aKey)).scene.perception;
+  assert.ok(!(await cue())?.outlines?.length);assert.ok(!(await cue())?.nearby?.length);
+  await h.service.command(h.dmKey,{type:'token.update',id:target,senseTraits:{scented:true}});
+  assert.deepEqual((await cue()).nearby,['scent']);assert.deepEqual((await cue()).outlines,[]);
+  await h.service.command(h.dmKey,{type:'token.update',id:target,senseTraits:{living:true}});
+  assert.deepEqual((await cue()).outlines,[{kind:'lifesight',x:325,y:225}]);
+});
+
+test('new equipped Torch lights automatically, stays out on refresh after extinguish and lights on re-equip',async()=>{
+  const h=await fixture(),lamp=torch({sourceName:'Torch',binding:{id:'gear1',entryId:'["items","light arms","Torch"]'}});
+  const equip=()=>setProfile(h,h.aKey,h.aToken,profile({lightSources:[lamp]}));
+  await equip();
+  const lit=async()=>body(await h.service.view(h.aKey),h.aToken);
+  assert.deepEqual((await lit()).activeSpatialSources,[lamp.activationId]);
+  await h.service.command(h.aKey,{type:'spatial.activate',id:h.aToken,activationId:lamp.activationId,active:false,expectedSpatialProfileRevision:(await lit()).spatialProfileRevision});
+  await equip();assert.deepEqual((await lit()).activeSpatialSources,[]);
+  await setProfile(h,h.aKey,h.aToken,profile({}));await equip();assert.deepEqual((await lit()).activeSpatialSources,[lamp.activationId]);
+  assert.equal((await h.service.view(h.bKey)).scene.vision.lights.length,1);
+});
+
 async function fixture({wall=false,third=false}={}){
   const storage=new MemoryStore(),service=new RoomService(storage);
   const created=await service.create('0123456789abcdef','Controlled projection','GM');

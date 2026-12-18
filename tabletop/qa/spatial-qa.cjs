@@ -434,18 +434,21 @@ const clone=value=>JSON.parse(JSON.stringify(value));
         const brightness=pixel.slice(0,3).reduce((sum,value)=>sum+value,0),live=blue.slice(0,3).reduce((sum,value)=>sum+value,0);
         assert(pixel[3]===255 && brightness>0 && brightness<live,message+': '+JSON.stringify(pixel));
       };
+      const assertGrayscale=(pixel,message)=>assert(pixel[3]===255 && pixel[0]>0 && pixel[0]<255 && Math.max(...pixel.slice(0,3))-Math.min(...pixel.slice(0,3))<=1,message+': '+JSON.stringify(pixel));
+      const explorationPath=`/api/rooms/${room.view.id}/exploration`;
+      const uploaded=player.page.waitForResponse(response=>new URL(response.url()).pathname===explorationPath && response.request().method()==='POST' && response.ok());
       const memoryStats=page=>page.evaluate(()=>{const stats=globalThis.qaMainBoard.visionLayer.stats();return {updates:stats.explorationUpdates,saves:stats.explorationSaves,bytes:stats.bytes,maxBytes:stats.maxBytes};});
       const initial=await memoryStats(player.page);
       assert(Number.isSafeInteger(initial.updates) && Number.isSafeInteger(initial.saves),'The actual renderer must expose exploration update/save counters.');
       assert(initial.bytes<=initial.maxBytes,'Exploration payloads stay inside the renderer memory budget.');
-      assert.deepEqual(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),blue,'The first terrain sample is currently visible inside the explicit short sense.');
+      assertGrayscale(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),'Current darkvision-only terrain must render in grayscale');
       assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
       assert(await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
       await select(player.page,room.tokenId);await drag(player.page,{x:125,y:325},{x:425,y:325});
       await player.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.id===id)?.x===425,room.tokenId);await motionSettled(player.page);
       assertDim(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),'Previously seen terrain must be dim rather than black or live blue');
       assertDim(await canvasPixel(player.page,275,325),'Approved movement leaves a dim trail between disjoint sight circles');
-      assert.deepEqual(await canvasPixel(player.page,425,258),blue,'The current finite sense still shows live terrain.');
+      assertGrayscale(await canvasPixel(player.page,425,258),'The current finite darkvision still shows live grayscale terrain');
       assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
       assert(!await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId),'Terrain memory must not preserve a formerly visible entity.');
       // Wait for the throttled save to finish and counters to remain idle for
@@ -455,6 +458,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
         if(globalThis.qaExplorationIdle?.key!==key)globalThis.qaExplorationIdle={key,at:performance.now()};
         return stats.explorationSaves>=1 && performance.now()-globalThis.qaExplorationIdle.at>=1800;
       });
+      const upload=await (await uploaded).json();assert.equal(upload.explorationId,(await state(room)).scene.explorationId,'The browser must actually save exploration to the authenticated endpoint.');
       const idle=await memoryStats(player.page),moveCount=sent.filter(row=>row.type==='token.move').length;
       await drag(player.page,{x:325,y:525},{x:300,y:500});
       await player.page.evaluate(async()=>{for(let frame=0;frame<120;frame++){globalThis.qaMainBoard.requestDraw();await new Promise(resolve=>requestAnimationFrame(resolve));}});
@@ -465,6 +469,42 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       assertDim(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),'The same player/device must retain remembered terrain after a real browser reload');
       assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
       assert(!await player.page.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      // Exercise the real copy-button handler without touching the computer's
+      // clipboard. The new device receives only that actual private URL.
+      await player.page.evaluate(()=>{
+        globalThis.qaClipboardDescriptor=Object.getOwnPropertyDescriptor(navigator,'clipboard');globalThis.qaCopiedPlayerLink=null;
+        Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{globalThis.qaCopiedPlayerLink=text;}}});
+      });
+      await player.page.locator('#game-settings').click();await player.page.locator('#copy-player-link').click();
+      await player.page.waitForFunction(()=>typeof globalThis.qaCopiedPlayerLink==='string');
+      const privateLink=await player.page.evaluate(()=>{
+        const link=globalThis.qaCopiedPlayerLink,descriptor=globalThis.qaClipboardDescriptor;
+        if(descriptor)Object.defineProperty(navigator,'clipboard',descriptor);else delete navigator.clipboard;
+        delete globalThis.qaClipboardDescriptor;delete globalThis.qaCopiedPlayerLink;return link;
+      });
+      const access=new URLSearchParams(new URL(privateLink).hash.slice(1));assert.equal(access.get('room'),room.view.id);assert.equal(access.get('server'),app.url);assert.equal(access.get('key'),room.playerKey);
+      await player.page.locator('#settings-dialog').getByRole('button',{name:'Close game settings',exact:true}).click();
+      const deviceContext=await browser.newContext({viewport:{width:1440,height:1000}});assert.deepEqual((await deviceContext.storageState()).origins,[]);
+      const device=await deviceContext.newPage();observe(device);await exposeBoard(device);
+      const recovered=device.waitForResponse(response=>new URL(response.url()).pathname===explorationPath && response.request().method()==='GET' && response.ok());
+      await device.goto(privateLink);await device.locator('#game-status').filter({hasText:'Local preview connected'}).waitFor();
+      const recovery=await (await recovered).json();assert.equal(recovery.explorationId,upload.explorationId);assert(typeof recovery.mask==='string' && recovery.mask.length>0,'An empty second device must recover a nonempty mask from the real endpoint.');
+      await device.waitForFunction(({point,actor})=>{
+        const board=globalThis.qaMainBoard;if(board?.view?.self.id!==actor || !board.visionLayer.current || !board.image?.complete)return false;
+        const ratio=board.canvas.width/board.canvas.clientWidth,pixel=board.ctx.getImageData(Math.round((board.camera.x+point.x*board.camera.z)*ratio),Math.round((board.camera.y+point.y*board.camera.z)*ratio),1,1).data;
+        const sum=pixel[0]+pixel[1]+pixel[2];return pixel[3]===255 && sum>0 && sum<418;
+      },{point:rememberedPoint,actor:room.playerId});
+      assertDim(await canvasPixel(device,rememberedPoint.x,rememberedPoint.y),'The same private link must restore dim terrain on an empty second device');
+      assert(!await device.evaluate(id=>globalThis.qaMainBoard.view.scene.tokens.some(row=>row.id===id),targetId));
+      await device.screenshot({path:path.join(output,'exploration-recovered-second-device.png')});
+      const guestKey='d'.repeat(64),guest=await request(`/api/rooms/${room.view.id}/join`,{method:'POST',body:{key:guestKey,name:'Separate exploration guest'}});
+      const guestToken=guest.scene.tokens.find(row=>row.ownerId===guest.self.id);
+      await command(room,room.key,{type:'token.move',id:guestToken.id,x:625,y:525,force:true});
+      await command(room,guestKey,{type:'token.update',id:guestToken.id,expectedSpatialProfileRevision:guestToken.spatialProfileRevision,
+        spatialProfile:{normalVision:false,automaticSenses:[{kind:'darkvision',range:{mode:'feet',feet:10}}]}});
+      const separate=await request(explorationPath,{key:guestKey});assert(!separate.mask,'Another guest must not recover this player\'s remembered terrain.');
+      const other=await pageFor(room,guestKey,'player');assert.deepEqual(await canvasPixel(other.page,rememberedPoint.x,rememberedPoint.y),[0,0,0,255]);
+      assertGrayscale(await canvasPixel(other.page,625,458),'The other guest still has its own assigned short-range observer');
       await command(room,room.key,{type:'fog.set',enabled:true});await command(room,room.key,{type:'fog.all',reveal:true});
       const cell=5*16+2,concealed=await command(room,room.key,{type:'fog.paint',cells:[cell],reveal:false});await settled(player.page,concealed.revision);
       assert.deepEqual(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),[0,0,0,255],'Manual fog must hide even remembered terrain.');
@@ -480,6 +520,8 @@ const clone=value=>JSON.parse(JSON.stringify(value));
         const pixel=canvas.getContext('2d').getImageData(Math.round((board.camera.x+point.x*board.camera.z)*ratio),Math.round((board.camera.y+point.y*board.camera.z)*ratio),1,1).data;
         return pixel[0]===0 && pixel[1]===0 && pixel[2]===0 && pixel[3]===255;
       },rememberedPoint);
+      await settled(device,(await state(room)).revision);
+      assert.deepEqual(await canvasPixel(device,rememberedPoint.x,rememberedPoint.y),[0,0,0,255],'The GM reset also invalidates the recovered second-device memory.');
       assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255]);
       await dm.page.locator('#reveal-map').check();await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.revealMap===true);await settled(player.page,(await state(room)).revision);
       assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),blue);
@@ -487,7 +529,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       await dm.page.locator('#reveal-map').uncheck();await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.revealMap===false);await settled(player.page,(await state(room)).revision);
       assert.deepEqual(await canvasPixel(player.page,unvisitedPoint.x,unvisitedPoint.y),[0,0,0,255],'Whole-map display must not teach unvisited terrain to exploration memory.');
       assert.deepEqual(await canvasPixel(player.page,rememberedPoint.x,rememberedPoint.y),[0,0,0,255],'The GM clear remains effective after whole-map display.');
-      await player.context.close();await dm.context.close();
+      await other.context.close();await deviceContext.close();await player.context.close();await dm.context.close();
     });
 
     await family('Native GM ambient, precise light controls, map placement/radius/move and Escape',async()=>{
@@ -552,7 +594,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       await context.close();
     });
 
-    await family('Real linked inventory Torch20 activation and source removal',async()=>{
+    await family('Real equipped Torch20 automatically lights, extinguishes and relights before source removal',async()=>{
       const room=await create('Spatial carried inventory'),dark=await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});
       const {page,context}=await pageFor(room,room.playerKey,'player');await settled(page,dark.revision);
       const sheet=await context.newPage();observe(sheet);await sheet.goto(app.url+'/character.html');
@@ -576,7 +618,11 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       await page.locator('#sheet-link-status').filter({hasText:'Character linked'}).waitFor();
       const dialog=page.locator('#statblock-dialog');if(await dialog.isVisible())await dialog.locator('.dialog-heading').getByRole('button',{name:'Close',exact:true}).click();
       await details(page,'#token-light-controls');
-      const activate=page.locator('#token-light-controls').getByRole('button',{name:'Activate Torch',exact:true});await activate.waitFor();await activate.click();
+      const extinguish=page.locator('#token-light-controls').getByRole('button',{name:'Extinguish Torch',exact:true});await extinguish.waitFor();
+      await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.lights.length===1);
+      await extinguish.click();await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.lights.length===0);
+      assert.equal((await state(room)).scene.tokens.find(row=>row.id===room.tokenId).spatialProfile.lightSources.length,1,'Extinguishing keeps the equipped Torch capability available.');
+      await page.locator('#token-light-controls').getByRole('button',{name:'Light Torch',exact:true}).click();
       await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.vision.lights.length===1 && globalThis.qaMainBoard.view.scene.tokens.some(token=>token.activeSpatialSources?.length===1));
       const vision=await page.evaluate(()=>globalThis.qaMainBoard.view.scene.vision),light=vision.lights[0];
       assert.equal(light.radius,200,'Torch20 must convert to exactly four 50px/5ft squares.');assert.equal(light.bands,undefined,'Torch must not invent a 40ft or bright/dim band.');
@@ -596,6 +642,61 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       await page.waitForFunction(()=>!globalThis.qaMainBoard.view.scene.vision.lights.length && !globalThis.qaMainBoard.view.scene.tokens.find(row=>row.ownerId===globalThis.qaMainBoard.view.self.id).activeSpatialSources.length);
       assert.equal((await state(room)).scene.tokens.find(row=>row.id===room.tokenId).spatialProfile.lightSources.length,0,'The real follow-up source pull must remove the unequipped inventory capability.');
       await page.screenshot({path:path.join(output,'torch-source-removed.png')});await context.close();
+    });
+
+    await family('Native GM sense grants show player sonar terrain and aura outlines without revealing unseen creatures',async()=>{
+      const room=await create('Spatial sonar and aura');await command(room,room.key,{type:'scene.ambient',ambient:'darkness'});
+      const added=await command(room,room.key,{type:'token.add',token:{name:'Aura-only distant creature',kind:'monster',x:425,y:325}});
+      const targetId=added.scene.tokens.find(row=>row.name==='Aura-only distant creature').id;
+      const dm=await pageFor(room),player=await pageFor(room,room.playerKey,'player');
+      await panel(dm.page,'scene');await dm.page.locator('#remember-terrain').uncheck();
+      await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.rememberTerrain===false);
+      await select(dm.page,room.tokenId);await details(dm.page,'#token-light-controls');await details(dm.page,'#sense-settings');
+      for(const [kind,feet] of [['echosight',20],['aurasight',40]]){
+        await details(dm.page,'#token-light-controls');await details(dm.page,'#sense-settings');
+        await dm.page.locator('#grant-sense').selectOption(kind);await dm.page.locator('#grant-feet').fill(String(feet));
+        await dm.page.locator('#sense-settings').getByRole('button',{name:'Add sense',exact:true}).click();
+        await dm.page.waitForFunction(({id,kind,feet})=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.id===id)?.grantedSenses?.[kind]===feet,{id:room.tokenId,kind,feet});
+      }
+      assert.deepEqual((await state(room)).scene.tokens.find(row=>row.id===room.tokenId).grantedSenses,{echosight:20,aurasight:40});
+      assert(await dm.page.locator('#token-light-controls').evaluate(node=>node.open));assert(await dm.page.locator('#sense-settings').evaluate(node=>node.open));
+      await dm.page.screenshot({path:path.join(output,'gm-sense-grants.png')});
+      await select(dm.page,targetId);await details(dm.page,'#token-light-controls');await details(dm.page,'#sense-settings');
+      await dm.page.locator('#trait-aura').check();
+      await dm.page.waitForFunction(id=>globalThis.qaMainBoard.view.scene.tokens.find(row=>row.id===id)?.senseTraits?.aura===true,targetId);
+      await settled(player.page,(await state(room)).revision);await player.page.locator('#zoom-fit').click();
+      const perception=await player.page.evaluate(()=>({ids:globalThis.qaMainBoard.view.scene.tokens.map(row=>row.id),outlines:globalThis.qaMainBoard.view.scene.perception?.outlines || [],vision:globalThis.qaMainBoard.view.scene.vision}));
+      assert(!perception.ids.includes(targetId),'An aura-only report must not create a full creature token.');
+      assert(perception.vision.senses.some(row=>row.mode==='sonar' && row.radius===200),'The recipient DTO must retain the sonar visual mode and exact 20ft radius.');
+      const outline=perception.outlines.find(row=>row.x===425 && row.y===325 && row.kind==='aurasight');assert(outline);
+      assert.deepEqual(Object.keys(outline).sort(),['kind','x','y'],'Aura reports carry a static position and kind, without identity or private fields.');
+      assert.deepEqual(await dm.page.evaluate(()=>globalThis.qaMainBoard.view.scene.perception?.outlines || []),[],'GM overview does not need player-only perception proxies.');
+      const sonar=await canvasPixel(player.page,275,258);assert(sonar[3]===255 && sonar[1]>sonar[0] && sonar[2]>sonar[0]);
+      assert.notDeepEqual(sonar,blue,'Sonar-only terrain must use its muted teal presentation rather than ordinary map colour.');
+      assert.deepEqual(await canvasPixel(player.page,425,325),[0,0,0,255],'Aura sight leaves terrain and the creature body black at the reported centre.');
+      const ring=await player.page.evaluate(()=>{
+        const board=globalThis.qaMainBoard,ratio=board.canvas.width/board.canvas.clientWidth,radius=.38*board.view.scene.gridSize;
+        return [-1,1].map(side=>[-2,-1,0,1,2].map(offset=>[...board.ctx.getImageData(Math.round((board.camera.x+(425+side*(radius+offset))*board.camera.z)*ratio),Math.round((board.camera.y+325*board.camera.z)*ratio),1,1).data]));
+      });
+      assert(ring.every(side=>side.some(pixel=>pixel[0]>pixel[1]+10 && pixel[2]>pixel[1]+10 && pixel[0]>40 && pixel[2]>40)),'Both sides of the actual .38-grid-radius aura ring must be violet: '+JSON.stringify(ring));
+      assert.match(await player.page.locator('#perception-key').innerText(),/Sonar/);assert.match(await player.page.locator('#perception-key').innerText(),/Aura/);
+      assert(await player.page.evaluate(()=>{
+        const key=document.querySelector('#perception-key').getBoundingClientRect();
+        return ['.measure-options','.zoom-tools','#board-hint'].every(selector=>{
+          const box=document.querySelector(selector).getBoundingClientRect();
+          return !box.width || box.right<=key.left || box.left>=key.right || box.bottom<=key.top || box.top>=key.bottom;
+        });
+      }),'The sight legend stays clear of the ruler, zoom and map hint.');
+      await player.page.screenshot({path:path.join(output,'sonar-aura-player.png')});
+      const hidden=await command(room,room.key,{type:'token.update',id:targetId,hidden:true});await settled(player.page,hidden.revision);
+      assert.equal(await player.page.evaluate(()=>globalThis.qaMainBoard.view.scene.perception?.outlines.length || 0),0,'The GM hidden flag must suppress the aura report.');
+      const unhidden=await command(room,room.key,{type:'token.update',id:targetId,hidden:false});await settled(player.page,unhidden.revision);
+      assert(await player.page.evaluate(()=>globalThis.qaMainBoard.view.scene.perception?.outlines.some(row=>row.x===425 && row.y===325)));
+      const wall=await command(room,room.key,{type:'walls.add',segments:[{a:{x:250,y:0},b:{x:250,y:600}}]});await settled(player.page,wall.revision);
+      assert.equal(await player.page.evaluate(()=>globalThis.qaMainBoard.view.scene.perception?.outlines.length || 0),0,'Opaque walls must suppress the aura report.');
+      assert.deepEqual(await canvasPixel(player.page,275,258),[0,0,0,255],'Opaque walls also clip sonar terrain; memory is disabled for this control.');
+      assert.deepEqual(await canvasPixel(player.page,444,325),[0,0,0,255],'A removed aura proxy must not leave a stale ring painted across the wall.');
+      await player.context.close();await dm.context.close();
     });
 
     await family('Current canonical monster darkvision source link and native unlink revocation',async()=>{

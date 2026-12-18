@@ -1,4 +1,4 @@
-import {effectiveSpatialProfile,normalizeSpatialRangeOverrides} from './spatial-sources.mjs';
+import {effectiveSpatialProfile,normalizeSpatialRangeOverrides,isTorch} from './spatial-sources.mjs';
 
 const copy=value=>structuredClone(value);
 const list=value=>Array.isArray(value)?value:[];
@@ -15,7 +15,7 @@ function capabilityCopy(capability,active,canToggle){
     return identifier(band?.key) && range?[{key:band.key,range}]:[];
   });
   return {activationId:capability.activationId,label:identifier(capability.sourceName)?capability.sourceName:capability.kind,
-    kind:capability.kind,range,active,canToggle,...(bands.length?{bands}:{})};
+    kind:capability.kind,range,active,canToggle,...(isTorch(capability)?{torch:true}:{}),...(bands.length?{bands}:{})};
 }
 function tokenCopy(token){
   const editable=token?.canEditStats===true,profile=token?.spatialProfile,active=new Set(list(token?.activeSpatialSources));
@@ -65,7 +65,7 @@ export class LightTools {
     if(contextChanged || !this.tokens.some(token=>token.id===this.selectedId))this.selectedId=null;
     if(contextChanged || map!==this.map || previousSelection!==this.selectionKey()){this.epoch++;this.pending=null;}
     this.context=context;this.map=map;this.width=scene?.width;this.height=scene?.height;
-    this.ambient=['daylight','darkness'].includes(scene?.ambient)?scene.ambient:null;
+    this.ambient=['daylight','darkness','dim','magical'].includes(scene?.ambient)?scene.ambient:null;
     this.lights=list(scene?.lights).filter(light=>identifier(light?.id)).map(light=>({id:light.id,x:light.x,y:light.y,range:light.range}));
     this.emit();
   }
@@ -133,7 +133,7 @@ export class LightTools {
   }
   async setAmbient(ambient){
     if(this.destroyed || this.pending)return null;this.requireGM();
-    if(!['daylight','darkness'].includes(ambient))throw new TypeError('Choose daylight or darkness.');
+    if(!['daylight','darkness','dim','magical'].includes(ambient))throw new TypeError('Choose a listed ambient light.');
     return this.submit({type:'scene.ambient',ambient});
   }
   async submit(command){

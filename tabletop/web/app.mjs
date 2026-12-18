@@ -63,7 +63,10 @@ function resetAddSubmission(){addingToken=null;addIntent++;$('new-token-form').q
 function showAddDialog(point=null){tokenPlacement=point;addIntent++;$('add-dialog').showModal();}
 function status(state) {
   connected=state==='ready';board.enabled=connected;
-  if(connected && view)board.setScope({server:client.api,room:view.id,actor:view.self.id,generation:client.generation});
+  if(connected && view){
+    board.setScope({server:client.api,room:view.id,actor:view.self.id,generation:client.generation});
+    board.visionLayer?.syncExploration?.();
+  }
   $('game-status').textContent=connected?(serverMode==='local'?'Local preview connected':'Connected to the table'):state==='blocked'?'Access not verified. Rejoin the game.':state==='offline'?'Reconnecting…':'Connecting…';
   $('game-status-dot').className='status-dot '+(connected?'ready':'offline');
   $('connection-overlay').hidden=connected;
@@ -93,6 +96,14 @@ tokenTools=new TokenTools({
   getView:()=>view,getSelected:()=>selected,getServer:()=>client.api,command,selectToken,board,notify,
   onAdd:point=>showAddDialog(point)
 });
+// Capture the original server and credentials for the final idle/pagehide
+// write. A switch of tables must never send a player's map to the next room.
+if(board.visionLayer)board.visionLayer.explorationRequest=()=>{
+  if(!client.ready || view?.self.role!=='player')return;
+  const session=new GameClient({}),{api,id,key}=client;
+  session.setServer(api);
+  return body=>session.request(`/api/rooms/${id}/exploration`,{key,body,keepalive:!!body});
+};
 slates=new Slates({getView:()=>view,getScope:()=>({server:client.api,generation:client.generation}),command,tools:tokenTools,board,selectToken,notify});
 window.addEventListener('pagehide',event=>{if(!event.persisted)slates.destroy();});
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('close',restoreDialogFocus);
@@ -344,7 +355,7 @@ function savedTables() {
     const forgetButton=element('button','text-button saved-table-remove','Remove from list');forgetButton.type='button';
     forgetButton.setAttribute('aria-label',`Remove from list: ${name}`);
     forgetButton.onclick=()=>{
-      const access=record.role==='dm'?' Keep your private access link to resume it.':' You can rejoin with an invitation.';
+      const access=' Keep your private access link to return as the same '+(record.role==='dm'?'DM.':'player.');
       if(!confirm(`Remove “${name}” from this browser’s saved tables? The table stays on the server.${access}`))return;
       try {forget();} catch(error) {lobbyError(error);}
     };
@@ -409,8 +420,20 @@ $('mobile-tools').onclick=()=>{document.body.classList.toggle('panels-open');doc
 $('drawer-close').onclick=()=>document.body.classList.remove('panels-open');
 $('invite-open').onclick=()=>{$('invite-link').value=gameLink();$('invite-note').textContent=serverMode==='local'?'Local preview: use another browser window on this computer. Online invitations work after the game server is deployed.':'Players can reopen this invitation whenever your group meets.';$('invite-dialog').showModal();};
 $('copy-invite').onclick=()=>copyLink(gameLink(),$('invite-link'));
-$('game-settings').onclick=()=>{$('rename-game').value=view.name;$('settings-dialog').showModal();};
-$('copy-dm-link').onclick=()=>{let input=$('private-link');if(!input){input=element('input');input.id='private-link';input.readOnly=true;input.hidden=true;input.setAttribute('aria-label','Private DM access link');$('copy-dm-link').after(input);}copyLink(gameLink(true),input);};
+$('game-settings').onclick=()=>{
+  $('rename-game').value=view.name;$('player-access').hidden=view.self.role!=='player';
+  $('settings-dialog').showModal();
+};
+function copyAccessLink(role,button){
+  if(view?.self.role!==role)return;
+  $('private-link')?.remove();
+  const input=element('input');input.id='private-link';input.readOnly=true;input.hidden=true;
+  input.setAttribute('aria-label',role==='dm'?'Private DM access link':'Private player access link');button.after(input);
+  copyLink(gameLink(true),input);
+}
+$('copy-dm-link').onclick=()=>copyAccessLink('dm',$('copy-dm-link'));
+$('copy-player-link').onclick=()=>{board.flushExploration?.();copyAccessLink('player',$('copy-player-link'));};
+$('settings-dialog').addEventListener('close',()=>$('private-link')?.remove());
 $('rename-form').onsubmit=async event=>{event.preventDefault();if(await command({type:'room.rename',name:$('rename-game').value}))notify('Game renamed.');};
 $('leave-game').onclick=()=>{
   board.setScope(null);board.cancelKeyboardMoves?.(true);slates?.resetSession?.();

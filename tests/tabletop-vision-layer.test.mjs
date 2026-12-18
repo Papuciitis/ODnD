@@ -73,6 +73,20 @@ function harness({recordOnly=false}={}){
 }
 const near=(actual,want)=>assert.ok(Math.abs(actual-want)<.02,`${actual} should equal ${want}`);
 
+test('light retains colour, grey and sonar masks affect only progressively wider unlit areas',()=>{
+  const h=harness(),s=view(),origin={x:50,y:50};
+  s.scene.vision={ambient:'darkness',observers:[{...origin,radius:100}],lights:[{...origin,radius:10,id:'torch'}],senses:[{...origin,radius:22},{...origin,radius:40,mode:'sonar'}]};
+  h.layer.update(s);h.flush();const [grey,sonar]=h.layer.current.effects;
+  assert.equal(grey.mode,'gray');assert.equal(sonar.mode,'sonar');
+  near(grey.canvas.alpha(55,50),0);near(grey.canvas.alpha(68,50),1);near(grey.canvas.alpha(80,50),0);
+  near(sonar.canvas.alpha(55,50),0);near(sonar.canvas.alpha(68,50),0);near(sonar.canvas.alpha(80,50),1);
+  near(h.paint().alpha(99,50),1);
+  s.scene.vision.senses=[{...origin,radius:25,mode:'dim'}];
+  h.layer.update(s);h.flush();near(h.paint().alpha(68,50),1);
+  s.scene.vision.ambient='dim';h.layer.update(s);h.flush();near(h.paint().alpha(68,50),0);near(h.paint().alpha(88,50),.45);
+  s.scene.vision.ambient='magical';h.layer.update(s);h.flush();near(h.paint().alpha(55,50),1);
+});
+
 function exploring(){
   const h=harness(),source=view({walls:[wall],explorationId:'first',rememberTerrain:true,tokens:[{id:'scout',ownerId:'A'}]});
   const apply=()=>{h.layer.update(source);h.flush();};
@@ -103,6 +117,23 @@ test('remembered terrain respects square fog, temporary reveal, source removal, 
   s.mapAsset='other';h.move(20);near(seen().alpha(80,50),0);
   h.layer.setScope({server:'local',room:'room',actor:'B',generation:2});h.source.self.id='B';s.tokens[0].ownerId='B';
   h.move(80);near(seen().alpha(20,50),0);h.layer.destroy();
+});
+
+test('a GM reset or disabling memory retires pending uploads even during whole-map reveal',async()=>{
+  for(const change of [{explorationId:'new'},{explorationId:'new',revealMap:true},{rememberTerrain:false}]){
+    const h=exploring(),sent=[];
+    h.layer.explorationRequest=()=>async body=>{
+      if(body)sent.push(body);
+      return {explorationId:h.source.scene.explorationId,mask:''};
+    };
+    h.apply();await Promise.resolve();
+    const old=h.layer.explored;
+    old.canvas.context.getImageData=()=>({data:new Uint8Array(40000).fill(255)});
+    assert.ok(old.timer);
+    Object.assign(h.source.scene,change);h.apply();await Promise.resolve();
+    old.flush();assert.deepEqual(sent,[]);assert.ok(old.closed);assert.equal(old.timer,null);
+    h.layer.destroy();
+  }
 });
 
 test('long approved movement remembers the path in short sight without leaking through a wall, lighting it or casting new rays',()=>{
@@ -278,16 +309,17 @@ test('drawing uses screen-space camera coordinates and restores the caller Canva
 });
 
 // Break: unbounded casts/history retain more than the Board's aggregate memory or dimension budget.
-test('polygon entry pressure evicts safely and extreme map aspect ratios keep three bounded surfaces',()=>{
+test('polygon entry pressure evicts safely and extreme map aspect ratios release inactive colour layers',()=>{
   const h=harness({recordOnly:true}),source=view();
   const origins=radius=>Array.from({length:128},(_,i)=>({x:i%16*6+2,y:Math.floor(i/16)*12+2,radius}));
   source.scene.vision={ambient:'darkness',observers:origins(10),senses:origins(11),lights:origins(12).slice(0,64).map((p,i)=>({...p,id:String(i)}))};
   h.layer.update(source);h.flush();let stats=h.layer.stats();
-  assert.ok(stats.castBuilds>=320);assert.ok(stats.evictions>0);assert.ok(stats.castEntries<=256);assert.ok(stats.entries<=260);assert.ok(stats.bytes<=16*1024*1024);
-  assert.equal(h.canvases.length,3);assert.ok(h.canvases.every(canvas=>Math.max(canvas.width,canvas.height)<=512));
+  assert.ok(stats.castBuilds>=320);assert.ok(stats.evictions>0);assert.ok(stats.castEntries<=256);assert.ok(stats.entries<=261);assert.ok(stats.bytes<=16*1024*1024);
+  assert.equal(h.canvases.length,4);assert.ok(h.canvases.every(canvas=>Math.max(canvas.width,canvas.height)<=512));
   stats.bytes=Infinity;stats.entries=Infinity;assert.ok(h.layer.stats().bytes<=16*1024*1024);
   source.scene.width=1e9;source.scene.height=1000;source.scene.vision={ambient:'daylight',observers:[{x:1,y:1,radius:1e9}],senses:[],lights:[]};
-  h.layer.update(source);h.flush();assert.ok(h.canvases.every(canvas=>canvas.width===512 && canvas.height===1));
+  h.layer.update(source);h.flush();assert.ok(h.canvases.every(canvas=>canvas.width===512 && canvas.height===1 || canvas.width===0 && canvas.height===0));
+  assert.equal(h.layer.stats().canvasBytes,3*512*4);
   assert.ok(h.layer.stats().bytes<=16*1024*1024);h.layer.destroy();assert.equal(h.layer.stats().bytes,0);
 });
 

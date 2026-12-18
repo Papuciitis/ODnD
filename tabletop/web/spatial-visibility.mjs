@@ -1,5 +1,5 @@
 import {sceneIndex,lineOfSight,rayHit} from './spatial-geometry.mjs';
-import {effectiveSpatialProfile,activeSpatialSenses} from './spatial-sources.mjs';
+import {effectiveSpatialProfile,activeSpatialSenses,targetTraits} from './spatial-sources.mjs';
 
 const PHYSICAL_LOS=Symbol('physical point LOS');
 const ILLUMINATION=Symbol('illumination'),LIGHT_ID=Symbol('opaque light identity'),LIGHT_SOURCES=Symbol('current opaque light sources');
@@ -94,14 +94,20 @@ function manuallyRevealed(scene,p){
   return Array.isArray(scene.fog.revealed) && scene.fog.revealed.includes(y*columns+x);
 }
 
-const visualKinds=new Set(['darkvision','truesight']);
-const preciseKinds=new Set(['blindsight','echosight','tremorsense','lifesight']);
+const visualKinds=new Set(['darkvision','darksight','truesight','lowlight','see-invisible','mistsight']);
+const sonar=new Set(['blindsight','echosight']);
+const terrain=new Set(['darkvision','darksight','truesight',...sonar]);
+const targetKeys={aurasight:'aura',lifesight:'living',heatvision:'warm',bloodsense:'blood',
+  movement:'moving',woodsense:'vegetation',websense:'web',scent:'scented'};
 const hasCondition=(token,id)=>(token.conditions || []).some(row=>row?.id===id);
 // Earth contact is explicit: walk/climb at altitude zero, or burrowing. Flying/hovering/swimming never qualify.
 const grounded=token=>token.mobility?.mode==='burrow' || ['walk','climb'].includes(token.mobility?.mode ?? 'walk') && (token.mobility?.z ?? token.z ?? 0)===0;
-const constraintsAllow=(row,observer,target)=>!row.constraints?.imprecise && (!row.constraints?.hearing || !hasCondition(observer,'deafened')) && (!row.constraints?.grounded || grounded(observer) && (!target || grounded(target)));
+const constraintsAllow=(row,observer,target)=>!row.constraints?.imprecise &&
+  (!(row.constraints?.hearing || row.kind==='echosight') || !hasCondition(observer,'deafened')) &&
+  (!row.constraints?.underwater || targetTraits(observer).underwater) &&
+  (!(row.constraints?.grounded || row.kind==='tremorsense') || grounded(observer) && (!target || grounded(target)));
 const within=(a,b,radius)=>Math.hypot(a.x-b.x,a.y-b.y)<=radius;
-const ambientFor=scene=>scene.ambient==='darkness'?'darkness':'daylight';
+const ambientFor=scene=>['darkness','dim','magical'].includes(scene.ambient)?scene.ambient:'daylight';
 function pixelScale(scene){
   const scale=finite(scene.distancePerSquare ?? 5,'Map scale');if(scale<=0)throw new RangeError('Map scale must be positive.');
   return scene.gridSize/scale*(scene.distanceUnit==='m'?.3048:1);
@@ -120,7 +126,8 @@ function lightQuery(index,lights,ambient,cache){
   const memo=ambient!=='daylight' && cache?cache[ILLUMINATION](index,signature):null;
   return point=>{
     if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y))return false;
-    if(ambient==='daylight')return true;
+    if(ambient==='daylight' || ambient==='dim')return true;
+    if(ambient==='magical')return false;
     const compute=()=>copied.some(light=>within(light,point,light.radius) && (cache?cache[PHYSICAL_LOS](index,light,point):lineOfSight(index,light,point)));
     return memo?memo(point,compute):compute();
   };
@@ -143,14 +150,18 @@ export function visionForActor(context,actor){
   };
   const observers=(scene.tokens || []).filter(t=>!t.hidden && t.ownerId===actor.id && validPoint(t,scene)).map(token=>{
     const profile=getProfile(token),blinded=hasCondition(token,'blinded');
-    return {token,normal:!blinded && token.normalVision!==false && profile.normalVision!==false,
-      senses:activeSpatialSenses(profile,token.activeSpatialSources ?? []).map(row=>({...row,radius:row.range.feet*scale})).filter(row=>!visualKinds.has(row.kind) || !blinded)};
+    const active=activeSpatialSenses(profile,token.activeSpatialSources ?? []);
+    for(const [kind,feet] of Object.entries(token.grantedSenses || {}))active.push({kind,range:{feet}});
+    const senses=active.map(row=>({...row,radius:row.range.feet*scale})).filter(row=>row.radius>0 &&
+      !(blinded && visualKinds.has(row.kind)) && !(ambient==='magical' && ['darkvision','lowlight'].includes(row.kind)) &&
+      constraintsAllow({...row,constraints:{...row.constraints,imprecise:false}},token));
+    return {token,normal:!blinded && token.normalVision!==false && profile.normalVision!==false,senses};
   });
   const los=(from,to)=>cache[PHYSICAL_LOS](index,from,to);
-  const visualDomain=(observer,point)=>observer.normal || observer.senses.some(row=>visualKinds.has(row.kind) && constraintsAllow(row,observer.token,point) && within(observer.token,point,row.radius));
+  const visualDomain=(observer,point)=>observer.normal || observer.senses.some(row=>terrain.has(row.kind) && constraintsAllow(row,observer.token,point) && within(observer.token,point,row.radius));
   const emitters=[];
   const add=light=>{if(emitters.length>=64)throw new RangeError('Use at most 64 active lights.');emitters.push(light);};
-  for(const light of scene.lights || []){
+  for(const light of ambient==='magical'?[]:scene.lights || []){
     if(!validPoint(light,scene))continue;
     const range=finite(light.range,'Light range');if(range<0)throw new RangeError('Light range must be nonnegative.');
     add({id:String(light.id),x:light.x,y:light.y,radius:range*scale});
@@ -170,28 +181,60 @@ export function visionForActor(context,actor){
   // Reconcile all live sources, not this recipient's subset; retained keys carry no authorization.
   cache[LIGHT_SOURCES](index,carried.flatMap(row=>row.sources.map(row=>row.key)));
   for(const {carrier,sources} of carried){
-    if(carrier.ownerId!==actor.id && (!manuallyRevealed(scene,carrier) || !observers.some(observer=>visualDomain(observer,carrier) && los(observer.token,carrier))))continue;
+    if(ambient==='magical' || carrier.ownerId!==actor.id && (!manuallyRevealed(scene,carrier) || !observers.some(observer=>visualDomain(observer,carrier) && los(observer.token,carrier))))continue;
     for(const {source,key} of sources)add({id:cache[LIGHT_ID](key),x:carrier.x,y:carrier.y,radius:source.range.feet*scale,
       ...(source.bands?.length?{bands:source.bands.map(band=>({key:band.key,radius:band.range.feet*scale}))}:{})});
   }
   for(const observer of observers){
     if(observer.normal)dto.observers.push({x:observer.token.x,y:observer.token.y,radius});
-    const visual=observer.senses.filter(row=>visualKinds.has(row.kind) && constraintsAllow(row,observer.token));
-    if(visual.length)dto.senses.push({x:observer.token.x,y:observer.token.y,radius:Math.max(...visual.map(row=>row.radius))});
+    const domains=new Map();
+    for(const row of observer.senses){
+      if(!constraintsAllow(row,observer.token) || !terrain.has(row.kind) && !(row.kind==='lowlight' && observer.normal))continue;
+      const mode=sonar.has(row.kind)?'sonar':row.kind==='truesight'?'true':row.kind==='lowlight'?'dim':'gray';
+      domains.set(mode,Math.max(domains.get(mode) || 0,row.radius));
+    }
+    for(const [mode,range] of domains)dto.senses.push({x:observer.token.x,y:observer.token.y,radius:range,...(mode==='gray'?{}:{mode})});
   }
   dto.lights=emitters.map(row=>({...row,...(row.bands?{bands:row.bands.map(band=>({...band}))}:{})}));
   const illuminated=lightQuery(index,emitters,ambient,cache);
   const canSeePoint=point=>validPoint(point,scene) && manuallyRevealed(scene,point) && observers.some(observer=>
-    (observer.normal && illuminated(point) || observer.senses.some(row=>visualKinds.has(row.kind) && constraintsAllow(row,observer.token,point) && within(observer.token,point,row.radius))) && los(observer.token,point));
+    (observer.normal && illuminated(point) || observer.senses.some(row=>terrain.has(row.kind) && constraintsAllow(row,observer.token,point) && within(observer.token,point,row.radius))) && los(observer.token,point));
   const canSeeEntity=entity=>{
     if(!entity || typeof entity!=='object' || entity.hidden || !validPoint(entity,scene))return false;
     if(entity.ownerId===actor.id)return true;
     if(!manuallyRevealed(scene,entity))return false;
     const invisible=hasCondition(entity,'invisible');
-    return observers.some(observer=>(!invisible && observer.normal && illuminated(entity) || observer.senses.some(row=>
-      constraintsAllow(row,observer.token,entity) && within(observer.token,entity,row.radius) &&
-      (row.kind==='truesight' || !invisible && row.kind==='darkvision' || preciseKinds.has(row.kind)))) && los(observer.token,entity));
+    return observers.some(observer=>{
+      const reaches=row=>constraintsAllow(row,observer.token,entity) && within(observer.token,entity,row.radius);
+      const special=kind=>observer.senses.some(row=>row.kind===kind && reaches(row));
+      const visible=(!entity.senseTraits?.mist || special('mistsight')) && (!invisible || special('see-invisible')) &&
+        (observer.normal && illuminated(entity) || special('darkvision') || special('darksight'));
+      return (visible || special('truesight') || special('blindsight') || special('echosight') || special('tremorsense')) && los(observer.token,entity);
+    });
   };
+  // Detection without sight is deliberately a separate, anonymous overlay.
+  // No token identifiers, paths, actions, names or counts for imprecise cues.
+  const detectors=observers.flatMap(({token,senses})=>senses.filter(row=>row.constraints?.imprecise || targetKeys[row.kind] || row.kind==='etherealsight').map(row=>({token,row})));
+  const perception=detectors.length?()=>{
+    const nearby=new Set(),outlines=[];
+    for(const entity of scene.tokens){
+      if(entity.hidden || entity.ownerId===actor.id || !validPoint(entity,scene) || !manuallyRevealed(scene,entity))continue;
+      const traits=targetTraits(entity);
+      let kind;
+      for(const {token,row} of detectors){
+        if(!within(token,entity,row.radius))continue;
+        if(targetKeys[row.kind] && !traits[targetKeys[row.kind]])continue;
+        if(row.kind==='etherealsight' && !hasCondition(entity,'ethereal'))continue;
+        if(row.kind==='woodsense' && !token.senseTraits?.vegetation || row.kind==='websense' && !token.senseTraits?.web)continue;
+        if(row.constraints?.underwater && !traits.underwater || (row.constraints?.grounded || row.kind==='tremorsense') && !grounded(entity))continue;
+        if(!los(token,entity))continue;
+        if(row.constraints?.imprecise || row.kind==='scent'){nearby.add(row.kind);continue;}
+        if(!kind || row.kind==='aurasight')kind=row.kind;
+      }
+      if(kind)outlines.push({x:entity.x,y:entity.y,kind});
+    }
+    return {outlines,nearby:[...nearby]};
+  }:null;
   // A single observer and a single lit disk covering the full polyline
   // suffice if both sight cones are clear. A wall in either bounding box
   // makes the proof inconclusive. Never infer visibility from endpoints alone.
@@ -206,9 +249,9 @@ export function visionForActor(context,actor){
       minX:Math.min(minX,origin.x),minY:Math.min(minY,origin.y),
       maxX:Math.max(maxX,origin.x),maxY:Math.max(maxY,origin.y)
     }).length;
-    return dto.observers.some(clear) && (ambient==='daylight' || emitters.some(light=>points.every(p=>within(light,p,light.radius)) && clear(light)));
+    return dto.observers.some(clear) && (ambient==='daylight' || ambient==='dim' || emitters.some(light=>points.every(p=>within(light,p,light.radius)) && clear(light)));
   };
-  return {dto,canSeePoint,canSeeEntity,canSeeMotion};
+  return {dto,canSeePoint,canSeeEntity,canSeeMotion,perception};
 }
 
 /** Rebuild current authorization around immutable physical geometry; ordinary live mutations stay fresh. */

@@ -42,7 +42,7 @@ test('normalization rejects malformed claims atomically instead of silently broa
   const {normalizeSpatialProfile:n}=await api();
   for(const bad of [null,[],{unknown:true},{normalVision:1},{automaticSenses:null},{unresolved:{}},
     {automaticSenses:[automatic(NaN)]},{automaticSenses:[automatic(Infinity)]},{automaticSenses:[automatic(-1)]},{automaticSenses:[automatic(1000000)]},
-    {automaticSenses:[automatic(30,{range:{mode:'unknown'}})]},{automaticSenses:[automatic(30,{kind:'scent'})]},
+    {automaticSenses:[automatic(30,{range:{mode:'unknown'}})]},{automaticSenses:[automatic(30,{kind:'invented'})]},
     {automaticSenses:[automatic(30,{constraints:{hearing:false}})]},{automaticSenses:[automatic(30,{constraints:{flying:true}})]},
     {automaticSenses:[automatic(30,{extra:1})]},{activatableSenses:[cap('a',{activation:'automatic'})]},
     {activatableSenses:[cap('a',{kind:'light'})]},{lightSources:[cap('a')]},{lightSources:[cap('a',{kind:'light',operation:'invent'})]},
@@ -102,24 +102,24 @@ test('monster projection reads only explicit senses and preserves constrained fi
   const {monsterSpatialProfile}=await api();
   const raw={details:{senses:'darkvision 60 ft., scent 60 ft. (imprecise), passive Perception 11'},traits:'truesight 900 feet'};
   const before=plain(raw),result=monsterSpatialProfile(raw);
-  assert.equal(result.normalVision,true);assert.equal(result.automaticSenses.length,1);assert.equal(result.automaticSenses[0].range.feet,60);
-  assert.ok(result.unresolved.some(row=>/scent.*imprecise/i.test(row.label)));assert.deepEqual(raw,before);
+  assert.equal(result.normalVision,true);assert.equal(result.automaticSenses.length,2);assert.equal(result.automaticSenses[0].range.feet,60);
+  assert.equal(result.automaticSenses[1].kind,'scent');assert.ok(result.automaticSenses[1].constraints.imprecise);assert.deepEqual(raw,before);
   for(const [text,kind,constraints] of [['blindsight 60 ft. (requires hearing), passive Perception 12','blindsight',{hearing:true}],['tremorsense 10 ft. (ground contact), passive Perception 12','tremorsense',{grounded:true}],['true sight 120 feet','truesight',undefined]]){
-    const row=monsterSpatialProfile({senses:text}).automaticSenses[0];assert.equal(row.kind,kind);assert.deepEqual(row.constraints,constraints);assert.equal(row.revealsTerrain,kind==='truesight');
+    const row=monsterSpatialProfile({senses:text}).automaticSenses[0];assert.equal(row.kind,kind);assert.deepEqual(row.constraints,constraints);assert.equal(row.revealsTerrain,kind!=='tremorsense');
   }
   const blind=monsterSpatialProfile({senses:'blind; hearing-based passive Perception 13; Perception +3 (hearing only)'});
   assert.equal(blind.normalVision,false);assert.equal(blind.automaticSenses.length,0);assert.ok(blind.unresolved.some(row=>/hearing/i.test(row.label)));
   const beyond=monsterSpatialProfile({senses:'blindsight 30 ft. (blind beyond this radius)'});assert.equal(beyond.normalVision,false);assert.equal(beyond.automaticSenses[0].range.feet,30);
   assert.equal(monsterSpatialProfile({senses:'passive Perception 11',traits:'darkvision 60 ft.'}).automaticSenses.length,0);
   const perfect=monsterSpatialProfile({senses:'perfect darkvision; truesight unlimited; scent 60 ft. (imprecise)'});
-  assert.equal(perfect.automaticSenses.length,0);assert.equal(perfect.unresolved.length,3);
+  assert.equal(perfect.automaticSenses.length,1);assert.equal(perfect.unresolved.length,2);
   assert.ok(perfect.unresolved.some(row=>row.kind==='darkvision' && row.range.mode==='unknown' && row.activationId));
 });
 
 test('range override maps validate every entry and intersect only current resolvable sources',async()=>{
   const {normalizeSpatialRangeOverrides:n,normalizeSpatialProfile}=await api();
   assert.equal(typeof n,'function','explicit range override normalizer is implemented');
-  const profile=normalizeSpatialProfile({unresolved:[unknown(),unknown('unsupported',{kind:'scent'}),unknown('extension',{range:range(120),operation:'extend',reason:'extension-without-base'}),unknown('lamp',{kind:'light',activation:'manual'})]});
+  const profile=normalizeSpatialProfile({unresolved:[unknown(),unknown('unsupported',{kind:'unrecognized'}),unknown('extension',{range:range(120),operation:'extend',reason:'extension-without-base'}),unknown('lamp',{kind:'light',activation:'manual'})]});
   const raw={unknown:30,unsupported:40,extension:20,lost:90,lamp:0};
   assert.deepEqual(n(raw,profile),{unknown:30,lamp:0});assert.deepEqual(raw,{unknown:30,unsupported:40,extension:20,lost:90,lamp:0});
   for(const bad of [null,[],{'':30},{unknown:'30'},{lost:Infinity},{unknown:-1},{unknown:1000000},{unknown:null},Object.fromEntries(Array.from({length:49},(_,i)=>['id'+i,1]))])assert.throws(()=>n(bad,profile));
@@ -177,7 +177,7 @@ test('selected manual grant MAX and explicit extensions combine once by record n
   assert.equal(activeSpatialSenses(profile,[])[0].range.feet,120);
   assert.equal(activeSpatialSenses(profile,['base'])[0].range.feet,150);
   assert.equal(activeSpatialSenses(profile,['base','larger','shared','shared','missing'])[0].range.feet,210);
-  const sound=activeSpatialSenses(profile,['sound']).find(row=>row.kind==='blindsight');assert.equal(sound.revealsTerrain,false);assert.deepEqual(sound.constraints,{hearing:true});
+  const sound=activeSpatialSenses(profile,['sound']).find(row=>row.kind==='blindsight');assert.equal(sound.revealsTerrain,true);assert.deepEqual(sound.constraints,{hearing:true});
   assert.deepEqual(profile,before);
   assert.equal(activeSpatialSenses({automaticSenses:[automatic(30)],activatableSenses:[cap('more',{operation:'extend',range:range(15)})]},['more'])[0].range.feet,45);
   assert.deepEqual(activeSpatialSenses({activatableSenses:[cap('extension',{operation:'extend'})]},['extension']),[]);

@@ -197,7 +197,7 @@ a token providing sight gets an assignment hint. The GM can assign a token using
 **Controlled by**.
 
 **Remember explored terrain** starts on. A player sees the current view in
-colour, previous terrain dimmed and unexplored areas in black. On longer
+the colours of their active senses, previous terrain dimmed and unexplored areas in black. On longer
 moves, the browser also samples ground along the approved path where the
 token has continuous sight or carries a light it can see by. It narrows this
 trail near walls and skips teleports. Only the base
@@ -206,14 +206,28 @@ current sight. Manual fog covers remembered areas too. Removing the fog
 restores the player's previous exploration. Temporary whole-map reveals,
 saved-table previews and the GM overview do not teach exploration.
 
-Exploration belongs to each player on this browser. The browser keeps up to
-eight recent masks, each at most 512 pixels on its longest side and 32 KiB of
-packed visibility data. It works in memory if browser storage is unavailable.
-Exploration does not sync across devices or travel with a campaign backup.
+For another device use **Game settings → Copy private player link**. Keep this
+link secret. Anyone with it controls that player's tokens. Open it on a device
+that can reach the same server. A new invitation creates a separate player
+on a fresh device. A localhost preview is only reachable on its own computer.
+
+The campaign stores a separate drawing of explored terrain for each player.
+The browser caches up to eight maps. Each mask uses one bit per pixel, at most
+512 pixels on the longest side and 32 KiB before encoding. The browser batches
+new progress during idle time and sends only additions when that is smaller.
+The server merges these bits without broadcasting them or changing the room
+revision. Allow a moment for the save before switching devices. Reopening or
+reconnecting brings in progress from the other device. Live sight, tokens and
+permissions are always computed separately from this drawing.
+
+GM backups include the saved masks. Restore reuses them only for the same
+player IDs still in the campaign. A new player with the same name starts
+fresh. Keep backups private. If the backup predates this feature, exploration
+starts empty.
 The GM can pause remembering to show only current sight, then turn it back on
 to resume. **Clear exploration** starts fresh for everyone on this map.
 Players immediately remember their current view again if remembering is on.
-Uploading a replacement map or restoring a backup also starts fresh.
+Uploading a replacement map starts fresh.
 
 For a map overview, turn on **Reveal whole map to everyone**. Everyone can see
 the terrain, even without a token. Creatures, traps and private stats keep their
@@ -228,14 +242,18 @@ or transferring ownership removes its activation. Known temporary capabilities
 are available controls, not automatically cast spells. Shared player stats remain
 read-only for the GM, including these source controls.
 
-An equipped inventory **Torch** illuminates a **20 ft radius** and follows its
-carrier's committed position. No 40 ft dim outer radius is assumed. Sources with
-authored bright/dim bands retain those cumulative boundaries; this display adds
-no dim-light roll modifier. Lighting does not spend inventory quantity or advance
-fuel, attack-duration or exploration clocks; track those costs manually.
+Equipping a **Torch** lights a **20 ft radius** around its carrier. Use
+**Extinguish** or **Light** in the token panel. An extinguished torch stays
+off through unrelated sheet updates. Unequipping removes it and equipping it
+again lights it. A torch burns for ten minutes and each attack with it costs
+one minute. Track fuel, attack time and inventory consumption at the table.
+The display uses printed light bands and applies no roll modifier.
 
-The GM uses **Scene → Scene lighting → Ambient light** to choose **Daylight** or
-**Darkness**. Press **L** or click the sun icon above the map. Click to place a
+The GM chooses **Scene → Scene lighting → Ambient light**. Daylight gives
+ordinary sight to the map edge along clear lines. Dim light darkens the scene
+while low-light vision restores detail in range. Darkness requires a light or
+a suitable sense. Magical darkness suppresses ordinary lights and darkvision.
+Press **L** or click the sun icon above the map. Click to place a
 light at the displayed radius (initially 20 ft), drag out from an empty spot to
 set the radius, or drag an existing light by its pin to move it. Click a pin
 to select that light's radius in **Scene lighting** and edit or delete it. The gold
@@ -243,13 +261,30 @@ outlines show where the light reaches after walls block it. **Scene lighting**
 also provides exact coordinates and **Update light** and **Delete light** controls.
 A scene permits 64 active lights in total, including carried lights.
 
-A known sense with an unknown or "perfect" range requires an agreed finite value
-using **Set range**; **Clear range** restores its unresolved state. Unsupported
-sources keep a reminder rather than gaining an inferred range or new modality.
-Opaque walls still block the supported senses. Nonvisual sensing does not reveal
-terrain, and current conditions constrain the supported sight/sensing subset.
-Private inventory is supplied by its owning browser; the server enforces token
-ownership and bounded claims rather than independently auditing that inventory.
+Under **Token → Lights & senses → GM senses & target traits**, the GM can add
+a sense and range or change how the selected creature registers. Living,
+warm, scented and blood-bearing start on for ordinary creatures and off for
+identified constructs and undead. The GM can override these defaults.
+
+| Sense | What the player sees |
+| --- | --- |
+| Darkvision and darksight | Grey terrain in darkness, colour where lit. Darksight also works in magical darkness. |
+| Truesight | Colour in range, including invisible creatures and magical darkness. |
+| Blindsight and echosight | A muted teal view of terrain and creatures. Echosight requires hearing. |
+| Tremorsense | Creatures in ground contact when the observer also has ground contact. No extra terrain. |
+| Aura vision | A violet outline for GM-marked magical auras. |
+| Heat, life, blood, movement and ethereal senses | An outline for warm, living, blood-bearing, marked moving or ethereal targets respectively. |
+| Web sense and woodsense | Outlines when both creatures have the corresponding connected web or vegetation trait. |
+| Scent and imprecise detection | A nearby cue without a location, name or count. |
+| See invisibility and mist-sight | Sight of otherwise visible targets through invisibility or GM-marked mist respectively. |
+
+These are tabletop display conventions. Opaque walls, closed doors, manual
+fog and GM hiding still apply. A target outline alone never reveals terrain.
+Blind Oracle replaces ordinary sight with 40 ft aura vision and 120 ft
+echosight. Only another selection of that upgrade adds 5 ft and 20 ft.
+For an unknown or “perfect” range use **Set range**. **Clear range** returns
+it to unresolved. Conditional abilities and special circumstances may need
+manual activation or GM adjudication. Inventory comes from the owner's browser.
 
 ### Party markers and pings
 

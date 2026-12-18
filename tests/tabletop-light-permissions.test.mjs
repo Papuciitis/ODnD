@@ -166,7 +166,8 @@ test('free-light identities, explicit finite bounds and unknown IDs are validate
 // Break: an invented default or malformed ambient value changes the whole scene silently.
 test('ambient defaults to daylight and only explicit supported modes are persisted',async()=>{
   const h=await fixture();assert.equal((await h.service.view(h.dmKey)).scene.ambient,'daylight');
-  for(const ambient of [undefined,null,'dim','DAYLIGHT',false])await rejectedUnchanged(h,h.dmKey,{type:'scene.ambient',ambient});
+  for(const ambient of [undefined,null,'dusk','DAYLIGHT',false])await rejectedUnchanged(h,h.dmKey,{type:'scene.ambient',ambient});
+  for(const ambient of ['dim','magical'])assert.equal((await h.service.command(h.dmKey,{type:'scene.ambient',ambient})).scene.vision.ambient,ambient);
   await h.service.command(h.dmKey,{type:'scene.ambient',ambient:'darkness'});
   const reopened=await new RoomService(h.storage).view(h.dmKey);assert.equal(reopened.scene.ambient,'darkness');
   assert.equal((await h.service.command(h.dmKey,{type:'scene.ambient',ambient:'daylight'})).scene.ambient,'daylight');
@@ -204,7 +205,7 @@ test('lighting backup roundtrips and malformed spatial fields reject the entire 
   const backup=await h.service.exportCampaign(h.dmKey),restored=await h.service.importCampaign(h.dmKey,backup);
   assert.equal(restored.scene.ambient,'darkness');assert.deepEqual(restored.scene.lights,backup.scene.lights);
   const variants=[
-    value=>{value.scene.ambient='dim';},
+    value=>{value.scene.ambient='invalid';},
     value=>{value.scene.lights[0].range=0;},
     value=>{value.scene.lights.push({...value.scene.lights[0]});},
     value=>{value.scene.tokens.find(row=>row.id===h.dmToken).spatialProfile={...emptyProfile(),lightSources:[light({range:feet(-1)})]};},
@@ -284,7 +285,7 @@ test('malformed, oversized and incoherent source profiles reject atomically',asy
 });
 
 test('clearing, transferring and backing up an inherently blind token never invents ordinary vision',async()=>{
-  const h=await fixture(),blind=profile({normalVision:false,automaticSenses:[{kind:'blindsight',range:feet(30),constraints:{hearing:true},revealsTerrain:false,
+  const h=await fixture(),blind=profile({normalVision:false,automaticSenses:[{kind:'blindsight',range:feet(30),constraints:{hearing:true},revealsTerrain:true,
     terms:[{id:'controlled-blind-sense',operation:'grant',range:feet(30)}]}]});
   const seeded=await setProfile(h,h.dmKey,h.dmToken,blind);
   let cleared=token(await h.service.command(h.dmKey,{type:'spatial.clear',id:h.dmToken,expectedSpatialProfileRevision:seeded.spatialProfileRevision}),h.dmToken);

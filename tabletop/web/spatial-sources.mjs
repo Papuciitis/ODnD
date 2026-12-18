@@ -1,5 +1,26 @@
-const senses=new Set(['darkvision','truesight','blindsight','echosight','tremorsense','lifesight']);
-const visual=new Set(['darkvision','truesight']);
+export const senseLabels=Object.freeze({
+  darkvision:'Darkvision',darksight:'Darksight',truesight:'Truesight',lowlight:'Low-light vision',
+  aurasight:'Aura vision',blindsight:'Blindsight',echosight:'Echosight',tremorsense:'Tremorsense',
+  lifesight:'Lifesight',heatvision:'Heat vision',scent:'Scent',bloodsense:'Blood sense',
+  movement:'Movement detection',woodsense:'Woodsense',websense:'Web sense',etherealsight:'Ethereal sight',
+  mistsight:'Mist-sight','see-invisible':'See invisibility'
+});
+export const traitLabels=Object.freeze({
+  aura:'Magical aura',living:'Living',warm:'Warm',scented:'Scented',blood:'Has blood',
+  moving:'Moving',web:'On a connected web',vegetation:'On connected vegetation',
+  underwater:'Underwater',mist:'Obscured by mist'
+});
+export function targetTraits(token){
+  const type=token.movementProfile?.traits?.creatureType || '';
+  const living=!/\b(?:undead|construct)\b/i.test(type);
+  return {aura:false,living,warm:living,scented:living,blood:living,moving:false,web:false,vegetation:false,
+    underwater:token.mobility?.mode==='swim',mist:false,...token.senseTraits};
+}
+export const isTorch=source=>source.kind==='light' && source.sourceType==='inventory' && source.activation==='manual' &&
+  source.binding?.entryId==='["items","light arms","Torch"]';
+const senses=new Set(Object.keys(senseLabels));
+const visual=new Set(['darkvision','darksight','truesight','blindsight','echosight']);
+const reveals=row=>visual.has(row.kind) && !row.constraints?.imprecise;
 const operations=new Set(['grant','extend','gain-or-extend']);
 const sourceTypes=new Set(['inventory','spell','feature','condition']);
 const capabilityKeys=['id','activationId','kind','range','operation','activation','sourceName','sourceType','binding','constraints','bands','revealsTerrain'];
@@ -34,9 +55,9 @@ function range(value,unresolved=false){
   throw new TypeError('Spatial range needs a supported mode and its explicit feet.');
 }
 function constraints(value){
-  keys(value,['hearing','grounded','imprecise'],'Spatial constraints');
+  keys(value,['hearing','grounded','imprecise','underwater'],'Spatial constraints');
   const result={};
-  for(const key of ['hearing','grounded','imprecise'])if(own(value,key)){
+  for(const key of ['hearing','grounded','imprecise','underwater'])if(own(value,key)){
     if(value[key]!==true)throw new TypeError('Spatial constraints must be explicitly true.');
     result[key]=true;
   }
@@ -67,7 +88,7 @@ function capability(raw,{unresolved=false}={}){
     if(kind!=='light')throw new TypeError('Only lights can have bands.');
     result.bands=bands(raw.bands,result.range);
   }
-  result.revealsTerrain=!unresolved && visual.has(kind);
+  result.revealsTerrain=!unresolved && reveals(result);
   return result;
 }
 const groupKey=row=>JSON.stringify([row.kind,row.constraints || {}]);
@@ -80,7 +101,7 @@ function automatic(raw){
   keys(raw,['kind','range','constraints','revealsTerrain','terms'],'Automatic spatial sense');
   if(!senses.has(raw.kind))throw new TypeError('Unsupported automatic spatial sense.');
   if(own(raw,'revealsTerrain') && typeof raw.revealsTerrain!=='boolean')throw new TypeError('Terrain revelation must be boolean.');
-  const result={kind:raw.kind,range:range(raw.range),...(own(raw,'constraints')?{constraints:constraints(raw.constraints)}:{}),revealsTerrain:visual.has(raw.kind)};
+  const result={kind:raw.kind,range:range(raw.range),...(own(raw,'constraints')?{constraints:constraints(raw.constraints)}:{}),revealsTerrain:reveals(raw)};
   if(own(raw,'terms')){
     result.terms=list(raw.terms,'Automatic spatial terms',64).map(row=>{
       keys(row,['id','operation','range'],'Automatic spatial term');
@@ -134,7 +155,7 @@ function projectCapability(raw){
 export function characterSpatialProfile(character,derived,catalog=[],metadata={}){
   if(typeof globalThis.CharacterVision?.derive!=='function')throw new Error('Load CharacterVision before deriving a tabletop spatial profile.');
   const source=globalThis.CharacterVision.derive(character,derived,catalog,metadata);
-  return normalizeSpatialProfile({automaticSenses:source.automaticSenses.map(row=>({kind:row.kind,range:row.range,...(row.constraints?{constraints:row.constraints}:{}),terms:row.sources.map(term=>({id:term.id,operation:term.operation,range:term.range}))})),
+  return normalizeSpatialProfile({normalVision:source.normalVision!==false,automaticSenses:source.automaticSenses.map(row=>({kind:row.kind,range:row.range,...(row.constraints?{constraints:row.constraints}:{}),terms:row.sources.map(term=>({id:term.id,operation:term.operation,range:term.range}))})),
     activatableSenses:source.activatableSenses.map(projectCapability),lightSources:source.lightSources.map(projectCapability),
     unresolved:source.unresolved.map(row=>({...projectCapability(row),label:String(row.sourceName || row.kind).slice(0,160),reason:row.reason}))});
 }
@@ -153,17 +174,26 @@ export function monsterSpatialProfile(entry){
   if(raw===undefined)return normalizeSpatialProfile();
   if(typeof raw!=='string')throw new TypeError('Monster senses must be an explicit string.');
   if(raw.length>12000)throw new RangeError('Monster senses text is too long.');
-  const parts=clauses(raw).flatMap(part=>part.split(/\s+and\s+(?=(?:darkvision|truesight|true\s+sight|blindsight|echosight|tremorsense|lifesight)\b)/i));
+  const names=/\b(darkvision|darksight|true[- ]?sight|blindsight|echosight|echolocation|tremorsense|lifesight|aura[- ]?(?:sight|vision)|heat vision|infravision|low[- ]light vision|blood (?:sense|scent)|scent|movement detection|woodsense|web sense|ethereal sight|mist[- ]?sight|sees invisible creatures within|perfect vision in darkness)\b/i;
+  const parts=clauses(raw).flatMap(part=>part.split(/\s+and\s+/i));
   const result={normalVision:!parts.some(part=>/^blind\b|\bblind\s+beyond\b/i.test(part)),automaticSenses:[],unresolved:[]},groups=new Map();
   for(const clause of parts){
-    const match=/\b(darkvision|truesight|true\s+sight|blindsight|echosight|tremorsense|lifesight)\b/i.exec(clause);
+    const match=names.exec(clause);
     const label=clause.slice(0,240);
     if(!match || /\b(?:no|not|without)\s*$/i.test(clause.slice(0,match.index))){
       if(!/^passive\s+perception\s+\d+\.?$/i.test(clause))result.unresolved.push({label,reason:'unsupported-or-limited-sense'});
       continue;
     }
-    const kind=match[1].toLowerCase().replace(/\s+/g,''),after=clause.slice(match.index+match[0].length),printed=/^\s*(Infinity|NaN|[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*(?:ft\.?|feet)\b/i.exec(after),value=printed?Number(printed[1]):NaN;
-    const c={...(/requires?\s+hearing|hearing[- ]based|hearing only/i.test(clause)?{hearing:true}:{}),...(/ground\s+contact|grounded/i.test(clause)?{grounded:true}:{}),...(/imprecise/i.test(clause)?{imprecise:true}:{})};
+    const word=match[1].toLowerCase().replace(/[- ]/g,'');
+    const kind=({auravision:'aurasight',echolocation:'echosight',infravision:'heatvision',lowlightvision:'lowlight',
+      movementdetection:'movement',seesinvisiblecreatureswithin:'see-invisible',bloodscent:'bloodsense',perfectvisionindarkness:'darkvision'})[word] || word;
+    const after=clause.slice(match.index+match[0].length),printed=/^\s*(Infinity|NaN|[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)\s*(ft|feet|miles?)\b/i.exec(after);
+    const value=printed?Number(printed[1])*(/^mile/i.test(printed[2])?5280:1):NaN;
+    const c={};
+    if(kind==='echosight' || /requires?\s+hearing|hearing[- ]based|hearing only/i.test(clause))c.hearing=true;
+    if(kind==='tremorsense' || /ground\s+contact|grounded/i.test(clause))c.grounded=true;
+    if(kind==='scent' || /imprecise/i.test(clause))c.imprecise=true;
+    if(/underwater/i.test(clause))c.underwater=true;
     if(printed && Number.isFinite(value) && value>=0 && value<=999999){
       const row={kind,range:{mode:'feet',feet:value},...(Object.keys(c).length?{constraints:c}:{})},key=groupKey(row);
       if(!groups.has(key) || groups.get(key).range.feet<row.range.feet)groups.set(key,row);
@@ -205,7 +235,7 @@ function combine(rows){
   }
   return [...groups.values()].flatMap(row=>{
     const value=combinedFeet(row.terms);
-    return value===null?[]:[{kind:row.kind,range:{mode:'feet',feet:value},...(row.constraints?{constraints:{...row.constraints}}:{}),revealsTerrain:visual.has(row.kind),terms:row.terms}];
+    return value===null?[]:[{kind:row.kind,range:{mode:'feet',feet:value},...(row.constraints?{constraints:{...row.constraints}}:{}),revealsTerrain:reveals(row),terms:row.terms}];
   });
 }
 function resolvedOperands(profile,overrides){

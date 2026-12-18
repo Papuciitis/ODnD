@@ -29,7 +29,10 @@ function snapshot(view){
   }catch{model.dark=true;return model;}
   const columns=Math.ceil(width/gridSize),rows=Math.ceil(height/gridSize),cells=columns*rows;
   model.fog={enabled:!!scene.fog?.enabled,revealed:Array.isArray(scene.fog?.revealed)?[...new Set(scene.fog.revealed.filter(cell=>Number.isSafeInteger(cell) && cell>=0 && cell<cells))].sort((a,b)=>a-b):[]};
-  model.observers=origins(vision.observers,model);model.senses=origins(vision.senses,model);model.ambient=vision.ambient==='daylight'?'daylight':'darkness';
+  model.observers=origins(vision.observers,model);
+  const senses=Array.isArray(vision.senses)?vision.senses.slice(0,512):[];
+  model.senses=['true','gray','sonar','dim'].flatMap(mode=>origins(senses.filter(row=>(row?.mode ?? 'gray')===mode),model).map(row=>({...row,mode})));
+  model.ambient=['daylight','dim','magical'].includes(vision.ambient)?vision.ambient:'darkness';
   model.lights=[];
   for(const light of Array.isArray(vision.lights)?vision.lights.slice(0,64):[]){
     const origin=origins([light],model,1)[0];if(!origin || typeof light.id!=='string')continue;
@@ -77,6 +80,13 @@ export class VisionLayer {
     // Keep an oversized malformed payload out of all retained composite/geometry keys.
     if(this.scopeInvalid || key.length*2>MAX_BYTES/16){model={width:model.width,height:model.height,dark:true};key=JSON.stringify([this.scope,model]);}
     if(this.requestedKey===key)return;
+    // A reset invalidates the previous campaign mask immediately, even when
+    // whole-map reveal would otherwise skip the next mask build.
+    if(this.explored && (!model.remember || model.explorationId!==this.model?.explorationId ||
+       model.mapAsset!==this.model?.mapAsset || model.width!==this.model?.width || model.height!==this.model?.height)){
+      this.explored.close({upload:false});
+      this.explored=null;this.exploredKey=null;this.terrainImage=null;
+    }
     const steps=this.interactive && !model.revealMap?exploredSteps(view?.scene,oldScene,model,this.model):[];
     this.requestedKey=key;this.model=model;this.current=null;this.pending={model,key,steps,epoch:this.epoch};
     if(this.job)return;
@@ -90,9 +100,9 @@ export class VisionLayer {
     });
   }
   release(){
-    this.explored?.flush();this.explored=null;this.exploredKey=null;this.terrainImage=null;
+    this.explored?.close();this.explored=null;this.exploredKey=null;this.terrainImage=null;
     this.index=null;this.geometryKey=null;this.casts.clear();this.polygonBytes=0;
-    for(const canvas of this.surfaces){canvas.width=0;canvas.height=0;}this.surfaces=[];
+    for(const canvas of this.surfaces)if(canvas){canvas.width=0;canvas.height=0;}this.surfaces=[];
   }
   surface(slot,width,height){
     const canvas=this.surfaces[slot] ||= this.createCanvas(width,height);
@@ -105,6 +115,7 @@ export class VisionLayer {
     if(model.dark)return model;
     if(model.revealMap)return {revealed:true};
     const {width,height}=model,scale=Math.min(1,MAX_SIDE/Math.max(width,height)),pixels={width:Math.max(1,Math.ceil(width*scale)),height:Math.max(1,Math.ceil(height*scale))};
+    if(this.surfaces[0] && (this.surfaces[0].width!==pixels.width || this.surfaces[0].height!==pixels.height))this.release();
     const geometryKey=JSON.stringify([width,height,model.mapAsset,model.spatialRevision,model.walls]);
     if(geometryKey!==this.geometryKey){this.index=createSpatialIndex({walls:model.walls,bounds:model,revision:model.spatialRevision});this.geometryKey=geometryKey;this.casts.clear();this.polygonBytes=0;this.counts.geometryBuilds++;}
     const visible=this.surface(0,pixels.width,pixels.height),scratch=this.surface(1,pixels.width,pixels.height),dark=this.surface(2,pixels.width,pixels.height);
@@ -114,18 +125,22 @@ export class VisionLayer {
     if(remember){
       const key=JSON.stringify([server,room,actor,model.mapAsset,width,height,model.explorationId]);
       if(this.exploredKey!==key){
-        this.explored?.flush();
+        this.explored?.close();
         const memory=this.surface(3,pixels.width,pixels.height);
         this.explored=new Exploration(memory.canvas,key,()=>this.counts.explorationSaves++);
         this.exploredKey=key;this.terrainImage=null;
+        this.syncExploration();
       }
     }
     visible.ctx.scale(pixels.width/width,pixels.height/height);
     const cast=origin=>this.cast(origin,model);
     for(const origin of model.observers)polygon(visible.ctx,cast(origin));
     if(model.ambient!=='daylight' && model.observers.length){
+      if(model.ambient==='dim'){
+        scratch.ctx.globalAlpha=.55;scratch.ctx.fillRect(0,0,pixels.width,pixels.height);scratch.ctx.globalAlpha=1;
+      }
       scratch.ctx.scale(pixels.width/width,pixels.height/height);
-      for(const light of model.lights){
+      for(const light of model.ambient==='magical'?[]:model.lights){
         if(!light.bands?.length){polygon(scratch.ctx,cast(light));continue;}
         let inner=null;
         for(const band of light.bands){
@@ -134,10 +149,40 @@ export class VisionLayer {
         }
         scratch.ctx.globalAlpha=1;
       }
+      // Low-light vision upgrades existing dim light only. It never creates
+      // a lit patch where no emitter reaches.
+      const dim=model.senses.filter(row=>row.mode==='dim');
+      if(dim.length && model.ambient!=='magical'){
+        dark.ctx.save();dark.ctx.scale(pixels.width/width,pixels.height/height);
+        for(const origin of dim)polygon(dark.ctx,cast(origin));
+        dark.ctx.restore();
+        if(model.ambient!=='dim'){
+          const lit=this.surface(7,pixels.width,pixels.height);
+          lit.ctx.scale(pixels.width/width,pixels.height/height);
+          for(const light of model.lights)polygon(lit.ctx,cast(light));
+          dark.ctx.globalCompositeOperation='destination-in';dark.ctx.drawImage(lit.canvas,0,0);
+        }
+        scratch.ctx.setTransform(1,0,0,1,0,0);scratch.ctx.drawImage(dark.canvas,0,0);
+        this.surface(2,pixels.width,pixels.height);
+      }
       visible.ctx.setTransform(1,0,0,1,0,0);visible.ctx.globalCompositeOperation='destination-in';visible.ctx.drawImage(scratch.canvas,0,0);
     }
     visible.ctx.setTransform(pixels.width/width,0,0,pixels.height/height,0,0);visible.ctx.globalCompositeOperation='source-over';
-    for(const origin of model.senses)polygon(visible.ctx,cast(origin));
+    // Work in priority order. A torch keeps its colour inside darkvision.
+    // A longer echo range only tints the part beyond ordinary or night sight.
+    for(const origin of model.senses)if(origin.mode==='true')polygon(visible.ctx,cast(origin));
+    const effects=[];
+    for(const [mode,slot] of [['gray',5],['sonar',6]]){
+      const sources=model.senses.filter(row=>row.mode===mode);if(!sources.length)continue;
+      const effect=this.surface(slot,pixels.width,pixels.height);
+      if(mode==='sonar')effect.ctx.fillStyle='#267e85';
+      effect.ctx.save();effect.ctx.scale(pixels.width/width,pixels.height/height);
+      for(const origin of sources)polygon(effect.ctx,cast(origin));
+      effect.ctx.restore();
+      effect.ctx.globalCompositeOperation='destination-out';effect.ctx.drawImage(visible.canvas,0,0);
+      for(const origin of sources)polygon(visible.ctx,cast(origin));
+      effects.push({mode,canvas:effect.canvas});
+    }
     if(model.fog.enabled){
       this.surface(1,pixels.width,pixels.height);
       scratch.ctx.scale(pixels.width/width,pixels.height/height);const columns=Math.ceil(width/model.gridSize);
@@ -159,7 +204,7 @@ export class VisionLayer {
       this.counts.explorationUpdates++;
     }
     dark.ctx.fillRect(0,0,pixels.width,pixels.height);dark.ctx.globalCompositeOperation='destination-out';dark.ctx.drawImage(visible.canvas,0,0);
-    return {canvas:dark.canvas,width,height,remember};
+    return {canvas:dark.canvas,width,height,remember,effects};
   }
   applyExploration(image){
     // Sample the original map once per image. Never capture the board, which
@@ -199,16 +244,31 @@ export class VisionLayer {
     if(this.model.revealMap && !this.model.dark)return true;
     if(this.current?.remember && image?.complete && image.naturalWidth && this.current.image!==image)this.applyExploration(image);
     ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    for(const {mode,canvas} of image?.naturalWidth && this.current?.effects || []){
+      if(mode==='gray')ctx.globalCompositeOperation='saturation';
+      else ctx.globalAlpha=.58;
+      ctx.drawImage(canvas,x,y,width*z,height*z);
+      ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    }
     if(this.current?.canvas)ctx.drawImage(this.current.canvas,x,y,width*z,height*z);
     else {ctx.fillStyle='#000';ctx.fillRect(x,y,width*z,height*z);}
     ctx.restore();return true;
   }
   flushExploration(){this.explored?.flush();}
+  syncExploration(){
+    const memory=this.explored;
+    if(!memory || !this.model?.remember || this.model.revealMap || memory.explorationId && memory.explorationId!==this.model.explorationId)return;
+    memory.connect(this.explorationRequest?.(),this.model.explorationId,()=>{
+      if(this.explored!==memory)return;
+      if(this.current)delete this.current.image;
+      this.onReady?.();
+    });
+  }
   destroy(){this.destroyed=true;this.epoch++;this.job=null;this.pending=null;this.current=null;this.model=null;this.requestedKey=null;this.scope=null;this.viewer=null;this.release();}
   canvasBytes(){return this.surfaces.reduce((sum,canvas)=>sum+canvas.width*canvas.height*4,0);}
   keyBytes(){return ((this.geometryKey?.length || 0)+(this.requestedKey?.length || 0)+(this.scope?.length || 0))*2;}
   stats(){
     const canvasBytes=this.canvasBytes(),keyBytes=this.keyBytes();
-    return {...this.counts,bytes:canvasBytes+this.polygonBytes+keyBytes,canvasBytes,polygonBytes:this.polygonBytes,keyBytes,entries:this.surfaces.length+this.casts.size+(this.index?1:0),castEntries:this.casts.size,maxBytes:MAX_BYTES,maxCastEntries:MAX_CASTS};
+    return {...this.counts,bytes:canvasBytes+this.polygonBytes+keyBytes,canvasBytes,polygonBytes:this.polygonBytes,keyBytes,entries:this.surfaces.filter(Boolean).length+this.casts.size+(this.index?1:0),castEntries:this.casts.size,maxBytes:MAX_BYTES,maxCastEntries:MAX_CASTS};
   }
 }

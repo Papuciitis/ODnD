@@ -20,11 +20,11 @@ export function invitation(text) {
 export class GameClient {
   constructor({onState,onStatus}) {this.onState=onState;this.onStatus=onStatus;this.api='';this.generation=0;}
   setServer(value) {this.api=apiAddress(value);}
-  async request(route,{key,body,raw=false,method=body===undefined?'GET':'POST'}={}) {
+  async request(route,{key,body,raw=false,keepalive=false,method=body===undefined?'GET':'POST'}={}) {
     if (!this.api) throw new Error('Connect a game server in Connection settings, or start the local preview.');
     let response;
     try {
-      response=await fetch(this.api+route,{method,
+      response=await fetch(this.api+route,{method,keepalive,
         headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),...(key?{Authorization:'Bearer '+key}:{})},
         ...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)});
     } catch {throw new Error('Could not reach the game server. Reconnect to check whether your last change saved.');}

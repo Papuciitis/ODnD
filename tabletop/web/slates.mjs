@@ -6,6 +6,7 @@ import {PanelLayout} from './panel-layout.mjs';
 import {AdventureTools} from './adventure-tools.mjs';
 import {LightTools} from './light-tools.mjs';
 import {PartyReports} from './party-reports.mjs';
+import {senseLabels,traitLabels,targetTraits} from './spatial-sources.mjs';
 
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
@@ -167,7 +168,12 @@ export class Slates {
       mode==='line'?'Drag between two points. Hold Alt for free placement.':
       mode==='room'?'Drag between opposite room corners.':this.wallStatus.textContent;
   }
-  lightContext(){const view=this.getView(),scene=view?.scene;return JSON.stringify([this.board?.scopeKey,view?.id,view?.self.id,this.tools.getSelected(),scene?.mapAsset,scene?.width,scene?.height,scene?.gridSize,scene?.distancePerSquare,scene?.distanceUnit,scene?.spatialRevision]);}
+  lightContext(){
+    const view=this.getView(),scene=view?.scene,id=this.tools.getSelected(),token=scene?.tokens?.find(t=>t.id===id);
+    return JSON.stringify([this.board?.scopeKey,view?.id,view?.self.id,id,scene?.mapAsset,scene?.width,scene?.height,
+      scene?.gridSize,scene?.distancePerSquare,scene?.distanceUnit,scene?.spatialRevision,token?.grantedSenses,token?.senseTraits,
+      token?.movementProfile?.traits?.creatureType,token?.mobility?.mode,token?.normalVision]);
+  }
   updateLightControls(){
     if(!this.lightTools)return;
     this.lightTools.setView(this.getView(),this.board?.scope);this.lightTools.setConnected(this.connected);this.lightTools.selectToken(this.tools.getSelected());
@@ -208,15 +214,33 @@ export class Slates {
       input.setAttribute('aria-label',title);input.disabled=disabled;label.append(input);parent.append(label);return input;
     };
     const owned=[];
-    if(!state.selectedToken)owned.push(el('p','field-note','Select a token you can edit to manage its lights and senses.'));
-    for(const row of state.automaticSenses)owned.push(el('p','field-note',row.label+' · '+row.range.feet+' ft'));
+    const view=this.getView(),selected=view?.scene.tokens?.find(row=>row.id===this.tools.getSelected());
+    if(!state.selectedToken && !(state.canManageScene && selected))owned.push(el('p','field-note','Select a token you can edit to manage its lights and senses.'));
+    if(selected && (state.selectedToken || state.canManageScene)){
+      if(selected.normalVision===false)owned.push(el('p','field-note','No ordinary sight. Other senses still apply.'));
+      for(const [kind,feet] of Object.entries(selected.grantedSenses || {})){
+        const row=el('div','spatial-source-row');row.append(el('span','',senseLabels[kind]+' · '+feet+' ft · GM'));
+        if(state.canManageScene){
+          const remove=button('Remove',()=>{
+            const grants={...selected.grantedSenses};delete grants[kind];
+            return this.lightAction(context,()=>this.command({type:'token.update',id:selected.id,grantedSenses:grants}));
+          },'text-button');
+          remove.disabled=disabled;remove.setAttribute('aria-label','Remove '+senseLabels[kind]);row.append(remove);
+        }
+        owned.push(row);
+      }
+    }
+    for(const row of state.automaticSenses)owned.push(el('p','field-note',(senseLabels[row.kind] || row.label)+' · '+row.range.feet+' ft'));
     for(const row of state.capabilities){
-      const line=el('div','spatial-source-row'),label=el('span','',row.label+' · '+row.kind+' · '+row.range.feet+' ft');line.append(label);
-      if(row.canToggle){const toggle=button(row.active?'Deactivate':'Activate',()=>this.lightAction(context,()=>this.lightTools.activate(row.activationId,!row.active)));
-        toggle.dataset.spatialSource=row.activationId;toggle.setAttribute('aria-label',(row.active?'Deactivate ':'Activate ')+row.label);toggle.disabled=disabled;line.append(toggle);}
+      const line=el('div','spatial-source-row'),label=el('span','',row.label+' · '+(senseLabels[row.kind] || row.kind)+' · '+row.range.feet+' ft');line.append(label);
+      if(row.canToggle){
+        const action=row.torch?(row.active?'Extinguish':'Light'):(row.active?'Deactivate':'Activate');
+        const toggle=button(action,()=>this.lightAction(context,()=>this.lightTools.activate(row.activationId,!row.active)));
+        toggle.dataset.spatialSource=row.activationId;toggle.setAttribute('aria-label',action+' '+row.label);toggle.disabled=disabled;line.append(toggle);}
       else line.append(el('small','field-note','Automatic'));
       owned.push(line);
     }
+    if(state.capabilities.some(row=>row.torch))owned.push(el('p','field-note','Equipping a torch lights it. Track 10 minutes of burn time and subtract 1 minute per attack.'));
     for(const row of state.unresolved){
       const section=el('div','spatial-source-row');section.append(el('p','field-note',row.label+' · '+(row.canSetRange?'Enter the range agreed at the table.':'This source needs a table ruling before it can affect vision.')));
       if(row.canSetRange){
@@ -228,10 +252,41 @@ export class Slates {
       }owned.push(section);
     }
     if(state.selectedToken && !owned.length)owned.push(el('p','field-note','No declared light or special-sense sources. Link a character or creature with eligible sources.'));
+    if(state.canManageScene && selected){
+      const edit=fields=>this.lightAction(context,()=>this.command({type:'token.update',id:selected.id,...fields}));
+      const settings=el('details','sense-settings');settings.id='sense-settings';
+      settings.open=!!this.senseSettings?.open && this.senseOwner===this.board.scopeKey+selected.id;
+      this.senseOwner=this.board.scopeKey+selected.id;this.senseSettings=settings;
+      settings.append(el('summary','','GM senses & target traits'),el('p','field-note','Add a temporary or custom sense. The longest range for each sense applies.'));
+      const form=el('form','sense-form'),select=el('select');select.id='grant-sense';select.setAttribute('aria-label','Sense');select.disabled=disabled;
+      for(const [kind,title] of Object.entries(senseLabels)){
+        const option=el('option','',title);option.value=kind;select.append(option);
+      }
+      form.append(select);
+      const feet=number(form,'Range (ft)',null,{min:.01});feet.id='grant-feet';
+      const submit=el('button','button secondary','Add sense');submit.type='submit';submit.disabled=disabled;form.append(submit);
+      form.onsubmit=event=>{
+        event.preventDefault();if(!feet.reportValidity() || !feet.value.trim())return;
+        return edit({grantedSenses:{...selected.grantedSenses,[select.value]:Number(feet.value)}});
+      };
+      settings.append(form,el('p','field-note','What can other creatures detect about this token?'));
+      const targets=el('div','target-traits'),traits=targetTraits(selected);
+      for(const [kind,title] of Object.entries(traitLabels)){
+        const label=el('label','check-field'),input=el('input');input.type='checkbox';input.id='trait-'+kind;
+        input.checked=traits[kind];input.disabled=disabled;
+        input.onchange=()=>edit({senseTraits:{...selected.senseTraits,[kind]:input.checked}});
+        label.append(input,el('span','',title));targets.append(label);
+      }
+      settings.append(targets);
+      if(selected.senseTraits && Object.keys(selected.senseTraits).length){
+        const reset=button('Restore trait defaults',()=>edit({senseTraits:{}}),'text-button');reset.disabled=disabled;settings.append(reset);
+      }
+      owned.push(settings);
+    }else this.senseSettings=null;
     this.tokenLightRows.replaceChildren(...owned);this.sceneLights.hidden=!state.canManageScene;
     if(!state.canManageScene){this.sceneLightRows.replaceChildren();return;}
     const ambientLabel=el('label','field','Ambient light'),ambient=el('select');ambient.id='light-ambient';ambient.disabled=disabled;
-    for(const [value,title] of [['daylight','Daylight'],['darkness','Darkness']]){const option=el('option','',title);option.value=value;ambient.append(option);}ambient.value=state.ambient;
+    for(const [value,title] of [['daylight','Daylight'],['dim','Dim light'],['darkness','Darkness'],['magical','Magical darkness']]){const option=el('option','',title);option.value=value;ambient.append(option);}ambient.value=state.ambient;
     ambient.onchange=()=>{const value=ambient.value;return this.lightAction(context,()=>this.lightTools.setAmbient(value));};ambientLabel.append(ambient);
     const forms=state.lights.map((light,index)=>{
       const form=el('form','scene-light-form');form.dataset.lightId=light.id;form.append(el('h4','','Scene light '+(index+1)));
@@ -256,7 +311,8 @@ export class Slates {
       this.board.tool='lights';document.body.classList.remove('panels-open');
       $('mobile-tools').setAttribute('aria-expanded','false');this.board.canvas.focus({preventScroll:true});
     },'button primary full');place.disabled=disabled;
-    this.sceneLightRows.replaceChildren(ambientLabel,el('p','field-note','In darkness, lights and special senses determine what players see. Walls block light.'),
+    const tip={daylight:'Normal sight reaches the map edge unless blocked by walls or square fog.',dim:'Dim terrain stays visible. Low-light vision or a light restores brightness.',darkness:'Lights restore colour. Darkvision shows unlit terrain in grey.',magical:'Ordinary light and darkvision cannot pierce magical darkness. Use darksight, truesight or sonar.'};
+    this.sceneLightRows.replaceChildren(ambientLabel,el('p','field-note',tip[state.ambient]+' Walls block light and sight.'),
       place,el('p','field-note','Click for a light or drag to choose its radius. Click a pin to edit or delete the light. Drag a pin to move it.'),precise,...forms);
   }
   mountChat(log) {
@@ -380,7 +436,7 @@ export class Slates {
         const {x,y}=snapToken(scene,token,position);
         const dm=view.self.role==='dm',force=dm && this.board?.forceMovement;
         let destination={x,y};
-        if(!force && (scene.walls?.length || scene.doors?.some(door=>!door.open) || scene.fog?.enabled || scene.ambient==='darkness')){
+        if(!force && (scene.walls?.length || scene.doors?.some(door=>!door.open) || scene.fog?.enabled || ['darkness','magical'].includes(scene.ambient))){
           const start={x:token.x,y:token.y,z:token.mobility?.z || 0};
           const points=planRoute({scene,token,points:[start,{x,y,z:start.z}],dm,footprint:tokenRadius(scene,token),wallPassage:token.conditions?.some(row=>row.id==='ethereal')});
           destination={points,expectedStart:start,expectedSpatialRevision:scene.spatialRevision};
