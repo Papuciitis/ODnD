@@ -11,6 +11,7 @@ const element=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.cl
 const SESSION_KEY='vara.tabletop.sessions.v1';
 let tokenTools,slates,tokenPlacement=null,activePreview=null,lobbyGeneration=0,lobbyBusy=null,serverReady=false,serverCheck=0,addingToken=null,addIntent=0,mapIntent=0,importIntent=0;
 let view=null,selected=null,online=[],connected=false,serverMode='',loadedAsset='',mapUrl=null,mapGeneration=0,toastTimer,inspectorToken=null;
+let appliedViewContext=null;
 const pendingWork=new Set();
 function read(key,fallback) {try{return JSON.parse(localStorage.getItem(key)) ?? fallback;}catch{return fallback;}}
 function write(key,value) {try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
@@ -109,7 +110,8 @@ function receive(next,presence) {
   // Ignore an old HTTP response after leaving or switching to a different room.
   if(!client.id || next.id!==client.id)return;
   if(view && next.id===view.id && next.revision<view.revision)return;
-  if(view && next.revision===view.revision && JSON.stringify(next)===JSON.stringify(view)){
+  const context=JSON.stringify([client.api,next.id,next.self.id,next.self.role,client.generation]);
+  if(view && next.revision===view.revision && JSON.stringify(next)===JSON.stringify(view) && appliedViewContext===context){
     if(presence){online=presence;renderPlayers();}
     if(next.scene.mapAsset!==loadedAsset)loadMap();
     return;
@@ -133,6 +135,7 @@ function receive(next,presence) {
   renderTokens();renderPlayers();renderInspector();renderCombat();renderLog();loadMap();tokenTools.render();
   slates.render(connected);
   if(client.key)remember();
+  appliedViewContext=context;
 }
 async function enter(next,key) {
   board.setScope(null);board.cancelKeyboardMoves?.(true);slates?.resetSession?.();
