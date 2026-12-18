@@ -64,7 +64,7 @@ export class LightOverlay {
       ctx.beginPath();ctx.arc(draft.x,draft.y,radius,0,Math.PI*2);ctx.setLineDash([6/z,4/z]);
       ctx.strokeStyle='#ffe499';ctx.lineWidth=2/z;ctx.stroke();ctx.setLineDash([]);
       this.pin(ctx,draft,z,true);
-      ctx.translate(draft.x,draft.y);ctx.scale(1/z,1/z);ctx.font='600 13px system-ui';ctx.textAlign='center';
+      ctx.translate(draft.x,draft.y);ctx.scale(1/z,1/z);ctx.font='600 13px "Lexend", sans-serif';ctx.textAlign='center';
       const label=draft.range+' ft',w=ctx.measureText(label).width+14;
       ctx.fillStyle='#132b24';ctx.fillRect(-w/2,-40,w,22);ctx.fillStyle='#ffedb9';ctx.fillText(label,0,-24);
     }

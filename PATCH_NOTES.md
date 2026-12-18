@@ -1,5 +1,11 @@
 # Patch notes
 
+## 2026-12-18 - Your table's artwork
+
+- Choose **Change artwork & text** in the lobby to replace the illustration, adjust the banner crop and edit or hide either caption line.
+- A GM can share an image with the party in **Game settings → Change table artwork**. The campaign backup includes the cover. Changing it leaves playable maps intact.
+- Restored Lexend to tabletop headings and captions. Dice and light labels use Lexend too.
+
 ## 2026-12-18 - The Watchtower field guide and campaign maps
 
 - The GM can keep several maps in one game. Use **Scene → Add map** and the arrows to switch the whole table. Backups include the complete set.

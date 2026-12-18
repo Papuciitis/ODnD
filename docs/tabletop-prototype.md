@@ -103,6 +103,26 @@ Open **More filters** for family, size, challenge rating and sort order.
 Search accepts several words, including family and theme names. Expand the
 creature name for a quick look. **Clear** restores the whole list.
 
+### Choosing artwork and captions
+
+Below the illustration in the lobby, choose **Change artwork & text**. Pick
+a PNG, JPEG or WebP, then adjust **Banner position** to frame the part you
+want in the header. Each edge fades into the dark green. **Small heading**
+and **Caption** are both optional. Leave either line blank to hide it.
+You can change the text while keeping the original picture.
+
+**Save artwork** remembers the lobby on this browser. To share a cover
+with the party, open **Game settings → Change table artwork** as GM.
+Choose **Use lobby artwork** or pick another image, then **Save for table**.
+Players see the banner during play and the caption in Game settings. The
+shared cover stays with the campaign when switching maps and is included in
+its backup. **Restore original** followed by saving clears the shared cover
+and lets each player use their own lobby artwork again.
+
+The artwork is separate from the playable map. Use images everyone at the
+table can see. The browser resizes them before saving. Headings, captions,
+controls and token labels use the bundled Lexend font.
+
 ### Keeping several maps in one game
 
 Open **Scene → Map & visibility → Add map**. Choose a PNG, JPEG or WebP.

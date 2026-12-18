@@ -17,7 +17,7 @@ class TabletopBuildTests(unittest.TestCase):
             for name in ("spatial-geometry.mjs", "route-preview.mjs", "spatial-sources.mjs", "spatial-visibility.mjs",
                          "light-tools.mjs", "vision-layer.mjs", "exploration.mjs", "wall-tools.mjs", "map-lights.mjs", "route-planner.mjs",
                          "map-book.mjs", "room-trace.mjs", "room-trace-worker.mjs", "wall-drawing.mjs", "wall-studio.mjs",
-                         "wall-studio.css", "watchfire.svg", "field-guide.css", "bestiary.mjs", "compendium.mjs"):
+                         "wall-studio.css", "watchfire.svg", "field-guide.css", "artwork.mjs", "bestiary.mjs", "compendium.mjs"):
                 self.assertEqual((output / "tabletop" / name).read_bytes(),
                                  (Path(__file__).resolve().parents[1] / "tabletop/web" / name).read_bytes(),
                                  "Map tools must be published from the canonical browser sources")

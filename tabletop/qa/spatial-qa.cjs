@@ -65,6 +65,10 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});
       page.on('response',response=>{
         const url=new URL(response.url());
+        if(url.origin===app.url && url.pathname.startsWith('/api/') && response.status()>=400){
+          console.error('Spatial request failed',response.request().method(),url.pathname.split('/').at(-1),
+            response.status(),'after',completed.at(-1) || 'startup');
+        }
         if(url.origin===app.url && !url.pathname.startsWith('/api/') && response.status()>=400)missingAssets.push({path:url.pathname,status:response.status()});
       });
     }
@@ -92,6 +96,12 @@ const clone=value=>JSON.parse(JSON.stringify(value));
     }
     const motionSettled=page=>page.waitForFunction(()=>globalThis.qaMainBoard.animations.size===0);
     async function point(page,x,y){
+      // Changing tools can resize the board. Target a world point only after
+      // ResizeObserver has centred the camera in the new rectangle.
+      await page.waitForFunction(()=>{
+        const board=globalThis.qaMainBoard,rect=board.canvas.getBoundingClientRect();
+        return rect.width===board.width && rect.height===board.height;
+      });
       return page.locator('#map-canvas').evaluate((canvas,point)=>{
         const {camera}=globalThis.qaMainBoard,rect=canvas.getBoundingClientRect();
         return {x:rect.x+camera.x+point.x*camera.z,y:rect.y+camera.y+point.y*camera.z};
@@ -163,6 +173,8 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       const rows=[];page.on('request',request=>{if(request.method()==='POST' && new URL(request.url()).pathname.endsWith('/command'))rows.push(request.postDataJSON());});return rows;
     }
 
+    await family('Custom lobby and shared campaign artwork, banner crop, editable captions and Lexend',()=>
+      require('./artwork-flow.cjs')({app,browser,create,pageFor,observe,output,state}));
     await family('GM atlas, connected room fill, door joins, context traits, cut and undo',()=>
       require('./atlas-flow.cjs')({create,pageFor,state,panel,point,clickMap,drag,output}));
 
@@ -516,6 +528,18 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       assert(await player.page.evaluate(()=>document.querySelector('.board-caption').getBoundingClientRect().right<=document.querySelector('#board-hint').getBoundingClientRect().left),'The long map name must not overlap the exploration hint.');
       await player.page.screenshot({path:path.join(output,'exploration-memory-player.png')});
       await panel(dm.page,'scene');
+      // The new guest schedules its first private upload after joining. Clear
+      // only after testing that all three devices saved the previous epoch.
+      // Late uploads across a reset are tested separately as required 409s.
+      await Promise.all([player.page,device,other.page].map(async participant=>{
+        await settled(participant,revealed.revision);
+        await participant.waitForFunction(()=>{
+          const memory=globalThis.qaMainBoard.visionLayer.explored;
+          return memory?.ack?.length>0 && memory.timer==null && !memory.sending;
+        });
+      }));
+      const peerSaved=await request(explorationPath,{key:guestKey});
+      assert(peerSaved.mask && peerSaved.explorationId===upload.explorationId);
       const confirmation=dm.page.waitForEvent('dialog'),clearing=dm.page.locator('#clear-exploration').click();
       const dialog=await confirmation;assert.equal(dialog.type(),'confirm');await dialog.accept();await clearing;
       await player.page.waitForFunction(point=>{

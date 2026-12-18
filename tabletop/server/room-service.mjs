@@ -98,6 +98,10 @@ export class RoomService {
     if(actor.role==='dm')view.mapBook=summary(room.mapBook ?? singleMap(room.scene,room.id));
     // Players only need the active ID to bind late clicks to their original map.
     else view.activeMapId=room.mapBook?.activeId ?? room.id;
+    if(room.artwork){
+      const {id,custom,title,kicker,position}=room.artwork;
+      view.artwork={id,custom,title,kicker,position};
+    }
     return view;
   }
   spatialIndex(scene) {
@@ -134,7 +138,7 @@ export class RoomService {
   }
   async save(room) {
     // Reject a growing campaign before committing a state that cannot be restored.
-    this.validateBackup(await this.campaignBackup(room),room,bookReserve(room));
+    this.validateBackup(await this.campaignBackup(room),room,bookReserve(room)+(room.artwork?.bytes ?? 0));
     room.revision++;
     room.savedAt=new Date().toISOString();
     await this.storage.put('room',room);
@@ -374,10 +378,34 @@ export class RoomService {
       return this.project(room,actor);
     });
   }
+  // Keep the illustration outside normal room reads, socket traffic and the
+  // map directory. A single campaign cover can span all of its maps.
+  async stageArtwork(room,artwork,put,obsolete){
+    if(room.artwork?.custom)obsolete.push('asset:'+room.artwork.id);
+    if(artwork===null){delete room.artwork;return;}
+    const {image,kicker,title,position}=artwork ?? {};
+    if(typeof kicker!=='string' || kicker.length>40 || typeof title!=='string' || title.length>80 ||
+        !Number.isInteger(position) || position<0 || position>100){
+      throw new RoomError('Check the artwork caption and banner position.');
+    }
+    const id=uid();
+    if(image!==null)await put('asset:'+id,validateImage(image));
+    room.artwork={id,kicker,title,position,custom:image!==null,
+      bytes:bytes({artwork:{image,kicker,title,position}})-1};
+  }
+  setArtwork(key,input){
+    return this.run(async()=>{
+      const room=await this.read(),actor=await this.actor(room,key);
+      requireDM(actor);
+      if(input?.expectedId!==(room.artwork?.id ?? null))throw new RoomError('Table artwork changed. Reopen the editor.',409);
+      await this.publishMaps(room,(put,obsolete)=>this.stageArtwork(room,input.artwork,put,obsolete));
+      return this.project(room,actor);
+    });
+  }
   mapAsset(key,id) {
     return this.run(async()=>{
       const room=await this.read();await this.actor(room,key);
-      if (id!==room.scene.mapAsset) throw new RoomError('Map not found.',404);
+      if(id!==room.scene.mapAsset && !(room.artwork?.custom && room.artwork.id===id))throw new RoomError('Image not found.',404);
       const data=await this.storage.get(`asset:${id}`);
       if (!data) throw new RoomError('Map not found.',404);
       return data;
@@ -398,6 +426,12 @@ export class RoomService {
       const room=await this.read();requireDM(await this.actor(room,key));
       const backup={format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
         ...await this.exportMap(room,room.scene)};
+      if(room.artwork){
+        const {id,custom,title,kicker,position}=room.artwork;
+        const image=custom?await this.storage.get('asset:'+id):null;
+        if(custom && !image)throw new RoomError('The table artwork is unavailable.',409);
+        backup.artwork={image,title,kicker,position};
+      }
       if(room.mapBook.maps.length>1){
         backup.mapBook=summary(room.mapBook);
         for(const [i,row] of room.mapBook.maps.entries())if(row.key)
@@ -425,6 +459,7 @@ export class RoomService {
         throw new RoomError('Choose a valid map book with up to 12 maps.');
       await this.publishMaps(room,async(put,obsolete)=>{
         for(const row of room.mapBook.maps)this.retire(room,row,obsolete);
+        await this.stageArtwork(room,backup.artwork ?? null,put,obsolete);
         const scene=await this.restoreMap(room,backup,put);
         scene.spatialRevision=room.scene.spatialRevision;advanceSpatialRevision(scene);
         const restored=singleMap(scene);

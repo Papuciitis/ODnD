@@ -4,6 +4,7 @@ import {TokenTools} from './token-tools.mjs';
 import {Slates} from './slates.mjs';
 import {campaignBackupJSON,readCampaignBackup} from './campaign-backup.mjs';
 import {SavedTablePreview} from './saved-table-preview.mjs';
+import {Artwork} from './artwork.mjs';
 
 const $=id=>document.getElementById(id);
 for(const id of ['invite-dialog','add-dialog','settings-dialog'])globalThis.PopupDismissal?.bind($(id));
@@ -108,6 +109,15 @@ function status(state) {
   saveStatus();
 }
 const client=new GameClient({onState:receive,onStatus:status});
+const artwork=new Artwork(client,async body=>{
+  const session=currentSession(),finish=beginPending(session);
+  let failure;
+  try{
+    const next=await client.room('artwork',{body});
+    if(sessionCurrent(session))receive(next);
+  }catch(error){failure=error;throw error;}
+  finally{finish(failure);}
+},notify);
 const board=new MapBoard($('map-canvas'),{
   onSelect:id=>selectToken(id),
   onMove:(id,x,y)=>{
@@ -185,6 +195,7 @@ function receive(next,presence) {
   $('remember-terrain').checked=next.scene.rememberTerrain!==false;
   renderTokens();renderPlayers();renderInspector();renderCombat();renderLog();loadMap();tokenTools.render();
   slates.render(connected);
+  artwork.show(next);
   if(client.key)remember();
   appliedViewContext=context;
 }
@@ -479,6 +490,7 @@ $('leave-game').onclick=()=>{
   client.disconnect();clearMap();client.id=null;client.key=null;view=null;selected=null;board.view=null;document.body.classList.remove('panels-open','campaign-open');
   for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
   $('game').hidden=true;$('lobby').hidden=false;for(const id of ['session-heading','game-settings','invite-open','mobile-tools','mobile-campaign'])$(id).hidden=true;
+  artwork.show(null);
   history.replaceState(null,'',location.pathname+location.search);setTab(false);$('lobby-error').hidden=true;savedTables();
   checkServer();
 };

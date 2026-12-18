@@ -48,7 +48,7 @@ The baseline [lobby](../tabletop/web/index.html) gives the Create/Join form and 
 
 - Let the circular tower mark identify the current location. Use one narrow line of live context such as **West gate · Round 3 · Waiting for a save** when those details are permitted. Let the GM name the place separately from the campaign.
 - Keep the map central. Use the left slate for what happened, the right for the selected object and the bottom for immediate actions. A pending saving throw should link to its event. When it resolves, return focus to the relevant token or turn control.
-- Reserve illustration for arrival and quiet moments. Keep Lexend for controls. Use compact ruled rows for the guide and a single prominent action for the current tool. Give each active tool a visible name, live preview and **Done** or **Cancel**. Pair door colour with shape and state text.
+- Reserve illustration for arrival and quiet moments. Keep Lexend throughout, including headings and captions, for readers who rely on familiar letter shapes. Use artwork, spacing and colour to distinguish locations. Give each active tool a visible name, live preview and **Done** or **Cancel**. Pair door colour with shape and state text.
 - On touch screens, let a GM tap a start and end point or enter coordinates for precise edits. Existing **Place**, planned routes and exact light controls are useful precedents. Keyboard operation and a single-pointer alternative are separate checks under [W3C dragging guidance](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html). See also [character shortcut guidance](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html). Check 390 px, the 700 and 900 px drawer boundaries, zoomed text, keyboard focus and a physical touch device.
 
 ## What to build next
@@ -72,6 +72,7 @@ Trace one action end to end before changing it. For movement, [`MapBoard`](../ta
 
 | If you need to change… | Start here | Design constraint |
 | --- | --- | --- |
+| The illustrated lobby, campaign cover or header | `web/artwork.mjs`, `web/field-guide.css`, `qa/artwork-flow.cjs` | Keep lobby preferences local. Share only on an explicit GM save. Persist the image once, send its ID and caption in updates and reserve its size in backups. Leave the playable map untouched. |
 | A tool, shortcut or panel | `web/index.html`, `app.mjs`, `slates.mjs`, `panel-layout.mjs` and the stylesheets in `web/` | Put the label, shortcut, role and exit action together. Generate help from the same small list. Edit the sources, never generated `site/` files. |
 | Room selection and editing | `web/wall-studio.mjs`, `room-trace-worker.mjs`, `room-trace.mjs`, `wall-drawing.mjs`, `wall-tools.mjs` | Keep image handling in the browser, geometry calculations independent of the DOM and accepted edits in one revision-checked operation. Use the two-room example in `qa/atlas-flow.cjs`. |
 | Switching maps | `web/map-book.mjs`, `server/room-service.mjs`, `tests/tabletop-map-book.test.mjs` at the repository root | Save inactive snapshots separately. Check the active ID inside the command queue. Test a late player click, switching back and a failed restore. |

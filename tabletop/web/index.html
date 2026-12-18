@@ -25,6 +25,7 @@
     <symbol id="i-dice" viewBox="0 0 24 24"><path d="m12 2 9 6v9l-9 5-9-5V8zM3 8l9 4 9-4M12 12v10M12 2l-5 8 5 8 5-8z"/></symbol>
   </defs></svg>
   <header class="topbar">
+    <img id="banner-art" class="banner-art" src="watchfire.svg" alt="">
     <a class="brand" href="../index.html" target="_blank" rel="noopener"><img src="branding/odnd-logo.png" alt="" width="50" height="50"><span>ODnD <small>Tabletop</small></span></a>
     <div class="session-heading" id="session-heading" hidden><span class="eyebrow" id="session-role">Table</span><h1 id="session-title"></h1></div>
     <nav class="top-actions" aria-label="Table navigation">
@@ -47,10 +48,35 @@
       <details class="connection-settings" id="connection-settings"><summary>Connection settings</summary><label class="field">Game server address<input id="server-address" type="url" placeholder="https://your-tabletop.workers.dev"></label><button class="button secondary" id="connect-server">Connect</button><p class="field-note">Invitation links include the server address.</p></details>
     </div>
     <section class="saved-section" id="saved-section" hidden><div class="section-title"><h2>Saved tables</h2><span>In this browser</span></div><div id="saved-games" class="saved-games"></div></section>
-    <figure class="watchfire"><img src="watchfire.svg" alt="A pennant flies above the torchlit tower overlooking a moonlit mountain lake.">
-      <figcaption><span>Starting map</span>The old watchtower</figcaption>
+    <figure class="watchfire"><img id="lobby-art" src="watchfire.svg" alt="A pennant flies above the tower overlooking a moonlit mountain lake.">
+      <figcaption><span id="lobby-kicker"></span><strong id="lobby-caption">The old watchtower</strong></figcaption>
+      <button class="text-button" type="button" id="edit-lobby-art">Change artwork &amp; text</button>
     </figure>
   </section></main>
+  <dialog id="art-editor" aria-labelledby="art-heading">
+    <form method="dialog" class="dialog-heading">
+      <h2 id="art-heading">Lobby artwork</h2>
+      <button class="icon-button" aria-label="Close artwork editor"><svg class="icon"><use href="#i-close"/></svg></button>
+    </form>
+    <form id="art-form" class="dialog-body">
+      <p class="field-note" id="art-description"></p>
+      <img id="art-picture" alt="Artwork preview" src="watchfire.svg">
+      <div class="art-crop"><img id="art-preview" class="banner-art" alt="Banner preview" src="watchfire.svg"></div>
+      <label class="field">Banner position<input type="range" min="0" max="100" id="art-position"></label>
+      <div class="art-choices">
+        <label class="button secondary upload-button">Choose image<input id="art-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button type="button" id="art-use-local" class="text-button">Use lobby artwork</button>
+        <button type="button" id="art-default" class="text-button">Restore original</button>
+      </div>
+      <label class="field">Small heading<input id="art-kicker" maxlength="40" placeholder="Optional"></label>
+      <label class="field">Caption<input id="art-caption" maxlength="80" placeholder="Optional"></label>
+      <p role="alert" class="form-error" id="art-error" hidden></p>
+      <div class="button-row">
+        <button class="button primary" id="art-save" type="submit">Save artwork</button>
+        <button type="button" id="art-cancel" class="button secondary">Cancel</button>
+      </div>
+    </form>
+  </dialog>
   <main id="game" class="tabletop-layout" hidden>
     <aside class="party-panel" aria-label="Tokens and players"><div class="panel-heading"><h2>On the map <span id="token-count" class="count-pill">0</span></h2></div><div id="tokens-list" class="token-list"></div><button class="button dashed" data-dm id="add-token"><svg class="icon"><use href="#i-plus"/></svg>Add a token</button>
       <div class="party-bottom"><div class="section-title"><h3>At the table</h3><span id="online-count"></span></div><div id="players-list" class="players-list"></div><div class="party-tip"><svg class="icon"><use href="#i-cursor"/></svg><p id="party-tip">Select a token to inspect it. Drag to move; empty space pans the map.</p></div></div>
@@ -109,6 +135,8 @@
   </main>
   <dialog id="invite-dialog"><form method="dialog" class="dialog-heading"><h2>Invite players</h2><button class="icon-button" aria-label="Close invitation"><svg class="icon"><use href="#i-close"/></svg></button></form><div class="dialog-body"><p>Share this link. Players only need a nickname.</p><label class="field">Player invitation<input id="invite-link" readonly></label><button class="button primary full" id="copy-invite">Copy invitation</button><p class="field-note" id="invite-note"></p></div></dialog>
   <dialog id="add-dialog"><form method="dialog" class="dialog-heading"><h2>Add token</h2><button class="icon-button" aria-label="Close new token"><svg class="icon"><use href="#i-close"/></svg></button></form><form id="new-token-form" class="dialog-body"><label class="field">Token name<input id="new-token-name" value="New token" maxlength="40" required></label><div class="field-row"><label class="field">Type<select id="new-token-kind"><option value="hero">Hero</option><option value="monster">Monster</option><option value="npc">NPC</option></select></label><label class="field">Maximum HP<input id="new-token-hp" type="number" min="1" max="999999" value="20" required></label></div><button class="button primary full" type="submit">Place token</button></form></dialog>
-  <dialog id="settings-dialog"><form method="dialog" class="dialog-heading"><h2>Game settings</h2><button class="icon-button" aria-label="Close game settings"><svg class="icon"><use href="#i-close"/></svg></button></form><div class="dialog-body"><form id="rename-form" data-dm><label class="field">Game name<input id="rename-game" maxlength="60" required></label><button class="button secondary" type="submit">Rename game</button></form><section class="settings-block" data-dm><h3>Campaign backup</h3><p class="field-note">Back up all maps, their tokens and explored areas. Save private sheets separately. Restoring replaces the current maps and clears token assignments.</p><div class="button-row"><button class="button secondary" id="export-campaign">Save backup</button><label class="button secondary upload-button">Restore backup<input id="import-campaign" type="file" accept="application/json,.json" class="file-input"></label></div></section><section class="settings-block" data-dm><h3>Private DM access</h3><p class="field-note">Keep this link private. It lets you control the game and reopen it on another device.</p><button class="button secondary" id="copy-dm-link">Copy private DM link</button></section><section class="settings-block" id="player-access" hidden><h3>Play on another device</h3><p class="field-note">Your private link opens the same player and explored map. Keep it secret. Anyone with it can control your tokens. A general invitation creates a new player on a new device.</p><button class="button secondary" id="copy-player-link">Copy private player link</button></section><section class="settings-block"><p class="field-note" id="session-storage-note"></p><button class="button quiet full" id="leave-game">Back to tables</button></section></div></dialog>
+  <dialog id="settings-dialog"><form method="dialog" class="dialog-heading"><h2>Game settings</h2><button class="icon-button" aria-label="Close game settings"><svg class="icon"><use href="#i-close"/></svg></button></form><div class="dialog-body"><form id="rename-form" data-dm><label class="field">Game name<input id="rename-game" maxlength="60" required></label><button class="button secondary" type="submit">Rename game</button></form>
+    <section class="settings-block table-art"><img id="table-art" src="watchfire.svg" alt=""><div><span id="table-kicker"></span><strong id="table-caption"></strong><button class="text-button" data-dm id="edit-table-art">Change table artwork</button></div></section>
+    <section class="settings-block" data-dm><h3>Campaign backup</h3><p class="field-note">Back up all maps, their tokens and explored areas. Save private sheets separately. Restoring replaces the current maps and clears token assignments.</p><div class="button-row"><button class="button secondary" id="export-campaign">Save backup</button><label class="button secondary upload-button">Restore backup<input id="import-campaign" type="file" accept="application/json,.json" class="file-input"></label></div></section><section class="settings-block" data-dm><h3>Private DM access</h3><p class="field-note">Keep this link private. It lets you control the game and reopen it on another device.</p><button class="button secondary" id="copy-dm-link">Copy private DM link</button></section><section class="settings-block" id="player-access" hidden><h3>Play on another device</h3><p class="field-note">Your private link opens the same player and explored map. Keep it secret. Anyone with it can control your tokens. A general invitation creates a new player on a new device.</p><button class="button secondary" id="copy-player-link">Copy private player link</button></section><section class="settings-block"><p class="field-note" id="session-storage-note"></p><button class="button quiet full" id="leave-game">Back to tables</button></section></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div><noscript>Enable JavaScript to use the tabletop.</noscript>
 </body></html>

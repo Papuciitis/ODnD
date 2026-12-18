@@ -16,7 +16,7 @@ function fixture(t,{prime=true,initial=room()}={}){
   const layer=new VisionLayer({schedule:callback=>jobs.push(callback),createCanvas:(width,height)=>({width,height,getContext:()=>new Proxy({},{get:()=>()=>{}})})});
   const mask=()=>({builds:layer.stats().maskBuilds,bytes:layer.stats().canvasBytes,ready:!!layer.current?.canvas});
   const board={setScope(next){this.scope=next;layer.setScope(next);trace.push({kind:'scope',scope:structuredClone(next),mask:mask()});},setView(next){this.view=next;calls.scene++;layer.update(next);trace.push({kind:'view',id:next.id,actor:next.self.id,role:next.self.role,revision:next.revision,scope:structuredClone(this.scope)});}};
-  const scope={view:null,selected:'token',online:['dm'],connected:true,inspectorToken:null,serverMode:'local',board,
+  const scope={view:null,selected:'token',online:['dm'],connected:true,inspectorToken:null,serverMode:'local',board,artwork:{show(){}},
     client:{id:'room',key:'key',api:'https://table.example',generation:0},tokenTools:{render(){calls.tools++;},setConnected(){}},slates:{render(){calls.slates++;}},saveStatus(){},
     document:{activeElement:null,querySelectorAll:()=>[]},renderTokens(){},renderPlayers(){calls.players++;},renderInspector(){},renderCombat(){},renderLog(){},loadMap(){},clearMap(){},loadedAsset:'sample',remember(){}};
   scope.$=id=>{if(!nodes.has(id))nodes.set(id,{});return nodes.get(id);};
