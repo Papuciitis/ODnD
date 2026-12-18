@@ -108,6 +108,15 @@ entries:
   desc: |-
     This +1 Spear adds 1 to attack, damage and Block DC; its attuned wielder can always see its outline in darkness. As a bonus action, channel its hunting spirit for up to 8 hours, ending freely as a bonus action or after spending 1 minute more than 120 feet from the spear. While channeling, suppress penalties from Fatigue, but keep your recorded Fatigue and apply its maximum-level death-save risk normally. You cannot sleep, be magically put to sleep, or benefit from any rest. You have advantage on Stealth and on Perception or Survival to detect or track creatures, see through magical and mundane darkness within 120 feet, gain 5 feet of speed and deal an extra 1d6 necrotic damage with unblocked spear strikes. When channeling ends, gain 2 Fatigue. Those two levels can be removed only by a long rest; other accumulated Fatigue recovers normally.
 
+  automation:
+    vision:
+    - key: moonless-hunter-darksight
+      kind: darksight
+      range:
+        mode: feet
+        feet: 120
+      operation: grant
+      activation: manual
 - name: Book of Mispells
   reference: Magic item generator.xlsx — Rare!A53:D53
   category: misc
@@ -477,6 +486,14 @@ entries:
   desc: |-
     This armor uses the Leather armor profile. Once per dawn, use an action to create dense fog in a 40-foot-radius sphere centered on a point within 120 feet for up to 1 hour while concentrating. Wind of at least 10 miles per hour disperses it. The fog blocks ordinary vision, but you see through all fog normally while wearing this armor. Inside opaque fog, spend movement to teleport to a visible unoccupied location in the same connected bank of fog, paying 1 foot of movement per foot teleported. The teleport cannot pass a solid barrier, and this armor gives no sight through walls.
 
+  automation:
+    vision:
+    - key: mistwalker-mistsight
+      kind: mistsight
+      range:
+        mode: unknown
+      operation: grant
+      activation: automatic
 - name: "Necklace of Fireballs (Up to 6 Beads)"
   reference: Magic item generator.xlsx — Rare!A2:D2
   category: consumables

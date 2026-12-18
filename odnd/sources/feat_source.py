@@ -6,7 +6,7 @@ from odnd.catalog.rules_configuration import ability_codes
 
 
 FIELDS = {
-    'choices': 'choices', 'effects': 'effects', 'notes': 'notes', 'grants': 'grants',
+    'choices': 'choices', 'effects': 'effects', 'notes': 'notes', 'grants': 'grants', 'vision': 'vision',
     'resources': 'resources', 'actions': 'actions', 'hex_grants': 'hex_grants',
     'repeat_requirements': 'repeatRequirements', 'ability_increase': 'abilityIncrease',
     'training': 'trainingProgressions', 'context_rules': 'contextRules',

@@ -658,6 +658,15 @@ entries:
       - name: "Native Elemental Descendant"
         rules: Gain immunity to your elemental affinity type. Gain 120 ft of darkvision.
           Gain a +1 bonus to 3 saves of choice.
+        automation:
+          vision:
+          - key: native-elemental-darkvision
+            kind: darkvision
+            range:
+              mode: feet
+              feet: 120
+            operation: grant
+            activation: automatic
       - name: "Pactborn"
         rules: You gain +1 rest die.
         bonuses:
@@ -804,6 +813,15 @@ entries:
         rules: Once per long rest you can reroll any roll resulting in a natural 1.
       - name: "Big Eyes"
         rules: Gain 60 feet of darkvision, and a +1 bonus to one of perception, investigation, or insight.
+        automation:
+          vision:
+          - key: big-eyes-darkvision
+            kind: darkvision
+            range:
+              mode: feet
+              feet: 60
+            operation: grant
+            activation: automatic
       - name: "Civilized"
         rules: Gain proficiency with a tool and skill of choice. Hopeless no longer applies to your
           Persuasion or Insight checks.
@@ -891,6 +909,15 @@ entries:
         bonuses:
           abilities:
             wis: 1
+        automation:
+          vision:
+          - key: stargazer-darkvision
+            kind: darkvision
+            range:
+              mode: feet
+              feet: 120
+            operation: grant
+            activation: automatic
     - name: "Large Talons"
       rules: |-
         You can wield large light or agile weapons as though they were medium. You can treat heavy shields as light shields. You cannot wear boots, but you have two extra ring slots (Large weapons have their damage dice size increased by 1 size category.)
@@ -1114,6 +1141,13 @@ entries:
                 - smell
             effects:
               advantage: true
+          vision:
+          - key: snout-scent
+            kind: scent
+            range:
+              mode: unknown
+            operation: grant
+            activation: automatic
       - name: "Stubborn"
         rules: Once per rest, you can spend a rest die when rolling any d20 check with disadvantage to
           reroll the lowest die.
@@ -1251,6 +1285,15 @@ entries:
       - name: "Thieving Kobold"
         rules: You gain a +1d4 bonus to sleight of hand checks made to steal. Nocturnal sight
           — You have 120 feet of darkvision.
+        automation:
+          vision:
+          - key: nocturnal-darkvision
+            kind: darkvision
+            range:
+              mode: feet
+              feet: 120
+            operation: grant
+            activation: automatic
     proficiencies:
     - 2 skills of choice.
   - name: Relic

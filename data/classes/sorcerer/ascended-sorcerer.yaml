@@ -60,6 +60,15 @@ entries:
     - name: "Odd Aura"
       rules: |
         You can become ethereal at will as either a bonus action or reaction, granting you immunity to non-magical attacks and damage, aurasight at a range of 300 ft, ability to walk through solid objects (but not walls of force) but also susceptibility to magical damage (disadvantage on mental saves, magical damage is increased by 1/2 (rounded down.) You can exit this state as a bonus action or reaction. Rematerializing in a solid object displaces you to the nearest free space and deals 1d6 force damage per 5 ft traveled to the target location.
+      automation:
+        vision:
+        - key: ethereal-odd-aura
+          kind: aurasight
+          range:
+            mode: feet
+            feet: 300
+          operation: grant
+          activation: manual
     - name: "Serpentine Blood"
       rules: |
         You gain a +2 bonus to dex. You either learn draconic, or if already proficient, you also can communicate with all serpents and reptiles. You gain resistance to acid and fire damage.

@@ -518,8 +518,25 @@ entries:
     abilities:
     - name: "Adapted to the Dark"
       rules: Gain 60 feet of darkvision.
+      automation:
+        vision:
+        - key: cave-dweller-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 60
+          operation: grant
+          activation: automatic
     - name: "Primal"
       rules: -1 to Charisma. Gain the keen scent ability. Gain a climb speed equal to half your movement speed.
+      automation:
+        vision:
+        - key: primal-scent
+          kind: scent
+          range:
+            mode: unknown
+          operation: grant
+          activation: automatic
   - name: Champion
     group: Backgrounds
     proficiencies:
@@ -4091,6 +4108,15 @@ entries:
         Your rest dice maximum is increased by 1. You gain darkvision out to 60 feet, or increase it further by that distance.
       bonuses:
         restDice: 1
+      automation:
+        vision:
+        - key: test-subject-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 60
+          operation: gain-or-extend
+          activation: automatic
     - name: "Unstable"
       rules: -1 to Constitution.
   - name: "The Hero"
@@ -4319,6 +4345,15 @@ entries:
     abilities:
     - name: "Attuned to the Dark"
       rules: Gain 60 ft of darkvision.
+      automation:
+        vision:
+        - key: underdark-traveler-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 60
+          operation: grant
+          activation: automatic
     - name: "Undercommon Knowledge"
       rules: You can understand dwarven, elvish, orc, goblin, and kobold languages, but poorly
         (subject to the GM).
@@ -4469,6 +4504,15 @@ entries:
         cover and gain 100/200 feet of extra range.
     - name: "Owl-Sighted"
       rules: You gain darkvision out to a range of 60 feet.
+      automation:
+        vision:
+        - key: owl-sighted-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 60
+          operation: grant
+          activation: automatic
   - name: Woodsman
     group: Backgrounds
     proficiencies:

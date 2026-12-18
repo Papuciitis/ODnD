@@ -20,6 +20,15 @@ entries:
       At 5th monk level, gain proficiency with insight. If already proficient, gain expertise. If already expert, gain a +1 bonus to it.
 
       You gain 50 ft of aura sight while focusing and standing still. Allowing you to perceive the presence of greater wills, forces, powers, spells, or enchantments though only vaguely (Subject to GM.)
+    automation:
+      vision:
+      - key: focused-aura
+        kind: aurasight
+        range:
+          mode: feet
+          feet: 50
+        operation: grant
+        activation: manual
   - name: "Inner Strength"
     rules: |-
       At 5th monk level, you may take 1 damage to fatigue, lose 1 instance of block or spend 1 rest die to gain a 1d4 bonus to a save.

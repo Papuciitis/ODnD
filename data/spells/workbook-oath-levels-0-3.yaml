@@ -304,6 +304,15 @@ entries:
       file: dnd-spreadsheet-3ef29978374b.xlsx
       sheet: spells
       row: '197'
+    automation:
+      vision:
+      - key: open-eyes-aura
+        kind: aurasight
+        range:
+          mode: feet
+          feet: 100
+        operation: grant
+        activation: manual
   - name: "Power Staff"
     id: oath_power_staff
     group: oath

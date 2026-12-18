@@ -59,6 +59,22 @@ entries:
       - name: "Transformed Eyes"
         rules: |-
           You gain 30 ft of aurasight, and 90 ft of darkvision. So long as you have at least 1 Ki, you gain a +1 bonus to insight, investigation, and perception checks, and your ranged attacks gain a +30/+60 range bonus.
+        automation:
+          vision:
+          - key: transformed-eyes-aura
+            kind: aurasight
+            range:
+              mode: feet
+              feet: 30
+            operation: grant
+            activation: automatic
+          - key: transformed-eyes-darkvision
+            kind: darkvision
+            range:
+              mode: feet
+              feet: 90
+            operation: grant
+            activation: automatic
     - name: "Ki Fist"
       rules: |-
         So long as you have at least 1 KI, your unarmed attacks are treated as magical and deal +1 force damage. You can spend 1 KI when hitting a target (before block is made) to either: enhance the attack to deal 6d6 extra sonic damage, or directly deal 5d6 sonic damage to the target with no block.
@@ -132,6 +148,15 @@ entries:
       - name: "Siphon Auras"
         rules: |-
           You can burn 1 Ki point as an action to filter the background magic in a 500 ft radius, allowing you to inspect any area within range in a grayscale perspective. During this process, time is expanded in your perception, allowing you 3 turns of observation and making skill or investigation checks.
+        automation:
+          vision:
+          - key: siphon-auras
+            kind: aurasight
+            range:
+              mode: feet
+              feet: 500
+            operation: grant
+            activation: manual
     choice_layout:
       groups:
       - label: "Choose features"

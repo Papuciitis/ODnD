@@ -62,6 +62,24 @@ entries:
         You gain 120 ft of darkvision, and a +1 bonus to perception and arcana checks. While under the effects of focus, you have echosight at 90 ft range. Gain +1 max rest dice.
       bonuses:
         restDice: 1
+      automation:
+        vision:
+        - key: owlseye-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 120
+          operation: grant
+          activation: automatic
+        - key: focused-owlseye-echo
+          kind: echosight
+          range:
+            mode: feet
+            feet: 90
+          operation: grant
+          activation: manual
+          constraints:
+            hearing: true
     - name: Snakescale
       rules: |-
         Gain a +1 bonus to dexterity, +1 bonus to ac, +5 movement speed, and +1 to block checks. Choose one:
@@ -74,6 +92,21 @@ entries:
     - name: Wolfsfang
       rules: |-
         You gain 60 ft of darkvision, keen scent, and a +2 bonus to insight and survival checks. You have an extra attack.
+      automation:
+        vision:
+        - key: wolfsfang-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 60
+          operation: grant
+          activation: automatic
+        - key: wolfsfang-scent
+          kind: scent
+          range:
+            mode: unknown
+          operation: grant
+          activation: automatic
   - name: "Target Dissection"
     rules: |-
       At 8th ranger level you can butcher a monster or creature to get AP (alchemy points) when you use prep. You can have a maximum amount of AP equal to your wisdom bonus.

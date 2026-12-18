@@ -29,6 +29,14 @@ entries:
     - name: Stalker
       rules: |
         Attacking out of stealth deals an additional 1d6 damage. You gain a +1 bonus to stealth checks. You gain darkvision.
+      automation:
+        vision:
+        - key: stalker-darkvision
+          kind: darkvision
+          range:
+            mode: unknown
+          operation: grant
+          activation: automatic
     - name: Versatility
       rules: |
         Gain 2 extra cunning upgrades (rogue 3)

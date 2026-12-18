@@ -77,6 +77,26 @@ entries:
           name: Void Power
       notes:
       - Record ritual completion only after performing the printed sacrifice. Only Abyssal Fortitude's death-save-slot benefit is automated; apply other patron benefits and its return-from-death effect manually.
+      vision:
+      - key: hunger-lifesight
+        kind: lifesight
+        range:
+          mode: unknown
+        operation: grant
+        activation: manual
+        when:
+          choice: patron
+          includes: the-hunger
+      - key: mana-adaptation-aura
+        kind: aurasight
+        range:
+          mode: feet
+          feet: 30
+        operation: grant
+        activation: manual
+        when:
+          choice: patron
+          includes: arcane-sentience
   - name: The First Lich
     rules: |-
       The true father of undeath is not known, but a remnant of his remnant has been permanently etched into the threads of magic in almost all necromancy. It simply takes a keen eye to read them.

@@ -177,3 +177,26 @@ entries:
           * Heat vision 30 ft
           * +1 bonus to ranged attacks.
           * Can see particularly strong auras as energized outlines for objects at a range of 50 ft, typically (Subject to GM.)
+      automation:
+        vision:
+        - key: spectral-goggles-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 100
+          operation: grant
+          activation: manual
+        - key: spectral-goggles-heat
+          kind: heatvision
+          range:
+            mode: feet
+            feet: 30
+          operation: grant
+          activation: manual
+        - key: spectral-goggles-aura
+          kind: aurasight
+          range:
+            mode: feet
+            feet: 50
+          operation: grant
+          activation: manual

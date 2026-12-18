@@ -198,6 +198,14 @@ entries:
                       - hearing
                   effects:
                     advantage: true
+                vision:
+                - key: vampirism-rejection-darkvision
+                  kind: darkvision
+                  range:
+                    mode: feet
+                    feet: 60
+                  operation: grant
+                  activation: automatic
             - name: "Wraith-Blooded"
               rules: Take −1 on d20 rolls during the day and gain +1 at night. Apply Uncursed to saves
                 against enchantment and divination spells too.

@@ -19,12 +19,38 @@ entries:
     - name: "Crypt Priest"
       rules: |
         You gain perfect darkvision. You learn undercommon and infernal as languages that you can speak, read, and write. You gain a +3 bonus to checks made to perform rites, rituals, and to concentration checks. Gain resistance to poison damage, or if already resistant, gain immunity.
+      automation:
+        vision:
+        - key: crypt-priest-darkvision
+          kind: darkvision
+          range:
+            mode: unknown
+          operation: grant
+          activation: automatic
     - name: "Death Priest"
       rules: |
         Whenever an ally dies within range, you regain 1 rest die. You may spend 1 rest die to sanctify a recently deceased humanoid as a 10 minute ritual. After doing so, you regain 2 rest dice and the remains cannot be turned into undead or eldritch entities. Gain a +2 bonus to death saves.
     - name: "Penitent Priest"
       rules: |-
         Your max HP is reduced by 3. You gain 100 ft of darkvision and echosight. Turn undead costs 1 less rest dice and allows you to apply either a stun or compulsion on just a failed save, and doubles the duration on a critical failure.
+      automation:
+        vision:
+        - key: penitent-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 100
+          operation: grant
+          activation: automatic
+        - key: penitent-echosight
+          kind: echosight
+          range:
+            mode: feet
+            feet: 100
+          operation: grant
+          activation: automatic
+          constraints:
+            hearing: true
     - name: "Shadow Priest"
       rules: |
         You may cause healing spells to deal necrotic damage to targets instead, and can allow spells that target allies to target opponents of your oath, as well as valid targets of your turn undead ability. You gain a +1 bonus to wisdom while in darkness or shadow.

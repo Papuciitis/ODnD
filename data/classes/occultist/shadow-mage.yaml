@@ -22,6 +22,14 @@ entries:
       * Darkwarp - you can spend 3 rest dice as an action to teleport to the plane of shadow, or to blink from the plane of shadows into the material plane. The plane of shadows is a projection of the material world which overlaps it.
       * Shadow Cloak - spend 2 rest dice as an action to envelop yourself and the surrounding 70 ft area in magical darkness and illusory smoke. This obscures aurasight, darkvision, and regular perception.
       * Shadow Clone - spend 2 rest dice as an action to create a tangible illusory double of yourself, which is identical in all ways except it only has 1 rest die, only 1 block, and it only has 3d4 + 3 times your constitution bonus HP. Illusory items that are created along with it do not transfer any real magical properties but can appear to radiate them to creatures with aurasight. The illusory double can be dispelled at will, or after 1 minute. You share the perception of the double. When an illusory double casts a spell, it is instead cast at the spell’s own level unlike a typical occultist whose spells are always cast at max level. All healing that shadow clones apply is reduced to 1/2 (rounded down,) and their death is not treated as a real sentient creature. Shadow clones cannot create more shadow clones. The clone’s initial occult casting capacity is pending.
+    automation:
+      vision:
+      - key: shadow-mage-darksight
+        kind: darksight
+        range:
+          mode: unknown
+        operation: grant
+        activation: automatic
   - name: "Shadow Mage Upgrade Tree"
     intro: |-
       At 9th occultist level, you gain access to the shadow mage upgrade tree, choosing 2 upgrades. You gain 1 extra upgrade on every following level-up.

@@ -50,6 +50,14 @@ entries:
         * Grant a +2 bonus to an ability score of choice for 1 hour.
         * Grant a +2 bonus to AC.
         * Grant darkvision and a +1 bonus to perception and investigation.
+      automation:
+        vision:
+        - key: lesser-elixir-darkvision
+          kind: darkvision
+          range:
+            mode: unknown
+          operation: grant
+          activation: manual
   - name: "Spirit Journey"
     rules: |-
       At 6th barbarian level, you can spend 1 rest die during a rest to make a DC 15 wisdom check. On a success, you regain 3 class resources of choice (battle dice, per rest ability uses, spell slots, alchemy points, or rerolls, but not per long rest ability uses.) and you gain a +2 bonus to checks made for all interactions with or attempts to detect spiritual, eldritch, undead, fae, or fiendish creatures or entities until next rest.

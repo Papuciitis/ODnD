@@ -28,6 +28,15 @@ entries:
         * Specialized Bolt - modify 1 piece of ammunition for 1 AP to expand its critical range by 3.
 
       The DC of your ranger creations is (8 + your proficiency, plus either your wisdom bonus or your intelligence bonus, whichever is highest.) unless otherwise stated.
+    automation:
+      vision:
+      - key: potion-of-the-cat
+        kind: darkvision
+        range:
+          mode: feet
+          feet: 60
+        operation: grant
+        activation: manual
   - name: "Picking Things Up"
     intro: |-
       At 5th ranger level, choose 4 upgrades from the tree below:

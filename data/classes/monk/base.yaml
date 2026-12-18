@@ -82,6 +82,26 @@ entries:
     - name: "Blind Oracle"
       rules: |
         Lose sight, gain aura vision at a range of 40 ft and echosight at a range of 120 ft. These ranges increase by 5 ft and 20 ft respectively.
+      automation:
+        vision:
+        - key: blind-oracle-aura
+          kind: aurasight
+          range:
+            mode: feet
+            feet: 40
+          operation: grant
+          activation: automatic
+          repeatFeet: 5
+        - key: blind-oracle-echo
+          kind: echosight
+          range:
+            mode: feet
+            feet: 120
+          operation: grant
+          activation: automatic
+          repeatFeet: 20
+          constraints:
+            hearing: true
     - name: "Crossroads Watcher"
       rules: |
         Gain a +3 bonus to checks made to find hidden paths, passages, or messages, or to perceive or detect ethereal or illusory entities. You gain a +2 bonus to saves from abilities and spells cast by undead, eldritch, or infernal entities.
@@ -148,6 +168,13 @@ entries:
         Your movement speed is increased by 10 feet. Gain proficiency with acrobatics. If already proficient, gain expertise. If already expert, gain resistance to fall damage.
       bonuses:
         speed: 10
+    choice_layout:
+      groups:
+      - label: Choose features
+        repeatLimitByOption:
+          Blind Oracle:
+          - level: 1
+            count: 100
   - name: "Ability Score Improvement"
     rules: |-
       At 2nd, 5th, 6th, 8th, 9th, 11th, and 12th level you can increase one ability score by 2, or two ability scores by 1. Alternatively, gain a feat.

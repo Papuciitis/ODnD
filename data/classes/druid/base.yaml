@@ -285,6 +285,14 @@ entries:
         * Mystery Sight Elixir - During a long rest you can spend 1 rest die to create 1d4 - 1 (min 1.) doses of the mystery sight elixir. It lasts for up to 2 long rests, and grants a creature aurasight at an unlimited range, allowing them to perceive the presence of magic, strong emotions, and supernatural influences in all directions. This reveals auras around creatures, places, and objects at any distance they can see, though not fine detail.
         * Transient Soul - You and items you wield can touch ethereal creatures as normal.
       format: group
+      automation:
+        vision:
+        - key: mystery-elixir-aura
+          kind: aurasight
+          range:
+            mode: unbounded
+          operation: grant
+          activation: manual
     - name: The Owl
       rules: |-
         * Forbid the Dying Force - You cannot learn new necromancy spells. If you are given a necromancy spell by an archetype or class, you may replace it with a different spell of that level (subject to GM.) This does not prevent you from casting necromancy scrolls or wands.
@@ -317,6 +325,15 @@ entries:
         * Smell Evil - You gain advantage on Insight checks to detect aberrations, fey, or eldritch creatures that are disguised as, or exerting magical influence over, others.
         * The Moon-Pact - You gain 100 ft of darkvision and your spell attacks and DCs gain a +1 bonus during the night, as well as a +1 bonus to duration. This is doubled during a lunar event such as a full moon. During this time, you also gain a +2 bonus to saves vs necromancy spells.
       format: group
+      automation:
+        vision:
+        - key: moon-pact-darkvision
+          kind: darkvision
+          range:
+            mode: feet
+            feet: 100
+          operation: grant
+          activation: manual
     - name: The Worm
       rules: |-
         * Rot Arcana - Any acid or fire damage you deal is changed to poison damage. Poison damage you deal treats creatures that are immune as merely resistant to poison damage. This does not apply to construct, elemental, and ethereal creatures (Subject to GM.)
@@ -372,6 +389,42 @@ entries:
     group: Choose features
     option: Gain darkvision at a range of 120 feet or extend it by 120 feet
     mechanics: *druid-darkvision
+  - feature: Ability Score Improvement
+    level: 2
+    group: Choose features
+    option: Gain enhanced scent, your checks involving smell gain advantage
+    mechanics:
+      vision:
+      - key: enhanced-scent
+        kind: scent
+        range:
+          mode: unknown
+        operation: grant
+        activation: automatic
+  - feature: Ability Score Improvement
+    level: 6
+    group: Choose features
+    option: Gain enhanced scent, your checks involving smell gain advantage
+    mechanics:
+      vision:
+      - key: enhanced-scent
+        kind: scent
+        range:
+          mode: unknown
+        operation: grant
+        activation: automatic
+  - feature: Ability Score Improvement
+    level: 10
+    group: Choose features
+    option: Gain enhanced scent, your checks involving smell gain advantage
+    mechanics:
+      vision:
+      - key: enhanced-scent
+        kind: scent
+        range:
+          mode: unknown
+        operation: grant
+        activation: automatic
   class_mechanics:
     multiclassTraining:
       armor: light armor, medium armor, shields
