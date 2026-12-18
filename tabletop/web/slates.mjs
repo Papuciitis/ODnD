@@ -1,4 +1,5 @@
 import {loadReferences} from './sources.mjs';
+import {Compendium} from './compendium.mjs';
 import {characterStats,monsterStats,monsterId,monsterHP,SHEETS_KEY,MONSTERS_KEY} from './resources.mjs';
 import {snapToken,tokenRadius} from './grid.mjs';
 import {planRoute} from './route-planner.mjs';
@@ -6,6 +7,8 @@ import {PanelLayout} from './panel-layout.mjs';
 import {AdventureTools} from './adventure-tools.mjs';
 import {LightTools} from './light-tools.mjs';
 import {PartyReports} from './party-reports.mjs';
+import {WallStudio} from './wall-studio.mjs';
+import {MapBook} from './map-book.mjs';
 import {senseLabels,traitLabels,targetTraits} from './spatial-sources.mjs';
 
 const $=id=>document.getElementById(id);
@@ -14,7 +17,7 @@ const button=(label,action,cls='button secondary')=>{const node=el('button',cls,
 
 export class Slates {
   constructor({getView,getScope=()=>board.scope,command,tools,board,selectToken,notify}) {
-    Object.assign(this,{getView,getScope,command,tools,board,selectToken,notify});this.groups=new Map();this.connected=false;this.limit=40;
+    Object.assign(this,{getView,getScope,command,tools,board,selectToken,notify});this.groups=new Map();this.connected=false;
     const party=document.querySelector('.party-panel'),table=el('div');
     table.append(...party.childNodes);party.classList.add('campaign-slate');party.id='campaign-slate';party.setAttribute('aria-label','Campaign');
     this.mountPartyReports(table);
@@ -26,11 +29,12 @@ export class Slates {
     this.mountChat(log);
     const inspector=$('inspector'),token=inspector.querySelector('.inspector-section'),scene=$('show-grid').closest('details');
     inspector.querySelector('.mobile-party').hidden=true;
-    this.compendium=this.mountCompendium();
-    this.tabs('data','Reference',inspector,[['token','Token',token],['compendium','Compendium',this.compendium],['scene','Scene',scene]],'token');
+    this.compendium=new Compendium({getView,getScope,sources:tools.sources,place:row=>this.place(row),selectToken});
+    this.tabs('data','Reference',inspector,[['token','Token',token],['compendium','Compendium',this.compendium.element],['scene','Scene',scene]],'token');
     this.mountSpatialControls(this.groups.get('data').panels.get('scene'));
     this.mountLightControls(token,this.groups.get('data').panels.get('scene'));
     this.mountMapTools();
+    this.maps=new MapBook(command);
     this.groups.get('data').buttons.get('scene').setAttribute('data-dm','');
     this.campaignTrigger=button('Campaign',()=>{
       document.body.classList.toggle('campaign-open');document.body.classList.remove('panels-open');
@@ -52,9 +56,12 @@ export class Slates {
       try{if(data.length>4000)throw new Error('Choose an entry from the compendium.');this.place(JSON.parse(data),board.point(event));}
       catch(error){notify(error.message,true);}
     });
-    window.addEventListener('storage',event=>{
-      if([SHEETS_KEY,MONSTERS_KEY,'vara.magic-items.v1'].includes(event.key)){this.catalog=null;if(this.groups.get('data').active==='compendium')this.loadCompendium();}
-    });
+    this.refreshCompendium=event=>{
+      if(event.key!==null && ![SHEETS_KEY,MONSTERS_KEY,'vara.magic-items.v1'].includes(event.key))return;
+      if(event.key!==SHEETS_KEY)this.compendium.invalidate();
+      if(this.groups.get('data').active==='compendium')this.compendium.render(this.connected);
+    };
+    window.addEventListener('storage',this.refreshCompendium);
   }
   tabs(id,title,host,entries,active) {
     const header=el('div','slate-heading');header.append(el('h2','',title));
@@ -75,7 +82,7 @@ export class Slates {
   show(id,key) {
     const group=this.groups.get(id);if(!group?.panels.has(key))return;group.active=key;
     for(const [name,node] of group.buttons){node.setAttribute('aria-selected',String(name===key));node.tabIndex=name===key?0:-1;group.panels.get(name).hidden=name!==key;}
-    if(id==='data' && key==='compendium')this.loadCompendium();
+    if(id==='data' && key==='compendium')this.compendium.render(this.connected);
   }
   showEvents(){
     this.layout?.setCollapsed('left',false);this.show('campaign','events');
@@ -84,6 +91,7 @@ export class Slates {
   resetSession({preserveDrafts=false}={}) {
     this.chatBusy=null;this.noteBusy=null;this.notesSignature='';
     this.partyReports?.resetSession();
+    this.compendium?.resetSession();
     this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);
     if(!preserveDrafts)this.notesRoom=null;
   }
@@ -91,12 +99,19 @@ export class Slates {
     this.partyReports=new PartyReports({getView:this.getView,getScope:this.getScope,command:this.command,
       center:point=>this.board.center(point),notify:this.notify});table.append(this.partyReports.element);
   }
-  destroy(){this.partyReports?.destroy();}
+  destroy(){
+    this.partyReports?.destroy();
+    this.studio?.stop();
+    this.compendium?.resetSession();
+    if(this.refreshCompendium)window.removeEventListener('storage',this.refreshCompendium);
+  }
   mountSpatialControls(scene){
     const walls=el('details','inspector-section wall-controls');walls.setAttribute('data-dm','');this.wallsSection=walls;
     walls.append(el('summary','','Walls'));
     const label=el('label','field','Wall tool');this.wallMode=el('select');this.wallMode.id='wall-mode';
-    for(const [value,title] of [['','Select (locked)'],['line','Line'],['room','Room'],['polyline','Polyline'],['edit','Edit'],['erase','Erase wall'],['door','Cut door'],['place-door','Place door in gap']]){const option=el('option','',title);option.value=value;this.wallMode.append(option);}label.append(this.wallMode);walls.append(label);
+    const choices=[['','Select (locked)'],['line','Line'],['room','Room'],['polyline','Polyline'],['fill','Fill room from map'],
+      ['edit','Edit'],['erase','Erase wall'],['gap','Cut opening'],['box','Cut rectangle'],['door','Cut door'],['place-door','Place door in gap']];
+    for(const [value,title] of choices){const option=el('option','',title);option.value=value;this.wallMode.append(option);}label.append(this.wallMode);walls.append(label);
     this.wallMode.onchange=()=>{this.board.setWallMode(this.wallMode.value || null);};
     const edits=el('div','button-row');this.wallErase=button('Erase wall',()=>this.board.setWallMode('erase'));this.wallDoor=button('Cut door',()=>this.board.setWallMode('door'));edits.append(this.wallErase,this.wallDoor);walls.append(edits);
     const free=el('label','check-field');this.wallFree=el('input');this.wallFree.type='checkbox';this.wallFree.id='wall-free';free.append(this.wallFree,document.createTextNode('Free placement (or Alt)'));walls.append(free);
@@ -121,6 +136,9 @@ export class Slates {
     this.wallDelete.hidden=!wall;this.wallDelete.disabled=disabled || state?.mode!=='edit';
     const hints={
       edit:'Select an edge, then drag an endpoint.',
+      fill:'Click the floor to trace connected pixels. Adjust color tolerance to include more or less.',
+      gap:'Click for a one-square opening or drag along a wall to cut a wider gap.',
+      box:'Drag a rectangle to cut through walls. Alt allows free placement. Doors stay in place.',
       erase:'Click a wall or door to remove it. Removing a door leaves an opening.',
       door:'Tap a wall for a one-cell door or drag along it for a wider door. Click its icon to close or open.',
       'place-door':'Drag between the ends of an existing gap. Hold Alt for free placement.',
@@ -135,11 +153,13 @@ export class Slates {
   mountMapTools(){
     const board=this.board;
     this.editStrip=el('div','map-edit-strip');this.editStrip.hidden=true;
-    board.canvas.parentElement.append(this.editStrip);
+    board.canvas.parentElement.parentElement.append(this.editStrip);
     const row=el('div','map-edit-row');
-    this.quickWall=el('select');this.quickWall.setAttribute('aria-label','Active wall tool');
-    for(const option of this.wallMode.options)if(option.value)this.quickWall.append(option.cloneNode(true));
-    this.quickWall.onchange=()=>board.setWallMode(this.quickWall.value);
+    this.quickWall=button('Snap to grid',()=>{
+      this.wallFree.checked=!this.wallFree.checked;
+      this.wallFree.onchange();this.renderMapTools();
+    });
+    this.quickWall.title='Toggle grid snapping or hold Alt while drawing';
     this.quickFinish=button('Finish line',()=>board.wallResult(board.wallTools.finish()));
     this.quickDelete=button('Delete edge',()=>board.wallResult(board.wallTools.deleteSelected()));
     const lamp=this.quickLamp=el('label','map-lamp-range','Click radius');
@@ -149,6 +169,7 @@ export class Slates {
     const done=()=>{board.tool='select';board.canvas.focus({preventScroll:true});};
     row.append(this.quickWall,this.quickFinish,this.quickDelete,lamp,button('Done',done,'button primary'));
     this.editHint=el('div','map-edit-hint');this.editStrip.append(row,this.editHint);
+    this.studio=new WallStudio(board,this.editStrip,this.notify,()=>this.tools.hideMenu?.());
     this.editStrip.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();done();}});
     $('map-wall-tool').onclick=()=>board.wallTools.mode?done():board.setWallMode('line');
     board.onEditChange=()=>this.renderMapTools();
@@ -159,14 +180,16 @@ export class Slates {
     const walls=$('map-wall-tool');walls.disabled=$('map-light-tool').disabled=!gm;
     walls.setAttribute('aria-pressed',String(!!mode));walls.classList.toggle('active',!!mode);
     this.editStrip.hidden=!gm || !(lighting || mode);
+    const hint=this.studio?.render(wall);
     if(this.editStrip.hidden)return;
-    this.quickWall.hidden=!mode;this.quickWall.value=mode || '';this.quickWall.disabled=!!wall?.pending;
+    this.quickWall.hidden=!mode || mode==='fill';this.quickWall.disabled=!!wall?.pending;
+    this.quickWall.setAttribute('aria-pressed',String(!this.wallFree.checked));
     this.quickFinish.hidden=mode!=='polyline';this.quickFinish.disabled=!wall?.canFinish;
     this.quickDelete.hidden=mode!=='edit' || !wall?.selectedWall;this.quickDelete.disabled=!!wall?.pending;
     this.quickLamp.hidden=!lighting;
-    this.editHint.textContent=lighting?'Click to place or drag for a custom radius. Click a pin to edit or drag it to move.':
+    this.editHint.textContent=hint || (lighting?'Click to place or drag for a custom radius. Click a pin to edit or drag it to move.':
       mode==='line'?'Drag between two points. Hold Alt for free placement.':
-      mode==='room'?'Drag between opposite room corners.':this.wallStatus.textContent;
+      mode==='room'?'Drag between opposite room corners.':this.wallStatus.textContent);
   }
   lightContext(){
     const view=this.getView(),scene=view?.scene,id=this.tools.getSelected(),token=scene?.tokens?.find(t=>t.id===id);
@@ -354,83 +377,15 @@ export class Slates {
   editNote(note) {
     this.editingNote=note?.id || null;this.noteTitle.value=note?.title || '';this.noteText.value=note?.text || '';this.noteShare.checked=!!note?.shared;
   }
-  mountCompendium() {
-    const section=el('section','compendium');section.append(el('h3','','Compendium'));
-    this.compendiumHint=el('p','slate-note');section.append(this.compendiumHint);
-    const label=el('label','field','Find a character or creature');this.compendiumSearch=el('input');this.compendiumSearch.type='search';this.compendiumSearch.id='compendium-search';label.append(this.compendiumSearch);
-    this.compendiumKind=el('select');this.compendiumKind.id='compendium-kind';this.compendiumKind.setAttribute('aria-label','Compendium source');
-    this.compendiumKind.append(new Option('All entries','all'),new Option('Monster templates','monster'),new Option('Saved characters','character'));
-    section.append(label,this.compendiumKind);this.compendiumStatus=el('p','slate-note');this.compendiumList=el('div','compendium-list');this.compendiumList.id='compendium-list';
-    section.append(this.compendiumStatus,this.compendiumList);
-    this.compendiumSearch.oninput=this.compendiumKind.onchange=()=>{this.limit=40;this.renderCompendium();};
-    return section;
-  }
-  async loadCompendium() {
-    const view=this.getView();if(!view || !this.compendiumList)return;
-    if(view.self.role!=='dm'){this.renderCompendium();return;}
-    if(this.catalog){this.renderCompendium();return;}
-    if(this.loading)return;this.loading=true;this.compendiumStatus.textContent='Loading the compendium…';
-    try{
-      const [references,monsters]=await Promise.all([loadReferences(),this.tools.sources.monsters()]);
-      this.references=references;this.catalog=monsters;this.catalogVersion=(this.catalogVersion || 0)+1;this.renderCompendium();
-    }catch(error){
-      this.compendiumStatus.textContent=error.message;
-      this.compendiumList.replaceChildren(button('Try again',()=>this.loadCompendium()));
-    }finally{this.loading=false;}
-  }
-  renderCompendium() {
-    const view=this.getView();if(!view)return;const dm=view.self.role==='dm';
-    this.compendiumHint.textContent=dm?'Drag a saved character or monster onto the map, or use Place.':'Your controllable characters and summons. Drag one to move it, or select it to inspect.';
-    this.compendiumKind.hidden=!dm;
-    if(dm && !this.catalog)return;
-    const characters=dm?this.tools.sources.characters():[];
-    const rows=dm?[...this.catalog.map(entry=>({kind:'monster',id:monsterId(entry),name:entry.name,entry})),
-      ...characters.map(entry=>({kind:'character',id:entry.id,name:entry.name || 'Unnamed character',entry}))]:
-      view.scene.tokens.filter(token=>token.ownerId===view.self.id).map(entry=>({kind:'token',id:entry.id,name:entry.name,entry}));
-    const query=this.compendiumSearch.value.toLowerCase().trim(),kind=this.compendiumKind.value;
-    const signature=JSON.stringify([view.id,view.self.id,this.connected,query,kind,this.limit,this.catalogVersion,
-      dm?characters:rows.map(row=>row.entry)]);
-    if(signature===this.compendiumSignature)return;this.compendiumSignature=signature;
-    const matches=rows.filter(row=>(!dm || kind==='all' || kind===row.kind) && (row.name+' '+(row.entry.details?.meta || '')+' '+(row.entry.details?.type || '')).toLowerCase().includes(query));
-    this.compendiumStatus.textContent=matches.length+(matches.length===1?' entry':' entries')+(matches.length>this.limit?' · showing '+this.limit:'');
-    this.compendiumList.replaceChildren(...matches.slice(0,this.limit).map(row=>{
-      const card=el('article','compendium-card');card.draggable=this.connected;card.dataset.sourceKind=row.kind;card.dataset.sourceId=row.id;
-      card.addEventListener('dragstart',event=>{
-        if(!this.connected){event.preventDefault();return;}
-        event.dataTransfer.setData('application/x-vara-source',JSON.stringify({kind:row.kind,id:row.id}));event.dataTransfer.effectAllowed=dm?'copy':'move';
-      });
-      const details=el('details'),summary=el('summary');summary.append(el('strong','',row.name));
-      const meta=row.kind==='monster'?row.entry.details?.meta:row.kind==='character'?'Saved character':row.entry.sizeCategory+' · '+row.entry.kind;
-      summary.append(el('span','compendium-meta',meta || 'Creature template'));details.append(summary);
-      const body=el('div','compendium-reference');
-      let populated=false;
-      details.addEventListener('toggle',()=>{
-        if(!details.open || populated)return;populated=true;
-        try{
-          let stats=row.entry;
-          if(row.kind==='monster')stats=monsterStats(row.entry);
-          else if(row.kind==='character' && this.references){
-            const normalized=this.references.rules.reconcile(row.entry);
-            stats=characterStats(normalized,this.references.rules.derive(normalized),this.references.catalog,this.references.rules.metadata);
-          }
-          body.append(el('p','',stats.sizeCategory+' · HP '+stats.hp+' / '+stats.maxHp+' · AC '+(stats.resources?.armorClass?.current ?? 10)));
-          for(const attack of stats.statblock?.attacks || [])body.append(el('p','',attack.name+' · '+(attack.bonus>=0?'+':'')+attack.bonus+' · '+attack.damage));
-          body.append(el('p','',stats.statblock?.rules || stats.statblock?.notes || 'Open the linked sheet for full details.'));
-        }catch(error){body.append(el('p','',row.kind==='monster' && !monsterHP(row.entry.details?.hp)?'HP: '+row.entry.details?.hp+'\nSet maximum HP when placing this creature.':error.message));}
-      });
-      details.append(body);const action=button(dm?'Place':'Select',()=>dm?this.place(row):this.selectToken(row.id));action.disabled=!this.connected;
-      card.append(details,action);return card;
-    }));
-    if(!matches.length)this.compendiumList.append(el('p','slate-note',dm?'No matching entries. Save a character or try another search.':'The GM can assign a character or summon to you.'));
-    if(matches.length>this.limit)this.compendiumList.append(button('Show more',()=>{this.limit+=40;this.renderCompendium();}));
-  }
   async place(source,point=null) {
-    if(!this.connected)return;
+    const revision=source.revision ?? this.compendium?.revision;
+    const current=()=>this.connected && (!this.compendium || this.compendium.current(revision));
+    if(!current())return;
     try{
       const view=this.getView(),scene=view.scene,position=point || {x:(this.board.width/2-this.board.camera.x)/this.board.camera.z,y:(this.board.height/2-this.board.camera.y)/this.board.camera.z};
       if(source.kind==='token'){
         const token=scene.tokens.find(token=>token.id===source.id);
-        if(!token)throw new Error('This token is no longer in the scene.');
+        if(!token || (view.self.role!=='dm' && token.ownerId!==view.self.id))throw new Error('This token is no longer available to you.');
         if(view.self.role!=='dm' && token.travelState?.turnLocked)throw new Error('Wait for this token’s initiative turn.');
         if(view.self.role!=='dm' && token.conditionState?.blocked)throw new Error('Cannot move: '+token.conditionState.reason+'.');
         const {x,y}=snapToken(scene,token,position);
@@ -441,12 +396,16 @@ export class Slates {
           const points=planRoute({scene,token,points:[start,{x,y,z:start.z}],dm,footprint:tokenRadius(scene,token),wallPassage:token.conditions?.some(row=>row.id==='ethereal')});
           destination={points,expectedStart:start,expectedSpatialRevision:scene.spatialRevision};
         }
-        if(await this.command({type:'token.move',id:source.id,...destination,...(force?{force:true}:{})}))this.selectToken(source.id);return;
+        const moved=await this.command({type:'token.move',id:source.id,...destination,...(force?{force:true}:{})});
+        if(moved && current())this.selectToken(source.id);
+        return;
       }
       if(view.self.role!=='dm')throw new Error('The GM places compendium templates.');
-      const references=await loadReferences();let stats,name;
+      const references=await loadReferences();if(!current())return;
+      let stats,name;
       if(source.kind==='monster'){
         const entry=(await this.tools.sources.monsters()).find(entry=>monsterId(entry)===source.id);
+        if(!current())return;
         if(!entry)throw new Error('This monster is no longer in the compendium.');
         if(monsterHP(entry.details.hp))stats=monsterStats(entry);
         else{
@@ -461,16 +420,21 @@ export class Slates {
         if(!entry)throw new Error('This saved character is no longer available.');
         const normalized=references.rules.reconcile(entry);stats=characterStats(normalized,references.rules.derive(normalized),references.catalog,references.rules.metadata);name=entry.name;
       }else throw new Error('Choose a character or monster from the compendium.');
-      if(this.getView()?.id!==view.id || this.getView()?.self.id!==view.self.id)return;
+      if(!current())return;
       const {x,y}=snapToken(scene,stats,position);
       const id=crypto.randomUUID(),next=await this.command({type:'token.add',token:{...stats,id,name,x,y,kind:source.kind==='monster'?'monster':'hero',color:source.kind==='monster'?'#a35450':'#337c89'}});
-      if(!next)return;this.selectToken(id);await this.tools.sources.link(id,source.kind,source.id);
+      if(!next || !current())return;
+      this.selectToken(id);
+      await this.tools.sources.link(id,source.kind,source.id);
+      if(!current())return;
       this.tools.render();this.notify(name+' placed and linked.');
-    }catch(error){this.notify(error.message,true);}
+    }catch(error){if(current())this.notify(error.message,true);}
   }
   render(connected) {
-    const view=this.getView();this.connected=connected;if(!view){this.partyReports?.render(false);this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);return;}
-    const scope=view.id+'|'+view.self.id;
+    this.maps?.render(this.getView(),connected);
+    const view=this.getView();this.connected=connected;if(!view){this.compendium?.resetSession();this.partyReports?.render(false);this.lightTools?.setView(null,this.board?.scope);this.lightTools?.setConnected(false);return;}
+    const scope=JSON.stringify([view.id,view.self.id,view.scene.mapAsset]);
+    if(this.compendium?.session && !this.compendium.current(this.compendium.revision))this.compendium.resetSession();
     if(this.notesRoom!==scope){this.resetSession();this.notesRoom=scope;this.editNote(null);this.chatInput.value='';}
     this.partyReports?.render(connected);
     this.updateLightControls();
@@ -491,7 +455,7 @@ export class Slates {
       if(!this.notesList.childElementCount)this.notesList.append(el('p','slate-note',dm?'No notes yet. Write a private draft or share one with the party.':'The GM has not shared any notes.'));
     }
     if(!dm && this.groups.get('data').active==='scene')this.show('data','token');
-    if(this.groups.get('data').active==='compendium')this.loadCompendium();
+    if(this.groups.get('data').active==='compendium')this.compendium.render(this.connected);
     this.adventure.render(connected);
   }
 }

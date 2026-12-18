@@ -22,6 +22,14 @@ test('player map hints distinguish no observer from a controlled blind or nonvis
   scope.next.scene.vision.senses=[{x:20,y:20,radius:100}];vm.runInContext(assignment,scope);assert.match(node.textContent,/Drag/);
   scope.next.self.role='dm';vm.runInContext(assignment,scope);assert.match(node.textContent,/Select or drag/);
 });
+test('player commands send the current map ID without needing the GM directory',async()=>{
+  const {scope}=fixture();
+  scope.view={...room(),self:{id:'scout',role:'player'},activeMapId:'ruins'};
+  let sent;
+  scope.client.room=async(path,{body})=>{sent=body;return scope.view;};
+  await scope.command({type:'map.ping',x:225,y:525});
+  assert.equal(sent.expectedMapId,'ruins');
+});
 test('current command acknowledgements reach their active scene',async()=>{
   const f=fixture(),request=f.scope.command({type:'token.add'}),next={...room(),revision:2};f.resolve(next);
   assert.equal(await request,next);assert.equal(f.received.length,1);assert.equal(f.scope.pending,0);

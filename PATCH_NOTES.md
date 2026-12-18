@@ -1,5 +1,13 @@
 # Patch notes
 
+## 2026-12-18 - The Watchtower field guide and campaign maps
+
+- The GM can keep several maps in one game. Use **Scene → Add map** and the arrows to switch the whole table. Backups include the complete set.
+- Find creatures by type, theme, family, size or challenge rating. The illustrated lobby and compact field guide share the Old Watchtower setting.
+- **W → Fill** traces a room from a map image. Preview shared walls and choose a passage, door or split. Cut out rectangles, undo edits or right-click a wall to hide or trap it.
+- Aura vision measures to the marked creature's base and draws a ring to match. The GM still controls which creatures bear an aura.
+- New and replacement images start concealed. If a save response goes missing, refresh the server state from the footer before repeating the action.
+
 ## 2026-12-18 - Campaign exploration and senses
 
 - Take your explored map to another device with **Game settings → Copy private player link**. Keep that link private. GM backups also carry each player's exploration.

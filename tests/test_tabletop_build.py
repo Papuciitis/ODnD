@@ -15,7 +15,9 @@ class TabletopBuildTests(unittest.TestCase):
             self.assertTrue((output / "tabletop/index.html").is_file())
             self.assertTrue((output / "tabletop/app.mjs").is_file())
             for name in ("spatial-geometry.mjs", "route-preview.mjs", "spatial-sources.mjs", "spatial-visibility.mjs",
-                         "light-tools.mjs", "vision-layer.mjs", "exploration.mjs", "wall-tools.mjs", "map-lights.mjs", "route-planner.mjs"):
+                         "light-tools.mjs", "vision-layer.mjs", "exploration.mjs", "wall-tools.mjs", "map-lights.mjs", "route-planner.mjs",
+                         "map-book.mjs", "room-trace.mjs", "room-trace-worker.mjs", "wall-drawing.mjs", "wall-studio.mjs",
+                         "wall-studio.css", "watchfire.svg", "field-guide.css", "bestiary.mjs", "compendium.mjs"):
                 self.assertEqual((output / "tabletop" / name).read_bytes(),
                                  (Path(__file__).resolve().parents[1] / "tabletop/web" / name).read_bytes(),
                                  "Map tools must be published from the canonical browser sources")
@@ -45,6 +47,10 @@ class TabletopBuildTests(unittest.TestCase):
                                  (Path(__file__).resolve().parents[1] / "web/branding" / name).read_bytes())
             manifest = json.loads((output / "data/catalog-manifest.json").read_text(encoding="utf-8"))
             helpers = manifest["tabletopHelpers"]
+            classifier = manifest["tabletopMonsterViews"]
+            self.assertNotIn(classifier, helpers, "Only the GM guide needs creature classification")
+            self.assertEqual((output / classifier).read_bytes(),
+                             (Path(__file__).resolve().parents[1] / "web/monster-views.js").read_bytes())
             self.assertEqual(helpers[0], manifest["configuration"])
             self.assertFalse(any(Path(name).name.startswith("popup-dismissal.") for name in helpers),
                              'The startup helper must not be loaded again with the rules catalog')

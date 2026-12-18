@@ -1,9 +1,10 @@
 import {normalizeWalls,wallPoint} from './spatial-geometry.mjs';
+import {WallHistory,cutBox,outline,splitAt,wallCommand} from './wall-drawing.mjs';
 
-const MODES=new Set(['line','room','polyline','edit','erase','door','place-door']);
+const MODES=new Set(['line','room','polyline','edit','erase','door','place-door','gap','box','fill']);
 const copy=value=>structuredClone(value);
 const same=(a,b)=>a?.x===b?.x && a?.y===b?.y;
-const wallCopy=wall=>wall?{id:wall.id,...(wall.groupId!==undefined?{groupId:wall.groupId}:{}),a:{x:wall.a.x,y:wall.a.y},b:{x:wall.b.x,y:wall.b.y}}:null;
+const wallCopy=wall=>wall?copy(wall):null;
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const fraction=(point,wall)=>{
   if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y))return NaN;
@@ -21,6 +22,7 @@ export class WallTools {
     this.command=command;this.onPreview=onPreview;this.onChange=onChange;
     this.view=null;this.mode=null;this.selectedId=null;this.points=[];this.cursor=null;this.gesture=false;this.pending=null;this.overflow=false;
     this.epoch=0;this.destroyed=false;this.context=null;this.geometry=null;
+    this.history=new WallHistory();
   }
   setView(view,scope){
     if(this.destroyed)return;
@@ -31,7 +33,7 @@ export class WallTools {
     this.view=view;this.context=context;this.geometry=geometry;
     if(contextChanged || geometryChanged){
       this.epoch++;this.pending=null;this.resetDraft();
-      if(contextChanged || !this.allowed()){this.mode=null;this.selectedId=null;}
+      if(contextChanged || !this.allowed()){this.mode=null;this.selectedId=null;this.history=new WallHistory();}
       if(!this.wall())this.selectedId=null;
       this.emit();
     }
@@ -55,7 +57,16 @@ export class WallTools {
     return {x:Math.min(scene.width,Math.round(raw.x/scene.gridSize)*scene.gridSize),y:Math.min(scene.height,Math.round(raw.y/scene.gridSize)*scene.gridSize)};
   }
   draft(points=this.points){
-    if(this.mode==='door')return this.doorDraft();
+    if(this.mode==='door' || this.mode==='gap')return this.doorDraft();
+    if(this.proposal){
+      const {edit,reason,points,active}=this.proposal;
+      return {points:edit?.points || points,segments:edit?.walls || [],doors:edit?.doors,
+        seams:edit?.seams || [],active,reason,valid:!reason,outline:true};
+    }
+    if(this.mode==='box' && points.length===2){
+      const edit=cutBox(this.view.scene,...points);
+      return {points,segments:[],seams:edit.seams,box:true,valid:!!edit.remove.length};
+    }
     if(!points.length)return null;
     let segments=[];
     if(this.mode==='room' && points.length>1){
@@ -100,7 +111,9 @@ export class WallTools {
     const draft=points===this.points?(confirmed || this.draft(points)):this.draft(points);
     if(draft)draft.committedPoints=this.mode==='polyline'?copy(this.points):[];
     const pending=!!this.pending && !this.destroyed,canFinish=!pending && !!confirmed?.valid;
-    return copy({mode:this.mode,selectedWall,pending,canFinish,draft});
+    const scene=this.view?.scene;
+    return copy({mode:this.mode,selectedWall,pending,canFinish,draft,
+      canUndo:this.history.available(scene,'back'),canRedo:this.history.available(scene,'forward')});
   }
   emit(){
     if(this.destroyed)return;
@@ -110,15 +123,20 @@ export class WallTools {
   }
   down(raw,options){
     if(!this.allowed() || !this.mode || this.pending)return;
-    if(this.mode==='erase' || this.mode==='door'){
+    if(this.mode==='fill'){
+      const index=this.proposal?.points.findIndex(p=>distance(raw,p)<=options?.tolerance) ?? -1;
+      this.dragNode=index;this.gesture=true;return;
+    }
+    if(this.mode==='erase' || this.mode==='door' || this.mode==='gap'){
       const hit=this.hitEdge(raw,options?.tolerance);this.selectedId=hit?.wall.id || null;this.resetDraft();this.gesture=!!hit;
-      if(hit && this.mode==='door'){
+      if(hit && this.mode!=='erase'){
         this.cutGesture={from:fraction(raw,hit.wall),threshold:Math.max(1e-6,(options?.tolerance || 0)/3)};this.cutFree=!!options?.free;
       }
       this.emit();return;
     }
     if(this.mode==='edit'){
       const hit=this.hit(raw,options?.tolerance);this.selectedId=hit?.wall.id || null;this.editEndpoint=hit?.endpoint || null;
+      this.position=hit?fraction(raw,hit.wall):null;
       this.points=hit?.endpoint?[copy(hit.wall.a),copy(hit.wall.b)]:[];this.cursor=null;this.gesture=!!hit?.endpoint;this.emit();return;
     }
     const point=this.point(raw,options);this.gesture=true;
@@ -130,9 +148,13 @@ export class WallTools {
   }
   move(raw,options){
     if(!this.allowed() || this.pending)return;
-    if(this.mode==='erase' || this.mode==='door'){
+    if(this.mode==='fill'){
+      if(this.gesture && this.dragNode>=0)this.moveCorner(raw);
+      return;
+    }
+    if(this.mode==='erase' || this.mode==='door' || this.mode==='gap'){
       if(!this.gesture){this.resetDraft();this.selectedId=this.hitEdge(raw,options?.tolerance)?.wall.id || null;}
-      else if(this.mode==='door'){this.cutTo=fraction(raw,this.wall());this.cutFree=this.cutFree || !!options?.free;}
+      else if(this.mode!=='erase'){this.cutTo=fraction(raw,this.wall());this.cutFree=this.cutFree || !!options?.free;}
       this.emit();return;
     }
     if(!this.points.length)return;
@@ -143,15 +165,32 @@ export class WallTools {
   }
   async up(raw,options){
     if(!this.allowed() || this.pending || !this.gesture)return null;
+    if(this.mode==='fill'){
+      this.gesture=false;
+      if(this.dragNode>=0)this.moveCorner(raw);
+      else this.onFill?.(raw);
+      this.dragNode=null;return null;
+    }
+    if(this.mode==='box'){
+      const scene=this.view.scene;
+      let [start]=this.points,end=this.point(raw,options);
+      if(same(start,end) && !options?.free){
+        const g=scene.gridSize;
+        start={x:Math.floor(raw.x/g)*g,y:Math.floor(raw.y/g)*g};
+        end={x:start.x+g,y:start.y+g};
+      }
+      this.cancel();
+      return this.submit(wallCommand(scene,cutBox(scene,start,end)));
+    }
     if(this.mode==='erase'){
       this.gesture=false;const wall=this.wall(),hit=this.hitEdge(raw,options?.tolerance);this.cancel();
       if(!wall || hit?.wall.id!==wall.id)return null;
       return this.submit({type:'wall.delete',id:wall.id,expectedSpatialRevision:this.view.scene.spatialRevision});
     }
-    if(this.mode==='door'){
+    if(this.mode==='door' || this.mode==='gap'){
       this.cutTo=fraction(raw,this.wall());this.cutFree=this.cutFree || !!options?.free;this.gesture=false;
       const draft=this.draft();if(!draft?.valid){this.emit();return null;}
-      return this.submit({type:'wall.cut',id:draft.cut.id,from:draft.cut.from,to:draft.cut.to,asDoor:true,expectedSpatialRevision:this.view.scene.spatialRevision});
+      return this.submit({type:'wall.cut',id:draft.cut.id,from:draft.cut.from,to:draft.cut.to,asDoor:this.mode==='door',expectedSpatialRevision:this.view.scene.spatialRevision});
     }
     if(this.mode==='edit'){
       const endpoint=this.editEndpoint;this.gesture=false;this.editEndpoint=null;
@@ -166,6 +205,12 @@ export class WallTools {
     const draft=this.draft();
     if(!draft?.valid){this.cancel();return null;}
     if(this.mode==='place-door')return this.submit({type:'door.add',...draft.segments[0],expectedSpatialRevision:this.view.scene.spatialRevision});
+    if(this.mode==='room' && this.view.scene.walls.length+(this.view.scene.doors?.length || 0)){
+      const points=draft.segments.map(edge=>edge.a);
+      if(outline(this.view.scene,points).seams.length){
+        this.setMode('fill');this.previewRoom(points);return null;
+      }
+    }
     return this.submit({type:'walls.add',segments:draft.segments});
   }
   async finish(){
@@ -178,12 +223,17 @@ export class WallTools {
     if(same(this.points.at(-1),point))return;
     if(this.points.length<33)this.points.push(point);else this.overflow=true;
   }
-  resetDraft(){this.points=[];this.cursor=null;this.gesture=false;this.editEndpoint=null;this.overflow=false;this.cutGesture=null;this.cutTo=null;this.cutFree=false;}
+  resetDraft(){
+    this.points=[];this.cursor=null;this.gesture=false;this.editEndpoint=null;this.overflow=false;
+    this.cutGesture=null;this.cutTo=null;this.cutFree=false;this.proposal=null;this.dragNode=null;
+  }
   cancel(){if(this.destroyed)return;this.resetDraft();this.emit();}
   wall(){return this.view?.scene?.walls?.find(wall=>wall.id===this.selectedId) || null;}
-  selectWall(id){
+  selectWall(id,point){
     if(!this.allowed() || this.mode!=='edit' || this.pending)return null;
-    this.selectedId=this.view.scene.walls.some(wall=>wall.id===id)?id:null;this.cancel();return wallCopy(this.wall());
+    this.selectedId=this.view.scene.walls.some(wall=>wall.id===id)?id:null;
+    this.position=this.wall() && point?fraction(point,this.wall()):.5;
+    this.cancel();return wallCopy(this.wall());
   }
   hit(point,tolerance=0){
     if(!Number.isFinite(point?.x) || !Number.isFinite(point?.y))return null;
@@ -216,11 +266,56 @@ export class WallTools {
     if(!this.allowed() || this.mode!=='edit' || this.pending || !wall)return null;
     return this.submit({type:'wall.delete',id:wall.id,expectedSpatialRevision:this.view.scene.spatialRevision});
   }
-  async submit(command){
+  previewRoom(points,options={}){
+    if(!this.allowed() || this.mode!=='fill' || this.pending)return;
+    this.proposal={points,active:0,joins:[],...options};
+    this.refreshRoom();
+  }
+  moveCorner(point){
+    const plan=this.proposal;
+    plan.points[this.dragNode]={x:point.x,y:point.y};
+    plan.joins=[];plan.active=0;this.refreshRoom();
+  }
+  refreshRoom(){
+    const plan=this.proposal;
+    plan.reason=null;plan.edit=null;
+    try{
+      plan.edit=outline(this.view.scene,plan.points,plan);
+      wallCommand(this.view.scene,plan.edit);
+    }catch(error){plan.reason=error.message;}
+    this.emit();
+  }
+  async applyRoom(){
+    if(!this.allowed() || !this.proposal || this.proposal.reason || this.pending)return;
+    return this.submit(wallCommand(this.view.scene,this.proposal.edit));
+  }
+  async split(){
+    if(!this.allowed() || this.mode!=='edit' || !this.wall() || this.pending)return;
+    const at=this.position>0 && this.position<1?this.position:.5;
+    return this.submit(wallCommand(this.view.scene,splitAt(this.wall(),at)));
+  }
+  async toggleTrait(trait){
+    const wall=this.wall();
+    if(!this.allowed() || this.mode!=='edit' || !wall || this.pending || !['hidden','trapped'].includes(trait))return;
+    return this.submit({type:'wall.traits',id:wall.id,hidden:!!wall.hidden,trapped:!!wall.trapped,
+      [trait]:!wall[trait],expectedSpatialRevision:this.view.scene.spatialRevision});
+  }
+  undo(){return this.restore('back');}
+  redo(){return this.restore('forward');}
+  async restore(direction){
+    const scene=this.view?.scene;
+    if(!this.allowed() || !this.mode || this.pending || !this.history.available(scene,direction))return;
+    return this.submit(wallCommand(scene,this.history[direction].at(-1)[direction]),direction);
+  }
+  async submit(command,direction){
     if(this.pending)return null;
+    const before=this.view.scene,context=this.context;
     const request={epoch:this.epoch};this.pending=request;this.cancel();
     try{
       const result=await this.command(copy(command));
+      if(!this.destroyed && context===this.context && result?.scene && result.scene===this.view.scene){
+        this.history.record(before,result.scene,direction);this.emit();
+      }
       return !this.destroyed && request.epoch===this.epoch?result:null;
     }catch(error){if(!this.destroyed && request.epoch===this.epoch)throw error;return null;}
     finally{if(this.pending===request){this.pending=null;this.emit();}}

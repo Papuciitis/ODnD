@@ -289,7 +289,11 @@ function actorVisibility(scene,actor,runtime){
 export function project(room,actor,runtime={}) {
   const scene = copy(room.scene);
   const dm = actor.role === 'dm';
-  if(!dm){scene.walls=blockingWalls(scene);delete scene.doors;}
+  if(!dm){
+    scene.walls=blockingWalls(scene);delete scene.doors;
+    // Hidden ink still blocks movement and light. Only the GM sees traps.
+    for(const wall of scene.walls)delete wall.trapped;
+  }
   const visibility=actorVisibility(room.scene,actor,runtime);
   const routeVisible=dm?null:Adventure.routeVisibility(room.scene,visibility);
   scene.vision=visibility.dto;
@@ -490,10 +494,39 @@ export function applyCommand(room,actor,command,runtime={}) {
     case 'light.delete':
       if(!scene.lights.some(row=>row.id===command.id))throw new RoomError('That scene light was removed.',404);
       scene.lights=scene.lights.filter(row=>row.id!==command.id);break;
+    // One gesture can split many walls. Validate the complete replacement
+    // before publishing anything, including when restoring an earlier edit.
+    case 'walls.patch': {
+      checkSpatialRevision(scene,command);
+      const {remove,walls,doors}=command;
+      if(![remove,walls,doors].every(Array.isArray) || remove.length>512 ||
+          walls.length+doors.length>512 || !remove.length && !walls.length && !doors.length)
+        throw new RoomError('Choose a wall edit within the 512-edge limit.');
+      const discard=new Set(remove);
+      const keepWalls=scene.walls.filter(w=>!discard.has(w.id));
+      const keepDoors=scene.doors.filter(d=>!discard.has(d.id));
+      if(discard.size!==remove.length || scene.walls.length+scene.doors.length-keepWalls.length-keepDoors.length!==remove.length)
+        throw new RoomError('The selected edges have changed. Select them again.',409);
+      const groupId=uid();
+      const identified=row=>({...row,id:row?.id===undefined?uid():row.id});
+      const additions=walls.map(row=>identified(row?.id===undefined?{groupId,...row}:row));
+      setBoundaries(scene,keepWalls.concat(additions),keepDoors.concat(doors.map(identified)));
+      advanceSpatialRevision(scene);break;
+    }
     case 'walls.add': {
       if(!Array.isArray(command.segments) || !command.segments.length || command.segments.length>32)throw new RoomError('Draw between 1 and 32 wall segments at a time.');
       const groupId=uid(),rows=command.segments.map(segment=>({id:uid(),groupId,a:segment?.a,b:segment?.b}));
       setBoundaries(scene,[...scene.walls,...rows],scene.doors);advanceSpatialRevision(scene);break;
+    }
+    case 'wall.traits': {
+      checkSpatialRevision(scene,command);
+      if(Object.keys(command).some(key=>!['type','id','hidden','trapped','expectedSpatialRevision','requestId'].includes(key)))throw new RoomError('Unexpected wall trait field.');
+      const current=scene.walls.find(wall=>wall.id===command.id);
+      if(!current)throw new RoomError('That wall has already been removed.',404);
+      const hidden=flag(command.hidden),trapped=flag(command.trapped);
+      if(!!current.hidden===hidden && !!current.trapped===trapped)break;
+      scene.walls=wallsFrom(scene.walls.map(wall=>wall===current?{...wall,hidden,trapped}:wall),scene);
+      advanceSpatialRevision(scene);break;
     }
     case 'wall.update': {
       checkSpatialRevision(scene,command);

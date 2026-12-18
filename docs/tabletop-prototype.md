@@ -5,6 +5,9 @@ This is an experimental, separate tabletop for ODnD. It lives on
 The compendium remains separate. Players can optionally link saved character
 sheets to their tabletop tokens.
 
+See the [product and engineering audit](tabletop-audit-2026-12-18.md) for
+workflow findings, design comparisons and a contributor's guide.
+
 ## Current prototype
 
 - A DM creates a room, receives a private access key, and shares a player link.
@@ -32,7 +35,7 @@ sheets to their tabletop tokens.
 The event and trigger controls are described in [Tabletop events](tabletop-events.md).
 Turn-based automatic effects, condition expiry, travel modes and interrupted
 movement are supported. The source compendium includes main through
-`b4b79d871cfe518ec7218870ceb1dd9286cb147f` (17 December 2026), including the
+`bead67253af06aa7808d9e10834b7675fe49d29e` (18 December 2026), including the
 current character client, draft recovery,
 validated publication workflow, shared Lexend website styling and current
 navigation, popup behavior, typed light/sense sources and shared character,
@@ -93,7 +96,34 @@ The GM's **Compendium** lists creature templates and characters saved in this
 browser. Drag an entry onto the map, or use **Place** at the current map center.
 The resulting token links to that source. Each monster placement keeps its own
 encounter HP and resource values. Players see only their controllable campaign
-characters and summons; dragging those moves the existing token.
+characters and summons. Dragging those moves the existing token.
+
+In the GM's **Field guide**, combine **Type** with an encounter **Theme**.
+Open **More filters** for family, size, challenge rating and sort order.
+Search accepts several words, including family and theme names. Expand the
+creature name for a quick look. **Clear** restores the whole list.
+
+### Keeping several maps in one game
+
+Open **Scene → Map & visibility → Add map**. Choose a PNG, JPEG or WebP.
+The map opens for the whole table, with manual fog enabled. The arrows or
+the map selector take everyone to another map without changing their links.
+The GM can rename maps, replace the current image or delete inactive maps
+under **Manage maps**. Replacing an image discards its drawn geometry,
+free lights, areas, markers, traps and exploration. Use Add to keep them.
+
+Each map keeps its grid, visibility, explored areas per player, lights,
+token positions, combat and notes. New maps start with independent copies
+of current player pieces. These keep basic appearance, health and resources.
+Link character sources on the new map to use private abilities and gear.
+Changes to one copy do not automatically change the other maps' tokens.
+The table can hold 12 maps within the shared 32 MB backup allowance.
+
+**Save backup** exports the maps together. **Restore backup** replaces
+the entire set and clears token assignments. Restored exploration belongs
+to matching player IDs. Keep separate exports of private character sheets.
+If the footer reads **Save unconfirmed**, choose **Refresh** to check
+the current server state before repeating an action.
 
 `tabletop/web/` contains an independent browser interface, built to
 `site/tabletop/`. `tabletop/shared/` owns validation, permissions and room state.
@@ -163,7 +193,7 @@ waypoint. A route supports up to 256 points including the start and detour corne
 The server checks the path again. A trap can still stop you along the way.
 
 The GM can press **W**, click the wall icon above the map or open **Scene → Walls**.
-Choose **Line** or **Room** and drag on the map. **Polyline** adds corners with
+Choose **Line** or **Room** and drag on the map. **Path** (Polyline) adds corners with
 clicks and saves them with **Finish**. Placement snaps to the grid unless you use
 **Free placement (or Alt)**. Walls stay locked in ordinary selection mode.
 
@@ -171,14 +201,44 @@ clicks and saves them with **Finish**. Placement snaps to the grid unless you us
   for a wider doorway. In **Select** or **Cut door**, click the door icon to
   open or close it. Green means open and amber means closed. Closing a door
   blocks ordinary movement, light and sight. The scene remembers its state.
-- For an existing gap, choose **Place door in gap** and drag between the two
+- For an existing gap, choose **Fit door** (Place door in gap) and drag between the two
   ends. The GM alone sees the door buttons. Players see the opening or barrier.
-- In **Erase wall**, click a door icon to remove the door and leave a gap.
-- **Erase wall** removes the edge you click. In **Edit**, drag an endpoint to
+- In **Erase**, click a door icon to remove the door and leave a gap.
+- **Erase** removes the edge you click. In **Edit**, drag an endpoint to
   adjust the wall or select an edge and press **Delete** on the map.
 - Middle-drag to pan while editing. **Done** or **Escape** returns to selection.
 
-Each scene supports 512 edges including doors, with at most 32 in one drawing batch.
+Right-click a wall to open **Edit**. **Split here** adds an endpoint.
+**Hidden** suppresses the wall line on player maps while keeping collisions
+and blocked sight. Players still receive the underlying collision geometry.
+**Trapped** pauses an approaching piece when its base comes within a quarter
+square. Resolve the event as GM. The wall applies no automatic damage.
+Normal trigger rules apply, including the GM's explicit reposition override.
+
+Use **Gap** for an opening without a door, or **Cut box** to erase parts of
+several walls. A tap cuts one grid cell. Existing doors stay in place.
+**Undo** and **Redo** cover up to 20 local geometry edits. With the map
+focused, use Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z. Switching maps, reconnecting or
+another editor changing the geometry invalidates the old undo history.
+
+### Tracing a room from an image
+
+1. Choose **Fill** and click a patch of floor. The browser traces the outside
+   of connected pixels close to the clicked colour. No tracing data goes to
+   the game server. The game receives the accepted wall segments.
+2. Lower **Color tolerance** if the fill escapes into another room. Increase
+   it for textured floors. **Simplify** reduces the number of corners. Check
+   the preview, especially if it reaches the edge of the map. Drag corner
+   handles to refine it. Use **Path** on heavily textured or open maps.
+3. **Join distance** brings near-parallel edges together across the thickness
+   of a printed wall. Select each shared edge in yellow. Keep the existing wall,
+   open the shared stretch, insert an open door, or **Split at ends** to leave
+   editable sections. Existing doors are preserved. Drawing a rectangle
+   against an existing shared wall offers the same choices.
+4. Choose **Apply outline** or **Discard**. The map can contain 512 edges
+   including doors. A manual path supports 32 segments, a trace up to 128.
+
+### Movement and visibility
 
 Walls are opaque, full-height barriers in the 2D map: they block normal sight,
 light and ordinary movement, including at a token's displayed elevation. A
@@ -272,7 +332,7 @@ identified constructs and undead. The GM can override these defaults.
 | Truesight | Colour in range, including invisible creatures and magical darkness. |
 | Blindsight and echosight | A muted teal view of terrain and creatures. Echosight requires hearing. |
 | Tremorsense | Creatures in ground contact when the observer also has ground contact. No extra terrain. |
-| Aura vision | A violet outline for GM-marked magical auras. |
+| Aura vision | A violet outline sized to the GM-marked creature. Range reaches the near edge of its base. Its centre must still pass sight and fog checks. |
 | Heat, life, blood, movement and ethereal senses | An outline for warm, living, blood-bearing, marked moving or ethereal targets respectively. |
 | Web sense and woodsense | Outlines when both creatures have the corresponding connected web or vegetation trait. |
 | Electrolocation | Living targets when both tokens are underwater. |

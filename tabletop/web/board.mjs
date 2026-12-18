@@ -154,6 +154,11 @@ export class MapBoard {
   wallResult(result){Promise.resolve(result).catch(error=>this.onError?.(error.message || String(error)));}
   cancelKeyboardMoves(resetSession=false){this.keyboardQueue=[];this.keyboardMove=null;if(resetSession)this.keyboardRequests?.clear();}
   keyboard(e) {
+    if(this.enabled && this.wallTools?.mode && (e.ctrlKey || e.metaKey) && ['z','y'].includes(e.key.toLowerCase())){
+      e.preventDefault();
+      this.wallResult(e.shiftKey || e.key.toLowerCase()==='y'?this.wallTools.redo():this.wallTools.undo());
+      return;
+    }
     if(e.key==='Escape'){e.preventDefault();if(this.tool==='lights')this.tool='select';else {this.cancelGesture();this.wallTools?.setMode(null);}return;}
     if(e.key==='Delete' && this.enabled && this.wallTools?.getState().mode==='edit'){
       e.preventDefault();if(!e.repeat)this.wallResult(this.wallTools.deleteSelected());return;
@@ -209,6 +214,10 @@ export class MapBoard {
   setView(view) {
     const old=this.view?.scene;
     const changedSession=this.view?.id!==view.id || this.view?.self.id!==view.self.id;
+    if(old && old.mapAsset!==view.scene.mapAsset && this.interactive){
+      this.cancelGesture();this.cancelKeyboardMoves(true);
+      this.measure=null;this.templatePreview=null;this.tool='select';
+    }
     if(changedSession || old?.mapAsset!==view.scene.mapAsset){this.clearPartyMarkers();this.clearDoors();}
     if(changedSession)this.cancelKeyboardMoves(true);
     const currentIds=new Set(view.scene.tokens.map(token=>token.id));
@@ -254,7 +263,7 @@ export class MapBoard {
     if(this.routeDraft && (!draftedToken || this.routeKey(draftedToken)!==this.routeDraft.key || !this.canMove(draftedToken)))this.cancelRoute();
     else if(this.routeDraft)this.routeChanged();
     this.wallTools?.setView(view,this.scope);
-    if(!this.camera || old?.width!==view.scene.width || old?.height!==view.scene.height)this.initialPosition();
+    if(!this.camera || old?.mapAsset!==view.scene.mapAsset || old?.width!==view.scene.width || old?.height!==view.scene.height)this.initialPosition();
     this.draw();
   }
   sampleMotion(animation,now){
@@ -314,6 +323,15 @@ export class MapBoard {
     if(!this.view || !this.camera)return;
     this.cancelGesture();
     const point=this.point(e),token=this.hit(point);
+    if(this.enabled && this.view.self.role==='dm' && this.wallTools && !this.wallTools.pending){
+      const hit=this.wallTools.hitEdge(point,8/this.camera.z);
+      if(hit && (!this.bodyAt(point) || this.wallTools.mode)){
+        this.setWallMode('edit');
+        this.wallTools.selectWall(hit.wall.id,point);
+        this.onWallContext?.();
+        return;
+      }
+    }
     if(token){this.selected=token.id;this.onSelect(token.id);}
     const templateIds=[...(this.view.scene.templates || [])].reverse().filter(area=>templateContains(area,point,this.view.scene)).map(area=>area.id);
     const trapIds=[...(this.view.scene.traps || [])].reverse().filter(area=>templateContains(area,point,this.view.scene)).map(area=>area.id);
@@ -504,7 +522,9 @@ export class MapBoard {
       ctx.restore();
     }
     for(const row of s.perception?.outlines || []){
-      ctx.save();ctx.beginPath();ctx.arc(row.x,row.y,s.gridSize*.38,0,Math.PI*2);
+      // Leave a constant screen-space gap around the base at every zoom.
+      const radius=row.radius==null?s.gridSize*.38:row.radius+4/c.z;
+      ctx.save();ctx.beginPath();ctx.arc(row.x,row.y,radius,0,Math.PI*2);
       ctx.lineWidth=5/c.z;ctx.strokeStyle='#121c25';ctx.stroke();
       ctx.lineWidth=3/c.z;ctx.strokeStyle=outlineColours[row.kind] || '#fff';ctx.stroke();ctx.restore();
     }
@@ -525,7 +545,13 @@ export class MapBoard {
   drawWalls(){
     const ctx=this.ctx,c=this.camera,preview=this.wallPreview;
     const stroke=(segments,color,width,dashed=false)=>{ctx.strokeStyle=color;ctx.lineWidth=width/c.z;ctx.setLineDash(dashed?[6/c.z,4/c.z]:[]);ctx.beginPath();for(const wall of segments){ctx.moveTo(wall.a.x,wall.a.y);ctx.lineTo(wall.b.x,wall.b.y);}ctx.stroke();};
-    ctx.save();stroke(this.view.scene.walls || [],'#101f19',6);stroke(this.view.scene.walls || [],'#dfc995',2);
+    const walls=this.view.scene.walls || [],ordinary=walls.filter(w=>!w.hidden);
+    ctx.save();stroke(ordinary,'#101f19',6);stroke(ordinary,'#dfc995',2);
+    if(this.view.self.role==='dm'){
+      const hidden=walls.filter(w=>w.hidden),trapped=walls.filter(w=>w.trapped);
+      if(hidden.length){stroke(hidden,'#251935',7,true);stroke(hidden,'#e1b5ff',3,true);}
+      if(trapped.length)stroke(trapped,'#fb643f',4,true);
+    }
     if(this.view.self.role==='dm' && this.view.scene.doors?.length){
       const doors=this.view.scene.doors;
       stroke(doors.filter(door=>door.open),'#9cf1d8',3,true);
@@ -536,6 +562,22 @@ export class MapBoard {
     if(preview?.selectedWall){const wall=preview.selectedWall;stroke([wall],preview.mode==='erase'?'#ff876f':'#a4dcdf',4);ctx.fillStyle='#fff5d9';for(const p of [wall.a,wall.b]){ctx.beginPath();ctx.arc(p.x,p.y,5/c.z,0,Math.PI*2);ctx.fill();}}
     if(preview?.draft?.cut){
       const gap=preview.draft.cut;stroke([gap],'#15352b',10);stroke([gap],preview.draft.valid?'#82f6c2':'#ff876f',6,true);
+    }
+    const draft=preview?.draft;
+    if(draft?.box || draft?.outline){
+      ctx.setLineDash([]);ctx.beginPath();
+      const [a,b]=draft.points;
+      if(draft.box)ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);
+      else {for(const p of draft.points)ctx.lineTo(p.x,p.y);ctx.closePath();}
+      ctx.fillStyle=draft.box?'#ff957a38':'#5ee6cb30';ctx.fill();
+      ctx.lineWidth=1/c.z;ctx.strokeStyle=draft.box?'#ffb088':'#9efadd';ctx.stroke();
+      if(draft.outline){
+        ctx.fillStyle='#ffefb3';
+        for(const p of draft.points)ctx.fillRect(p.x-3/c.z,p.y-3/c.z,6/c.z,6/c.z);
+      }
+      stroke(draft.seams,'#ff9779',5,true);
+      if(draft.seams[draft.active])stroke([draft.seams[draft.active]],'#ffe474',6,true);
+      if(draft.doors?.length)stroke(draft.doors,'#74fbd5',6);
     }
     ctx.restore();
   }

@@ -50,6 +50,23 @@ test('electrolocation needs two underwater bodies and a living target, metal giv
   b.senseTraits.wounded=false;assert.deepEqual(see().outlines,[]);
 });
 
+test('aura reaches the near edge of a marked base and carries only its outline geometry, including Tiny and Colossal',()=>{
+  const a=token('a','A',20,50,{grantedSenses:{aurasight:30}});
+  const b=token('b','B',50,50,{senseTraits:{aura:true}}),s=scene({tokens:[a,b],ambient:'darkness'});
+  const outlines=()=>prepare(s).perception().outlines;
+  for(const [sizeCategory,size,radius] of [['Tiny',.5,1.75],['Small',1,2.8],['Medium',1,3.5],['Large',2,7],['Huge',3,10.5],['Gargantuan',4,14],['Colossal',6,21]]){
+    Object.assign(b,{sizeCategory,size,x:50+radius});
+    const [report]=outlines();
+    assert.ok(report && Math.abs(report.radius-radius)<1e-8,sizeCategory);
+    assert.deepEqual(report,{x:b.x,y:50,kind:'aurasight',radius:report.radius});
+    assert.equal(prepare(s).canSeeEntity(b),false);
+    b.x+=.1;assert.deepEqual(outlines(),[]);
+  }
+  b.x=60;s.walls=[{id:'cut',a:p(33,0),b:p(33,100)}];assert.deepEqual(outlines(),[]);
+  s.walls=[];s.fog.enabled=true;assert.deepEqual(outlines(),[]);
+  s.fog.enabled=false;b.hidden=true;assert.deepEqual(outlines(),[]);
+});
+
 test('target-specific senses require qualifying bodies, same contact, unblocked LOS and revealed squares',()=>{
   const a=token('a','A',20,50),b=token('b','B',40,50),s=scene({ambient:'darkness',tokens:[a,b]});
   for(const [kind,key] of Object.entries({aurasight:'aura',heatvision:'warm',lifesight:'living',bloodsense:'blood',movement:'moving',woodsense:'vegetation',websense:'web'})){
@@ -57,7 +74,7 @@ test('target-specific senses require qualifying bodies, same contact, unblocked 
     a.grantedSenses={[kind]:30};a.senseTraits={};b.senseTraits={[key]:false};assert.deepEqual(read(),[]);
     b.senseTraits[key]=true;
     if(['web','vegetation'].includes(key)){assert.deepEqual(read(),[]);a.senseTraits[key]=true;}
-    assert.deepEqual(read(),[{x:40,y:50,kind}]);assert.equal(prepare(s).canSeeEntity(b),false);
+    assert.deepEqual(read(),[{x:40,y:50,kind,...(kind==='aurasight'?{radius:3.5}:{})}]);assert.equal(prepare(s).canSeeEntity(b),false);
     s.fog.enabled=true;assert.deepEqual(read(),[]);s.fog.enabled=false;
     a.grantedSenses[kind]=10;assert.deepEqual(read(),[]);
   }

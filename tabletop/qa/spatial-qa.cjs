@@ -163,6 +163,9 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       const rows=[];page.on('request',request=>{if(request.method()==='POST' && new URL(request.url()).pathname.endsWith('/command'))rows.push(request.postDataJSON());});return rows;
     }
 
+    await family('GM atlas, connected room fill, door joins, context traits, cut and undo',()=>
+      require('./atlas-flow.cjs')({create,pageFor,state,panel,point,clickMap,drag,output}));
+
     await family('Desktop native drag preview, Escape cancellation and one committed route',async()=>{
       const room=await create('Spatial drag acceptance'),{page,context}=await pageFor(room,room.playerKey,'player'),sent=captureCommands(page);
       await family('Actual Window default mask scheduler and native queued-frame cancellation',async()=>{
@@ -669,16 +672,26 @@ const clone=value=>JSON.parse(JSON.stringify(value));
       assert(!perception.ids.includes(targetId),'An aura-only report must not create a full creature token.');
       assert(perception.vision.senses.some(row=>row.mode==='sonar' && row.radius===200),'The recipient DTO must retain the sonar visual mode and exact 20ft radius.');
       const outline=perception.outlines.find(row=>row.x===425 && row.y===325 && row.kind==='aurasight');assert(outline);
-      assert.deepEqual(Object.keys(outline).sort(),['kind','x','y'],'Aura reports carry a static position and kind, without identity or private fields.');
+      assert.deepEqual(Object.keys(outline).sort(),['kind','radius','x','y'],'Auras carry only static circle geometry and kind.');
       assert.deepEqual(await dm.page.evaluate(()=>globalThis.qaMainBoard.view.scene.perception?.outlines || []),[],'GM overview does not need player-only perception proxies.');
       const sonar=await canvasPixel(player.page,275,258);assert(sonar[3]===255 && sonar[1]>sonar[0] && sonar[2]>sonar[0]);
       assert.notDeepEqual(sonar,blue,'Sonar-only terrain must use its muted teal presentation rather than ordinary map colour.');
       assert.deepEqual(await canvasPixel(player.page,425,325),[0,0,0,255],'Aura sight leaves terrain and the creature body black at the reported centre.');
-      const ring=await player.page.evaluate(()=>{
-        const board=globalThis.qaMainBoard,ratio=board.canvas.width/board.canvas.clientWidth,radius=.38*board.view.scene.gridSize;
-        return [-1,1].map(side=>[-2,-1,0,1,2].map(offset=>[...board.ctx.getImageData(Math.round((board.camera.x+(425+side*(radius+offset))*board.camera.z)*ratio),Math.round((board.camera.y+325*board.camera.z)*ratio),1,1).data]));
-      });
-      assert(ring.every(side=>side.some(pixel=>pixel[0]>pixel[1]+10 && pixel[2]>pixel[1]+10 && pixel[0]>40 && pixel[2]>40)),'Both sides of the actual .38-grid-radius aura ring must be violet: '+JSON.stringify(ring));
+      for(const size of [1,2,3,6,.5,1]){
+        const next=await command(room,room.key,{type:'token.update',id:targetId,size});
+        await settled(player.page,next.revision);
+        const ring=await player.page.evaluate(expectedSize=>{
+          const board=globalThis.qaMainBoard,ratio=board.canvas.width/board.canvas.clientWidth;
+          const {x,y}=board.view.scene.perception.outlines.find(row=>row.kind==='aurasight');
+          const radius=board.view.scene.gridSize*.35*expectedSize*board.camera.z+4;
+          return [-1,1].map(side=>[-1,0,1].map(offset=>[...board.ctx.getImageData(
+            Math.round((board.camera.x+x*board.camera.z+side*radius+offset)*ratio),
+            Math.round((board.camera.y+y*board.camera.z)*ratio),1,1).data]));
+        },size);
+        assert(ring.every(side=>side.some(pixel=>pixel[0]>pixel[1]+10 && pixel[2]>pixel[0]+10 && pixel[0]>40)),'Both sides of the '+size+' square aura must be violet.');
+      }
+      const restored=await command(room,room.key,{type:'token.move',id:targetId,x:425,y:325,force:true});
+      await settled(player.page,restored.revision);
       assert.match(await player.page.locator('#perception-key').innerText(),/Sonar/);assert.match(await player.page.locator('#perception-key').innerText(),/Aura/);
       assert(await player.page.evaluate(()=>{
         const key=document.querySelector('#perception-key').getBoundingClientRect();

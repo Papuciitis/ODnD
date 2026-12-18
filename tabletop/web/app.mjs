@@ -55,8 +55,37 @@ function showMapContext(context){
   menu.style.left=Math.max(8,Math.min(context.x,innerWidth-menu.offsetWidth-8))+'px';
   menu.style.top=Math.max(8,Math.min(context.y,innerHeight-menu.offsetHeight-8))+'px';
 }
-function saveStatus() {$('save-status').textContent=[...pendingWork].some(sessionCurrent)?'Saving changes…':connected?'All changes saved':'Changes paused until connected';}
-function beginPending(session){pendingWork.add(session);saveStatus();return ()=>{pendingWork.delete(session);saveStatus();};}
+let unconfirmed=null;
+function saveStatus(){
+  const status=$('save-status');
+  if(unconfirmed && !sessionCurrent(unconfirmed))unconfirmed=null;
+  const busy=[...pendingWork].some(sessionCurrent);
+  status.disabled=busy || !connected || !unconfirmed;
+  status.textContent=busy?'Saving changes…':!connected?'Changes paused until connected':
+    unconfirmed?'Save unconfirmed · Refresh':'All changes saved';
+  const failed=unconfirmed;
+  status.onclick=status.disabled?null:async()=>{
+    if(unconfirmed!==failed || !sessionCurrent(failed) || status.disabled)return;
+    status.disabled=true;
+    try{
+      // Re-read the authoritative state. Never replay a possibly applied hit.
+      const current=await client.room('view');
+      if(unconfirmed!==failed || !sessionCurrent(failed))return;
+      receive(current);
+      unconfirmed=null;
+      status.textContent='Server state loaded';
+      status.onclick=null;
+    }catch(error){if(sessionCurrent(failed)){notify(error.message,true);saveStatus();}}
+  };
+}
+function beginPending(session){
+  pendingWork.add(session);saveStatus();
+  return error=>{
+    pendingWork.delete(session);
+    if(error && sessionCurrent(session) && !(error.status<500))unconfirmed=session;
+    saveStatus();
+  };
+}
 function lobbyControls(){for(const id of ['create-game','join-game'])$(id).disabled=!serverReady || lobbyBusy!==null;}
 function newLobbyIntent(){lobbyGeneration++;lobbyBusy=null;lobbyControls();return lobbyGeneration;}
 function resetAddSubmission(){addingToken=null;addIntent++;$('new-token-form').querySelector('[type="submit"]').disabled=false;}
@@ -131,7 +160,12 @@ function receive(next,presence) {
     if(next.scene.mapAsset!==loadedAsset)loadMap();
     return;
   }
+  const mapChanged=view && view.scene.mapAsset!==next.scene.mapAsset;
   view=next;if(presence)online=presence;
+  if(mapChanged){
+    tokenTools.hideMenu?.();slates?.adventure?.cancelPendingDialog();
+    if($('add-dialog').open){resetAddSubmission();$('add-dialog').close();}
+  }
   if(!next.scene.tokens.some(t=>t.id===selected))selected=next.scene.tokens.find(t=>t.ownerId===next.self.id)?.id || next.scene.tokens[0]?.id || null;
   if(next.scene.mapAsset!==loadedAsset)clearMap();
   board.setScope({server:client.api,room:next.id,actor:next.self.id,generation:client.generation});
@@ -173,11 +207,13 @@ async function command(action) {
   const session={id:client.id,key:client.key,api:client.api,generation:client.generation,actor:view?.self.id};
   const current=()=>client.id===session.id && client.key===session.key && client.api===session.api && client.generation===session.generation && view?.self.id===session.actor;
   const finish=beginPending(session);
-  try {const next=await client.room('command',{body:{...action,requestId:crypto.randomUUID()}});
+  let failure;
+  const expectedMapId=view?.mapBook?.activeId ?? view?.activeMapId;
+  try {const next=await client.room('command',{body:{expectedMapId,...action,requestId:crypto.randomUUID()}});
     if(!current() || next.id!==session.id || next.self.id!==session.actor)return null;
     receive(next);return view;}
-  catch(error) {if(current())notify(error.message,true);return null;}
-  finally {finish();}
+  catch(error) {failure=error;if(current())notify(error.message,true);return null;}
+  finally {finish(failure);}
 }
 function avatar(token) {const el=element('span','token-avatar '+token.kind,token.name.slice(0,1).toUpperCase());el.style.backgroundColor=token.color;return el;}
 function restoreDialogFocus() {
@@ -446,23 +482,36 @@ $('leave-game').onclick=()=>{
   history.replaceState(null,'',location.pathname+location.search);setTab(false);$('lobby-error').hidden=true;savedTables();
   checkServer();
 };
-$('map-upload').onchange=async()=>{
-  const file=$('map-upload').files[0];if(!file)return;
-  const session=currentSession(),intent=++mapIntent,current=()=>sessionCurrent(session) && intent===mapIntent;
+$('map-add').onchange=()=>uploadMap($('map-add'),true);
+$('map-upload').onchange=()=>uploadMap($('map-upload'),false);
+async function uploadMap(input,add){
+  const file=input.files[0];if(!file)return;
+  const expectedMapId=view?.mapBook?.activeId,asset=view?.scene.mapAsset;
+  const session=currentSession(),intent=++mapIntent;
+  const current=()=>sessionCurrent(session) && intent===mapIntent;
   const uploading=new GameClient({});uploading.setServer(session.api);const finish=beginPending(session);
+  let submitted=false,failure;
   try {
     if(file.size>25000000)throw new Error('Choose an image smaller than 25 MB.');
-    const image=await createImageBitmap(file);if(!current()){image.close();return;}
+    const image=await createImageBitmap(file);
+    if(!current() || view.scene.mapAsset!==asset){image.close();return;}
     const factor=Math.min(1,2048/Math.max(image.width,image.height));
     const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*factor);canvas.height=Math.round(image.height*factor);
     if(canvas.width<100 || canvas.height<100){image.close();throw new Error('Choose a map at least 100 pixels wide and tall.');}
     canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);image.close();
     let dataUrl;for(const quality of [.85,.65,.45]){dataUrl=canvas.toDataURL('image/webp',quality);if(dataUrl.length<1500000)break;}
     if(dataUrl.length>=1500000)throw new Error('This image is too large. Choose a smaller image.');
-    const next=await uploading.request(`/api/rooms/${session.id}/map`,{key:session.key,body:{dataUrl,width:canvas.width,height:canvas.height}});
-    if(current()){receive(next);notify('Map uploaded. Use the reveal brush to uncover areas.');}
-  }catch(error){if(current())notify(error.message,true);}finally{if(intent===mapIntent)$('map-upload').value='';finish();}
-};
+    if(!add && !confirm('Replace “'+view.scene.name+'”? This clears its walls, lights, traps, markers and exploration. Use Add map to keep it.'))return;
+    const name=add?file.name.replace(/\.[^.]+$/,'').slice(0,60):undefined;
+    const body={dataUrl,width:canvas.width,height:canvas.height,add,name,expectedMapId};
+    submitted=true;
+    const next=await uploading.request(`/api/rooms/${session.id}/map`,{key:session.key,body});
+    if(current() && next.revision>=view.revision){receive(next);notify(add?'Map added. Use Fill to trace a room.':'Map uploaded. Use the reveal brush to uncover areas.');}
+  }catch(error){
+    if(submitted)failure=error;
+    if(current())notify(error.message,true);
+  }finally{if(input.files[0]===file)input.value='';finish(failure);}
+}
 $('export-campaign').onclick=async()=>{
   const session=currentSession();
   try {
@@ -475,7 +524,9 @@ $('import-campaign').onchange=async()=>{
   const file=$('import-campaign').files[0];if(!file)return;
   const session=currentSession(),intent=++importIntent,current=()=>sessionCurrent(session) && intent===importIntent;
   try {
-    const backup=await readCampaignBackup(file);if(!current() || !confirm('Restore this campaign? It replaces the current scene. Token ownership can be reassigned afterwards.'))return;
+    const backup=await readCampaignBackup(file);if(!current())return;
+    const total=backup.mapBook?.maps?.length || 1;
+    if(!confirm('Restore “'+backup.name+'” ('+total+(total===1?' map':' maps')+')? This replaces every map in this game. Reassign tokens after restoring. Private character sheets need separate backups.'))return;
     const next=await client.request(`/api/rooms/${session.id}/import`,{key:session.key,body:backup});
     if(current()){receive(next);notify('Campaign restored. Reassign tokens to your current players.');}
   }catch(error){if(current())notify(error.message,true);}finally{if(intent===importIntent)$('import-campaign').value='';}

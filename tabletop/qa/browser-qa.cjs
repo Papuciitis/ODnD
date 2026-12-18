@@ -357,13 +357,13 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'site'),output=pa
     await sheet.close();
 
     // Ruler unit options and spell shapes work in the actual Canvas interface.
+    await player.getByRole('button',{name:'Measure distance',exact:true}).click();
     for(const unit of ['m','squares','ft'])await player.locator('#ruler-units').selectOption(unit);
     const mapPoint=async(page,x,y)=>{
       await page.locator('#zoom-fit').click();
       const rect=await page.locator('#map-canvas').boundingBox(),z=Math.min((rect.width-40)/1600,(rect.height-110)/1000);
       return {x:rect.x+(rect.width-1600*z)/2+x*z,y:rect.y+(rect.height-1000*z)/2+10+y*z};
     };
-    await player.getByRole('button',{name:'Measure distance',exact:true}).click();
     const rulerStart=await mapPoint(player,425,725),rulerEnd=await mapPoint(player,525,725);
     await player.mouse.move(rulerStart.x,rulerStart.y);await player.mouse.down();await player.mouse.move(rulerEnd.x,rulerEnd.y);await player.mouse.up();
     await player.locator('#ruler-distance').filter({hasText:/ft$/}).waitFor();
@@ -438,7 +438,32 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'site'),output=pa
     await dm.locator('#statblock-dialog .dialog-heading').getByRole('button',{name:'Close',exact:true}).click();
     // The right compendium supports actual native drag-and-drop, with linked,
     // independent encounter instances for both monsters and saved characters.
+    assert.equal(await dm.evaluate(() => typeof globalThis.MonsterViews), 'undefined');
     await dm.locator('#data-tab-compendium').click();
+    await dm.locator('#compendium-type').waitFor();
+    assert.equal(await dm.locator('.compendium-card').count(), 40);
+    await dm.locator('#compendium-type').selectOption('undead');
+    await dm.locator('#compendium-theme').selectOption('Horror & hauntings');
+    await dm.locator('.compendium-more > summary').click();
+    await dm.locator('#compendium-size').selectOption('Medium');
+    await dm.locator('#compendium-family').selectOption('Undead');
+    await dm.locator('#compendium-cr').selectOption('1/4');
+    await dm.locator('#compendium-sort').selectOption('strongest');
+    await dm.locator('#compendium-search').fill('skeleton horror');
+    const filteredNames = await dm.locator('.compendium-card strong').allTextContents();
+    assert(filteredNames.includes('Skeleton'));
+    assert(!filteredNames.includes('Zombie'));
+    assert.equal(await dm.locator('#compendium-count').textContent(), String(filteredNames.length));
+    const guideSkeleton = dm.locator('.compendium-card').filter({has: dm.getByText('Skeleton', {exact: true})});
+    assert.equal(await guideSkeleton.locator('.compendium-cr span').textContent(), '1/4');
+    await guideSkeleton.locator('summary').click();
+    await guideSkeleton.locator('.compendium-reference').getByText(/Horror & hauntings/).waitFor();
+    assert(await dm.locator('.compendium').evaluate(panel => panel.scrollWidth <= panel.clientWidth + 1));
+    await dm.locator('#compendium-clear').click();
+    assert.equal(await dm.locator('#compendium-search').inputValue(), '');
+    assert.equal(await dm.locator('#compendium-kind').inputValue(), 'all');
+    assert(await dm.locator('.compendium-filters select').evaluateAll(fields => fields.every(field => !field.value)));
+    assert.equal(await dm.locator('.compendium-card').count(), 40);
     await dm.locator('#compendium-search').fill(sampleMonster.name);
     const monsterCard=dm.locator('.compendium-card').filter({hasText:sampleMonster.name}).first();
     await monsterCard.waitFor();await dm.screenshot({path:path.join(output,'tabletop-compendium.png')});
@@ -525,6 +550,9 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'site'),output=pa
     await dm.locator('#map-canvas').press('ArrowRight');await dm.locator('#save-status').filter({hasText:'All changes saved'}).waitFor();
     assert.equal((await service.read()).scene.tokens.find(t=>t.id===keyboardTiny.id).x,keyboardTiny.x);
     await player.locator('#data-tab-compendium').click();
+    assert.equal(await player.evaluate(() => typeof globalThis.MonsterViews), 'undefined');
+    assert(await player.locator('.compendium-filters').isHidden());
+    assert(await player.locator('#compendium-kind').isHidden());
     assert.equal(await player.locator('.compendium-card').count(),1);
     assert(!(await player.locator('#compendium-list').textContent()).includes('GM ranger'));
     await player.locator('.compendium-card').getByRole('button',{name:'Select',exact:true}).click();
@@ -619,6 +647,11 @@ const root=path.resolve(__dirname,'../..'),site=path.join(root,'site'),output=pa
     await player.setViewportSize({width:800,height:600});
     const image=await player.screenshot();
     await dm.locator('#data-tab-scene').click();
+    dm.once('dialog',dialog=>dialog.dismiss());
+    await dm.locator('#map-upload').setInputFiles({name:'test-map.png',mimeType:'image/png',buffer:image});
+    await dm.waitForFunction(()=>!document.querySelector('#map-upload').value);
+    assert.equal((await service.read()).scene.mapAsset,'sample');
+    dm.once('dialog',dialog=>dialog.accept());
     await dm.locator('#map-upload').setInputFiles({name:'test-map.png',mimeType:'image/png',buffer:image});
     await dm.locator('#map-dimensions').filter({hasText:'16 × 12'}).waitFor();
     assert.notEqual((await service.read()).scene.mapAsset,'sample');

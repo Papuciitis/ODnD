@@ -24,7 +24,12 @@ export function loadReferences() {
     }
     const [metadata,...sections]=await Promise.all([request(manifest.builder),...manifest.sections.map(section=>request(section.url))]);
     for(const section of sections)globalThis.MagicItems.apply(section);
-    return {rules:globalThis.CharacterRules.create(metadata,sections),catalog:sections,monsters:sections.find(section=>section.key==='monsters')?.entries || []};
+    return {
+      rules:globalThis.CharacterRules.create(metadata,sections),
+      catalog:sections,
+      monsters:sections.find(section=>section.key==='monsters')?.entries || [],
+      monsterViews:manifest.tabletopMonsterViews
+    };
   })().catch(error=>{references=null;throw error;});
   return references;
 }
@@ -33,7 +38,7 @@ export class LocalSources {
   constructor({getView,getServer,onPull,onConditions,notify,onChange}) {
     Object.assign(this,{getView,getServer,onPull,onConditions,notify,onChange});this.tail=Promise.resolve();
     window.addEventListener('storage',event=>{
-      if([MONSTERS_KEY,'vara.magic-items.v1'].includes(event.key))references=null;
+      if(event.key===null || [MONSTERS_KEY,'vara.magic-items.v1'].includes(event.key))references=null;
       if([SHEETS_KEY,MONSTERS_KEY,'vara.magic-items.v1'].includes(event.key)){this.onChange?.();this.pull();}
     });
     window.addEventListener('focus',()=>{this.onChange?.();this.pull();});
@@ -48,6 +53,12 @@ export class LocalSources {
   }
   linkFor(id) {return this.getView()?read(LINKS_KEY,{})[this.key(id)]:null;}
   characters() {const list=read(SHEETS_KEY,{}).characters;return Array.isArray(list)?list.filter(character=>character && typeof character.id==='string'):[];}
+  async fieldGuide() {
+    const [references, monsters] = await Promise.all([loadReferences(), this.monsters()]);
+    if (!references.monsterViews) throw new Error('Rebuild the preview to load the field guide.');
+    await import(new URL('../' + references.monsterViews, import.meta.url));
+    return {references, monsters, views: globalThis.MonsterViews};
+  }
   async monsters() {
     const base=(await loadReferences()).monsters;
     if(globalThis.MonsterEditor)return globalThis.MonsterEditor.apply({key:'monsters',entries:base}).entries;

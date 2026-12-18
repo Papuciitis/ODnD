@@ -1,4 +1,5 @@
 import {sceneIndex,lineOfSight,rayHit} from './spatial-geometry.mjs';
+import {tokenRadius} from './grid.mjs';
 import {effectiveSpatialProfile,activeSpatialSenses,targetTraits} from './spatial-sources.mjs';
 
 const PHYSICAL_LOS=Symbol('physical point LOS');
@@ -221,9 +222,12 @@ export function visionForActor(context,actor){
     for(const entity of scene.tokens){
       if(entity.hidden || entity.ownerId===actor.id || !validPoint(entity,scene) || !manuallyRevealed(scene,entity))continue;
       const traits=targetTraits(entity);
+      // Aura contact uses the closest edge of the actual base. Keep the
+      // existing centre-based wall and fog checks on the reported position.
+      const radius=traits.aura?tokenRadius(scene,entity.size==null?{...entity,size:1}:entity):0;
       let kind;
       for(const {token,row} of detectors){
-        if(!within(token,entity,row.radius))continue;
+        if(!within(token,entity,row.radius+(row.kind==='aurasight'?radius:0)))continue;
         if(targetKeys[row.kind] && !traits[targetKeys[row.kind]])continue;
         if(row.kind==='etherealsight' && !hasCondition(entity,'ethereal'))continue;
         if(row.kind==='woodsense' && !token.senseTraits?.vegetation || row.kind==='websense' && !token.senseTraits?.web)continue;
@@ -232,7 +236,7 @@ export function visionForActor(context,actor){
         if(row.constraints?.imprecise || row.kind==='scent' || row.kind==='metalsense'){nearby.add(row.kind);continue;}
         if(!kind || row.kind==='aurasight')kind=row.kind;
       }
-      if(kind)outlines.push({x:entity.x,y:entity.y,kind});
+      if(kind)outlines.push({x:entity.x,y:entity.y,kind,...(kind==='aurasight'?{radius}:{})});
     }
     return {outlines,nearby:[...nearby]};
   }:null;

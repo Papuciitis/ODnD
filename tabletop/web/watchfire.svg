@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280">
+  <title>Night watch above the pass</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#122e30"/><stop offset=".45" stop-color="#42625b"/><stop offset=".7" stop-color="#bb9160"/><stop offset="1" stop-color="#eeb76b"/>
+    </linearGradient>
+    <radialGradient id="shine"><stop stop-color="#ffd686" stop-opacity=".5"/><stop offset="1" stop-color="#edc078" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#ae9a6b"/><stop offset="1" stop-color="#375659"/></linearGradient>
+    <pattern id="woodcut" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v8M4 0v5" stroke="#092524" stroke-width="1" opacity=".55"/>
+    </pattern>
+    <pattern id="water" width="127" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 4h72m20 0h8M23 8h92M9 10h14m-5 3h47m8 0h42" stroke="#162e2c" opacity=".45"/>
+    </pattern>
+    <path id="pine" d="M0 0l-2-26-13 4 9-9-7 1 11-13-10 3 8-11-6 2 7-10-4 1 5-9-3 1 5-18 4 17-2 1 6 8-5-1 6 11-5-2 9 10-10-3 12 13-9-2 11 12-15-6L2 0z"/>
+    <g id="copse">
+      <use href="#pine"/><use href="#pine" transform="translate(18 0) scale(.7)"/><use href="#pine" transform="translate(30 1) scale(.85)"/>
+      <use href="#pine" transform="translate(49 3) scale(1.16)"/><use href="#pine" transform="translate(67 4) scale(.6)"/>
+    </g>
+    <path id="star" d="M0-8 1-1 6 0 1 1 0 8-1 1-6 0-1-1Z" fill="#ffda88"/>
+    <path id="bird" d="M0 0q6-2 10 5 1-7 11-11-9 5-10 14Q6 1 0 0" fill="#17312e"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v280H0z"/>
+  <g fill="#e5cb90">
+    <circle cx="60" cy="48" r="1.5"/><circle cx="169" cy="59" r="1"/><circle cx="219" cy="30" r="1.6"/>
+    <circle cx="308" cy="62" r="1.2"/><circle cx="370" cy="30" r="1"/><circle cx="603" cy="28" r="2"/>
+    <circle cx="646" cy="65" r="1.4"/><circle cx="690" cy="40" r="1.2"/><circle cx="558" cy="48" r="1"/>
+    <use href="#star" x="262" y="46"/><use href="#star" x="634" y="30"/><use href="#star" x="124" y="79"/>
+  </g>
+  <circle cx="460" cy="109" r="120" fill="url(#shine)"/>
+  <circle cx="460" cy="109" r="57" fill="#ffda90"/>
+  <g stroke="#ffdb8d" fill="none" opacity=".65"><circle cx="460" cy="109" r="62"/><circle cx="460" cy="109" r="69" stroke-dasharray="1 6"/></g>
+  <path fill="#f3c27b" opacity=".65" d="M310 106l108-6 19 3 43 2-82 1zm149 17 111-5 19 5h40zM159 117l118-5 37 4zm190 14 67-6 40 4Z"/>
+  <path fill="#78816a" d="M0 118l110-57 43 42 21-4 43 23 79-46 30 26 18 2 56 41 83-19 97-51 26 25 84-48 70 56v112H0z"/>
+  <path fill="#e1c383" d="m248 105 48-29 30 26-23-14 3 11-12-13-7 9 1-8zm285-5 47-25 24 24-22-15 2 10-9-8z"/>
+  <path fill="#3c5951" d="m0 142 122-34 61 39 27-9 52 24 36-25 31 9 32-19 70 43 26-10 28-28 15 2 50-26 10 6 60-27 53 24 87-27v142H0z"/>
+  <path fill="url(#woodcut)" d="m361 127 70 43-63-22-20 1zm189-19 10 6 60-27-49 57-103 18zM0 80l237 58 99 46H0Z"/>
+  <use href="#bird" transform="translate(380 87) scale(.8)"/><use href="#bird" transform="translate(358 100) scale(.52)"/><use href="#bird" transform="translate(391 70) scale(.46)"/>
+  <path fill="#284742" d="M0 170l135-6 51-18 128 35 58-12 44 14 49 1 71-27 107-19 117-30v137H0Z"/>
+  <path fill="url(#lake)" d="M0 199h760v81H0z"/>
+  <path fill="url(#water)" d="M0 199h760v81H0z"/>
+  <path fill="#dbc28a" d="M330 204h163l-84 3zm16 9 58-3h41l-39 3zm7 7h87l-65 3zm16 12h98l-88 1zm-35 16 70-2 26 2z"/>
+  <g fill="#1e3836">
+    <use href="#copse" transform="translate(255 194) scale(.46)"/><use href="#copse" transform="translate(297 203) scale(.42)"/>
+    <use href="#copse" transform="translate(340 203) scale(.3)"/><use href="#copse" transform="translate(586 147) scale(.6)"/>
+    <path d="M0 90l172 64 79 16 21 21 46 3 54 12-119 9H0Z"/>
+  </g>
+  <g fill="#152d2d">
+    <path d="m500 147 6-67-4-4V65h7v5h5v-6h7v6h6v-6h7v6h6v-6h7v13l-5 4 4 61Z"/>
+    <path d="M489 146v-39h-3l11-22 12 22h-3v40zm53-9v-26l9-13 12 14-3 1v21z"/>
+    <path d="M524 66V21h2v45z"/>
+    <path d="M524 23q-9-6-29 3t-32 0l15 11-18 7q16 4 37-6t27-3" fill="#c26540"/>
+    <path d="M510 80h28l-3 3h-21zm4 6 8 2-1 36-10 5z" fill="#41504a"/>
+    <path d="M516 91q2-6 4 0v11h-4zm14 19h3v7h-3zm-33 3h2v6h-2zm51 6h3v6h-3z" fill="#ffce6e"/>
+    <path d="M760 210H427l16-6-8-4 22-12-5-9 31-20-4-11 38-15 31-4 9 3 32-18 64 48 107-28Z"/>
+    <path d="m457 188 26-29-4-11 38-15-22 15 10-2-30 20 9-2zm37-1 31-31-22 34 3-9zm-25 7 28-22-15 20z" fill="#516253"/>
+  </g>
+  <g fill="#0b2424">
+    <path d="M0 196 175 170l59 38 62 2 65 34-90-4 79 40H0zm760-80-104 60-50-7-47 32-29 16-52 8 136 12-85 21-103 14-9 8h343Z"/>
+    <use href="#copse" transform="translate(60 180) scale(1.9)"/><use href="#copse" transform="translate(180 227) scale(1.3)"/>
+    <use href="#copse" transform="translate(275 235) scale(.7)"/><use href="#copse" transform="translate(631 193) scale(1.7)"/>
+    <use href="#copse" transform="translate(560 209) scale(.9)"/><use href="#copse" transform="translate(564 254) scale(.8)"/>
+    <use href="#copse" transform="translate(206 287) scale(1.15)"/><use href="#copse" transform="translate(695 225) scale(2.2)"/>
+  </g>
+</svg>

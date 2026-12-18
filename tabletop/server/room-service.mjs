@@ -42,6 +42,44 @@ function explorationRows(value,scene){
   }return rows;
 }
 
+const MAX_MAPS=12;
+const bytes=value=>new TextEncoder().encode(JSON.stringify(value)).byteLength;
+const singleMap=(scene,id=uid())=>({activeId:id,maps:[{id,name:scene.name}]});
+const summary=book=>({activeId:book.activeId,maps:book.maps.map(({id,name})=>({id,name}))});
+const activeRow=room=>room.mapBook.maps.find(row=>row.id===room.mapBook.activeId);
+function checkMap(room,expected){
+  if(expected!==room.mapBook.activeId)throw new RoomError('The active map changed. Refresh first.',409);
+}
+function mapName(name){
+  if(typeof name!=='string' || name.trim().length>60 || !label(name,''))throw new RoomError('Enter a map name of 1–60 characters.');
+  return label(name,'');
+}
+function maskReserve(ids,encoded,backup={}){
+  if(!ids.length)return 0;
+  const maximum=2+ids.reduce((sum,id)=>sum+JSON.stringify(id).length+3+encoded,0)+ids.length-1;
+  return Object.hasOwn(backup,'exploration')?Math.max(0,maximum-bytes(backup.exploration)):maximum+',"exploration":'.length;
+}
+// Include the summary and each inactive map's largest restorable payload.
+// The active scene is already at the root of the version 1 backup.
+function bookReserve(room){
+  const book=room.mapBook;
+  if(!book || book.maps.length===1)return 0;
+  const ids=explorationPlayers(room);
+  return bytes({mapBook:summary(book)})-1+book.maps.reduce((sum,row)=>
+    row.id===book.activeId?sum:sum+row.payload+maskReserve(ids,row.encoded),0);
+}
+function newMap(room,name,width,height){
+  const scene=Adventure.sceneDefaults(initialScene());
+  Object.assign(scene,{name,width,height,spatialRevision:room.scene.spatialRevision});
+  // A new piece has no pending events, local links, active items or copied grants.
+  scene.tokens=room.scene.tokens.filter(t=>t.ownerId && room.players.some(p=>p.id===t.ownerId)).map(t=>tokenFrom({
+    name:t.name,ownerId:t.ownerId,kind:t.kind,color:t.color,normalVision:t.normalVision,size:t.size,sizeCategory:t.sizeCategory,
+    x:Math.min(t.x,width-25),y:Math.min(t.y,height-25),hp:t.hp,maxHp:t.maxHp,speed:t.speed,resources:t.resources,
+    bars:t.bars,barsCustomized:t.barsCustomized,hidden:t.hidden
+  },scene));
+  return scene;
+}
+
 export class MemoryStore {
   constructor() { this.values=new Map(); }
   async get(key) { return copy(this.values.get(key)); }
@@ -56,7 +94,11 @@ export class RoomService {
   constructor(storage) { this.storage=storage; this.tail=Promise.resolve(); }
   project(room,actor) {
     if(actor.role!=='dm')this.visibilityCache ??= createVisibilityCache();
-    return project(room,actor,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
+    const view=project(room,actor,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
+    if(actor.role==='dm')view.mapBook=summary(room.mapBook ?? singleMap(room.scene,room.id));
+    // Players only need the active ID to bind late clicks to their original map.
+    else view.activeMapId=room.mapBook?.activeId ?? room.id;
+    return view;
   }
   spatialIndex(scene) {
     const walls=blockingWalls(scene);
@@ -80,6 +122,7 @@ export class RoomService {
     spatialDefaults(room.scene);
     Adventure.sceneDefaults(room.scene);
     room.scene.tokens=room.scene.tokens.map(token=>tokenFrom(token,room.scene));
+    room.mapBook ??= singleMap(room.scene,room.id);
     return room;
   }
   async actor(room,key) {
@@ -91,35 +134,32 @@ export class RoomService {
   }
   async save(room) {
     // Reject a growing campaign before committing a state that cannot be restored.
-    this.validateBackup(await this.campaignBackup(room),room);
+    this.validateBackup(await this.campaignBackup(room),room,bookReserve(room));
     room.revision++;
     room.savedAt=new Date().toISOString();
     await this.storage.put('room',room);
   }
   async campaignBackup(room) {
     const mapDataUrl=room.scene.mapAsset==='sample' ? null : await this.storage.get(`asset:${room.scene.mapAsset}`);
+    if(room.scene.mapAsset!=='sample' && !mapDataUrl)throw new RoomError('The saved map image is unavailable.',409);
     return {format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
       scene:this.backupScene(room),mapDataUrl};
   }
-  reserveExploration(backup,room){
-    const ids=explorationPlayers(room),shape=explorationShape(backup.scene);
-    const maximum=2+ids.reduce((sum,id)=>sum+JSON.stringify(id).length+3+shape.encoded,0)+Math.max(0,ids.length-1);
-    const present=Object.hasOwn(backup,'exploration'),current=present?new TextEncoder().encode(JSON.stringify(backup.exploration)).byteLength:0;
-    const reserve=ids.length?Math.max(0,maximum-current+(present?0:'"exploration":'.length+1)):0;
-    campaignBackupJSON(backup,reserve);
+  reserveExploration(backup,room,extra=0){
+    campaignBackupJSON(backup,extra+maskReserve(explorationPlayers(room),explorationShape(backup.scene).encoded,backup));
   }
   backupScene(room) {
     const scene=this.project(room,{id:'dm',role:'dm'}).scene;delete scene.vision;return scene;
   }
-  validateBackup(backup,room) {
+  validateBackup(backup,room,extra=0) {
     try {
       const exploration=explorationRows(backup.exploration,backup.scene);
-      this.reserveExploration(backup,room);
+      this.reserveExploration(backup,room,extra);
       // Private player snapshots become unowned default-stat tokens on restore.
       // Reserve that normalized size without changing the exported private view.
       const scene=importedScene(copy(backup.scene));
       if(backup.mapDataUrl)scene.mapAsset='00000000-0000-0000-0000-000000000000';
-      const restored={...backup,scene:this.backupScene({...room,scene})};this.reserveExploration(restored,room);
+      const restored={...backup,scene:this.backupScene({...room,scene})};this.reserveExploration(restored,room,extra);
       return exploration;
     }catch(error){throw new RoomError(error.message);}
   }
@@ -130,7 +170,7 @@ export class RoomService {
       const room={version:VERSION,id,name:label(name,'Untitled game'),revision:0,savedAt:new Date().toISOString(),
         auth:{ownerHash:await hashKey(id,key),ownerName:label(ownerName,'DM',32),guests:{}},
         players:[],scene:Adventure.sceneDefaults(initialScene()),log:[],recent:[]};
-      room.scene.name=room.name;
+      room.scene.name=room.name;room.mapBook=singleMap(room.scene);
       addLog(room,{kind:'system',text:'The table is ready. Invite your party.'});
       await this.storage.put('room',room);
       return {key,view:this.project(room,{id:'dm',name:room.auth.ownerName,role:'dm'})};
@@ -194,6 +234,77 @@ export class RoomService {
       return {deleted:true};
     });
   }
+  // Write fresh keys first. The room record is the single publication point.
+  // Never delete a referenced snapshot, mask or image on a failed switch.
+  async publishMaps(room,edit){
+    const staged=[],obsolete=[];
+    const put=async(key,value)=>{staged.push(key);await this.storage.put(key,value);};
+    const discard=async keys=>{
+      for(const key of keys)try{await this.storage.delete(key);}catch{console.warn('Could not remove obsolete map data.');}
+    };
+    try{
+      await edit(put,obsolete);
+      await this.save(room);
+    }catch(error){await discard(staged);throw error;}
+    await discard(obsolete);
+  }
+  async snapshot(row){
+    const scene=await this.storage.get(row.key);
+    if(!scene)throw new RoomError('The saved map is unavailable.',409);
+    return scene;
+  }
+  async archive(room,row,scene,put){
+    const {mapDataUrl,scene:visible}=await this.campaignBackup({...room,scene});
+    const restored=importedScene(copy(visible));
+    restored.mapAsset=scene.mapAsset;
+    const projected=this.backupScene({...room,scene:restored});
+    // Each extra field is appended inside a nonempty summary row.
+    const payload=Math.max(bytes(visible),bytes(projected))+bytes(mapDataUrl)+',"scene":,"mapDataUrl":'.length;
+    const key='snapshot:'+uid();
+    await put(key,scene);
+    Object.assign(row,{key,payload,encoded:explorationShape(scene).encoded,asset:scene.mapAsset,epoch:scene.explorationId});
+  }
+  retire(room,row,obsolete){
+    if(row.key)obsolete.push(row.key);
+    const asset=row.asset ?? room.scene.mapAsset,epoch=row.epoch ?? room.scene.explorationId;
+    if(asset!=='sample')obsolete.push('asset:'+asset);
+    for(const id of explorationPlayers(room))obsolete.push(explorationKey(epoch,id));
+  }
+  async editBook(room,command,put,obsolete){
+    const book=room.mapBook,row=book.maps.find(entry=>entry.id===command.id);
+    if(!row)throw new RoomError('Map not found.',404);
+    const current=activeRow(room);
+    if(command.type==='map.rename'){
+      row.name=mapName(command.name);
+      if(row===current)room.scene.name=row.name;
+      else{
+        const scene=await this.snapshot(row);scene.name=row.name;
+        obsolete.push(row.key);await this.archive(room,row,scene,put);
+      }
+    }else if(command.type==='map.delete'){
+      if(row===current)throw new RoomError('Switch maps before deleting the active map.',409);
+      this.retire(room,row,obsolete);
+      book.maps.splice(book.maps.indexOf(row),1);
+    }else if(row!==current){
+      const scene=await this.snapshot(row);
+      await this.archive(room,current,room.scene,put);
+      obsolete.push(row.key);
+      book.maps[book.maps.indexOf(row)]={id:row.id,name:row.name};
+      book.activeId=row.id;
+      scene.spatialRevision=room.scene.spatialRevision;advanceSpatialRevision(scene);
+      room.scene=scene;
+    }
+  }
+  async removeFromSnapshots(room,actor,command,put,obsolete){
+    for(const row of room.mapBook.maps)if(row.key){
+      const scene=await this.snapshot(row);
+      // Reuse the active map's ownership and private-stat cleanup without
+      // applying the membership change or writing a log entry twice.
+      applyCommand({...room,scene,auth:copy(room.auth),log:[]},actor,command);
+      obsolete.push(row.key,explorationKey(scene.explorationId,command.id));
+      await this.archive(room,row,scene,put);
+    }
+  }
   command(key,command) {
     return this.run(async()=>{
       const room=await this.read(), actor=await this.actor(room,key);
@@ -201,41 +312,65 @@ export class RoomService {
       const requestId=command?.requestId;
       if (requestId!==undefined && (typeof requestId!=='string' || !/^[a-z0-9-]{6,64}$/i.test(requestId))) throw new RoomError('Invalid action ID.');
       if (requestId && room.recent.some(r=>r.id===requestId && r.actor===actor.id)) return this.project(room,actor);
+      const mapAction=['map.rename','map.switch','map.delete'].includes(command?.type);
+      if(mapAction)requireDM(actor);
+      if(mapAction || command?.expectedMapId!==undefined){
+        checkMap(room,command.expectedMapId);
+        command={...command};delete command.expectedMapId;
+      }
       if(actor.role!=='dm')this.visibilityCache ??= createVisibilityCache();
-      applyCommand(room,actor,command,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
-      if (requestId) room.recent=[...room.recent,{id:requestId,actor:actor.id}].slice(-80);
-      await this.save(room);
-      if(explorationEpoch(room)!==previousEpoch)await this.clearExploration(previousEpoch,previousPlayers);
-      else if(command.type==='player.remove')await this.clearExploration(previousEpoch,[command.id]);
+      if(requestId)room.recent=[...room.recent,{id:requestId,actor:actor.id}].slice(-80);
+      const apply=()=>applyCommand(room,actor,command,{spatialIndex:scene=>this.spatialIndex(scene),visibilityCache:this.visibilityCache});
+      if(mapAction){
+        await this.publishMaps(room,(put,obsolete)=>this.editBook(room,command,put,obsolete));
+      }else{
+        if(command?.type==='player.remove' && room.mapBook.maps.length>1){
+          requireDM(actor);
+          await this.publishMaps(room,async(put,obsolete)=>{
+            await this.removeFromSnapshots(room,actor,command,put,obsolete);apply();
+          });
+        }else{
+          apply();
+          if(command.type==='room.rename')room.scene.name=activeRow(room).name;
+          await this.save(room);
+        }
+        if(explorationEpoch(room)!==previousEpoch)await this.clearExploration(previousEpoch,previousPlayers);
+        else if(command.type==='player.remove')await this.clearExploration(previousEpoch,[command.id]);
+      }
       return this.project(room,actor);
     });
   }
   uploadMap(key,input) {
     return this.run(async()=>{
       const room=await this.read(),actor=await this.actor(room,key);
-      const previousEpoch=explorationEpoch(room),previousPlayers=explorationPlayers(room);
       requireDM(actor);
       validateImage(input?.dataUrl);
       const width=whole(input.width,100,4096,'Map width'),height=whole(input.height,100,4096,'Map height');
-      const assetId=uid(),oldAsset=room.scene.mapAsset;
-      await this.storage.put(`asset:${assetId}`,input.dataUrl);
-      room.scene.mapAsset=assetId;
-      room.scene.width=width;room.scene.height=height;room.scene.fog.revealed=[];
-      room.scene.revealMap=false;
-      room.scene.explorationId=uid();
-      room.scene.walls=[];room.scene.doors=[];room.scene.lights=[];advanceSpatialRevision(room.scene);
-      room.scene.templates=[];
-      room.scene.traps=[];room.scene.pings=[];room.scene.tags=[];room.scene.events=room.scene.events.filter(event=>event.status!=='pending');
-      for(const token of room.scene.tokens){token.pendingMove=null;token.motion=null;token.positionFree=false;}
-      if(Math.ceil(width/room.scene.gridSize)*Math.ceil(height/room.scene.gridSize)>LIMITS.cells)room.scene.gridSize=50;
-      for (const t of room.scene.tokens) {
-        t.x=Math.min(t.x,width-25);t.y=Math.min(t.y,height-25);
-        if(t.size<1)Object.assign(t,tokenFrom(t,room.scene));
-      }
-      addLog(room,{kind:'system',text:'The DM changed the map. Areas are concealed until revealed.'});
-      try {await this.save(room);}catch(error){await this.storage.delete(`asset:${assetId}`);throw error;}
-      await this.clearExploration(previousEpoch,previousPlayers);
-      if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
+      if(input.add!==undefined && typeof input.add!=='boolean')throw new RoomError('Choose whether to add a map.');
+      if(input.add || input.expectedMapId!==undefined)checkMap(room,input.expectedMapId);
+      const book=room.mapBook;
+      if(input.add && book.maps.length>=MAX_MAPS)throw new RoomError('Use at most 12 maps per game.');
+      await this.publishMaps(room,async(put,obsolete)=>{
+        const assetId=uid();
+        await put('asset:'+assetId,input.dataUrl);
+        if(input.add){
+          const id=uid(),name=mapName(input.name ?? 'Map '+(book.maps.length+1));
+          await this.archive(room,activeRow(room),room.scene,put);
+          room.scene=newMap(room,name,width,height);
+          book.maps.push({id,name});book.activeId=id;
+        }else this.retire(room,activeRow(room),obsolete);
+        const scene=room.scene;
+        Object.assign(scene,{mapAsset:assetId,width,height,fog:{enabled:true,revealed:[]},revealMap:false,explorationId:uid(),
+          walls:[],doors:[],lights:[],templates:[],traps:[],pings:[],tags:[],events:scene.events.filter(event=>event.status!=='pending')});
+        advanceSpatialRevision(scene);
+        if(Math.ceil(width/scene.gridSize)*Math.ceil(height/scene.gridSize)>LIMITS.cells)scene.gridSize=50;
+        for(const token of scene.tokens){
+          token.pendingMove=null;token.motion=null;token.positionFree=false;
+          token.x=Math.min(token.x,width-25);token.y=Math.min(token.y,height-25);
+          if(token.size<1)Object.assign(token,tokenFrom(token,scene));
+        }
+        addLog(room,{kind:'system',text:'The DM changed the map. Areas are concealed until revealed.'});
+      });
       return this.project(room,actor);
     });
   }
@@ -248,34 +383,69 @@ export class RoomService {
       return data;
     });
   }
+  async exportMap(room,scene){
+    const {mapDataUrl,scene:visible}=await this.campaignBackup({...room,scene});
+    const result={scene:visible,mapDataUrl},ids=explorationPlayers(room);
+    if(ids.length)result.exploration={};
+    for(const id of ids){
+      const mask=await this.storage.get(explorationKey(scene.explorationId,id));
+      if(mask)result.exploration[id]=mask;
+    }
+    return result;
+  }
   exportCampaign(key) {
     return this.run(async()=>{
       const room=await this.read();requireDM(await this.actor(room,key));
-      const backup=await this.campaignBackup(room),ids=explorationPlayers(room);
-      if(ids.length)backup.exploration={};
-      for(const id of ids){const mask=await this.storage.get(explorationKey(explorationEpoch(room),id));if(mask)backup.exploration[id]=mask;}
+      const backup={format:'vara-tabletop',version:VERSION,exportedAt:new Date().toISOString(),name:room.name,
+        ...await this.exportMap(room,room.scene)};
+      if(room.mapBook.maps.length>1){
+        backup.mapBook=summary(room.mapBook);
+        for(const [i,row] of room.mapBook.maps.entries())if(row.key)
+          Object.assign(backup.mapBook.maps[i],await this.exportMap(room,await this.snapshot(row)));
+      }
       this.validateBackup(backup,room);return backup;
     });
+  }
+  async restoreMap(room,data,put){
+    const masks=this.validateBackup(data,room),scene=importedScene(data.scene);
+    if(data.mapDataUrl!=null){
+      scene.mapAsset=uid();await put('asset:'+scene.mapAsset,validateImage(data.mapDataUrl));
+    }
+    for(const id of explorationPlayers(room))if(masks[id])await put(explorationKey(scene.explorationId,id),masks[id]);
+    return scene;
   }
   importCampaign(key,backup) {
     return this.run(async()=>{
       const room=await this.read(),actor=await this.actor(room,key);requireDM(actor);
-      if (!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION) throw new RoomError('Choose a version 1 ODnD tabletop campaign backup.');
-      const exploration=this.validateBackup(backup,room),previousEpoch=explorationEpoch(room),previousPlayers=explorationPlayers(room);
-      const scene=importedScene(backup.scene);
-      scene.spatialRevision=room.scene.spatialRevision;advanceSpatialRevision(scene);
-      if (backup.mapDataUrl) validateImage(backup.mapDataUrl);
-      const oldAsset=room.scene.mapAsset;
-      if (backup.mapDataUrl) {scene.mapAsset=uid();await this.storage.put(`asset:${scene.mapAsset}`,backup.mapDataUrl);}
-      room.scene=scene;room.name=label(backup.name,'Imported game');room.recent=[];
-      addLog(room,{kind:'system',text:'Campaign restored. The DM can reassign tokens to the current players.'});
-      const staged=[];
-      try {
-        for(const id of explorationPlayers(room))if(exploration[id]){const key=explorationKey(explorationEpoch(room),id);staged.push(key);await this.storage.put(key,exploration[id]);}
-        await this.save(room);
-      }catch(error){for(const key of staged)await this.storage.delete(key);if(backup.mapDataUrl)await this.storage.delete(`asset:${scene.mapAsset}`);throw error;}
-      await this.clearExploration(previousEpoch,previousPlayers);
-      if (oldAsset!=='sample') await this.storage.delete(`asset:${oldAsset}`);
+      if(!backup || backup.format!=='vara-tabletop' || backup.version!==VERSION)throw new RoomError('Choose a version 1 ODnD tabletop campaign backup.');
+      const book=backup.mapBook;
+      if(book!==undefined && (!Array.isArray(book?.maps) || !book.maps.length || book.maps.length>MAX_MAPS ||
+          book.maps.some(row=>typeof row?.id!=='string' || !/^[a-z0-9-]{1,80}$/i.test(row.id)) ||
+          new Set(book.maps.map(row=>row.id)).size!==book.maps.length || !book.maps.some(row=>row.id===book.activeId)))
+        throw new RoomError('Choose a valid map book with up to 12 maps.');
+      await this.publishMaps(room,async(put,obsolete)=>{
+        for(const row of room.mapBook.maps)this.retire(room,row,obsolete);
+        const scene=await this.restoreMap(room,backup,put);
+        scene.spatialRevision=room.scene.spatialRevision;advanceSpatialRevision(scene);
+        const restored=singleMap(scene);
+        if(book){
+          restored.maps=[];
+          for(const data of book.maps){
+            const name=mapName(data.name);
+            if(data.id===book.activeId){
+              if('scene' in data || 'mapDataUrl' in data || 'exploration' in data)throw new RoomError('The active map is stored in the campaign scene.');
+              scene.name=name;restored.maps.push({id:restored.activeId,name});
+            }else{
+              const other=await this.restoreMap(room,data,put),row={id:uid(),name};
+              other.name=name;
+              await this.archive(room,row,other,put);restored.maps.push(row);
+            }
+          }
+        }
+        room.scene=scene;room.mapBook=restored;
+        room.name=label(backup.name,'Imported game');room.recent=[];
+        addLog(room,{kind:'system',text:'Campaign restored. The DM can reassign tokens to the current players.'});
+      });
       return this.project(room,actor);
     });
   }

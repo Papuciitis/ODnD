@@ -24,7 +24,7 @@ test('only GM-marked auras produce violet outlines in range, never live tokens, 
   await edit(h.dmKey,h.aToken,{grantedSenses:{aurasight:30}});
   const check=async seen=>{
     const a=await h.service.view(h.aKey);
-    assert.deepEqual(a.scene.perception?.outlines || [],seen?[{x:425,y:225,kind:'aurasight'}]:[]);
+    assert.deepEqual(a.scene.perception?.outlines || [],seen?[{x:425,y:225,kind:'aurasight',radius:17.5}]:[]);
     assert.equal(JSON.stringify(a).includes('Secret caster'),false);assert.equal(ids(a).has(target),false);
     assert.ok(!body(a,h.aToken).senseTraits);assert.equal(a.scene.vision.senses.length,0);
     assert.ok(!(await h.service.view(h.bKey)).scene.perception?.outlines?.length);

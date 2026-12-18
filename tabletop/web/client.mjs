@@ -28,7 +28,11 @@ export class GameClient {
         headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),...(key?{Authorization:'Bearer '+key}:{})},
         ...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(20000)});
     } catch {throw new Error('Could not reach the game server. Reconnect to check whether your last change saved.');}
-    if (!response.ok) {let problem;try {problem=await response.json();} catch {}throw new Error(problem?.error || 'The game server could not complete that action.');}
+    if (!response.ok) {
+      let problem;try {problem=await response.json();} catch {}
+      const error=new Error(problem?.error || 'The game server could not complete that action.');
+      error.status=response.status;throw error;
+    }
     return raw ? response : response.json();
   }
   disconnect() {

@@ -18,6 +18,29 @@ test('a previous server health failure cannot disable the newer ready server',as
   assert.equal(nodes.get('server-status').textContent,'Local preview · games save on this computer');
 });
 
+test('a lost write response leaves a durable refresh action and never resends the command',async()=>{
+  const node={},received=[],requests=[];
+  const scope={client:{id:'first',key:'key',api:'https://table.example',generation:1,
+    room:async path=>{requests.push(path);return {id:'first',revision:4,self:{id:'dm'}};}},
+    receive:view=>received.push(view),view:{self:{id:'dm'}},pendingWork:new Set(),connected:true,$:()=>node};
+  vm.createContext(scope);vm.runInContext(source.slice(source.indexOf('function currentSession('),source.indexOf('function lobbyControls(')),scope);
+  const finish=scope.beginPending(scope.currentSession());
+  finish(new Error('Server response lost'));
+  assert.match(node.textContent,/unconfirmed/i);
+  scope.beginPending(scope.currentSession())();
+  assert.match(node.textContent,/unconfirmed/i,'An unrelated write cannot certify the earlier one');
+  await node.onclick();
+  assert.deepEqual(requests,['view']);
+  assert.equal(received[0].revision,4);
+  assert.equal(node.textContent,'Server state loaded');
+  scope.beginPending(scope.currentSession())(new Error('Network failed'));
+  const old=node.onclick;
+  scope.client.id='second';scope.client.generation++;scope.saveStatus();
+  assert.equal(node.textContent,'All changes saved');
+  await old();
+  assert.deepEqual(requests,['view']);
+});
+
 test('old pending work neither dirties nor unlocks the new session saving operation',()=>{
   const node={},scope={client:{id:'first',key:'key',api:'https://table.example',generation:1},view:{self:{id:'dm'}},pendingWork:new Set(),connected:true,$:()=>node};
   vm.createContext(scope);vm.runInContext(source.slice(source.indexOf('function currentSession('),source.indexOf('function lobbyControls(')),scope);

@@ -1,12 +1,16 @@
 import Conditions from '../../web/character-conditions.js';
 import {routeDistance,routeCells,trapInterval} from './route-geometry.mjs';
 import {normalizeRoute,evaluateRoute} from '../web/route-preview.mjs';
-import {clipPath} from '../web/spatial-geometry.mjs';
+import {clipPath,firstWallContact,sceneIndex} from '../web/spatial-geometry.mjs';
+import {tokenRadius} from '../web/grid.mjs';
 
 export const TRAVEL_MODES=['walk','fly','hover','swim','climb','burrow'];
 export const TRAVEL_NAMES={walk:'Walking',fly:'Flying',hover:'Hovering',swim:'Swimming',climb:'Climbing',burrow:'Burrowing'};
 const ABILITIES=['str','dex','con','int','wis','cha'],PHASES=['turn-start','turn-end','round-start','move','damage','heal','hp-zero','condition-added','condition-removed'];
 const DAMAGE_TYPES=['bludgeoning','piercing','slashing','fire','cold','acid','lightning','sonic','poison','necrotic','radiant','psychic','force','bleeding'];
+// A paused route can encounter each area and wall once. Area IDs cannot contain a colon.
+const MAX_ROUTE_TRIGGERS=32+512;
+const wallTriggerId=id=>'wall:'+id;
 const EFFECT_RESOURCES=['tempHP','arcaneHealth','block','tempBlock','custom1','custom2'];
 export function movementStatus(token,scene,mode=token.mobility?.mode || 'walk'){
   const profile=token.movementProfile || {},speeds={...profile.speeds,...token.movementOverrides?.speeds};
@@ -63,7 +67,7 @@ export function createAdventure(api){
       mobility:{mode:m.mode || 'walk',z:n(m.z ?? 0,-5000,5000,'Height'),spent:n(m.spent ?? 0,0,999999,'Movement spent'),extra:n(m.extra ?? 0,0,999999,'Extra movement'),dashed:m.dashed===true},
       movementProfile:profileFrom(raw.movementProfile || {}),movementOverrides:profileFrom(raw.movementOverrides || {}),conditionTimers:timers,
       mobilityGrantTimer:raw.mobilityGrantTimer?{remaining:w(raw.mobilityGrantTimer.remaining,1,1000,'Grant duration'),anchorId:text(raw.mobilityGrantTimer.anchorId || raw.id,80)}:null,
-      pendingMove:pending?{eventId:text(pending.eventId,80),destination:point(pending.destination),points:points(pending.points),ownerIdAtStart:pending.ownerIdAtStart===null?null:text(pending.ownerIdAtStart,80),mode:TRAVEL_MODES.includes(pending.mode)?pending.mode:'walk',ignored:(pending.ignored || []).slice(0,32).map(id=>text(id,80)),resume:pending.resume!==false}:null,
+      pendingMove:pending?{eventId:text(pending.eventId,80),destination:point(pending.destination),points:points(pending.points),ownerIdAtStart:pending.ownerIdAtStart===null?null:text(pending.ownerIdAtStart,80),mode:TRAVEL_MODES.includes(pending.mode)?pending.mode:'walk',ignored:(pending.ignored || []).slice(0,MAX_ROUTE_TRIGGERS).map(id=>text(id,80)),resume:pending.resume!==false}:null,
       motion:raw.motion?{id:text(raw.motion.id,80),submittedBy:raw.motion.submittedBy?text(raw.motion.submittedBy,80):null,from:point(raw.motion.from),to:point(raw.motion.to),points:points(raw.motion.points),cost:n(raw.motion.cost ?? 0,0,999999,'Move cost'),duration:n(raw.motion.duration ?? 300,0,1500,'Animation duration')}:null};
   }
   function actionFrom(raw={}){
@@ -188,11 +192,14 @@ export function createAdventure(api){
     }
   }
   function trapMatches(trap,token,mode){return trap.armed && !trap.pending && trap.modes.includes(mode) && !(trap.ignoreOwner && trap.tokenId===token.id);}
+  function pauseRoute(token,eventId,{destination,mode,points,ignored,resume=true},triggerId){
+    token.pendingMove={eventId,destination,points,ownerIdAtStart:token.ownerId,mode,ignored:[...ignored,triggerId],resume};
+  }
   function triggerTrap(room,trap,token,destination,mode,ignored,resume=true,points=[{x:token.x,y:token.y,z:token.mobility.z}]){
     if(trap.once)trap.armed=false;if(trap.revealOnTrigger)trap.hidden=false;
     const e=event(room,{kind:'trap',tokenId:token.id,trapId:trap.id,label:trap.hidden?'Triggered hazard':trap.name,action:structuredClone(trap.action),sourceName:trap.hidden?'Triggered hazard':trap.name,save:trap.action.save,
       publicText:token.name+' triggered '+(trap.hidden?'a hidden hazard':trap.name)+'. Movement paused.'});
-    token.pendingMove={eventId:e.id,destination,points,ownerIdAtStart:token.ownerId,mode,ignored:[...new Set([...ignored,trap.id])],resume};return e;
+    pauseRoute(token,e.id,{destination,mode,points,ignored,resume},trap.id);return e;
   }
   // Preparation is read-only: expected continuation failures can end the route
   // without undoing an already-resolved event or swallowing errors in hooks/save.
@@ -222,18 +229,30 @@ export function createAdventure(api){
     const revealed=new Set(scene.fog.revealed);
     if(actor.role!=='dm' && (token.hidden || scene.fog.enabled && path.some((point,i)=>routeCells(i?path[i-1]:point,point,scene).some(cell=>!revealed.has(cell)))))fail('Keep the whole route within the revealed map.',403);
     const remaining=scene.adventure.limitDistance && scene.combat.active && !force?status.remaining:null,wallPassage=Conditions.has(token.conditions,'ethereal');
-    const evaluated=evaluateRoute({scene,token,start:from,points:path,metric:scene.adventure.metric,multiplier:status.multiplier,remaining,force,wallPassage,index:!force && !wallPassage?runtime.spatialIndex?.(scene):undefined});
+    const canTrigger=scene.adventure.enabled && !force;
+    const checkWallTraps=canTrigger && scene.walls?.some(wall=>wall.trapped);
+    const index=!force && (!wallPassage || checkWallTraps)?runtime.spatialIndex?.(scene) ?? sceneIndex(scene):undefined;
+    const evaluated=evaluateRoute({scene,token,start:from,points:path,metric:scene.adventure.metric,multiplier:status.multiplier,remaining,force,wallPassage,index});
     if(evaluated.stop?.reason==='wall')fail('A wall blocks this route.',409);
     if(evaluated.stop?.reason==='range' && evaluated.cost<=1e-8)fail('No movement remains for this turn.',409);
-    let accepted=evaluated.points,hit=null;const ignored=continuing?[...(command.ignored || [])]:[];
-    if(scene.adventure.enabled && !force)for(let segmentIndex=0;segmentIndex<accepted.length-1 && !hit;segmentIndex++){
+    let accepted=evaluated.points,hit=null;
+    const ignored=new Set(continuing?command.ignored:[]);
+    // Sweep the real base plus a quarter square along only the reachable route.
+    // The collision test permits leaving an existing overlap without firing again.
+    const wallZone=checkWallTraps?{
+      radius:tokenRadius(scene,token)+scene.gridSize/4,
+      include:wall=>wall.trapped && !ignored.has(wallTriggerId(wall.id))
+    }:null;
+    if(canTrigger)for(let segmentIndex=0;segmentIndex<accepted.length-1 && !hit;segmentIndex++){
       const a=accepted[segmentIndex],b=accepted[segmentIndex+1];let first=null;
       for(const trap of scene.traps){
-        if(!trapMatches(trap,token,pathMode) || !trap.triggers.includes('enter') || ignored.includes(trap.id))continue;
+        if(!trapMatches(trap,token,pathMode) || !trap.triggers.includes('enter') || ignored.has(trap.id))continue;
         const interval=trapInterval(trap,a,b,scene,token);if(!interval)continue;
-        if(segmentIndex===0 && !continuing && trapInterval(trap,from,from,scene,token)){ignored.push(trap.id);continue;}
+        if(segmentIndex===0 && !continuing && trapInterval(trap,from,from,scene,token)){ignored.add(trap.id);continue;}
         if(!first || interval[0]<first.at)first={trap,at:interval[0],segmentIndex};
-      }hit=first;
+      }
+      const contact=wallZone && firstWallContact(index,{from:a,to:b,...wallZone});
+      hit=contact && (!first || contact.t<first.at)?{wallId:contact.wallId,at:contact.t,segmentIndex}:first;
     }
     if(hit)accepted=clipPath(accepted,{segmentIndex:hit.segmentIndex,t:Math.max(0,hit.at)});
     const to=accepted.at(-1),destination=path.at(-1),distance=accepted.reduce((sum,point,i)=>sum+(i?routeDistance(accepted[i-1],point,scene,scene.adventure.metric):0),0),cost=force?0:distance*status.multiplier;
@@ -246,9 +265,13 @@ export function createAdventure(api){
     token.positionFree=!complete || keepFree;token.mobility.spent=Math.min(999999,token.mobility.spent+cost);token.pendingMove=null;
     token.motion={id:uid(),submittedBy:plan.submittedBy,from,to,points:accepted,cost:Math.min(999999,cost),duration:force?0:Math.min(1200,Math.max(150,distance*22))};
     if(!force && distance>1e-8){hooks(room,'move',token,{distance});for(const id of ['exposed','tricked']){const row=token.conditions.find(r=>r.id===id);if(row)changeCondition(room,token,row,true);}}
-    if(hit)triggerTrap(room,hit.trap,token,destination,mode,ignored,true,rest);
+    if(hit?.wallId){
+      const review=event(room,{kind:'movement-review',tokenId:token.id,label:'Wall trap',
+        publicText:token.name+' triggered a hazard. Movement paused for the GM.'});
+      pauseRoute(token,review.id,{destination,mode,points:rest,ignored},wallTriggerId(hit.wallId));
+    }else if(hit)triggerTrap(room,hit.trap,token,destination,mode,ignored,true,rest);
     else if(complete){token.mobility.mode=mode;token.positionFree=keepFree;
-      if(pathMode!==mode && !force && scene.adventure.enabled)for(const trap of scene.traps)if(trapMatches(trap,token,mode) && trap.triggers.includes('enter') && !ignored.includes(trap.id) && trapInterval(trap,to,to,scene,token)){triggerTrap(room,trap,token,destination,mode,ignored);break;}}
+      if(pathMode!==mode && !force && scene.adventure.enabled)for(const trap of scene.traps)if(trapMatches(trap,token,mode) && trap.triggers.includes('enter') && !ignored.has(trap.id) && trapInterval(trap,to,to,scene,token)){triggerTrap(room,trap,token,destination,mode,ignored);break;}}
     if(force)publicLog(room,token,'The GM repositioned '+token.name+'.');
   }
   function move(room,actor,command,continuing=false,runtime={}){

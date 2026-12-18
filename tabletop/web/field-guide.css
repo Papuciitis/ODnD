@@ -1,0 +1,209 @@
+/* The old watchtower. The map is always the brightest part of the table.
+   Keep the bundled reading face for controls and all rules text. */
+:root {
+  --title-face: Georgia, "Palatino Linotype", serif;
+  --brass: #a56832;
+  --brass-light: #ecc481;
+  --pine-night: #102b29;
+  --parchment: #f5f0e2;
+  --hairline: #d7ceba;
+}
+.topbar {
+  position:relative;
+  isolation:isolate;
+  background:var(--pine-night);
+  border-bottom:2px solid #bb9054;
+}
+.topbar:has(+ .lobby[hidden])::before,body:has(.saved-section:not([hidden])) .topbar::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(90deg, var(--pine-night) 29%, transparent 42%, transparent 56%, var(--pine-night) 68%),
+    url("watchfire.svg") 44% 25% / 446px auto no-repeat;
+  mask-image:linear-gradient(to right,transparent 32%,#000 42%,#000 55%,transparent 65%);
+}
+.topbar .brand,.session-heading h1 {
+  font:700 23px/1.1 var(--title-face);
+  color:#fff5da;
+}
+.topbar .brand small,.session-heading .eyebrow {
+  color:var(--brass-light);
+  text-transform:uppercase;
+  font:600 10px/1.35 var(--sans);
+  letter-spacing:.12em;
+}
+.topbar #invite-open { background:var(--brass-light); color:var(--pine-night); }
+.topbar #invite-open:hover {background:#f9da9e}
+.slate-heading {
+  background:linear-gradient(110deg,#ece6d4,#fbf8ed);
+  border-top:0;
+}
+.slate-heading h2,.campaign-slate .section-title h2,.saved-section h2 {
+  font:700 23px/1.15 var(--title-face);
+}
+.slate-heading h2::before {
+  content:"✦";
+  margin-right:.45em;
+  color:var(--brass);
+  font-size:.72em;
+}
+.slate-tabs {
+  background:var(--paper);
+  padding-block:0;
+  border-color:var(--hairline);
+  gap:1px;
+}
+.slate-tab {
+  border-radius:0;
+  min-height:44px;
+  padding-inline:1px;
+}
+.slate-tab[aria-selected=true] {
+  background:transparent;
+  color:var(--forest);
+  border-color:transparent transparent var(--brass);
+  box-shadow:inset 0 -2px var(--brass);
+}
+.campaign-slate,.inspector-panel {border-color:var(--hairline)}
+.game-footer {background:var(--pine-night)}
+#save-status { border:0;background:transparent;color:inherit;font-size:inherit;padding:0; }
+#save-status:disabled { opacity:1; }
+#save-status:enabled { color:#ffda8b;text-decoration:underline; }
+#save-status:focus-visible { outline-color:var(--brass-light); }
+.lobby {
+  max-width:1300px;
+  padding:clamp(28px,6vh,84px) clamp(20px,4vw,70px);
+}
+.welcome-copy>h1 { font:700 clamp(38px,4.2vw,56px)/1.07 var(--title-face); }
+.entry-card { border:1px solid var(--hairline); border-top:3px solid var(--brass); border-radius:2px; }
+.watchfire { margin:56px 0 0; align-self:center; min-width:0; }
+.watchfire img {
+  display:block;
+  width:100%;
+  aspect-ratio:1.55;
+  object-fit:cover;
+  object-position:60%;
+  border-radius:50% 50% 0 0 / 40% 40% 0 0;
+  outline:1px solid var(--brass);
+  outline-offset:6px;
+}
+.watchfire figcaption { margin-top:28px; text-align:center; font:italic 24px/1.2 var(--title-face); }
+.watchfire figcaption span {
+  display:block;
+  color:#845124;
+  font:600 11px/1.8 var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.15em;
+}
+.saved-section:not([hidden]) + .watchfire {display:none}
+
+/* Browser panel. A single ruled column leaves room for long monster names. */
+.compendium-heading,.map-book-heading {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:12px;
+}
+.compendium-heading h3 { font:700 23px/1.15 var(--title-face); margin:0; }
+.compendium-count,#map-count { color:#785028; font-size:13px; font-variant-numeric:tabular-nums; }
+#compendium-clear,#map-count { margin-left:auto; }
+.compendium select,.map-picker select {
+  min-height:42px;
+  font-size:14px;
+  padding:6px 8px;
+  width:100%;
+  border:1px solid #bbbba8;
+  border-radius:3px;
+  color:var(--ink);
+  background:var(--paper);
+}
+.compendium .field { font-size:13px; margin-bottom:8px; }
+.compendium-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px; margin-top:10px; }
+.compendium-filters>.compendium-pair { grid-template-columns:1fr;gap:0; }
+.compendium-filters>.compendium-pair .field { display:grid;align-items:center;grid-template-columns:52px minmax(0,1fr); }
+.party-markers .slate-heading { display:flex;gap:8px;align-items:center;background:none;padding:0; }
+.party-markers h3 { margin:0;font:700 18px var(--title-face); }
+.party-markers .section-count,.party-marker-list>p {font-size:13px;color:var(--muted)}
+.map-viewport:has([data-tool="select"].active) .measure-options { display:none; }
+.compendium-more summary,.map-manage summary {
+  font-size:14px;
+  color:var(--forest);
+  font-weight:550;
+  padding:7px 0;
+  cursor:pointer;
+}
+.compendium-hint {margin:4px 0 10px; font-size:13px}
+.compendium-list { border-top:2px solid #bca47f; }
+.compendium-card {
+  position:relative;
+  padding:12px 0;
+  border-bottom:1px solid var(--hairline);
+}
+.compendium-card[draggable=true]{ cursor:grab; }
+.compendium-card:active { cursor:grabbing; }
+.compendium-card:hover {background:#f6f2e7}
+.compendium-card summary {
+  cursor:pointer;
+  display:flex;
+  list-style:none;
+  align-items:center;
+  gap:9px;
+  min-height:44px;
+  margin-right:62px;
+}
+.compendium-card summary strong {
+  font:700 17px/1.22 var(--title-face);
+  color:var(--forest);
+  overflow-wrap:anywhere;
+}
+.compendium-card summary strong::after { content:" ⌄"; font:14px var(--sans); color:var(--brass); }
+.compendium-card [open] summary strong::after { content:" ⌃"; }
+.compendium-title { min-width:0; }
+.compendium-meta { display:block; font-size:12px; color:var(--muted); line-height:1.4; margin-top:3px; overflow-wrap:anywhere; }
+.compendium-cr {
+  flex:0 0 36px;
+  display:grid;
+  place-content:center;
+  width:36px;
+  height:42px;
+  background:var(--forest);
+  color:white;
+  text-align:center;
+  font:600 14px/1.2 var(--sans);
+  clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);
+  padding-bottom:6px;
+}
+.compendium-cr small { color:#ffda8b; letter-spacing:.08em; font-size:10px; }
+.compendium-card>.button { position:absolute; top:12px; right:0; min-height:44px; padding:6px 8px; font-size:13px; }
+.compendium-reference { max-height:310px; overflow:auto; margin-top:11px; border-top:1px solid var(--line); cursor:text; }
+.compendium-reference p { font-size:1rem; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+.compendium-reference p:first-child { font-size:13px; color:#744721; }
+.compendium-list>.button { width:100%;margin-top:12px; }
+
+/* Scene directory keeps destructive actions behind an explicit disclosure. */
+.map-book { border-bottom:1px solid var(--hairline); padding-bottom:8px; margin-bottom:18px; }
+.map-book-heading { font:700 18px var(--title-face); }
+.map-picker { display:flex; gap:5px; }
+.map-picker button { min-width:44px; padding:0; font-size:24px; }
+.map-manage summary { margin-bottom:6px; }
+#map-remove-list button { display:block; text-align:left; overflow-wrap:anywhere; min-height:44px; }
+.upload-button:focus-within { outline:3px solid var(--forest); outline-offset:2px; }
+.upload-button:has(:disabled) { opacity:.5; cursor:default; }
+
+@media (max-width:1180px){
+  body .topbar::before { opacity:.3; }
+  .session-heading h1 { font-size:18px; }
+}
+@media (max-width:900px){
+  .topbar::before { opacity:.25; background-position:center; }
+  .topbar .brand { font-size:18px; }
+}
+@media (max-width:700px){
+  body .topbar::before { display:none; }
+  .topbar .brand small { font-size:9px; }
+  .session-heading h1 { font-size:15px; }
+  .watchfire { margin-top:0; }
+  .watchfire img { aspect-ratio:2.6; }
+}

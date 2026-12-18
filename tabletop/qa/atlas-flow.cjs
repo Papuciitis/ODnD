@@ -1,0 +1,81 @@
+// End-to-end use of an imported, two-room test map. Sharing the spatial
+// harness keeps actual Playwright input and network behavior in one place.
+const assert=require('node:assert/strict');
+const path=require('node:path');
+
+module.exports=async function atlas({create,pageFor,state,panel,point,clickMap,drag,output}){
+  const room=await create('The salt road');
+  const {page,context}=await pageFor(room);
+  const player=await pageFor(room,room.playerKey,'player');
+  const book=page.locator('#map-picker');
+  await panel(page,'scene');
+  const first=await book.inputValue();
+  const png=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=800;canvas.height=600;
+    const c=canvas.getContext('2d');
+    c.fillStyle='#182a30';c.fillRect(0,0,800,600);
+    c.fillStyle='#d3b681';c.fillRect(150,150,246,300);c.fillRect(402,150,248,300);
+    c.fillStyle='#503e30';c.fillRect(220,260,32,32);
+    return canvas.toDataURL('image/png').split(',')[1];
+  });
+  await page.locator('#map-add').setInputFiles({name:'Twin halls.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+  await page.locator('#map-name').filter({hasText:'Twin halls'}).waitFor();
+  await player.page.locator('#map-name').filter({hasText:'Twin halls'}).waitFor();
+  assert.equal(await player.page.evaluate(()=>globalThis.qaMainBoard.view.mapBook),undefined);
+  await page.waitForFunction(()=>globalThis.qaMainBoard.image?.complete && globalThis.qaMainBoard.image.naturalWidth===800);
+  const second=await book.inputValue();
+  assert.notEqual(second,first);
+  assert.equal(await book.locator('option').count(),2);
+  assert.equal((await state(room)).scene.fog.enabled,true);
+  await page.locator('#fog-enabled').uncheck();
+  await page.locator('#map-wall-tool').click();
+  const tool=name=>page.locator('[data-wall-tool="'+name+'"]');
+  await tool('fill').click();
+  await page.locator('#zoom-fit').click();
+  const apply=page.getByRole('button',{name:'Apply outline'});
+  const count=n=>page.waitForFunction(n=>globalThis.qaMainBoard.view.scene.walls.length===n,n);
+  const actions=page.locator('.wall-studio');
+  const press=name=>actions.getByRole('button',{name,exact:true}).click();
+  const waitForDraft=async()=>{
+    await apply.waitFor();
+    assert.equal(await apply.isEnabled(),true,await page.locator('.map-edit-hint').textContent());
+  };
+  await clickMap(page,300,300);
+  await waitForDraft();
+  assert.equal((await state(room)).scene.walls.length,0);
+  await apply.click();await count(4);
+  await clickMap(page,500,300);
+  await waitForDraft();
+  await page.getByLabel('Connect rooms').selectOption('door');
+  await page.screenshot({path:path.join(output,'trace-adjacent-rooms.png')});
+  await apply.click();await count(8);
+  assert.equal((await state(room)).scene.doors.length,1);
+  await press('Undo');await count(4);assert.equal((await state(room)).scene.doors.length,0);
+  await press('Redo');await count(8);
+  await page.locator('#map-wall-tool').click();
+  // Closing the dock reallocates vertical space. Target the repainted map.
+  await page.waitForFunction(()=>qaMainBoard.height===qaMainBoard.canvas.getBoundingClientRect().height);
+  const target=await point(page,270,150);
+  await page.mouse.click(target.x,target.y,{button:'right'});
+  await press('Hidden');
+  await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.some(w=>w.hidden));
+  await press('Trapped');
+  await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.some(w=>w.trapped && w.hidden));
+  await press('Split here');await count(9);
+  assert.equal((await state(room)).scene.walls.filter(w=>w.hidden && w.trapped).length,2);
+  await tool('box').click();
+  await drag(page,{x:200,y:100},{x:350,y:200});
+  await page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.walls.some(w=>w.trapped && [w.a.x,w.b.x].includes(200)));
+  assert.equal((await state(room)).scene.doors.length,1);
+  await page.locator('#map-previous').click();
+  await page.waitForFunction(id=>globalThis.qaMainBoard.view.mapBook.activeId===id,first);
+  await count(0);
+  await page.locator('#map-next').click();
+  await page.waitForFunction(id=>globalThis.qaMainBoard.view.mapBook.activeId===id,second);
+  await count(9);
+  assert.equal((await state(room)).scene.walls.filter(w=>w.hidden && w.trapped).length,2);
+  await player.page.waitForFunction(()=>globalThis.qaMainBoard.view.scene.name==='Twin halls');
+  assert.equal(await player.page.evaluate(()=>globalThis.qaMainBoard.view.scene.walls.some(w=>'trapped' in w)),false);
+  await player.context.close();await context.close();
+};

@@ -1,0 +1,69 @@
+/* Keep the map usable on small boards. The tools scroll independently of it. */
+.map-edit-strip:has(.wall-studio:not([hidden])) {
+  position: static;
+  transform: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 0;
+  height: min(265px, 34dvh);
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px 10px;
+  border-top: 3px solid #aa7342;
+  scrollbar-width: thin;
+}
+.board-panel:has(.wall-studio:not([hidden])) .token-dock { display:none; }
+.map-edit-strip .map-edit-hint { max-width: 72ch; font-size: 13px; margin:5px auto 0; }
+.wall-studio { font-size:13px;flex-shrink:0; }
+.wall-studio:has(.wall-connections:not([hidden])) .wall-connections,
+.wall-studio:has(.wall-connections:not([hidden])) .wall-connections + .wall-properties { display:inline-flex; margin-inline:4px; }
+.wall-studio { text-align:center; }
+.map-edit-strip:has(.wall-studio:not([hidden])) .map-edit-hint { max-width:none; }
+body:has(.wall-studio:not([hidden])) .toast { top:84px;bottom:auto;pointer-events:none; }
+.wall-studio ~ .map-edit-row button[aria-pressed="true"] { background:var(--tint);box-shadow:inset 0 -3px var(--forest); }
+.wall-studio ~ .map-edit-row button[aria-pressed="true"]::before {content:"✓"}
+.drawing-tools,.wall-properties,.wall-connections,.fill-settings {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-bottom:5px;
+}
+.drawing-tools {
+  overflow-x:auto;
+  padding:3px;
+  scrollbar-width:thin;
+  border-bottom:1px solid var(--line);
+}
+.wall-studio button {
+  background:transparent;
+  border:1px solid transparent;
+  white-space:nowrap;
+  border-radius:4px;
+  padding:4px 8px;
+  min-height:44px;
+}
+.drawing-tools button {
+  flex:1;
+  min-width:44px;
+  display:grid;
+  justify-items:center;
+  gap:3px;
+  font-size:12px;
+}
+.wall-studio button:hover:enabled { background:var(--tint); }
+.wall-studio button:is(.primary,[aria-pressed=true]):enabled { background:var(--forest); color:var(--paper); }
+.wall-studio .wall-properties button { border-color:var(--line); }
+.wall-properties,.wall-connections,.fill-settings { justify-content:center; flex-wrap:wrap; }
+.fill-settings label { flex:1; min-width:80px; text-align:center; font-size:12px; }
+.fill-settings input { display:block; accent-color:var(--forest); width:100%; margin:0; min-height:30px; }
+.fill-settings output { font-weight:650; }
+.wall-connections select { font-size:14px; padding:6px; min-height:42px; }
+.wall-studio:not([hidden]) ~ .map-edit-row { font-size:13px; }
+@media (max-width:700px) {
+  .drawing-tools button { padding:4px; min-width:48px; }
+  .map-edit-strip:has(.wall-studio:not([hidden])) { padding-inline:6px; height:min(300px,38dvh); }
+}

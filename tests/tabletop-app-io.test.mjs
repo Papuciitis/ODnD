@@ -87,14 +87,18 @@ test('a scene replacement clears the prior image and owned blob before the new s
   h.scope.URL.revokeObjectURL=url=>revoked.push(url);
   h.scope.view={id:'first',revision:1,self:{id:'dm'},scene:{mapAsset:'old-asset'}};
   h.scope.client.id='first';h.scope.selected=null;
+  const exits=[];
+  h.scope.tokenTools={hideMenu:()=>exits.push('menu')};
+  h.scope.slates={adventure:{cancelPendingDialog:()=>exits.push('event')}};
   h.scope.board.setScope=()=>{};
   h.scope.board.setView=()=>{assert.equal(h.scope.board.image,null);assert.equal(h.scope.mapUrl,null);assert.deepEqual(revoked,['blob:previous-map']);};
   // Stop after the real receive boundary has assigned the board's new scene.
-  h.scope.$=()=>{throw new Error('scene assigned');};
+  h.scope.$=id=>{if(id==='add-dialog')return {open:false};throw new Error('scene assigned');};
   const helperStart=source.indexOf('function clearMap(');
   if(helperStart!==-1)vm.runInContext(source.slice(helperStart,source.indexOf('async function loadMap(')),h.scope);
   vm.runInContext(source.slice(source.indexOf('function receive('),source.indexOf('async function enter(')),h.scope);
   assert.throws(()=>h.scope.receive({id:'first',revision:2,self:{id:'dm'},scene:{mapAsset:'new-asset',tokens:[]}}),/scene assigned/);
+  assert.deepEqual(exits,['menu','event']);
 });
 
 test('an abandoned map blob is revoked without replacing the new scene image',async()=>{

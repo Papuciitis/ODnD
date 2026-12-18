@@ -29,7 +29,10 @@ export function normalizeWalls({walls=[],bounds}){
     const a=point(wall.a,'Wall start'),b=point(wall.b,'Wall end');
     if([a,b].some(p=>p.x<0 || p.y<0 || p.x>width || p.y>height))throw new RangeError('Walls must lie within the map.');
     if(a.x===b.x && a.y===b.y)throw new RangeError('Walls must have length.');
-    return Object.freeze({id:wall.id,...(wall.groupId!==undefined?{groupId:wall.groupId}:{}),a:Object.freeze({x:a.x,y:a.y}),b:Object.freeze({x:b.x,y:b.y})});
+    for(const key of ['hidden','trapped'])if(wall[key]!==undefined && typeof wall[key]!=='boolean')throw new TypeError('Wall traits must be true or false.');
+    return Object.freeze({id:wall.id,...(wall.groupId!==undefined?{groupId:wall.groupId}:{}),
+      a:Object.freeze({x:a.x,y:a.y}),b:Object.freeze({x:b.x,y:b.y}),
+      ...(wall.hidden?{hidden:true}:{}),...(wall.trapped?{trapped:true}:{})});
   });
   return Object.freeze(copied);
 }
@@ -108,12 +111,16 @@ function capsuleContact(a,b,wall,r){
 }
 
 /** First penetration of a moving circular footprint; touching without penetration is legal. */
-export function firstWallContact(index,{from,to,radius=0}){
+export function firstWallContact(index,{from,to,radius=0,include}){
   const a=point(from),b=point(to);finite(radius,'Footprint radius');if(radius<0)throw new RangeError('Footprint radius must be nonnegative.');
   if(a.x===b.x && a.y===b.y)return null;
   const candidates=index.query({minX:Math.min(a.x,b.x)-radius,minY:Math.min(a.y,b.y)-radius,maxX:Math.max(a.x,b.x)+radius,maxY:Math.max(a.y,b.y)+radius});
   let result=null;
-  for(const wall of candidates){const t=capsuleContact(a,b,wall,radius);if(t!==null && (!result || t<result.t-EPS || Math.abs(t-result.t)<=EPS && wall.id<result.wallId))result={wallId:wall.id,t,point:at(a,b,t)};}
+  for(const wall of candidates){
+    if(include && !include(wall))continue;
+    const t=capsuleContact(a,b,wall,radius);
+    if(t!==null && (!result || t<result.t-EPS || Math.abs(t-result.t)<=EPS && wall.id<result.wallId))result={wallId:wall.id,t,point:at(a,b,t)};
+  }
   return result;
 }
 

@@ -235,6 +235,8 @@ def _build_into(output_dir):
         manifest["tabletopHelpers"] = [assets[name] for name in pages[1][2]
                                       if name not in ("character-builder.js", "character-drafts.js", "character.js", "popup-dismissal.js")]
         manifest["tabletopHelpers"].append(assets["monster-editor.js"])
+        # Only the GM's field guide needs the reader's monster classification.
+        manifest["tabletopMonsterViews"] = assets["monster-views.js"]
     write_page(output_dir / "data/catalog-manifest.json", json_text(manifest))
 
 
