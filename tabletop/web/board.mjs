@@ -439,7 +439,20 @@ export class MapBoard {
     ctx.save();path(state.points,'#8e9774',true);path(state.accepted,color,false);ctx.strokeStyle=color;ctx.fillStyle=ctx.strokeStyle;
     ctx.beginPath();ctx.arc(target.x,target.y,tokenRadius(this.view.scene,token),0,Math.PI*2);ctx.stroke();
     for(const point of draft.points.slice(1)){ctx.beginPath();ctx.arc(point.x,point.y,3/c.z,0,Math.PI*2);ctx.fill();}
-    ctx.font=`600 ${12/c.z}px ${this.fontFamily}`;ctx.textAlign='center';ctx.fillText(state.label,target.x,target.y-tokenRadius(this.view.scene,token)-12/c.z);ctx.restore();
+    const radius=tokenRadius(this.view.scene,token),captionFont=`600 ${12/c.z}px ${this.fontFamily}`;
+    ctx.font=captionFont;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    let captionY=target.y-radius-12/c.z;
+    if(token.id===this.selected || token.id===this.hovered || token.id===this.view.scene.combat.activeId){
+      const metrics=ctx.measureText(state.label),ascent=metrics.actualBoundingBoxAscent ?? 12/c.z,descent=metrics.actualBoundingBoxDescent ?? 3/c.z;
+      const origin=this.displayToken(token),nameY=origin.y-radius-16/c.z;
+      ctx.font=`${13/c.z}px ${this.fontFamily}`;
+      const nameWidth=ctx.measureText(token.name+(token.hidden?' · hidden':'')).width+12/c.z;
+      // Short drags can put both labels in the committed token's name band.
+      // Move only that caption above the name, away from the HP/Block strips.
+      if(target.x-metrics.width/2<origin.x+nameWidth/2 && target.x+metrics.width/2>origin.x-nameWidth/2 && captionY-ascent<nameY+11/c.z && captionY+descent>nameY-11/c.z)captionY=nameY-11/c.z-descent-6/c.z;
+      ctx.font=captionFont;
+    }
+    ctx.fillText(state.label,target.x,captionY);ctx.restore();
   }
   drawConditionMarkers(){
     if(this.interactive===false)return;

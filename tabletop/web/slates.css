@@ -188,6 +188,8 @@
 .map-conditions{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .party-markers{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .party-marker-list{display:grid;gap:8px}.party-marker-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.party-marker-jump{flex:1;min-width:100px;text-align:left;overflow-wrap:anywhere}
+.party-markers .party-marker-jump{color:var(--forest);background:var(--paper)}
+.party-marker-row .button{min-height:44px}
 .map-party-marker{position:absolute;transform:translate(-50%,12px);max-width:220px;padding:3px 7px;border:1px solid #e3c776;border-radius:4px;background:#243a28ed;color:#fff2be;font:600 12px var(--sans);white-space:normal;overflow-wrap:anywhere;pointer-events:none}
 .map-party-marker:before{content:'';position:absolute;left:50%;top:-12px;width:18px;height:18px;transform:translate(-50%,-50%);border:2px solid #f2d27e;border-radius:50%;background:#243a2866}
 .map-party-marker.party-danger:before,.map-party-marker.party-trap:before{border-color:#f0a482}

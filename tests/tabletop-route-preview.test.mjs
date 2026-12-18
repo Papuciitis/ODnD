@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {normalizeRoute,evaluateRoute} from '../tabletop/web/route-preview.mjs';
 import {createSpatialIndex} from '../tabletop/web/spatial-geometry.mjs';
 import {routeDistance,routePoint} from '../tabletop/shared/route-geometry.mjs';
+import {MapBoard} from '../tabletop/web/board.mjs';
+import {tokenRadius} from '../tabletop/web/resources.mjs';
 
 const point=(x,y,z=0)=>({x,y,z});
 const scene={width:100,height:100,gridSize:20,distancePerSquare:5,distanceUnit:'ft',walls:[]};
@@ -94,4 +96,47 @@ test('normalization and evaluation reject unbounded or nonfinite route inputs',(
   for(const input of [{points:[point(NaN,1)]},{token:{size:0}},{scene:{...scene,gridSize:0}},{points:Array.from({length:256},(_,i)=>point(i%2?30:50,10))},{points:[point(101,10)]},{altitudeOnly:true}])assert.throws(()=>normalizeRoute({...base,...input}));
   for(const input of [{remaining:-1},{remaining:Infinity},{multiplier:NaN},{multiplier:Number.MAX_VALUE},{footprint:-1},{metric:'invented'}])assert.throws(()=>evaluateRoute({...base,...input}));
   assert.deepEqual(evaluateRoute({...base,points:[point(10,10),point(10,10)]}),{points:[point(10,10)],cost:0,stop:null});
+});
+
+function captionFixture(t,target,{zoom=1,stats=false}={}){
+  const texts=[],rectangles=[],arcs=[],stack=[],paints=[];
+  const ctx=new Proxy({font:'12px sans-serif',textAlign:'start',textBaseline:'alphabetic',
+    save(){stack.push({font:this.font,textAlign:this.textAlign,textBaseline:this.textBaseline,fillStyle:this.fillStyle});},
+    restore(){Object.assign(this,stack.pop());},
+    measureText(text){const size=Number(/([\d.]+)px/.exec(this.font)[1]);return {width:String(text).length*size*.6,actualBoundingBoxAscent:size*.8,actualBoundingBoxDescent:size*.2};},
+    fillRect(x,y,width,height){const rect={left:x,right:x+width,top:y,bottom:y+height,style:this.fillStyle};rectangles.push(rect);paints.push({kind:'rect',item:rect});},
+    fillText(text,x,y){const measured=this.measureText(text),left=this.textAlign==='center'?x-measured.width/2:x;
+      const caption={text,x,y,font:this.font,bounds:{left,right:left+measured.width,top:y-measured.actualBoundingBoxAscent,bottom:y+measured.actualBoundingBoxDescent}};texts.push(caption);paints.push({kind:'text',item:caption});},
+    arc(x,y,radius){arcs.push({x,y,radius});}
+  },{get:(object,key)=>object[key] ?? (()=>{})});
+  const canvas={style:{},getContext:()=>ctx},board=new MapBoard(canvas,{interactive:false});
+  const body={id:'caption-token',name:'Spatial QA player',ownerId:null,kind:'hero',x:225,y:225,size:1,color:'#fff',conditions:[],canViewStats:false,hp:null,travelState:{multiplier:1,remaining:30}};
+  if(stats)Object.assign(body,{canViewStats:true,hp:12,maxHp:20,resources:{armorClass:{current:14,max:null},block:{current:5,max:10},tempHP:{current:0,max:0},arcaneHealth:{current:0,max:0}},bars:[{enabled:true,label:'Block',resource:'block',valueOnly:false}]});
+  Object.assign(board,{width:1000,height:800,dpr:1,camera:{x:0,y:0,z:zoom},view:{id:'caption-room',self:{id:'dm',role:'dm'},scene:{width:1600,height:1000,gridSize:50,distancePerSquare:5,distanceUnit:'ft',mapAsset:'sample',spatialRevision:0,walls:[],tokens:[body],fog:{enabled:false,revealed:[]},combat:{active:false},adventure:{metric:'straight'}}}});
+  board.enabled=true;board.selected=body.id;
+  board.routeDraft={kind:'drag',id:body.id,start:point(body.x,body.y),points:[point(body.x,body.y),point(target.x,target.y)],key:board.routeKey(body)};
+  const state=board.routeEvaluation();assert.ok(state.canSubmit);board.draw();
+  const name=rectangles.find(rect=>rect.style==='#14251cf0'),caption=texts.find(row=>row.text===state.label);assert.ok(name && caption,'Actual Board.draw must paint both the committed name and actual drawRoute caption.');
+  t.after(()=>board.destroy());return {board,body,name,caption,arcs,state,rectangles,paints};
+}
+const intersects=(a,b)=>a.left<b.right && a.right>b.left && a.top<b.bottom && a.bottom>b.top;
+
+for(const zoom of [.5,1,2])test(`short horizontal draft caption clears the committed token name at camera scale ${zoom}`,t=>{
+  const f=captionFixture(t,point(275,225),{zoom});
+  assert.equal(intersects(f.caption.bounds,f.name),false,'The useful movement caption must remain readable beside the committed token name.');
+  assert.ok(f.caption.bounds.bottom<f.name.top,'A colliding short-drag caption clears the committed name above instead of hiding the text.');
+  assert.match(f.caption.text,/5 ft.*movement/);assert.ok(f.arcs.some(row=>row.x===275 && row.y===225 && row.radius===tokenRadius(f.board.view.scene,f.body)));
+  assert.deepEqual({x:f.body.x,y:f.body.y},{x:225,y:225},'Caption layout must not move the committed token.');
+});
+
+for(const target of [point(625,225),point(225,125)])test(`a noncolliding draft at ${target.x},${target.y} keeps its normal above-ghost caption`,t=>{
+  const f=captionFixture(t,target);assert.equal(intersects(f.caption.bounds,f.name),false);
+  assert.ok(f.caption.bounds.bottom<target.y-tokenRadius(f.board.view.scene,f.body));assert.equal(f.caption.x,target.x);assert.match(f.caption.text,/movement/);
+});
+
+test('the same short drag with visible HP and Block strips keeps the movement caption outside their later paint band',t=>{
+  const f=captionFixture(t,point(275,225),{stats:true}),strips=f.rectangles.filter(rect=>['#102019','#0f211bf2'].includes(rect.style));
+  assert.equal(strips.length,2,'Actual drawResources must paint both visible HP and Block backgrounds.');
+  const captionPaint=f.paints.findIndex(event=>event.item===f.caption);
+  for(const strip of strips){assert.ok(f.paints.findIndex(event=>event.item===strip)>captionPaint,'The actual resource strip is painted after the route caption.');assert.equal(intersects(f.caption.bounds,strip),false,'Caption placement must not merely move the name overlap into the later HP/Block strips.');}
 });
